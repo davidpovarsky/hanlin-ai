@@ -2367,7 +2367,8 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         let entityName = try XCTUnwrap(publication["entityTitle"] as? String)
 
         XCUIDevice.shared.press(.home)
-        let icon = springboard.icons["Hanlin MiniApps"].firstMatch
+        let icon = try XCTUnwrap(widgetHomeScreenIcon(),
+                                 "MiniApps Home Screen icon is unavailable.")
         try reveal(icon, in: springboard, message: "The installed app icon is not observable on the owned Home Screen.", horizontal: true)
         icon.press(forDuration: 1.2)
         capture(springboard, "home-edit-menu")
