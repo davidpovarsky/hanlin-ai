@@ -95,6 +95,7 @@ private struct FollowLatestHostedControlRoot<Control: View>: View {
 
 @MainActor
 private struct FollowLatestOverlayHost<Control: View>: ViewModifier {
+    @Environment(\.layoutDirection) private var layoutDirection
     let selectedConversationID: Binding<UUID?>
     let control: @MainActor (HanlinFollowLatestOverlayRequest) -> Control
 
@@ -111,6 +112,7 @@ private struct FollowLatestOverlayHost<Control: View>: ViewModifier {
                                frame.width.isFinite, frame.height.isFinite,
                                frame.width > 0, frame.height > 0 {
                                 FollowLatestHostedControl(control: control(guarded(request)))
+                                     .environment(\.layoutDirection, layoutDirection)
                                     .frame(width: frame.width, height: frame.height)
                                     .id(request.ownerToken)
                                     .position(x: frame.midX, y: frame.midY)
@@ -120,6 +122,9 @@ private struct FollowLatestOverlayHost<Control: View>: ViewModifier {
                     .animation(.spring(response: 0.5, dampingFraction: 0.7),
                                value: request?.ownerToken)
                 }
+                // Anchor rectangles are in physical coordinates. A logical RTL
+                // position would reflect the x coordinate into the opposite pane.
+                .environment(\.layoutDirection, .leftToRight)
             }
     }
 
@@ -177,6 +182,7 @@ private struct FollowLatestOverlaySource: ViewModifier {
 /// change descendant environments, so compact conversations keep their local control.
 @MainActor
 private struct FollowLatestSceneOverlayHost<Control: View>: ViewModifier {
+    @Environment(\.layoutDirection) private var layoutDirection
     let isEnabled: Binding<Bool>
     let control: @MainActor (HanlinFollowLatestOverlayRequest) -> Control
 
@@ -192,6 +198,7 @@ private struct FollowLatestSceneOverlayHost<Control: View>: ViewModifier {
                                frame.width.isFinite, frame.height.isFinite,
                                frame.width > 0, frame.height > 0 {
                                 FollowLatestHostedControl(control: control(guarded(request)))
+                                     .environment(\.layoutDirection, layoutDirection)
                                     .frame(width: frame.width, height: frame.height)
                                     .id(request.ownerToken)
                                     .position(x: frame.midX, y: frame.midY)
@@ -201,6 +208,9 @@ private struct FollowLatestSceneOverlayHost<Control: View>: ViewModifier {
                     .animation(.spring(response: 0.5, dampingFraction: 0.7),
                                value: request?.ownerToken)
                 }
+                // Anchor rectangles are in physical coordinates. A logical RTL
+                // position would reflect the x coordinate into the opposite pane.
+                .environment(\.layoutDirection, .leftToRight)
             }
     }
 

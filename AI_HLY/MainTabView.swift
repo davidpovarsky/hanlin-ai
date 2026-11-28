@@ -17,7 +17,6 @@ struct MainTabView: View {
     @Environment(\.openURL) private var openURL
     private let splitCoordinator = HanlinAppSplitOriginCoordinator.shared
     @ObservedObject private var torahRouter = TorahStudyNavigationRouter.shared
-    @State private var selectedTab = 0
     @State private var requestedConversation: HanlinConversationSelection?
     @State private var showsVision = false
     @State private var companionUnavailable = false
@@ -36,7 +35,7 @@ struct MainTabView: View {
     }()
 
     private enum WorkspaceModal: String, Identifiable {
-        case profile
+        case profile, library
         #if DEBUG || (HANLIN_TESTING && targetEnvironment(simulator))
         case runtimeComponent
         #endif
@@ -44,40 +43,25 @@ struct MainTabView: View {
     }
 
     var body: some View {
-        TabView(selection: $selectedTab) {
-            ListView(requestedSelection: $requestedConversation,
-                onOpenProfile: { modal = .profile }, onOpenMiniApps: openCompanion,
-                onOpenVision: { showsVision = true })
-                .tabItem {
-                    Label(String(localized: "Chat", bundle: HanlinLocalization.bundle), systemImage: "bubble.left.and.bubble.right")
-                        .accessibilityIdentifier("hanlin-home-tab")
-                }
-                .tag(0)
-            HanlinPersonalLibraryView(onOpenProfile: { modal = .profile },
-                onOpenMiniApps: openCompanion, onOpenVision: { showsVision = true },
-                onOpenConversation: { request in
-                    requestedConversation = request
-                    selectedTab = 0
-                })
-                .tabItem {
-                    Label(hanlin: "Library", systemImage: "books.vertical")
-                        .accessibilityIdentifier("hanlin-library-tab")
-                }
-                .tag(2)
-        }
-        // Host outside TabView's native tab-item wrapper, while keeping the
-        // conversation's live anchor and action in the selected wide source.
-        .hanlinFollowLatestSceneOverlayHost(isEnabled: Binding(
-            get: { selectedTab == 0 }, set: { _ in }
-        )) { request in
-            HanlinFollowLatestButton(isTemporaryRecord: request.isTemporaryRecord) {
-                request.perform()
-            }
-        }
-        .sheet(item: $modal) { destination in
+        // One workspace owns the entire scene. Sidebar destinations do not
+        // reserve a second top or bottom navigation bar around the chat.
+        ListView(requestedSelection: $requestedConversation,
+            onOpenProfile: { modal = .profile }, onOpenMiniApps: openCompanion,
+            onOpenVision: { showsVision = true },
+            onOpenLibrary: { modal = .library })
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .accessibilityIdentifier("hanlin-root-content")
+        .fullScreenCover(item: $modal) { destination in
             switch destination {
             case .profile:
                 SettingsView(onDone: { modal = nil })
+            case .library:
+                HanlinPersonalLibraryView(onOpenProfile: { modal = .profile },
+                    onOpenMiniApps: openCompanion, onOpenVision: { showsVision = true },
+                    onOpenConversation: { request in
+                        requestedConversation = request
+                        modal = nil
+                    }, onDone: { modal = nil })
             #if DEBUG || (HANLIN_TESTING && targetEnvironment(simulator))
             case .runtimeComponent:
                 NativeAppsHubView()
@@ -91,10 +75,10 @@ struct MainTabView: View {
             showsVision = true
         }
         .onChange(of: splitCoordinator.acceptedOrigin(forReceivingWindowID: receivingWindowID)?.id, initial: true) {
-            if splitCoordinator.acceptedOrigin(forReceivingWindowID: receivingWindowID) != nil { selectedTab = 0 }
+            if splitCoordinator.acceptedOrigin(forReceivingWindowID: receivingWindowID) != nil { modal = nil }
         }
         .onChange(of: MiniAppRepairCoordinator.shared.destination(for: receivingWindowID), initial: true) {
-            if MiniAppRepairCoordinator.shared.destination(for: receivingWindowID) != nil { selectedTab = 0 }
+            if MiniAppRepairCoordinator.shared.destination(for: receivingWindowID) != nil { modal = nil }
         }
         .alert(Text("MiniApp repair unavailable", bundle: HanlinLocalization.bundle), isPresented: Binding(
             get: { MiniAppRepairCoordinator.shared.failure(for: receivingWindowID) != nil },
@@ -120,11 +104,6 @@ struct MainTabView: View {
             set: { if !$0 { splitCoordinator.dismissFailure(forReceivingWindowID: receivingWindowID) } }
         )) { Button(hanlin: "OK") { splitCoordinator.dismissFailure(forReceivingWindowID: receivingWindowID) } }
         message: { Text("Open the original conversation to check this request. Its result could not be returned to this window.", bundle: HanlinLocalization.bundle) }
-        .background {
-            // Fill the available scene, including its container safe area,
-            // without moving controls under the iPad window controls or keyboard.
-            Color(uiColor: .systemBackground).ignoresSafeArea(.container)
-        }
         .sheet(isPresented: $torahRouter.isPresentingReader) {
             if let link = torahRouter.activeDeepLink {
                 TorahSourceReaderView(deepLink: link)

@@ -8,16 +8,19 @@ struct ListView: View {
     let onOpenProfile: () -> Void
     let onOpenMiniApps: () -> Void
     let onOpenVision: () -> Void
+    let onOpenLibrary: () -> Void
     @State private var conversationUnavailable = false
 
     init(requestedSelection: Binding<HanlinConversationSelection?> = .constant(nil),
          onOpenProfile: @escaping () -> Void = {},
          onOpenMiniApps: @escaping () -> Void = {},
-         onOpenVision: @escaping () -> Void = {}) {
+         onOpenVision: @escaping () -> Void = {},
+         onOpenLibrary: @escaping () -> Void = {}) {
         self._requestedSelection = requestedSelection
         self.onOpenProfile = onOpenProfile
         self.onOpenMiniApps = onOpenMiniApps
         self.onOpenVision = onOpenVision
+        self.onOpenLibrary = onOpenLibrary
     }
     @Environment(\.modelContext) private var modelContext
     @Environment(\.hanlinAIReceivingWindowID) private var receivingWindowID
@@ -28,7 +31,6 @@ struct ListView: View {
     @Query private var apiKeys: [APIKeys]
     
     @State private var searchText: String = ""
-    @State private var showsSavedMessages = false
     @State private var loadHistoryMessages: Bool = false
     @State private var infoDescriptionCache: [UUID: String] = [:]
     @State private var newlyCreatedChat: ChatRecords?
@@ -163,8 +165,11 @@ struct ListView: View {
                 NavigationSplitView {
                     sidebarContent
                         .navigationTitle(Text("Hanlin", bundle: HanlinLocalization.bundle))
-                        .safeAreaInset(edge: .bottom) {
-                            Color.clear.frame(height: 75)
+                        .safeAreaInset(edge: .bottom, spacing: 0) {
+                            HanlinSidebarActions(onOpenProfile: onOpenProfile,
+                                onOpenLibrary: onOpenLibrary,
+                                onOpenMiniApps: onOpenMiniApps, onOpenVision: onOpenVision,
+                                onOpenGuide: { showSafariGuide = true })
                         }
                         .toolbar {
                             commonToolbar
@@ -177,14 +182,21 @@ struct ListView: View {
                             ChatViewWrapper(chatRecord: selected, matchedMessageID: messageID)
                         }
                         .id(selected.id)
+                        // Resolve the transcript's anchor inside its detail pane.
+                        // A sibling sidebar can never own this control's coordinates.
+                        .hanlinFollowLatestOverlayHost(selectedConversationID: Binding(
+                            get: { useCompactWorkspace ? nil : selectedChatRecord?.id },
+                            set: { _ in }
+                        )) { request in
+                            HanlinFollowLatestButton(isTemporaryRecord: request.isTemporaryRecord) {
+                                traceFollowLatestHostAction(request)
+                                request.perform()
+                            }
+                        }
                     } else {
                         ContentUnavailableView(hanlin: "请选择一个对话", systemImage: "bubble.left.and.bubble.right")
                     }
                 }
-                .hanlinFollowLatestOverlaySource(selectedConversationID: Binding(
-                    get: { useCompactWorkspace ? nil : selectedChatRecord?.id },
-                    set: { _ in }
-                ), onActionAttempt: traceFollowLatestHostAction)
             } else {
                 HanlinCompactChatWorkspace(
                     chatRecords: chatRecords,
@@ -202,7 +214,7 @@ struct ListView: View {
                     onRefresh: { handleOnAppear() },
                     sessionBridge: sessionBridge,
                     onOpenProfile: onOpenProfile, onOpenMiniApps: onOpenMiniApps,
-                    onOpenVision: onOpenVision
+                    onOpenVision: onOpenVision, onOpenLibrary: onOpenLibrary
                 )
             }
         }
@@ -287,7 +299,6 @@ struct ListView: View {
             // ChatViewWrapper acknowledges only after this exact existing chat mounts.
         }
         .environment(\.hanlinComposerSessionBridge, sessionBridge)
-        .sheet(isPresented: $showsSavedMessages) { ChatSavedExcerptsView() }
         .environment(\.chatSourceDestination, savedSourceDestination)
         .environment(\.chatOpenSavedSource, { record, destination in
             savedSourceDestination = destination
@@ -418,14 +429,6 @@ struct ListView: View {
 
     @ToolbarContentBuilder
     private var commonToolbar: some ToolbarContent {
-        HanlinWorkspaceActions(onOpenProfile: onOpenProfile,
-            onOpenMiniApps: onOpenMiniApps, onOpenVision: onOpenVision)
-        ToolbarItem(placement: .topBarTrailing) {
-            Button { showsSavedMessages = true } label: {
-                Label(hanlin: "Saved messages", systemImage: "bookmark")
-            }
-            .accessibilityIdentifier("hanlin-saved-messages-open")
-        }
         ToolbarItem(placement: .navigationBarTrailing) {
             Button {
                 addNewChat()
@@ -434,25 +437,10 @@ struct ListView: View {
             }
             .accessibilityIdentifier("hanlin-new-chat-button")
         }
-        ToolbarItem(placement: .navigationBarLeading) {
-            if loadHistoryMessages {
-                HStack {
-                    ProgressView().font(HanlinTypography.caption)
-                    Text("正在加载...", bundle: HanlinLocalization.bundle).font(HanlinTypography.caption)
-                }
-            } else {
-                HStack {
-                    Button(action: {
-                        showSafariGuide = true
-                    }) {
-                        Label {
-                            Text("软件指南", bundle: HanlinLocalization.bundle)
-                                .font(HanlinTypography.caption)
-                        } icon: {
-                            Image(systemName: "text.rectangle.page")
-                        }
-                    }
-                }
+        if loadHistoryMessages {
+            ToolbarItem(placement: .topBarLeading) {
+                ProgressView()
+                    .accessibilityLabel(Text("正在加载...", bundle: HanlinLocalization.bundle))
             }
         }
     }
