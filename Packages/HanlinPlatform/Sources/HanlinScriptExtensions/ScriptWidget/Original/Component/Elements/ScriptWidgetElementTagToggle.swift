@@ -30,8 +30,17 @@ class ScriptWidgetElementTagToggle {
                 builder(command, AnyView(toggleLabel(element: element, context: context)))
                 .modifier(ScriptWidgetAttributeGeneralModifier(element, context))
             } else if let intent = try? HanlinSetWidgetValueIntent(command: command, value: !on) {
-                Toggle(isOn: on, intent: intent) { toggleLabel(element: element, context: context) }
-                    .modifier(ScriptWidgetAttributeGeneralModifier(element, context))
+                if context.actionContext.presentation != nil || context.actionContext.environment["liveActivity"] == .bool(true) {
+                    Toggle(isOn: on, intent: intent) { toggleLabel(element: element, context: context) }
+                        .modifier(ScriptWidgetAttributeGeneralModifier(element, context))
+                } else if let widgetIntent = try? HanlinSetExtensionWidgetValueIntent(wrapping: intent) {
+                    Toggle(isOn: on, intent: widgetIntent) { toggleLabel(element: element, context: context) }
+                        .modifier(ScriptWidgetAttributeGeneralModifier(element, context))
+                } else {
+                    Toggle(isOn: .constant(on)) { toggleLabel(element: element, context: context) }
+                        .disabled(true)
+                        .modifier(ScriptWidgetAttributeGeneralModifier(element, context))
+                }
             }
         } else {
             Toggle(isOn: .constant(on)) { toggleLabel(element: element, context: context) }

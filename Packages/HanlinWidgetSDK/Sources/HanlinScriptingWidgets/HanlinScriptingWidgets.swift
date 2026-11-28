@@ -368,6 +368,12 @@ public struct HanlinPreparedExpoNativeView: View {
                 guard let intent = try? HanlinExpoWidgetsViewRenderer.toggleIntent(target: target, isOn: isOn, context: context) else {
                     return AnyView(SwiftUI.Toggle(isOn: .constant(isOn)) { label }.disabled(true))
                 }
+                if context.presentation == nil, context.environment["liveActivity"] != .bool(true) {
+                    guard let widgetIntent = try? HanlinSetExtensionWidgetValueIntent(wrapping: intent) else {
+                        return AnyView(SwiftUI.Toggle(isOn: .constant(isOn)) { label }.disabled(true))
+                    }
+                    return AnyView(SwiftUI.Toggle(isOn: isOn, intent: widgetIntent) { label })
+                }
                 return AnyView(SwiftUI.Toggle(isOn: isOn, intent: intent) { label })
             }) { target, role, label in
                 if let intent = try? HanlinExpoWidgetsViewRenderer.hostActionIntent(target: target, context: context) {
@@ -375,6 +381,12 @@ public struct HanlinPreparedExpoNativeView: View {
                 }
                 guard let intent = try? HanlinExpoWidgetsViewRenderer.actionIntent(target: target, context: context) else {
                     return AnyView(label.disabled(true).accessibilityHint(Text("Widget action is unavailable", bundle: HanlinLocalization.bundle)))
+                }
+                if context.presentation == nil, context.environment["liveActivity"] != .bool(true) {
+                    guard let widgetIntent = try? HanlinWidgetExtensionActionIntent(wrapping: intent) else {
+                        return AnyView(label.disabled(true).accessibilityHint(Text("Widget action is unavailable", bundle: HanlinLocalization.bundle)))
+                    }
+                    return AnyView(SwiftUI.Button(role: role, intent: widgetIntent) { label })
                 }
                 return AnyView(SwiftUI.Button(role: role, intent: intent) { label })
             }
