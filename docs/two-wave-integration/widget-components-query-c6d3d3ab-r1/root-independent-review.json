@@ -1,0 +1,25 @@
+{
+  "status": "ROOT_APPROVED_ONE_HELPER_COMPONENTS_QUERY_SOURCE",
+  "base": "c6d3d3ab2747b7b4b1323a4e2e03d81117ee8d71",
+  "donor": "eaebebad32155f530af1d8e6dc1ed85df1b0abac",
+  "changedPath": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+  "candidateSHA256": "451bd15eaf3b40ee8e55a3fd59855c8eaff9a1ecde40bcf4a37ddfce822c91fc",
+  "packetManifestSHA256": "68a84a51bdeb86f3eea6a5d24ad45e0f1182ff1b4c7a97baa0eafe6f9a82a8e1",
+  "verifiedPayloads": 37,
+  "verifiedPayloadBytes": 995421,
+  "wholeFileForwardAndInverseExact": true,
+  "all52OriginalTestsPreservedByFullFileInverse": true,
+  "sourceSemantics": [
+    "Original query, candidate order and32 bound remain",
+    "Every original candidate retains exists/hittable/positive dimensions/screen containment/marker/add/count guards",
+    "All eligible candidates evaluated; cached per-call CGRect sorting retains minimum-area/equal-frame ambiguity condition",
+    "Original one-window and host-notRunning condition remains; returns original live elements",
+    "Cache is confined to one helper call, no wait/deadline/selector/engine changes"
+  ],
+  "ownAXSelectedName": "Widget Components Pilot \u00b7 expo \u00b7 Components-systemLarge-b81289bb-b0f3-42d9-9ff7-8d485bcd86e4",
+  "limits": [
+    "Retains original420-second native failure; this is a source fix awaiting original UI execution",
+    "No whole52 Apple compiler or native command run for this candidate"
+  ],
+  "reviewedAtUTC": "2026-11-28T21:42:27.390083+00:00"
+}

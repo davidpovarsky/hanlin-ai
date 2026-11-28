@@ -1,0 +1,51 @@
+{
+  "status": "SOURCE_ONLY_CANDIDATE_NATIVE_PENDING",
+  "recordedAt": "2026-11-28T21:38:37.918857+00:00",
+  "owner": "/root/w2_source_resume",
+  "rootRequestedBase": "c6d3d3ab2747b7b4b1323a4e2e03d81117ee8d71",
+  "originalNativeSource": "cb31dc2ad8c08569e32a1e8267974031763b5ef8",
+  "originalResults": {
+    "layout": "1 FAIL /0 PASS, original420 s",
+    "components": "1 FAIL /0 PASS, original420 s"
+  },
+  "findings": {
+    "layout": "Exact original call graph uses widgetStateControls; current base already contains the separately reviewed8d correction. The later stale-Matrix error follows the original allowance failure and does not independently establish duplicate state. No additional Layout edit.",
+    "components": "Own full AX label, original name-selection tap and READY installed-instance identity agree. Original configuration0 was captured before420 s. The own runner stack remains in the original widgetComponentPlacement filter; repeated remote CGRect access is a concrete redundant-query behavior. The source amendment caches CGRect values per helper call while preserving all original candidates, order, eligibility, cardinality, containment, ambiguity and window/host predicates."
+  },
+  "sourceSemantics": {
+    "candidateHelperSHA256": "3a25eb635e14d8d93551f839d2ce7e120191354dc76210c23c127cd12244d04a",
+    "allCandidatesEvaluated": true,
+    "earlyBreakAdded": false,
+    "returnLiveElements": true,
+    "atomicAXSnapshotClaim": false,
+    "cacheAcrossCallsActionsRotation": false,
+    "limitsUnchanged": [
+      "32 candidates",
+      "25 s marker wait",
+      "420 s case",
+      "all52 case bodies",
+      "all original caller/assertion/identifier/fixture semantics"
+    ]
+  },
+  "remaining": [
+    "Whole final UI Apple compilation is root/Mac owned and not run here.",
+    "Actual original Layout/Components native acceptance remains failed/missing; source does not establish timing success.",
+    "No independent duplicate/stale instance or product-renderer cause inferred from late errors."
+  ],
+  "counts": {
+    "peerPayloadsRehashed": 72,
+    "rawMembersSHAAndCRCRechecked": 63,
+    "ownMediaBound": 9,
+    "newArtifactAcquisitions": 0,
+    "newNativeRuns": 0,
+    "compilerRuns": 0,
+    "testRuns": 0
+  },
+  "priorAccessInterruption": {
+    "kind": "Read-only Sentinel disconnect before implementation",
+    "request": "hreq_1ffd41639107490a",
+    "ping": "hreq_03c59f9ec1c8440b",
+    "sourceMutationBeforeInterruption": false
+  },
+  "review": "Root review pending exact full candidate; scratch helper direction previously reviewed. No independent approval fabricated."
+}

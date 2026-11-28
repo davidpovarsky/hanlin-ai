@@ -1,0 +1,41 @@
+{
+  "recordedAt": "2026-11-28T21:39:49.718662+00:00",
+  "status": "ISOLATED_SOURCE_COMMIT_FOR_ROOT_REVIEW",
+  "sourceCommit": "eaebebad32155f530af1d8e6dc1ed85df1b0abac",
+  "sourceTree": "9e409c0cb6515ca9d36374e2221a4468c65686e6",
+  "parent": "c6d3d3ab2747b7b4b1323a4e2e03d81117ee8d71",
+  "branch": "codex/hanlin-widget-components-query-c6d3d3ab-20261128",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-widget-components-query-c6d3d3ab-20261128",
+  "clean": true,
+  "changedPaths": [
+    "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift"
+  ],
+  "source": {
+    "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+    "gitBlob": "51587326baf4d835ce4a10a387825f5b1a1d470f",
+    "bytes": 365719,
+    "sha256": "451bd15eaf3b40ee8e55a3fd59855c8eaff9a1ecde40bcf4a37ddfce822c91fc"
+  },
+  "frozenPacket": {
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/widget-components-query-c6d3d3ab-r1/MANIFEST.json",
+    "bytes": 6761,
+    "sha256": "68a84a51bdeb86f3eea6a5d24ad45e0f1182ff1b4c7a97baa0eafe6f9a82a8e1"
+  },
+  "bundle": {
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/widget-components-query-c6d3d3ab-r1/seal-r1/widget-components-query-source.bundle",
+    "bytes": 1024,
+    "sha256": "b8e83d243c91fc67205ed4dc2f1f492ef53f851191d8b9048872dbaaad6a6274"
+  },
+  "bundleHeads": "eaebebad32155f530af1d8e6dc1ed85df1b0abac HEAD\n",
+  "bundleVerifyExit": 0,
+  "nativeTests": 0,
+  "compilerInvocations": 0,
+  "mainCI": 0,
+  "publication": false,
+  "rootOrMacSourceChanged": false,
+  "limits": [
+    "Root independent source review and integration remain pending.",
+    "No UI/native performance or acceptance result is inferred.",
+    "Source packet retains both original420-second failures."
+  ]
+}

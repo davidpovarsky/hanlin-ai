@@ -1,0 +1,221 @@
+{
+  "nativeSource": "cb31dc2ad8c08569e32a1e8267974031763b5ef8",
+  "base": "c6d3d3ab2747b7b4b1323a4e2e03d81117ee8d71",
+  "candidateChangedPaths": [
+    "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift"
+  ],
+  "nativeUI": {
+    "bytes": 340421,
+    "sha256": "2240aa2d736462ea66afa41c8e0b6ffb2d42875b096affd6743d4201ded94d8b",
+    "gitBlob": "e47e0bc402675824e446a4ab0efebd78a2e50a97"
+  },
+  "baseUI": {
+    "bytes": 365253,
+    "sha256": "56249308b733b0d01b055acd90fa3e74cc8f79f665bb70b725ee4fe92b71126b"
+  },
+  "candidateUI": {
+    "bytes": 365719,
+    "sha256": "451bd15eaf3b40ee8e55a3fd59855c8eaff9a1ecde40bcf4a37ddfce822c91fc"
+  },
+  "functions": {
+    "widgetComponentPlacement": {
+      "old": {
+        "line": 683,
+        "bytes": 2674,
+        "sha256": "6f81ca1c07d07608d47cbbecd39e85982a44398965b5b3abafe1cffc1f9c397b"
+      },
+      "base": {
+        "line": 1014,
+        "bytes": 2674,
+        "sha256": "6f81ca1c07d07608d47cbbecd39e85982a44398965b5b3abafe1cffc1f9c397b"
+      },
+      "candidate": {
+        "line": 1014,
+        "bytes": 3140,
+        "sha256": "3a25eb635e14d8d93551f839d2ce7e120191354dc76210c23c127cd12244d04a"
+      },
+      "oldBaseEqual": true,
+      "baseCandidateEqual": false
+    },
+    "widgetComponentsObservation": {
+      "old": {
+        "line": 726,
+        "bytes": 1455,
+        "sha256": "0ea53883e5a331fc83abfebca07740cceb487d28f8a03190be9771976d404530"
+      },
+      "base": {
+        "line": 1057,
+        "bytes": 1455,
+        "sha256": "0ea53883e5a331fc83abfebca07740cceb487d28f8a03190be9771976d404530"
+      },
+      "candidate": {
+        "line": 1067,
+        "bytes": 1455,
+        "sha256": "0ea53883e5a331fc83abfebca07740cceb487d28f8a03190be9771976d404530"
+      },
+      "oldBaseEqual": true,
+      "baseCandidateEqual": true
+    },
+    "confirmWidgetComponents": {
+      "old": {
+        "line": 745,
+        "bytes": 1528,
+        "sha256": "508699ba8b504849d4a2ad9822afd93250ab810d024835f2b9d6f87d3e9d084b"
+      },
+      "base": {
+        "line": 1076,
+        "bytes": 1528,
+        "sha256": "508699ba8b504849d4a2ad9822afd93250ab810d024835f2b9d6f87d3e9d084b"
+      },
+      "candidate": {
+        "line": 1086,
+        "bytes": 1528,
+        "sha256": "508699ba8b504849d4a2ad9822afd93250ab810d024835f2b9d6f87d3e9d084b"
+      },
+      "oldBaseEqual": true,
+      "baseCandidateEqual": true
+    },
+    "captureWidgetComponents": {
+      "old": {
+        "line": 765,
+        "bytes": 710,
+        "sha256": "d3d9efc2b7774770660b77964ceebc62231ecb6e7134271b7dd8f6205cffec21"
+      },
+      "base": {
+        "line": 1096,
+        "bytes": 710,
+        "sha256": "d3d9efc2b7774770660b77964ceebc62231ecb6e7134271b7dd8f6205cffec21"
+      },
+      "candidate": {
+        "line": 1106,
+        "bytes": 710,
+        "sha256": "d3d9efc2b7774770660b77964ceebc62231ecb6e7134271b7dd8f6205cffec21"
+      },
+      "oldBaseEqual": true,
+      "baseCandidateEqual": true
+    },
+    "testMiniAppsLargeWidgetComponentsTrackActualNativeState": {
+      "old": {
+        "line": 530,
+        "bytes": 10399,
+        "sha256": "df0933463913763b97aee37843a84b56a3c14b9bace39aca663820a6c53b45a7"
+      },
+      "base": {
+        "line": 861,
+        "bytes": 10399,
+        "sha256": "df0933463913763b97aee37843a84b56a3c14b9bace39aca663820a6c53b45a7"
+      },
+      "candidate": {
+        "line": 861,
+        "bytes": 10399,
+        "sha256": "df0933463913763b97aee37843a84b56a3c14b9bace39aca663820a6c53b45a7"
+      },
+      "oldBaseEqual": true,
+      "baseCandidateEqual": true
+    },
+    "widgetLayoutElements": {
+      "old": {
+        "line": 1018,
+        "bytes": 1409,
+        "sha256": "7a3f5f38d131c70748e01b84c4d7ef4ddbecc36e24e839a511536b9da39532a6"
+      },
+      "base": {
+        "line": 1349,
+        "bytes": 1409,
+        "sha256": "7a3f5f38d131c70748e01b84c4d7ef4ddbecc36e24e839a511536b9da39532a6"
+      },
+      "candidate": {
+        "line": 1359,
+        "bytes": 1409,
+        "sha256": "7a3f5f38d131c70748e01b84c4d7ef4ddbecc36e24e839a511536b9da39532a6"
+      },
+      "oldBaseEqual": true,
+      "baseCandidateEqual": true
+    },
+    "confirmWidgetLayout": {
+      "old": {
+        "line": 1057,
+        "bytes": 1561,
+        "sha256": "98e5260af7d56d68a17364fc9446c1f9a92db9a45b14de36417ca069d025f0e5"
+      },
+      "base": {
+        "line": 1388,
+        "bytes": 1561,
+        "sha256": "98e5260af7d56d68a17364fc9446c1f9a92db9a45b14de36417ca069d025f0e5"
+      },
+      "candidate": {
+        "line": 1398,
+        "bytes": 1561,
+        "sha256": "98e5260af7d56d68a17364fc9446c1f9a92db9a45b14de36417ca069d025f0e5"
+      },
+      "oldBaseEqual": true,
+      "baseCandidateEqual": true
+    },
+    "testMiniAppsMediumWidgetNativeControlsStayVisibleAcrossStateAndRotation": {
+      "old": {
+        "line": 834,
+        "bytes": 12714,
+        "sha256": "4de04d045cdd59041cd77c96b0ac58dda59bd00d08cbc95b3542cad8405153dd"
+      },
+      "base": {
+        "line": 1165,
+        "bytes": 12714,
+        "sha256": "4de04d045cdd59041cd77c96b0ac58dda59bd00d08cbc95b3542cad8405153dd"
+      },
+      "candidate": {
+        "line": 1175,
+        "bytes": 12714,
+        "sha256": "4de04d045cdd59041cd77c96b0ac58dda59bd00d08cbc95b3542cad8405153dd"
+      },
+      "oldBaseEqual": true,
+      "baseCandidateEqual": true
+    },
+    "widgetStateControls": {
+      "old": {
+        "line": 1606,
+        "bytes": 2389,
+        "sha256": "073b0a9f0cc90c6dfefb2c247becedfd690c297a407d24cc6811f83a50af8492"
+      },
+      "base": {
+        "line": 1953,
+        "bytes": 3199,
+        "sha256": "00b4c8e1baa024e86932048a98a495cf5db710aa026c0a389f2082ba3d94138d"
+      },
+      "candidate": {
+        "line": 1963,
+        "bytes": 3199,
+        "sha256": "00b4c8e1baa024e86932048a98a495cf5db710aa026c0a389f2082ba3d94138d"
+      },
+      "oldBaseEqual": false,
+      "baseCandidateEqual": true
+    }
+  },
+  "all52CurrentTestBodiesExact": true,
+  "memberCounts": {
+    "total": 219,
+    "testMethods": 52,
+    "nonTestMethods": 167,
+    "changedNonTestMethods": 1,
+    "unchangedNonTestMethods": 166
+  },
+  "impact": {
+    "sdkAuthority": {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/sdk13-3e987a59-pass-r1/actual-miniapp-sdk.json.gz",
+      "bytes": 1341406,
+      "sha256": "fa406056e9046ff638e23ce99a3812d93b921c3b66ec05a2a41163ac5ca26e14"
+    },
+    "sdkRawSHA256": "fffadec45bb150113428a8fd6d8eb4d889edd22f44458c2b8ae64441f0ee6aab",
+    "sdkInputCount": 396,
+    "changedPathIntersection": [],
+    "hostAuthority": {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/post-icu-bundle-closure-main04e33c45-readonly-r1/git-input-and-tree-qualification.json",
+      "bytes": 282274,
+      "sha256": "6500ffeb0d0368072ab2d060b4cde26cf3531c5882857a344839ea0514024879"
+    },
+    "hostInputCount": 99,
+    "hostChangedPathIntersection": [],
+    "qualification": "Path-impact check for this sole UI test helper delta, not a requalification or rerun of historical SDK/Host acceptance."
+  },
+  "runtimeFixturesObserversWorkflowsChanged": false,
+  "compilerTestsNativeRuns": 0
+}
