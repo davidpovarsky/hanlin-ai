@@ -1,0 +1,19 @@
+{
+  "nativeCommands": 0,
+  "portableTests": 0,
+  "sharedSourceChanges": 0,
+  "stops": [
+    {
+      "phase": "read-only path qualification",
+      "cause": "Root shorthand HanlinWidgetSDK was not a root-level path; actual tracked path is Packages/HanlinWidgetSDK.",
+      "result": "No source writes; corrected by tracked-tree read."
+    },
+    {
+      "phase": "new sparse worktree initialization",
+      "cause": "worktree add --no-checkout leaves its index empty; sparse patterns alone did not populate it. Clean-baseline assertion stopped before candidate source writes.",
+      "observedIndexRows": 0,
+      "observedStatusDeletedRows": 20174,
+      "result": "Initialize this newly owned empty index from exact P with existing sparse patterns; no shared checkout change."
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "09523f68fa75c54d56684427c6dfaa285c881dd4",
+  "productSource": "4d65907322b243bb96263a554ab0f19443224f38",
+  "nativeAcceptance": "NOT_RUN",
+  "payloads": [
+    {
+      "path": "README.md",
+      "bytes": 2786,
+      "sha256": "8d0fa786600056e10ec2900e8bdd68e5aadcf0ba6e28dddd081898cc02dd4f10"
+    },
+    {
+      "path": "exact-replacements.json",
+      "bytes": 2385,
+      "sha256": "25ff7275b4794b4d26d85818a6ff3ce0c40848707f16f0c655a1d655a0d82a12"
+    },
+    {
+      "path": "independent-mac-review.json",
+      "bytes": 8395,
+      "sha256": "d04dc04afb4eb5b46aad632bfaf6c65a1cf0d2394c9a68124ee5eff16f95885c"
+    },
+    {
+      "path": "independent-root-review.json",
+      "bytes": 1829,
+      "sha256": "dda2afbabeb91f11997809876131c7449578e62933bf3469c8508901fae34702"
+    },
+    {
+      "path": "preparation-stops.json",
+      "bytes": 790,
+      "sha256": "a839eb925d533554b5302e5c871f757f0d7ce3f1d23112a53cdbfe5a5e5794c8"
+    },
+    {
+      "path": "qualification.json",
+      "bytes": 3361,
+      "sha256": "085fd53066515815a2eaeb2a611840b0ec6b10c2374823cd64f32f797bd3f59f"
+    },
+    {
+      "path": "selection-derivation.json.gz",
+      "bytes": 2010,
+      "sha256": "bec139ae59abb76124a93593e2ceced7c71e770b27b27f8cce126d579c030306",
+      "rawBytes": 7849,
+      "rawSHA256": "1b9f304acb86afff19b1637ee4098daae1ba22d5d9c034f1fc15cf89db1f3f95",
+      "encoding": "lossless gzip"
+    },
+    {
+      "path": "source-bindings.json.gz",
+      "bytes": 33515,
+      "sha256": "a4dd66357678818b4d2b8193908a48c6caff9f556cba604727a852f676edce42",
+      "rawBytes": 126702,
+      "rawSHA256": "13f86c42d74480c0b79dff942834ccdd607ffa88c366631ce5a6971b3eed7fd2",
+      "encoding": "lossless gzip"
+    },
+    {
+      "path": "source.patch.gz",
+      "bytes": 3953,
+      "sha256": "044b82b99c2f13f45caa2414c4d654aeb4ada5937194c1b617fd13c59a5b660b",
+      "rawBytes": 12177,
+      "rawSHA256": "a8925cb1b0a2404885d194a5da1e3ed3094ea5b15fcdb2dcb0d1deec5e987ba6",
+      "encoding": "lossless gzip"
+    }
+  ]
+}

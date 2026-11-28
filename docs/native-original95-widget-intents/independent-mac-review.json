@@ -1,0 +1,159 @@
+{
+  "atUTC": "2026-11-28T20:42:38.226908+00:00",
+  "decision": "APPROVED_SOURCE_ONLY_ORIGINAL95_AND_GENERIC5_RECOVERY_BINDING",
+  "source": "4d65907322b243bb96263a554ab0f19443224f38",
+  "candidateManifestSHA256": "4ef02fffc377f65ce439cfebdad9f13bfd117041417be97a3a24d6449e737456",
+  "candidatePatchSHA256": "a8925cb1b0a2404885d194a5da1e3ed3094ea5b15fcdb2dcb0d1deec5e987ba6",
+  "packetMembersVerified": 15,
+  "packetBytesVerified": 597348,
+  "inverses": {
+    "adapter": {
+      "wholeByteInverseExact": true,
+      "substitutionCount": 13,
+      "changedFunctions": [
+        "validate_contract",
+        "reconcile",
+        "Runner.source_snapshot"
+      ],
+      "unchangedFunctions": [
+        "require",
+        "sha_bytes",
+        "sha_file",
+        "canonical",
+        "now",
+        "write_json",
+        "load_contract",
+        "admit_request",
+        "phase_stop_reason",
+        "validate_pin_rows",
+        "owned_device",
+        "created_identity",
+        "bind_created_device",
+        "evidence_descriptor",
+        "selected_products",
+        "reconcile.visit",
+        "Runner.__init__",
+        "Runner.save",
+        "Runner.free",
+        "Runner.elapsed",
+        "Runner.preparation_elapsed",
+        "Runner.limit",
+        "Runner.read",
+        "Runner.expand",
+        "Runner.stop",
+        "Runner.phase",
+        "Runner.original_phase",
+        "Runner.pins",
+        "Runner.toolchain",
+        "Runner.device_json",
+        "Runner.create_device",
+        "Runner.cleanup_device",
+        "Runner.run_ios",
+        "Runner.run_generic",
+        "Runner.run",
+        "main",
+        "main.interrupted"
+      ],
+      "oldSHA256": "b8d4e3df9b8f517c596bb65e7d39f0402d0a69863a6983cc1530b51989f1d2e7",
+      "newSHA256": "51e3cacc16dd3186199095e3c7fd864f697c4c31c3ebba5eed699b90d6b0ed60"
+    },
+    "portableFixture": {
+      "wholeByteInverseExact": true,
+      "substitutionCount": 6,
+      "changedFunctions": [
+        "synthetic_result",
+        "OriginalNativeHostedTests.test_original95_current85_and_historical_subset_are_separate",
+        "OriginalNativeHostedTests.test_skipped_native_case_and_zero_exit_after_stop_cannot_pass",
+        "OriginalNativeHostedTests.test_native_summary_is_methods_not_argument_total"
+      ],
+      "unchangedFunctions": [
+        "reconcile",
+        "observed_device",
+        "OriginalNativeHostedTests.test_selector_order_normalization_and_extra_exclusion_are_rejected",
+        "OriginalNativeHostedTests.test_changed_expected_codec_or_parameter_contract_is_rejected",
+        "OriginalNativeHostedTests.test_missing_unexpected_and_duplicate_actual_methods_do_not_pass_counts",
+        "OriginalNativeHostedTests.test_wrong_parameter_values_or_reused_native_argument_identity_reject",
+        "OriginalNativeHostedTests.test_native_results_must_bind_actual_owned_runtime_and_build",
+        "OriginalNativeHostedTests.test_create_admission_rejects_prior_uuid_and_wrong_physical_identity",
+        "OriginalNativeHostedTests.test_descriptor_only_adds_original_raster_output",
+        "OriginalNativeHostedTests.test_product_path_cannot_escape_fresh_descriptor_root",
+        "OriginalNativeHostedTests.test_all_six_pins_need_exact_clean_unique_checkout",
+        "OriginalNativeHostedTests.test_original_disk_floor_and_phase_or_whole_clock_stops_are_distinct",
+        "OriginalNativeHostedTests.test_stop_refuses_unowned_process_group_and_records_zero_exit_stop",
+        "OriginalNativeHostedTests.test_dispatch_rejects_other_routes_and_conflicting_flags",
+        "OriginalNativeHostedTests.test_exact_original_commands_scripts_bounds_and_hosted_environment",
+        "OriginalNativeHostedTests.test_all_original_path_placeholders_resolve_without_changing_selectors",
+        "OriginalNativeHostedTests.test_workflow_isolated_matrix_preserves_old_jobs_and_uploads_failures"
+      ],
+      "oldSHA256": "ac416373819dc4fa2f823d1113c3e04d8fe8e8f384c67e4f8cba577881d68593",
+      "newSHA256": "004ea3e0c1d373d09176dc6d0dc6243b5ccb68e404c7e350a5f61e4fca6865aa",
+      "unchanged18TestIdentities": [
+        "OriginalNativeHostedTests.test_original95_current85_and_historical_subset_are_separate",
+        "OriginalNativeHostedTests.test_selector_order_normalization_and_extra_exclusion_are_rejected",
+        "OriginalNativeHostedTests.test_changed_expected_codec_or_parameter_contract_is_rejected",
+        "OriginalNativeHostedTests.test_missing_unexpected_and_duplicate_actual_methods_do_not_pass_counts",
+        "OriginalNativeHostedTests.test_wrong_parameter_values_or_reused_native_argument_identity_reject",
+        "OriginalNativeHostedTests.test_skipped_native_case_and_zero_exit_after_stop_cannot_pass",
+        "OriginalNativeHostedTests.test_native_results_must_bind_actual_owned_runtime_and_build",
+        "OriginalNativeHostedTests.test_native_summary_is_methods_not_argument_total",
+        "OriginalNativeHostedTests.test_create_admission_rejects_prior_uuid_and_wrong_physical_identity",
+        "OriginalNativeHostedTests.test_descriptor_only_adds_original_raster_output",
+        "OriginalNativeHostedTests.test_product_path_cannot_escape_fresh_descriptor_root",
+        "OriginalNativeHostedTests.test_all_six_pins_need_exact_clean_unique_checkout",
+        "OriginalNativeHostedTests.test_original_disk_floor_and_phase_or_whole_clock_stops_are_distinct",
+        "OriginalNativeHostedTests.test_stop_refuses_unowned_process_group_and_records_zero_exit_stop",
+        "OriginalNativeHostedTests.test_dispatch_rejects_other_routes_and_conflicting_flags",
+        "OriginalNativeHostedTests.test_exact_original_commands_scripts_bounds_and_hosted_environment",
+        "OriginalNativeHostedTests.test_all_original_path_placeholders_resolve_without_changing_selectors",
+        "OriginalNativeHostedTests.test_workflow_isolated_matrix_preserves_old_jobs_and_uploads_failures"
+      ]
+    }
+  },
+  "contractWholeByteInverseExact": true,
+  "all95OrderedArgumentsUnchanged": true,
+  "allOriginal64Rows85InvocationsUnchanged": true,
+  "actualExpectedDefinitions": 66,
+  "actualExpectedInvocations": 87,
+  "parameterRows": 28,
+  "twoAddedPlainMethods": [
+    {
+      "identifier": "HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests/widgetExtensionIntentsPreserveInstalledCallbacksAndValues()",
+      "invocations": 1,
+      "parameterValues": null,
+      "historical": false
+    },
+    {
+      "identifier": "HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests/widgetExtensionIntentsRejectNonWidgetAndRestoredInvalidParameters()",
+      "invocations": 1,
+      "parameterValues": null,
+      "historical": false
+    }
+  ],
+  "testWholeOriginalSourceInverseExact": true,
+  "all395ActualGitInputBytesAndModesExact": true,
+  "boundPlatformAndWidgetSDKTrees": {
+    "Packages/HanlinPlatform": "edaaa29afc7d44b492ebbb73891922aa318ed7e2",
+    "Packages/HanlinPlatform/Sources": "c2bbd9bc94308682912680a6345a03f182174eeb",
+    "Packages/HanlinPlatform/Tests": "e3736b7d00b8d3c470341130da582eade97b721d",
+    "Fixtures/Widgets": "ed78f84a44e890603d5f9a2e37381eca3866be25",
+    "Packages/HanlinWidgetSDK": "f7f510363f851e0bed203e3b9b549e9f2109be54"
+  },
+  "original11IOSPhaseCommandsAndCapsExact": true,
+  "originalFiveGenericBodiesAndWhole3600ClockExact": true,
+  "runtimeToolchainSixPinsResourceFloorsAndOwnedCleanupExact": true,
+  "semanticFindings": [
+    "Only exact count/identity/source bindings changed; all other native process/phase/descriptor/pin/timeout code remains exact.",
+    "Both new methods are actually selected by the original whole DualWidgetEnginesTests include and absent from exclusions.",
+    "WidgetSDK is added to physical source snapshot and exact tree guard, retaining Platform count376; this extends consumed source provenance.",
+    "All18 original portable test identities and rejection actions remain; only expected count literals changed.",
+    "The unchanged historical167/619 receipt remains historical; this hosted route supplies no fresh macOS package or Recovery OS credit."
+  ],
+  "futureRequirements": [
+    "Root source integration and original full CI including existing18 controls",
+    "Exact final published source/input/event/collision/capacity admission by W1",
+    "One original two-lane request and one persistent watcher; Mac lane does not dispatch or watch it"
+  ],
+  "reviewerTestsExecuted": 0,
+  "reviewerNativeCommands": 0,
+  "dispatches": 0
+}
