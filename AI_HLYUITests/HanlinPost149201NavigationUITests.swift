@@ -40,7 +40,29 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         XCTAssertTrue(element.waitForExistence(timeout: 10), identifier)
         let ready = XCTNSPredicateExpectation(
             predicate: NSPredicate(format: "hittable == true AND enabled == true"), object: element)
-        XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 10), .completed, identifier)
+        let result = XCTWaiter.wait(for: [ready], timeout: 10)
+        if result != .completed {
+            let matches = app.buttons.matching(identifier: identifier).allElementsBoundByIndex
+            let controls = matches.enumerated().map { index, control in
+                "\(index): enabled=\(control.isEnabled), hittable=\(control.isHittable), frame=\(control.frame)"
+            }.joined(separator: "\n")
+            let context = """
+            Requested control: \(identifier)
+            Matching controls: \(matches.count)
+            \(controls)
+            Window: \(app.windows.firstMatch.frame)
+            Selected element:
+            \(element.debugDescription)
+            Application:
+            \(app.debugDescription)
+            """
+            let diagnostic = XCTAttachment(string: context)
+            diagnostic.name = "interaction-unavailable-\(identifier)-hierarchy"
+            diagnostic.lifetime = .keepAlways
+            add(diagnostic)
+            attach("interaction-unavailable-\(identifier)")
+        }
+        XCTAssertEqual(result, .completed, identifier)
         element.tap()
     }
 
