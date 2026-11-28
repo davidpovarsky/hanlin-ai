@@ -120,6 +120,11 @@ TEST_PLANS["miniapp_widget_layout_os"] = ([
     "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests/testMiniAppsMediumWidgetNativeControlsStayVisibleAcrossStateAndRotation",
 ], 1)
 
+# Observation-only prerequisite; no widget appearance or mode acceptance is inferred.
+TEST_PLANS["miniapp_widget_appearance_controls_os"] = ([
+    "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests/testMiniAppsSystemAppearanceControlsExposeRestorableNativeBaseline",
+], 1)
+
 # One separate native Large component identity/value/frame and real Add pilot.
 TEST_PLANS["miniapp_widget_components_os"] = ([
     "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests/testMiniAppsLargeWidgetComponentsTrackActualNativeState",
@@ -1307,6 +1312,12 @@ def main():
             state["scope"] = "One actual Medium iPad Home Screen widget, native Toggle/Add/Refresh and measured control bounds through portrait/landscape/portrait"
             state["model_boundary"] = "Unchanged original Matrix/producer, fresh named configuration, actual SpringBoard window/AX/PNG, native revisions/nonces/cache and owned cleanup/restoration"
             state["acceptance_boundary"] = "One offered Medium layout pilot; no RTL, appearance, Today View, Lock Screen, other families, full control inventory or physical-device claim"
+        if TEST_SCOPE == "miniapp_widget_appearance_controls_os":
+            state["scope"] = "One separate owned iPad system-control observation: actual Home/Edit/Customize and Settings root, unchanged readable native state and Home restoration"
+            state["model_boundary"] = "Original system AX/PNG and exact snapshot-owned navigation controls; no fixture import, prepared-render inference, appearance-state writes or synthetic geometry"
+            state["acceptance_boundary"] = "Observation only; all Expo/NativeScript widget appearance, Clear/Tinted detail, light/dark changes, wallpaper, contrast, RTL and physical-device rows remain NOT_RUN"
+            state["appearance_acceptance"] = "NOT_RUN"
+            state["appearance_values_changed_by_test"] = False
         if TEST_SCOPE == "miniapp_widget_components_os":
             state["scope"] = "One actual Large iPad Home Screen widget with individually observed native components and one real Add"
             state["model_boundary"] = "Separate exact authored fixture, original Widget ZIP/package exports and importer, named physical configuration, actual AX/type/value/frame/PNG and native nonce/revision zero-to-one"
@@ -1368,7 +1379,7 @@ def main():
         }
         _, raw = command(["xcrun", "simctl", "list", "devicetypes", "-j"], "device-types.json")
         supported = {item["identifier"] for item in runtime["supportedDeviceTypes"]}
-        device_family = "iPad" if TEST_SCOPE in {"miniapp_authoring", "miniapp_sdk04", "miniapp_complete", "miniapp_native_lists_nativescript_os", "miniapp_native_lists_expo_os", "miniapp_shortcuts_os", "miniapp_shortcut_concurrency_os", "miniapp_shortcut_long_running_os", "miniapp_widget_recovery_os", "miniapp_widget_state_os", "miniapp_widget_voiceover_os", "miniapp_widget_families_os", "miniapp_widget_layout_os", "miniapp_widget_components_os", "miniapp_system_surfaces_os", "miniapp_studio_gallery_os", "miniapp_studio_editor_os"} or TEST_SCOPE in MIGRATION_SCOPES else "iPhone"
+        device_family = "iPad" if TEST_SCOPE in {"miniapp_authoring", "miniapp_sdk04", "miniapp_complete", "miniapp_native_lists_nativescript_os", "miniapp_native_lists_expo_os", "miniapp_shortcuts_os", "miniapp_shortcut_concurrency_os", "miniapp_shortcut_long_running_os", "miniapp_widget_recovery_os", "miniapp_widget_state_os", "miniapp_widget_voiceover_os", "miniapp_widget_families_os", "miniapp_widget_layout_os", "miniapp_widget_components_os", "miniapp_widget_appearance_controls_os", "miniapp_system_surfaces_os", "miniapp_studio_gallery_os", "miniapp_studio_editor_os"} or TEST_SCOPE in MIGRATION_SCOPES else "iPhone"
         device = next(item for item in json.loads(raw)["devicetypes"]
             if item.get("productFamily") == device_family and item["identifier"] in supported)
         if TEST_SCOPE in ACTIVITY_LIFECYCLE_SCOPES:
@@ -1783,7 +1794,7 @@ def main():
             thread.join(timeout=5)
         # Retain the actual test attachments for visual inspection of the sheet
         # and repaired app; a final simulator screenshot is not a substitute.
-        if TEST_SCOPE in {"miniapp_shortcut_migration_nativescript_os", "miniapp_shortcut_migration_expo_os", "miniapp_authoring", "miniapp_sdk04", "miniapp_complete", "miniapp_native_lists_nativescript_os", "miniapp_native_lists_expo_os", "miniapp_shortcuts_os", "miniapp_shortcut_concurrency_os", "miniapp_shortcut_long_running_os", "miniapp_widget_recovery_os", "miniapp_widget_state_os", "miniapp_widget_voiceover_os", "miniapp_widget_families_os", "miniapp_widget_layout_os", "miniapp_widget_components_os", "miniapp_system_surfaces_os", "miniapp_studio_gallery_os", "miniapp_studio_editor_os", "miniapp_liveactivity_lifecycle_expo_os", "miniapp_liveactivity_lifecycle_nativescript_os"}:
+        if TEST_SCOPE in {"miniapp_shortcut_migration_nativescript_os", "miniapp_shortcut_migration_expo_os", "miniapp_authoring", "miniapp_sdk04", "miniapp_complete", "miniapp_native_lists_nativescript_os", "miniapp_native_lists_expo_os", "miniapp_shortcuts_os", "miniapp_shortcut_concurrency_os", "miniapp_shortcut_long_running_os", "miniapp_widget_recovery_os", "miniapp_widget_state_os", "miniapp_widget_voiceover_os", "miniapp_widget_families_os", "miniapp_widget_layout_os", "miniapp_widget_components_os", "miniapp_widget_appearance_controls_os", "miniapp_system_surfaces_os", "miniapp_studio_gallery_os", "miniapp_studio_editor_os", "miniapp_liveactivity_lifecycle_expo_os", "miniapp_liveactivity_lifecycle_nativescript_os"}:
             state["attachment_exports"] = []
             for name in ["OriginalRuntimes", "Paired"]:
                 bundle = EVIDENCE / (name + ".xcresult")

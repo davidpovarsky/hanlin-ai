@@ -31,6 +31,336 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
     private var runDirectory: URL?
     private var record: [String: Any] = [:]
 
+
+    // Additive system-control inventory. Passing this observation does not credit
+    // any widget appearance, wallpaper, contrast or rendering-mode acceptance.
+    func testMiniAppsSystemAppearanceControlsExposeRestorableNativeBaseline() throws {
+        continueAfterFailure = false
+        executionTimeAllowance = 420
+        deadline = Date().addingTimeInterval(420)
+        let runID = UUID().uuidString.lowercased()
+        let documents = try XCTUnwrap(FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first)
+        let root = documents.appendingPathComponent("HanlinSystemSurfaceObservation", isDirectory: true)
+        let directory = root.appendingPathComponent(runID, isDirectory: true)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        exchange = root
+        runDirectory = directory
+        let priorOrientation = XCUIDevice.shared.orientation
+        record = ["schema": 1, "runID": runID, "engine": "system", "surface": "widgetAppearanceControls",
+                  "status": "RUNNING", "test": name, "startedAt": timestamp(),
+                  "appearanceAcceptance": "NOT_RUN", "appearanceValueChangesAttempted": false,
+                  "wallpaperChangesAttempted": false, "sliderChangesAttempted": false,
+                  "priorOrientation": widgetFamilyOrientationName(),
+                  "testHostPreferredLanguages": Locale.preferredLanguages,
+                  "testHostLocale": Locale.current.identifier,
+                  "systemLanguageEvidence": "Original system AX labels; test-host locale is not a system-language assertion",
+                  "unobservedRows": ["Prepared Expo and NativeScript widget appearance",
+                    "Full-color/Clear/Tinted render comparison", "Clear/Tinted detail controls",
+                    "Light/Dark/Auto changes", "Settings detail destinations", "Wallpaper",
+                    "Contrast and fallback", "RTL and physical devices"]]
+        try checkpoint("appearance-observation-starting")
+        var primaryFailure: Error?
+        var homeBaseline: AppearanceNativeObservation?
+        var homeRestored = false
+        defer {
+            capture(springboard, "appearance-observation-final-home")
+            record["finishedAt"] = timestamp()
+            try? writeJSON(record, filename: "case.json")
+            if let data = try? JSONSerialization.data(withJSONObject: record, options: [.prettyPrinted, .sortedKeys]),
+               let text = String(data: data, encoding: .utf8) {
+                let attachment = XCTAttachment(string: text)
+                attachment.name = "appearance-observation-terminal"
+                attachment.lifetime = .keepAlways
+                add(attachment)
+            }
+            try? checkpoint("finished")
+        }
+        do {
+            XCUIDevice.shared.press(.home)
+            _ = try XCTUnwrap(widgetHomeScreenIcon(), "The owned observation device has no actual MiniApps Home icon.")
+            let home = try appearanceObserve(springboard, bundle: "com.apple.springboard",
+                                             label: "appearance-home-baseline")
+            homeBaseline = home
+            try enterWidgetFamilyHomeScreenEditMode()
+            let menu = try appearanceObserve(springboard, bundle: "com.apple.springboard",
+                                             label: "appearance-edit-menu")
+            // The public guide supplies only this navigation intent. Its role,
+            // identifier, value, frame and ownership all come from this snapshot.
+            try appearanceTapObservedControl("Customize", from: menu, in: springboard)
+            let baseline = try appearanceObserve(springboard, bundle: "com.apple.springboard",
+                                                 label: "appearance-customize-baseline")
+            let fields = try appearanceReadableFields(baseline)
+            record["customizeBaseline"] = ["attachment": baseline.label,
+                "readableFieldCount": fields.count, "readableFields": fields,
+                "classification": "Native selected/value fields only; no inferred mode or style grouping"]
+            try require(!fields.isEmpty,
+                        "The actual Customize destination exposes no uniquely readable native state fields; retain the partial observation.")
+            try appearanceRestoreHome(home, label: "appearance-home-before-settings")
+            homeRestored = true
+
+            homeRestored = false
+            settings.launch()
+            try require(wait(15) { self.settings.state == .runningForeground },
+                        "The actual Settings application did not become foreground within this case's bound.")
+            let actualSettings = try appearanceObserve(settings, bundle: "com.apple.Preferences",
+                                                       label: "appearance-settings-root")
+            record["settingsObservation"] = ["attachment": actualSettings.label,
+                "status": "ACTUAL_ROOT_INVENTORY_ONLY",
+                "detailNavigation": "UNOBSERVED; requires the retained actual route/control identities"]
+            try appearanceRestoreHome(home, label: "appearance-home-after-settings")
+            homeRestored = true
+
+            homeRestored = false
+            try enterWidgetFamilyHomeScreenEditMode()
+            let returnMenu = try appearanceObserve(springboard, bundle: "com.apple.springboard",
+                                                   label: "appearance-edit-menu-readback")
+            try appearanceTapObservedControl("Customize", from: returnMenu, in: springboard)
+            let readback = try appearanceObserve(springboard, bundle: "com.apple.springboard",
+                                                 label: "appearance-customize-readback")
+            let afterFields = try appearanceReadableFields(readback)
+            record["customizeReadback"] = ["attachment": readback.label,
+                "readableFields": afterFields, "matchesBaseline": afterFields == fields]
+            try require(afterFields == fields,
+                        "The readable native Customize baseline changed during this observation-only case.")
+            try appearanceRestoreHome(home, label: "appearance-home-restored")
+            homeRestored = true
+            if priorOrientation != .unknown && priorOrientation != .faceUp && priorOrientation != .faceDown {
+                try require(XCUIDevice.shared.orientation == priorOrientation,
+                            "The observation did not retain its actually known original orientation.")
+            }
+            record["orientationChangesAttempted"] = false
+            record["homeRestored"] = true
+            record["status"] = "OBSERVATION_COMPLETE"
+            record["completionBoundary"] = "Native control inventory and unchanged readable baseline only; all listed appearance acceptance rows remain unobserved."
+            try checkpoint("appearance-observation-complete")
+        } catch {
+            primaryFailure = error
+            record["status"] = "OBSERVATION_FAILED"
+            record["failure"] = String(describing: error)
+            capture(springboard, "appearance-observation-failure")
+            if settings.state == .runningForeground {
+                capture(settings, "appearance-observation-failure-settings")
+            }
+        }
+        if !homeRestored {
+            do {
+                try appearanceRestoreHome(homeBaseline, label: "appearance-home-cleanup")
+                if homeBaseline != nil {
+                    record["homeRestored"] = true
+                    record["homeRestorationStatus"] = "BASELINE_VERIFIED"
+                } else {
+                    record["homeRestored"] = false
+                    record["homeRestorationStatus"] = "HOME_REACHED_BASELINE_UNAVAILABLE"
+                }
+            } catch {
+                record["homeRestored"] = false
+                record["restorationFailure"] = String(describing: error)
+                if primaryFailure == nil { primaryFailure = error }
+                record["status"] = "OBSERVATION_FAILED"
+            }
+        }
+        if let primaryFailure { throw primaryFailure }
+    }
+
+    private struct AppearanceNativeNode {
+        let type: XCUIElement.ElementType
+        let identifier: String
+        let label: String
+        let value: Any
+        let valueKind: String
+        let hasValue: Bool
+        let selected: Bool
+        let enabled: Bool
+        let frame: CGRect
+        let path: [Int]
+        let ancestors: [[String: Any]]
+
+        var mayActivate: Bool {
+            [.button, .cell, .link, .menuItem].contains(type)
+        }
+        var mayExposeState: Bool {
+            mayActivate || [.switch, .slider, .segmentedControl, .radioButton].contains(type)
+        }
+    }
+
+    private struct AppearanceNativeObservation {
+        let label: String
+        let bundle: String
+        let processID: Int
+        let screen: CGRect
+        let nodes: [AppearanceNativeNode]
+    }
+
+    private func appearanceObserve(_ app: XCUIApplication, bundle: String,
+                                   label: String) throws -> AppearanceNativeObservation {
+        // Keep original AX and unmodified PNG even if a later bounded parse fails.
+        capture(app, label)
+        try require(Date() < deadline && app.state == .runningForeground,
+                    "The system observation has no foreground application inside the original case deadline.")
+        let processID = try studioObservedPID(app)
+        let screen = app.frame
+        try require(screen.width > 0 && screen.height > 0 &&
+                    [screen.minX, screen.minY, screen.width, screen.height].allSatisfy { $0.isFinite },
+                    "The actual system screen has no finite observation frame.")
+        let snapshot = try app.snapshot()
+        var pending: [(any XCUIElementSnapshot, [Int], [[String: Any]])] = [(snapshot, [], [])]
+        var nodes: [AppearanceNativeNode] = []
+        while let (node, path, ancestors) = pending.popLast() {
+            try require(nodes.count < 1024 && path.count <= 64 && Date() < deadline,
+                        "The actual system snapshot exceeded this case's bounded observation inventory.")
+            let identifier = node.identifier
+            let title = node.label
+            let frame = node.frame
+            try require(identifier.utf8.count <= 4096 && title.utf8.count <= 4096 &&
+                        [frame.minX, frame.minY, frame.width, frame.height].allSatisfy { $0.isFinite },
+                        "The actual system node has unbounded text or a nonfinite frame.")
+            let rawValue = node.value
+            let value: Any
+            let kind: String
+            if let text = rawValue as? String {
+                try require(text.utf8.count <= 4096, "The actual system value exceeds the observation text bound.")
+                value = text
+                kind = "String"
+            } else if let number = rawValue as? NSNumber {
+                try require(number.doubleValue.isFinite, "The actual numeric system value is not finite.")
+                value = number
+                kind = "NSNumber"
+            } else if rawValue == nil {
+                value = NSNull()
+                kind = "absent"
+            } else {
+                throw ObservationFailure(description: "The actual system value has an unsupported observation type; the original AX remains retained.")
+            }
+            let current = AppearanceNativeNode(type: node.elementType, identifier: identifier,
+                label: title, value: value, valueKind: kind, hasValue: rawValue != nil,
+                selected: node.isSelected, enabled: node.isEnabled, frame: frame,
+                path: path, ancestors: ancestors)
+            nodes.append(current)
+            let owner: [String: Any] = ["type": node.elementType.rawValue,
+                "identifier": identifier, "label": title, "path": path]
+            for (index, child) in node.children.enumerated().reversed() {
+                pending.append((child, path + [index], ancestors + [owner]))
+            }
+        }
+        let observation = AppearanceNativeObservation(label: label, bundle: bundle,
+            processID: processID, screen: screen, nodes: nodes)
+        let body: [String: Any] = ["schema": 1, "runID": try string(record, "runID"),
+            "attachmentLabel": label, "bundleIdentifier": bundle, "processID": processID,
+            "applicationState": app.state.rawValue, "observedAt": widgetStateTimestamp(),
+            "uptime": ProcessInfo.processInfo.systemUptime, "orientation": widgetFamilyOrientationName(),
+            "screenFrame": widgetStateFrame(screen), "nodes": nodes.map { appearanceNodeJSON($0) },
+            "interpretation": "Raw native AX attributes; no element-type, mode or appearance outcome is inferred"]
+        let data = try JSONSerialization.data(withJSONObject: body, options: [.prettyPrinted, .sortedKeys])
+        try require(data.count <= 2 * 1024 * 1024,
+                    "The bounded system observation exceeds its retained JSON limit.")
+        try writeJSON(body, filename: label + "-nodes.json")
+        let attachment = XCTAttachment(string: try XCTUnwrap(String(data: data, encoding: .utf8)))
+        attachment.name = label + "-nodes"
+        attachment.lifetime = .keepAlways
+        add(attachment)
+        var captures = record["nativeObservations"] as? [[String: Any]] ?? []
+        captures.append(["attachmentLabel": label, "bundleIdentifier": bundle, "processID": processID,
+                         "nodeCount": nodes.count, "observedAt": widgetStateTimestamp()])
+        record["nativeObservations"] = captures
+        try checkpoint("observed-" + label)
+        return observation
+    }
+
+    private func appearanceNodeJSON(_ node: AppearanceNativeNode) -> [String: Any] {
+        ["type": node.type.rawValue, "typeDescription": String(describing: node.type),
+         "identifier": node.identifier, "label": node.label, "value": node.value,
+         "valueKind": node.valueKind, "selected": node.selected, "enabled": node.enabled,
+         "frame": widgetStateFrame(node.frame), "path": node.path, "ancestors": node.ancestors]
+    }
+
+    private func appearanceTapObservedControl(_ intent: String, from observation: AppearanceNativeObservation,
+                                              in app: XCUIApplication) throws {
+        let candidates = observation.nodes.filter {
+            $0.mayActivate && $0.label == intent && $0.enabled &&
+            $0.frame.width > 0 && $0.frame.height > 0 && observation.screen.contains($0.frame)
+        }
+        record["pendingObservedControl"] = ["intent": intent, "sourceAttachment": observation.label,
+            "bundleIdentifier": observation.bundle, "processID": observation.processID,
+            "candidateCount": candidates.count, "candidates": candidates.map { appearanceNodeJSON($0) }]
+        try checkpoint("binding-actual-" + intent.lowercased())
+        try require(candidates.count == 1,
+                    "The actual system snapshot does not uniquely expose the requested navigation control.")
+        let candidate = candidates[0]
+        let currentPID = try studioObservedPID(app)
+        try require(Date() < deadline && app.state == .runningForeground &&
+                    currentPID == observation.processID,
+                    "The observed system control no longer belongs to the same foreground process.")
+        // Query only the actual observed role/identity, never an assumed role or
+        // a firstMatch alias. Unknown native presentation remains unobserved.
+        let query = app.descendants(matching: candidate.type).matching(
+            NSPredicate(format: "identifier == %@ AND label == %@", candidate.identifier, candidate.label))
+        try require(query.count == 1, "The snapshot-owned system navigation control became absent or ambiguous.")
+        let element = query.element
+        try require(element.exists && element.isEnabled && element.isHittable &&
+                    element.frame == candidate.frame && element.isSelected == candidate.selected,
+                    "The actual system navigation control changed or is not safely hittable.")
+        var actions = record["navigationActions"] as? [[String: Any]] ?? []
+        let action: [String: Any] = ["intent": intent, "sourceAttachment": observation.label,
+            "bundleIdentifier": observation.bundle, "processID": observation.processID,
+            "control": appearanceNodeJSON(candidate), "requestedAt": widgetStateTimestamp(),
+            "requestedUptime": ProcessInfo.processInfo.systemUptime]
+        actions.append(action)
+        record["navigationActions"] = actions
+        try checkpoint("before-actual-" + intent.lowercased())
+        try tap(element, "Activate the exact system navigation control observed in this case.")
+    }
+
+    private func appearanceReadableFields(_ observation: AppearanceNativeObservation) throws -> [String: String] {
+        var result: [String: String] = [:]
+        for node in observation.nodes where node.mayExposeState &&
+            (node.selected || node.hasValue) && node.frame.width > 0 && node.frame.height > 0 &&
+            observation.screen.contains(node.frame) {
+            let identity: [String: Any] = ["type": node.type.rawValue,
+                "identifier": node.identifier, "label": node.label]
+            let field: [String: Any] = ["value": node.value, "valueKind": node.valueKind,
+                "selected": node.selected, "enabled": node.enabled]
+            let key = try XCTUnwrap(String(data: JSONSerialization.data(withJSONObject: identity, options: [.sortedKeys]),
+                                          encoding: .utf8))
+            let value = try XCTUnwrap(String(data: JSONSerialization.data(withJSONObject: field, options: [.sortedKeys]),
+                                            encoding: .utf8))
+            try require(result[key] == nil,
+                        "The actual readable system state has ambiguous native control identities.")
+            result[key] = value
+        }
+        return result
+    }
+
+    private func appearanceHomeControls(_ observation: AppearanceNativeObservation) throws -> [String] {
+        try observation.nodes.filter {
+            ($0.mayActivate || $0.type == .pageIndicator) && $0.enabled &&
+            $0.frame.width > 0 && $0.frame.height > 0 && observation.screen.contains($0.frame)
+        }.map { node in
+            let identity: [String: Any] = ["type": node.type.rawValue, "identifier": node.identifier,
+                "label": node.label, "value": node.value, "valueKind": node.valueKind, "selected": node.selected]
+            return try XCTUnwrap(String(data: JSONSerialization.data(withJSONObject: identity, options: [.sortedKeys]),
+                                       encoding: .utf8))
+        }.sorted()
+    }
+
+    private func appearanceRestoreHome(_ baseline: AppearanceNativeObservation?, label: String) throws {
+        try require(Date() < deadline, "Home restoration must remain inside the original observation deadline.")
+        XCUIDevice.shared.press(.home)
+        try require(wait(12) { self.springboard.state == .runningForeground },
+                    "The owned Home context did not return inside its original bounded wait.")
+        _ = try XCTUnwrap(widgetHomeScreenIcon(), "The original MiniApps Home icon is not visible during restoration.")
+        let returned = try appearanceObserve(springboard, bundle: "com.apple.springboard", label: label)
+        if let baseline {
+            try require(returned.processID == baseline.processID && returned.screen == baseline.screen,
+                        "Home restoration did not preserve the actual system process and screen.")
+            let before = try appearanceHomeControls(baseline)
+            let after = try appearanceHomeControls(returned)
+            record["homeControlReadback"] = ["baseline": before, "returned": after,
+                "matchesBaseline": before == after, "attachment": label]
+            try require(before == after,
+                        "The actual Home navigation/page controls did not return to the recorded baseline.")
+        }
+    }
+
     func testExpoPlacedWidgetInvokesAllFiveRuntimes() throws { try observe(.expo, .widget) }
     func testNativeScriptPlacedWidgetInvokesAllFiveRuntimes() throws { try observe(.nativescript, .widget) }
     func testExpoLiveActivityInvokesAllFiveRuntimes() throws { try observe(.expo, .liveActivity) }
@@ -1516,15 +1846,31 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         let end = Date().addingTimeInterval(bounded(35))
         var pages: [[String: Any]] = []
         var seen = Set<String>()
+        let familyNames = ["Small", "Medium", "Large", "Extra Large", "Extra Large Portrait",
+                           "Circular", "Rectangular", "Inline"]
+        let evidenceNames = ["Hanlin Script", "Hanlin MiniApps, Hanlin Script", "Add Widget"] +
+            familyNames + familyNames.map { $0 + " Widget" }
+        let evidencePattern = "\\s*(?:" +
+            evidenceNames.map { NSRegularExpression.escapedPattern(for: $0) }.joined(separator: "|") + ")\\s*"
+        let evidencePredicate = NSPredicate(format: "label MATCHES[c] %@ OR value MATCHES[c] %@",
+                                            evidencePattern, evidencePattern)
         for index in 0..<12 {
             try require(Date() < end && Date() < deadline, "The bounded actual gallery traversal did not offer this named family.")
             let rowTypes: [XCUIElement.ElementType] = [.staticText, .button, .pageIndicator]
-            let candidates = rowTypes.flatMap {
-                springboard.descendants(matching: $0).allElementsBoundByIndex
+            let candidates = rowTypes.flatMap { type in
+                let query = springboard.descendants(matching: type)
+                return type == .pageIndicator ? query.allElementsBoundByIndex :
+                    query.matching(evidencePredicate).allElementsBoundByIndex
             }
-            let rows = candidates.filter {
-                $0.exists && $0.isHittable && springboard.frame.contains($0.frame)
-            }.map { ["label": $0.label, "value": $0.value as? String ?? "", "frame": widgetStateFrame($0.frame)] as [String: Any] }
+            let screenFrame = springboard.frame
+            var rows: [[String: Any]] = []
+            for element in candidates {
+                guard element.exists && element.isHittable else { continue }
+                let frame = element.frame
+                guard screenFrame.contains(frame) else { continue }
+                rows.append(["label": element.label, "value": element.value as? String ?? "",
+                             "frame": widgetStateFrame(frame)])
+            }
             try require(rows.count <= 128 && rows.allSatisfy { ($0["label"] as? String ?? "").count <= 1024 },
                         "The actual gallery page evidence exceeded its finite observation bound.")
             let texts = rows.flatMap { [$0["label"] as? String ?? "", $0["value"] as? String ?? ""] }
@@ -3759,11 +4105,8 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         let screen = springboard.frame
         try require(screen.width > 500 && screen.height > 500, "The actual iPad Home Screen bounds are unavailable.")
         record["windowingScreenFrame"] = [Double(screen.minX), Double(screen.minY), Double(screen.width), Double(screen.height)]
-        let icon = springboard.icons["Hanlin MiniApps"].firstMatch
-        for _ in 0..<4 {
-            if icon.exists && icon.isHittable { break }
-            springboard.swipeLeft()
-        }
+        let icon = try XCTUnwrap(widgetHomeScreenIcon(),
+                                 "The actual installed MiniApps icon is unavailable.")
         try require(icon.exists && icon.isHittable, "The actual installed MiniApps icon is unavailable.")
         icon.press(forDuration: 1.2)
         record["windowingSystemProcessID"] = try studioObservedPID(springboard)
