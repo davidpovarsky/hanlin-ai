@@ -1,0 +1,55 @@
+{
+  "sourceBase": "e80fec2df24c7f6b034bd3cb5fe9e4773130aa0f",
+  "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+  "beforeSHA256": "394ce66b0f51799f192ffeed5cdb31b12ca12963f6e35c3f5f2b321ef7ea0493",
+  "candidateSHA256": "f699f43ef89c35531bad4f7fc20d2b7990f97abc00210b0064d898276345fc5b",
+  "candidateBytes": 362837,
+  "patchSHA256": "fccb2ed3f19805020cb16bd971d934ae6d4573398d2b9aca33dce5eb9eab3e32",
+  "wholeFileInverseExact": true,
+  "onlyChangedFunction": [
+    "tapRunMiniAppAction"
+  ],
+  "testMethods": 52,
+  "all52OriginalTestBodiesByteExact": true,
+  "otherFunctionBodies": 216,
+  "allOtherFunctionBodiesByteExact": true,
+  "originalFourCaseNames": [
+    "testExpoRunMiniAppActionSavedBackgroundReturnsTypedResult",
+    "testNativeScriptRunMiniAppActionSavedBackgroundReturnsTypedResult",
+    "testExpoRunMiniAppActionSavedForegroundReturnsTypedResult",
+    "testNativeScriptRunMiniAppActionSavedForegroundReturnsTypedResult"
+  ],
+  "actualCb31HelperByteExactToE80": true,
+  "originalTimingAssertionsAndCreationActionSearchOraclesUnchanged": true,
+  "preservedGuards": [
+    "Exact staged Contacts alert type and identifier",
+    "Exact Shortcuts prompt title and body, unique each",
+    "Exact deny label, now also exact observed deny identifier",
+    "Original single candidate remains accepted",
+    "Two matches admitted only as one direct parent/leaf pair with matching identity, label and frame",
+    "Independent candidates or additional nested buttons rejected",
+    "Enabled and hittable before tap",
+    "Original defer removes scoped monitor",
+    "All original helper callers and tap budgets unchanged"
+  ],
+  "nativeRuns": 0,
+  "portableTests": 0,
+  "fullCI": "NOT_RUN",
+  "rawTerminalManifest": {
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-cb31-shortcuts-terminal-r1/normalized-terminal-r1/MANIFEST.json",
+    "bytes": 2013,
+    "sha256": "5eed01f8c6c7def3a0836a65bb9345e33580621e989a3303abaae63ecef76bd0"
+  },
+  "rawTerminalReconciliation": {
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-cb31-shortcuts-terminal-r1/normalized-terminal-r1/reconciliation.json",
+    "bytes": 2992,
+    "sha256": "c840bf8a63d3ba1efce627f741cf26268aca50d37c5af537efeed902f9b49649"
+  },
+  "originalCallbackCountLimit": "The new log proves deny.count != 1 through exact source/control flow, but does not print its numeric value. The separate same-OS System first-stage AX records a nested two-button representation; no new-run first-stage AX was retained.",
+  "separateRemainingLimits": [
+    "No first-stage AX from this cb31 run was retained; actual same-OS System AX binds the nested representation.",
+    "Final Contacts sheet does not establish an entity/model/product defect.",
+    "No permission grant, global handler or Continue fallback.",
+    "System legacy Run Script Action is a separate consumer and unchanged."
+  ]
+}
