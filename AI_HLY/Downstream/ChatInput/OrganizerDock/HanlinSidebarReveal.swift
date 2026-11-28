@@ -37,20 +37,27 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
                 isPresented: isPresented, translation: translation, width: sidebarWidth)
 
             ZStack(alignment: physicalLeading) {
-                sidebar
-                    .environment(\.layoutDirection, contentDirection)
-                    .frame(width: sidebarWidth, height: geometry.size.height)
-                    .background(Color(uiColor: .secondarySystemGroupedBackground))
-                    .accessibilityElement(children: .contain)
-                    .contentShape(Rectangle())
-                    .scaleEffect(reduceMotion ? 1 : 0.86 + 0.14 * progress,
-                                 anchor: UnitPoint(x: direction > 0 ? 1 : 0, y: 0.5))
-                    .offset(x: reduceMotion ? 0 : direction * 22 * (1 - progress))
-                    .opacity(reduceMotion ? 1 : 0.72 + 0.28 * progress)
-                    .disabled(!isPresented)
-                    .allowsHitTesting(isPresented)
-                    .accessibilityHidden(!isPresented)
-                    .zIndex(0)
+                // Keep the conversation mounted, but detach the inactive native
+                // sidebar. A retained NavigationStack can leave its UIKit bar in
+                // front of live chat controls even when its SwiftUI subtree is
+                // disabled. The removal transition completes the closing motion.
+                if isPresented || progress > 0 {
+                    sidebar
+                        .environment(\.layoutDirection, contentDirection)
+                        .frame(width: sidebarWidth, height: geometry.size.height)
+                        .background(Color(uiColor: .secondarySystemGroupedBackground))
+                        .accessibilityElement(children: .contain)
+                        .contentShape(Rectangle())
+                        .scaleEffect(reduceMotion ? 1 : 0.86 + 0.14 * progress,
+                                     anchor: UnitPoint(x: direction > 0 ? 1 : 0, y: 0.5))
+                        .offset(x: reduceMotion ? 0 : direction * 22 * (1 - progress))
+                        .opacity(reduceMotion ? 1 : 0.72 + 0.28 * progress)
+                        .disabled(!isPresented)
+                        .allowsHitTesting(isPresented)
+                        .accessibilityHidden(!isPresented)
+                        .zIndex(0)
+                        .transition(reduceMotion ? .identity : .opacity)
+                }
 
                 ZStack {
                     content
