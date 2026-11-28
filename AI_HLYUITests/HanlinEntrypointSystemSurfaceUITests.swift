@@ -5363,6 +5363,8 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
             try reveal(fields.element, in: mini, message: "The fresh lifecycle field is not visible.")
             try tap(fields.element, "Enter this case's fresh UUID.")
             fields.element.typeText(runID)
+            try require(fields.element.value as? String == runID,
+                        "The actual lifecycle text field did not retain this case's exact fresh UUID.")
             let first = try activityLifecycleOperation("prepare", ordinal: 1, phase: "activity-lifecycle-prepared")
             record["attemptID"] = try string(first, "attemptID")
             record["sourceSHA"] = try string(first, "sourceSHA")
