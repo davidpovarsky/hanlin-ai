@@ -81,6 +81,7 @@ struct ChatView: View {
     @State private var showModelSheet = false              // 控制模型列表的显示
     @State private var loadHistoryMessages = false         // 控制历史数据加载状态
     @State private var selectedModelIndex: Int = -1        // 当前选中的模型
+    @State private var modelSelectionError: String?
     @State private var showKnowledgeAlert = false          // 显示知识库的错误
     @State private var KnowledgeAlertMessgae: String = ""  // 错误信息
     @State private var showSearchAlert = false             // 显示搜索引擎未启用提示弹窗
@@ -293,12 +294,16 @@ struct ChatView: View {
         chatTitle = chatRecord.name ?? "Unknown"
         loadHistoryMessages = false
         outPutFeedBackEnabled = feedbackEnabled
-        selectedModelIndex = chatRecord.useModel ?? -1
-        if selectedModelIndex >= 0 && selectedModelIndex < modelTemp.count && modelTemp[selectedModelIndex].isHidden == false {
-            selectModel(at: selectedModelIndex)
+        if chatRecord.selectedModelID != nil {
+            synchronizeModelSelection()
         } else {
-            selectedModelIndex = firstVisibleModelIndex
-            selectModel(at: selectedModelIndex)
+            selectedModelIndex = chatRecord.useModel ?? -1
+            if selectedModelIndex >= 0 && selectedModelIndex < modelTemp.count && modelTemp[selectedModelIndex].isHidden == false {
+                selectModel(at: selectedModelIndex)
+            } else {
+                selectedModelIndex = firstVisibleModelIndex
+                selectModel(at: selectedModelIndex)
+            }
         }
         
         // 延时后通知模型选择区域滚动
@@ -727,6 +732,16 @@ struct ChatView: View {
             guard let change = HanlinConversationMutation.change(from: notification, in: context.container),
                   change.originalRow == ObjectIdentifier(chatRecord) else { return }
             applyConversationChange(change)
+        }
+        .onChange(of: chatRecord.selectedModelID) { _, _ in
+            synchronizeModelSelection()
+        }
+        .alert(Text("Select Model", bundle: HanlinLocalization.bundle),
+            isPresented: Binding(get: { modelSelectionError != nil },
+                set: { if !$0 { modelSelectionError = nil } })) {
+            Button(hanlin: "OK", role: .cancel) { modelSelectionError = nil }
+        } message: {
+            Text(modelSelectionError ?? "")
         }
         .onChange(of: chatScenePhase) { _, phase in
             if phase != .active, !TemporaryRecord {
@@ -1974,7 +1989,24 @@ struct ChatView: View {
     // 处理消息发送
     private func handleMessageSending(ifObservingMode: Bool, continuationText: String? = nil, richInteraction: HanlinHostInteractionRequest? = nil) {
         guard !agentSessionOwner.inlineToolIsRunning else { return }
-        guard modelTemp.indices.contains(selectedModelIndex) else { return }
+        guard modelTemp.indices.contains(selectedModelIndex) else {
+            modelSelectionError = HanlinConversationControllerError.unavailableModel.localizedDescription
+            return
+        }
+        do {
+            let access = HanlinApplicationModelAccess(context: context)
+            let requestedID = chatRecord.selectedModelID ?? modelTemp[selectedModelIndex].id
+            let selected = try access.model(requestedID)
+            try access.requireSelectable(selected)
+            modelTemp = try access.orderedModels()
+            guard let index = modelTemp.firstIndex(where: { $0.id == requestedID }) else {
+                throw HanlinApplicationModelConfigurationError.modelNotFound(requestedID)
+            }
+            selectedModelIndex = index
+        } catch {
+            modelSelectionError = error.localizedDescription
+            return
+        }
         let requestModelName = modelTemp[selectedModelIndex].name ?? "Unknown"
         let requestModelID = modelTemp[selectedModelIndex].id
         let requestModelCompany = modelTemp[selectedModelIndex].company
@@ -2313,41 +2345,47 @@ struct ChatView: View {
     }
     
     private func selectModel(at index: Int) {
-        selectedModelIndex = index
-        chatRecord.useModel = index
+        guard modelTemp.indices.contains(index) else { return }
         do {
-            try context.save()
+            let access = HanlinApplicationModelAccess(context: context)
+            let selection = try access.selectModel(modelTemp[index].id, for: chatRecord, temporary: TemporaryRecord)
+            modelTemp = try access.orderedModels()
+            selectedModelIndex = selection.index
+            applyModelSelectionCapabilities(selection.model)
+            NotificationCenter.default.post(name: .scrollToModelIndex, object: selection.index)
         } catch {
-            print("Save Error")
-            return
+            modelSelectionError = error.localizedDescription
         }
-        
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [self] in
-            // 安全检查索引边界
-            guard selectedModelIndex >= 0,
-                  selectedModelIndex < modelTemp.count else { return }
-            
-            let model = modelTemp[selectedModelIndex]
-            if model.supportsReasoning {
-                ifPlanning = false
-                thinkingLength = 0
-                if model.supportReasoningChange {
-                    ifThink = false
-                } else {
-                    ifThink = true
-                }
-            } else {
-                ifThink = false
+    }
+
+    /// SDK selections and catalog reordering resolve the original UUID again;
+    /// never let a stale integer choose another provider after a deletion.
+    private func synchronizeModelSelection() {
+        do {
+            let access = HanlinApplicationModelAccess(context: context)
+            modelTemp = try access.orderedModels()
+            guard let selected = try access.selectedModel(for: chatRecord, temporary: TemporaryRecord),
+                  let index = modelTemp.firstIndex(where: { $0.id == selected.id }) else {
+                selectedModelIndex = -1
+                return
             }
-            if model.supportsVoiceGen {
-                ifAudio = true
-            } else {
-                ifAudio = false
-            }
+            selectedModelIndex = index
+            applyModelSelectionCapabilities(selected)
+        } catch {
+            selectedModelIndex = -1
+            modelSelectionError = error.localizedDescription
         }
-        
-        // 发布通知，附带选中的模型索引，触发滚动到对应位置
-        NotificationCenter.default.post(name: .scrollToModelIndex, object: index)
+    }
+
+    private func applyModelSelectionCapabilities(_ model: AllModels) {
+        if model.supportsReasoning {
+            ifPlanning = false
+            thinkingLength = 0
+            ifThink = !model.supportReasoningChange
+        } else {
+            ifThink = false
+        }
+        ifAudio = model.supportsVoiceGen
     }
     
     /// 生成导出文本，仅保留 role == "user" 和 "assistant" 的消息

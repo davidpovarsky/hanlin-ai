@@ -16,6 +16,7 @@ import HanlinAgentCore
 @MainActor
 struct HanlinModelPickerPopover: View {
     @Environment(\.modelContext) private var modelContext
+    @Query private var providers: [APIKeys]
     @Bindable var coordinator: HanlinComposerPopupCoordinator
     let models: [AllModels]
     @Binding var selectedModelIndex: Int
@@ -52,12 +53,17 @@ struct HanlinModelPickerPopover: View {
     }
 
     /// Return original array indices so saved useModel selections never shift.
-    static func visibleModelIndices(_ models: [AllModels], nativeID: UUID?, nativeAvailable: Bool) -> [Int] {
+    static func visibleModelIndices(_ models: [AllModels], nativeID: UUID?, nativeAvailable: Bool,
+                                    providers: [APIKeys]? = nil) -> [Int] {
         var includedNative = false
         return models.indices.filter { index in
             let model = models[index]
             guard !model.isHidden else { return false }
-            guard let nativeID, model.id == nativeID else { return true }
+            guard let nativeID, model.id == nativeID else {
+                guard let providers else { return true }
+                let matching = providers.filter { $0.company == model.company }
+                return matching.count == 1 && !matching[0].isHidden
+            }
             guard nativeAvailable, !includedNative else { return false }
             includedNative = true
             return true
@@ -65,13 +71,16 @@ struct HanlinModelPickerPopover: View {
     }
 
     private var visibleIndices: [Int] {
-        Self.visibleModelIndices(models, nativeID: Self.nativeCatalogID, nativeAvailable: appleOnDeviceAvailable)
+        Self.visibleModelIndices(models, nativeID: Self.nativeCatalogID,
+                                 nativeAvailable: appleOnDeviceAvailable, providers: providers)
     }
 
     /// Preserve featured/current rows and expose the one available local row.
     static func compactFeaturedIndices(_ models: [AllModels], selectedModelIndex: Int,
-                                       nativeID: UUID?, nativeAvailable: Bool) -> [Int] {
-        let visible = visibleModelIndices(models, nativeID: nativeID, nativeAvailable: nativeAvailable)
+                                       nativeID: UUID?, nativeAvailable: Bool,
+                                       providers: [APIKeys]? = nil) -> [Int] {
+        let visible = visibleModelIndices(models, nativeID: nativeID, nativeAvailable: nativeAvailable,
+                                          providers: providers)
         var result = Array(visible.prefix(4))
         if visible.contains(selectedModelIndex), !result.contains(selectedModelIndex) {
             result.insert(selectedModelIndex, at: 0)
@@ -85,7 +94,8 @@ struct HanlinModelPickerPopover: View {
 
     private var compactFeaturedIndices: [Int] {
         Self.compactFeaturedIndices(models, selectedModelIndex: selectedModelIndex,
-                                    nativeID: Self.nativeCatalogID, nativeAvailable: appleOnDeviceAvailable)
+                                    nativeID: Self.nativeCatalogID, nativeAvailable: appleOnDeviceAvailable,
+                                    providers: providers)
     }
 
     private var filteredAllIndices: [Int] {

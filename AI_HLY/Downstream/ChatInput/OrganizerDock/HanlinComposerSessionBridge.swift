@@ -470,6 +470,7 @@ final class HanlinActiveComposerSessionBridge {
         }
 
         createdRecord.useModel = validModelIndex
+        createdRecord.selectedModelID = availableModels[validModelIndex].id
         submission.status = .awaitingEndpoint(targetChatID: targetID)
         pendingFirstTurn = submission
 
