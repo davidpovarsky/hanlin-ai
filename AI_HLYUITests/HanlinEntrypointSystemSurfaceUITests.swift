@@ -1956,29 +1956,45 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         try require(wait(25) { counts.count == 1 && counts.firstMatch.isHittable },
                     "The actual placed Matrix count is absent or ambiguous: " + text)
         let grouped = springboard.descendants(matching: .any).containing(.staticText, identifier: text)
-        var choices: [WidgetStateControls] = []
-        for container in grouped.allElementsBoundByIndex {
+        // Keep each real candidate's bounds local to this lookup. Reading frame in
+        // a sorting comparator resolves the remote AX hierarchy for every comparison.
+        let candidates = grouped.allElementsBoundByIndex.enumerated().map { index, container in
+            (index: index, container: container, bounds: container.frame)
+        }.filter { candidate in
+            candidate.bounds.width > 0 && candidate.bounds.height > 0
+        }.sorted { left, right in
+            let leftArea = left.bounds.width * left.bounds.height
+            let rightArea = right.bounds.width * right.bounds.height
+            return leftArea == rightArea ? left.index < right.index : leftArea < rightArea
+        }
+        var choices: [(controls: WidgetStateControls, bounds: CGRect)] = []
+        var smallestArea: CGFloat?
+        for candidate in candidates {
+            let bounds = candidate.bounds
+            let area = bounds.width * bounds.height
+            if let smallestArea, area > smallestArea { break }
+            let container = candidate.container
             let countLabels = container.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "Matrix count: "))
             let toggles = container.switches.matching(NSPredicate(format: "label == %@", "Widget notifications"))
             let adds = container.buttons.matching(NSPredicate(format: "label == %@", "Add"))
             let refreshes = container.buttons.matching(NSPredicate(format: "label == %@", "Refresh"))
             if countLabels.count == 1 && toggles.count == 1 && adds.count == 1 && refreshes.count == 1
                 && toggles.firstMatch.isHittable && adds.firstMatch.isHittable && refreshes.firstMatch.isHittable {
-                let bounds = container.frame
-                if bounds.width > 0 && bounds.height > 0 && bounds.contains(toggles.firstMatch.frame)
+                if bounds.contains(toggles.firstMatch.frame)
                     && bounds.contains(adds.firstMatch.frame) && bounds.contains(refreshes.firstMatch.frame) {
-                    choices.append(.init(container: container, toggle: toggles.firstMatch,
-                                         add: adds.firstMatch, refresh: refreshes.firstMatch))
+                    choices.append((controls: .init(container: container, toggle: toggles.firstMatch,
+                                                   add: adds.firstMatch, refresh: refreshes.firstMatch),
+                                    bounds: bounds))
+                    smallestArea = area
                 }
             }
         }
-        choices.sort { $0.container.frame.width * $0.container.frame.height < $1.container.frame.width * $1.container.frame.height }
         let selected = try XCTUnwrap(choices.first, "The live AX tree does not group one real Toggle/Add/Refresh with this widget.")
-        let area = selected.container.frame.width * selected.container.frame.height
-        try require(choices.filter { $0.container.frame.width * $0.container.frame.height == area }
-            .allSatisfy { $0.container.frame == selected.container.frame },
+        let area = selected.bounds.width * selected.bounds.height
+        try require(choices.filter { $0.bounds.width * $0.bounds.height == area }
+            .allSatisfy { $0.bounds == selected.bounds },
                     "The smallest real AX widget container is physically ambiguous.")
-        return selected
+        return selected.controls
     }
 
     private func widgetStateFrame(_ frame: CGRect) -> [Double] {
