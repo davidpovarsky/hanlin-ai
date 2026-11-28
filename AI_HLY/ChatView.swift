@@ -794,6 +794,7 @@ struct ChatView: View {
                 if TemporaryRecord {
                     HStack {
                         Text(" 临 时 对 话 模 式 ", bundle: HanlinLocalization.bundle)
+                            .accessibilityIdentifier("hanlin-temporary-chat-mode")
                             .font(HanlinTypography.caption)
                             .padding(6)
                     }
@@ -865,6 +866,9 @@ struct ChatView: View {
                     }
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("hanlin-temporary-chat-toggle")
+                .accessibilityLabel(Text(" 临 时 对 话 模 式 ", bundle: HanlinLocalization.bundle))
+                .accessibilityValue(TemporaryRecord ? "on" : "off")
             }
             
             // 右侧按钮
