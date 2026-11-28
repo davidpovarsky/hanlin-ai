@@ -1076,11 +1076,27 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         XCTAssertTrue(app.buttons["hanlin-chat-stop"].firstMatch.waitForNonExistence(timeout: 10))
         let transcript = app.descendants(matching: .any)["hanlin-chat-transcript"].firstMatch
         XCTAssertTrue(transcript.waitForExistence(timeout: 10))
-        let toggle = app.descendants(matching: .any)["hanlin-reasoning-toggle"].firstMatch
+        let toggle = app.buttons["hanlin-reasoning-toggle"].firstMatch
         XCTAssertTrue(toggle.waitForExistence(timeout: 10))
         for _ in 0..<4 where !toggle.isHittable { transcript.swipeDown() }
         XCTAssertTrue(toggle.isHittable)
-        toggle.tap()
+        let expandedValue = "מורחב"
+        let collapsedValue = "מכווץ"
+        let initialValue = toggle.value as? String ?? "<missing>"
+        let initialState = XCTAttachment(string: "value=\(initialValue)\n" + toggle.debugDescription)
+        initialState.name = "SearchIdentity_HE_InitialHistoryState"
+        initialState.lifetime = .keepAlways
+        add(initialState)
+        XCTAssertTrue([expandedValue, collapsedValue].contains(initialValue),
+                      "The native history button must expose its localized disclosure state")
+        func waitForHistoryValue(_ value: String) -> Bool {
+            let state = XCTNSPredicateExpectation(
+                predicate: NSPredicate(format: "value == %@", value), object: toggle)
+            return XCTWaiter.wait(for: [state], timeout: 10) == .completed
+        }
+        if initialValue == collapsedValue { toggle.tap() }
+        XCTAssertTrue(waitForHistoryValue(expandedValue),
+                      "History must be visibly expanded before counting its activities")
 
         let callIDs = ["search-identity-one", "search-identity-two"]
         for id in callIDs {
@@ -1143,7 +1159,11 @@ final class AgentRuntimeConversationUITests: XCTestCase {
 
         for _ in 0..<4 where !toggle.isHittable { transcript.swipeDown() }
         XCTAssertTrue(toggle.isHittable)
+        XCTAssertEqual(toggle.value as? String, expandedValue,
+                       "History must stay open until both expanded source witnesses finish")
         toggle.tap()
+        XCTAssertTrue(waitForHistoryValue(collapsedValue),
+                      "History must be collapsed before capturing the final cited answer")
         let followLatest = app.buttons["hanlin-chat-follow-latest"].firstMatch
         if followLatest.exists && followLatest.isHittable { followLatest.tap() }
         for _ in 0..<4 where !paragraph.isHittable { transcript.swipeUp() }
