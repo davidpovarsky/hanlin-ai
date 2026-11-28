@@ -407,7 +407,7 @@ public final class HanlinAgentSession {
         try await writer?.value
         try await persistenceTail?.value
         // A preparation/inline writer with no captured producer cannot be declared drained.
-        guard activeRun == nil else { throw HanlinHostError.unresolvedWrite }
+        guard activeRun == nil, !hasUnresolvedInvocations else { throw HanlinHostError.unresolvedWrite }
     }
 
     /// Surface deletion/replacement is explicit host lifecycle, independent of sheet visibility.
@@ -597,13 +597,27 @@ public final class HanlinAgentSession {
                     // Durable pending entry BEFORE dispatch; interruption must not silently replay.
                     try await self.persist(model: model)
                     try self.requireActive(run: run)
-                    let hostEvent = try await self.dispatcher.dispatchEvent(alias: tool.route.alias, argumentsJSON: arguments,
-                        providerCallID: providerID, runID: run, step: invocationStep, session: self.identity, catalog: catalog,
-                        expectedRevision: tool.writeGuarantee == .atomicRevisionMutation ? self.identity.context.sourceRevision : nil,
-                        limits: HanlinToolInvocationLimits(), progress: { event in
-                            await self.deliverProgress(event, run: run, providerCallID: providerID,
-                                                       step: invocationStep, logicalToolID: tool.route.logicalToolID)
-                        })
+                    let limits = try HanlinToolInvocationLimits()
+                    let hostEvent: HanlinHostResultEvent
+                    do {
+                        hostEvent = try await self.dispatcher.dispatchEvent(alias: tool.route.alias, argumentsJSON: arguments,
+                            providerCallID: providerID, runID: run, step: invocationStep, session: self.identity, catalog: catalog,
+                            expectedRevision: tool.writeGuarantee == .atomicRevisionMutation ? self.identity.context.sourceRevision : nil,
+                            limits: limits, progress: { event in
+                                await self.deliverProgress(event, run: run, providerCallID: providerID,
+                                                           step: invocationStep, logicalToolID: tool.route.logicalToolID)
+                            })
+                    } catch {
+                        // A revoked delivery can still have an exact original Host result.
+                        // Persist only its metadata through the existing ordered CAS below;
+                        // requireCurrent still rejects every live callback for this retired run.
+                        guard self.invalidated || self.cancelledRuns.contains(run) || Task.isCancelled,
+                              let retained = try await self.dispatcher.retainedResultEvent(
+                                alias: tool.route.alias, argumentsJSON: arguments, providerCallID: providerID,
+                                runID: run, step: invocationStep, session: self.identity,
+                                logicalToolID: tool.route.logicalToolID, limits: limits) else { throw error }
+                        hostEvent = retained
+                    }
                     let result = hostEvent.result
                     guard self.activeRun == run else { throw HanlinHostError.staleContext }
                     try self.append(.hostResultIdentity(resultID: hostEvent.resultID, call: hostEvent.call),
