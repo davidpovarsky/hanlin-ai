@@ -1,6 +1,8 @@
 import CoreFoundation
+import CryptoKit
 import Foundation
 import UIKit
+import Vision
 import XCTest
 import XCUIAutomation
 
@@ -195,10 +197,18 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
     private func appearanceObserve(_ app: XCUIApplication, bundle: String,
                                    label: String) throws -> AppearanceNativeObservation {
         // Keep original AX and unmodified PNG even if a later bounded parse fails.
-        capture(app, label)
+        let identityCaptureStartedAt = widgetStateTimestamp()
+        let capturedAX = capture(app, label)
+        let identityCaptureFinishedAt = widgetStateTimestamp()
         try require(Date() < deadline && app.state == .runningForeground,
                     "The system observation has no foreground application inside the original case deadline.")
-        let processID = try studioObservedPID(app)
+        let capturedTree = try XCTUnwrap(capturedAX, "The actual system observation has no retained accessibility bytes.")
+        let header = String(capturedTree.split(separator: "\n", maxSplits: 1).first ?? "")
+        let expression = try NSRegularExpression(pattern: "^Attributes: Application, .*?, pid: ([0-9]+),")
+        let match = try XCTUnwrap(expression.firstMatch(in: header, range: NSRange(header.startIndex..<header.endIndex, in: header)))
+        let range = try XCTUnwrap(Range(match.range(at: 1), in: header))
+        let processID = try XCTUnwrap(Int(header[range]))
+        try require(processID > 0, "The actual app accessibility snapshot has no positive process identity.")
         let screen = app.frame
         try require(screen.width > 0 && screen.height > 0 &&
                     [screen.minX, screen.minY, screen.width, screen.height].allSatisfy { $0.isFinite },
@@ -248,6 +258,8 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         let body: [String: Any] = ["schema": 1, "runID": try string(record, "runID"),
             "attachmentLabel": label, "bundleIdentifier": bundle, "processID": processID,
             "applicationState": app.state.rawValue, "observedAt": widgetStateTimestamp(),
+            "processIdentityCaptureStartedAt": identityCaptureStartedAt,
+            "processIdentityCaptureFinishedAt": identityCaptureFinishedAt,
             "uptime": ProcessInfo.processInfo.systemUptime, "orientation": widgetFamilyOrientationName(),
             "screenFrame": widgetStateFrame(screen), "nodes": nodes.map { appearanceNodeJSON($0) },
             "interpretation": "Raw native AX attributes; no element-type, mode or appearance outcome is inferred"]
@@ -261,7 +273,9 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         add(attachment)
         var captures = record["nativeObservations"] as? [[String: Any]] ?? []
         captures.append(["attachmentLabel": label, "bundleIdentifier": bundle, "processID": processID,
-                         "nodeCount": nodes.count, "observedAt": widgetStateTimestamp()])
+                         "nodeCount": nodes.count, "observedAt": widgetStateTimestamp(),
+                         "processIdentityCaptureStartedAt": identityCaptureStartedAt,
+                         "processIdentityCaptureFinishedAt": identityCaptureFinishedAt])
         record["nativeObservations"] = captures
         try checkpoint("observed-" + label)
         return observation
@@ -276,34 +290,90 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
 
     private func appearanceTapObservedControl(_ intent: String, from observation: AppearanceNativeObservation,
                                               in app: XCUIApplication) throws {
-        let candidates = observation.nodes.filter {
+        let inventoryCandidates = observation.nodes.filter {
             $0.mayActivate && $0.label == intent && $0.enabled &&
             $0.frame.width > 0 && $0.frame.height > 0 && observation.screen.contains($0.frame)
         }
+        // The retained Edit menu exposes a native Button. Resolve its current
+        // owning window and control; the earlier inventory is not a live handle.
+        let windows = app.windows.containing(.button, identifier: intent).allElementsBoundByIndex
+        let query = windows.count == 1
+            ? windows[0].buttons.matching(NSPredicate(format: "label == %@", intent)) : nil
+        let count = query?.count ?? 0
         record["pendingObservedControl"] = ["intent": intent, "sourceAttachment": observation.label,
             "bundleIdentifier": observation.bundle, "processID": observation.processID,
-            "candidateCount": candidates.count, "candidates": candidates.map { appearanceNodeJSON($0) }]
+            "inventoryCandidateCount": inventoryCandidates.count,
+            "liveWindowCount": windows.count, "candidateCount": count,
+            "bindingSource": "Current public Window and exact Button query"]
         try checkpoint("binding-actual-" + intent.lowercased())
-        try require(candidates.count == 1,
+        try require(windows.count == 1 && count == 1,
                     "The actual system snapshot does not uniquely expose the requested navigation control.")
-        let candidate = candidates[0]
+        let window = windows[0]
+        let liveQuery = try XCTUnwrap(query)
+        let element = liveQuery.element
+        let windowSnapshot = try window.snapshot()
+        let snapshot = try element.snapshot()
+        let frame = snapshot.frame
+        let windowFrame = windowSnapshot.frame
+        try require(snapshot.elementType == .button && snapshot.label == intent && snapshot.isEnabled &&
+                    snapshot.identifier.utf8.count <= 4096 && snapshot.label.utf8.count <= 4096 &&
+                    [frame.minX, frame.minY, frame.width, frame.height,
+                     windowFrame.minX, windowFrame.minY, windowFrame.width, windowFrame.height].allSatisfy { $0.isFinite } &&
+                    frame.width > 0 && frame.height > 0 &&
+                    windowFrame.width > 0 && windowFrame.height > 0 &&
+                    observation.screen.contains(frame) && windowFrame.contains(frame),
+                    "The actual system navigation control does not belong to its current visible window.")
+        let rawValue = snapshot.value
+        let value: Any
+        let kind: String
+        if let text = rawValue as? String {
+            try require(text.utf8.count <= 4096, "The actual system value exceeds the observation text bound.")
+            value = text
+            kind = "String"
+        } else if let number = rawValue as? NSNumber {
+            try require(number.doubleValue.isFinite, "The actual numeric system value is not finite.")
+            value = number
+            kind = "NSNumber"
+        } else if rawValue == nil {
+            value = NSNull()
+            kind = "absent"
+        } else {
+            throw ObservationFailure(description: "The actual system value has an unsupported observation type; the original AX remains retained.")
+        }
+        let candidate = AppearanceNativeNode(type: snapshot.elementType, identifier: snapshot.identifier,
+            label: snapshot.label, value: value, valueKind: kind, hasValue: rawValue != nil,
+            selected: snapshot.isSelected, enabled: snapshot.isEnabled, frame: frame,
+            path: [], ancestors: [])
+        let identityCheckStartedAt = widgetStateTimestamp()
         let currentPID = try studioObservedPID(app)
+        let identityCheckFinishedAt = widgetStateTimestamp()
         try require(Date() < deadline && app.state == .runningForeground &&
                     currentPID == observation.processID,
                     "The observed system control no longer belongs to the same foreground process.")
-        // Query only the actual observed role/identity, never an assumed role or
-        // a firstMatch alias. Unknown native presentation remains unobserved.
-        let query = app.descendants(matching: candidate.type).matching(
-            NSPredicate(format: "identifier == %@ AND label == %@", candidate.identifier, candidate.label))
-        try require(query.count == 1, "The snapshot-owned system navigation control became absent or ambiguous.")
-        let element = query.element
+        try require(liveQuery.count == 1, "The snapshot-owned system navigation control became absent or ambiguous.")
         try require(element.exists && element.isEnabled && element.isHittable &&
-                    element.frame == candidate.frame && element.isSelected == candidate.selected,
+                    element.frame == candidate.frame && element.isSelected == candidate.selected &&
+                    window.exists && window.frame == windowFrame,
                     "The actual system navigation control changed or is not safely hittable.")
+        var liveControl = appearanceNodeJSON(candidate)
+        liveControl["snapshotScope"] = "Current public Button query; path is relative to that snapshot root"
+        let liveWindow: [String: Any] = ["type": windowSnapshot.elementType.rawValue,
+            "identifier": windowSnapshot.identifier, "label": windowSnapshot.label,
+            "frame": widgetStateFrame(windowFrame)]
+        let binding: [String: Any] = ["intent": intent, "sourceInventoryAttachment": observation.label,
+            "bundleIdentifier": observation.bundle, "processID": currentPID,
+            "processIdentityCheckStartedAt": identityCheckStartedAt,
+            "processIdentityCheckFinishedAt": identityCheckFinishedAt,
+            "window": liveWindow, "control": liveControl,
+            "inventoryCandidateCount": inventoryCandidates.count,
+            "liveWindowCount": windows.count, "liveButtonCount": count]
+        var bindings = record["liveNavigationBindings"] as? [[String: Any]] ?? []
+        bindings.append(binding)
+        record["liveNavigationBindings"] = bindings
         var actions = record["navigationActions"] as? [[String: Any]] ?? []
         let action: [String: Any] = ["intent": intent, "sourceAttachment": observation.label,
-            "bundleIdentifier": observation.bundle, "processID": observation.processID,
-            "control": appearanceNodeJSON(candidate), "requestedAt": widgetStateTimestamp(),
+            "bundleIdentifier": observation.bundle, "processID": currentPID,
+            "control": liveControl, "currentWindow": liveWindow, "requestedAt": widgetStateTimestamp(),
             "requestedUptime": ProcessInfo.processInfo.systemUptime]
         actions.append(action)
         record["navigationActions"] = actions
@@ -1875,12 +1945,14 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
             }
             let screenFrame = springboard.frame
             var rows: [[String: Any]] = []
+            var observedElements: [(element: XCUIElement, frame: CGRect)] = []
             for element in candidates {
                 guard element.exists && element.isHittable else { continue }
                 let frame = element.frame
                 guard screenFrame.contains(frame) else { continue }
                 rows.append(["label": element.label, "value": element.value as? String ?? "",
                              "frame": widgetStateFrame(frame)])
+                observedElements.append((element, frame))
             }
             try require(rows.count <= 128 && rows.allSatisfy { ($0["label"] as? String ?? "").count <= 1024 },
                         "The actual gallery page evidence exceeded its finite observation bound.")
@@ -1903,9 +1975,36 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
                 "attachmentLabel": "widget-family-gallery-" + String(index)]
             pages.append(page); record["galleryPages"] = pages
             capture(springboard, "widget-family-gallery-" + String(index))
-            if selected {
+            var imageSelected = false
+            let exposedFamily = normalized.contains { value in
+                familyNames.contains { value == $0.lowercased() || value == $0.lowercased() + " widget" ||
+                    value == "widget, " + $0.lowercased() }
+            }
+            if !selected && normalized.contains("hanlin script") && !exposedFamily {
+                let namedPreviews = rows.indices.filter {
+                    (rows[$0]["label"] as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines).lowercased() ==
+                        "hanlin miniapps, hanlin script" && observedElements[$0].element.elementType == .button
+                }
+                if namedPreviews.count == 1, let previewIndex = namedPreviews.first,
+                   (rows[previewIndex]["value"] as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines).lowercased() == "widget" {
+                    let preview = observedElements[previewIndex]
+                    let observation = widgetFamilyPreviewTextObservation(
+                        preview.element, frame: preview.frame, sizeLabel: sizeLabel, familyNames: familyNames,
+                        galleryEnd: end, pageIndex: index)
+                    imageSelected = observation.selected
+                    pages[pages.count - 1]["previewTextObservation"] = observation.evidence
+                    pages[pages.count - 1]["accessibilitySelected"] = selected
+                    pages[pages.count - 1]["selected"] = selected || imageSelected
+                    record["galleryPages"] = pages
+                    try require(Date() < end && Date() < deadline, "The bounded actual gallery traversal did not offer this named family.")
+                }
+            }
+            if selected || imageSelected {
                 _ = try widgetFamilyUnique(springboard.buttons.matching(NSPredicate(format: "label MATCHES %@", "\\s*Add Widget\\s*")),
                                             "The observed named family page has no unique Add Widget control.")
+                if imageSelected {
+                    try require(Date() < end && Date() < deadline, "The bounded actual gallery traversal did not offer this named family.")
+                }
                 return
             }
             springboard.swipeLeft()
@@ -1913,6 +2012,139 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         throw ObservationFailure(description: "The actual gallery never exposed Hanlin Script and the requested family label; swipe count is not family evidence.")
     }
 
+
+    private static func widgetFamilyImageTextObservation(
+        _ png: Data, sizeLabel: String, familyNames: [String]
+    ) throws -> (matches: Bool, evidence: [String: Any]) {
+        guard !png.isEmpty && png.count <= 16 * 1024 * 1024 else {
+            return (false, ["outcome": "image-byte-bound"])
+        }
+        let request = VNRecognizeTextRequest()
+        request.revision = VNRecognizeTextRequestRevision3
+        request.recognitionLevel = .accurate
+        request.recognitionLanguages = ["en-US"]
+        request.automaticallyDetectsLanguage = false
+        request.usesLanguageCorrection = false
+        request.customWords = []
+        try VNImageRequestHandler(data: png, options: [:]).perform([request])
+        let observations = request.results ?? []
+        var evidence: [String: Any] = [
+            "revision": request.revision, "recognitionLevel": "accurate",
+            "recognitionLanguages": request.recognitionLanguages,
+            "automaticallyDetectsLanguage": request.automaticallyDetectsLanguage,
+            "usesLanguageCorrection": request.usesLanguageCorrection,
+            "customWords": request.customWords, "minimumConfidence": 0.90,
+            "observationCount": observations.count
+        ]
+        guard observations.count <= 128 else {
+            evidence["outcome"] = "observation-count-bound"
+            return (false, evidence)
+        }
+        var rows: [[String: Any]] = []
+        var recognizedFamilies = Set<String>()
+        var requestedMatch = false
+        for observation in observations {
+            guard let text = observation.topCandidates(1).first else { continue }
+            guard text.string.count <= 1024 else {
+                evidence["outcome"] = "recognized-text-bound"
+                evidence["rows"] = rows
+                return (false, evidence)
+            }
+            let frame = observation.boundingBox
+            rows.append(["text": text.string, "confidence": Double(text.confidence),
+                         "boundingBox": [Double(frame.minX), Double(frame.minY),
+                                         Double(frame.width), Double(frame.height)]])
+            let normalized = text.string.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+            for family in familyNames where normalized == family.lowercased() ||
+                normalized == family.lowercased() + " widget" {
+                recognizedFamilies.insert(family)
+                if family == sizeLabel && text.confidence >= 0.90 { requestedMatch = true }
+            }
+        }
+        let matches = requestedMatch && recognizedFamilies == Set([sizeLabel])
+        evidence["rows"] = rows
+        evidence["recognizedFamilies"] = recognizedFamilies.sorted()
+        evidence["matchesRequestedFamily"] = matches
+        evidence["outcome"] = matches ? "exact-family-text" : "no-unambiguous-family-text"
+        return (matches, evidence)
+    }
+
+    private func widgetFamilyPreviewTextObservation(
+        _ preview: XCUIElement, frame: CGRect, sizeLabel: String, familyNames: [String],
+        galleryEnd: Date, pageIndex: Int
+    ) -> (selected: Bool, evidence: [String: Any]) {
+        let label = "widget-family-gallery-" + String(pageIndex) + "-preview-text"
+        var evidence: [String: Any] = [
+            "source": "actual-generic-preview-image", "attachmentLabel": label,
+            "frame": widgetStateFrame(frame), "startedAt": widgetStateTimestamp(),
+            "startedUptime": ProcessInfo.processInfo.systemUptime, "selected": false
+        ]
+        func currentPreviewAttributes() -> (label: String, value: String, identifier: String, screen: CGRect)? {
+            guard preview.exists && preview.isHittable && preview.elementType == .button,
+                  preview.frame == frame else { return nil }
+            let screen = springboard.frame
+            let actualLabel = preview.label
+            let actualValue = preview.value as? String ?? ""
+            let identifier = preview.identifier
+            guard screen.contains(frame), identifier.count <= 1024,
+                  actualLabel.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() == "hanlin miniapps, hanlin script",
+                  actualValue.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() == "widget" else { return nil }
+            let named = springboard.buttons.matching(NSPredicate(
+                format: "label MATCHES[c] %@", "\\s*Hanlin MiniApps, Hanlin Script\\s*")).allElementsBoundByIndex
+            guard named.count <= 128 else { return nil }
+            let visibleCount = named.filter { element in
+                element.exists && element.isHittable && screen.contains(element.frame)
+            }.count
+            guard visibleCount == 1, preview.descendants(matching: .any).count == 0 else { return nil }
+            return (actualLabel, actualValue, identifier, screen)
+        }
+        guard Date() < galleryEnd && Date() < deadline, let before = currentPreviewAttributes(),
+              Date() < galleryEnd && Date() < deadline, let directory = runDirectory else {
+            evidence["outcome"] = "preview-or-deadline-not-admitted"
+            return (false, evidence)
+        }
+        evidence["previewLabel"] = before.label
+        evidence["previewValue"] = before.value
+        evidence["previewIdentifier"] = before.identifier
+        evidence["screenFrame"] = widgetStateFrame(before.screen)
+        let png = preview.screenshot().pngRepresentation
+        evidence["capturedAt"] = widgetStateTimestamp()
+        evidence["capturedUptime"] = ProcessInfo.processInfo.systemUptime
+        evidence["pngBytes"] = png.count
+        evidence["pngSHA256"] = SHA256.hash(data: png).map { String(format: "%02x", $0) }.joined()
+        guard !png.isEmpty && png.count <= 16 * 1024 * 1024 else {
+            evidence["outcome"] = "image-byte-bound"
+            return (false, evidence)
+        }
+        let attachment = XCTAttachment(data: png, uniformTypeIdentifier: "public.png")
+        attachment.name = label; attachment.lifetime = .keepAlways; add(attachment)
+        do {
+            try png.write(to: directory.appendingPathComponent(label + ".png"), options: .atomic)
+            guard Date() < galleryEnd && Date() < deadline else {
+                evidence["outcome"] = "deadline-before-recognition"
+                return (false, evidence)
+            }
+            let text = try Self.widgetFamilyImageTextObservation(png, sizeLabel: sizeLabel, familyNames: familyNames)
+            evidence["textObservation"] = text.evidence
+            evidence["recognizedAt"] = widgetStateTimestamp()
+            evidence["recognizedUptime"] = ProcessInfo.processInfo.systemUptime
+            guard Date() < galleryEnd && Date() < deadline, let after = currentPreviewAttributes(),
+                  after.label == before.label, after.value == before.value,
+                  after.identifier == before.identifier, after.screen == before.screen,
+                  Date() < galleryEnd && Date() < deadline else {
+                evidence["outcome"] = "stale-preview-or-late-recognition"
+                return (false, evidence)
+            }
+            evidence["postPreviewBindingMatched"] = true
+            evidence["outcome"] = text.matches ? "exact-family-image-observed" : "family-image-not-matched"
+            evidence["selected"] = text.matches
+            return (text.matches, evidence)
+        } catch {
+            evidence["outcome"] = "image-observation-error"
+            evidence["error"] = String(String(describing: error).prefix(1024))
+            return (false, evidence)
+        }
+    }
     private func removeWidgetFamily(named name: String) throws -> [String: Any] {
         let binding = try confirmWidgetFamily(named: name, label: "widget-family-cleanup-configuration")
         let container = try widgetFamilyContainer()
@@ -3057,8 +3289,9 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
             .write(to: directory.appendingPathComponent(filename), options: .atomic)
     }
 
-    private func capture(_ app: XCUIApplication, _ label: String) {
-        guard let directory = runDirectory else { return }
+    @discardableResult
+    private func capture(_ app: XCUIApplication, _ label: String) -> String? {
+        guard let directory = runDirectory else { return nil }
         let tree = app.state == .runningForeground ? app.debugDescription : "Observed application state: \(app.state.rawValue)"
         let text = XCTAttachment(string: tree)
         text.name = label + "-accessibility"; text.lifetime = .keepAlways; add(text)
@@ -3067,6 +3300,7 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         let image = XCTAttachment(screenshot: screenshot)
         image.name = label; image.lifetime = .keepAlways; add(image)
         try? screenshot.pngRepresentation.write(to: directory.appendingPathComponent(label + ".png"), options: .atomic)
+        return tree
     }
 
     private func firstButton(_ app: XCUIApplication, _ labels: [String]) -> XCUIElement {
@@ -3850,9 +4084,22 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
                 let remaining = try XCTUnwrap(field.value as? String, "The actual path field has no readable value after backward deletion.")
                 try require(remaining.count <= original.count && original.hasSuffix(remaining),
                             "The path field changed beyond the original suffix during clearing.")
-                for _ in remaining {
+                if !remaining.isEmpty {
                     try require(Date() < deadline, "The original Studio case deadline expired while clearing its observed path suffix.")
-                    field.typeKey(XCUIKeyboardKey.forwardDelete, modifierFlags: [])
+                    field.press(forDuration: 1.2)
+                    var selectAll = mini.menuItems["Select All"].firstMatch
+                    if !selectAll.exists { selectAll = mini.buttons["Select All"].firstMatch }
+                    if !selectAll.exists {
+                        let select = firstButton(mini, ["Select"])
+                        if select.exists && select.isHittable { select.tap() }
+                        selectAll = mini.menuItems["Select All"].firstMatch
+                        if !selectAll.exists { selectAll = mini.buttons["Select All"].firstMatch }
+                    }
+                    try tap(selectAll, "Select the exact observed path suffix using the native selection menu.")
+                    try require(field.value as? String == remaining,
+                                "The observed path suffix changed during native selection.")
+                    try require(Date() < deadline, "The original Studio case deadline expired while clearing its observed path suffix.")
+                    field.typeText(XCUIKeyboardKey.delete.rawValue)
                 }
             }
             try require(field.value as? String == "", "The actual path field did not become empty before replacement.")
@@ -4071,14 +4318,14 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         if !buttons && labels != ["On My iPad"] {
             // Folder names belong to File View cells; their label children are not the folder action.
             let fileViews = application.collectionViews.matching(identifier: "File View")
-                .allElementsBoundByAccessibilityElement.filter {
+                .allElementsBoundByIndex.filter {
                     $0.exists && $0.isEnabled && $0.isHittable
                 }
             guard fileViews.count == 1 else { return nil }
             let containerIdentifiers = labels.map { "\($0), Container" }
-            let containers = fileViews[0].cells.allElementsBoundByAccessibilityElement.filter { cell in
+            let containers = fileViews[0].cells.allElementsBoundByIndex.filter { cell in
                 guard cell.exists && cell.isEnabled && cell.isHittable else { return false }
-                let hasExactName = cell.staticTexts.matching(exact).allElementsBoundByAccessibilityElement
+                let hasExactName = cell.staticTexts.matching(exact).allElementsBoundByIndex
                     .contains { $0.exists && $0.isEnabled && $0.isHittable }
                 return labels.contains(cell.identifier) || containerIdentifiers.contains(cell.identifier) || hasExactName
             }
