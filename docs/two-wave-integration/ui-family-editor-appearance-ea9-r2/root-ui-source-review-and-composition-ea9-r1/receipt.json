@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "status": "ROOT_APPROVED_SOURCE_COMPOSITION_NATIVE_AND_COMPILER_NOT_RUN",
+  "reviewer": "/root",
+  "authors": [
+    "/root/w1_review_resume",
+    "/root/w2_source_resume"
+  ],
+  "base": "ea9a270e83114916486052be9ec7a290ceb92f05",
+  "sourcePath": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+  "beforeSHA256": "3b88d9158f913ed5a494b2962b45afe517d2b7521cd8a0fc5a3ea2456a8691da",
+  "composedSHA256": "300778f279b674d613a7e95f055969a7065ebbce5f649f494d741aeab5590a57",
+  "composedBytes": 381134,
+  "verifiedPackets": [
+    {
+      "packet": "family-preview-vision-b75b8d68-r2",
+      "manifestSHA256": "d579df8bcf7f88725106360c915d243c56585f1ea9aba76e3a870066b99f3a81",
+      "payloadCount": 20,
+      "payloadBytes": 333319
+    },
+    {
+      "packet": "w1-editor-rename-files-ea9a270e-candidate-r1",
+      "manifestSHA256": "77fda161a9a4fe8f995a2bb349c294503caa4b0f1dd9b0c053d32efcc7f4f605",
+      "payloadCount": 10,
+      "payloadBytes": 778547
+    },
+    {
+      "packet": "w1-appearance-live-menu-ea9a270e-candidate-r1",
+      "manifestSHA256": "535b851e67164f6c836ca5b807f318e74788d7e0e0dbd75bd628fcfe670efa34",
+      "payloadCount": 7,
+      "payloadBytes": 780332
+    },
+    {
+      "packet": "independent-w2-editor-rename-files-ea9-r1",
+      "manifestSHA256": "ebc0484828a08afa91fa47a7a909a3e243169cc5907b8588c49f56db69265611",
+      "payloadCount": 5,
+      "payloadBytes": 42271
+    }
+  ],
+  "individualReviews": [
+    {
+      "packet": "family-preview-vision-b75b8d68-r2",
+      "standaloneSHA256": "dd2573912ecb82a9a5e802321afa7046d152f89a3513b9a85c08b2e7b77dc411",
+      "changedOriginalFunctions": [
+        "openWidgetFamilyGallery"
+      ],
+      "newFunctions": [
+        "widgetFamilyImageTextObservation",
+        "widgetFamilyPreviewTextObservation"
+      ],
+      "hunks": 4,
+      "wholeInverse": true
+    },
+    {
+      "packet": "w1-editor-rename-files-ea9a270e-candidate-r1",
+      "standaloneSHA256": "478428f23c93bca520d4ff28e4248eeed1cd5ca78fd16d4c18804c3852edaf90",
+      "changedOriginalFunctions": [
+        "studioReplaceText",
+        "studioVisibleFilesControl"
+      ],
+      "newFunctions": [],
+      "hunks": 2,
+      "wholeInverse": true
+    },
+    {
+      "packet": "w1-appearance-live-menu-ea9a270e-candidate-r1",
+      "standaloneSHA256": "d67a1a95f16ea6a229353f38123827cf502e82dff31d5141106bae7a025ab4d0",
+      "changedOriginalFunctions": [
+        "appearanceObserve",
+        "appearanceTapObservedControl",
+        "capture"
+      ],
+      "newFunctions": [],
+      "hunks": 5,
+      "wholeInverse": true
+    }
+  ],
+  "wholeFileForwardAndReverseExact": true,
+  "all52OriginalTestBodiesExact": true,
+  "unchangedOriginalFunctions": 213,
+  "changedOriginalFunctions": [
+    "appearanceObserve",
+    "appearanceTapObservedControl",
+    "openWidgetFamilyGallery",
+    "capture",
+    "studioReplaceText",
+    "studioVisibleFilesControl"
+  ],
+  "newFunctions": [
+    "widgetFamilyImageTextObservation",
+    "widgetFamilyPreviewTextObservation"
+  ],
+  "activityUUIDGuardPreserved": true,
+  "editorIndependentPeerReceiptSHA256": "9d57388cffdf1ddfba59db978a3f91bc6133a90bca4a0026e5e62a50a9bc5243",
+  "sourceReview": {
+    "OCR": "Original typed accessibility success path, 35-second/12-page gallery, 420-second case, provider checks and own captures remain. Fallback requires the unique actual generic Hanlin Script preview, unmodified own screenshot bytes, exact single high-confidence family and unchanged current binding before/after inside original deadlines. Same PNG bytes are hashed, attached, written and classified. Caller rejects every late fallback before another swipe.",
+    "Editor": "Exact two-helper candidate and independent peer review checked. Three Files arrays resolve current index-based entries under all original owner/exact identity/uniqueness checks. A nonempty original validated path suffix uses existing public selection strategy, one Delete, mandatory empty and exact final value guards.",
+    "Appearance": "All original raw captures and complete inventory retained. PID comes from the exact captured AX with its own capture interval. Current owning Window and exact Button supply separate fresh live binding. Original fresh PID/foreground/deadline/uniqueness/enabled/hittable/frame checks and single tap remain. No inferred menu disappearance cause, reopen, retry or fallback.",
+    "Scope": "These are native acceptance harness repairs; no test body, selector, runtime engine, allowance, product API or success criterion was removed."
+  },
+  "pending": [
+    "Offline classification of exact own retained images",
+    "Installed Apple SDK whole52 compilation",
+    "Original affected native acceptance routes"
+  ],
+  "execution": {
+    "tests": 0,
+    "compilers": 0,
+    "OCR": 0,
+    "native": 0,
+    "dispatch": 0
+  },
+  "atUTC": "2026-11-28T23:00:24.075188+00:00"
+}

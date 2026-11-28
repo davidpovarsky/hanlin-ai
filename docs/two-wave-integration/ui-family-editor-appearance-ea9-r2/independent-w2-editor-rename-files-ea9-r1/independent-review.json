@@ -1,0 +1,121 @@
+{
+  "base": "ea9a270e83114916486052be9ec7a290ceb92f05",
+  "candidateBytes": 366850,
+  "candidateSHA256": "478428f23c93bca520d4ff28e4248eeed1cd5ca78fd16d4c18804c3852edaf90",
+  "evidenceAssessment": {
+    "files": {
+      "actualApplicationPID": 67330,
+      "earlierPNG": "1916EA6D-A765-427B-838B-5F225A1FDF5A.png",
+      "laterAX": [
+        "14A1D052-9A16-4DF4-B3CB-63C05905B0DB.txt",
+        "1D7E08D7-7AEA-4F20-A087-2B73AD039225.txt"
+      ],
+      "observed": "The original log records a successful On My iPad location tap, then No matches found for Identity Binding on the accessibility-bound File View query. The later own AX exposes selected On My iPad, a File View collection, and the exact Hanlin MiniApps, Container cell/child.",
+      "remoteFileProviderPID": 73346,
+      "visualLimit": "The independently viewed 1916EA6D PNG is named studio-files-presented-provider and shows the earlier Recents presentation. It is not a screenshot of the later On My iPad directory; the latter finding is attributed to the later own AX and operation log."
+    },
+    "rename": {
+      "expo": {
+        "ax": "75422A03-424C-4715-9EDD-68BC042C697C.txt",
+        "pid": 58099,
+        "png": "8DCD4B9F-404B-4327-8133-2593AD1B46F5.png",
+        "pngSHA256": "3eca9613a0b551db4222e98e2c73dae8d573d569a21f47ce51f69f991347c204"
+      },
+      "nativescript": {
+        "ax": "A472F16D-191E-44C7-A1EB-0D65B3169DB5.txt",
+        "pid": 74503,
+        "png": "2D75B343-A066-4D2C-B13E-23F3F5D408AA.png",
+        "pngSHA256": "5b63264b4bac693481d8ad37331ae49ca465ddac23a0045bf86b83304ec10f20"
+      },
+      "observed": "Independently viewed both exact own final PNGs: Rename or move alert displays .ts and a visible keyboard. Their own AX records the Relative path field as .ts, Keyboard Focused. Original method logs show three forwardDelete calls before the unchanged mandatory empty-field failure.",
+      "run": 46181383200,
+      "source": "The original and current shipping Studio blob is exactly 28058e1a; the path field uses a plain String binding with capitalization/autocorrection disabled. No formatter or product suffix-restoration cause is established."
+    }
+  },
+  "independentChecks": {
+    "actualGitObjectsRead": [
+      {
+        "bytes": 365889,
+        "commit": "ea9a270e83114916486052be9ec7a290ceb92f05",
+        "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+        "sha256": "3b88d9158f913ed5a494b2962b45afe517d2b7521cd8a0fc5a3ea2456a8691da"
+      },
+      {
+        "bytes": 363167,
+        "commit": "3e987a59a92a129de24f94b9873966749629d59a",
+        "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+        "sha256": "736b62f9f5c9017556dedd368fa488181295d8e2855d425c05de64c8c6301c13"
+      },
+      {
+        "bytes": 34641,
+        "commit": "ea9a270e83114916486052be9ec7a290ceb92f05",
+        "path": "HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift",
+        "sameAtOriginal3e": true,
+        "sha256": "28058e1a2b8189a16e6a517d20e64db7ff76c9aebc6ddc120cde16963baa8c4c"
+      }
+    ],
+    "allOriginalCaseBodiesAssertionsSelectorsBoundsUnchanged": true,
+    "candidatePayloadsRehashed": 10,
+    "changedHelpers": [
+      "studioReplaceText",
+      "studioVisibleFilesControl"
+    ],
+    "filesOuter12SecondWaitUnchanged": true,
+    "functionSections": 219,
+    "oldRunToBaseChangedHelperBodiesEqual": true,
+    "originalAttachmentManifest": {
+      "bytes": 99636,
+      "crc32": "56cd5582",
+      "ownCaseDeviceTimestampRows": 8,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-editor-appearance-3e987a59-terminal-r1/selected-core-r1/editor/artifact-selected-members/paired-product/paired-attachments/manifest.json",
+      "sha256": "e8409f840e4b11294ddb6c9fa39c0f9a71ae5c5d41f0e578d108d0385cefb3f0"
+    },
+    "originalMediaSHAAndCRCRows": 8,
+    "originalMethodLogsSHAAndExactExcerpts": 3,
+    "originalTestSectionsPreserved": 52,
+    "otherUnchangedHelperSections": 165,
+    "patchForwardAndReverseWholeFile": true,
+    "wholeTwoHelperReplacementInverse": true
+  },
+  "limitations": [
+    "No candidate compile, tests, native selection or Files navigation executed by this review.",
+    "Public API/source compatibility is not an installed-SDK compile result.",
+    "The old run retains actual failures; these amendments do not retroactively change them.",
+    "No separately retained compiled whole-UI hash exists for the original run; attribution is actual Git source plus the retained tracked-overlay boundary.",
+    "No app production defect, TypeScript completion fix, Home-window fix, or Appearance state-transition result is claimed.",
+    "The native menu strategy is already used by the original ordinary editor helper, but successful use for this rename alert remains unobserved."
+  ],
+  "manifestSHA256": "77fda161a9a4fe8f995a2bb349c294503caa4b0f1dd9b0c053d32efcc7f4f605",
+  "patchSHA256": "63f37fac2f5356e1cc48f3d51da8dc75abec4dea8a45ac46a5b6fe394a89c77b",
+  "publicAPIAuthorities": [
+    {
+      "supports": "Index-bound query result semantics.",
+      "url": "https://developer.apple.com/documentation/xcuiautomation/xcuielementquery/allelementsboundbyindex.md"
+    },
+    {
+      "supports": "Accessibility-element-bound query result semantics.",
+      "url": "https://developer.apple.com/documentation/xcuiautomation/xcuielementquery/allelementsboundbyaccessibilityelement.md"
+    },
+    {
+      "supports": "Public press-and-hold operation.",
+      "url": "https://developer.apple.com/documentation/xcuiautomation/xcuielement/press(forduration:).md"
+    },
+    {
+      "supports": "Public text injection requires keyboard focus.",
+      "url": "https://developer.apple.com/documentation/xcuiautomation/xcuielement/typetext(_:).md"
+    }
+  ],
+  "reviewedCandidate": "w1-editor-rename-files-ea9a270e-candidate-r1",
+  "reviewer": "w2_source_resume",
+  "schema": 1,
+  "scope": "Independent source, own-case evidence, public API and preservation review only; no tests, compile, native run, acquisition, dispatch, product edit, or root worktree mutation.",
+  "sourceAssessment": {
+    "currentIndexFiles": "Exactly three arrays in the existing folder branch change to index-bound results. Application-state, exact File View, one visible owner, existing/enabled/hittable cell, exact label/identifier/container identity, and one matching container remain byte-exact. The location/button branch and studioTapFilesControl 12-second wait remain exact.",
+    "nativeSelection": "Only a nonempty, validated suffix enters the new sequence. The press/Select/Select All core equals the already existing ordinary-editor branch after indentation. The candidate requires the suffix remain unchanged during selection, rechecks the original case deadline, deletes once, and retains the mandatory empty-field and exact typed-value checks before existing caller Save operations.",
+    "noBlockerFound": true,
+    "potentialSideEffects": "Index-bound handles re-resolve by current query position and do not guarantee an atomic immutable identity across an asynchronous directory reorder. No such reorder or new wrong-folder selection is established by these records. The exact predicates and unique owner/container checks remain in place; positive native navigation must be observed.",
+    "selectionFailClosed": "Missing menu, unsuccessful selection, incomplete deletion or unexpected field changes fail the original/new guard; there is no fallback that accepts the suffix or omits exact replacement. The 12-second menu wait uses the existing tap helper bounded by the original case deadline; no case allowance is increased."
+  },
+  "sourcePath": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+  "status": "APPROVED_SOURCE_ONLY_NATIVE_NOT_RUN"
+}

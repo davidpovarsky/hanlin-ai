@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "status": "ROOT_ACCEPTED_ACTUAL_ORIGINAL_SDK13_D_WITH_QUALIFIED_HOST188_REUSE",
+  "reviewer": "/root",
+  "actualExecutionSource": "3eaebd50ba5cb52976c96c4313910c40e8fcaa89",
+  "actualReceiptSHA256": "a2413c69776af7cb5c5bc0d037a552f4cf1405008a0937def5bfd1ceb2f6015a",
+  "rootExecutionReleaseSHA256": "cd8661a2611690373c155b16aef76371629261b8f8067f4a0dd0863439c82a88",
+  "originalPhases": 13,
+  "allActualPhaseLogsRehashed": true,
+  "actualElapsedSeconds": 76.555336,
+  "actualSourceInputsRehashed": 396,
+  "packedSDKFileRowsCompared": 25706,
+  "payloadRowsCompared": 28810,
+  "changedPayloadRows": 3,
+  "unchangedPayloadRows": 28807,
+  "archivePermissionChanges": 0,
+  "archiveSHA256": "0e199cf6dc8dac8bb2281962c39411f6bc266474e5ecd5cae35b2140d65412f2",
+  "archiveBytes": 81905759,
+  "canonicalArchiveExact": true,
+  "sdkManifestSHA256": "fd8a678b132b5cf77196f48b4b35d579de49d48d6e43fc9a006793f7b09da7f0",
+  "actualHost188Source": "6b5a334522e4229919667ad505edf2f537334fdf",
+  "actualHost188ReceiptSHA256": "f2b8100cd7c02a6f582f217ec8193f2c276fabfba8dce4fbaa0c4f108ff2a312",
+  "newHost188Invocations": 0,
+  "protectedBeforeAfterIdentityExact": true,
+  "retainedEarlierPreparationStops": [
+    "root status pending gate",
+    "transport preparation error with no launcher",
+    "original capacity guard stop bab305fc with zero SDK invocations"
+  ],
+  "limits": [
+    "This is actual SDK13 execution on D only.",
+    "Later reconstructed UI f59afcdc and Activity fixture remain separate source changes awaiting compiler/native gates.",
+    "Host188 result is reused from actual6b, never relabeled as a new execution.",
+    "Both full project waves remain open."
+  ],
+  "atUTC": "2026-11-28T23:16:28.697908+00:00"
+}
