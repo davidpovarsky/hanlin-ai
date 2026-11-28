@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "84dd7c19332b5f964155f2ff477b9260dff5bd59",
+  "sourceCommit": "e0c5352b0936270223737a99e57beb6179e04859",
   "snapshotIdentity": "Base commit plus exact current hashes; uncommitted audit sources are listed separately",
   "uncommittedSourcePaths": [],
   "status": "IN_PROGRESS_SOURCE_AUDIT",
@@ -248,7 +248,7 @@
     },
     {
       "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedWidget.swift",
-      "sha256": "1bf7298edbf4e6a2ef944a3633fbd2377e128aa883e042a7ac962d283e9376eb"
+      "sha256": "52775dad27e20ee143980c25907c39b1ff81ffe2d877fb7e4c543ad5aab5f229"
     },
     {
       "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift",
@@ -1094,9 +1094,9 @@
     },
     "nativePresentationExecutor": {
       "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
-      "line": 161,
+      "line": 162,
       "anchor": "public enum HanlinNativePresentationExecutor",
-      "sha256": "ca7075fc599298a1ac9503579a054e3b9360fa37549f4610ce9735eec1fa3e56"
+      "sha256": "220f3a26e9dc522b89b901a92ede2f327160cd8d425d9c4a2951a22e3af522b6"
     },
     "nativePresentationView": {
       "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
@@ -1166,9 +1166,9 @@
     },
     "scriptWidgetLiveActivity": {
       "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptWidgetLiveActivity.swift",
-      "line": 144,
+      "line": 145,
       "anchor": "public enum HanlinScriptWidgetLiveActivityController",
-      "sha256": "f40b60003098bf094772ee7720a9d5a0df043d10a6a03b5b4c6ddc2373749b91"
+      "sha256": "4ec2b6886d91c24cea2a6732656811bf841fcd6f5823690964a100a87a215fc2"
     },
     "scriptWidgetActivityRenderer": {
       "file": "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinScriptingWidgets.swift",
