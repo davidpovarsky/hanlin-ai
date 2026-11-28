@@ -1,0 +1,43 @@
+{
+  "scope": "Primary Apple semantics and retained installed declarations; no candidate compile or native execution.",
+  "appleWidgetExecution": {
+    "url": "https://developer.apple.com/documentation/widgetkit/adding-interactivity-to-widgets-and-live-activities.md",
+    "retrievedRef": "turn251766749view0",
+    "lines": [
+      62,
+      67,
+      68
+    ],
+    "shortQuote": "the system performs the app intent in the app’s process.",
+    "qualification": "The documented LiveActivityIntent process requirement applies independently of the original openAppWhenRun=false declaration. It is a source-level routing defect, not a retained callback-process trace."
+  },
+  "widgetTarget": {
+    "url": "https://developer.apple.com/documentation/appintents/intentexecutiontargets/widgetkitextension.md",
+    "retrievedRef": "turn376217097view2",
+    "declaration": "static var widgetKitExtension: IntentExecutionTargets { get }",
+    "availability": "iOS/iPadOS/macOS 27.0",
+    "implementationBoundary": "The two new wrappers declare allowedExecutionTargets only under #if os(iOS); the package already targets iOS27. No macOS26 strong target guarantee is claimed."
+  },
+  "supportedModes": {
+    "url": "https://developer.apple.com/documentation/appintents/appintent/supportedmodes.md",
+    "retrievedRef": "turn376217097view1",
+    "backgroundURL": "https://developer.apple.com/documentation/appintents/intentmodes/background.md",
+    "backgroundRef": "turn376217097view0",
+    "availability": "iOS/iPadOS/macOS26.0",
+    "implementation": "Only the two new wrapper identities use supportedModes.background. Original generic declarations and behavior remain exact."
+  },
+  "localSDK": {
+    "receiptPath": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/appintents-execution-targets-local27-r1/receipt.json",
+    "receiptSHA256": "7a3fef81dbfbfec47a448f12c616980a316a12e0cceab5bc114c6908c8cc7bbb",
+    "interfaceSHA256": "21e7c17d0a1629940444f303bb6ea8c77f88a4fd9c7f0a5009851f44e412205f",
+    "toolchain": "Xcode27.0/27A266a; SDK27.0; Swift6.4.0.34.1",
+    "qualification": "Read-only public interface; neither candidate compilation nor hosted27.2 acceptance."
+  },
+  "contextPolicy": {
+    "ordinary": "Expo or ScriptWidget, no native presentation, and absent or Boolean false liveActivity marker.",
+    "rejected": "Legacy engine, any native presentation, Boolean true or malformed/null liveActivity marker. Mutable parameters are revalidated inside the real perform entry point before host configuration access.",
+    "fallback": "Explicit native presentation or Boolean true Live Activity context retains the original generic intent. Other wrapper rejection retains a disabled control; it never falls back to the generic app-process intent.",
+    "hostAndNativeBuilder": "Declared host-action precedence and supplied nativeActionBuilder precedence remain unchanged.",
+    "sideEffects": "Plain Swift delegation retains the exact original executor, nonce/value behavior, timeline reload, and ScriptWidget LiveActivityController.refresh/ControlCenter calls. This does not establish cross-process Activity refresh success."
+  }
+}

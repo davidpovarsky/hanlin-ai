@@ -1,0 +1,100 @@
+    func testMiniAppsPlacedWidgetRetainsLastGoodAfterRealFailureAndRecovers() throws {
+        continueAfterFailure = false
+        executionTimeAllowance = 420
+        deadline = Date().addingTimeInterval(420)
+        let runID = UUID().uuidString.lowercased()
+        let instanceName = "Recovery-" + runID
+        let documents = try XCTUnwrap(FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first)
+        let root = documents.appendingPathComponent("HanlinSystemSurfaceObservation", isDirectory: true)
+        let directory = root.appendingPathComponent(runID, isDirectory: true)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        exchange = root
+        runDirectory = directory
+        record = ["schema": 1, "runID": runID, "engine": "expo", "surface": "widgetRecovery",
+                  "fixtureTitle": "Interactive Widget Matrix", "instanceName": instanceName,
+                  "expectedFamily": "systemMedium", "status": "RUNNING", "test": name,
+                  "startedAt": timestamp(), "phase": "preparing"]
+        try checkpoint("preparing")
+        defer {
+            capture(mini, "widget-final-mini")
+            capture(springboard, "widget-final-system")
+            record["finishedAt"] = timestamp()
+            try? writeJSON(record, filename: "case.json")
+            try? checkpoint("finished")
+        }
+        do {
+            mini.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+            mini.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
+            mini.launch()
+            try importMatrixWidgetAndCreateInstance(named: instanceName)
+            capture(mini, "widget-created-instance")
+            try checkpoint("widget-installed")
+            let identity = try response("identity.json", timeout: 25)
+            try require(identity["status"] as? String == "READY",
+                        "The observer must bind the actual current Matrix program and fresh instance.")
+            record["installedIdentity"] = identity
+            try placeMatrixWidget(selecting: instanceName)
+            let baselineText = springboard.staticTexts["Matrix count: 0"].firstMatch
+            let fail = springboard.buttons["Fail refresh"].firstMatch
+            let recover = springboard.buttons["Recover"].firstMatch
+            try require(baselineText.waitForExistence(timeout: bounded(30)) &&
+                        fail.exists && recover.exists && fail.isHittable && recover.isHittable,
+                        "The actual placed Matrix must expose its zero-count layout and both authored controls.")
+            try require(mini.state == .notRunning, "The widget test must begin with the MiniApps host terminated.")
+            record["placedWidgetObserved"] = true
+            record["visibleCount"] = 0
+            capture(springboard, "widget-before-failure")
+            try checkpoint("widget-baseline")
+            let baseline = try response("widget-baseline.json", timeout: 30)
+            try require(baseline["status"] as? String == "READY",
+                        "An actual verified last-good render for this current configuration is required.")
+            record["baseline"] = baseline
+            try checkpoint("before-widget-failure")
+            let armed = try response("widget-armed.json", timeout: 15)
+            try require(armed["status"] as? String == "READY", "The real log observation was not armed.")
+            try tap(fail, "Tap Fail refresh on the genuine placed WidgetKit widget.")
+            record["failActionObserved"] = true
+            try checkpoint("widget-failure-requested")
+            let failure = try response("widget-failure.json", timeout: 60)
+            try require(failure["status"] as? String == "RETAINED_AFTER_REAL_FAILURE",
+                        "Unchanged UI alone is insufficient: the actual extension must report a matching failed-render fallback.")
+            try require(baselineText.exists && recover.exists && mini.state == .notRunning,
+                        "The last-good layout and Recover control must remain visible without opening MiniApps.")
+            record["failure"] = failure
+            capture(springboard, "widget-after-real-failure")
+            let retryAfter = try XCTUnwrap(failure["retryAfter"] as? NSNumber).doubleValue
+            try require(retryAfter.isFinite && retryAfter > 0,
+                        "The real authored callback did not provide its finite recovery boundary.")
+            var hostStarted = false
+            let remaining = max(0, retryAfter / 1000 - Date().timeIntervalSince1970) + 2
+            try require(wait(min(95, remaining)) {
+                if self.mini.state != .notRunning { hostStarted = true }
+                return Date().timeIntervalSince1970 * 1000 >= retryAfter + 250
+            }, "The authored temporary failure window did not reach its recovery boundary.")
+            try require(!hostStarted && mini.state == .notRunning && baselineText.exists,
+                        "The host must remain terminated and passive time expiry must not substitute for the observed recovery action.")
+            try checkpoint("before-widget-recovery")
+            let ready = try response("widget-recovery-ready.json", timeout: 15)
+            try require(ready["status"] as? String == "READY",
+                        "The same failed state and last-good layout must still precede Recover.")
+            try tap(recover, "Tap the original Recover callback on the retained WidgetKit layout.")
+            record["recoverActionObserved"] = true
+            let recoveredText = springboard.staticTexts["Matrix count: 2"].firstMatch
+            try require(recoveredText.waitForExistence(timeout: bounded(40)) && mini.state == .notRunning,
+                        "The actual Recover callback must publish and display the new count without launching the host.")
+            record["visibleRecoveredCount"] = 2
+            capture(springboard, "widget-after-recovery")
+            try checkpoint("widget-recovery-requested")
+            let completion = try response("completion.json", timeout: 25)
+            try require(completion["status"] as? String == "EXECUTED_PASS" &&
+                        completion["sameGeneration"] as? Bool == true &&
+                        completion["family"] as? String == "systemMedium",
+                        "The actual medium-family failure and recovery must retain the exact installation/generation/settings.")
+            record["observerCompletion"] = completion
+            record["status"] = "EXECUTED_PASS"
+        } catch {
+            record["status"] = "FAILED"
+            record["reason"] = String(describing: error)
+            throw error
+        }
+    }
