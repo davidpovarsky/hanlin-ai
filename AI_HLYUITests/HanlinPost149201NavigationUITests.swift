@@ -133,6 +133,62 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         add(image)
     }
 
+    private func attachWindowState(_ name: String, application: XCUIApplication? = nil) {
+        let application = application ?? app
+        let screen = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        screen.name = name
+        screen.lifetime = .keepAlways
+        add(screen)
+        let hierarchy = XCTAttachment(string:
+            "Window frames: \(application.windows.allElementsBoundByIndex.map(\.frame))\n"
+            + application.debugDescription)
+        hierarchy.name = name + "-frames-and-hierarchy"
+        hierarchy.lifetime = .keepAlways
+        add(hierarchy)
+    }
+
+    private func tapOSSetting(_ label: String, in settings: XCUIApplication) throws {
+        attachWindowState("ipad-settings-before-\(label)", application: settings)
+        let element = settings.descendants(matching: .any)
+            .matching(NSPredicate(format: "label == %@", label)).firstMatch
+        let ready = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "exists == true AND hittable == true AND enabled == true"),
+            object: element)
+        let result = XCTWaiter.wait(for: [ready], timeout: 10)
+        if result != .completed {
+            attachWindowState("ipad-settings-missing-\(label)", application: settings)
+        }
+        let control = try XCTUnwrap(result == .completed ? element : nil,
+            "The documented Settings control must match its actual OS label: \(label)")
+        control.tap()
+    }
+
+    private func resizeOSWindow(to corner: CGPoint, compact: Bool, name: String) {
+        let window = app.windows.firstMatch
+        let frame = window.frame
+        attachWindowState(name + "-before-corner-drag")
+        XCTAssertGreaterThan(frame.width, 100)
+        XCTAssertGreaterThan(frame.height, 100)
+        let origin = window.coordinate(withNormalizedOffset: .zero)
+        let start = origin.withOffset(CGVector(dx: frame.width - 6, dy: frame.height - 6))
+        let end = origin.withOffset(CGVector(
+            dx: corner.x - frame.minX - 6, dy: corner.y - frame.minY - 6))
+        let geometry = XCTAttachment(string:
+            "Original window: \(frame)\nRequested physical corner: \(corner)\n"
+            + "Gesture begins 6 points inside the measured bottom-right corner.")
+        geometry.name = name + "-physical-drag-geometry"
+        geometry.lifetime = .keepAlways
+        add(geometry)
+        start.press(forDuration: 0.2, thenDragTo: end)
+        let resized = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            let width = window.frame.width
+            return width > 0 && (compact ? width < 700 : width >= 700)
+        }, object: nil)
+        let result = XCTWaiter.wait(for: [resized], timeout: 15)
+        attachWindowState(name + "-after-corner-drag")
+        XCTAssertEqual(result, .completed, "The OS must resize the actual app window")
+    }
+
     private func exerciseDestinations(hebrew: Bool, temporary: Bool = false) {
         launch(hebrew: hebrew)
         assertWindowFilled("hanlin-root-content")
@@ -151,6 +207,7 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         XCTAssertTrue(editor.isHittable)
         editor.tap()
         editor.typeText(draft)
+        attachWindowState(hebrew ? "post149201-keyboard-and-composer-he" : "post149201-keyboard-and-composer-en")
 
         openSidebar()
         tap("hanlin-settings-tab")
@@ -192,6 +249,66 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         exerciseDestinations(hebrew: true)
     }
 
+    /// Real iPadOS Windowed Apps, not an injected width or trait collection.
+    /// https://support.apple.com/guide/ipad/ipad08c9970c/ipados
+    func testIPadWindowedAppsKeepsHebrewSidebarAndDraftAcrossRealResize() throws {
+        XCTAssertEqual(UIDevice.current.userInterfaceIdiom, .pad, "Run this selector only on the owned iPad")
+        XCTAssertNil(ProcessInfo.processInfo.environment["HANLIN_SIMULATE_CONTAINER_WIDTH"])
+        XCTAssertNil(app.launchEnvironment["HANLIN_SIMULATE_CONTAINER_WIDTH"])
+        XCUIDevice.shared.orientation = .portrait
+        let settings = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
+        settings.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        settings.launch()
+        defer { settings.terminate() }
+        try tapOSSetting("Multitasking & Gestures", in: settings)
+        try tapOSSetting("Windowed Apps", in: settings)
+        attachWindowState("ipad-settings-windowed-apps-selected", application: settings)
+        settings.terminate()
+
+        launch(hebrew: true)
+        let originalFrame = app.windows.firstMatch.frame
+        XCTAssertGreaterThanOrEqual(originalFrame.width, 700)
+        let reveal = app.descendants(matching: .any)["hanlin-sidebar-reveal"].firstMatch
+        XCTAssertFalse(reveal.exists, "The initial wide iPad must use native split navigation")
+        resizeOSWindow(to: CGPoint(
+            x: originalFrame.minX + min(560, originalFrame.width * 0.6),
+            y: originalFrame.minY + originalFrame.height * 0.8),
+            compact: true, name: "ipad-hebrew-wide-to-narrow")
+        XCTAssertTrue(reveal.waitForExistence(timeout: 10))
+
+        // The ordinary relaunch must retain the real OS window size.
+        // Reuse the original Settings/Library routes and exact draft assertions.
+        exerciseDestinations(hebrew: true)
+        XCTAssertLessThan(app.windows.firstMatch.frame.width, 700)
+        XCTAssertTrue(reveal.exists)
+        let draft = try XCTUnwrap(editor.value as? String)
+        XCTAssertFalse(draft.isEmpty)
+        openSidebar()
+        let library = app.descendants(matching: .any)["hanlin-compact-conversation-library"].firstMatch
+        XCTAssertTrue(library.waitForExistence(timeout: 10))
+        let narrowFrame = app.windows.firstMatch.frame
+        XCTAssertEqual(library.frame.maxX, narrowFrame.maxX, accuracy: 3,
+                       "The actual narrow Hebrew iPad must reveal history from the right")
+        XCTAssertLessThan(library.frame.width, narrowFrame.width * 0.9)
+        XCTAssertTrue(app.buttons["hanlin-sidebar-profile"].firstMatch.isHittable)
+        XCTAssertTrue(app.buttons["hanlin-settings-tab"].firstMatch.isHittable)
+        attachWindowState("ipad-narrow-hebrew-sidebar-profile-and-settings")
+        tap("hanlin-history-done")
+        XCTAssertEqual(editor.value as? String, draft)
+
+        resizeOSWindow(to: CGPoint(x: originalFrame.maxX, y: originalFrame.maxY),
+                       compact: false, name: "ipad-hebrew-narrow-to-original-wide")
+        XCTAssertTrue(reveal.waitForNonExistence(timeout: 10),
+                      "Wide iPad must restore native split navigation, without compact reveal")
+        openSidebar()
+        XCTAssertTrue(app.buttons["hanlin-sidebar-profile"].firstMatch.isHittable)
+        XCTAssertTrue(app.buttons["hanlin-settings-tab"].firstMatch.isHittable)
+        XCTAssertTrue(editor.waitForExistence(timeout: 10))
+        XCTAssertEqual(editor.value as? String, draft, "OS resizing must preserve the original conversation draft")
+        assertWindowFilled("hanlin-root-content")
+        attachWindowState("ipad-restored-wide-native-sidebar-and-preserved-draft")
+    }
+
     private func assertTemporaryMode(file: StaticString = #filePath, line: UInt = #line) {
         let toggle = app.buttons["hanlin-temporary-chat-toggle"].firstMatch
         XCTAssertTrue(toggle.waitForExistence(timeout: 10), file: file, line: line)
@@ -199,6 +316,120 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
                        file: file, line: line)
         XCTAssertTrue(app.descendants(matching: .any)["hanlin-temporary-chat-mode"].firstMatch.exists,
                       file: file, line: line)
+    }
+
+    private struct UpgradedStoreInput {
+        let storeID: UUID
+        let chatID: UUID
+        let title: String
+        let modelIndex: Int
+        let modelID: UUID
+        let modelName: String
+        let originalDraft: String
+    }
+
+    private func requiredUpgradeInput(_ name: String, allowsEmpty: Bool = false) throws -> String {
+        let value = try XCTUnwrap(ProcessInfo.processInfo.environment[name],
+            "The original-store runner must supply TEST_RUNNER_\(name)")
+        if !allowsEmpty {
+            XCTAssertFalse(value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, name)
+        }
+        return value
+    }
+
+    private func upgradedStoreInput() throws -> UpgradedStoreInput {
+        let original = UpgradedStoreInput(
+            storeID: try XCTUnwrap(UUID(uuidString: try requiredUpgradeInput("HANLIN_UPGRADE_STORE_ID"))),
+            chatID: try XCTUnwrap(UUID(uuidString: try requiredUpgradeInput("HANLIN_UPGRADE_CHAT_ID"))),
+            title: try requiredUpgradeInput("HANLIN_UPGRADE_CHAT_TITLE"),
+            modelIndex: try XCTUnwrap(Int(try requiredUpgradeInput("HANLIN_UPGRADE_MODEL_INDEX"))),
+            modelID: try XCTUnwrap(UUID(uuidString: try requiredUpgradeInput("HANLIN_UPGRADE_MODEL_ID"))),
+            modelName: try requiredUpgradeInput("HANLIN_UPGRADE_MODEL_NAME"),
+            originalDraft: try requiredUpgradeInput("HANLIN_UPGRADE_ORIGINAL_DRAFT", allowsEmpty: true))
+        XCTAssertGreaterThanOrEqual(original.modelIndex, 0)
+        let contract = XCTAttachment(string: """
+        Imported store: \(original.storeID.uuidString)
+        Original conversation: \(original.chatID.uuidString)
+        Original title: \(original.title)
+        Original picker index: \(original.modelIndex)
+        Expected original model UUID (requires external store readback): \(original.modelID.uuidString)
+        Original model name: \(original.modelName)
+        Original draft length: \(original.originalDraft.count)
+        """)
+        contract.name = "post149201-original-store-selection-contract"
+        contract.lifetime = .keepAlways
+        add(contract)
+        return original
+    }
+
+    private func launchUpgradedConversation(_ original: UpgradedStoreInput) throws {
+        XCUIDevice.shared.orientation = .portrait
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        // This nonce identifies the authenticated imported store. Never use the
+        // fresh-fixture launch helper or generate a replacement store here.
+        app.launchEnvironment = [
+            "HANLIN_UNIT_TEST_HOST": "0",
+            "HANLIN_AGENT_RUNTIME_UI_ACCEPTANCE": "1",
+            "HANLIN_CONTEXTUAL_TEXT_ACCEPTANCE": "1",
+            "HANLIN_PHASE2_STORE_ID": original.storeID.uuidString
+        ]
+        app.launch()
+        XCTAssertTrue(app.windows.firstMatch.waitForExistence(timeout: 15))
+        XCTAssertTrue(app.descendants(matching: .any)["hanlin-root-content"]
+            .firstMatch.waitForExistence(timeout: 15))
+        openSidebar()
+        let row = app.descendants(matching: .any)["hanlin-chat-row-\(original.title)"].firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 10) && row.isHittable)
+        XCTAssertTrue(row.label.contains(original.title), "The original conversation title must remain visible")
+        row.tap()
+        showConversationAfterDestination()
+        let identity = app.staticTexts["hanlin-phase2-chat-id"].firstMatch
+        XCTAssertTrue(identity.waitForExistence(timeout: 15))
+        XCTAssertEqual(try XCTUnwrap(UUID(uuidString: identity.label)), original.chatID,
+                       "A title match alone cannot identify the imported conversation")
+        XCTAssertEqual(app.staticTexts["hanlin-phase2-request-count"].firstMatch.label, "0")
+        let draft = try XCTUnwrap(editor.value as? String, "The original editor must expose its preserved draft")
+        XCTAssertEqual(draft, original.originalDraft, "The imported conversation must retain its original draft")
+    }
+
+    /// Phase one: the first chat mount stabilizes the legacy selection, and the
+    /// original picker reselects that same model. The native wrapper MUST verify
+    /// the saved UUID with a WAL-aware snapshot after termination, before phase two.
+    func testUpgradedOriginalStoreModelSelectionPersistsBeforeReopen() throws {
+        let original = try upgradedStoreInput()
+        try launchUpgradedConversation(original)
+        let picker = app.buttons["hanlin-composer-model-picker"].firstMatch
+        XCTAssertTrue(picker.waitForExistence(timeout: 10))
+        XCTAssertTrue(picker.label.contains(original.modelName), "The original legacy selection must still resolve")
+        tap("hanlin-composer-model-picker")
+        let optionID = "hanlin-model-picker-option-\(original.modelIndex)"
+        let option = app.buttons[optionID].firstMatch
+        XCTAssertTrue(option.waitForExistence(timeout: 10))
+        XCTAssertTrue(option.label.contains(original.modelName),
+                      "The index must identify the verified original model")
+        // The real callback runs even when the legacy index is unchanged.
+        tap(optionID)
+        XCTAssertTrue(app.descendants(matching: .any)["hanlin-model-picker-popover"]
+            .firstMatch.waitForNonExistence(timeout: 10))
+        XCTAssertTrue(picker.label.contains(original.modelName))
+        XCTAssertEqual(editor.value as? String, original.originalDraft)
+        attach("post149201-original-store-model-selected")
+        app.terminate()
+        XCTAssertTrue(app.wait(for: .notRunning, timeout: 10))
+    }
+
+    /// Phase two runs separately only after the wrapper proves the persisted
+    /// UUID. Reopening cannot be used to repair a failed phase-one save silently.
+    func testUpgradedOriginalStoreModelSelectionSurvivesColdReopen() throws {
+        let original = try upgradedStoreInput()
+        try launchUpgradedConversation(original)
+        let picker = app.buttons["hanlin-composer-model-picker"].firstMatch
+        XCTAssertTrue(picker.waitForExistence(timeout: 10))
+        XCTAssertTrue(picker.label.contains(original.modelName),
+                      "The original model selection must survive a new application process")
+        attach("post149201-original-store-model-cold-reopened")
+        app.terminate()
+        XCTAssertTrue(app.wait(for: .notRunning, timeout: 10))
     }
 
     func testTemporaryChatIsDeletedWhenLibrarySelectsAnotherConversation() {
