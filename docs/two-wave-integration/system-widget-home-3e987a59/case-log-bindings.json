@@ -1,0 +1,61 @@
+{
+  "originalPairedLog": {
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-system-surfaces-6b5a3345-terminal-r1/selected-core-r1/system/artifact-selected-members/paired-product/paired-tests.log.gz",
+    "bytes": 17357,
+    "sha256": "7460078b8bc1151b73dc16c6a78722b9275f3d6885b70d7e8ab389c33467cdfc"
+  },
+  "originalRawSHA256": "32604c401be2e8b98f74b73a40824c6301b6969ac4817764ace6ceb1707b6021",
+  "cases": [
+    {
+      "method": "testExpoLiveActivityInvokesAllFiveRuntimes",
+      "original": {
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-system-surfaces-6b5a3345-terminal-r1/normalized-terminal-r1/cases/testExpoLiveActivityInvokesAllFiveRuntimes.log",
+        "bytes": 21325,
+        "sha256": "1caab3ddb6e87665f5fe251c4c6e9429d7821cfdc6e3e4907190b37df646a30b"
+      },
+      "retainedLossless": {
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/system6b-activity-widget-diagnosis-w2-r1/testExpoLiveActivityInvokesAllFiveRuntimes.log.gz",
+        "bytes": 4486,
+        "sha256": "7316fcd7fa3bea4a7984c0d12f1bae5844edbbc53d44e23168d56b0120d39433"
+      },
+      "rawSHA256": "1caab3ddb6e87665f5fe251c4c6e9429d7821cfdc6e3e4907190b37df646a30b",
+      "rawBytes": 21325,
+      "originalRawLineStart": 66,
+      "originalRawLineCount": 282
+    },
+    {
+      "method": "testNativeScriptLiveActivityInvokesAllFiveRuntimes",
+      "original": {
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-system-surfaces-6b5a3345-terminal-r1/normalized-terminal-r1/cases/testNativeScriptLiveActivityInvokesAllFiveRuntimes.log",
+        "bytes": 28448,
+        "sha256": "72694d842051c1c17431cdf268c04467b005f1fc41163012446c91efdb6686a0"
+      },
+      "retainedLossless": {
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/system6b-activity-widget-diagnosis-w2-r1/testNativeScriptLiveActivityInvokesAllFiveRuntimes.log.gz",
+        "bytes": 2941,
+        "sha256": "c5c4c5d8b0e8e0fddf12c41b1333fd2d8a7274254d4223d3ae87d0f1fb09eb19"
+      },
+      "rawSHA256": "72694d842051c1c17431cdf268c04467b005f1fc41163012446c91efdb6686a0",
+      "rawBytes": 28448,
+      "originalRawLineStart": 988,
+      "originalRawLineCount": 325
+    },
+    {
+      "method": "testNativeScriptPlacedWidgetInvokesAllFiveRuntimes",
+      "original": {
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-system-surfaces-6b5a3345-terminal-r1/normalized-terminal-r1/cases/testNativeScriptPlacedWidgetInvokesAllFiveRuntimes.log",
+        "bytes": 22896,
+        "sha256": "7702d7a131007ad44e68777df2044963dac46b5b294d5dd8046e0942e0a70959"
+      },
+      "retainedLossless": {
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/system6b-activity-widget-diagnosis-w2-r1/testNativeScriptPlacedWidgetInvokesAllFiveRuntimes.log.gz",
+        "bytes": 2016,
+        "sha256": "55529234c38bcb3ed5cbfcfbdc8de8d757a9e5b85f5ff8e102478551462967b2"
+      },
+      "rawSHA256": "7702d7a131007ad44e68777df2044963dac46b5b294d5dd8046e0942e0a70959",
+      "rawBytes": 22896,
+      "originalRawLineStart": 1313,
+      "originalRawLineCount": 234
+    }
+  ]
+}
