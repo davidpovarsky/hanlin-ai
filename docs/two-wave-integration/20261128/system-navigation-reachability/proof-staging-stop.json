@@ -1,0 +1,6 @@
+{
+  "status": "RAW_PATCH_LITERAL_CONTEXT_WHITESPACE",
+  "exit": 2,
+  "stdout": "docs/two-wave-integration/20261128/system-navigation-reachability/source.patch:30: trailing whitespace.\n+ \ndocs/two-wave-integration/20261128/system-navigation-reachability/source.patch:32: trailing whitespace.\n+ \ndocs/two-wave-integration/20261128/system-navigation-reachability/source.patch:36: trailing whitespace.\n+ \ndocs/two-wave-integration/20261128/system-navigation-reachability/source.patch:53: trailing whitespace.\n+ \ndocs/two-wave-integration/20261128/system-navigation-reachability/source.patch:55: trailing whitespace.\n+ \ndocs/two-wave-integration/20261128/system-navigation-reachability/source.patch:55: new blank line at EOF.\n",
+  "fix": "Keep original frozen patch bytes unchanged; store exact lossless gzip in committed proof. No code/test/generator rerun."
+}
