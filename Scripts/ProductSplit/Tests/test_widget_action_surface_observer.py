@@ -121,6 +121,22 @@ def publication_tree(root, engine="expo"):
     return request, {"data": data, "extensions": extensions}, anchor, fixture, snapshot, publish, artifact
 
 
+
+def committed_expo_publication_tree(root):
+    """Unit input matching publishExpoWidgetProps' committed state representation."""
+    values = publication_tree(root)
+    request, _, _, _, snapshot, publish, artifact = values
+    snapshot["widgetStates"] = [{
+        "identity": copy.deepcopy(snapshot["widgetInstances"][0]["identity"]),
+        "engine": "expo", "artifactSHA256": hashlib.sha256(artifact.read_bytes()).hexdigest(),
+        "revision": 1, "committedNonces": [],
+        "values": {"challenge": original.tagged(request["challenge"]),
+                   "counter": original.tagged(0),
+                   "title": original.tagged(request["fixtureTitle"])}
+    }]
+    publish()
+    return values
+
 class OriginalWidgetActivityEvidenceControls(unittest.TestCase):
     def test_both_original_engines_and_real_native_source_forms_qualify(self):
         for engine in ("expo", "nativescript"):
@@ -228,10 +244,10 @@ class OriginalWidgetActivityEvidenceControls(unittest.TestCase):
 
     def test_widget_and_activity_publications_bind_the_ui_prepared_challenge(self):
         with tempfile.TemporaryDirectory() as temporary:
-            request, roots, anchor, fixture, snapshot, publish, artifact = publication_tree(Path(temporary))
+            request, roots, anchor, fixture, snapshot, publish, artifact = committed_expo_publication_tree(Path(temporary))
             publication = surfaces.widget_publication(request, roots, anchor, fixture)
             surfaces.require_fresh_widget_publication(request, publication)
-            publication["descriptors"]["systemSmall"]["props"]["challenge"] = original.tagged("stale-abc-def")
+            publication["states"][0]["values"]["challenge"] = original.tagged("stale-abc-def")
             with self.assertRaises(surfaces.common.ObservationError):
                 surfaces.require_fresh_widget_publication(request, publication)
         request = example("nativescript", "liveActivity")[0]
@@ -400,6 +416,74 @@ class OriginalWidgetActivityEvidenceControls(unittest.TestCase):
                     with self.assertRaises(surfaces.common.ObservationError):
                         surfaces.widget_publication(request, roots, anchor, fixture)
 
+
+
+    def test_fresh_expo_publication_reads_committed_state_before_template_defaults(self):
+        defaults = ({}, {"challenge": original.tagged("previous-challenge"),
+                         "counter": original.tagged(41)})
+        for descriptor_props in defaults:
+            with self.subTest(descriptor_props=descriptor_props), tempfile.TemporaryDirectory() as temporary:
+                request, roots, anchor, fixture, snapshot, publish, artifact = committed_expo_publication_tree(
+                    Path(temporary))
+                for widget in snapshot["widgets"]:
+                    widget["payload"]["expoDescriptor"]["props"] = copy.deepcopy(descriptor_props)
+                publish()
+                commit = roots["extensions"] / "commit.json"
+                before = commit.read_bytes()
+                publication = surfaces.widget_publication(request, roots, anchor, fixture)
+                surfaces.require_fresh_widget_publication(request, publication)
+                self.assertEqual(publication["states"], snapshot["widgetStates"])
+                self.assertEqual(commit.read_bytes(), before)
+
+    def test_fresh_expo_publication_rejects_uncommitted_or_unbound_state(self):
+        mutations = ("missing", "duplicate", "foreign-installation", "foreign-package",
+                     "stale-generation", "foreign-variant", "wrong-engine", "wrong-artifact",
+                     "zero-revision", "stale-challenge", "missing-challenge", "boolean-counter",
+                     "number-counter", "string-counter", "nonzero-counter", "missing-counter",
+                     "malformed-values")
+        for mutation in mutations:
+            with self.subTest(mutation=mutation), tempfile.TemporaryDirectory() as temporary:
+                request, roots, anchor, fixture, snapshot, publish, artifact = committed_expo_publication_tree(
+                    Path(temporary))
+                state = snapshot["widgetStates"][0]
+                if mutation == "missing":
+                    snapshot["widgetStates"] = []
+                elif mutation == "duplicate":
+                    snapshot["widgetStates"].append(copy.deepcopy(state))
+                elif mutation == "foreign-installation":
+                    state["identity"]["installedPackageID"] = "another-installation"
+                elif mutation == "foreign-package":
+                    state["identity"]["packageID"] = "another.package"
+                elif mutation == "stale-generation":
+                    state["identity"]["generation"] += 1
+                elif mutation == "foreign-variant":
+                    state["identity"]["variantID"] = "another"
+                elif mutation == "wrong-engine":
+                    state["engine"] = "scriptwidget"
+                elif mutation == "wrong-artifact":
+                    state["artifactSHA256"] = "b" * 64
+                elif mutation == "zero-revision":
+                    state["revision"] = 0
+                elif mutation == "stale-challenge":
+                    state["values"]["challenge"] = original.tagged("previous-challenge")
+                elif mutation == "missing-challenge":
+                    state["values"].pop("challenge")
+                elif mutation == "boolean-counter":
+                    state["values"]["counter"] = original.tagged(False)
+                elif mutation == "number-counter":
+                    state["values"]["counter"] = {"type": "number", "value": "0000000000000000"}
+                elif mutation == "string-counter":
+                    state["values"]["counter"] = original.tagged("0")
+                elif mutation == "nonzero-counter":
+                    state["values"]["counter"] = original.tagged(1)
+                elif mutation == "missing-counter":
+                    state["values"].pop("counter")
+                else:
+                    state["values"] = []
+                publish()
+                with self.assertRaises(surfaces.common.ObservationError):
+                    publication = surfaces.widget_publication(request, roots, anchor, fixture)
+                    surfaces.require_fresh_widget_publication(request, publication)
 
 
 if __name__ == "__main__":

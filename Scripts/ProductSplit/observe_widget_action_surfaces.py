@@ -179,11 +179,17 @@ def widget_publication(request, roots, anchor, fixture):
 
 def require_fresh_widget_publication(request, publication):
     if request["surface"] == "widget" and request["engine"] == "expo":
-        for descriptor in publication["descriptors"].values():
-            props = {key: common.decode_value(value) for key, value in descriptor.get("props", {}).items()}
-            common.require(props.get("challenge") == request["challenge"]
-                           and type(props.get("counter")) is int and props["counter"] == 0,
-                           "Publish widget has not committed this actual fresh UI challenge")
+        states = publication["states"]
+        common.require(len(states) == 1,
+                       "Publish widget did not commit one current Expo instance state")
+        state = states[0]
+        common.require(type(state.get("revision")) is int and state["revision"] > 0
+                       and isinstance(state.get("values"), dict),
+                       "Publish widget did not commit a valid Expo state revision")
+        props = {key: common.decode_value(value) for key, value in state["values"].items()}
+        common.require(props.get("challenge") == request["challenge"]
+                       and type(props.get("counter")) is int and props["counter"] == 0,
+                       "Publish widget has not committed this actual fresh UI challenge")
     if request["surface"] == "liveActivity" and request["engine"] == "nativescript":
         states = publication["states"]
         common.require(len(states) == 1, "The original ActivityKit preparation did not commit its state")
