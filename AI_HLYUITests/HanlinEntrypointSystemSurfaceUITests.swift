@@ -2563,8 +2563,8 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         try require(app.waitForExistence(timeout: bounded(15)),
                     "PRODUCT FAILED: our containing app is absent from the functioning Shortcuts gallery.")
         try tap(app, "Open the app's actual indexed actions.")
-        try tap(shortcuts.staticTexts["Run Script Action"].firstMatch,
-                "PRODUCT FAILED: the original discoverable Run Script Action is absent.")
+        try tapRunScriptAction(
+            "PRODUCT FAILED: the original discoverable Run Script Action is absent.")
         let parameters = [
             ("Installed Package", try string(identity, "installedPackageID")),
             ("Package", try string(identity, "packageID")),
@@ -2672,44 +2672,74 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         let monitor = addUIInterruptionMonitor(
             withDescription: "Deny the observed Shortcuts Contacts suggestion request"
         ) { alert in
-            guard alert.elementType == .alert,
-                  alert.identifier == "kTCCServiceAddressBook-staged-alert" else { return false }
-            let title = alert.staticTexts.matching(NSPredicate(
-                format: "label == %@", "Allow \u{201C}Shortcuts\u{201D} to access your contacts?"))
-            let body = alert.staticTexts.matching(NSPredicate(
-                format: "label == %@",
-                "Shortcuts needs access to your contacts to provide suggestions while you type."))
-            let denyIdentifier = "kTCCServiceAddressBook-deny-button"
-            let denyLabel = "Don\u{2019}t Allow"
-            let deny = alert.buttons.matching(NSPredicate(
-                format: "identifier == %@ AND label == %@", denyIdentifier, denyLabel))
-            guard title.count == 1, body.count == 1 else { return false }
-            let button: XCUIElement
-            let denyCount = deny.count
-            if denyCount == 1 {
-                button = deny.element(boundBy: 0)
-            } else if denyCount == 2 {
-                // The observed alert exposes one deny control as a same-frame
-                // parent/child Button pair. Distinct buttons remain ambiguous.
-                let children = deny.children(matching: .button)
-                guard children.count == 1 else { return false }
-                let child = children.element(boundBy: 0)
-                guard child.identifier == denyIdentifier, child.label == denyLabel,
-                      child.children(matching: .button).count == 0 else { return false }
-                let frame = child.frame
-                let candidates = deny.allElementsBoundByIndex
-                guard candidates.count == 2,
-                      candidates.allSatisfy({ $0.frame == frame }) else { return false }
-                button = child
-            } else {
-                return false
-            }
-            guard button.isEnabled && button.isHittable else { return false }
-            button.tap()
-            return true
+            self.denyObservedShortcutsContactsSuggestion(alert)
         }
         defer { removeUIInterruptionMonitor(monitor) }
         try tap(shortcuts.staticTexts["Run MiniApp Action"].firstMatch, message)
+    }
+
+    private func denyObservedShortcutsContactsSuggestion(_ alert: XCUIElement) -> Bool {
+        guard alert.elementType == .alert,
+              alert.identifier == "kTCCServiceAddressBook-staged-alert" else { return false }
+        let title = alert.staticTexts.matching(NSPredicate(
+            format: "label == %@", "Allow \u{201C}Shortcuts\u{201D} to access your contacts?"))
+        let body = alert.staticTexts.matching(NSPredicate(
+            format: "label == %@",
+            "Shortcuts needs access to your contacts to provide suggestions while you type."))
+        let denyIdentifier = "kTCCServiceAddressBook-deny-button"
+        let denyLabel = "Don\u{2019}t Allow"
+        let deny = alert.buttons.matching(NSPredicate(
+            format: "identifier == %@ AND label == %@", denyIdentifier, denyLabel))
+        guard title.count == 1, body.count == 1 else { return false }
+        let button: XCUIElement
+        let denyCount = deny.count
+        if denyCount == 1 {
+            button = deny.element(boundBy: 0)
+        } else if denyCount == 2 {
+            // The observed alert exposes one deny control as a same-frame
+            // parent/child Button pair. Distinct buttons remain ambiguous.
+            let children = deny.children(matching: .button)
+            guard children.count == 1 else { return false }
+            let child = children.element(boundBy: 0)
+            guard child.identifier == denyIdentifier, child.label == denyLabel,
+                  child.children(matching: .button).count == 0 else { return false }
+            let frame = child.frame
+            let candidates = deny.allElementsBoundByIndex
+            guard candidates.count == 2,
+                  candidates.allSatisfy({ $0.frame == frame }) else { return false }
+            button = child
+        } else {
+            return false
+        }
+        guard button.isEnabled && button.isHittable else { return false }
+        button.tap()
+        return true
+    }
+
+    private func tapRunScriptAction(_ message: String) throws {
+        // An already-visible Contacts sheet can make the original action
+        // unhittable before XCTest gets an action tap to trigger its monitor.
+        let action = shortcuts.staticTexts["Run Script Action"].firstMatch
+        var deniedContacts = false
+        let monitor = addUIInterruptionMonitor(
+            withDescription: "Deny the observed Shortcuts Contacts suggestion request"
+        ) { alert in
+            self.denyObservedShortcutsContactsSuggestion(alert)
+        }
+        defer { removeUIInterruptionMonitor(monitor) }
+        try require(wait(12) {
+            let alerts = self.springboard.alerts
+                .matching(identifier: "kTCCServiceAddressBook-staged-alert").allElementsBoundByIndex
+            guard alerts.count <= 1 else { return false }
+            if let alert = alerts.first {
+                guard !deniedContacts,
+                      self.denyObservedShortcutsContactsSuggestion(alert) else { return false }
+                deniedContacts = true
+                return false
+            }
+            return action.exists && action.isEnabled && action.isHittable
+        }, message)
+        action.tap()
     }
 
     private func shortcutModeSwitch() throws -> XCUIElement {
