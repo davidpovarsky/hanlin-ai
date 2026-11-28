@@ -884,7 +884,14 @@ def close_widget_logs(seen):
 
 def write_response(directory, name, value):
     require(name in ("identity.json", "completion.json", "widget-baseline.json", "widget-armed.json",
-                     "widget-failure.json", "widget-recovery-ready.json"),
+                     "widget-failure.json", "widget-recovery-ready.json",
+                     "placement-armed.json", "placement.json", "placement-A.json", "placement-B.json",
+                     "rotation-1.json", "rotation-2.json", "action-armed.json",
+                     *(f"armed-{index}.json" for index in range(1, 7)),
+                     *(f"applied-{index}.json" for index in range(1, 7)),
+                     *(f"observation-{index}.json" for index in range(6)),
+                     *(f"operation-{ordinal}.json" for ordinal in range(2, 65)),
+                     *(f"presentation-{index}.json" for index in range(7))),
             "Not an original test exchange response")
     require(directory.is_dir() and not directory.is_symlink(), "The UI run directory is missing")
     target = directory / name

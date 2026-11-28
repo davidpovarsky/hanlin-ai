@@ -343,5 +343,123 @@ class WidgetStateEvidenceControls(unittest.TestCase):
                     reader.current_code(args, {"app": root}, inputs)
 
 
+class WidgetResponseWriterControls(unittest.TestCase):
+    """Exercise the real guarded exchange writer, never a mocked reply."""
+
+    def test_all_current_bounded_response_names_round_trip_through_real_writer(self):
+        names = {
+            "identity.json", "completion.json", "widget-baseline.json",
+            "widget-armed.json", "widget-failure.json", "widget-recovery-ready.json",
+            "placement-armed.json", "placement.json", "placement-A.json",
+            "placement-B.json", "rotation-1.json", "rotation-2.json",
+            "action-armed.json",
+        }
+        for prefix, indices in (
+            ("armed", range(1, 7)), ("applied", range(1, 7)),
+            ("observation", range(6)), ("operation", range(2, 65)),
+            ("presentation", range(7)),
+        ):
+            names.update(prefix + "-" + str(index) + ".json" for index in indices)
+        self.assertEqual(len(names), 101)
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            directory, evidence = root / "runner", root / "evidence"
+            directory.mkdir()
+            evidence.mkdir()
+            for name in sorted(names):
+                with self.subTest(name=name):
+                    value = {"schema": 1, "status": "CONTROL_ONLY", "response": name,
+                             "values": {"enabled": False, "count": 2, "text": "actual JSON"}}
+                    reader.retain_response(directory, evidence, name, value)
+                    self.assertEqual(json.loads((directory / name).read_bytes()), value)
+                    self.assertEqual((directory / name).read_bytes(), (evidence / name).read_bytes())
+                    self.assertFalse((directory / (name + ".observer-tmp")).exists())
+            self.assertEqual({path.name for path in directory.iterdir()}, names)
+            self.assertEqual({path.name for path in evidence.iterdir()}, names)
+
+    def test_unknown_out_of_range_and_escaping_names_never_write(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            directory, evidence = root / "runner", root / "evidence"
+            directory.mkdir()
+            evidence.mkdir()
+            outside = root / "outside.json"
+            names = (
+                "", "unknown.json", "widget.json", "activity.json",
+                "placement-C.json", "placement-0.json", "action-armed-1.json",
+                "rotation-0.json", "rotation-3.json",
+                "armed-0.json", "armed-7.json", "armed-01.json",
+                "applied-0.json", "applied-7.json", "applied--1.json",
+                "observation--1.json", "observation-6.json",
+                "operation-0.json", "operation-1.json", "operation-65.json", "operation-02.json",
+                "presentation--1.json", "presentation-7.json",
+                "../identity.json", "../placement-armed.json", "sub/operation-2.json",
+                str(outside), "identity.json\0",
+            )
+            for name in names:
+                with self.subTest(name=name), self.assertRaisesRegex(Error, "Not an original test exchange response"):
+                    reader.retain_response(directory, evidence, name, {"status": "CONTROL_ONLY"})
+            self.assertEqual(list(directory.iterdir()), [])
+            self.assertEqual(list(evidence.iterdir()), [])
+            self.assertFalse(outside.exists())
+            self.assertFalse((root / "identity.json").exists())
+            self.assertFalse((root / "placement-armed.json").exists())
+
+    def test_prior_response_or_target_symlink_cannot_be_replaced(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            directory, evidence = root / "runner", root / "evidence"
+            directory.mkdir()
+            evidence.mkdir()
+            target = directory / "placement-armed.json"
+            original = b'{"original": true}\n'
+            target.write_bytes(original)
+            with self.assertRaisesRegex(Error, "A prior response must not be overwritten"):
+                reader.retain_response(directory, evidence, target.name, {"replacement": True})
+            self.assertEqual(target.read_bytes(), original)
+            outside = root / "outside.json"
+            outside.write_bytes(original)
+            linked = directory / "operation-2.json"
+            linked.symlink_to(outside)
+            with self.assertRaisesRegex(Error, "A prior response must not be overwritten"):
+                reader.retain_response(directory, evidence, linked.name, {"replacement": True})
+            self.assertTrue(linked.is_symlink())
+            self.assertEqual(outside.read_bytes(), original)
+            self.assertEqual(list(evidence.iterdir()), [])
+            self.assertFalse((directory / (target.name + ".observer-tmp")).exists())
+            self.assertFalse((directory / (linked.name + ".observer-tmp")).exists())
+
+    def test_missing_or_symlink_runner_directory_cannot_receive_response(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            evidence, actual = root / "evidence", root / "actual"
+            evidence.mkdir()
+            actual.mkdir()
+            linked = root / "linked"
+            linked.symlink_to(actual, target_is_directory=True)
+            for directory in (root / "missing", linked):
+                with self.subTest(directory=directory), self.assertRaisesRegex(Error, "The UI run directory is missing"):
+                    reader.retain_response(directory, evidence, "placement-armed.json", {"status": "CONTROL_ONLY"})
+            self.assertEqual(list(actual.iterdir()), [])
+            self.assertEqual(list(evidence.iterdir()), [])
+            self.assertFalse((root / "missing").exists())
+            self.assertTrue(linked.is_symlink())
+
+    def test_existing_exclusive_temporary_file_is_preserved(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            directory, evidence = root / "runner", root / "evidence"
+            directory.mkdir()
+            evidence.mkdir()
+            temporary = directory / "operation-2.json.observer-tmp"
+            original = b"retained in-progress response"
+            temporary.write_bytes(original)
+            with self.assertRaises(FileExistsError):
+                reader.retain_response(directory, evidence, "operation-2.json", {"status": "CONTROL_ONLY"})
+            self.assertEqual(temporary.read_bytes(), original)
+            self.assertFalse((directory / "operation-2.json").exists())
+            self.assertEqual(list(evidence.iterdir()), [])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1811,14 +1811,8 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         // A fresh matching native fallback event later proves the actual family.
         XCUIDevice.shared.press(.home)
         let selectedIcon = try widgetHomeScreenIcon()
-        let icon = try XCTUnwrap(selectedIcon, "The installed MiniApps Home Screen icon is absent.")
-        icon.press(forDuration: 1.2)
-        let editHome = springboard.buttons["Edit Home Screen"].firstMatch
-        if !editHome.exists && springboard.buttons["Options"].firstMatch.exists {
-            springboard.buttons["Options"].firstMatch.tap()
-        }
-        try tap(editHome, "Open the real Home Screen edit mode.")
-        if springboard.buttons["Edit"].firstMatch.exists { springboard.buttons["Edit"].firstMatch.tap() }
+        _ = try XCTUnwrap(selectedIcon, "The installed MiniApps Home Screen icon is absent.")
+        try enterWidgetFamilyHomeScreenEditMode()
         try tap(firstButton(springboard, ["Add Widget", "Add Widgets"]), "Open the real system widget gallery.")
         let search = springboard.searchFields.firstMatch
         try tap(search, "Search the functioning system widget gallery.")
@@ -2239,6 +2233,24 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
 
     /// Additional real OS route; the original Run Script Action methods above
     /// and their raw-identity/five-runtime assertions are unchanged.
+    private func tapShortcutActionEntity(_ identity: [String: Any], _ message: String) throws {
+        let published = try XCTUnwrap(identity["identity"] as? [String: Any])
+        let title = try string(identity, "actionDisplayName")
+        let packageID = try string(published, "packageID")
+        let expectedLabel = title + ", " + packageID
+        let candidates = shortcuts.collectionViews.buttons.matching(
+            NSPredicate(format: "label == %@", expectedLabel))
+        var selected: XCUIElement?
+        try require(wait(12) {
+            guard candidates.count == 1 else { return false }
+            let candidate = candidates.element(boundBy: 0)
+            guard candidate.exists && candidate.isEnabled && candidate.isHittable else { return false }
+            selected = candidate
+            return true
+        }, message)
+        try XCTUnwrap(selected, message).tap()
+    }
+
     private func runMiniAppShortcut(_ engine: Engine, identity: [String: Any], canPresentUI: Bool) throws {
         try requireSystemApp("shortcuts", identity: identity)
         shortcuts.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
@@ -2251,12 +2263,11 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         try require(app.waitForExistence(timeout: bounded(15)),
                     "PRODUCT FAILED: MiniApps is absent from the functioning Shortcuts gallery.")
         try tap(app, "Inspect MiniApps' actually indexed actions.")
-        try tap(shortcuts.staticTexts["Run MiniApp Action"].firstMatch,
-                "PRODUCT FAILED: the new Run MiniApp Action is absent from the functioning gallery.")
+        try tapRunMiniAppAction(
+            "PRODUCT FAILED: the new Run MiniApp Action is absent from the functioning gallery.")
         try tap(firstButton(shortcuts, ["Action", "Script Action"]),
                 "Open the new intent's actual installed-action entity picker.")
-        let entityName = try string(identity, "actionDisplayName")
-        try tap(shortcuts.staticTexts[entityName].firstMatch,
+        try tapShortcutActionEntity(identity,
                 "PRODUCT FAILED: the current installed fixture action is absent from the entity picker.")
         if shortcuts.buttons["Show More"].firstMatch.exists { shortcuts.buttons["Show More"].firstMatch.tap() }
         try tap(shortcuts.buttons["Input Type"].firstMatch, "Choose the actual typed JSON input mode.")
@@ -2305,6 +2316,31 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         try checkpoint("before-system-action")
         try tap(firstButton(shortcuts, ["Run Shortcut", "Run"]),
                 "Execute the saved action and built-in result chain through the actual Shortcuts UI.")
+    }
+
+    private func tapRunMiniAppAction(_ message: String) throws {
+        // The original Shortcuts search can request Contacts for typing suggestions.
+        // Handle only that observed interruption while adding the existing action.
+        let monitor = addUIInterruptionMonitor(
+            withDescription: "Deny the observed Shortcuts Contacts suggestion request"
+        ) { alert in
+            guard alert.elementType == .alert,
+                  alert.identifier == "kTCCServiceAddressBook-staged-alert" else { return false }
+            let title = alert.staticTexts.matching(NSPredicate(
+                format: "label == %@", "Allow \u{201C}Shortcuts\u{201D} to access your contacts?"))
+            let body = alert.staticTexts.matching(NSPredicate(
+                format: "label == %@",
+                "Shortcuts needs access to your contacts to provide suggestions while you type."))
+            let deny = alert.buttons.matching(NSPredicate(
+                format: "label == %@", "Don\u{2019}t Allow"))
+            guard title.count == 1, body.count == 1, deny.count == 1 else { return false }
+            let button = deny.element(boundBy: 0)
+            guard button.isEnabled && button.isHittable else { return false }
+            button.tap()
+            return true
+        }
+        defer { removeUIInterruptionMonitor(monitor) }
+        try tap(shortcuts.staticTexts["Run MiniApp Action"].firstMatch, message)
     }
 
     private func shortcutModeSwitch() throws -> XCUIElement {
@@ -2869,10 +2905,10 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         try require(app.waitForExistence(timeout: bounded(15)),
                     "The current MiniApps application is absent from the functioning gallery.")
         try tap(app, "Open the shipping MiniApps indexed actions.")
-        try tap(shortcuts.staticTexts["Run MiniApp Action"].firstMatch,
-                "The shipping Run MiniApp Action is absent from Shortcuts.")
+        try tapRunMiniAppAction(
+            "The shipping Run MiniApp Action is absent from Shortcuts.")
         try tap(firstButton(shortcuts, ["Action", "Script Action"]), "Select the current installed action entity.")
-        try tap(shortcuts.staticTexts[try string(identity, "actionDisplayName")].firstMatch,
+        try tapShortcutActionEntity(identity,
                 "The current NativeScript surface action is missing from the real entity picker.")
         if shortcuts.buttons["Show More"].firstMatch.exists { shortcuts.buttons["Show More"].firstMatch.tap() }
         try tap(shortcuts.buttons["Input Type"].firstMatch, "Choose the actual dictionary input mode.")
@@ -4415,9 +4451,9 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         let search = try findShortcutActionSearch("Search the real indexed MiniApps actions.")
         search.typeText("Hanlin MiniApps")
         try tap(shortcuts.staticTexts["Hanlin MiniApps"].firstMatch, "Open the indexed standalone app.")
-        try tap(shortcuts.staticTexts["Run MiniApp Action"].firstMatch, "Add the shipping typed action.")
+        try tapRunMiniAppAction("Add the shipping typed action.")
         try tap(firstButton(shortcuts, ["Action", "Script Action"]), "Choose the installed native-list action.")
-        try tap(shortcuts.staticTexts[try string(identity, "actionDisplayName")].firstMatch,
+        try tapShortcutActionEntity(identity,
                 "Select the exact current installed action entity.")
         if shortcuts.buttons["Show More"].firstMatch.exists { shortcuts.buttons["Show More"].firstMatch.tap() }
         try tap(shortcuts.buttons["Input Type"].firstMatch, "Choose the shipping native array mode.")
@@ -4702,9 +4738,9 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         let search = try findShortcutActionSearch("Search the actual old-app action gallery.")
         search.typeText("Hanlin MiniApps")
         try tap(shortcuts.staticTexts["Hanlin MiniApps"].firstMatch, "Open the original indexed app.")
-        try tap(shortcuts.staticTexts["Run MiniApp Action"].firstMatch, "Add the original five-parameter action.")
+        try tapRunMiniAppAction("Add the original five-parameter action.")
         try tap(firstButton(shortcuts, ["Action", "Script Action"]), "Choose the original installed action once.")
-        try tap(shortcuts.staticTexts[try string(identity, "actionDisplayName")].firstMatch,
+        try tapShortcutActionEntity(identity,
                 "Select the actual old installed array-echo entity once.")
         if shortcuts.buttons["Show More"].firstMatch.exists { shortcuts.buttons["Show More"].firstMatch.tap() }
         try tap(shortcuts.buttons["Input Type"].firstMatch, "Select the original legacy JSON input mode.")
