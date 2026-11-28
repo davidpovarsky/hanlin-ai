@@ -1078,8 +1078,73 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         XCTAssertTrue(transcript.waitForExistence(timeout: 10))
         let toggle = app.buttons["hanlin-reasoning-toggle"].firstMatch
         XCTAssertTrue(toggle.waitForExistence(timeout: 10))
-        for _ in 0..<4 where !toggle.isHittable { transcript.swipeDown() }
-        XCTAssertTrue(toggle.isHittable)
+        let window = app.windows.firstMatch
+        func finiteFrame(_ frame: CGRect) -> Bool {
+            !frame.isEmpty && !frame.isNull && !frame.isInfinite
+                && [frame.minX, frame.minY, frame.width, frame.height].allSatisfy(\.isFinite)
+        }
+        func visibleTranscriptFrame() -> CGRect? {
+            let windowFrame = window.frame
+            let transcriptFrame = transcript.frame
+            guard finiteFrame(windowFrame), finiteFrame(transcriptFrame) else { return nil }
+            let viewport = transcriptFrame.intersection(windowFrame)
+            guard finiteFrame(viewport) else { return nil }
+            var top = viewport.minY, bottom = viewport.maxY
+            for bar in app.navigationBars.allElementsBoundByIndex where bar.exists {
+                let frame = bar.frame
+                guard finiteFrame(frame) else { continue }
+                let overlap = viewport.intersection(frame)
+                if !overlap.isEmpty { top = max(top, overlap.maxY) }
+            }
+            let composer = app.descendants(matching: .any)["hanlin-composer-surface"].firstMatch
+            for obstruction in [composer, app.keyboards.firstMatch] where obstruction.exists {
+                let frame = obstruction.frame
+                guard finiteFrame(frame) else { return nil }
+                let overlap = viewport.intersection(frame)
+                if !overlap.isEmpty { bottom = min(bottom, overlap.minY) }
+            }
+            guard viewport.width > 40, bottom - top >= 120 else { return nil }
+            return CGRect(x: viewport.minX + 12, y: top + 12,
+                          width: viewport.width - 24, height: bottom - top - 24)
+        }
+        func dragVisibleTranscript(down: Bool) -> Bool {
+            guard let viewport = visibleTranscriptFrame() else { return false }
+            let windowFrame = window.frame
+            let origin = window.coordinate(withNormalizedOffset: .zero)
+            let start = origin.withOffset(CGVector(dx: viewport.midX - windowFrame.minX,
+                dy: viewport.minY + viewport.height * (down ? 0.2 : 0.8) - windowFrame.minY))
+            let end = origin.withOffset(CGVector(dx: viewport.midX - windowFrame.minX,
+                dy: viewport.minY + viewport.height * (down ? 0.8 : 0.2) - windowFrame.minY))
+            start.press(forDuration: 0.05, thenDragTo: end)
+            return true
+        }
+        func historyButtonIsUnobscured(_ stage: String) -> Bool {
+            for _ in 0..<4 {
+                guard let viewport = visibleTranscriptFrame(), finiteFrame(toggle.frame) else { break }
+                let frame = toggle.frame
+                if viewport.contains(frame) { break }
+                // A vertical drag can reveal offscreen content, not repair an
+                // occluded control or an incorrectly positioned horizontal frame.
+                guard frame.minX >= viewport.minX, frame.maxX <= viewport.maxX else { break }
+                guard dragVisibleTranscript(down: frame.minY < viewport.minY) else { break }
+            }
+            let viewport = visibleTranscriptFrame()
+            let frame = toggle.frame
+            let enabled = toggle.isEnabled, hittable = toggle.isHittable
+            let geometry = XCTAttachment(string: "stage=\(stage)\nwindow=\(window.frame)\ntranscript=\(transcript.frame)\nvisible=\(String(describing: viewport))\nheader=\(frame)\nenabled=\(enabled)\nhittable=\(hittable)\nkeyboard=\(app.keyboards.firstMatch.exists)")
+            geometry.name = "SearchIdentity_HE_HistoryReadiness_" + stage
+            geometry.lifetime = .keepAlways
+            add(geometry)
+            return finiteFrame(frame) && viewport?.contains(frame) == true && enabled && hittable
+        }
+        if app.keyboards.firstMatch.exists {
+            XCTAssertTrue(dragVisibleTranscript(down: true),
+                          "Dismiss the keyboard through the actual visible transcript gesture")
+            XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5),
+                          "The keyboard must finish dismissing before locating the history button")
+        }
+        XCTAssertTrue(historyButtonIsUnobscured("BeforeOpening"),
+                      "The full history button must be inside unobscured transcript content before tapping")
         let expandedValue = "מורחב"
         let collapsedValue = "מכווץ"
         let initialValue = toggle.value as? String ?? "<missing>"
@@ -1157,8 +1222,8 @@ final class AgentRuntimeConversationUITests: XCTestCase {
             header.tap()
         }
 
-        for _ in 0..<4 where !toggle.isHittable { transcript.swipeDown() }
-        XCTAssertTrue(toggle.isHittable)
+        XCTAssertTrue(historyButtonIsUnobscured("BeforeClosing"),
+                      "The full history button must remain reachable before closing it")
         XCTAssertEqual(toggle.value as? String, expandedValue,
                        "History must stay open until both expanded source witnesses finish")
         toggle.tap()
