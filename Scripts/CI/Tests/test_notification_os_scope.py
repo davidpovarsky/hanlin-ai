@@ -816,5 +816,141 @@ class NotificationScopeTests(unittest.TestCase):
 
 
 
+
+    def unrelated_descriptor_document(self):
+        return {'__xctestrun_metadata__': {
+                    'FormatVersion': 1,
+                    'ContainerInfo': {'ContainerName': 'AI_HLY', 'SchemeName': 'AI_HLY'}},
+                'AI_HLYUITests': {
+                    'BlueprintName': 'AI_HLYUITests', 'IsUITestBundle': True,
+                    'TestHostPath': '__TESTROOT__/Debug-iphonesimulator/AI_HLYUITests-Runner.app',
+                    'UITargetAppPath': '__TESTROOT__/Debug-iphonesimulator/AI_Hanlin.app',
+                    'TestBundlePath': '__TESTHOST__/PlugIns/AI_HLYUITests.xctest'}}
+
+    def test_two_schemes_select_the_exact_product_closure_despite_misleading_filenames(self):
+        intended = self.descriptor.with_name('AI_HLY_iphonesimulator27.2-arm64.xctestrun')
+        unrelated = self.descriptor
+        unrelated_raw = plistlib.dumps(self.unrelated_descriptor_document(), sort_keys=False)
+        target = self.descriptor_document()['TestConfigurations'][0]['TestTargets'][0]
+        for document in (self.descriptor_document(), {
+                '__xctestrun_metadata__': {'FormatVersion': 1},
+                'HanlinMiniAppsUITests': target}):
+            with self.subTest(version=document['__xctestrun_metadata__']['FormatVersion']):
+                document['__xctestrun_metadata__']['ContainerInfo'] = {
+                    'ContainerName': 'AI_HLY', 'SchemeName': 'HanlinMiniApps'}
+                expected_raw = plistlib.dumps(document, sort_keys=False)
+                intended.write_bytes(expected_raw)
+                unrelated.write_bytes(unrelated_raw)
+                bound = runner.notification_descriptor(self.derived)
+                self.assertEqual(bound['path'], str(intended))
+                self.assertEqual(bound['products'], {
+                    'host': str(self.test_runner), 'app': str(self.app),
+                    'test': str(self.test_runner / 'PlugIns/HanlinMiniAppsUITests.xctest')})
+                self.assertEqual([row['status'] for row in bound['candidates']],
+                                 ['INTENDED_VALID', 'UNRELATED_TARGETS'])
+                self.assertEqual(intended.read_bytes(), expected_raw)
+                self.assertEqual(unrelated.read_bytes(), unrelated_raw)
+                self.assertEqual(bound['file']['sha256'], hashlib.sha256(expected_raw).hexdigest())
+        diagnostics = [json.loads(path.read_bytes()) for path in
+                       self.evidence.glob('notification-descriptor-selection-*.json')]
+        selected = [row for row in diagnostics if row['candidateCount'] == 2]
+        self.assertEqual(len(selected), 2)
+        self.assertTrue(all(row['status'] == 'UNIQUE_INTENDED_DESCRIPTOR' for row in selected))
+        self.assertTrue(all(len(row['candidates']) == 2 for row in selected))
+
+    def test_two_valid_intended_descriptors_are_ambiguous_even_with_different_names(self):
+        duplicate = self.descriptor.with_name('AI_HLY_iphonesimulator27.2-arm64.xctestrun')
+        duplicate.write_bytes(self.descriptor_original)
+        with self.assertRaisesRegex(RuntimeError, 'original build descriptor is missing or ambiguous'):
+            runner.notification_descriptor(self.derived)
+        diagnostics = [json.loads(path.read_bytes()) for path in
+                       self.evidence.glob('notification-descriptor-selection-*.json')]
+        rejected = [row for row in diagnostics if row['candidateCount'] == 2]
+        self.assertEqual(len(rejected), 1)
+        self.assertEqual(rejected[0]['status'], 'DESCRIPTOR_ADMISSION_REJECTED')
+        self.assertEqual([row['status'] for row in rejected[0]['candidates']],
+                         ['INTENDED_VALID', 'INTENDED_VALID'])
+        self.assertEqual(duplicate.read_bytes(), self.descriptor_original)
+
+    def test_invalid_intended_candidate_cannot_fall_back_to_another_valid_descriptor(self):
+        candidate = self.descriptor.with_name('other.xctestrun')
+        documents = []
+        for metadata in [
+                {'FormatVersion': 1, 'ContainerInfo': {'SchemeName': 'OtherScheme'}},
+                {'FormatVersion': 1, 'ContainerInfo': {'ContainerName': 'OtherProject'}},
+                {'FormatVersion': True}, {'FormatVersion': 3}, {'FormatVersion': 1, 'ContainerInfo': []}]:
+            target = self.descriptor_document()['TestConfigurations'][0]['TestTargets'][0]
+            documents.append({'__xctestrun_metadata__': metadata, 'HanlinMiniAppsUITests': target})
+        for key, value in [('IsEnabled', False), ('UseDestinationArtifacts', True),
+                           ('UITargetAppPath', '__TESTROOT__/../foreign.app'),
+                           ('OnlyTestIdentifiers', ['Other/Test'])]:
+            document = self.descriptor_document()
+            document['TestConfigurations'][0]['TestTargets'][0][key] = value
+            documents.append(document)
+        for document in documents:
+            with self.subTest(document=document):
+                candidate.write_bytes(plistlib.dumps(document, sort_keys=False))
+                with self.assertRaises(RuntimeError):
+                    runner.notification_descriptor(self.derived)
+        self.assertEqual(self.descriptor.read_bytes(), self.descriptor_original)
+
+    def test_unrelated_only_or_unsafe_unrelated_descriptor_never_yields_an_admission(self):
+        unrelated = self.descriptor.with_name('AI_HLY_iphonesimulator27.2-arm64.xctestrun')
+        unrelated.write_bytes(plistlib.dumps(self.unrelated_descriptor_document()))
+        self.descriptor.unlink()
+        with self.assertRaises(RuntimeError):
+            runner.notification_descriptor(self.derived)
+        self.descriptor.write_bytes(self.descriptor_original)
+        unrelated.write_bytes(b'not a property list')
+        with self.assertRaises(RuntimeError):
+            runner.notification_descriptor(self.derived)
+        foreign = self.root / 'unowned-descriptor'
+        foreign.write_bytes(plistlib.dumps(self.unrelated_descriptor_document()))
+        before = foreign.read_bytes()
+        unrelated.unlink()
+        unrelated.symlink_to(foreign)
+        with self.assertRaises(RuntimeError):
+            runner.notification_descriptor(self.derived)
+        unrelated.unlink()
+        os.link(foreign, unrelated)
+        with self.assertRaises(RuntimeError):
+            runner.notification_descriptor(self.derived)
+        self.assertEqual(foreign.read_bytes(), before)
+        self.assertEqual(self.descriptor.read_bytes(), self.descriptor_original)
+
+    def test_mutation_of_previously_unrelated_descriptor_invalidates_before_native_launch(self):
+        unrelated = self.descriptor.with_name('AI_HLY_iphonesimulator27.2-arm64.xctestrun')
+        unrelated.write_bytes(plistlib.dumps(self.unrelated_descriptor_document()))
+        for name in ['notification-original.xctestrun', 'notification-descriptor-admission.json']:
+            (self.evidence / name).unlink()
+        argv = runner.prepare_notification_descriptor(
+            self.original_argv, self.state, self.derived, self.inputs)
+        unrelated.write_bytes(unrelated.read_bytes() + b'\n')
+        with patch.object(runner.subprocess, 'Popen') as launch, self.assertRaises(RuntimeError):
+            runner.run_notification_test(argv, io.BytesIO(), self.state, self.derived, self.inputs)
+        launch.assert_not_called()
+
+    def test_changed_build_and_test_cannot_agree_on_another_scheme_project_or_derived_root(self):
+        for option, replacement in [('-scheme', 'AI_HLY'), ('-project', 'Other.xcodeproj'),
+                                    ('-derivedDataPath', str(self.root / 'other-derived'))]:
+            with self.subTest(option=option):
+                state = copy.deepcopy(self.state)
+                argv = list(self.original_argv)
+                state['build_command'][state['build_command'].index(option) + 1] = replacement
+                argv[argv.index(option) + 1] = replacement
+                with self.assertRaises(RuntimeError):
+                    runner.prepare_notification_descriptor(argv, state, self.derived, self.inputs)
+
+    def test_candidate_diagnostic_failure_preserves_the_original_admission_error(self):
+        duplicate = self.descriptor.with_name('duplicate.xctestrun')
+        duplicate.write_bytes(self.descriptor_original)
+        with patch.object(Path, 'open', side_effect=PermissionError('diagnostic unavailable')), \
+                patch.object(sys, 'stderr', io.StringIO()) as errors:
+            with self.assertRaisesRegex(RuntimeError, 'original build descriptor is missing or ambiguous'):
+                runner.notification_descriptor(self.derived)
+        self.assertIn('PermissionError', errors.getvalue())
+        self.assertEqual(duplicate.read_bytes(), self.descriptor_original)
+
+
 if __name__ == '__main__':
     unittest.main()

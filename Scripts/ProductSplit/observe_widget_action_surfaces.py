@@ -118,7 +118,7 @@ def widget_publication(request, roots, anchor, fixture):
                    "The current widget installation is disabled")
     instances = [row for row in snapshot.get("widgetInstances", [])
                  if row.get("identity") == expected and row.get("engine") == fixture["engine"]]
-    common.require(len(instances) == 1 and instances[0].get("displayName") == request["fixtureTitle"],
+    common.require(len(instances) == 1 and instances[0].get("displayName") == "Default",
                    "The exact current default fixture widget is absent or ambiguous")
     instance = instances[0]
     templates = [row for row in snapshot.get("widgets", [])
@@ -129,6 +129,8 @@ def widget_publication(request, roots, anchor, fixture):
     programs = {}
     descriptors = {}
     for template in templates:
+        common.require(template.get("displayName") == request["fixtureTitle"] + " · Default",
+                       "The current default widget template title differs from its canonical publication")
         common.require(type(template.get("validUntil")) in (int, float)
                        and math.isfinite(template["validUntil"])
                        and template["validUntil"] > time.time() * 1000,
@@ -166,7 +168,7 @@ def widget_publication(request, roots, anchor, fixture):
     entries = [row for row in package["entrypoints"] if row.get("id") == "widget"]
     common.require(len(entries) == 1 and entries[0].get("kind") == "widget"
                    and entries[0].get("widgetEngine") == fixture["engine"]
-                   and entries[0].get("compatibility") == "supported"
+                   and entries[0].get("compatibility") in ("supported", "partial")
                    and "widget" in entries[0].get("supportedContexts", []),
                    "The publication is not the actual supported widget entrypoint")
     return {"identity": expected, "instance": instance, "engine": fixture["engine"],

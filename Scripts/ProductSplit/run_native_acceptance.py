@@ -251,17 +251,8 @@ def capture_notification_descriptor_candidates(derived, products, candidates):
             pass
 
 
-def notification_descriptor(derived):
-    derived = Path(derived)
-    notification_check(derived.is_absolute() and derived.is_dir() and not derived.is_symlink(),
-                       'the original DerivedData directory is not owned')
-    derived = derived.resolve(strict=True)
-    products = notification_owned_path(derived / 'Build/Products', derived, directory=True)
-    candidates = sorted(products.glob('*.xctestrun'))
-    if len(candidates) != 1:
-        capture_notification_descriptor_candidates(derived, products, candidates)
-    notification_check(len(candidates) == 1, 'the original build descriptor is missing or ambiguous')
-    path = notification_owned_path(candidates[0], products, directory=False)
+def read_notification_descriptor(path, products):
+    path = notification_owned_path(path, products, directory=False)
     with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW), 'rb') as stream:
         before = os.fstat(stream.fileno())
         notification_check(stat.S_ISREG(before.st_mode) and before.st_nlink == 1
@@ -275,12 +266,83 @@ def notification_descriptor(derived):
                        == (current.st_dev, current.st_ino, current.st_size, current.st_mtime_ns, current.st_mode)
                        and len(raw) == before.st_size,
                        'the descriptor changed while being read')
+    return raw
+
+
+def notification_descriptor_identity(document):
+    """Classify original v1/v2 targets without trusting a descriptor filename."""
+    notification_check(all(type(key) is str for key in document), 'invalid descriptor root keys')
+    metadata = document.get('__xctestrun_metadata__', {})
+    notification_check(type(metadata) is dict, 'invalid descriptor metadata')
+    version = metadata.get('FormatVersion', 1)
+    notification_check(type(version) is int and version in (1, 2),
+                       'unsupported original descriptor format')
+    container = metadata.get('ContainerInfo', {})
+    notification_check(type(container) is dict, 'invalid descriptor container metadata')
+    for key in ('ContainerName', 'SchemeName'):
+        notification_check(key not in container or
+                           (type(container[key]) is str and 0 < len(container[key]) <= 256),
+                           'invalid descriptor container identity')
+    names = []
+    if version == 1:
+        notification_check('TestConfigurations' not in document, 'conflicting descriptor versions')
+        for key, target in document.items():
+            if key.startswith('__'):
+                continue
+            notification_check(type(target) is dict, 'invalid original descriptor target')
+            name = target.get('BlueprintName', key)
+            notification_check(type(name) is str and 0 < len(name) <= 256 and name == key,
+                               'conflicting original target identity')
+            names.append(name)
+    else:
+        configurations = document.get('TestConfigurations')
+        notification_check(type(configurations) is list, 'missing original test configurations')
+        for configuration in configurations:
+            notification_check(type(configuration) is dict
+                               and type(configuration.get('IsEnabled', True)) is bool,
+                               'invalid original configuration enablement')
+            targets = configuration.get('TestTargets')
+            notification_check(type(targets) is list and all(type(row) is dict for row in targets),
+                               'invalid original descriptor targets')
+            for target in targets:
+                name = target.get('BlueprintName')
+                notification_check(type(name) is str and 0 < len(name) <= 256,
+                                   'missing original target identity')
+                names.append(name)
+    notification_check(0 < len(names) <= 128, 'missing or excessive original descriptor targets')
+    intended = 'HanlinMiniAppsUITests' in names or container.get('SchemeName') == 'HanlinMiniApps'
+    if intended:
+        notification_check('HanlinMiniAppsUITests' in names,
+                           'the intended scheme has no original UI target')
+        for key, expected in [('ContainerName', 'AI_HLY'), ('SchemeName', 'HanlinMiniApps')]:
+            notification_check(key not in container or container[key] == expected,
+                               'the descriptor names a different original build ' + key)
+    return {'formatVersion': version, 'container': container.get('ContainerName'),
+            'scheme': container.get('SchemeName'), 'targets': names, 'intended': intended}
+
+
+def capture_notification_descriptor_selection(products, rows, accepted):
+    """Retain each bounded read, including unrelated and rejected candidates."""
     try:
-        document = plistlib.loads(raw)
-        notification_check(type(document) is dict, 'the descriptor root is not a dictionary')
-        target = descriptor_target(document)
-    except (ValueError, TypeError, plistlib.InvalidFileException) as error:
-        raise RuntimeError('Notification OS admission: invalid original build descriptor') from error
+        path = EVIDENCE / ('notification-descriptor-selection-' + uuid.uuid4().hex + '.json')
+        with path.open('x', encoding='utf-8') as stream:
+            json.dump({'schema': 1, 'recordedAt': time.time(), 'products': str(products),
+                       'status': 'UNIQUE_INTENDED_DESCRIPTOR' if accepted else 'DESCRIPTOR_ADMISSION_REJECTED',
+                       'candidateCount': len(rows), 'candidates': rows,
+                       'boundary': 'Original descriptor schema/product admission; no cache-origin or XCTest claim.'},
+                      stream, indent=2, allow_nan=False)
+            stream.write('\n')
+    except Exception as error:
+        try:
+            print('Notification descriptor selection diagnostic unavailable: ' +
+                  type(error).__name__ + ' errno=' + str(getattr(error, 'errno', None)),
+                  file=sys.stderr)
+        except OSError:
+            pass
+
+
+def notification_descriptor_products(path, products, raw, document):
+    target = descriptor_target(document)
     for key in ('SkipTestIdentifiers', 'OnlyTestIdentifiers'):
         notification_check(key not in target or (type(target[key]) is list and not target[key]),
                            'the build descriptor carries a different test selection')
@@ -311,6 +373,45 @@ def notification_descriptor(derived):
             'products': {'host': str(host), 'app': str(app), 'test': str(test)}}
 
 
+def notification_descriptor(derived):
+    derived = Path(derived)
+    notification_check(derived.is_absolute() and derived.is_dir() and not derived.is_symlink(),
+                       'the original DerivedData directory is not owned')
+    derived = derived.resolve(strict=True)
+    products = notification_owned_path(derived / 'Build/Products', derived, directory=True)
+    candidates = sorted(products.glob('*.xctestrun'))
+    if not 0 < len(candidates) <= 64:
+        capture_notification_descriptor_candidates(derived, products, candidates)
+    notification_check(0 < len(candidates) <= 64, 'the original build descriptor is missing or ambiguous')
+    rows, bindings = [], []
+    for path in candidates:
+        row = {'path': str(path)}
+        try:
+            raw = read_notification_descriptor(path, products)
+            row['file'] = {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+            try:
+                document = plistlib.loads(raw)
+                notification_check(type(document) is dict, 'the descriptor root is not a dictionary')
+            except (ValueError, TypeError, plistlib.InvalidFileException) as error:
+                raise RuntimeError('Notification OS admission: invalid original build descriptor') from error
+            row['identity'] = notification_descriptor_identity(document)
+            if row['identity']['intended']:
+                binding = notification_descriptor_products(path, products, raw, document)
+                row.update(status='INTENDED_VALID', products=binding['products'])
+                bindings.append(binding)
+            else:
+                row['status'] = 'UNRELATED_TARGETS'
+        except (OSError, ValueError, TypeError, RuntimeError, plistlib.InvalidFileException) as error:
+            row.update(status='REJECTED', error=type(error).__name__, detail=str(error)[:512])
+        rows.append(row)
+    accepted = len(bindings) == 1 and all(row['status'] != 'REJECTED' for row in rows)
+    capture_notification_descriptor_selection(products, rows, accepted)
+    notification_check(accepted, 'the original build descriptor is missing or ambiguous')
+    # Revalidation binds the complete classified candidate set, not merely the
+    # selected name: adding, removing or mutating another descriptor invalidates it.
+    return {**bindings[0], 'candidates': rows}
+
+
 def prepare_notification_descriptor(argv, state, derived, inputs):
     notification_check(state.get('build') == 'EXECUTED_PASS' and state.get('reused_passes') == [],
                        'the descriptor requires the original fresh build')
@@ -320,6 +421,11 @@ def prepare_notification_descriptor(argv, state, derived, inputs):
                        and build.index('-resultBundlePath') + 1 < len(build)
                        and build[build.index('-resultBundlePath') + 1] == str(EVIDENCE / 'Build.xcresult'),
                        'the original build command is not bound')
+    for option, value in [('-project', 'AI_HLY.xcodeproj'), ('-scheme', 'HanlinMiniApps'),
+                          ('-derivedDataPath', str(derived))]:
+        notification_check(build.count(option) == 1 and build.index(option) + 1 < len(build)
+                           and build[build.index(option) + 1] == value,
+                           'the original build scheme/project/DerivedData changed')
     expected = list(build)
     expected[expected.index('build-for-testing')] = 'test-without-building'
     expected[expected.index('-resultBundlePath') + 1] = str(EVIDENCE / 'MiniApps.xcresult')

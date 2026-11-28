@@ -214,7 +214,7 @@ def surface_facts(request, roots):
     entry = rows[0]
     kind = "share" if request["surface"] == "share" else "translationUI"
     contexts = {"mainApplication"} if kind == "share" else {"translationUI", "mainApplication"}
-    require(entry.get("kind") == kind and entry.get("compatibility") == "supported"
+    require(entry.get("kind") == kind and entry.get("compatibility") in ("supported", "partial")
             and contexts.issubset(entry.get("supportedContexts", []))
             and entry.get("runtimeProfile") == ("hanlin-expo" if request["engine"] == "expo" else "hanlin-nativescript")
             and entry.get("runtimePolicyID") == "prepared-foreground-action-v1"

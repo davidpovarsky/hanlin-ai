@@ -103,6 +103,62 @@ def native_example(engine="expo", surface="share"):
     return req, case, {native_id: document}, [proof], payload, batch
 
 
+def canonical_system_publication(root, engine="expo", surface="share"):
+    """Serialized unit input from the unchanged authored surface declarations.
+
+    HanlinScriptAnalyzer gives declared prepared Share/Translation routes partial
+    compatibility. InstalledEntrypoints prefixes their handler with source/.
+    This writes temporary files only; it never claims a native installation.
+    """
+    req = request(engine, surface)
+    fixture = Path(__file__).resolve().parents[3] / "Fixtures/HostActionSurfaces" / engine / "script.json"
+    authored = json.loads(fixture.read_text())
+    if authored["hanlinAppID"] != req["fixtureAppID"] or authored["name"] != req["fixtureTitle"]:
+        raise AssertionError("The original authored surface identity changed")
+    installed = "unit-installed-" + engine
+    package = "unit-package-" + engine  # Separate from the authored hanlinAppID.
+    anchor = {"installedPackageID": installed, "packageID": package, "generation": 3,
+              "entrypointID": "surface-intent", "variantID": "default"}
+    contexts = {"appIntent": ["mainApplication", "appIntent"], "share": ["mainApplication"],
+                "translationUI": ["mainApplication", "translationUI"]}
+    entries = [{**declared, "sourcePath": "source/" + declared["sourcePath"],
+                "compatibility": "partial", "supportedContexts": contexts[declared["kind"]],
+                "runtimeProfile": authored["hanlinRuntime"],
+                "runtimePolicyID": "prepared-foreground-action-v1"}
+               for declared in authored["entrypoints"]]
+    action = next(row for row in entries if row["id"] == "surface-intent")
+    title = next(row["title"] for row in authored["actions"] if row["id"] == "surface.run")
+    translation_identity = {**anchor, "entrypointID": "surface-translation"}
+    snapshot = {
+        "intentEntities": [{"identity": anchor, "appID": authored["hanlinAppID"], "id": "surface.run",
+                            "displayName": title, "hostActionHandler": action["sourcePath"]}],
+        "translationApps": [{
+            "identity": translation_identity, "appID": package, "entrypointID": "surface-translation",
+            "displayName": authored["name"], "rootNode": {"kind": "vStack", "children": [
+                {"kind": "text", "properties": {"text": encoded("{{selectedText}}")}},
+                {"kind": "button", "properties": {"intent": encoded({
+                    "__hanlinAppIntent": True, "name": "surface.run",
+                    "parameters": {"query": "{{selectedText}}", "source": "translationUI"}})},
+                 "children": [{"kind": "text", "properties": {"text": encoded(title)}}]}]}}]}
+    catalog = {"schemaVersion": 1, "revision": 1, "packages": {
+        installed: {"enabled": True, "record": {"schemaVersion": 1, "installedPackageID": installed,
+                    "packageID": package, "activeGeneration": 3},
+                    "manifest": authored, "entrypoints": entries}}}
+    roots = {"data": root / "data", "extensions": root / "extensions"}
+    catalog_path = roots["data"] / observer.INSTALLED / "registry/catalog.json"
+
+    def publish():
+        write_json(catalog_path, catalog)
+        raw = json.dumps({"schemaVersion": 1, "snapshot": snapshot}, sort_keys=True).encode()
+        digest = common.digest(raw)
+        revisions = roots["extensions"] / "Revisions"
+        revisions.mkdir(parents=True, exist_ok=True)
+        (revisions / (digest + ".json")).write_bytes(raw)
+        write_json(roots["extensions"] / "commit.json", {"version": 1, "snapshotHash": digest})
+
+    publish()
+    return req, roots, catalog, snapshot, publish, catalog_path
+
 class ShareTranslationObserverTests(unittest.TestCase):
     def accepted(self, example):
         return observer.terminal_result(*example)
@@ -390,6 +446,73 @@ class ShareTranslationObserverTests(unittest.TestCase):
             current[key] = {} if key == "configuration" else "replaced"
             with patch.object(common, "product_roots", return_value=current):
                 self.rejected(lambda: observer.same_roots(args, roots))
+
+
+    def test_canonical_partial_system_routes_use_current_serialized_catalog(self):
+        for engine in ("expo", "nativescript"):
+            for surface in ("share", "translation"):
+                with self.subTest(engine=engine, surface=surface), tempfile.TemporaryDirectory() as temporary:
+                    req, roots, catalog, snapshot, publish, path = canonical_system_publication(
+                        Path(temporary), engine, surface)
+                    before = path.read_bytes()
+                    observed = observer.surface_facts(req, roots)
+                    entry = observed["entrypoint"]
+                    self.assertEqual(entry["compatibility"], "partial")
+                    self.assertEqual(entry["kind"], "share" if surface == "share" else "translationUI")
+                    self.assertEqual(entry["sourcePath"], observed["anchor"]["hostActionHandler"])
+                    self.assertTrue(entry["sourcePath"].startswith("source/"))
+                    self.assertNotEqual(observed["identity"]["packageID"], req["fixtureAppID"])
+                    self.assertEqual(observed["record"]["activeGeneration"], observed["identity"]["generation"])
+                    self.assertEqual(observed["catalog"]["value"], catalog)
+                    self.assertEqual(path.read_bytes(), before)
+
+    def test_supported_system_routes_preserve_the_same_executable_contract(self):
+        for engine in ("expo", "nativescript"):
+            for surface in ("share", "translation"):
+                with self.subTest(engine=engine, surface=surface), tempfile.TemporaryDirectory() as temporary:
+                    req, roots, catalog, snapshot, publish, path = canonical_system_publication(
+                        Path(temporary), engine, surface)
+                    package = next(iter(catalog["packages"].values()))
+                    route = next(row for row in package["entrypoints"] if row["id"] == "surface-" + surface)
+                    route["compatibility"] = "supported"
+                    publish()
+                    self.assertEqual(observer.surface_facts(req, roots)["entrypoint"], route)
+
+    def test_partial_system_routes_cannot_bypass_identity_or_execution_guards(self):
+        changes = [
+            ("compatibility", "unsupported"), ("compatibility", "unknown"), ("compatibility", None),
+            ("compatibility", {}), ("kind", "app"), ("supportedContexts", []),
+            ("runtimeProfile", "legacy"), ("runtimePolicyID", "foreground-app-v1"),
+            ("exportedSymbol", "foreign.run"), ("sourcePath", "source/foreign.js"),
+            ("id", "foreign-route"), ("duplicate-route", None), ("enabled", False),
+            ("generation", 4), ("generation", True), ("packageID", "foreign-package"),
+            ("installedPackageID", "foreign-installation"), ("duplicate-publication", None),
+        ]
+        for engine in ("expo", "nativescript"):
+            for surface in ("share", "translation"):
+                for key, value in changes:
+                    with self.subTest(engine=engine, surface=surface, key=key, value=value), \
+                            tempfile.TemporaryDirectory() as temporary:
+                        req, roots, catalog, snapshot, publish, path = canonical_system_publication(
+                            Path(temporary), engine, surface)
+                        package = next(iter(catalog["packages"].values()))
+                        route = next(row for row in package["entrypoints"] if row["id"] == "surface-" + surface)
+                        if key == "duplicate-route":
+                            package["entrypoints"].append(copy.deepcopy(route))
+                        elif key == "enabled":
+                            package["enabled"] = value
+                        elif key == "generation":
+                            package["record"]["activeGeneration"] = value
+                        elif key in ("packageID", "installedPackageID"):
+                            package["record"][key] = value
+                        elif key == "duplicate-publication":
+                            snapshot["intentEntities"].append(copy.deepcopy(snapshot["intentEntities"][0]))
+                        else:
+                            route[key] = value
+                        publish()
+                        with self.assertRaises(common.ObservationError):
+                            observer.surface_facts(req, roots)
+
 
 
 if __name__ == "__main__":

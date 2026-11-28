@@ -90,9 +90,10 @@ def publication_tree(root, engine="expo"):
     payload = {"kind": widget_engine,
                "expoDescriptor" if engine == "expo" else "scriptDescriptor": descriptor}
     snapshot = {"widgetInstances": [{"identity": identity, "engine": widget_engine,
-                                     "displayName": request["fixtureTitle"], "settings": {}}],
+                                     "displayName": "Default", "settings": {}}],
                 "widgets": [{"identity": identity, "engine": widget_engine,
-                             "family": family, "validUntil": (time.time() + 600) * 1000,
+                             "family": family, "displayName": request["fixtureTitle"] + " · Default",
+                             "validUntil": (time.time() + 600) * 1000,
                              "payload": copy.deepcopy(payload)} for family in surfaces.FAMILIES],
                 "widgetStates": [], "inactiveWidgetInstallations": []}
     catalog = data / "Library/Application Support/Hanlin/ScriptingPlatform/Installed/registry/catalog.json"
@@ -106,7 +107,7 @@ def publication_tree(root, engine="expo"):
                   "runtimePolicyID": "prepared-foreground-action-v1", "exportedSymbol": "surface.run",
                   "sourcePath": anchor["hostActionHandler"]},
                  {"id": "widget", "kind": "widget", "widgetEngine": widget_engine,
-                  "compatibility": "supported", "supportedContexts": ["widget"]}]}
+                  "compatibility": "partial", "supportedContexts": ["widget"]}]}
     catalog.write_text(json.dumps({"schemaVersion": 1, "revision": 1, "packages": {
         identity["installedPackageID"]: entry}}))
     def publish():
@@ -312,6 +313,93 @@ class OriginalWidgetActivityEvidenceControls(unittest.TestCase):
                 patch.object(surfaces.common, "widget_extension_executable", return_value=extension), \
                 self.assertRaises(surfaces.common.ObservationError):
             surfaces.current_product(args, roots, extension)
+
+
+    def test_canonical_default_and_partial_widget_use_only_serialized_fields(self):
+        for engine in ("expo", "nativescript"):
+            for compatibility in ("partial", "supported"):
+                with self.subTest(engine=engine, compatibility=compatibility), \
+                        tempfile.TemporaryDirectory() as temporary:
+                    request, roots, anchor, fixture, snapshot, publish, artifact = publication_tree(
+                        Path(temporary), engine)
+                    catalog_path = roots["data"] / "Library/Application Support/Hanlin/ScriptingPlatform/Installed/registry/catalog.json"
+                    catalog = json.loads(catalog_path.read_text())
+                    package = catalog["packages"][anchor["identity"]["installedPackageID"]]
+                    widget = next(row for row in package["entrypoints"] if row["id"] == "widget")
+                    widget["compatibility"] = compatibility
+                    catalog_path.write_text(json.dumps(catalog))
+                    before = catalog_path.read_bytes()
+                    self.assertEqual(set(snapshot["widgetInstances"][0]), {"identity", "engine", "displayName", "settings"})
+                    self.assertEqual(snapshot["widgetInstances"][0]["identity"]["variantID"], "default")
+                    self.assertEqual(snapshot["widgetInstances"][0]["displayName"], "Default")
+                    observed = surfaces.widget_publication(request, roots, anchor, fixture)
+                    self.assertEqual(observed["instance"], snapshot["widgetInstances"][0])
+                    self.assertEqual(set(observed["programs"]), set(surfaces.FAMILIES))
+                    self.assertTrue(all(row["displayName"] == request["fixtureTitle"] + " · Default"
+                                        for row in snapshot["widgets"]))
+                    self.assertEqual(catalog_path.read_bytes(), before)
+
+    def test_default_widget_and_template_titles_cannot_be_substituted(self):
+        mutations = ("bare-instance-title", "foreign-instance-title", "missing-instance-title",
+                     "nondefault-computed-flag", "bare-template-title", "foreign-template-title",
+                     "missing-template-title", "duplicate-instance")
+        for engine in ("expo", "nativescript"):
+            for mutation in mutations:
+                with self.subTest(engine=engine, mutation=mutation), tempfile.TemporaryDirectory() as temporary:
+                    request, roots, anchor, fixture, snapshot, publish, artifact = publication_tree(
+                        Path(temporary), engine)
+                    instance = snapshot["widgetInstances"][0]
+                    template = snapshot["widgets"][0]
+                    if mutation == "bare-instance-title":
+                        instance["displayName"] = request["fixtureTitle"]
+                    elif mutation == "foreign-instance-title":
+                        instance["displayName"] = "Foreign"
+                    elif mutation == "missing-instance-title":
+                        instance.pop("displayName")
+                    elif mutation == "nondefault-computed-flag":
+                        instance["identity"] = {**instance["identity"], "variantID": "foreign"}
+                        instance["isDefault"] = True
+                        instance["entityID"] = "invented-default"
+                    elif mutation == "bare-template-title":
+                        template["displayName"] = request["fixtureTitle"]
+                    elif mutation == "foreign-template-title":
+                        template["displayName"] = "Foreign · Default"
+                    elif mutation == "missing-template-title":
+                        template.pop("displayName")
+                    else:
+                        snapshot["widgetInstances"].append(copy.deepcopy(instance))
+                    publish()
+                    with self.assertRaises(surfaces.common.ObservationError):
+                        surfaces.widget_publication(request, roots, anchor, fixture)
+
+    def test_partial_widget_cannot_bypass_enabled_generation_kind_engine_or_context(self):
+        changes = [("compatibility", "unsupported"), ("compatibility", "unknown"), ("compatibility", None),
+                   ("compatibility", {}), ("kind", "share"), ("widgetEngine", "foreign"),
+                   ("supportedContexts", []), ("enabled", False), ("generation", 4),
+                   ("generation", True), ("duplicate-widget", None), ("missing-widget", None)]
+        for engine in ("expo", "nativescript"):
+            for key, value in changes:
+                with self.subTest(engine=engine, key=key, value=value), tempfile.TemporaryDirectory() as temporary:
+                    request, roots, anchor, fixture, snapshot, publish, artifact = publication_tree(
+                        Path(temporary), engine)
+                    catalog_path = roots["data"] / "Library/Application Support/Hanlin/ScriptingPlatform/Installed/registry/catalog.json"
+                    catalog = json.loads(catalog_path.read_text())
+                    package = catalog["packages"][anchor["identity"]["installedPackageID"]]
+                    widget = next(row for row in package["entrypoints"] if row["id"] == "widget")
+                    if key == "enabled":
+                        package["enabled"] = value
+                    elif key == "generation":
+                        package["record"]["activeGeneration"] = value
+                    elif key == "duplicate-widget":
+                        package["entrypoints"].append(copy.deepcopy(widget))
+                    elif key == "missing-widget":
+                        package["entrypoints"].remove(widget)
+                    else:
+                        widget[key] = value
+                    catalog_path.write_text(json.dumps(catalog))
+                    with self.assertRaises(surfaces.common.ObservationError):
+                        surfaces.widget_publication(request, roots, anchor, fixture)
+
 
 
 if __name__ == "__main__":
