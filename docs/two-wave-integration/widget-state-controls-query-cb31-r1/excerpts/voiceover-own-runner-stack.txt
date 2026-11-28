@@ -1,0 +1,39 @@
+Date/Time:        2026-11-28 19:54:43.496 +0000
+End time:         2026-11-28 19:54:48.492 +0000
+OS Version:       macOS 27.0.1 (Build 26A434)
+Architecture:     arm64e
+Report Version:   73
+Incident Identifier: C9DCCE1A-B796-49DB-A3EE-42855523BAB4
+
+Data Source:      Stackshots
+Shared Cache:     C284A291-B68B-3D0D-A1A0-3F866F87EFDC slid base address 0x182dbc000 (System Primary)
+Shared Cache:     7898DD48-6D8C-339E-BCD3-1FE6FBA0B485 slid base address 0x199010000 (DriverKit)
+Shared Cache:     C284A291-B68B-3D0D-A1A0-3F866F87EFDC slid base address 0x1845a0000
+Reason:           Requested by testmanagerd [28165] - XCTest Diagnostics
+
+Command:          AI_HLYUITests-Runner
+Path:             /Users/runner/Library/Developer/CoreSimulator/Devices/BEA402AA-BE7F-449C-8F95-E768B51260C0/data/Containers/Bundle/Application/5F8038A6-9001-4974-AFE8-E1000D128F12/AI_HLYUITests-Runner.app/AI_HLYUITests-Runner
+Identifier:       com.itorah.chavrusachat.uitests.xctrunner
+Version:          1.0 (1)
+Is First Party:   No
+Beta Identifier:  EBA81676-580B-52CF-B386-EFC7AA9B14EA
+Architecture:     arm64
+Parent:           launchd_sim [59515]
+Responsible:      launchd_sim [59515]
+PID:              28188
+Time Since Fork:  453s
+
+Duration:         5.00s
+Duration Sampled: 3.04s (event ends 1.95s after samples)
+Steps:            284 (10ms sampling interval)
+
+Hardware model:   VirtualMac2,1
+                                                                                                                                                284  ??? [0x1c028d1d4] 1-284
+                                                                                                                                                  284  ??? [0x1c0290000] 1-284
+                                                                                                                                                    284  @objc HanlinEntrypointSystemSurfaceUITests.testMiniAppsPlacedWidgetToggleVoiceOverAnnouncesAndSetsBothValues() + 144 (<compiler-generated> in AI_HLYUITests + 640596) [0x10b4b8654] 1-284
+                                                                                                                                                      284  HanlinEntrypointSystemSurfaceUITests.testMiniAppsPlacedWidgetToggleVoiceOverAnnouncesAndSetsBothValues() + 6072 (HanlinEntrypointSystemSurfaceUITests.swift:312,57 in AI_HLYUITests + 608708) [0x10b4b09c4] 1-284
+                                                                                                                                                        284  HanlinEntrypointSystemSurfaceUITests.confirmWidgetStateConfiguration(_:count:names:) + 1160 (HanlinEntrypointSystemSurfaceUITests.swift:1672,13 in AI_HLYUITests + 580952) [0x10b4a9d58] 1-284
+                                                                                                                                                          284  HanlinEntrypointSystemSurfaceUITests.tap(_:_:) + 208 (HanlinEntrypointSystemSurfaceUITests.swift:2663,17 in AI_HLYUITests + 551384) [0x10b4a29d8] 1-284
+                                                                                                                                                            284  -[XCUIElement(XCUIElementTouchEvents) tap] + 44 (XCUIAutomation + 314616) [0x105cc8cf8] 1-284
+                                                                                                                                                              284  -[XCUIElementEmbeddedEventTarget tapWithError:] + 292 (XCUIAutomation + 357552) [0x105cd34b0] 1-284
+                                                                                                                                                                284  -[XCUIElementBaseEventTarget dispatchEventWithDescription:eventBuilder:error:] + 312 (XCUIAutomation + 338196) [0x105cce914] 1-284

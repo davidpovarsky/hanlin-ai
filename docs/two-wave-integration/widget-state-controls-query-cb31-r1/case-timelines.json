@@ -1,0 +1,234 @@
+{
+  "state": {
+    "rawLog": {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-current90-cb31-state-voiceover-terminal-r1/selected-core-r1/state/artifact-selected-members/paired-product/paired-tests.log.gz",
+      "rawSHA256": "b4dc3091d8adda4205e4b2446abdbb0e3f6a92d84cef3fc04feba26c824b5015",
+      "rawBytes": 396589,
+      "lines": 3636
+    },
+    "actualResult": {
+      "total": 1,
+      "pass": 0,
+      "fail": 1,
+      "testFailures": [
+        {
+          "failureText": "Test exceeded execution time allowance of 7 minutes",
+          "targetName": "AI_HLYUITests",
+          "testIdentifier": 1,
+          "testIdentifierString": "HanlinEntrypointSystemSurfaceUITests/testMiniAppsPlacedWidgetToggleKeepsIndependentInstanceState()",
+          "testIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests/testMiniAppsPlacedWidgetToggleKeepsIndependentInstanceState",
+          "testName": "testMiniAppsPlacedWidgetToggleKeepsIndependentInstanceState()"
+        }
+      ]
+    },
+    "configured": {
+      "line": 749,
+      "text": "    t =   315.74s Added attachment named 'widget-configured'"
+    },
+    "firstCount": {
+      "line": 750,
+      "text": "    t =   315.77s Get number of matches for: Elements matching predicate 'label == \"Matrix count: 0\"'"
+    },
+    "rankingStart": {
+      "line": 1546,
+      "text": "    t =   370.49s Find the Other at {{0.0, 0.0}, {756.0, 1158.0}}"
+    },
+    "lastOtherResolutionBeforePress": {
+      "line": 3569,
+      "text": "    t =   495.14s Find the Other at {{138.5, 125.5}, {199.0, 99.2}}"
+    },
+    "firstConfirmationPress": {
+      "line": 3572,
+      "text": "    t =   495.38s Press Other at {{138.5, 125.5}, {199.0, 99.2}} for 1.5 seconds"
+    },
+    "hardLimit": {
+      "line": 2480,
+      "text": "Test Case '-[AI_HLYUITests.HanlinEntrypointSystemSurfaceUITests testMiniAppsPlacedWidgetToggleKeepsIndependentInstanceState]' exceeded execution time allowance of 7 minutes. The test may have hung; check Xcode's test report for additional diagnostics. If the test requires additional time, use -[XCTestCase executionTimeAllowance] or one of xcodebuild's command-line overrides."
+    },
+    "lookupSecondsThroughPress": 179.61,
+    "rankingThroughLastOtherSeconds": 124.65,
+    "actualQueryCounters": {
+      "cardinalityLogRows": 98,
+      "resolvedAnyIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "otherResolutionRows": 503
+    },
+    "laterEvents": [
+      {
+        "line": 3591,
+        "text": "    t =   501.03s Tap \"com.apple.springboardhome.application-shortcut-item.configure-widget\" Button"
+      },
+      {
+        "line": 3601,
+        "text": "    t =   505.17s Get all elements bound by index for: Elements matching predicate 'label CONTAINS \"State-A-d015fe04-7c3f-48ee-904d-45975247657a\" OR value CONTAINS \"State-A-d015fe04-7c3f-48ee-904d-45975247657a\"'"
+      }
+    ],
+    "observer": {
+      "status": "OBSERVER_FINISHED",
+      "scope": "Read-only coordination, not an OS acceptance result",
+      "runs": {
+        "d015fe04-7c3f-48ee-904d-45975247657a": {
+          "completionWritten": false
+        }
+      },
+      "lastObservationError": "ObservationError: UI evidence left the original source/attempt binding"
+    },
+    "configurationAndFirstStateActionCompleted": false,
+    "recoveryRuntimeCauseClaim": false
+  },
+  "voiceover": {
+    "rawLog": {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-current90-cb31-state-voiceover-terminal-r1/selected-core-r1/voiceover/artifact-selected-members/paired-product/paired-tests.log.gz",
+      "rawSHA256": "4a564016605b53f5a6de01c5adc5771887b31872fba5374d9db27c7b376eac4e",
+      "rawBytes": 394318,
+      "lines": 3622
+    },
+    "actualResult": {
+      "total": 1,
+      "pass": 0,
+      "fail": 1,
+      "testFailures": [
+        {
+          "failureText": "Test exceeded execution time allowance of 7 minutes",
+          "targetName": "AI_HLYUITests",
+          "testIdentifier": 1,
+          "testIdentifierString": "HanlinEntrypointSystemSurfaceUITests/testMiniAppsPlacedWidgetToggleVoiceOverAnnouncesAndSetsBothValues()",
+          "testIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests/testMiniAppsPlacedWidgetToggleVoiceOverAnnouncesAndSetsBothValues",
+          "testName": "testMiniAppsPlacedWidgetToggleVoiceOverAnnouncesAndSetsBothValues()"
+        }
+      ]
+    },
+    "configured": {
+      "line": 726,
+      "text": "    t =   256.31s Added attachment named 'widget-configured'"
+    },
+    "firstCount": {
+      "line": 727,
+      "text": "    t =   256.32s Get number of matches for: Elements matching predicate 'label == \"Matrix count: 0\"'"
+    },
+    "rankingStart": {
+      "line": 1522,
+      "text": "    t =   316.00s Find the Other at {{0.0, 0.0}, {756.0, 1158.0}}"
+    },
+    "lastOtherResolutionBeforePress": {
+      "line": 3545,
+      "text": "    t =   419.87s Find the Other at {{138.5, 125.5}, {199.0, 99.2}}"
+    },
+    "firstConfirmationPress": {
+      "line": 3548,
+      "text": "    t =   420.02s Press Other at {{138.5, 125.5}, {199.0, 99.2}} for 1.5 seconds"
+    },
+    "hardLimit": {
+      "line": 3557,
+      "text": "Test Case '-[AI_HLYUITests.HanlinEntrypointSystemSurfaceUITests testMiniAppsPlacedWidgetToggleVoiceOverAnnouncesAndSetsBothValues]' exceeded execution time allowance of 7 minutes. The test may have hung; check Xcode's test report for additional diagnostics. If the test requires additional time, use -[XCTestCase executionTimeAllowance] or one of xcodebuild's command-line overrides."
+    },
+    "lookupSecondsThroughPress": 163.7,
+    "rankingThroughLastOtherSeconds": 103.87,
+    "actualQueryCounters": {
+      "cardinalityLogRows": 98,
+      "resolvedAnyIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "otherResolutionRows": 503
+    },
+    "laterEvents": [
+      {
+        "line": 3557,
+        "text": "Test Case '-[AI_HLYUITests.HanlinEntrypointSystemSurfaceUITests testMiniAppsPlacedWidgetToggleVoiceOverAnnouncesAndSetsBothValues]' exceeded execution time allowance of 7 minutes. The test may have hung; check Xcode's test report for additional diagnostics. If the test requires additional time, use -[XCTestCase executionTimeAllowance] or one of xcodebuild's command-line overrides."
+      },
+      {
+        "line": 3568,
+        "text": "    t =   423.02s Tap \"com.apple.springboardhome.application-shortcut-item.configure-widget\" Button"
+      },
+      {
+        "line": 3578,
+        "text": "    t =   426.47s Get all elements bound by index for: Elements matching predicate 'label CONTAINS \"VoiceOver-A-adb53894-5701-4b88-9825-0e45ca332a94\" OR value CONTAINS \"VoiceOver-A-adb53894-5701-4b88-9825-0e45ca332a94\"'"
+      },
+      {
+        "line": 3581,
+        "text": "    t =   427.44s Added attachment named 'voiceover-service-events.json'"
+      },
+      {
+        "line": 3589,
+        "text": "/Users/runner/work/hanlin-ai/hanlin-ai/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift:351: error: -[AI_HLYUITests.HanlinEntrypointSystemSurfaceUITests testMiniAppsPlacedWidgetToggleVoiceOverAnnouncesAndSetsBothValues] : failed: caught error: \"The real Edit Widget panel does not expose the expected saved named instance.\""
+      }
+    ],
+    "observer": {
+      "status": "OBSERVER_FINISHED",
+      "scope": "Read-only coordination, not an OS acceptance result",
+      "runs": {
+        "adb53894-5701-4b88-9825-0e45ca332a94": {
+          "completionWritten": false
+        }
+      },
+      "lastObservationError": "ObservationError: The UI evidence left its original source/attempt binding"
+    },
+    "configurationAndFirstStateActionCompleted": false,
+    "recoveryRuntimeCauseClaim": false,
+    "actualVoiceOverServiceEvents": {
+      "events": [
+        {
+          "afterEnabled": false,
+          "beforeEnabled": false,
+          "finishedAt": "2026-11-28T19:47:41.727Z",
+          "finishedUptime": 3558.0270988333336,
+          "operation": "unchanged",
+          "reason": "setup",
+          "requestedEnabled": false,
+          "startedAt": "2026-11-28T19:47:41.725Z",
+          "startedUptime": 3558.02459725,
+          "status": "OK"
+        }
+      ],
+      "runID": "adb53894-5701-4b88-9825-0e45ca332a94",
+      "schema": 1
+    }
+  }
+}
