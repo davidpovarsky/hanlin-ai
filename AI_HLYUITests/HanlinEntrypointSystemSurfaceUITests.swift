@@ -2678,10 +2678,31 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
             let body = alert.staticTexts.matching(NSPredicate(
                 format: "label == %@",
                 "Shortcuts needs access to your contacts to provide suggestions while you type."))
+            let denyIdentifier = "kTCCServiceAddressBook-deny-button"
+            let denyLabel = "Don\u{2019}t Allow"
             let deny = alert.buttons.matching(NSPredicate(
-                format: "label == %@", "Don\u{2019}t Allow"))
-            guard title.count == 1, body.count == 1, deny.count == 1 else { return false }
-            let button = deny.element(boundBy: 0)
+                format: "identifier == %@ AND label == %@", denyIdentifier, denyLabel))
+            guard title.count == 1, body.count == 1 else { return false }
+            let button: XCUIElement
+            let denyCount = deny.count
+            if denyCount == 1 {
+                button = deny.element(boundBy: 0)
+            } else if denyCount == 2 {
+                // The observed alert exposes one deny control as a same-frame
+                // parent/child Button pair. Distinct buttons remain ambiguous.
+                let children = deny.children(matching: .button)
+                guard children.count == 1 else { return false }
+                let child = children.element(boundBy: 0)
+                guard child.identifier == denyIdentifier, child.label == denyLabel,
+                      child.children(matching: .button).count == 0 else { return false }
+                let frame = child.frame
+                let candidates = deny.allElementsBoundByIndex
+                guard candidates.count == 2,
+                      candidates.allSatisfy({ $0.frame == frame }) else { return false }
+                button = child
+            } else {
+                return false
+            }
             guard button.isEnabled && button.isHittable else { return false }
             button.tap()
             return true
