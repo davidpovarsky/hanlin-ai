@@ -19,7 +19,7 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         )).firstMatch
     }
 
-    private func launch(hebrew: Bool, longChat: Bool = false) {
+    private func launch(hebrew: Bool, longChat: Bool = false, canvas: Bool = false) {
         XCUIDevice.shared.orientation = .portrait
         app.launchArguments = ["-AppleLanguages", hebrew ? "(he)" : "(en)",
                                "-AppleLocale", hebrew ? "he_IL" : "en_US"]
@@ -28,6 +28,7 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         app.launchEnvironment["HANLIN_DOCK_ACCEPTANCE_FIXTURES"] = "1"
         app.launchEnvironment["HANLIN_PHASE2_STORE_ID"] = UUID().uuidString
         if longChat { app.launchEnvironment["HANLIN_SCROLL_BOTTOM_ACCEPTANCE_FIXTURE"] = "1" }
+        if canvas { app.launchEnvironment["HANLIN_CANVAS_ACCEPTANCE_FIXTURES"] = "1" }
         app.launch()
         XCTAssertTrue(app.windows.firstMatch.waitForExistence(timeout: 15))
         XCTAssertTrue(app.descendants(matching: .any)["hanlin-root-content"]
@@ -102,12 +103,13 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         launch(hebrew: hebrew)
         assertWindowFilled("hanlin-root-content")
         if temporary {
-            // Start through the real New Chat action and leave the message
-            // unsent. This is the temporary-record lifecycle, not the seeded
-            // persistent conversation exercised by the other two journeys.
+            // New Chat does not imply temporary mode. Enable the real mode
+            // explicitly and leave the message unsent before opening a modal.
             openSidebar()
             tap("hanlin-new-chat-button")
             XCTAssertTrue(editor.waitForExistence(timeout: 10) && editor.isEnabled)
+            tap("hanlin-temporary-chat-toggle")
+            assertTemporaryMode()
         } else {
             selectSeededChat()
         }
@@ -129,6 +131,7 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         tap("hanlin-profile-done")
         XCTAssertTrue(settings.waitForNonExistence(timeout: 10))
         XCTAssertEqual(editor.value as? String, draft)
+        if temporary { assertTemporaryMode() }
 
         openSidebar()
         tap("hanlin-sidebar-profile")
@@ -141,6 +144,7 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         tap("hanlin-library-done")
         XCTAssertTrue(library.waitForNonExistence(timeout: 10))
         XCTAssertEqual(editor.value as? String, draft)
+        if temporary { assertTemporaryMode() }
         assertWindowFilled("hanlin-root-content")
     }
 
@@ -150,6 +154,49 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
 
     func testHebrewSidebarOwnsFullScreenDestinationsAndPreservesDraft() {
         exerciseDestinations(hebrew: true)
+    }
+
+    private func assertTemporaryMode(file: StaticString = #filePath, line: UInt = #line) {
+        let toggle = app.buttons["hanlin-temporary-chat-toggle"].firstMatch
+        XCTAssertTrue(toggle.waitForExistence(timeout: 10), file: file, line: line)
+        XCTAssertEqual(toggle.value as? String, "on", "The actual temporary mode must stay enabled",
+                       file: file, line: line)
+        XCTAssertTrue(app.descendants(matching: .any)["hanlin-temporary-chat-mode"].firstMatch.exists,
+                      file: file, line: line)
+    }
+
+    func testTemporaryChatIsDeletedWhenLibrarySelectsAnotherConversation() {
+        launch(hebrew: false, canvas: true)
+        openSidebar()
+        let original = app.descendants(matching: .any)["hanlin-chat-row-Architecture Review Notes"].firstMatch
+        XCTAssertTrue(original.waitForExistence(timeout: 10) && original.isHittable)
+        original.tap()
+        XCTAssertTrue(editor.waitForExistence(timeout: 10))
+        tap("hanlin-temporary-chat-toggle")
+        assertTemporaryMode()
+        editor.tap()
+        editor.typeText("Temporary draft must leave with its original chat")
+
+        openSidebar()
+        tap("hanlin-sidebar-profile")
+        tap("hanlin-sidebar-library")
+        tap("hanlin-library-canvas")
+        let canvasList = app.descendants(matching: .any)["hanlin-canvas-library"].firstMatch
+        XCTAssertTrue(canvasList.waitForExistence(timeout: 10))
+        let destination = canvasList.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@", "hanlin-library-canvas-")).firstMatch
+        XCTAssertTrue(destination.waitForExistence(timeout: 10) && destination.isHittable)
+        destination.tap()
+        XCTAssertTrue(canvasList.waitForNonExistence(timeout: 10))
+        XCTAssertTrue(editor.waitForExistence(timeout: 10))
+        XCTAssertEqual(app.buttons["hanlin-temporary-chat-toggle"].firstMatch.value as? String, "off")
+        XCTAssertNotEqual(editor.value as? String, "Temporary draft must leave with its original chat")
+        openSidebar()
+        XCTAssertTrue(original.waitForNonExistence(timeout: 10),
+                      "Actual departure through the library must delete the temporary original conversation")
+        XCTAssertTrue(app.descendants(matching: .any)["hanlin-chat-row-Agent Acceptance Chat"].firstMatch.exists,
+                      "The selected destination must remain its original persistent conversation")
+        attach("post149201-temporary-chat-deleted-on-actual-library-departure")
     }
 
     func testTemporaryUnsentChatSurvivesFullScreenSettingsAndLibrary() {
