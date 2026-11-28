@@ -1,0 +1,261 @@
+{
+  "heads": {
+    "6b5a334522e4229919667ad505edf2f537334fdf": {
+      "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+      "gitBlob": "4658863b2b785d08fede855561b872d6e5b8fa42",
+      "bytes": 338858,
+      "sha256": "8a7ee5200bd83c5d2a6d2355be46ee5d460aa7c57aa58f7567135b1e08dffac7",
+      "testMethodCount": 51,
+      "functions": {
+        "runShare": {
+          "line": 2441,
+          "bytes": 3545,
+          "sha256": "e580563dad3b26d6d908896fdae0016a56d3cc24534cad0cbd8e6131fd30f8b9"
+        },
+        "runTranslation": {
+          "line": 2492,
+          "bytes": 2877,
+          "sha256": "e7fe7319111278de8f44625bb5da0bd692e2a2867765a943f702e84112198fea"
+        },
+        "studioTapFilesControl": {
+          "line": 3628,
+          "bytes": 436,
+          "sha256": "c52506fba90b0be039ff39bccec2e6664aa020a6a0d310955cae0fa659e04468"
+        },
+        "studioVisibleFilesControl": {
+          "line": 3602,
+          "bytes": 1785,
+          "sha256": "19c8b1915b24181a559c655c3555b80ce71cb54368ec701d50c579d8abb4af0a"
+        },
+        "tap": {
+          "line": 2625,
+          "bytes": 203,
+          "sha256": "3bfbba7dfdb1ef0809cc991e168d65f76e943841505577449b272b5108e19708"
+        },
+        "wait": {
+          "line": 2630,
+          "bytes": 335,
+          "sha256": "c27e716b99824edc7d43ae9f9ab1d3c85c6cbf722627aec04604c3810ded18aa"
+        },
+        "capture": {
+          "line": 2596,
+          "bytes": 816,
+          "sha256": "99a559f0fe838c43fe66bd62252ce2bbbb50462b0b9a6dec53f2f5fcfd5d8b16"
+        },
+        "testExpoSystemShareInvokesAllFiveRuntimes": {
+          "line": 40,
+          "bytes": 91,
+          "sha256": "c171fa3e08db692c366ac04a6f1c0fd3572ead2a592ed23e6974eeb3225fc44f"
+        },
+        "testExpoSystemTranslationInvokesAllFiveRuntimes": {
+          "line": 42,
+          "bytes": 103,
+          "sha256": "f54186b5d29334c7fa6ec6ab27ec11809d47e04965b541dd1756e207db78edf6"
+        },
+        "testNativeScriptSystemShareInvokesAllFiveRuntimes": {
+          "line": 41,
+          "bytes": 107,
+          "sha256": "7b1cabe97334b330e355e93cee90d96eb7e510612a9c101905f492e782ed4a4b"
+        },
+        "testNativeScriptSystemTranslationInvokesAllFiveRuntimes": {
+          "line": 43,
+          "bytes": 121,
+          "sha256": "c886610313f2584232ccbd022008ba0f6832cd2cb572b8707fcc2aae94383eae"
+        }
+      }
+    },
+    "cb31dc2ad8c08569e32a1e8267974031763b5ef8": {
+      "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+      "gitBlob": "e47e0bc402675824e446a4ab0efebd78a2e50a97",
+      "bytes": 340421,
+      "sha256": "2240aa2d736462ea66afa41c8e0b6ffb2d42875b096affd6743d4201ded94d8b",
+      "testMethodCount": 51,
+      "functions": {
+        "runShare": {
+          "line": 2477,
+          "bytes": 3545,
+          "sha256": "e580563dad3b26d6d908896fdae0016a56d3cc24534cad0cbd8e6131fd30f8b9"
+        },
+        "runTranslation": {
+          "line": 2528,
+          "bytes": 2877,
+          "sha256": "e7fe7319111278de8f44625bb5da0bd692e2a2867765a943f702e84112198fea"
+        },
+        "studioTapFilesControl": {
+          "line": 3664,
+          "bytes": 436,
+          "sha256": "c52506fba90b0be039ff39bccec2e6664aa020a6a0d310955cae0fa659e04468"
+        },
+        "studioVisibleFilesControl": {
+          "line": 3638,
+          "bytes": 1785,
+          "sha256": "19c8b1915b24181a559c655c3555b80ce71cb54368ec701d50c579d8abb4af0a"
+        },
+        "tap": {
+          "line": 2661,
+          "bytes": 203,
+          "sha256": "3bfbba7dfdb1ef0809cc991e168d65f76e943841505577449b272b5108e19708"
+        },
+        "wait": {
+          "line": 2666,
+          "bytes": 335,
+          "sha256": "c27e716b99824edc7d43ae9f9ab1d3c85c6cbf722627aec04604c3810ded18aa"
+        },
+        "capture": {
+          "line": 2632,
+          "bytes": 816,
+          "sha256": "99a559f0fe838c43fe66bd62252ce2bbbb50462b0b9a6dec53f2f5fcfd5d8b16"
+        },
+        "testExpoSystemShareInvokesAllFiveRuntimes": {
+          "line": 40,
+          "bytes": 91,
+          "sha256": "c171fa3e08db692c366ac04a6f1c0fd3572ead2a592ed23e6974eeb3225fc44f"
+        },
+        "testExpoSystemTranslationInvokesAllFiveRuntimes": {
+          "line": 42,
+          "bytes": 103,
+          "sha256": "f54186b5d29334c7fa6ec6ab27ec11809d47e04965b541dd1756e207db78edf6"
+        },
+        "testNativeScriptSystemShareInvokesAllFiveRuntimes": {
+          "line": 41,
+          "bytes": 107,
+          "sha256": "7b1cabe97334b330e355e93cee90d96eb7e510612a9c101905f492e782ed4a4b"
+        },
+        "testNativeScriptSystemTranslationInvokesAllFiveRuntimes": {
+          "line": 43,
+          "bytes": 121,
+          "sha256": "c886610313f2584232ccbd022008ba0f6832cd2cb572b8707fcc2aae94383eae"
+        }
+      }
+    },
+    "e80fec2df24c7f6b034bd3cb5fe9e4773130aa0f": {
+      "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+      "gitBlob": "bcb072b274c205be08483511e2c453101a1ed666",
+      "bytes": 361715,
+      "sha256": "394ce66b0f51799f192ffeed5cdb31b12ca12963f6e35c3f5f2b321ef7ea0493",
+      "testMethodCount": 52,
+      "functions": {
+        "runShare": {
+          "line": 2823,
+          "bytes": 3545,
+          "sha256": "e580563dad3b26d6d908896fdae0016a56d3cc24534cad0cbd8e6131fd30f8b9"
+        },
+        "runTranslation": {
+          "line": 2874,
+          "bytes": 2877,
+          "sha256": "e7fe7319111278de8f44625bb5da0bd692e2a2867765a943f702e84112198fea"
+        },
+        "studioTapFilesControl": {
+          "line": 4010,
+          "bytes": 436,
+          "sha256": "c52506fba90b0be039ff39bccec2e6664aa020a6a0d310955cae0fa659e04468"
+        },
+        "studioVisibleFilesControl": {
+          "line": 3984,
+          "bytes": 1785,
+          "sha256": "19c8b1915b24181a559c655c3555b80ce71cb54368ec701d50c579d8abb4af0a"
+        },
+        "tap": {
+          "line": 3007,
+          "bytes": 203,
+          "sha256": "3bfbba7dfdb1ef0809cc991e168d65f76e943841505577449b272b5108e19708"
+        },
+        "wait": {
+          "line": 3012,
+          "bytes": 335,
+          "sha256": "c27e716b99824edc7d43ae9f9ab1d3c85c6cbf722627aec04604c3810ded18aa"
+        },
+        "capture": {
+          "line": 2978,
+          "bytes": 816,
+          "sha256": "99a559f0fe838c43fe66bd62252ce2bbbb50462b0b9a6dec53f2f5fcfd5d8b16"
+        },
+        "testExpoSystemShareInvokesAllFiveRuntimes": {
+          "line": 370,
+          "bytes": 91,
+          "sha256": "c171fa3e08db692c366ac04a6f1c0fd3572ead2a592ed23e6974eeb3225fc44f"
+        },
+        "testExpoSystemTranslationInvokesAllFiveRuntimes": {
+          "line": 372,
+          "bytes": 103,
+          "sha256": "f54186b5d29334c7fa6ec6ab27ec11809d47e04965b541dd1756e207db78edf6"
+        },
+        "testNativeScriptSystemShareInvokesAllFiveRuntimes": {
+          "line": 371,
+          "bytes": 107,
+          "sha256": "7b1cabe97334b330e355e93cee90d96eb7e510612a9c101905f492e782ed4a4b"
+        },
+        "testNativeScriptSystemTranslationInvokesAllFiveRuntimes": {
+          "line": 373,
+          "bytes": 121,
+          "sha256": "c886610313f2584232ccbd022008ba0f6832cd2cb572b8707fcc2aae94383eae"
+        }
+      }
+    }
+  },
+  "functionHashScope": "Exact same-indent function section including trailing whitespace up to next function; distinct from W1's method hash extraction.",
+  "allSelectedBodiesAndHelpersIdentical": true,
+  "preparedTrackedOverlayPaths": [
+    "Fixtures/ExpoNativeAPIProbe/package.json",
+    "Fixtures/ExpoSwiftUIProbe/package.json",
+    "Fixtures/ExpoWidgetsProbe/package.json",
+    "Generated/SwiftUIBridge/HanlinGeneratedViews.swift",
+    "Generated/SwiftUIBridge/bridge-manifest.ts",
+    "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/Generated/HanlinGeneratedViews.swift",
+    "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoHostVersions.swift",
+    "Packages/HanlinExpoUI/package.json",
+    "Packages/HanlinExpoUI/src/generated/bridge-manifest.ts",
+    "Packages/HanlinExpoWidgetSubset/Sources/HanlinExpoWidgetSubset/ExpoUI/Modifiers/ViewModifierRegistry.swift",
+    "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinMiniAppHostVersions.swift",
+    "Scripts/Expo/dependency-lock.json",
+    "Scripts/Expo/package-lock.json",
+    "Scripts/Expo/package.json",
+    "Scripts/ExpoNativeAPI/dependency-lock.json",
+    "Scripts/MiniApps/scriptwidget/upstream/provenance.json",
+    "Scripts/MiniApps/upstream-resolution.json",
+    "Scripts/NativeScript/package-lock.json",
+    "Tools/SwiftUIBridge/configuration.json",
+    "docs/widget-engines/UPSTREAM_SOURCE_MANIFEST.json"
+  ],
+  "preparedSourceMembers": [
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-system-surfaces-6b5a3345-terminal-r1/selected-core-r1/system/artifact-selected-members/prepared-native/native-artifacts.json",
+      "bytes": 29917,
+      "sha256": "ae2ad5222a6afea6b34165cffff80f6827af220261bf57f7fb5ab98cc6f3f4e9"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-system-surfaces-6b5a3345-terminal-r1/selected-core-r1/system/artifact-selected-members/prepared-native/upstream-inputs.patch",
+      "bytes": 248091,
+      "sha256": "6deb83d10e54540552c500da85b2d937c5dc20c3fe75ca357d5e1a391065f1d3"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-system-surfaces-6b5a3345-terminal-r1/selected-core-r1/system/artifact-selected-members/prepared-native/upstream-resolution.json",
+      "bytes": 15772,
+      "sha256": "06d15f0f1d7eb7d6eaeb3539b3f62e6bb75c2e100ff155313e94f0c62bf48356"
+    }
+  ],
+  "noSeparateCompiledUIHash": true,
+  "runner": {
+    "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+    "sha256": "d13dd6305374a9bfa585d5eaabdbee6ab48c64a4dee708d1b233a83b70dded95",
+    "spans": [
+      {
+        "from": 954,
+        "to": 982,
+        "text": "    require(documents.is_dir() and not documents.is_symlink(),\n            \"Use only the actual MiniApps Documents directory\")\n    installed_record = system_surface_share_installed_record(declared, request)\n    prepared = prepared_proof(\n        {\"fixtureAppID\": request[\"appID\"], \"challenge\": request[\"challenge\"], \"baselineCounter\": 0},\n        proof_documents(declared, request[\"appID\"],\n            expo_installed_package_id=request[\"installedIdentity\"][\"installedPackageID\"]\n            if engine == \"expo\" else None))\n    require(prepared[\"sha256\"] == request[\"preparedProofSHA256\"],\n            \"The private UI preparation changed before ordinary input staging\")\n    require(not stopping(), \"Input staging stopped before writing ordinary files\")\n    response_path = response_root / (run_id + \".json\")\n    require(not response_path.exists() and not response_path.is_symlink(),\n            \"This run already has an input producer response\")\n    folder_name = \"HanlinSurfaceInputs-\" + run_id\n    folder = documents / folder_name\n    folder.mkdir(exist_ok=False)\n    shared = {\"schema\": 1, \"kind\": \"hanlin.surface.share-input\", \"runID\": run_id,\n              \"appID\": request[\"appID\"], \"seed\": seed, \"challenge\": request[\"challenge\"]}\n    contents = {\n        \"share-input.json\": json.dumps(shared, ensure_ascii=False, sort_keys=True, indent=2) + \"\\n\",\n        \"share-note.txt\": \"Hanlin Share input \" + seed + \" \" + run_id + \" \" + engine +\n                          \" \" + request[\"challenge\"] + \"\\n\",\n    }\n    files = []\n    for name, text in contents.items():\n        data = text.encode(\"utf-8\")\n        path = folder / name\n        with path.open(\"xb\") as stream:\n"
+      },
+      {
+        "from": 994,
+        "to": 1022,
+        "text": "            \"The actual product container changed during ordinary input staging\")\n    require(system_surface_share_installed_record(declared, request) == installed_record,\n            \"The bound Share installation changed during ordinary input staging\")\n    current = prepared_proof(\n        {\"fixtureAppID\": request[\"appID\"], \"challenge\": request[\"challenge\"], \"baselineCounter\": 0},\n        proof_documents(declared, request[\"appID\"],\n            expo_installed_package_id=request[\"installedIdentity\"][\"installedPackageID\"]\n            if engine == \"expo\" else None))\n    require(current[\"sha256\"] == prepared[\"sha256\"]\n            and read_document(request_path, evidence)[\"sha256\"] == document[\"sha256\"],\n            \"The preparation/request changed during ordinary input staging\")\n    require(not stopping(), \"Input staging stopped before retaining provenance\")\n    response = {**request, \"status\": \"STAGED_INPUTS_ONLY\",\n                \"producerRequestSHA256\": document[\"sha256\"],\n                \"shareInputFolder\": folder_name, \"shareInputFiles\": files}\n    with response_path.open(\"x\") as stream:\n        stream.write(json.dumps(response, ensure_ascii=False, sort_keys=True, indent=2) + \"\\n\")\n        stream.flush()\n        os.fsync(stream.fileno())\n    return response\n\n\ndef start_system_surface_input_producer(simulator, inputs, state):\n    \"\"\"Bounded original-runner input coordination; never an acceptance result.\"\"\"\n    stopped = threading.Event()\n    report = {\"status\": \"RUNNING_INPUT_PRODUCER\", \"runs\": {}, \"errors\": [],\n              \"scope\": \"Only fresh normal Documents inputs and owned evidence; no OS result is inferred\"}\n    state[\"system_surface_share_inputs\"] = report\n    request_root = Path(inputs[\"value\"][\"shareInputProducer\"][\"requestRoot\"])\n"
+      },
+      {
+        "from": 1435,
+        "to": 1463,
+        "text": "        state[\"app_intents_metadata\"][\"com.itorah.hanlinminiapps\"] = capture_app_intents_metadata(products[\"com.itorah.hanlinminiapps\"])\n        # The original full-app workflow uses this exact pinned upstream generator:\n        # Xcode 27.2 advertises its outputs but can omit the generator build commands.\n        # The helper verifies every input against the resolved commit before running it.\n        command([sys.executable, \"Scripts/CI/stage_a2ui_schemas.py\",\n            \"--source-packages-path\", str(ROOT / \"build/SourcePackages\"),\n            \"--derived-data-path\", str(derived),\n            \"--evidence\", str(EVIDENCE / \"original-a2ui-schemas\")],\n            \"original-a2ui-generator.log\", timeout=360)\n        command(base + [\"-scheme\", \"AI_HLY\", \"build-for-testing\",\n            \"-resultBundlePath\", str(EVIDENCE / \"AIBuild.xcresult\")], \"ai-build.log\", timeout=1800)\n        state[\"app_intents_metadata\"][\"com.itorah.chavrusachat\"] = capture_app_intents_metadata(products[\"com.itorah.chavrusachat\"])\n        state[\"status\"] = \"INFRA_ERROR\"\n        expected_names = {\"com.itorah.chavrusachat\": \"Hanlin AI\",\n                          \"com.itorah.hanlinminiapps\": \"Hanlin MiniApps\"}\n        state[\"product_identity\"] = {}\n        for bundle, product in products.items():\n            info = plistlib.loads((product / \"Info.plist\").read_bytes())\n            if info[\"CFBundleIdentifier\"] != bundle:\n                raise RuntimeError(\"Built product identity differs from its original target\")\n            if info.get(\"CFBundleDisplayName\") != expected_names[bundle]:\n                raise RuntimeError(\"Installed product display name differs from the approved two-app identity\")\n            state[\"product_identity\"][bundle] = {\"display_name\": info[\"CFBundleDisplayName\"],\n                \"info_plist_sha256\": hashlib.sha256((product / \"Info.plist\").read_bytes()).hexdigest()}\n            icon = info.get(\"CFBundleIcons\", {}).get(\"CFBundlePrimaryIcon\", {})\n            assets = product / \"Assets.car\"\n            if icon.get(\"CFBundleIconName\") != \"AppIcon\" or not assets.is_file() or assets.stat().st_size == 0:\n                raise RuntimeError(\"Built product must contain its compiled original Hanlin app icon\")\n            state[\"product_identity\"][bundle][\"app_icon\"] = {\n"
+      }
+    ]
+  },
+  "currentUIKitImportPresent": false,
+  "nativeOrCompileRun": false
+}

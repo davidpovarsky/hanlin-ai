@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "atUTC": "2026-11-28T18:34:21.532772+00:00",
+  "scope": "Installed public Xcode27.0 / iOSSimulator27.0 header read only; no compile, launch, UI or new runtime probe.",
+  "headers": [
+    {
+      "path": "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk/System/Library/Frameworks/UIKit.framework/Headers/UIApplication.h",
+      "bytes": 65905,
+      "sha256": "8e666ad2c62a2b970e00ad65a1ab8e9c596ebffa2fb11d8509f374b2b0745d8d",
+      "matchedLine": 644,
+      "excerpt": [
+        {
+          "line": 636,
+          "text": "UIKIT_EXTERN UIApplicationLaunchOptionsKey const UIApplicationLaunchOptionsUserActivityTypeKey NS_SWIFT_NAME(userActivityType) API_DEPRECATED(\"Use UIScene lifecycle and UIScene.ConnectionOptions.handoffUserActivityType instead.\", ios(8.0, 26.0), tvos(9.0, 26.0), visionos(1.0, 26.0)) API_UNAVAILABLE(watchos);"
+        },
+        {
+          "line": 637,
+          "text": ""
+        },
+        {
+          "line": 638,
+          "text": "/// The presence of this key indicates that the app was launched in order to handle a CloudKit sharing invitation. The value of this key is a ``CKShareMetadata`` object."
+        },
+        {
+          "line": 639,
+          "text": "UIKIT_EXTERN UIApplicationLaunchOptionsKey const UIApplicationLaunchOptionsCloudKitShareMetadataKey NS_SWIFT_NAME(cloudKitShareMetadata) API_DEPRECATED(\"Use UIScene lifecycle and UIScene.ConnectionOptions.cloudKitShareMetadata instead.\", ios(10.0, 26.0), visionos(1.0, 26.0)) API_UNAVAILABLE(tvos, watchos);"
+        },
+        {
+          "line": 640,
+          "text": ""
+        },
+        {
+          "line": 641,
+          "text": "UIKIT_EXTERN NSString *const UIApplicationOpenSettingsURLString API_AVAILABLE(ios(8.0)) API_UNAVAILABLE(watchos) NS_SWIFT_NONISOLATED;"
+        },
+        {
+          "line": 642,
+          "text": ""
+        },
+        {
+          "line": 643,
+          "text": "/// The URL string you use to deep link to settings for default app selection in the Settings app."
+        },
+        {
+          "line": 644,
+          "text": "UIKIT_EXTERN NSString *const UIApplicationOpenDefaultApplicationsSettingsURLString API_AVAILABLE(ios(18.3)) API_UNAVAILABLE(watchos) NS_SWIFT_NONISOLATED;"
+        },
+        {
+          "line": 645,
+          "text": ""
+        },
+        {
+          "line": 646,
+          "text": "#if __swift__"
+        },
+        {
+          "line": 647,
+          "text": "UIKIT_EXTERN NSString *const UIApplicationOpenNotificationSettingsURLString API_DEPRECATED_WITH_REPLACEMENT(\"UIApplication.openNotificationSettingsURLString\", ios(15.4, 16.0), visionos(1.0, 1.0)) NS_SWIFT_NONISOLATED;"
+        },
+        {
+          "line": 648,
+          "text": "#else"
+        },
+        {
+          "line": 649,
+          "text": "UIKIT_EXTERN NSString *const UIApplicationOpenNotificationSettingsURLString API_AVAILABLE(ios(15.4)) API_UNAVAILABLE(watchos) NS_SWIFT_NONISOLATED;"
+        },
+        {
+          "line": 650,
+          "text": "#endif"
+        }
+      ]
+    },
+    {
+      "path": "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIApplication.h",
+      "bytes": 6697,
+      "sha256": "ec506ad568f7ebf59992373e6d78e4cc6f03f03529ba15c519e9c7d988776b72",
+      "matchedLine": 63,
+      "excerpt": [
+        {
+          "line": 55,
+          "text": ""
+        },
+        {
+          "line": 56,
+          "text": "/*!"
+        },
+        {
+          "line": 57,
+          "text": " * Launches the application synchronously using the provided URL. On return the application is ready"
+        },
+        {
+          "line": 58,
+          "text": " * to handle events, similar to the behavior of -launch."
+        },
+        {
+          "line": 59,
+          "text": " *"
+        },
+        {
+          "line": 60,
+          "text": " * Any failure in the launch sequence, or any failure in using the provided URL, will be reported as a"
+        },
+        {
+          "line": 61,
+          "text": " * test failure and the test will be halted at that point."
+        },
+        {
+          "line": 62,
+          "text": "*/"
+        },
+        {
+          "line": 63,
+          "text": "- (void)openURL:(NSURL *)url API_AVAILABLE(macos(13.3), ios(16.4), tvos(16.4), watchos(9.4));"
+        },
+        {
+          "line": 64,
+          "text": ""
+        },
+        {
+          "line": 65,
+          "text": "/*!"
+        },
+        {
+          "line": 66,
+          "text": " * Activates the application synchronously. On return the application is ready to handle events."
+        },
+        {
+          "line": 67,
+          "text": " * If the application was not running prior, it will be launched automatically. If the application"
+        },
+        {
+          "line": 68,
+          "text": " * would be launched as a result of this method and was previously launched via -launch, the launch"
+        },
+        {
+          "line": 69,
+          "text": " * arguments and environment variables that were used then will be supplied again for the new launch."
+        }
+      ]
+    }
+  ]
+}
