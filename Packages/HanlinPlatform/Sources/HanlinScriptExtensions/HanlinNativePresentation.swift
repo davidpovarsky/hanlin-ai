@@ -2,6 +2,7 @@ import CryptoKit
 import Foundation
 import HanlinPlatformContracts
 import HanlinScriptContracts
+import HanlinScriptWidgetOriginal
 
 public enum HanlinNativePresentationKind: String, Codable, Hashable, Sendable {
     case snippet, translationUI, keyboard, notificationUI
