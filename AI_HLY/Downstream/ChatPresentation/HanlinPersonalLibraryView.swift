@@ -61,7 +61,7 @@ struct HanlinPersonalLibraryView: View {
     let onOpenMiniApps: () -> Void
     let onOpenVision: () -> Void
     let onOpenConversation: (HanlinConversationSelection) -> Void
-    var onDone: (() -> Void)? = nil
+    var onDone: (@MainActor @Sendable () -> Void)? = nil
     @State private var sheet: LibrarySheet?
 
     private enum LibrarySheet: String, Identifiable {
