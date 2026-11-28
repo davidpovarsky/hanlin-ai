@@ -605,9 +605,9 @@ extension AgentRoundPresentationTests {
         let run = AgentRun(groupID: UUID(), providerID: "fixture", modelID: "fixture")
         var adapter = HanlinStreamEventAdapter(runID: run.id)
         var accumulator = AgentEventAccumulator(run: run)
-        var allResources: [Resource] = []
+        var allResources: [AI_Hanlin.Resource] = []
         for id in ["search-one", "search-two", "search-three"] {
-            let resource = Resource(icon: "", title: id, link: "https://example.com/\(id)")
+            let resource = AI_Hanlin.Resource(icon: "", title: id, link: "https://example.com/\(id)")
             allResources.append(resource)
             for event in adapter.events(from: .init(resources: allResources, searchEngine: "fixture",
                 searchQueries: ["earlier unrelated query", "same exact query"], searchActivityCallID: id,
