@@ -362,6 +362,19 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         return original
     }
 
+    private func assertOriginalUpgradeDraft(_ expected: String) throws {
+        let value = try XCTUnwrap(editor.value as? String, "The original editor must expose its preserved draft")
+        // NativeMultilineTextEditor uses its exact placeholder as UITextView.text
+        // while empty and unfocused. This journey explicitly launches in English.
+        // The external WAL-aware check still requires the original raw DB draft.
+        if expected.isEmpty {
+            XCTAssertTrue(value.isEmpty || value == "Ask any questions.",
+                          "An empty original draft may expose only its canonical English placeholder")
+        } else {
+            XCTAssertEqual(value, expected, "The imported conversation must retain its original draft")
+        }
+    }
+
     private func launchUpgradedConversation(_ original: UpgradedStoreInput) throws {
         XCUIDevice.shared.orientation = .portrait
         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
@@ -388,8 +401,7 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         XCTAssertEqual(try XCTUnwrap(UUID(uuidString: identity.label)), original.chatID,
                        "A title match alone cannot identify the imported conversation")
         XCTAssertEqual(app.staticTexts["hanlin-phase2-request-count"].firstMatch.label, "0")
-        let draft = try XCTUnwrap(editor.value as? String, "The original editor must expose its preserved draft")
-        XCTAssertEqual(draft, original.originalDraft, "The imported conversation must retain its original draft")
+        try assertOriginalUpgradeDraft(original.originalDraft)
     }
 
     /// Phase one: the first chat mount stabilizes the legacy selection, and the
@@ -412,7 +424,7 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any)["hanlin-model-picker-popover"]
             .firstMatch.waitForNonExistence(timeout: 10))
         XCTAssertTrue(picker.label.contains(original.modelName))
-        XCTAssertEqual(editor.value as? String, original.originalDraft)
+        try assertOriginalUpgradeDraft(original.originalDraft)
         attach("post149201-original-store-model-selected")
         app.terminate()
         XCTAssertTrue(app.wait(for: .notRunning, timeout: 10))
