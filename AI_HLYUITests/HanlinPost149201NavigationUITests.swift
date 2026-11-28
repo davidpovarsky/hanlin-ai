@@ -98,10 +98,19 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         add(image)
     }
 
-    private func exerciseDestinations(hebrew: Bool) {
+    private func exerciseDestinations(hebrew: Bool, temporary: Bool = false) {
         launch(hebrew: hebrew)
         assertWindowFilled("hanlin-root-content")
-        selectSeededChat()
+        if temporary {
+            // Start through the real New Chat action and leave the message
+            // unsent. This is the temporary-record lifecycle, not the seeded
+            // persistent conversation exercised by the other two journeys.
+            openSidebar()
+            tap("hanlin-new-chat-button")
+            XCTAssertTrue(editor.waitForExistence(timeout: 10) && editor.isEnabled)
+        } else {
+            selectSeededChat()
+        }
         let draft = "POST149201_UNSENT_" + UUID().uuidString
         XCTAssertTrue(editor.isHittable)
         editor.tap()
@@ -141,6 +150,10 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
 
     func testHebrewSidebarOwnsFullScreenDestinationsAndPreservesDraft() {
         exerciseDestinations(hebrew: true)
+    }
+
+    func testTemporaryUnsentChatSurvivesFullScreenSettingsAndLibrary() {
+        exerciseDestinations(hebrew: false, temporary: true)
     }
 
     private func exerciseArrowBounds(hebrew: Bool) {
