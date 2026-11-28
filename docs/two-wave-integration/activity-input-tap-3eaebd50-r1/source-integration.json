@@ -1,0 +1,51 @@
+{
+  "base": "3eaebd50ba5cb52976c96c4313910c40e8fcaa89",
+  "sourceCommit": "c0d4bfb9be82a3121cb082bfe758f31bc8fed18c",
+  "sourceRows": [
+    {
+      "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+      "beforeSHA256": "451bd15eaf3b40ee8e55a3fd59855c8eaff9a1ecde40bcf4a37ddfce822c91fc",
+      "afterSHA256": "3b88d9158f913ed5a494b2962b45afe517d2b7521cd8a0fc5a3ea2456a8691da"
+    },
+    {
+      "path": "Fixtures/LiveActivityLifecycle/expo/App.tsx",
+      "beforeSHA256": "a6f1bd6e9255262fea6f2c9b7d0dedd477969750efc44beba3c4db96d4acd74e",
+      "afterSHA256": "f7fa985e93b4cd10c5c1911518028228c36c01b32cf2c598bd7587af3a42ea47"
+    }
+  ],
+  "candidateOriginalManifestSHA256": "1db9d24e78b2b0e8ee33c5cb66870f432871e89de4a77dca57452e73b92d2248",
+  "rootReviewSHA256": "e5572e253a6af25ac6d206493208116e76531dbc566d322f83b8a7655dfeaa40",
+  "losslessSourceRetention": [
+    {
+      "originalPath": "before/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+      "originalBytes": 365719,
+      "originalSHA256": "451bd15eaf3b40ee8e55a3fd59855c8eaff9a1ecde40bcf4a37ddfce822c91fc",
+      "retainedPath": "candidate/before/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift.gz",
+      "encoding": "lossless gzip"
+    },
+    {
+      "originalPath": "before/Fixtures/LiveActivityLifecycle/expo/App.tsx",
+      "originalBytes": 12938,
+      "originalSHA256": "a6f1bd6e9255262fea6f2c9b7d0dedd477969750efc44beba3c4db96d4acd74e",
+      "retainedPath": "candidate/before/Fixtures/LiveActivityLifecycle/expo/App.tsx.gz",
+      "encoding": "lossless gzip"
+    },
+    {
+      "originalPath": "proposed/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+      "originalBytes": 365889,
+      "originalSHA256": "3b88d9158f913ed5a494b2962b45afe517d2b7521cd8a0fc5a3ea2456a8691da",
+      "retainedPath": "candidate/proposed/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift.gz",
+      "encoding": "lossless gzip"
+    },
+    {
+      "originalPath": "proposed/Fixtures/LiveActivityLifecycle/expo/App.tsx",
+      "originalBytes": 12989,
+      "originalSHA256": "f7fa985e93b4cd10c5c1911518028228c36c01b32cf2c598bd7587af3a42ea47",
+      "retainedPath": "candidate/proposed/Fixtures/LiveActivityLifecycle/expo/App.tsx.gz",
+      "encoding": "lossless gzip"
+    }
+  ],
+  "nativeExecuted": false,
+  "SDKExecutionSourceRemains": "3eaebd50ba5cb52976c96c4313910c40e8fcaa89",
+  "acceptance": "source integrated; original fixture compiler and native acceptance pending"
+}
