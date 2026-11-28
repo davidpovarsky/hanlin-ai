@@ -294,7 +294,7 @@ struct ChatBubbleView: View {
             TextSelectionView(text: text,
                 savePersonal: { savePersonalExcerpt($0.text, selection: $0) })
                 .environment(\.hanlinMessageCitations, HanlinMessageCitations(messageID: id,
-                    evidence: agentRun?.evidenceItems ?? [], transcript: agentRun?.transcriptItems ?? [], resources: resources ?? []))
+                    evidence: agentRun?.evidenceItems ?? [], transcript: agentRun?.transcriptItems ?? [], resources: resources ?? [], isComplete: !isResponding))
         }
         .sheet(isPresented: $translatedTextSelectionSheetPresented) {
             TextSelectionView(text: translatedText,
@@ -1706,7 +1706,7 @@ struct ChatBubbleView: View {
         ChatMessagePreviewPresenter.present(from: source, at: point,
             preferredWidth: effectiveContainerWidth - 32, text: text,
             citations: HanlinMessageCitations(messageID: id, evidence: agentRun?.evidenceItems ?? [],
-                transcript: agentRun?.transcriptItems ?? [], resources: resources ?? []),
+                transcript: agentRun?.transcriptItems ?? [], resources: resources ?? [], isComplete: !isResponding),
             style: .init(locale: previewLocale, layoutDirection: previewLayoutDirection,
                 colorScheme: previewColorScheme, dynamicTypeSize: previewDynamicTypeSize), actions: messagePreviewActions)
     }
@@ -1793,7 +1793,7 @@ struct ChatBubbleView: View {
 
         }
         .environment(\.hanlinMessageCitations, HanlinMessageCitations(messageID: id,
-            evidence: agentRun?.evidenceItems ?? [], transcript: agentRun?.transcriptItems ?? [], resources: resources ?? []))
+            evidence: agentRun?.evidenceItems ?? [], transcript: agentRun?.transcriptItems ?? [], resources: resources ?? [], isComplete: !isResponding))
         .padding(.bottom, 6)
         .foregroundColor(.primary)
         .fixedSize(horizontal: false, vertical: true)

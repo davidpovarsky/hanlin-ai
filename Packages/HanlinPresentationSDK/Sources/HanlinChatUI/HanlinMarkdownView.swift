@@ -38,6 +38,7 @@ public struct HanlinMarkdownView: View {
         let _ = dynamicTypeSize
         let _ = listener.update(onSelectionAction: onSelectionAction, onRendered: onRendered)
         MarkdownView(text: text, config: config, listener: listener, documentParts: documentParts)
+            .markdownParagraphLayout(.interface)
             // A growing sentence or a new part changes its scoped link, not
             // the source icon. Do not cancel/restart downloads for each delta.
             .task(id: citationIconURLs) { await loadCitationIcons() }

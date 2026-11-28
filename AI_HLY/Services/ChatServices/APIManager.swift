@@ -53,6 +53,11 @@ struct StreamData {
     var canvas_info: CanvasData?    // 画布数据
     var agentEvents: [AgentEvent] = [] // Provider-neutral activity events
     var modelRoundID: UUID? = nil
+    // Resource snapshots are message data, not an additional search execution.
+    var searchActivityCallID: String? = nil
+    var searchActivityQueries: [String]? = nil
+    var searchActivityResources: [Resource]? = nil
+    var isSearchResourceSnapshot = false
 }
 
 struct RequestMessage {
@@ -3095,6 +3100,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                                 if finishReason != "tool_calls" {
                                     responseData.content = ""
                                     responseData.resources = self.searchResources
+                                    responseData.isSearchResourceSnapshot = true
                                     responseData.searchEngine = self.searchEngine
                                     responseData.searchQueries = self.searchQueries.isEmpty ? nil : self.searchQueries
                                     if !audioB64.isEmpty {

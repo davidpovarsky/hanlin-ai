@@ -126,7 +126,7 @@ extension APIManager {
                                                 
                                                 // 推送搜索信息
                                                 if let searchEngine = self.searchEngine, !searchEngine.isEmpty {
-                                                    continuation?.yield(StreamData(searchEngine: self.searchEngine, search_text: self.searchText, searchQueries: self.searchQueries))
+                                                    continuation?.yield(StreamData(searchEngine: self.searchEngine, search_text: self.searchText, searchQueries: self.searchQueries, searchActivityCallID: context.toolCallID, searchActivityQueries: [actualQuery]))
                                                 }
                                                 
                                             case "search_arxiv_papers":
@@ -146,7 +146,7 @@ extension APIManager {
                                                 
                                                 // 推送搜索信息
                                                 if let searchEngine = self.searchEngine, !searchEngine.isEmpty {
-                                                    continuation?.yield(StreamData(searchEngine: self.searchEngine, search_text: self.searchText, searchQueries: self.searchQueries))
+                                                    continuation?.yield(StreamData(searchEngine: self.searchEngine, search_text: self.searchText, searchQueries: self.searchQueries, searchActivityCallID: context.toolCallID, searchActivityQueries: [actualQuery]))
                                                 }
                                                 
                                             case "extract_remote_file_content":
@@ -172,7 +172,7 @@ extension APIManager {
                                                 
                                                 // 推送搜索信息
                                                 if let searchEngine = self.searchEngine, !searchEngine.isEmpty {
-                                                    continuation?.yield(StreamData(searchEngine: self.searchEngine, search_text: self.searchText, searchQueries: self.searchQueries))
+                                                    continuation?.yield(StreamData(searchEngine: self.searchEngine, search_text: self.searchText, searchQueries: self.searchQueries, searchActivityCallID: context.toolCallID, searchActivityQueries: [actualURL]))
                                                 }
                                                 
                                             case "read_web_page":
@@ -192,7 +192,7 @@ extension APIManager {
                                                 
                                                 // 推送搜索信息
                                                 if let searchEngine = self.searchEngine, !searchEngine.isEmpty {
-                                                    continuation?.yield(StreamData(searchEngine: self.searchEngine, search_text: self.searchText, searchQueries: self.searchQueries))
+                                                    continuation?.yield(StreamData(searchEngine: self.searchEngine, search_text: self.searchText, searchQueries: self.searchQueries, searchActivityCallID: context.toolCallID, searchActivityQueries: [actualURL]))
                                                 }
                                                 
                                             case "search_knowledge_bag":
@@ -212,7 +212,7 @@ extension APIManager {
                                                 
                                                 // 推送搜索信息
                                                 if let searchEngine = self.searchEngine, !searchEngine.isEmpty {
-                                                    continuation?.yield(StreamData(searchEngine: self.searchEngine, search_text: self.searchText, searchQueries: self.searchQueries))
+                                                    continuation?.yield(StreamData(searchEngine: self.searchEngine, search_text: self.searchText, searchQueries: self.searchQueries, searchActivityCallID: context.toolCallID, searchActivityQueries: [actualQuery]))
                                                 }
                                                 
                                             case "create_knowledge_document":
@@ -1021,7 +1021,9 @@ extension APIManager {
             )
             continuation?.yield(StreamData(
                 resources: self.searchResources,
-                searchEngine: self.searchEngine
+                searchEngine: self.searchEngine,
+                searchActivityCallID: context.toolCallID,
+                searchActivityResources: addedResources
             ))
         }
 
