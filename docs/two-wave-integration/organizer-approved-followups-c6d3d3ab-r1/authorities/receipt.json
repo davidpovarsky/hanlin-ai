@@ -1,0 +1,95 @@
+{
+  "status": "ACTUAL_GIT_TRANSITIONS_AND_ROOT_APPROVAL_BYTES_VERIFIED",
+  "sourceP": "4d65907322b243bb96263a554ab0f19443224f38",
+  "privateHEAD": "c6d3d3ab2747b7b4b1323a4e2e03d81117ee8d71",
+  "transitions": [
+    {
+      "commit": "b8fbe35c424b7e43a6bf70b9f793e1637d8c9b54",
+      "parent": "3d2692b3b16337e0fd4fec2d608bede9bc7636c1",
+      "beforeBytes": 226115,
+      "beforeSHA256": "fa423e890c1447a77dd8c978bc3124e9385d12098b04aec472303562d312be25",
+      "afterBytes": 227762,
+      "afterSHA256": "d7dbeebf232d1ab00e251920a7af0bdeeb52cf4ea6838e709f86385ff1d15f02",
+      "actualGitPatchSHA256": "d7440d8758f807b24b4f5828e10ab3aac599dfc76dd980ab5ef80b9feed3faf2",
+      "actualGitPatchBytes": 3532,
+      "ancestorOfP": true
+    },
+    {
+      "commit": "8afb193e3ee67492ca4e6b8b750bf76efe4ded0c",
+      "parent": "0cdd6f802b7543bb16cd109f9b25138382a15631",
+      "beforeBytes": 227762,
+      "beforeSHA256": "d7dbeebf232d1ab00e251920a7af0bdeeb52cf4ea6838e709f86385ff1d15f02",
+      "afterBytes": 232119,
+      "afterSHA256": "6830f2541fb965402b0f86ddbd9ce278591151a184314fcfcdd66a4010541d84",
+      "actualGitPatchSHA256": "0b1d89172705b253c6d63e3180f3cb6fcd10de6d5151416e5985eea09a999eae",
+      "actualGitPatchBytes": 10194,
+      "ancestorOfP": true
+    }
+  ],
+  "approvalDocuments": [
+    {
+      "originalPath": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-owner-and-presentation-integration-fc5ce1ba-r2/receipt.json",
+      "retainedPath": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-organizer-approved-transition-authorities-r1/root-owner-and-presentation-integration-fc5ce1ba-r2.json",
+      "bytes": 5282,
+      "sha256": "ca2dd0b5c75fb2d24935b1db712883dbd8a2b6016c2d453d5894c60da46a041d",
+      "keys": [
+        "at",
+        "base",
+        "head",
+        "tree",
+        "branch",
+        "publication",
+        "ownerSource",
+        "ownerProof",
+        "presentationDonorSource",
+        "presentationDonorProof",
+        "integratedPresentationSource",
+        "integratedPresentationProof",
+        "sourcePaths",
+        "sourceBytesExactlyEqualReviewedCandidates",
+        "proofs",
+        "reviewHashes",
+        "changedPaths",
+        "worktreeClean",
+        "testsRun",
+        "nativeAcceptance",
+        "remaining"
+      ]
+    },
+    {
+      "originalPath": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-same-manager-drain-r3-source-review/receipt.json",
+      "retainedPath": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-organizer-approved-transition-authorities-r1/root-same-manager-drain-r3-source-review.json",
+      "bytes": 4458,
+      "sha256": "e6fc4e473bda2b2e8c1aa5e5ab9e73af3744071c01acf2d1ed23caf1977bef6f",
+      "keys": [
+        "at",
+        "status",
+        "reviewer",
+        "candidateManifestSHA256",
+        "sourceDonor",
+        "currentPrivateBase",
+        "verifiedCandidatePayloads",
+        "verifiedCandidateBytes",
+        "wholeEightOriginalGitBlobs",
+        "wholeEightSealedDonorBlobs",
+        "currentRootEightInputsEqualQualified064Inputs",
+        "wholeCurrentRootForwardReverseProjection",
+        "wholeFc5Inverse",
+        "composedFiles",
+        "independentReviewer",
+        "retainedPriorFindings",
+        "reviewedSemantics",
+        "originalTestsPreservedByExactInverses",
+        "newDefinitions",
+        "newSemanticCases",
+        "sourceChangesOnly",
+        "testsExecuted",
+        "nativeExecuted",
+        "historicalUnresolvedWriteThrowSite",
+        "nextGates"
+      ]
+    }
+  ],
+  "nativeCommands": 0,
+  "atUTC": "2026-11-28T21:35:35.357100+00:00"
+}

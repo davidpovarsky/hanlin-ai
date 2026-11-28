@@ -1,0 +1,68 @@
+{
+  "status": "SOURCE_SEALED_FOR_ROOT_COMPOSITION",
+  "commit": "6c85c501e2f8e7d303e58079e1079efa07b0086e",
+  "parent": "c6d3d3ab2747b7b4b1323a4e2e03d81117ee8d71",
+  "tree": "0360d839769066db2673268ab2b5c096ea1baed0",
+  "paths": [
+    {
+      "path": "AI_HLY.xcodeproj/project.pbxproj",
+      "beforeBytes": 272874,
+      "beforeSHA256": "16d57d2ba64e9b39b3a7fdf2536a823d6f59055d2222517a8dab49f73560fcc9",
+      "afterBytes": 273246,
+      "afterSHA256": "d1545319d516eadd1898c53590c7412d3335097ba65c81354efaa478bfc2e1d8"
+    },
+    {
+      "path": "AI_HLYTests/HanlinOrganizerDockParityTests.swift",
+      "beforeBytes": 101380,
+      "beforeSHA256": "d090962be655a754cda61d861a1cf86989191f2befe206e6ccc2520c9ba9a8de",
+      "afterBytes": 110735,
+      "afterSHA256": "a6f92485c8a196cea7fd6d2f65bc2f127d9f6603a2b2a4cc84a9a757cc0d056e"
+    },
+    {
+      "path": "Scripts/CI/Tests/test_affected_validation.py",
+      "beforeBytes": 96521,
+      "beforeSHA256": "6e369ebd5b6525166be448962f39807b91702865213295f17ae54ae2dc2925d9",
+      "afterBytes": 96735,
+      "afterSHA256": "c1e8a5226230fe985ca33557e9ce8f4dd24afb2c14adc3b67bee9b8f024efd59"
+    },
+    {
+      "path": "Scripts/CI/Tests/test_original_source_fixtures.py",
+      "beforeBytes": 9869,
+      "beforeSHA256": "11b4eb48d1d6f30f3dcc0fe832a9b1e91289bc1e8e354df5c2997d88971f95c6",
+      "afterBytes": 10431,
+      "afterSHA256": "941fc9046e3b0f7bdfd8a7585b52a06d8ce2cfa288fe3f8a9077384e157f1f3c"
+    },
+    {
+      "path": "Scripts/CI/affected-validation-map.json",
+      "beforeBytes": 82839,
+      "beforeSHA256": "b809e517b3d38244dbbca517e3c9fe17253fc26e7b4443e37676c0df9a3cc3ad",
+      "afterBytes": 83045,
+      "afterSHA256": "fd0da42cc3a6bb2dc3634ea204c59c1b2de5af415d9ec7087156ea915b4c6431"
+    },
+    {
+      "path": "Scripts/CI/original-source-fixtures.xcfilelist",
+      "beforeBytes": 1964,
+      "beforeSHA256": "9e86e0a86ac80ef640af50991022b78f75e94027eb05f7e82b55eae864b2e2b5",
+      "afterBytes": 2170,
+      "afterSHA256": "a40b916f6860159b4ea04e6e18b6c6843388beb8f191e3a386118cf965c0461a"
+    },
+    {
+      "path": "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_TRANSITION_8afb193e.json",
+      "beforeBytes": 0,
+      "beforeSHA256": null,
+      "afterBytes": 1856,
+      "afterSHA256": "3091c78bfc4f6868a4bdb59d9e7846dc759e86398d4f9e64da116f2506ddd7c6"
+    },
+    {
+      "path": "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_TRANSITION_b8fbe35c.json",
+      "beforeBytes": 0,
+      "beforeSHA256": null,
+      "afterBytes": 1576,
+      "afterSHA256": "b47472c935494d4ffb756fed153f4ce14a7de27264ba50a6c4066bba1be53c3a"
+    }
+  ],
+  "rootReviewSHA256": "5899014fc1375f7d75cdcab1f86b92e8f96721dac87f49f595fc7abace3333af",
+  "scope": "Explicit approved source expectation amendment and existing fixture supply; no production change or acceptance inference",
+  "testsRun": 0,
+  "nativeCommands": 0
+}

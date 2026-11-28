@@ -1,0 +1,7 @@
+{
+  "status": "LOCAL_SOURCE_PREPARATION_STOP_RETAINED",
+  "reason": "The unchanged project_graph.py imports Scripts/ProductSplit/extension_inventory.py, which was not yet copied into the isolated canonical-generator workspace.",
+  "error": "ModuleNotFoundError: No module named 'extension_inventory'",
+  "effects": "Four local candidate fixture-routing files had been written; no project output, repository file, test, compiler or native command was executed.",
+  "resolution": "Export the actual P dependency with its Git SHA-256, copy it unchanged, and invoke the same canonical source generator."
+}
