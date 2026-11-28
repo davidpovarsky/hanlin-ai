@@ -12,6 +12,9 @@ extension HanlinUnifiedHostServicesE2ETests {
     @MainActor
     @Test func actualOwnedShareDispatchWaitsForTheVMAndPreservesResultsAcrossTwoSessions() async throws {
         let suffix = UUID().uuidString.lowercased()
+        let callbackPhaseKey = "HanlinShareCallbackPhase_" + suffix
+        UserDefaults.standard.removeObject(forKey: callbackPhaseKey)
+        defer { UserDefaults.standard.removeObject(forKey: callbackPhaseKey) }
         let appID = "hanlin.share-test-\(suffix)"
         let directory = FileManager.default.temporaryDirectory.appending(path: "share-action-\(suffix)")
         let source = directory.appending(path: "Package")
@@ -28,21 +31,40 @@ extension HanlinUnifiedHostServicesE2ETests {
             .write(to: app.appending(path: "package.json"))
         try Data(#"""
         import { createHostServices } from '@hanlin/host-services';
+        const recordPhase = phase => {
+          try {
+            NSUserDefaults.standardUserDefaults.setObjectForKey(phase, '__HANLIN_SHARE_CALLBACK_PHASE_KEY__');
+          } catch (_) {}
+        };
+        recordPhase('fixture-entry');
         const host = createHostServices();
+        recordPhase('host-facade-returned');
         const bridge = HanlinNativeServicesBridge.activeSessionBridge();
         bridge.registerRequestHandlerCapabilityHandler('share.capture', 'inter-app.share', (caller, json, reply) => {
+          let callbackPhase = 'callback-entered';
+          recordPhase(callbackPhase);
           (async () => {
             const input = JSON.parse(json);
             const results = [];
             for (const [kind, source] of [['node', "console.log('SHARE_NODE')"],
               ['typeScript', "const n: number = 42; console.log('SHARE_TS_' + n)"],
               ['localPython', "print('SHARE_PY')"], ['javaScriptCore', '21 * 2'], ['shell', 'pwd']]) {
+              callbackPhase = 'before-runtime:' + kind;
+              recordPhase(callbackPhase);
               results.push(await host.executeRuntime(kind, source));
             }
+            callbackPhase = 'before-reply';
+            recordPhase(callbackPhase);
             reply(JSON.stringify({caller, input, results}), null);
-          })().catch(error => reply(null, String(error)));
+          })().catch(error => {
+            const rejectedPhase = callbackPhase;
+            recordPhase('callback-rejected:' + rejectedPhase);
+            reply(null, String(error));
+          });
         });
-        """#.utf8).write(to: app.appending(path: "bundle.mjs"))
+        recordPhase('registration-call-returned');
+        """#.replacingOccurrences(of: "__HANLIN_SHARE_CALLBACK_PHASE_KEY__", with: callbackPhaseKey).utf8)
+            .write(to: app.appending(path: "bundle.mjs"))
         let archive = directory.appending(path: "share-action.scripting")
         try HanlinScriptingPackageExporter().exportPackage(at: source, to: archive)
         let platform = HanlinScriptingPlatform.shared
@@ -57,6 +79,22 @@ extension HanlinUnifiedHostServicesE2ETests {
             let group = try #require(FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: "group.com.itorah.chavrusachat"))
             let inbox = try HanlinShareInboxStore(container: group)
             let queue = try HanlinScriptExtensionStore()
+            // A last-observed, per-test scalar. It is not event history or an
+            // atomic assertion that a VM or callback belongs to this batch.
+            func observedCallbackPhase() -> String {
+                let allowed: Set<String> = [
+                    "awaiting-owned-callback", "fixture-entry", "host-facade-returned",
+                    "registration-call-returned", "callback-entered", "before-reply",
+                    "before-runtime:node", "before-runtime:typeScript", "before-runtime:localPython",
+                    "before-runtime:javaScriptCore", "before-runtime:shell",
+                    "callback-rejected:callback-entered", "callback-rejected:before-reply",
+                    "callback-rejected:before-runtime:node", "callback-rejected:before-runtime:typeScript",
+                    "callback-rejected:before-runtime:localPython",
+                    "callback-rejected:before-runtime:javaScriptCore", "callback-rejected:before-runtime:shell"
+                ]
+                guard let value = UserDefaults.standard.string(forKey: callbackPhaseKey) else { return "not-observed" }
+                return allowed.contains(value) ? value : "unrecognized-observation"
+            }
             // Failure-only scalar observation. Do not retain a native session,
             // serialize shared text/results, or replace the original thrown error.
             @MainActor
@@ -74,6 +112,7 @@ extension HanlinUnifiedHostServicesE2ETests {
                     "schemaVersion": 1,
                     "test": "actualOwnedShareDispatchWaitsForTheVMAndPreservesResultsAcrossTwoSessions",
                     "sourceFile": #fileID, "phase": "terminal-receipt-wait",
+                    "callbackPhase": observedCallbackPhase(),
                     "processID": ProcessInfo.processInfo.processIdentifier,
                     "observedAt": Date().timeIntervalSince1970,
                     "processUptime": ProcessInfo.processInfo.systemUptime,
@@ -145,6 +184,7 @@ extension HanlinUnifiedHostServicesE2ETests {
                     }
                 }
                 _ = try inbox.commit(id, items: [item])
+                UserDefaults.standard.set("awaiting-owned-callback", forKey: callbackPhaseKey)
                 try await platform.submitShareBatch(id, to: target)
                 if iteration == 0 {
                     // Same-package foreground VM still owns the isolate. Share
@@ -165,6 +205,23 @@ extension HanlinUnifiedHostServicesE2ETests {
                     throw error
                 }
                 let receipt = try #require(try HanlinScriptExtensionStore().receipt(for: id))
+                if !(receipt.status == .succeeded && receipt.attempt == 1) {
+                    let fields: [String: Any] = [
+                        "schemaVersion": 1, "phase": "terminal-receipt",
+                        "processID": ProcessInfo.processInfo.processIdentifier, "iteration": iteration,
+                        "invocationID": receipt.invocationID.uuidString.lowercased(),
+                        "receiptStatus": receipt.status.rawValue, "receiptAttempt": receipt.attempt,
+                        "receiptFailure": receipt.failure?.rawValue ?? "",
+                        "receiptCancellationRequested": receipt.cancellationRequested,
+                        "receiptHasResult": receipt.value != nil, "callbackPhase": observedCallbackPhase()
+                    ]
+                    if let data = try? JSONSerialization.data(withJSONObject: fields, options: [.sortedKeys]),
+                       data.count <= 4096 {
+                        print("HANLIN_SHARE_TERMINAL_FAILURE " + String(decoding: data, as: UTF8.self))
+                    } else {
+                        print("HANLIN_SHARE_TERMINAL_FAILURE encoding_unavailable iteration=\(iteration)")
+                    }
+                }
                 #expect(receipt.status == .succeeded && receipt.attempt == 1)
                 guard case .object(let result) = receipt.value,
                       case .object(let input) = result["input"], case .array(let items) = input["items"],
