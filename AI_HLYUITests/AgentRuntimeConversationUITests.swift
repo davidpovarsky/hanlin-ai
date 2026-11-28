@@ -2406,67 +2406,45 @@ final class AgentRuntimeConversationUITests: XCTestCase {
 
     private func ensureChatListVisible(in app: XCUIApplication,
                                        file: StaticString = #filePath, line: UInt = #line) {
-        let sidebar = app.navigationBars["Hanlin"].firstMatch
-        if sidebar.exists && sidebar.isHittable { return }
+        let profile = app.buttons["hanlin-sidebar-profile"].firstMatch
+        if profile.exists && profile.isHittable { return }
 
-        let sidebarToggle = app.navigationBars.buttons.matching(
-            NSPredicate(format: "identifier == 'ToggleSidebar' OR label == 'Show Sidebar'")
-        ).firstMatch
-        if sidebarToggle.exists && sidebarToggle.isHittable {
-            sidebarToggle.tap()
-            if sidebar.waitForExistence(timeout: 5) && sidebar.isHittable { return }
+        let history = app.buttons["hanlin-history-open"].firstMatch
+        if history.exists && history.isHittable {
+            history.tap()
+        } else {
+            let sidebarToggle = app.navigationBars.buttons.matching(NSPredicate(
+                format: "identifier == 'ToggleSidebar' OR label == 'Show Sidebar' OR label == 'הצגת סרגל הצד'"
+            )).firstMatch
+            if sidebarToggle.exists && sidebarToggle.isHittable { sidebarToggle.tap() }
         }
-
-        // A compact conversation returns through its real Back control. Never
-        // tap the first toolbar item: on iPad that item is the software guide.
-        let back = app.navigationBars.buttons.matching(
-            NSPredicate(format: "identifier == 'BackButton' OR label == 'Back'")
-        ).firstMatch
-        if back.exists && back.isHittable { back.tap() }
-        XCTAssertTrue(sidebar.waitForExistence(timeout: 5) && sidebar.isHittable,
-                      "The original chat list must be visible", file: file, line: line)
+        XCTAssertTrue(profile.waitForExistence(timeout: 5) && profile.isHittable,
+                      "The actual sidebar and its shared profile control must be visible", file: file, line: line)
     }
 
     private func chatListToolbarButton(_ identifier: String, in app: XCUIApplication,
                                        file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {
         ensureChatListVisible(in: app, file: file, line: line)
-        let button = app.buttons[identifier].firstMatch
-        if button.exists && button.isHittable { return button }
-        // The 320-point iPad sidebar puts New Chat and Saved Messages in its
-        // native overflow menu. The detail column has a different More button.
-        let overflow = app.navigationBars["Hanlin"].buttons.matching(
-            NSPredicate(format: "identifier == 'TopOverflowBarButtonItem' OR identifier == 'OverflowBarButtonItem'")
-        ).firstMatch
-        XCTAssertTrue(overflow.waitForExistence(timeout: 5) && overflow.isHittable,
-                      "The sidebar's native overflow control must be reachable", file: file, line: line)
-        if overflow.exists && overflow.isHittable { overflow.tap() }
-        if button.waitForExistence(timeout: 2) && button.isHittable { return button }
-
-        // UIKit's native overflow creates menu buttons with their visible
-        // labels, without forwarding the original toolbar identifiers. Scope
-        // the fallback to the single opened sidebar menu, never a global label.
-        // Match the app's explicit acceptance language and existing catalog,
-        // rather than the test runner's own locale.
-        let isHebrew = app.launchArguments.contains("(he)")
-        let savedMessagesTitle = isHebrew ? "הודעות שמורות" : "Saved messages"
-        let actionTitle: String
-        switch identifier {
-        case "hanlin-saved-messages-open": actionTitle = savedMessagesTitle
-        case "hanlin-new-chat-button": actionTitle = isHebrew ? "צ׳אט חדש" : "New chat"
-        default:
-            XCTFail("No scoped overflow action is defined for \(identifier)", file: file, line: line)
-            return button
+        if identifier == "hanlin-saved-messages-open" {
+            // Personal saved excerpts now live under the original profile menu's
+            // Library destination. Exercise that route rather than restoring a
+            // second toolbar shortcut just for the acceptance harness.
+            let profile = app.buttons["hanlin-sidebar-profile"].firstMatch
+            XCTAssertTrue(profile.isHittable, file: file, line: line)
+            if profile.isHittable { profile.tap() }
+            let library = app.buttons["hanlin-sidebar-library"].firstMatch
+            XCTAssertTrue(library.waitForExistence(timeout: 5) && library.isHittable, file: file, line: line)
+            if library.isHittable { library.tap() }
+            let saved = app.buttons["hanlin-library-saved"].firstMatch
+            XCTAssertTrue(saved.waitForExistence(timeout: 10) && saved.isHittable,
+                          "Saved messages must remain reachable through the personal library", file: file, line: line)
+            return saved
         }
-        let overflowMenus = app.collectionViews.containing(.button, identifier: savedMessagesTitle)
-        XCTAssertTrue(overflowMenus.firstMatch.waitForExistence(timeout: 5),
-                      "The opened sidebar overflow must contain Saved messages", file: file, line: line)
-        XCTAssertEqual(overflowMenus.count, 1,
-                       "The sidebar overflow must resolve to one native menu", file: file, line: line)
-        guard overflowMenus.count == 1 else { return button }
-        let menuAction = overflowMenus.firstMatch.buttons[actionTitle].firstMatch
-        XCTAssertTrue(menuAction.waitForExistence(timeout: 5) && menuAction.isHittable,
-                      "Missing original chat-list action: \(identifier)", file: file, line: line)
-        return menuAction
+
+        let button = app.buttons[identifier].firstMatch
+        XCTAssertTrue(button.waitForExistence(timeout: 5) && button.isHittable,
+                      "The compact sidebar must expose its original new-chat action", file: file, line: line)
+        return button
     }
 
     private func selectChatRow(named name: String, in app: XCUIApplication) {
@@ -2490,72 +2468,45 @@ final class AgentRuntimeConversationUITests: XCTestCase {
     }
 
     private func selectTab(identifier: String, labels: [String] = [], in app: XCUIApplication) -> Bool {
-        // Profile is the owner's approved native sheet. Return through its
-        // real Done control before selecting a primary destination beneath it.
-        if identifier == "hanlin-home-tab" || identifier == "hanlin-library-tab" {
-            let done = app.buttons["hanlin-profile-done"].firstMatch
-            if done.exists {
-                XCTAssertTrue(done.isHittable, "The original Profile close control must be usable")
-                guard done.isHittable else { return false }
-                done.tap()
-                XCTAssertTrue(done.waitForNonExistence(timeout: 5), "Profile must actually dismiss before primary navigation")
-                guard !done.exists else { return false }
+        // These historical helper callers now use the actual sidebar routes.
+        // There is no top/bottom TabView in the product.
+        if identifier == "hanlin-home-tab" {
+            for closeID in ["hanlin-profile-done", "hanlin-library-done"] {
+                let done = app.buttons[closeID].firstMatch
+                if done.exists {
+                    XCTAssertTrue(done.isHittable, "The full-screen destination must dismiss through its real control")
+                    guard done.isHittable else { return false }
+                    done.tap()
+                    guard done.waitForNonExistence(timeout: 5) else { return false }
+                }
+            }
+            return app.descendants(matching: .any)["hanlin-root-content"].firstMatch.exists
+        }
+
+        guard identifier == "hanlin-settings-tab" else { return false }
+        let settings = app.buttons[identifier].firstMatch
+        if !(settings.exists && settings.isHittable) {
+            let history = app.buttons["hanlin-history-open"].firstMatch
+            if history.exists && history.isHittable {
+                history.tap()
+            } else {
+                let showSidebar = app.navigationBars.buttons.matching(NSPredicate(
+                    format: "label IN %@", ["Show Sidebar", "הצגת סרגל הצד"]
+                )).firstMatch
+                guard showSidebar.waitForExistence(timeout: 5) && showSidebar.isHittable else { return false }
+                showSidebar.tap()
             }
         }
-        var candidates: [XCUIElement] = [
-            app.tabBars.buttons[identifier].firstMatch,
-            app.buttons[identifier].firstMatch,
-            app.tabs[identifier].firstMatch
-        ]
-        for label in labels {
-            candidates.append(app.tabBars.buttons[label].firstMatch)
-            candidates.append(app.buttons[label].firstMatch)
-            candidates.append(app.tabs[label].firstMatch)
-        }
-
-        func findCandidate() -> Bool {
-            let primary = app.buttons[identifier].firstMatch
-            if primary.waitForExistence(timeout: 2) && primary.isHittable {
-                primary.tap()
-                return true
-            }
-            for candidate in candidates where candidate.exists && candidate.isHittable {
-                candidate.tap()
-                return true
-            }
-            return false
-        }
-
-        // 1. Try directly on current tab page
-        if findCandidate() { return true }
-
-        // 2. Try Previous Page (e.g. if we are on later tab page like Settings and want Home)
-        let prevPage = app.buttons["Previous Page"].firstMatch
-        if prevPage.waitForExistence(timeout: 2) && prevPage.isHittable {
-            prevPage.tap()
-            if findCandidate() { return true }
-        }
-
-        // 3. Try Next Page (e.g. if target tab is on subsequent page)
-        let nextPage = app.buttons["Next Page"].firstMatch
-        if nextPage.waitForExistence(timeout: 2) && nextPage.isHittable {
-            nextPage.tap()
-            if findCandidate() { return true }
-        }
-
-        // 4. Fallback to broad hierarchy predicate
-        let labelClauses = labels.map { "label CONTAINS '\($0)'" }
-        let format = (["identifier == '\(identifier)'"] + labelClauses).joined(separator: " OR ")
-        let fallback = app.descendants(matching: .any).matching(NSPredicate(format: format)).firstMatch
-        if fallback.waitForExistence(timeout: 3) && fallback.isHittable {
-            fallback.tap()
-            return true
-        }
-
-        return false
+        guard settings.waitForExistence(timeout: 10) else { return false }
+        let visible = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "hittable == true AND enabled == true"), object: settings)
+        guard XCTWaiter.wait(for: [visible], timeout: 10) == .completed else { return false }
+        settings.tap()
+        return app.descendants(matching: .any)["hanlin-settings-list"].firstMatch.waitForExistence(timeout: 10)
     }
 
     private func openSettings(in app: XCUIApplication) {
+        if app.descendants(matching: .any)["hanlin-settings-list"].firstMatch.exists { return }
         let settingsNav = app.navigationBars["设置"].firstMatch
         let settingsNavEn = app.navigationBars["Settings"].firstMatch
         if settingsNav.exists || settingsNavEn.exists { return }
