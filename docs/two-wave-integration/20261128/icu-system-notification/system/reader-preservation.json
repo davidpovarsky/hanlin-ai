@@ -1,0 +1,49 @@
+[
+  {
+    "path": "Scripts/ProductSplit/observe_share_translation_surfaces.py",
+    "changedFunctions": [
+      "surface_facts"
+    ],
+    "allOtherFunctionBodiesByteExact": [
+      "raw_file",
+      "document_bytes",
+      "normalized_relative",
+      "verify_installed_fixture_archive",
+      "validate_request",
+      "translation_publication",
+      "input_document",
+      "expected_share_files",
+      "write_evidence",
+      "write_share_response",
+      "share_producer_request",
+      "staged_share_inputs",
+      "batch_ids",
+      "observe_batch",
+      "translation_transport",
+      "terminal_result",
+      "same_roots",
+      "observe_case"
+    ]
+  },
+  {
+    "path": "Scripts/ProductSplit/observe_widget_action_surfaces.py",
+    "changedFunctions": [
+      "widget_publication"
+    ],
+    "allOtherFunctionBodiesByteExact": [
+      "validate_request",
+      "input_bytes",
+      "widget_fixture",
+      "require_fresh_widget_publication",
+      "native_origin",
+      "completed",
+      "write_phase_response",
+      "retain_response",
+      "current_product",
+      "installed_fixture",
+      "require_prepared_case",
+      "require_original_owner",
+      "observe_case"
+    ]
+  }
+]

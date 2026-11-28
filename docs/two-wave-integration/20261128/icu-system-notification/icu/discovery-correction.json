@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUTC": "2026-11-28T15:21:41.452338+00:00",
+  "status": "SEPARATE_ORIGINAL_FIVE_CONTROL_EXECUTION_SOURCE_QUALIFIED_NO_RERUN",
+  "correction": "The immutable R1 README expectation that five ICU controls would run in the main Scripts/CI/Tests discovery was unsupported and is withdrawn. These five controls belong to Scripts/Runtime/Tests and are not part of the main CI total. No native/test outcome was changed.",
+  "mainDiscovery": "Scripts/CI/Tests",
+  "originalExecutedDiscoveryCommand": [
+    "runuser",
+    "-u",
+    "chatgpt-agent",
+    "--",
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Scripts/Runtime/Tests",
+    "-p",
+    "test_node_intl_configuration.py",
+    "-v"
+  ],
+  "originalExecutedCWD": "/mnt/development/projects/worktrees/hanlin-node-full-icu-fcedca4d-20261128",
+  "originalElapsedSeconds": 1.1795118767768145,
+  "originalExitCode": 0,
+  "expectedMethods": [
+    "test_pinned_icu_target_archives_are_enabled_copied_and_linked_for_original_slices",
+    "test_existing_wasm_outputs_and_all_other_framework_settings_remain_exact",
+    "test_describe_does_not_write_and_partly_prepared_input_is_idempotent",
+    "test_tampered_originals_are_rejected_before_any_source_write",
+    "test_symlink_escape_is_rejected_before_any_source_write"
+  ],
+  "actualPassedMethods": [
+    "test_describe_does_not_write_and_partly_prepared_input_is_idempotent",
+    "test_existing_wasm_outputs_and_all_other_framework_settings_remain_exact",
+    "test_pinned_icu_target_archives_are_enabled_copied_and_linked_for_original_slices",
+    "test_symlink_escape_is_rejected_before_any_source_write",
+    "test_tampered_originals_are_rejected_before_any_source_write"
+  ],
+  "originalReceipt": {
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/editor-typescript-intl-fcedca4d/portable-adapter-r1/receipt.json",
+    "bytes": 874,
+    "sha256": "02798bf28a2edd0d5bc5c278893785b1d46367adc074279904149b95017c1bc1"
+  },
+  "originalCandidateManifest": {
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/editor-typescript-intl-fcedca4d/candidate-r1/manifest.json",
+    "bytes": 12649,
+    "sha256": "4544cb12d3d288df36bf48af9492dad7818301bc7e241d8506e84761cb536607"
+  },
+  "originalSourceQualification": {
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/editor-typescript-intl-fcedca4d/candidate-r1/source-qualification.json",
+    "bytes": 5521,
+    "sha256": "1dac4a7a34ddf761fb238b3c5f18c6443305f6c9f37ef6e3126aed155d0edebe"
+  },
+  "candidateR1SourceProjection": {
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/full-icu-consumer-successor-076873c7-r1/source-projection.json",
+    "bytes": 7326,
+    "sha256": "0cc0d5baa6a4f701db4f4feafff2f3f6bb9b6a3afc3ba4c7b6ddefc4039eda33"
+  },
+  "candidateR2Manifest": {
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/full-icu-consumer-successor-076873c7-r2/manifest.json",
+    "bytes": 4846,
+    "sha256": "72626bc02d013460199a969e00d8e81d8097ce9e6aa4d2d695f9abec86550109"
+  },
+  "currentTest": {
+    "path": "/mnt/development/projects/worktrees/hanlin-icu-consumer-076873c7-20261128/Scripts/Runtime/Tests/test_node_intl_configuration.py",
+    "bytes": 8048,
+    "sha256": "ffcef39cb6168e558c717050fd0419ecb03ed12d3a1c0ebef5002ed515f57015"
+  },
+  "currentAdapter": {
+    "path": "/mnt/development/projects/worktrees/hanlin-icu-consumer-076873c7-20261128/Scripts/Runtime/configure-node-wasm.py",
+    "bytes": 8019,
+    "sha256": "232d1ef2a954cd3ff8f2120dc08491ab9f8f9cd1420952f6a1fb003b5ecabe31"
+  },
+  "pinnedFixtureCount": 6,
+  "allFixtureCompressedAndRawHashesAndUpstreamBlobsVerified": true,
+  "wholeOriginalSourceInverses": {
+    "RuntimeDependencies.lock.json": true,
+    "Scripts/Runtime/build-node-slice.sh": true,
+    "Scripts/Runtime/assemble-runtime-bundle.sh": true,
+    "Scripts/Runtime/Tests/node-mobile-smoke.mjs": true,
+    "Scripts/Runtime/configure-node-wasm.py": true
+  },
+  "originalWasmPreparedHashes": {
+    "features.gypi": "90da41738ea9ec84ed3c633b6c3e92281116f5c83e9b79a4fba5771d0af94396",
+    "v8.gyp": "d55186e1cf0e015994c34f46d3df40b3ce18e642b17e229440ba4cce97a1532a"
+  },
+  "discoveryQuery": {
+    "argv": [
+      "git",
+      "--git-dir=/mnt/development/projects/git-mirrors/hanlin-ai.git",
+      "grep",
+      "-n",
+      "-I",
+      "-E",
+      "test_node_intl_configuration|NodeIntl|load_tests|loadTestsFrom|TestLoader.*discover|discover.*Runtime",
+      "076873c7273ba0cbeee4769e72ba8a4d3356ec9c",
+      "--",
+      "Scripts/CI/Tests",
+      ".github/workflows"
+    ],
+    "exitCode": 0,
+    "stdoutSHA256": "10acd92659e3b09c2222a77b9375f0aebb25e1dc0d17c16226ddea12e9eba643",
+    "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "onlyMatch": "Original build-runtime-bundle discovers only test_node_source_patches.py, excluding the separate ICU control filename.",
+    "mainCILoaderQuery": [
+      "git",
+      "--git-dir=/mnt/development/projects/git-mirrors/hanlin-ai.git",
+      "grep",
+      "-n",
+      "-I",
+      "-E",
+      "test_node_intl_configuration|NodeIntl|load_tests|loadTestsFrom|TestLoader.*discover|discover.*Runtime",
+      "076873c7273ba0cbeee4769e72ba8a4d3356ec9c",
+      "--",
+      "Scripts/CI/Tests"
+    ],
+    "mainCILoaderExitCode": 1,
+    "mainCILoaderStdout": ""
+  },
+  "consumedClosure": "The actual test imports only the original adapter, reads NodeIntl/SOURCE.json and all listed gzip inputs, and executes that adapter on temporary copies. It does not read RuntimeDependencies.lock.json or RuntimeManifest.json. All these test/adapter/fixture source bytes are identical to the actual executed control authority.",
+  "newTestsExecuted": 0,
+  "newNativeExecutions": 0,
+  "rootExpectedMainCISeparate": {
+    "prior": 782,
+    "notificationAdditions": 7,
+    "systemAdditions": 6,
+    "expected": 795,
+    "icuControlsIncluded": 0
+  }
+}

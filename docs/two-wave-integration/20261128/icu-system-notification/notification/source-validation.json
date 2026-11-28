@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "time": "2026-11-28T15:15:30.370979+00:00",
+  "base": "076873c7273ba0cbeee4769e72ba8a4d3356ec9c",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-notification-descriptor-076873c7-20261128",
+  "sourcePaths": [
+    {
+      "path": "Scripts/ProductSplit/run_native_acceptance.py",
+      "preimageSHA256": "da9546c9e60cfa17e1ea3689916ee632cf0fe92bac49e8365b30d8b397da82ba",
+      "candidateSHA256": "ebb283c661e18a78e0b220d4dd690e03619e3d90fe88f999e6ea123d2b3d58de",
+      "bytes": 83816
+    },
+    {
+      "path": "Scripts/CI/Tests/test_notification_os_scope.py",
+      "preimageSHA256": "2b00160304759b6cd41f326f32b6f380b978963a1bb4a1885fe46850d0d33dff",
+      "candidateSHA256": "03fb17cfc2bb3e2cc76b4cfd36f3e06b443010c0aced46d139b78824ff278428",
+      "bytes": 54908
+    }
+  ],
+  "rawPatchSHA256": "eb63871145d5a6be9ffca561a11b7ca25bacbd114a3b5660816b9caf1e1d95da",
+  "rawPatchBytes": 19841,
+  "losslessPatchGzipSHA256": "0139ed35aaf6e6c0ddbada27864ac0be4e1ebc7b8412f855caa1924031e549f6",
+  "wholeFileInversesExact": true,
+  "originalPortableMethods": 25,
+  "newPortableMethods": [
+    "test_two_schemes_select_the_exact_product_closure_despite_misleading_filenames",
+    "test_two_valid_intended_descriptors_are_ambiguous_even_with_different_names",
+    "test_invalid_intended_candidate_cannot_fall_back_to_another_valid_descriptor",
+    "test_unrelated_only_or_unsafe_unrelated_descriptor_never_yields_an_admission",
+    "test_mutation_of_previously_unrelated_descriptor_invalidates_before_native_launch",
+    "test_changed_build_and_test_cannot_agree_on_another_scheme_project_or_derived_root",
+    "test_candidate_diagnostic_failure_preserves_the_original_admission_error"
+  ],
+  "candidatePortableMethodCount": 32,
+  "originalMethodASTsExact": true,
+  "originalRunnerFunctionsPreserved": [
+    "command",
+    "notification_check",
+    "notification_file",
+    "notification_equal",
+    "notification_source",
+    "notification_bundle",
+    "notification_products",
+    "notification_owned_path",
+    "capture_notification_descriptor_candidates",
+    "notification_descriptor_current",
+    "notification_container",
+    "notification_active",
+    "notification_containers",
+    "notification_stop",
+    "run_notification_test",
+    "validate_notification_observations",
+    "main"
+  ],
+  "diffCheck": 0,
+  "reverseApplyCheck": 0,
+  "syntaxParse": "PASS_AST_PARSE_ONLY",
+  "portableControls": "NOT_RUN_RESERVED_FOR_NEXT_ORIGINAL_DISCOVERY",
+  "native": "NOT_RUN",
+  "build": "NOT_RUN",
+  "fixtureProducer": "NOT_RUN",
+  "rootWorktreeWrites": 0,
+  "sourceCommit": "NOT_CREATED_PENDING_ROOT_REVIEW"
+}

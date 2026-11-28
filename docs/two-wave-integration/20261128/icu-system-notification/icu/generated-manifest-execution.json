@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "argv": [
+    "/mnt/development/projects/toolchains/node-v24.5.0-linux-arm64/bin/node",
+    "/mnt/development/projects/worktrees/hanlin-icu-consumer-076873c7-20261128/Scripts/Runtime/generate-runtime-manifest.mjs",
+    "/mnt/development/projects/worktrees/hanlin-icu-consumer-076873c7-20261128/RuntimeDependencies.lock.json",
+    "/mnt/development/projects/worktrees/hanlin-icu-consumer-076873c7-20261128/AI_HLY/Downstream/RuntimeCore/Resources/RuntimeManifest.json"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-icu-consumer-076873c7-20261128",
+  "timeoutSeconds": 30,
+  "startedAtUTC": "2026-11-28T15:09:53.208612+00:00",
+  "finishedAtUTC": "2026-11-28T15:09:53.254073+00:00",
+  "elapsedSeconds": 0.04543002415448427,
+  "exitCode": 0,
+  "nodeSHA256": "47befb5f57df96771ce343d6293349ecf4d46c91110b626423ec3a49d2fee7c1",
+  "generatorSHA256": "28ab23ff6a7a3ce0b1f2ce45e93aaadfee42cc19105b8d64252910c84de4dff8",
+  "lockSHA256": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d",
+  "stdoutSHA256": "20f2d8b9429ee750ead755439fdec9865e075809d70c162c30bf210b3ec0a9cc",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "generatedPath": "AI_HLY/Downstream/RuntimeCore/Resources/RuntimeManifest.json",
+  "beforeSHA256": "bb6db1a327039e1beaffd8d11fa870a8ae6d545f2500cfd592bc6416f5fbc89d",
+  "afterSHA256": "4960195c2901c1d2acfb8d7604fdaa5382b88aae9cfe9e95e6fa990d30ca2b63",
+  "beforeBytes": 3763,
+  "afterBytes": 3763,
+  "allPrior13CandidateBytesUnchanged": true,
+  "onlyFiveOutputScalarChanges": [
+    {
+      "path": [
+        "runtimeBundle",
+        "sha256"
+      ],
+      "before": "196a35562a31229b1bcf05afbe49f76470ced90a7fbf0494ecebd5c06d07440f",
+      "after": "74140310a4d93cddadff96cc4798b5539479a1830c3efd6d85ac7b7ad720ac8c"
+    },
+    {
+      "path": [
+        "runtimeBundle",
+        "artifactDependencyHash"
+      ],
+      "before": "2ac91db28c0bee53ae53afae8e30a934e7a23d5c706cc321f7c91cbc68523194",
+      "after": "c314b28a5a15c7c48fa9ad492e29e4fef3c8b4e235e6b7cd52703f458c86af95"
+    },
+    {
+      "path": [
+        "runtimeBundle",
+        "nativeInputSHA256"
+      ],
+      "before": "d1e91cbfbc838b9a74c1127fe52eee87c2fec7ca220f29c99eab96ad45c43fd5",
+      "after": "495347df9c4c53f47032f24e0d85b54854b06b3e4ae2f384dd79b247e6e02799"
+    },
+    {
+      "path": [
+        "runtimeBundle",
+        "sourceCommit"
+      ],
+      "before": "4784dd99c3e5892ef726e7a3cce6587eb7847997",
+      "after": "d4d1b5e14e9f418e33878539b4e64642896dd3b2"
+    },
+    {
+      "path": [
+        "runtimes",
+        0,
+        "bundleHash"
+      ],
+      "before": "21c404e94c38e7d91ec446ce0ca07d7fed9120ec3e42b80cc8352052dd1db207",
+      "after": "c30778936a4b25fc510dd998efef1bdadc0cd10c26fb41661f5c309ac30bd8aa"
+    }
+  ],
+  "wholeOriginalByteInverse": true,
+  "otherRuntimeRowsUnchanged": true,
+  "nativeExecutions": 0
+}

@@ -1,0 +1,65 @@
+{
+  "source": {
+    "path": "/mnt/development/projects/worktrees/hanlin-icu-consumer-076873c7-20261128/Scripts/Runtime/Tests/NodeIntl/SOURCE.json",
+    "bytes": 3507,
+    "sha256": "5821317d8174f69169e1e38886017e57ec0e1860ec88c74676ce3040fa3ec0c5"
+  },
+  "upstreamCommit": "4768489cd0cfa3bb0c27786e958c6446c004f1bd",
+  "fixtures": [
+    {
+      "path": "Scripts/Runtime/Tests/NodeIntl/tools__ios_framework_prepare.sh.gz",
+      "sourcePath": "tools/ios_framework_prepare.sh",
+      "compressedBytes": 1686,
+      "compressedSHA256": "663dc6bf29fa5349bfe8df145aa49d0e8290f24ff7faef1008989c6fd1deb0d0",
+      "rawBytes": 8115,
+      "rawSHA256": "864dbf89ceed04b93c88bcd03cb35c63ad1d5ec08bb8e3447fba10885c82b8a7",
+      "upstreamGitBlob": "dcb8172f1b2fe0fb79916eaea6b9574f2af09185"
+    },
+    {
+      "path": "Scripts/Runtime/Tests/NodeIntl/tools__ios-framework__NodeMobile.xcodeproj__project.pbxproj.gz",
+      "sourcePath": "tools/ios-framework/NodeMobile.xcodeproj/project.pbxproj",
+      "compressedBytes": 4262,
+      "compressedSHA256": "ccfca0d6a5e455a419bd14ff3b0f4d639361a8aed75bf238f0b8140b3ce75899",
+      "rawBytes": 26885,
+      "rawSHA256": "6f51f4053699f68d2b3b6e76622a422037864fb7dab69948b0e7c1a3f70cf321",
+      "upstreamGitBlob": "3b973924f4eb9b3c4fde7801bc61e9ccf0c55b9b"
+    },
+    {
+      "path": "Scripts/Runtime/Tests/NodeIntl/tools__v8_gypfiles__features.gypi.gz",
+      "sourcePath": "tools/v8_gypfiles/features.gypi",
+      "compressedBytes": 5814,
+      "compressedSHA256": "0227def2b83b759150ad999ba39ef9a656ed8c619ccade440b269fb94339ece4",
+      "rawBytes": 19324,
+      "rawSHA256": "afbcb2609a6c4f684a092485fbf9a7666f2f44a4f20eb5931b58ec0b3d49b7a3",
+      "upstreamGitBlob": "9b2917e4fc9f383bd5ea574f84e13fe06fe11755"
+    },
+    {
+      "path": "Scripts/Runtime/Tests/NodeIntl/tools__v8_gypfiles__v8.gyp.gz",
+      "sourcePath": "tools/v8_gypfiles/v8.gyp",
+      "compressedBytes": 10351,
+      "compressedSHA256": "ed72f36d624be9e12d97d1974d0e2aaea8aa0e250e7877d56e71290f649fc135",
+      "rawBytes": 89783,
+      "rawSHA256": "371223b2620db3f0c3a65e8be09096acdeb549435a2d23fe22b2dced6f717230",
+      "upstreamGitBlob": "7c6b6cd80eca58ff540a28ddd326cfef01e98561"
+    },
+    {
+      "path": "Scripts/Runtime/Tests/NodeIntl/tools__icu__icu-generic.gyp.gz",
+      "sourcePath": "tools/icu/icu-generic.gyp",
+      "compressedBytes": 3526,
+      "compressedSHA256": "b302aee81529c8b991a9f19defbe1aea79ed93e4261ad885337983048aaa83ea",
+      "rawBytes": 19607,
+      "rawSHA256": "9c9015c5c71a2988797bb01e92f5804f06a63b60cb8c072d93c2e4a265388d3a",
+      "upstreamGitBlob": "f007c65232c0d694970da3fac972d5e540202392"
+    },
+    {
+      "path": "Scripts/Runtime/Tests/NodeIntl/LICENSE.gz",
+      "sourcePath": "LICENSE",
+      "compressedBytes": 23439,
+      "compressedSHA256": "73bff5ca352cbe18fda3d26fca2a97333ef42e08aeb1b0cad5318ed22bcd727e",
+      "rawBytes": 142067,
+      "rawSHA256": "1f15e76a631ad6b7d120ed4516865751b916b43061a22a34f0e17dcbdf49a705",
+      "upstreamGitBlob": "632097c25807e7c16cb8f8e6fe04741e2b60be1d"
+    }
+  ],
+  "fixtureCount": 6
+}

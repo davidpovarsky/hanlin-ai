@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "status": "FROZEN_SOURCE_ONLY_CANDIDATE_GREEN_PENDING_ROOT_ORIGINAL_CI",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2619,
+      "sha256": "b91f842062c7c32137be29665406de96a478d28ed3fa5f0d82146979a5e2e55e"
+    },
+    {
+      "path": "authorities/Fixtures/HostActionSurfaces/expo/script.json",
+      "bytes": 1726,
+      "sha256": "68a345460b4af4cec4e2fecaa5a602b665ef5561f28d1edbb5ab9176f31a8fe7"
+    },
+    {
+      "path": "authorities/Fixtures/HostActionSurfaces/nativescript/script.json",
+      "bytes": 1856,
+      "sha256": "1169067328625b7475d527b0e2e8f454e0b31bc474157b182377d9aad15de07f"
+    },
+    {
+      "path": "external-evidence.json",
+      "bytes": 1616,
+      "sha256": "a558a1bf0296f1cd6e7415933060713c0f36437c6a0eaa25931d4ca0cb6203c0"
+    },
+    {
+      "path": "original/Scripts/ProductSplit/Tests/test_share_translation_surface_observer.py",
+      "bytes": 26856,
+      "sha256": "bfe2d444901c3caeb4f7fe40859358252340b505fcdc8c16f24bda74eed25207"
+    },
+    {
+      "path": "original/Scripts/ProductSplit/Tests/test_widget_action_surface_observer.py",
+      "bytes": 19383,
+      "sha256": "e740b14315777d527665223e8619b2061c545a7e600e3a6ca7789f870d3024b7"
+    },
+    {
+      "path": "original/Scripts/ProductSplit/observe_share_translation_surfaces.py",
+      "bytes": 38874,
+      "sha256": "f59353b1906429e323d9315edaa472c2f10582650f6244844d31a2f042ef4901"
+    },
+    {
+      "path": "original/Scripts/ProductSplit/observe_widget_action_surfaces.py",
+      "bytes": 28425,
+      "sha256": "3cb0d827bd1d29518f01c6e3ccf96aaf8ac077e01bf19c4ef6a60b53e20ba4a9"
+    },
+    {
+      "path": "portable-red-r1/receipt.json",
+      "bytes": 3313,
+      "sha256": "0da60060ec7cf7a0a28bfacdb68c2b452971f52c0409de24b3c7bbdeb2ea3a98"
+    },
+    {
+      "path": "portable-red-r1/reconciliation.json",
+      "bytes": 550,
+      "sha256": "83dbb1ecb98d0663147b66046172dea9087fbb7a23ccf6ceda679e930313d12a"
+    },
+    {
+      "path": "portable-red-r1/stderr.log",
+      "bytes": 13698,
+      "sha256": "5013f28bb72efc806563f25e1cf54ed35a0ec9bc1646bf5ce13cca64ee61e21d"
+    },
+    {
+      "path": "portable-red-r1/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "preparation/orchestration-stop.json",
+      "bytes": 404,
+      "sha256": "7517a9daf147e0d779829a62198bec8fd78795e624e97d9c1bb559524902752c"
+    },
+    {
+      "path": "preparation/preparation.json",
+      "bytes": 3137,
+      "sha256": "bf8c002adb30f6c4ec0d670720cd9162e570de1cbc73db8a3bbda3bde042234f"
+    },
+    {
+      "path": "preparation/red-input-qualification.json",
+      "bytes": 1569,
+      "sha256": "065a93c829121fb0a96709b9f7b2892700fa884a40da6b5a790a418284e4d873"
+    },
+    {
+      "path": "preparation/shared-authority-drift-stop.json",
+      "bytes": 980,
+      "sha256": "f3cc70e0116d0bb537de0da930ee8eda6c517ff683be7f58a42808d48fa8ce30"
+    },
+    {
+      "path": "qualification-script.py",
+      "bytes": 32026,
+      "sha256": "f500e8457b6167cede829cb714ca51ddbc1a3046076cb13c7df79570a69cbe0f"
+    },
+    {
+      "path": "reader-preservation.json",
+      "bytes": 1200,
+      "sha256": "ca7acc9d833f8b781acd96175bfd20e27d5f24ce57f50890408a9084efc037dc"
+    },
+    {
+      "path": "source/Scripts/ProductSplit/Tests/test_share_translation_surface_observer.py",
+      "bytes": 34930,
+      "sha256": "d1a12611a7d192da27c62890b1b26825cf5e8a084b3593ffebbcadd65666c518"
+    },
+    {
+      "path": "source/Scripts/ProductSplit/Tests/test_widget_action_surface_observer.py",
+      "bytes": 25471,
+      "sha256": "e30b35266a0c3667ed0076bf68b4e2e0a8def27ea2b4c75a994899bf805e1090"
+    },
+    {
+      "path": "source/Scripts/ProductSplit/observe_share_translation_surfaces.py",
+      "bytes": 38887,
+      "sha256": "2e0f924d57cf0204758ad458f01b1208d86ade00a7883375f1f9e375bbfc4e9d"
+    },
+    {
+      "path": "source/Scripts/ProductSplit/observe_widget_action_surfaces.py",
+      "bytes": 28626,
+      "sha256": "4c56b55ae4105c9fedf26318d05d4daf851c49f8ea71b622658fe82ead16ee64"
+    },
+    {
+      "path": "source-authorities.json",
+      "bytes": 24466,
+      "sha256": "e367d0bfc6f350430806327cea74644000bedb5a8b31600b849866e928e5662b"
+    },
+    {
+      "path": "source-freeze.json",
+      "bytes": 2144,
+      "sha256": "77cf5448b95d32c29cdb62c59046737b916eed70b1fa1b5c6c234b225816cbad"
+    },
+    {
+      "path": "source-qualification.json",
+      "bytes": 2455,
+      "sha256": "2bfaf18a87309ad870102b3ea3003e5efa9eb4522b2eef3e0a005ef29e5d27ec"
+    },
+    {
+      "path": "source.patch",
+      "bytes": 20621,
+      "sha256": "02ec0ac32cbcaf8660d99d567821c4b622d384117ac39a97b90a98d47518d5de"
+    },
+    {
+      "path": "test-preservation.json",
+      "bytes": 7075,
+      "sha256": "c7277451f3ac146963d55458cf67ed990e2ff2c2736f35849863fba7f76a4a5e"
+    }
+  ],
+  "totalFiles": 27,
+  "totalBytes": 362907
+}

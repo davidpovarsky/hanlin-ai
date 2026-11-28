@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-11-28T15:17:36.827794+00:00",
+  "status": "FROZEN_FOR_INDEPENDENT_REVIEW",
+  "base": "55c2eb343399543eac327720f25e8eacf86bba15",
+  "publishedComparison": "076873c7273ba0cbeee4769e72ba8a4d3356ec9c",
+  "allFourPublishedPreimagesExact": true,
+  "changedPaths": [
+    "Scripts/ProductSplit/observe_share_translation_surfaces.py",
+    "Scripts/ProductSplit/observe_widget_action_surfaces.py",
+    "Scripts/ProductSplit/Tests/test_share_translation_surface_observer.py",
+    "Scripts/ProductSplit/Tests/test_widget_action_surface_observer.py"
+  ],
+  "sourceFileCount": 4,
+  "productionDelta": [
+    "Share/Translation admits supported or partial only under original kind/context/runtime/policy/handler contract.",
+    "Widget instance requires exact serialized Default name and exact full default identity.",
+    "Every matching default family template requires fixtureTitle + middle-dot + Default.",
+    "Widget catalog admits supported or partial only under original current enabled/generation/engine/kind/context contract."
+  ],
+  "controlledOldFixtureHelperDelta": [
+    "Default serialized instance name",
+    "Exact fixtureTitle + ' · Default' template title",
+    "Canonical partial widget compatibility"
+  ],
+  "originalTests": {
+    "methods": 26,
+    "bodyBytesAndASTExact": true,
+    "assertionsUnchanged": true
+  },
+  "newTests": {
+    "methods": 6,
+    "candidateTotalMethods": 32,
+    "subcases": 124,
+    "fileBackedCatalogAndSnapshot": true,
+    "candidateNotExecuted": true
+  },
+  "sdkInputIntersection": {
+    "count": 0,
+    "inputCount": 396,
+    "paths": [],
+    "authorityPath": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/final-sdk-700664fd-pass/admission/current-sdk-fingerprint.json",
+    "authoritySHA256": "d576ef3b78fa276dd87579bca9b05dca2fae221bbfc9d63644630883e39768ff",
+    "scope": "Path membership only; no whole current SDK/native equivalence inferred."
+  },
+  "fixtureFilesModified": [],
+  "nativeFilesModified": [],
+  "workflowFilesModified": [],
+  "nativeTestsRun": 0,
+  "originalPortableRedRuns": 1,
+  "candidatePortableRuns": 0,
+  "nativeFailureLimit": "Actual later rejected catalog/snapshot rows were not retained. Same-run READY rows corroborate canonical contracts; these fixes are not proven sole causes of the eight original identity failures.",
+  "originalNativeAssertionsSelectorsBudgets": "UNCHANGED",
+  "rootWorktreeWritten": false
+}

@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "base": "076873c7273ba0cbeee4769e72ba8a4d3356ec9c",
+  "status": "FROZEN_R2_SOURCE_ONLY_FOR_REVIEW",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 1441,
+      "sha256": "7e00f09fdec4b4d9ed5703ef9ce54d92bb25ff06fde03034b607b5e86acb100b",
+      "mode": "0o644"
+    },
+    {
+      "path": "original-generator-execution.json",
+      "bytes": 2911,
+      "sha256": "9b1c2ea7101ab24993a2938177b6b69959e80f7ca0480db77ce9248ff8e7876a",
+      "mode": "0o644"
+    },
+    {
+      "path": "original-generator.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644"
+    },
+    {
+      "path": "original-generator.stdout",
+      "bytes": 146,
+      "sha256": "20f2d8b9429ee750ead755439fdec9865e075809d70c162c30bf210b3ec0a9cc",
+      "mode": "0o644"
+    },
+    {
+      "path": "original-runtime-manifest.json",
+      "bytes": 3763,
+      "sha256": "bb6db1a327039e1beaffd8d11fa870a8ae6d545f2500cfd592bc6416f5fbc89d",
+      "mode": "0o644"
+    },
+    {
+      "path": "prior-r1-binding.json",
+      "bytes": 432,
+      "sha256": "48a572b7d5f28e40753e8690bd3d7d2637ad9e74d376c5806f69a07b8370173e",
+      "mode": "0o644"
+    },
+    {
+      "path": "r1-to-r2.patch",
+      "bytes": 1657,
+      "sha256": "d279fb717cbd6f3a3a60297a6eef8edfcb3f16b9091671e5fc18fce6abf4247f",
+      "mode": "0o644"
+    },
+    {
+      "path": "sdk-host-consumption.json",
+      "bytes": 6664,
+      "sha256": "ebc05f58c4e68b623b3850268ac45c920d4674df290956c1dce229a13a35d96a",
+      "mode": "0o644"
+    },
+    {
+      "path": "source/AI_HLY/Downstream/RuntimeCore/Resources/RuntimeManifest.json",
+      "bytes": 3763,
+      "sha256": "4960195c2901c1d2acfb8d7604fdaa5382b88aae9cfe9e95e6fa990d30ca2b63",
+      "mode": "0o644"
+    },
+    {
+      "path": "source/RuntimeDependencies.lock.json",
+      "bytes": 7967,
+      "sha256": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d",
+      "mode": "0o644"
+    },
+    {
+      "path": "source/Scripts/Runtime/Tests/NodeIntl/LICENSE.gz",
+      "bytes": 23439,
+      "sha256": "73bff5ca352cbe18fda3d26fca2a97333ef42e08aeb1b0cad5318ed22bcd727e",
+      "mode": "0o644"
+    },
+    {
+      "path": "source/Scripts/Runtime/Tests/NodeIntl/SOURCE.json",
+      "bytes": 3507,
+      "sha256": "5821317d8174f69169e1e38886017e57ec0e1860ec88c74676ce3040fa3ec0c5",
+      "mode": "0o644"
+    },
+    {
+      "path": "source/Scripts/Runtime/Tests/NodeIntl/tools__icu__icu-generic.gyp.gz",
+      "bytes": 3526,
+      "sha256": "b302aee81529c8b991a9f19defbe1aea79ed93e4261ad885337983048aaa83ea",
+      "mode": "0o644"
+    },
+    {
+      "path": "source/Scripts/Runtime/Tests/NodeIntl/tools__ios-framework__NodeMobile.xcodeproj__project.pbxproj.gz",
+      "bytes": 4262,
+      "sha256": "ccfca0d6a5e455a419bd14ff3b0f4d639361a8aed75bf238f0b8140b3ce75899",
+      "mode": "0o644"
+    },
+    {
+      "path": "source/Scripts/Runtime/Tests/NodeIntl/tools__ios_framework_prepare.sh.gz",
+      "bytes": 1686,
+      "sha256": "663dc6bf29fa5349bfe8df145aa49d0e8290f24ff7faef1008989c6fd1deb0d0",
+      "mode": "0o644"
+    },
+    {
+      "path": "source/Scripts/Runtime/Tests/NodeIntl/tools__v8_gypfiles__features.gypi.gz",
+      "bytes": 5814,
+      "sha256": "0227def2b83b759150ad999ba39ef9a656ed8c619ccade440b269fb94339ece4",
+      "mode": "0o644"
+    },
+    {
+      "path": "source/Scripts/Runtime/Tests/NodeIntl/tools__v8_gypfiles__v8.gyp.gz",
+      "bytes": 10351,
+      "sha256": "ed72f36d624be9e12d97d1974d0e2aaea8aa0e250e7877d56e71290f649fc135",
+      "mode": "0o644"
+    },
+    {
+      "path": "source/Scripts/Runtime/Tests/node-mobile-smoke.mjs",
+      "bytes": 3903,
+      "sha256": "cd5157190d8cecd4442efc4e86bb2c8cf3a1654686ad8170b7a61a4d31f3460d",
+      "mode": "0o644"
+    },
+    {
+      "path": "source/Scripts/Runtime/Tests/test_node_intl_configuration.py",
+      "bytes": 8048,
+      "sha256": "ffcef39cb6168e558c717050fd0419ecb03ed12d3a1c0ebef5002ed515f57015",
+      "mode": "0o644"
+    },
+    {
+      "path": "source/Scripts/Runtime/assemble-runtime-bundle.sh",
+      "bytes": 10990,
+      "sha256": "54eba6b1e0fd230d61d79c578c3650e02cdf5128104576c00778edcf793b7264",
+      "mode": "0o644"
+    },
+    {
+      "path": "source/Scripts/Runtime/build-node-slice.sh",
+      "bytes": 6025,
+      "sha256": "0786657691133f1b32d91526652c62f8ee46450a46173b35b81ff16467df01f8",
+      "mode": "0o644"
+    },
+    {
+      "path": "source/Scripts/Runtime/configure-node-wasm.py",
+      "bytes": 8019,
+      "sha256": "232d1ef2a954cd3ff8f2120dc08491ab9f8f9cd1420952f6a1fb003b5ecabe31",
+      "mode": "0o644"
+    },
+    {
+      "path": "source.patch",
+      "bytes": 90389,
+      "sha256": "db9acb9f2b1c2333fb4bd33df54bb2c743cc8766133950cb981ba19a6779b7f9",
+      "mode": "0o644"
+    }
+  ],
+  "payloadCount": 23,
+  "payloadBytes": 208703
+}

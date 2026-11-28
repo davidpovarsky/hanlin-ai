@@ -1,0 +1,27 @@
+{
+  "scope": "Five actual pinned-input adapter controls; no native compilation",
+  "command": [
+    "runuser",
+    "-u",
+    "chatgpt-agent",
+    "--",
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Scripts/Runtime/Tests",
+    "-p",
+    "test_node_intl_configuration.py",
+    "-v"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-node-full-icu-fcedca4d-20261128",
+  "returncode": 0,
+  "elapsedSeconds": 1.1795118767768145,
+  "stopReason": null,
+  "sourceSHA256": "232d1ef2a954cd3ff8f2120dc08491ab9f8f9cd1420952f6a1fb003b5ecabe31",
+  "testSHA256": "ffcef39cb6168e558c717050fd0419ecb03ed12d3a1c0ebef5002ed515f57015",
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSHA256": "67f5b79e048c96e3a36e79ff0427c9ebcc985ac8f75efec16a4da6c86366f287",
+  "finishedAt": "2026-11-28T08:14:16.527354+00:00"
+}

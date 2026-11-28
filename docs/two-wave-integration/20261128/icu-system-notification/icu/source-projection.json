@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "base": "076873c7273ba0cbeee4769e72ba8a4d3356ec9c",
+  "producer": "d4d1b5e14e9f418e33878539b4e64642896dd3b2",
+  "producerBase": "5facdb200df2ab339ae52ff317e445cc3dd800dd",
+  "paths": [
+    {
+      "path": "RuntimeDependencies.lock.json",
+      "mode": "100644",
+      "baseBytes": 7925,
+      "baseSHA256": "6cdbc18a474febbfc912b35ecbf5b0b55438a6a3e6daf2c33a43792cd04bd50a",
+      "producerBytes": 7977,
+      "producerSHA256": "9c5b3bb796b56dc2b56f141570bd2d45682e8c16f90a381884d0caf9dca98acb",
+      "candidateBytes": 7967,
+      "candidateSHA256": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d"
+    },
+    {
+      "path": "Scripts/Runtime/Tests/NodeIntl/LICENSE.gz",
+      "mode": "100644",
+      "baseBytes": null,
+      "baseSHA256": null,
+      "producerBytes": 23439,
+      "producerSHA256": "73bff5ca352cbe18fda3d26fca2a97333ef42e08aeb1b0cad5318ed22bcd727e",
+      "candidateBytes": 23439,
+      "candidateSHA256": "73bff5ca352cbe18fda3d26fca2a97333ef42e08aeb1b0cad5318ed22bcd727e"
+    },
+    {
+      "path": "Scripts/Runtime/Tests/NodeIntl/SOURCE.json",
+      "mode": "100644",
+      "baseBytes": null,
+      "baseSHA256": null,
+      "producerBytes": 3507,
+      "producerSHA256": "5821317d8174f69169e1e38886017e57ec0e1860ec88c74676ce3040fa3ec0c5",
+      "candidateBytes": 3507,
+      "candidateSHA256": "5821317d8174f69169e1e38886017e57ec0e1860ec88c74676ce3040fa3ec0c5"
+    },
+    {
+      "path": "Scripts/Runtime/Tests/NodeIntl/tools__icu__icu-generic.gyp.gz",
+      "mode": "100644",
+      "baseBytes": null,
+      "baseSHA256": null,
+      "producerBytes": 3526,
+      "producerSHA256": "b302aee81529c8b991a9f19defbe1aea79ed93e4261ad885337983048aaa83ea",
+      "candidateBytes": 3526,
+      "candidateSHA256": "b302aee81529c8b991a9f19defbe1aea79ed93e4261ad885337983048aaa83ea"
+    },
+    {
+      "path": "Scripts/Runtime/Tests/NodeIntl/tools__ios-framework__NodeMobile.xcodeproj__project.pbxproj.gz",
+      "mode": "100644",
+      "baseBytes": null,
+      "baseSHA256": null,
+      "producerBytes": 4262,
+      "producerSHA256": "ccfca0d6a5e455a419bd14ff3b0f4d639361a8aed75bf238f0b8140b3ce75899",
+      "candidateBytes": 4262,
+      "candidateSHA256": "ccfca0d6a5e455a419bd14ff3b0f4d639361a8aed75bf238f0b8140b3ce75899"
+    },
+    {
+      "path": "Scripts/Runtime/Tests/NodeIntl/tools__ios_framework_prepare.sh.gz",
+      "mode": "100644",
+      "baseBytes": null,
+      "baseSHA256": null,
+      "producerBytes": 1686,
+      "producerSHA256": "663dc6bf29fa5349bfe8df145aa49d0e8290f24ff7faef1008989c6fd1deb0d0",
+      "candidateBytes": 1686,
+      "candidateSHA256": "663dc6bf29fa5349bfe8df145aa49d0e8290f24ff7faef1008989c6fd1deb0d0"
+    },
+    {
+      "path": "Scripts/Runtime/Tests/NodeIntl/tools__v8_gypfiles__features.gypi.gz",
+      "mode": "100644",
+      "baseBytes": null,
+      "baseSHA256": null,
+      "producerBytes": 5814,
+      "producerSHA256": "0227def2b83b759150ad999ba39ef9a656ed8c619ccade440b269fb94339ece4",
+      "candidateBytes": 5814,
+      "candidateSHA256": "0227def2b83b759150ad999ba39ef9a656ed8c619ccade440b269fb94339ece4"
+    },
+    {
+      "path": "Scripts/Runtime/Tests/NodeIntl/tools__v8_gypfiles__v8.gyp.gz",
+      "mode": "100644",
+      "baseBytes": null,
+      "baseSHA256": null,
+      "producerBytes": 10351,
+      "producerSHA256": "ed72f36d624be9e12d97d1974d0e2aaea8aa0e250e7877d56e71290f649fc135",
+      "candidateBytes": 10351,
+      "candidateSHA256": "ed72f36d624be9e12d97d1974d0e2aaea8aa0e250e7877d56e71290f649fc135"
+    },
+    {
+      "path": "Scripts/Runtime/Tests/node-mobile-smoke.mjs",
+      "mode": "100644",
+      "baseBytes": 3539,
+      "baseSHA256": "7349b19d4325b6d50ca994f6ab3b520e8956ca5c89e8b3006057666abfb5c67e",
+      "producerBytes": 3903,
+      "producerSHA256": "cd5157190d8cecd4442efc4e86bb2c8cf3a1654686ad8170b7a61a4d31f3460d",
+      "candidateBytes": 3903,
+      "candidateSHA256": "cd5157190d8cecd4442efc4e86bb2c8cf3a1654686ad8170b7a61a4d31f3460d"
+    },
+    {
+      "path": "Scripts/Runtime/Tests/test_node_intl_configuration.py",
+      "mode": "100644",
+      "baseBytes": null,
+      "baseSHA256": null,
+      "producerBytes": 8048,
+      "producerSHA256": "ffcef39cb6168e558c717050fd0419ecb03ed12d3a1c0ebef5002ed515f57015",
+      "candidateBytes": 8048,
+      "candidateSHA256": "ffcef39cb6168e558c717050fd0419ecb03ed12d3a1c0ebef5002ed515f57015"
+    },
+    {
+      "path": "Scripts/Runtime/assemble-runtime-bundle.sh",
+      "mode": "100644",
+      "baseBytes": 10974,
+      "baseSHA256": "152854dc62eff5cc44d7c1489e93d66ab87e11f804a385ea7d7af7e0480d520a",
+      "producerBytes": 10990,
+      "producerSHA256": "54eba6b1e0fd230d61d79c578c3650e02cdf5128104576c00778edcf793b7264",
+      "candidateBytes": 10990,
+      "candidateSHA256": "54eba6b1e0fd230d61d79c578c3650e02cdf5128104576c00778edcf793b7264"
+    },
+    {
+      "path": "Scripts/Runtime/build-node-slice.sh",
+      "mode": "100644",
+      "baseBytes": 5907,
+      "baseSHA256": "b73e78f6cd3331ea10c11515034507574a66c913366d5d2135444153d024d80a",
+      "producerBytes": 6025,
+      "producerSHA256": "0786657691133f1b32d91526652c62f8ee46450a46173b35b81ff16467df01f8",
+      "candidateBytes": 6025,
+      "candidateSHA256": "0786657691133f1b32d91526652c62f8ee46450a46173b35b81ff16467df01f8"
+    },
+    {
+      "path": "Scripts/Runtime/configure-node-wasm.py",
+      "mode": "100644",
+      "baseBytes": 5817,
+      "baseSHA256": "d574019c1173030be7dabeb735667f272179882598c91f717a0d3d2a2c8e02b4",
+      "producerBytes": 8019,
+      "producerSHA256": "232d1ef2a954cd3ff8f2120dc08491ab9f8f9cd1420952f6a1fb003b5ecabe31",
+      "candidateBytes": 8019,
+      "candidateSHA256": "232d1ef2a954cd3ff8f2120dc08491ab9f8f9cd1420952f6a1fb003b5ecabe31"
+    }
+  ],
+  "all13PreimagesEqualProducerBase": true,
+  "all12NonLockCandidateBytesEqualProducer": true,
+  "lockWholeByteInverseWithOnlySevenOutputValues": true,
+  "outputFields": [
+    {
+      "path": "runtimeBundle.sha256",
+      "producerValue": "196a35562a31229b1bcf05afbe49f76470ced90a7fbf0494ecebd5c06d07440f",
+      "consumerValue": "74140310a4d93cddadff96cc4798b5539479a1830c3efd6d85ac7b7ad720ac8c"
+    },
+    {
+      "path": "runtimeBundle.verificationStatus",
+      "producerValue": "pending-build",
+      "consumerValue": "verified"
+    },
+    {
+      "path": "runtimeBundle.artifactDependencyHash",
+      "producerValue": "2ac91db28c0bee53ae53afae8e30a934e7a23d5c706cc321f7c91cbc68523194",
+      "consumerValue": "c314b28a5a15c7c48fa9ad492e29e4fef3c8b4e235e6b7cd52703f458c86af95"
+    },
+    {
+      "path": "runtimeBundle.nativeInputSHA256",
+      "producerValue": "d1e91cbfbc838b9a74c1127fe52eee87c2fec7ca220f29c99eab96ad45c43fd5",
+      "consumerValue": "495347df9c4c53f47032f24e0d85b54854b06b3e4ae2f384dd79b247e6e02799"
+    },
+    {
+      "path": "runtimeBundle.sourceCommit",
+      "producerValue": "4784dd99c3e5892ef726e7a3cce6587eb7847997",
+      "consumerValue": "d4d1b5e14e9f418e33878539b4e64642896dd3b2"
+    },
+    {
+      "path": "node.xcframeworkSha256",
+      "producerValue": "21c404e94c38e7d91ec446ce0ca07d7fed9120ec3e42b80cc8352052dd1db207",
+      "consumerValue": "c30778936a4b25fc510dd998efef1bdadc0cd10c26fb41661f5c309ac30bd8aa"
+    },
+    {
+      "path": "node.verificationStatus",
+      "producerValue": "pending-build",
+      "consumerValue": "verified"
+    }
+  ]
+}
