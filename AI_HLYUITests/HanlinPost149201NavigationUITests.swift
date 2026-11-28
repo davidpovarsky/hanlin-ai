@@ -59,6 +59,18 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         XCTAssertTrue(profile.waitForExistence(timeout: 10) && profile.isHittable)
     }
 
+    private func showConversationAfterDestination() {
+        // Compact history intentionally retains its state under a covering
+        // destination. Close its real control before inspecting the obscured
+        // editor; wide native split view keeps both columns accessible.
+        let historyDone = app.buttons["hanlin-history-done"].firstMatch
+        if historyDone.exists {
+            tap("hanlin-history-done")
+            XCTAssertTrue(historyDone.waitForNonExistence(timeout: 10))
+        }
+        XCTAssertTrue(editor.waitForExistence(timeout: 10) && editor.isHittable)
+    }
+
     private func selectSeededChat() {
         let recent = app.buttons.matching(NSPredicate(
             format: "identifier BEGINSWITH %@ AND label CONTAINS %@",
@@ -130,6 +142,7 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         attach(hebrew ? "post149201-settings-fullscreen-he" : "post149201-settings-fullscreen-en")
         tap("hanlin-profile-done")
         XCTAssertTrue(settings.waitForNonExistence(timeout: 10))
+        showConversationAfterDestination()
         XCTAssertEqual(editor.value as? String, draft)
         if temporary { assertTemporaryMode() }
 
@@ -143,6 +156,7 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         attach(hebrew ? "post149201-library-fullscreen-he" : "post149201-library-fullscreen-en")
         tap("hanlin-library-done")
         XCTAssertTrue(library.waitForNonExistence(timeout: 10))
+        showConversationAfterDestination()
         XCTAssertEqual(editor.value as? String, draft)
         if temporary { assertTemporaryMode() }
         assertWindowFilled("hanlin-root-content")
