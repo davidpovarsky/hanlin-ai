@@ -15,6 +15,16 @@ enum AgentRuntimeUIAcceptanceProvider {
     static let environmentKey = "HANLIN_AGENT_RUNTIME_UI_ACCEPTANCE"
     static let skillsEnvironmentKey = "HANLIN_AGENT_SKILLS_EMBEDDED_ACCEPTANCE"
     static let dockFixturesEnvironmentKey = "HANLIN_DOCK_ACCEPTANCE_FIXTURES"
+    static let webSearchPresentationEnvironmentKey = "HANLIN_WEB_SEARCH_PRESENTATION_ACCEPTANCE"
+
+    static var isWebSearchPresentationEnabled: Bool {
+#if (DEBUG || HANLIN_TESTING) && targetEnvironment(simulator)
+        isEnabled && ProcessInfo.processInfo.environment[webSearchPresentationEnvironmentKey] == "1"
+#else
+        false
+#endif
+    }
+
     static let modelName = "hanlin-agent-acceptance"
     static let secondaryModelName = "hanlin-gpt4o-acceptance"
     static let chatName = "Agent Acceptance Chat"
@@ -159,6 +169,16 @@ enum AgentRuntimeUIAcceptanceProvider {
                 optimizationTextModel: modelName,
                 optimizationVisualModel: modelName
             ))
+            if isWebSearchPresentationEnabled {
+                // This runs only while seeding this scenario's fresh, isolated store.
+                if let settings = try context.fetch(FetchDescriptor<UserInfo>()).first {
+                    settings.useSearch = true
+                    settings.bilingualSearch = false
+                }
+                for key in try context.fetch(FetchDescriptor<SearchKeys>()) { key.isUsing = false }
+                context.insert(SearchKeys(name: "Search presentation acceptance", company: "EXA",
+                    key: "acceptance-only", requestURL: "https://agent.acceptance/search", isUsing: true))
+            }
             context.insert(AllModels(
                 name: modelName,
                 displayName: "Agent Acceptance",
@@ -463,6 +483,7 @@ final class AgentRuntimeUIAcceptanceURLProtocol: URLProtocol, @unchecked Sendabl
     override class func canInit(with request: URLRequest) -> Bool {
         guard AgentRuntimeUIAcceptanceProvider.isEnabled,
               let host = request.url?.host else { return false }
+        if isWebSearchPresentationIcon(request) { return true }
         return host == "agent.acceptance" || host == "skills.acceptance" || host == "emkc.org"
     }
 
@@ -472,6 +493,7 @@ final class AgentRuntimeUIAcceptanceURLProtocol: URLProtocol, @unchecked Sendabl
         if AgentRuntimeUIAcceptanceProvider.phase2StoreID != nil {
             Self.lock.lock(); Self.phase2Requests += 1; Self.lock.unlock()
         }
+        if handleWebSearchPresentationRequest() { return }
         if request.url?.host == "skills.acceptance" {
             handleSkillsDownload()
             return
@@ -976,6 +998,34 @@ final class AgentRuntimeUIAcceptanceURLProtocol: URLProtocol, @unchecked Sendabl
             return
         }
 
+        if AgentRuntimeUIAcceptanceProvider.isWebSearchPresentationEnabled,
+           currentText.contains("PROMPT_WEB_SEARCH_IDENTITY") {
+            let sourceMarker = "SEARCH_IDENTITY_SOURCE_VERIFIED"
+            let sourceURL = "https://agent.acceptance/wiki/hanlin"
+            if let result = toolResult("search-identity-two") {
+                guard result.contains(sourceMarker), result.contains(sourceURL) else {
+                    emitFinalAnswer("SEARCH_IDENTITY_SECOND_CALL_FAILED"); return
+                }
+                emitFinalAnswer("""
+                מקורות מאומתים:
+
+                1. **YIVO Encyclopedia** — “The Mir yeshiva was founded in 1815 by a wealthy householder, Shemu’el Tiktinski” [source](https://agent.acceptance/wiki/hanlin)
+
+                סיכום מאומת בעברית. SEARCH_IDENTITY_COMPLETE
+                """)
+            } else if let result = toolResult("search-identity-one") {
+                guard result.contains(sourceMarker), result.contains(sourceURL) else {
+                    emitFinalAnswer("SEARCH_IDENTITY_FIRST_CALL_FAILED"); return
+                }
+                emitToolCall(id: "search-identity-two", name: "search_online",
+                    arguments: #"{"query":"Mir Yeshiva founded 1815","progress_summary":"Search the web for the requested founding sources."}"#)
+            } else {
+                emitToolCall(id: "search-identity-one", name: "search_online",
+                    arguments: #"{"query":"Mir Yeshiva founded 1815","progress_summary":"Search the web for the requested founding sources."}"#)
+            }
+            return
+        }
+
         // 7. UI-03 Search message and deduplicated citations
         if bodyString.contains("PROMPT_UI03_SEARCH_CITATIONS") {
             let hebrew = bodyString.contains("PROMPT_UI03_SEARCH_CITATIONS_HE")
@@ -1378,6 +1428,51 @@ final class AgentRuntimeUIAcceptanceURLProtocol: URLProtocol, @unchecked Sendabl
         )!
         client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
         client?.urlProtocol(self, didLoad: body)
+        client?.urlProtocolDidFinishLoading(self)
+    }
+
+    private static func isWebSearchPresentationIcon(_ request: URLRequest) -> Bool {
+        guard AgentRuntimeUIAcceptanceProvider.isWebSearchPresentationEnabled,
+              request.httpMethod == "GET", let url = request.url?.absoluteString else { return false }
+        // The activity renderer derives this exact favicon URL for our synthetic
+        // source. No other Google URL or real website request is intercepted.
+        return url == "https://agent.acceptance/acceptance-icons/search-source.png"
+            || url == "https://www.google.com/s2/favicons?domain=agent.acceptance&sz=64"
+    }
+
+    private func handleWebSearchPresentationRequest() -> Bool {
+        guard AgentRuntimeUIAcceptanceProvider.isWebSearchPresentationEnabled else { return false }
+        if Self.isWebSearchPresentationIcon(request) {
+            // A real 16x16 PNG travels through the original URLSession decoder
+            // and HanlinSourceIcon. Magenta/mint pixels identify it in native captures.
+            guard let png = Data(base64Encoded: "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAJUlEQVR4nGO4q7sKjrQvNcERLnGGQaiBGEXI4oNRwyAM1pEYDwAhzZmQNtNd2AAAAABJRU5ErkJggg==") else {
+                client?.urlProtocol(self, didFailWithError: URLError(.cannotDecodeContentData))
+                return true
+            }
+            emitWebSearchPresentationResponse(png, contentType: "image/png")
+            return true
+        }
+        guard request.url?.absoluteString == "https://agent.acceptance/search" else { return false }
+        let body = (try? JSONSerialization.jsonObject(with: Self.extractBodyData(from: request))) as? [String: Any]
+        guard request.httpMethod == "POST", body?["query"] as? String == "Mir Yeshiva founded 1815" else {
+            client?.urlProtocol(self, didFailWithError: URLError(.badServerResponse))
+            return true
+        }
+        // Both real calls receive identical provider results. Identity must come
+        // from their canonical call IDs, never from query/result inequality.
+        let response = Data(#"{"results":[{"title":"Hanlin Search Fixture Source","url":"https://agent.acceptance/wiki/hanlin","summary":"SEARCH_IDENTITY_SOURCE_VERIFIED: a deterministic returned result for the original web search pipeline.","favicon":"https://agent.acceptance/acceptance-icons/search-source.png"}]}"#.utf8)
+        emitWebSearchPresentationResponse(response, contentType: "application/json")
+        return true
+    }
+
+    private func emitWebSearchPresentationResponse(_ data: Data, contentType: String) {
+        guard let url = request.url, let response = HTTPURLResponse(url: url, statusCode: 200,
+            httpVersion: "HTTP/1.1", headerFields: ["Content-Type": contentType]) else {
+            client?.urlProtocol(self, didFailWithError: URLError(.badURL))
+            return
+        }
+        client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
+        client?.urlProtocol(self, didLoad: data)
         client?.urlProtocolDidFinishLoading(self)
     }
 

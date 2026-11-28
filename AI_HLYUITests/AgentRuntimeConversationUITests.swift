@@ -1039,6 +1039,168 @@ final class AgentRuntimeConversationUITests: XCTestCase {
     }
 
 
+    func testCanonicalWebSearchPreservesTwoRealCallsAndRendersSourceIcons() async throws {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        defer { app.terminate() }
+        XCUIDevice.shared.orientation = .portrait
+        app.launchArguments = ["-AppleLanguages", "(he)", "-AppleLocale", "he_IL"]
+        app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
+        app.launchEnvironment["HANLIN_AGENT_RUNTIME_UI_ACCEPTANCE"] = "1"
+        app.launchEnvironment["HANLIN_WEB_SEARCH_PRESENTATION_ACCEPTANCE"] = "1"
+        app.launchEnvironment["HANLIN_PHASE2_STORE_ID"] = UUID().uuidString
+        app.launch()
+        openChat(in: app)
+        sendPrompt("PROMPT_WEB_SEARCH_IDENTITY", in: app)
+
+        func capture(_ stage: String, screenCapture: XCUIScreenshot? = nil) {
+            let screenshot = XCTAttachment(screenshot: screenCapture ?? XCUIScreen.main.screenshot())
+            screenshot.name = "SearchIdentity_HE_" + stage
+            screenshot.lifetime = .keepAlways
+            add(screenshot)
+            let hierarchy = XCTAttachment(string: app.debugDescription)
+            hierarchy.name = "SearchIdentity_HE_" + stage + "_AX"
+            hierarchy.lifetime = .keepAlways
+            add(hierarchy)
+        }
+
+        let completion = app.textViews.matching(NSPredicate(
+            format: "label CONTAINS %@", "SEARCH_IDENTITY_COMPLETE")).firstMatch
+        XCTAssertTrue(completion.waitForExistence(timeout: 45),
+                      "Both original search executions must finish successfully")
+        let paragraph = app.textViews.matching(NSPredicate(
+            format: "label CONTAINS %@ AND label CONTAINS %@",
+            "YIVO Encyclopedia", "Hanlin Search Fixture Source")).firstMatch
+        XCTAssertTrue(paragraph.waitForExistence(timeout: 10),
+                      "The actual quoted paragraph must contain its returned inline citation")
+        XCTAssertTrue(app.buttons["hanlin-chat-stop"].firstMatch.waitForNonExistence(timeout: 10))
+        let transcript = app.descendants(matching: .any)["hanlin-chat-transcript"].firstMatch
+        XCTAssertTrue(transcript.waitForExistence(timeout: 10))
+        let toggle = app.descendants(matching: .any)["hanlin-reasoning-toggle"].firstMatch
+        XCTAssertTrue(toggle.waitForExistence(timeout: 10))
+        for _ in 0..<4 where !toggle.isHittable { transcript.swipeDown() }
+        XCTAssertTrue(toggle.isHittable)
+        toggle.tap()
+
+        let callIDs = ["search-identity-one", "search-identity-two"]
+        for id in callIDs {
+            XCTAssertTrue(app.descendants(matching: .any)["hanlin-agent-activity-" + id]
+                .firstMatch.waitForExistence(timeout: 10))
+        }
+        let rows = app.descendants(matching: .any).matching(NSPredicate(
+            format: "identifier BEGINSWITH %@ AND identifier != %@",
+            "hanlin-agent-activity-", "hanlin-agent-activity-toggle"))
+        capture("TwoCanonicalRows")
+        XCTAssertEqual(rows.count, 2,
+                       "Canonical calls, their resource updates and the final snapshot must render only two activities")
+        XCTAssertEqual(Set(rows.allElementsBoundByIndex.map(\.identifier)),
+                       Set(callIDs.map { "hanlin-agent-activity-" + $0 }),
+                       "Equal queries and identical results must retain their distinct real call IDs")
+
+        for (index, id) in callIDs.enumerated() {
+            let row = app.descendants(matching: .any)["hanlin-agent-activity-" + id].firstMatch
+            let header = row.buttons.firstMatch
+            XCTAssertTrue(header.waitForExistence(timeout: 10) && header.isHittable)
+            header.tap()
+            capture("ExpandedSearch\(index + 1)BeforeLinkWitness")
+            let source = row.links.matching(NSPredicate(
+                format: "label == %@", "Hanlin Search Fixture Source")).firstMatch
+            XCTAssertTrue(source.waitForExistence(timeout: 10) && source.isHittable,
+                          "The expanded result must expose its actual, visible source Link")
+            var iconRendered = false
+            var sourceImage: UIImage?
+            var screenCapture: XCUIScreenshot?
+            var observedFrames = ""
+            let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+            let deadline = ProcessInfo.processInfo.systemUptime + 8
+            repeat {
+                let capture = XCUIScreen.main.screenshot()
+                let sourceFrame = source.frame
+                let headerFrame = header.frame
+                let screenFrame = springboard.frame
+                screenCapture = capture
+                observedFrames = "source=\(sourceFrame); header=\(headerFrame); screen=\(screenFrame)"
+                sourceImage = searchPresentationSourceImage(in: capture.image,
+                    sourceFrame: sourceFrame, headerFrame: headerFrame, screenFrame: screenFrame)
+                iconRendered = sourceImage.map { self.searchPresentationFaviconIsRendered(in: $0) } ?? false
+                if iconRendered { break }
+                try await Task.sleep(for: .milliseconds(200))
+            } while ProcessInfo.processInfo.systemUptime < deadline
+            capture("ExpandedSearch\(index + 1)AndFavicon", screenCapture: screenCapture)
+            let geometry = XCTAttachment(string: observedFrames + "\n" + source.debugDescription)
+            geometry.name = "SearchIdentity_HE_SourceLink\(index + 1)Geometry"
+            geometry.lifetime = .keepAlways
+            add(geometry)
+            if let sourceImage {
+                let image = XCTAttachment(image: sourceImage)
+                image.name = "SearchIdentity_HE_ActualSourceLink\(index + 1)"
+                image.lifetime = .keepAlways
+                add(image)
+            }
+            XCTAssertTrue(iconRendered, "The expanded source Link must display the PNG within its own frame; the header icon cannot satisfy this witness")
+            header.tap()
+        }
+
+        for _ in 0..<4 where !toggle.isHittable { transcript.swipeDown() }
+        XCTAssertTrue(toggle.isHittable)
+        toggle.tap()
+        let followLatest = app.buttons["hanlin-chat-follow-latest"].firstMatch
+        if followLatest.exists && followLatest.isHittable { followLatest.tap() }
+        for _ in 0..<4 where !paragraph.isHittable { transcript.swipeUp() }
+        XCTAssertTrue(paragraph.isHittable)
+        XCTAssertTrue(paragraph.label.contains("YIVO Encyclopedia"))
+        XCTAssertFalse(paragraph.label.contains("[source]"))
+        XCTAssertEqual(app.buttons.matching(identifier: "hanlin-all-sources").count, 1)
+        capture("FinalMixedQuotationAndCitation")
+        let citation = XCTAttachment(screenshot: paragraph.screenshot())
+        citation.name = "SearchIdentity_HE_ActualCitationParagraph"
+        citation.lifetime = .keepAlways
+        add(citation)
+    }
+
+    private func searchPresentationSourceImage(in image: UIImage, sourceFrame: CGRect,
+                                               headerFrame: CGRect, screenFrame: CGRect) -> UIImage? {
+        let coordinates = [sourceFrame.minX, sourceFrame.minY, sourceFrame.width, sourceFrame.height,
+                           headerFrame.minX, headerFrame.minY, headerFrame.width, headerFrame.height,
+                           screenFrame.minX, screenFrame.minY, screenFrame.width, screenFrame.height]
+        guard coordinates.allSatisfy({ $0.isFinite }), !sourceFrame.isEmpty, !screenFrame.isEmpty,
+              screenFrame.contains(sourceFrame), !sourceFrame.intersects(headerFrame),
+              let pixels = image.cgImage else { return nil }
+        // XCUIScreen is in screen coordinates even when an iPad app window has
+        // a nonzero origin. Measure the system screen, never app/row screenshots.
+        let scaleX = CGFloat(pixels.width) / screenFrame.width
+        let scaleY = CGFloat(pixels.height) / screenFrame.height
+        let rect = CGRect(x: (sourceFrame.minX - screenFrame.minX) * scaleX,
+                          y: (sourceFrame.minY - screenFrame.minY) * scaleY,
+                          width: sourceFrame.width * scaleX, height: sourceFrame.height * scaleY).integral
+        guard let crop = pixels.cropping(to: rect) else { return nil }
+        return UIImage(cgImage: crop)
+    }
+
+    private func searchPresentationFaviconIsRendered(in image: UIImage) -> Bool {
+        guard let image = image.cgImage else { return false }
+        let width = image.width, height = image.height
+        guard width > 0, height > 0, width * height <= 16_000_000,
+              let colorSpace = CGColorSpace(name: CGColorSpace.sRGB) else { return false }
+        var rgba = [UInt8](repeating: 0, count: width * height * 4)
+        return rgba.withUnsafeMutableBytes { storage in
+            guard let context = CGContext(data: storage.baseAddress, width: width, height: height,
+                bitsPerComponent: 8, bytesPerRow: width * 4, space: colorSpace,
+                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue | CGBitmapInfo.byteOrder32Big.rawValue) else {
+                return false
+            }
+            context.draw(image, in: CGRect(x: 0, y: 0, width: CGFloat(width), height: CGFloat(height)))
+            let pixels = storage.bindMemory(to: UInt8.self)
+            var magenta = 0, mint = 0
+            for offset in stride(from: 0, to: pixels.count, by: 4) {
+                let red = Int(pixels[offset]), green = Int(pixels[offset + 1]), blue = Int(pixels[offset + 2])
+                if abs(red - 221) < 16 && abs(green - 45) < 16 && abs(blue - 170) < 16 { magenta += 1 }
+                if abs(red - 43) < 16 && abs(green - 210) < 16 && abs(blue - 130) < 16 { mint += 1 }
+            }
+            return magenta >= 8 && mint >= 8
+        }
+    }
+
     // Regression for the real all-sources footer: both one and many sources
     // must use the shared native sheet at a usable width, with real scrolling.
     func testSourcesSheetSingleSourceHasReadableNativeSize() throws {
