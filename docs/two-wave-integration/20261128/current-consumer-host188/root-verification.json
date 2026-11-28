@@ -1,0 +1,61 @@
+{
+  "at": "2026-11-28T16:14:14.114496+00:00",
+  "status": "ORIGINAL_CURRENT_CONSUMER_HOST188_AND_SDK_SOURCE_VERIFIED",
+  "source": "6b5a334522e4229919667ad505edf2f537334fdf",
+  "packet": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/current-consumer-6b5a-terminal-r1",
+  "manifestSHA256": "4d6d7e25af1b1188cdb5415f632e374bf11e9424943ea2be4acc1bab11f17f62",
+  "payloads": 45,
+  "payloadBytes": 11444802,
+  "actualHostTests": {
+    "tests": 188,
+    "suites": 0,
+    "pass": 188,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "actualHostMilliseconds": 309904.750667,
+  "all188OrderedPassNamesFromRawLog": true,
+  "SDKInputs": 396,
+  "unchangedGitInputs": 393,
+  "generatedDocumentCommitMetadataOnly": [
+    "docs/miniapp-sdk/extension-reachability.json",
+    "docs/miniapp-sdk/extension-reachability.md",
+    "docs/miniapp-sdk/source-inventory.json"
+  ],
+  "exactGeneratedDocumentWholeByteInverse": true,
+  "SDKPayloadFiles": 25706,
+  "hostPayloadIndexFiles": 28810,
+  "wholeHostPayloadIndexSHA256": "6a337049c70edf0b7044188e27374689b3e6ef261386ae30515ed6db0382f5ca",
+  "hostArchiveSHA256": "4b5a9ae1adfc2ebd3924e11f37021c84cad657c2b3b02bb162063a8231bc57b1",
+  "hostArchiveVerificationBoundary": "Actual full ZIP CRC/SHA/mode enumeration performed and retained by sole Mac producer; root rehashed the immutable index and independently matched all25706 SDK manifest files. Host ZIP remains on Mac; not redundantly downloaded.",
+  "actualNativeSlicesMatchQualifiedICU": true,
+  "oldF45IdentityBeforeAfterExact": true,
+  "appBuilds": 0,
+  "simulatorTests": 0,
+  "generatedDocsReadyForSourceChild": true,
+  "sourceRows": [
+    {
+      "path": "docs/miniapp-sdk/extension-reachability.json",
+      "bytes": 213462,
+      "preimageSHA256": "33842cbcb18ade78f5615bb19faaa03c00d1db5e59fc97c4eb9c8fb3306e60ca",
+      "sha256": "509d8619a81f18a9159df127ee2d19c25c4869e88f4d3b7b85767791232ce571",
+      "candidatePath": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/current-consumer-6b5a-terminal-r1/consumer/generated-documents/docs/miniapp-sdk/extension-reachability.json"
+    },
+    {
+      "path": "docs/miniapp-sdk/extension-reachability.md",
+      "bytes": 37885,
+      "preimageSHA256": "891d458b2082b7c0265f58d0c2011119246c6ca8e7fa86ac965f9b62f72e6a28",
+      "sha256": "059bbabc5b6bb27d7c304c0f561488ea191606503cc6a91d07df197717b0c1e7",
+      "candidatePath": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/current-consumer-6b5a-terminal-r1/consumer/generated-documents/docs/miniapp-sdk/extension-reachability.md"
+    },
+    {
+      "path": "docs/miniapp-sdk/source-inventory.json",
+      "bytes": 569739,
+      "preimageSHA256": "db25361d245bcd18ee210d16a0f7d98b7d9543e65ce106048d883a33cd792892",
+      "sha256": "4774bece7cf3b64a8668b64058a7d577bde8c12e110dbbab8d66e53440cf808f",
+      "candidatePath": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/current-consumer-6b5a-terminal-r1/consumer/generated-documents/docs/miniapp-sdk/source-inventory.json"
+    }
+  ]
+}

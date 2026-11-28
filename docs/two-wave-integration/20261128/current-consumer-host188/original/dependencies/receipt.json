@@ -1,0 +1,932 @@
+{
+  "status": "SIX_DEPENDENCY_CACHE_ROOTS_INDEPENDENTLY_CLONED_41_PINS_EXACT",
+  "source": "6b5a334522e4229919667ad505edf2f537334fdf",
+  "oldSource": "f45d6edcf20ab18f31fb7b25e33358754e3602d0",
+  "startedAt": "2026-11-28T15:42:54.402802+00:00",
+  "phases": [
+    {
+      "name": "01-clone-Scripts-Expo-node_modules",
+      "command": [
+        "/bin/cp",
+        "-cRp",
+        "/Users/m1/builds/hanlin-two-wave-root-20261126/source/Scripts/Expo/node_modules",
+        "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/Scripts/Expo/node_modules"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source",
+      "startedAt": "2026-11-28T15:42:55.815944+00:00",
+      "log": "/Users/m1/builds/hanlin-two-wave-root-20261126/handoff/current-migration-6b5a-dependency-clone-r1/01-clone-Scripts-Expo-node_modules.log",
+      "pid": 87448,
+      "exitCode": 0,
+      "finishedAt": "2026-11-28T15:43:00.111448+00:00",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "02-clone-Scripts-NativeScript-node_modules",
+      "command": [
+        "/bin/cp",
+        "-cRp",
+        "/Users/m1/builds/hanlin-two-wave-root-20261126/source/Scripts/NativeScript/node_modules",
+        "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/Scripts/NativeScript/node_modules"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source",
+      "startedAt": "2026-11-28T15:43:00.126078+00:00",
+      "log": "/Users/m1/builds/hanlin-two-wave-root-20261126/handoff/current-migration-6b5a-dependency-clone-r1/02-clone-Scripts-NativeScript-node_modules.log",
+      "pid": 87452,
+      "exitCode": 0,
+      "finishedAt": "2026-11-28T15:43:01.181172+00:00",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "03-clone-build-SourcePackages",
+      "command": [
+        "/bin/cp",
+        "-cRp",
+        "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages",
+        "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/SourcePackages"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source",
+      "startedAt": "2026-11-28T15:43:01.197914+00:00",
+      "log": "/Users/m1/builds/hanlin-two-wave-root-20261126/handoff/current-migration-6b5a-dependency-clone-r1/03-clone-build-SourcePackages.log",
+      "pid": 87465,
+      "exitCode": 0,
+      "finishedAt": "2026-11-28T15:43:05.224073+00:00",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "04-clone-build-nativescript-metadata-tool",
+      "command": [
+        "/bin/cp",
+        "-cRp",
+        "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/nativescript-metadata-tool",
+        "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/nativescript-metadata-tool"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source",
+      "startedAt": "2026-11-28T15:43:05.238910+00:00",
+      "log": "/Users/m1/builds/hanlin-two-wave-root-20261126/handoff/current-migration-6b5a-dependency-clone-r1/04-clone-build-nativescript-metadata-tool.log",
+      "pid": 87475,
+      "exitCode": 0,
+      "finishedAt": "2026-11-28T15:43:05.284062+00:00",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "05-clone-Packages-HanlinNativeScriptRuntime-Artifacts",
+      "command": [
+        "/bin/cp",
+        "-cRp",
+        "/Users/m1/builds/hanlin-two-wave-root-20261126/source/Packages/HanlinNativeScriptRuntime/Artifacts",
+        "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/Packages/HanlinNativeScriptRuntime/Artifacts"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source",
+      "startedAt": "2026-11-28T15:43:05.296994+00:00",
+      "log": "/Users/m1/builds/hanlin-two-wave-root-20261126/handoff/current-migration-6b5a-dependency-clone-r1/05-clone-Packages-HanlinNativeScriptRuntime-Artifacts.log",
+      "pid": 87477,
+      "exitCode": 0,
+      "finishedAt": "2026-11-28T15:43:05.388174+00:00",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "06-clone-Packages-HanlinExpoRuntime-Artifacts",
+      "command": [
+        "/bin/cp",
+        "-cRp",
+        "/Users/m1/builds/hanlin-two-wave-root-20261126/source/Packages/HanlinExpoRuntime/Artifacts",
+        "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/Packages/HanlinExpoRuntime/Artifacts"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source",
+      "startedAt": "2026-11-28T15:43:05.401540+00:00",
+      "log": "/Users/m1/builds/hanlin-two-wave-root-20261126/handoff/current-migration-6b5a-dependency-clone-r1/06-clone-Packages-HanlinExpoRuntime-Artifacts.log",
+      "pid": 87479,
+      "exitCode": 0,
+      "finishedAt": "2026-11-28T15:43:08.053319+00:00",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "nativeExecuted": false,
+  "originalPhaseHelperSHA256": "04bb829d8c52d50136f2387df839fb31021d42260ef21f8c8f3a951cb2d18786",
+  "pinAuthoritySHA256": "6d246473c1eb752090afffea125ec78e5db86c1207bf103128eeeddb596990a5",
+  "freeBefore": 12841832448,
+  "oldBefore": {
+    "head": "f45d6edcf20ab18f31fb7b25e33358754e3602d0",
+    "status": "",
+    "indexSHA256": "a2188d6d5e885cfbb02ea38632d92deae7bc7cc42eb4899dcb135a0fdefd5af3",
+    "rootInode": 55606922,
+    "productsInode": 80295652
+  },
+  "unchangedCacheAuthorities": [
+    {
+      "path": "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "sha256": "56d19a4b8c677831fb91e1f8155a68e411b42fd4807ad618d6f169569e1bb5a4"
+    },
+    {
+      "path": "Scripts/Expo/package.json",
+      "sha256": "fe71727b4bb3a28f73238ed1381190ef6de3541af323efb1f443ed2a7c685563"
+    },
+    {
+      "path": "Scripts/Expo/package-lock.json",
+      "sha256": "b20d9bf2ff4850269f72f79ef4e5b1b274ab648226a0597f671fe59ebb5dcfce"
+    },
+    {
+      "path": "Scripts/Expo/dependency-lock.json",
+      "sha256": "b9e3ad6d863e3e5136ad93924ce4edcb37da87578b113523640110af347eec65"
+    },
+    {
+      "path": "Scripts/Expo/prepare-ios-dependencies.mjs",
+      "sha256": "97069b0e1ec619d906f4b6d196e38e6527790c3661f798abcca6258dacf18163"
+    },
+    {
+      "path": "Scripts/Expo/build-original-expo-source.mjs",
+      "sha256": "855a9a79f1c27a2ba2f3796cf784ebb66a4a48df928b2ea8f6ca1ffd9e886c03"
+    },
+    {
+      "path": "Scripts/Expo/build-original-widget-runtime.mjs",
+      "sha256": "5928bb12ed2fd2f6b2ecfeb6d8fc309d46e5837c58dcc4272d73af13434eb549"
+    },
+    {
+      "path": "Scripts/NativeScript/package.json",
+      "sha256": "08fc03bfa87cd78f4f21f80e9324a4840061105f6e9ab081ed794c569ca7324b"
+    },
+    {
+      "path": "Scripts/NativeScript/package-lock.json",
+      "sha256": "fccc5039c760759c5a5751b2056300cd23204f897e5d1ce26408c4a108e4de78"
+    },
+    {
+      "path": "Scripts/NativeScript/dependency-lock.json",
+      "sha256": "8499976a4ea0a069ed654b09b597d8fabede4bbbfb62227451a68707b851e8e5"
+    },
+    {
+      "path": "Scripts/NativeScript/prepare-ios-dependencies.mjs",
+      "sha256": "d8b92b178857001d13d32359444a5301b32a1dd7a553341d1f0b7f7fbb27ff75"
+    },
+    {
+      "path": "Scripts/NativeScript/build-metadata-tool.py",
+      "sha256": "f4318f38b1c6a9c56ba54edb0d270a6374178fa5a8e024ebfddb9790f7ae3cf5"
+    },
+    {
+      "path": "Scripts/MiniApps/install-tooling.mjs",
+      "sha256": "6fb5f130d1a381d628ffa5042eff7ce36d48431ed7636a36c28fec20e5b79120"
+    }
+  ],
+  "oldPinsBefore": [
+    {
+      "identity": "a2ui",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/a2ui",
+      "revision": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079",
+      "clean": true
+    },
+    {
+      "identity": "bitbytedata",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/BitByteData",
+      "revision": "e1a5443be67daf0833cbb5f4fa3a06a265ca3105",
+      "clean": true
+    },
+    {
+      "identity": "corexlsx",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/CoreXLSX",
+      "revision": "1391f3832ea2eeee5186ea8abb81ea49ed0609cc",
+      "clean": true
+    },
+    {
+      "identity": "equatable",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/equatable",
+      "revision": "597c2bb34af0c51331eb3b5e705f942d8ee20daa",
+      "clean": true
+    },
+    {
+      "identity": "eventsource",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/eventsource",
+      "revision": "e83f076811f32757305b8bf69ac92d05626ffdd7",
+      "clean": true
+    },
+    {
+      "identity": "hanlin-streaming-markdown",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/hanlin-streaming-markdown",
+      "revision": "5cbb4b6c950051f98f02a0b0ae56756f5174a9b8",
+      "clean": true
+    },
+    {
+      "identity": "highlightswift",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/highlightswift",
+      "revision": "99c431b38a1444a5fd6a4978307fbbefe3a7af53",
+      "clean": true
+    },
+    {
+      "identity": "ios-spm",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/ios-spm",
+      "revision": "33605a91197dc86bd9f15fecaad6e897223caa8a",
+      "clean": true
+    },
+    {
+      "identity": "iosmath",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/iosMath",
+      "revision": "ba9ab7729b151329c54fd895a7c1859981d9484c",
+      "clean": true
+    },
+    {
+      "identity": "latexswiftui",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/LaTeXSwiftUI",
+      "revision": "c45e0fd45f64923c49c5904a9f9626bc8939f05f",
+      "clean": true
+    },
+    {
+      "identity": "llm.swift",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/LLM.swift",
+      "revision": "4b2517839f24498bea0695bae8967b359b9a35c4",
+      "clean": true
+    },
+    {
+      "identity": "lrucache",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/LRUCache",
+      "revision": "f0570e943ea4445d258113ba73f50cb2b7e564ac",
+      "clean": true
+    },
+    {
+      "identity": "markdownui",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/MarkdownUI",
+      "revision": "5f613358148239d0292c0cef674a3c2314737f9e",
+      "clean": true
+    },
+    {
+      "identity": "mathjaxswift",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/MathJaxSwift",
+      "revision": "e23d6eab941da699ac4a60fb0e60f3ba5c937459",
+      "clean": true
+    },
+    {
+      "identity": "networkimage",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/NetworkImage",
+      "revision": "2849f5323265386e200484b0d0f896e73c3411b9",
+      "clean": true
+    },
+    {
+      "identity": "opentelemetry-swift-core",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/opentelemetry-swift-core",
+      "revision": "c6fcee77cfc21ba400366f12475217c7b6e1d605",
+      "clean": true
+    },
+    {
+      "identity": "richtextkit",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/RichTextKit",
+      "revision": "8aa44cfa645404ad84e52e3ab7723ecf4b82f92b",
+      "clean": true
+    },
+    {
+      "identity": "swcompression",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/SWCompression",
+      "revision": "c729f0baa49e91bafef3921fea663db2b75acc46",
+      "clean": true
+    },
+    {
+      "identity": "swift-ai-sdk",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/swift-ai-sdk",
+      "revision": "abf0921c6e89e6521cc2b510ff11016b45a0ef08",
+      "clean": true
+    },
+    {
+      "identity": "swift-argument-parser",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/swift-argument-parser",
+      "revision": "6a52f3251125d74daf04fcbd5e6f08a75d074382",
+      "clean": true
+    },
+    {
+      "identity": "swift-atomics",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/swift-atomics",
+      "revision": "0442cb5a3f98ab802acb777929fdb446bda11a34",
+      "clean": true
+    },
+    {
+      "identity": "swift-cmark",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/swift-cmark",
+      "revision": "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+      "clean": true
+    },
+    {
+      "identity": "swift-collections",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/swift-collections",
+      "revision": "7b847a3b7008b2dc2f47ca3110d8c782fb2e5c7e",
+      "clean": true
+    },
+    {
+      "identity": "swift-html-entities",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/swift-html-entities",
+      "revision": "d8ca73197f59ce260c71bd6d7f6eb8bbdccf508b",
+      "clean": true
+    },
+    {
+      "identity": "swift-json-schema",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/swift-json-schema",
+      "revision": "c0a9375ea9cd3fd47d875c98ed7f027ea61c03cb",
+      "clean": true
+    },
+    {
+      "identity": "swift-log",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/swift-log",
+      "revision": "96a2f8a0fa41e9e09af4585e2724c4e825410b91",
+      "clean": true
+    },
+    {
+      "identity": "swift-markdown",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/swift-markdown",
+      "revision": "7d9a5ce307528578dfa777d505496bd5f544ad94",
+      "clean": true
+    },
+    {
+      "identity": "swift-nio",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/swift-nio",
+      "revision": "5e72fc102906ebe75a3487595a653e6f43725552",
+      "clean": true
+    },
+    {
+      "identity": "swift-sdk",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/swift-sdk",
+      "revision": "a0ae212ebf6eab5f754c3129608bc5557637e605",
+      "clean": true
+    },
+    {
+      "identity": "swift-syntax",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/swift-syntax",
+      "revision": "79e4b74a295b6eb74a8b585e3a39d29e70c1dbd1",
+      "clean": true
+    },
+    {
+      "identity": "swift-system",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/swift-system",
+      "revision": "c8a44d836fe7913603e246acab7c528c2e780168",
+      "clean": true
+    },
+    {
+      "identity": "swift-tree-sitter",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/swift-tree-sitter",
+      "revision": "08ef81eb8620617b55b08868126707ad72bf754f",
+      "clean": true
+    },
+    {
+      "identity": "swiftdraw",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/SwiftDraw",
+      "revision": "2a36e6ce369cbecdd031ee95f5b5b3faa69ef50f",
+      "clean": true
+    },
+    {
+      "identity": "swiftsoup",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/SwiftSoup",
+      "revision": "bba848db50462894e7fc0891d018dfecad4ef11e",
+      "clean": true
+    },
+    {
+      "identity": "swiftui-shimmer",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/SwiftUI-Shimmer",
+      "revision": "0226e21f9bf355d40e07e5f5e1c33679d50e167f",
+      "clean": true
+    },
+    {
+      "identity": "swiftyjson",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/SwiftyJSON",
+      "revision": "b3dcd7dbd0d488e1a7077cb33b00f2083e382f07",
+      "clean": true
+    },
+    {
+      "identity": "tree-sitter",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/tree-sitter",
+      "revision": "da6fe9beb4f7f67beb75914ca8e0d48ae48d6406",
+      "clean": true
+    },
+    {
+      "identity": "tree-sitter-bash",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/tree-sitter-bash",
+      "revision": "a06c2e4415e9bc0346c6b86d401879ffb44058f7",
+      "clean": true
+    },
+    {
+      "identity": "xmlcoder",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/XMLCoder",
+      "revision": "ca932442d7481700f5434a7b138c47dd42d9902b",
+      "clean": true
+    },
+    {
+      "identity": "yams",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/Yams",
+      "revision": "a27b21e0c81c5bf42049b897a62aaf387e80f279",
+      "clean": true
+    },
+    {
+      "identity": "zipfoundation",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/ZIPFoundation",
+      "revision": "02b6abe5f6eef7e3cbd5f247c5cc24e246efcfe0",
+      "clean": true
+    }
+  ],
+  "currentPins": [
+    {
+      "identity": "a2ui",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/SourcePackages/checkouts/a2ui",
+      "revision": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079",
+      "clean": true
+    },
+    {
+      "identity": "bitbytedata",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/SourcePackages/checkouts/BitByteData",
+      "revision": "e1a5443be67daf0833cbb5f4fa3a06a265ca3105",
+      "clean": true
+    },
+    {
+      "identity": "corexlsx",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/SourcePackages/checkouts/CoreXLSX",
+      "revision": "1391f3832ea2eeee5186ea8abb81ea49ed0609cc",
+      "clean": true
+    },
+    {
+      "identity": "equatable",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/SourcePackages/checkouts/equatable",
+      "revision": "597c2bb34af0c51331eb3b5e705f942d8ee20daa",
+      "clean": true
+    },
+    {
+      "identity": "eventsource",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/SourcePackages/checkouts/eventsource",
+      "revision": "e83f076811f32757305b8bf69ac92d05626ffdd7",
+      "clean": true
+    },
+    {
+      "identity": "hanlin-streaming-markdown",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/SourcePackages/checkouts/hanlin-streaming-markdown",
+      "revision": "5cbb4b6c950051f98f02a0b0ae56756f5174a9b8",
+      "clean": true
+    },
+    {
+      "identity": "highlightswift",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/SourcePackages/checkouts/highlightswift",
+      "revision": "99c431b38a1444a5fd6a4978307fbbefe3a7af53",
+      "clean": true
+    },
+    {
+      "identity": "ios-spm",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/SourcePackages/checkouts/ios-spm",
+      "revision": "33605a91197dc86bd9f15fecaad6e897223caa8a",
+      "clean": true
+    },
+    {
+      "identity": "iosmath",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/SourcePackages/checkouts/iosMath",
+      "revision": "ba9ab7729b151329c54fd895a7c1859981d9484c",
+      "clean": true
+    },
+    {
+      "identity": "latexswiftui",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/SourcePackages/checkouts/LaTeXSwiftUI",
+      "revision": "c45e0fd45f64923c49c5904a9f9626bc8939f05f",
+      "clean": true
+    },
+    {
+      "identity": "llm.swift",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/SourcePackages/checkouts/LLM.swift",
+      "revision": "4b2517839f24498bea0695bae8967b359b9a35c4",
+      "clean": true
+    },
+    {
+      "identity": "lrucache",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/SourcePackages/checkouts/LRUCache",
+      "revision": "f0570e943ea4445d258113ba73f50cb2b7e564ac",
+      "clean": true
+    },
+    {
+      "identity": "markdownui",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/SourcePackages/checkouts/MarkdownUI",
+      "revision": "5f613358148239d0292c0cef674a3c2314737f9e",
+      "clean": true
+    },
+    {
+      "identity": "mathjaxswift",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/SourcePackages/checkouts/MathJaxSwift",
+      "revision": "e23d6eab941da699ac4a60fb0e60f3ba5c937459",
+      "clean": true
+    },
+    {
+      "identity": "networkimage",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/SourcePackages/checkouts/NetworkImage",
+      "revision": "2849f5323265386e200484b0d0f896e73c3411b9",
+      "clean": true
+    },
+    {
+      "identity": "opentelemetry-swift-core",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/SourcePackages/checkouts/opentelemetry-swift-core",
+      "revision": "c6fcee77cfc21ba400366f12475217c7b6e1d605",
+      "clean": true
+    },
+    {
+      "identity": "richtextkit",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/SourcePackages/checkouts/RichTextKit",
+      "revision": "8aa44cfa645404ad84e52e3ab7723ecf4b82f92b",
+      "clean": true
+    },
+    {
+      "identity": "swcompression",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/SourcePackages/checkouts/SWCompression",
+      "revision": "c729f0baa49e91bafef3921fea663db2b75acc46",
+      "clean": true
+    },
+    {
+      "identity": "swift-ai-sdk",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/SourcePackages/checkouts/swift-ai-sdk",
+      "revision": "abf0921c6e89e6521cc2b510ff11016b45a0ef08",
+      "clean": true
+    },
+    {
+      "identity": "swift-argument-parser",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/SourcePackages/checkouts/swift-argument-parser",
+      "revision": "6a52f3251125d74daf04fcbd5e6f08a75d074382",
+      "clean": true
+    },
+    {
+      "identity": "swift-atomics",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/SourcePackages/checkouts/swift-atomics",
+      "revision": "0442cb5a3f98ab802acb777929fdb446bda11a34",
+      "clean": true
+    },
+    {
+      "identity": "swift-cmark",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/SourcePackages/checkouts/swift-cmark",
+      "revision": "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+      "clean": true
+    },
+    {
+      "identity": "swift-collections",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/SourcePackages/checkouts/swift-collections",
+      "revision": "7b847a3b7008b2dc2f47ca3110d8c782fb2e5c7e",
+      "clean": true
+    },
+    {
+      "identity": "swift-html-entities",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/SourcePackages/checkouts/swift-html-entities",
+      "revision": "d8ca73197f59ce260c71bd6d7f6eb8bbdccf508b",
+      "clean": true
+    },
+    {
+      "identity": "swift-json-schema",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/SourcePackages/checkouts/swift-json-schema",
+      "revision": "c0a9375ea9cd3fd47d875c98ed7f027ea61c03cb",
+      "clean": true
+    },
+    {
+      "identity": "swift-log",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/SourcePackages/checkouts/swift-log",
+      "revision": "96a2f8a0fa41e9e09af4585e2724c4e825410b91",
+      "clean": true
+    },
+    {
+      "identity": "swift-markdown",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/SourcePackages/checkouts/swift-markdown",
+      "revision": "7d9a5ce307528578dfa777d505496bd5f544ad94",
+      "clean": true
+    },
+    {
+      "identity": "swift-nio",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/SourcePackages/checkouts/swift-nio",
+      "revision": "5e72fc102906ebe75a3487595a653e6f43725552",
+      "clean": true
+    },
+    {
+      "identity": "swift-sdk",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/SourcePackages/checkouts/swift-sdk",
+      "revision": "a0ae212ebf6eab5f754c3129608bc5557637e605",
+      "clean": true
+    },
+    {
+      "identity": "swift-syntax",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/SourcePackages/checkouts/swift-syntax",
+      "revision": "79e4b74a295b6eb74a8b585e3a39d29e70c1dbd1",
+      "clean": true
+    },
+    {
+      "identity": "swift-system",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/SourcePackages/checkouts/swift-system",
+      "revision": "c8a44d836fe7913603e246acab7c528c2e780168",
+      "clean": true
+    },
+    {
+      "identity": "swift-tree-sitter",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/SourcePackages/checkouts/swift-tree-sitter",
+      "revision": "08ef81eb8620617b55b08868126707ad72bf754f",
+      "clean": true
+    },
+    {
+      "identity": "swiftdraw",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/SourcePackages/checkouts/SwiftDraw",
+      "revision": "2a36e6ce369cbecdd031ee95f5b5b3faa69ef50f",
+      "clean": true
+    },
+    {
+      "identity": "swiftsoup",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/SourcePackages/checkouts/SwiftSoup",
+      "revision": "bba848db50462894e7fc0891d018dfecad4ef11e",
+      "clean": true
+    },
+    {
+      "identity": "swiftui-shimmer",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/SourcePackages/checkouts/SwiftUI-Shimmer",
+      "revision": "0226e21f9bf355d40e07e5f5e1c33679d50e167f",
+      "clean": true
+    },
+    {
+      "identity": "swiftyjson",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/SourcePackages/checkouts/SwiftyJSON",
+      "revision": "b3dcd7dbd0d488e1a7077cb33b00f2083e382f07",
+      "clean": true
+    },
+    {
+      "identity": "tree-sitter",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/SourcePackages/checkouts/tree-sitter",
+      "revision": "da6fe9beb4f7f67beb75914ca8e0d48ae48d6406",
+      "clean": true
+    },
+    {
+      "identity": "tree-sitter-bash",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/SourcePackages/checkouts/tree-sitter-bash",
+      "revision": "a06c2e4415e9bc0346c6b86d401879ffb44058f7",
+      "clean": true
+    },
+    {
+      "identity": "xmlcoder",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/SourcePackages/checkouts/XMLCoder",
+      "revision": "ca932442d7481700f5434a7b138c47dd42d9902b",
+      "clean": true
+    },
+    {
+      "identity": "yams",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/SourcePackages/checkouts/Yams",
+      "revision": "a27b21e0c81c5bf42049b897a62aaf387e80f279",
+      "clean": true
+    },
+    {
+      "identity": "zipfoundation",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/SourcePackages/checkouts/ZIPFoundation",
+      "revision": "02b6abe5f6eef7e3cbd5f247c5cc24e246efcfe0",
+      "clean": true
+    }
+  ],
+  "oldPinsAfter": [
+    {
+      "identity": "a2ui",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/a2ui",
+      "revision": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079",
+      "clean": true
+    },
+    {
+      "identity": "bitbytedata",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/BitByteData",
+      "revision": "e1a5443be67daf0833cbb5f4fa3a06a265ca3105",
+      "clean": true
+    },
+    {
+      "identity": "corexlsx",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/CoreXLSX",
+      "revision": "1391f3832ea2eeee5186ea8abb81ea49ed0609cc",
+      "clean": true
+    },
+    {
+      "identity": "equatable",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/equatable",
+      "revision": "597c2bb34af0c51331eb3b5e705f942d8ee20daa",
+      "clean": true
+    },
+    {
+      "identity": "eventsource",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/eventsource",
+      "revision": "e83f076811f32757305b8bf69ac92d05626ffdd7",
+      "clean": true
+    },
+    {
+      "identity": "hanlin-streaming-markdown",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/hanlin-streaming-markdown",
+      "revision": "5cbb4b6c950051f98f02a0b0ae56756f5174a9b8",
+      "clean": true
+    },
+    {
+      "identity": "highlightswift",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/highlightswift",
+      "revision": "99c431b38a1444a5fd6a4978307fbbefe3a7af53",
+      "clean": true
+    },
+    {
+      "identity": "ios-spm",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/ios-spm",
+      "revision": "33605a91197dc86bd9f15fecaad6e897223caa8a",
+      "clean": true
+    },
+    {
+      "identity": "iosmath",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/iosMath",
+      "revision": "ba9ab7729b151329c54fd895a7c1859981d9484c",
+      "clean": true
+    },
+    {
+      "identity": "latexswiftui",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/LaTeXSwiftUI",
+      "revision": "c45e0fd45f64923c49c5904a9f9626bc8939f05f",
+      "clean": true
+    },
+    {
+      "identity": "llm.swift",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/LLM.swift",
+      "revision": "4b2517839f24498bea0695bae8967b359b9a35c4",
+      "clean": true
+    },
+    {
+      "identity": "lrucache",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/LRUCache",
+      "revision": "f0570e943ea4445d258113ba73f50cb2b7e564ac",
+      "clean": true
+    },
+    {
+      "identity": "markdownui",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/MarkdownUI",
+      "revision": "5f613358148239d0292c0cef674a3c2314737f9e",
+      "clean": true
+    },
+    {
+      "identity": "mathjaxswift",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/MathJaxSwift",
+      "revision": "e23d6eab941da699ac4a60fb0e60f3ba5c937459",
+      "clean": true
+    },
+    {
+      "identity": "networkimage",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/NetworkImage",
+      "revision": "2849f5323265386e200484b0d0f896e73c3411b9",
+      "clean": true
+    },
+    {
+      "identity": "opentelemetry-swift-core",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/opentelemetry-swift-core",
+      "revision": "c6fcee77cfc21ba400366f12475217c7b6e1d605",
+      "clean": true
+    },
+    {
+      "identity": "richtextkit",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/RichTextKit",
+      "revision": "8aa44cfa645404ad84e52e3ab7723ecf4b82f92b",
+      "clean": true
+    },
+    {
+      "identity": "swcompression",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/SWCompression",
+      "revision": "c729f0baa49e91bafef3921fea663db2b75acc46",
+      "clean": true
+    },
+    {
+      "identity": "swift-ai-sdk",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/swift-ai-sdk",
+      "revision": "abf0921c6e89e6521cc2b510ff11016b45a0ef08",
+      "clean": true
+    },
+    {
+      "identity": "swift-argument-parser",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/swift-argument-parser",
+      "revision": "6a52f3251125d74daf04fcbd5e6f08a75d074382",
+      "clean": true
+    },
+    {
+      "identity": "swift-atomics",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/swift-atomics",
+      "revision": "0442cb5a3f98ab802acb777929fdb446bda11a34",
+      "clean": true
+    },
+    {
+      "identity": "swift-cmark",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/swift-cmark",
+      "revision": "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+      "clean": true
+    },
+    {
+      "identity": "swift-collections",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/swift-collections",
+      "revision": "7b847a3b7008b2dc2f47ca3110d8c782fb2e5c7e",
+      "clean": true
+    },
+    {
+      "identity": "swift-html-entities",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/swift-html-entities",
+      "revision": "d8ca73197f59ce260c71bd6d7f6eb8bbdccf508b",
+      "clean": true
+    },
+    {
+      "identity": "swift-json-schema",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/swift-json-schema",
+      "revision": "c0a9375ea9cd3fd47d875c98ed7f027ea61c03cb",
+      "clean": true
+    },
+    {
+      "identity": "swift-log",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/swift-log",
+      "revision": "96a2f8a0fa41e9e09af4585e2724c4e825410b91",
+      "clean": true
+    },
+    {
+      "identity": "swift-markdown",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/swift-markdown",
+      "revision": "7d9a5ce307528578dfa777d505496bd5f544ad94",
+      "clean": true
+    },
+    {
+      "identity": "swift-nio",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/swift-nio",
+      "revision": "5e72fc102906ebe75a3487595a653e6f43725552",
+      "clean": true
+    },
+    {
+      "identity": "swift-sdk",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/swift-sdk",
+      "revision": "a0ae212ebf6eab5f754c3129608bc5557637e605",
+      "clean": true
+    },
+    {
+      "identity": "swift-syntax",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/swift-syntax",
+      "revision": "79e4b74a295b6eb74a8b585e3a39d29e70c1dbd1",
+      "clean": true
+    },
+    {
+      "identity": "swift-system",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/swift-system",
+      "revision": "c8a44d836fe7913603e246acab7c528c2e780168",
+      "clean": true
+    },
+    {
+      "identity": "swift-tree-sitter",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/swift-tree-sitter",
+      "revision": "08ef81eb8620617b55b08868126707ad72bf754f",
+      "clean": true
+    },
+    {
+      "identity": "swiftdraw",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/SwiftDraw",
+      "revision": "2a36e6ce369cbecdd031ee95f5b5b3faa69ef50f",
+      "clean": true
+    },
+    {
+      "identity": "swiftsoup",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/SwiftSoup",
+      "revision": "bba848db50462894e7fc0891d018dfecad4ef11e",
+      "clean": true
+    },
+    {
+      "identity": "swiftui-shimmer",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/SwiftUI-Shimmer",
+      "revision": "0226e21f9bf355d40e07e5f5e1c33679d50e167f",
+      "clean": true
+    },
+    {
+      "identity": "swiftyjson",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/SwiftyJSON",
+      "revision": "b3dcd7dbd0d488e1a7077cb33b00f2083e382f07",
+      "clean": true
+    },
+    {
+      "identity": "tree-sitter",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/tree-sitter",
+      "revision": "da6fe9beb4f7f67beb75914ca8e0d48ae48d6406",
+      "clean": true
+    },
+    {
+      "identity": "tree-sitter-bash",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/tree-sitter-bash",
+      "revision": "a06c2e4415e9bc0346c6b86d401879ffb44058f7",
+      "clean": true
+    },
+    {
+      "identity": "xmlcoder",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/XMLCoder",
+      "revision": "ca932442d7481700f5434a7b138c47dd42d9902b",
+      "clean": true
+    },
+    {
+      "identity": "yams",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/Yams",
+      "revision": "a27b21e0c81c5bf42049b897a62aaf387e80f279",
+      "clean": true
+    },
+    {
+      "identity": "zipfoundation",
+      "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/build/SourcePackages/checkouts/ZIPFoundation",
+      "revision": "02b6abe5f6eef7e3cbd5f247c5cc24e246efcfe0",
+      "clean": true
+    }
+  ],
+  "toolingReceiptPairs": [
+    {
+      "path": "Scripts/Expo/node_modules/.hanlin-miniapp-install.json",
+      "sha256": "25722f9af336d49c4c810f9e724324b99702034438ad1341bad1b3f528229561"
+    },
+    {
+      "path": "Scripts/NativeScript/node_modules/.hanlin-miniapp-install.json",
+      "sha256": "1a29417f57f7d0aeddcbb6f3e1329f30f64d74e11bbd0809d14b62b8d414a2fe"
+    }
+  ],
+  "oldAfter": {
+    "head": "f45d6edcf20ab18f31fb7b25e33358754e3602d0",
+    "status": "",
+    "indexSHA256": "a2188d6d5e885cfbb02ea38632d92deae7bc7cc42eb4899dcb135a0fdefd5af3",
+    "rootInode": 55606922,
+    "productsInode": 80295652
+  },
+  "finishedAt": "2026-11-28T15:43:14.684310+00:00",
+  "freeAfter": 12820135936
+}
