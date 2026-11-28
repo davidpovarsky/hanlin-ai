@@ -1,0 +1,12 @@
+{
+  "stage": "read-only source extraction",
+  "retainedResult": {
+    "ok": true,
+    "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 9, in <module>\nStopIteration",
+    "duration": 0.18,
+    "returncode": 1
+  },
+  "cause": "The initial read script required a guessed singular helper name that is absent; it returned StopIteration before emitting its result. The corrected read inventories actual helper declarations and permits the genuinely absent old tapRunMiniAppAction.",
+  "mutation": false,
+  "tests": 0
+}

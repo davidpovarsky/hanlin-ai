@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "status": "SOURCE_BOUND_DIAGNOSIS_AND_BOUNDED_CANDIDATE_NO_NATIVE_RESULT",
+  "run": 46163683449,
+  "attempt": 1,
+  "source": "6b5a334522e4229919667ad505edf2f537334fdf",
+  "reviewBase": "3e987a59a92a129de24f94b9873966749629d59a",
+  "device": "75D686EF-E563-4EF6-B6B8-B83CAAA3B7AE",
+  "originalCases": {
+    "starts": 2,
+    "passes": 0,
+    "failures": 2,
+    "skips": 0
+  },
+  "cases": [
+    {
+      "method": "testExpoShortcutInvokesAllFiveRuntimes",
+      "seconds": 110.767,
+      "rawLines": [
+        433,
+        686
+      ],
+      "failure": "PRODUCT FAILED: the original discoverable Run Script Action is absent.",
+      "observedBoundary": "First-stage Shortcuts Contacts suggestion alert covers the real manual editor/action gallery.",
+      "events": {
+        "typedHanlinMiniApps": 88.46,
+        "tappedHanlinMiniApps": 91.23,
+        "firstRunScriptSelectionCheck": 92.41,
+        "lastRunScriptSelectionCheck": 105.29,
+        "finalSystemPNG": 107.08
+      }
+    },
+    {
+      "method": "testNativeScriptShortcutInvokesAllFiveRuntimes",
+      "seconds": 115.821,
+      "rawLines": [
+        1547,
+        1772
+      ],
+      "failure": "PRODUCT FAILED: the original discoverable Run Script Action is absent.",
+      "observedBoundary": "Second-stage contact-sharing sheet covers the real manual editor/action gallery.",
+      "events": {
+        "typedHanlinMiniApps": 95.6,
+        "tappedHanlinMiniApps": 98.95,
+        "firstRunScriptSelectionCheck": 100.53,
+        "lastRunScriptSelectionCheck": 113.49,
+        "finalSystemPNG": 115.5
+      }
+    }
+  ],
+  "interveningActualTransition": {
+    "case": "testExpoShareInvokesAllFiveRuntimes",
+    "rawLines": [
+      714,
+      735
+    ],
+    "fact": "After the Expo Shortcut failure, XCTest detects the staged Contacts alert during the next Share case, invokes its default interruption handler and taps kTCCServiceAddressBook-learn-more-button (Continue). The later NS own-case PNG/AX shows the second-stage sharing sheet.",
+    "qualification": "This binds the real intervening Continue and later sheet; it does not assign an unobserved contact permission grant or successful action selection."
+  },
+  "sourceCause": {
+    "originalTap": "wait(12) requires exists && isEnabled && isHittable before element.tap()",
+    "errorLimit": "The generic failure message says absent but the wait also tests enabled/hittable. Obstructed own media cannot prove absent indexed metadata.",
+    "currentNotCovered": "runShortcut never calls tapRunMiniAppAction. Current Contacts monitor is limited to that helper's callers. runShortcut, generic tap, createSystemShortcut and findShortcutActionSearch are byte-exact6b->3e.",
+    "earlyMonitorLimitation": "An already-visible interruption can make the action unhittable before the original action tap triggers a monitor; the candidate explicitly checks only the exact observed staged alert within the same12s selection."
+  },
+  "intentIdentity": {
+    "required": "HanlinInvokeScriptActionIntent",
+    "title": "Run Script Action",
+    "parameters": [
+      "Installed Package",
+      "Package",
+      "Generation",
+      "Entrypoint",
+      "Action",
+      "Parameters"
+    ],
+    "typedJSON": "HanlinShortcutValueCodec.decode(json, as: .json)",
+    "otherSameTitle": "HanlinRunScriptActionIntent is a separate entity Action/Input definition. It must not replace the original six-field action.",
+    "sourceRegistration": "HanlinMiniAppsIntents -> HanlinWidgetIntentsPackage -> HanlinScriptExtensionIntentsPackage",
+    "actualMetadataLimit": "The original actual MiniApps extract.actionsdata is in the retained central-directory inventory but its bytes have not been acquired for this diagnosis. No exact emitted action selection or metadata failure is claimed."
+  },
+  "minimalRemedy": "Reuse the exact current staged Contacts title/body/identifier/deny-leaf contract; keep existing MiniApp monitor behavior. Give legacy action selection the same finite handler and an explicit already-visible-alert check inside its original12s wait, retaining the real Run Script Action tap and all six parameter writes.",
+  "preserved": [
+    "All original52 test methods and ten System selectors",
+    "Existing six-field identity, JSON challenge, before-system-action checkpoint and Run Shortcut",
+    "Original12s action selection,15s app-gallery existence and240s case",
+    "Existing MiniApp monitor lifetime, generic tap helper, all other navigation and permission behavior"
+  ],
+  "notClaimed": [
+    "No native or compiler run",
+    "No missing AppIntent metadata finding",
+    "No second-stage permission selection or generic dismissal",
+    "No fresh current-source OS success",
+    "No new wait, retry, timeout or engine change"
+  ]
+}
