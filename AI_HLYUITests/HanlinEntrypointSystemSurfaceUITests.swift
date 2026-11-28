@@ -1,5 +1,6 @@
 import CoreFoundation
 import Foundation
+import UIKit
 import XCTest
 import XCUIAutomation
 
@@ -2827,9 +2828,9 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         try require(!names.isEmpty, "The genuine file payload manifest is absent.")
         files.launch()
         if files.buttons["Browse"].firstMatch.exists { files.buttons["Browse"].firstMatch.tap() }
-        try tap(files.staticTexts["On My iPad"].firstMatch, "Use the actual Files local storage browser.")
-        try tap(files.staticTexts["Hanlin MiniApps"].firstMatch, "Open the containing app's normal Documents.")
-        try tap(files.staticTexts[folder].firstMatch, "Open the exact staged input folder.")
+        try studioTapFilesControl(["On My iPad"], in: files, "Use the actual Files local storage browser.")
+        try studioTapFilesControl(["Hanlin MiniApps"], in: files, "Open the containing app's normal Documents.")
+        try studioTapFilesControl([folder], in: files, "Open the exact staged input folder.")
         try tap(firstButton(files, ["Select"]), "Select the actual source items.")
         for name in names {
             let item = files.staticTexts[name].firstMatch
@@ -2873,12 +2874,15 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
 
     private func runTranslation(_ engine: Engine, identity: [String: Any]) throws {
         try requireSystemApp("safari", identity: identity)
-        settings.launch()
-        let search = settings.searchFields.firstMatch
-        if !search.exists { settings.swipeDown() }
-        try tap(search, "Find the actual system default-app settings.")
-        search.typeText("Default Apps")
-        try tap(settings.staticTexts["Default Apps"].firstMatch, "Inspect the real default-app chooser.")
+        let defaultAppsURL = try XCTUnwrap(URL(string: UIApplication.openDefaultApplicationsSettingsURLString))
+        settings.open(defaultAppsURL)
+        let settingsOpened = wait(12) { settings.state == .runningForeground }
+        capture(settings, "translation-default-apps-entry")
+        try require(settingsOpened, "Find the actual system default-app settings.")
+        let defaultApps = settings.navigationBars["Default Apps"]
+        let chooserOpened = wait(12) { defaultApps.exists && defaultApps.isHittable }
+        capture(settings, "translation-default-apps-chooser")
+        try require(chooserOpened, "Inspect the real default-app chooser.")
         let translation = settings.staticTexts["Translation"].firstMatch
         for _ in 0..<5 {
             if translation.exists && translation.isHittable { break }
