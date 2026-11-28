@@ -106,6 +106,7 @@ struct ChatView: View {
     @State private var loadedMessageCount: Int = 0          // 当前加载的消息数量
     @State private var topVisibleMessageID: UUID? = nil     // 当前顶部可见消息的ID
     @State private var TemporaryRecord: Bool = false        // 是否为临时聊天
+    @State private var discardedTemporarySessionID: UUID?
     @State private var useSystemMessage: Bool = true        // 是否自定义系统消息
     @State private var systemMessage: String = ""           // 是否系统消息内容
     @State private var showSystemMessageSheet = false       // 打开系统消息设置
@@ -761,7 +762,10 @@ struct ChatView: View {
             transcriptScrollView.activate(conversationID: effectiveChatSessionID)
         }
         .onChange(of: sessionBridge?.expectedActiveSessionID) { _, current in
-            if sessionBridge != nil, current != effectiveChatSessionID { agentSessionOwner.cancel() }
+            if sessionBridge != nil, current != effectiveChatSessionID {
+                agentSessionOwner.cancel()
+                discardTemporaryConversationIfUnselected()
+            }
         }
         .onChange(of: composerBridgeSyncState) { _, _ in
             syncComposerEndpointWithBridge()
@@ -777,15 +781,7 @@ struct ChatView: View {
                 NotificationCenter.default.post(name: .hideTabBar, object: false) // 显示 TabBar
             }
             openHistory()
-            if TemporaryRecord && sessionBridge?.isTransitioningLayoutMode != true {
-                agentSessionOwner.cancel() // Revoke synchronously before deleting the original conversation.
-                sessionBridge?.clearCachedDraft(for: effectiveChatSessionID)
-                do {
-                    try HanlinConversationMutation.delete(chatRecord, in: context, temporary: true)
-                } catch {
-                    print("退出时删除临时聊天记录失败: \(error)")
-                }
-            }
+            discardTemporaryConversationIfUnselected()
         }
     }
 
@@ -1890,6 +1886,30 @@ struct ChatView: View {
         })
     }
     
+    /// A full-screen sidebar destination covers this view without ending its
+    /// conversation. Only a real route departure may discard a temporary chat.
+    /// Observe selection as well as disappearance because Library can choose a
+    /// different conversation while this original view is already covered.
+    private func discardTemporaryConversationIfUnselected() {
+        guard TemporaryRecord, sessionBridge?.isTransitioningLayoutMode != true else { return }
+        if let sessionBridge, sessionBridge.expectedActiveSessionID == effectiveChatSessionID { return }
+        if discardedTemporarySessionID == effectiveChatSessionID {
+            // unregister may have taken its final snapshot after the route
+            // observer already discarded this conversation.
+            sessionBridge?.clearCachedDraft(for: effectiveChatSessionID)
+            return
+        }
+        discardedTemporarySessionID = effectiveChatSessionID
+        agentSessionOwner.cancel()
+        do {
+            try HanlinConversationMutation.delete(chatRecord, in: context, temporary: true)
+            sessionBridge?.clearCachedDraft(for: effectiveChatSessionID)
+        } catch {
+            discardedTemporarySessionID = nil
+            print("退出时删除临时聊天记录失败: \(error)")
+        }
+    }
+
     private func openHistory() {
         // A disappearing/deleted view must not mutate a detached original row.
         guard (try? HanlinConversationMutation.requireOriginal(chatRecord, in: context,
