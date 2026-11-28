@@ -1,0 +1,23 @@
+{
+  "source": "b75b8d68a7d218c1ebb1117f64a0c474abc1d161",
+  "error": "RuntimeError('Original command failed: original-js-audit-check')",
+  "traceback": "Traceback (most recent call last):\n  File \"/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/canonical-audits-b75b8d68-r1/controller.py\", line 26, in <module>\n    if result!=0:raise RuntimeError(\"Original command failed: \"+name)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Original command failed: original-js-audit-check\n",
+  "phases": [
+    {
+      "name": "original-js-audit-check",
+      "command": [
+        "runuser",
+        "-u",
+        "chatgpt-agent",
+        "--",
+        "node",
+        "Scripts/Audit/audit-miniapp-sdk.mjs",
+        "--check"
+      ],
+      "exitCode": 1,
+      "seconds": 0.3454744154587388,
+      "imposedTimeout": null
+    }
+  ],
+  "nativeCommands": 0
+}

@@ -1,0 +1,13 @@
+{
+  "name": "original-js-audit-check",
+  "pid": 2108132,
+  "command": [
+    "runuser",
+    "-u",
+    "chatgpt-agent",
+    "--",
+    "node",
+    "Scripts/Audit/audit-miniapp-sdk.mjs",
+    "--check"
+  ]
+}

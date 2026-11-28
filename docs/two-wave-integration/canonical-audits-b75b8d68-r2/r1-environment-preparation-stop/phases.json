@@ -1,0 +1,17 @@
+[
+  {
+    "name": "original-js-audit-check",
+    "command": [
+      "runuser",
+      "-u",
+      "chatgpt-agent",
+      "--",
+      "node",
+      "Scripts/Audit/audit-miniapp-sdk.mjs",
+      "--check"
+    ],
+    "exitCode": 1,
+    "seconds": 0.3454744154587388,
+    "imposedTimeout": null
+  }
+]
