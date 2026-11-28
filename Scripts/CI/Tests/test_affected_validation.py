@@ -21,6 +21,8 @@ class AffectedValidationPlannerTests(unittest.TestCase):
         for path in (
             "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2.json",
             "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_TRANSITION_467cfcab.json",
+            "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_TRANSITION_b8fbe35c.json",
+            "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_TRANSITION_8afb193e.json",
         ):
             with self.subTest(path=path):
                 plan = self.plan_files([path])
