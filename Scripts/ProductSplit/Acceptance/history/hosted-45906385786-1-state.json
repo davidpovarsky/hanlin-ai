@@ -1,0 +1,202 @@
+{
+  "schema": 1,
+  "id": "current-source-native-gha",
+  "status": "FAILED",
+  "source": "8fa64c4d3842cbebb40234609e94a1959d685daf",
+  "runID": "45906385786",
+  "runAttempt": "1",
+  "startedAt": "2026-11-26T23:09:27.956750+00:00",
+  "executionStarted": true,
+  "errors": [
+    {
+      "type": "AssertionError",
+      "message": "{'workerExitCode': 1}"
+    }
+  ],
+  "sourceErrors": [],
+  "cleanupErrors": [],
+  "cleanupSignals": [],
+  "remainingOwnedProcessGroup": [],
+  "chargeCommitted": true,
+  "historicalMacResultsReusedAsPass": false,
+  "python": {
+    "executable": "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+    "version": "3.12.10 (v3.12.10:0cc81280367, Apr  8 2025, 08:46:59) [Clang 13.0.0 (clang-1300.0.29.30)]",
+    "minimumVersion": [
+      3,
+      11
+    ]
+  },
+  "historicalValidation": {
+    "path": "/Users/runner/work/hanlin-ai/hanlin-ai/Scripts/ProductSplit/Acceptance/history/validation-history.json",
+    "bytes": 10089,
+    "sha256": "0326aa7a386f548545590a75ff907cf4e88ffe2af93d6b4f3e8b60808f551930"
+  },
+  "priorChargedSeconds": 706.9951568749966,
+  "validationScopeSeconds": 10800,
+  "originalHistoricalRows": [
+    {
+      "id": "current-source-builds-v1",
+      "authority": {
+        "path": "/Users/m1/builds/hanlin-current-entrypoints-20261126/validation/current-source-builds-v1/state.json",
+        "bytes": 7157,
+        "sha256": "a3523c3f47c8fc4845fce453712023b5666f72410ad5ace7f88afc9c4558005d"
+      },
+      "status": "FAILED",
+      "seconds": 505.0227289169852,
+      "retainedAuthority": {
+        "path": "current-source-builds-v1-state.json",
+        "bytes": 7157,
+        "sha256": "a3523c3f47c8fc4845fce453712023b5666f72410ad5ace7f88afc9c4558005d"
+      }
+    },
+    {
+      "id": "camera-isolated-conformance-probe-v1",
+      "authority": {
+        "path": "/Users/m1/builds/hanlin-camera-conformance-probe-20261126-v1/state.json",
+        "bytes": 16498,
+        "sha256": "2ab21e2361388d3c0dd8d1996af11bf4db6e17adb8a6a243de0ee8c44e086bee"
+      },
+      "status": "FAILED",
+      "seconds": 1.6203245419892482,
+      "retainedAuthority": {
+        "path": "camera-isolated-conformance-probe-v1-state.json",
+        "bytes": 16498,
+        "sha256": "2ab21e2361388d3c0dd8d1996af11bf4db6e17adb8a6a243de0ee8c44e086bee"
+      }
+    },
+    {
+      "id": "camera-isolated-conformance-probe-v2",
+      "authority": {
+        "path": "/Users/m1/builds/hanlin-camera-conformance-probe-20261126-v2/state.json",
+        "bytes": 32839,
+        "sha256": "90c339722bf856629aaf44b0883e8580d3dfde01508efd3fc8f241369333ef25"
+      },
+      "status": "BASELINES_FAILED_CANDIDATES_PASSED",
+      "seconds": 25.275434000010137,
+      "retainedAuthority": {
+        "path": "camera-isolated-conformance-probe-v2-state.json",
+        "bytes": 32839,
+        "sha256": "90c339722bf856629aaf44b0883e8580d3dfde01508efd3fc8f241369333ef25"
+      }
+    },
+    {
+      "id": "current-source-swiftpm-v1",
+      "authority": {
+        "path": "/Users/m1/builds/hanlin-current-entrypoints-20261126/validation/current-source-swiftpm-v1/state.json",
+        "bytes": 4526,
+        "sha256": "262736a12db1ae311550e54770da20caaaa9c37310d90a78fa872bcaf4c839f9"
+      },
+      "status": "FAILED",
+      "seconds": 173.54221920800046,
+      "retainedAuthority": {
+        "path": "current-source-swiftpm-v1-state.json",
+        "bytes": 4526,
+        "sha256": "262736a12db1ae311550e54770da20caaaa9c37310d90a78fa872bcaf4c839f9"
+      }
+    },
+    {
+      "id": "current-source-swiftpm-v1-supervision",
+      "authority": {
+        "path": "/Users/m1/builds/hanlin-current-entrypoints-20261126/validation/current-source-swiftpm-v1-supervision/state.json",
+        "bytes": 2420,
+        "sha256": "d14ab36d110a229aa488e91950480745274ac2f509aec5136ff59782722a8435"
+      },
+      "controller": {
+        "path": "/Users/m1/builds/hanlin-current-entrypoints-20261126/validation/current-independent-swiftpm-controls-v1/supervise-current-swiftpm-v1.py",
+        "bytes": 6396,
+        "sha256": "19c237580de1d42aeec0eb1443f34643d2dfdd6ad36d82e745461b575d680259"
+      },
+      "status": "FAILED",
+      "secondsField": "additionalObservedElapsedSeconds",
+      "seconds": 1.534450208011549,
+      "retainedAuthority": {
+        "path": "current-source-swiftpm-v1-supervision-state.json",
+        "bytes": 2420,
+        "sha256": "d14ab36d110a229aa488e91950480745274ac2f509aec5136ff59782722a8435"
+      },
+      "retainedController": {
+        "path": "supervise-current-swiftpm-v1.py",
+        "bytes": 6396,
+        "sha256": "19c237580de1d42aeec0eb1443f34643d2dfdd6ad36d82e745461b575d680259"
+      }
+    }
+  ],
+  "sourceTree": "ac2e9a98d40e693e97c8c3b4dbee58c5505318a8",
+  "decision": {
+    "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/current-native/decision.json",
+    "bytes": 6173,
+    "sha256": "e31d952564f60da0ca586ca7a37e2265b9b7d7d9e88a586033ace8754c8f1d79"
+  },
+  "sourceClosureBefore": {
+    "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/current-native/before-source-closure.json",
+    "bytes": 3625608,
+    "sha256": "c2d0c345f7d666f07e4e822b7fcf477152b1603307a365d5fae54a82f6ec6a3d"
+  },
+  "readOnlyPreflightSeconds": 11.596774791999906,
+  "workerArgv": [
+    "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+    "-B",
+    "/Users/runner/work/hanlin-ai/hanlin-ai/Scripts/ProductSplit/run_current_acceptance.py",
+    "--worker",
+    "--decision",
+    "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/current-native/decision.json"
+  ],
+  "executionStartedAt": "2026-11-26T23:09:39.558689+00:00",
+  "workerPID": 82301,
+  "ownedProcessGroup": 82301,
+  "workerExitCode": 1,
+  "ownedSimulator": {
+    "status": "SHUTDOWN",
+    "creation": {
+      "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/paired-product/created-simulator.txt",
+      "bytes": 37,
+      "sha256": "e56e2d4816da61ea2a55c8cffeb6b94f7218c7848e93fa3934fce806f90d0c17"
+    },
+    "before": {
+      "dataPath": "/Users/runner/Library/Developer/CoreSimulator/Devices/AC4EB9E1-CFB1-4FFD-81ED-EDA112C38C08/data",
+      "dataPathSize": 1990475776,
+      "logPath": "/Users/runner/Library/Logs/CoreSimulator/AC4EB9E1-CFB1-4FFD-81ED-EDA112C38C08",
+      "udid": "AC4EB9E1-CFB1-4FFD-81ED-EDA112C38C08",
+      "lastUsedAt": "2026-11-26T23:09:51Z",
+      "isAvailable": true,
+      "logPathSize": 184320,
+      "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPad-mini-A20-Pro",
+      "state": "Shutdown",
+      "name": "HanlinPaired-45906385786"
+    },
+    "after": {
+      "dataPath": "/Users/runner/Library/Developer/CoreSimulator/Devices/AC4EB9E1-CFB1-4FFD-81ED-EDA112C38C08/data",
+      "dataPathSize": 1990475776,
+      "logPath": "/Users/runner/Library/Logs/CoreSimulator/AC4EB9E1-CFB1-4FFD-81ED-EDA112C38C08",
+      "udid": "AC4EB9E1-CFB1-4FFD-81ED-EDA112C38C08",
+      "lastUsedAt": "2026-11-26T23:09:51Z",
+      "isAvailable": true,
+      "logPathSize": 184320,
+      "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPad-mini-A20-Pro",
+      "state": "Shutdown",
+      "name": "HanlinPaired-45906385786"
+    }
+  },
+  "sourceClosureAfter": {
+    "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/current-native/after-source-closure.json",
+    "bytes": 3625608,
+    "sha256": "c2d0c345f7d666f07e4e822b7fcf477152b1603307a365d5fae54a82f6ec6a3d"
+  },
+  "originalPairedAcceptance": {
+    "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/paired-product/acceptance.json",
+    "bytes": 2636,
+    "sha256": "9735ffb12a1d749e36bef1e6d740e23b08bd541eb8d1709ed2c767a07394e715"
+  },
+  "ui": "NOT_RUN",
+  "build": "EXECUTED_FAIL",
+  "mini_build": "EXECUTED_FAIL",
+  "ai_build": "NOT_RUN",
+  "physical_device": "NOT_RUN",
+  "provisioned_distribution": "NOT_RUN",
+  "finishedAt": "2026-11-26T23:35:53.970886+00:00",
+  "actualElapsedSeconds": 1574.4172598750001,
+  "observedTotalSeconds": 1586.0141790420003,
+  "totalChargedCurrentValidationSeconds": 2281.4124167499967,
+  "remainingCurrentValidationSeconds": 8518.587583250002
+}

@@ -29,6 +29,7 @@ DERIVED = Path(os.environ["SPLIT_DERIVED_DATA"]).resolve()
 ID = "current-source-native-gha"
 RUNNER_SHA = "a99b6194f8dd20bc30998ff2ad9e86ec219415a00615b250c65670f7dfcdba7d"
 PRIOR_SECONDS = 706.9951568749966
+HOSTED_HISTORY_SHA256 = "432660db111d91ddf551b9f12a19ad7ced507efc8bff8bcc1d3f300ea52b13c0"
 SCOPE_SECONDS = 10800
 GROUP_KEYS = ("handlerRegression", "routeContractGroup", "newHostedRegression", "assistantHostedRegression")
 
@@ -120,6 +121,80 @@ def history():
     for row in value["retainedProofs"]:
         verify_relative(row, path.parent)
     return value, ref(path)
+
+
+
+def run_identity(run_id, run_attempt):
+    values = (run_id, run_attempt)
+    assert all(type(value) is str and value.isascii() and value.isdecimal()
+               and str(int(value)) == value and int(value) > 0 for value in values), values
+    return values
+
+
+def continued_history(current_run_id, current_run_attempt):
+    # Keep the original five-row validator and raw authorities unchanged.
+    original, original_ref = history()
+    path = BASE / "history/hosted-validation-history.json"
+    assert path.is_file() and not path.is_symlink()
+    assert digest(path) == HOSTED_HISTORY_SHA256, "Hosted history manifest changed"
+    value = json.loads(path.read_text())
+    assert value["schema"] == 1 and value["status"] == "ACTUAL_FAILED_HOSTED_HISTORY_CONTINUATION"
+    assert value["validationScopeSeconds"] == SCOPE_SECONDS
+    assert value["historicalMacSeconds"] == PRIOR_SECONDS and value["successfulReuse"] is False
+    assert verify_relative(value["historicalValidation"], path.parent) == Path(original_ref["path"])
+    rows = list(original["currentValidationHistory"])
+    seen = {run_identity(current_run_id, current_run_attempt)}
+    authorities = []
+    assert value["attempts"], "Known hosted charges must not be omitted"
+    for attempt in value["attempts"]:
+        identity = run_identity(attempt["runID"], attempt["runAttempt"])
+        assert identity not in seen, {"duplicateHostedAttempt": identity}
+        seen.add(identity)
+        state_path = verify_relative(attempt["state"], path.parent)
+        ledger_path = verify_relative(attempt["ledger"], path.parent)
+        state = json.loads(state_path.read_text())
+        ledger = json.loads(ledger_path.read_text())
+        assert state["schema"] == ledger["schema"] == 1
+        assert attempt["id"] == state["id"] == ID
+        assert run_identity(state["runID"], state["runAttempt"]) == identity
+        assert state["source"] == attempt["source"] and state["sourceTree"] == attempt["sourceTree"]
+        assert state["status"] == attempt["status"] == "FAILED"
+        assert state["executionStarted"] is True and state["chargeCommitted"] is True
+        assert state["historicalMacResultsReusedAsPass"] is False
+        assert state["originalHistoricalRows"] == original["currentValidationHistory"]
+        assert (state["historicalValidation"]["bytes"], state["historicalValidation"]["sha256"]) == (
+            original_ref["bytes"], original_ref["sha256"])
+        assert state["validationScopeSeconds"] == ledger["scopeSeconds"] == SCOPE_SECONDS
+        assert ledger["historicalMacSeconds"] == PRIOR_SECONDS
+        previous = math.fsum(row["seconds"] for row in rows)
+        assert state["priorChargedSeconds"] == previous
+        elapsed = state["actualElapsedSeconds"]
+        assert type(elapsed) in (float, int) and math.isfinite(elapsed) and elapsed > 0
+        assert type(attempt["seconds"]) in (float, int) and attempt["seconds"] == elapsed
+        row = {"id": ID, "runID": identity[0], "runAttempt": identity[1],
+               "source": attempt["source"], "status": "FAILED", "seconds": elapsed,
+               "authority": "state.json"}
+        # The original ledger row stays byte-for-byte represented, with a separate
+        # identity-to-retained-authority mapping for its original state.json.
+        assert ledger["entries"] == [*rows, row]
+        rows.append(row)
+        total = math.fsum(item["seconds"] for item in rows)
+        remaining = max(0.0, SCOPE_SECONDS - total)
+        assert state["totalChargedCurrentValidationSeconds"] == ledger["actualTotalSeconds"] == total
+        assert state["remainingCurrentValidationSeconds"] == ledger["remainingSeconds"] == remaining
+        authorities.append({"id": ID, "runID": identity[0], "runAttempt": identity[1],
+                            "source": attempt["source"], "sourceTree": attempt["sourceTree"],
+                            "state": ref(state_path), "ledger": ref(ledger_path),
+                            "originalAuthority": row["authority"], "origin": attempt["origin"]})
+    total = math.fsum(row["seconds"] for row in rows)
+    hosted = math.fsum(row["seconds"] for row in rows[len(original["currentValidationHistory"]):])
+    remaining = max(0.0, SCOPE_SECONDS - total)
+    assert value["priorHostedSeconds"] == hosted and value["priorChargedSeconds"] == total
+    assert value["remainingCurrentValidationSeconds"] == remaining
+    return {"currentValidationHistory": rows, "originalHistoricalRows": original["currentValidationHistory"],
+            "historicalValidation": original_ref, "hostedValidationHistory": ref(path),
+            "retainedHostedAuthorities": authorities, "priorChargedSeconds": total,
+            "priorHostedSeconds": hosted, "remainingCurrentValidationSeconds": remaining}
 
 
 def current_shipping_inventory():
@@ -472,9 +547,13 @@ def coordinate():
     hist = None
     before = None
     try:
-        hist, history_ref = history()
-        state.update(historicalValidation=history_ref, priorChargedSeconds=PRIOR_SECONDS,
-                     validationScopeSeconds=SCOPE_SECONDS, originalHistoricalRows=hist["currentValidationHistory"])
+        hist = continued_history(state["runID"], state["runAttempt"])
+        state.update(historicalValidation=hist["historicalValidation"],
+                     hostedValidationHistory=hist["hostedValidationHistory"],
+                     retainedHostedAuthorities=hist["retainedHostedAuthorities"],
+                     priorChargedSeconds=hist["priorChargedSeconds"], priorHostedSeconds=hist["priorHostedSeconds"],
+                     validationScopeSeconds=SCOPE_SECONDS, originalHistoricalRows=hist["originalHistoricalRows"])
+        assert hist["remainingCurrentValidationSeconds"] > 0, "Cumulative current-validation budget exhausted"
         assert command(["uname", "-m"]).strip() == "arm64"
         toolchain = {"xcode": command(["xcodebuild", "-version"]),
                      "swift": command(["xcrun", "swift", "--version"]),
@@ -493,7 +572,7 @@ def coordinate():
                      executionStartedAt=now(), workerPID=process.pid, ownedProcessGroup=process.pid)
         write(OUTPUT / "state.json", state)
         try:
-            code = process.wait(timeout=SCOPE_SECONDS - PRIOR_SECONDS)
+            code = process.wait(timeout=hist["remainingCurrentValidationSeconds"])
         except subprocess.TimeoutExpired:
             state["timedOut"] = True
             raise RuntimeError("Cumulative current-validation budget exhausted")
@@ -551,7 +630,9 @@ def coordinate():
             state.update(totalChargedCurrentValidationSeconds=total,
                          remainingCurrentValidationSeconds=max(0.0, SCOPE_SECONDS - total), chargeCommitted=True)
             write(OUTPUT / "ledger.json", {"schema": 1, "scopeSeconds": SCOPE_SECONDS,
-                  "historicalMacSeconds": PRIOR_SECONDS, "entries": rows,
+                  "historicalMacSeconds": PRIOR_SECONDS, "priorHostedSeconds": hist["priorHostedSeconds"],
+                  "hostedValidationHistory": hist["hostedValidationHistory"],
+                  "retainedHostedAuthorities": hist["retainedHostedAuthorities"], "entries": rows,
                   "actualTotalSeconds": total, "remainingSeconds": max(0.0, SCOPE_SECONDS - total),
                   "boundary": "All historical elapsed charges remain unchanged. Current row is actual hosted execution plus verification/cleanup; no current row before worker dispatch."})
         write(OUTPUT / "state.json", state)
@@ -566,8 +647,14 @@ def main():
                            "actual interpreter: " + sys.version)
     parser = argparse.ArgumentParser()
     parser.add_argument("--worker", action="store_true")
+    parser.add_argument("--check-history", action="store_true")
     parser.add_argument("--decision", type=Path)
     args = parser.parse_args()
+    if args.check_history:
+        assert not args.worker and args.decision is None
+        value = continued_history(os.environ["GITHUB_RUN_ID"], os.environ.get("GITHUB_RUN_ATTEMPT", "1"))
+        print(json.dumps({"status": "VERIFIED_CUMULATIVE_HISTORY", **value}), flush=True)
+        return 0
     if args.worker:
         assert args.decision == OUTPUT / "decision.json"
         d = json.loads(args.decision.read_text())
