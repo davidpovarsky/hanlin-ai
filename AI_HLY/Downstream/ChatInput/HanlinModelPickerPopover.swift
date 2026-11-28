@@ -25,11 +25,15 @@ struct HanlinModelPickerPopover: View {
     let ifToolUse: Bool
     let ifThink: Bool
     let ifAudio: Bool
+    // Embedded hosts own their layout and do not send a native resize acknowledgement.
+    var nativePopoverPresentation = true
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var searchText: String = ""
     @State private var appleOnDeviceAvailable = false
     @Environment(\.scenePhase) private var scenePhase
+
+    private var reduceModelMotion: Bool { reduceMotion || !nativePopoverPresentation }
 
     private var accentColor: Color {
         temporaryRecord ? .primary : .hanlinHLBluefont
@@ -153,7 +157,7 @@ struct HanlinModelPickerPopover: View {
                     coordinator.modelFrameExpanded = true
                 }
             } else {
-                coordinator.handleModelNavPathChange(reduceMotion: reduceMotion)
+                coordinator.handleModelNavPathChange(reduceMotion: reduceModelMotion)
             }
         }
         .accessibilityElement(children: .contain)
@@ -218,7 +222,7 @@ struct HanlinModelPickerPopover: View {
                 // One action changes the page and preferred size together.
                 Button {
                     searchText = ""
-                    coordinator.pushModelSubroute(.allModels, reduceMotion: reduceMotion)
+                    coordinator.pushModelSubroute(.allModels, reduceMotion: reduceModelMotion)
                 } label: {
                     HStack(spacing: 10) {
                         Image(systemName: "square.grid.2x2")
@@ -260,7 +264,7 @@ struct HanlinModelPickerPopover: View {
         return VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: HanlinControlMetrics.rowSpacing) {
                 Button {
-                    coordinator.popModelSubroute(reduceMotion: reduceMotion)
+                    coordinator.popModelSubroute(reduceMotion: reduceModelMotion)
                 } label: {
                     HStack(spacing: 4) {
                         Image(systemName: "chevron.backward")

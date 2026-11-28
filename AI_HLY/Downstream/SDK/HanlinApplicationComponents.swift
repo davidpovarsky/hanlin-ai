@@ -239,7 +239,8 @@ private struct HanlinApplicationModelPickerContent: View {
                     selection = selected.id
                     onSelect(.init(selected))
                 } catch { selectionError = error.localizedDescription }
-            }, temporaryRecord: false, ifToolUse: true, ifThink: false, ifAudio: false)
+            }, temporaryRecord: false, ifToolUse: true, ifThink: false, ifAudio: false,
+            nativePopoverPresentation: false)
             .onAppear { coordinator.open(.model) }
             .alert(String(localized: "Error", bundle: HanlinLocalization.bundle),
                 isPresented: Binding(get: { selectionError != nil }, set: { if !$0 { selectionError = nil } })) {
