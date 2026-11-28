@@ -1,0 +1,65 @@
+{
+  "at": "2026-11-28T19:07:48.107645+00:00",
+  "base": "e80fec2df24c7f6b034bd3cb5fe9e4773130aa0f",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-system-expo-publication-20261128",
+  "sourcePaths": [
+    {
+      "path": "Scripts/ProductSplit/observe_widget_action_surfaces.py",
+      "beforeBytes": 28626,
+      "beforeSHA256": "4c56b55ae4105c9fedf26318d05d4daf851c49f8ea71b622658fe82ead16ee64",
+      "afterBytes": 28963,
+      "afterSHA256": "8c42f531a7aa89c7438181f1a586a05735c92e81aecf6001388dedca830885c6",
+      "wholeFileInverseExact": true
+    },
+    {
+      "path": "Scripts/ProductSplit/Tests/test_widget_action_surface_observer.py",
+      "beforeBytes": 25471,
+      "beforeSHA256": "e30b35266a0c3667ed0076bf68b4e2e0a8def27ea2b4c75a994899bf805e1090",
+      "afterBytes": 30339,
+      "afterSHA256": "03598e5dd34b20516231eb41b308cbd94c0631d0f898c2deecfe4de7f23a6f1c",
+      "wholeFileInverseExact": true
+    }
+  ],
+  "patchSHA256": "daf489fb7fcbf330c31708bbfb9d3872803c0f5a393b3c64298eb6dddeaac6f3",
+  "onlyChangedOriginalObserverFunction": "require_fresh_widget_publication",
+  "otherObserverFunctionsByteExact": 13,
+  "widgetPublicationDescriptorIdentityArtifactInstanceChecksByteExact": true,
+  "nativeScriptFreshnessBranchByteExact": true,
+  "oldWidgetTestMethods": 14,
+  "currentWidgetTestMethods": 16,
+  "newTestMethods": [
+    "test_fresh_expo_publication_reads_committed_state_before_template_defaults",
+    "test_fresh_expo_publication_rejects_uncommitted_or_unbound_state"
+  ],
+  "newPositiveDescriptorVariants": 2,
+  "newNegativeStateVariants": 17,
+  "oldTestAssertionsPreserved": true,
+  "oneExistingTestFixtureAndMutationFieldCorrected": "test_widget_and_activity_publications_bind_the_ui_prepared_challenge",
+  "otherOldTestFunctionBodiesExact": [
+    "example",
+    "completed",
+    "fixture_metadata",
+    "publication_tree",
+    "publish",
+    "test_both_original_engines_and_real_native_source_forms_qualify",
+    "test_stale_wrong_or_unbound_widget_origins_cannot_qualify",
+    "test_consistent_wrong_native_button_payload_still_fails",
+    "test_native_node_activity_cannot_borrow_a_widget_origin",
+    "test_pending_replayed_cancelled_or_duplicate_system_commands_do_not_pass",
+    "test_current_publication_verifies_exact_artifact_bytes_and_generation",
+    "test_original_archive_is_byte_bound_and_cannot_be_replaced_by_a_link",
+    "test_changed_prepared_request_or_exchange_cannot_rebind_a_live_case",
+    "test_identical_sibling_result_or_replaced_activity_cannot_claim_the_owner",
+    "test_current_extension_root_replacement_is_not_a_terminal_product_match",
+    "test_canonical_default_and_partial_widget_use_only_serialized_fields",
+    "test_default_widget_and_template_titles_cannot_be_substituted",
+    "test_partial_widget_cannot_bypass_enabled_generation_kind_engine_or_context"
+  ],
+  "nativeUITestEdits": 0,
+  "newControlsExecuted": false,
+  "portableTestsRun": 0,
+  "nativeRuns": 0,
+  "diffCheck": "PASS",
+  "sourceOnlySyntaxParse": "PASS",
+  "currentReachabilitySourceRefs": "Parent independently qualified126 sourceRefs with zero observer/ProductSplit/UITests paths; no generated reachability doc change proposed here."
+}
