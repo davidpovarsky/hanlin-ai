@@ -131,3 +131,51 @@ private let sourceB = HanlinSourceReference(id: "B", title: "Original B", url: U
     #expect(a.groups.count == 1 && b.groups.count == 1)
     #expect(a.groups[0].url != b.groups[0].url)
 }
+
+@Test func completedQuotedAndUnpunctuatedListSourcesBecomeCitations() {
+    let text = """
+    מקורות מאומתים:
+    1. **Original A** — “Founded in 1815” [source](https://a.example/reference)
+    2. **Original B** — סיכום בעברית 😀 [מקור](https://b.example/reference)
+    """
+    #expect(HanlinCitationProjection.explicitSourceLinkAnchors(text: text, sources: [sourceA, sourceB]).isEmpty)
+    let anchors = HanlinCitationProjection.explicitSourceLinkAnchors(
+        text: text, sources: [sourceA, sourceB], isComplete: true)
+    #expect(anchors.count == 2)
+    let result = HanlinCitationProjection.make(text: text, messageID: citationMessage,
+        sources: [sourceA, sourceB], anchors: anchors, isComplete: true)
+    #expect(result.groups.map { $0.sources.map(\.id) } == [["A"], ["B"]])
+    #expect(result.markdown.contains("“Founded in 1815” [9F742443]"))
+    #expect(result.markdown.contains("סיכום בעברית 😀 [9F742443]"))
+    #expect(!result.markdown.contains("[source]") && !result.markdown.contains("[מקור]"))
+}
+
+@Test func completedCitationNormalizationStillRequiresReturnedTrailingClaimSources() {
+    let untouched = [
+        "[source](https://a.example/reference)",
+        "Earlier paragraph.\n\n[source](https://a.example/reference)",
+        "Find the [source](https://a.example/reference) in the catalog",
+        "Quoted claim [source](https://unknown.example/reference)",
+        "Quoted claim [read more](https://a.example/reference)",
+        "- [source](https://a.example/reference)",
+        "`Quoted claim [source](https://a.example/reference)`",
+        "~~~markdown\nQuoted claim [source](https://a.example/reference)\n~~~",
+    ]
+    for text in untouched {
+        let anchors = HanlinCitationProjection.explicitSourceLinkAnchors(
+            text: text, sources: [sourceA], isComplete: true)
+        #expect(anchors.isEmpty)
+    }
+}
+
+@Test func completedTrailingSourceGroupKeepsOneBoundaryAndOriginalProse() {
+    let text = "“A quoted claim” [source](https://a.example/reference) [2](https://b.example/reference)\n\nNext paragraph"
+    let anchors = HanlinCitationProjection.explicitSourceLinkAnchors(
+        text: text, sources: [sourceA, sourceB], isComplete: true)
+    let result = HanlinCitationProjection.make(text: text, messageID: citationMessage,
+        sources: [sourceA, sourceB], anchors: anchors, isComplete: true)
+    #expect(result.groups.count == 1)
+    #expect(result.groups.first?.sources == [sourceA, sourceB])
+    #expect(result.markdown.hasPrefix("“A quoted claim” [9F742443]"))
+    #expect(result.markdown.hasSuffix("\n\nNext paragraph"))
+}
