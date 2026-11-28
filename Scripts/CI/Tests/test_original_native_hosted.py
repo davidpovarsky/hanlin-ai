@@ -43,11 +43,11 @@ def synthetic_result():
         bundles[target].append(node)
     tree = {"testNodes": [{"nodeType": "Unit test bundle", "name": target, "children": nodes}
                           for target, nodes in sorted(bundles.items())]}
-    summary = {"totalTestCount": 64, "passedTests": 64, "failedTests": 0,
+    summary = {"totalTestCount": 66, "passedTests": 66, "failedTests": 0,
                "skippedTests": 0, "expectedFailures": 0,
                "devicesAndConfigurations": [{
                    "device": {"deviceId": OWNER["udid"], "osVersion": "27.2", "osBuildNumber": "24B8117"},
-                   "passedTests": 85, "failedTests": 0, "skippedTests": 0, "expectedFailures": 0}]}
+                   "passedTests": 87, "failedTests": 0, "skippedTests": 0, "expectedFailures": 0}]}
     return summary, tree
 
 
@@ -75,7 +75,7 @@ class OriginalNativeHostedTests(unittest.TestCase):
         result = reconcile(summary, tree)
         self.assertTrue(result["acceptancePassed"])
         self.assertEqual((result["actualDefinitions"], result["actualInvocations"],
-                          result["parameterInvocations"]), (64, 85, 28))
+                          result["parameterInvocations"]), (66, 87, 28))
 
     def test_selector_order_normalization_and_extra_exclusion_are_rejected(self):
         for change in ("reverse", "inventory24", "extra-exclusion"):
@@ -136,8 +136,8 @@ class OriginalNativeHostedTests(unittest.TestCase):
         summary, tree = synthetic_result()
         node = next(node for bundle in tree["testNodes"] for node in bundle["children"] if not node["children"])
         node["result"] = "Skipped"
-        summary.update(passedTests=63, skippedTests=1)
-        summary["devicesAndConfigurations"][0].update(passedTests=84, skippedTests=1)
+        summary.update(passedTests=65, skippedTests=1)
+        summary["devicesAndConfigurations"][0].update(passedTests=86, skippedTests=1)
         self.assertFalse(reconcile(summary, tree)["acceptancePassed"])
         summary, tree = synthetic_result()
         self.assertFalse(reconcile(summary, tree, {
@@ -154,7 +154,7 @@ class OriginalNativeHostedTests(unittest.TestCase):
 
     def test_native_summary_is_methods_not_argument_total(self):
         summary, tree = synthetic_result()
-        summary["totalTestCount"] = 85
+        summary["totalTestCount"] = 87
         with self.assertRaises(native.AdmissionError):
             reconcile(summary, tree)
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run only the reviewed original iOS95/current85 or generic5 package lane.
+"""Run only the reviewed original iOS95/current87 or generic5 package lane.
 
 This adapter does not alter tests, resolve different pins, prepare app runtimes,
 or repeat the already accepted unfiltered package suite. Native execution is
@@ -31,9 +31,9 @@ import uuid
 MODE = "HanlinPlatformOriginal79Generic5"
 GROUP = "agent_sdk_exact_source_proof"
 CONTRACT_PATH = Path(__file__).with_name("original_native") / "contract.json"
-CONTRACT_SHA256 = "f927fc4ca9af58d08aa1fff4da61ba317b504f14b597855056e90fdf4990b71f"
+CONTRACT_SHA256 = "0ad7f069bddb22740a5a840a51a48c35a1b817291f060d135b870e5cf05bab8d"
 SELECTORS_SHA256 = "242c7c9cbd63170db62c683a76dfe83998304ef2336c69fcdf43344434c5edf3"
-EXPECTED_SHA256 = "2a2c9810858b28f560c49de40026c4358023253720cad583920a7bff7e6919e9"
+EXPECTED_SHA256 = "090e7b983d08b9008b2142adee94d21ed326b4629a77974678f8962004c4f365"
 RESULTS = ("Passed", "Failed", "Skipped", "Expected Failure")
 
 
@@ -84,9 +84,9 @@ def validate_contract(contract):
     expected = contract["expectedTests"]
     require(sha_bytes(canonical(expected)) == EXPECTED_SHA256,
             "Reviewed current identity/argument map changed")
-    require(len(expected) == len({x["identifier"] for x in expected}) == 64
-            and sum(x["invocations"] for x in expected) == 85,
-            "Require all current64 definitions/85 invocations")
+    require(len(expected) == len({x["identifier"] for x in expected}) == 66
+            and sum(x["invocations"] for x in expected) == 87,
+            "Require all current66 definitions/87 invocations")
     old = [x for x in expected if x["historical"]]
     require(len(old) == 58 and sum(x["invocations"] for x in old) == 79,
             "Historical58/79 subset changed")
@@ -286,9 +286,9 @@ def reconcile(summary, tree, expected_rows, excluded, owner, simulator_contract,
             invocations[node["result"]] += 1
         rows.append(row)
     require(len(urls) == len(set(urls)) == 28, "Original28 argument identities not unique")
-    require(sum(methods.values()) == 64 and sum(invocations.values()) == 85,
-            "Current64/85 totals differ")
-    require(summary["totalTestCount"] == 64, "Native summary method count differs")
+    require(sum(methods.values()) == 66 and sum(invocations.values()) == 87,
+            "Current66/87 totals differ")
+    require(summary["totalTestCount"] == 66, "Native summary method count differs")
     for field, result in (("passedTests", "Passed"), ("failedTests", "Failed"),
                           ("skippedTests", "Skipped"), ("expectedFailures", "Expected Failure")):
         require(summary[field] == methods[result], "Native summary disagrees: " + field)
@@ -304,11 +304,11 @@ def reconcile(summary, tree, expected_rows, excluded, owner, simulator_contract,
                           ("skippedTests", "Skipped"), ("expectedFailures", "Expected Failure")):
         require(config[field] == invocations[result], "Device invocation summary disagrees")
     passed = (native["exitCode"] == 0 and native["status"] == "PASSED"
-              and not native.get("stopReason") and methods["Passed"] == 64
-              and invocations["Passed"] == 85)
+              and not native.get("stopReason") and methods["Passed"] == 66
+              and invocations["Passed"] == 87)
     return {"status": "PASSED" if passed else "EXECUTED_WITH_FAILURES", "acceptancePassed": passed,
-            "actualDefinitions": 64, "actualInvocations": 85, "originalDefinitions": 58,
-            "originalInvocations": 79, "additiveDefinitions": 6, "parameterInvocations": 28,
+            "actualDefinitions": 66, "actualInvocations": 87, "originalDefinitions": 58,
+            "originalInvocations": 79, "additiveDefinitions": 8, "parameterInvocations": 28,
             "parameterValuesExactlyReconciled": True, "methodResults": dict(methods),
             "invocationResults": dict(invocations), "device": device, "tests": rows}
 
@@ -474,7 +474,8 @@ class Runner:
                  for path in self.contract["sourceTrees"]}
         require(trees == self.contract["sourceTrees"], "Package/fixture tree differs from reviewed source")
         tracked = self.read(["git", "ls-tree", "-r", "-z", "HEAD", "--",
-                             "Packages/HanlinPlatform", "Fixtures/Widgets"]).split(b"\0")
+                             "Packages/HanlinPlatform", "Fixtures/Widgets",
+                             "Packages/HanlinWidgetSDK"]).split(b"\0")
         rows = []
         for item in filter(None, tracked):
             metadata, raw_path = item.split(b"\t", 1)

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewedSource": "9a76309c29d716d3f5676e392457937ec8846e56",
+  "reviewedSource": "4d65907322b243bb96263a554ab0f19443224f38",
   "provenance": {
     "originalPhaseContractSHA256": "64a35c57a0ea39c69c61948a65f0202d6cf386d42d65a1a9019ca362bc80f54d",
     "originalPacketManifestSHA256": "747727a0368e4cef1ac627eada57718466e0a34ba870fee3274e28a539979200",
@@ -16,14 +16,42 @@
       "reconciliationSHA256": "91a5a92b7f350ee4bb93f3d8ca1753f4c1f643f28cfaf51189cb8fdb79a42473",
       "notRepeated": true
     },
-    "scope": "Original95 ordered arguments select current64 methods/85 invocations, with all historical58/79 and28 parameter cases; generic5 performs no tests.",
-    "hostedSDKIdentityReadbackSHA256": "a14c4b9d6f5108f9ad39243f296263d628eee4a4ad2d7888277960f83a744c09"
+    "scope": "Original95 ordered arguments select current66 methods/87 invocations, with all prior64/85, historical58/79 and28 parameter cases; generic5 performs no tests.",
+    "hostedSDKIdentityReadbackSHA256": "a14c4b9d6f5108f9ad39243f296263d628eee4a4ad2d7888277960f83a744c09",
+    "currentSelectionAmendment": {
+      "reviewedProductSource": "4d65907322b243bb96263a554ab0f19443224f38",
+      "previousHostedContractSHA256": "f927fc4ca9af58d08aa1fff4da61ba317b504f14b597855056e90fdf4990b71f",
+      "previousReviewedSource": "9a76309c29d716d3f5676e392457937ec8846e56",
+      "previousExpectedMapSHA256": "2a2c9810858b28f560c49de40026c4358023253720cad583920a7bff7e6919e9",
+      "previousDefinitions": 64,
+      "previousInvocations": 85,
+      "unchangedOriginalSelectorsSHA256": "242c7c9cbd63170db62c683a76dfe83998304ef2336c69fcdf43344434c5edf3",
+      "addedSourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift",
+      "addedSourceSHA256": "c2c75d5b5cda2e7c6d0485d343977dd2122f9c3cbaf54f0f886f64d753d44169",
+      "addedMethods": [
+        {
+          "identifier": "HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests/widgetExtensionIntentsPreserveInstalledCallbacksAndValues()",
+          "invocations": 1,
+          "parameterValues": null,
+          "historical": false
+        },
+        {
+          "identifier": "HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests/widgetExtensionIntentsRejectNonWidgetAndRestoredInvalidParameters()",
+          "invocations": 1,
+          "parameterValues": null,
+          "historical": false
+        }
+      ],
+      "allPriorRowsUnchanged": true,
+      "nativeAcceptance": "NOT_RUN"
+    }
   },
   "sourceTrees": {
-    "Packages/HanlinPlatform": "4861e402c7be59a8d9454d9d320c5e5c96f3389c",
-    "Packages/HanlinPlatform/Sources": "6251d5ef0053a6c9473cbef8e7b26f8eccfc631e",
-    "Packages/HanlinPlatform/Tests": "f79940ec9c1740b7f76b1e53deea3f4c4356617d",
-    "Fixtures/Widgets": "a0b7b0b1cb9e1ce756ccff40593a325ffffa73d6"
+    "Packages/HanlinPlatform": "edaaa29afc7d44b492ebbb73891922aa318ed7e2",
+    "Packages/HanlinPlatform/Sources": "c2bbd9bc94308682912680a6345a03f182174eeb",
+    "Packages/HanlinPlatform/Tests": "e3736b7d00b8d3c470341130da582eade97b721d",
+    "Fixtures/Widgets": "ed78f84a44e890603d5f9a2e37381eca3866be25",
+    "Packages/HanlinWidgetSDK": "f7f510363f851e0bed203e3b9b549e9f2109be54"
   },
   "packageFileCount": 376,
   "packageManifestSHA256": "78d7081d0e197c3e99746e5b3e476b41280fc5b32110035fab31a3e949cb4dab",
@@ -383,6 +411,18 @@
       "invocations": 1,
       "parameterValues": null,
       "historical": true
+    },
+    {
+      "identifier": "HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests/widgetExtensionIntentsPreserveInstalledCallbacksAndValues()",
+      "invocations": 1,
+      "parameterValues": null,
+      "historical": false
+    },
+    {
+      "identifier": "HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests/widgetExtensionIntentsRejectNonWidgetAndRestoredInvalidParameters()",
+      "invocations": 1,
+      "parameterValues": null,
+      "historical": false
     },
     {
       "identifier": "HanlinScriptExtensionsTests/HanlinInvocationQueueTests/actualAsyncHandlerIsCancelledBeforeItsTerminalReceipt()",
