@@ -12,12 +12,22 @@ public struct OpenUIBlock: View {
     public let state: MessageOpenUIStateStore
     public let configuration: OpenUIRendererConfiguration
     public let perform: @MainActor (PresentationAction) async throws -> PresentationValue
+    private let commitScope: OpenUICommitScope?
+    private let validateState: (@MainActor (MessagePresentationSnapshot) throws -> Void)?
     @State private var runtime = OpenUIBridgeModel()
 
     public init(part: MessageRichPart, state: MessageOpenUIStateStore,
                 configuration: OpenUIRendererConfiguration = .bundled,
                 perform: @escaping @MainActor (PresentationAction) async throws -> PresentationValue) {
         self.part = part; self.state = state; self.configuration = configuration; self.perform = perform
+        self.commitScope = nil; self.validateState = nil
+    }
+    package init(part: MessageRichPart, state: MessageOpenUIStateStore,
+                 configuration: OpenUIRendererConfiguration = .bundled,
+                 commitScope: OpenUICommitScope, validateState: @escaping @MainActor (MessagePresentationSnapshot) throws -> Void,
+                 perform: @escaping @MainActor (PresentationAction) async throws -> PresentationValue) {
+        self.part = part; self.state = state; self.configuration = configuration; self.perform = perform
+        self.commitScope = commitScope; self.validateState = validateState
     }
     public var body: some View {
         if case .openUI(let program, let target) = part.payload,
@@ -28,7 +38,8 @@ public struct OpenUIBlock: View {
                     NativeOpenUINode(value: tree, runtime: runtime, configuration: configuration)
                 }
                 OpenUIWebRuntime(part: part, program: program, target: target,
-                    state: state, revision: state.revision, runtime: runtime, configuration: configuration, perform: perform)
+                    state: state, revision: state.revision, runtime: runtime, configuration: configuration,
+                    commitScope: commitScope, validateState: validateState, perform: perform)
                     .frame(height: target == .react ? max(1, runtime.height) : 1)
                     .opacity(target == .react ? 1 : 0)
                     .accessibilityHidden(target == .swiftui)
@@ -44,7 +55,11 @@ public struct OpenUIBlock: View {
 }
 
 @MainActor @Observable
-final class OpenUIBridgeModel {
+final class OpenUIBridgeModel: OpenUICommitParticipant {
+    let commitID = UUID()
+    var commitPart: OpenUICommitPart?
+    var hostActionCount = 0
+    var isReady = false
     var tree: PresentationValue?
     var height: CGFloat = 1
     var error: String?
@@ -52,25 +67,52 @@ final class OpenUIBridgeModel {
     @ObservationIgnored weak var webView: WKWebView?
     @ObservationIgnored private var commandTail: Task<Void, Never>?
     @ObservationIgnored private var commandID: UUID?
+    @ObservationIgnored private weak var commitScope: OpenUICommitScope?
+    private struct CommitRequest {
+        let continuation: CheckedContinuation<Void, any Error>
+        let timeout: Task<Void, Never>
+    }
+    @ObservationIgnored private var commits: [UUID: CommitRequest] = [:]
+
+    var hasPendingInput: Bool { nativeInput.latestEditSequence > nativeInput.acknowledgedEditSequence || error != nil }
+    var commitGeneration: Int { nativeInput.generation }
+    func discardPendingInput() { beginGeneration() }
+
+    func attach(_ scope: OpenUICommitScope?, part: MessageRichPart) {
+        commitPart = .init(identity: part.identity, partID: part.id)
+        guard commitScope !== scope else { return }
+        commitScope?.detach(self)
+        commitScope = scope
+        scope?.attach(self)
+    }
+
+    func inputAcknowledged() { commitScope?.refresh() }
 
     func value(for field: String, fallback: PresentationValue?) -> PresentationValue? {
         nativeInput.value(for: field, fallback: fallback)
     }
 
     func beginGeneration() {
+        failCommits(OpenUICommitError.replaced)
         nativeInput.beginGeneration()
         tree = nil
         error = nil
+        commitScope?.refresh()
     }
 
     func disconnect(_ view: WKWebView) {
         guard webView === view else { return }
+        failCommits(OpenUICommitError.closed)
         commandTail?.cancel()
         webView = nil
+        isReady = false
+        commitScope?.detach(self)
+        commitScope = nil
     }
 
     func field(_ id: String, value: PresentationValue) {
         let sequence = nativeInput.write(value, for: id)
+        commitScope?.refresh()
         invoke("window.hanlinOpenUI.field(id, value, generation, editSequence)", arguments: [
             "id": id, "value": value.bridgeObject, "generation": nativeInput.generation, "editSequence": sequence,
         ])
@@ -78,19 +120,73 @@ final class OpenUIBridgeModel {
     func action(_ id: String) {
         invoke("window.hanlinOpenUI.action(id, generation)", arguments: ["id": id, "generation": nativeInput.generation])
     }
-    func invoke(_ script: String, arguments: [String: Any]) {
+    func invoke(_ script: String, arguments: [String: Any],
+                completion: (@MainActor (Result<Any, any Error>) -> Void)? = nil) {
         let previous = commandTail
         let generation = nativeInput.generation
         let id = UUID()
         commandID = id
         commandTail = Task { @MainActor [weak self] in
             await previous?.value
-            guard let self else { return }
+            guard let self else { completion?(.failure(OpenUICommitError.closed)); return }
             defer { if commandID == id { commandTail = nil; commandID = nil } }
-            guard !Task.isCancelled, generation == nativeInput.generation, let webView else { return }
-            do { _ = try await webView.callAsyncJavaScript(script, arguments: arguments, in: nil, contentWorld: .page) }
-            catch { if generation == nativeInput.generation { self.error = error.localizedDescription } }
+            guard !Task.isCancelled, generation == nativeInput.generation, let webView else {
+                completion?(.failure(OpenUICommitError.replaced)); return
+            }
+            do {
+                let result = try await webView.callAsyncJavaScript(script, arguments: arguments, in: nil, contentWorld: .page)
+                completion?(.success(result ?? NSNull()))
+            } catch {
+                if generation == nativeInput.generation {
+                    self.error = error.localizedDescription; commitScope?.refresh()
+                }
+                completion?(.failure(error))
+            }
         }
+    }
+
+    func commitPendingInput() async throws {
+        guard isReady, webView != nil else { throw OpenUICommitError.notReady }
+        guard hostActionCount == 0 else { throw OpenUICommitError.actionInProgress }
+        let generation = nativeInput.generation
+        let sequence = nativeInput.latestEditSequence
+        let id = UUID()
+        try await withTaskCancellationHandler {
+            try Task.checkCancellation()
+            try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, any Error>) in
+                let timeout = Task { @MainActor [weak self] in
+                    do { try await Task.sleep(for: .seconds(15)) }
+                    catch { return }
+                    self?.finishCommit(id, .failure(OpenUICommitError.timedOut))
+                }
+                commits[id] = .init(continuation: continuation, timeout: timeout)
+                invoke("return await window.hanlinOpenUI.commit(generation, editSequence)",
+                    arguments: ["generation": generation, "editSequence": sequence]) { [weak self] result in
+                        guard let self else { return }
+                        do {
+                            let value = try result.get() as? [String: Any]
+                            guard nativeInput.generation == generation,
+                                  value?["generation"] as? Int == generation else { throw OpenUICommitError.replaced }
+                            guard value?["editSequence"] as? Int == sequence,
+                                  nativeInput.latestEditSequence == sequence,
+                                  nativeInput.acknowledgedEditSequence >= sequence else { throw OpenUICommitError.changedDuringCommit }
+                            finishCommit(id, .success(()))
+                        } catch { finishCommit(id, .failure(error)) }
+                    }
+            }
+        } onCancel: {
+            Task { @MainActor [weak self] in self?.finishCommit(id, .failure(CancellationError())) }
+        }
+    }
+
+    private func finishCommit(_ id: UUID, _ result: Result<Void, any Error>) {
+        guard let request = commits.removeValue(forKey: id) else { return }
+        request.timeout.cancel()
+        request.continuation.resume(with: result)
+    }
+
+    private func failCommits(_ error: any Error) {
+        for id in Array(commits.keys) { finishCommit(id, .failure(error)) }
     }
 }
 
@@ -103,6 +199,8 @@ private struct OpenUIWebRuntime {
     let revision: UInt64
     let runtime: OpenUIBridgeModel
     let configuration: OpenUIRendererConfiguration
+    let commitScope: OpenUICommitScope?
+    let validateState: (@MainActor (MessagePresentationSnapshot) throws -> Void)?
     let perform: @MainActor (PresentationAction) async throws -> PresentationValue
     @Environment(\.layoutDirection) private var layoutDirection
     @Environment(\.locale) private var locale
@@ -121,6 +219,7 @@ private struct OpenUIWebRuntime {
         #endif
         view.navigationDelegate = coordinator
         runtime.webView = view
+        runtime.attach(commitScope, part: part)
         if let directory = self.configuration.resourceDirectory {
             view.loadFileURL(directory.appending(path: "index.html"), allowingReadAccessTo: directory)
         } else { runtime.error = "OpenUI assets are unavailable." }
@@ -128,6 +227,7 @@ private struct OpenUIWebRuntime {
     }
     func updateWebView(_ view: WKWebView, coordinator: Coordinator) {
         coordinator.parent = self
+        runtime.attach(commitScope, part: part)
         coordinator.update(view)
     }
     static func dismantleWebView(_ view: WKWebView, coordinator: Coordinator) {
@@ -188,7 +288,9 @@ private struct OpenUIWebRuntime {
             guard !invalidated, ready || kind == "ready" else { replyHandler(nil, "Presentation closed"); return }
             do {
                 switch kind {
-                case "ready": ready = true; if let view = parent.runtime.webView { update(view) }
+                case "ready":
+                    ready = true; parent.runtime.isReady = true
+                    if let view = parent.runtime.webView { update(view) }
                 case "height":
                     if let height = body["height"] as? Double, height.isFinite, height > 0,
                        abs(parent.runtime.height - height) > 0.5 { parent.runtime.height = height }
@@ -203,25 +305,38 @@ private struct OpenUIWebRuntime {
                     }
                     parent.runtime.tree = tree
                 case "state":
+                    if let generation = body["generation"] as? Int,
+                       generation != parent.runtime.nativeInput.generation { replyHandler(NSNull(), nil); return }
                     let next = try PresentationValue.bridgeValue(body["state"] ?? [:]).object ?? [:]
                     let previous = try PresentationValue.bridgeValue(body["previous"] ?? [:]).object ?? [:]
+                    var acceptedNativeInput: OpenUINativeInputState?
                     if parent.target == .swiftui {
+                        var candidate = parent.runtime.nativeInput
                         guard let generation = body["generation"] as? Int,
                               let editSequence = body["editSequence"] as? Int,
                               let eventSequence = body["eventSequence"] as? Int,
-                              parent.runtime.nativeInput.acceptState(generation: generation,
+                              candidate.acceptState(generation: generation,
                                 editSequence: editSequence, eventSequence: eventSequence) else {
                             replyHandler(NSNull(), nil); return
                         }
+                        acceptedNativeInput = candidate
                     }
-                    parent.state.mergeRendererState(next, previous: previous)
+                    if let validate = parent.validateState {
+                        try parent.state.mergeRendererState(next, previous: previous, validating: validate)
+                    } else {
+                        parent.state.mergeRendererState(next, previous: previous)
+                    }
+                    if let acceptedNativeInput { parent.runtime.nativeInput = acceptedNativeInput }
+                    parent.runtime.error = nil
+                    parent.runtime.inputAcknowledged()
                     if parent.target == .swiftui, let view = parent.runtime.webView { update(view) }
                 case "error":
                     if let generation = body["generation"] as? Int,
                        generation != parent.runtime.nativeInput.generation { replyHandler(NSNull(), nil); return }
                     parent.runtime.error = body["message"] as? String
+                    parent.runtime.inputAcknowledged()
                 case "tool", "action":
-                    if parent.target == .swiftui,
+                    if (parent.target == .swiftui || body["generation"] != nil),
                        body["generation"] as? Int != parent.runtime.nativeInput.generation {
                         replyHandler(nil, "Presentation replaced"); return
                     }
@@ -229,10 +344,21 @@ private struct OpenUIWebRuntime {
                     let action = PresentationAction(identity: parent.part.identity, partID: parent.part.id,
                         name: kind, parameters: parameters)
                     let id = UUID()
+                    let generation = parent.runtime.nativeInput.generation
                     pending[id] = Task { @MainActor [weak self] in
                         guard let self else { replyHandler(nil, "Presentation closed"); return }
-                        defer { pending.removeValue(forKey: id) }
+                        var performing = false
+                        defer {
+                            pending.removeValue(forKey: id)
+                            if performing { parent.runtime.hostActionCount -= 1 }
+                        }
                         do {
+                            // Flush sibling fields before entering a host action.
+                            // The callback itself must never await this scope.
+                            try await parent.commitScope?.commitPendingChanges()
+                            try Task.checkCancellation()
+                            guard generation == parent.runtime.nativeInput.generation else { throw OpenUICommitError.replaced }
+                            parent.runtime.hostActionCount += 1; performing = true
                             let result = try await parent.perform(action)
                             try Task.checkCancellation()
                             replyHandler(result.bridgeObject, nil)

@@ -1,5 +1,6 @@
 #if canImport(SwiftUI) && canImport(WebKit) && (canImport(UIKit) || canImport(AppKit))
 import SwiftUI
+import Foundation
 import Observation
 import HanlinPresentationKit
 import HanlinRichUI
@@ -13,12 +14,18 @@ public struct HanlinRichDocumentView: View {
     public let document: HanlinRichDocument
     public let onChange: @MainActor (HanlinRichDocument) -> Void
     public let perform: @MainActor (PresentationAction) async throws -> PresentationValue
+    private let suppliedController: HanlinRichDocumentController?
+    @State private var ownedController = HanlinRichDocumentController()
     @State private var session: HanlinRichDocumentSession
 
+    private var controller: HanlinRichDocumentController { suppliedController ?? ownedController }
+
     public init(document: HanlinRichDocument,
+                controller: HanlinRichDocumentController? = nil,
                 onChange: @escaping @MainActor (HanlinRichDocument) -> Void,
                 perform: @escaping @MainActor (PresentationAction) async throws -> PresentationValue) {
         self.document = document; self.onChange = onChange; self.perform = perform
+        self.suppliedController = controller
         _session = State(initialValue: HanlinRichDocumentSession(document: document))
     }
 
@@ -40,7 +47,8 @@ public struct HanlinRichDocumentView: View {
                             .frame(maxWidth: .infinity, alignment: .leading)
                         #endif
                     case .openUI:
-                        OpenUIBlock(part: part, state: session.state, perform: perform)
+                        OpenUIBlock(part: part, state: session.state, commitScope: controller.inputScope,
+                            validateState: session.validateRendererSnapshot, perform: perform)
                     }
                 }
                 if let error = session.error {
@@ -52,17 +60,22 @@ public struct HanlinRichDocumentView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("hanlin-rich-document")
-        .onAppear { session.onChange = onChange; session.receive(document) }
+        .allowsHitTesting(!controller.isCommitting)
+        .onAppear { controller.attach(session); session.onChange = onChange; session.receive(document) }
+        .onDisappear { controller.detach(session) }
         .onChange(of: document) { _, next in session.onChange = onChange; session.receive(next) }
     }
 }
 
 @MainActor @Observable
-private final class HanlinRichDocumentSession {
+final class HanlinRichDocumentSession {
+    let id = UUID()
     private(set) var document: HanlinRichDocument
     private(set) var state: MessageOpenUIStateStore
     private(set) var error: String?
     private(set) var isUnavailable = false
+    private(set) var replacementRevision: UInt64 = 0
+    private var emissionSequence: UInt64 = 0
     @ObservationIgnored var onChange: (@MainActor (HanlinRichDocument) -> Void)?
 
     init(document: HanlinRichDocument) {
@@ -73,30 +86,39 @@ private final class HanlinRichDocumentSession {
         observeState()
     }
 
-    func receive(_ document: HanlinRichDocument) {
-        guard document != self.document || isUnavailable else { return }
-        do { _ = try document.encodedJSON() }
+    func receive(_ document: HanlinRichDocument, replacing: Bool = false) {
+        guard replacing || document != self.document || isUnavailable else { return }
+        do {
+            let encoded = try document.encodedJSON()
+            if !replacing, document.isUnchangedPresentationEmission(origin: id,
+                through: emissionSequence, encodedValue: encoded) { return }
+        }
         catch { self.error = error.localizedDescription; isUnavailable = true; return }
         self.document = document; error = nil; isUnavailable = false
+        replacementRevision &+= 1
         state.onChange = nil
         state = MessageOpenUIStateStore(snapshot: document.snapshot)
         observeState()
+    }
+
+    func validateRendererSnapshot(_ snapshot: MessagePresentationSnapshot) throws {
+        _ = try document.updatingSnapshot(snapshot).encodedJSON()
     }
 
     private func observeState() {
         state.onChange = { [weak self] snapshot in
             guard let self else { return }
             do {
-                let next = try document.updatingSnapshot(snapshot)
-                _ = try next.encodedJSON()
+                var next = try document.updatingSnapshot(snapshot)
+                let encoded = try next.encodedJSON()
+                emissionSequence &+= 1
+                next.recordPresentationEmission(origin: id, sequence: emissionSequence, encodedValue: encoded)
                 document = next; error = nil; onChange?(next)
             } catch {
-                // Keep the last durable snapshot. An oversized renderer update
-                // cannot silently replace or truncate the host's saved content.
+                // Keep the durable document and the live editable input. The
+                // next smaller/corrected update can recover without losing the
+                // user's visible draft. A save barrier reports this error.
                 self.error = error.localizedDescription
-                state.onChange = nil
-                state = MessageOpenUIStateStore(snapshot: document.snapshot)
-                observeState()
             }
         }
     }
@@ -109,6 +131,8 @@ public struct HanlinRichDocumentEditor: View {
     @Binding private var document: HanlinRichDocument
     private let actions: [HanlinRichDocumentAction]
     private let perform: @MainActor (PresentationAction) async throws -> PresentationValue
+    private let suppliedController: HanlinRichDocumentController?
+    @State private var ownedController = HanlinRichDocumentController()
     @State private var insertion: HanlinRichDocumentTemplate?
     @State private var editingText = false
     @State private var textDrafts: [String: String] = [:]
@@ -116,9 +140,13 @@ public struct HanlinRichDocumentEditor: View {
     @State private var partDrafts: [MessageRichPart] = []
     @State private var error: String?
 
-    public init(document: Binding<HanlinRichDocument>, actions: [HanlinRichDocumentAction] = [],
+    private var controller: HanlinRichDocumentController { suppliedController ?? ownedController }
+
+    public init(document: Binding<HanlinRichDocument>, controller: HanlinRichDocumentController? = nil,
+                actions: [HanlinRichDocumentAction] = [],
                 perform: @escaping @MainActor (PresentationAction) async throws -> PresentationValue) {
         _document = document; self.actions = actions; self.perform = perform
+        self.suppliedController = controller
     }
 
     public var body: some View {
@@ -126,30 +154,35 @@ public struct HanlinRichDocumentEditor: View {
             HStack {
                 Menu {
                     ForEach(HanlinRichDocumentTemplate.allCases.filter { $0 != .action || !actions.isEmpty }) { template in
-                        Button { insertion = template } label: {
+                        Button { afterPendingInput { insertion = template } } label: {
                             Label { templateLabel(template) } icon: { Image(systemName: template.systemImage) }
                         }
                         .accessibilityIdentifier("hanlin-rich-template-\(template.rawValue)")
                     }
                 } label: { Label { localized("Add content") } icon: { Image(systemName: "plus.circle") } }
                 .accessibilityIdentifier("hanlin-rich-document-add")
+                .disabled(controller.isCommitting)
                 Spacer()
                 if !document.parts.isEmpty {
                     Button {
-                        partDrafts = document.parts; arrangingContent = true
+                        afterPendingInput { partDrafts = document.parts; arrangingContent = true }
                     } label: { Image(systemName: "list.bullet") }
                     .accessibilityLabel(Text("Arrange content", bundle: HanlinLocalization.bundle))
                     .accessibilityIdentifier("hanlin-rich-document-arrange")
+                    .disabled(controller.isCommitting)
                 }
                 if document.parts.contains(where: { if case .markdown = $0.payload { true } else { false } }) {
                     Button {
-                        textDrafts = Dictionary(uniqueKeysWithValues: document.parts.compactMap { part in
-                            if case .markdown(let text) = part.payload { return (part.id, text) }
-                            return nil
-                        })
-                        editingText = true
+                        afterPendingInput {
+                            textDrafts = Dictionary(uniqueKeysWithValues: document.parts.compactMap { part in
+                                if case .markdown(let text) = part.payload { return (part.id, text) }
+                                return nil
+                            })
+                            editingText = true
+                        }
                     } label: { localized("Edit text") }
                     .accessibilityIdentifier("hanlin-rich-document-edit-text")
+                    .disabled(controller.isCommitting)
                 }
             }
             if document.source.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
@@ -157,17 +190,29 @@ public struct HanlinRichDocumentEditor: View {
                     Label { localized("Rich content") } icon: { Image(systemName: "doc.richtext") }
                 } description: { localized("Add text, checklists, cards, tables, charts or forms.") }
             } else {
-                HanlinRichDocumentView(document: document, onChange: { document = $0 }, perform: perform)
+                HanlinRichDocumentView(document: document, controller: controller, onChange: { document = $0 }, perform: perform)
             }
             if let error { localized(error).font(.callout).foregroundStyle(.red).accessibilityIdentifier("hanlin-rich-editor-error") }
         }
         .sheet(item: $insertion) { template in
             HanlinRichDocumentInsertion(template: template, actions: actions) { input in
-                document = try HanlinRichDocumentAuthoring.appending(template, input: input, to: document)
+                try await controller.commitPendingChanges()
+                let next = try HanlinRichDocumentAuthoring.appending(template, input: input, to: document)
+                document = next
+                try controller.replaceDocument(next)
             }
         }
         .sheet(isPresented: $editingText) { textEditorSheet }
         .sheet(isPresented: $arrangingContent) { arrangementSheet }
+    }
+
+    private func afterPendingInput(_ action: @escaping @MainActor () throws -> Void) {
+        Task { @MainActor in
+            do {
+                try await controller.commitPendingChanges()
+                try action(); error = nil
+            } catch { self.error = error.localizedDescription }
+        }
     }
 
     private var textEditorSheet: some View {
@@ -196,7 +241,7 @@ public struct HanlinRichDocumentEditor: View {
                     }
                     ToolbarItem(placement: .confirmationAction) {
                         Button {
-                            do {
+                            afterPendingInput {
                                 var next = document
                                 next.plainText = document.plainTextBase
                                 // Preserve rich programs, field state and the original
@@ -216,9 +261,12 @@ public struct HanlinRichDocumentEditor: View {
                                 }
                                 next.source = sections.joined(separator: "\n")
                                 next = try next.updatingSnapshot(next.snapshot)
-                                _ = try next.encodedJSON(); document = next; editingText = false; error = nil
-                            } catch { self.error = error.localizedDescription }
+                                _ = try next.encodedJSON(); document = next
+                                try controller.replaceDocument(next)
+                                editingText = false; error = nil
+                            }
                         } label: { localized("Save") }
+                        .disabled(controller.isCommitting)
                     }
                 }
             }
@@ -264,7 +312,7 @@ public struct HanlinRichDocumentEditor: View {
                     }
                     ToolbarItem(placement: .confirmationAction) {
                         Button {
-                            do {
+                            afterPendingInput {
                                 var next = document
                                 next.source = partDrafts.map { part in
                                     switch part.payload {
@@ -274,9 +322,12 @@ public struct HanlinRichDocumentEditor: View {
                                     }
                                 }.joined(separator: "\n")
                                 if partDrafts.isEmpty { next.plainText = ""; next.snapshot.values = [:] }
-                                _ = try next.encodedJSON(); document = next; arrangingContent = false; error = nil
-                            } catch { self.error = error.localizedDescription }
+                                _ = try next.encodedJSON(); document = next
+                                try controller.replaceDocument(next)
+                                arrangingContent = false; error = nil
+                            }
                         } label: { localized("Save") }
+                        .disabled(controller.isCommitting)
                         .accessibilityIdentifier("hanlin-rich-arrange-save")
                     }
                 }
@@ -291,7 +342,7 @@ private struct HanlinRichDocumentInsertion: View {
     private struct Row: Identifiable { let id: Int; var label = ""; var value = "" }
     let template: HanlinRichDocumentTemplate
     let actions: [HanlinRichDocumentAction]
-    let insert: (HanlinRichDocumentTemplateInput) throws -> Void
+    let insert: @MainActor (HanlinRichDocumentTemplateInput) async throws -> Void
     @Environment(\.dismiss) private var dismiss
     @State private var title = ""
     @State private var content = ""
@@ -300,6 +351,7 @@ private struct HanlinRichDocumentInsertion: View {
     @State private var firstColumn = ""
     @State private var secondColumn = ""
     @State private var error: String?
+    @State private var isSaving = false
 
     var body: some View {
         NavigationStack {
@@ -364,10 +416,14 @@ private struct HanlinRichDocumentInsertion: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button { dismiss() } label: { localized("Cancel") }
+                        .disabled(isSaving)
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button {
-                        do {
+                        Task { @MainActor in
+                          isSaving = true
+                          defer { isSaving = false }
+                          do {
                             let body: String
                             if [.checklist, .form].contains(template) {
                                 body = rows.map(\.label).joined(separator: "\n")
@@ -376,17 +432,20 @@ private struct HanlinRichDocumentInsertion: View {
                                     .map { $0.label + " | " + $0.value }.joined(separator: "\n")
                             } else { body = content }
                             let heading = template == .table ? firstColumn + " | " + secondColumn : title
-                            try insert(.init(title: heading, content: body,
+                            try await insert(.init(title: heading, content: body,
                                 action: actions.first { $0.id == actionID },
                                 editLabel: String(localized: "Edit content", bundle: HanlinLocalization.bundle)))
                             dismiss()
-                        } catch { self.error = error.localizedDescription }
+                          } catch { self.error = error.localizedDescription }
+                        }
                     } label: { localized("Add") }
+                    .disabled(isSaving)
                     .accessibilityIdentifier("hanlin-rich-insert-confirm")
                 }
             }
         }
         .frame(minWidth: 320, minHeight: 360)
+        .interactiveDismissDisabled(isSaving)
     }
 }
 
