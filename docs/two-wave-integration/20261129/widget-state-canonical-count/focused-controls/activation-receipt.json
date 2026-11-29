@@ -1,0 +1,273 @@
+{
+  "CIWT": "/mnt/development/projects/worktrees/hanlin-ci-1aef1ec1-20261128",
+  "checkout": {
+    "argv": [
+      "runuser",
+      "-u",
+      "chatgpt-agent",
+      "--",
+      "git",
+      "-c",
+      "gc.auto=0",
+      "-c",
+      "maintenance.auto=false",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-ci-1aef1ec1-20261128",
+      "checkout",
+      "--detach",
+      "96cbec4aa6c081c3a9f280fa6c2d60800e65f6c7"
+    ],
+    "returncode": 0,
+    "stderr": "HEAD is now at 96cbec4aa Retain canonical widget state correction evidence\n",
+    "stdout": ""
+  },
+  "checkoutInvocations": 1,
+  "commonConfigBefore": {
+    "bytes": 6607,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-widget-state-canonical-count-owned-r1/focused48-activation-r1/common-config.before",
+    "sha256": "e86484db06633c5bfc074cf1e2db29b634ae9d39cc1ff181d1ec6d1b0408d2a0"
+  },
+  "commonRefsBefore": {
+    "bytes": 102420,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-widget-state-canonical-count-owned-r1/focused48-activation-r1/refs.before.txt",
+    "sha256": "a4cf234010964fa34fe85bcbbea85464b3bc2c7ca71295e1dfb046ff6e8d7adf"
+  },
+  "consumerGuardBefore": {
+    "errors": [],
+    "matches": []
+  },
+  "consumerGuardImmediatelyBeforeCheckout": {
+    "errors": [],
+    "matches": []
+  },
+  "deltaExact": true,
+  "environmentProbe": {
+    "bytes": 1440,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-widget-state-canonical-count-owned-r1/focused48-activation-r1/interpreter-probe.json",
+    "sha256": "2488ae4f6ce02c8ea7041ee2d390227e2bbf8fc35d3f9ba34c52063ddaf65ef3"
+  },
+  "finishedAt": "2026-11-29T11:10:01.671036+00:00",
+  "freeAfterPreparation": 852348928,
+  "freeBefore": 857321472,
+  "freeImmediatelyBeforeCheckout": 852389888,
+  "freeImmediatelyBeforeLaunch": 852361216,
+  "gitDir": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-ci-1aef1ec1-20261128",
+  "launch": {
+    "bytes": 1376,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-widget-state-canonical-count-owned-r1/focused48-activation-r1/launch.json",
+    "sha256": "5c180271c6de7ea0e38dba2b5ee51aae68f6de320df84249cb63e0ef2e395a24"
+  },
+  "lockPathsChecked": [
+    "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-ci-1aef1ec1-20261128/index.lock",
+    "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-ci-1aef1ec1-20261128/HEAD.lock",
+    "/mnt/development/projects/git-mirrors/hanlin-ai.git/index.lock",
+    "/mnt/development/projects/git-mirrors/hanlin-ai.git/packed-refs.lock",
+    "/mnt/development/projects/git-mirrors/hanlin-ai.git/config.lock"
+  ],
+  "pgid": 4178051,
+  "pid": 4178051,
+  "preCheckoutReceipt": {
+    "bytes": 9826,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-widget-state-canonical-count-owned-r1/focused48-activation-r1/pre-checkout-guards.json",
+    "sha256": "a8e1d40cc831926cd41c3b763f8d55e7890d1229b9e25e9412fe448da98b4df8"
+  },
+  "priorGitMetadata": [
+    {
+      "binding": {
+        "bytes": 66,
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-widget-state-canonical-count-owned-r1/focused48-activation-r1/prior-git/HEAD",
+        "sha256": "02bbbbf4161de8d257fca981106991aa8fcf8e52106c5c632ad388a5cfb31ec2"
+      },
+      "original": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-ci-1aef1ec1-20261128/HEAD",
+      "stat": {
+        "device": 2064,
+        "exists": true,
+        "gid": 1002,
+        "inode": 6049870,
+        "mode": "0o664",
+        "mtimeNS": "1795934605426692623",
+        "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-ci-1aef1ec1-20261128/HEAD",
+        "uid": 1002
+      }
+    },
+    {
+      "binding": {
+        "bytes": 3928086,
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-widget-state-canonical-count-owned-r1/focused48-activation-r1/prior-git/index",
+        "sha256": "80e98abfb2984ba0910afe4b8c0357f1aaaaf062a6ca56f25b7093b3fc269f58"
+      },
+      "original": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-ci-1aef1ec1-20261128/index",
+      "stat": {
+        "device": 2064,
+        "exists": true,
+        "gid": 1002,
+        "inode": 6049890,
+        "mode": "0o664",
+        "mtimeNS": "1795935612403051272",
+        "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-ci-1aef1ec1-20261128/index",
+        "uid": 1002
+      }
+    },
+    {
+      "binding": {
+        "bytes": 82,
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-widget-state-canonical-count-owned-r1/focused48-activation-r1/prior-git/config.worktree",
+        "sha256": "3d99a66c75b1dc4cc16501fcc80895a021ecda8892b3bf2925d783c503d42a1b"
+      },
+      "original": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-ci-1aef1ec1-20261128/config.worktree",
+      "stat": {
+        "device": 2064,
+        "exists": true,
+        "gid": 1002,
+        "inode": 6049859,
+        "mode": "0o664",
+        "mtimeNS": "1795933208863299159",
+        "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-ci-1aef1ec1-20261128/config.worktree",
+        "uid": 1002
+      }
+    },
+    {
+      "binding": {
+        "bytes": 11,
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-widget-state-canonical-count-owned-r1/focused48-activation-r1/prior-git/info/sparse-checkout",
+        "sha256": "6db3cfd70d418cff9f675d8d8bb87bac7dde90de66a0a52786a2ad90613e1b16"
+      },
+      "original": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-ci-1aef1ec1-20261128/info/sparse-checkout",
+      "stat": {
+        "device": 2064,
+        "exists": true,
+        "gid": 1002,
+        "inode": 6077547,
+        "mode": "0o664",
+        "mtimeNS": "1795933209317866882",
+        "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-ci-1aef1ec1-20261128/info/sparse-checkout",
+        "uid": 1002
+      }
+    },
+    {
+      "binding": {
+        "bytes": 6,
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-widget-state-canonical-count-owned-r1/focused48-activation-r1/prior-git/commondir",
+        "sha256": "340ddcb67a6204f742cd1e28e5b462622dde7daaa8ee36001897196aacdc6d47"
+      },
+      "original": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-ci-1aef1ec1-20261128/commondir",
+      "stat": {
+        "device": 2064,
+        "exists": true,
+        "gid": 1002,
+        "inode": 6046588,
+        "mode": "0o644",
+        "mtimeNS": "1795825629066579650",
+        "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-ci-1aef1ec1-20261128/commondir",
+        "uid": 1002
+      }
+    },
+    {
+      "binding": {
+        "bytes": 69,
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-widget-state-canonical-count-owned-r1/focused48-activation-r1/prior-git/gitdir",
+        "sha256": "0d91ad3dd339d21e2d73efeda3b05bd3ceee2a2c20776dba3fe19f644e97d128"
+      },
+      "original": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-ci-1aef1ec1-20261128/gitdir",
+      "stat": {
+        "device": 2064,
+        "exists": true,
+        "gid": 1002,
+        "inode": 6046586,
+        "mode": "0o644",
+        "mtimeNS": "1795825629066397729",
+        "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-ci-1aef1ec1-20261128/gitdir",
+        "uid": 1002
+      }
+    }
+  ],
+  "priorSource": {
+    "bytes": 848170,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-widget-state-canonical-count-owned-r1/focused48-activation-r1/prior-source-before-checkout.json.gz",
+    "present": 6191,
+    "rawBytes": 5065215,
+    "rawSHA256": "4ea88fdf8314a2d9224a4b4481a5f99b2b3d425170ed8413b1493adf9f0649dd",
+    "sha256": "ccd2e29b2e00381dc02f0b59a5c1f5d745b96eca57db26d1dbce67cb575e06b6",
+    "tracked": 20478
+  },
+  "processStartTicks": "747767349",
+  "pythonEnvironment": {
+    "environment": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": null,
+      "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/snap/bin",
+      "PYTHONDONTWRITEBYTECODE": null,
+      "PYTHONHASHSEED": null,
+      "PYTHONPATH": null
+    },
+    "gid": 1002,
+    "pythonBytes": 7845048,
+    "pythonInvocation": "/usr/bin/python3",
+    "pythonRealPath": "/usr/bin/python3.12",
+    "pythonSHA256": "c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960",
+    "pythonVersion": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "uid": 1002,
+    "yamlFile": "/usr/lib/python3/dist-packages/yaml/__init__.py",
+    "yamlSHA256": "6e1974e6a49e3bed59c654918c6aef9769bd9eb5dbd67f7e1906ad4cdd0caea7",
+    "yamlVersion": "6.0.1"
+  },
+  "releasedAdmission": {
+    "bytes": 6689,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-widget-state-canonical-count-owned-r1/focused48-activation-r1/released-admission.json",
+    "sha256": "8719d59b10b92d6177737234a5394204d6b7b54b69819152a27548afd5f5504e"
+  },
+  "resourcesBefore": [
+    {
+      "device": 2064,
+      "exists": true,
+      "gid": 1002,
+      "inode": 6077574,
+      "mode": "0o2755",
+      "mtimeNS": "1795825665739792202",
+      "path": "/mnt/development/projects/worktrees/hanlin-ci-1aef1ec1-20261128/build",
+      "uid": 1002
+    },
+    {
+      "exists": false,
+      "path": "/mnt/development/projects/worktrees/hanlin-ci-1aef1ec1-20261128/Scripts/Expo/node_modules"
+    },
+    {
+      "exists": false,
+      "path": "/mnt/development/projects/worktrees/hanlin-ci-1aef1ec1-20261128/Scripts/NativeScript/node_modules"
+    },
+    {
+      "exists": false,
+      "path": "/mnt/development/projects/worktrees/hanlin-ci-1aef1ec1-20261128/.venv-ci"
+    },
+    {
+      "device": 2064,
+      "exists": true,
+      "gid": 1002,
+      "inode": 5923806,
+      "mode": "0o2755",
+      "mtimeNS": "1795908193555630525",
+      "path": "/mnt/development/projects/worktrees/hanlin-ci-1aef1ec1-20261128/Scripts/CI/Tests/__pycache__",
+      "uid": 1002
+    },
+    {
+      "device": 2064,
+      "exists": true,
+      "gid": 1002,
+      "inode": 6077552,
+      "mode": "0o2755",
+      "mtimeNS": "1795934609479313180",
+      "path": "/mnt/development/projects/worktrees/hanlin-ci-1aef1ec1-20261128/Scripts/ProductSplit/__pycache__",
+      "uid": 1002
+    }
+  ],
+  "rootReview": {
+    "bytes": 3015,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-widget-state-canonical-focused48-release-r1/receipt.json",
+    "sha256": "0f9d4025433e2e8e73e3ccbc682a1766205f31d0aad2f62100f616d2ff321a92"
+  },
+  "schema": 1,
+  "source": "96cbec4aa6c081c3a9f280fa6c2d60800e65f6c7",
+  "startedAt": "2026-11-29T11:09:55.582597+00:00",
+  "status": "LAUNCHED_ONCE",
+  "testControllerLaunches": 1
+}

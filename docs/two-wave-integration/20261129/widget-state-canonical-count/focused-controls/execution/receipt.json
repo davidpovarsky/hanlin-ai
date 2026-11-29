@@ -1,0 +1,64 @@
+{
+  "command": [
+    "runuser",
+    "-u",
+    "chatgpt-agent",
+    "--",
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Scripts/CI/Tests",
+    "-p",
+    "test_widget_*.py",
+    "-k",
+    "WidgetStateEvidenceControls",
+    "-k",
+    "WidgetResponseWriterControls",
+    "-k",
+    "WidgetFixtureProducerControls",
+    "-k",
+    "WidgetVoiceOverEvidenceControls",
+    "-v"
+  ],
+  "commandSeconds": 0.8790258979424834,
+  "exitCode": 0,
+  "finishedAt": "2026-11-29T11:10:04.640141+00:00",
+  "headAfter": "96cbec4aa6c081c3a9f280fa6c2d60800e65f6c7",
+  "imposedTestTimeout": null,
+  "nativeInvocations": 0,
+  "scope": "Three affected Python modules, including the shared VoiceOver reader; synthetic observer/fixture controls are not native WidgetKit acceptance.",
+  "source": "96cbec4aa6c081c3a9f280fa6c2d60800e65f6c7",
+  "sourceAfter": {
+    "bytes": 849299,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/widget-state-canonical-count-focused48-96cbec4a-r1/source-after.json.gz",
+    "present": 6191,
+    "rawBytes": 5072511,
+    "rawSHA256": "0e370205233a3c09478c761db709c85174081844fca0d96a4ccff52624c11cc0",
+    "sha256": "17a4f2ae62db99a5530b41df40a97ca9ae0304cc2d09bf109230c649b5d5197b",
+    "tracked": 20511
+  },
+  "sourceBefore": {
+    "bytes": 849299,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/widget-state-canonical-count-focused48-96cbec4a-r1/source-before.json.gz",
+    "present": 6191,
+    "rawBytes": 5072511,
+    "rawSHA256": "0e370205233a3c09478c761db709c85174081844fca0d96a4ccff52624c11cc0",
+    "sha256": "17a4f2ae62db99a5530b41df40a97ca9ae0304cc2d09bf109230c649b5d5197b",
+    "tracked": 20511
+  },
+  "sourceBeforeAfterExact": true,
+  "startedAt": "2026-11-29T11:10:01.708524+00:00",
+  "status": "PASS",
+  "statusAfter": "",
+  "stderr.log": {
+    "bytes": 9592,
+    "sha256": "0c83d3bcd292af60ef637d799ff73c9269fa948e99e3a14ca5323ee076a451b3"
+  },
+  "stdout.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "testCommandInvocations": 1
+}

@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "runuser",
+    "-u",
+    "chatgpt-agent",
+    "--",
+    "git",
+    "-c",
+    "gc.auto=0",
+    "-c",
+    "maintenance.auto=false",
+    "-C",
+    "/mnt/development/projects/worktrees/hanlin-ci-1aef1ec1-20261128",
+    "checkout",
+    "--detach",
+    "96cbec4aa6c081c3a9f280fa6c2d60800e65f6c7"
+  ],
+  "returncode": 0,
+  "stderr": "HEAD is now at 96cbec4aa Retain canonical widget state correction evidence\n",
+  "stdout": ""
+}

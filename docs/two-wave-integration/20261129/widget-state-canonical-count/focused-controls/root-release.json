@@ -1,0 +1,51 @@
+{
+  "addedMethodDefinitions": 1,
+  "admissionTemplate": {
+    "bytes": 6433,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-widget-state-canonical-count-owned-r1/focused48-plan-r1/admission.template.json",
+    "sha256": "df42e20bb12846f556fd52f919d0dea01aee413999c6f52fd6928c7b13dfebd6"
+  },
+  "allThreeOriginalControllerFunctionsExact": true,
+  "atUTC": "2026-11-29T11:05:52.715285+00:00",
+  "candidatePayloadsVerified": 30,
+  "controller": {
+    "bytes": 4313,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-widget-state-canonical-count-owned-r1/focused48-plan-r1/controller.py",
+    "sha256": "7f373d825ae2cfc20fcbc4d95a9994f526fd69d4474ac7b3d284b266ac262dee"
+  },
+  "minimumFreeBytes": 640000000,
+  "original33RelativeOrderExact": true,
+  "originalGitTimeoutSeconds": 15,
+  "originalMethodBodiesPreserved": 47,
+  "originalTestTimeout": null,
+  "permission": "W2 may perform the one ordinary detached CIWT checkout and one original focused48 controller execution after all frozen fresh admission guards; seal concrete released admission and launch once. No publication or native acceptance is released.",
+  "planManifest": {
+    "bytes": 1899,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-widget-state-canonical-count-owned-r1/focused48-plan-r1/MANIFEST.json",
+    "sha256": "9ac3250230b1bfb48dd56f38a00203e34a2250a3be4372abae018506b47a322f"
+  },
+  "planPayloadsVerified": 10,
+  "preExecutionRequirements": [
+    "Fresh root release and unused output/launch marker.",
+    "Fresh no-consumer/lock check for CIWT; preserve its prior branch, HEAD, sparse rules and working resources.",
+    "Revalidate clean1fc CIWT and exact1fc\u219296cb two-source/33-proof path delta; ordinary detached checkout only after root release.",
+    "Keep every non-doc tracked file physically present and Git-exact; preserve the original all-tracked before/after snapshot helper without a sparse exception expansion.",
+    "Revalidate observed UID1002 Python3.12/PyYAML6.0.1 invocation, binary/package identities and inherited environment.",
+    "Launch the unchanged controller lineage detached once; do not place its tests inside a synchronous Sentinel60s wrapper or add a test deadline.",
+    "Retain complete sourceBefore/sourceAfter, raw stdout/stderr, exact48 identities/outcomes/skips and process/command timing; compare all before/after rows."
+  ],
+  "proof": "96cbec4aa6c081c3a9f280fa6c2d60800e65f6c7",
+  "proofPathsVerified": 33,
+  "schema": 1,
+  "selectedDefinitions": 48,
+  "source": "f14d1edda969b0e1a2cadb4c940a9fb744f0796a",
+  "sourcePaths": [
+    "Scripts/CI/Tests/test_widget_state_observer.py",
+    "Scripts/ProductSplit/observe_widget_state.py"
+  ],
+  "staticClosureActualGitPaths": 27,
+  "status": "EXACT_STATE_SOURCE_PROOF_AND_ORIGINAL_FOCUSED48_CONTROLLER_REVIEWED",
+  "testsExecutedByThisReview": 0,
+  "trackedTargetPaths": 20511,
+  "wholeControllerForwardInverseExact": true
+}
