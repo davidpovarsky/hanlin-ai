@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "status": "QUALIFIED_ACTUAL_FAILURE_WITH_SIX_METHOD_PASS_AND_THREE_REUSED_METHOD_PASS",
+  "origin": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "runID": 46306224541,
+    "runAttempt": 1,
+    "jobID": 141482085159,
+    "sourceCommit": "e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815",
+    "artifactID": 15327946464,
+    "artifact": {
+      "bytes": 866878,
+      "sha256": "81e167a8834d6a39560a79335fdf03a97e49fec6fe7626bbd7fc514a6f6c4bb9"
+    }
+  },
+  "wholeOriginals": {
+    "gitBlob": "473a362676682cec85cdd73440a34fc0f951d489",
+    "bytes": 7390358,
+    "sha256": "9a9c482178a4550afe519294064121762d42f8d45032df334db83c713bb01774",
+    "selectedOriginals": 128,
+    "selectedOriginalBytes": 4631457,
+    "all129ZIPMembersPreserved": true,
+    "wholeZIPBase64Included": true
+  },
+  "primaryJobLog": {
+    "gitBlob": "0f0392fadccd7e8aa52c25c01df237ac98ae7216",
+    "bytes": 258786,
+    "sha256": "84142c8945be88ffd86df1450f0a1abb07732cacf8690991a5ccb941ce9ccf8d"
+  },
+  "primaryMetadata": {
+    "gitBlob": "d384fd2c76620922520d9bcdbb9d8662258a224f",
+    "bytes": 8207,
+    "sha256": "c62d1e90d3a921af81bc64fd61fe2bb3d2d759489f144322cf6fdf5e81ad4299"
+  },
+  "literalFailure": {
+    "message": "SDK upstream/compiler/engine contract changed: engines",
+    "ownerMessage": "Original command failed: admit-original-host191",
+    "phase": "prepare",
+    "prepare": {
+      "path": "app-split-evidence/composition-prepare.receipt.json",
+      "bytes": 98911,
+      "sha256": "46c467c06ff562afa653f1b12ae2144ed06f5b4a2f73f92df1153fa8fab9c447"
+    },
+    "subphase": {
+      "path": "app-split-evidence/composition-host-reuse.receipt.json",
+      "bytes": 14258,
+      "sha256": "1a1a2579091ec32fa442381f9e382261f661573fd5389f57277b7d606b25a716"
+    },
+    "log": {
+      "path": "app-split-evidence/composition-host-reuse-admit-original-host191.log",
+      "bytes": 1622,
+      "sha256": "7edb266ca217a8001c049aa5230d097e919ac69c657eab53964f19959529b74b"
+    },
+    "command": {
+      "path": "app-split-evidence/composition-host-reuse-admit-original-host191.command.json",
+      "bytes": 966,
+      "sha256": "8376cbc5be626624f6b35f0f8ec03eaf365348d422ee679579508282ca350cdc"
+    },
+    "failureExitCode": 1,
+    "overallConclusion": "failure",
+    "allKnownGroupsClosed": true,
+    "prepareDirectCalls": 31,
+    "reuseDirectCalls": 15,
+    "totalDirectCalls": 46,
+    "failedOwnedCalls": 1,
+    "signals": 0
+  },
+  "scopes": {
+    "inputs": {
+      "status": "PASS_CURRENT_INPUTS",
+      "receipt": {
+        "path": "app-split-evidence/composition-inputs.receipt.json",
+        "bytes": 153881,
+        "sha256": "6491270418138725b4a756b91142202c0ad9a0de57274aba1e54d41b380d2f6e"
+      },
+      "genuineNineteenPackageGeneration": {
+        "path": "app-split-evidence/composition-current-package-generation.json",
+        "bytes": 2529,
+        "sha256": "7a201be8ce29113d0121c607e07b7615c45d62927a0de3b396d9f1c444773cc8"
+      }
+    },
+    "sixRegressions": {
+      "status": "EXECUTED_METHOD_PASS",
+      "methods": [
+        "test_actual_runtime_drift_refuses_reuse",
+        "test_changed_sdk_dependency_fingerprint_has_no_fresh_test_fallback",
+        "test_original_archive_policy_refusal_cannot_be_reported_as_reuse",
+        "test_original_documentation_policy_allows_only_named_provenance_change",
+        "test_original_sdk_policy_rejects_changed_javascript_even_with_new_fingerprint",
+        "test_source_drift_refuses_reuse_before_archive_validation"
+      ],
+      "methodCount": 6,
+      "log": {
+        "path": "app-split-evidence/composition-host-reuse-explicit-reuse-six-regressions.log",
+        "bytes": 1300,
+        "sha256": "ab2ae87a966332161c268b62a69fcaa1da248e3ee6e8b1895cc8dfcf1bc69766"
+      },
+      "command": {
+        "path": "app-split-evidence/composition-host-reuse-explicit-reuse-six-regressions.command.json",
+        "bytes": 820,
+        "sha256": "3732607a119c6c81fb65ebaea63d8268d0d9baa603e3caa4b9c5e076346c8f44"
+      },
+      "commandExitCode": 0,
+      "pgid": 7018,
+      "positiveClosed": true,
+      "signals": [],
+      "elapsedTestSeconds": 0.018,
+      "testBody": {
+        "path": "Scripts/Runtime/Tests/test_host191_verified_reuse.py",
+        "bytes": 6808,
+        "sha256": "5019582729a5ff18a4ed74ae3ab731e4cb028029e95b000caae7f44e82801752",
+        "gitBlob": "d864321c0d1d4a48b1212f8c18bb19e01f586862"
+      },
+      "helper": {
+        "path": "Scripts/Runtime/host191_verified_reuse.py",
+        "bytes": 33124,
+        "sha256": "2e1dd0cb81e4d08339a8f8315d0ddd4be8c626512fad800ae2781eb6718af916",
+        "gitBlob": "e1f83d346a3cb5f65046ec1aba583d9bdcec7df0"
+      },
+      "runtime": {
+        "implementation": "cpython",
+        "macOS": "27.0.1",
+        "macOSBuild": "26A434",
+        "machine": "arm64",
+        "platform": "darwin",
+        "python": [
+          3,
+          12,
+          10
+        ]
+      },
+      "reuseEligibility": "Only the same method body and its unchanged tested declarations/fixtures/runtime; no automatic credit for a new provenance policy."
+    },
+    "threeArchiveRegressions": {
+      "status": "REUSED_ORIGINAL_THREE_METHOD_PASS",
+      "receipt": {
+        "path": "app-split-evidence/composition-packaging-three-method-reuse.json",
+        "bytes": 4886,
+        "sha256": "ada3110e019a990069a2538f42b0a5690bdae4c22921dbf632a915a5b1c3d954"
+      },
+      "methods": [
+        "test_extract_reexport_preserves_every_unix_member_and_archive_digest",
+        "test_extract_restores_directory_modes_independently_of_umask",
+        "test_directory_mode_restoration_failure_is_refused"
+      ],
+      "origin": {
+        "artifactID": 15326503308,
+        "jobID": 141470898712,
+        "repository": "davidpovarsky/hanlin-ai",
+        "runAttempt": 1,
+        "runID": "46302672551",
+        "sourceCommit": "956f499481e97c292242e9ecd103ef8d239985ed",
+        "sourceTree": "e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69"
+      },
+      "originalCommandExitCode": 1,
+      "originalOverallStatus": "FAIL",
+      "executedCurrentPackagingTests": false
+    },
+    "host191": {
+      "currentStatus": "REFUSED_AT_SDK_ENGINE_CONTRACT",
+      "executedCurrentHostTests": false,
+      "currentReusedAcceptance": false,
+      "historicalScope": "Original 2ae run46291525373 Host191/lifecycle7/relocatedCLI1 remains separately qualified. This failed current admission does not revoke that original pass or admit it here."
+    },
+    "foreground53": "NOT_RUN",
+    "currentLifetime5": "NOT_RUN",
+    "paired3": "NOT_RUN",
+    "currentNativeProductAcceptance": false
+  },
+  "diagnosis": {
+    "observedSourceCondition": "stage-sdk.mjs places graph.installation including command into engines; install-tooling.mjs records npm ci --prefix with the absolute run-specific tooling root. Both actual installation logs name different roots.",
+    "oldRoot": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46291525373-1/current-producer",
+    "currentRoot": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46306224541-1/current-producer",
+    "oldAndCurrentCounts": {
+      "expo": {
+        "files": 19603,
+        "packages": 639
+      },
+      "nativescript": {
+        "files": 5966,
+        "packages": 140
+      }
+    },
+    "scopeLimit": "Current staged miniapp-sdk.json is absent from the exact129-member failure artifact. The location field necessarily differs; whether it is the only difference is not observed. Complete original nested manifest recovery is a separate bounded read.",
+    "guardPreservation": "No validator or equality guard has been modified. No current Host credit, rerun, ref update or source activation."
+  },
+  "custody": {
+    "artifactFilesWritten": 0,
+    "wholeZIPGitCustody": true,
+    "readOnlyIntakeJob": "job_8baba7549e02",
+    "intakeElapsedSeconds": 8.78,
+    "minimumMemAvailable": 3512266752,
+    "ownedPGIDs": [
+      1540072,
+      1540249,
+      1540332
+    ],
+    "allPositiveClosed": true
+  }
+}

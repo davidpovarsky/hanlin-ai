@@ -1,0 +1,11 @@
+test_actual_runtime_drift_refuses_reuse (Scripts.Runtime.Tests.test_host191_verified_reuse.HostReuseTests.test_actual_runtime_drift_refuses_reuse) ... ok
+test_changed_sdk_dependency_fingerprint_has_no_fresh_test_fallback (Scripts.Runtime.Tests.test_host191_verified_reuse.HostReuseTests.test_changed_sdk_dependency_fingerprint_has_no_fresh_test_fallback) ... ok
+test_original_archive_policy_refusal_cannot_be_reported_as_reuse (Scripts.Runtime.Tests.test_host191_verified_reuse.HostReuseTests.test_original_archive_policy_refusal_cannot_be_reported_as_reuse) ... ok
+test_original_documentation_policy_allows_only_named_provenance_change (Scripts.Runtime.Tests.test_host191_verified_reuse.HostReuseTests.test_original_documentation_policy_allows_only_named_provenance_change) ... ok
+test_original_sdk_policy_rejects_changed_javascript_even_with_new_fingerprint (Scripts.Runtime.Tests.test_host191_verified_reuse.HostReuseTests.test_original_sdk_policy_rejects_changed_javascript_even_with_new_fingerprint) ... ok
+test_source_drift_refuses_reuse_before_archive_validation (Scripts.Runtime.Tests.test_host191_verified_reuse.HostReuseTests.test_source_drift_refuses_reuse_before_archive_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.018s
+
+OK

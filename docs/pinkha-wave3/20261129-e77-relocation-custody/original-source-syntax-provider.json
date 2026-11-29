@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "interpreter": "python3",
+  "sudo": false,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_c6aed347fcc540619a4dc5febbfd64a4/parse_hanlin_relocation_sources.py"
+  ],
+  "output": "{\"status\": \"PASS_AST_ONLY_NO_IMPORT_OR_EXECUTION\", \"python\": \"3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]\", \"sources\": [{\"path\": \"Scripts/Runtime/host191_verified_reuse.py\", \"bytes\": 40644, \"sha256\": \"2b8514cd2a21c60725f3973ebebe46c5e00d5c86fa9a1cfe98addc1e6ccbe7c9\", \"definitions\": 25}, {\"path\": \"Scripts/ProductSplit/sdk_mini_composition.py\", \"bytes\": 119598, \"sha256\": \"b872d9d1ffcd016087235826c346de68192fd45bd8629d8091365247c8e12cce\", \"definitions\": 30}, {\"path\": \"Scripts/Runtime/Tests/test_sdk_installation_relocation.py\", \"bytes\": 7044, \"sha256\": \"78ff20e5d30d5e25cc31cb206d9fe91af8d8134a0cee6f8159ab0121976d5dae\", \"definitions\": 1}], \"children\": 0, \"testsExecuted\": 0, \"time\": 1795987191.8792348}",
+  "duration": 0.09,
+  "returncode": 0
+}

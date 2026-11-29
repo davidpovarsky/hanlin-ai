@@ -1,0 +1,61 @@
+{
+  "schema": "pinkha-root-sdk-installation-prefix-review-v1",
+  "status": "PASS_SOURCE_READY_FOR_ONE_CURRENT_EXECUTION",
+  "parent": "e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815",
+  "tree": "48cfcd2cdde3ffae06b6197e08e22c85b626c589",
+  "wholeInverse": "f33132b0084031ff77cfa6a3ffa21beb62d2c676",
+  "primaryHandoff": "0b3b3bb48584445e4330bfded25e3b69c4fcbef8",
+  "sourceProof": [
+    {
+      "path": "Scripts/Runtime/host191_verified_reuse.py",
+      "splices": 6,
+      "wholeForwardAndInverse": true
+    },
+    {
+      "path": "Scripts/ProductSplit/sdk_mini_composition.py",
+      "splices": 8,
+      "wholeForwardAndInverse": true
+    },
+    {
+      "path": ".github/workflows/validate-app-split.yml",
+      "splices": 1,
+      "wholeForwardAndInverse": true
+    },
+    {
+      "path": "Scripts/ProductSplit/sdk_mini_composition_inputs.json",
+      "jsonOps": 17,
+      "semanticForward": true,
+      "wholeByteInverse": true
+    },
+    {
+      "path": "Scripts/Runtime/Tests/test_sdk_installation_relocation.py",
+      "addition": true,
+      "bytes": 7044
+    }
+  ],
+  "readyBinding": {
+    "selected": "70b2b20205c40e97b8fb5410688543ad86fd1855",
+    "bound": "278b6f15f468c8d2fb340edaf32536fab53acad8",
+    "bytes": 587895,
+    "sha256": "415633250e5246316d4c96cf3b2ce99e30bafa2b52fdc36cdfedf4a6fa3d8baa",
+    "onlyField": "ready false to true"
+  },
+  "meaning": "Exactly two authenticated npm installation-prefix operands may relocate in comparison-only copy; original validators and all other content/compiler/upstream fields stay exact. Full raw manifests retained before equality and copied even on failure.",
+  "preservedScopes": {
+    "oldPackagingMethods": 3,
+    "oldGuardMethods": 6,
+    "newRelocationMethodsPending": 1,
+    "Host191Reuse": "PENDING_CURRENT_SOURCE_RUNTIME_PAYLOAD_CHECKS",
+    "foreground53": "NOT_RUN",
+    "currentLifetime5": "NOT_RUN",
+    "paired3": "NOT_RUN"
+  },
+  "originalLimitsUnchanged": true,
+  "syntaxOnly": {
+    "gitBlob": "e0dcadbe61054add5dc506cf58d9fcc7385d8f6b",
+    "python": "3.12.3",
+    "noImport": true,
+    "noRuntimeTest": true
+  },
+  "reviewerCorrection": "Used declared byteOffset for controller/workflow and offsetUtf8 for helper; both complete inverses passed. No source change was needed."
+}

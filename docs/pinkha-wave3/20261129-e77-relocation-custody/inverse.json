@@ -1,0 +1,789 @@
+{
+  "schemaVersion": 1,
+  "repository": "davidpovarsky/hanlin-ai",
+  "baseCommit": "e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815",
+  "baseTree": "48cfcd2cdde3ffae06b6197e08e22c85b626c589",
+  "scope": "4M1A source-only direct child; no commit/ref/runtime action by author.",
+  "utf8Splices": 15,
+  "jsonOperations": 17,
+  "files": [
+    {
+      "path": "Scripts/Runtime/host191_verified_reuse.py",
+      "status": "M",
+      "before": {
+        "bytes": 33124,
+        "sha256": "2e1dd0cb81e4d08339a8f8315d0ddd4be8c626512fad800ae2781eb6718af916",
+        "gitBlob": "e1f83d346a3cb5f65046ec1aba583d9bdcec7df0",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 40644,
+        "sha256": "2b8514cd2a21c60725f3973ebebe46c5e00d5c86fa9a1cfe98addc1e6ccbe7c9",
+        "gitBlob": "f4609dd230da12dd0664e7066270133ffc1a642f",
+        "mode": "100644"
+      },
+      "wholeAfterPrimaryReadback": true,
+      "encoding": "UTF-8",
+      "operations": [
+        {
+          "label": "add_exact_installation_relocation_and_raw_custody",
+          "offsetUtf8": 17461,
+          "before": "def stage_members(stage, manifest):\n",
+          "after": "def sdk_installation_roots():\n    \"\"\"Bind installation locations to original commands and this exact owner role.\"\"\"\n    prior_name = \"app-split-evidence/composition-prepare.receipt.json\"\n    prior = json.loads(checked(original_file(prior_name), PINS[prior_name]))\n    old_root = \"/Users/runner/work/_temp/hanlin-sdk-mini-composition-46291525373-1/current-producer\"\n    for engine in (\"expo\", \"nativescript\"):\n        argv = [\"node\", \"Scripts/MiniApps/install-tooling.mjs\",\n                \"--engine=\" + engine, \"--ignore-scripts\"]\n        commands = [row for row in prior[\"commands\"] if row[\"argv\"] == argv]\n        require(len(commands) == 1 and commands[0][\"cwd\"] == old_root\n                and commands[0][\"exitCode\"] == 0 and commands[0][\"closed\"] is True\n                and commands[0][\"signals\"] == [],\n                \"Original exact npm producer/root/closure differs\")\n    run_id, attempt = os.environ[\"GITHUB_RUN_ID\"], os.environ[\"GITHUB_RUN_ATTEMPT\"]\n    require(all(value.isascii() and value.isdecimal() and int(value) > 0\n                for value in (run_id, attempt)) and run_id != ORIGIN[\"runID\"],\n            \"Fresh actual run/attempt identity required for SDK relocation\")\n    temporary = physical(Path(os.environ[\"RUNNER_TEMP\"]))\n    producer = physical(temporary / (\"hanlin-sdk-mini-composition-\" + run_id + \"-\" + attempt)\n                        / \"current-producer\")\n    workspace = physical(Path(os.environ[\"GITHUB_WORKSPACE\"]))\n    require(ROOT in (producer, workspace) and producer.is_dir(),\n            \"Current SDK producer must be the original controller's physical run role\")\n    return {\"originalProducer\": old_root, \"currentProducer\": str(producer),\n            \"originalRunID\": ORIGIN[\"runID\"], \"originalRunAttempt\": ORIGIN[\"runAttempt\"],\n            \"currentRunID\": run_id, \"currentRunAttempt\": attempt}\n\n\ndef same_sdk_after_installation_relocation(reader, original, current, roots):\n    \"\"\"Only two authenticated npm --prefix operands are location provenance.\"\"\"\n    require(set(original[\"engines\"]) == set(current[\"engines\"])\n            == {\"expo\", \"nativescript\", \"scriptwidget\"},\n            \"The exact original three SDK engines are required\")\n    before = copy.deepcopy(original)\n    relocations = []\n    for engine, folder in ((\"expo\", \"Expo\"), (\"nativescript\", \"NativeScript\")):\n        old_prefix = roots[\"originalProducer\"] + \"/Scripts/\" + folder\n        new_prefix = roots[\"currentProducer\"] + \"/Scripts/\" + folder\n        for prefix in (old_prefix, new_prefix):\n            value = PurePosixPath(prefix)\n            require(value.is_absolute() and str(value) == prefix\n                    and \"..\" not in value.parts,\n                    \"Installation prefix must be an exact canonical absolute path\")\n        expected = [\"npm\", \"ci\", \"--ignore-scripts\", \"--no-audit\", \"--no-fund\", \"--prefix\"]\n        old_command = original[\"engines\"][engine][\"installation\"][\"command\"]\n        new_command = current[\"engines\"][engine][\"installation\"][\"command\"]\n        require(old_prefix != new_prefix and old_command == expected + [old_prefix]\n                and new_command == expected + [new_prefix],\n                \"Only the exact original/current npm installation prefix may relocate\")\n        # Comparison-only copy. The two raw manifests and shipping bytes are never rewritten.\n        before[\"engines\"][engine][\"installation\"][\"command\"] = list(new_command)\n        relocations.append({\"engine\": engine, \"field\": \"installation.command[6]\",\n                            \"original\": old_prefix, \"current\": new_prefix})\n    changes = same_sdk_inputs(reader, before, current)\n    return {\"documentationChanges\": changes, \"installationRelocations\": relocations,\n            \"allOtherContractFieldsUnchanged\": True}\n\n\ndef retain_sdk_manifest_pair(old_bytes, current_bytes):\n    \"\"\"Retain raw complete objects before either contract comparison can refuse.\"\"\"\n    old_pin = {\"bytes\": 5272483,\n               \"sha256\": \"80204c5b4041bbcb1529cb2178fc402a4bc3f124ebf8649ee62bc79154deba57\"}\n    require(len(old_bytes) == old_pin[\"bytes\"]\n            and hashlib.sha256(old_bytes).hexdigest() == old_pin[\"sha256\"]\n            and len(current_bytes) <= 16 * 1024**2,\n            \"Whole original/current SDK manifests must be bounded and authenticated\")\n    destination = physical(Path(os.environ[\"SPLIT_EVIDENCE\"]) / \"host191-sdk-comparison\")\n    require(not destination.exists() and not destination.is_symlink(),\n            \"SDK comparison evidence must be create-only\")\n    files = {}\n    for role, data in ((\"original\", old_bytes), (\"current\", current_bytes)):\n        name = role + \".miniapp-sdk.original.json\"\n        files[role] = {\"name\": name, **create(destination / name, data)}\n    observation = {\"schemaVersion\": 1, \"status\": \"RAW_INPUTS_RETAINED_NOT_ADMITTED\",\n                   \"files\": files, \"originalHostRunID\": ORIGIN[\"runID\"],\n                   \"currentRunID\": os.environ[\"GITHUB_RUN_ID\"],\n                   \"currentRunAttempt\": os.environ[\"GITHUB_RUN_ATTEMPT\"],\n                   \"comparisonOnly\": True, \"historicalEvidenceRewritten\": False}\n    pin = create(destination / \"observation.json\",\n                 (json.dumps(observation, sort_keys=True, indent=2) + \"\\n\").encode())\n    return {\"receipt\": pin, **observation}\n\n\ndef stage_members(stage, manifest):\n",
+          "byteOffset": 17461
+        },
+        {
+          "label": "retain_current_manifest_bytes",
+          "offsetUtf8": 24108,
+          "before": "    manifest = json.loads(checked(stage / \"miniapp-sdk.json\",\n                                  reference(stage / \"miniapp-sdk.json\", 16 * 1024**2)))\n",
+          "after": "    current_manifest_bytes = checked(stage / \"miniapp-sdk.json\",\n                                     reference(stage / \"miniapp-sdk.json\", 16 * 1024**2))\n    manifest = json.loads(current_manifest_bytes)\n",
+          "byteOffset": 24108
+        },
+        {
+          "label": "bind_retain_then_compare_original_sdk",
+          "offsetUtf8": 24407,
+          "before": "        old_sdk = json.loads(previous.read(\"MiniAppSDK/miniapp-sdk.json\"))\n        changed_documents = same_sdk_inputs(reader, old_sdk, manifest)\n",
+          "after": "        old_manifest_bytes = previous.read(\"MiniAppSDK/miniapp-sdk.json\")\n        observation = retain_sdk_manifest_pair(old_manifest_bytes, current_manifest_bytes)\n        old_sdk = json.loads(old_manifest_bytes)\n        roots = sdk_installation_roots()\n        comparison = same_sdk_after_installation_relocation(reader, old_sdk, manifest, roots)\n        changed_documents = comparison[\"documentationChanges\"]\n",
+          "byteOffset": 24407
+        },
+        {
+          "label": "repeat_original_comparison_after_packing",
+          "offsetUtf8": 27508,
+          "before": "            same_sdk_inputs(reader, old_sdk, manifest)\n",
+          "after": "            require(same_sdk_after_installation_relocation(reader, old_sdk, manifest, roots)\n                    == comparison, \"SDK relocation proof changed during repacking\")\n",
+          "byteOffset": 27508
+        },
+        {
+          "label": "record_explicit_provenance_policy",
+          "offsetUtf8": 27944,
+          "before": "            \"stagedSDKBytes\": sum(row[\"bytes\"] for row in files.values()),\n",
+          "after": "            \"stagedSDKBytes\": sum(row[\"bytes\"] for row in files.values()),\n            \"sdkContractObservation\": observation,\n            \"installationProvenance\": {\"roots\": roots, **comparison},\n",
+          "byteOffset": 27944
+        },
+        {
+          "label": "verify_raw_contract_custody_and_exact_relocation",
+          "offsetUtf8": 35511,
+          "before": "        old_sdk = json.loads(before.read(\"MiniAppSDK/miniapp-sdk.json\"))\n        new_sdk = json.loads(after.read(\"MiniAppSDK/miniapp-sdk.json\"))\n        changes = same_sdk_inputs(reader, old_sdk, new_sdk)\n",
+          "after": "        old_bytes = before.read(\"MiniAppSDK/miniapp-sdk.json\")\n        new_bytes = after.read(\"MiniAppSDK/miniapp-sdk.json\")\n        old_sdk, new_sdk = json.loads(old_bytes), json.loads(new_bytes)\n        held = result[\"repacking\"][\"sdkContractObservation\"]\n        comparison_root = physical(Path(os.environ[\"SPLIT_EVIDENCE\"]) / \"host191-sdk-comparison\")\n        observation = json.loads(checked(comparison_root / \"observation.json\", held[\"receipt\"]))\n        require({key: value for key, value in held.items() if key != \"receipt\"} == observation\n                and observation[\"schemaVersion\"] == 1\n                and observation[\"status\"] == \"RAW_INPUTS_RETAINED_NOT_ADMITTED\"\n                and set(observation[\"files\"]) == {\"original\", \"current\"}\n                and observation[\"originalHostRunID\"] == ORIGIN[\"runID\"]\n                and observation[\"currentRunID\"] == os.environ[\"GITHUB_RUN_ID\"]\n                and observation[\"currentRunAttempt\"] == os.environ[\"GITHUB_RUN_ATTEMPT\"]\n                and observation[\"comparisonOnly\"] is True\n                and observation[\"historicalEvidenceRewritten\"] is False,\n                \"Raw SDK comparison custody differs\")\n        for role, data in ((\"original\", old_bytes), (\"current\", new_bytes)):\n            pin = observation[\"files\"][role]\n            require(pin[\"name\"] == role + \".miniapp-sdk.original.json\"\n                    and checked(comparison_root / pin[\"name\"], pin) == data,\n                    \"Raw old/current SDK object differs from its authenticated archive\")\n        roots = sdk_installation_roots()\n        comparison = same_sdk_after_installation_relocation(reader, old_sdk, new_sdk, roots)\n        require(result[\"repacking\"][\"installationProvenance\"] == {\"roots\": roots, **comparison},\n                \"Exact installation provenance proof differs\")\n        changes = comparison[\"documentationChanges\"]\n",
+          "byteOffset": 35511
+        }
+      ],
+      "wholeForwardAndReverse": "PASS"
+    },
+    {
+      "path": "Scripts/ProductSplit/sdk_mini_composition.py",
+      "status": "M",
+      "before": {
+        "bytes": 107075,
+        "sha256": "b574aa0a825e29ef06384176c47b7df329de0648bfe5dd51396e93490c93e85a",
+        "gitBlob": "a4e3ef068692fc23f6f061c15d8ae18f1c6d3b0c",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 119598,
+        "sha256": "b872d9d1ffcd016087235826c346de68192fd45bd8629d8091365247c8e12cce",
+        "gitBlob": "4cc2a203761131a263a28c2197926f252884d636",
+        "mode": "100644"
+      },
+      "wholeAfterPrimaryReadback": true,
+      "encoding": "UTF-8",
+      "operations": [
+        {
+          "label": "exact-direct-parent",
+          "byteOffset": 1329,
+          "before": "FAILED_REGRESSION_TREE = \"e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69\"\n",
+          "after": "FAILED_REGRESSION_TREE = \"e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69\"\nFAILED_SDK_ADMISSION = \"e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815\"\nFAILED_SDK_ADMISSION_TREE = \"48cfcd2cdde3ffae06b6197e08e22c85b626c589\"\n"
+        },
+        {
+          "label": "new-one-method-source-membership",
+          "byteOffset": 3163,
+          "before": "    \"Scripts/Runtime/Tests/test_host191_verified_reuse.py\",\n}",
+          "after": "    \"Scripts/Runtime/Tests/test_host191_verified_reuse.py\",\n    \"Scripts/Runtime/Tests/test_sdk_installation_relocation.py\",\n}"
+        },
+        {
+          "label": "bound-actual-failed-source",
+          "byteOffset": 10369,
+          "before": "            and value[\"failedRegressionTree\"] == FAILED_REGRESSION_TREE\n",
+          "after": "            and value[\"failedRegressionTree\"] == FAILED_REGRESSION_TREE\n            and value[\"failedSDKAdmissionCommit\"] == FAILED_SDK_ADMISSION\n            and value[\"failedSDKAdmissionTree\"] == FAILED_SDK_ADMISSION_TREE\n"
+        },
+        {
+          "label": "one-transparent-ancestry-generation",
+          "byteOffset": 17296,
+          "before": "def head_scope(original, value, owner):\n    identities = owner.run([\"git\", \"rev-parse\", \"HEAD\", \"HEAD^{tree}\",\n                            \"HEAD^1\", \"HEAD^1^{tree}\",\n                            \"HEAD^1^1\", \"HEAD^1^1^{tree}\",\n                            \"HEAD^1^1^1\", \"HEAD^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1\", \"HEAD^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1\", \"HEAD^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^2\", \"HEAD^1^1^1^1^1^2^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^1^2\"],\n                           \"composition-source-identities\", 30).read_text().splitlines()\n    require(len(identities) == 20 and identities[0] == os.environ[\"GITHUB_SHA\"]\n            and identities[2:4] == [FAILED_REGRESSION, FAILED_REGRESSION_TREE]\n            and identities[4:6] == [FAILED_PREPARATION, FAILED_PREPARATION_TREE]\n            and identities[6:8] == [SCHEMA_ROUTE, SCHEMA_ROUTE_TREE]\n            and identities[8:10] == [PREVIOUS_ROUTE, PREVIOUS_ROUTE_TREE]\n            and identities[10:12] == [value[\"sourceBaseCommit\"], value[\"sourceBaseTree\"]]\n            and identities[12:14] == [CURRENT_LIFETIME, CURRENT_LIFETIME_TREE]\n            and identities[14:16] == [PR23, value[\"pr23Tree\"]]\n            and identities[16:18] == [value[\"shippingCommit\"], value[\"shippingTree\"]]\n            and identities[18:] == [BASE, SDK],\n            \"Exact failed regression/preparation parents, all original route/source generations and merge parents required\")\n    raw = owner.run([\"git\", \"diff\", \"--no-renames\", \"--name-status\", identities[10], identities[0]],\n                    \"composition-exact-delta\", 30).read_text().splitlines()\n    expected = {row[\"status\"] + \"\\t\" + row[\"path\"] for row in value[\"changedPaths\"]}\n    require(len(raw) == len(expected) == len(value[\"changedPaths\"]) and set(raw) == expected\n            and {row[\"path\"] for row in value[\"changedPaths\"]} ==\n                ROUTE_PATHS | ARCHIVE_CORRECTION_PATHS | {WIDGET_SCHEMA},\n            \"Only the original finite route/schema plus lossless packaging and explicit reuse correction is allowed\")\n    require(not owner.run([\"git\", \"status\", \"--porcelain\", \"--untracked-files=normal\"],\n                          \"composition-initial-status\", 30).read_text().strip(),\n            \"The composition requires a clean fresh checkout\")\n    return {\"commit\": identities[0], \"tree\": identities[1], \"parent\": identities[2],\n            \"failedRegressionTree\": identities[3],\n            \"failedPreparationCommit\": identities[4], \"failedPreparationTree\": identities[5],\n            \"schemaRouteCommit\": identities[6], \"schemaRouteTree\": identities[7],\n            \"previousRouteCommit\": identities[8], \"previousRouteTree\": identities[9],\n            \"sourceBaseCommit\": identities[10], \"sourceBaseTree\": identities[11],\n            \"sourceBaseParents\": [identities[12], identities[14]],\n            \"currentLifetimeCommit\": identities[12], \"currentLifetimeTree\": identities[13],\n            \"pr23Commit\": identities[14], \"pr23Tree\": identities[15],\n            \"shippingCommit\": identities[16], \"shippingTree\": identities[17],\n            \"shippingParents\": identities[18:]}\n",
+          "after": "def head_scope(original, value, owner):\n    identities = owner.run([\"git\", \"rev-parse\", \"HEAD\", \"HEAD^{tree}\",\n                            \"HEAD^1\", \"HEAD^1^{tree}\",\n                            \"HEAD^1^1\", \"HEAD^1^1^{tree}\",\n                            \"HEAD^1^1^1\", \"HEAD^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1\", \"HEAD^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1\", \"HEAD^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^2\", \"HEAD^1^1^1^1^1^1^2^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^1^1^2\"],\n                           \"composition-source-identities\", 30).read_text().splitlines()\n    require(len(identities) == 22 and identities[0] == os.environ[\"GITHUB_SHA\"]\n            and identities[2:4] == [FAILED_SDK_ADMISSION, FAILED_SDK_ADMISSION_TREE]\n            and identities[4:6] == [FAILED_REGRESSION, FAILED_REGRESSION_TREE]\n            and identities[6:8] == [FAILED_PREPARATION, FAILED_PREPARATION_TREE]\n            and identities[8:10] == [SCHEMA_ROUTE, SCHEMA_ROUTE_TREE]\n            and identities[10:12] == [PREVIOUS_ROUTE, PREVIOUS_ROUTE_TREE]\n            and identities[12:14] == [value[\"sourceBaseCommit\"], value[\"sourceBaseTree\"]]\n            and identities[14:16] == [CURRENT_LIFETIME, CURRENT_LIFETIME_TREE]\n            and identities[16:18] == [PR23, value[\"pr23Tree\"]]\n            and identities[18:20] == [value[\"shippingCommit\"], value[\"shippingTree\"]]\n            and identities[20:] == [BASE, SDK],\n            \"Exact failed SDK admission/regression/preparation parents and all original route/source generations required\")\n    raw = owner.run([\"git\", \"diff\", \"--no-renames\", \"--name-status\", identities[12], identities[0]],\n                    \"composition-exact-delta\", 30).read_text().splitlines()\n    expected = {row[\"status\"] + \"\\t\" + row[\"path\"] for row in value[\"changedPaths\"]}\n    require(len(raw) == len(expected) == len(value[\"changedPaths\"]) and set(raw) == expected\n            and {row[\"path\"] for row in value[\"changedPaths\"]} ==\n                ROUTE_PATHS | ARCHIVE_CORRECTION_PATHS | {WIDGET_SCHEMA},\n            \"Only the original finite route/schema plus lossless packaging and explicit reuse correction is allowed\")\n    require(not owner.run([\"git\", \"status\", \"--porcelain\", \"--untracked-files=normal\"],\n                          \"composition-initial-status\", 30).read_text().strip(),\n            \"The composition requires a clean fresh checkout\")\n    return {\"commit\": identities[0], \"tree\": identities[1], \"parent\": identities[2],\n            \"failedSDKAdmissionTree\": identities[3],\n            \"failedRegressionCommit\": identities[4], \"failedRegressionTree\": identities[5],\n            \"failedPreparationCommit\": identities[6], \"failedPreparationTree\": identities[7],\n            \"schemaRouteCommit\": identities[8], \"schemaRouteTree\": identities[9],\n            \"previousRouteCommit\": identities[10], \"previousRouteTree\": identities[11],\n            \"sourceBaseCommit\": identities[12], \"sourceBaseTree\": identities[13],\n            \"sourceBaseParents\": [identities[14], identities[16]],\n            \"currentLifetimeCommit\": identities[14], \"currentLifetimeTree\": identities[15],\n            \"pr23Commit\": identities[16], \"pr23Tree\": identities[17],\n            \"shippingCommit\": identities[18], \"shippingTree\": identities[19],\n            \"shippingParents\": identities[20:]}\n"
+        },
+        {
+          "label": "three-method-scope-label",
+          "byteOffset": 61638,
+          "before": "\"scope\": \"Three original packaging methods only; six reuse guards execute separately.\"",
+          "after": "\"scope\": \"Three original packaging methods only; six original guard methods have a separate reuse join.\""
+        },
+        {
+          "label": "six-method-proof-and-raw-custody",
+          "byteOffset": 61747,
+          "before": "def reuse_current_host(original, native, owner, evidence, producer, producer_evidence, private, value):",
+          "after": "def reuse_host_guard_regressions(original, owner, evidence, producer, value, packaging_reference):\n    \"\"\"Reuse only six actual method passes whose exercised source closure is unchanged.\"\"\"\n    import ast\n    proof = value[\"hostGuardRegressionReuse\"]\n    origin = proof[\"origin\"]\n    require(origin[\"sourceCommit\"] == FAILED_SDK_ADMISSION\n            and origin[\"sourceTree\"] == FAILED_SDK_ADMISSION_TREE\n            and origin[\"runID\"] == \"46306224541\" and origin[\"runAttempt\"] == 1\n            and origin[\"jobID\"] == 141482085159 and origin[\"artifactID\"] == 15327946464\n            and proof[\"originalOverallStatus\"] == \"FAIL\",\n            \"Exact failed e77 run is required for its six actual method passes\")\n    expected_sources = {\n        \"Scripts/Runtime/Tests/test_host191_verified_reuse.py\": {\n            \"bytes\": 6808,\n            \"sha256\": \"5019582729a5ff18a4ed74ae3ab731e4cb028029e95b000caae7f44e82801752\",\n            \"gitBlob\": \"d864321c0d1d4a48b1212f8c18bb19e01f586862\",\n            \"mode\": \"100644\"\n        },\n        \"Scripts/Runtime/host_test_proof_sdk_mini.py\": {\n            \"bytes\": 29896,\n            \"sha256\": \"3f268aab18d79c80fbe14dc7f6c3251700bffeb7d4abe32a1fc8c0d4f28c7593\",\n            \"gitBlob\": \"f6bccf1acb599ed17990ae86e2916d0e082758dd\",\n            \"mode\": \"100644\"\n        },\n        \"Scripts/Runtime/runtime_host_archive.py\": {\n            \"bytes\": 11341,\n            \"sha256\": \"c446a8bcd0bebb30193eab35e6588662d9c989c4e656be020259a94428c0c8c6\",\n            \"gitBlob\": \"22e41aecb0e080c6c47af756f33a35b59929d531\",\n            \"mode\": \"100644\"\n        }\n    }\n    require(proof[\"sourceRows\"] == expected_sources,\n            \"Six-method original whole source identities changed\")\n    current_sources = {}\n    for name, pin in expected_sources.items():\n        observations = [file_identity(root / name, 1024**2, owner) for root in (ROOT, producer)]\n        require(all(all(row[key] == pin[key] for key in (\"bytes\", \"sha256\", \"gitBlob\", \"mode\"))\n                    for row in observations), \"Tested whole source changed: \" + name)\n        current_sources[name] = observations\n    expected_declarations = {\n        \"require\": {\n            \"bytes\": 80,\n            \"sha256\": \"c40d3ac8196e4ffcd6b0aab606bca6595c6543ec0f53f3274de08d4dd26b8445\"\n        },\n        \"same_sdk_inputs\": {\n            \"bytes\": 840,\n            \"sha256\": \"0e5edc2a8a2563547b80a9afb5f6d277f92108c13e0f66574a645f27a249d24b\"\n        },\n        \"current_admission\": {\n            \"bytes\": 1919,\n            \"sha256\": \"065551f4e43f2b0f50fdf721509eb0fa7ec15ed652b9aa410605686abb389d86\"\n        }\n    }\n    expected_prefix = {\"bytes\":5198,\"sha256\":\"f9a300825d5a9827f9e59744b375358e3090c082bdc6d5a936e3675df6daa644\"}\n    require(proof[\"testedDeclarations\"] == expected_declarations\n            and proof[\"modulePrefix\"] == expected_prefix,\n            \"Original six-method exercised closure pins changed\")\n    closure = []\n    for root in (ROOT, producer):\n        path = root / HOST_REUSE_HELPER\n        pin = file_identity(path, 1024**2, owner)\n        require({key: pin[key] for key in (\"bytes\", \"sha256\")} == value[\"fixedSources\"][HOST_REUSE_HELPER],\n                \"Current reviewed reuse helper differs\")\n        source = path.read_text()\n        require(file_identity(path, 1024**2, owner) == pin,\n                \"Reuse source changed during declaration authentication\")\n        nodes = [node for node in ast.parse(source).body if isinstance(node, ast.FunctionDef)]\n        selected = {}\n        for name in expected_declarations:\n            matches = [node for node in nodes if node.name == name]\n            require(len(matches) == 1, \"Ambiguous tested declaration: \" + name)\n            body = ast.get_source_segment(source, matches[0]).encode(\"utf-8\")\n            selected[name] = {\"bytes\": len(body), \"sha256\": hashlib.sha256(body).hexdigest()}\n        first_function = min(node.lineno for node in nodes)\n        module_prefix = \"\".join(source.splitlines(keepends=True)[:first_function - 1]).encode(\"utf-8\")\n        observed_prefix = {\"bytes\": len(module_prefix), \"sha256\": hashlib.sha256(module_prefix).hexdigest()}\n        require(selected == expected_declarations and observed_prefix == expected_prefix,\n                \"A six-method tested declaration or imported module/global input changed\")\n        closure.append({\"source\": pin, \"testedDeclarations\": selected, \"modulePrefix\": observed_prefix})\n    packaging_path = evidence / \"composition-packaging-three-method-reuse.json\"\n    require(original.record(packaging_path) == packaging_reference,\n            \"Current real Python/macOS observation changed\")\n    packaging = json.loads(packaging_path.read_text())\n    expected_runtime = {\"implementation\": \"cpython\", \"python\": [3, 12, 10],\n                        \"platform\": \"darwin\", \"machine\": \"arm64\",\n                        \"macOS\": \"27.0.1\", \"macOSBuild\": \"26A434\"}\n    require(packaging[\"status\"] == \"REUSED_ORIGINAL_THREE_METHOD_PASS\"\n            and packaging[\"currentRuntime\"] == proof[\"runtime\"] == expected_runtime,\n            \"Six-method actual runtime must join the current original runtime check\")\n    bodies = {}\n    for role, size, sha in (\n            (\"log\", 1300, \"ab2ae87a966332161c268b62a69fcaa1da248e3ee6e8b1895cc8dfcf1bc69766\"),\n            (\"command\", 820, \"3732607a119c6c81fb65ebaea63d8268d0d9baa603e3caa4b9c5e076346c8f44\")):\n        row = proof[\"originals\"][role]\n        data = row[\"content\"].encode(\"utf-8\")\n        require(len(data) == row[\"bytes\"] == size\n                and hashlib.sha256(data).hexdigest() == row[\"sha256\"] == sha,\n                \"Whole original six-method \" + role + \" changed\")\n        bodies[role] = data\n    command = json.loads(bodies[\"command\"])\n    methods = [\n        \"test_actual_runtime_drift_refuses_reuse\",\n        \"test_changed_sdk_dependency_fingerprint_has_no_fresh_test_fallback\",\n        \"test_original_archive_policy_refusal_cannot_be_reported_as_reuse\",\n        \"test_original_documentation_policy_allows_only_named_provenance_change\",\n        \"test_original_sdk_policy_rejects_changed_javascript_even_with_new_fingerprint\",\n        \"test_source_drift_refuses_reuse_before_archive_validation\",\n    ]\n    selector = \"Scripts.Runtime.Tests.test_host191_verified_reuse.HostReuseTests\"\n    require(command[\"argv\"] == [\"python3\", \"-B\", \"-m\", \"unittest\", \"-v\", selector]\n            and command[\"exitCode\"] == 0 and command[\"closed\"] is True\n            and command[\"pid\"] == command[\"pgid\"] == 7018 and command[\"signals\"] == []\n            and command[\"timeoutSeconds\"] == 120\n            and command[\"cwd\"] == \"/Users/runner/work/_temp/hanlin-sdk-mini-composition-46306224541-1/current-producer\"\n            and command[\"original\"][\"bytes\"] == 1300\n            and command[\"original\"][\"sha256\"] == proof[\"originals\"][\"log\"][\"sha256\"],\n            \"Original six-method command and positive closure differ\")\n    lines = bodies[\"log\"].decode(\"utf-8\").splitlines()\n    expected_lines = [name + \" (\" + selector + \".\" + name + \") ... ok\" for name in methods]\n    require(lines[:6] == expected_lines\n            and [line for line in lines if line.endswith(\" ... ok\")] == expected_lines\n            and lines.count(\"Ran 6 tests in 0.018s\") == 1 and lines.count(\"OK\") == 1\n            and not any(token in bodies[\"log\"].decode(\"utf-8\") for token in (\"skipped\", \"ERROR\", \"FAILED\")),\n            \"Exactly six actual original methods must have passed without skip\")\n    origin_root = evidence / \"host-guard-regression-origin-46306224541\"\n    origin_root.mkdir(mode=0o700)\n    held = {}\n    for role, data in bodies.items():\n        destination = origin_root / (\"original.\" + (\"log\" if role == \"log\" else \"command.json\"))\n        original.put(destination, data)\n        held[role] = original.record(destination)\n        require(held[role][\"bytes\"] == len(data)\n                and held[role][\"sha256\"] == hashlib.sha256(data).hexdigest(),\n                \"Six-method whole original evidence readback failed\")\n    return original.json_put(evidence / \"composition-host-guard-six-method-reuse.json\",\n        {\"status\": \"REUSED_ORIGINAL_SIX_METHOD_PASS\", \"origin\": origin, \"methods\": methods,\n         \"currentSources\": current_sources, \"currentTestedClosure\": closure,\n         \"currentRuntime\": expected_runtime, \"currentRuntimeObservation\": packaging_reference,\n         \"originals\": held, \"originalCommandExitCode\": 0, \"originalOverallStatus\": \"FAIL\",\n         \"executedCurrentGuardTests\": False, \"hostAcceptance\": False,\n         \"originalCustody\": proof[\"custody\"],\n         \"scope\": \"Six unchanged original refusal methods only; the new installation-relocation method executes separately.\"})\n\n\ndef copy_sdk_comparison_originals(original, owner, producer_evidence, evidence):\n    \"\"\"Copy only the three raw SDK comparison originals, including on refusal.\"\"\"\n    source = producer_evidence / \"host191-sdk-comparison\"\n    if not source.exists() and not source.is_symlink():\n        return {\"status\": \"NOT_OBSERVED\", \"copies\": [], \"admission\": False}\n    require(source.is_dir() and not source.is_symlink()\n            and source.resolve() == source.absolute(),\n            \"SDK comparison original directory contains an alias\")\n    limits = {\"original.miniapp-sdk.original.json\": 5272483,\n              \"current.miniapp-sdk.original.json\": 16 * 1024**2,\n              \"observation.json\": 64 * 1024}\n    present = {path.name for path in source.iterdir()}\n    require(present.issubset(limits), \"Unexpected raw SDK comparison evidence role\")\n    copies = []\n    for name, maximum in limits.items():\n        if name in present:\n            copies.append(copy_original_file(original, owner, source / name,\n                evidence / \"host191-sdk-comparison\" / name, maximum))\n    complete = present == set(limits)\n    if \"observation.json\" in present:\n        require(complete, \"SDK comparison observation cannot omit a raw object\")\n        observation = json.loads((evidence / \"host191-sdk-comparison/observation.json\").read_text())\n        require(observation[\"status\"] == \"RAW_INPUTS_RETAINED_NOT_ADMITTED\"\n                and observation[\"currentRunID\"] == os.environ[\"GITHUB_RUN_ID\"]\n                and observation[\"currentRunAttempt\"] == os.environ[\"GITHUB_RUN_ATTEMPT\"]\n                and observation[\"originalHostRunID\"] == HOST_REUSE_RUN\n                and observation[\"historicalEvidenceRewritten\"] is False\n                and observation[\"comparisonOnly\"] is True\n                and set(observation[\"files\"]) == {\"original\", \"current\"},\n                \"Raw SDK observation identity differs\")\n        for role in (\"original\", \"current\"):\n            pin = observation[\"files\"][role]\n            name = role + \".miniapp-sdk.original.json\"\n            require(pin[\"name\"] == name, \"Raw SDK observation role differs\")\n            current = file_identity(evidence / \"host191-sdk-comparison\" / name, limits[name], owner)\n            require(all(current[key] == pin[key] for key in (\"bytes\", \"sha256\")),\n                    \"Raw SDK observation does not bind its complete original object\")\n    return {\"status\": \"COMPLETE_RAW_ORIGINALS\" if complete else \"PARTIAL_RAW_ORIGINALS\",\n            \"copies\": copies, \"admission\": False}\n\n\ndef reuse_current_host(original, native, owner, evidence, producer, producer_evidence, private, value):"
+        },
+        {
+          "label": "execute-only-new-relocation-regression",
+          "byteOffset": 74132,
+          "before": "        regressions = reuse_owner.run([\"python3\", \"-B\", \"-m\", \"unittest\", \"-v\",\n            \"Scripts.Runtime.Tests.test_host191_verified_reuse.HostReuseTests\"],\n            \"explicit-reuse-six-regressions\", 120, cwd=producer, environment=environment)\n        raw = regressions.read_text()\n        expected_methods = [\n            \"test_source_drift_refuses_reuse_before_archive_validation\",\n            \"test_actual_runtime_drift_refuses_reuse\",\n            \"test_changed_sdk_dependency_fingerprint_has_no_fresh_test_fallback\",\n            \"test_original_archive_policy_refusal_cannot_be_reported_as_reuse\",\n            \"test_original_documentation_policy_allows_only_named_provenance_change\",\n            \"test_original_sdk_policy_rejects_changed_javascript_even_with_new_fingerprint\",\n        ]\n        actual_methods = re.findall(\n            r\"(?m)^(test_[a-z_]+) \\(Scripts\\.Runtime\\.Tests\\.test_host191_verified_reuse\\.HostReuseTests\\.\\1\\) \\.\\.\\. ok$\", raw)\n        require(len(actual_methods) == len(set(actual_methods)) == 6\n                and set(actual_methods) == set(expected_methods)\n                and len(re.findall(r\"(?m)^Ran 6 tests in [0-9.]+s$\", raw)) == 1\n                and len(re.findall(r\"(?m)^OK$\", raw)) == 1\n                and \"skipped\" not in raw and \"FAILED\" not in raw and \"ERROR\" not in raw,\n                \"All six unexecuted reuse guards must actually pass exactly once without skip\")\n",
+          "after": "        result[\"hostGuardRegressionReuse\"] = reuse_host_guard_regressions(\n            original, reuse_owner, evidence, producer, value, result[\"packagingRegressionReuse\"])\n        regressions = reuse_owner.run([\"python3\", \"-B\", \"-m\", \"unittest\", \"-v\",\n            \"Scripts.Runtime.Tests.test_sdk_installation_relocation.SDKInstallationRelocationTests.test_only_authenticated_installation_prefixes_may_relocate\"],\n            \"installation-relocation-regression\", 120, cwd=producer, environment=environment)\n        raw = regressions.read_text()\n        expected_line = (\"test_only_authenticated_installation_prefixes_may_relocate \"\n            \"(Scripts.Runtime.Tests.test_sdk_installation_relocation.SDKInstallationRelocationTests.\"\n            \"test_only_authenticated_installation_prefixes_may_relocate) ... ok\")\n        lines = raw.splitlines()\n        require([line for line in lines if line.endswith(\" ... ok\")] == [expected_line]\n                and len(re.findall(r\"(?m)^Ran 1 test in [0-9.]+s$\", raw)) == 1\n                and lines.count(\"OK\") == 1\n                and not any(token in raw for token in (\"skipped\", \"FAILED\", \"ERROR\")),\n                \"Exactly one new installation-relocation method must actually pass without skip\")\n"
+        },
+        {
+          "label": "retain-raw-objects-on-primary-refusal",
+          "byteOffset": 79427,
+          "before": "        restored = reuse_owner.run([\"python3\", HOST_REUSE_HELPER, \"restore\", str(archive)],\n            \"admit-original-host191\", 600, cwd=producer, environment=environment)\n",
+          "after": "        restore_failure = None\n        try:\n            restored = reuse_owner.run([\"python3\", HOST_REUSE_HELPER, \"restore\", str(archive)],\n                \"admit-original-host191\", 600, cwd=producer, environment=environment)\n        except BaseException as error:\n            restore_failure = error\n            raise\n        finally:\n            try:\n                result[\"rawSDKComparisonOriginals\"] = copy_sdk_comparison_originals(\n                    original, owner, producer_evidence, evidence)\n            except BaseException as error:\n                result[\"rawSDKComparisonCustodyFailure\"] = {\n                    \"type\": type(error).__name__, \"message\": str(error)}\n                # A custody failure cannot conceal the primary original refusal.\n                if restore_failure is None:\n                    raise\n        require(result[\"rawSDKComparisonOriginals\"][\"status\"] == \"COMPLETE_RAW_ORIGINALS\",\n                \"Current Host admission requires both whole raw SDK objects in uploaded evidence\")\n"
+        }
+      ],
+      "wholeForwardAndReverse": "PASS"
+    },
+    {
+      "path": ".github/workflows/validate-app-split.yml",
+      "status": "M",
+      "before": {
+        "bytes": 82016,
+        "sha256": "f458b761cfda6a2828e7acb2fb3f85c0095fdc0ebab0cdc43ae55ae45f470e68",
+        "gitBlob": "377b2a1dfe6557e96dd2444f3e92bcaa91dc1a44",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 82017,
+        "sha256": "72924dd929fa7d67426908e8109978f0d5df6447486822e1daa25b4609e3c5d8",
+        "gitBlob": "0af412a1d9e6f12e4a1c2eb7c019bd3b28d141ff",
+        "mode": "100644"
+      },
+      "wholeAfterPrimaryReadback": true,
+      "encoding": "UTF-8",
+      "operations": [
+        {
+          "label": "one-more-exact-ancestor",
+          "byteOffset": 65811,
+          "before": "          fetch-depth: 9\n",
+          "after": "          fetch-depth: 10\n"
+        }
+      ],
+      "wholeForwardAndReverse": "PASS"
+    },
+    {
+      "path": "Scripts/ProductSplit/sdk_mini_composition_inputs.json",
+      "encoding": "UTF-8 canonical JSON two-space indent with final LF",
+      "status": "M",
+      "before": {
+        "bytes": 574978,
+        "sha256": "09a3df30b3e23e8eed211bcd2cf767a78e5d5ef0873703ad185682cb6218da55",
+        "gitBlob": "5c02c6ba824891776fbd056d00683ea609f1ba7e",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 587896,
+        "sha256": "1ee6b778d684ca9db37d7ee960e260a539b004a50063485ba3004e0db99617ed",
+        "gitBlob": "70b2b20205c40e97b8fb5410688543ad86fd1855",
+        "mode": "100644"
+      },
+      "wholeAfterPrimaryReadback": true,
+      "operations": [
+        {
+          "path": [
+            "ready"
+          ],
+          "label": "source-review-only",
+          "beforePresent": true,
+          "before": true,
+          "afterPresent": true,
+          "after": false
+        },
+        {
+          "path": [
+            "readinessMeaning"
+          ],
+          "label": "explicit-readiness-scope",
+          "beforePresent": true,
+          "before": "Frozen source-only successor of the actual2ae preparation failure. Root must review, bind readiness and publish/dispatch once. Original Host191/lifecycle7/CLI1 are eligible only through exact current input/runtime/payload checks; all unrun foreground/lifetime/paired gates remain current execution.",
+          "afterPresent": true,
+          "after": "Frozen direct successor of actual e77 SDK engine-admission failure. Root must review, bind readiness and publish/dispatch once. Prior 3+6 method passes require exact current source/runtime joins; only the new installation-location regression executes. Host191 remains eligible only after all unchanged input/runtime/payload gates and the explicit two-prefix provenance check; foreground53/current5/paired3 remain unrun."
+        },
+        {
+          "path": [
+            "failedSDKAdmissionCommit"
+          ],
+          "label": "new-parent",
+          "beforePresent": false,
+          "afterPresent": true,
+          "after": "e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815"
+        },
+        {
+          "path": [
+            "failedSDKAdmissionTree"
+          ],
+          "label": "new-parent-tree",
+          "beforePresent": false,
+          "afterPresent": true,
+          "after": "48cfcd2cdde3ffae06b6197e08e22c85b626c589"
+        },
+        {
+          "path": [
+            "fixedSources",
+            "Scripts/Runtime/host191_verified_reuse.py"
+          ],
+          "label": "current-helper-whole",
+          "beforePresent": true,
+          "before": {
+            "bytes": 33124,
+            "sha256": "2e1dd0cb81e4d08339a8f8315d0ddd4be8c626512fad800ae2781eb6718af916"
+          },
+          "afterPresent": true,
+          "after": {
+            "bytes": 40644,
+            "sha256": "2b8514cd2a21c60725f3973ebebe46c5e00d5c86fa9a1cfe98addc1e6ccbe7c9"
+          }
+        },
+        {
+          "path": [
+            "fixedSources",
+            "Scripts/Runtime/tests/test_host191_verified_reuse.py"
+          ],
+          "label": "canonical-existing-test-spelling",
+          "beforePresent": true,
+          "before": {
+            "bytes": 6808,
+            "sha256": "5019582729a5ff18a4ed74ae3ab731e4cb028029e95b000caae7f44e82801752"
+          },
+          "afterPresent": false
+        },
+        {
+          "path": [
+            "fixedSources",
+            "Scripts/Runtime/Tests/test_host191_verified_reuse.py"
+          ],
+          "label": "whole-unchanged-existing-test",
+          "beforePresent": false,
+          "afterPresent": true,
+          "after": {
+            "bytes": 6808,
+            "sha256": "5019582729a5ff18a4ed74ae3ab731e4cb028029e95b000caae7f44e82801752"
+          }
+        },
+        {
+          "path": [
+            "fixedSources",
+            "Scripts/Runtime/Tests/test_sdk_installation_relocation.py"
+          ],
+          "label": "new-one-method-regression",
+          "beforePresent": false,
+          "afterPresent": true,
+          "after": {
+            "bytes": 7044,
+            "sha256": "78ff20e5d30d5e25cc31cb206d9fe91af8d8134a0cee6f8159ab0121976d5dae"
+          }
+        },
+        {
+          "path": [
+            "changedPaths"
+          ],
+          "label": "one-new-route-leaf",
+          "beforePresent": true,
+          "before": [
+            {
+              "status": "M",
+              "path": ".github/workflows/validate-app-split.yml"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/ProductSplit/sdk_mini_composition.py"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/ProductSplit/sdk_mini_composition_inputs.json"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/prepare-runtime-host-sdk-mini-composition.sh"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/host_test_proof_sdk_mini.py"
+            },
+            {
+              "status": "A",
+              "path": "docs/ci/HOST_TEST_PROOF_SDK_MINI_191.md"
+            },
+            {
+              "status": "M",
+              "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json"
+            },
+            {
+              "status": "M",
+              "path": "Scripts/SDK/native_artifacts.py"
+            },
+            {
+              "status": "M",
+              "path": "Scripts/SDK/tests/test_native_artifacts.py"
+            },
+            {
+              "status": "M",
+              "path": "Scripts/Runtime/prepare-runtime-core.sh"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/host191_verified_reuse.py"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/Tests/test_host191_verified_reuse.py"
+            }
+          ],
+          "afterPresent": true,
+          "after": [
+            {
+              "status": "M",
+              "path": ".github/workflows/validate-app-split.yml"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/ProductSplit/sdk_mini_composition.py"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/ProductSplit/sdk_mini_composition_inputs.json"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/prepare-runtime-host-sdk-mini-composition.sh"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/host_test_proof_sdk_mini.py"
+            },
+            {
+              "status": "A",
+              "path": "docs/ci/HOST_TEST_PROOF_SDK_MINI_191.md"
+            },
+            {
+              "status": "M",
+              "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json"
+            },
+            {
+              "status": "M",
+              "path": "Scripts/SDK/native_artifacts.py"
+            },
+            {
+              "status": "M",
+              "path": "Scripts/SDK/tests/test_native_artifacts.py"
+            },
+            {
+              "status": "M",
+              "path": "Scripts/Runtime/prepare-runtime-core.sh"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/host191_verified_reuse.py"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/Tests/test_host191_verified_reuse.py"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/Tests/test_sdk_installation_relocation.py"
+            }
+          ]
+        },
+        {
+          "path": [
+            "hostEvidenceReuse",
+            "currentHelper"
+          ],
+          "label": "selected-helper",
+          "beforePresent": true,
+          "before": {
+            "bytes": 33124,
+            "sha256": "2e1dd0cb81e4d08339a8f8315d0ddd4be8c626512fad800ae2781eb6718af916"
+          },
+          "afterPresent": true,
+          "after": {
+            "bytes": 40644,
+            "sha256": "2b8514cd2a21c60725f3973ebebe46c5e00d5c86fa9a1cfe98addc1e6ccbe7c9"
+          }
+        },
+        {
+          "path": [
+            "hostEvidenceReuse",
+            "installationLocationPolicy"
+          ],
+          "label": "explicit-authoritative-location-policy",
+          "beforePresent": false,
+          "afterPresent": true,
+          "after": {
+            "schemaVersion": 1,
+            "status": "SOURCE_ONLY_CURRENT_OBJECT_NOT_YET_OBSERVED",
+            "originalManifest": {
+              "bytes": 5272483,
+              "sha256": "80204c5b4041bbcb1529cb2178fc402a4bc3f124ebf8649ee62bc79154deba57"
+            },
+            "originalWholeCustody": {
+              "repository": "davidpovarsky/hanlin-ai",
+              "gitBlob": "d3155e599c7882fd2121114680b5ebb17ae66522",
+              "bytes": 7048470,
+              "sha256": "65928cc210486062aa60b1d40fc447202269f68a4f619dfb38eb5779822c46d5"
+            },
+            "originalCompleteContractAnd404Inputs": {
+              "repository": "davidpovarsky/hanlin-ai",
+              "gitBlob": "41c39079df496288f5b9ef3d2262c0f39870274e",
+              "bytes": 93793,
+              "sha256": "d50dcb678efb5cfe88ebff61e56c2e07a89af66e8c16912c838e8561aa6c147d"
+            },
+            "fields": [
+              "engines.expo.installation.command[6]",
+              "engines.nativescript.installation.command[6]"
+            ],
+            "exactCommandPrefix": [
+              "npm",
+              "ci",
+              "--ignore-scripts",
+              "--no-audit",
+              "--no-fund",
+              "--prefix"
+            ],
+            "originalProducer": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46291525373-1/current-producer",
+            "currentProducer": "physical RUNNER_TEMP/hanlin-sdk-mini-composition-GITHUB_RUN_ID-GITHUB_RUN_ATTEMPT/current-producer",
+            "oldLocationAuthentication": "Two exact positively closed install-tooling commands in the pinned whole 113029-byte original composition-prepare receipt.",
+            "currentLocationAuthentication": "Actual positive decimal GITHUB_RUN_ID/GITHUB_RUN_ATTEMPT; fixed physical producer directory and current workspace role; no prefix stripping or general path allowlist.",
+            "definingProducers": [
+              {
+                "path": "Scripts/MiniApps/install-tooling.mjs",
+                "bytes": 10914,
+                "sha256": "6fb5f130d1a381d628ffa5042eff7ce36d48431ed7636a36c28fec20e5b79120",
+                "gitBlob": "b7689a96c3760d896d547f77c2fbcbd52c692594"
+              },
+              {
+                "path": "Scripts/MiniApps/stage-sdk.mjs",
+                "bytes": 28751,
+                "sha256": "27f3293d62ec9b6e5981618bf361c56a0ca5d5b74c2c1c11333cc47189d4ebae",
+                "gitBlob": "d57cd1daf46a984d6f43fe0e3b667252c37e6f24"
+              }
+            ],
+            "originalValidatorUnchanged": true,
+            "comparisonOnlyDeepCopy": true,
+            "rawManifestRewrite": false,
+            "allOtherEngineFieldsMustMatch": true,
+            "compilerAndPackageAndLockAndInstalledContentMustMatch": true,
+            "completeSourceInputsAndPayloadChecksUnchanged": true,
+            "originalFourDocumentationExceptionsUnchanged": true,
+            "noCurrentHostAcceptance": true,
+            "noAutomaticTestFallback": true
+          }
+        },
+        {
+          "path": [
+            "hostEvidenceReuse",
+            "rawSDKComparisonCustody"
+          ],
+          "label": "whole-raw-before-comparison-even-on-refusal",
+          "beforePresent": false,
+          "afterPresent": true,
+          "after": {
+            "directory": "build/app-split-evidence/host191-sdk-comparison",
+            "files": [
+              "original.miniapp-sdk.original.json",
+              "current.miniapp-sdk.original.json",
+              "observation.json"
+            ],
+            "currentManifestMaximumBytes": 16777216,
+            "originalManifestBytes": 5272483,
+            "observationMaximumBytes": 65536,
+            "combinedProducerAndUploadedMaximumBytes": 67108864,
+            "beforeContractComparison": true,
+            "copyOnComparisonFailure": true,
+            "primaryFailurePreservedIfCustodyAlsoFails": true,
+            "createOnly": true,
+            "completeRawRequiredBeforeSuccessfulCurrentAdmission": true,
+            "doesNotClaimCurrentE77ObjectRecovered": true,
+            "withinUnchangedHostReuseAllowanceBytes": 2147483648
+          }
+        },
+        {
+          "path": [
+            "hostGuardRegressionReuse"
+          ],
+          "label": "six-executed-original-method-reuse",
+          "beforePresent": false,
+          "afterPresent": true,
+          "after": {
+            "origin": {
+              "repository": "davidpovarsky/hanlin-ai",
+              "runID": "46306224541",
+              "runAttempt": 1,
+              "jobID": 141482085159,
+              "sourceCommit": "e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815",
+              "artifactID": 15327946464,
+              "sourceTree": "48cfcd2cdde3ffae06b6197e08e22c85b626c589"
+            },
+            "originalOverallStatus": "FAIL",
+            "originalCommandExitCode": 0,
+            "actualMethodPasses": 6,
+            "sourceRows": {
+              "Scripts/Runtime/Tests/test_host191_verified_reuse.py": {
+                "bytes": 6808,
+                "sha256": "5019582729a5ff18a4ed74ae3ab731e4cb028029e95b000caae7f44e82801752",
+                "gitBlob": "d864321c0d1d4a48b1212f8c18bb19e01f586862",
+                "mode": "100644"
+              },
+              "Scripts/Runtime/host_test_proof_sdk_mini.py": {
+                "bytes": 29896,
+                "sha256": "3f268aab18d79c80fbe14dc7f6c3251700bffeb7d4abe32a1fc8c0d4f28c7593",
+                "gitBlob": "f6bccf1acb599ed17990ae86e2916d0e082758dd",
+                "mode": "100644"
+              },
+              "Scripts/Runtime/runtime_host_archive.py": {
+                "bytes": 11341,
+                "sha256": "c446a8bcd0bebb30193eab35e6588662d9c989c4e656be020259a94428c0c8c6",
+                "gitBlob": "22e41aecb0e080c6c47af756f33a35b59929d531",
+                "mode": "100644"
+              }
+            },
+            "testedDeclarations": {
+              "require": {
+                "bytes": 80,
+                "sha256": "c40d3ac8196e4ffcd6b0aab606bca6595c6543ec0f53f3274de08d4dd26b8445"
+              },
+              "same_sdk_inputs": {
+                "bytes": 840,
+                "sha256": "0e5edc2a8a2563547b80a9afb5f6d277f92108c13e0f66574a645f27a249d24b"
+              },
+              "current_admission": {
+                "bytes": 1919,
+                "sha256": "065551f4e43f2b0f50fdf721509eb0fa7ec15ed652b9aa410605686abb389d86"
+              }
+            },
+            "modulePrefix": {
+              "bytes": 5198,
+              "sha256": "f9a300825d5a9827f9e59744b375358e3090c082bdc6d5a936e3675df6daa644"
+            },
+            "originalHelper": {
+              "path": "Scripts/Runtime/host191_verified_reuse.py",
+              "bytes": 33124,
+              "sha256": "2e1dd0cb81e4d08339a8f8315d0ddd4be8c626512fad800ae2781eb6718af916",
+              "gitBlob": "e1f83d346a3cb5f65046ec1aba583d9bdcec7df0"
+            },
+            "testedClosureMeaning": "The complete original six-method test, unchanged reader/archive policy, imported/global prefix, and all three directly exercised helper declarations remain exact. The changed restore/verify/repack paths are outside those six tests and require the new regression plus actual admission.",
+            "runtime": {
+              "implementation": "cpython",
+              "macOS": "27.0.1",
+              "macOSBuild": "26A434",
+              "machine": "arm64",
+              "platform": "darwin",
+              "python": [
+                3,
+                12,
+                10
+              ]
+            },
+            "originals": {
+              "log": {
+                "bytes": 1300,
+                "sha256": "ab2ae87a966332161c268b62a69fcaa1da248e3ee6e8b1895cc8dfcf1bc69766",
+                "gitBlob": "0c54b4c9af8172e9d2b5604175d908c3efc5abf9",
+                "content": "test_actual_runtime_drift_refuses_reuse (Scripts.Runtime.Tests.test_host191_verified_reuse.HostReuseTests.test_actual_runtime_drift_refuses_reuse) ... ok\ntest_changed_sdk_dependency_fingerprint_has_no_fresh_test_fallback (Scripts.Runtime.Tests.test_host191_verified_reuse.HostReuseTests.test_changed_sdk_dependency_fingerprint_has_no_fresh_test_fallback) ... ok\ntest_original_archive_policy_refusal_cannot_be_reported_as_reuse (Scripts.Runtime.Tests.test_host191_verified_reuse.HostReuseTests.test_original_archive_policy_refusal_cannot_be_reported_as_reuse) ... ok\ntest_original_documentation_policy_allows_only_named_provenance_change (Scripts.Runtime.Tests.test_host191_verified_reuse.HostReuseTests.test_original_documentation_policy_allows_only_named_provenance_change) ... ok\ntest_original_sdk_policy_rejects_changed_javascript_even_with_new_fingerprint (Scripts.Runtime.Tests.test_host191_verified_reuse.HostReuseTests.test_original_sdk_policy_rejects_changed_javascript_even_with_new_fingerprint) ... ok\ntest_source_drift_refuses_reuse_before_archive_validation (Scripts.Runtime.Tests.test_host191_verified_reuse.HostReuseTests.test_source_drift_refuses_reuse_before_archive_validation) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.018s\n\nOK\n"
+              },
+              "command": {
+                "bytes": 820,
+                "sha256": "3732607a119c6c81fb65ebaea63d8268d0d9baa603e3caa4b9c5e076346c8f44",
+                "gitBlob": "ed0b6111f2a30ab3f279a71c784604e210309758",
+                "content": "{\n  \"argv\": [\n    \"python3\",\n    \"-B\",\n    \"-m\",\n    \"unittest\",\n    \"-v\",\n    \"Scripts.Runtime.Tests.test_host191_verified_reuse.HostReuseTests\"\n  ],\n  \"closed\": true,\n  \"cwd\": \"/Users/runner/work/_temp/hanlin-sdk-mini-composition-46306224541-1/current-producer\",\n  \"exitCode\": 0,\n  \"finishedUnix\": 1795983961.95381,\n  \"log\": \"/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/composition-host-reuse-explicit-reuse-six-regressions.log\",\n  \"original\": {\n    \"bytes\": 1300,\n    \"path\": \"/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/composition-host-reuse-explicit-reuse-six-regressions.log\",\n    \"sha256\": \"ab2ae87a966332161c268b62a69fcaa1da248e3ee6e8b1895cc8dfcf1bc69766\"\n  },\n  \"pgid\": 7018,\n  \"pid\": 7018,\n  \"signals\": [],\n  \"startedUnix\": 1795983961.403052,\n  \"timeoutSeconds\": 120\n}\n"
+              }
+            },
+            "custody": {
+              "wholeOriginalBundle": {
+                "gitBlob": "473a362676682cec85cdd73440a34fc0f951d489",
+                "bytes": 7390358,
+                "sha256": "9a9c482178a4550afe519294064121762d42f8d45032df334db83c713bb01774",
+                "selectedOriginals": 128,
+                "selectedOriginalBytes": 4631457,
+                "all129ZIPMembersPreserved": true,
+                "wholeZIPBase64Included": true
+              },
+              "originalQualification": {
+                "gitBlob": "ee9b39f42d6399eb09169584ffeb743876e1eb22",
+                "bytes": 7961,
+                "sha256": "6c1b3177de3e7765b5236ba7bc73b2a3bb2caf1f51471bb34887921ad5f031f6"
+              },
+              "exactSelectedOriginalReadProvider": {
+                "repository": "davidpovarsky/hanlin-ai",
+                "bytes": 10990,
+                "sha256": "c7986a9e58d9f781c0bec3e4af8e609f0ff92a84a1f49acbd1778090fef76b04",
+                "gitBlob": "1ecfb9e7817d100a086e0c61867de608488d2dbe"
+              },
+              "noNewArtifactDownload": true
+            },
+            "automaticGuardReplay": false,
+            "freshCurrentSourceAndRuntimeJoinRequired": true,
+            "originalHostAdmissionStatus": "FAIL_SDK_ENGINES_MISMATCH",
+            "currentHostAcceptance": false
+          }
+        },
+        {
+          "path": [
+            "currentAcceptance",
+            "archiveAndReuseRegressions"
+          ],
+          "label": "passed-scopes-separated-from-new-method",
+          "beforePresent": true,
+          "before": {
+            "status": "ORIGINAL_THREE_METHOD_PASSES_RETAINED_CURRENT_SIX_PENDING",
+            "methods": 9,
+            "packagingMethods": 3,
+            "reuseGuardMethods": 6,
+            "packagingOrigin": {
+              "repository": "davidpovarsky/hanlin-ai",
+              "runID": "46302672551",
+              "runAttempt": 1,
+              "jobID": 141470898712,
+              "sourceCommit": "956f499481e97c292242e9ecd103ef8d239985ed",
+              "sourceTree": "e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69",
+              "artifactID": 15326503308
+            },
+            "packagingCommandStatus": "FAIL",
+            "packagingCurrentExecution": false,
+            "currentSourceRuntimeRevalidationRequired": true,
+            "currentReuseGuardExecution": "NOT_RUN",
+            "currentReuseGuardSelector": "Scripts.Runtime.Tests.test_host191_verified_reuse.HostReuseTests",
+            "fixtureNativeAcceptance": false
+          },
+          "afterPresent": true,
+          "after": {
+            "status": "ORIGINAL_THREE_PLUS_SIX_METHOD_PASSES_RETAINED_CURRENT_REVALIDATION_PENDING",
+            "methods": 9,
+            "packagingMethods": 3,
+            "reuseGuardMethods": 6,
+            "packagingOrigin": {
+              "repository": "davidpovarsky/hanlin-ai",
+              "runID": "46302672551",
+              "runAttempt": 1,
+              "jobID": 141470898712,
+              "sourceCommit": "956f499481e97c292242e9ecd103ef8d239985ed",
+              "sourceTree": "e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69",
+              "artifactID": 15326503308
+            },
+            "packagingCommandStatus": "FAIL",
+            "packagingCurrentExecution": false,
+            "currentSourceRuntimeRevalidationRequired": true,
+            "currentReuseGuardExecution": false,
+            "currentReuseGuardSelector": null,
+            "fixtureNativeAcceptance": false,
+            "currentReuseGuardStatus": "ELIGIBLE_PENDING_CURRENT_SOURCE_AND_RUNTIME_JOIN",
+            "guardOrigin": {
+              "repository": "davidpovarsky/hanlin-ai",
+              "runID": "46306224541",
+              "runAttempt": 1,
+              "jobID": 141482085159,
+              "sourceCommit": "e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815",
+              "artifactID": 15327946464,
+              "sourceTree": "48cfcd2cdde3ffae06b6197e08e22c85b626c589"
+            },
+            "guardCommandStatus": "PASS_WITH_OVERALL_PREPARATION_FAIL",
+            "guardOriginalSelector": "Scripts.Runtime.Tests.test_host191_verified_reuse.HostReuseTests",
+            "newRelocationRegression": {
+              "status": "NOT_RUN",
+              "tests": 1,
+              "selector": "Scripts.Runtime.Tests.test_sdk_installation_relocation.SDKInstallationRelocationTests.test_only_authenticated_installation_prefixes_may_relocate",
+              "timeoutSeconds": 120
+            }
+          }
+        },
+        {
+          "path": [
+            "currentAcceptance",
+            "host",
+            "lastCurrentAdmission"
+          ],
+          "label": "literal-current-failure",
+          "beforePresent": false,
+          "afterPresent": true,
+          "after": {
+            "runID": "46306224541",
+            "jobID": 141482085159,
+            "sourceCommit": "e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815",
+            "status": "FAIL_SDK_ENGINES_MISMATCH",
+            "currentRawSDKObjectAbsentFromOriginalArtifact": true,
+            "currentHostCredit": false
+          }
+        },
+        {
+          "path": [
+            "limits",
+            "hostReuseRawComparisonMaximumBytes"
+          ],
+          "label": "finite-custody-inside-existing-allowance",
+          "beforePresent": false,
+          "afterPresent": true,
+          "after": 67108864
+        },
+        {
+          "path": [
+            "installationRelocationSourceChange"
+          ],
+          "label": "source-scope-and-case-closure",
+          "beforePresent": false,
+          "afterPresent": true,
+          "after": {
+            "parentCommit": "e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815",
+            "parentTree": "48cfcd2cdde3ffae06b6197e08e22c85b626c589",
+            "changedControls": 4,
+            "newRegressionFiles": 1,
+            "routePathsBefore": 8,
+            "routePathsAfter": 9,
+            "physicalSourceLeavesBefore": 1875,
+            "physicalSourceLeavesAfter": 1876,
+            "sharedAndOutsideRowsUnchanged": 1867,
+            "originalSixTestBodyUnchanged": {
+              "bytes": 6808,
+              "sha256": "5019582729a5ff18a4ed74ae3ab731e4cb028029e95b000caae7f44e82801752",
+              "gitBlob": "d864321c0d1d4a48b1212f8c18bb19e01f586862"
+            },
+            "namespace": {
+              "path": "Scripts/Runtime/Tests",
+              "originalTree": "a59b0cf5fc534f9d433bd8f4cae51c60bb8cee5d",
+              "completeUntruncatedOriginalLeaves": 62,
+              "newLeaves": 63,
+              "casefoldCollisionsBefore": 0,
+              "casefoldCollisionsAfter": 0,
+              "onlyRuntimeTestDirectorySpelling": "Tests"
+            },
+            "specFixedSourceSpellingCorrection": {
+              "before": "Scripts/Runtime/tests/test_host191_verified_reuse.py",
+              "after": "Scripts/Runtime/Tests/test_host191_verified_reuse.py",
+              "sameWholeBody": true
+            },
+            "originalTimeAndCapacityAndCommandCapsUnchanged": true,
+            "currentRuntimeNotExecuted": true
+          }
+        }
+      ],
+      "wholeForwardAndReverse": "PASS"
+    },
+    {
+      "path": "Scripts/Runtime/Tests/test_sdk_installation_relocation.py",
+      "status": "A",
+      "before": null,
+      "after": {
+        "bytes": 7044,
+        "sha256": "78ff20e5d30d5e25cc31cb206d9fe91af8d8134a0cee6f8159ab0121976d5dae",
+        "gitBlob": "b01d4f565ef406ae5c2c31df1e7b12b9e71b42d6",
+        "mode": "100644"
+      },
+      "wholeAfterPrimaryReadback": true,
+      "wholeAddition": "\"\"\"Focused installation-location regression; no Host execution evidence.\"\"\"\nfrom copy import deepcopy\nimport importlib.util\nimport json\nimport os\nfrom pathlib import Path\nimport sys\nimport tempfile\nimport unittest\nfrom unittest.mock import patch\n\nSCRIPTS = Path(__file__).resolve().parents[1]\nspec = importlib.util.spec_from_file_location(\"host191_relocation_under_test\",\n                                            SCRIPTS / \"host191_verified_reuse.py\")\nreuse = importlib.util.module_from_spec(spec)\nspec.loader.exec_module(reuse)\n\n\nclass SDKInstallationRelocationTests(unittest.TestCase):\n    def test_only_authenticated_installation_prefixes_may_relocate(self):\n        sys.path.insert(0, str(SCRIPTS))\n        policy_spec = importlib.util.spec_from_file_location(\n            \"original_sdk_policy_for_relocation\", SCRIPTS / \"host_test_proof_sdk_mini.py\")\n        reader = importlib.util.module_from_spec(policy_spec)\n        policy_spec.loader.exec_module(reader)\n        old_root = \"/Users/runner/work/_temp/hanlin-sdk-mini-composition-46291525373-1/current-producer\"\n        argv = [\"npm\", \"ci\", \"--ignore-scripts\", \"--no-audit\", \"--no-fund\", \"--prefix\"]\n        with tempfile.TemporaryDirectory(prefix=\"sdk-installation-relocation-\") as folder:\n            temporary = Path(folder).resolve()\n            producer = temporary / \"hanlin-sdk-mini-composition-999-1/current-producer\"\n            producer.mkdir(parents=True)\n            prior = {\"commands\": [\n                {\"argv\": [\"node\", \"Scripts/MiniApps/install-tooling.mjs\",\n                          \"--engine=\" + engine, \"--ignore-scripts\"],\n                 \"cwd\": old_root, \"exitCode\": 0, \"closed\": True, \"signals\": []}\n                for engine in (\"expo\", \"nativescript\")]}\n            environment = {\"GITHUB_RUN_ID\": \"999\", \"GITHUB_RUN_ATTEMPT\": \"1\",\n                           \"RUNNER_TEMP\": str(temporary), \"GITHUB_WORKSPACE\": str(producer)}\n            with patch.dict(os.environ, environment), patch.object(reuse, \"ROOT\", producer), \\\n                 patch.object(reuse, \"original_file\", return_value=Path(\"original-receipt.json\")), \\\n                 patch.object(reuse, \"checked\", return_value=json.dumps(prior).encode()):\n                roots = reuse.sdk_installation_roots()\n            self.assertEqual(roots[\"originalProducer\"], old_root)\n            self.assertEqual(roots[\"currentProducer\"], str(producer))\n            self.assertEqual(roots[\"currentRunID\"], \"999\")\n            changed_prior = deepcopy(prior)\n            changed_prior[\"commands\"][0][\"cwd\"] += \"-other\"\n            with patch.dict(os.environ, environment), patch.object(reuse, \"ROOT\", producer), \\\n                 patch.object(reuse, \"original_file\", return_value=Path(\"original-receipt.json\")), \\\n                 patch.object(reuse, \"checked\", return_value=json.dumps(changed_prior).encode()):\n                with self.assertRaisesRegex(ValueError, \"Original exact npm producer\"):\n                    reuse.sdk_installation_roots()\n            original = {\n                \"schemaVersion\": 1, \"inputSHA256\": \"fixture-sdk\",\n                \"engines\": {\n                    engine: {\"installation\": {\n                        \"command\": argv + [old_root + \"/Scripts/\" + name],\n                        \"contentSHA256\": \"unchanged-content-\" + engine, \"files\": 7,\n                        \"inputs\": {\"lockSHA256\": \"locked\", \"node\": \"24.5.0\",\n                                   \"platform\": \"darwin\", \"architecture\": \"arm64\"}},\n                        \"typescript\": {\"compilerVersion\": \"unchanged\"},\n                        \"packageVersions\": {\"upstream\": \"1.0.0\"}}\n                    for engine, name in ((\"expo\", \"Expo\"), (\"nativescript\", \"NativeScript\"))\n                },\n                \"upstream\": {\"original\": \"fixed\"},\n                \"files\": [{\"path\": \"original.js\", \"bytes\": 7, \"sha256\": \"original-js\"}],\n                \"sourceInputs\": [{\"path\": \"original.js\", \"sha256\": \"original-js\"}],\n            }\n            original[\"engines\"][\"scriptwidget\"] = {\"nativeAPISummary\": {\"methods\": 5}}\n            current = deepcopy(original)\n            for engine, name in ((\"expo\", \"Expo\"), (\"nativescript\", \"NativeScript\")):\n                current[\"engines\"][engine][\"installation\"][\"command\"][-1] = \\\n                    str(producer / \"Scripts\" / name)\n            original_before, current_before = deepcopy(original), deepcopy(current)\n            result = reuse.same_sdk_after_installation_relocation(reader, original, current, roots)\n            self.assertEqual(result[\"documentationChanges\"], [])\n            self.assertTrue(result[\"allOtherContractFieldsUnchanged\"])\n            self.assertEqual([row[\"engine\"] for row in result[\"installationRelocations\"]],\n                             [\"expo\", \"nativescript\"])\n            self.assertEqual(original, original_before)\n            self.assertEqual(current, current_before)\n            mutations = [\n                (\"compiler\", (\"engines\", \"expo\", \"typescript\", \"compilerVersion\"), \"changed\"),\n                (\"lock\", (\"engines\", \"expo\", \"installation\", \"inputs\", \"lockSHA256\"), \"changed\"),\n                (\"installed-content\", (\"engines\", \"expo\", \"installation\", \"contentSHA256\"), \"changed\"),\n                (\"upstream-version\", (\"engines\", \"nativescript\", \"packageVersions\", \"upstream\"), \"2.0.0\"),\n                (\"native-api\", (\"engines\", \"scriptwidget\", \"nativeAPISummary\", \"methods\"), 6),\n                (\"upstream-contract\", (\"upstream\", \"original\"), \"changed\"),\n                (\"javascript\", (\"files\", 0, \"sha256\"), \"changed\"),\n                (\"source-input\", (\"sourceInputs\", 0, \"sha256\"), \"changed\"),\n                (\"wrong-new-prefix\", (\"engines\", \"expo\", \"installation\", \"command\", 6),\n                 str(producer / \"Scripts/Expo-other\")),\n                (\"extra-install-flag\", (\"engines\", \"expo\", \"installation\", \"command\"),\n                 argv + [str(producer / \"Scripts/Expo\"), \"--force\"]),\n                (\"additional-engine\", (\"engines\", \"unreviewed\"), {\"version\": \"new\"}),\n            ]\n            for label, path, value in mutations:\n                with self.subTest(refusal=label):\n                    changed = deepcopy(current)\n                    target = changed\n                    for part in path[:-1]:\n                        target = target[part]\n                    target[path[-1]] = value\n                    unchanged = deepcopy(changed)\n                    with self.assertRaises(ValueError):\n                        reuse.same_sdk_after_installation_relocation(reader, original, changed, roots)\n                    self.assertEqual(original, original_before)\n                    self.assertEqual(changed, unchanged)\n            wrong_old = deepcopy(original)\n            wrong_old[\"engines\"][\"nativescript\"][\"installation\"][\"command\"][-1] += \"-other\"\n            with self.assertRaisesRegex(ValueError, \"Only the exact original/current\"):\n                reuse.same_sdk_after_installation_relocation(reader, wrong_old, current, roots)\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n",
+      "inverse": "Delete this one exact new leaf after verifying its whole bytes/mode and no predecessor.",
+      "wholeAdditionHashVerified": "PASS"
+    }
+  ],
+  "unchangedOriginalSixTest": {
+    "bytes": 6808,
+    "sha256": "5019582729a5ff18a4ed74ae3ab731e4cb028029e95b000caae7f44e82801752",
+    "gitBlob": "d864321c0d1d4a48b1212f8c18bb19e01f586862",
+    "mode": "100644"
+  },
+  "noCurrentHostAcceptance": true
+}
