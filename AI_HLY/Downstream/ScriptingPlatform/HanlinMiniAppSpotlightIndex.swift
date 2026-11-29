@@ -2,6 +2,7 @@ import AppIntents
 import CoreSpotlight
 import Foundation
 import HanlinPlatformContracts
+import HanlinProductSplit
 import HanlinScriptStore
 import Observation
 
@@ -20,11 +21,17 @@ final class HanlinMiniAppSystemEntrypoints {
     var spotlightRecords: [HanlinMiniAppSystemRecord] { records.filter { $0.entrypoint.kind == .spotlight } }
     var captureRecords: [HanlinMiniAppSystemRecord] { records.filter { $0.entrypoint.kind == .capture } }
     static var productIdentifier: String { Bundle.main.bundleIdentifier ?? "" }
+    static var isAvailableForCurrentProduct: Bool { supportsProduct(identifier: productIdentifier) }
+
+    static func supportsProduct(identifier: String) -> Bool {
+        identifier == SplitAppStorageLayout.miniAppsBundleIdentifier
+    }
     static var indexName: String { productIdentifier + ".installed-miniapps.v1" }
 
     /// Called by the existing successful install/update/disable/uninstall/startup
     /// publication path. No native widget instance is necessary for discovery.
     func reconcile(packages: [HanlinStoredPackageSnapshot], platform: HanlinScriptingPlatform) async {
+        guard Self.isAvailableForCurrentProduct else { return }
         records = HanlinMiniAppSystemCatalog.records(packages: packages,
             productIdentifier: Self.productIdentifier, artifactRoot: platform.activeArtifactURL(for:))
         if reconciling { reconciliationRequested = true; return }
@@ -50,6 +57,7 @@ final class HanlinMiniAppSystemEntrypoints {
     }
 
     func reindexSpotlight() async throws {
+        guard Self.isAvailableForCurrentProduct else { throw HanlinMiniAppSystemEntrypointError.unavailable }
         try await replaceIndex(with: spotlightRecords)
     }
 
@@ -72,6 +80,7 @@ final class HanlinMiniAppSystemEntrypoints {
     }
 
     func openSpotlightEntity(id: String) async throws {
+        guard Self.isAvailableForCurrentProduct else { throw HanlinMiniAppSystemEntrypointError.unavailable }
         let platform = HanlinScriptingPlatform.shared
         await platform.restore()
         guard let current = spotlightRecords.first(where: { $0.id == id }) else {

@@ -40,8 +40,7 @@ EXTRA_PRODUCT_BUILDS = {
     ("AI_HLYTests", "HanlinExpoWidgetsOriginal"): "AC1900000000000000000053",
     ("HanlinScriptingWidgets", "HanlinExpoWidgetsOriginal"): "AC1900000000000000000054",
     ("HanlinMiniApps", "HanlinWidgetUI"): "AC1900000000000000000055",
-    ("HanlinMiniApps", "HanlinCameraCaptureUI"): "AC1900000000000000000063",
-    ("HanlinScriptingWidgets", "HanlinCameraCaptureUI"): "AC1900000000000000000064"
+    ("HanlinMiniApps", "HanlinCameraCaptureUI"): "AC1900000000000000000063"
 }
 TARGET_PRODUCTS={
     "HanlinApp": ["HanlinApplication"],
@@ -50,10 +49,7 @@ TARGET_PRODUCTS={
     "ChavrusaChatShare": ["HanlinShareExtensionUI", "HanlinExtensionContracts"],
     "ChavrusaChatNotificationService": ["HanlinNotificationExtension", "HanlinExtensionContracts"],
     "ChavrusaChatTranslationProvider": ["HanlinTranslationUI", "HanlinExtensionContracts"],
-    "HanlinScriptingWidgets": ["HanlinWidgetUI", "HanlinExtensionContracts", "HanlinExpoWidgetsOriginal", "HanlinCameraCaptureUI"],
-    "ChavrusaChatKeyboard": ["HanlinKeyboardUI", "HanlinExtensionContracts"],
-    "ChavrusaChatNotificationContent": ["HanlinNotificationContentUI", "HanlinExtensionContracts"],
-    "ChavrusaChatCameraCapture": ["HanlinCameraCaptureUI"],
+    "HanlinScriptingWidgets": ["HanlinWidgetUI", "HanlinExtensionContracts", "HanlinExpoWidgetsOriginal"],
 }
 
 class Span:
@@ -168,47 +164,53 @@ def widget_cxx_import_flags(package):
             .replace(str(ROOT), "$(SRCROOT)") for flag in flags]
 
 
-def wire_widget_cxx_imports(text, package):
+def wire_expo_cxx_imports(text, package, host_name):
     flags = widget_cxx_import_flags(package)
     if len(flags) % 2 or any(flags[index] != "-Xcc" for index in range(0, len(flags), 2)):
         raise ValueError("Unexpected ExpoWidgets Clang import flag shape")
     objects = parse_project(text)["objects"]
-    # These native targets directly import ExpoWidgets/Core or import an app
-    # module that does. Keep unrelated extensions and UI runners unchanged.
-    consumers = {"HanlinApp", "HanlinMiniApps", "AI_HLYTests", "HanlinMiniAppsTests",
-                 "HanlinScriptingWidgets", "HanlinMiniAppsWidgets"}
-    hosts = [value for value in objects.values()
-             if value.get("isa") == "PBXNativeTarget" and value.get("name") in consumers]
-    if {host["name"] for host in hosts} != consumers:
-        raise ValueError("Missing native consumer of the original Expo import contract")
-    for host in hosts:
-        for key in objects[host["buildConfigurationList"]]["buildConfigurations"]:
-            current = objects[key]["buildSettings"].get("OTHER_SWIFT_FLAGS", ["$(inherited)"])
-            values = shlex.split(current) if isinstance(current, str) else list(current)
-            for index in range(0, len(flags), 2):
-                pair = flags[index:index + 2]
-                if not any(values[offset:offset + 2] == pair for offset in range(len(values) - 1)):
-                    values.extend(pair)
-            def settings(block):
-                replacements = {
-                    "SWIFT_OBJC_INTEROP_MODE": "objcxx",
-                    # The original Core interface fails to resolve its React
-                    # framework headers through the inherited implicit loader.
-                    "SWIFT_ENABLE_EXPLICIT_MODULES": "YES",
-                    "OTHER_SWIFT_FLAGS": "(" + ", ".join(json.dumps(value) for value in values) + ",)",
-                }
-                for name, value in replacements.items():
-                    line = name + " = " + value + ";"
-                    pattern = r'"?' + name + r'"? = [^;]+;'
-                    if re.search(pattern, block):
-                        block = re.sub(pattern, lambda _: line, block, count=1)
-                    else:
-                        block = re.sub(r'("?buildSettings"? = \{)',
-                                       lambda match: match[1] + "\n\t\t\t\t" + line, block, count=1)
-                return block
-            text = edit_object(text, key, settings)
+    host = next(value for value in objects.values()
+                if value.get("isa") == "PBXNativeTarget" and value.get("name") == host_name)
+    for key in objects[host["buildConfigurationList"]]["buildConfigurations"]:
+        current = objects[key]["buildSettings"].get("OTHER_SWIFT_FLAGS", ["$(inherited)"])
+        values = shlex.split(current) if isinstance(current, str) else list(current)
+        for index in range(0, len(flags), 2):
+            pair = flags[index:index + 2]
+            if not any(values[offset:offset + 2] == pair for offset in range(len(values) - 1)):
+                values.extend(pair)
+        def settings(block):
+            replacements = {
+                "SWIFT_OBJC_INTEROP_MODE": "objcxx",
+                # Match the original SwiftPM producer's explicit dependency scan.
+                # Implicit .swiftinterface loading drops the producer's -Xcc
+                # header/framework paths when importing ExpoModulesCore.
+                "SWIFT_ENABLE_EXPLICIT_MODULES": "YES",
+                "OTHER_SWIFT_FLAGS": "(" + ", ".join(json.dumps(value) for value in values) + ",)",
+            }
+            for name, value in replacements.items():
+                line = name + " = " + value + ";"
+                pattern = r'"?' + name + r'"? = [^;]+;'
+                if re.search(pattern, block):
+                    block = re.sub(pattern, lambda _: line, block, count=1)
+                else:
+                    block = re.sub(r'("?buildSettings"? = \{)',
+                                   lambda match: match[1] + "\n\t\t\t\t" + line, block, count=1)
+            return block
+        text = edit_object(text, key, settings)
     return text
 
+
+def wire_widget_cxx_imports(text, package):
+    objects = parse_project(text)["objects"]
+    consumers = {"HanlinApp", "HanlinMiniApps", "AI_HLYTests", "HanlinMiniAppsTests",
+                 "HanlinScriptingWidgets", "HanlinMiniAppsWidgets"}
+    actual = {value.get("name") for value in objects.values()
+              if value.get("isa") == "PBXNativeTarget" and value.get("name") in consumers}
+    if actual != consumers:
+        raise ValueError("Missing native consumer of the original Expo import contract")
+    for name in sorted(consumers):
+        text = wire_expo_cxx_imports(text, package, name)
+    return text
 
 
 def wire_miniapps_ios_system_resources(text):
@@ -270,9 +272,6 @@ def update(package=None):
     for name,key in PRODUCTS.items():
         text=insert_object(text,"XCSwiftPackageProductDependency",key,
             "\t\t\tisa = XCSwiftPackageProductDependency;\n\t\t\tpackage = "+ROOT_PACKAGE+";\n\t\t\tproductName = "+name+";\n")
-    from system_extension_targets import wire_ai_system_extensions
-    text = wire_ai_system_extensions(text, parse_project=parse_project, edit_object=edit_object,
-                                     replace_list=replace_list, insert_object=insert_object)
     objects=parse_project(text)["objects"]
     targets={v["name"]:(k,v) for k,v in objects.items() if v.get("isa")=="PBXNativeTarget"}
     for index,(name,required) in enumerate(TARGET_PRODUCTS.items()):
@@ -458,9 +457,9 @@ def update(package=None):
     text=edit_object(text,group,lambda b:replace_list(b,"children",children))
     sys.path.insert(0, str(ROOT / "Scripts/ProductSplit"))
     from miniapps_extensions import wire_miniapps_extensions
-    # Create/update standalone extension clones before applying the original
-    # import contract to every real native consumer, including new clones.
-    text = wire_miniapps_extensions(text, edit_object, replace_list, insert_object)
+    # Clone standalone extensions first, then preserve the same original
+    # Expo import context for every app, unit-test and widget consumer.
+    text = wire_miniapps_extensions(text, edit_object, replace_list, insert_object, sdk_products=PRODUCTS)
     text = wire_widget_cxx_imports(text, package)
     text = wire_miniapps_ios_system_resources(text)
     parse_project(text)

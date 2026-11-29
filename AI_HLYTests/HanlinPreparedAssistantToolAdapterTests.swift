@@ -15,7 +15,7 @@ final class HanlinPreparedAssistantToolAdapterTests: XCTestCase {
             let package = try fixture(runtime: runtime)
             let broker = HanlinMiniAppRequestBroker(limits: .personalHost)
             let appID = package.appID
-            let capability = try HanlinCapabilityID(validating: "inter-app.share")
+            let capability = try HanlinCapabilityID(validating: "assistant-tool")
             let actionID = try HanlinActionID(validating: "LookupText")
             await broker.register(target: appID, action: actionID, capability: capability) { request in
                 .object(["echo": request.payload, "action": .string(request.action.rawValue)])
@@ -45,7 +45,9 @@ final class HanlinPreparedAssistantToolAdapterTests: XCTestCase {
             let result = try XCTUnwrap(executed)
             XCTAssertEqual(result.outcome, .succeeded)
             XCTAssertEqual(try HanlinJSONValue.decodeCanonicalJSON(Data(result.modelText.utf8)),
-                .object(["echo": try HanlinJSONValue.decodeCanonicalJSON(Data(#"{"query":"טקסט","limit":2}"#.utf8)),
+                .object(["echo": .object([
+                            "arguments": try HanlinJSONValue.decodeCanonicalJSON(Data(#"{"query":"טקסט","limit":2}"#.utf8)),
+                            "configuration": .object([:])]),
                          "action": .string("LookupText")]))
             XCTAssertEqual(legacyCalls, 0)
             let audit = await broker.auditEvents()
@@ -78,7 +80,7 @@ final class HanlinPreparedAssistantToolAdapterTests: XCTestCase {
         let adapter = try HanlinPreparedAssistantToolAdapter(packages: [package],
             currentPackages: { [package] }, dispatch: { binding, _ in
                 observed.append(binding.actionID.rawValue)
-                return .string(binding.actionID.rawValue)
+                return .object(["action": .string(binding.actionID.rawValue)])
             })
         let sources = try adapter.canonicalSources()
         XCTAssertEqual(Set(sources.map(\.backendRoute.providerInstanceID)).count, 2)
@@ -133,27 +135,148 @@ final class HanlinPreparedAssistantToolAdapterTests: XCTestCase {
         XCTAssertEqual(Set(ordinary.schemasByAlias.keys), Set(preserved.schemasByAlias.keys))
     }
 
+    func testInstallationChangeWhileDispatchIsPendingRejectsTheOldValue() async throws {
+        let original = try fixture()
+        var current = [original]
+        var dispatches = 0
+        let adapter = try HanlinPreparedAssistantToolAdapter(packages: current,
+            currentPackages: { current }, dispatch: { _, _ in
+                dispatches += 1
+                current = [try self.fixture(generation: 2)]
+                return .string("completed for the retired generation")
+            })
+        let source = try XCTUnwrap(adapter.canonicalSources().first)
+        let result = await adapter.execute(route: source.backendRoute, argumentsJSON: "{}")
+        XCTAssertEqual(dispatches, 1)
+        XCTAssertEqual(result.outcome, .failed)
+        XCTAssertTrue(result.modelText.contains("changed") || result.modelText.contains("enabled"))
+        XCTAssertFalse(result.modelText.contains("completed for the retired generation"))
+    }
+
+    func testDeclaredOutputSchemaRejectsAnIncompatibleHandlerValue() async throws {
+        let package = try fixture()
+        var dispatches = 0
+        let adapter = try HanlinPreparedAssistantToolAdapter(packages: [package],
+            currentPackages: { [package] }, dispatch: { _, _ in
+                dispatches += 1
+                return .string("This handler value violates the declared object output schema")
+            })
+        let source = try XCTUnwrap(adapter.canonicalSources().first)
+        let result = await adapter.execute(route: source.backendRoute, argumentsJSON: "{}")
+        XCTAssertEqual(dispatches, 1)
+        XCTAssertEqual(result.outcome, .failed)
+    }
+
+    func testPreparedResultKeepsItsExactEmbeddedOwnerAndGeneration() async throws {
+        let package = try fixture(exportedSymbol: "RegisteredLookup", embeddedResultID: "result.lookup")
+        let adapter = try HanlinPreparedAssistantToolAdapter(packages: [package],
+            currentPackages: { [package] }, dispatch: { _, _ in .object(["ordinal": .integer(42)]) })
+        let source = try XCTUnwrap(adapter.canonicalSources().first)
+        let result = await adapter.execute(route: source.backendRoute, argumentsJSON: "{}")
+        XCTAssertEqual(result.outcome, .succeeded)
+        let payload = try XCTUnwrap(result.embeddedPayload)
+        XCTAssertEqual(payload.ownerID, package.record.packageID.rawValue)
+        XCTAssertEqual(payload.metadata?["installedPackageID"], package.record.installedPackageID.rawValue)
+        XCTAssertEqual(payload.metadata?["generation"], String(package.record.activeGeneration))
+        XCTAssertEqual(payload.metadata?["assistantToolEntrypointID"], "assistant.tools")
+        XCTAssertEqual(payload.metadata?["assistantToolActionID"], "LookupText")
+        XCTAssertEqual(try payload.payload?.jsonValue(), .object(["ordinal": .integer(42)]))
+    }
+
     private enum HandlerError: LocalizedError {
         case rejected
         var errorDescription: String? { "original handler failure" }
     }
 
-    private func fixture(runtime: HanlinRuntimeProfile = .hanlinExpo, generation: UInt64 = 1,
-                         enabled: Bool = true, actions: [String] = ["LookupText"]) throws -> HanlinStoredPackageSnapshot {
-        let path = runtime == .hanlinNativeScript ? "source/nativescript/app/bundle.mjs" : "source/bundle.js"
-        var entrypoints = [HanlinPackageEntrypointDescriptor(id: "app", kind: .app, sourcePath: path,
-            supportedContexts: [.mainApplication], runtimePolicyID: "prepared-app-v1",
-            runtimeProfile: runtime, compatibility: .supported)]
-        for (index, action) in actions.enumerated() {
-            entrypoints.append(.init(id: "assistant.tool.\(index)", kind: .assistantTool, sourcePath: path,
-                exportedSymbol: action, supportedContexts: [.mainApplication],
-                runtimePolicyID: "prepared-foreground-action-v1", runtimeProfile: runtime, compatibility: .supported))
+    func testDedicatedHandlerAndEmbeddedResultRemainOwnerBound() throws {
+        let package = try fixture(exportedSymbol: "RegisteredLookup", embeddedResultID: "result.lookup")
+        let binding = try XCTUnwrap(package.preparedAssistantTools().first)
+        XCTAssertEqual(binding.exportedSymbol, "RegisteredLookup")
+        XCTAssertEqual(binding.actionID.rawValue, "LookupText")
+        let adapter = try HanlinPreparedAssistantToolAdapter(packages: [package],
+            currentPackages: { [package] }, dispatch: { _, _ in
+                XCTFail("Reading the catalog must not execute a handler.")
+                throw HandlerError.rejected
+            })
+        let source = try XCTUnwrap(adapter.canonicalSources().first)
+        XCTAssertEqual(source.descriptor.presentation.embeddedPresentation?.handler,
+                       "test.assistant:result.lookup")
+        XCTAssertEqual(source.backendRoute.entrypointPath, "assistant.tools")
+        XCTAssertTrue(try package.appDescriptor().actions.isEmpty)
+    }
+
+    /// Callback grammar only; the original native-engine suite below the app
+    /// target remains responsible for actual JavaScript execution and state.
+    func testStrictNativeAssistantReplyNeverSynthesizesNull() async throws {
+        let appID = try HanlinAppID(validating: "test.assistant")
+        let caller = try HanlinAppID(validating: "hanlin.host")
+        let capability = try HanlinCapabilityID(validating: "assistant-tool")
+        let action = try HanlinActionID(validating: "LookupText")
+        let adapter = NativeScriptHostServicesAdapter(appID: appID,
+            grantedCapabilities: [capability.rawValue])
+        do {
+            _ = try await adapter.invokePreparedAssistantAction(
+                action, capability: capability, caller: caller, payload: .object([:]))
+            XCTFail("An unregistered handler must not produce a result.")
+        } catch let error as HanlinMiniAppRequestError {
+            XCTAssertEqual(error, .routeNotFound)
         }
-        let declarations: [HanlinJSONValue] = actions.map {
-            .object(["id": .string($0), "title": .string("Look up text"), "summary": .string("Read saved text"),
-                     "handler": .string(String(path.dropFirst("source/".count))),
-                     "inputSchema": .object(["type": .string("object")]),
-                     "outputSchema": .object(["type": .string("object")])])
+        for reply in [Optional<String>.none, Optional("{")] {
+            adapter.registerRequestHandler(action.rawValue, capability: capability.rawValue) { _, _, complete in
+                complete(reply, nil)
+            }
+            do {
+                _ = try await adapter.invokePreparedAssistantAction(
+                    action, capability: capability, caller: caller, payload: .object([:]))
+                XCTFail("Missing or malformed JSON must not become a successful null.")
+            } catch {
+                XCTAssertFalse(error is CancellationError)
+            }
+        }
+        adapter.registerRequestHandler(action.rawValue, capability: capability.rawValue) { _, _, complete in
+            complete("null", nil)
+            complete(#"{"late":true}"#, nil)
+        }
+        do {
+            _ = try await adapter.invokePreparedAssistantAction(action,
+                capability: try HanlinCapabilityID(validating: "inter-app.share"),
+                caller: caller, payload: .object([:]))
+            XCTFail("An external sharing capability must not relabel an internal assistant handler.")
+        } catch let error as HanlinMiniAppRequestError {
+            XCTAssertEqual(error, .capabilityMismatch)
+        }
+        let explicitNull = try await adapter.invokePreparedAssistantAction(
+            action, capability: capability, caller: caller, payload: .object([:]))
+        XCTAssertEqual(explicitNull, .null)
+        adapter.invalidateRuntimeRequests()
+    }
+
+    private func fixture(runtime: HanlinRuntimeProfile = .hanlinExpo, generation: UInt64 = 1,
+                         enabled: Bool = true, actions: [String] = ["LookupText"],
+                         exportedSymbol: String? = nil, embeddedResultID: String? = nil) throws -> HanlinStoredPackageSnapshot {
+        let foreground = runtime == .hanlinNativeScript ? "source/nativescript/app/bundle.mjs" : "source/bundle.js"
+        let path = runtime == .hanlinNativeScript ? "source/nativescript/assistant/bundle.mjs" : "source/assistant/bundle.js"
+        let schema = try HanlinJSONSchemaDocument.decodeCanonicalJSON(
+            Data(#"{"type":"object"}"#.utf8), defaultDialect: .draft2020_12)
+        let declarations = actions.map {
+            HanlinAssistantToolAction(id: $0, title: "Look up text", summary: "Read saved text",
+                inputSchema: schema, outputSchema: schema, exportedSymbol: exportedSymbol,
+                embeddedResultID: embeddedResultID)
+        }
+        var entrypoints: [HanlinPackageEntrypointDescriptor] = [
+            .init(id: "app", kind: .app, sourcePath: foreground,
+                supportedContexts: [.mainApplication], runtimePolicyID: "prepared-app-v1",
+                runtimeProfile: runtime, compatibility: .supported),
+            .init(id: "assistant.tools", kind: .assistantTool, sourcePath: path,
+                supportedContexts: [.mainApplication], runtimePolicyID: "prepared-assistant-tool-v1",
+                runtimeProfile: runtime, compatibility: .supported,
+                assistantTool: .init(title: "Assistant fixture", summary: "Dedicated installed tools",
+                    actions: declarations))
+        ]
+        if let embeddedResultID {
+            entrypoints.append(.init(id: embeddedResultID, kind: .embeddedResult, sourcePath: foreground,
+                supportedContexts: [.mainApplication], runtimePolicyID: "embedded-result-v1",
+                runtimeProfile: runtime, compatibility: .supported))
         }
         return .init(record: .init(installedPackageID: try .init(validating: "installed.assistant"),
             packageID: try .init(validating: "test.assistant"), version: try .init(validating: "1.0.0"),
@@ -162,6 +285,7 @@ final class HanlinPreparedAssistantToolAdapterTests: XCTestCase {
             entrypoints: entrypoints, enabled: enabled, availableGenerations: [generation],
             grantedCapabilities: [try .init(validating: "inter-app.share")],
             manifest: .init(name: "Assistant fixture", version: "1.0.0",
-                unknownFields: ["hanlinRuntime": .string(runtime.rawValue), "actions": .array(declarations)]))
+                unknownFields: ["hanlinRuntime": .string(runtime.rawValue),
+                                "capabilities": .array([.string("inter-app.share")])]))
     }
 }

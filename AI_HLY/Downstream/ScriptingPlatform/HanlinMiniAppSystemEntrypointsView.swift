@@ -12,18 +12,35 @@ extension View {
     }
 }
 
+extension HanlinMiniAppSystemEntrypoints {
+    /// A retained background window cannot own a newly requested foreground
+    /// surface. Releasing a camera lease keeps its presentation and photos.
+    func updateWindowActivity(_ active: Bool, windowID: UUID,
+                              captures: HanlinMiniAppCaptureCoordinator) {
+        if active {
+            claimPresentation(windowID: windowID)
+        } else {
+            releasePresentation(windowID: windowID)
+            captures.releaseWindow(windowID)
+        }
+    }
+}
+
 @MainActor
 private struct HanlinMiniAppSystemEntrypointsModifier: ViewModifier {
     let platform: HanlinScriptingPlatform
     @Environment(\.scenePhase) private var scenePhase
     @State private var windowID = UUID()
+    @State private var windowIsActive = false
     @State private var captures = HanlinMiniAppCaptureCoordinator.shared
     @State private var systemEntrypoints = HanlinMiniAppSystemEntrypoints.shared
     @State private var cameraRequests = HanlinCameraCaptureRequests.shared
 
     func body(content: Content) -> some View {
+        let shortcutID = platform.shortcutPresentation?.id
         content
             .task {
+                windowIsActive = scenePhase == .active
                 await platform.restore()
                 await captures.start()
                 await admit()
@@ -34,25 +51,43 @@ private struct HanlinMiniAppSystemEntrypointsModifier: ViewModifier {
             .onChange(of: cameraRequests.pendingRequestID) { _, _ in Task { await admit() } }
             .onChange(of: captures.showsInbox) { _, _ in Task { await admit() } }
             .onChange(of: captures.cameraWindowID) { _, _ in Task { await admit() } }
+            .onChange(of: captures.cameraContextLoading) { _, loading in
+                if !loading { Task { await admit() } }
+            }
             .onChange(of: captures.cameraPresentation?.id) { old, current in
                 // When a package was already presented, camera and package share
                 // one cover. A finished capture switches its content in place.
-                if old != nil, current == nil, platform.presentsForegroundAction {
-                    Task { await captures.cameraDidDismiss(); await admit() }
+                Task {
+                    if old != nil, current == nil, platform.isForegroundPresentationVisible {
+                        await captures.cameraDidDismiss(windowID: windowID)
+                    }
+                    // A camera request may finish loading after its former
+                    // window became inactive. Another active scene can claim it.
+                    await admit()
                 }
             }
             .onChange(of: scenePhase) { _, phase in
-                if phase == .active { Task { await admit(); await captures.processAvailable() } }
+                windowIsActive = phase == .active
+                if phase == .active {
+                    Task { await admit(); await captures.processAvailable() }
+                } else {
+                    systemEntrypoints.updateWindowActivity(false, windowID: windowID, captures: captures)
+                }
             }
             .onChange(of: systemEntrypoints.presentationWindowID) { _, _ in Task { await admit() } }
             .onDisappear {
-                captures.releaseWindow(windowID)
-                systemEntrypoints.releasePresentation(windowID: windowID)
+                windowIsActive = false
+                systemEntrypoints.updateWindowActivity(false, windowID: windowID, captures: captures)
             }
             .fullScreenCover(isPresented: Binding(
-                get: { (captures.cameraWindowID == windowID && captures.cameraPresentation != nil) || (platform.presentsForegroundAction && systemEntrypoints.presentationWindowID == windowID) },
-                set: { if !$0 { platform.dismissActiveApplication() } }
-            ), onDismiss: { Task { await captures.cameraDidDismiss(); await admit() } }) {
+                get: { (captures.cameraWindowID == windowID && captures.cameraPresentation != nil) || (platform.isForegroundPresentationVisible && systemEntrypoints.presentationWindowID == windowID) },
+                set: {
+                    if !$0, systemEntrypoints.presentationWindowID == windowID {
+                        if let shortcutID { platform.dismissShortcutPresentation(shortcutID) }
+                        else { platform.dismissActiveApplication() }
+                    }
+                }
+            ), onDismiss: { Task { await captures.cameraDidDismiss(windowID: windowID); await admit() } }) {
                 if captures.cameraWindowID == windowID, let presentation = captures.cameraPresentation {
                     HanlinCameraCaptureView(directory: presentation.directory,
                         productIdentifier: HanlinMiniAppSystemEntrypoints.productIdentifier,
@@ -61,7 +96,11 @@ private struct HanlinMiniAppSystemEntrypointsModifier: ViewModifier {
                         cancel: { captures.cancelApplicationCapture(directory: presentation.directory) })
                         .interactiveDismissDisabled()
                 } else {
-                    ScriptingApplicationContainerView(platform: platform)
+                    ScriptingApplicationContainerView(platform: platform.foregroundPresentationPlatform,
+                        onClose: {
+                            if let shortcutID { platform.dismissShortcutPresentation(shortcutID) }
+                            else { platform.dismissActiveApplication() }
+                        })
                 }
             }
             .sheet(isPresented: Binding(
@@ -78,9 +117,15 @@ private struct HanlinMiniAppSystemEntrypointsModifier: ViewModifier {
     }
 
     private func admit() async {
-        guard scenePhase == .active else { return }
-        systemEntrypoints.claimPresentation(windowID: windowID)
+        guard windowIsActive else { return }
+        systemEntrypoints.updateWindowActivity(true, windowID: windowID, captures: captures)
         await captures.claimCameraRequest(windowID: windowID)
+        // Loading the system camera context suspends. A scene can lose its
+        // foreground state while that request is in flight.
+        guard windowIsActive else {
+            systemEntrypoints.updateWindowActivity(false, windowID: windowID, captures: captures)
+            return
+        }
         captures.claimInbox(windowID: windowID)
     }
 }
@@ -98,7 +143,7 @@ struct HanlinMiniAppCaptureSection: View {
     }
 
     var body: some View {
-        if !records.isEmpty {
+        if HanlinMiniAppSystemEntrypoints.isAvailableForCurrentProduct, !records.isEmpty {
             Section("Camera") {
                 ForEach(records) { record in
                     VStack(alignment: .leading, spacing: 8) {
@@ -121,7 +166,8 @@ struct HanlinMiniAppCaptureSection: View {
                     .accessibilityIdentifier("miniapp-camera-deliveries")
             }
         }
-        if package.entrypoints.contains(where: { $0.kind == .spotlight }),
+        if HanlinMiniAppSystemEntrypoints.isAvailableForCurrentProduct,
+           package.entrypoints.contains(where: { $0.kind == .spotlight }),
            let error = HanlinMiniAppSystemEntrypoints.shared.spotlightError {
             Section("Spotlight") { Text(error).foregroundStyle(.secondary) }
         }

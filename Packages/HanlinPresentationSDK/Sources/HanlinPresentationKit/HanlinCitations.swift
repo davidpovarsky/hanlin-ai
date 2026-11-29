@@ -45,7 +45,8 @@ public struct HanlinCitationProjection: Sendable {
     /// Uses the original Markdown renderer's CitationCoder contract. The answer
     /// remains ordinary Markdown; no parallel paragraph/selection renderer exists.
     public static func make(text: String, messageID: UUID, sources: [HanlinSourceReference],
-                            anchors: [HanlinCitationAnchor], namespace: String = "answer") -> Self {
+                            anchors: [HanlinCitationAnchor], namespace: String = "answer",
+                            isComplete: Bool = false) -> Self {
         let value = text as NSString
         let units = Array(text.utf16)
         let byID = Dictionary(sources.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
@@ -68,7 +69,9 @@ public struct HanlinCitationProjection: Sendable {
             let raw = value.substring(with: NSRange(anchor.range))
             let isOriginalLink = originalLink(raw, pointsTo: source)
             let searchFrom = isOriginalLink ? anchor.range.lowerBound : anchor.range.upperBound
-            guard let boundary = sentenceEnd(sentenceUnits, from: searchFrom),
+            let completedLinkEnd = isComplete && isOriginalLink
+                ? trailingClaimEnd(sentenceUnits, before: anchor.range.lowerBound, after: anchor.range.upperBound) : nil
+            guard let boundary = sentenceEnd(sentenceUnits, from: searchFrom) ?? completedLinkEnd,
                   !excluded.contains(where: { NSLocationInRange(max(0, boundary - 1), $0) }) else { continue }
             if isOriginalLink { removals.insert(NSRange(anchor.range)) }
             if grouped[boundary]?.contains(where: { $0.id == source.id }) != true {
@@ -107,7 +110,8 @@ public struct HanlinCitationProjection: Sendable {
     /// exact URL already present in the host's returned evidence is admitted.
     /// Ordinary prose links, images, code and bare [1] markers stay untouched.
     public static func explicitSourceLinkAnchors(text: String,
-                                                sources: [HanlinSourceReference]) -> [HanlinCitationAnchor] {
+                                                sources: [HanlinSourceReference],
+                                                isComplete: Bool = false) -> [HanlinCitationAnchor] {
         let excluded = excludedMarkdownRanges(text)
         let value = text as NSString
         let units = Array(text.utf16)
@@ -130,7 +134,10 @@ public struct HanlinCitationProjection: Sendable {
         return known.compactMap { match in
             // Do not turn a linked noun in the middle of a sentence into a
             // source badge: that would remove actual answer content.
-            guard precedingSentenceEnd(withoutLinks, before: match.range.location) != nil else { return nil }
+            let completedLinkEnd = isComplete
+                ? trailingClaimEnd(withoutLinks, before: match.range.location, after: NSMaxRange(match.range)) : nil
+            guard precedingSentenceEnd(withoutLinks, before: match.range.location) != nil
+                    || completedLinkEnd != nil else { return nil }
             return .init(sourceID: match.sourceID,
                          range: match.range.location..<NSMaxRange(match.range))
         }
@@ -176,6 +183,24 @@ public struct HanlinCitationProjection: Sendable {
         var end = index + 1
         while end < text.count, closers.contains(text[end]) { end += 1 }
         return end
+    }
+
+    /// Completed answers can end a list item or quotation without punctuation.
+    /// Only a known citation at that line's end qualifies; a standalone source
+    /// paragraph and a source word in the middle of prose remain unchanged.
+    private static func trailingClaimEnd(_ text: [UInt16], before start: Int, after end: Int) -> Int? {
+        var next = end
+        while next < text.count, text[next] == 32 || text[next] == 9 { next += 1 }
+        guard next == text.count || text[next] == 10 || text[next] == 13 else { return nil }
+        var previous = start - 1
+        while previous >= 0, text[previous] == 32 || text[previous] == 9 { previous -= 1 }
+        guard previous >= 0, text[previous] != 10, text[previous] != 13 else { return nil }
+        let boundary = previous + 1
+        // Do not cite an empty Markdown list marker, quote marker or separator.
+        while previous >= 0, text[previous] != 10, text[previous] != 13 { previous -= 1 }
+        let claim = String(decoding: text[(previous + 1)..<boundary], as: UTF16.self)
+        guard claim.unicodeScalars.contains(where: CharacterSet.letters.contains) else { return nil }
+        return boundary
     }
 
     /// Hold a citation until punctuation completes its sentence. Never advance

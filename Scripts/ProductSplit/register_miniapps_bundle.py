@@ -1,7 +1,7 @@
 """Register an exact declared app/extension with the existing Apple account.
 
 The default is the original MiniApps registration. An explicit extension role
-admits only the six new target identifiers and their checked-in capabilities.
+admits only the three new MiniApps target identifiers and their checked-in capabilities.
 No certificate, profile, App Store listing, build or release is created here.
 """
 import argparse
@@ -23,11 +23,12 @@ ROOT = Path(__file__).resolve().parents[2]
 BUNDLE = "com.itorah.hanlinminiapps"
 NAME = "Hanlin MiniApps"
 ALLOWED_CAPABILITIES = ("APP_GROUPS", "HEALTHKIT")
-from extension_inventory import SIGNING_TARGETS, NEW_EXTENSION_KEYS
+from extension_inventory import EXTENSIONS, SIGNING_TARGETS, NEW_EXTENSION_KEYS
 
 REGISTRATION_ROLES = ("miniapps", *(
     target.role for target in SIGNING_TARGETS
-    if target.role.removeprefix("miniapps-") in NEW_EXTENSION_KEYS
+    if target.owner == "miniapps" and target.target in {
+        spec.mini_target for spec in EXTENSIONS if spec.key in NEW_EXTENSION_KEYS}
 ))
 
 
@@ -57,7 +58,7 @@ def registration_target(role, root=ROOT):
             raise ValueError("Declared MiniApps capabilities differ from the reviewed source")
         name, capabilities = NAME, ALLOWED_CAPABILITIES
     else:
-        if role.endswith("camera-capture"):
+        if target.bundle.endswith(".camera-capture"):
             if entitlements:
                 raise ValueError("The declared locked camera capture target has no additional entitlements")
             capabilities = ()

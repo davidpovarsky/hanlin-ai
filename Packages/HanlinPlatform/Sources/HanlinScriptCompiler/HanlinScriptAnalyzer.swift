@@ -257,26 +257,7 @@ public struct HanlinScriptAnalyzer: Sendable {
             }
         }
 
-        var assistantActions: [HanlinPreparedAssistantToolDeclaration] = []
-        for entrypoint in entrypoints where entrypoint.kind == .assistantTool &&
-            [.hanlinExpo, .hanlinNativeScript].contains(entrypoint.runtimeProfile) {
-            do {
-                assistantActions.append(try HanlinPreparedAssistantToolDeclaration(
-                    manifest: package.manifest, entrypoint: entrypoint, entrypoints: entrypoints))
-            } catch {
-                findings.append(.init(state: .unsupported, severity: .error, sourcePath: "script.json",
-                    message: "Invalid prepared assistantTool '\(entrypoint.id)': \(error.localizedDescription)",
-                    code: "MINIAPP_ASSISTANT_TOOL_INVALID"))
-            }
-        }
-
         var capabilities: [HanlinCapabilityID: HanlinCapabilityRequest] = [:]
-        for action in assistantActions {
-            for capability in action.action.capabilities {
-                capabilities[capability] = .init(capabilityID: capability, required: false,
-                    purpose: "Declared prepared assistant tool action.")
-            }
-        }
         for declaredCapability in package.manifest.declaredCapabilities {
             let purpose = declaredCapability.rawValue == "ios-native-api"
                 ? "Broad native Objective-C/UIKit and JSI access."
@@ -345,7 +326,8 @@ public struct HanlinScriptAnalyzer: Sendable {
                 runtimeProfile: descriptor.runtimeProfile,
                 artifactDigest: descriptor.artifactDigest,
                 compatibility: descriptor.compatibility,
-                widgetEngine: descriptor.widgetEngine
+                widgetEngine: descriptor.widgetEngine,
+                assistantTool: descriptor.assistantTool
             )
         }
         let approvalState = HanlinCapabilityApprovalState(
@@ -387,8 +369,10 @@ public struct HanlinScriptAnalyzer: Sendable {
             ))
             return
         }
-        let packageDirectory = entrypoint.sourcePath.split(separator: "/").dropLast().joined(separator: "/")
-        let packageJSONPath = packageDirectory.isEmpty ? "package.json" : packageDirectory + "/package.json"
+        // Manifest paths are archive-relative, including a bundle at its root.
+        // A filesystem URL would resolve a root entry against the process directory.
+        let entryDirectory = entrypoint.sourcePath.split(separator: "/").dropLast().joined(separator: "/")
+        let packageJSONPath = entryDirectory.isEmpty ? "package.json" : entryDirectory + "/package.json"
         guard let packageJSONData = files[packageJSONPath],
               let packageJSON = try? JSONSerialization.jsonObject(with: packageJSONData) as? [String: Any],
               URL(filePath: entrypoint.sourcePath).lastPathComponent == "bundle.mjs",
@@ -519,7 +503,15 @@ public struct HanlinScriptAnalyzer: Sendable {
                     sourcePath: candidate.sourcePath,
                     message: "Expo widget exposure '\(candidate.sourcePath)' is supported via host services bridge."
                 ))
-            case .appIntent, .share, .spotlight, .capture, .assistantTool:
+            case .assistantTool:
+                let dedicated = candidate.assistantTool != nil && appEntrypoints.first?.sourcePath != candidate.sourcePath
+                findings.append(.init(state: dedicated ? .supported : .unsupported,
+                    severity: dedicated ? .information : .error, sourcePath: candidate.sourcePath,
+                    message: dedicated
+                        ? "Assistant tools use their dedicated prepared program only when an explicit model tool call is dispatched."
+                        : "An assistantTool requires its own prepared source and action declarations.",
+                    code: dedicated ? "MINIAPP_ASSISTANT_TOOL_READY" : "MINIAPP_ASSISTANT_TOOL_INVALID"))
+            case .appIntent, .share, .spotlight, .capture:
                 let prepared = appEntrypoints.first?.sourcePath == candidate.sourcePath
                 findings.append(.init(state: prepared ? .supported : .unsupported,
                     severity: prepared ? .information : .error, sourcePath: candidate.sourcePath,
@@ -569,7 +561,7 @@ public struct HanlinScriptAnalyzer: Sendable {
                 ))
             }
         }
-        let entryDir = URL(filePath: entrypoint.sourcePath).deletingLastPathComponent().relativePath
+        let entryDir = entrypoint.sourcePath.split(separator: "/").dropLast().joined(separator: "/")
         let candidateA = entryDir.isEmpty || entryDir == "." ? "package.json" : "\(entryDir)/package.json"
         let packageJSONPath = files[candidateA] != nil ? candidateA : "package.json"
         guard let packageJSONData = files[packageJSONPath],
@@ -838,14 +830,48 @@ public struct HanlinScriptAnalyzer: Sendable {
                   case let .string(id)? = fields["id"], !id.isEmpty,
                   case let .string(rawKind)? = fields["kind"],
                   let kind = HanlinPackageEntrypointKind(rawValue: rawKind),
-                  [.appIntent, .assistantTool, .embeddedResult, .share, .translationUI, .liveActivity, .keyboard, .notificationUI, .spotlight, .capture].contains(kind),
+                  [.assistantTool, .appIntent, .embeddedResult, .share, .translationUI, .liveActivity, .keyboard, .notificationUI, .spotlight, .capture].contains(kind),
                   case let .string(path)? = fields["sourcePath"],
                   HanlinArchivePolicy.normalizedRelativePath(path) == path, files[path] != nil,
-                  (![.assistantTool, .embeddedResult, .keyboard, .notificationUI, .spotlight, .capture].contains(kind) || discovered.contains(where: { $0.kind == .app && $0.sourcePath == path })),
+                  (![.embeddedResult, .keyboard, .notificationUI, .spotlight, .capture].contains(kind) || discovered.contains(where: { $0.kind == .app && $0.sourcePath == path })),
                   identifiers.insert(id).inserted, id != "app", id != "widget" else {
                 findings.append(.init(state: .unsupported, severity: .error, sourcePath: "script.json",
-                    message: "entrypoints[\(index)] requires a unique id, supported kind (appIntent, assistantTool, embeddedResult, share, translationUI, liveActivity, keyboard, notificationUI, spotlight, capture), and existing package-relative sourcePath. Assistant tools, embedded results and the four system exposures must reference the prepared foreground app bundle.",
+                    message: "entrypoints[\(index)] requires a unique id, supported kind (assistantTool, appIntent, embeddedResult, share, translationUI, liveActivity, keyboard, notificationUI, spotlight, capture), and existing package-relative sourcePath. Embedded results and the four system exposures must reference the prepared foreground app bundle.",
                     code: "MINIAPP_ENTRYPOINT_DECLARATION_INVALID"))
+                continue
+            }
+            var assistantTool: HanlinAssistantToolDeclaration?
+            if kind == .assistantTool {
+                do {
+                    guard let metadata = fields["assistantTool"],
+                          !discovered.contains(where: { $0.kind == .app && $0.sourcePath == path }) else {
+                        throw HanlinContractError.invalidSchema(reason: "assistantTool requires metadata and a dedicated source, separate from the foreground app")
+                    }
+                    let declaration = try JSONDecoder().decode(
+                        HanlinAssistantToolDeclaration.self, from: metadata.canonicalJSONData(limits: .unbounded)
+                    )
+                    try declaration.validateDefinition()
+                    let directory = path.split(separator: "/").dropLast().joined(separator: "/")
+                    let packagePath = directory.isEmpty ? "package.json" : directory + "/package.json"
+                    let expectedMain = runtime == .hanlinNativeScript ? "bundle.mjs" : "bundle.js"
+                    guard URL(filePath: path).lastPathComponent == expectedMain,
+                          let packageData = files[packagePath],
+                          let package = try JSONSerialization.jsonObject(with: packageData) as? [String: Any],
+                          package["main"] as? String == expectedMain,
+                          package["hanlinRuntime"] as? String == runtime.rawValue else {
+                        throw HanlinContractError.invalidSchema(reason: "assistantTool requires its own prepared folder with matching package.json, runtime and canonical bundle")
+                    }
+                    assistantTool = declaration
+                } catch {
+                    findings.append(.init(state: .unsupported, severity: .error, sourcePath: "script.json",
+                        message: "entrypoints[\(index)].assistantTool is invalid: \(error)",
+                        code: "MINIAPP_ASSISTANT_TOOL_INVALID"))
+                    continue
+                }
+            } else if fields["assistantTool"] != nil {
+                findings.append(.init(state: .unsupported, severity: .error, sourcePath: "script.json",
+                    message: "assistantTool metadata is only valid on an assistantTool entrypoint.",
+                    code: "MINIAPP_ASSISTANT_TOOL_INVALID"))
                 continue
             }
             let context: HanlinExecutionContext = switch kind {
@@ -860,6 +886,7 @@ public struct HanlinScriptAnalyzer: Sendable {
             let policy: String = switch kind {
             case .liveActivity: "prepared-system-surface-v1"
             case .embeddedResult: "embedded-result-v1"
+            case .assistantTool: "prepared-assistant-tool-v1"
             case .keyboard, .notificationUI: "native-presentation-v1"
             case .spotlight: "prepared-spotlight-v1"
             case .capture: "prepared-capture-v1"
@@ -867,11 +894,22 @@ public struct HanlinScriptAnalyzer: Sendable {
             }
             declared.append(.init(id: id, kind: kind, sourcePath: path, exportedSymbol: symbol,
                 supportedContexts: [context, .mainApplication], runtimePolicyID: policy,
-                runtimeProfile: runtime, compatibility: .partial))
+                runtimeProfile: runtime, compatibility: .partial, assistantTool: assistantTool))
         }
         let declaredKinds = Set(declared.map(\.kind))
         let retained = discovered.filter { !declaredKinds.contains($0.kind) }
-        return (retained + declared).sorted { ($0.kind.rawValue, $0.id) < ($1.kind.rawValue, $1.id) }
+        let result = (retained + declared).sorted { ($0.kind.rawValue, $0.id) < ($1.kind.rawValue, $1.id) }
+        for entry in declared {
+            for action in entry.assistantTool?.actions ?? [] {
+                if let rendererID = action.embeddedResultID,
+                   !result.contains(where: { $0.id == rendererID && $0.kind == .embeddedResult }) {
+                    findings.append(.init(state: .unsupported, severity: .error, sourcePath: "script.json",
+                        message: "assistantTool action '\(action.id)' references missing embeddedResult '\(rendererID)'.",
+                        code: "MINIAPP_ASSISTANT_TOOL_INVALID"))
+                }
+            }
+        }
+        return result
     }
 
     private func discoverEntrypoints(
@@ -920,6 +958,7 @@ public struct HanlinScriptAnalyzer: Sendable {
         var kinds = Set(candidates.map { $0.1 })
         for (path, kind, context, policy, defaultEngine) in conventions
             where available.contains(path)
+                && !(kind == .assistantTool && [HanlinRuntimeProfile.hanlinExpo.rawValue, HanlinRuntimeProfile.hanlinNativeScript.rawValue].contains(manifest.hanlinRuntime ?? ""))
                 && !(path == "widget.json" && manifest.declaredWidgetEngine == .scriptwidget)
                 && kinds.insert(kind).inserted
         {

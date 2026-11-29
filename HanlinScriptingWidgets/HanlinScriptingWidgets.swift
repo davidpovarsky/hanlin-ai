@@ -1,5 +1,4 @@
 import AppIntents
-import HanlinCameraCaptureUI
 import ExpoWidgets
 import HanlinExtensionContracts
 import HanlinWidgetUI
@@ -16,12 +15,11 @@ struct HanlinScriptingWidgetBundle: WidgetBundle {
         ExpoWidgets.WidgetLiveActivity()
         ScriptWidgetButtonControlWidget()
         ScriptWidgetControlWidget()
-        HanlinCameraCaptureControl()
     }
 }
 
 struct HanlinScriptingWidgetIntents: AppIntentsPackage {
     static var includedPackages: [any AppIntentsPackage.Type] {
-        [HanlinWidgetIntentsPackage.self, HanlinExpoWidgetsIntentsPackage.self, HanlinCameraCaptureIntentsPackage.self]
+        [HanlinWidgetIntentsPackage.self, HanlinExpoWidgetsIntentsPackage.self]
     }
 }

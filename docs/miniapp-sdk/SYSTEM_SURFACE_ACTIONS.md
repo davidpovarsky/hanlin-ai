@@ -59,55 +59,68 @@ The SDK and native application must be built from matching source inputs. Updati
 
 ## Assistant tools in prepared app packages
 
-An installed Expo or NativeScript package can expose an existing action to the AI host with an explicit `assistantTool` entrypoint. Its required `exportedSymbol` is the exact, case-sensitive `actions[].id`; it is not a separate JavaScript file or a request to use the frozen Scripting engine. Both the entrypoint and the selected action must resolve to the actual prepared foreground file: `bundle.js` for the Expo authoring builder, or `nativescript/app/bundle.mjs` for the NativeScript authoring builder.
+A prepared assistant tool has a dedicated program beside the ordinary Expo or NativeScript application. Its `entrypoints[].assistantTool.actions` table supplies the case-sensitive action IDs, titles, summaries and JSON Schemas. `hanlin.authoring.json.assistantTools` maps each tool entrypoint ID to its original TypeScript or JavaScript source. Keep the ordinary app entry and the dedicated tool source separate.
 
-This typed NativeScript metadata example is compiled automatically from this documentation. Put `assistantEntrypoint` in the package's existing `entrypoints` array and `assistantAction` in `actions`. For Expo, change both prepared file paths to `bundle.js`.
+The system-surface types re-export the original `@hanlin/assistant-tools` declaration. This example uses a NativeScript program; an Expo program uses a dedicated `assistant/summarize/bundle.js` path instead.
 
 <!-- assistant-tool-authoring-example:start -->
 ```ts
-import type { PreparedAssistantToolAction, PreparedMiniAppEntrypoint } from "@hanlin/system-surfaces";
+import type { PreparedMiniAppEntrypoint, PreparedAssistantToolAction } from "@hanlin/system-surfaces";
 
-export const assistantAction: PreparedAssistantToolAction = {
+export const summarizeAction: PreparedAssistantToolAction = {
   id: "text.Summarize",
   title: "Summarize text",
-  summary: "Return a summary of the supplied text.",
-  handler: "nativescript/app/bundle.mjs",
+  summary: "Return the requested summary.",
+  exportedSymbol: "summarize",
   inputSchema: {
+    $schema: "https://json-schema.org/draft/2020-12/schema",
     type: "object",
-    properties: { text: { type: "string" } },
+    $defs: { text: { type: "string" } },
+    properties: { text: { $ref: "#/$defs/text" } },
     required: ["text"]
   },
   outputSchema: {
+    $schema: "http://json-schema.org/draft-07/schema#",
     type: "object",
     properties: { summary: { type: "string" } },
     required: ["summary"]
   }
 };
-export const assistantEntrypoint: PreparedMiniAppEntrypoint = {
+
+export const summarizeTool: PreparedMiniAppEntrypoint = {
   id: "summarize",
   kind: "assistantTool",
-  sourcePath: "nativescript/app/bundle.mjs",
-  exportedSymbol: "text.Summarize"
+  sourcePath: "assistant/summarize/bundle.mjs",
+  assistantTool: {
+    title: "Text tools",
+    summary: "Dedicated text operations.",
+    actions: [summarizeAction]
+  }
 };
 ```
 <!-- assistant-tool-authoring-example:end -->
 
-Register the real handler during the package's original foreground initialization, using the existing action/request bridge for that engine. Metadata alone does not register a callback. The action receives the tool's actual JSON arguments and returns its actual JSON result through the awaited Host request broker. A missing handler, execution failure or unavailable current package is an error, not a fabricated successful tool response.
+Put that entrypoint in the package's existing `script.json.entrypoints`. Set `assistantTools: {"summarize": "assistant.ts"}` in its authoring configuration and export the callable `summarize` from `assistant.ts`. The original authoring build checks that export and emits the dedicated program. It retains the ordinary app source without importing it into the tool unless the author explicitly makes that import.
 
-`inputSchema` is required and must be a JSON Schema document with `type: "object"`, because the existing canonical function-tool protocol takes named object parameters. Optional `outputSchema` is also a JSON Schema document, but it may describe any JSON result: a string, number, array, object or other JSON value. This document representation does not restrict the returned value to an object. All other schema keywords remain available. The canonical decoder preserves the declared `$schema`; if omitted, it uses its existing draft-2020-12 default. The action's title defaults to its ID; summary uses `summary`, then `description`, then title. `handler` remains preferred over the existing `entrypoint` alias.
+The generated wrapper registers the exact action ID `text.Summarize`, resolves its `exportedSymbol` to `summarize`, and uses the original `assistant-tool` transport. Its input envelope separates `arguments` from the explicit user `configuration`; the handler receives those arguments and the original configuration/action/caller context. NativeScript uses its real registered request handler. Expo uses the original `HanlinAssistantTool` module and action channel. A dedicated action is not added to the foreground application's top-level `actions[]`.
 
-The current installed package, enabled state, generation, entrypoint and prepared source digest are checked before dispatch. The registered tool reaches the original Expo or NativeScript action handler; a changed or removed installation cannot silently fall back to the legacy engine. Its return value and failure are the actual awaited result. The authoring validator reports missing/ambiguous action references, incorrect foreground paths and missing or incompatible parameter schemas as `MINIAPP_ASSISTANT_TOOL_INVALID` in `script.json`; this uses the existing diagnostic Sheet and repair flow. Native decoding of schema documents uses the existing canonical schema contract.
+Input schemas must be JSON Schema objects with `type: "object"`. Output schemas remain optional schema documents and may describe strings, numbers, arrays, objects or other JSON values. Schema keywords and declared dialects are preserved. Titles and summaries are required by the canonical dedicated declaration; `exportedSymbol` is optional and defaults to the action ID. The existing top-level foreground `actions[]` handler and entrypoint-alias rules remain separate and unchanged.
 
-The portable metadata/type tests prove declarations and source checks only. They do not establish that an AI provider selected the tool or that the current iOS app completed the handler. Those require separate native acceptance evidence.
+The Composer's original explicit-attachment route uses its request-owned tool runtime and retains the existing foreground session. The prepared canonical catalog uses the internal stateful dedicated-program route: every invocation re-resolves the enabled installation, generation, entrypoint, source/artifact identity and account/service owner. Actions in the same admitted dedicated program retain its state; stale identities, foreign windows, conflicting foreground ownership, cancellation and late results are rejected by the existing guards. The external `inter-app.share` broker and capability policy remain separate.
+
+The assistant receives the actual awaited JSON value or failure. Discovery, projection or declared metadata does not establish model selection or native execution. The portable authoring and public-type tests cover declarations, original strict TypeScript and genuine package generation. Actual NativeScript/Expo execution, user configuration, presentation and cancellation require their separately named native acceptance tests.
+
 
 ## Keyboard, notification content, Spotlight and capture
+
+The three new shipping extensions and installed Spotlight/camera publication belong to the standalone MiniApps app. Hanlin retains its existing extensions and the shared SDK contracts and catalog; it does not register or publish these new system surfaces.
 
 The foreground package keeps its original Expo or NativeScript entrypoint and runtime. Its declared system entrypoints refer to that prepared foreground bundle: normally `bundle.js` for Expo or `nativescript/app/bundle.mjs` for NativeScript. A native presentation has its own original-renderer source in `nativePresentations`; that source is separate from the foreground bundle.
 
 | `entrypoints[].kind` | Installed system integration | Additional package declaration |
 | --- | --- | --- |
-| `keyboard` | The owning app's real iOS custom keyboard extension, with installed package selection | A matching `nativePresentations[entrypointID]` |
-| `notificationUI` | The owning app's notification-content extension and existing notification category | A matching native presentation and typed notification `userInfo` |
+| `keyboard` | MiniApps' real iOS custom keyboard extension, with installed package selection | A matching `nativePresentations[entrypointID]` |
+| `notificationUI` | MiniApps' notification-content extension and existing notification category | A matching native presentation and typed notification `userInfo` |
 | `spotlight` | Searchable entity for each installed declared package entrypoint | Optional `exportedSymbol`; when present it identifies exactly one registered prepared action |
 | `capture` | Camera Control / locked camera extension, with foreground camera continuation and file handoff | Required `exportedSymbol` identifying exactly one registered prepared action |
 
@@ -199,4 +212,4 @@ The handoff retains its invocation identity for retries, and its durable receipt
 
 `PreparedMiniAppEntrypoint` makes `exportedSymbol` mandatory for `kind: "capture"`. The authoring validator and native analyzer also validate the actual manifest relationship. Missing or conflicting capture/Spotlight actions produce `MINIAPP_SYSTEM_ACTION_INVALID`; missing keyboard/notification native presentations produce `MINIAPP_SYSTEM_PRESENTATION_REQUIRED`. Both identify `script.json` and actionable remediation before packaging. The same diagnostics use the existing import Sheet and agent repair workflow.
 
-The original compiler checks source against the staged declarations. Validation and build require the prepared SDK and Host from the same source inputs; these six new extension targets also require a fresh native Host build. A portable TypeScript or manifest check does not establish that iOS launched a keyboard, displayed rich notification content, opened a Spotlight result or captured a photo. Those are separate native and device acceptance results.
+The original compiler checks source against the staged declarations. Validation and build require the prepared SDK and Host from the same source inputs; the three new MiniApps extension targets also require a fresh native build. A portable TypeScript or manifest check does not establish that iOS launched a keyboard, displayed rich notification content, opened a Spotlight result or captured a photo. Those are separate native and device acceptance results.

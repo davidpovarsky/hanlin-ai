@@ -1,3 +1,4 @@
+import type { HanlinAssistantToolAction, HanlinAssistantToolEntrypoint } from '@hanlin/assistant-tools';
 /** Hanlin system-surface metadata. Runtime APIs/types come from the original engine SDK. */
 export type NativePresentationEngine = 'expo' | 'scriptwidget';
 export type NativePresentationSourceFormat = 'jsx' | 'tsx' | 'javascript' | 'expo-layout';
@@ -25,7 +26,7 @@ export interface WidgetProgramDefinition {
   abiVersion: 1;
   sourceFormat: NativePresentationSourceFormat;
   actions: WidgetAction[];
-  families: ('systemSmall' | 'systemMedium' | 'systemLarge' | 'systemExtraLarge')[];
+  families: ('systemSmall' | 'systemMedium' | 'systemLarge' | 'systemExtraLarge' | 'systemExtraLargePortrait' | 'accessoryCircular' | 'accessoryRectangular' | 'accessoryInline')[];
 }
 export interface NativePresentationDefinition {
   engine: NativePresentationEngine;
@@ -39,44 +40,22 @@ export interface NativePresentationDefinition {
 interface PreparedMiniAppEntrypointBase {
   id: string;
   /**
-   * keyboard/notificationUI/spotlight/capture/assistantTool reference the prepared foreground
-   * bundle here. Only keyboard/notificationUI use a separately declared
-   * nativePresentations entry pointing to original-renderer UI source.
-   * Assistant tools do not require a presentation. The foreground bundle
-   * is not executed in a keyboard.
+   * keyboard/notificationUI/spotlight/capture reference the prepared foreground
+   * bundle here. Their nativePresentations entry separately points to compiled
+   * original-renderer UI source; the foreground bundle is not executed in a keyboard.
    */
   sourcePath: string;
 }
-/** Capture and assistantTool select one declared prepared action; Spotlight may only open the app. */
-export type PreparedMiniAppEntrypoint = PreparedMiniAppEntrypointBase & (
-  | {kind: 'capture' | 'assistantTool'; exportedSymbol: string}
+/** Capture hands its saved files to one declared prepared action; Spotlight may only open the app. */
+export type PreparedMiniAppEntrypoint = (PreparedMiniAppEntrypointBase & (
+  | {kind: 'capture'; exportedSymbol: string}
   | {kind: 'appIntent' | 'embeddedResult' | 'share' | 'translationUI' | 'liveActivity'
       | 'keyboard' | 'notificationUI' | 'spotlight'; exportedSymbol?: string}
-);
-/** The actual canonical schema contract has an object root; JSON Schema keywords and dialect are preserved. */
+)) | HanlinAssistantToolEntrypoint;
+/** Canonical JSON Schema document; result schemas may describe any JSON value. */
 export type PreparedActionSchema = { [keyword: string]: WidgetActionJSON };
-/**
- * Metadata for one action selected by a prepared assistantTool entrypoint.
- * This does not register its JavaScript handler. The native loader validates
- * the cross-reference and decodes the actual schemas before registering a tool.
- */
-export type PreparedAssistantToolAction = {
-  id: string;
-  /** Defaults to id. */
-  title?: string;
-  /** Summary takes precedence over description, then defaults to the title. */
-  summary?: string;
-  description?: string;
-  capability?: string;
-  /** Canonical function-tool parameters are objects. Other schema keywords remain available. */
-  inputSchema: PreparedActionSchema & { type: 'object' };
-  /** A schema document which may describe any JSON result, including scalars and arrays. */
-  outputSchema?: PreparedActionSchema;
-} & (
-  /** handler is preferred when both names are present. */
-  | {handler: string; entrypoint?: string}
-  | {handler?: never; entrypoint: string}
-);
+/** Original dedicated assistant declaration. Its handler is compiled separately from the app. */
+export type PreparedAssistantToolAction = HanlinAssistantToolAction;
 export interface NativePresentationManifest {
   entrypoints?: PreparedMiniAppEntrypoint[];
   /** Keys are declared appIntent, translationUI, keyboard or notificationUI entrypoint IDs. */

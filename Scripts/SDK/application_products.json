@@ -15,6 +15,10 @@
       "package": "HanlinSDK"
     },
     {
+      "product": "HanlinChatPresentation",
+      "package": "HanlinSDK"
+    },
+    {
       "product": "A2UISwiftCore",
       "package": "a2ui"
     },
@@ -203,8 +207,18 @@
       "package": "HanlinSDK"
     },
     {
+      "product": "LRUCache",
+      "package": "LRUCache"
+    },
+    {
       "product": "HanlinCameraCaptureUI",
       "package": "HanlinSDK"
+    }
+  ],
+  "externalPackages": [
+    {
+      "url": "https://github.com/nicklockwood/LRUCache.git",
+      "exact": "1.3.0"
     }
   ]
 }

@@ -69,6 +69,23 @@ async function stageSystemSurfaceTypes(root, destination, files, label) {
     files.push({path: path.posix.join(label, 'node_modules', pkg.name, name),
       sha256: sha(bytes), bytes: bytes.length});
   }
+  // System-surface declarations re-export the original dedicated assistant types.
+  // Stage that exact type-only package for ScriptWidget-only SDKs as well.
+  const assistantRoot = path.join(destination, 'node_modules/@hanlin/assistant-tools');
+  await mkdir(assistantRoot, {recursive: true});
+  const assistantPackage = {
+    name: '@hanlin/assistant-tools', version: '1.0.0', types: 'index.d.ts', private: true,
+    description: 'Data and function signatures for the existing Hanlin assistant tool transports; type-only.'
+  };
+  const assistantFiles = [
+    ['index.d.ts', await readFile(path.join(root, 'Scripts/MiniApps/assistant-tools.d.ts'))],
+    ['package.json', Buffer.from(JSON.stringify(assistantPackage, null, 2) + '\n')]
+  ];
+  for (const [name, bytes] of assistantFiles) {
+    await writeFile(path.join(assistantRoot, name), bytes);
+    files.push({path: path.posix.join(label, 'node_modules/@hanlin/assistant-tools', name),
+      sha256: sha(bytes), bytes: bytes.length});
+  }
   return {packageName: pkg.name, version: pkg.version,
     typesPath: path.posix.join(label, 'node_modules', pkg.name, 'index.d.ts'),
     docsPath: 'docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md',
@@ -124,13 +141,15 @@ export const sdkInputs = [
 const excludedSDKInputNames = new Set(['node_modules','Tests','evidence','.git']);
 const includesSDKInputName = name => !excludedSDKInputNames.has(name) && !name.includes('.bak.');
 const exampleSourceRoot = 'Scripts/MiniApps/Examples';
+const assistantExampleSourceRoot = 'Scripts/MiniApps/AssistantExamples';
 // These are output roots of the public authoring/Metro tools, not arbitrary
 // resource names. Authored build/dist directories and resource ZIPs survive.
 const exampleOutputRoots = new Set(['.hanlin-build','.hanlin-authoring','.metro-cache']);
 const includesSDKSourcePath = relative => {
   if (!relative.split('/').every(includesSDKInputName)) return false;
-  if (!relative.startsWith(exampleSourceRoot+'/')) return true;
-  const [,projectChild] = relative.slice(exampleSourceRoot.length+1).split('/');
+  const sourceRoot=[exampleSourceRoot,assistantExampleSourceRoot].find(root=>relative.startsWith(root+'/'));
+  if (!sourceRoot) return true;
+  const [,projectChild] = relative.slice(sourceRoot.length+1).split('/');
   return !exampleOutputRoots.has(projectChild);
 };
 
@@ -151,7 +170,7 @@ export async function collectSDKSourceInputs(source,prefix) {
 }
 
 /** Export complete authored projects unchanged, with paths in this exact SDK. */
-export async function copySDKExamples(source,destination,requestedEngines=['expo','nativescript']) {
+export async function copySDKExamples(source,destination,requestedEngines=['expo','nativescript'],exportPrefix='examples') {
   const catalog=await readJSON(path.join(source,'index.json'));
   if(catalog.schemaVersion!==1 || !Array.isArray(catalog.projects)) throw new Error('Unsupported SDK example index');
   const projects=[],ids=new Set();
@@ -175,7 +194,7 @@ export async function copySDKExamples(source,destination,requestedEngines=['expo
     await cp(canonicalRoot,path.join(destination,project.directory),{recursive:true,
       filter:entry=>includesSDKSourcePath(path.posix.join(exampleSourceRoot,project.directory,
         path.relative(canonicalRoot,entry).split(path.sep).join('/')))});
-    projects.push({...project,path:'examples/'+project.directory,entry:author.entry});
+    projects.push({...project,path:exportPrefix+'/'+project.directory,entry:author.entry});
   }
   await writeJSON(path.join(destination,'index.json'),{schemaVersion:1,projects});
   return projects;
@@ -197,6 +216,7 @@ export async function inputReceipt(root=repositoryRoot) {
   }
   for(const relative of ['Scripts/MiniApps','Packages/HanlinExpoUI','Packages/HanlinExpoNativeAPIJS',
     'Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services',
+    'Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/window-factory',
     'Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal',
     'Packages/HanlinPlatform/Sources/HanlinScriptExtensions',
     'Packages/HanlinAppExtensionsSDK/Sources',
@@ -243,10 +263,15 @@ export async function stageSDK({root=repositoryRoot,output,engines:requestedEngi
       const systemSurfaces=await stageSystemSurfaceTypes(root,destination,files,engine);
       graph.versions[systemSurfaces.packageName]=systemSurfaces.version;
       if(engine==='nativescript') {
-        const hostServices=path.join(root,'Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services');
-        await copyAuthoringTree(hostServices,path.join(destination,'node_modules/@hanlin/host-services'),files,'nativescript/node_modules/@hanlin/host-services');
-        graph.versions['@hanlin/host-services']=(await readJSON(path.join(hostServices,'package.json'))).version;
+        for (const packageName of ['@hanlin/host-services','@hanlin/window-factory']) {
+          const packageSource=path.join(root,'Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime',packageName);
+          await copyAuthoringTree(packageSource,path.join(destination,'node_modules',packageName),files,'nativescript/node_modules/'+packageName);
+          graph.versions[packageName]=(await readJSON(path.join(packageSource,'package.json'))).version;
+        }
       }
+
+      graph.versions['@hanlin/assistant-tools']='1.0.0';
+      await cp(path.join(root,'Scripts/MiniApps/assistant-tools.schema.json'),path.join(staging,'assistant-tools.schema.json'));
 
       for(const name of ['package.json','package-lock.json',...(engine==='expo'?['babel.config.cjs','metro.config.cjs']:[])]) {
         const bytes=await readFile(path.join(source,name));
@@ -284,6 +309,8 @@ export async function stageSDK({root=repositoryRoot,output,engines:requestedEngi
           explanation:engine==='expo'?'Original declarations and source are checked.':'Original NativeScript consumer mode: source is strict; original declaration bodies are not revalidated. Set skipLibCheck:false for SDK declaration diagnostics.'},
         docs:engine==='expo'?['docs/hanlin-expo-runtime.md','docs/miniapp-sdk/README.md','docs/miniapp-sdk/EXPO_WIDGETS_ORIGINAL.md']:['docs/hanlin-nativescript-guide.md','docs/miniapp-sdk/README.md'],
         capabilities:engine==='expo'?['foreground','native-ui','host-services','prepared-widgets','original-widget-api','original-live-activity-api','widget-host-actions']:['foreground','native-ui','host-services','esm-package','widget-host-actions'],
+        assistantTools:{manifestSchemaPath:'assistant-tools.schema.json',typesPackage:'@hanlin/assistant-tools',
+          module:'Dedicated prepared program, separate from foreground app',configurationVersion:1},
         notificationEvents:{schemaVersion:1,packageName:'@hanlin/notification-events',
           schemaPath:'docs/miniapp-sdk/notification-event.schema.json',
           docsPath:'docs/miniapp-sdk/NOTIFICATION_EVENTS.md',delivery:'foreground',entrypointKind:'appIntent'},
@@ -299,9 +326,11 @@ export async function stageSDK({root=repositoryRoot,output,engines:requestedEngi
       if(engines[engine] && engines[engine].packageVersions[name]!==version)throw new Error('Native/author SDK mismatch: '+engine+' '+name);
     }
     const exampleProjects=await copySDKExamples(path.join(root,exampleSourceRoot),path.join(staging,'examples'),requestedEngines);
+    const assistantExamples=await copySDKExamples(path.join(root,assistantExampleSourceRoot),path.join(staging,'assistant-examples'),requestedEngines,'assistant-examples');
     for(const engine of ['expo','nativescript']) if(engines[engine]) {
       engines[engine].examples=exampleProjects.filter(project=>project.engine===engine);
-      engines[engine].docs.push('docs/miniapp-sdk/EXAMPLES.md','docs/miniapp-sdk/NOTIFICATION_EVENTS.md','docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md');
+      engines[engine].assistantToolExamples=assistantExamples.filter(project=>project.engine===engine);
+      engines[engine].docs.push('docs/miniapp-sdk/EXAMPLES.md','docs/miniapp-sdk/ASSISTANT_TOOLS_AND_COMPOSER.md','docs/miniapp-sdk/NOTIFICATION_EVENTS.md','docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md');
     }
     await copySDKDocumentation(path.join(root,'docs/miniapp-sdk'),path.join(staging,'docs/miniapp-sdk'));
     for(const file of ['hanlin-expo-runtime.md','hanlin-nativescript-guide.md']) {
@@ -325,7 +354,7 @@ export async function stageSDK({root=repositoryRoot,output,engines:requestedEngi
     }
     engines.scriptwidget={toolingRoot:'scriptwidget',tsconfigPath:'scriptwidget/tsconfig.json',
       typescriptPath:engines.expo?.typescriptPath??'scriptwidget/typescript/lib/typescript.js',
-      typescript:engines.expo?.typescript??await compilerIdentity(path.join(root,'Scripts/Expo')),packageVersions:{'everettjf/scriptwidget':widgetCommits.join(','),[systemSurfaces.packageName]:systemSurfaces.version},
+      typescript:engines.expo?.typescript??await compilerIdentity(path.join(root,'Scripts/Expo')),packageVersions:{'everettjf/scriptwidget':widgetCommits.join(','),[systemSurfaces.packageName]:systemSurfaces.version,'@hanlin/assistant-tools':'1.0.0'},
        systemSurfaces,
       docs:['docs/miniapp-sdk/SCRIPTWIDGET_AUTHORING.md','docs/miniapp-sdk/SCRIPTWIDGET_CONTROLS.md','docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md'],capabilities:['prepared-widgets','original-native-services','original-control-widgets'],
       packageManifestSchemaPath:'scriptwidget/widget-manifest.schema.json',
@@ -346,7 +375,7 @@ export async function stageSDK({root=repositoryRoot,output,engines:requestedEngi
       }
     }
     await collect(staging);
-    const manifest={schemaVersion:1,inputSHA256:inputs.sha256,engines,examplesIndexPath:'examples/index.json',
+    const manifest={schemaVersion:1,inputSHA256:inputs.sha256,engines,examplesIndexPath:'examples/index.json',assistantExamplesIndexPath:'assistant-examples/index.json',
       upstream:{expo:expoLock.expo,nativescript:nativeLock.nativeScript,scriptwidget:engines.scriptwidget?.packageVersions},
       files:files.sort((a,b)=>a.path.localeCompare(b.path)),
       sourceInputs:inputs.files,

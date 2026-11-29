@@ -280,6 +280,60 @@ test('NativeScript preserves the original npm runtime package rather than leavin
   await assert.rejects(fs.stat(path.join(app, 'node_modules/@nativescript/core')), {code: 'ENOENT'});
 });
 
+test('dedicated assistant build preserves the app entry without executing it and validates named exports', async t => {
+  const f = await fixture(t);
+  await fs.writeFile(f.entry, 'throw new Error("APP_ENTRYPOINT_MUST_NOT_RUN");\nexport {};\n');
+  await fs.writeFile(path.join(f.project, 'echo.ts'),
+    'export function echo(args: {query: string}, context: {configuration: {scope: string}; actionID: string; caller: string}) {\n'
+    + '  return {query: args.query, configuration: context.configuration, actionID: context.actionID, caller: context.caller};\n}\n');
+  const script = JSON.parse(await fs.readFile(path.join(f.project, 'script.json'), 'utf8'));
+  script.entrypoints.push({id: 'echo-tool', kind: 'assistantTool', sourcePath: 'assistant/echo/bundle.mjs',
+    assistantTool: {title: 'Echo', summary: 'Echo the configured request', actions: [
+      {id: 'echo', title: 'Echo', summary: 'Echo args and context',
+        inputSchema: {type: 'object', properties: {query: {type: 'string'}}, required: ['query']}}
+    ]}});
+  await fs.writeFile(path.join(f.project, 'script.json'), JSON.stringify(script));
+  const author = JSON.parse(await fs.readFile(path.join(f.project, 'hanlin.authoring.json'), 'utf8'));
+  author.assistantTools = {'echo-tool': 'echo.ts'};
+  await fs.writeFile(path.join(f.project, 'hanlin.authoring.json'), JSON.stringify(author));
+  const report = await f.run('build');
+  assert.equal(report.succeeded, true, JSON.stringify(report));
+  const stage = report.preparedPackagePath;
+  const prepared = JSON.parse(await fs.readFile(path.join(stage, 'assistant/echo/package.json'), 'utf8'));
+  assert.equal(prepared.main, 'bundle.mjs');
+  assert.equal(prepared.hanlinRuntime, 'hanlin-nativescript');
+  const toolBundle = await fs.readFile(path.join(stage, 'assistant/echo/bundle.mjs'), 'utf8');
+  assert.match(toolBundle, /import \* as tool from "\.\/modules\/echo\.mjs"/);
+  await assert.rejects(fs.stat(path.join(stage, 'assistant/echo/modules/echo.js')), {code: 'ENOENT'});
+  const toolMap = JSON.parse(await fs.readFile(path.join(stage, 'assistant/echo/modules/echo.mjs.map'), 'utf8'));
+  assert.equal(toolMap.file, 'echo.mjs');
+  assert.match(await fs.readFile(path.join(stage, 'source/echo.ts'), 'utf8'), /context.configuration/);
+  const registered = new Map(), previous = globalThis.HanlinNativeServicesBridge;
+  globalThis.HanlinNativeServicesBridge = {activeSessionBridge: () => ({
+    registerRequestHandlerCapabilityHandler: (id, capability, callback) => {
+      assert.equal(capability, 'assistant-tool'); registered.set(id, callback);
+    }
+  })};
+  try {
+    // This validates the actual generated JS wrapper in Node. The separate
+    // native integration suite owns original NativeScript VM execution.
+    await import(pathToFileURL(path.join(stage, 'assistant/echo/bundle.mjs')).href);
+    assert.deepEqual([...registered.keys()], ['echo']);
+    const response = await new Promise((resolve, reject) => registered.get('echo')('caller',
+      JSON.stringify({arguments: {query: 'hello'}, configuration: {scope: 'chosen'}}),
+      (value, error) => error ? reject(new Error(error)) : resolve(JSON.parse(value))));
+    assert.deepEqual(response, {query: 'hello', configuration: {scope: 'chosen'}, actionID: 'echo', caller: 'caller'});
+  } finally {
+    if (previous === undefined) delete globalThis.HanlinNativeServicesBridge;
+    else globalThis.HanlinNativeServicesBridge = previous;
+  }
+  script.entrypoints.at(-1).assistantTool.actions[0].exportedSymbol = 'missing';
+  await fs.writeFile(path.join(f.project, 'script.json'), JSON.stringify(script));
+  const invalid = await f.run('validate');
+  assert.equal(invalid.succeeded, false);
+  assert.ok(invalid.diagnostics.some(item => item.code === 'MINIAPP_ASSISTANT_EXPORT_MISSING'));
+});
+
 async function widgetHostActionManifest(f, parameters) {
   const file = path.join(f.project, 'script.json');
   const script = JSON.parse(await fs.readFile(file, 'utf8'));
@@ -374,14 +428,7 @@ test('the exported system-surface declaration is checked by the real TypeScript 
   const f = await fixture(t);
   const repository = process.env.HANLIN_MINIAPP_REPOSITORY_ROOT
     ?? fileURLToPath(new URL('../../../../../../', import.meta.url));
-  const directory = path.join(f.sdk, 'original/node_modules/@hanlin/system-surfaces');
-  await fs.mkdir(directory, {recursive: true});
-  await fs.copyFile(path.join(repository, 'Scripts/MiniApps/native-presentations.d.ts'), path.join(directory, 'index.d.ts'));
-  await fs.copyFile(path.join(repository, 'Scripts/MiniApps/system-surfaces/package.json'), path.join(directory, 'package.json'));
-  const manifestPath = path.join(f.sdk, 'miniapp-sdk.json');
-  const manifest = JSON.parse(await fs.readFile(manifestPath));
-  manifest.engines.nativescript.packageVersions['@hanlin/system-surfaces'] = '1.0.0';
-  await fs.writeFile(manifestPath, JSON.stringify(manifest));
+  await stageSystemSurfaceDeclarations(f, repository);
   const valid = 'import type {WidgetAction, NativePresentationAction} from "@hanlin/system-surfaces";\n'
     + 'export const action: WidgetAction = {id:"run",kind:"hostAction",hostAction:{entrypointID:"intent",actionName:"runtime.Echo",parameters:null}};\n'
     + 'export const local: NativePresentationAction = {id:"refresh",kind:"reload"};\n';
@@ -459,20 +506,47 @@ test('system native presentations require keyboard and notification source decla
   assert.equal(report.preparedPackagePath, undefined);
 });
 
+async function stageSystemSurfaceDeclarations(f, repository) {
+  const modules = path.join(f.sdk, 'original/node_modules/@hanlin');
+  const surfaces = path.join(modules, 'system-surfaces');
+  const assistant = path.join(modules, 'assistant-tools');
+  await fs.mkdir(surfaces, {recursive: true});
+  await fs.mkdir(assistant, {recursive: true});
+  await fs.copyFile(path.join(repository, 'Scripts/MiniApps/native-presentations.d.ts'), path.join(surfaces, 'index.d.ts'));
+  await fs.copyFile(path.join(repository, 'Scripts/MiniApps/system-surfaces/package.json'), path.join(surfaces, 'package.json'));
+  await fs.copyFile(path.join(repository, 'Scripts/MiniApps/assistant-tools.d.ts'), path.join(assistant, 'index.d.ts'));
+  await fs.writeFile(path.join(assistant, 'package.json'), JSON.stringify({
+    name: '@hanlin/assistant-tools', version: '1.0.0', types: 'index.d.ts', private: true
+  }));
+  const manifestPath = path.join(f.sdk, 'miniapp-sdk.json');
+  const manifest = JSON.parse(await fs.readFile(manifestPath));
+  manifest.engines.nativescript.packageVersions['@hanlin/system-surfaces'] = '1.0.0';
+  manifest.engines.nativescript.packageVersions['@hanlin/assistant-tools'] = '1.0.0';
+  await fs.writeFile(manifestPath, JSON.stringify(manifest));
+}
+
 async function preparedAssistantToolManifest(f, engine) {
   const file = path.join(f.project, 'script.json');
   const script = JSON.parse(await fs.readFile(file));
-  const sourcePath = engine === 'expo' ? 'bundle.js' : 'nativescript/app/bundle.mjs';
-  script.entrypoints = [{id: 'summarize', kind: 'assistantTool', sourcePath, exportedSymbol: 'text.Summarize'}];
-  script.actions = [{
-    id: 'text.Summarize', title: 'Summarize text', summary: 'Return the requested summary.',
-    description: 'The explicit summary wins over this description.', handler: sourcePath,
-    inputSchema: {$schema: 'https://json-schema.org/draft/2020-12/schema', type: 'object',
-      $defs: {text: {type: 'string'}}, properties: {text: {$ref: '#/$defs/text'}}, required: ['text']},
-    outputSchema: {$schema: 'http://json-schema.org/draft-07/schema#', type: 'object',
-      properties: {summary: {type: 'string'}}, required: ['summary']}
-  }];
+  const sourcePath = engine === 'expo' ? 'assistant/summarize/bundle.js' : 'assistant/summarize/bundle.mjs';
+  script.entrypoints = [{id: 'summarize', kind: 'assistantTool', sourcePath,
+    assistantTool: {title: 'Text tools', summary: 'Dedicated text operations.', actions: [{
+      id: 'text.Summarize', title: 'Summarize text', summary: 'Return the requested summary.',
+      exportedSymbol: 'summarize',
+      inputSchema: {$schema: 'https://json-schema.org/draft/2020-12/schema', type: 'object',
+        $defs: {text: {type: 'string'}}, properties: {text: {$ref: '#/$defs/text'}}, required: ['text']},
+      outputSchema: {$schema: 'http://json-schema.org/draft-07/schema#', type: 'object',
+        properties: {summary: {type: 'string'}}, required: ['summary']}
+    }]}}];
+  // Dedicated tool actions do not invent foreground appDescriptor actions.
+  script.actions = [];
   await fs.writeFile(file, JSON.stringify(script));
+  await fs.writeFile(path.join(f.project, 'assistant.ts'),
+    'export function summarize(args: {text: string}) { return {summary: args.text}; }\n');
+  const authorPath = path.join(f.project, 'hanlin.authoring.json');
+  const author = JSON.parse(await fs.readFile(authorPath));
+  author.assistantTools = {summarize: 'assistant.ts'};
+  await fs.writeFile(authorPath, JSON.stringify(author));
   return script;
 }
 
@@ -480,9 +554,6 @@ test('prepared assistant tools preserve action schemas and validate both contain
   for (const engine of ['nativescript', 'expo']) {
     const f = await fixture(t, engine);
     const script = await preparedAssistantToolManifest(f, engine);
-    // Preserve the existing handler-preferred alias semantics.
-    script.actions[0].entrypoint = 'unused-alias.js';
-    await fs.writeFile(path.join(f.project, 'script.json'), JSON.stringify(script));
     const report = await f.run(engine === 'nativescript' ? 'build' : 'validate');
     assert.equal(report.succeeded, true, JSON.stringify(report.diagnostics));
     assert.equal(report.typecheck.strict, true);
@@ -490,16 +561,21 @@ test('prepared assistant tools preserve action schemas and validate both contain
       const prepared = JSON.parse(await fs.readFile(path.join(report.preparedPackagePath, 'script.json')));
       assert.deepEqual(prepared.actions, script.actions);
       assert.deepEqual(prepared.entrypoints, script.entrypoints);
-      assert.equal(prepared.entry, script.entrypoints[0].sourcePath);
+      assert.equal(prepared.entry, 'nativescript/app/bundle.mjs');
+      assert.notEqual(prepared.entry, prepared.entrypoints[0].sourcePath);
       assert.equal((await fs.stat(path.join(report.preparedPackagePath, prepared.entry))).isFile(), true);
+      assert.equal((await fs.stat(path.join(report.preparedPackagePath, prepared.entrypoints[0].sourcePath))).isFile(), true);
+      assert.equal(prepared.entrypoints[0].assistantTool.actions[0].id, 'text.Summarize');
+      assert.equal(prepared.entrypoints[0].assistantTool.actions[0].exportedSymbol, 'summarize');
+      assert.equal(await fs.readFile(path.join(report.preparedPackagePath, 'source/assistant.ts'), 'utf8'),
+        await fs.readFile(path.join(f.project, 'assistant.ts'), 'utf8'));
     }
     // Parameters follow the canonical function-tool object contract; results do not.
     for (const outputSchema of [{type: 'string'}, {type: 'array', items: {type: 'number'}}]) {
-      script.actions[0] = {id: 'text.Summarize', entrypoint: script.entrypoints[0].sourcePath,
-        inputSchema: {type: 'object'}, outputSchema};
+      script.entrypoints[0].assistantTool.actions[0].outputSchema = outputSchema;
       await fs.writeFile(path.join(f.project, 'script.json'), JSON.stringify(script));
-      const alias = await f.run('validate');
-      assert.equal(alias.succeeded, true, JSON.stringify(alias.diagnostics));
+      const result = await f.run('validate');
+      assert.equal(result.succeeded, true, JSON.stringify(result.diagnostics));
     }
   }
 });
@@ -508,22 +584,23 @@ test('invalid prepared assistant tools reject missing or ambiguous actions and s
   for (const engine of ['nativescript', 'expo']) {
     const f = await fixture(t, engine);
     const original = await preparedAssistantToolManifest(f, engine);
+    const action = s => s.entrypoints[0].assistantTool.actions[0];
     for (const [label, mutate] of [
-      ['missing symbol', s => { delete s.entrypoints[0].exportedSymbol; }],
-      ['unknown action', s => { s.entrypoints[0].exportedSymbol = 'unknown.Action'; }],
-      ['duplicate action', s => { s.actions.push({...s.actions[0]}); }],
+      ['empty explicit export', s => { action(s).exportedSymbol = ''; }],
+      ['missing actions', s => { s.entrypoints[0].assistantTool.actions = []; }],
+      ['duplicate action', s => { s.entrypoints[0].assistantTool.actions.push({...action(s)}); }],
       ['duplicate entrypoint', s => { s.entrypoints.push({...s.entrypoints[0]}); }],
-      ['missing handler', s => { delete s.actions[0].handler; }],
-      ['wrong handler', s => { s.actions[0].handler = 'other.js'; }],
-      ['nonforeground source', s => { s.entrypoints[0].sourcePath = s.actions[0].handler = 'other.js'; }],
-      ['missing input schema', s => { delete s.actions[0].inputSchema; }],
-      ['missing parameter object type', s => { s.actions[0].inputSchema = {}; }],
-      ['scalar parameters', s => { s.actions[0].inputSchema = {type: 'string'}; }],
-      ['array parameters', s => { s.actions[0].inputSchema = {type: 'array', items: {type: 'string'}}; }],
-      ['array input schema', s => { s.actions[0].inputSchema = []; }],
-      ['null input schema', s => { s.actions[0].inputSchema = null; }],
-      ['boolean output schema', s => { s.actions[0].outputSchema = false; }],
-      ['null output schema', s => { s.actions[0].outputSchema = null; }]
+      ['missing title', s => { delete action(s).title; }],
+      ['missing summary', s => { delete action(s).summary; }],
+      ['foreground source is not a dedicated program', s => { s.entrypoints[0].sourcePath = engine === 'expo' ? 'bundle.js' : 'bundle.mjs'; }],
+      ['missing input schema', s => { delete action(s).inputSchema; }],
+      ['missing parameter object type', s => { action(s).inputSchema = {}; }],
+      ['scalar parameters', s => { action(s).inputSchema = {type: 'string'}; }],
+      ['array parameters', s => { action(s).inputSchema = {type: 'array', items: {type: 'string'}}; }],
+      ['array input schema', s => { action(s).inputSchema = []; }],
+      ['null input schema', s => { action(s).inputSchema = null; }],
+      ['boolean output schema', s => { action(s).outputSchema = false; }],
+      ['null output schema', s => { action(s).outputSchema = null; }]
     ]) {
       const script = structuredClone(original); mutate(script);
       await fs.writeFile(path.join(f.project, 'script.json'), JSON.stringify(script));
@@ -541,14 +618,7 @@ test('prepared assistant tool guide and public declarations use the real strict 
   const f = await fixture(t);
   const repository = process.env.HANLIN_MINIAPP_REPOSITORY_ROOT
     ?? fileURLToPath(new URL('../../../../../../', import.meta.url));
-  const directory = path.join(f.sdk, 'original/node_modules/@hanlin/system-surfaces');
-  await fs.mkdir(directory, {recursive: true});
-  await fs.copyFile(path.join(repository, 'Scripts/MiniApps/native-presentations.d.ts'), path.join(directory, 'index.d.ts'));
-  await fs.copyFile(path.join(repository, 'Scripts/MiniApps/system-surfaces/package.json'), path.join(directory, 'package.json'));
-  const manifestPath = path.join(f.sdk, 'miniapp-sdk.json');
-  const manifest = JSON.parse(await fs.readFile(manifestPath));
-  manifest.engines.nativescript.packageVersions['@hanlin/system-surfaces'] = '1.0.0';
-  await fs.writeFile(manifestPath, JSON.stringify(manifest));
+  await stageSystemSurfaceDeclarations(f, repository);
   const guide = await fs.readFile(path.join(repository, 'docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md'), 'utf8');
   const startMarker = '<!-- assistant-tool-authoring-example:start -->';
   const endMarker = '<!-- assistant-tool-authoring-example:end -->';
@@ -559,8 +629,8 @@ test('prepared assistant tool guide and public declarations use the real strict 
   const source = section.split(fence + 'ts\n')[1]?.split(fence)[0];
   assert(source && source.trim(), 'The shipped authoring example must be present.');
   const resultSchemas = [
-    'export const scalarResult: PreparedAssistantToolAction = {id:"text.Scalar",handler:"bundle.js",inputSchema:{type:"object"},outputSchema:{type:"string"}};',
-    'export const arrayResult: PreparedAssistantToolAction = {id:"text.Array",handler:"bundle.js",inputSchema:{type:"object"},outputSchema:{type:"array",items:{type:"number"}}};'
+    'export const scalarResult: PreparedAssistantToolAction = {id:"text.Scalar",title:"Scalar",summary:"Return text.",inputSchema:{type:"object"},outputSchema:{type:"string"}};',
+    'export const arrayResult: PreparedAssistantToolAction = {id:"text.Array",title:"Array",summary:"Return numbers.",inputSchema:{type:"object"},outputSchema:{type:"array",items:{type:"number"}}};'
   ].join('\n');
   await fs.writeFile(f.entry, source + '\n' + resultSchemas + '\n');
   const valid = await f.run('validate');
@@ -569,18 +639,18 @@ test('prepared assistant tool guide and public declarations use the real strict 
   assert.equal(valid.typecheck.skipLibCheck, false);
   const imports = 'import type {PreparedMiniAppEntrypoint, PreparedAssistantToolAction} from "@hanlin/system-surfaces";\n';
   for (const invalid of [
-    'export const entry: PreparedMiniAppEntrypoint = {id:"tool",kind:"assistantTool",sourcePath:"bundle.js"};',
-    'export const action: PreparedAssistantToolAction = {id:"text.Summarize",handler:"bundle.js"};',
-    'export const action: PreparedAssistantToolAction = {id:"text.Summarize",handler:"bundle.js",inputSchema:[]};',
+    'export const entry: PreparedMiniAppEntrypoint = {id:"tool",kind:"assistantTool",sourcePath:"assistant/tool/bundle.js"};',
+    'export const action: PreparedAssistantToolAction = {id:"text.Summarize",title:"Summary",summary:"Return text."};',
+    'export const action: PreparedAssistantToolAction = {id:"text.Summarize",title:"Summary",summary:"Return text.",inputSchema:[]};',
     'export const action: PreparedAssistantToolAction = {id:"text.Summarize",inputSchema:{type:"object"}};',
-    'export const action: PreparedAssistantToolAction = {id:"text.Summarize",handler:"bundle.js",inputSchema:{}};',
-    'export const action: PreparedAssistantToolAction = {id:"text.Summarize",handler:"bundle.js",inputSchema:{type:"string"}};',
-    'export const action: PreparedAssistantToolAction = {id:"text.Summarize",handler:"bundle.js",inputSchema:{type:"array",items:{type:"string"}}};'
+    'export const action: PreparedAssistantToolAction = {id:"text.Summarize",title:"Summary",summary:"Return text.",inputSchema:{}};',
+    'export const action: PreparedAssistantToolAction = {id:"text.Summarize",title:"Summary",summary:"Return text.",inputSchema:{type:"string"}};',
+    'export const action: PreparedAssistantToolAction = {id:"text.Summarize",title:"Summary",summary:"Return text.",inputSchema:{type:"array",items:{type:"string"}}};'
   ]) {
     await fs.writeFile(f.entry, imports + invalid + '\n');
     const result = await f.run('validate');
     assert.equal(result.succeeded, false, invalid);
-    assert(result.diagnostics.some(d => ['TS2322', 'TS2741'].includes(d.code)), JSON.stringify(result.diagnostics));
+    assert(result.diagnostics.some(d => ['TS2322', 'TS2741', 'TS2739'].includes(d.code)), JSON.stringify(result.diagnostics));
     assert(!result.diagnostics.some(d => d.code === 'TS2307'), 'The actual public declarations must resolve.');
   }
 });

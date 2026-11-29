@@ -28,13 +28,13 @@ enum ComposerGeneralSubroute: String, Hashable, Sendable {
     case parameters
     case imageSize
     case miniApps
+    case capabilities
 }
 
 enum ComposerToolsSubroute: String, Hashable, Sendable {
     case toolsCatalog
     case skillsCenter
     case mcpServers
-    case runtimeCenter
 }
 
 enum ComposerModelSubroute: String, Hashable, Sendable {

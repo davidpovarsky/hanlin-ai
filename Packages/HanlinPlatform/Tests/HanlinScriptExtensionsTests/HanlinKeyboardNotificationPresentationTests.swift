@@ -77,9 +77,14 @@ struct HanlinKeyboardNotificationPresentationTests {
         let prepared = try HanlinNativePresentationExecutor.prepare(firstRequest, store: store,
             storage: .extensionLocal(root: local))
         let firstContext = try context(prepared)
+        // The store canonicalizes Darwin's /var and /tmp container aliases.
+        // Compare complete canonical components so sibling prefixes or an
+        // escaped resource cannot satisfy extension-local containment.
         let resource = try #require(firstContext.resources["keyboard.txt"])
-        let localPath = local.resolvingSymlinksInPath().standardizedFileURL.path
-        #expect(resource.resolvingSymlinksInPath().standardizedFileURL.path.hasPrefix(localPath + "/"))
+        let localComponents = local.standardizedFileURL.resolvingSymlinksInPath().pathComponents
+        let resourceComponents = resource.standardizedFileURL.resolvingSymlinksInPath().pathComponents
+        #expect(resourceComponents.count > localComponents.count
+            && resourceComponents.starts(with: localComponents))
         #expect(try Data(contentsOf: resource) == Data("שלום".utf8))
         let command = HanlinWidgetActionCommand(context: firstContext, actionID: "insert", nonce: UUID().uuidString)
         let first = try HanlinNativePresentationExecutor.prepare(firstRequest, store: store, action: command,

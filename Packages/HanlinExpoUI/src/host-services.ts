@@ -1,3 +1,5 @@
+import { createMiniAppAssistant } from './miniapp-assistant';
+export type { MiniAppAssistant, MiniAppAssistantRequest, MiniAppAssistantPart, MiniAppAssistantModel, MiniAppAssistantEvent, MiniAppAssistantUsage, MiniAppAssistantRun, MiniAppAssistantResult, MiniAppAssistantOptions, MiniAppAssistantAbortSignal, MiniAppAssistantJSON } from './miniapp-assistant';
 import type { MiniAppLiveActivities } from "./system-surfaces";
 export type { NativeSurfaceJSON, NativeSurfaceAction, NativeSurfaceNode, NativeSurfaceProperties, LiveActivityStart, NativeSurfaceLiveActivityStart, ScriptWidgetLiveActivityStart, LiveActivityUpdate, LiveActivityEnd, MiniAppLiveActivities } from "./system-surfaces";
 import { requireNativeModule } from 'expo';
@@ -47,7 +49,14 @@ export interface MiniAppOutput {
   message?: string;
   metadata?: Record<string, string>;
 }
+export interface MiniAppShortcutProgress {
+  completedUnitCount: number;
+  totalUnitCount: number;
+  message?: string;
+}
 export interface MiniAppSharing {
+  /** Report actual completed work inside a long-running Shortcuts action. */
+  reportShortcutProgress(progress: MiniAppShortcutProgress): Promise<{ok: true}>;
   getContext(): Promise<MiniAppSharedContext>;
   complete(output: string | MiniAppOutput): Promise<{ok: true}>;
   cancel(): Promise<{ok: true}>;
@@ -153,11 +162,13 @@ function publishWidget(request: ExpoWidgetPublicationRequest | string, family?: 
 }
 
 export const hostServices = {
+  assistant: createMiniAppAssistant(invoke),
   actions: {
     /** Call once after loading the complete action table. Runs until session teardown. */
     register: (handlers: MiniAppActionHandlers): Promise<void> => serveMiniAppActions(invoke, handlers),
   },
   miniapps: {
+    reportShortcutProgress: (progress: MiniAppShortcutProgress) => invoke<{ok: true}>('miniapps.shortcutProgress', progress),
     getContext: () => invoke<MiniAppSharedContext>('miniapps.context', {}),
     complete: async (output: string | MiniAppOutput) => {
       const receipt = await invoke<{ok: true}>('miniapps.complete', output);

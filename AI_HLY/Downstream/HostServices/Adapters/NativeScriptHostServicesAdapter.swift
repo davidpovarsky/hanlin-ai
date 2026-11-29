@@ -14,7 +14,9 @@ import HanlinNativeScriptCoreSupport
 public final class NativeScriptHostServicesAdapter: NSObject, @unchecked Sendable, HanlinNativeServicesProvider {
     public let sessionID: String
     public let context: HanlinHostCallContext
+    private let isolatesWindowStorage: Bool
     private let externalMiniAppOperation: HanlinMiniAppExternalOperation?
+    private let assistantService: (any HanlinMiniAppAssistantService)?
 
     private struct RegisteredActionHandler {
         typealias InvokeFn = (String, String, @escaping (String?, String?) -> Void) -> Void
@@ -27,15 +29,20 @@ public final class NativeScriptHostServicesAdapter: NSObject, @unchecked Sendabl
     private var registeredActionHandlers: [HanlinActionID: RegisteredActionHandler] = [:]
     private var runtimeRequests: [String: Task<Void, Never>] = [:]
     private var runtimeRequestsInvalidated = false
+    private var preparedActionCompletions: [UUID: HanlinMiniAppActionCompletion] = [:]
+    private var actionInvocations: [UUID: HanlinMiniAppActionCompletion] = [:]
 
     public init(
         appID: HanlinAppID,
         installedPackageID: HanlinInstalledPackageID? = nil,
         grantedCapabilities: Set<String>,
         sessionID: String = UUID().uuidString.lowercased(),
+        isolatesWindowStorage: Bool = false,
         canPresentUI: Bool = true,
-        externalMiniAppOperation: HanlinMiniAppExternalOperation? = nil
+        externalMiniAppOperation: HanlinMiniAppExternalOperation? = nil,
+        assistantServiceFactory: HanlinMiniAppAssistantServiceFactory? = nil
     ) {
+        self.isolatesWindowStorage = isolatesWindowStorage
         self.sessionID = sessionID
         self.externalMiniAppOperation = externalMiniAppOperation
         let appSession = try! HanlinAppSessionID(validating: sessionID)
@@ -47,8 +54,11 @@ public final class NativeScriptHostServicesAdapter: NSObject, @unchecked Sendabl
             sessionID: appSession,
             canPresentUI: canPresentUI
         )
+        self.assistantService = assistantServiceFactory?(self.context)
         super.init()
     }
+
+    deinit { assistantService?.invalidate() }
 
     // MARK: - Directory Resolution
 
@@ -63,10 +73,17 @@ public final class NativeScriptHostServicesAdapter: NSObject, @unchecked Sendabl
             appropriateFor: nil,
             create: true
         )) ?? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first else { return nil }
-        let dir = support
+        var dir = support
             .appending(path: "Hanlin/MiniApps", directoryHint: .isDirectory)
             .appending(path: appID.rawValue, directoryHint: .isDirectory)
-            .appending(path: area, directoryHint: .isDirectory)
+        if isolatesWindowStorage {
+            // A simultaneous invocation cannot overwrite the other window's
+            // files using equal relative paths. The original package container
+            // remains available to legacy single-application sessions.
+            dir = dir.appending(path: "Windows", directoryHint: .isDirectory)
+                .appending(path: sessionID, directoryHint: .isDirectory)
+        }
+        dir = dir.appending(path: area, directoryHint: .isDirectory)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         return dir.path(percentEncoded: false)
     }
@@ -133,14 +150,22 @@ public final class NativeScriptHostServicesAdapter: NSObject, @unchecked Sendabl
 
     @objc(invalidateRuntimeRequests)
     public func invalidateRuntimeRequests() {
+        assistantService?.invalidate()
         let retired = lock.withLock {
             runtimeRequestsInvalidated = true
             let handlers = registeredActionHandlers
             registeredActionHandlers.removeAll()
             registeredActionIDs.removeAll()
-            return (tasks: Array(runtimeRequests.values), handlers: handlers)
+            let invocations = Array(actionInvocations.values)
+            actionInvocations.removeAll()
+            let completions = Array(preparedActionCompletions.values)
+            preparedActionCompletions.removeAll()
+            return (tasks: Array(runtimeRequests.values), handlers: handlers, invocations: invocations,
+                    completions: completions)
         }
         for task in retired.tasks { task.cancel() }
+        for reply in retired.invocations { reply.resolve(.failure(CancellationError())) }
+        for completion in retired.completions { completion.resolve(.failure(CancellationError())) }
         // Release JS-owned handler blocks outside the lock, before the caller
         // tears down its VM. Runtime tasks retain their existing cancellation
         // and completion behavior; the installed Host router remains untouched.
@@ -334,6 +359,34 @@ public final class NativeScriptHostServicesAdapter: NSObject, @unchecked Sendabl
         completion: @escaping (String?, String?) -> Void
     ) {
         nonisolated(unsafe) let safeCompletion = completion
+        if targetID == "hanlin.host-services", action.hasPrefix("assistant.") {
+            guard let assistantService else {
+                safeCompletion(nil, "Assistant services are unavailable in this host.")
+                return
+            }
+            let requestID = UUID().uuidString.lowercased()
+            let accepted = lock.withLock {
+                guard !runtimeRequestsInvalidated else { return false }
+                runtimeRequests[requestID] = Task { @MainActor [weak self] in
+                    guard let self else { return }
+                    defer { _ = self.lock.withLock { self.runtimeRequests.removeValue(forKey: requestID) } }
+                    do {
+                        try Task.checkCancellation()
+                        let response = try await assistantService.invoke(operation: action, payloadJSON: payloadJSON)
+                        guard !Task.isCancelled,
+                              self.lock.withLock({ !self.runtimeRequestsInvalidated }) else { return }
+                        safeCompletion(response, nil)
+                    } catch {
+                        guard !Task.isCancelled,
+                              self.lock.withLock({ !self.runtimeRequestsInvalidated }) else { return }
+                        safeCompletion(nil, error.localizedDescription)
+                    }
+                }
+                return true
+            }
+            if !accepted { safeCompletion(nil, "NativeScript Host Services session is no longer active.") }
+            return
+        }
         if targetID == "hanlin.host-services", action.hasPrefix("liveActivities.") {
             let ctx = context
             let requestID = UUID().uuidString.lowercased()
@@ -477,42 +530,115 @@ public final class NativeScriptHostServicesAdapter: NSObject, @unchecked Sendabl
         payload: HanlinValue
     ) async throws -> HanlinValue {
         let payloadJSON = try Self.serializeUntaggedJSON(payload)
-        return try await withCheckedThrowingContinuation { continuation in
-            do {
-                // NativeScript handlers and VM teardown use the main actor.
-                // Resolve immediately before invocation, and keep the JS block
-                // inside this synchronous closure rather than across the await.
-                let invokeHandler: RegisteredActionHandler.InvokeFn = try lock.withLock {
-                    guard !runtimeRequestsInvalidated,
-                          let registration = registeredActionHandlers[action] else {
-                        throw HanlinMiniAppRequestError.routeNotFound
-                    }
-                    guard registration.capability == capability else {
-                        throw HanlinMiniAppRequestError.capabilityMismatch
-                    }
-                    return registration.invoke
-                }
-                invokeHandler(caller.rawValue, payloadJSON) { responseJSON, errorString in
-                    if let errorString {
-                        continuation.resume(throwing: NSError(
-                            domain: "HanlinMiniAppRequest",
-                            code: 1,
-                            userInfo: [NSLocalizedDescriptionKey: errorString]
-                        ))
-                    } else if let responseJSON {
-                        do {
-                            let value = try Self.decodeJSONPayload(responseJSON)
-                            continuation.resume(returning: value)
-                        } catch {
-                            continuation.resume(returning: .null)
+        let invocationID = UUID()
+        let reply = HanlinMiniAppActionCompletion()
+        let admitted = lock.withLock {
+            guard !runtimeRequestsInvalidated else { return false }
+            actionInvocations[invocationID] = reply
+            return true
+        }
+        guard admitted else { throw HanlinMiniAppRequestError.routeNotFound }
+        defer { _ = lock.withLock { actionInvocations.removeValue(forKey: invocationID) } }
+        return try await withTaskCancellationHandler {
+            try Task.checkCancellation()
+            return try await withCheckedThrowingContinuation { continuation in
+                guard reply.install(continuation) else { return }
+                do {
+                    // Resolve the JS-owned block synchronously on the main actor.
+                    // No callback block is retained by a suspended Swift frame.
+                    let invokeHandler: RegisteredActionHandler.InvokeFn = try lock.withLock {
+                        guard !runtimeRequestsInvalidated,
+                              let registration = registeredActionHandlers[action] else {
+                            throw HanlinMiniAppRequestError.routeNotFound
                         }
-                    } else {
-                        continuation.resume(returning: .null)
+                        guard registration.capability == capability else {
+                            throw HanlinMiniAppRequestError.capabilityMismatch
+                        }
+                        return registration.invoke
                     }
+                    try Task.checkCancellation()
+                    invokeHandler(caller.rawValue, payloadJSON) { responseJSON, errorString in
+                        if let errorString {
+                            reply.resolve(.failure(NSError(
+                                domain: "HanlinMiniAppRequest", code: 1,
+                                userInfo: [NSLocalizedDescriptionKey: errorString])))
+                        } else if let responseJSON {
+                            do {
+                                reply.resolve(.success(try Self.decodeJSONPayload(responseJSON)))
+                            } catch {
+                                reply.resolve(.failure(error))
+                            }
+                        } else {
+                            reply.resolve(.success(.null))
+                        }
+                    }
+                } catch {
+                    reply.resolve(.failure(error))
                 }
-            } catch {
-                continuation.resume(throwing: error)
             }
+        } onCancel: {
+            reply.resolve(.failure(CancellationError()))
+        }
+
+    }
+    /// Dedicated assistant calls require a real, valid JavaScript reply.
+    /// The completion arbitrates late callbacks, cancellation and session teardown.
+    @MainActor
+    public func invokePreparedAssistantAction(
+        _ action: HanlinActionID,
+        capability: HanlinCapabilityID,
+        caller: HanlinAppID,
+        payload: HanlinValue
+    ) async throws -> HanlinValue {
+        let payloadJSON = try Self.serializeUntaggedJSON(payload)
+        let requestID = UUID()
+        let completion = HanlinMiniAppActionCompletion()
+        return try await withTaskCancellationHandler {
+            try Task.checkCancellation()
+            return try await withCheckedThrowingContinuation { continuation in
+                guard completion.install(continuation) else { return }
+                do {
+                    try Task.checkCancellation()
+                    let invokeHandler: RegisteredActionHandler.InvokeFn = try lock.withLock {
+                        guard !runtimeRequestsInvalidated,
+                              let registration = registeredActionHandlers[action] else {
+                            throw HanlinMiniAppRequestError.routeNotFound
+                        }
+                        guard registration.capability == capability else {
+                            throw HanlinMiniAppRequestError.capabilityMismatch
+                        }
+                        preparedActionCompletions[requestID] = completion
+                        return registration.invoke
+                    }
+                    try Task.checkCancellation()
+                    invokeHandler(caller.rawValue, payloadJSON) { [weak self] responseJSON, errorString in
+                        let result: Result<HanlinValue, any Error>
+                        if let errorString {
+                            result = .failure(NSError(domain: "HanlinMiniAppRequest", code: 1,
+                                userInfo: [NSLocalizedDescriptionKey: errorString]))
+                        } else if let responseJSON {
+                            result = Result { try Self.decodeJSONPayload(responseJSON) }
+                        } else {
+                            result = .failure(NSError(domain: "HanlinMiniAppRequest", code: 2,
+                                userInfo: [NSLocalizedDescriptionKey:
+                                    "The registered assistant handler did not return a JSON result."]))
+                        }
+                        self?.retirePreparedAction(requestID)
+                        completion.resolve(result)
+                    }
+                } catch {
+                    retirePreparedAction(requestID)
+                    completion.resolve(.failure(error))
+                }
+            }
+        } onCancel: {
+            completion.resolve(.failure(CancellationError()))
+            self.retirePreparedAction(requestID)
         }
     }
+
+    private func retirePreparedAction(_ requestID: UUID) {
+        _ = lock.withLock { preparedActionCompletions.removeValue(forKey: requestID) }
+    }
+
 }

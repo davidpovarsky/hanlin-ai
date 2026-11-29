@@ -115,7 +115,7 @@ enum ScriptWidgetRuntimeContract {
                 "elementNodes": maximumElementNodes,
                 "elementDepth": maximumElementDepth,
                 "propsPerElement": maximumPropsPerElement,
-                "systemDataQueries": NSNull(),
+                "systemDataQueries": ScriptWidgetExecutionSession.maximumDataQueries,
             ],
         ]
     }

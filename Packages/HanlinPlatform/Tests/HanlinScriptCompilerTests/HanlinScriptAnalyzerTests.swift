@@ -6,6 +6,101 @@ import Testing
 
 @Suite("Static Scripting analyzer")
 struct HanlinScriptAnalyzerTests {
+    @Test("Dedicated prepared assistant tools survive analysis and installed entrypoint mapping")
+    func preparedAssistantToolMetadataSurvivesInstallation() throws {
+        let analyzer = HanlinScriptAnalyzer(inventory: .init(baselineID: "fixture", baselineDigest: String(repeating: "a", count: 64), symbols: []))
+        for (runtime, bundle) in [("hanlin-expo", "bundle.js"), ("hanlin-nativescript", "bundle.mjs")] {
+            let declaration: [String: Any] = [
+                "title": "Search", "summary": "Search selected books",
+                "actions": [["id": "search", "title": "Search", "summary": "Find text",
+                             "inputSchema": ["type": "object", "properties": ["query": ["type": "string"]]],
+                             "outputSchema": ["type": "object", "properties": ["found": ["type": "boolean"]]]]],
+                "configuration": ["panels": [["id": "search", "title": "Search", "fields": [[
+                    "key": "books", "title": "Books", "kind": "catalog", "defaultValue": ["tanakh"],
+                    "options": [["id": "tanakh", "title": "Tanakh"]]
+                ]]]]]
+            ]
+            let manifest: [String: Any] = [
+                "name": "Dedicated assistant", "version": "1.0.0",
+                "entry": "app/\(bundle)", "hanlinRuntime": runtime,
+                "entrypoints": [["id": "search-tool", "kind": "assistantTool",
+                                 "sourcePath": "tool/\(bundle)", "assistantTool": declaration]]
+            ]
+            let prepared = String(decoding: try JSONSerialization.data(withJSONObject: ["name": "fixture", "main": bundle, "hanlinRuntime": runtime]), as: UTF8.self)
+            let fixture = try package(files: [
+                "script.json": String(decoding: try JSONSerialization.data(withJSONObject: manifest), as: UTF8.self),
+                "app/\(bundle)": "console.log('app')", "app/package.json": prepared,
+                "tool/\(bundle)": "console.log('dedicated tool')", "tool/package.json": prepared])
+            defer { try? FileManager.default.removeItem(at: fixture.stagingRoot) }
+            let preview = try analyzer.analyze(fixture)
+            #expect(preview.canInstall, "Prepared assistant \(runtime): \(preview.findings)")
+            let entry = try #require(preview.entrypoints.first { $0.kind == .assistantTool })
+            #expect(entry.id == "search-tool")
+            #expect(entry.sourcePath == "tool/\(bundle)")
+            #expect(entry.assistantTool?.actions.first?.id == "search")
+            let installed = HanlinWidgetPackagePreparation.installedEntrypoints(preview: preview, artifactDigest: String(repeating: "b", count: 64))
+            let stored = try #require(installed.first { $0.kind == .assistantTool })
+            #expect(stored.sourcePath == "source/tool/\(bundle)")
+            #expect(stored.assistantTool == entry.assistantTool)
+            #expect(stored.assistantTool?.configuration?.defaultValues == .object(["books": .array([.string("tanakh")])]))
+            #expect(stored.assistantTool?.actions[0].outputSchema != nil)
+            let restored = try JSONDecoder().decode(type(of: stored), from: JSONEncoder().encode(stored))
+            #expect(restored.assistantTool == stored.assistantTool)
+        }
+    }
+
+    @Test("Assistant selection cannot fall back to the foreground app or malformed metadata")
+    func invalidAssistantEntrypointsCannotInstall() throws {
+        let analyzer = HanlinScriptAnalyzer(inventory: .init(baselineID: "fixture", baselineDigest: String(repeating: "a", count: 64), symbols: []))
+        let metadata: [String: Any] = [
+            "title": "Search", "summary": "Search",
+            "actions": [["id": "search", "title": "Search", "summary": "Search", "inputSchema": ["type": "object"]]]
+        ]
+        for problem in ["foreground", "missingMetadata", "missingPackage", "missingRenderer", "emptyActions"] {
+            var tool = metadata
+            if problem == "emptyActions" { tool["actions"] = [] }
+            if problem == "missingRenderer" {
+                tool["actions"] = [["id": "search", "title": "Search", "summary": "Search",
+                                   "inputSchema": ["type": "object"], "embeddedResultID": "missing"]]
+            }
+            var declaration: [String: Any] = [
+                "id": "search-tool", "kind": "assistantTool",
+                "sourcePath": problem == "foreground" ? "app/bundle.js" : "tool/bundle.js"
+            ]
+            if problem != "missingMetadata" { declaration["assistantTool"] = tool }
+            let manifest: [String: Any] = [
+                "name": "Invalid assistant", "version": "1.0.0", "entry": "app/bundle.js",
+                "hanlinRuntime": "hanlin-expo", "entrypoints": [declaration]
+            ]
+            let prepared = #"{"name":"fixture","main":"bundle.js","hanlinRuntime":"hanlin-expo"}"#
+            var files = [
+                "script.json": String(decoding: try JSONSerialization.data(withJSONObject: manifest), as: UTF8.self),
+                "app/bundle.js": "console.log('app')", "app/package.json": prepared,
+                "tool/bundle.js": "console.log('tool')"
+            ]
+            if problem != "missingPackage" { files["tool/package.json"] = prepared }
+            let fixture = try package(files: files)
+            defer { try? FileManager.default.removeItem(at: fixture.stagingRoot) }
+            let preview = try analyzer.analyze(fixture)
+            #expect(!preview.canInstall, "Invalid assistant case: \(problem)")
+            #expect(preview.findings.contains { $0.code == "MINIAPP_ASSISTANT_TOOL_INVALID" })
+        }
+    }
+
+    @Test("Modern filename convention does not create an undeclared assistant capability")
+    func modernAssistantNeedsExplicitManifestMetadata() throws {
+        let analyzer = HanlinScriptAnalyzer(inventory: .init(baselineID: "fixture", baselineDigest: String(repeating: "a", count: 64), symbols: []))
+        let fixture = try package(files: [
+            "script.json": #"{"name":"Ordinary app","version":"1.0.0","entry":"bundle.js","hanlinRuntime":"hanlin-expo"}"#,
+            "bundle.js": "console.log('app')",
+            "assistant_tool.ts": "export function search() { return null; }",
+            "package.json": #"{"name":"fixture","main":"bundle.js","hanlinRuntime":"hanlin-expo"}"#])
+        defer { try? FileManager.default.removeItem(at: fixture.stagingRoot) }
+        let preview = try analyzer.analyze(fixture)
+        #expect(preview.canInstall)
+        #expect(!preview.entrypoints.contains { $0.kind == .assistantTool })
+    }
+
     @Test("Expo import main matches the manifest entry and cannot redirect launch elsewhere")
     func expoMainMustMatchTheInspectedForegroundEntrypoint() throws {
         let analyzer = HanlinScriptAnalyzer(inventory: .init(baselineID: "fixture", baselineDigest: String(repeating: "a", count: 64), symbols: []))
@@ -48,9 +143,15 @@ struct HanlinScriptAnalyzerTests {
             #expect(preview.canInstall == expected, "Expo required version \(version)")
             if !expected { #expect(preview.findings.contains { $0.code == "MINIAPP_EXPO_VERSION_MISMATCH" }) }
         }
-        for (version, expected) in ["9.1.0": true, "^9.0.0": true, "9.10.0": false, "^9.999.0": false,
-                                    "9.1.invalid": false, "9.1.1": true, "9.1.4": true, "9.1.5": false,
-                                    "*": false, "latest": false] {
+        let installedCore = HanlinMiniAppHostVersions.nativeScriptCoreVersion
+        let coreParts = installedCore.split(separator: ".")
+        try #require(coreParts.count == 3)
+        let patch = try #require(Int(coreParts[2]))
+        var coreCases = ["9.1.0": true, "^9.0.0": true, "9.10.0": false, "^9.999.0": false,
+                         "9.1.invalid": false, "9.1.1": true, "*": false, "latest": false]
+        coreCases[installedCore] = true
+        coreCases["\(coreParts[0]).\(coreParts[1]).\(patch + 1)"] = false
+        for (version, expected) in coreCases {
             let prepared = try JSONSerialization.data(withJSONObject: ["name": "fixture", "main": "bundle.mjs", "hanlinRuntime": "hanlin-nativescript",
                 "dependencies": ["@nativescript/core": version]])
             let fixture = try package(files: [
@@ -548,7 +649,7 @@ struct HanlinScriptAnalyzerTests {
             ])
             defer { try? FileManager.default.removeItem(at: fixture.stagingRoot) }
             let preview = try analyzer.analyze(fixture)
-            #expect(preview.canInstall)
+            #expect(preview.canInstall, "Root prepared bundle \(runtime): \(preview.findings)")
             #expect(Set(preview.entrypoints.map(\.id)) == ["app", "appIntents", "intent", "share", "translation", "chat"])
             #expect(preview.entrypoints.filter { $0.kind == .appIntent }.count == 2)
             #expect(preview.entrypoints.first { $0.kind == .translationUI }?.exportedSymbol == "search")
@@ -679,123 +780,6 @@ struct HanlinScriptAnalyzerTests {
                 $0.code == "MINIAPP_SYSTEM_ACTION_INVALID" && $0.sourcePath == "script.json" && $0.severity == .error
             })
         }
-    }
-
-    @Test("Both prepared engines admit typed assistant tools without a second approval")
-    func preparedAssistantToolsUseTheDeclaredNativeAction() throws {
-        for runtime in ["hanlin-expo", "hanlin-nativescript"] {
-            let fixture = try assistantToolPackage(runtime: runtime)
-            defer { try? FileManager.default.removeItem(at: fixture.stagingRoot) }
-            let preview = try HanlinScriptAnalyzer(inventory: .init(
-                baselineID: "fixture", baselineDigest: String(repeating: "a", count: 64), symbols: [])).analyze(fixture)
-            #expect(preview.canInstall)
-            let tool = try #require(preview.entrypoints.first { $0.kind == .assistantTool })
-            #expect(tool.exportedSymbol == "LookupText")
-            #expect(tool.runtimePolicyID == "prepared-foreground-action-v1")
-            #expect(tool.runtimeProfile.rawValue == runtime)
-            #expect(preview.requestedCapabilities.contains { $0.capabilityID.rawValue == "inter-app.share" && !$0.required })
-        }
-    }
-
-    @Test("Prepared assistant tools reject missing, ambiguous and unrelated action contracts")
-    func preparedAssistantToolsRejectBrokenActionContracts() throws {
-        let invalid: [(String, (inout [String: Any], inout [String: Any]) -> Void)] = [
-            ("symbol", { entry, _ in entry.removeValue(forKey: "exportedSymbol") }),
-            ("action", { _, manifest in manifest["actions"] = [] as [[String: Any]] }),
-            ("duplicate", { _, manifest in
-                let action = (manifest["actions"] as! [[String: Any]])[0]
-                manifest["actions"] = [action, action]
-            }),
-            ("handler", { _, manifest in
-                var actions = manifest["actions"] as! [[String: Any]]
-                actions[0]["handler"] = "other.js"; manifest["actions"] = actions
-            }),
-            ("schema missing", { _, manifest in
-                var actions = manifest["actions"] as! [[String: Any]]
-                actions[0].removeValue(forKey: "inputSchema"); manifest["actions"] = actions
-            }),
-            ("schema not object", { _, manifest in
-                var actions = manifest["actions"] as! [[String: Any]]
-                actions[0]["inputSchema"] = true; manifest["actions"] = actions
-            }),
-            ("input missing object type", { _, manifest in
-                var actions = manifest["actions"] as! [[String: Any]]
-                actions[0]["inputSchema"] = [:] as [String: Any]; manifest["actions"] = actions
-            }),
-            ("input describes scalar", { _, manifest in
-                var actions = manifest["actions"] as! [[String: Any]]
-                actions[0]["inputSchema"] = ["type": "string"]; manifest["actions"] = actions
-            }),
-            ("input describes array", { _, manifest in
-                var actions = manifest["actions"] as! [[String: Any]]
-                actions[0]["inputSchema"] = ["type": "array"]; manifest["actions"] = actions
-            }),
-            ("output not object", { _, manifest in
-                var actions = manifest["actions"] as! [[String: Any]]
-                actions[0]["outputSchema"] = ["invalid"] as [String]; manifest["actions"] = actions
-            }),
-            ("nonforeground", { entry, manifest in
-                entry["sourcePath"] = "other.js"
-                var actions = manifest["actions"] as! [[String: Any]]
-                actions[0]["handler"] = "other.js"; manifest["actions"] = actions
-            }),
-        ]
-        for runtime in ["hanlin-expo", "hanlin-nativescript"] {
-            for (label, alter) in invalid {
-                let fixture = try assistantToolPackage(runtime: runtime, alter: alter)
-                defer { try? FileManager.default.removeItem(at: fixture.stagingRoot) }
-                let preview = try HanlinScriptAnalyzer(inventory: .init(
-                    baselineID: "fixture", baselineDigest: String(repeating: "a", count: 64), symbols: [])).analyze(fixture)
-                #expect(!preview.canInstall, "\(runtime): \(label)")
-                #expect(preview.findings.contains {
-                    ["MINIAPP_ASSISTANT_TOOL_INVALID", "MINIAPP_ENTRYPOINT_DECLARATION_INVALID"].contains($0.code ?? "")
-                })
-            }
-        }
-    }
-
-    @Test("Assistant tool result schemas may describe scalar or array values")
-    func preparedAssistantToolResultSchemasRemainUnrestricted() throws {
-        for runtime in ["hanlin-expo", "hanlin-nativescript"] {
-            for resultType in ["string", "array"] {
-                let fixture = try assistantToolPackage(runtime: runtime) { _, manifest in
-                    var actions = manifest["actions"] as! [[String: Any]]
-                    actions[0]["outputSchema"] = ["type": resultType]
-                    manifest["actions"] = actions
-                }
-                defer { try? FileManager.default.removeItem(at: fixture.stagingRoot) }
-                let preview = try HanlinScriptAnalyzer(inventory: .init(
-                    baselineID: "fixture", baselineDigest: String(repeating: "a", count: 64),
-                    symbols: [])).analyze(fixture)
-                #expect(preview.canInstall)
-            }
-        }
-    }
-
-    private func assistantToolPackage(
-        runtime: String,
-        alter: (inout [String: Any], inout [String: Any]) -> Void = { _, _ in }
-    ) throws -> HanlinStagedPackage {
-        let nativeScript = runtime == "hanlin-nativescript"
-        let path = nativeScript ? "nativescript/app/bundle.mjs" : "bundle.js"
-        var entry: [String: Any] = ["id": "assistant.lookup", "kind": "assistantTool",
-                                   "sourcePath": path, "exportedSymbol": "LookupText"]
-        var manifest: [String: Any] = [
-            "name": "Prepared assistant fixture", "version": "1.0.0", "entry": path, "hanlinRuntime": runtime,
-            "actions": [["id": "LookupText", "title": "Look up text", "description": "Find the requested text",
-                         "handler": path, "inputSchema": ["type": "object", "properties": ["query": ["type": "string"]]],
-                         "outputSchema": ["type": "object"]]]
-        ]
-        alter(&entry, &manifest)
-        manifest["entrypoints"] = [entry]
-        let metadata: [String: Any] = ["name": "fixture", "main": nativeScript ? "bundle.mjs" : "bundle.js",
-                                       "hanlinRuntime": runtime]
-        return try package(files: [
-            "script.json": String(decoding: JSONSerialization.data(withJSONObject: manifest), as: UTF8.self),
-            path: "console.log('prepared fixture');", "other.js": "console.log('not the app');",
-            nativeScript ? "nativescript/app/package.json" : "package.json":
-                String(decoding: JSONSerialization.data(withJSONObject: metadata), as: UTF8.self)
-        ])
     }
 
     private func package(files: [String: String]) throws -> HanlinStagedPackage {

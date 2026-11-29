@@ -28,6 +28,8 @@ struct ChatView: View {
     @Environment(\.scenePhase) private var chatScenePhase
     // 输入与会话状态相关
     @State private var composerDraft = HanlinComposerDraft()
+    @State private var capabilitySendError = ""
+    @State private var showsCapabilitySendError = false
 
     // One owner for native edits, restored drafts and send clears. Keeping the
     // value behind the original ChatView's stable reference lets the external
@@ -164,7 +166,14 @@ struct ChatView: View {
         return matchedMessageID
     }
     var matchedMessageID: UUID?                             // 匹配的消息 ID
-    @State private var showScrollToBottomButton = false     // 控制滚动到底部按钮显示
+    private var showScrollToBottomButton: Bool { autoFollowController.showsScrollToBottomButton }
+
+    private var scrollToBottomVisibility: Binding<Bool> {
+        // The persistent external composer outlives individual ChatView renders.
+        // Capture the shared observable owner, not a State Binding's cached value.
+        Binding(get: { [autoFollowController] in autoFollowController.showsScrollToBottomButton },
+                set: { [autoFollowController] in autoFollowController.updateNearBottom(!$0) })
+    }
     @State private var needScrollToBottomButton = false     // 是否需要显示滚动到底部按钮
     @State private var autoFollowController = ChatAutoFollowController(onTrace: { event, fields in
         #if DEBUG || HANLIN_TESTING
@@ -243,6 +252,9 @@ struct ChatView: View {
         
         // 同步参数设置
         message = chatRecord.input ?? ""
+        composerDraft.capabilityAttachments = chatRecord.capabilityDraftData.flatMap {
+            try? JSONDecoder().decode([HanlinCapabilityAttachment].self, from: $0)
+        } ?? []
         temperature = chatRecord.temperature
         topP = chatRecord.topP
         maxTokens = chatRecord.maxTokens
@@ -344,7 +356,7 @@ struct ChatView: View {
             temporaryRecord: TemporaryRecord,
             respondIndex: respondIndex,
             selectedModelIndex: $selectedModelIndex,
-            showScrollToBottomButton: $showScrollToBottomButton,
+            showScrollToBottomButton: scrollToBottomVisibility,
             needScrollToBottomButton: $needScrollToBottomButton,
             isMultiSelectMode: $isMultiSelectMode,
             selectedMessageIDs: $selectedMessageIDs,
@@ -386,11 +398,13 @@ struct ChatView: View {
             validateSendAcceptance: { [self] in
                 isResponding || chatTemps.contains(where: { $0.role == "user" })
             },
-            readCurrentMessageState: { [composerDraft] in composerDraft.snapshot }
+            readCurrentMessageState: { [composerDraft] in composerDraft.snapshot },
+            capabilityDraft: composerDraft
         )
     }
 
     private struct ComposerBridgeSyncState: Equatable {
+        var showScrollToBottomButton: Bool
         var temporaryRecord: Bool
         var respondIndex: Int
         var isResponding: Bool
@@ -413,6 +427,7 @@ struct ChatView: View {
 
     private var composerBridgeSyncState: ComposerBridgeSyncState {
         ComposerBridgeSyncState(
+            showScrollToBottomButton: showScrollToBottomButton,
             temporaryRecord: TemporaryRecord,
             respondIndex: respondIndex,
             isResponding: isResponding || agentSessionOwner.inlineToolIsRunning,
@@ -585,6 +600,9 @@ struct ChatView: View {
         agentConnectedWorkspace
         .toolbar((horizontalSizeClass == .compact || isExternalCompactComposerHost) ? .hidden : .visible, for: .tabBar)
         .background(Color(.systemBackground))
+        .alert(String(localized: "Attached capability", bundle: HanlinLocalization.bundle), isPresented: $showsCapabilitySendError) {
+            Button(String(localized: "OK", bundle: HanlinLocalization.bundle), role: .cancel) { }
+        } message: { Text(capabilitySendError) }
         .background {
             // Observe typing below the transcript. Neither the workspace nor
             // its SwiftData conversation changes for every native keystroke.
@@ -1173,28 +1191,20 @@ struct ChatView: View {
                     chatContainerWidth = newWidth
                 }
             }
-            .onScrollGeometryChange(for: Bool?.self) { geometry in
-                ChatAutoFollowLayout(contentHeight: Double(geometry.contentSize.height),
-                    viewportHeight: Double(geometry.containerSize.height),
-                    topInset: Double(geometry.contentInsets.top),
-                    bottomInset: Double(geometry.contentInsets.bottom))
-                    .isNearBottom(contentOffsetY: Double(geometry.contentOffset.y))
-            } action: { _, measuredNearBottom in
-                guard let isScrolledToBottom = measuredNearBottom else { return }
-                autoFollowController.updateNearBottom(isScrolledToBottom)
+            .onScrollGeometryChange(for: ChatAutoFollowPosition.self) { geometry in
+                ChatAutoFollowPosition(
+                    layout: ChatAutoFollowLayout(contentHeight: Double(geometry.contentSize.height).rounded(),
+                        viewportHeight: Double(geometry.containerSize.height).rounded(),
+                        topInset: Double(geometry.contentInsets.top).rounded(),
+                        bottomInset: Double(geometry.contentInsets.bottom).rounded()),
+                    contentOffsetY: Double(geometry.contentOffset.y).rounded())
+            } action: { previous, position in
                 withAnimation(.easeOut(duration: 0.16)) {
-                    showScrollToBottomButton = !isScrolledToBottom
+                    autoFollowController.updatePosition(position)
                 }
-            }
-            .onScrollGeometryChange(for: ChatAutoFollowLayout.self) { geometry in
-                ChatAutoFollowLayout(contentHeight: Double(geometry.contentSize.height).rounded(),
-                    viewportHeight: Double(geometry.containerSize.height).rounded(),
-                    topInset: Double(geometry.contentInsets.top).rounded(),
-                    bottomInset: Double(geometry.contentInsets.bottom).rounded())
-            } action: { _, layout in
-                autoFollowController.updateLayout(layout)
+                guard previous.layout != position.layout else { return }
                 scheduleSourceScroll(using: scrollViewProxy)
-                scheduleAutoFollow(using: scrollViewProxy, animated: false)
+                scheduleAutoFollow(using: scrollViewProxy, animated: false, measuredLayout: position.layout)
             }
             .onScrollPhaseChange { _, newPhase in
                 switch newPhase {
@@ -1202,6 +1212,7 @@ struct ChatView: View {
                     cancelSourceScroll()
                     autoFollowController.userInteractionBegan()
                 case .idle:
+                    refreshSettledScrollPosition()
                     autoFollowController.userInteractionEnded()
                 case .animating:
                     break
@@ -1230,11 +1241,22 @@ struct ChatView: View {
         let conversationID = effectiveChatSessionID
         transcriptScrollView.whenReady(conversationID: conversationID) {
             guard effectiveChatSessionID == conversationID else { return }
+            refreshSettledScrollPosition()
             scheduleSourceScroll(using: proxy)
             scheduleAutoFollow(using: proxy, animated: false)
         }
     }
     
+    private func refreshSettledScrollPosition() {
+        guard let position = transcriptScrollView.position(conversationID: effectiveChatSessionID) else {
+            autoFollowController.invalidateLayout()
+            return
+        }
+        withAnimation(.easeOut(duration: 0.16)) {
+            autoFollowController.updatePosition(position)
+        }
+    }
+
     // 聊天时滚动到最底层
     private func scrollToLastMessage(using scrollViewProxy: ScrollViewProxy, animated: Bool = true) {
         let target = TranscriptBottomTarget(conversationID: effectiveChatSessionID)
@@ -1250,18 +1272,24 @@ struct ChatView: View {
     private func scheduleAutoFollow(
         using scrollViewProxy: ScrollViewProxy,
         animated: Bool,
-        force: Bool = false
+        force: Bool = false,
+        measuredLayout: ChatAutoFollowLayout? = nil
     ) {
         guard pendingSourceScroll == nil, force || nativeSelectionIDs.isEmpty else {
             traceAutoFollowBoundary("request-blocked-by-selection-or-source")
             return
         }
         let conversationID = effectiveChatSessionID
-        guard let layout = transcriptScrollView.layout(conversationID: conversationID) else {
+        guard let attachedLayout = transcriptScrollView.layout(conversationID: conversationID) else {
             autoFollowController.invalidateLayout()
             traceAutoFollowBoundary("request-without-current-viewport")
             return
         }
+        // SwiftUI can report content growth before UIKit commits contentSize.
+        // Keep that current measurement for admission instead of overwriting it
+        // with the earlier native size. Execution still rechecks the actual
+        // attached viewport, generation and scroll range below.
+        let layout = measuredLayout ?? attachedLayout
         autoFollowController.updateLayout(layout)
         traceAutoFollowBoundary("request", layout: layout)
         let viewportGeneration = transcriptScrollView.generation
@@ -1298,7 +1326,8 @@ struct ChatView: View {
 
     @MainActor
     private func performRichAction(_ action: PresentationAction) async throws -> PresentationValue {
-        guard action.identity.appID == "hanlin", action.identity.conversationID == effectiveChatSessionID,
+        let appID = HanlinApplicationContextRegistry.configuration(for: context.container).appIdentifier
+        guard action.identity.appID == appID, action.identity.conversationID == effectiveChatSessionID,
               let source = chatTemps.first(where: { $0.id == action.identity.messageID && $0.role == "assistant" }),
               !isResponding else { throw HanlinHostError.staleContext }
         if action.name == "tool" {
@@ -1481,6 +1510,9 @@ struct ChatView: View {
 
         // 1. 构造基础气泡
         let bubble = VStack(alignment: .leading, spacing: 8) {
+        if msg.role == "user", !msg.capabilityAttachments.isEmpty {
+            HanlinCapabilityAttachmentSummary(attachments: msg.capabilityAttachments)
+        }
         ChatBubbleView(
             temporaryRecord: TemporaryRecord,
             containerWidth: chatContainerWidth,
@@ -1707,51 +1739,12 @@ struct ChatView: View {
         }
     }
 
-    // MARK: - 自动生成标题
-    /// 异步独立执行，不阻塞主对话
-    /// 触发条件：chatRecord.name == "新群聊" 且 user 消息数 >= 1 且 <= 3
-    private func autoGenerateTitleIfNeeded() {
-        // 检查是否为新群聊
-        guard ["新群聊", "New Group Chat", String(localized: "新群聊", bundle: HanlinLocalization.bundle)].contains(chatRecord.name ?? "") else { return }
-        
-        // 统计用户消息数量
-        let userMessages = chatTemps.filter { $0.role == "user" }
-        let userCount = userMessages.count
-        guard userCount >= 1 && userCount <= 3 else { return }
-        
-        // 构建历史消息文本
-        let historyMessage = userMessages
-            .map { "- " + ($0.text ?? "") + ($0.images_text ?? "") + ($0.document_text ?? "") }
-            .joined(separator: "\n")
-        guard !historyMessage.isEmpty else { return }
-        
-        // 捕获需要的值，避免在 Task 中访问 MainActor 隔离属性
-        let currentContext = context
-        let record = chatRecord
-        let originalTitle = record.name
-        let temporary = TemporaryRecord
-
-        // 启动异步任务，不阻塞主对话
-        Task {
-            do {
-                let optimizer = SystemOptimizer(context: currentContext)
-                let title = try await optimizer.autoChatName(historyMessage: historyMessage)
-                if !title.isEmpty {
-                    try await MainActor.run {
-                        // A delayed automatic title cannot overwrite a manual rename
-                        // or resurrect a conversation removed while optimization ran.
-                        guard record.name == originalTitle else { return }
-                        try HanlinConversationMutation.rename(record, title: title, announceChange: false,
-                            in: currentContext, temporary: temporary)
-                        chatTitle = title
-                    }
-                }
-            } catch {
-                print("自动命名失败: \(error.localizedDescription)")
-            }
-        }
+    // MARK: - Shared automatic conversation metadata
+    private func autoGenerateTitleIfNeeded(fallbackModelID: UUID?) {
+        HanlinConversationAutoMetadata.schedule(for: chatRecord, messages: chatTemps,
+            in: context, temporary: TemporaryRecord, fallbackModelID: fallbackModelID)
     }
-    
+
     // 处理消息发送
     private func handleMessageSending(ifObservingMode: Bool, continuationText: String? = nil, richInteraction: HanlinHostInteractionRequest? = nil) {
         guard !agentSessionOwner.inlineToolIsRunning else { return }
@@ -1777,6 +1770,28 @@ struct ChatView: View {
         nativeInteraction = richInteraction
         #endif
         if nativeInteraction != nil { isRetry = false; isObserving = false; retryMessagesOverride = nil }
+
+        let capabilityAttachments: [HanlinCapabilityAttachment]
+        let capabilityData: Data?
+        do {
+            if nativeInteraction != nil || ifObservingMode || continuationText != nil {
+                capabilityAttachments = []
+            } else if isRetry {
+                capabilityAttachments = try (retryMessagesOverride ?? chatTemps)
+                    .last(where: { $0.role == "user" })?.decodedCapabilityAttachments() ?? []
+            } else {
+                capabilityAttachments = composerDraft.capabilitySnapshot
+            }
+            try HanlinComposerCapabilities.validate(capabilityAttachments)
+            if !capabilityAttachments.isEmpty && !requestCapabilities.tools {
+                throw HanlinComposerCapabilityError.toolsUnsupported
+            }
+            capabilityData = capabilityAttachments.isEmpty ? nil : try JSONEncoder().encode(capabilityAttachments)
+        } catch {
+            capabilitySendError = error.localizedDescription
+            showsCapabilitySendError = true
+            return
+        }
 
         let turnLease: HanlinConversationRunLease
         do {
@@ -1808,15 +1823,18 @@ struct ChatView: View {
                     let promptCards = selectedPrompts.map { PromptCard(name: $0.name ?? "无名称", content: $0.content ?? "无内容") }
                     userMessage?.promptUse = promptCards
                 }
+                userMessage?.capabilityAttachmentsData = capabilityData
                 // 写入用户发送的信息
                 if let userMessage = userMessage, !isObserving, !isRetry {
                     chatTemps.append(userMessage)
                     context.insert(userMessage)
-                    // 异步自动命名（不阻塞主对话）
-                    autoGenerateTitleIfNeeded()
                 }
                 if continuationText == nil {
                     message = ""
+                    if nativeInteraction == nil {
+                        composerDraft.clearCapabilities()
+                        chatRecord.capabilityDraftData = nil
+                    }
                     selectedImages.removeAll()
                     selectedDocumentURLs = []
                     isInputActive = false
@@ -1900,10 +1918,11 @@ struct ChatView: View {
         Task {
             defer { turnLease.release() }
             do {
-                let assistantToolScope = await MCPRuntimeProvider.shared.requestScope(
+                let originalToolScope = await MCPRuntimeProvider.shared.requestScope(
                     chatID: effectiveChatSessionID,
                     temporary: TemporaryRecord
                 )
+                let assistantToolScope = try HanlinComposerCapabilities.scope(originalToolScope, attachments: capabilityAttachments)
                 guard activeAgentCoordinator === agentCoordinator, !Task.isCancelled else { return }
                 #if HANLIN_A2UI_POC
                 if let originalAction, a2uiPresentation?.isCurrent(originalAction) != true {
@@ -1918,7 +1937,7 @@ struct ChatView: View {
                     runID: agentCoordinator.runID,
                     ifSearch: requestCapabilities.search && ifSearch,
                     ifKnowledge: requestCapabilities.search && ifKnowledge,
-                    ifToolUse: requestCapabilities.tools && ifToolUse,
+                    ifToolUse: requestCapabilities.tools && (ifToolUse || !capabilityAttachments.isEmpty),
                     assistantToolScope: assistantToolScope,
                     ifThink: requestCapabilities.reasoning && ifThink,
                     ifAudio: requestCapabilities.voice && ifAudio,
@@ -1999,6 +2018,11 @@ struct ChatView: View {
                     activeAgentCoordinator = nil
                     activeAgentMessage = nil
                     activeTurnProjection = nil
+                    if turnProjection.completionStatus == "completed", !turnLease.isRevoked, !Task.isCancelled {
+                        // Release the primary model before background metadata, especially LOCAL.
+                        turnLease.release()
+                        autoGenerateTitleIfNeeded(fallbackModelID: requestModelID)
+                    }
                 }
                 
             } catch {

@@ -6,7 +6,6 @@ export const manifestSources = {
   versions: 'Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinMiniAppHostVersions.swift',
   versionPolicy: 'Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinPreparedRuntimeVersion.swift',
   registration: 'Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift',
-  assistantDeclaration: 'Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinPreparedAssistantToolDeclaration.swift',
   platform: 'AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift',
   presentation: 'Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinNativePresentationMetadata.swift',
   widgetCompiler: 'Packages/HanlinPlatform/Sources/HanlinWidgetCompiler/HanlinWidgetCompiler.swift',
@@ -14,6 +13,9 @@ export const manifestSources = {
   nsSession: 'Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/HanlinNativeScriptSession.swift',
   expoSession: 'Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoSession.swift',
   authoring: 'AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs',
+  assistantAuthoring: 'AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-assistant-tools.mjs',
+  assistantDeclaration: 'Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinAssistantToolDeclaration.swift',
+  composerConfiguration: 'Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinComposerConfiguration.swift',
   widgetSchema: 'Scripts/MiniApps/scriptwidget/widget-manifest.schema.json',
   widgetGenerator: 'Scripts/MiniApps/generate-scriptwidget-manifest.mjs',
   widgetValidator: 'Scripts/MiniApps/scriptwidget/manifest-validation.mjs',
@@ -111,7 +113,7 @@ const extraNotes = {
   exposures: ['string[]', 'Metadata: supportedExposures alias; no connected-executor proof.'],
   category: ['HanlinAppCategory', 'Metadata: recognized category, otherwise utilities.'],
   isBeta: ['boolean', 'Metadata: appearance flag, default false.'],
-  actions: ['object[]', 'Metadata: canonical actions; invalid IDs omitted by general registration. A selected prepared assistantTool action is strictly validated; execution needs its real registered handler.'],
+  actions: ['object[]', 'Metadata: canonical actions; invalid IDs omitted; execution still needs installed declared handlers.'],
   skills: ['object[]', 'Metadata: canonical skills; invalid IDs omitted; instructions and aliases below.'],
 };
 
@@ -140,7 +142,7 @@ export async function auditManifestContracts({source}) {
   addRecord(rows, r.manifest, 'HanlinScriptingRemoteResource', 'remoteResource.', {
     url: 'Metadata: required remote URL string.', autoUpdateInterval: 'Metadata: optional interval; decoding alone schedules no updates.',
     hash: 'Metadata: optional source hash, not publisher identity.'});
-  const consumers = [r.manifest, r.analyzer, r.registration, r.assistantDeclaration, r.presentation, r.widgetCompiler, r.platform];
+  const consumers = [r.manifest, r.analyzer, r.registration, r.presentation, r.widgetCompiler, r.platform];
   assertKeys(sorted(consumers.flatMap(record => reads(record, 'unknownFields')).filter(key => !knownKeys.includes(key))),
     Object.keys(extraNotes), 'script.json retained extension consumers');
   for (const [key, [type, note]] of Object.entries(extraNotes))
@@ -153,9 +155,42 @@ export async function auditManifestContracts({source}) {
   addDictionary(rows, prepared, 'fields', 'entrypoints[].', {
     id: ['string', true, 'Unique nonempty ID, excluding reserved app/widget.'],
     kind: [preparedKinds.join(' | '), true, 'Only these modern explicit kinds are accepted; engine-specific source requirements still apply.'],
-    sourcePath: ['string', true, 'Existing normalized package path; assistantTool, embeddedResult, keyboard, notificationUI, spotlight and capture use the discovered prepared foreground bundle. Keyboard and notificationUI have a separate compiled nativePresentations source.'],
-    exportedSymbol: ['string', false, 'Capture and assistantTool require one declared prepared action ID with a handler targeting the same foreground bundle. Spotlight may omit it to open the app; if supplied, the same action contract applies. Other kinds retain their existing optional exported symbol.'],
+    sourcePath: ['string', true, 'Existing normalized package path; assistantTool uses its dedicated prepared folder and generated wrapper. EmbeddedResult, keyboard, notificationUI, spotlight and capture use the discovered prepared foreground bundle. Keyboard and notificationUI have a separate compiled nativePresentations source.'],
+    exportedSymbol: ['string', false, 'Capture requires one declared prepared action ID with a handler targeting the same foreground bundle. Spotlight may omit it to open the app; if supplied, the same action contract applies. Other kinds retain their existing optional exported symbol.'],
+    assistantTool: ['HanlinAssistantToolDeclaration', 'required for assistantTool', 'Dedicated assistant action declaration, schemas and optional composer configuration.'],
   });
+  addRecord(rows, r.assistantDeclaration, 'HanlinAssistantToolDeclaration', 'entrypoints[].assistantTool.', {
+    title: 'Nonempty title displayed before selection.', summary: 'Nonempty description supplied to the model.',
+    actions: 'Nonempty declared action table; validation does not execute it.',
+    configuration: 'Optional versioned user configuration rendered in the shared composer bubble.'
+  });
+  addRecord(rows, r.assistantDeclaration, 'HanlinAssistantToolAction', 'entrypoints[].assistantTool.actions[].', {
+    id: 'Unique canonical action ID used by the existing action transport.',
+    title: 'Nonempty display title.', summary: 'Nonempty model description.',
+    inputSchema: 'Raw JSON Schema object with type object; applies to model arguments.',
+    outputSchema: 'Optional raw JSON Schema describing returned data.',
+    exportedSymbol: 'Named source export; defaults to action ID. Never the app entrypoint.',
+    embeddedResultID: 'Optional exact declared embeddedResult entrypoint in this package.'
+  });
+  addRecord(rows, r.composerConfiguration, 'HanlinComposerConfiguration', 'entrypoints[].assistantTool.configuration.', {
+    schemaVersion: 'Version 1; unknown versions rejected.', panels: 'Nonempty list of named configuration panels.'
+  }, {schemaVersion: 1});
+  addRecord(rows, r.composerConfiguration, 'HanlinComposerPanel', 'entrypoints[].assistantTool.configuration.panels[].', {
+    id: 'Unique nonempty panel ID.', title: 'Panel display title.',
+    fields: 'Structured configuration fields, unique by key across all panels.',
+    customViewID: 'Optional embedding-host view key. Provider owns validation of additional custom fields.'
+  }, {fields: []});
+  addRecord(rows, r.composerConfiguration, 'HanlinComposerField', 'entrypoints[].assistantTool.configuration.panels[].fields[].', {
+    key: 'Stable structured configuration key, separate from model arguments.',
+    title: 'Field display title.', kind: 'text, toggle, number, choice, multiChoice, catalog, or location.',
+    required: 'Whether a value is required before sending.', defaultValue: 'Optional valid JSON default copied into each new attachment.',
+    options: 'Unique selection/catalog option IDs; nested options supported.',
+    minimum: 'Numeric minimum, or minimum radiusMeters for location.',
+    maximum: 'Numeric maximum, or maximum radiusMeters for location.', placeholder: 'Optional text placeholder.'
+  }, {required: false, options: []});
+  addRecord(rows, r.composerConfiguration, 'HanlinComposerOption', 'entrypoints[].assistantTool.configuration.options[].', {
+    id: 'Unique stable selected value.', title: 'Display label.', children: 'Optional nested catalog options.'
+  }, {children: []});
   addRecord(rows, r.presentation, 'HanlinNativePresentationMetadata', 'nativePresentations.*.', {
     engine: 'Original expo/scriptwidget renderer; preparePresentation rejects legacy.',
     sourcePath: 'Normalized existing source path; compilation scoped to its source directory.',
@@ -192,38 +227,9 @@ export async function auditManifestContracts({source}) {
     capability: ['HanlinCapabilityID', false, 'Metadata: defaults/falls back to inter-app.share, without a new grant gate.'],
     handler: ['string', false, 'Metadata: preferred handler; installed source path matched directly or with source/ prefix.'],
     entrypoint: ['string', false, 'Metadata: handler alias.'],
-    inputSchema: ['JSON Schema document object', false, 'Decoded by the canonical schema contract, preserving keywords and dialect; omitted general-action input defaults to an empty draft-2020-12 schema. Required for a prepared assistantTool.'],
-    outputSchema: ['JSON Schema document object', false, 'Optional canonical output schema; may describe any JSON result, including scalar and array values. The document representation is an object.'],
+    inputSchema: ['JSON Schema document object', false, 'Decoded by the canonical schema contract, preserving keywords and declared dialect; omitted foreground-action input retains its original empty-schema default. Dedicated assistant schemas are declared separately under entrypoints[].assistantTool.actions[].'],
+    outputSchema: ['JSON Schema document object', false, 'Optional canonical result schema; may describe any JSON value, including scalar and array results. The schema document itself is an object.'],
   });
-  const assistantActionNotes = {
-    id: 'Exactly one declared action must match the entrypoint exportedSymbol, retaining its original case.',
-    title: 'Defaults to the exact action ID.',
-    summary: 'Preferred tool summary, then description, then title.',
-    description: 'Summary alias when summary is absent.',
-    capability: 'When supplied must be a valid canonical capability ID; defaults to inter-app.share.',
-    handler: 'Preferred handler; required directly or through entrypoint alias and must match the prepared foreground source.',
-    entrypoint: 'Handler alias when handler is absent; the same foreground-source requirement applies.',
-    inputSchema: 'Required schema document with explicit type object for canonical function-tool parameters.',
-    outputSchema: 'Optional schema document; scalar, array and object results are permitted.',
-  };
-  assertKeys(reads(r.assistantDeclaration, 'fields'), Object.keys(assistantActionNotes),
-    'prepared assistantTool action fields');
-  for (const [key, note] of Object.entries(assistantActionNotes)) {
-    const authority = ref(r.assistantDeclaration, 'fields["' + key + '"]');
-    const existing = rows.find(row => row.field === 'actions[].' + key);
-    if (existing) {
-      existing.sources.push(authority);
-      existing.semantics += ' For prepared assistantTool: ' + note;
-      if (key === 'inputSchema') existing.required = 'required for prepared assistantTool';
-    } else {
-      rows.push(field('actions[].' + key, 'string', false, note, [authority]));
-    }
-  }
-  assertKeys(reads(r.assistantDeclaration, 'inputMembers'), ['type'],
-    'prepared assistantTool input schema shape');
-  rows.push(field('actions[].inputSchema.type', '"object"', 'required for prepared assistantTool',
-    'Canonical function-tool parameters are named objects; other JSON Schema keywords retain their original meaning.',
-    [ref(r.assistantDeclaration, 'inputMembers["type"]')]));
   addDictionary(rows, r.registration, 'skillObj', 'skills[].', {
     id: ['HanlinSkillID', true, 'Metadata: valid ID required; invalid items omitted.'],
     title: ['string', false, 'Metadata: defaults to ID.'], summary: ['string', false, 'Metadata: preferred summary, then description, then title.'],
@@ -272,7 +278,7 @@ export async function auditManifestContracts({source}) {
       'Native plugins must be embedded; unknown names rejected. Current individual rules below.', [ref(scope, 'contract["plugins"]')]));
     const plugins = engine === 'expo'
       ? {'@expo/ui': 'Minimum policy against installed Expo UI; exact pin for native widgets.',
-        'expo-asset': 'Exact installed original Expo Asset version.',
+        'expo-asset': 'Exact installed original ExpoAsset version; admission is bound to HanlinMiniAppHostVersions.expoAssetVersion.',
         'expo-widgets': 'Minimum compatible requirement against installed original Expo Widgets.',
         '@hanlin/expo-ui': 'Released bridge version at most installed bridge baseline; not npm wrapper version.',
         '@nativescript/react-native': 'Exact installed native API version.',
@@ -310,7 +316,8 @@ export async function auditManifestContracts({source}) {
   const packages = [packageRows('nativescript', ns, r.nsSession), packageRows('expo', expo, r.expoSession)];
 
   const authorRows = [];
-  const authorProperties = sorted([...r.authoring.text.matchAll(/\bauthor\??\.([A-Za-z_$]\w*)/g)].map(m => m[1]));
+  const authorProperties = sorted([r.authoring, r.assistantAuthoring].flatMap(record =>
+    [...record.text.matchAll(/\bauthor\??\.([A-Za-z_$]\w*)/g)].map(m => m[1])));
   const authorGroupNotes = {
     schemaVersion: ['integer', false, 'When supplied must equal 1; successful builder emits 1.'],
     engine: ['expo | nativescript | scriptwidget', false, 'Must agree with requested/inferred engine; required if inference unavailable.'],
@@ -318,11 +325,13 @@ export async function auditManifestContracts({source}) {
     tsconfig: ['string', false, 'Source-relative original compiler configuration, default tsconfig.json; installed TypeScript interprets options.'],
     resources: ['string[]', false, 'Explicit retained source-relative files/directories; ownership and cyclic-directory checks apply.'],
     sourceRoot: ['string', false, 'Packaged source root confined to imported project; inner descriptor overrides source-project settings.'],
+    assistantTools: ['record<string, string>', 'required for declared assistantTool', 'Maps assistantTool entrypoint IDs to dedicated source files; existing original compiler builds separate prepared programs.'],
   };
   assertKeys(authorProperties, Object.keys(authorGroupNotes), 'hanlin.authoring.json source fields');
   for (const [key, [type, required, note]] of Object.entries(authorGroupNotes)) {
-    const match = requireMatch(r.authoring, new RegExp('\\bauthor\\??\\.' + key + '\\b'), 'author.' + key);
-    authorRows.push(field(key, type, required, note, [ref(r.authoring, match[0])]));
+    const authority = key === 'assistantTools' ? r.assistantAuthoring : r.authoring;
+    const match = requireMatch(authority, new RegExp('\\bauthor\\??\\.' + key + '\\b'), 'author.' + key);
+    authorRows.push(field(key, type, required, note, [ref(authority, match[0])]));
   }
   const consistency = between(r.authoring, 'async function packageConsistency(', 'async function parseProject(');
   const identities = [...consistency.text.matchAll(/\['(\w+)', input\./g)].map(m => m[1]);

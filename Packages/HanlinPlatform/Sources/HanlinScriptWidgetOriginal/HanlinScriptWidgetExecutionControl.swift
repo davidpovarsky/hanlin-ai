@@ -82,11 +82,12 @@ public final class HanlinScriptWidgetExecutionControl: @unchecked Sendable {
     /// Existing async owners forward their actual Task cancellation and await
     /// the worker's cleanup before returning. No replacement deadline is added.
     public func perform<Value: Sendable>(
+        priority: TaskPriority? = nil,
         _ operation: @escaping @Sendable () throws -> Value
     ) async throws -> Value {
         try await withTaskCancellationHandler {
             try checkCancellation()
-            let worker = Task.detached(priority: Task.currentPriority) {
+            let worker = Task.detached(priority: priority ?? Task.currentPriority) {
                 try self.checkCancellation()
                 let value = try operation()
                 try self.checkCancellation()

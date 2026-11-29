@@ -7,7 +7,8 @@ import HanlinScriptStore
 @MainActor
 enum HanlinScriptCanonicalAdapter {
     static func project(
-        _ snapshots: [HanlinScriptProviderSnapshot]
+        _ snapshots: [HanlinScriptProviderSnapshot],
+        embeddedPresentations: [HanlinScriptBackendRoute: HanlinEmbeddedPresentationDescriptor] = [:]
     ) throws -> [HanlinCanonicalToolAuthority.ScriptSource] {
         try snapshots.map { snapshot in
             let descriptor = HanlinToolDescriptor(
@@ -24,7 +25,8 @@ enum HanlinScriptCanonicalAdapter {
                 capabilities: snapshot.tool.requiredCapabilities,
                 risk: snapshot.tool.risk,
                 presentation: .init(compactStyle: .automatic,
-                    executionPresentation: snapshot.tool.executionPresentation),
+                    executionPresentation: snapshot.tool.executionPresentation,
+                    embeddedPresentation: embeddedPresentations[snapshot.route]),
                 approval: .init(requiresApproval: snapshot.tool.requiresApproval)
             )
             let parametersData = try snapshot.tool.inputSchema.canonicalJSONData()
@@ -154,7 +156,14 @@ struct HanlinPreparedAssistantToolAdapter {
                 descriptorRevision: try HanlinDescriptorRevision(binding.generation),
                 tool: binding.tool, route: Self.route(for: binding))
         }
-        return try HanlinScriptCanonicalAdapter.project(snapshots)
+        let embedded: [HanlinScriptBackendRoute: HanlinEmbeddedPresentationDescriptor] = Dictionary(
+            uniqueKeysWithValues: bindings.values.compactMap { binding in
+                binding.embeddedResultID.map { resultID in
+                    (Self.route(for: binding), HanlinEmbeddedPresentationDescriptor(
+                        handler: binding.packageID.rawValue + ":" + resultID))
+                }
+            })
+        return try HanlinScriptCanonicalAdapter.project(snapshots, embeddedPresentations: embedded)
     }
 
     func contains(_ route: HanlinScriptBackendRoute) -> Bool { bindings[route] != nil }
@@ -167,12 +176,53 @@ struct HanlinPreparedAssistantToolAdapter {
                   try package.preparedAssistantTools().contains(expected) else {
                 throw HanlinPreparedAssistantToolError.staleInstallation
             }
-            let json = try HanlinJSONValue.decodeCanonicalJSON(Data(argumentsJSON.utf8))
+            let arguments = Data(argumentsJSON.utf8)
+            let json = try HanlinJSONValue.decodeCanonicalJSON(arguments)
             guard case .object = json else { throw HanlinPreparedAssistantToolError.invalidArguments }
-            let value = try await dispatch(expected, HanlinValue(json: json))
+            try HanlinHostSchemaValidation(schemaJSON: expected.tool.inputSchema.canonicalJSONData())
+                .validate(argumentsJSON: arguments)
+            guard let descriptor = HanlinMiniAppAssistantToolExports.descriptor(
+                package: package, entrypoint: expected.entrypoint),
+                  let action = expected.entrypoint.assistantTool?.actions.first(where: {
+                      $0.id == expected.actionID.rawValue
+                  }) else { throw HanlinPreparedAssistantToolError.invalidDeclaration }
+            // Automatic prepared tools use only the declaration's original defaults.
+            // Required user configuration remains on the explicit Composer route.
+            let attachment = descriptor.makeAttachment(actionID: action.id)
+            guard descriptor.validationIssues(for: attachment).isEmpty else {
+                throw HanlinPreparedAssistantToolError.invalidArguments
+            }
+            let selection = HanlinMiniAppAssistantToolSelection(
+                package: package, entrypoint: expected.entrypoint, action: action, attachment: attachment)
+            let envelope = try selection.parameters(argumentsJSON: arguments)
+            try Task.checkCancellation()
+            let value = try await dispatch(expected, envelope)
+            try Task.checkCancellation()
+            let latest = try await currentPackages()
+            guard let current = latest.first(where: { $0.record.installedPackageID == expected.installedPackageID }),
+                  try current.preparedAssistantTools().contains(expected) else {
+                throw HanlinPreparedAssistantToolError.staleInstallation
+            }
+            try Task.checkCancellation()
+            let output = try value.jsonValue().canonicalJSONData()
+            if let schema = expected.tool.outputSchema {
+                try HanlinHostSchemaValidation(schemaJSON: schema.canonicalJSONData())
+                    .validate(argumentsJSON: output)
+            }
+            let text = String(decoding: output, as: UTF8.self)
+            let embedded: HanlinEmbeddedResultPayload? = expected.embeddedResultID.map { _ in
+                .init(payload: value, title: action.title, metadata: [
+                    "installedPackageID": expected.installedPackageID.rawValue,
+                    "generation": String(expected.generation),
+                    "assistantToolEntrypointID": expected.entrypoint.id,
+                    "assistantToolActionID": expected.actionID.rawValue
+                ], ownerID: expected.packageID.rawValue)
+            }
             return NativeToolResult(
-                modelText: String(decoding: try value.jsonValue().canonicalJSONData(), as: UTF8.self),
-                outcome: .succeeded)
+                modelText: text, outcome: .succeeded, embeddedPayload: embedded,
+                isStoreEligible: true, fullResultPayload: text, fullResultMIMEType: "application/json")
+        } catch is CancellationError {
+            return NativeToolResult(modelText: "Mini app tool cancelled.", outcome: .cancelled)
         } catch {
             // Return the real failure; a queued request or unavailable runtime
             // never becomes a completed tool result.

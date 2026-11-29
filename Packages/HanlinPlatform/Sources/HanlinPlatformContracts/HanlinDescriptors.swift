@@ -326,17 +326,20 @@ public struct HanlinEntryPointDescriptor: Codable, Hashable, Sendable {
     public let handler: String
     public let allowedContexts: [HanlinExecutionContext]
     public let runtimeProfile: HanlinRuntimeProfile?
+    public let assistantTool: HanlinAssistantToolDeclaration?
 
     public init(
         kind: HanlinEntryPointKind,
         handler: String,
         allowedContexts: [HanlinExecutionContext],
-        runtimeProfile: HanlinRuntimeProfile? = nil
+        runtimeProfile: HanlinRuntimeProfile? = nil,
+        assistantTool: HanlinAssistantToolDeclaration? = nil
     ) {
         self.kind = kind
         self.handler = handler
         self.allowedContexts = allowedContexts
         self.runtimeProfile = runtimeProfile
+        self.assistantTool = assistantTool
     }
 
     private enum CodingKeys: String, CodingKey {
@@ -344,6 +347,7 @@ public struct HanlinEntryPointDescriptor: Codable, Hashable, Sendable {
         case handler
         case allowedContexts
         case runtimeProfile
+        case assistantTool
     }
 
     public init(from decoder: Decoder) throws {
@@ -352,6 +356,7 @@ public struct HanlinEntryPointDescriptor: Codable, Hashable, Sendable {
         handler = try container.decode(String.self, forKey: .handler)
         allowedContexts = try container.decode([HanlinExecutionContext].self, forKey: .allowedContexts)
         runtimeProfile = try container.decodeIfPresent(HanlinRuntimeProfile.self, forKey: .runtimeProfile)
+        assistantTool = try container.decodeIfPresent(HanlinAssistantToolDeclaration.self, forKey: .assistantTool)
     }
 
     public func encode(to encoder: Encoder) throws {
@@ -360,6 +365,7 @@ public struct HanlinEntryPointDescriptor: Codable, Hashable, Sendable {
         try container.encode(handler, forKey: .handler)
         try container.encode(allowedContexts, forKey: .allowedContexts)
         try container.encodeIfPresent(runtimeProfile, forKey: .runtimeProfile)
+        try container.encodeIfPresent(assistantTool, forKey: .assistantTool)
     }
 }
 
@@ -968,8 +974,17 @@ public struct HanlinAppDescriptor: Codable, Identifiable, Hashable, Sendable {
                 into: &issues
             )
         }
+        // A package may publish several dedicated assistant tools. Their
+        // registered handler paths distinguish them; all other entrypoint kinds
+        // retain the existing single-route contract.
         Self.appendDuplicateIssues(
-            values: entryPoints.map(\.kind),
+            values: entryPoints.filter { $0.kind != .assistantTool }.map(\.kind),
+            code: .duplicateEntryPoint,
+            path: "entryPoints",
+            into: &issues
+        )
+        Self.appendDuplicateIssues(
+            values: entryPoints.filter { $0.kind == .assistantTool }.map(\.handler),
             code: .duplicateEntryPoint,
             path: "entryPoints",
             into: &issues

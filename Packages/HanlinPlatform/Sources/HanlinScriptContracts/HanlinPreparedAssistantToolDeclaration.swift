@@ -6,67 +6,50 @@ import HanlinPlatformContracts
 public struct HanlinPreparedAssistantToolDeclaration: Hashable, Sendable {
     public let action: HanlinActionDescriptor
     public let summary: LocalizedValue
+    public let exportedSymbol: String
+    public let embeddedResultID: String?
 
     public init(
         manifest: HanlinScriptingManifest,
         entrypoint: HanlinPackageEntrypointDescriptor,
-        entrypoints: [HanlinPackageEntrypointDescriptor]
+        entrypoints: [HanlinPackageEntrypointDescriptor],
+        actionID: HanlinActionID? = nil
     ) throws {
         guard entrypoint.kind == .assistantTool,
               [.hanlinExpo, .hanlinNativeScript].contains(entrypoint.runtimeProfile),
-              entrypoint.runtimePolicyID == "prepared-foreground-action-v1",
+              entrypoint.runtimePolicyID == "prepared-assistant-tool-v1",
               entrypoint.supportedContexts.contains(.mainApplication),
-              entrypoints.filter({ $0.kind == .app &&
-                  $0.runtimeProfile == entrypoint.runtimeProfile &&
-                  $0.sourcePath == entrypoint.sourcePath }).count == 1,
-              let name = entrypoint.exportedSymbol, !name.isEmpty,
-              case let .array(items)? = manifest.unknownFields["actions"] else {
+              entrypoints.filter({ $0.id == entrypoint.id }).count == 1,
+              !entrypoints.contains(where: { $0.kind == .app && $0.sourcePath == entrypoint.sourcePath }),
+              let metadata = entrypoint.assistantTool else {
             throw HanlinPreparedAssistantToolError.invalidDeclaration
         }
-        let actionID = try HanlinActionID(validating: name)
-        let matching = items.compactMap { item -> HanlinObject<HanlinJSONValue>? in
-            guard case let .object(fields) = item, fields["id"] == .string(name) else { return nil }
-            return fields
-        }
-        guard matching.count == 1, let fields = matching.first else {
+        do { try metadata.validateDefinition() }
+        catch { throw HanlinPreparedAssistantToolError.invalidDeclaration }
+        let candidates = metadata.actions.filter { actionID == nil || $0.id == actionID?.rawValue }
+        guard candidates.count == 1, let declared = candidates.first,
+              let id = HanlinActionID(rawValue: declared.id),
+              HanlinActionID(rawValue: declared.exportedSymbol ?? declared.id) != nil else {
             throw HanlinPreparedAssistantToolError.invalidDeclaration
         }
-        let declaredHandler: String?
-        if case let .string(value)? = fields["handler"] { declaredHandler = value }
-        else if case let .string(value)? = fields["entrypoint"] { declaredHandler = value }
-        else { declaredHandler = nil }
-        guard let declaredHandler,
-              declaredHandler == entrypoint.sourcePath || "source/" + declaredHandler == entrypoint.sourcePath,
-              let inputRoot = fields["inputSchema"],
-              case let .object(inputMembers) = inputRoot,
-              inputMembers["type"] == .string("object") else {
-            throw HanlinPreparedAssistantToolError.invalidDeclaration
+        if let resultID = declared.embeddedResultID {
+            guard entrypoints.filter({ $0.id == resultID && $0.kind == .embeddedResult &&
+                $0.runtimeProfile == entrypoint.runtimeProfile &&
+                $0.supportedContexts.contains(.mainApplication) }).count == 1 else {
+                throw HanlinPreparedAssistantToolError.invalidDeclaration
+            }
         }
-        let inputSchema = try HanlinJSONSchemaDocument.decodeCanonicalJSON(
-            inputRoot.canonicalJSONData(), defaultDialect: .draft2020_12)
-        let outputSchema = try fields["outputSchema"].map {
-            try HanlinJSONSchemaDocument.decodeCanonicalJSON(
-                $0.canonicalJSONData(), defaultDialect: .draft2020_12)
-        }
-        let titleText: String
-        if case let .string(value)? = fields["title"] { titleText = value }
-        else { titleText = name }
-        let summaryText: String
-        if case let .string(value)? = fields["summary"] { summaryText = value }
-        else if case let .string(value)? = fields["description"] { summaryText = value }
-        else { summaryText = titleText }
-        let capability: HanlinCapabilityID
-        if let value = fields["capability"] {
-            guard case let .string(raw) = value else { throw HanlinPreparedAssistantToolError.invalidDeclaration }
-            capability = try HanlinCapabilityID(validating: raw)
-        } else {
-            capability = try HanlinCapabilityID(validating: "inter-app.share")
-        }
+        // This is the original generated assistant handler's internal ABI.
+        // It is not an external app-sharing grant and never enters appDescriptor().
+        // The live prepared caller separately revalidates its selected installation.
+        let capability = try HanlinCapabilityID(validating: "assistant-tool")
         action = HanlinActionDescriptor(
-            id: actionID, title: try LocalizedValue(["en": titleText]),
-            inputSchema: inputSchema, outputSchema: outputSchema, capabilities: [capability],
-            handler: entrypoint.sourcePath, risk: .read)
-        summary = try LocalizedValue(["en": summaryText])
+            id: id, title: try LocalizedValue(["en": declared.title]),
+            inputSchema: declared.inputSchema, outputSchema: declared.outputSchema,
+            capabilities: [capability], handler: entrypoint.sourcePath, risk: .read)
+        summary = try LocalizedValue(["en": declared.summary])
+        exportedSymbol = declared.exportedSymbol ?? declared.id
+        embeddedResultID = declared.embeddedResultID
     }
 }
 
@@ -78,7 +61,7 @@ public enum HanlinPreparedAssistantToolError: Error, Equatable, LocalizedError, 
     public var errorDescription: String? {
         switch self {
         case .invalidDeclaration:
-            "An assistantTool must name one prepared foreground action with inputSchema.type set to object. Its optional outputSchema is a JSON Schema document and may describe any JSON result."
+            "An assistantTool must declare a dedicated prepared program and a unique action with inputSchema.type set to object. Its registered handler and optional embeddedResult must retain their declared identities."
         case .invalidArguments:
             "Mini app tool arguments must be a JSON object matching the declared inputSchema."
         case .staleInstallation:

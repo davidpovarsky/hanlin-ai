@@ -4,6 +4,7 @@ import path from 'node:path';
 import { createHash, randomUUID } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
+import {assistantToolSourceEntries, assistantToolWrapper} from './miniapp-assistant-tools.mjs';
 
 const engines = new Set(['expo', 'nativescript', 'scriptwidget']);
 // These are the actual foreground files emitted by the two original app builders.
@@ -96,6 +97,7 @@ export async function readMiniAppSDK(sdkRoot, request = {}) {
       template: {schemaVersion: 1, engine: request.engine ?? 'expo', entry: 'index.tsx', tsconfig: 'tsconfig.json'},
       instructions: [
         'Use the selected engine packageVersions and original declarations in toolingRoot.',
+        'For chat tools, declare assistantTool metadata and map each entrypoint ID to a dedicated source in hanlin.authoring.json assistantTools. Import @hanlin/assistant-tools with import type.',
         'Use write_miniapp to create script.json, package.json, tsconfig.json, an entry source, and hanlin.authoring.json; it returns a writable sourceRoot.',
         'Run validate_miniapp; repair every error using the reported file and one-based line/column.',
         'Run build_miniapp, then import_miniapp with archive_path from the successful build report.',
@@ -139,7 +141,20 @@ async function projectInput(request) {
   if (!entry) throw new Error('hanlin.authoring.json must declare the source entry (for example index.tsx).');
   const entryFile = child(sourceRoot, entry);
   if (!(await fs.stat(entryFile)).isFile()) throw new Error('Authoring entry must be a source file.');
-  return {project, sourceRoot, author, packagedAuthor, script, pkg, engine, widgetEngine, entry, entryFile};
+  const assistant = assistantToolSourceEntries(script, {...author, entry}, engine);
+  const assistantTools = [];
+  for (const tool of assistant.entries) {
+    const sourceFile = child(sourceRoot, tool.source);
+    if (!(await fs.stat(sourceFile).then(info => info.isFile(), () => false))) {
+      assistant.diagnostics.push(finding('MINIAPP_ASSISTANT_SOURCE_MISSING',
+        'The dedicated assistant source does not exist: ' + tool.source, 'hanlin.authoring.json'));
+      continue;
+    }
+    if (!inside(sourceRoot, await fs.realpath(sourceFile))) throw new Error('Assistant source leaves its project.');
+    assistantTools.push({...tool, sourceFile});
+  }
+  return {project, sourceRoot, author, packagedAuthor, script, pkg, engine, widgetEngine, entry, entryFile,
+    assistantTools, assistantDiagnostics: assistant.diagnostics};
 }
 
 async function fileHashes(root, exclude = new Set()) {
@@ -179,7 +194,7 @@ async function packageConsistency(input) {
   return diagnostics;
 }
 
-async function parseProject(ts, input, sdkRoot, sdkEngine, fallbackConfig, useProjectConfig = true) {
+async function parseProject(ts, input, sdkRoot, sdkEngine, fallbackConfig, useProjectConfig = true, collectDiagnostics = true) {
   const basePath = sdkEngine.tsconfigPath ? child(sdkRoot, sdkEngine.tsconfigPath) : null;
   let base = {options: {}, errors: []};
   if (basePath) {
@@ -242,6 +257,12 @@ async function parseProject(ts, input, sdkRoot, sdkEngine, fallbackConfig, usePr
     directoryExists: directory => sdkLookup(directory) && compilerHost.directoryExists(directory),
     getDirectories: directory => sdkLookup(directory) ? compilerHost.getDirectories(directory).filter(sdkLookup) : []
   };
+  // Keep lookups local to this program and to their original host boundary.
+  // A project result must never satisfy a canonical SDK lookup (or a later operation).
+  const projectResolutionCache = ts.createModuleResolutionCache(
+    compilerHost.getCurrentDirectory(), file => compilerHost.getCanonicalFileName(file), options);
+  const sdkResolutionCache = ts.createModuleResolutionCache(
+    sdkResolutionHost.getCurrentDirectory(), file => sdkResolutionHost.getCanonicalFileName(file), sdkOptions);
   const sdkSource = file => file && inside(toolingRoot, file);
   const resolveModule = (name, containingFile) => {
     const fromSDK = sdkSource(containingFile);
@@ -250,11 +271,11 @@ async function parseProject(ts, input, sdkRoot, sdkEngine, fallbackConfig, usePr
     // Keep SDK-local nested dependencies, relative imports and project aliases;
     // never satisfy a missing canonical export from an ancestor installation.
     if (fromSDK || original) {
-      return (fromSDK ? ts.resolveModuleName(name, containingFile, sdkOptions, sdkResolutionHost).resolvedModule : undefined)
-        ?? (packageName(name) ? ts.resolveModuleName(name, sdkContainingFile, sdkOptions, sdkResolutionHost).resolvedModule : undefined);
+      return (fromSDK ? ts.resolveModuleName(name, containingFile, sdkOptions, sdkResolutionHost, sdkResolutionCache).resolvedModule : undefined)
+        ?? (packageName(name) ? ts.resolveModuleName(name, sdkContainingFile, sdkOptions, sdkResolutionHost, sdkResolutionCache).resolvedModule : undefined);
     }
-    return ts.resolveModuleName(name, containingFile, options, compilerHost).resolvedModule
-      ?? (packageName(name) ? ts.resolveModuleName(name, sdkContainingFile, sdkOptions, sdkResolutionHost).resolvedModule : undefined);
+    return ts.resolveModuleName(name, containingFile, options, compilerHost, projectResolutionCache).resolvedModule
+      ?? (packageName(name) ? ts.resolveModuleName(name, sdkContainingFile, sdkOptions, sdkResolutionHost, sdkResolutionCache).resolvedModule : undefined);
   };
   compilerHost.resolveModuleNames = (names, containingFile) => names.map(name => resolveModule(name, containingFile));
   compilerHost.resolveTypeReferenceDirectives = (names, containingFile, redirectedReference, compilerOptions) =>
@@ -269,16 +290,16 @@ async function parseProject(ts, input, sdkRoot, sdkEngine, fallbackConfig, usePr
         const resolved = ts.resolveTypeReferenceDirective(requested, origin, settings, settings === sdkOptions ? sdkResolutionHost : compilerHost, redirectedReference).resolvedTypeReferenceDirective;
         if (resolved) return resolved;
       }
-      const module = ts.resolveModuleName(requested, sdkContainingFile, sdkOptions, sdkResolutionHost).resolvedModule;
+      const module = ts.resolveModuleName(requested, sdkContainingFile, sdkOptions, sdkResolutionHost, sdkResolutionCache).resolvedModule;
       return module && /\.d\.[cm]?ts$/.test(module.resolvedFileName)
         ? {primary: false, resolvedFileName: module.resolvedFileName, packageId: module.packageId, isExternalLibraryImport: true}
         : undefined;
     });
-  const rootNames = [...new Set([...parsed.fileNames, input.entryFile,
+  const rootNames = [...new Set([...parsed.fileNames, input.entryFile, ...input.assistantTools.map(tool => tool.sourceFile),
     ...(base.fileNames ?? []).filter(file => file.endsWith('.d.ts'))])];
   const program = ts.createProgram({rootNames, options, host: compilerHost, projectReferences: parsed.projectReferences});
   const diagnostics = [...base.errors, ...(sourceConfig.error ? [sourceConfig.error] : []),
-    ...parsed.errors, ...ts.getPreEmitDiagnostics(program)];
+    ...parsed.errors, ...(collectDiagnostics ? ts.getPreEmitDiagnostics(program) : [])];
   return {program, compilerHost, options, sdkOptions, toolingRoot, originalPackages,
     diagnostics: deduplicate(diagnostics.map(item => normalizedDiagnostic(ts, item, input.sourceRoot)))};
 }
@@ -350,46 +371,6 @@ function validateWidgetHostActions(input) {
       ? 'source/' + handler : handler;
     if (typeof entry.sourcePath !== 'string' || !entry.sourcePath || resolved !== entry.sourcePath) {
       reject('The registered action handler must match the prepared appIntent sourcePath.'); continue;
-    }
-  }
-  return diagnostics;
-}
-
-// A prepared assistant tool selects one existing registered action, not a
-// separate script engine or an inferred action. Schemas retain their JSON Schema
-// keywords/dialect; the native canonical schema decoder remains authoritative.
-function validatePreparedAssistantTools(input) {
-  const diagnostics = [];
-  const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
-  const entries = Array.isArray(input.script.entrypoints) ? input.script.entrypoints : [];
-  const actions = Array.isArray(input.script.actions) ? input.script.actions : [];
-  const foreground = preparedAppEntryPaths[input.engine];
-  for (const entry of entries.filter(item => object(item) && item.kind === 'assistantTool')) {
-    const reject = message => diagnostics.push(finding('MINIAPP_ASSISTANT_TOOL_INVALID',
-      'assistantTool entrypoint ' + String(entry.id) + ': ' + message, 'script.json',
-      'Set exportedSymbol to one actions[].id, target the actual prepared foreground bundle with its handler or entrypoint alias, and declare inputSchema with type: object.'));
-    if (!foreground || typeof entry.id !== 'string' || !entry.id ||
-        entries.filter(item => object(item) && item.id === entry.id).length !== 1) {
-      reject('Each assistantTool entrypoint requires a unique ID in an Expo or NativeScript app.'); continue;
-    }
-    const name = entry.exportedSymbol;
-    if (typeof name !== 'string' || name.length > 255 || !/^[A-Za-z0-9]+(?:[._-][A-Za-z0-9]+)*$/.test(name)) {
-      reject('exportedSymbol must contain the exact declared action ID.'); continue;
-    }
-    const matches = actions.filter(item => object(item) && item.id === name);
-    if (matches.length !== 1) {
-      reject('The action ID must identify exactly one actions declaration.'); continue;
-    }
-    const action = matches[0];
-    const handler = typeof action.handler === 'string' ? action.handler
-      : typeof action.entrypoint === 'string' ? action.entrypoint : null;
-    if (entry.sourcePath !== foreground ||
-        !(handler === entry.sourcePath || handler !== null && 'source/' + handler === entry.sourcePath)) {
-      reject('The selected action handler and sourcePath must resolve to this app builder\'s prepared foreground file.'); continue;
-    }
-    if (!object(action.inputSchema) || action.inputSchema.type !== 'object' ||
-        (Object.hasOwn(action, 'outputSchema') && !object(action.outputSchema))) {
-      reject('inputSchema must be a JSON Schema document with type: object for tool parameters; outputSchema, when present, must be a schema document object and may describe any JSON result.');
     }
   }
   return diagnostics;
@@ -479,7 +460,7 @@ async function validateNativePresentations(input, sdk, compiler) {
       }
       directory = path.dirname(directory);
     }
-    const nativeInput = {...input, sourceRoot: nativeRoot, entryFile,
+    const nativeInput = {...input, sourceRoot: nativeRoot, entryFile, assistantTools: [],
       entry: slash(path.relative(nativeRoot, entryFile)),
       author: {engine: presentation.engine, tsconfig: 'tsconfig.json'}};
     const ts = compiler ?? (await import(pathToFileURL(child(sdk.sdkRoot, descriptor.typescriptPath)).href)).default;
@@ -633,8 +614,8 @@ async function installedPackage(name, from, fallback, boundary) {
   return null;
 }
 async function copyNativeScriptDependencies(ts, input, parsed, app, emittedSources) {
-  // The exact shared Core and host-services modules are linked by the original host.
-  const provided = new Set(['@nativescript/core', '@hanlin/host-services']);
+  // These exact shared modules are linked by the original NativeScript host.
+  const provided = new Set(['@nativescript/core', '@hanlin/host-services', '@hanlin/window-factory']);
   const names = new Set([...Object.keys(input.pkg.dependencies ?? {}),
     ...Object.keys(input.pkg.hanlinNativeScript?.plugins ?? {}), ...runtimeImports(ts, emittedSources)]);
   const locations = new Map();
@@ -769,6 +750,15 @@ async function buildNativeScript(ts, input, parsed, stage, sdkEngine) {
       plugins: {...input.pkg.hanlinNativeScript?.plugins, ...dependencies.nativePlugins}},
   });
   await copyResources(input, modules);
+  for (const tool of input.assistantTools) {
+    const toolRoot = path.dirname(child(stage, tool.sourcePath));
+    if (inside(app, toolRoot) || inside(toolRoot, app)) throw new Error('Assistant program must have a separate prepared folder.');
+    await fs.cp(app, toolRoot, {recursive: true});
+    const toolOutput = sourceOutputs.get(path.resolve(tool.sourceFile));
+    if (!toolOutput) throw new Error('The compiler did not emit the dedicated NativeScript assistant module: ' + tool.id);
+    const toolEntry = slash(path.relative(modules, toolOutput));
+    await fs.writeFile(path.join(toolRoot, 'bundle.mjs'), assistantToolWrapper(tool, './modules/' + toolEntry, 'nativescript'));
+  }
   // The native importer discovers widget sources at the package root. Keep
   // the original module resources as well for the foreground NativeScript app.
   if (input.widgetEngine === 'scriptwidget') await copyResources(input, stage);
@@ -804,7 +794,7 @@ async function buildExpo(input, parsed, stage, sdkEngine) {
   const originalResolveRequest = original.resolver?.resolveRequest;
   const config = mergeConfig(original, {
     projectRoot: parsed.toolingRoot,
-    watchFolders: [input.sourceRoot, parsed.toolingRoot],
+    watchFolders: [input.sourceRoot, parsed.toolingRoot, stage],
     maxWorkers: 1,
     resolver: {useWatchman: false,
       nodeModulesPaths: [path.join(input.sourceRoot, 'node_modules'), path.join(parsed.toolingRoot, 'node_modules')],
@@ -830,19 +820,31 @@ async function buildExpo(input, parsed, stage, sdkEngine) {
   // maxWorkers=1 also keeps both compiler worker pools inside the existing Node process.
   config.resolver.unstable_enablePackageExports = true;
   await fs.mkdir(config.fileMapCacheDirectory, {recursive: true});
-  const result = await metro.runBuild(config, {
-    entry: input.entryFile, platform: 'ios', dev: false, minify: false,
-    sourceMap: true, sourceMapUrl: 'bundle.js.map', assets: true
-  });
-  if (typeof result?.code !== 'string' || !result.map) throw new Error('Original Metro produced no complete bundle and source map.');
-  await fs.writeFile(path.join(stage, 'bundle.js'), result.code);
-  await fs.writeFile(path.join(stage, 'bundle.js.map'), typeof result.map === 'string' ? result.map : JSON.stringify(result.map));
-  if (result.assets?.length) {
-    const pluginRoot = path.dirname(requireSDK.resolve('@react-native/community-cli-plugin/package.json'));
-    const saveAssets = requireSDK(path.join(pluginRoot, 'dist/commands/bundle/saveAssets.js')).default;
-    await saveAssets(result.assets, 'ios', stage);
+  const bundle = async (entryFile, output) => {
+    await fs.mkdir(output, {recursive: true});
+    const result = await metro.runBuild(config, {
+      entry: entryFile, platform: 'ios', dev: false, minify: false,
+      sourceMap: true, sourceMapUrl: 'bundle.js.map', assets: true
+    });
+    if (typeof result?.code !== 'string' || !result.map) throw new Error('Original Metro produced no complete bundle and source map.');
+    await fs.writeFile(path.join(output, 'bundle.js'), result.code);
+    await fs.writeFile(path.join(output, 'bundle.js.map'), typeof result.map === 'string' ? result.map : JSON.stringify(result.map));
+    if (result.assets?.length) {
+      const pluginRoot = path.dirname(requireSDK.resolve('@react-native/community-cli-plugin/package.json'));
+      const saveAssets = requireSDK(path.join(pluginRoot, 'dist/commands/bundle/saveAssets.js')).default;
+      await saveAssets(result.assets, 'ios', output);
+    }
+  };
+  await bundle(input.entryFile, stage);
+  const wrappers = path.join(stage, '.assistant-tool-sources');
+  for (const [index, tool] of input.assistantTools.entries()) {
+    await fs.mkdir(wrappers, {recursive: true});
+    const wrapper = path.join(wrappers, index + '.js');
+    await fs.writeFile(wrapper, assistantToolWrapper(tool, slash(tool.sourceFile), 'expo'));
+    await bundle(wrapper, path.dirname(child(stage, tool.sourcePath)));
   }
   await fs.rm(path.join(stage, '.metro-cache'), {recursive: true, force: true});
+  await fs.rm(wrappers, {recursive: true, force: true});
   await copyResources(input, stage);
   await writeJSON(path.join(stage, 'script.json'), {...input.script, entry: preparedAppEntryPaths.expo, runInApp: true, hanlinRuntime: 'hanlin-expo'});
   const contract = sdkEngine.hostContract;
@@ -856,6 +858,9 @@ async function buildExpo(input, parsed, stage, sdkEngine) {
   } : input.pkg.hanlinExpo;
   await writeJSON(path.join(stage, 'package.json'), {...input.pkg, dependencies,
     main: 'bundle.js', hanlinRuntime: 'hanlin-expo', ...(preparedContract ? {hanlinExpo: preparedContract} : {})});
+  const preparedPackage = await json(path.join(stage, 'package.json'));
+  for (const tool of input.assistantTools)
+    await writeJSON(path.join(path.dirname(child(stage, tool.sourcePath)), 'package.json'), preparedPackage);
 }
 
 async function validateOriginalScriptWidgetManifest(input, sdk, ts) {
@@ -907,6 +912,7 @@ async function buildScriptWidget(input, parsed, stage) {
 
 export async function runMiniAppOperation(request, {sdkRoot, compiler} = {}) {
   if (request.operation === 'sdk') return readMiniAppSDK(sdkRoot, request);
+  if (request.operation === 'editor') return inspectMiniAppSource(request, {sdkRoot, compiler});
   if (!['validate', 'build'].includes(request.operation)) throw new Error('Unknown MiniApp authoring operation.');
   let input;
   let stage;
@@ -917,6 +923,8 @@ export async function runMiniAppOperation(request, {sdkRoot, compiler} = {}) {
     input = await projectInput(request);
     report.engine = input.engine;
     report.sourceRoot = input.sourceRoot;
+    report.diagnostics = input.assistantDiagnostics;
+    if (report.diagnostics.some(item => item.category === 'error')) return report;
     const sdk = await readMiniAppSDK(sdkRoot, {engine: input.engine});
     const descriptor = sdk.selectedEngine;
     const ts = compiler ?? (descriptor.typescriptPath
@@ -931,8 +939,22 @@ export async function runMiniAppOperation(request, {sdkRoot, compiler} = {}) {
     report.typecheck = {strict: parsed.options.strict === true, checkJs: parsed.options.checkJs === true, skipLibCheck: parsed.options.skipLibCheck === true,
       dependencyDeclarationsChecked: parsed.options.skipLibCheck !== true};
     const native = await validateNativePresentations(input, sdk, compiler);
+    const assistantDiagnostics = [];
+    const checker = parsed.program.getTypeChecker();
+    for (const tool of input.assistantTools) {
+      const source = parsed.program.getSourceFile(tool.sourceFile);
+      const symbol = source && checker.getSymbolAtLocation(source);
+      const exported = symbol ? checker.getExportsOfModule(symbol) : [];
+      for (const action of tool.assistantTool.actions) {
+        const name = action.exportedSymbol ?? action.id;
+        const value = exported.find(item => item.name === name);
+        if (!value || !checker.getTypeOfSymbolAtLocation(value, source).getCallSignatures().length)
+          assistantDiagnostics.push(finding('MINIAPP_ASSISTANT_EXPORT_MISSING',
+            'The dedicated assistant module must export a callable ' + name + '.', tool.source));
+      }
+    }
     report.diagnostics = [...originalManifest.diagnostics, ...parsed.diagnostics, ...native.diagnostics,
-      ...validateWidgetHostActions(input), ...validatePreparedAssistantTools(input), ...await packageConsistency(input)];
+      ...assistantDiagnostics, ...validateWidgetHostActions(input), ...await packageConsistency(input)];
     if (report.diagnostics.some(item => item.category === 'error')) return report;
     if (request.operation === 'validate') { report.succeeded = true; return report; }
     stage = request.outputDirectory ? path.resolve(request.outputDirectory)
@@ -971,5 +993,74 @@ export async function runMiniAppOperation(request, {sdkRoot, compiler} = {}) {
     return report;
   } finally {
     if (ownsStage && !report.succeeded) await fs.rm(stage, {recursive: true, force: true});
+  }
+}
+
+
+/** The editor and builds share the same original TypeScript SDK resolution. */
+export async function inspectMiniAppSource(request, {sdkRoot, compiler} = {}) {
+  const input = await projectInput(request);
+  const file = child(input.sourceRoot, request.file);
+  const actual = await fs.realpath(file);
+  if (!inside(input.sourceRoot, actual)) throw new Error('Editor file resolves outside its project.');
+  if (typeof request.source !== 'string' || !Number.isSafeInteger(request.position) ||
+      request.position < 0 || request.position > request.source.length) {
+    throw new Error('Editor source and a valid UTF-16 cursor position are required.');
+  }
+  const sdk = await readMiniAppSDK(sdkRoot, {engine: input.engine});
+  const descriptor = sdk.selectedEngine;
+  const ts = compiler ?? (descriptor.typescriptPath
+    ? (await import(pathToFileURL(child(sdk.sdkRoot, descriptor.typescriptPath)).href)).default
+    : (await import('typescript')).default);
+  if (!ts?.createLanguageService) throw new Error('The original TypeScript language service is unavailable.');
+  const parsed = await parseProject(ts, input, sdk.sdkRoot, descriptor, undefined, true, false);
+  const sameFile = name => path.resolve(name) === path.resolve(file);
+  const host = {
+    ...parsed.compilerHost,
+    getCompilationSettings: () => parsed.options,
+    getScriptFileNames: () => [...new Set([...parsed.program.getRootFileNames(), file])],
+    getScriptVersion: name => sameFile(name) ? String(request.version ?? 0) : '0',
+    getScriptSnapshot: name => {
+      const text = sameFile(name) ? request.source : parsed.compilerHost.readFile(name);
+      return text === undefined ? undefined : ts.ScriptSnapshot.fromString(text);
+    },
+    getCurrentDirectory: () => input.sourceRoot,
+    getDefaultLibFileName: options => ts.getDefaultLibFilePath(options),
+    readDirectory: ts.sys.readDirectory,
+    useCaseSensitiveFileNames: () => ts.sys.useCaseSensitiveFileNames
+  };
+  const service = ts.createLanguageService(host);
+  try {
+    const completions = service.getCompletionsAtPosition(file, request.position,
+      {includeCompletionsForModuleExports: false, includeCompletionsWithInsertText: true});
+    const requested = request.completionName && completions?.entries.find(entry => entry.name === request.completionName);
+    const details = requested ? service.getCompletionEntryDetails(file, request.position,
+      requested.name, {}, requested.source, {}, requested.data) : undefined;
+    const info = service.getQuickInfoAtPosition(file, Math.max(0, request.position - 1));
+    const signatures = service.getSignatureHelpItems(file, request.position, undefined);
+    const signature = signatures?.items[signatures.selectedItemIndex];
+    const display = parts => ts.displayPartsToString(parts ?? []);
+    const signatureText = signature ? display(signature.prefixDisplayParts) +
+      signature.parameters.map(parameter => display(parameter.displayParts)).join(display(signature.separatorDisplayParts)) +
+      display(signature.suffixDisplayParts) : '';
+    const documentation = details?.documentation ?? signature?.documentation ?? info?.documentation;
+    return {
+      schemaVersion: 1, version: request.version ?? 0, file: request.file,
+      compilerVersion: ts.version, manifestSHA256: sdk.manifestSHA256,
+      completions: (completions?.entries ?? []).map(entry => ({
+        name: entry.name, kind: entry.kind, sortText: entry.sortText, insertText: entry.isSnippet ? entry.name : (entry.insertText ?? entry.name),
+        ...(entry.replacementSpan ? {replacementStart: entry.replacementSpan.start, replacementLength: entry.replacementSpan.length} : {})
+      })),
+      display: display(details?.displayParts ?? info?.displayParts),
+      documentation: display(documentation),
+      signature: signatureText,
+      argumentIndex: signatures?.argumentIndex ?? null,
+      diagnostics: deduplicate([...service.getSyntacticDiagnostics(file), ...service.getSemanticDiagnostics(file)]
+        .map(diagnostic => normalizedDiagnostic(ts, diagnostic, input.sourceRoot))),
+      documentationURL: input.engine === 'expo' ? 'https://docs.expo.dev/'
+        : input.engine === 'nativescript' ? 'https://docs.nativescript.org/' : 'https://scriptwidget.app/'
+    };
+  } finally {
+    service.dispose();
   }
 }

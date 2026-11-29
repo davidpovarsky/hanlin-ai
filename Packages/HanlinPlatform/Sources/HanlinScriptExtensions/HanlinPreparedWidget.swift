@@ -1,4 +1,6 @@
+import CryptoKit
 import Foundation
+import OSLog
 import HanlinPlatformContracts
 import HanlinScriptContracts
 import HanlinScriptUI
@@ -93,7 +95,29 @@ extension HanlinScriptExtensionStore {
 }
 
 public enum HanlinWidgetPreparation {
-    public static func prepare(store: HanlinScriptExtensionStore, entityID: String, family: String, executionControl: HanlinScriptWidgetExecutionControl = .init()) -> HanlinPreparedWidget {
+    private static let renderLogger = Logger(subsystem: "com.hanlin.ai", category: "WidgetRender")
+
+    /// Observe only a fallback that has already passed the existing cache checks.
+    /// Length-prefixed identity fields are hashed; no names, settings, props,
+    /// authored output or error content are written to the system log.
+    private static func recordRetainedExpoRender(
+        snapshot: HanlinScriptExtensionSnapshot, widget: HanlinScriptWidgetSnapshot,
+        instance: HanlinWidgetInstance, programSHA256: String, stateRevision: UInt64
+    ) {
+        guard let retained = snapshot.widgetLastSuccessfulRenders.first(where: {
+            $0.matches(widget: widget, instance: instance, programSHA256: programSHA256)
+        }) else { return }
+        let identity = widget.identity
+        let fields = [identity.installedPackageID.rawValue, identity.packageID.rawValue,
+                      String(identity.generation), identity.entrypointID, identity.variantID]
+        let material = fields.map { "\($0.utf8.count):\($0)" }.joined()
+        let identitySHA256 = SHA256.hash(data: Data(material.utf8))
+            .map { String(format: "%02x", $0) }.joined()
+        renderLogger.error("widget_render_retained v=1 engine=expo identitySHA256=\(identitySHA256, privacy: .public) generation=\(identity.generation) family=\(widget.family, privacy: .public) programSHA256=\(programSHA256, privacy: .public) stateRevision=\(stateRevision) renderSHA256=\(retained.renderSHA256, privacy: .public) pid=\(ProcessInfo.processInfo.processIdentifier)")
+    }
+
+    public static func prepare(store: HanlinScriptExtensionStore, entityID: String, family: String,
+                               executionControl: HanlinScriptWidgetExecutionControl = .init()) -> HanlinPreparedWidget {
         do {
           try executionControl.checkCancellation()
           var prepared = HanlinPreparedWidget.failure("Widget preparation did not finish")
@@ -135,24 +159,54 @@ public enum HanlinWidgetPreparation {
                     if case let .expo(descriptor) = widget.payload { return descriptor.props ?? [:] }
                     return [:]
                 }()
-                let node = try HanlinExpoWidgetsRuntime.shared.render(layout: program.javaScript,
-                    props: props.mapValues { $0.toAny() }, environment: environment.mapValues { $0.toAny() }).get()
-                prepared = .expo(node: try HanlinWidgetJSON.value(node), context: context)
+                let node: HanlinValue
+                do {
+                    let rendered = try HanlinExpoWidgetsRuntime.shared.render(layout: program.javaScript,
+                        props: props.mapValues { $0.toAny() }, environment: environment.mapValues { $0.toAny() }).get()
+                    node = try HanlinWidgetJSON.value(rendered)
+                } catch {
+                    try executionControl.checkCancellation()
+                    guard let cached = try? store.lastSuccessfulWidgetNode(in: snapshot, widget: widget,
+                        instance: instance, programSHA256: digest), case let .expo(previous) = cached else { throw error }
+                    prepared = .expo(node: previous, context: context)
+                    recordRetainedExpoRender(snapshot: snapshot, widget: widget, instance: instance,
+                        programSHA256: digest, stateRevision: state?.revision ?? 0)
+                    return snapshot
+                }
+                try executionControl.checkCancellation()
+                prepared = .expo(node: node, context: context)
+                let record = try store.storeSuccessfulWidgetNode(.expo(node), widget: widget,
+                    instance: instance, programSHA256: digest)
+                try executionControl.checkCancellation()
+                return snapshot.retainingSuccessfulWidgetRender(record)
+            }
+            let result: HanlinScriptWidgetExecution
+            do {
+                result = try HanlinScriptWidgetRuntime.shared.run(program: program, values: state?.values ?? [:], environment: environment,
+                    nativeRoot: store.root.appendingPathComponent("ScriptWidgetOriginal/v1", isDirectory: true),
+                    nativeIdentity: try HanlinScriptWidgetRuntime.nativeIdentity(widget.identity, artifactSHA256: digest),
+                    executionControl: executionControl)
+            } catch {
+                try executionControl.checkCancellation()
+                guard let cached = try? store.lastSuccessfulWidgetNode(in: snapshot, widget: widget,
+                    instance: instance, programSHA256: digest), case let .scriptwidget(previous) = cached else { throw error }
+                prepared = .scriptwidget(node: previous, context: context)
                 return snapshot
             }
-            let result = try HanlinScriptWidgetRuntime.shared.run(program: program, values: state?.values ?? [:], environment: environment,
-                nativeRoot: store.root.appendingPathComponent("ScriptWidgetOriginal/v1", isDirectory: true),
-                nativeIdentity: try HanlinScriptWidgetRuntime.nativeIdentity(widget.identity, artifactSHA256: digest), executionControl: executionControl)
+            try executionControl.checkCancellation()
             prepared = .scriptwidget(node: result.node, context: context)
+            let record = try store.storeSuccessfulWidgetNode(.scriptwidget(result.node), widget: widget,
+                instance: instance, programSHA256: digest)
             // ScriptWidget scripts can populate typed storage during timeline
             // preparation too. Publish those writes in this same transaction;
             // a concurrent AppIntent cannot be overwritten by an old read.
             try executionControl.checkCancellation()
-            guard result.values != (state?.values ?? [:]) else { return snapshot }
+            guard result.values != (state?.values ?? [:]) else { return snapshot.retainingSuccessfulWidgetRender(record) }
             guard (state?.revision ?? 0) < UInt64.max else { throw HanlinWidgetActionError.invalidState }
             let updated = HanlinWidgetInstanceState(identity: widget.identity, engine: widget.engine, artifactSHA256: digest,
                 revision: (state?.revision ?? 0) + 1, values: result.values, committedNonces: state?.committedNonces ?? [])
-            return snapshot.replacing(states: snapshot.widgetStates.filter { !($0.identity == widget.identity && $0.engine == widget.engine) } + [updated])
+            return snapshot.retainingSuccessfulWidgetRender(record,
+                states: snapshot.widgetStates.filter { !($0.identity == widget.identity && $0.engine == widget.engine) } + [updated])
           }
           return prepared
         } catch { return .failure("Widget preparation failed: \(error)") }

@@ -34,45 +34,84 @@ def validate_native_test_membership():
 
 
 
+def native_ui_typecheck_command(architecture, sdk_path, platform_path, sources):
+    """Typecheck the actual XCTest-only UI target before expensive app compilation."""
+    project = parse_project((ROOT / "AI_HLY.xcodeproj/project.pbxproj").read_text(encoding="utf-8"))
+    objects = project["objects"]
+    target = next(value for value in objects.values()
+                  if value.get("isa") == "PBXNativeTarget" and value.get("name") == "HanlinMiniAppsUITests")
+    scheme = ET.parse(ROOT / "AI_HLY.xcodeproj/xcshareddata/xcschemes/HanlinMiniApps.xcscheme")
+    configuration = scheme.getroot().find("TestAction").attrib["buildConfiguration"]
+    settings = {}
+    for owner in (objects[project["rootObject"]], target):
+        config = next(objects[key] for key in objects[owner["buildConfigurationList"]]["buildConfigurations"]
+                      if objects[key]["name"] == configuration)
+        settings.update(config["buildSettings"])
+    # Match the actual UI compiler command captured in run 45316423267.
+    # This target imports XCTest only; no app or third-party replacement module
+    # is used, and its full original Xcode build and execution remain required.
+    swift_version = str(settings["SWIFT_VERSION"]).split(".")[0]
+    deployment = settings["IPHONEOS_DEPLOYMENT_TARGET"]
+    command = ["xcrun", "--sdk", "iphonesimulator", "swiftc", "-typecheck",
+               "-module-name", "HanlinMiniAppsUITests", "-swift-version", swift_version,
+               "-target", f"{architecture}-apple-ios{deployment}-simulator", "-sdk", str(sdk_path),
+               # XCTest's Swift overlay is outside XCTest.framework. Preserve
+               # Xcode's system import path; framework-only imports expose the
+               # Objective-C assertion macros, which Swift cannot call.
+               "-Isystem", str(Path(platform_path) / "Developer/usr/lib"),
+               "-module-alias", "Testing=_Testing_Unavailable",
+               "-F", str(Path(platform_path) / "Developer/Library/Frameworks"),
+               "-F", str(Path(sdk_path) / "Developer/Library/Frameworks"),
+               "-enable-experimental-feature", "DebugDescriptionMacro"]
+    if settings.get("ENABLE_TESTABILITY") == "YES":
+        command.append("-enable-testing")
+    conditions = settings.get("SWIFT_ACTIVE_COMPILATION_CONDITIONS", "").split()
+    for condition in conditions:
+        if condition != "$(inherited)":
+            command += ["-D", condition]
+    if settings.get("SWIFT_DEFAULT_ACTOR_ISOLATION"):
+        command += ["-default-isolation", settings["SWIFT_DEFAULT_ACTOR_ISOLATION"]]
+    if settings.get("SWIFT_STRICT_CONCURRENCY"):
+        command += ["-strict-concurrency=" + settings["SWIFT_STRICT_CONCURRENCY"]]
+    return command + list(sources)
+
 def validate_system_extension_sources(root=ROOT):
-    """Validate actual entrypoint metadata and entitlement ownership before Xcode."""
+    """Validate actual MiniApps entrypoints and entitlement ownership before Xcode."""
     for target in SIGNING_TARGETS:
         assert (root / target.entitlements).is_file(), target.entitlements
     principals = {
-        "ChavrusaChatKeyboard": "HanlinKeyboard",
         "HanlinMiniAppsKeyboard": "HanlinMiniAppsKeyboard",
-        "ChavrusaChatNotificationContent": "NotificationViewController",
         "HanlinMiniAppsNotificationContent": "HanlinMiniAppsNotificationContent",
     }
     for spec in EXTENSIONS:
         if spec.key not in NEW_EXTENSION_KEYS:
             continue
-        for name, folder in ((spec.ai_target, spec.ai_target),
-                             (spec.mini_target, "HanlinMiniAppsExtensions/" + spec.mini_folder)):
-            path = root / folder
-            info = plistlib.loads((path / "Info.plist").read_bytes())
-            entitlements = plistlib.loads((path / (name + ".entitlements")).read_bytes())
-            assert list(path.glob("*.swift")), "Missing native extension entrypoint: " + name
-            if spec.key == "camera-capture":
-                assert info["EXAppExtensionAttributes"]["EXExtensionPointIdentifier"] == "com.apple.securecapture"
-                assert "NSExtension" not in info, "Capture uses ExtensionKit metadata"
-                assert info["HanlinContainingApplicationIdentifier"] == APP_BUNDLES["ai" if name == spec.ai_target else "miniapps"]
-                assert "com.apple.security.application-groups" not in entitlements, "Locked capture cannot use App Groups"
+        assert spec.ai_target is None, "New native surfaces belong only to MiniApps"
+        name = spec.mini_target
+        path = root / "HanlinMiniAppsExtensions" / spec.mini_folder
+        info = plistlib.loads((path / "Info.plist").read_bytes())
+        entitlements = plistlib.loads((path / (name + ".entitlements")).read_bytes())
+        assert list(path.glob("*.swift")), "Missing native extension entrypoint: " + name
+        if spec.key == "camera-capture":
+            assert info["EXAppExtensionAttributes"]["EXExtensionPointIdentifier"] == "com.apple.securecapture"
+            assert "NSExtension" not in info, "Capture uses ExtensionKit metadata"
+            assert info["HanlinContainingApplicationIdentifier"] == APP_BUNDLES["miniapps"]
+            assert not entitlements, "Locked capture cannot use App Groups or additional capabilities"
+        else:
+            extension = info["NSExtension"]
+            point = ("com.apple.keyboard-service" if spec.key == "keyboard"
+                     else "com.apple.usernotifications.content-extension")
+            assert extension["NSExtensionPointIdentifier"] == point
+            assert extension["NSExtensionPrincipalClass"] == "$(PRODUCT_MODULE_NAME)." + principals[name]
+            assert entitlements["com.apple.security.application-groups"] == ["group.com.itorah.chavrusachat"]
+            assert info["HanlinExtensionHost"]["AppGroupIdentifier"] == "group.com.itorah.chavrusachat"
+            if spec.key == "keyboard":
+                assert extension["NSExtensionAttributes"]["RequestsOpenAccess"] is True
             else:
-                extension = info["NSExtension"]
-                point = ("com.apple.keyboard-service" if spec.key == "keyboard"
-                         else "com.apple.usernotifications.content-extension")
-                assert extension["NSExtensionPointIdentifier"] == point
-                assert extension["NSExtensionPrincipalClass"] == "$(PRODUCT_MODULE_NAME)." + principals[name]
-                assert entitlements["com.apple.security.application-groups"] == ["group.com.itorah.chavrusachat"]
-                assert info["HanlinExtensionHost"]["AppGroupIdentifier"] == "group.com.itorah.chavrusachat"
-                if spec.key == "keyboard":
-                    assert extension["NSExtensionAttributes"]["RequestsOpenAccess"] is True
-                else:
-                    assert extension["NSExtensionAttributes"]["UNNotificationExtensionCategory"] == info["HanlinExtensionHost"]["NotificationCategoryIdentifier"]
-                if name == spec.mini_target:
-                    assert info["HanlinExtensionHost"]["StorageNamespace"] == "HanlinMiniApps/v1"
-    return {"newExtensionEntryPoints": 6, "signingTargets": len(SIGNING_TARGETS)}
+                assert extension["NSExtensionAttributes"]["UNNotificationExtensionCategory"] == info["HanlinExtensionHost"]["NotificationCategoryIdentifier"]
+            assert info["HanlinExtensionHost"]["StorageNamespace"] == "HanlinMiniApps/v1"
+    return {"newExtensionEntryPoints": 3, "signingTargets": len(SIGNING_TARGETS)}
+
 
 def main():
     validate_native_test_membership()
@@ -175,6 +214,8 @@ def main():
     # The original ScriptWidget native cloud/document services use the existing
     # declared container. Product persistence ownership remains checked above.
     assert entitlements["com.apple.developer.icloud-container-identifiers"] == [
+        "iCloud.com.itorah.chavrusachat"]
+    assert entitlements["com.apple.developer.ubiquity-container-identifiers"] == [
         "iCloud.com.itorah.chavrusachat"]
     assert set(entitlements["com.apple.developer.icloud-services"]) == {"CloudKit", "CloudDocuments"}
     assert entitlements["com.apple.developer.homekit"] is True

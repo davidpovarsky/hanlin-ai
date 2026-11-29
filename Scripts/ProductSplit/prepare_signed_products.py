@@ -25,8 +25,7 @@ import tempfile
 import time
 import zipfile
 
-from audit_release_resources import ROLES, certificate, decode, evaluate_profile
-from extension_inventory import signing_targets_for_owner, embedded_product_bundles
+from audit_release_resources import ROLES, certificate, decode, evaluate_profile, product_roles
 from unsigned_product_archives import (
     PRODUCTS, archive_arguments, prepare_archive_inputs, create_archives, restore_archives, sha256,
     record_archive_capacity,
@@ -41,7 +40,30 @@ from signing_profile_preflight import (
 )
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = Path(os.environ["SPLIT_EVIDENCE"]) / "signed-products"
+
+
+def exported_bundle_targets(app: Path, expected: set[str]) -> dict[str, Path]:
+    """Require every original app/extension identity exactly once in the IPA."""
+    targets = [app]
+    for container in ("PlugIns", "Extensions"):
+        targets.extend(sorted((app / container).glob("*.appex")))
+    observed = {}
+    for target in targets:
+        info = plistlib.loads((target / "Info.plist").read_bytes())
+        identity = info.get("CFBundleIdentifier")
+        if not isinstance(identity, str) or not identity:
+            raise RuntimeError("Exported app or extension has no bundle identity")
+        if identity in observed:
+            raise RuntimeError("Duplicate signed bundle identity: " + identity)
+        observed[identity] = target
+    if set(observed) != expected:
+        missing = sorted(expected - set(observed))
+        unexpected = sorted(set(observed) - expected)
+        raise RuntimeError(
+            f"Exported bundle identities do not match original product: "
+            f"missing={missing}, unexpected={unexpected}")
+    return observed
+
 
 def parse_arguments(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
@@ -105,6 +127,7 @@ def installed_distribution_identity(identifier, quiet):
 
 
 def main(argv=None):
+    OUT = Path(os.environ["SPLIT_EVIDENCE"]) / "signed-products"
     options_cli = parse_arguments(argv)
     if options_cli.archive_only:
         return create_archives(ROOT, options_cli.archive_output or OUT.parent / "unsigned-archives",
@@ -280,7 +303,7 @@ def main(argv=None):
                 product = {"role": role, "bundle_id": bundle, "archive": "NOT_RUN", "export": "NOT_RUN",
                            "entitlements": "NOT_RUN"}
                 state["products"].append(product)
-                selected_bundles = {target.bundle for target in signing_targets_for_owner(role)}
+                selected_bundles = {bundle for _, bundle, _, _ in product_roles(role)}
                 options["provisioningProfiles"] = {b: profile_mapping[b] for b in selected_bundles}
                 export_options.write_bytes(plistlib.dumps(options))
                 export_options.chmod(0o600)
@@ -332,15 +355,10 @@ def main(argv=None):
                 if len(apps) != 1:
                     raise RuntimeError("Exported product has an ambiguous app payload")
                 run(["codesign", "--verify", "--deep", "--strict", apps[0]], role + "-signature")
-                targets = embedded_product_bundles(apps[0])
-                expected = {target.bundle: (target.role, target.entitlements)
-                            for target in signing_targets_for_owner(role)}
+                expected = {bundle: (name, path) for name, bundle, _, path in product_roles(role)}
+                targets = exported_bundle_targets(apps[0], set(expected))
                 observed = {}
-                for target in targets:
-                    bundle_info = plistlib.loads((target / "Info.plist").read_bytes())
-                    identity = bundle_info["CFBundleIdentifier"]
-                    if identity not in expected or identity in observed:
-                        raise RuntimeError("Unexpected or duplicate signed extension or product")
+                for identity, target in targets.items():
                     name, source = expected[identity]
                     decoded = subprocess.run(["security", "cms", "-D", "-i", str(target / "embedded.mobileprovision")],
                                              capture_output=True, timeout=20, check=True)

@@ -23,6 +23,7 @@ final class HanlinMiniAppCaptureCoordinator {
     private(set) var deliveries: [HanlinMiniAppCaptureRecord] = []
     private(set) var receipts: [UUID: HanlinInvocationReceipt] = [:]
     private(set) var cameraWindowID: UUID?
+    private(set) var cameraContextLoading = false
     var cameraPresentation: HanlinMiniAppCameraPresentation?
     var showsInbox = false
     private(set) var inboxWindowID: UUID?
@@ -32,6 +33,17 @@ final class HanlinMiniAppCaptureCoordinator {
     @ObservationIgnored private var processing = false
     @ObservationIgnored private var processAgain = false
     @ObservationIgnored private var cameraDismissing = false
+
+    @ObservationIgnored private let consumeCameraRequest: @MainActor () -> Bool
+    @ObservationIgnored private let loadCameraContext: @MainActor () async throws -> HanlinCameraCaptureTarget?
+
+    init(consumeCameraRequest: @escaping @MainActor () -> Bool = { HanlinCameraCaptureRequests.shared.consume() },
+         loadCameraContext: @escaping @MainActor () async throws -> HanlinCameraCaptureTarget? = {
+             try await HanlinCameraCaptureIntent.appContext
+         }) {
+        self.consumeCameraRequest = consumeCameraRequest
+        self.loadCameraContext = loadCameraContext
+    }
 
     private var inbox: HanlinMiniAppCaptureInbox {
         get throws {
@@ -79,16 +91,21 @@ final class HanlinMiniAppCaptureCoordinator {
     func claimCameraRequest(windowID: UUID) async {
         guard cameraWindowID == nil else { return }
         if cameraPresentation != nil { cameraWindowID = windowID; return }
-        guard HanlinCameraCaptureRequests.shared.consume() else { return }
+        // Keep one context load alive across a receiving-window release. A
+        // newer request stays pending until this camera is delivered/dismissed;
+        // two suspended loads must never overwrite each other's presentation.
+        guard !cameraContextLoading, consumeCameraRequest() else { return }
+        cameraContextLoading = true
+        defer { cameraContextLoading = false }
         cameraWindowID = windowID
         do {
             let directory = try FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask,
                 appropriateFor: nil, create: true).appending(path: "Hanlin/CameraIncoming/" + UUID().uuidString.lowercased(), directoryHint: .isDirectory)
             try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-            let target = try await HanlinCameraCaptureIntent.appContext
+            let target = try await loadCameraContext()
             cameraPresentation = .init(directory: directory, target: target)
         } catch {
-            cameraWindowID = nil
+            if cameraWindowID == windowID { cameraWindowID = nil }
             self.error = error.localizedDescription
         }
     }
@@ -109,7 +126,10 @@ final class HanlinMiniAppCaptureCoordinator {
         cameraPresentation = nil
     }
 
-    func cameraDidDismiss() async {
+    func cameraDidDismiss(windowID: UUID) async {
+        // A package cover in another window, or an older cover finishing after
+        // ownership moved, must not release the currently presented camera.
+        guard cameraWindowID == windowID, cameraPresentation == nil else { return }
         cameraWindowID = nil; cameraDismissing = false
         await processAvailable()
     }

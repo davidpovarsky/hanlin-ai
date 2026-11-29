@@ -28,15 +28,24 @@ import WidgetKit
 /// Permission checks remain in the existing SDK and broker admission paths.
 @MainActor
 protocol HanlinScriptingApplicationServices: AnyObject {
+    var assistantServiceFactory: HanlinMiniAppAssistantServiceFactory? { get }
     func publishCompactAgentConfig() throws
     func loadAssistant(
         _ request: HanlinScriptingAssistantRequest
     ) async throws -> AsyncThrowingStream<HanlinScriptingAssistantChunk, Error>
 }
 
+extension HanlinScriptingApplicationServices {
+    var assistantServiceFactory: HanlinMiniAppAssistantServiceFactory? { nil }
+}
+
 @MainActor
 @Observable
 final class HanlinScriptingPlatform {
+    var assistantServiceFactory: HanlinMiniAppAssistantServiceFactory? {
+        applicationServices?.assistantServiceFactory
+    }
+
     /// Production defaults preserve bootstrap behavior; unit fixtures own their store and queue.
     @MainActor
     struct Initialization {
@@ -62,6 +71,14 @@ final class HanlinScriptingPlatform {
     }
 
     static let shared = HanlinScriptingPlatform()
+
+    // The canonical broker still owns authorization. It returns an admitted
+    // invocation to the scene/session that submitted it, not a global current UI.
+    private static var invocationPlatforms: [UUID: HanlinScriptingPlatform] = [:]
+
+    static func platform(forInvocationID id: UUID) -> HanlinScriptingPlatform {
+        invocationPlatforms[id] ?? shared
+    }
 
     private(set) var activity: Activity = .idle
     private(set) var preview: HanlinImportPreview?
@@ -136,6 +153,84 @@ final class HanlinScriptingPlatform {
     private(set) var activeExpoController: UIViewController?
     /// Presented by the owning foreground scene when an external action opens a runtime.
     private(set) var presentsForegroundAction = false
+    struct ShortcutPresentation {
+        let id: UUID
+        let platform: HanlinScriptingPlatform
+        let store: HanlinScriptExtensionStore
+        var completed = false
+        var dismissalRequested = false
+    }
+    /// The existing foreground scene presents this invocation's original Host.
+    /// Its provider/progress callbacks never replace a visible app's handler.
+    private(set) var shortcutPresentation: ShortcutPresentation?
+    var foregroundPresentationPlatform: HanlinScriptingPlatform {
+        shortcutPresentation?.platform ?? self
+    }
+    var isForegroundPresentationVisible: Bool {
+        if let owned = shortcutPresentation {
+            return !owned.dismissalRequested && owned.platform.presentsForegroundAction
+        }
+        return presentsForegroundAction
+    }
+
+    func admitShortcutPresentation(_ platform: HanlinScriptingPlatform,
+                                   command: HanlinScriptResumeCommand,
+                                   store: HanlinScriptExtensionStore) throws {
+        try Task.checkCancellation()
+        guard actionPresentationAllowed, platform.actionPresentationAllowed,
+              command.invocation.delivery?.source == .shortcuts,
+              command.invocation.delivery?.canPresentUI == true,
+              command.invocation.continueInForeground,
+              UIApplication.shared.applicationState == .active,
+              !isTransferringProductData, !isLaunching,
+              activeApplicationID == nil, shortcutPresentation == nil,
+              !hasImportPresentation, systemUIPresentation == nil,
+              extensionStore?.root == store.root, platform.extensionStore?.root == store.root,
+              try store.command(for: command.id) == command,
+              let receipt = try store.receipt(for: command.id),
+              receipt.status == .running, receipt.leaseID != nil, !receipt.cancellationRequested,
+              receipt.leaseExpiresAt.map({ $0 > .now }) == true else {
+            throw HanlinInvocationDispatchError(.needsForeground, .unavailableHost)
+        }
+        shortcutPresentation = .init(id: command.id, platform: platform, store: store)
+        // A dedicated provider can touch the same product storage as this
+        // owner. Preserve the existing fresh-process transfer boundary.
+        needsFreshProcessForTransfer = true
+    }
+
+    func dismissShortcutPresentation(_ invocationID: UUID, executionFinished: Bool = false) {
+        guard var owned = shortcutPresentation, owned.id == invocationID else { return }
+        // Keep an actual running result authoritative. The executor observes this
+        // cancellation request, drains its work and records the terminal outcome.
+        let receipt = try? owned.store.requestCancellation(invocationID)
+        owned.dismissalRequested = true
+        owned.platform.presentsForegroundAction = false
+        if executionFinished || owned.completed || receipt?.status.isTerminal == true {
+            shortcutPresentation = nil
+            owned.platform.dismissActiveApplication()
+            Task { @MainActor [weak self] in try? await self?.processPendingResumeCommands() }
+        } else {
+            // Retain the hidden owner while cancellation drains. Explicit native
+            // teardown is still required after the executor returns; a provider
+            // must never depend on deinit to unregister its engine session.
+            shortcutPresentation = owned
+        }
+    }
+
+    func settleShortcutPresentation(_ receipt: HanlinInvocationReceipt) {
+        guard var owned = shortcutPresentation, owned.id == receipt.invocationID,
+              receipt.status.isTerminal else { return }
+        if receipt.status == .succeeded, !owned.dismissalRequested, owned.platform.presentsForegroundAction {
+            owned.completed = true
+            shortcutPresentation = owned
+        } else {
+            // Terminal success without a surface is a normal result. Detach it
+            // here, after execution, without requesting cancellation.
+            shortcutPresentation = nil
+            owned.platform.dismissActiveApplication()
+            Task { @MainActor [weak self] in try? await self?.processPendingResumeCommands() }
+        }
+    }
     private(set) var systemUIPresentation: HanlinScriptingSystemUIPresentation?
     private(set) var installedRoot: URL?
     private(set) var widgetPublicationDiagnostics: [HanlinInstalledPackageID: HanlinWidgetStorageDiagnostic] = [:]
@@ -149,18 +244,73 @@ final class HanlinScriptingPlatform {
     private var extensionStore: HanlinScriptExtensionStore?
     private var invocationExecutor: HanlinInvocationExecutor?
     /// Supplied by the owning MiniApps scene; never a process-global current request.
-    var externalMiniAppOperation: HanlinMiniAppExternalOperation?
-    var externalMiniAppCanLaunch: (@MainActor @Sendable () -> Bool)?
+    var externalMiniAppOperation: HanlinMiniAppExternalOperation? {
+        didSet { invalidatePreparedAssistantAuthority() }
+    }
+    var externalMiniAppCanLaunch: (@MainActor @Sendable () -> Bool)? {
+        didSet { invalidatePreparedAssistantAuthority() }
+    }
 
     func requireLaunchAdmission() throws {
         try Task.checkCancellation()
         if let externalMiniAppCanLaunch, !externalMiniAppCanLaunch() {
             throw CancellationError()
         }
+        guard shortcutPresentation == nil else {
+            throw HanlinInvocationNotStarted()
+        }
     }
+    private struct PreparedAssistantProgram: Equatable, Sendable {
+        let installedPackageID: HanlinInstalledPackageID
+        let packageID: HanlinPackageID
+        let generation: UInt64
+        let sourceDigest: String
+        let artifactDigest: String
+        let entrypoint: HanlinPackageEntrypointDescriptor
+        let authorityGeneration: UUID
+
+        init(_ binding: HanlinPreparedAssistantTool, authorityGeneration: UUID) {
+            installedPackageID = binding.installedPackageID
+            packageID = binding.packageID
+            generation = binding.generation
+            sourceDigest = binding.sourceDigest
+            artifactDigest = binding.artifactDigest
+            entrypoint = binding.entrypoint
+            self.authorityGeneration = authorityGeneration
+        }
+    }
+
+    @MainActor
+    private final class PreparedAssistantInvocationLease {
+        var sessionID: String?
+    }
+
+    private var externalMiniAppAuthorityGeneration = UUID()
+    private var preparedAssistantProgram: PreparedAssistantProgram?
+    private var preparedAssistantInvocationCount = 0
+
+    /// The actual running program root, not a projection of catalog metadata.
+    var activePreparedAssistantApplicationRoot: URL? {
+        guard let program = preparedAssistantProgram else { return nil }
+        switch program.entrypoint.runtimeProfile {
+        case .hanlinNativeScript: return nativeScriptSession?.applicationRoot
+        case .hanlinExpo: return expoSession?.applicationRoot
+        default: return nil
+        }
+    }
+
+    private func invalidatePreparedAssistantAuthority() {
+        externalMiniAppAuthorityGeneration = UUID()
+        if preparedAssistantProgram != nil { dismissActiveApplication() }
+    }
+
     private var applicationSession: HanlinScriptingApplicationSession?
     private var nativeScriptSession: HanlinNativeScriptSession?
+    private var nativeScriptWindowSession: HanlinNativeScriptWindowSession?
     private var nativeScriptHostServices: NativeScriptHostServicesAdapter?
+    private var hasNativeScriptApplicationSession: Bool {
+        nativeScriptSession != nil || nativeScriptWindowSession != nil
+    }
     private var expoSession: HanlinExpoSession?
     private var expoHostServices: ExpoHostServicesAdapter?
     private(set) var isTransferringProductData = false
@@ -179,6 +329,8 @@ final class HanlinScriptingPlatform {
     private var applicationServices: (any HanlinScriptingApplicationServices)?
     private var applicationServicesGeneration = UUID()
     private let initialization: Initialization
+    private let actionPresentationAllowed: Bool
+    private let registersForegroundContinuation: Bool
     private let locationService = HanlinAppleLocationService()
     private let healthService = HanlinAppleHealthService()
     private let notificationService = HanlinAppleNotificationService()
@@ -187,8 +339,11 @@ final class HanlinScriptingPlatform {
     private let stagingRoot: URL?
     private static let logger = Logger(subsystem: "com.hanlin.ai", category: "ScriptPackageInstall")
 
-    init(rootOverride: URL? = nil, initialization: Initialization = .live) {
+    init(rootOverride: URL? = nil, initialization: Initialization = .live,
+         actionPresentationAllowed: Bool = true, registersForegroundContinuation: Bool = true) {
         self.initialization = initialization
+        self.actionPresentationAllowed = actionPresentationAllowed
+        self.registersForegroundContinuation = registersForegroundContinuation
         initialization.registerExpoDefines()
         do {
             let metadata = try HanlinScriptingSDK.metadata()
@@ -258,7 +413,7 @@ final class HanlinScriptingPlatform {
     }
 
     private func registerWidgetHostActionContinuation() {
-        guard let extensionStore else { return }
+        guard registersForegroundContinuation, let extensionStore else { return }
         HanlinWidgetHostActionContinuation.register(owner: self, storeRoot: extensionStore.root) { [weak self] in
             await self?.resumePendingInvocations()
         }
@@ -297,8 +452,8 @@ final class HanlinScriptingPlatform {
         guard idle, !isTransferringProductData, activeStoreOperations == 0,
               !HanlinScriptingApplicationSession.hasPendingDisposals,
               !isLaunching, !isExecutingHeadlessNativeScriptAction, !isProcessingResumeCommands,
-              queuedNativeScriptAdmissions.isEmpty, activeApplicationID == nil,
-              applicationSession == nil, nativeScriptSession == nil, expoSession == nil,
+              queuedNativeScriptAdmissions.isEmpty, activeApplicationID == nil, shortcutPresentation == nil,
+              applicationSession == nil, !hasNativeScriptApplicationSession, expoSession == nil,
               systemUIContinuation == nil else { throw HanlinProductTransferError.busy }
         do {
             scriptingStorageCheckpoint = try HanlinScriptingApplicationSession.beginStorageCheckpoint(
@@ -420,9 +575,26 @@ final class HanlinScriptingPlatform {
         }
     }
 
+    /// Share the established store/transfer lifetime with request-owned tool sessions.
+    func withAssistantToolExecution(
+        _ operation: @MainActor () async throws -> HanlinValue
+    ) async throws -> HanlinValue {
+        guard !isTransferringProductData else { throw HanlinProductTransferError.busy }
+        activeStoreOperations += 1
+        defer { activeStoreOperations -= 1 }
+        return try await operation()
+    }
+
+    /// Read-only admission snapshot; unlike restore(), this never processes queued actions.
+    func assistantToolPackages() async throws -> [HanlinStoredPackageSnapshot] {
+        guard !isTransferringProductData else { throw HanlinProductTransferError.busy }
+        guard let store else { throw HanlinMiniAppRequestError.routeNotFound }
+        return try await store.snapshots()
+    }
+
     func activeArtifactURL(for package: HanlinStoredPackageSnapshot) -> URL? {
-        guard let installedRoot else { return nil }
-        return installedRoot
+        guard let storeRoot = store?.root else { return nil }
+        return storeRoot
             .appending(path: "packages/\(package.record.installedPackageID.rawValue)/generations/\(package.record.activeGeneration)", directoryHint: .isDirectory)
     }
 
@@ -435,7 +607,9 @@ final class HanlinScriptingPlatform {
     ) async throws -> UUID? {
         guard !isTransferringProductData, let store else { throw HanlinMiniAppSystemEntrypointError.unavailable }
         try requireLaunchAdmission()
-        installedPackages = try await store.snapshots()
+        // Other app-owned store actors can commit while this platform is alive.
+        // Reload the persisted registry at admission, not only this actor's cache.
+        installedPackages = try await store.restore()
         guard let package = installedPackages.first(where: { $0.record.installedPackageID == installedPackageID }),
               package.enabled else { throw HanlinMiniAppSystemEntrypointError.unavailable }
         guard package.record.activeGeneration == generation else { throw HanlinMiniAppSystemEntrypointError.staleGeneration }
@@ -458,7 +632,7 @@ final class HanlinScriptingPlatform {
                   activeExpoController != nil || activeNativeScriptController != nil else {
                 throw HanlinMiniAppSystemEntrypointError.applicationUnavailable
             }
-            let latest = try await store.snapshots()
+            let latest = try await store.restore()
             guard latest.contains(where: { $0.record.installedPackageID == installedPackageID &&
                 $0.enabled && $0.record.activeGeneration == generation && $0.entrypoints.contains(entry) }) else {
                 throw HanlinMiniAppSystemEntrypointError.staleGeneration
@@ -475,7 +649,7 @@ final class HanlinScriptingPlatform {
         }
         guard entry.kind == .spotlight else { throw HanlinMiniAppSystemEntrypointError.invalidAction }
         await launch(installedPackageID)
-        let latest = try await store.snapshots()
+        let latest = try await store.restore()
         guard latest.contains(where: { $0.record.installedPackageID == installedPackageID &&
             $0.enabled && $0.record.activeGeneration == generation && $0.entrypoints.contains(entry) }) else {
             dismissActiveApplication()
@@ -570,6 +744,76 @@ final class HanlinScriptingPlatform {
         }
     }
 
+    /// Direct Shortcuts delivery uses the existing durable queue and executor.
+    /// A session owned by this call cannot replace a visible MiniApp's controller
+    /// or seize the foreground widget drain. No unrelated queued action is run.
+    func executeShortcutCommand(_ command: HanlinScriptResumeCommand) async throws -> HanlinValue {
+        activeStoreOperations += 1
+        defer { activeStoreOperations -= 1 }
+        try await prepareShortcutDispatch(command, allowsUI: false)
+        guard let extensionStore, let invocationExecutor else {
+            throw HanlinInvocationDispatchError(.failed, .invalidEnvelope)
+        }
+        try extensionStore.enqueue(command)
+        let receipt = try await invocationExecutor.execute(command.id) { [weak self] command in
+            guard let self else { throw HanlinInvocationDispatchError(.failed, .unavailableHost) }
+            return try await self.dispatchResumeCommand(command)
+        }
+        guard let receipt else { throw HanlinInvocationQueueError.missingCommand }
+        if receipt.status == .succeeded { return receipt.value ?? .null }
+        if receipt.status == .queued {
+            // An unavailable one-isolate runtime has not executed anything.
+            // Do not run it unexpectedly after Shortcuts reports an error.
+            _ = try extensionStore.requestCancellation(command.id)
+            throw HanlinInvocationDispatchError(.needsForeground, .unavailableHost)
+        }
+        if receipt.status == .cancelled { throw CancellationError() }
+        throw HanlinInvocationDispatchError(receipt.status, receipt.failure ?? .actionFailed)
+    }
+
+    /// The live AppIntent's existing executor already owns the durable lease.
+    /// Revalidate that ownership after preparation before invoking package code.
+    func executeClaimedShortcutCommand(_ command: HanlinScriptResumeCommand) async throws -> HanlinValue {
+        activeStoreOperations += 1
+        defer { activeStoreOperations -= 1 }
+        guard let extensionStore, try extensionStore.command(for: command.id) == command,
+              let original = try extensionStore.receipt(for: command.id),
+              original.status == .running, let leaseID = original.leaseID else {
+            throw HanlinInvocationQueueError.staleLease
+        }
+        try await prepareShortcutDispatch(command, allowsUI: command.invocation.delivery?.canPresentUI == true)
+        try Task.checkCancellation()
+        guard let current = try extensionStore.receipt(for: command.id),
+              current.status == .running, current.leaseID == leaseID,
+              current.leaseExpiresAt.map({ $0 > .now }) == true else {
+            throw HanlinInvocationQueueError.staleLease
+        }
+        if current.cancellationRequested { throw CancellationError() }
+        return try await dispatchResumeCommand(command)
+    }
+
+    private func prepareShortcutDispatch(_ command: HanlinScriptResumeCommand, allowsUI: Bool) async throws {
+        guard command.invocation.delivery?.source == .shortcuts,
+              command.invocation.delivery?.canPresentUI == allowsUI,
+              command.invocation.continueInForeground == allowsUI,
+              actionPresentationAllowed == allowsUI,
+              !isTransferringProductData, let store else {
+            throw HanlinInvocationDispatchError(.failed, .invalidEnvelope)
+        }
+        if allowsUI, UIApplication.shared.applicationState != .active {
+            throw HanlinInvocationDispatchError(.needsForeground, .unavailableHost)
+        }
+        await HanlinHostCapabilityAuthority.shared.usePackageGrantStore(store)
+        installedPackages = try await store.restore()
+        // This surface exposes only the two active package engines.
+        guard let package = installedPackages.first(where: {
+            $0.record.installedPackageID == command.invocation.identity.installedPackageID
+        }), package.entrypoints.contains(where: {
+            $0.id == command.invocation.identity.entrypointID
+                && [.hanlinExpo, .hanlinNativeScript].contains($0.runtimeProfile)
+        }) else { throw HanlinInvocationDispatchError(.failed, .unsupportedEntrypoint) }
+    }
+
     func resumeReceipt(_ id: UUID) throws -> HanlinInvocationReceipt? {
         try extensionStore?.receipt(for: id)
     }
@@ -591,6 +835,8 @@ final class HanlinScriptingPlatform {
     }
 
     func configure(applicationServices: (any HanlinScriptingApplicationServices)?) {
+        // Retained prepared sessions cannot outlive the owning account/service generation.
+        invalidatePreparedAssistantAuthority()
         self.applicationServices = applicationServices
         let generation = UUID()
         applicationServicesGeneration = generation
@@ -1019,8 +1265,8 @@ final class HanlinScriptingPlatform {
 
     func launch(_ id: HanlinInstalledPackageID) async {
         guard !isTransferringProductData else { return }
-        guard !isLaunching else { return }
-        if activeApplicationID == id { return }
+        guard !isLaunching, preparedAssistantInvocationCount == 0 else { return }
+        if activeApplicationID == id, preparedAssistantProgram == nil { return }
         isLaunching = true
         defer {
             isLaunching = false
@@ -1068,13 +1314,41 @@ final class HanlinScriptingPlatform {
                     "HANLIN_MINIAPP_CACHE_DIR": cacheDirStr
                 ]
 
+                let applicationRoot = entrypointURL.deletingLastPathComponent()
+                if try HanlinNativeScriptWindowSession.supportsWindowFactory(applicationRoot: applicationRoot) {
+                    let capabilities = Set(package.grantedCapabilities.map(\.rawValue))
+                    let installedPackageID = package.record.installedPackageID
+                    let operation = externalMiniAppOperation
+                    var windowAdapter: NativeScriptHostServicesAdapter?
+                    let windowSession = try HanlinNativeScriptWindowSession.open(
+                        applicationRoot: applicationRoot,
+                        environment: env,
+                        makeWindowProvider: { windowID in
+                            let adapter = NativeScriptHostServicesAdapter(
+                                appID: appID, installedPackageID: installedPackageID,
+                                grantedCapabilities: capabilities, sessionID: windowID,
+                                isolatesWindowStorage: true,
+                                externalMiniAppOperation: operation)
+                            windowAdapter = adapter
+                            return adapter
+                        })
+                    nativeScriptWindowSession = windowSession
+                    nativeScriptHostServices = windowAdapter
+                    needsFreshProcessForTransfer = true
+                    activeApplicationID = id
+                    activeNativeScriptController = windowSession.containerController
+                    activity = .idle
+                    return
+                }
+
                 let sessionID = UUID().uuidString.lowercased()
                 let adapter = NativeScriptHostServicesAdapter(
                     appID: appID,
                     installedPackageID: package.record.installedPackageID,
                     grantedCapabilities: Set(package.grantedCapabilities.map(\.rawValue)),
                     sessionID: sessionID,
-                    externalMiniAppOperation: externalMiniAppOperation
+                    externalMiniAppOperation: externalMiniAppOperation,
+                    assistantServiceFactory: assistantServiceFactory
                 )
                 // The pinned NativeScript main VM is process-wide. Check before
                 // changing a legacy provider belonging to another scene.
@@ -1126,7 +1400,9 @@ final class HanlinScriptingPlatform {
                     installedPackageID: package.record.installedPackageID,
                     grantedCapabilities: Set(package.grantedCapabilities.map(\.rawValue)),
                     sessionID: sessionID,
+                    canPresentUI: actionPresentationAllowed,
                     externalMiniAppOperation: externalMiniAppOperation,
+                    assistantServiceFactory: assistantServiceFactory,
                     preparedWidgetPublisher: { [weak self] entrypointID, variantID, props in
                         guard let self else { throw HanlinWidgetActionError.inactiveInstance }
                         return try await self.publishPreparedExpoWidget(
@@ -1251,9 +1527,18 @@ final class HanlinScriptingPlatform {
     }
 
     func dismissActiveApplication() {
+        if preparedAssistantProgram != nil { nativeScriptHostServices?.invalidateRuntimeRequests() }
+        preparedAssistantProgram = nil
         cancelSystemUI()
         applicationSession?.dismiss()
         applicationSession = nil
+        if let windowSession = nativeScriptWindowSession {
+            // A single invocation releases only its own view/provider. The
+            // coordinator retains the shared VM until its last window closes.
+            windowSession.shutdown()
+            nativeScriptWindowSession = nil
+            NSLog("HANLIN_NS_WINDOW_RELEASE_OK")
+        }
         if nativeScriptSession != nil {
             NSLog("HANLIN_NS_PRODUCTION_SHUTDOWN_OK")
         }
@@ -1270,6 +1555,7 @@ final class HanlinScriptingPlatform {
         if expoSession != nil {
             NSLog("HANLIN_EXPO_PRODUCTION_SHUTDOWN_OK")
         }
+        expoHostServices?.invalidateAssistantRequests()
         expoSession?.shutdown()
         if let session = expoSession {
             HanlinExpoNativeAPIManager.revokeSession(sessionID: session.sessionID)
@@ -1295,6 +1581,7 @@ final class HanlinScriptingPlatform {
         invocationID: UUID? = nil
     ) async throws -> HanlinValue {
         guard !isTransferringProductData else { throw HanlinProductTransferError.busy }
+        guard preparedAssistantInvocationCount == 0 else { throw HanlinInvocationNotStarted() }
         activeStoreOperations += 1
         defer { activeStoreOperations -= 1 }
         guard let store else {
@@ -1317,14 +1604,14 @@ final class HanlinScriptingPlatform {
 
         if let appEntry = package.entrypoints.first(where: { $0.kind == .app && $0.runtimeProfile == .hanlinExpo }) {
             guard handlerPath == appEntry.sourcePath else { throw HanlinMiniAppRequestError.routeNotFound }
-            if activeApplicationID != package.record.installedPackageID {
+            if activeApplicationID != package.record.installedPackageID || preparedAssistantProgram != nil {
                 guard !isLaunching else { throw HanlinInvocationNotStarted() }
                 await launch(package.record.installedPackageID)
-                if activeApplicationID == package.record.installedPackageID, activeExpoController != nil {
+                if actionPresentationAllowed, activeApplicationID == package.record.installedPackageID, activeExpoController != nil {
                     presentsForegroundAction = true
                 }
             }
-            guard activeApplicationID == package.record.installedPackageID,
+            guard activeApplicationID == package.record.installedPackageID, preparedAssistantProgram == nil,
                   expoSession != nil, let adapter = expoHostServices else {
                 throw HanlinInvocationDispatchError(.needsForeground, .unavailableHost)
             }
@@ -1332,7 +1619,8 @@ final class HanlinScriptingPlatform {
                 caller: caller.rawValue, parameters: payload)
         }
 
-        if nativeScriptSession != nil, activeApplicationID == package.record.installedPackageID {
+        if hasNativeScriptApplicationSession, activeApplicationID == package.record.installedPackageID,
+           preparedAssistantProgram == nil {
             guard let nativeScriptHostServices else {
                 throw HanlinMiniAppRequestError.routeNotFound
             }
@@ -1344,17 +1632,18 @@ final class HanlinScriptingPlatform {
             )
         }
 
-        guard nativeScriptSession == nil, HanlinNativeScriptSession.activeSessionIdentifier == nil,
+        guard !hasNativeScriptApplicationSession,
               !isExecutingHeadlessNativeScriptAction, !isLaunching else {
-            // NativeScript iOS currently supports one runtime isolate per process.
+            // A platform never lends its foreground provider to another action.
             if let invocationID, queuedNativeScriptAdmissions.contains(invocationID) {
                 throw HanlinInvocationNotStarted()
             }
             throw HanlinMiniAppRequestError.unauthorized
         }
 
-        // Reserve admission before the first suspension point. A second caller
-        // cannot observe a free VM while this caller resolves its owned files.
+        // Reserve this platform before the first suspension point. Independent
+        // Shortcuts platforms may still join the original cooperating-window VM.
+        // Global legacy/runtime admission is rechecked immediately before start.
         isExecutingHeadlessNativeScriptAction = true
         defer {
             isExecutingHeadlessNativeScriptAction = false
@@ -1374,6 +1663,9 @@ final class HanlinScriptingPlatform {
             throw HanlinMiniAppRequestError.routeNotFound
         }
 
+        let applicationRoot = handlerURL.deletingLastPathComponent()
+        let usesWindowFactory = try HanlinNativeScriptWindowSession.supportsWindowFactory(
+            applicationRoot: applicationRoot)
         let appID = targetAppID
         let container = try await HanlinMiniAppDataStore(root: HanlinMiniAppDataStore.applicationSupportRoot())
             .container(for: appID)
@@ -1383,7 +1675,9 @@ final class HanlinScriptingPlatform {
         let docsDirStr = container.documents.path(percentEncoded: false)
         let cacheDirStr = container.cache.path(percentEncoded: false)
 
-        let currentPackages = try await store.snapshots()
+        // Another scene or Shortcut owns a different store actor. Refresh the
+        // persisted registry instead of trusting this actor's earlier snapshot.
+        let currentPackages = try await store.restore()
         guard let current = currentPackages.first(where: { $0.record.installedPackageID == package.record.installedPackageID }),
               current.enabled, current.record.activeGeneration == package.record.activeGeneration else {
             throw HanlinInvocationDispatchError(.stale, .staleGeneration)
@@ -1399,9 +1693,54 @@ final class HanlinScriptingPlatform {
             "HANLIN_ACTION_ID": action.rawValue
         ]
 
+        try Task.checkCancellation()
+        let activeRuntimeID = HanlinNativeScriptSession.activeSessionIdentifier
+        guard activeRuntimeID == nil || (usesWindowFactory
+            && HanlinNativeScriptWindowSession.activeRuntimeSessionIdentifier == activeRuntimeID) else {
+            // Legacy whole-application entries still own the single upstream VM.
+            // Do not leave a rejected Shortcut queued for unexpected later replay.
+            if let invocationID, queuedNativeScriptAdmissions.contains(invocationID) {
+                throw HanlinInvocationNotStarted()
+            }
+            throw HanlinMiniAppRequestError.unauthorized
+        }
+
         needsFreshProcessForTransfer = true
+        if usesWindowFactory {
+            var windowAdapter: NativeScriptHostServicesAdapter?
+            let session = try HanlinNativeScriptWindowSession.open(
+                applicationRoot: applicationRoot, environment: env
+            ) { sessionID in
+                let adapter = NativeScriptHostServicesAdapter(
+                    appID: appID,
+                    installedPackageID: package.record.installedPackageID,
+                    grantedCapabilities: Set(package.grantedCapabilities.map(\.rawValue)),
+                    sessionID: sessionID,
+                    isolatesWindowStorage: true,
+                    canPresentUI: false,
+                    externalMiniAppOperation: self.externalMiniAppOperation,
+                    assistantServiceFactory: self.assistantServiceFactory
+                )
+                windowAdapter = adapter
+                return adapter
+            }
+            // The container stays unattached. Closing this owned action invalidates
+            // only its bridge, handlers and callbacks; other windows retain the VM.
+            defer { session.shutdown() }
+            guard let adapter = windowAdapter else {
+                throw HanlinMiniAppRequestError.routeNotFound
+            }
+            await Task.yield()
+            try Task.checkCancellation()
+            guard adapter.allRegisteredActionIDs.contains(action) else {
+                throw HanlinMiniAppRequestError.routeNotFound
+            }
+            return try await adapter.invokeRegisteredAction(
+                action, capability: capability, caller: caller, payload: payload)
+        }
+
         let session = try HanlinNativeScriptSession(
-            applicationRoot: handlerURL.deletingLastPathComponent(),
+            applicationRoot: applicationRoot,
             environment: env,
             sessionID: UUID().uuidString.lowercased()
         )
@@ -1411,17 +1750,21 @@ final class HanlinScriptingPlatform {
             installedPackageID: package.record.installedPackageID,
             grantedCapabilities: Set(package.grantedCapabilities.map(\.rawValue)),
             sessionID: session.sessionID,
-            canPresentUI: false
+            canPresentUI: false,
+            externalMiniAppOperation: externalMiniAppOperation,
+            assistantServiceFactory: assistantServiceFactory
         )
 
         HanlinNativeServicesBridge.register(adapter, forSessionID: session.sessionID)
         defer {
-            session.shutdown()
+            // Release JS-owned callbacks before the legacy VM is stopped.
             HanlinNativeServicesBridge.unregisterProvider(forSessionID: session.sessionID)
+            session.shutdown()
         }
 
         try session.start()
         await Task.yield()
+        try Task.checkCancellation()
 
         guard adapter.allRegisteredActionIDs.contains(action) else {
             throw HanlinMiniAppRequestError.routeNotFound
@@ -2050,7 +2393,9 @@ final class HanlinScriptingPlatform {
             ControlCenter.shared.reloadControls(ofKind: HanlinScriptWidgetControlCatalog.buttonKind)
             ControlCenter.shared.reloadControls(ofKind: HanlinScriptWidgetControlCatalog.toggleKind)
         }
-        await HanlinMiniAppSystemEntrypoints.shared.reconcile(packages: installedPackages, platform: self)
+        if HanlinMiniAppSystemEntrypoints.isAvailableForCurrentProduct {
+            await HanlinMiniAppSystemEntrypoints.shared.reconcile(packages: installedPackages, platform: self)
+        }
         await publishCompactAgentConfig()
     }
 
@@ -2101,7 +2446,7 @@ final class HanlinScriptingPlatform {
     }
 
     private func processPendingResumeCommands() async throws {
-        guard !isTransferringProductData else { return }
+        guard !isTransferringProductData, shortcutPresentation == nil else { return }
         guard let invocationExecutor else { return }
         guard !isProcessingResumeCommands else {
             resumeDrainRequested = true
@@ -2114,6 +2459,12 @@ final class HanlinScriptingPlatform {
             for command in pendingResumeCommands {
                 let expiresAt = command.invocation.delivery?.expiresAt
                     ?? command.createdAt.addingTimeInterval(86_400)
+                // Background Shortcuts owns its live intent invocation. A UI
+                // foreground drain must never steal it or replay abandoned work.
+                // Expired commands still reach the queue's terminal transition.
+                if expiresAt > .now, command.invocation.delivery?.source == .shortcuts,
+                   command.invocation.delivery?.canPresentUI == false,
+                   !command.invocation.continueInForeground { continue }
                 if expiresAt > .now,
                    let source = command.invocation.delivery?.source,
                    [.notification, .widget, .liveActivity].contains(source),
@@ -2135,8 +2486,8 @@ final class HanlinScriptingPlatform {
                        $0.record.installedPackageID == command.invocation.identity.installedPackageID
                    }), package.entrypoints.contains(where: {
                        $0.id == command.invocation.identity.entrypointID && $0.runtimeProfile == .hanlinNativeScript
-                   }), isExecutingHeadlessNativeScriptAction || (nativeScriptSession != nil
-                       && activeApplicationID != package.record.installedPackageID) {
+                   }), isExecutingHeadlessNativeScriptAction || (hasNativeScriptApplicationSession
+                       && (command.invocation.delivery?.source == .share || activeApplicationID != package.record.installedPackageID)) {
                     continue
                 }
                 do {
@@ -2183,20 +2534,301 @@ final class HanlinScriptingPlatform {
         _ binding: HanlinPreparedAssistantTool, parameters: HanlinValue
     ) async throws -> HanlinValue {
         try requireLaunchAdmission()
-        guard case .object = parameters else { throw HanlinPreparedAssistantToolError.invalidArguments }
+        guard !isTransferringProductData else { throw HanlinProductTransferError.busy }
+        guard case let .object(envelope) = parameters,
+              case .object? = envelope["arguments"], envelope["configuration"] != nil else {
+            throw HanlinPreparedAssistantToolError.invalidArguments
+        }
+        guard UIApplication.shared.applicationState == .active else { throw HanlinInvocationNotStarted() }
+        activeStoreOperations += 1
+        defer { activeStoreOperations -= 1 }
         let packages = try await preparedAssistantToolPackages()
         guard let package = packages.first(where: { $0.record.installedPackageID == binding.installedPackageID }),
               try package.preparedAssistantTools().contains(binding) else {
             throw HanlinPreparedAssistantToolError.staleInstallation
         }
-        let command = HanlinScriptResumeCommand(invocation: .init(
-            identity: .init(installedPackageID: binding.installedPackageID,
-                packageID: binding.packageID, generation: binding.generation,
-                entrypointID: binding.entrypoint.id),
-            entityID: binding.actionID.rawValue, parameters: parameters, continueInForeground: true))
-        // This awaits the native action's actual response. No durable queue
-        // receipt or legacy scripting registration is substituted for completion.
-        return try await dispatchResumeCommand(command)
+        // The live assistant catalog owns this invocation. A resume/queue
+        // identity is not authorization to execute a dedicated assistant program.
+        return try await executeDedicatedAssistantTool(binding, parameters: parameters, invocationID: UUID())
+    }
+
+    private func requirePreparedAssistantAuthority(_ program: PreparedAssistantProgram) throws {
+        try requireLaunchAdmission()
+        guard !isTransferringProductData else { throw HanlinProductTransferError.busy }
+        guard program.authorityGeneration == externalMiniAppAuthorityGeneration else {
+            throw CancellationError()
+        }
+    }
+
+    private func currentPreparedAssistantPackage(
+        _ binding: HanlinPreparedAssistantTool, program: PreparedAssistantProgram
+    ) async throws -> HanlinStoredPackageSnapshot {
+        try requirePreparedAssistantAuthority(program)
+        guard let store else { throw HanlinInvocationDispatchError(.needsForeground, .unavailableHost) }
+        let latest = try await store.restore()
+        try requirePreparedAssistantAuthority(program)
+        guard let package = latest.first(where: { $0.record.installedPackageID == binding.installedPackageID }),
+              try package.preparedAssistantTools().contains(binding) else {
+            throw HanlinPreparedAssistantToolError.staleInstallation
+        }
+        installedPackages = latest
+        return package
+    }
+
+    private func executeDedicatedAssistantTool(
+        _ binding: HanlinPreparedAssistantTool, parameters: HanlinValue, invocationID: UUID
+    ) async throws -> HanlinValue {
+        guard case .object = parameters else { throw HanlinPreparedAssistantToolError.invalidArguments }
+        let program = PreparedAssistantProgram(binding, authorityGeneration: externalMiniAppAuthorityGeneration)
+        preparedAssistantInvocationCount += 1
+        defer {
+            preparedAssistantInvocationCount -= 1
+            if preparedAssistantInvocationCount == 0 {
+                Task { @MainActor [weak self] in try? await self?.processPendingResumeCommands() }
+            }
+        }
+        let package = try await currentPreparedAssistantPackage(binding, program: program)
+        guard binding.tool.requiredCapabilities.count == 1,
+              let capability = binding.tool.requiredCapabilities.first else {
+            throw HanlinPreparedAssistantToolError.invalidDeclaration
+        }
+        guard capability.rawValue == "assistant-tool" else {
+            throw HanlinPreparedAssistantToolError.invalidDeclaration
+        }
+        try requirePreparedAssistantAuthority(program)
+        // This broker is private to one selected prepared invocation. The external
+        // inter-app.share broker, its routes and its grant policy stay separate.
+        let broker = HanlinMiniAppRequestBroker(limits: .personalHost) { [weak self] request in
+            guard let self else { return false }
+            return await self.authorizePreparedAssistantRequest(request, binding: binding,
+                program: program, invocationID: invocationID, parameters: parameters)
+        }
+        let lease = PreparedAssistantInvocationLease()
+        await broker.register(target: package.appID, action: binding.actionID, capability: capability) {
+            [weak self] request in
+            guard let self else { throw CancellationError() }
+            return try await self.invokeDedicatedAssistantHandler(
+                binding, program: program, request: request, lease: lease)
+        }
+        let response: HanlinMiniAppResponse
+        do {
+            response = try await broker.request(.init(
+                id: invocationID, caller: HanlinAppID(validating: "hanlin.host"), target: package.appID,
+                action: binding.actionID, capability: capability, payload: parameters))
+        } catch HanlinMiniAppRequestError.cancelled {
+            throw CancellationError()
+        } catch {
+            // The private authorizer refuses stale authority without exposing it.
+            // Preserve caller cancellation even if it raced that refusal.
+            try requirePreparedAssistantAuthority(program)
+            throw error
+        }
+        _ = try await currentPreparedAssistantPackage(binding, program: program)
+        try requirePreparedAssistantAuthority(program)
+        try requirePreparedAssistantLease(program, sessionID: lease.sessionID)
+        return response.value
+    }
+
+    private func authorizePreparedAssistantRequest(
+        _ request: HanlinMiniAppRequest, binding: HanlinPreparedAssistantTool,
+        program: PreparedAssistantProgram, invocationID: UUID, parameters: HanlinValue
+    ) async -> Bool {
+        do {
+            let current = try await currentPreparedAssistantPackage(binding, program: program)
+            try requirePreparedAssistantAuthority(program)
+            return request.id == invocationID && request.caller.rawValue == "hanlin.host"
+                && request.target == current.appID && request.action == binding.actionID
+                && request.capability.rawValue == "assistant-tool" && request.payload == parameters
+        } catch { return false }
+    }
+
+    private func invokeDedicatedAssistantHandler(
+        _ binding: HanlinPreparedAssistantTool, program: PreparedAssistantProgram,
+        request: HanlinMiniAppRequest, lease: PreparedAssistantInvocationLease
+    ) async throws -> HanlinValue {
+        try await startDedicatedAssistantProgram(binding, program: program)
+        let package = try await currentPreparedAssistantPackage(binding, program: program)
+        guard package.appID == request.target, request.action == binding.actionID,
+              preparedAssistantProgram == program,
+              activeApplicationID == binding.installedPackageID else {
+            throw HanlinPreparedAssistantToolError.staleInstallation
+        }
+        // The original authoring wrapper registers action.id and resolves its
+        // declared exportedSymbol. Passing the symbol here would bypass that ABI.
+        let handler = binding.actionID
+        let sessionID: String
+        let value: HanlinValue
+        switch binding.entrypoint.runtimeProfile {
+        case .hanlinNativeScript:
+            guard let session = nativeScriptSession, session.isActive,
+                  HanlinNativeScriptSession.activeSessionIdentifier == session.sessionID,
+                  let adapter = nativeScriptHostServices,
+                  adapter.sessionID == session.sessionID, adapter.context.appID == request.target,
+                  adapter.context.installedPackageID == binding.installedPackageID else {
+                throw HanlinMiniAppRequestError.routeNotFound
+            }
+            sessionID = session.sessionID
+            lease.sessionID = sessionID
+            value = try await adapter.invokePreparedAssistantAction(handler, capability: request.capability,
+                caller: request.caller, payload: request.payload)
+        case .hanlinExpo:
+            guard let session = expoSession, session.isActive, let adapter = expoHostServices,
+                  adapter.sessionID == session.sessionID, adapter.context.appID == request.target,
+                  adapter.context.installedPackageID == binding.installedPackageID else {
+                throw HanlinMiniAppRequestError.routeNotFound
+            }
+            sessionID = session.sessionID
+            lease.sessionID = sessionID
+            value = try await adapter.actionChannel.invoke(id: request.id, action: handler.rawValue,
+                caller: request.caller.rawValue, parameters: request.payload)
+        default:
+            throw HanlinPreparedAssistantToolError.invalidDeclaration
+        }
+        _ = try await currentPreparedAssistantPackage(binding, program: program)
+        try requirePreparedAssistantAuthority(program)
+        try requirePreparedAssistantLease(program, sessionID: sessionID)
+        return value
+    }
+
+    private func requirePreparedAssistantLease(_ program: PreparedAssistantProgram, sessionID: String?) throws {
+        guard let sessionID, preparedAssistantProgram == program,
+              activeApplicationID == program.installedPackageID else {
+            throw HanlinPreparedAssistantToolError.staleInstallation
+        }
+        switch program.entrypoint.runtimeProfile {
+        case .hanlinNativeScript:
+            guard nativeScriptSession?.isActive == true, nativeScriptSession?.sessionID == sessionID,
+                  HanlinNativeScriptSession.activeSessionIdentifier == sessionID,
+                  nativeScriptHostServices?.sessionID == sessionID else {
+                throw HanlinMiniAppRequestError.routeNotFound
+            }
+        case .hanlinExpo:
+            guard expoSession?.isActive == true, expoSession?.sessionID == sessionID,
+                  expoHostServices?.sessionID == sessionID else {
+                throw HanlinMiniAppRequestError.routeNotFound
+            }
+        default:
+            throw HanlinPreparedAssistantToolError.invalidDeclaration
+        }
+    }
+
+    private func startDedicatedAssistantProgram(
+        _ binding: HanlinPreparedAssistantTool, program: PreparedAssistantProgram
+    ) async throws {
+        try requirePreparedAssistantAuthority(program)
+        if preparedAssistantProgram == program {
+            let running = binding.entrypoint.runtimeProfile == .hanlinNativeScript
+                ? nativeScriptSession?.isActive == true : expoSession?.isActive == true
+            guard running, activeApplicationID == binding.installedPackageID else {
+                throw HanlinMiniAppRequestError.routeNotFound
+            }
+            return
+        }
+        // A dedicated tool never relabels a foreground program or discards a
+        // different window's VM. Actions in this exact program reuse its state.
+        guard !isLaunching, !isExecutingHeadlessNativeScriptAction,
+              preparedAssistantProgram == nil, activeApplicationID == nil,
+              applicationSession == nil, !hasNativeScriptApplicationSession, expoSession == nil,
+              shortcutPresentation == nil else {
+            throw HanlinInvocationNotStarted()
+        }
+        if binding.entrypoint.runtimeProfile == .hanlinNativeScript {
+            guard HanlinNativeScriptSession.activeSessionIdentifier == nil else {
+                throw HanlinInvocationNotStarted()
+            }
+        }
+        isLaunching = true
+        defer { isLaunching = false }
+        guard let store else { throw HanlinInvocationDispatchError(.needsForeground, .unavailableHost) }
+        await HanlinHostCapabilityAuthority.shared.usePackageGrantStore(store)
+        let artifactRoot = try await store.activeArtifactURL(for: binding.installedPackageID)
+        let package = try await currentPreparedAssistantPackage(binding, program: program)
+        let entrypointURL = try HanlinMiniAppAssistantToolRuntime.dedicatedSourceURL(
+            package: package, entrypoint: binding.entrypoint, artifactRoot: artifactRoot)
+        let container = try await HanlinMiniAppHost.shared.dataStore.container(for: package.appID)
+        let current = try await currentPreparedAssistantPackage(binding, program: program)
+        try requirePreparedAssistantAuthority(program)
+        guard activeApplicationID == nil, !hasNativeScriptApplicationSession, expoSession == nil,
+              shortcutPresentation == nil else {
+            throw HanlinInvocationNotStarted()
+        }
+        let sessionID = UUID().uuidString.lowercased()
+        do {
+            switch binding.entrypoint.runtimeProfile {
+            case .hanlinNativeScript:
+                guard HanlinNativeScriptSession.activeSessionIdentifier == nil else {
+                    throw HanlinInvocationNotStarted()
+                }
+                let env = [
+                    "HANLIN_APP_ID": current.appID.rawValue,
+                    "HANLIN_MINIAPP_DATA_ROOT": container.root.path(percentEncoded: false),
+                    "HANLIN_MINIAPP_STATE_DIR": container.state.path(percentEncoded: false),
+                    "HANLIN_MINIAPP_DOCUMENTS_DIR": container.documents.path(percentEncoded: false),
+                    "HANLIN_MINIAPP_CACHE_DIR": container.cache.path(percentEncoded: false),
+                    "HANLIN_EXECUTION_MODE": "assistant-tool"
+                ]
+                let adapter = NativeScriptHostServicesAdapter(
+                    appID: current.appID, installedPackageID: binding.installedPackageID,
+                    grantedCapabilities: Set(current.grantedCapabilities.map(\.rawValue)),
+                    sessionID: sessionID, canPresentUI: actionPresentationAllowed,
+                    externalMiniAppOperation: externalMiniAppOperation,
+                    assistantServiceFactory: assistantServiceFactory)
+                let session = try HanlinNativeScriptSession(
+                    applicationRoot: entrypointURL.deletingLastPathComponent(), environment: env,
+                    sessionID: sessionID)
+                nativeScriptSession = session
+                nativeScriptHostServices = adapter
+                HanlinNativeServicesHostProvider.setActiveContainer(
+                    appID: current.appID.rawValue, dataRoot: container.root.path(percentEncoded: false),
+                    stateDir: container.state.path(percentEncoded: false),
+                    docsDir: container.documents.path(percentEncoded: false),
+                    cacheDir: container.cache.path(percentEncoded: false),
+                    grantedCapabilities: current.grantedCapabilities.map(\.rawValue), sessionID: sessionID)
+                HanlinNativeServicesBridge.register(adapter, forSessionID: sessionID)
+                HanlinNativeServicesBridge.register(adapter)
+                needsFreshProcessForTransfer = true
+                try session.start()
+                activeNativeScriptController = session.containerController
+            case .hanlinExpo:
+                let adapter = ExpoHostServicesAdapter(
+                    appID: current.appID, installedPackageID: binding.installedPackageID,
+                    grantedCapabilities: Set(current.grantedCapabilities.map(\.rawValue)),
+                    sessionID: sessionID, canPresentUI: actionPresentationAllowed,
+                    externalMiniAppOperation: externalMiniAppOperation,
+                    assistantServiceFactory: assistantServiceFactory,
+                    preparedWidgetPublisher: { [weak self] entrypointID, variantID, props in
+                        guard let self else { throw HanlinWidgetActionError.inactiveInstance }
+                        return try await self.publishPreparedExpoWidget(
+                            installedPackageID: binding.installedPackageID, appID: current.appID,
+                            expectedGeneration: binding.generation, sessionID: sessionID,
+                            entrypointID: entrypointID, variantID: variantID, props: props)
+                    })
+                let session = try HanlinExpoSession(
+                    applicationRoot: entrypointURL.deletingLastPathComponent(), sessionID: sessionID,
+                    packageID: binding.packageID.rawValue, installedPackageID: binding.installedPackageID.rawValue,
+                    packageGeneration: binding.generation, isNativeAPIGranted: true)
+                expoHostServices = adapter
+                expoSession = session
+                HanlinExpoHostServicesBridge.register(provider: adapter, forSessionID: sessionID)
+                needsFreshProcessForTransfer = true
+                try session.start(moduleName: "HanlinAssistantTool")
+                activeExpoController = session.containerController
+            default:
+                throw HanlinPreparedAssistantToolError.invalidDeclaration
+            }
+            preparedAssistantProgram = program
+            activeApplicationID = binding.installedPackageID
+            activity = .idle
+        } catch {
+            if nativeScriptSession?.sessionID == sessionID || expoSession?.sessionID == sessionID {
+                dismissActiveApplication()
+            }
+            throw error
+        }
+        // Native handler registration runs in this existing engine's lane.
+        await Task.yield()
+        _ = try await currentPreparedAssistantPackage(binding, program: program)
+        guard preparedAssistantProgram == program else { throw CancellationError() }
     }
 
     func dispatchResumeCommand(_ command: HanlinScriptResumeCommand) async throws -> HanlinValue {
@@ -2242,7 +2874,16 @@ final class HanlinScriptingPlatform {
               let actionName = command.invocation.entityID else {
             throw HanlinInvocationDispatchError(.failed, .unsupportedEntrypoint)
         }
+        // Dedicated assistant calls enter through executePreparedAssistantTool,
+        // never through a queued foreground action or a legacy app descriptor.
+        guard entrypoint.kind != .assistantTool else { throw HanlinPreparedAssistantToolError.invalidDeclaration }
         if entrypoint.runtimeProfile == .hanlinNativeScript || entrypoint.runtimeProfile == .hanlinExpo {
+            Self.invocationPlatforms[command.id] = self
+            defer {
+                if Self.invocationPlatforms[command.id] === self {
+                    Self.invocationPlatforms.removeValue(forKey: command.id)
+                }
+            }
             let cleanActionName = actionName.components(separatedBy: "::").last ?? actionName
             guard let targetID = (try? HanlinAppID(validating: package.manifest?.hanlinAppID ?? identity.packageID.rawValue))
                     ?? (try? HanlinAppID(validating: identity.packageID.rawValue)),
@@ -2286,11 +2927,15 @@ final class HanlinScriptingPlatform {
             // Preserve the one-isolate invariant. Queue policy must not start a
             // second NativeScript VM while another package owns the first.
             if entrypoint.runtimeProfile == .hanlinNativeScript {
-                guard nativeScriptSession == nil || activeApplicationID == identity.installedPackageID,
+                guard !hasNativeScriptApplicationSession || activeApplicationID == identity.installedPackageID,
                       !isExecutingHeadlessNativeScriptAction else {
                     throw HanlinInvocationNotStarted()
                 }
-                if command.invocation.continueInForeground, nativeScriptSession == nil,
+                if command.invocation.delivery?.source == .share, hasNativeScriptApplicationSession {
+                    throw HanlinInvocationNotStarted()
+                }
+                if command.invocation.continueInForeground,
+                   !hasNativeScriptApplicationSession || preparedAssistantProgram != nil,
                    let appEntry = package.entrypoints.first(where: {
                        $0.kind == .app && $0.runtimeProfile == .hanlinNativeScript
                    }), declaredAction.handler == appEntry.sourcePath {
@@ -2308,11 +2953,7 @@ final class HanlinScriptingPlatform {
             // variant and published target before calling any package handler.
             try validateForegroundHostAction(command)
             if entrypoint.kind == .assistantTool || entrypoint.kind == .spotlight || entrypoint.kind == .capture {
-                let latest = if entrypoint.kind == .assistantTool {
-                    try await store.restore()
-                } else {
-                    try await store.snapshots()
-                }
+                let latest = try await store.restore()
                 guard latest.contains(where: { $0.record.installedPackageID == identity.installedPackageID &&
                     $0.record.packageID == identity.packageID && $0.enabled &&
                     $0.record.activeGeneration == identity.generation &&

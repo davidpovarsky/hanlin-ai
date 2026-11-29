@@ -814,13 +814,10 @@
 			isa = PBXBuildFile;
 			fileRef = AC1900000000000000000130;
 		};
-		AC1900000000000000000140 = {
+		0C3FDCCD259FF6F6E9905865 = {isa = PBXBuildFile; fileRef = 8DB406D08DA41E642ACB7F6F; };
+		2055B00D12EEBAA26EE85766 = {
 			isa = PBXBuildFile;
-			fileRef = A10000000000000000000062;
-		};
-		AC1900000000000000000141 = {
-			isa = PBXBuildFile;
-			fileRef = A10000000000000000000063;
+			fileRef = 0F0C0D4423D193171AB03815;
 		};
 		AC190000000000000000011F = {
 			isa = PBXBuildFile;
@@ -843,58 +840,15 @@
 				);
 			};
 		};
-		AC1B280F7D5EC93F266E38A6 = {
-			"isa" = "PBXBuildFile";
-			"fileRef" = "AC1B367A3ABA28E34FD9506E";
-			"settings" = {
-				"ATTRIBUTES" = (
-					"RemoveHeadersOnCopy",
-				);
-			};
+		AC1900000000000000000140 = {
+			isa = PBXBuildFile;
+			fileRef = A10000000000000000000062;
 		};
-		AC1B3EA3C00ECCA501A7BF64 = {
-			"isa" = "PBXBuildFile";
-			"fileRef" = "AC1B747158E8B466D958BC91";
-			"settings" = {
-				"ATTRIBUTES" = (
-					"RemoveHeadersOnCopy",
-				);
-			};
-		};
-		AC1B4B8B71798ED91F5941C9 = {
-			"isa" = "PBXBuildFile";
-			"fileRef" = "AC1BA3BF949880501062F21C";
-			"settings" = {
-				"ATTRIBUTES" = (
-					"RemoveHeadersOnCopy",
-				);
-			};
+		AC1900000000000000000141 = {
+			isa = PBXBuildFile;
+			fileRef = A10000000000000000000063;
 		};
 		AC1900000000000000000063 = {
-			isa = PBXBuildFile;
-			productRef = AC1900000000000000000062;
-		};
-		AC1900000000000000000064 = {
-			isa = PBXBuildFile;
-			productRef = AC1900000000000000000062;
-		};
-		AC1900000000000000000026 = {
-			isa = PBXBuildFile;
-			productRef = AC1900000000000000000060;
-		};
-		AC1900000000000000000027 = {
-			isa = PBXBuildFile;
-			productRef = AC1900000000000000000040;
-		};
-		AC190000000000000000002A = {
-			isa = PBXBuildFile;
-			productRef = AC1900000000000000000061;
-		};
-		AC190000000000000000002B = {
-			isa = PBXBuildFile;
-			productRef = AC1900000000000000000040;
-		};
-		AC190000000000000000002E = {
 			isa = PBXBuildFile;
 			productRef = AC1900000000000000000062;
 		};
@@ -922,15 +876,15 @@
 			isa = PBXBuildFile;
 			fileRef = AC1CDE04D87A479237C05C8E;
 		};
-		AC1AB4E614188C6D43C40C0A = {
+		AC1A0413DFEAB7C80AD0169E = {
 			"isa" = "PBXBuildFile";
 			"productRef" = "AC1900000000000000000062";
 		};
-		AC1A2E999503CFA4954FCD7E = {
+		AC1A4C258A23CC3D8CFB687B = {
 			"isa" = "PBXBuildFile";
 			"productRef" = "AC1900000000000000000060";
 		};
-		AC1AFA7DF7862B7D6FF3375E = {
+		AC1AACDF4EB7AE0A653BB755 = {
 			"isa" = "PBXBuildFile";
 			"productRef" = "AC1900000000000000000040";
 		};
@@ -943,11 +897,11 @@
 				);
 			};
 		};
-		AC1AF1AA09FA328B4264AAB8 = {
+		AC1A411A28FDE788CD2B3BA2 = {
 			"isa" = "PBXBuildFile";
 			"productRef" = "AC1900000000000000000061";
 		};
-		AC1AF3EF12BD00F87EAA97D8 = {
+		AC1A5F85AD62A9301B4501F3 = {
 			"isa" = "PBXBuildFile";
 			"productRef" = "AC1900000000000000000040";
 		};
@@ -960,7 +914,7 @@
 				);
 			};
 		};
-		AC1AB54B41AD5E965FD0AFA3 = {
+		AC1A49F7024032FF5375EC18 = {
 			"isa" = "PBXBuildFile";
 			"productRef" = "AC1900000000000000000062";
 		};
@@ -1053,27 +1007,6 @@
 			"remoteGlobalIDString" = "AC1AB2E6EF07D8BD19B35EDC";
 			"remoteInfo" = "HanlinMiniAppsNotificationService";
 		};
-		AC1BA2BFDB20C7243E02F16F = {
-			"isa" = "PBXContainerItemProxy";
-			"containerPortal" = "D7B6C3B92D50A55D004E3AD6";
-			"proxyType" = "1";
-			"remoteGlobalIDString" = "AC1B8C37E26C75C3B96E868B";
-			"remoteInfo" = "ChavrusaChatKeyboard";
-		};
-		AC1B24A1C1D8284DF3D668FE = {
-			"isa" = "PBXContainerItemProxy";
-			"containerPortal" = "D7B6C3B92D50A55D004E3AD6";
-			"proxyType" = "1";
-			"remoteGlobalIDString" = "AC1BCE72E27DBDB88929C2DF";
-			"remoteInfo" = "ChavrusaChatNotificationContent";
-		};
-		AC1BA3B5487FC2C3FA4D18A1 = {
-			"isa" = "PBXContainerItemProxy";
-			"containerPortal" = "D7B6C3B92D50A55D004E3AD6";
-			"proxyType" = "1";
-			"remoteGlobalIDString" = "AC1B139CFDB6BE78AE6CC203";
-			"remoteInfo" = "ChavrusaChatCameraCapture";
-		};
 		AC1A5F58A86B56DB651C4218 = {
 			"isa" = "PBXContainerItemProxy";
 			"containerPortal" = "D7B6C3B92D50A55D004E3AD6";
@@ -1104,11 +1037,9 @@
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
-				"D20000000000000000000001" ,
-				"E40000000000000000000001" ,
-				"E60000000000000000000001" ,
-				"AC1B280F7D5EC93F266E38A6" ,
-				"AC1B3EA3C00ECCA501A7BF64" ,
+				D20000000000000000000001 /* HanlinScriptingWidgets.appex in Embed App Extensions */,
+				E40000000000000000000001 /* ChavrusaChatShare.appex in Embed App Extensions */,
+				E60000000000000000000001 /* ChavrusaChatNotificationService.appex in Embed App Extensions */,
 			);
 			name = "Embed App Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1119,8 +1050,7 @@
 			dstPath = "$(EXTENSIONS_FOLDER_PATH)";
 			dstSubfolderSpec = 16;
 			files = (
-				"E50000000000000000000001" ,
-				"AC1B4B8B71798ED91F5941C9" ,
+				E50000000000000000000001 /* ChavrusaChatTranslationProvider.appex in Embed ExtensionKit Extensions */,
 			);
 			name = "Embed ExtensionKit Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1813,6 +1743,15 @@
 			path = HanlinMiniAppsUITests/MiniAppsExternalModalLifetimeUITests.swift;
 			sourceTree = SOURCE_ROOT;
 		};
+		8DB406D08DA41E642ACB7F6F = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HanlinMiniAppsUITests/MiniAppsNativeScriptWindowUITests.swift; sourceTree = SOURCE_ROOT; };
+		A1B493CA26A1406FA702F001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HanlinMiniAppsUITests/MiniAppsNativeScriptPackageWindowUITests.swift; sourceTree = SOURCE_ROOT; };
+		A1B493CA26A1406FA702F002 = {isa = PBXBuildFile; fileRef = A1B493CA26A1406FA702F001; };
+		0F0C0D4423D193171AB03815 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/Downstream/HostServices/Core/HanlinMiniAppAssistantService.swift";
+			sourceTree = SOURCE_ROOT;
+		};
 		AC190000000000000000011E = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
@@ -1824,27 +1763,6 @@
 			"explicitFileType" = "wrapper.app-extension";
 			"includeInIndex" = "0";
 			"path" = "HanlinMiniAppsNotificationService.appex";
-			"sourceTree" = "BUILT_PRODUCTS_DIR";
-		};
-		AC1B367A3ABA28E34FD9506E = {
-			"isa" = "PBXFileReference";
-			"explicitFileType" = "wrapper.app-extension";
-			"includeInIndex" = "0";
-			"path" = "ChavrusaChatKeyboard.appex";
-			"sourceTree" = "BUILT_PRODUCTS_DIR";
-		};
-		AC1B747158E8B466D958BC91 = {
-			"isa" = "PBXFileReference";
-			"explicitFileType" = "wrapper.app-extension";
-			"includeInIndex" = "0";
-			"path" = "ChavrusaChatNotificationContent.appex";
-			"sourceTree" = "BUILT_PRODUCTS_DIR";
-		};
-		AC1BA3BF949880501062F21C = {
-			"isa" = "PBXFileReference";
-			"explicitFileType" = "wrapper.app-extension";
-			"includeInIndex" = "0";
-			"path" = "ChavrusaChatCameraCapture.appex";
 			"sourceTree" = "BUILT_PRODUCTS_DIR";
 		};
 		AC1CD38ECCBFC21EA49C84D4 = {
@@ -1899,7 +1817,7 @@
 		};
 		AC1A925C7D8DF5F78A43A2F9 = {
 			"isa" = "PBXFileReference";
-			"explicitFileType" = "wrapper.app-extension";
+			"explicitFileType" = "wrapper.extensionkit-extension";
 			"includeInIndex" = "0";
 			"path" = "HanlinMiniAppsCameraCapture.appex";
 			"sourceTree" = "BUILT_PRODUCTS_DIR";
@@ -1998,6 +1916,7 @@
 				"Downstream/AgentDiagnostics/AgentTokenUsage.swift" ,
 				"Downstream/AgentSkills/Analysis/BashSkillSyntaxAnalyzer.swift" ,
 				"Downstream/AgentSkills/Analysis/SkillSyntaxFindings.swift" ,
+				"Downstream/AgentSkills/AssistantCapabilitySession+Selections.swift" ,
 				"Downstream/AgentSkills/AssistantCapabilitySession.swift" ,
 				"Downstream/AgentSkills/AssistantToolExposurePlanner.swift" ,
 				"Downstream/AgentSkills/HanlinAISDKToolAdapter.swift" ,
@@ -2045,10 +1964,14 @@
 				"Downstream/ChatCore/HanlinConversationStreamProjection.swift" ,
 				"Downstream/ChatCore/HanlinDefaultChatPolicy.swift" ,
 				"Downstream/ChatCore/HanlinInlineToolError.swift" ,
+				"Downstream/ChatCore/HanlinModelPromptCachePreferences.swift" ,
 				"Downstream/ChatCore/HanlinNativeA2UIAcceptanceProvider.swift" ,
+				"Downstream/ChatCore/HanlinSystemPromptSections.swift" ,
 				"Downstream/ChatCore/HanlinToolApprovalScopeFactory.swift" ,
 				"Downstream/ChatCore/HanlinToolApprovalStore.swift" ,
 				"Downstream/ChatInput/HanlinComposerActionBridge.swift" ,
+				"Downstream/ChatInput/HanlinComposerCapabilities.swift" ,
+				"Downstream/ChatInput/HanlinComposerCapabilityPage.swift" ,
 				"Downstream/ChatInput/HanlinComposerPopupCoordinator.swift" ,
 				"Downstream/ChatInput/HanlinComposerPopupView.swift" ,
 				"Downstream/ChatInput/HanlinDetachedCapabilityChips.swift" ,
@@ -2065,6 +1988,7 @@
 				"Downstream/ChatInput/OrganizerDock/HanlinOrganizerDock.swift" ,
 				"Downstream/ChatInput/OrganizerDock/HanlinOrganizerDockState.swift" ,
 				"Downstream/ChatInput/OrganizerDock/HanlinPendingFirstTurn.swift" ,
+				"Downstream/ChatInput/OrganizerDock/HanlinSidebarReveal.swift" ,
 				"Downstream/ChatPresentation/A2UI/HanlinA2UIContentLimits.swift" ,
 				"Downstream/ChatPresentation/A2UI/HanlinA2UIFrameLifetime.swift" ,
 				"Downstream/ChatPresentation/A2UI/HanlinA2UIIngress.swift" ,
@@ -2134,6 +2058,7 @@
 				"Downstream/HostServices/Core/HanlinHostCallContext.swift" ,
 				"Downstream/HostServices/Core/HanlinHostServiceError.swift" ,
 				"Downstream/HostServices/Core/HanlinHostServicesBroker.swift" ,
+				"Downstream/HostServices/Core/HanlinMiniAppAssistantService.swift" ,
 				"Downstream/HostServices/Data/HanlinFileService.swift" ,
 				"Downstream/HostServices/Data/HanlinSQLiteHostAdapter.swift" ,
 				"Downstream/HostServices/Runtime/HanlinRuntimeBroker.swift" ,
@@ -2389,6 +2314,8 @@
 				"Downstream/Scripting/README.md" ,
 				"Downstream/ScriptingPlatform/HanlinAppleDeviceSnapshotProvider.swift" ,
 				"Downstream/ScriptingPlatform/HanlinInstalledMiniAppEntity.swift" ,
+				"Downstream/ScriptingPlatform/HanlinMiniAppAssistantAIService.swift" ,
+				"Downstream/ScriptingPlatform/HanlinMiniAppAssistantToolRuntime.swift" ,
 				"Downstream/ScriptingPlatform/HanlinMiniAppCaptureCoordinator.swift" ,
 				"Downstream/ScriptingPlatform/HanlinMiniAppCaptureInbox.swift" ,
 				"Downstream/ScriptingPlatform/HanlinMiniAppSpotlightIndex.swift" ,
@@ -2446,6 +2373,7 @@
 				"NativeAgentExtensions/ToolCatalog/NativeToolCatalogEntry.swift" ,
 				"NativeAgentExtensions/ToolRuntime/NativeTool.swift" ,
 				"NativeAgentExtensions/ToolRuntime/NativeToolResult.swift" ,
+				"NativeAgentExtensions/Tools/HanlinMiniAppAssistantToolExports.swift" ,
 				"NativeAgentExtensions/Tools/QuickCalculateTool.swift" ,
 				"NativeAgentExtensions/UI/NativeAssistantToolGroupSettingsView.swift" ,
 				"NativeAgentExtensions/UI/NativeUIBlock.swift" ,
@@ -2518,6 +2446,7 @@
 				"Services/ChatServices/AutomaticSearch/WebSearchResult.swift" ,
 				"Services/ChatServices/AutomaticSearch/YouKeylessSearchAdapter.swift" ,
 				"Services/ChatServices/CalendarService.swift" ,
+				"Services/ChatServices/CalendarToolSchema.swift" ,
 				"Services/ChatServices/CanvasServices.swift" ,
 				"Services/ChatServices/ChatTools.swift" ,
 				"Services/ChatServices/CodeServices.swift" ,
@@ -2543,6 +2472,7 @@
 				"Views/Components/ChatViewComponents.swift" ,
 				"Views/Components/ChatandFile.swift" ,
 				"Views/Components/DocumentPicker.swift" ,
+				"Views/Components/HanlinCalendarItemOpenButton.swift" ,
 				"Views/Components/HanlinHelpView.swift" ,
 				"Views/Components/ImagePicker.swift" ,
 				"Views/Components/KnowledgeWritingView.swift" ,
@@ -2591,30 +2521,6 @@
 				"HanlinMiniAppsNotificationService.entitlements",
 			);
 			"target" = "AC1AB2E6EF07D8BD19B35EDC";
-		};
-		AC1B0CCBCF90EA84050D6BD0 = {
-			"isa" = "PBXFileSystemSynchronizedBuildFileExceptionSet";
-			"membershipExceptions" = (
-				"Info.plist",
-				"ChavrusaChatKeyboard.entitlements",
-			);
-			"target" = "AC1B8C37E26C75C3B96E868B";
-		};
-		AC1B675F20EBA69AEF86F1FB = {
-			"isa" = "PBXFileSystemSynchronizedBuildFileExceptionSet";
-			"membershipExceptions" = (
-				"Info.plist",
-				"ChavrusaChatNotificationContent.entitlements",
-			);
-			"target" = "AC1BCE72E27DBDB88929C2DF";
-		};
-		AC1B7DCC0C87C39D7127F8F7 = {
-			"isa" = "PBXFileSystemSynchronizedBuildFileExceptionSet";
-			"membershipExceptions" = (
-				"Info.plist",
-				"ChavrusaChatCameraCapture.entitlements",
-			);
-			"target" = "AC1B139CFDB6BE78AE6CC203";
 		};
 		AC1A38C2CBF0EB3ECA0010C4 = {
 			"isa" = "PBXFileSystemSynchronizedBuildFileExceptionSet";
@@ -2731,30 +2637,6 @@
 			"path" = "HanlinMiniAppsExtensions/Notification";
 			"sourceTree" = "<group>";
 		};
-		AC1BF495C19B8E71C8549F3C = {
-			"isa" = "PBXFileSystemSynchronizedRootGroup";
-			"exceptions" = (
-				"AC1B0CCBCF90EA84050D6BD0",
-			);
-			"path" = "ChavrusaChatKeyboard";
-			"sourceTree" = "<group>";
-		};
-		AC1B2803797E6A94F11B9FBA = {
-			"isa" = "PBXFileSystemSynchronizedRootGroup";
-			"exceptions" = (
-				"AC1B675F20EBA69AEF86F1FB",
-			);
-			"path" = "ChavrusaChatNotificationContent";
-			"sourceTree" = "<group>";
-		};
-		AC1BE04BBB9228200F2697E5 = {
-			"isa" = "PBXFileSystemSynchronizedRootGroup";
-			"exceptions" = (
-				"AC1B7DCC0C87C39D7127F8F7",
-			);
-			"path" = "ChavrusaChatCameraCapture";
-			"sourceTree" = "<group>";
-		};
 		AC1A30ED03A568B5E7064298 = {
 			"isa" = "PBXFileSystemSynchronizedRootGroup";
 			"exceptions" = (
@@ -2817,7 +2699,6 @@
 				"AC1900000000000000000022" ,
 				"AC1900000000000000000023" ,
 				"AC1900000000000000000054" ,
-				"AC1900000000000000000064" ,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2918,7 +2799,7 @@
 				"AC1A18E8388907D5BA70D589",
 				"AC1A81E995779F79D4F7E3A2",
 				"AC1A6C96CE3730871961A620",
-				"AC1AB4E614188C6D43C40C0A",
+				"AC1A0413DFEAB7C80AD0169E",
 			);
 			"runOnlyForDeploymentPostprocessing" = "0";
 		};
@@ -2953,38 +2834,12 @@
 			);
 			"runOnlyForDeploymentPostprocessing" = "0";
 		};
-		AC1B8CAC64DD0155FFDFAA29 = {
-			"isa" = "PBXFrameworksBuildPhase";
-			"buildActionMask" = "2147483647";
-			files = (
-				"AC1900000000000000000026" ,
-				"AC1900000000000000000027" ,
-			);
-			"runOnlyForDeploymentPostprocessing" = "0";
-		};
-		AC1B05614CE7CB4BB59A8630 = {
-			"isa" = "PBXFrameworksBuildPhase";
-			"buildActionMask" = "2147483647";
-			files = (
-				"AC190000000000000000002A" ,
-				"AC190000000000000000002B" ,
-			);
-			"runOnlyForDeploymentPostprocessing" = "0";
-		};
-		AC1B712E4197F4A129425146 = {
-			"isa" = "PBXFrameworksBuildPhase";
-			"buildActionMask" = "2147483647";
-			files = (
-				"AC190000000000000000002E" ,
-			);
-			"runOnlyForDeploymentPostprocessing" = "0";
-		};
 		AC1AFF68852ADD79AEFA895E = {
 			"isa" = "PBXFrameworksBuildPhase";
 			"buildActionMask" = "2147483647";
 			"files" = (
-				"AC1A2E999503CFA4954FCD7E",
-				"AC1AFA7DF7862B7D6FF3375E",
+				"AC1A4C258A23CC3D8CFB687B",
+				"AC1AACDF4EB7AE0A653BB755",
 			);
 			"runOnlyForDeploymentPostprocessing" = "0";
 		};
@@ -2992,8 +2847,8 @@
 			"isa" = "PBXFrameworksBuildPhase";
 			"buildActionMask" = "2147483647";
 			"files" = (
-				"AC1AF1AA09FA328B4264AAB8",
-				"AC1AF3EF12BD00F87EAA97D8",
+				"AC1A411A28FDE788CD2B3BA2",
+				"AC1A5F85AD62A9301B4501F3",
 			);
 			"runOnlyForDeploymentPostprocessing" = "0";
 		};
@@ -3001,7 +2856,7 @@
 			"isa" = "PBXFrameworksBuildPhase";
 			"buildActionMask" = "2147483647";
 			"files" = (
-				"AC1AB54B41AD5E965FD0AFA3",
+				"AC1A49F7024032FF5375EC18",
 			);
 			"runOnlyForDeploymentPostprocessing" = "0";
 		};
@@ -3056,9 +2911,6 @@
 				"AC1AEC849494086A29AC7660" ,
 				"AC1A33D68C4056BE0A7A2B08" ,
 				"AC1AE93E557E12AD64B8088E" ,
-				"AC1BF495C19B8E71C8549F3C" ,
-				"AC1B2803797E6A94F11B9FBA" ,
-				"AC1BE04BBB9228200F2697E5" ,
 				"AC1A30ED03A568B5E7064298" ,
 				"AC1AFFBB562B6F443DCF2F7A" ,
 				"AC1AEDDEAE299E360927E6C1" ,
@@ -3083,9 +2935,6 @@
 				"AC1A7440D7F7BFC2A59D0385" ,
 				"AC1AB2CB7B93EA577E6BCD07" ,
 				"AC1A4E112E2B27FFB777C17B" ,
-				"AC1B367A3ABA28E34FD9506E" ,
-				"AC1B747158E8B466D958BC91" ,
-				"AC1BA3BF949880501062F21C" ,
 				"AC1A004C34E886F9789A91D4" ,
 				"AC1ACF2CB9BDADCFFA5BFC33" ,
 				"AC1A925C7D8DF5F78A43A2F9" ,
@@ -3104,6 +2953,7 @@
 				"F9061B29280C18C55699611D" ,
 				"F906889EE8DD5D2169D6158F" ,
 				"F93D6670699B3C28444E241B" ,
+				"0F0C0D4423D193171AB03815" ,
 				"F917CA751184E20BD6524A38" ,
 				"F989DEF1DBD097C985F528CE" ,
 				"F9243749B55B2307F654AFD9" ,
@@ -3206,15 +3056,7 @@
 			"buildConfigurationList" = "D7B6C3E52D50A55E004E3AD6";
 			"buildPhases" = ("A10000000000000000000051", "D7B6C3BD2D50A55D004E3AD6", "D7B6C3BE2D50A55D004E3AD6", "D7B6C3BF2D50A55D004E3AD6", "A10000000000000000000050", "D73E237E2D818F0300ACC644", "E50000000000000000000002", "D79AD5752DB545F9000646D4", );
 			"buildRules" = ();
-			dependencies = (
-				"D20000000000000000000060" ,
-				"E40000000000000000000060" ,
-				"E50000000000000000000060" ,
-				"E60000000000000000000060" ,
-				"AC1B520506CCD0E0F9AAFF71" ,
-				"AC1B7C4DB2FF221D2E7A7AB3" ,
-				"AC1BC2169EBA9E6B9D050B77" ,
-			);
+			"dependencies" = ("D20000000000000000000060", "E40000000000000000000060", "E50000000000000000000060", "E60000000000000000000060", );
 			"fileSystemSynchronizedGroups" = ("D7B6C3C32D50A55D004E3AD6", );
 			"name" = HanlinApp;
 			packageProductDependencies = (
@@ -3286,7 +3128,6 @@
 				"AC1900000000000000000044" ,
 				"AC1900000000000000000040" ,
 				"AC1900000000000000000050" ,
-				"AC1900000000000000000062" ,
 			);
 			productName = HanlinScriptingWidgets;
 			productReference = D20000000000000000000020 /* HanlinScriptingWidgets.appex */;
@@ -3563,77 +3404,6 @@
 			"productReference" = "AC1A4E112E2B27FFB777C17B";
 			"productType" = "com.apple.product-type.app-extension";
 		};
-		AC1B8C37E26C75C3B96E868B = {
-			"isa" = "PBXNativeTarget";
-			"buildConfigurationList" = "AC1B5655CE1E0AF513A97F0D";
-			"buildPhases" = (
-				"AC1BDB9439B942FC77FE8DF3",
-				"AC1B8CAC64DD0155FFDFAA29",
-				"AC1B50CE4BF178A81B0965E5",
-			);
-			"buildRules" = (
-			);
-			"dependencies" = (
-			);
-			"fileSystemSynchronizedGroups" = (
-				"AC1BF495C19B8E71C8549F3C",
-			);
-			"name" = "ChavrusaChatKeyboard";
-			packageProductDependencies = (
-				"AC1900000000000000000060" ,
-				"AC1900000000000000000040" ,
-			);
-			"productName" = "ChavrusaChatKeyboard";
-			"productReference" = "AC1B367A3ABA28E34FD9506E";
-			"productType" = "com.apple.product-type.app-extension";
-		};
-		AC1BCE72E27DBDB88929C2DF = {
-			"isa" = "PBXNativeTarget";
-			"buildConfigurationList" = "AC1B1E0814682810EB91A504";
-			"buildPhases" = (
-				"AC1BB55B3262E38A19ECCBA8",
-				"AC1B05614CE7CB4BB59A8630",
-				"AC1B4B19E625F06F744C2B63",
-			);
-			"buildRules" = (
-			);
-			"dependencies" = (
-			);
-			"fileSystemSynchronizedGroups" = (
-				"AC1B2803797E6A94F11B9FBA",
-			);
-			"name" = "ChavrusaChatNotificationContent";
-			packageProductDependencies = (
-				"AC1900000000000000000061" ,
-				"AC1900000000000000000040" ,
-			);
-			"productName" = "ChavrusaChatNotificationContent";
-			"productReference" = "AC1B747158E8B466D958BC91";
-			"productType" = "com.apple.product-type.app-extension";
-		};
-		AC1B139CFDB6BE78AE6CC203 = {
-			"isa" = "PBXNativeTarget";
-			"buildConfigurationList" = "AC1BFF625B9E7D895EB59ADD";
-			"buildPhases" = (
-				"AC1B588EB345AD79C5750B54",
-				"AC1B712E4197F4A129425146",
-				"AC1B22BF7CD435AC31CF6F04",
-			);
-			"buildRules" = (
-			);
-			"dependencies" = (
-			);
-			"fileSystemSynchronizedGroups" = (
-				"AC1BE04BBB9228200F2697E5",
-			);
-			"name" = "ChavrusaChatCameraCapture";
-			packageProductDependencies = (
-				"AC1900000000000000000062" ,
-			);
-			"productName" = "ChavrusaChatCameraCapture";
-			"productReference" = "AC1BA3BF949880501062F21C";
-			"productType" = "com.apple.product-type.extensionkit-extension";
-		};
 		AC1A9D0BD4FE0767C06C27EC = {
 			"isa" = "PBXNativeTarget";
 			"buildConfigurationList" = "AC1A2E0CA63379BC8806978C";
@@ -3788,9 +3558,6 @@
 				"AC1AF61019ACF70564084A0F" ,
 				"AC1AAB1214124A3513123C79" ,
 				"AC1AB2E6EF07D8BD19B35EDC" ,
-				"AC1B8C37E26C75C3B96E868B" ,
-				"AC1BCE72E27DBDB88929C2DF" ,
-				"AC1B139CFDB6BE78AE6CC203" ,
 				"AC1A9D0BD4FE0767C06C27EC" ,
 				"AC1A7D240E2DB977937226A0" ,
 				"AC1A7134E61D322FB5CC2B3A" ,
@@ -3913,27 +3680,6 @@
 			"runOnlyForDeploymentPostprocessing" = "0";
 		};
 		AC1A200F83C701AE3CFCA82E = {
-			"isa" = "PBXResourcesBuildPhase";
-			"buildActionMask" = "2147483647";
-			"files" = (
-			);
-			"runOnlyForDeploymentPostprocessing" = "0";
-		};
-		AC1B50CE4BF178A81B0965E5 = {
-			"isa" = "PBXResourcesBuildPhase";
-			"buildActionMask" = "2147483647";
-			"files" = (
-			);
-			"runOnlyForDeploymentPostprocessing" = "0";
-		};
-		AC1B4B19E625F06F744C2B63 = {
-			"isa" = "PBXResourcesBuildPhase";
-			"buildActionMask" = "2147483647";
-			"files" = (
-			);
-			"runOnlyForDeploymentPostprocessing" = "0";
-		};
-		AC1B22BF7CD435AC31CF6F04 = {
 			"isa" = "PBXResourcesBuildPhase";
 			"buildActionMask" = "2147483647";
 			"files" = (
@@ -4093,21 +3839,6 @@
 			"target" = "AC1AB2E6EF07D8BD19B35EDC";
 			"targetProxy" = "AC1A954FBEE716202B86FF2F";
 		};
-		AC1B520506CCD0E0F9AAFF71 = {
-			"isa" = "PBXTargetDependency";
-			"target" = "AC1B8C37E26C75C3B96E868B";
-			"targetProxy" = "AC1BA2BFDB20C7243E02F16F";
-		};
-		AC1B7C4DB2FF221D2E7A7AB3 = {
-			"isa" = "PBXTargetDependency";
-			"target" = "AC1BCE72E27DBDB88929C2DF";
-			"targetProxy" = "AC1B24A1C1D8284DF3D668FE";
-		};
-		AC1BC2169EBA9E6B9D050B77 = {
-			"isa" = "PBXTargetDependency";
-			"target" = "AC1B139CFDB6BE78AE6CC203";
-			"targetProxy" = "AC1BA3B5487FC2C3FA4D18A1";
-		};
 		AC1AE0B7B003B4FB5471D454 = {
 			"isa" = "PBXTargetDependency";
 			"target" = "AC1A9D0BD4FE0767C06C27EC";
@@ -4189,6 +3920,7 @@
 				"F93B6615FF3AA28B4EE9FB52" ,
 				"F91A2CD0E4C773FACD1057CC" ,
 				"F93292CE6C9A8178EBCFF431" ,
+				"2055B00D12EEBAA26EE85766" ,
 				"F978CD6315961BA5F213AA17" ,
 				"F937D1B81E0F6C9BDBC18F54" ,
 				"F9549CA14D22D01A0091E9F0" ,
@@ -4273,6 +4005,8 @@
 			"isa" = "PBXSourcesBuildPhase";
 			"buildActionMask" = "2147483647";
 			files = (
+				"0C3FDCCD259FF6F6E9905865",
+				"A1B493CA26A1406FA702F002",
 				"FD2B21070BBD04C64242ADD1" ,
 				"F927041F0B429D7A68AD6E86" ,
 				"AC4F02D6D50561F3F8BF1799" ,
@@ -4308,27 +4042,6 @@
 			"runOnlyForDeploymentPostprocessing" = "0";
 		};
 		AC1A38D284DE915B7FC5EA13 = {
-			"isa" = "PBXSourcesBuildPhase";
-			"buildActionMask" = "2147483647";
-			"files" = (
-			);
-			"runOnlyForDeploymentPostprocessing" = "0";
-		};
-		AC1BDB9439B942FC77FE8DF3 = {
-			"isa" = "PBXSourcesBuildPhase";
-			"buildActionMask" = "2147483647";
-			"files" = (
-			);
-			"runOnlyForDeploymentPostprocessing" = "0";
-		};
-		AC1BB55B3262E38A19ECCBA8 = {
-			"isa" = "PBXSourcesBuildPhase";
-			"buildActionMask" = "2147483647";
-			"files" = (
-			);
-			"runOnlyForDeploymentPostprocessing" = "0";
-		};
-		AC1B588EB345AD79C5750B54 = {
 			"isa" = "PBXSourcesBuildPhase";
 			"buildActionMask" = "2147483647";
 			"files" = (
@@ -4613,7 +4326,8 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "Hanlin AI";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
-				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Hanlin AI accesses your calendars only when you ask it to read or add an event.";
+				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Hanlin AI accesses your calendars only when you ask it to read or change your events.";
+				INFOPLIST_KEY_NSCalendarsWriteOnlyAccessUsageDescription = "Hanlin AI adds calendar events only when you ask it to.";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Hanlin AI accesses the camera only when you ask it to take a photo.";
 				INFOPLIST_KEY_NSContactsUsageDescription = "Hanlin AI accesses your contacts only when you ask it to find a person or use contact information for a feature you requested.";
 				INFOPLIST_KEY_NSFaceIDUsageDescription = "Hanlin AI uses Face ID only when you ask it to unlock or authorize a protected action in the app.";
@@ -4923,7 +4637,8 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "Hanlin AI";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
-				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Hanlin AI accesses your calendars only when you ask it to read or add an event.";
+				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Hanlin AI accesses your calendars only when you ask it to read or change your events.";
+				INFOPLIST_KEY_NSCalendarsWriteOnlyAccessUsageDescription = "Hanlin AI adds calendar events only when you ask it to.";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Hanlin AI accesses the camera only when you ask it to take a photo.";
 				INFOPLIST_KEY_NSContactsUsageDescription = "Hanlin AI accesses your contacts only when you ask it to find a person or use contact information for a feature you requested.";
 				INFOPLIST_KEY_NSFaceIDUsageDescription = "Hanlin AI uses Face ID only when you ask it to unlock or authorize a protected action in the app.";
@@ -5408,174 +5123,6 @@
 			};
 			"name" = "Release";
 		};
-		AC1B37B92DC1D0C1FD2B1F04 = {
-			"isa" = "XCBuildConfiguration";
-			"buildSettings" = {
-				"APPLICATION_EXTENSION_API_ONLY" = "YES";
-				"CODE_SIGN_ENTITLEMENTS" = "ChavrusaChatKeyboard/ChavrusaChatKeyboard.entitlements";
-				"CODE_SIGN_STYLE" = "Automatic";
-				"CURRENT_PROJECT_VERSION" = "1";
-				"DEVELOPMENT_TEAM" = "NA6HPWARQ2";
-				"GENERATE_INFOPLIST_FILE" = "YES";
-				"INFOPLIST_FILE" = "ChavrusaChatKeyboard/Info.plist";
-				"IPHONEOS_DEPLOYMENT_TARGET" = "27.0";
-				"LD_RUNPATH_SEARCH_PATHS" = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				"MARKETING_VERSION" = "0.7.3";
-				"PRODUCT_BUNDLE_IDENTIFIER" = "com.itorah.chavrusachat.keyboard";
-				"PRODUCT_NAME" = "$(TARGET_NAME)";
-				"SKIP_INSTALL" = "YES";
-				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
-				"SWIFT_APPROACHABLE_CONCURRENCY" = "YES";
-				"SWIFT_VERSION" = "6.0";
-				"TARGETED_DEVICE_FAMILY" = "1,2";
-				"PRODUCT_MODULE_NAME" = "ChavrusaChatKeyboardHost";
-			};
-			"name" = "Debug";
-		};
-		AC1BB08B2FC76EA39D6BB5CE = {
-			"isa" = "XCBuildConfiguration";
-			"buildSettings" = {
-				"APPLICATION_EXTENSION_API_ONLY" = "YES";
-				"CODE_SIGN_ENTITLEMENTS" = "ChavrusaChatKeyboard/ChavrusaChatKeyboard.entitlements";
-				"CODE_SIGN_STYLE" = "Automatic";
-				"CURRENT_PROJECT_VERSION" = "1";
-				"DEVELOPMENT_TEAM" = "NA6HPWARQ2";
-				"GENERATE_INFOPLIST_FILE" = "YES";
-				"INFOPLIST_FILE" = "ChavrusaChatKeyboard/Info.plist";
-				"IPHONEOS_DEPLOYMENT_TARGET" = "27.0";
-				"LD_RUNPATH_SEARCH_PATHS" = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				"MARKETING_VERSION" = "0.7.3";
-				"PRODUCT_BUNDLE_IDENTIFIER" = "com.itorah.chavrusachat.keyboard";
-				"PRODUCT_NAME" = "$(TARGET_NAME)";
-				"SKIP_INSTALL" = "YES";
-				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
-				"SWIFT_APPROACHABLE_CONCURRENCY" = "YES";
-				"SWIFT_VERSION" = "6.0";
-				"TARGETED_DEVICE_FAMILY" = "1,2";
-				"PRODUCT_MODULE_NAME" = "ChavrusaChatKeyboardHost";
-			};
-			"name" = "Release";
-		};
-		AC1B38A829FA5BD438388BD9 = {
-			"isa" = "XCBuildConfiguration";
-			"buildSettings" = {
-				"APPLICATION_EXTENSION_API_ONLY" = "YES";
-				"CODE_SIGN_ENTITLEMENTS" = "ChavrusaChatNotificationContent/ChavrusaChatNotificationContent.entitlements";
-				"CODE_SIGN_STYLE" = "Automatic";
-				"CURRENT_PROJECT_VERSION" = "1";
-				"DEVELOPMENT_TEAM" = "NA6HPWARQ2";
-				"GENERATE_INFOPLIST_FILE" = "YES";
-				"INFOPLIST_FILE" = "ChavrusaChatNotificationContent/Info.plist";
-				"IPHONEOS_DEPLOYMENT_TARGET" = "27.0";
-				"LD_RUNPATH_SEARCH_PATHS" = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				"MARKETING_VERSION" = "0.7.3";
-				"PRODUCT_BUNDLE_IDENTIFIER" = "com.itorah.chavrusachat.notification-content";
-				"PRODUCT_NAME" = "$(TARGET_NAME)";
-				"SKIP_INSTALL" = "YES";
-				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
-				"SWIFT_APPROACHABLE_CONCURRENCY" = "YES";
-				"SWIFT_VERSION" = "6.0";
-				"TARGETED_DEVICE_FAMILY" = "1,2";
-				"PRODUCT_MODULE_NAME" = "ChavrusaChatNotificationContentHost";
-			};
-			"name" = "Debug";
-		};
-		AC1B522F7A1AFD2E953C939D = {
-			"isa" = "XCBuildConfiguration";
-			"buildSettings" = {
-				"APPLICATION_EXTENSION_API_ONLY" = "YES";
-				"CODE_SIGN_ENTITLEMENTS" = "ChavrusaChatNotificationContent/ChavrusaChatNotificationContent.entitlements";
-				"CODE_SIGN_STYLE" = "Automatic";
-				"CURRENT_PROJECT_VERSION" = "1";
-				"DEVELOPMENT_TEAM" = "NA6HPWARQ2";
-				"GENERATE_INFOPLIST_FILE" = "YES";
-				"INFOPLIST_FILE" = "ChavrusaChatNotificationContent/Info.plist";
-				"IPHONEOS_DEPLOYMENT_TARGET" = "27.0";
-				"LD_RUNPATH_SEARCH_PATHS" = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				"MARKETING_VERSION" = "0.7.3";
-				"PRODUCT_BUNDLE_IDENTIFIER" = "com.itorah.chavrusachat.notification-content";
-				"PRODUCT_NAME" = "$(TARGET_NAME)";
-				"SKIP_INSTALL" = "YES";
-				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
-				"SWIFT_APPROACHABLE_CONCURRENCY" = "YES";
-				"SWIFT_VERSION" = "6.0";
-				"TARGETED_DEVICE_FAMILY" = "1,2";
-				"PRODUCT_MODULE_NAME" = "ChavrusaChatNotificationContentHost";
-			};
-			"name" = "Release";
-		};
-		AC1BEF191523A6D13ABBBF1E = {
-			"isa" = "XCBuildConfiguration";
-			"buildSettings" = {
-				"APPLICATION_EXTENSION_API_ONLY" = "YES";
-				"CODE_SIGN_ENTITLEMENTS" = "ChavrusaChatCameraCapture/ChavrusaChatCameraCapture.entitlements";
-				"CODE_SIGN_STYLE" = "Automatic";
-				"CURRENT_PROJECT_VERSION" = "1";
-				"DEVELOPMENT_TEAM" = "NA6HPWARQ2";
-				"GENERATE_INFOPLIST_FILE" = "YES";
-				"INFOPLIST_FILE" = "ChavrusaChatCameraCapture/Info.plist";
-				"IPHONEOS_DEPLOYMENT_TARGET" = "27.0";
-				"LD_RUNPATH_SEARCH_PATHS" = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				"MARKETING_VERSION" = "0.7.3";
-				"PRODUCT_BUNDLE_IDENTIFIER" = "com.itorah.chavrusachat.camera-capture";
-				"PRODUCT_NAME" = "$(TARGET_NAME)";
-				"SKIP_INSTALL" = "YES";
-				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
-				"SWIFT_APPROACHABLE_CONCURRENCY" = "YES";
-				"SWIFT_VERSION" = "6.0";
-				"TARGETED_DEVICE_FAMILY" = "1,2";
-				"PRODUCT_MODULE_NAME" = "ChavrusaChatCameraCaptureHost";
-			};
-			"name" = "Debug";
-		};
-		AC1B856244C038C3AC2FF832 = {
-			"isa" = "XCBuildConfiguration";
-			"buildSettings" = {
-				"APPLICATION_EXTENSION_API_ONLY" = "YES";
-				"CODE_SIGN_ENTITLEMENTS" = "ChavrusaChatCameraCapture/ChavrusaChatCameraCapture.entitlements";
-				"CODE_SIGN_STYLE" = "Automatic";
-				"CURRENT_PROJECT_VERSION" = "1";
-				"DEVELOPMENT_TEAM" = "NA6HPWARQ2";
-				"GENERATE_INFOPLIST_FILE" = "YES";
-				"INFOPLIST_FILE" = "ChavrusaChatCameraCapture/Info.plist";
-				"IPHONEOS_DEPLOYMENT_TARGET" = "27.0";
-				"LD_RUNPATH_SEARCH_PATHS" = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				"MARKETING_VERSION" = "0.7.3";
-				"PRODUCT_BUNDLE_IDENTIFIER" = "com.itorah.chavrusachat.camera-capture";
-				"PRODUCT_NAME" = "$(TARGET_NAME)";
-				"SKIP_INSTALL" = "YES";
-				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
-				"SWIFT_APPROACHABLE_CONCURRENCY" = "YES";
-				"SWIFT_VERSION" = "6.0";
-				"TARGETED_DEVICE_FAMILY" = "1,2";
-				"PRODUCT_MODULE_NAME" = "ChavrusaChatCameraCaptureHost";
-			};
-			"name" = "Release";
-		};
 		AC1AE6E1B24E7E44199A92F9 = {
 			"isa" = "XCBuildConfiguration";
 			"buildSettings" = {
@@ -5873,33 +5420,6 @@
 			"defaultConfigurationIsVisible" = "0";
 			"defaultConfigurationName" = "Release";
 		};
-		AC1B5655CE1E0AF513A97F0D = {
-			"isa" = "XCConfigurationList";
-			"buildConfigurations" = (
-				"AC1B37B92DC1D0C1FD2B1F04",
-				"AC1BB08B2FC76EA39D6BB5CE",
-			);
-			"defaultConfigurationIsVisible" = "0";
-			"defaultConfigurationName" = "Release";
-		};
-		AC1B1E0814682810EB91A504 = {
-			"isa" = "XCConfigurationList";
-			"buildConfigurations" = (
-				"AC1B38A829FA5BD438388BD9",
-				"AC1B522F7A1AFD2E953C939D",
-			);
-			"defaultConfigurationIsVisible" = "0";
-			"defaultConfigurationName" = "Release";
-		};
-		AC1BFF625B9E7D895EB59ADD = {
-			"isa" = "XCConfigurationList";
-			"buildConfigurations" = (
-				"AC1BEF191523A6D13ABBBF1E",
-				"AC1B856244C038C3AC2FF832",
-			);
-			"defaultConfigurationIsVisible" = "0";
-			"defaultConfigurationName" = "Release";
-		};
 		AC1A2E0CA63379BC8806978C = {
 			"isa" = "XCConfigurationList";
 			"buildConfigurations" = (
@@ -5940,7 +5460,7 @@
         C60000000000000000000003 /* XCRemoteSwiftPackageReference "hanlin-streaming-markdown" */ = {
             isa = XCRemoteSwiftPackageReference;
             repositoryURL = "https://github.com/davidpovarsky/hanlin-streaming-markdown";
-            requirement = { kind = revision; revision = 5cbb4b6c950051f98f02a0b0ae56756f5174a9b8; };
+            requirement = { kind = revision; revision = 33b9b65bd58200cc64eee382efb30cd0ae68eb83; };
         };
 		A10000000000000000000040 /* XCRemoteSwiftPackageReference "swift-sdk" */ = {
 			isa = XCRemoteSwiftPackageReference;

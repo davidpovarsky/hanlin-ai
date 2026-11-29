@@ -23,6 +23,7 @@ public struct CanvasData: Codable, Hashable, Sendable {
 
 @Model
 class ChatRecords {
+    var capabilityDraftData: Data? = nil
     /// Conversation-specific versioned presentation. Nil keeps the original default.
     var presentationAssignmentData: Data? = nil
     var id: UUID? = UUID()
@@ -32,6 +33,8 @@ class ChatRecords {
     var infoDescription: String?
     var lastEdited: Date = Date()
     var isPinned: Bool = false
+    /// Stops delayed automatic metadata from replacing an explicit user choice.
+    var metadataWasManuallyEdited: Bool = false
     var icon: String?                 // 存储图标名称
     var color: String?                // 颜色的名称
     var input: String? = ""           // 正在输入

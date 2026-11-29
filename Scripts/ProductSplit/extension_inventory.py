@@ -1,8 +1,7 @@
-"""Exact shipping targets shared by project generation and signing tools.
+"""Exact shipping targets shared by generation and signing.
 
-Keep the two app roles first and retain the established six role/environment
-names. Each extension belongs to one app; ExtensionKit is still an extension,
-not an additional app or an entitlement-sharing shortcut.
+The original ten role/bundle/environment/entitlement tuples are stable.
+Keyboard, notification content and locked capture ship only with MiniApps.
 """
 from dataclasses import dataclass
 
@@ -10,11 +9,18 @@ from dataclasses import dataclass
 @dataclass(frozen=True)
 class ExtensionSpec:
     key: str
-    ai_target: str
+    ai_target: str | None
     mini_target: str
     mini_folder: str
     suffix: str
     sdk_product: str
+
+    @property
+    def template_target(self):
+        if self.ai_target is not None:
+            return self.ai_target
+        return ("ChavrusaChatTranslationProvider" if self.key == "camera-capture"
+                else "ChavrusaChatNotificationService")
 
 
 EXTENSIONS = (
@@ -22,12 +28,12 @@ EXTENSIONS = (
     ExtensionSpec("share", "ChavrusaChatShare", "HanlinMiniAppsShare", "Share", "share", "HanlinShareExtensionUI"),
     ExtensionSpec("translation", "ChavrusaChatTranslationProvider", "HanlinMiniAppsTranslationProvider", "Translation", "translation-provider", "HanlinTranslationUI"),
     ExtensionSpec("notification", "ChavrusaChatNotificationService", "HanlinMiniAppsNotificationService", "Notification", "notification-service", "HanlinNotificationExtension"),
-    ExtensionSpec("keyboard", "ChavrusaChatKeyboard", "HanlinMiniAppsKeyboard", "Keyboard", "keyboard", "HanlinKeyboardUI"),
-    ExtensionSpec("notification-content", "ChavrusaChatNotificationContent", "HanlinMiniAppsNotificationContent", "NotificationContent", "notification-content", "HanlinNotificationContentUI"),
-    ExtensionSpec("camera-capture", "ChavrusaChatCameraCapture", "HanlinMiniAppsCameraCapture", "CameraCapture", "camera-capture", "HanlinCameraCaptureUI"),
+    ExtensionSpec("keyboard", None, "HanlinMiniAppsKeyboard", "Keyboard", "keyboard", "HanlinKeyboardUI"),
+    ExtensionSpec("notification-content", None, "HanlinMiniAppsNotificationContent", "NotificationContent", "notification-content", "HanlinNotificationContentUI"),
+    ExtensionSpec("camera-capture", None, "HanlinMiniAppsCameraCapture", "CameraCapture", "camera-capture", "HanlinCameraCaptureUI"),
 )
 NEW_EXTENSION_KEYS = frozenset({"keyboard", "notification-content", "camera-capture"})
-MINIAPPS_EXTENSIONS = tuple((s.mini_target, s.ai_target, s.mini_folder, s.suffix) for s in EXTENSIONS)
+MINIAPPS_EXTENSIONS = tuple((s.mini_target, s.template_target, s.mini_folder, s.suffix) for s in EXTENSIONS)
 APP_BUNDLES = {"ai": "com.itorah.chavrusachat", "miniapps": "com.itorah.hanlinminiapps"}
 
 
@@ -42,12 +48,16 @@ class SigningTarget:
 
 
 def _extension_signing(spec, owner):
+    if owner not in APP_BUNDLES or (owner == "ai" and spec.ai_target is None):
+        raise ValueError("Extension is not owned by the requested shipping app")
     mini = owner == "miniapps"
     target = spec.mini_target if mini else spec.ai_target
     folder = "HanlinMiniAppsExtensions/" + spec.mini_folder if mini else spec.ai_target
-    role = ("miniapps-" if mini else "") + spec.key
-    # Keep the original notification-service environment name.
-    suffix = "NOTIFICATION_SERVICE" if spec.key == "notification" else spec.key.upper().replace("-", "_")
+    # These underscore roles and suffix-derived environment names are already
+    # consumed by the existing MiniApps profile map and release workflow.
+    role = "miniapps_" + spec.suffix.replace("-", "_") if mini else spec.key
+    suffix = (spec.suffix.replace("-", "_").upper() if mini
+              else "NOTIFICATION_SERVICE" if spec.key == "notification" else spec.key.upper())
     environment = "APPLE_" + ("MINIAPPS_" if mini else "") + suffix + "_PROVISIONING_PROFILE_B64"
     return SigningTarget(role, owner, target, APP_BUNDLES[owner] + "." + spec.suffix,
                          environment, folder + "/" + target + ".entitlements")
@@ -58,8 +68,7 @@ SIGNING_TARGETS = (
     SigningTarget("ai", "ai", "HanlinApp", APP_BUNDLES["ai"], "APPLE_MAIN_PROVISIONING_PROFILE_B64", "AI_HLY/AI_HLY.entitlements"),
     SigningTarget("miniapps", "miniapps", "HanlinMiniApps", APP_BUNDLES["miniapps"], "APPLE_MINIAPPS_PROVISIONING_PROFILE_B64", "HanlinMiniAppsApp/HanlinMiniApps.entitlements"),
     *(_extension_signing(_specs[key], "ai") for key in ("share", "widgets", "translation", "notification")),
-    *(_extension_signing(spec, "miniapps") for spec in EXTENSIONS if spec.key not in NEW_EXTENSION_KEYS),
-    *(_extension_signing(spec, owner) for owner in ("ai", "miniapps") for spec in EXTENSIONS if spec.key in NEW_EXTENSION_KEYS),
+    *(_extension_signing(spec, "miniapps") for spec in EXTENSIONS),
 )
 ROLES = [(s.role, s.bundle, s.profile_environment, s.entitlements) for s in SIGNING_TARGETS]
 

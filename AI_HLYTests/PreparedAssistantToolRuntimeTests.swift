@@ -1,167 +1,230 @@
 import Foundation
+import HanlinMiniAppCore
+import HanlinNativeScriptRuntime
 import HanlinPlatformContracts
-import HanlinScriptCompiler
 import HanlinScriptContracts
 import HanlinScriptStore
 import Testing
 @testable import AI_Hanlin
 
-/// Shares the original serialized native-engine suite. These cases install real
-/// packages and use the live catalog, platform and Host request broker.
+/// Uses the same serialized native-engine suite and original MiniApp authoring
+/// producer as the SDK's request-owned acceptance. This separate route retains
+/// one dedicated program across calls; the Composer route keeps its own lifetime.
 @MainActor
 extension HanlinUnifiedHostServicesE2ETests {
     @Test func installedExpoAssistantToolReturnsTheActualHermesHandlerResult() async throws {
-        let root = FileManager.default.temporaryDirectory
-            .appending(path: "expo-assistant-tool-\(UUID().uuidString.lowercased())")
-        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
-        defer { try? FileManager.default.removeItem(at: root) }
-        let bundle = Bundle(for: HanlinExpoHostServicesAcceptanceTests.self)
-        let resources = try #require(bundle.url(forResource: "HostServicesProbe", withExtension: "bundle",
-                                                subdirectory: "Fixtures")
-            ?? bundle.url(forResource: "HostServicesProbe", withExtension: "bundle"))
-        let original = resources.appending(path: "ExpoSwiftUIProbeA.hanlinExpo")
-        let staged = try HanlinPackageCenter().stageAndInspect(sourceURL: original, stagingParent: root)
-        let manifestURL = staged.packageRoot.appending(path: "script.json")
-        let originalExecutable = try Data(contentsOf: staged.packageRoot.appending(path: "bundle.js"))
-        var manifest = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: manifestURL))
-                                    as? [String: Any])
-        let appID = "hanlin.assistant-expo-\(UUID().uuidString.lowercased())"
-        manifest["name"] = appID
-        manifest["hanlinAppID"] = appID
-        var actions = try #require(manifest["actions"] as? [[String: Any]])
-        for name in ["hostServicesEcho", "hostServicesFail"] {
-            let index = try #require(actions.firstIndex { $0["id"] as? String == name })
-            actions[index]["inputSchema"] = ["type": "object"]
-            actions[index]["outputSchema"] = ["type": "object"]
-        }
-        manifest["actions"] = actions
-        var entries = try #require(manifest["entrypoints"] as? [[String: Any]])
-        entries += ["hostServicesEcho", "hostServicesFail"].map {
-            ["id": "assistant.\($0)", "kind": "assistantTool",
-             "sourcePath": "bundle.js", "exportedSymbol": $0]
-        }
-        manifest["entrypoints"] = entries
-        try JSONSerialization.data(withJSONObject: manifest, options: [.sortedKeys]).write(to: manifestURL)
-        // Only declarations change in this owned staging directory; the original
-        // Metro output and its actual Host Services handler stay byte-identical.
-        #expect(try Data(contentsOf: staged.packageRoot.appending(path: "bundle.js")) == originalExecutable)
-        let archive = root.appending(path: "assistant-expo.scripting")
-        try HanlinScriptingPackageExporter().exportPackage(at: staged.packageRoot, to: archive)
-        try await withInstalledAssistantPackage(archive, appID: appID) { platform, installed in
-            let prepared = try await liveAssistantCatalog(platform: platform)
-            let echo = try assistantAlias(prepared, installed: installed.record.installedPackageID,
-                                          action: "hostServicesEcho")
-            let input = #"{"ordinal":41,"unicode":"שלום🙂","nested":[null,true]}"#
-            let executed = await prepared.execute(alias: echo, argumentsJSON: input,
-                                                  context: .init(localeIdentifier: "en"))
-            let result = try #require(executed)
-            #expect(result.outcome == .succeeded)
-            let value = try HanlinJSONValue.decodeCanonicalJSON(Data(result.modelText.utf8))
-            guard case let .object(reply) = value else {
-                Issue.record("The installed Hermes action did not return its real typed object")
-                return
-            }
-            #expect(reply["caller"] == .string("hanlin.host"))
-            #expect(reply["action"] == .string("hostServicesEcho"))
-            #expect(reply["parameters"] == (try HanlinJSONValue.decodeCanonicalJSON(Data(input.utf8))))
-            #expect(reply["computed"] == .integer(42))
-            #expect(reply["storageVerified"] == .bool(true))
-            #expect(reply["status"] == nil)
-            #expect(platform.activeApplicationID == installed.record.installedPackageID)
-            #expect(platform.activeExpoController != nil)
-            let fail = try assistantAlias(prepared, installed: installed.record.installedPackageID,
-                                          action: "hostServicesFail")
-            let failed = await prepared.execute(alias: fail, argumentsJSON: "{}",
-                                                context: .init(localeIdentifier: "en"))
-            let failure = try #require(failed)
-            #expect(failure.outcome == .failed)
-            #expect(failure.modelText.contains("HOST_SERVICES_EXPECTED_FAILURE:"))
-            await platform.setEnabled(false, for: installed.record.installedPackageID)
-            let stale = await prepared.execute(alias: echo, argumentsJSON: input,
-                                               context: .init(localeIdentifier: "en"))
-            #expect(try #require(stale).outcome == .failed)
-        }
+        try await exerciseStatefulPreparedAssistant(engine: "expo")
     }
 
     @Test func installedNativeScriptAssistantToolReturnsTheActualJavaScriptHandlerResult() async throws {
+        try await exerciseStatefulPreparedAssistant(engine: "nativescript")
+    }
+
+    private func exerciseStatefulPreparedAssistant(engine: String) async throws {
         let suffix = UUID().uuidString.lowercased()
-        let root = FileManager.default.temporaryDirectory.appending(path: "ns-assistant-tool-\(suffix)")
-        let source = root.appending(path: "Package")
-        let app = source.appending(path: "nativescript/app")
-        try FileManager.default.createDirectory(at: app, withIntermediateDirectories: true)
+        let nativeScript = engine == "nativescript"
+        let appID = "hanlin.prepared-assistant-\(engine)-\(suffix)"
+        let root = FileManager.default.temporaryDirectory.appending(path: appID)
         defer { try? FileManager.default.removeItem(at: root) }
-        let appID = "hanlin.assistant-native-\(suffix)"
-        let names = ["LookupText", "RejectText"]
+        let appEntry = nativeScript ? "nativescript/app/bundle.mjs" : "bundle.js"
+        let toolEntry = nativeScript ? "assistant/probe/bundle.mjs" : "assistant/probe/bundle.js"
+        let inputSchema: [String: Any] = [
+            "type": "object", "properties": [
+                "ordinal": ["type": "integer"], "unicode": ["type": "string"],
+                "nested": ["type": "array"]
+            ], "additionalProperties": false
+        ]
+        let actionRows: [[String: Any]] = [
+            ["id": "LookupText", "title": "Lookup", "summary": "Advance the real program counter",
+             "exportedSymbol": "advance", "inputSchema": inputSchema, "outputSchema": ["type": "object"]],
+            ["id": "LookupAgain", "title": "Lookup again", "summary": "Use the same declared program",
+             "exportedSymbol": "advance", "inputSchema": inputSchema, "outputSchema": ["type": "object"]],
+            ["id": "RejectText", "title": "Reject", "summary": "Return the real handler failure",
+             "exportedSymbol": "reject", "inputSchema": inputSchema, "outputSchema": ["type": "object"]],
+            ["id": "HoldText", "title": "Hold", "summary": "Acknowledge and await cancellation",
+             "exportedSymbol": "hold", "inputSchema": inputSchema, "outputSchema": ["type": "object"]]
+        ]
+        // No inter-app.share grant is manufactured. The generated assistant ABI
+        // is internal; the ordinary external broker remains a separate authority.
         let manifest: [String: Any] = [
             "name": appID, "version": "1.0.0", "hanlinAppID": appID,
-            "entry": "nativescript/app/bundle.mjs", "runInApp": true,
-            "hanlinRuntime": "hanlin-nativescript", "capabilities": ["inter-app.share"],
-            "entrypoints": names.map {
-                ["id": "assistant.\($0)", "kind": "assistantTool",
-                 "sourcePath": "nativescript/app/bundle.mjs", "exportedSymbol": $0]
-            },
-            "actions": names.map {
-                ["id": $0, "title": $0, "handler": "nativescript/app/bundle.mjs",
-                 "capability": "inter-app.share", "inputSchema": ["type": "object"],
-                 "outputSchema": ["type": "object"]] as [String: Any]
-            }
+            "entry": appEntry, "runInApp": true,
+            "hanlinRuntime": nativeScript ? "hanlin-nativescript" : "hanlin-expo",
+            "entrypoints": [[
+                "id": "assistant.tools", "kind": "assistantTool", "sourcePath": toolEntry,
+                "assistantTool": [
+                    "title": "Prepared assistant probe", "summary": "Execute the dedicated original program",
+                    "actions": actionRows,
+                    "configuration": ["panels": [[
+                        "id": "scope", "title": "Scope", "fields": [[
+                            "key": "scope", "title": "Scope", "kind": "text",
+                            "required": true, "defaultValue": "prepared-default"
+                        ]]
+                    ]]]
+                ]
+            ]]
         ]
-        try JSONSerialization.data(withJSONObject: manifest, options: [.sortedKeys])
-            .write(to: source.appending(path: "script.json"))
-        try Data(#"{"name":"prepared-assistant-native","type":"module","main":"bundle.mjs","hanlinRuntime":"hanlin-nativescript","dependencies":{"@nativescript/core":"9.1.4"}}"#.utf8)
-            .write(to: app.appending(path: "package.json"))
-        try Data(#"""
-        const bridge = HanlinNativeServicesBridge.activeSessionBridge();
-        if (!bridge) throw new Error('No actual NativeScript Host bridge');
-        let counter = 40;
-        bridge.registerRequestHandlerCapabilityHandler('LookupText', 'inter-app.share', (caller, json, reply) => {
-          counter += 1;
-          const parameters = JSON.parse(json);
-          reply(JSON.stringify({source:'actual-native-js-handler', caller, parameters, counter,
-                                computed:parameters.ordinal + 1}), null);
-        });
-        bridge.registerRequestHandlerCapabilityHandler('RejectText', 'inter-app.share', (caller, json, reply) => {
-          reply(null, 'ASSISTANT_NATIVE_EXPECTED_FAILURE');
-        });
-        """#.utf8).write(to: app.appending(path: "bundle.mjs"))
-        let archive = root.appending(path: "assistant-native.scripting")
-        try HanlinScriptingPackageExporter().exportPackage(at: source, to: archive)
+        let appSource: String
+        let transportImport: String
+        let markStarted: String
+        if nativeScript {
+            appSource = #"""
+                import { Application, Label } from "@nativescript/core";
+                (globalThis as unknown as { assistantAppSourceLoads: number }).assistantAppSourceLoads = 1;
+                Application.run({create: () => { const label = new Label(); label.text = "Foreground only"; return label; }});
+                """#
+            transportImport = #"import { File } from "@nativescript/core";"#
+            markStarted = """
+                const bridge = (globalThis as unknown as {
+                  HanlinNativeServicesBridge: {activeSessionBridge(): {stateDirectory(): string}}
+                }).HanlinNativeServicesBridge.activeSessionBridge();
+                File.fromPath(bridge.stateDirectory() + "/assistant-hold").writeTextSync("ready");
+                """
+        } else {
+            appSource = #"""
+                import React from "react";
+                import { AppRegistry, Text } from "react-native";
+                (globalThis as unknown as { assistantAppSourceLoads: number }).assistantAppSourceLoads = 1;
+                AppRegistry.registerComponent("main", () => () => React.createElement(Text, null, "Foreground only"));
+                """#
+            transportImport = #"import { hostServices } from "@hanlin/expo-ui";"#
+            markStarted = #"await hostServices.writeFile("assistant-hold", new Uint8Array([1]), "state");"#
+        }
+        let sourceMarker = nativeScript ? "actual-native-js-handler" : "actual-hermes-js-handler"
+        let failureMarker = nativeScript ? "ASSISTANT_NATIVE_EXPECTED_FAILURE" : "HOST_SERVICES_EXPECTED_FAILURE:dedicated"
+        let toolSource = """
+            \(transportImport)
+            type Args = { ordinal?: number; unicode?: string; nested?: unknown[] };
+            type Context = { configuration: {scope: string}; actionID: string; caller: string };
+            let counter = 40;
+            export function advance(parameters: Args, context: Context) {
+              counter += 1;
+              return {source: "\(sourceMarker)", caller: context.caller, parameters, counter,
+                computed: (parameters.ordinal ?? 41) + 1, actionID: context.actionID,
+                configuration: context.configuration,
+                appSourceLoads: (globalThis as unknown as {assistantAppSourceLoads?: number}).assistantAppSourceLoads ?? 0};
+            }
+            export function reject(_parameters: Args, _context: Context): never {
+              throw new Error("\(failureMarker)");
+            }
+            export async function hold(_parameters: Args, _context: Context): Promise<never> {
+              \(markStarted)
+              return new Promise<never>(() => {});
+            }
+            """
+        let authoring: [String: Any] = [
+            "schemaVersion": 1, "engine": engine, "entry": "index.ts", "tsconfig": "tsconfig.json",
+            "assistantTools": ["assistant.tools": "assistant.ts"]
+        ]
+        var compiler: [String: Any] = ["strict": true]
+        if !nativeScript {
+            compiler["skipLibCheck"] = false
+            compiler["lib"] = ["ES2023"]
+        }
+        var tsconfig: [String: Any] = ["compilerOptions": compiler, "include": ["*.ts"]]
+        if !nativeScript { tsconfig["extends"] = "expo/tsconfig.base" }
+        let files: [[String: String]] = [
+            ["path": "script.json", "content": try preparedFixtureJSON(manifest)],
+            ["path": "package.json", "content": try preparedFixtureJSON([
+                "name": appID, "version": "1.0.0", "private": true, "type": "module"])],
+            ["path": "tsconfig.json", "content": try preparedFixtureJSON(tsconfig)],
+            ["path": "hanlin.authoring.json", "content": try preparedFixtureJSON(authoring)],
+            ["path": "index.ts", "content": appSource], ["path": "assistant.ts", "content": toolSource]
+        ]
+        let written = await MiniAppAuthoringTool(operation: .write).execute(
+            argumentsJSON: try preparedFixtureJSON(["project_path": root.path, "files": files]),
+            context: .init(localeIdentifier: "en"))
+        try #require(written.outcome == .succeeded, Comment(rawValue: written.modelText))
+        let built = await MiniAppAuthoringTool(operation: .build).execute(
+            argumentsJSON: try preparedFixtureJSON(["engine": engine, "project_path": root.path]),
+            context: .init(localeIdentifier: "en"))
+        try #require(built.outcome == .succeeded, Comment(rawValue: built.modelText))
+        let report = try JSONDecoder().decode(HanlinMiniAppAuthoringReport.self, from: Data(built.modelText.utf8))
+        let archive = URL(fileURLWithPath: try #require(report.archivePath))
         try await withInstalledAssistantPackage(archive, appID: appID) { platform, installed in
+            let bindings = try installed.preparedAssistantTools()
+            #expect(bindings.count == 4)
+            #expect(bindings.first(where: { $0.actionID.rawValue == "LookupText" })?.exportedSymbol == "advance")
+            #expect(bindings.first(where: { $0.actionID.rawValue == "LookupAgain" })?.exportedSymbol == "advance")
+            #expect(!installed.grantedCapabilities.contains { $0.rawValue == "inter-app.share" })
+            #expect(try installed.appDescriptor().actions.isEmpty)
             let prepared = try await liveAssistantCatalog(platform: platform)
-            let lookup = try assistantAlias(prepared, installed: installed.record.installedPackageID,
-                                            action: "LookupText")
             let input = #"{"ordinal":41,"unicode":"שלום🙂","nested":[null,true]}"#
-            for count in [Int64(41), Int64(42)] {
-                let executed = await prepared.execute(alias: lookup, argumentsJSON: input,
+            for (action, count) in [("LookupText", Int64(41)), ("LookupAgain", Int64(42))] {
+                let alias = try assistantAlias(prepared, installed: installed.record.installedPackageID, action: action)
+                let executed = await prepared.execute(alias: alias, argumentsJSON: input,
                                                       context: .init(localeIdentifier: "en"))
                 let result = try #require(executed)
-                #expect(result.outcome == .succeeded)
+                #expect(result.outcome == .succeeded, Comment(rawValue: result.modelText))
                 let value = try HanlinJSONValue.decodeCanonicalJSON(Data(result.modelText.utf8))
                 guard case let .object(reply) = value else {
-                    Issue.record("The installed NativeScript handler did not return its real typed object")
+                    Issue.record("The installed original engine did not return its real typed handler result")
                     return
                 }
-                #expect(reply["source"] == .string("actual-native-js-handler"))
+                #expect(reply["source"] == .string(sourceMarker))
                 #expect(reply["caller"] == .string("hanlin.host"))
                 #expect(reply["parameters"] == (try HanlinJSONValue.decodeCanonicalJSON(Data(input.utf8))))
                 #expect(reply["computed"] == .integer(42))
                 #expect(reply["counter"] == .integer(count))
+                #expect(reply["actionID"] == .string(action))
+                #expect(reply["configuration"] == .object(["scope": .string("prepared-default")]))
+                #expect(reply["appSourceLoads"] == .integer(0))
                 #expect(reply["status"] == nil)
             }
             #expect(platform.activeApplicationID == installed.record.installedPackageID)
-            #expect(platform.activeNativeScriptController != nil)
-            let reject = try assistantAlias(prepared, installed: installed.record.installedPackageID,
-                                            action: "RejectText")
-            let rejected = await prepared.execute(alias: reject, argumentsJSON: "{}",
+            if nativeScript {
+                #expect(platform.activeNativeScriptController != nil)
+            } else {
+                #expect(platform.activeExpoController != nil)
+            }
+            let artifact = try #require(platform.activeArtifactURL(for: installed))
+            #expect(platform.activePreparedAssistantApplicationRoot?.standardizedFileURL ==
+                artifact.appending(path: "source/assistant/probe").standardizedFileURL)
+            let reject = try assistantAlias(prepared, installed: installed.record.installedPackageID, action: "RejectText")
+            let rejected = await prepared.execute(alias: reject, argumentsJSON: input,
                                                   context: .init(localeIdentifier: "en"))
             let failure = try #require(rejected)
             #expect(failure.outcome == .failed)
-            #expect(failure.modelText.contains("ASSISTANT_NATIVE_EXPECTED_FAILURE"))
+            #expect(failure.modelText.contains(failureMarker))
+
+            let hold = try assistantAlias(prepared, installed: installed.record.installedPackageID, action: "HoldText")
+            let running = Task { @MainActor in
+                await prepared.execute(alias: hold, argumentsJSON: input, context: .init(localeIdentifier: "en"))
+            }
+            do {
+                let dataStore = try HanlinMiniAppDataStore(root: HanlinMiniAppDataStore.applicationSupportRoot())
+                let deadline = ContinuousClock.now + .seconds(45)
+                while try await dataStore.read(appID: installed.appID, area: .state, path: "assistant-hold") == nil {
+                    try #require(ContinuousClock.now < deadline, "The real assistant handler did not acknowledge entry")
+                    try await Task.sleep(for: .milliseconds(25))
+                }
+                running.cancel()
+                let cancelled = try #require(await running.value)
+                #expect(cancelled.outcome == .cancelled)
+            } catch {
+                running.cancel()
+                _ = await running.value
+                throw error
+            }
+            let lookup = try assistantAlias(prepared, installed: installed.record.installedPackageID, action: "LookupText")
+            let resumed = try #require(await prepared.execute(alias: lookup, argumentsJSON: input,
+                                                              context: .init(localeIdentifier: "en")))
+            #expect(resumed.outcome == .succeeded, Comment(rawValue: resumed.modelText))
+            let resumedValue = try HanlinJSONValue.decodeCanonicalJSON(Data(resumed.modelText.utf8))
+            guard case let .object(resumedReply) = resumedValue else {
+                Issue.record("The original program did not return after cancellation")
+                return
+            }
+            #expect(resumedReply["counter"] == .integer(43))
             await platform.setEnabled(false, for: installed.record.installedPackageID)
             let stale = await prepared.execute(alias: lookup, argumentsJSON: input,
                                                context: .init(localeIdentifier: "en"))
             #expect(try #require(stale).outcome == .failed)
         }
+    }
+
+    private func preparedFixtureJSON(_ value: [String: Any]) throws -> String {
+        String(decoding: try JSONSerialization.data(withJSONObject: value, options: [.sortedKeys]), as: UTF8.self)
     }
 
     private func withInstalledAssistantPackage(
@@ -171,6 +234,7 @@ extension HanlinUnifiedHostServicesE2ETests {
         let platform = HanlinScriptingPlatform.shared
         await platform.restore()
         #expect(platform.bootstrapError == nil)
+        try #require(platform.activeApplicationID == nil, "The serialized fixture must own an idle foreground runtime.")
         try #require(!platform.installedPackages.contains { $0.appID.rawValue == appID })
         await platform.importPackage(from: archive)
         try #require(platform.canInstallPreview,
@@ -179,7 +243,6 @@ extension HanlinUnifiedHostServicesE2ETests {
         let installed = try #require(platform.installedPackages.first { $0.appID.rawValue == appID })
         do {
             try #require(installed.enabled)
-            try #require(installed.preparedAssistantTools().count == 2)
             try await body(platform, installed)
         } catch {
             platform.dismissActiveApplication()
@@ -192,8 +255,6 @@ extension HanlinUnifiedHostServicesE2ETests {
     }
 
     private func liveAssistantCatalog(platform: HanlinScriptingPlatform) async throws -> AssistantToolBridge.PreparedTools {
-        // The live adapter's production dispatcher remains unchanged: this case
-        // does not inject a broker handler or replace either native engine.
         let adapter = try await HanlinPreparedAssistantToolAdapter.live(platform: platform)
         let authority = try HanlinCanonicalToolAuthority.build(nativeSources: [], mcpTools: [],
                                                                scriptSources: adapter.canonicalSources())

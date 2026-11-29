@@ -103,6 +103,17 @@ public protocol HanlinHostIntegration: Sendable {
     func open(_ destination: HanlinHostDestination) async throws -> HanlinHostNavigationResult
 }
 
+/// Optional completion boundary for hosts whose native worker can outlive an
+/// execute() result, including a receipt delivered before its native lease ends.
+/// The SDK also joins this boundary at normal EOF without requesting cancellation.
+/// Cancellation remains a request, never rollback.
+/// Implementations wait for the ORIGINAL worker and return only its original
+/// scoped metadata receipt. They must remain callable after account revocation;
+/// draining grants no authority to read, write, navigate or retry in a new scope.
+public protocol HanlinHostCancellationDrainSource: HanlinHostIntegration {
+    func drainCancelledInvocation(_ invocation: HanlinToolInvocationID) async -> HanlinHostExecutionResult?
+}
+
 public protocol HanlinHostPermissionService: Sendable {
     func request(_ request: HanlinPermissionRequest) async throws -> HanlinPermissionDecision
     func effectivePermission(for request: HanlinPolicyEvaluationRequest) async throws -> HanlinEffectivePermission

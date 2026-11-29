@@ -23,12 +23,22 @@ enum ScriptWidgetExecutionCancellation: String, Equatable {
 
 /// Cross-queue cancellation is synchronized by lock; callbacks run after unlock.
 final class ScriptWidgetExecutionSession: @unchecked Sendable {
+    static let maximumConcurrentNetworkRequests = 8
+    static let maximumTotalNetworkRequests = 32
+
+    static let maximumDataQueries = 8
+
     let id = UUID()
     let callbackQueue = DispatchQueue(label: "ScriptWidget.ExecutionCallbacks", qos: .userInitiated)
     private let lock = NSLock()
     private var tasks: [ObjectIdentifier: URLSessionTask] = [:]
     private var serviceNetworkRequests: Set<UUID> = []
     private var cancellationHandlers: [UUID: () -> Void] = [:]
+    private final class WeakPromiseDelivery {
+        weak var value: ScriptWidgetPromiseDelivery?
+        init(_ value: ScriptWidgetPromiseDelivery) { self.value = value }
+    }
+    private var promiseDeliveries: [ObjectIdentifier: WeakPromiseDelivery] = [:]
     private(set) var totalDataQueries = 0
     private(set) var totalNetworkRequests = 0
     private(set) var cancellation: ScriptWidgetExecutionCancellation?
@@ -42,7 +52,7 @@ final class ScriptWidgetExecutionSession: @unchecked Sendable {
     func registerDataQuery() -> Bool {
         lock.lock()
         defer { lock.unlock() }
-        guard cancellation == nil else { return false }
+        guard cancellation == nil, totalDataQueries < Self.maximumDataQueries else { return false }
         totalDataQueries += 1
         return true
     }
@@ -50,7 +60,9 @@ final class ScriptWidgetExecutionSession: @unchecked Sendable {
     func register(_ task: URLSessionTask) -> Bool {
         lock.lock()
         defer { lock.unlock() }
-        guard cancellation == nil else { return false }
+        guard cancellation == nil,
+              tasks.count + serviceNetworkRequests.count < Self.maximumConcurrentNetworkRequests,
+              totalNetworkRequests < Self.maximumTotalNetworkRequests else { return false }
         tasks[ObjectIdentifier(task)] = task
         totalNetworkRequests += 1
         return true
@@ -58,7 +70,8 @@ final class ScriptWidgetExecutionSession: @unchecked Sendable {
 
     func registerServiceNetworkRequest() -> UUID? {
         lock.lock(); defer { lock.unlock() }
-        guard cancellation == nil else { return nil }
+        guard cancellation == nil, tasks.count + serviceNetworkRequests.count < Self.maximumConcurrentNetworkRequests,
+              totalNetworkRequests < Self.maximumTotalNetworkRequests else { return nil }
         let id = UUID(); serviceNetworkRequests.insert(id); totalNetworkRequests += 1; return id
     }
 
@@ -75,7 +88,7 @@ final class ScriptWidgetExecutionSession: @unchecked Sendable {
     /// Native read queries share the execution's cancellation lifetime.
     func registerCancellation(_ handler: @escaping () -> Void) -> UUID? {
         lock.lock(); defer { lock.unlock() }
-        guard cancellation == nil else { return nil }
+        guard cancellation == nil, cancellationHandlers.count < Self.maximumDataQueries else { return nil }
         let id = UUID()
         cancellationHandlers[id] = handler
         return id
@@ -84,6 +97,20 @@ final class ScriptWidgetExecutionSession: @unchecked Sendable {
     func completeCancellation(_ id: UUID) {
         lock.lock(); defer { lock.unlock() }
         cancellationHandlers.removeValue(forKey: id)
+    }
+
+    /// Promise lifetime is independent of the existing native-query quota.
+    /// Weak entries permit cancellation without keeping finished operations alive.
+    func registerPromiseDelivery(_ delivery: ScriptWidgetPromiseDelivery) -> Bool {
+        lock.lock(); defer { lock.unlock() }
+        guard cancellation == nil else { return false }
+        promiseDeliveries[ObjectIdentifier(delivery)] = WeakPromiseDelivery(delivery)
+        return true
+    }
+
+    func completePromiseDelivery(_ delivery: ScriptWidgetPromiseDelivery) {
+        lock.lock(); defer { lock.unlock() }
+        promiseDeliveries.removeValue(forKey: ObjectIdentifier(delivery))
     }
 
     func cancel(_ reason: ScriptWidgetExecutionCancellation) {
@@ -95,10 +122,13 @@ final class ScriptWidgetExecutionSession: @unchecked Sendable {
         cancellation = reason
         let activeTasks = Array(tasks.values)
         let handlers = Array(cancellationHandlers.values)
+        let deliveries = promiseDeliveries.values.compactMap(\.value)
         tasks.removeAll()
         serviceNetworkRequests.removeAll()
         cancellationHandlers.removeAll()
+        promiseDeliveries.removeAll()
         lock.unlock()
+        deliveries.forEach { $0.cancel() }
         activeTasks.forEach { $0.cancel() }
         handlers.forEach { $0() }
     }

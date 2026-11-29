@@ -12,13 +12,14 @@ let package = Package(
         .library(name: "HanlinPresentationKit", targets: ["HanlinPresentationKit"]),
         .library(name: "HanlinRichUI", targets: ["HanlinRichUI"]),
         .library(name: "HanlinChatUI", targets: ["HanlinChatUI"]),
+        .library(name: "HanlinChatPresentation", targets: ["HanlinChatPresentation"]),
         .library(name: "HanlinA2UI", targets: ["HanlinA2UI"]),
         .library(name: "HanlinMiniAppsUI", targets: ["HanlinMiniAppsUI"])
     ],
     dependencies: [
         .package(path: "../HanlinPlatform"),
         .package(url: "https://github.com/davidpovarsky/hanlin-streaming-markdown",
-                 revision: "5cbb4b6c950051f98f02a0b0ae56756f5174a9b8"),
+                 revision: "33b9b65bd58200cc64eee382efb30cd0ae68eb83"),
         .package(url: "https://github.com/a2ui-project/a2ui",
                  revision: "3ed9601862ecc78027e20ac80ad8b1b98a5d9079"),
         .package(url: "https://github.com/scinfu/SwiftSoup",
@@ -32,6 +33,7 @@ let package = Package(
             .product(name: "HanlinPlatformContracts", package: "HanlinPlatform")
         ]),
         .target(name: "HanlinPresentationKit"),
+        .target(name: "HanlinChatPresentation"),
         .target(name: "HanlinAgentActivityCore", dependencies: [
             "HanlinPresentationKit", "HanlinLocalization",
             .product(name: "HanlinPlatformContracts", package: "HanlinPlatform")
@@ -42,6 +44,7 @@ let package = Package(
         .target(name: "HanlinRichUI", dependencies: ["HanlinPresentationKit", "HanlinLocalization"],
                 resources: [.copy("Resources/OpenUI")]),
         .target(name: "HanlinChatUI", dependencies: ["HanlinPresentationKit", "HanlinRichUI", "HanlinLocalization",
+                .product(name: "HanlinPlatformContracts", package: "HanlinPlatform"),
                 .product(name: "SwiftStreamingMarkdown", package: "hanlin-streaming-markdown",
                          condition: .when(platforms: [.iOS]))],
                 resources: [
@@ -59,9 +62,12 @@ let package = Package(
             .product(name: "BasicCatalogSwiftUI", package: "a2ui"),
             .product(name: "SwiftSoup", package: "SwiftSoup")
         ]),
+        .testTarget(name: "HanlinAgentActivityCoreTests",
+                    dependencies: ["HanlinAgentActivityCore", "HanlinPresentationKit"]),
         .testTarget(name: "HanlinLocalizationTests", dependencies: ["HanlinLocalization"]),
         .testTarget(name: "HanlinChatUITests", dependencies: ["HanlinChatUI"]),
-        .testTarget(name: "HanlinPresentationKitTests", dependencies: ["HanlinPresentationKit"])
+        .testTarget(name: "HanlinPresentationKitTests", dependencies: ["HanlinPresentationKit"]),
+        .testTarget(name: "HanlinChatPresentationTests", dependencies: ["HanlinChatPresentation"])
     ],
     swiftLanguageModes: [.v6]
 )
