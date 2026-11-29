@@ -44,8 +44,18 @@ class ScriptWidgetElementTagButton {
                 builder(command, AnyView(buttonLabel(element: element, context: context)))
                     .modifier(ScriptWidgetAttributeGeneralModifier(element, context))
             } else if let intent = try? HanlinGenericWidgetActionIntent(command: command) {
-                Button(intent: intent) { buttonLabel(element: element, context: context) }
-                    .modifier(ScriptWidgetAttributeGeneralModifier(element, context))
+                if context.actionContext.presentation != nil || context.actionContext.environment["liveActivity"] == .bool(true) {
+                    Button(intent: intent) { buttonLabel(element: element, context: context) }
+                        .modifier(ScriptWidgetAttributeGeneralModifier(element, context))
+                } else if let widgetIntent = try? HanlinWidgetExtensionActionIntent(wrapping: intent) {
+                    Button(intent: widgetIntent) { buttonLabel(element: element, context: context) }
+                        .modifier(ScriptWidgetAttributeGeneralModifier(element, context))
+                } else {
+                    Button(action: {}) { buttonLabel(element: element, context: context) }
+                        .disabled(true)
+                        .accessibilityHint("Widget action is unavailable")
+                        .modifier(ScriptWidgetAttributeGeneralModifier(element, context))
+                }
             }
         } else {
             Button(action: {}) { buttonLabel(element: element, context: context) }

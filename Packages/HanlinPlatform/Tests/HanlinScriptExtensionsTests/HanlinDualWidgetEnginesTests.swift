@@ -1450,6 +1450,112 @@ struct HanlinDualWidgetEnginesTests {
         #expect(selectable.contains(where: { $0.isDefault }))
         #expect(selectable.contains(where: { $0.variantName == "A1 Variant" && !$0.isDefault }))
     }
+
+    @MainActor @Test
+    func widgetExtensionIntentsPreserveInstalledCallbacksAndValues() async throws {
+        let expo = try await InstalledFixture("Hanlin-Expo-Widget-Counter.hanlinExpo")
+        defer { expo.remove() }
+        let original = try HanlinExpoWidgetsViewRenderer.actionIntent(target: "increment", context: expo.context())
+        let widget = try HanlinWidgetExtensionActionIntent(wrapping: original)
+        let forwarded = try widget.validatedIntent()
+        #expect(widget.commandJSON == original.commandJSON)
+        #expect(forwarded.commandJSON == original.commandJSON)
+        let command = try JSONDecoder().decode(HanlinWidgetActionCommand.self, from: Data(forwarded.commandJSON.utf8))
+        let originalCommand = try JSONDecoder().decode(HanlinWidgetActionCommand.self, from: Data(original.commandJSON.utf8))
+        #expect(command == originalCommand)
+        _ = try HanlinWidgetActionExecutor.perform(command, store: expo.store)
+        #expect(try expo.values()["count"] == .integer(8))
+
+        let script = try await InstalledFixture("Hanlin-ScriptWidget-Actions.scripting")
+        defer { script.remove() }
+        let context = try script.context()
+        let named = HanlinWidgetActionCommand(context: context, actionID: "sync", nonce: "widget-extension-action")
+        let scriptOriginal = try HanlinGenericWidgetActionIntent(command: named)
+        let scriptWidget = try HanlinWidgetExtensionActionIntent(wrapping: scriptOriginal)
+        let scriptForwarded = try scriptWidget.validatedIntent()
+        #expect(scriptForwarded.commandJSON == scriptOriginal.commandJSON)
+        let scriptCommand = try JSONDecoder().decode(HanlinWidgetActionCommand.self, from: Data(scriptForwarded.commandJSON.utf8))
+        #expect(scriptCommand == named)
+        #expect(try HanlinWidgetActionExecutor.perform(scriptCommand, store: script.store).applied)
+        #expect(try script.values()["syncCount"] == .integer(1))
+        #expect(try !HanlinWidgetActionExecutor.perform(scriptCommand, store: script.store).applied)
+        #expect(try script.values()["syncCount"] == .integer(1))
+
+        let toggleCommand = HanlinWidgetActionCommand(context: context, actionID: "backup", desiredValue: false)
+        let toggleOriginal = try HanlinSetWidgetValueIntent(command: toggleCommand, value: false)
+        var toggle = try HanlinSetExtensionWidgetValueIntent(wrapping: toggleOriginal)
+        for value in [true, true, false, false] {
+            // App Intents may restore the intended Boolean after initialization.
+            toggle.value = value
+            let forwardedToggle = try toggle.validatedIntent()
+            #expect(forwardedToggle.commandJSON == toggleOriginal.commandJSON)
+            #expect(forwardedToggle.value == value)
+        }
+    }
+
+    @Test
+    func widgetExtensionIntentsRejectNonWidgetAndRestoredInvalidParameters() async throws {
+        let identity = Identity(installedPackageID: try .init(validating: "installed.widget-intent"),
+                                packageID: try .init(validating: "package.widget-intent"),
+                                generation: 1, entrypointID: "widget")
+        func context(engine: HanlinWidgetEngine = .expo, environment: [String: HanlinValue] = [:],
+                     presentation: HanlinNativePresentationRequest? = nil) -> HanlinWidgetActionContext {
+            .init(identity: identity, engine: engine, artifactSHA256: String(repeating: "a", count: 64),
+                  family: "systemMedium", environment: environment, presentation: presentation)
+        }
+        let environments: [[String: HanlinValue]] = [[:], ["liveActivity": .bool(false)]]
+        for engine in [HanlinWidgetEngine.expo, .scriptwidget] {
+            for environment in environments {
+                let command = HanlinWidgetActionCommand(context: context(engine: engine, environment: environment),
+                                                       actionID: "local")
+                _ = try HanlinWidgetExtensionActionIntent(wrapping: .init(command: command))
+                _ = try HanlinSetExtensionWidgetValueIntent(wrapping: .init(command: command, value: false))
+            }
+        }
+        var rejected = [
+            context(engine: .legacy),
+            context(environment: ["liveActivity": .bool(true)]),
+            context(environment: ["liveActivity": .string("false")]),
+            context(environment: ["liveActivity": .null])
+        ]
+        for kind in [HanlinNativePresentationKind.snippet, .translationUI, .keyboard, .notificationUI] {
+            rejected.append(context(presentation: .init(identity: identity, kind: kind)))
+        }
+        for context in rejected {
+            let command = HanlinWidgetActionCommand(context: context, actionID: "local")
+            let original = try HanlinGenericWidgetActionIntent(command: command)
+            let originalToggle = try HanlinSetWidgetValueIntent(command: command, value: true)
+            #expect(throws: HanlinWidgetActionError.invalidIdentity) {
+                _ = try HanlinWidgetExtensionActionIntent(wrapping: original)
+            }
+            #expect(throws: HanlinWidgetActionError.invalidIdentity) {
+                _ = try HanlinSetExtensionWidgetValueIntent(wrapping: originalToggle)
+            }
+            // Exercise the real entry points with parameters restored by the OS,
+            // so initializer-only validation cannot admit a different context.
+            var restored = HanlinWidgetExtensionActionIntent()
+            restored.commandJSON = original.commandJSON
+            await #expect(throws: HanlinWidgetActionError.invalidIdentity) {
+                _ = try await restored.perform()
+            }
+            var restoredToggle = HanlinSetExtensionWidgetValueIntent()
+            restoredToggle.commandJSON = originalToggle.commandJSON
+            restoredToggle.value = true
+            await #expect(throws: HanlinWidgetActionError.invalidIdentity) {
+                _ = try await restoredToggle.perform()
+            }
+        }
+        var oversized = HanlinWidgetExtensionActionIntent()
+        oversized.commandJSON = String(repeating: " ", count: 256 * 1_024 + 1)
+        await #expect(throws: HanlinWidgetActionError.invalidIdentity) {
+            _ = try await oversized.perform()
+        }
+        var malformed = HanlinSetExtensionWidgetValueIntent()
+        malformed.commandJSON = "{"
+        await #expect(throws: DecodingError.self) {
+            _ = try await malformed.perform()
+        }
+    }
 }
 
 private let inventory = HanlinCompatibilityInventory(baselineID: "widget-tests", baselineDigest: String(repeating: "a", count: 64), symbols: [])
