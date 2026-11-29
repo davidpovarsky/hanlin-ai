@@ -263,11 +263,15 @@ jobs:
           if [ "$PAIRED_PRODUCT_ACCEPTANCE" = 'true' ] && [ "$PAIRED_TEST_SCOPE" = 'miniapp_complete' ]; then
             if [ "$SIGNED_RELEASE_ARCHIVES" = 'true' ]; then
               test -z "$HOST_PROOF_RUN_ID"
+              test -z "$FOREGROUND_PROOF_RUN_ID"
             else
               # Version 2 reuses actual Host tests; current SDK/archive validation remains fresh.
               test "$HOST_PROOF_MODE" = 'host179-v2'
+              if [ -n "$FOREGROUND_PROOF_RUN_ID" ]; then
+                test -n "$HOST_PROOF_RUN_ID"
+                test "$PAIRED_PROOF_REUSE_REQUIRED" = 'true'
+              fi
             fi
-            test -z "$FOREGROUND_PROOF_RUN_ID"
           fi
       - name: Validate requested signing preflight scope
         if: ${{ inputs.signing_preflight_only }}
