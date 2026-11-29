@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: portable authoring round-trips original Hanlin catalog and UTF8 prose
+ok 1 - portable authoring round-trips original Hanlin catalog and UTF8 prose
+  ---
+  duration_ms: 10.087666
+  type: 'test'
+  ...
+# Subtest: same identity retains independent control state while never accepting stored grants
+ok 2 - same identity retains independent control state while never accepting stored grants
+  ---
+  duration_ms: 6.58025
+  type: 'test'
+  ...
+# Subtest: foreign identity and future schema reject without rewriting the supplied document
+ok 3 - foreign identity and future schema reject without rewriting the supplied document
+  ---
+  duration_ms: 4.800459
+  type: 'test'
+  ...
+# Subtest: UUID case and JSON dictionary ordering do not change identity or catalog references
+ok 4 - UUID case and JSON dictionary ordering do not change identity or catalog references
+  ---
+  duration_ms: 2.815916
+  type: 'test'
+  ...
+# Subtest: bounds count UTF8 bytes and preserve the callers draft on failure
+ok 5 - bounds count UTF8 bytes and preserve the callers draft on failure
+  ---
+  duration_ms: 3.899791
+  type: 'test'
+  ...
+# Subtest: fence budget respects ordinary examples and actual rich parts
+ok 6 - fence budget respects ordinary examples and actual rich parts
+  ---
+  duration_ms: 4.574125
+  type: 'test'
+  ...
+# Subtest: catalog and render target mismatches reject before host mutation
+ok 7 - catalog and render target mismatches reject before host mutation
+  ---
+  duration_ms: 5.183583
+  type: 'test'
+  ...
+# Subtest: explicit same-app recurrence copy receives a separate identity and independent state
+ok 8 - explicit same-app recurrence copy receives a separate identity and independent state
+  ---
+  duration_ms: 3.123583
+  type: 'test'
+  ...
+# Subtest: human fallback replaces current-value suffix across edits and reopening without technical IDs
+ok 9 - human fallback replaces current-value suffix across edits and reopening without technical IDs
+  ---
+  duration_ms: 7.269875
+  type: 'test'
+  ...
+# Subtest: fallback truncation is Unicode-safe while full source and state stay intact
+ok 10 - fallback truncation is Unicode-safe while full source and state stay intact
+  ---
+  duration_ms: 20.109667
+  type: 'test'
+  ...
+# Subtest: fallback UTF8 boundaries reject damaged projections
+ok 11 - fallback UTF8 boundaries reject damaged projections
+  ---
+  duration_ms: 3.965959
+  type: 'test'
+  ...
+# Subtest: actual Swift projected document reopens through the original portable helper unchanged
+ok 12 - actual Swift projected document reopens through the original portable helper unchanged
+  ---
+  duration_ms: 1.968416
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 247.144875

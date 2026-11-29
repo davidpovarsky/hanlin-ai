@@ -1,0 +1,37 @@
+Building for debugging...
+[2 / 7] HanlinPresentationKitTests-product
+[4 / 9] HanlinPresentationKitTests-product
+[8 / 12] HanlinPresentationKitTests-product
+[10 / 12] HanlinPresentationKitTests-product
+Build complete! (3,05 secs)
+Test Suite 'All tests' started at 2026-11-29 18:47:28.876.
+Test Suite 'All tests' passed at 2026-11-29 18:47:28.878.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Test richDocumentHostActionsReturnOriginalTypedEventWithoutNewAuthority() started.
+◇ Test richDocumentMatchesPortableFixtureAndRoundTripsOriginalSnapshot() started.
+◇ Test richDocumentBoundsCountUTF8AndNeverTruncateSourceOrState() started.
+◇ Test richDocumentOriginalStateStorePersistsEditsAndPreservesSiblingFields() started.
+◇ Test richDocumentExportsActualAuthoringProgramsForOriginalUpstreamRuntime() started.
+◇ Test richDocumentRejectsInvalidUnicodeFallbackBoundaryAndCountsDisclosureState() started.
+◇ Test richDocumentFriendlyTemplatesUseOriginalCatalogAndIsolatedFieldNames() started.
+◇ Test richDocumentFallbackBudgetsRetainFullStateAndValidUnicode() started.
+◇ Test richDocumentDuplicateRebindsActionsWithoutSharingMutableState() started.
+◇ Test richDocumentAuthoringEscapesUserInputAndRejectsInvalidLinksAndCharts() started.
+◇ Test richDocumentFallbackReflectsEditedValuesWithoutAccumulationOrTechnicalIDs() started.
+◇ Test richDocumentRejectsUnknownFutureVersionBeforeCurrentSchemaDecoding() started.
+✔ Test richDocumentAuthoringEscapesUserInputAndRejectsInvalidLinksAndCharts() passed after 0.002 seconds.
+✔ Test richDocumentRejectsUnknownFutureVersionBeforeCurrentSchemaDecoding() passed after 0.002 seconds.
+✔ Test richDocumentDuplicateRebindsActionsWithoutSharingMutableState() passed after 0.003 seconds.
+✔ Test richDocumentBoundsCountUTF8AndNeverTruncateSourceOrState() passed after 0.005 seconds.
+✔ Test richDocumentExportsActualAuthoringProgramsForOriginalUpstreamRuntime() passed after 0.006 seconds.
+✔ Test richDocumentOriginalStateStorePersistsEditsAndPreservesSiblingFields() passed after 0.006 seconds.
+✔ Test richDocumentHostActionsReturnOriginalTypedEventWithoutNewAuthority() passed after 0.006 seconds.
+✔ Test richDocumentMatchesPortableFixtureAndRoundTripsOriginalSnapshot() passed after 0.007 seconds.
+✔ Test richDocumentFriendlyTemplatesUseOriginalCatalogAndIsolatedFieldNames() passed after 0.007 seconds.
+✔ Test richDocumentFallbackReflectsEditedValuesWithoutAccumulationOrTechnicalIDs() passed after 0.010 seconds.
+✔ Test richDocumentFallbackBudgetsRetainFullStateAndValidUnicode() passed after 0.014 seconds.
+✔ Test richDocumentRejectsInvalidUnicodeFallbackBoundaryAndCountsDisclosureState() passed after 0.016 seconds.
+✔ Test run with 12 tests in 0 suites passed after 0.016 seconds.

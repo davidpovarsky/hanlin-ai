@@ -1,0 +1,26 @@
+{
+  "results": [
+    {
+      "name": "projection-swift-test",
+      "command": [
+        "/usr/bin/swift",
+        "test",
+        "--jobs",
+        "4"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "projection-portable-test",
+      "command": [
+        "/opt/homebrew/bin/node",
+        "--test",
+        "Scripts/SDK/tests/rich_document.test.mjs"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "finished": 1795974449.607564,
+  "sizeKiB": "420364\t/Users/m1/builds/hanlin-rich-document-proof-20261129\n",
+  "freeAfter": "Filesystem   1024-blocks      Used Available Capacity iused    ifree %iused  Mounted on\n/dev/disk3s5   482797652 427199944   9614356    98% 6510946 96143560    6%   /System/Volumes/Data\n"
+}

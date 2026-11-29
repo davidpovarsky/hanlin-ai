@@ -1,0 +1,40 @@
+{
+  "base": "c25904047894839275792e01c722d5b27cfadce4",
+  "files": [
+    {
+      "source": "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/HanlinRichDocument.swift",
+      "destination": "Sources/HanlinPresentationKit/HanlinRichDocument.swift",
+      "sha256": "f9e05ab6d282cf11efa56b887f32d3f2f25ff5a599550019dd0868acb3263d66"
+    },
+    {
+      "source": "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/HanlinRichDocumentTemplates.swift",
+      "destination": "Sources/HanlinPresentationKit/HanlinRichDocumentTemplates.swift",
+      "sha256": "146113b4995de2dd1ad183c062e5304d3771cb88de2da591e06eeeb394a5e2bf"
+    },
+    {
+      "source": "Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/HanlinRichDocumentTests.swift",
+      "destination": "Tests/HanlinPresentationKitTests/HanlinRichDocumentTests.swift",
+      "sha256": "9721c1383a7811c152e67038cd944a52b1b1ac05e99d769abb2d6e8e270c3cf1"
+    },
+    {
+      "source": "Scripts/SDK/rich_document.mjs",
+      "destination": "Scripts/SDK/rich_document.mjs",
+      "sha256": "1555c98ec07be074b8abb0402bc3dd6e2414d4e0b80f5e585310cfb3fa511eca"
+    },
+    {
+      "source": "Scripts/SDK/tests/rich_document.test.mjs",
+      "destination": "Scripts/SDK/tests/rich_document.test.mjs",
+      "sha256": "37b916d7b5834597db2c422d7a656223cd670cb2ff398fbff93d18b422783fe6"
+    },
+    {
+      "source": "Scripts/SDK/Fixtures/RichDocument/catalog-template.json",
+      "destination": "Scripts/SDK/Fixtures/RichDocument/catalog-template.json",
+      "sha256": "4eec4a3d3e8c719a95ee19d6ff568d7be595160e1596984ec1d720a879b34f9c"
+    },
+    {
+      "source": "Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/Fixtures/rich-document-v1.json",
+      "destination": "Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/Fixtures/rich-document-v1.json",
+      "sha256": "983100b40cadfb264aa3dd1285c39aa98c2a78014c470c823ce530a50a69e419"
+    }
+  ]
+}

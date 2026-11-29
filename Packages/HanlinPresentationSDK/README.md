@@ -367,3 +367,38 @@ copies must be pinned and mechanically verified against this original source.
 The exact-source Foundation and original-runtime proof is recorded in
 `docs/agent-sdk/evidence/rich-documents-20261129`. Native consumer compilation,
 real UI acceptance and release evidence remain separate gates.
+
+
+### Human fallbacks after interactive edits
+
+`try document.updatingSnapshot(snapshot)` returns a complete normalized document.
+It keeps original source and typed field state intact, updates `plainText` with
+current human values, and preserves the original human summary as a prefix. An
+optional `plainTextBaseBytes` UTF-8 boundary identifies that prefix, so repeated
+edits and JSON reopening replace the generated suffix rather than accumulating
+old values. Technical field keys, component type tags and row IDs are omitted.
+The generated suffix is bounded by both the plain-text and complete-document byte
+limits; an ellipsis may shorten that summary while the full source/state remain
+unchanged. The decoder validates that the optional boundary ends on valid UTF-8.
+Older version-1 documents do not need this optional field.
+
+`HanlinRichDocumentView` performs this normalization for original field callbacks.
+The manual editor also normalizes insertion and prose edits. A host replacing
+source/summary through AI or MCP should normalize before deriving its existing
+plain description, search text, or opted-in notification content:
+
+```swift
+draft.source = newSource
+draft.plainText = newHumanSummary // Explicitly starts a new summary prefix.
+if resetState { draft.snapshot.values = [:] } // Only when explicitly requested.
+let normalized = try draft.updatingSnapshot(draft.snapshot)
+let richJSON = try normalized.encodedJSON()
+let fallback = normalized.plainText
+```
+
+`encodedJSON()` remains a validating codec; it does not silently mutate a host's
+draft. In the portable original SDK, `createRichDocument` normalizes retained
+state automatically and `projectRichDocumentState(document, values?)` handles
+explicit state updates. A requested reset passes no previous document to the
+factory, or reprojects after clearing its state. Normalizing a saved snapshot
+never invokes an action, query or tool.

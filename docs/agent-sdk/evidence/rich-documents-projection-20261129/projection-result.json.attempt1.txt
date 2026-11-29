@@ -1,0 +1,17 @@
+{
+  "results": [
+    {
+      "name": "projection-swift-test",
+      "command": [
+        "/usr/bin/swift",
+        "test",
+        "--jobs",
+        "4"
+      ],
+      "exitCode": 1
+    }
+  ],
+  "finished": 1795974334.276767,
+  "sizeKiB": "419780\t/Users/m1/builds/hanlin-rich-document-proof-20261129\n",
+  "freeAfter": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk3s5   482797652 425849160  10965140    98% 6479753 109651400    6%   /System/Volumes/Data\n"
+}
