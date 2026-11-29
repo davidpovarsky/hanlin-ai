@@ -48,17 +48,48 @@ final class OpenUIBridgeModel {
     var tree: PresentationValue?
     var height: CGFloat = 1
     var error: String?
+    var nativeInput = OpenUINativeInputState()
     @ObservationIgnored weak var webView: WKWebView?
+    @ObservationIgnored private var commandTail: Task<Void, Never>?
+    @ObservationIgnored private var commandID: UUID?
+
+    func value(for field: String, fallback: PresentationValue?) -> PresentationValue? {
+        nativeInput.value(for: field, fallback: fallback)
+    }
+
+    func beginGeneration() {
+        nativeInput.beginGeneration()
+        tree = nil
+        error = nil
+    }
+
+    func disconnect(_ view: WKWebView) {
+        guard webView === view else { return }
+        commandTail?.cancel()
+        webView = nil
+    }
 
     func field(_ id: String, value: PresentationValue) {
-        invoke("window.hanlinOpenUI.field(id, value)", arguments: ["id": id, "value": value.bridgeObject])
+        let sequence = nativeInput.write(value, for: id)
+        invoke("window.hanlinOpenUI.field(id, value, generation, editSequence)", arguments: [
+            "id": id, "value": value.bridgeObject, "generation": nativeInput.generation, "editSequence": sequence,
+        ])
     }
-    func action(_ id: String) { invoke("return window.hanlinOpenUI.action(id)", arguments: ["id": id]) }
-    private func invoke(_ script: String, arguments: [String: Any]) {
-        Task { @MainActor [weak self] in
-            guard let self, let webView else { return }
+    func action(_ id: String) {
+        invoke("window.hanlinOpenUI.action(id, generation)", arguments: ["id": id, "generation": nativeInput.generation])
+    }
+    func invoke(_ script: String, arguments: [String: Any]) {
+        let previous = commandTail
+        let generation = nativeInput.generation
+        let id = UUID()
+        commandID = id
+        commandTail = Task { @MainActor [weak self] in
+            await previous?.value
+            guard let self else { return }
+            defer { if commandID == id { commandTail = nil; commandID = nil } }
+            guard !Task.isCancelled, generation == nativeInput.generation, let webView else { return }
             do { _ = try await webView.callAsyncJavaScript(script, arguments: arguments, in: nil, contentWorld: .page) }
-            catch { self.error = error.localizedDescription }
+            catch { if generation == nativeInput.generation { self.error = error.localizedDescription } }
         }
     }
 }
@@ -100,7 +131,7 @@ private struct OpenUIWebRuntime {
         coordinator.update(view)
     }
     static func dismantleWebView(_ view: WKWebView, coordinator: Coordinator) {
-        coordinator.invalidate()
+        coordinator.invalidate(view)
         view.configuration.userContentController.removeScriptMessageHandler(forName: "hanlinOpenUI", contentWorld: .page)
         view.stopLoading(); view.navigationDelegate = nil
     }
@@ -108,48 +139,92 @@ private struct OpenUIWebRuntime {
     @MainActor final class Coordinator: NSObject, WKScriptMessageHandlerWithReply, WKNavigationDelegate {
         var parent: OpenUIWebRuntime
         var ready = false
+        var invalidated = false
         var lastInput: Data?
+        var sourcePart: MessageRichPart?
+        var sourceState: ObjectIdentifier?
+        var updateSequence = 0
         var pending: [UUID: Task<Void, Never>] = [:]
         init(parent: OpenUIWebRuntime) { self.parent = parent }
-        func invalidate() { for task in pending.values { task.cancel() }; pending.removeAll(); ready = false }
+        func invalidate(_ view: WKWebView) {
+            for task in pending.values { task.cancel() }
+            pending.removeAll()
+            ready = false
+            invalidated = true
+            parent.runtime.disconnect(view)
+        }
 
         func update(_ view: WKWebView) {
             guard ready else { return }
-            let input: [String: PresentationValue] = [
+            if sourcePart != parent.part || sourceState != ObjectIdentifier(parent.state) {
+                sourcePart = parent.part
+                sourceState = ObjectIdentifier(parent.state)
+                lastInput = nil
+                updateSequence = 0
+                parent.runtime.beginGeneration()
+            }
+            var input: [String: PresentationValue] = [
                 "program": .string(parent.program), "complete": .bool(parent.part.isComplete),
                 "target": .string(parent.target.rawValue), "state": .object(parent.state.values),
                 "catalogID": .string(parent.part.catalogVersions.last?.key ?? "openui.original@1"),
                 "direction": .string(parent.layoutDirection == .rightToLeft ? "rtl" : "ltr"),
                 "locale": .string(parent.locale.identifier),
+                "generation": .number(Double(parent.runtime.nativeInput.generation)),
+                "acknowledgedEditSequence": .number(Double(parent.runtime.nativeInput.acknowledgedEditSequence)),
             ]
             let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
             guard let data = try? encoder.encode(input), data != lastInput else { return }
             lastInput = data
-            Task { @MainActor [weak self] in
-                guard let self, ready else { return }
-                do { _ = try await view.callAsyncJavaScript("document.documentElement.dir = input.direction; document.documentElement.lang = input.locale; window.hanlinOpenUI.update(input)",
-                    arguments: ["input": PresentationValue.object(input).bridgeObject], in: nil, contentWorld: .page) }
-                catch { if ready { parent.runtime.error = error.localizedDescription } }
-            }
+            updateSequence += 1
+            input["updateSequence"] = .number(Double(updateSequence))
+            parent.runtime.invoke("document.documentElement.dir = input.direction; document.documentElement.lang = input.locale; window.hanlinOpenUI.update(input)",
+                arguments: ["input": PresentationValue.object(input).bridgeObject])
         }
 
         func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage,
                                    replyHandler: @escaping @MainActor @Sendable (Any?, String?) -> Void) {
             guard message.frameInfo.isMainFrame, let body = message.body as? [String: Any],
                   let kind = body["kind"] as? String else { replyHandler(nil, "Invalid bridge message"); return }
+            guard !invalidated, ready || kind == "ready" else { replyHandler(nil, "Presentation closed"); return }
             do {
                 switch kind {
                 case "ready": ready = true; if let view = parent.runtime.webView { update(view) }
                 case "height":
                     if let height = body["height"] as? Double, height.isFinite, height > 0,
                        abs(parent.runtime.height - height) > 0.5 { parent.runtime.height = height }
-                case "tree": parent.runtime.tree = try PresentationValue.bridgeValue(body["tree"] ?? NSNull())
+                case "tree":
+                    let tree = try PresentationValue.bridgeValue(body["tree"] ?? NSNull())
+                    guard let generation = body["generation"] as? Int,
+                          let editSequence = body["editSequence"] as? Int,
+                          let eventSequence = body["eventSequence"] as? Int,
+                          parent.runtime.nativeInput.acceptTree(generation: generation,
+                            editSequence: editSequence, eventSequence: eventSequence) else {
+                        replyHandler(NSNull(), nil); return
+                    }
+                    parent.runtime.tree = tree
                 case "state":
                     let next = try PresentationValue.bridgeValue(body["state"] ?? [:]).object ?? [:]
                     let previous = try PresentationValue.bridgeValue(body["previous"] ?? [:]).object ?? [:]
+                    if parent.target == .swiftui {
+                        guard let generation = body["generation"] as? Int,
+                              let editSequence = body["editSequence"] as? Int,
+                              let eventSequence = body["eventSequence"] as? Int,
+                              parent.runtime.nativeInput.acceptState(generation: generation,
+                                editSequence: editSequence, eventSequence: eventSequence) else {
+                            replyHandler(NSNull(), nil); return
+                        }
+                    }
                     parent.state.mergeRendererState(next, previous: previous)
-                case "error": parent.runtime.error = body["message"] as? String
+                    if parent.target == .swiftui, let view = parent.runtime.webView { update(view) }
+                case "error":
+                    if let generation = body["generation"] as? Int,
+                       generation != parent.runtime.nativeInput.generation { replyHandler(NSNull(), nil); return }
+                    parent.runtime.error = body["message"] as? String
                 case "tool", "action":
+                    if parent.target == .swiftui,
+                       body["generation"] as? Int != parent.runtime.nativeInput.generation {
+                        replyHandler(nil, "Presentation replaced"); return
+                    }
                     let parameters = try PresentationValue.bridgeValue(body).object ?? [:]
                     let action = PresentationAction(identity: parent.part.identity, partID: parent.part.id,
                         name: kind, parameters: parameters)
