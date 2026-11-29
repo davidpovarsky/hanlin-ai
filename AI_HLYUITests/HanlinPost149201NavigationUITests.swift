@@ -208,6 +208,7 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         editor.tap()
         editor.typeText(draft)
         attachWindowState(hebrew ? "post149201-keyboard-and-composer-he" : "post149201-keyboard-and-composer-en")
+        assertWindowFilled("hanlin-root-content")
 
         openSidebar()
         tap("hanlin-settings-tab")

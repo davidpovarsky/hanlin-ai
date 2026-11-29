@@ -59,7 +59,9 @@ final class HanlinA2UIProductPerformanceTests: XCTestCase {
 
     private func exercise(_ scenario: A2UIBenchmarkScenario, route: Route) async throws {
         let container = try ModelContainer(for: ChatRecords.self,
-            configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+            configurations: ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none))
+        // A ModelContext alone does not retain its storage owner through Release optimization.
+        defer { withExtendedLifetime(container) {} }
         let context = container.mainContext
         let conversation = ChatRecords(name: "Original A2UI benchmark", type: "chat")
         conversation.input = "UNSENT_BENCHMARK_DRAFT"
