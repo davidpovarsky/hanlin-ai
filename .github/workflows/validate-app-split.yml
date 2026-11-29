@@ -113,7 +113,7 @@ on:
       paired_test_scope:
         description: Original cross-product, shared ingress, authoring or isolated MiniApp checks
         type: choice
-        options: [cross_product, shared_ingress, product_and_share, miniapp_authoring, miniapp_sdk04, miniapp_complete, miniapp_contracts, miniapp_lifecycle, miniapp_scriptwidget]
+        options: [cross_product, shared_ingress, product_and_share, miniapp_authoring, miniapp_sdk04, miniapp_complete, miniapp_contracts, miniapp_lifecycle, miniapp_scriptwidget, query_isolation_cross_product]
         required: false
         default: cross_product
 
@@ -121,7 +121,7 @@ concurrency:
   # Separate acceptance scopes use distinct job checkouts and owned simulators.
   # A paired run must not cancel standalone storage/UI evidence still being collected.
   group: standalone-miniapps-${{ github.ref }}-${{ inputs.prepare_miniapps_registration && 'registration' || inputs.audit_release_resources && 'release-audit' || inputs.signing_preflight_only && 'signing-preflight' || inputs.signed_release_archives && 'signed-archives' || inputs.unsigned_release_archives && format('unsigned-{0}', inputs.paired_test_scope || 'standalone') || inputs.paired_product_acceptance && format('paired-{0}', inputs.paired_test_scope || 'cross_product') || format('standalone-{0}', inputs.native_test_scope || 'baseline') }}
-  cancel-in-progress: ${{ !inputs.prepare_miniapps_registration }}
+  cancel-in-progress: ${{ !inputs.prepare_miniapps_registration && inputs.paired_test_scope != 'query_isolation_cross_product' }}
 
 permissions:
   actions: read
@@ -221,7 +221,7 @@ jobs:
     secrets: inherit
 
   miniapps:
-    if: ${{ !inputs.audit_release_resources && !inputs.prepare_miniapps_registration && !(inputs.paired_product_acceptance && (inputs.paired_test_scope == 'miniapp_contracts' || inputs.paired_test_scope == 'miniapp_lifecycle' || inputs.paired_test_scope == 'miniapp_scriptwidget')) }}
+    if: ${{ !inputs.audit_release_resources && !inputs.prepare_miniapps_registration && inputs.paired_test_scope != 'query_isolation_cross_product' && !(inputs.paired_product_acceptance && (inputs.paired_test_scope == 'miniapp_contracts' || inputs.paired_test_scope == 'miniapp_lifecycle' || inputs.paired_test_scope == 'miniapp_scriptwidget')) }}
     runs-on: xcode-27
     # Paired: observed ~23 min prep + 60/30 min builds + 20/35 min tests + 6 min generator;
     # the remaining 36 min cover simulator setup, metadata and evidence/cache uploads.
@@ -724,6 +724,244 @@ jobs:
           path: ${{ env.SPLIT_EVIDENCE }}/paired-product/*-attachments
           if-no-files-found: ignore
           retention-days: 14
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: app-split-${{ github.run_id }}
+          path: |
+            build/app-split-evidence
+            build/runtime-host/RuntimeHostResources.zip
+            build/runtime-host/host-metadata.json
+            build/runtime-host/runtime-host.sha256
+          if-no-files-found: error
+          retention-days: 14
+      - name: Save changed compiler state without treating it as test evidence
+        if: ${{ always() && steps.split-inputs.outcome == 'success' && steps.split-derived.outputs.cache-hit != 'true' && steps.split-derived.outputs.cache-primary-key != '' }}
+        continue-on-error: true
+        uses: actions/cache/save@v6.1.0
+        with:
+          path: |
+            build/AppSplitDerivedData/Build
+            build/AppSplitDerivedData/ModuleCache.noindex
+            build/AppSplitDerivedData/SDKStatCaches.noindex
+            build/AppSplitDerivedData/CacheMetadata/xcode-build-inputs.json
+          key: ${{ steps.split-derived.outputs.cache-primary-key }}
+      - name: Save changed Swift package dependency cache
+        if: ${{ always() && steps.split-sourcepackages.outputs.cache-hit != 'true' && steps.split-sourcepackages.outputs.cache-primary-key != '' }}
+        continue-on-error: true
+        uses: actions/cache/save@v6.1.0
+        with:
+          path: build/SourcePackages
+          key: ${{ steps.split-sourcepackages.outputs.cache-primary-key }}
+
+  query-isolation:
+    name: Query isolation and original paired3
+    if: ${{ inputs.paired_product_acceptance && inputs.paired_test_scope == 'query_isolation_cross_product' && !inputs.prepare_miniapps_registration && !inputs.audit_release_resources && !inputs.signing_preflight_only && !inputs.signed_release_archives && !inputs.unsigned_release_archives }}
+    runs-on: xcode-27
+    timeout-minutes: 210
+    permissions:
+      actions: read
+      contents: write
+    env:
+      SPLIT_EVIDENCE: ${{ github.workspace }}/build/app-split-evidence
+      GH_TOKEN: ${{ github.token }}
+      HOST_PROOF_RUN_ID: '46198966816'
+      HOST_PROOF_MODE: host179-v2
+      FOREGROUND_PROOF_RUN_ID: '46209370538'
+      PAIRED_PROOF_REUSE_REQUIRED: 'true'
+      PAIRED_TEST_SCOPE: cross_product
+      SPLIT_DERIVED_DATA: ${{ github.workspace }}/build/AppSplitDerivedData
+      SPLIT_NATIVE_TEST_SCOPE: baseline
+      HANLIN_RUN_LONG_JOBS: '1'
+    steps:
+      - name: Start the finite original job clock
+        shell: bash
+        run: echo "QUERY_ROUTE_STARTED_UNIX=$(date +%s)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '24.5.0'
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Verify actual Mac toolchain, disk and installed simulator tooling
+        id: split-platform
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$SPLIT_EVIDENCE"
+          split_phase_start=$SECONDS
+          trap 'printf "%s\n" "$(( SECONDS - split_phase_start ))" > "$SPLIT_EVIDENCE/preflight-duration-seconds.txt"' EXIT
+          selected_xcode="$(find /Applications -maxdepth 1 -type d -name 'Xcode_27*.app' -print | grep -E '/Xcode_27([._][0-9]+)*\.app$' | sort -V | tail -1)"
+          test -n "$selected_xcode"
+          export DEVELOPER_DIR="$selected_xcode/Contents/Developer"
+          echo "DEVELOPER_DIR=$DEVELOPER_DIR" >> "$GITHUB_ENV"
+          {
+            sw_vers
+            uname -m
+            xcodebuild -version
+            xcodebuild -showsdks
+            xcrun simctl list runtimes -j
+            xcrun simctl list devicetypes -j
+            command -v python3
+            python3 --version
+            command -v xcodebuild
+            command -v xcrun
+            df -Pk . "$RUNNER_TEMP"
+            command -v idb && idb --version || true
+            command -v maestro && maestro --version || true
+          } > "$SPLIT_EVIDENCE/preflight.log" 2>&1
+          cat "$SPLIT_EVIDENCE/preflight.log"
+          python3 -c 'import sys; assert sys.version_info >= (3, 12), "Python 3.12+ is required for verified archive transfer"'
+          test "$(df -Pk . | awk 'NR==2 {print $4}')" -gt 15000000
+          test "$(xcrun --sdk iphonesimulator --show-sdk-version | cut -d. -f1)" -ge 27
+          echo "arch=$(uname -m)" >> "$GITHUB_OUTPUT"
+          echo "xcode_build=$(xcodebuild -version | sed -n '2s/^Build version //p')" >> "$GITHUB_OUTPUT"
+          echo "sdk=$(xcrun --sdk iphonesimulator --show-sdk-version)" >> "$GITHUB_OUTPUT"
+          skill_script="$HOME/.codex/skills/ios-simulator-skill/scripts/sim_health_check.sh"
+          if [ -f "$skill_script" ]; then
+            bash "$skill_script" --json > "$SPLIT_EVIDENCE/skill-health.json" 2>&1 || true
+          else
+            echo 'NOT_AVAILABLE: ios-simulator-skill scripts on this Mac; XCUITest remains available.' > "$SPLIT_EVIDENCE/skill-health.txt"
+          fi
+          plutil -lint AI_HLY.xcodeproj/project.pbxproj HanlinMiniAppsApp/HanlinMiniApps.entitlements
+          python3 Scripts/ProductSplit/verify_targets.py
+      - name: Restore existing Swift package dependency cache
+        id: split-sourcepackages
+        continue-on-error: true
+        uses: actions/cache/restore@v6.1.0
+        with:
+          path: build/SourcePackages
+          key: ios-sourcepackages-v3-${{ runner.os }}-${{ steps.split-platform.outputs.arch }}-${{ steps.split-platform.outputs.xcode_build }}-${{ hashFiles('AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved', 'Packages/**/Package.swift', 'Scripts/NativeScript/dependency-lock.json', 'Scripts/Expo/dependency-lock.json', 'RuntimeDependencies.lock.json') }}
+          restore-keys: |
+            ios-sourcepackages-v3-${{ runner.os }}-${{ steps.split-platform.outputs.arch }}-${{ steps.split-platform.outputs.xcode_build }}-
+      - name: Restore compatible standalone compiler state
+        id: split-derived
+        continue-on-error: true
+        uses: actions/cache/restore@v6.1.0
+        with:
+          path: |
+            build/AppSplitDerivedData/Build
+            build/AppSplitDerivedData/ModuleCache.noindex
+            build/AppSplitDerivedData/SDKStatCaches.noindex
+            build/AppSplitDerivedData/CacheMetadata/xcode-build-inputs.json
+          key: split-derived-v2-${{ runner.os }}-${{ steps.split-platform.outputs.arch }}-${{ steps.split-platform.outputs.xcode_build }}-${{ steps.split-platform.outputs.sdk }}-${{ hashFiles('AI_HLY.xcodeproj/project.pbxproj', 'AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved', 'Packages/**/Package.swift', 'RuntimeDependencies.lock.json', 'Scripts/NativeScript/dependency-lock.json', 'Scripts/Expo/dependency-lock.json', 'Scripts/CI/xcode_cache_inputs.py') }}-${{ hashFiles('AI_HLY/**/*.swift', 'AI_HLYTests/**/*.swift', 'AI_HLYUITests/**/*.swift', 'HanlinMiniAppsApp/**/*.swift', 'HanlinMiniAppsUITests/**/*.swift', 'HanlinMiniAppsTests/**/*.swift', 'Packages/**/*.swift') }}
+          restore-keys: |
+            split-derived-v2-${{ runner.os }}-${{ steps.split-platform.outputs.arch }}-${{ steps.split-platform.outputs.xcode_build }}-${{ steps.split-platform.outputs.sdk }}-${{ hashFiles('AI_HLY.xcodeproj/project.pbxproj', 'AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved', 'Packages/**/Package.swift', 'RuntimeDependencies.lock.json', 'Scripts/NativeScript/dependency-lock.json', 'Scripts/Expo/dependency-lock.json', 'Scripts/CI/xcode_cache_inputs.py') }}-
+      - name: Publish verified retained native inputs and prepare the current Host
+        id: query-preparation
+        shell: bash
+        run: python3 Scripts/ProductSplit/query_isolation_route.py prepare
+      - name: Retain exact Darwin Host and embedded SDK producer identity
+        id: split-host-sdk-producer
+        if: ${{ success() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          node Scripts/MiniApps/stage-sdk.mjs --fingerprint > "$SPLIT_EVIDENCE/host-sdk-inputs.json"
+          git diff --binary HEAD > "$SPLIT_EVIDENCE/producer-source.patch"
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, subprocess, zipfile
+          root = pathlib.Path.cwd()
+          out = pathlib.Path(os.environ['SPLIT_EVIDENCE'])
+          def sha(path):
+              with path.open('rb') as stream:
+                  return hashlib.file_digest(stream, 'sha256').hexdigest()
+          def record(path):
+              return {'path': path.relative_to(root).as_posix(), 'sha256': sha(path), 'bytes': path.stat().st_size}
+          host = root / 'build/runtime-host/RuntimeHostResources.zip'
+          shipping = root / 'AI_HLY/RuntimeHostResources.zip'
+          metadata_path = root / 'build/runtime-host/host-metadata.json'
+          metadata = json.loads(metadata_path.read_text())
+          node = json.loads(subprocess.check_output(
+              ['node', '-p', 'JSON.stringify({versions:process.versions,platform:process.platform,arch:process.arch})'], text=True))
+          assert node['platform'] == 'darwin' and os.environ['HANLIN_RUN_LONG_JOBS'] == '1'
+          assert metadata['tests'] == 'passed' and metadata['jitlessArchiveSmoke'] == 'passed'
+          host_tests = None
+          if os.environ.get('HOST_PROOF_MODE') == 'host179-v2':
+              host_tests = json.loads(subprocess.check_output(['python3', 'Scripts/Runtime/host_test_proof.py',
+                  'verify-metadata', str(metadata_path)], text=True))
+          assert metadata['archiveSha256'] == sha(host) == sha(shipping)
+          fingerprint = subprocess.check_output([
+              'python3', 'Scripts/Runtime/runtime_host_archive.py', 'fingerprint',
+              '--source-root', str(root / 'AI_HLY/Downstream/RuntimeCore/Node/Host'),
+              '--node-fingerprint', json.dumps(node)], text=True).strip()
+          assert metadata['sourceInputsHash'] == fingerprint
+          subprocess.run(['python3', 'Scripts/Runtime/runtime_host_archive.py', 'validate', str(host),
+                          '--source-root', str(root / 'AI_HLY/Downstream/RuntimeCore/Node/Host')], check=True)
+          with zipfile.ZipFile(host) as archive:
+              manifest_bytes = archive.read('MiniAppSDK/miniapp-sdk.json')
+          manifest_path = out / 'miniapp-sdk.json'
+          manifest_path.write_bytes(manifest_bytes)
+          manifest = json.loads(manifest_bytes)
+          inputs_path = out / 'host-sdk-inputs.json'
+          inputs = json.loads(inputs_path.read_text())
+          assert manifest['inputSHA256'] == inputs['sha256'] and manifest['sourceInputs'] == inputs['files']
+          catalog_path = out / 'prepared-native/native-artifacts.json'
+          catalog = json.loads(catalog_path.read_text()) if catalog_path.is_file() else None
+          source = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          assert source == os.environ['GITHUB_SHA']
+          receipt = {
+              'schemaVersion': 1, 'status': 'VERIFIED_HOST_SDK', 'sourceCommit': source,
+              'sourceTree': subprocess.check_output(['git', 'rev-parse', 'HEAD^{tree}'], text=True).strip(),
+              'repository': os.environ['GITHUB_REPOSITORY'], 'runID': os.environ['GITHUB_RUN_ID'],
+              'runAttempt': os.environ['GITHUB_RUN_ATTEMPT'], 'node': node, 'longJobs': True,
+              'hostArchive': record(host), 'shippingHostArchive': record(shipping),
+              'hostMetadata': {**record(metadata_path), 'sourceInputsHash': fingerprint},
+              'sdkManifest': {**record(manifest_path), 'inputSHA256': manifest['inputSHA256'],
+                              'sourceInputCount': len(manifest['sourceInputs'])},
+              'sdkInputs': {**record(inputs_path), 'inputSHA256': inputs['sha256']},
+              'sourcePatch': record(out / 'producer-source.patch'),
+              'nativeCatalog': {**record(catalog_path), 'inputSHA256': catalog['inputSHA256']} if catalog else None,
+              'log': record(out / 'native-dependencies.log'),
+          }
+          if host_tests is not None:
+              receipt['hostTests'] = host_tests
+          (out / 'host-sdk-producer.json').write_text(json.dumps(receipt, indent=2) + '\n')
+          PY
+      - name: Restore verified input timestamps for incremental compilation
+        continue-on-error: true
+        shell: bash
+        run: python3 Scripts/CI/xcode_cache_inputs.py --repository "$GITHUB_WORKSPACE" restore --manifest "$SPLIT_DERIVED_DATA/CacheMetadata/xcode-build-inputs.json"
+      - name: Capture exact standalone compiler inputs
+        id: split-inputs
+        continue-on-error: true
+        shell: bash
+        run: |
+          python3 Scripts/CI/xcode_cache_inputs.py --repository "$GITHUB_WORKSPACE" capture \
+            --manifest "$SPLIT_DERIVED_DATA/CacheMetadata/xcode-build-inputs.json" --head "$GITHUB_SHA" \
+            --directory-root . AI_HLY AI_HLYTests AI_HLYUITests HanlinMiniAppsApp HanlinMiniAppsUITests HanlinMiniAppsTests Packages AI_HLY.xcodeproj Vendor Config.xcconfig RuntimeDependencies.lock.json
+      - name: Build both current products and run the original paired3
+        id: query-paired
+        shell: bash
+        run: python3 Scripts/ProductSplit/query_isolation_route.py paired
+      - name: Retain actual phase outcomes and performance
+        if: always()
+        shell: bash
+        env:
+          QUERY_PHASE_OUTCOMES: >-
+            {"platform":"${{ steps.split-platform.outcome }}","preparation":"${{ steps.query-preparation.outcome }}","producer":"${{ steps.split-host-sdk-producer.outcome }}","paired3":"${{ steps.query-paired.outcome }}"}
+        run: |
+          mkdir -p "$SPLIT_EVIDENCE"
+          python3 - <<'PY'
+          import json, os, pathlib
+          root = pathlib.Path(os.environ['SPLIT_EVIDENCE'])
+          report = {'schemaVersion': 1, 'source': os.environ['GITHUB_SHA'],
+              'runID': os.environ['GITHUB_RUN_ID'], 'runAttempt': os.environ['GITHUB_RUN_ATTEMPT'],
+              'scope': 'original cross_product3 after the two-splice query conformance fix',
+              'stepOutcomes': json.loads(os.environ['QUERY_PHASE_OUTCOMES']),
+              'acceptance': 'Read the original paired-product/acceptance.json; absence is NOT_RUN, never PASS.',
+              'nativeRebuild': 'NOT_RUN', 'signingOrAppRelease': 'NOT_RUN'}
+          with (root / 'query-isolation-workflow-outcomes.json').open('x') as stream:
+              json.dump(report, stream, indent=2)
+              stream.write('\n')
+          PY
+          python3 Scripts/CI/generate_performance_report.py \
+            --log-dir "$SPLIT_EVIDENCE" --run-id "$GITHUB_RUN_ID" --commit-sha "$GITHUB_SHA" \
+            --output-json "$SPLIT_EVIDENCE/ci-performance-report.json" --step-summary "$GITHUB_STEP_SUMMARY"
       - name: Upload evidence
         if: always()
         uses: actions/upload-artifact@v7.0.2
