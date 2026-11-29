@@ -1,0 +1,399 @@
+{
+  "allOriginalStatementsOutsideTwoExpectationExpressionsAndChangedFixtureHelperExact": true,
+  "base": "1fc20d73526752be16f6ce68d2e6c211ee08cb10",
+  "branch": "codex/hanlin-widget-state-canonical-count-1fc-20261129",
+  "changedOriginalDefinitions": {
+    "Scripts/CI/Tests/test_widget_state_observer.py": [
+      "changed_pair"
+    ],
+    "Scripts/ProductSplit/observe_widget_state.py": [
+      "require_transition"
+    ]
+  },
+  "compilerExecuted": 0,
+  "nativeExecuted": 0,
+  "nativeUIPathChanged": false,
+  "newControlCallsActualDecoderAndTransition": true,
+  "newControlNegativeWireKinds": [
+    "number 1.0",
+    "bool true",
+    "string 1",
+    "number 1.5"
+  ],
+  "newTestDefinitions": 1,
+  "originalControlDefinitionCount": 31,
+  "originalMethodRows": [
+    {
+      "bytes": 436,
+      "candidateExact": true,
+      "qualifiedName": "WidgetStateEvidenceControls.test_six_sequential_boolean_add_refresh_outcomes_and_other_instance",
+      "sha256": "5230188505a57e3493a6196987c2d78e599b5fd37e5d322fdb14ed15fd6cf022"
+    },
+    {
+      "bytes": 540,
+      "candidateExact": true,
+      "qualifiedName": "WidgetStateEvidenceControls.test_consistently_coerced_boolean_cannot_self_validate",
+      "sha256": "7129354413e517ff701eed2830dce773fd6c0837e7ba771e9f8bbd7531ef3a1b"
+    },
+    {
+      "bytes": 595,
+      "candidateExact": true,
+      "qualifiedName": "WidgetStateEvidenceControls.test_untouched_instance_state_and_other_namespace_cannot_change",
+      "sha256": "2aefdb90b3ce284a8c517e58a7fefe5c4dac90a0bbabcc070e47ca615ac68d29"
+    },
+    {
+      "bytes": 625,
+      "candidateExact": true,
+      "qualifiedName": "WidgetStateEvidenceControls.test_current_variant_generation_program_and_settings_are_required",
+      "sha256": "c24dc00100ea0032f1ffb2c2ae7ee2e3bbc48a85cc0c017f30cedc3dfd90354a"
+    },
+    {
+      "bytes": 844,
+      "candidateExact": true,
+      "qualifiedName": "WidgetStateEvidenceControls.test_duplicate_or_cross_instance_nonce_cannot_count_as_one_tap",
+      "sha256": "ceab5c95fd66dd96693495fde086e20b9d016d0737f7339a764fbfc1d0aa2548"
+    },
+    {
+      "bytes": 461,
+      "candidateExact": true,
+      "qualifiedName": "WidgetStateEvidenceControls.test_refresh_must_keep_values_and_append_its_own_native_invocation",
+      "sha256": "39eedd3915b797a9e5bd0eaea24f6cc28bfe550abd5575439a975398a4fbfd70"
+    },
+    {
+      "bytes": 422,
+      "candidateExact": true,
+      "qualifiedName": "WidgetStateEvidenceControls.test_cache_requires_current_boolean_and_fresh_real_render",
+      "sha256": "2c9f3108d0ac70dc3174bf6ef2f51d4f728e8ff72d3647824d35b0419cd56d61"
+    },
+    {
+      "bytes": 522,
+      "candidateExact": true,
+      "qualifiedName": "WidgetStateEvidenceControls.test_zero_counts_are_not_saved_variant_identity",
+      "sha256": "79057fa5cf3b667721a4c7538f6fab1d0dd8f925d13419edf83aad75446ea3eb"
+    },
+    {
+      "bytes": 588,
+      "candidateExact": true,
+      "qualifiedName": "WidgetStateEvidenceControls.test_swapped_physical_selection_or_unrelated_frame_is_rejected",
+      "sha256": "1b940ad068a921e2e062ed3a8b0df8cbe1c8975ca8025ccd1578079738ae8808"
+    },
+    {
+      "bytes": 511,
+      "candidateExact": true,
+      "qualifiedName": "WidgetStateEvidenceControls.test_final_saved_selection_must_be_fresh_for_both_instances",
+      "sha256": "27a3c5c61110e9ac230312d6d30d7ed8d4a55449c122018758e5999028a6781d"
+    },
+    {
+      "bytes": 806,
+      "candidateExact": true,
+      "qualifiedName": "WidgetStateEvidenceControls.test_both_containers_and_every_control_must_remain_physically_bound",
+      "sha256": "7838af50a8c865fd2767932836a7eafa1fd009703c94be81d5ae6fb97eec6eb1"
+    },
+    {
+      "bytes": 590,
+      "candidateExact": true,
+      "qualifiedName": "WidgetStateEvidenceControls.test_wrong_scope_and_out_of_range_action_are_rejected",
+      "sha256": "59999e94ce8068a1318ab65a371915158ecde62b8b9497b12235777b6506c477"
+    },
+    {
+      "bytes": 1115,
+      "candidateExact": true,
+      "qualifiedName": "WidgetStateEvidenceControls.test_exact_xctest_ax_and_png_are_retained_without_following_links",
+      "sha256": "94b035827399df95be079b757b840d9fd8a470f028ee248ff92960b633f13e8c"
+    },
+    {
+      "bytes": 601,
+      "candidateExact": true,
+      "qualifiedName": "WidgetStateEvidenceControls.test_completion_requires_both_current_identities_and_request_attempt",
+      "sha256": "39bec9a7de20718c1c07d3d6da49ce477ac6516c1647679bba66dd8c457a7343"
+    },
+    {
+      "bytes": 410,
+      "candidateExact": true,
+      "qualifiedName": "WidgetStateEvidenceControls.test_terminal_mcm_and_installed_extension_replacement_never_write_completion",
+      "sha256": "400fa46d951079f7c242fcb879bf6f5ee8b5d4d242ad874a19f99d6c9186bc18"
+    },
+    {
+      "bytes": 1180,
+      "candidateExact": true,
+      "qualifiedName": "WidgetStateEvidenceControls.test_installed_test_binary_mutation_is_not_hidden_by_unchanged_bundle_info",
+      "sha256": "de53cf26f75d724b85a75774aacff1eefa887008caa6e0ef2d9a2e7dfa6b8023"
+    },
+    {
+      "bytes": 1777,
+      "candidateExact": true,
+      "qualifiedName": "WidgetResponseWriterControls.test_all_current_bounded_response_names_round_trip_through_real_writer",
+      "sha256": "1e41bde63c208950ce80131c9e05e7c0a4a8fddf3d43beae1c3755e3d7b4fff6"
+    },
+    {
+      "bytes": 1605,
+      "candidateExact": true,
+      "qualifiedName": "WidgetResponseWriterControls.test_unknown_out_of_range_and_escaping_names_never_write",
+      "sha256": "6d7cfbc1ab0b6e49c31bf365c5c6a99c110825f2c999f7b86fc0669df8ed36ea"
+    },
+    {
+      "bytes": 1377,
+      "candidateExact": true,
+      "qualifiedName": "WidgetResponseWriterControls.test_prior_response_or_target_symlink_cannot_be_replaced",
+      "sha256": "d9346f5ecaea97323dd2808f56959d7a87efc0eff82421af56bcc9acdcf2727a"
+    },
+    {
+      "bytes": 902,
+      "candidateExact": true,
+      "qualifiedName": "WidgetResponseWriterControls.test_missing_or_symlink_runner_directory_cannot_receive_response",
+      "sha256": "8269150270b86ecf9a4df8e16a299073baf07a243925e56b99c3ee8e9dd77d9d"
+    },
+    {
+      "bytes": 799,
+      "candidateExact": true,
+      "qualifiedName": "WidgetResponseWriterControls.test_existing_exclusive_temporary_file_is_preserved",
+      "sha256": "5342134190ce7624e497b800e13718205ad14a321172b4a24b66859727f359c9"
+    }
+  ],
+  "originalObserverDefinitionCount": 24,
+  "originalState420Swift600Command2100ObserverBoundsChanged": false,
+  "originalTestClasses": {
+    "WidgetResponseWriterControls": 5,
+    "WidgetStateEvidenceControls": 16
+  },
+  "originalTestDefinitions": 21,
+  "schema": 1,
+  "sourceRows": [
+    {
+      "afterBytes": 32330,
+      "afterSHA256": "71e42739240c71dc2cdfdbebfb5fb523a84ef5751fe1835ca1b4f51cf00d0fc9",
+      "beforeBytes": 32344,
+      "beforeSHA256": "9ed0704e9ca7e3602fecb995dd412704480e7875d20d8e595e2b0ab09900c3fb",
+      "gitMode": "100644",
+      "path": "Scripts/ProductSplit/observe_widget_state.py"
+    },
+    {
+      "afterBytes": 26801,
+      "afterSHA256": "4dbe3c0a3742f2fe631e535e26e38510db09c10491dd5fd37ccda1bed5a877f7",
+      "beforeBytes": 25139,
+      "beforeSHA256": "0c2f1d995b7c6988d2a15f8b36ef6e0f6a2a956c9db2872f35ee9d8dc6fcaa83",
+      "gitMode": "100644",
+      "path": "Scripts/CI/Tests/test_widget_state_observer.py"
+    }
+  ],
+  "testsExecuted": 0,
+  "typedDecoderAndComparatorSourceChanged": false,
+  "unchangedControlDefinitions": [
+    {
+      "name": "stamp",
+      "sha256": "ae9285af65aee9ffeb4d2ed7674929b362de725c653b0fd479ceedc5e3557b5f"
+    },
+    {
+      "name": "request_fixture",
+      "sha256": "c5dcccc5245f4520f895f0a2182e716c12b71ff889f7f2e9e1791eec4a90a466"
+    },
+    {
+      "name": "refresh_facts",
+      "sha256": "e55f473306253eedd943b7095d8ea281cc718c697bb0c4ed8dcee27ba388a30e"
+    },
+    {
+      "name": "pair_fixture",
+      "sha256": "03cfb084ef80e1bbf74f02c887c72e468804ec4180b0e190a59c368bcd35404c"
+    },
+    {
+      "name": "step",
+      "sha256": "7657e74fc5c55d4cd4492513670083a66b776aee04fabca4100a9cdcbfb82f25"
+    },
+    {
+      "name": "ui_fixture",
+      "sha256": "daa003ff3100cd24370be2f616773495d2d967ba6b16aa61aa938d1727c47be3"
+    },
+    {
+      "name": "attach_bindings",
+      "sha256": "aad67a08f9163b2e7c118315b6979e10dee1ea1eb2ecb5db6580a44d8c1d8e50"
+    },
+    {
+      "name": "six_steps",
+      "sha256": "03e52e5b63d7613a3bec4096f522b8b7f9c5cfcce40fa59147be2249d34306b8"
+    },
+    {
+      "name": "WidgetStateEvidenceControls.test_six_sequential_boolean_add_refresh_outcomes_and_other_instance",
+      "sha256": "5230188505a57e3493a6196987c2d78e599b5fd37e5d322fdb14ed15fd6cf022"
+    },
+    {
+      "name": "WidgetStateEvidenceControls.test_consistently_coerced_boolean_cannot_self_validate",
+      "sha256": "7129354413e517ff701eed2830dce773fd6c0837e7ba771e9f8bbd7531ef3a1b"
+    },
+    {
+      "name": "WidgetStateEvidenceControls.test_untouched_instance_state_and_other_namespace_cannot_change",
+      "sha256": "2aefdb90b3ce284a8c517e58a7fefe5c4dac90a0bbabcc070e47ca615ac68d29"
+    },
+    {
+      "name": "WidgetStateEvidenceControls.test_current_variant_generation_program_and_settings_are_required",
+      "sha256": "c24dc00100ea0032f1ffb2c2ae7ee2e3bbc48a85cc0c017f30cedc3dfd90354a"
+    },
+    {
+      "name": "WidgetStateEvidenceControls.test_duplicate_or_cross_instance_nonce_cannot_count_as_one_tap",
+      "sha256": "ceab5c95fd66dd96693495fde086e20b9d016d0737f7339a764fbfc1d0aa2548"
+    },
+    {
+      "name": "WidgetStateEvidenceControls.test_refresh_must_keep_values_and_append_its_own_native_invocation",
+      "sha256": "39eedd3915b797a9e5bd0eaea24f6cc28bfe550abd5575439a975398a4fbfd70"
+    },
+    {
+      "name": "WidgetStateEvidenceControls.test_cache_requires_current_boolean_and_fresh_real_render",
+      "sha256": "2c9f3108d0ac70dc3174bf6ef2f51d4f728e8ff72d3647824d35b0419cd56d61"
+    },
+    {
+      "name": "WidgetStateEvidenceControls.test_zero_counts_are_not_saved_variant_identity",
+      "sha256": "79057fa5cf3b667721a4c7538f6fab1d0dd8f925d13419edf83aad75446ea3eb"
+    },
+    {
+      "name": "WidgetStateEvidenceControls.test_swapped_physical_selection_or_unrelated_frame_is_rejected",
+      "sha256": "1b940ad068a921e2e062ed3a8b0df8cbe1c8975ca8025ccd1578079738ae8808"
+    },
+    {
+      "name": "WidgetStateEvidenceControls.test_final_saved_selection_must_be_fresh_for_both_instances",
+      "sha256": "27a3c5c61110e9ac230312d6d30d7ed8d4a55449c122018758e5999028a6781d"
+    },
+    {
+      "name": "WidgetStateEvidenceControls.test_both_containers_and_every_control_must_remain_physically_bound",
+      "sha256": "7838af50a8c865fd2767932836a7eafa1fd009703c94be81d5ae6fb97eec6eb1"
+    },
+    {
+      "name": "WidgetStateEvidenceControls.test_wrong_scope_and_out_of_range_action_are_rejected",
+      "sha256": "59999e94ce8068a1318ab65a371915158ecde62b8b9497b12235777b6506c477"
+    },
+    {
+      "name": "WidgetStateEvidenceControls.test_exact_xctest_ax_and_png_are_retained_without_following_links",
+      "sha256": "94b035827399df95be079b757b840d9fd8a470f028ee248ff92960b633f13e8c"
+    },
+    {
+      "name": "WidgetStateEvidenceControls.finish_fixture",
+      "sha256": "dc737b18acf34682c1d7fbd4e88f3f1054d41ca0ce5773a57bd8891920531bd4"
+    },
+    {
+      "name": "WidgetStateEvidenceControls.test_completion_requires_both_current_identities_and_request_attempt",
+      "sha256": "39bec9a7de20718c1c07d3d6da49ce477ac6516c1647679bba66dd8c457a7343"
+    },
+    {
+      "name": "WidgetStateEvidenceControls.test_terminal_mcm_and_installed_extension_replacement_never_write_completion",
+      "sha256": "400fa46d951079f7c242fcb879bf6f5ee8b5d4d242ad874a19f99d6c9186bc18"
+    },
+    {
+      "name": "WidgetStateEvidenceControls.test_installed_test_binary_mutation_is_not_hidden_by_unchanged_bundle_info",
+      "sha256": "de53cf26f75d724b85a75774aacff1eefa887008caa6e0ef2d9a2e7dfa6b8023"
+    },
+    {
+      "name": "WidgetResponseWriterControls.test_all_current_bounded_response_names_round_trip_through_real_writer",
+      "sha256": "1e41bde63c208950ce80131c9e05e7c0a4a8fddf3d43beae1c3755e3d7b4fff6"
+    },
+    {
+      "name": "WidgetResponseWriterControls.test_unknown_out_of_range_and_escaping_names_never_write",
+      "sha256": "6d7cfbc1ab0b6e49c31bf365c5c6a99c110825f2c999f7b86fc0669df8ed36ea"
+    },
+    {
+      "name": "WidgetResponseWriterControls.test_prior_response_or_target_symlink_cannot_be_replaced",
+      "sha256": "d9346f5ecaea97323dd2808f56959d7a87efc0eff82421af56bcc9acdcf2727a"
+    },
+    {
+      "name": "WidgetResponseWriterControls.test_missing_or_symlink_runner_directory_cannot_receive_response",
+      "sha256": "8269150270b86ecf9a4df8e16a299073baf07a243925e56b99c3ee8e9dd77d9d"
+    },
+    {
+      "name": "WidgetResponseWriterControls.test_existing_exclusive_temporary_file_is_preserved",
+      "sha256": "5342134190ce7624e497b800e13718205ad14a321172b4a24b66859727f359c9"
+    }
+  ],
+  "unchangedObserverDefinitions": [
+    {
+      "name": "uuid_string",
+      "sha256": "7e4686302a6d5ed7f2d2c25527c04f985735c6ebc39cd07aeb310b9811b9d107"
+    },
+    {
+      "name": "file_identity",
+      "sha256": "ef322609f3691aad573c5b9f24b9e1d735b339ce159b34eedbd929750a984ff7"
+    },
+    {
+      "name": "bundle_code",
+      "sha256": "2b6ec723b4ee716559a3fe71f0283628681ba3b1923be1cea951eb0b237d0648"
+    },
+    {
+      "name": "product_code",
+      "sha256": "26a731b7ae729d443da9814fca0dd91ebf57c804993a7d6a04aebddc7ed22e9c"
+    },
+    {
+      "name": "source_identity",
+      "sha256": "afc1b7d9418466ff78f1b908b48cb7c207d343cd8275e7f613ee0c7308502b00"
+    },
+    {
+      "name": "create_inputs",
+      "sha256": "e8c233e8e13de22723af2cec92af1ed2247c7fdcbbeb323414829ca1c75aece7"
+    },
+    {
+      "name": "load_inputs",
+      "sha256": "dbb16bf816aa4a4beef25b2a01e39342dab4119146623fcf4d4b49ede805298e"
+    },
+    {
+      "name": "current_code",
+      "sha256": "a26c722063e95f1b1e143a705177bb81ff0da0ea071a6a1f484e95758c553d85"
+    },
+    {
+      "name": "request_identity",
+      "sha256": "fe0ab8ae74255dbd90683851daf67d1b2ef37ebb1ca7cc84a7449d19203030b3"
+    },
+    {
+      "name": "read_pair",
+      "sha256": "41a813a797946348c7b33b8f844d3efbe52727e35cbedf3833d02ce1c890a49c"
+    },
+    {
+      "name": "require_same_variants",
+      "sha256": "befe0d877d1f436281e561927a16ea9b5e5e95693a50fcba7d744ba04a420f17"
+    },
+    {
+      "name": "count_and_value",
+      "sha256": "f95d7a50c938add3b58d904141370237dda121e0ae55d228b068e108f3df5061"
+    },
+    {
+      "name": "nodes",
+      "sha256": "9a5582917a252fe1d5551bf030f32a2919cb8c76c2044d9f49fe1356c69691a9"
+    },
+    {
+      "name": "cache_matches",
+      "sha256": "7b1626dd1e44c56bdfb91fbeb786922a2e16c91f6deb49ce1c52dae25a54d60d"
+    },
+    {
+      "name": "frame",
+      "sha256": "a792ecd30a6cbedf934b3d739e93c2a9b34c5d3bacc2198b7dd780d4b0cd619c"
+    },
+    {
+      "name": "require_ui",
+      "sha256": "6dac20bd68d2216ef39aeddb83fb042289d15e5c5f4f53abcfb6b9e4bcefb14c"
+    },
+    {
+      "name": "require_step",
+      "sha256": "7e6b816a6a08f0ef3316dac8c03d6b93b3f19497f0d266e378efb756da6c8640"
+    },
+    {
+      "name": "configuration_bindings",
+      "sha256": "68486e26372100067364900ac1c8bb820c308327d5fdf986e95507ba1ee1cdcf"
+    },
+    {
+      "name": "retain_ui_artifacts",
+      "sha256": "c92e5b5b13b2a43a2a0728b5af79bd91c766edfb772be71840c264fcb3ca1ba9"
+    },
+    {
+      "name": "retain_configurations",
+      "sha256": "b01741cec0c667def525f1f52483747f1667232e40a80e442bd28067ddd6a13b"
+    },
+    {
+      "name": "retain_response",
+      "sha256": "666d1ff8581b3173fb5c2c805cd5355150d8faf98900d15d0c1d699de77ca4e7"
+    },
+    {
+      "name": "retain_rejected_transition",
+      "sha256": "94ba6c183b852ee09b459052667c8958aae8e193c934afe20c8f5176cc5a5502"
+    },
+    {
+      "name": "observe_case",
+      "sha256": "329258ac72bcc69c67e89c2270e9033355bca0afa08afddd7b4c1233b9bcd316"
+    }
+  ],
+  "wholeControlInverse": true,
+  "wholeObserverForwardAndInverse": true
+}

@@ -1,0 +1,35 @@
+{
+  "addedControlDefinitions": 1,
+  "afterFreeBytes": 643944448,
+  "at": "2026-11-29T10:09:22.753917+00:00",
+  "beforeFreeBytes": 643960832,
+  "branch": "codex/hanlin-widget-state-canonical-count-1fc-20261129",
+  "commitsCreated": 0,
+  "compilerExecuted": 0,
+  "materializerInvocations": 1,
+  "nativeExecuted": 0,
+  "originalDefinitionsPreserved": 21,
+  "preexistingPayloadsUnchanged": true,
+  "publication": false,
+  "requiredFloorAndReservationsBytes": 640000000,
+  "schema": 1,
+  "source": "1fc20d73526752be16f6ce68d2e6c211ee08cb10",
+  "sourcePatch": {
+    "bytes": 3641,
+    "mode": "0o644",
+    "path": "source.patch",
+    "sha256": "5b323315531f8f171a7b47f627f47e5c9f218cb1357353198795d6684d9c7b90"
+  },
+  "sourcePaths": [
+    "Scripts/ProductSplit/observe_widget_state.py",
+    "Scripts/CI/Tests/test_widget_state_observer.py"
+  ],
+  "sourceSHA256": {
+    "Scripts/CI/Tests/test_widget_state_observer.py": "4dbe3c0a3742f2fe631e535e26e38510db09c10491dd5fd37ccda1bed5a877f7",
+    "Scripts/ProductSplit/observe_widget_state.py": "71e42739240c71dc2cdfdbebfb5fb523a84ef5751fe1835ca1b4f51cf00d0fc9"
+  },
+  "sourceStatus": " M Scripts/CI/Tests/test_widget_state_observer.py\n M Scripts/ProductSplit/observe_widget_state.py\n",
+  "status": "SOURCE_CANDIDATE_FROZEN_PENDING_ROOT_REVIEW_NO_TESTS",
+  "testsExecuted": 0,
+  "worktree": "/mnt/development/projects/worktrees/hanlin-widget-state-canonical-count-1fc-20261129"
+}

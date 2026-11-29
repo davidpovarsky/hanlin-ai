@@ -1,0 +1,20 @@
+{
+  "controlChangedPair": {
+    "new": "def changed_pair(before, target, count, enabled):\n    if type(count) is not int:\n        raise TypeError(\"The authored Matrix count fixture must be an integer\")\n    result = copy.deepcopy(before)\n    row = result[target]\n    encoded = {\"count\": {\"type\": \"integer\", \"value\": str(count)},\n               \"enabled\": {\"type\": \"bool\", \"value\": enabled}}\n    row[\"values\"] = {key: reader.original.decode_value(value) for key, value in encoded.items()}\n    row[\"state\"][\"revision\"] += 1\n    row[\"state\"][\"values\"] = copy.deepcopy(encoded)\n    row[\"state\"][\"committedNonces\"].append(str(uuid.uuid4()).upper())\n    return refresh_facts(result)",
+    "old": "def changed_pair(before, target, count, enabled):\n    result = copy.deepcopy(before)\n    row = result[target]\n    row[\"values\"] = {\"count\": float(count), \"enabled\": enabled}\n    row[\"state\"][\"revision\"] += 1\n    row[\"state\"][\"values\"] = copy.deepcopy(row[\"values\"])\n    row[\"state\"][\"committedNonces\"].append(str(uuid.uuid4()).upper())\n    return refresh_facts(result)"
+  },
+  "controlInsertion": {
+    "anchor": "class WidgetStateEvidenceControls(unittest.TestCase):\n",
+    "text": "    def test_native_tagged_integer_count_retains_type_through_transition_reader(self):\n        # Actual run 46238636200 rejected-transition-1.json (48db888f...) records\n        # this integer/bool wire shape. This is a reader control, not a native PASS.\n        before = pair_fixture(request_fixture())\n        valid = changed_pair(before, \"A\", 1, True)\n        self.assertEqual(valid[\"A\"][\"state\"][\"values\"],\n                         {\"count\": {\"type\": \"integer\", \"value\": \"1\"},\n                          \"enabled\": {\"type\": \"bool\", \"value\": True}})\n        self.assertIs(type(valid[\"A\"][\"values\"][\"count\"]), int)\n        nonce = reader.require_transition(before, valid, step(1, \"A\", \"toggle\", True))\n        self.assertEqual(nonce, valid[\"A\"][\"state\"][\"committedNonces\"][-1])\n        for encoded in (\n            {\"type\": \"number\", \"value\": \"3ff0000000000000\"},\n            {\"type\": \"bool\", \"value\": True},\n            {\"type\": \"string\", \"value\": \"1\"},\n            {\"type\": \"number\", \"value\": \"3ff8000000000000\"},\n        ):\n            changed = copy.deepcopy(valid)\n            changed[\"A\"][\"state\"][\"values\"][\"count\"] = copy.deepcopy(encoded)\n            changed[\"A\"][\"values\"][\"count\"] = reader.original.decode_value(encoded)\n            with self.subTest(encoded=encoded), self.assertRaises(Error):\n                reader.require_transition(before, changed, step(1, \"A\", \"toggle\", True))\n\n"
+  },
+  "observer": [
+    {
+      "new": "expected.update(enabled=desired, count=old_count + 1)",
+      "old": "expected.update(enabled=desired, count=float(old_count + 1))"
+    },
+    {
+      "new": "expected.update(count=old_count + 1)",
+      "old": "expected.update(count=float(old_count + 1))"
+    }
+  ]
+}

@@ -1,0 +1,782 @@
+{
+  "consumerAudit": {
+    "acceptedClosureQualification": {
+      "actualGitObjectsRead": 588,
+      "actualHostExecutionSource": "6b5a334522e4229919667ad505edf2f537334fdf",
+      "actualHostReceiptSHA256": "f2b8100cd7c02a6f582f217ec8193f2c276fabfba8dce4fbaa0c4f108ff2a312",
+      "actualSDKExecutionSource": "3eaebd50ba5cb52976c96c4313910c40e8fcaa89",
+      "actualSDKInputFingerprint": "ccb2c83045ec6fa70d6d701b88034e2e23443aa790bfa0569d791b35ec45ac4e",
+      "actualSDKManifestSHA256": "fd8a678b132b5cf77196f48b4b35d579de49d48d6e43fc9a006793f7b09da7f0",
+      "actualSDKReceiptSHA256": "a2413c69776af7cb5c5bc0d037a552f4cf1405008a0937def5bfd1ceb2f6015a",
+      "allActualGitBindings": {
+        "bytes": 56690,
+        "path": "actual-git-bindings.json.gz",
+        "rawBytes": 636013,
+        "rawSHA256": "3b1c2d2e5c457d8c2a48e5bf5fc102a19d75621957ffe688f6ca4cd8775e1054",
+        "sha256": "58df9edc599d983e298c855b52f3ba987d28837f7789bb83d60ba38718e1f05d"
+      },
+      "allFourEditorChangedPathsOutsideClosures": {
+        "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift": [],
+        "HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift": [],
+        "HanlinMiniAppsApp/MiniAppsStudioProject.swift": [],
+        "HanlinMiniAppsTests/MiniAppsStudioProjectTests.swift": []
+      },
+      "at": "2026-11-29T03:50:40.381305+00:00",
+      "authorities": {
+        "bytes": 2877,
+        "path": "retained-authorities.json",
+        "sha256": "53414b9f573bf4247a407889eb510a9d370e43fc8a252e5a26a3c73e76801c5e"
+      },
+      "compilerExecuted": 0,
+      "conclusion": "Exact093 preserves the accepted D SDK396 inputs and producer sources, plus the accepted Host99/141 and complete56-path transitive closure. Existing actual SDK13 D and actual Host1886b proofs remain source-eligible; no SDK/Host rerun is justified by these four Editor changes. Runtime, compiler and packed-archive reuse conditions remain those of the accepted D proof; this check does not mint a new archive or execution.",
+      "existingDToCe39ProofSHA256": "41039980669906f801c2427d082e23ccbd2ae38a0d50387c2eee2c0f512f8587",
+      "groups": [
+        {
+          "allBytesModesGitBlobsEqual": true,
+          "changedDTo093": [],
+          "group": "SDK396",
+          "membershipCount": 396,
+          "uniquePathCount": 396
+        },
+        {
+          "allBytesModesGitBlobsEqual": true,
+          "changedDTo093": [],
+          "group": "Host99",
+          "membershipCount": 99,
+          "uniquePathCount": 99
+        },
+        {
+          "allBytesModesGitBlobsEqual": true,
+          "changedDTo093": [],
+          "group": "Host141",
+          "membershipCount": 141,
+          "uniquePathCount": 141
+        },
+        {
+          "allBytesModesGitBlobsEqual": true,
+          "changedDTo093": [],
+          "group": "Host_external13",
+          "membershipCount": 13,
+          "uniquePathCount": 13
+        },
+        {
+          "allBytesModesGitBlobsEqual": true,
+          "changedDTo093": [],
+          "group": "Host_nativeAPI41",
+          "membershipCount": 41,
+          "uniquePathCount": 41
+        },
+        {
+          "allBytesModesGitBlobsEqual": true,
+          "changedDTo093": [],
+          "group": "Host_schema3",
+          "membershipCount": 3,
+          "uniquePathCount": 3
+        },
+        {
+          "allBytesModesGitBlobsEqual": true,
+          "changedDTo093": [],
+          "group": "Reachability126Memberships",
+          "membershipCount": 126,
+          "uniquePathCount": 91
+        }
+      ],
+      "limits": [
+        "Qualification is for exact093; any future canonical-doc or producer/source change requires re-binding.",
+        "Seven-input UI check is separate. Its actual093 original120s compile attempt timed out; no compiler success follows from unchanged SDK/Host inputs.",
+        "Two Studio production files and the new2-definition/9-invocation suite still require their actual app/unit route.",
+        "Editor5 and affected System Share native acceptance remain outstanding."
+      ],
+      "nativeExecuted": 0,
+      "newHostInvocations": 0,
+      "newSDKInvocations": 0,
+      "originalElevenProducerInputsEqual": true,
+      "producerBindings": {
+        "bytes": 4278,
+        "path": "eleven-producer-bindings.json",
+        "sha256": "1e81137d8e8ce47667a50d352eb48c55b8634028793b0afdbb0fca6a5461dadb"
+      },
+      "rootActualSDKReviewSHA256": "3bf23cf037d8eeaa3caf7bb916177fcaad872c4c1a7ecdac8bdf9ba011be4e5f",
+      "schema": 1,
+      "sevenInputMembership": {
+        "bytes": 1625,
+        "path": "seven-input-membership.json",
+        "sha256": "bf4656f072935cd03f0f330016f528c5574e8215381d63a758e935ec8c6bc8b2"
+      },
+      "source": "093c5e34d007878f2e629a9343158bf75dd2c425",
+      "status": "READ_ONLY_SOURCE_CLOSURE_REUSE_ELIGIBLE_FOR_EXACT093",
+      "testsExecuted": 0,
+      "tree": "c3cc5d8f9866cd569a6fc7d03c3e5c56f753e359"
+    },
+    "baseDeltaPaths": [
+      "M\tScripts/ProductSplit/observe_widget_state.py",
+      "A\tdocs/two-wave-integration/20261129/widget-state-rejection-observation/MANIFEST.json",
+      "A\tdocs/two-wave-integration/20261129/widget-state-rejection-observation/README.md",
+      "A\tdocs/two-wave-integration/20261129/widget-state-rejection-observation/change.patch",
+      "A\tdocs/two-wave-integration/20261129/widget-state-rejection-observation/focused-controls/MANIFEST.json",
+      "A\tdocs/two-wave-integration/20261129/widget-state-rejection-observation/focused-controls/receipt.json",
+      "A\tdocs/two-wave-integration/20261129/widget-state-rejection-observation/focused-controls/root-qualification.json",
+      "A\tdocs/two-wave-integration/20261129/widget-state-rejection-observation/focused-controls/stderr.txt",
+      "A\tdocs/two-wave-integration/20261129/widget-state-rejection-observation/independent-review.json",
+      "A\tdocs/two-wave-integration/20261129/widget-state-rejection-observation/proposal.json"
+    ],
+    "consumerSearch": {
+      "argv": [
+        "git",
+        "-c",
+        "safe.directory=/mnt/development/projects/git-mirrors/hanlin-ai.git",
+        "--git-dir=/mnt/development/projects/git-mirrors/hanlin-ai.git",
+        "grep",
+        "-n",
+        "-E",
+        "test_widget_state_observer|observe_widget_state|widget[.]require_transition",
+        "1fc20d73526752be16f6ce68d2e6c211ee08cb10",
+        "--",
+        "Scripts/CI/Tests",
+        "Scripts/ProductSplit"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "1fc20d73526752be16f6ce68d2e6c211ee08cb10:Scripts/CI/Tests/test_widget_fixture_producer.py:16:import observe_widget_state as reader\n1fc20d73526752be16f6ce68d2e6c211ee08cb10:Scripts/CI/Tests/test_widget_fixture_producer.py:22:    \"Scripts/ProductSplit/observe_widget_state.py\",\n1fc20d73526752be16f6ce68d2e6c211ee08cb10:Scripts/CI/Tests/test_widget_fixture_producer.py:23:    \"Scripts/CI/Tests/test_widget_state_observer.py\",\n1fc20d73526752be16f6ce68d2e6c211ee08cb10:Scripts/CI/Tests/test_widget_state_observer.py:16:import observe_widget_state as reader\n1fc20d73526752be16f6ce68d2e6c211ee08cb10:Scripts/CI/Tests/test_widget_voiceover_observer.py:15:import test_widget_state_observer as state_controls\n1fc20d73526752be16f6ce68d2e6c211ee08cb10:Scripts/CI/Tests/test_widget_voiceover_observer.py:98:            nonces.append(reader.widget.require_transition(before, after, armed[\"step\"]))\n1fc20d73526752be16f6ce68d2e6c211ee08cb10:Scripts/CI/Tests/test_widget_voiceover_observer.py:245:            nonce = reader.widget.require_transition(before, after, armed[\"step\"])\n1fc20d73526752be16f6ce68d2e6c211ee08cb10:Scripts/ProductSplit/observe_liveactivity_lifecycle.py:24:import observe_widget_state as widget\n1fc20d73526752be16f6ce68d2e6c211ee08cb10:Scripts/ProductSplit/observe_liveactivity_lifecycle.py:57:    \"Scripts/ProductSplit/observe_widget_state.py\",\n1fc20d73526752be16f6ce68d2e6c211ee08cb10:Scripts/ProductSplit/observe_shortcut_surfaces.py:1037:                from observe_widget_state import observe_case\n1fc20d73526752be16f6ce68d2e6c211ee08cb10:Scripts/ProductSplit/observe_widget_components.py:35:    \"Scripts/ProductSplit/observe_widget_state.py\",\n1fc20d73526752be16f6ce68d2e6c211ee08cb10:Scripts/ProductSplit/observe_widget_families.py:17:import observe_widget_state as widget\n1fc20d73526752be16f6ce68d2e6c211ee08cb10:Scripts/ProductSplit/observe_widget_state.py:27:    \"Scripts/ProductSplit/observe_widget_state.py\",\n1fc20d73526752be16f6ce68d2e6c211ee08cb10:Scripts/ProductSplit/observe_widget_state.py:28:    \"Scripts/CI/Tests/test_widget_state_observer.py\",\n1fc20d73526752be16f6ce68d2e6c211ee08cb10:Scripts/ProductSplit/observe_widget_voiceover.py:17:import observe_widget_state as widget\n1fc20d73526752be16f6ce68d2e6c211ee08cb10:Scripts/ProductSplit/observe_widget_voiceover.py:321:        nonce = widget.require_transition(armed[\"before\"], pair, step)\n1fc20d73526752be16f6ce68d2e6c211ee08cb10:Scripts/ProductSplit/run_paired_acceptance.py:1196:        from observe_widget_state import create_inputs\n"
+    },
+    "readbacks": [
+      {
+        "bytes": 20867,
+        "imports": [
+          {
+            "line": 6,
+            "text": "import copy"
+          },
+          {
+            "line": 7,
+            "text": "from datetime import datetime, timezone"
+          },
+          {
+            "line": 8,
+            "text": "import json"
+          },
+          {
+            "line": 9,
+            "text": "from pathlib import Path"
+          },
+          {
+            "line": 10,
+            "text": "import sys"
+          },
+          {
+            "line": 11,
+            "text": "import tempfile"
+          },
+          {
+            "line": 12,
+            "text": "import time"
+          },
+          {
+            "line": 13,
+            "text": "import unittest"
+          },
+          {
+            "line": 14,
+            "text": "from unittest.mock import patch"
+          },
+          {
+            "line": 18,
+            "text": "import observe_liveactivity_lifecycle as observation"
+          }
+        ],
+        "path": "Scripts/CI/Tests/test_liveactivity_lifecycle.py",
+        "sha256": "e1f3bf4e6a9be9b1f4e1a35cc1eca601c9bb79191f0a95f0ebb95ced81d6cbaf",
+        "testDefinitions": 10,
+        "widgetCalls": []
+      },
+      {
+        "bytes": 48746,
+        "imports": [
+          {
+            "line": 8,
+            "text": "from pathlib import Path"
+          },
+          {
+            "line": 9,
+            "text": "import copy"
+          },
+          {
+            "line": 10,
+            "text": "import hashlib"
+          },
+          {
+            "line": 11,
+            "text": "import io"
+          },
+          {
+            "line": 12,
+            "text": "import json"
+          },
+          {
+            "line": 13,
+            "text": "import math"
+          },
+          {
+            "line": 14,
+            "text": "import plistlib"
+          },
+          {
+            "line": 15,
+            "text": "import re"
+          },
+          {
+            "line": 16,
+            "text": "import subprocess"
+          },
+          {
+            "line": 17,
+            "text": "import time"
+          },
+          {
+            "line": 18,
+            "text": "import uuid"
+          },
+          {
+            "line": 19,
+            "text": "import zipfile"
+          },
+          {
+            "line": 21,
+            "text": "import observe_shortcut_surfaces as shared"
+          },
+          {
+            "line": 22,
+            "text": "import observe_shortcut_long_running as products"
+          },
+          {
+            "line": 23,
+            "text": "import observe_share_translation_surfaces as archives"
+          },
+          {
+            "line": 24,
+            "text": "import observe_widget_state as widget"
+          },
+          {
+            "line": 25,
+            "text": "import observe_widget_families as family"
+          },
+          {
+            "line": 26,
+            "text": "from observe_shortcut_concurrency import same_private_path"
+          },
+          {
+            "line": 27,
+            "text": "from simulator_entitlements import read_simulator_entitlements"
+          }
+        ],
+        "path": "Scripts/ProductSplit/observe_liveactivity_lifecycle.py",
+        "sha256": "d68b34b421d210894c9d3fbab26b043d36bab12741f7aaf3613f5c5b9e071410",
+        "testDefinitions": 0,
+        "widgetCalls": [
+          "widget.bundle_code",
+          "widget.current_code",
+          "widget.file_identity",
+          "widget.frame",
+          "widget.product_code",
+          "widget.retain_response",
+          "widget.retain_ui_artifacts",
+          "widget.uuid_string"
+        ]
+      },
+      {
+        "bytes": 26054,
+        "imports": [
+          {
+            "line": 7,
+            "text": "from pathlib import Path"
+          },
+          {
+            "line": 8,
+            "text": "import copy"
+          },
+          {
+            "line": 9,
+            "text": "import json"
+          },
+          {
+            "line": 10,
+            "text": "import math"
+          },
+          {
+            "line": 11,
+            "text": "import plistlib"
+          },
+          {
+            "line": 12,
+            "text": "import struct"
+          },
+          {
+            "line": 13,
+            "text": "import subprocess"
+          },
+          {
+            "line": 14,
+            "text": "import time"
+          },
+          {
+            "line": 15,
+            "text": "import uuid"
+          },
+          {
+            "line": 17,
+            "text": "import observe_widget_state as widget"
+          }
+        ],
+        "path": "Scripts/ProductSplit/observe_widget_families.py",
+        "sha256": "fb495451007a99545155d6f45ea365d46edbd221c99165d8135e5bc5c09f84e4",
+        "testDefinitions": 0,
+        "widgetCalls": [
+          "widget.bundle_code",
+          "widget.cache_matches",
+          "widget.count_and_value",
+          "widget.current_code",
+          "widget.file_identity",
+          "widget.frame",
+          "widget.product_code",
+          "widget.retain_response",
+          "widget.retain_ui_artifacts",
+          "widget.source_identity",
+          "widget.uuid_string"
+        ]
+      }
+    ],
+    "retainedBindingMembership": {
+      "all1fcTreeObjectsMatchRetainedC1f": true,
+      "candidateIntersections": [],
+      "differences": [],
+      "totalRows": 596,
+      "uniquePaths": 596
+    }
+  },
+  "transitionReadbacks": {
+    "components": {
+      "bytes": 34243,
+      "functions": [
+        {
+          "endLine": 300,
+          "line": 290,
+          "name": "require_transition",
+          "source": "def require_transition(before, current):\n    layout.require_variant(current, before)\n    expected = copy.deepcopy(before[\"values\"]); expected[\"count\"] = 1.0\n    require(before[\"state\"][\"revision\"] == 0 and widget.count_and_value(before)[0] == 0\n            and current[\"state\"][\"revision\"] == 1 and widget.count_and_value(current)[0] == 1\n            and original.equal_typed_json(current[\"values\"], expected),\n            \"The actual Add must commit only the original zero-to-one native state transition\")\n    old, new = before[\"state\"][\"committedNonces\"], current[\"state\"][\"committedNonces\"]\n    require(old == [] and len(new) == 1 and widget.uuid_string(new[0]),\n            \"The actual Add must commit exactly one fresh native invocation nonce\")\n    return new[0]"
+        }
+      ],
+      "path": "Scripts/ProductSplit/observe_widget_components.py",
+      "sha256": "49cb57bc123ca0e92170c730e6cca15b81efa47ba7fb62c35e7c24689d1998d9"
+    },
+    "layout": {
+      "bytes": 27303,
+      "functions": [
+        {
+          "endLine": 207,
+          "line": 189,
+          "name": "require_transition",
+          "source": "def require_transition(before, current, step):\n    action, desired = require_step(step, step[\"index\"])\n    require_variant(current, before)\n    expected = copy.deepcopy(before[\"values\"])\n    count, _ = widget.count_and_value(before)\n    if action == \"toggle\":\n        expected.update(count=float(count + 1), enabled=desired)\n    elif action == \"add\":\n        expected.update(count=float(count + 1))\n    require(type(current[\"state\"].get(\"revision\")) is int\n            and current[\"state\"][\"revision\"] == before[\"state\"][\"revision\"] + 1\n            and original.equal_typed_json(current[\"values\"], expected),\n            \"The original native action did not commit exactly the intended typed state transition\")\n    old, new = before[\"state\"][\"committedNonces\"], current[\"state\"][\"committedNonces\"]\n    require(len(new) == len(old) + 1 and new[:-1] == old and isinstance(new[-1], str)\n            and str(uuid.UUID(new[-1])).lower() == new[-1].lower()\n            and new[-1].lower() not in {value.lower() for value in old},\n            \"One real native action must append exactly one fresh invocation nonce\")\n    return new[-1]"
+        }
+      ],
+      "path": "Scripts/ProductSplit/observe_widget_layout.py",
+      "sha256": "f33202df502e6d0b67be2d15cfdc293da5f704300f871823d14ad42b37659eee"
+    }
+  },
+  "transitiveReads": [
+    {
+      "bytes": 20256,
+      "hits": [
+        {
+          "line": 29,
+          "text": "    request[\"instanceNames\"] = {key: \"VoiceOver-\" + key + \"-\" + request[\"runID\"] for key in (\"A\", \"B\")}\n    initial = state_controls.pair_fixture(request)\n    first = state_controls.changed_pair(initial, \"A\", 1, True)\n    final = state_controls.changed_pair(first, \"A\", 2, False)\n    events, previous = [], prior"
+        },
+        {
+          "line": 30,
+          "text": "    initial = state_controls.pair_fixture(request)\n    first = state_controls.changed_pair(initial, \"A\", 1, True)\n    final = state_controls.changed_pair(first, \"A\", 2, False)\n    events, previous = [], prior\n    for reason, desired, seconds in [(\"setup\", False, 1), (\"exercise\", True, 4),"
+        },
+        {
+          "line": 98,
+          "text": "            reader.require_speech(post, request, after, armed[\"frames\"], \"after-\" + str(index), armed[\"armedAt\"])\n            reader.require_gesture(gesture, request, armed, post)\n            nonces.append(reader.widget.require_transition(before, after, armed[\"step\"]))\n        self.assertEqual(len(set(nonces)), 2)\n        self.assertEqual(reader.widget.count_and_value(final[\"A\"]), (2, False))"
+        },
+        {
+          "line": 245,
+          "text": "        for index, before, after in [(1, initial, first), (2, first, final)]:\n            armed, gesture, post = step_fixture(request, before, after, now, index)\n            nonce = reader.widget.require_transition(before, after, armed[\"step\"])\n            steps.append({\"step\": armed[\"step\"], \"nativeNonce\": nonce, \"observedAt\": (now + (13 if index == 1 else 28)) * 1000})\n        request.update(phase=\"widget-voiceover-complete\", ui=ui(final), configurationBindings={\"A\": {"
+        }
+      ],
+      "imports": [
+        {
+          "line": 2,
+          "text": "from contextlib import ExitStack"
+        },
+        {
+          "line": 3,
+          "text": "import copy"
+        },
+        {
+          "line": 4,
+          "text": "import json"
+        },
+        {
+          "line": 5,
+          "text": "from pathlib import Path"
+        },
+        {
+          "line": 6,
+          "text": "import sys"
+        },
+        {
+          "line": 7,
+          "text": "import tempfile"
+        },
+        {
+          "line": 8,
+          "text": "import time"
+        },
+        {
+          "line": 9,
+          "text": "import unittest"
+        },
+        {
+          "line": 10,
+          "text": "from unittest.mock import patch"
+        },
+        {
+          "line": 11,
+          "text": "import uuid"
+        },
+        {
+          "line": 14,
+          "text": "import observe_widget_voiceover as reader"
+        },
+        {
+          "line": 15,
+          "text": "import test_widget_state_observer as state_controls"
+        }
+      ],
+      "path": "Scripts/CI/Tests/test_widget_voiceover_observer.py",
+      "sha256": "e2fb41c662f0892e270505cc1f5b6c5453972f0f2041c5002ef92db2b20b3a54",
+      "testDefinitions": 14
+    },
+    {
+      "bytes": 24545,
+      "hits": [
+        {
+          "line": 56,
+          "text": "    for index, (orientation, count, enabled, revision) in enumerate(plan):\n        current = copy.deepcopy(initial)\n        values = {} if revision == 0 else {\"count\": float(count), \"enabled\": enabled}\n        current[\"values\"] = values\n        current[\"state\"] = {\"revision\": revision, \"values\": values, \"committedNonces\": nonces[:revision]}"
+        }
+      ],
+      "imports": [
+        {
+          "line": 2,
+          "text": "import copy"
+        },
+        {
+          "line": 3,
+          "text": "import datetime"
+        },
+        {
+          "line": 4,
+          "text": "from pathlib import Path"
+        },
+        {
+          "line": 5,
+          "text": "import sys"
+        },
+        {
+          "line": 6,
+          "text": "import tempfile"
+        },
+        {
+          "line": 7,
+          "text": "import time"
+        },
+        {
+          "line": 8,
+          "text": "import unittest"
+        },
+        {
+          "line": 9,
+          "text": "from unittest.mock import patch"
+        },
+        {
+          "line": 10,
+          "text": "import uuid"
+        },
+        {
+          "line": 13,
+          "text": "import observe_widget_layout as reader"
+        }
+      ],
+      "path": "Scripts/CI/Tests/test_widget_layout_observer.py",
+      "sha256": "00b0ac00cf4fe2caee4044b2975d1b94e6c96cb12167124646464a5239d74e04",
+      "testDefinitions": 18
+    },
+    {
+      "bytes": 13690,
+      "hits": [],
+      "imports": [
+        {
+          "line": 6,
+          "text": "from pathlib import Path"
+        },
+        {
+          "line": 7,
+          "text": "import copy"
+        },
+        {
+          "line": 8,
+          "text": "import datetime"
+        },
+        {
+          "line": 9,
+          "text": "import sys"
+        },
+        {
+          "line": 10,
+          "text": "import time"
+        },
+        {
+          "line": 11,
+          "text": "import unittest"
+        },
+        {
+          "line": 12,
+          "text": "from unittest import mock"
+        },
+        {
+          "line": 16,
+          "text": "import observe_widget_components as subject"
+        }
+      ],
+      "path": "Scripts/CI/Tests/test_widget_components_observer.py",
+      "sha256": "ee1c83513932fb72e072d84096c2a69edc08ccbe8d18aac3ceebe8d9f806b334",
+      "testDefinitions": 8
+    },
+    {
+      "path": "Scripts/CI/Tests/test_liveactivity_lifecycle_observer.py",
+      "returncode": 128,
+      "stderr": "fatal: path 'Scripts/CI/Tests/test_liveactivity_lifecycle_observer.py' does not exist in '1fc20d73526752be16f6ce68d2e6c211ee08cb10'\n"
+    },
+    {
+      "bytes": 25010,
+      "hits": [],
+      "imports": [
+        {
+          "line": 2,
+          "text": "from contextlib import ExitStack"
+        },
+        {
+          "line": 3,
+          "text": "import copy"
+        },
+        {
+          "line": 4,
+          "text": "import datetime"
+        },
+        {
+          "line": 5,
+          "text": "from pathlib import Path"
+        },
+        {
+          "line": 6,
+          "text": "import struct"
+        },
+        {
+          "line": 7,
+          "text": "import sys"
+        },
+        {
+          "line": 8,
+          "text": "import tempfile"
+        },
+        {
+          "line": 9,
+          "text": "import time"
+        },
+        {
+          "line": 10,
+          "text": "import unittest"
+        },
+        {
+          "line": 11,
+          "text": "from unittest.mock import patch"
+        },
+        {
+          "line": 12,
+          "text": "import uuid"
+        },
+        {
+          "line": 15,
+          "text": "import observe_widget_families as reader"
+        }
+      ],
+      "path": "Scripts/CI/Tests/test_widget_families_observer.py",
+      "sha256": "03b3c4acfd375b2f6cdb4708d041ce82f41fe14df1e3cedf31529b48c22b03ac",
+      "testDefinitions": 19
+    },
+    {
+      "bytes": 13172,
+      "hits": [],
+      "imports": [
+        {
+          "line": 2,
+          "text": "from contextlib import ExitStack"
+        },
+        {
+          "line": 3,
+          "text": "import copy"
+        },
+        {
+          "line": 4,
+          "text": "import json"
+        },
+        {
+          "line": 5,
+          "text": "import os"
+        },
+        {
+          "line": 6,
+          "text": "from pathlib import Path"
+        },
+        {
+          "line": 7,
+          "text": "import subprocess"
+        },
+        {
+          "line": 8,
+          "text": "import sys"
+        },
+        {
+          "line": 9,
+          "text": "import tempfile"
+        },
+        {
+          "line": 10,
+          "text": "import time"
+        },
+        {
+          "line": 11,
+          "text": "import unittest"
+        },
+        {
+          "line": 12,
+          "text": "from unittest.mock import patch"
+        },
+        {
+          "line": 15,
+          "text": "import prepare_widget_fixtures as producer"
+        },
+        {
+          "line": 16,
+          "text": "import observe_widget_state as reader"
+        }
+      ],
+      "path": "Scripts/CI/Tests/test_widget_fixture_producer.py",
+      "sha256": "28a59303b8c737dbe2511d408caba09350e6b63963db3ac0265ec8c02e69366c",
+      "testDefinitions": 12
+    },
+    {
+      "bytes": 25391,
+      "hits": [
+        {
+          "line": 321,
+          "text": "        if pair[\"A\"][\"state\"][\"revision\"] == armed[\"before\"][\"A\"][\"state\"][\"revision\"]:\n            return\n        nonce = widget.require_transition(armed[\"before\"], pair, step)\n        widget.require_ui(request[\"ui\"], pair, [\"A\"], case[\"frames\"])\n        require(original.equal_typed_json(request.get(\"configurationBindings\"), case[\"bindings\"]),"
+        }
+      ],
+      "imports": [
+        {
+          "line": 7,
+          "text": "from pathlib import Path"
+        },
+        {
+          "line": 8,
+          "text": "import copy"
+        },
+        {
+          "line": 9,
+          "text": "import json"
+        },
+        {
+          "line": 10,
+          "text": "import math"
+        },
+        {
+          "line": 11,
+          "text": "import plistlib"
+        },
+        {
+          "line": 12,
+          "text": "import re"
+        },
+        {
+          "line": 13,
+          "text": "import subprocess"
+        },
+        {
+          "line": 14,
+          "text": "import time"
+        },
+        {
+          "line": 15,
+          "text": "import uuid"
+        },
+        {
+          "line": 17,
+          "text": "import observe_widget_state as widget"
+        }
+      ],
+      "path": "Scripts/ProductSplit/observe_widget_voiceover.py",
+      "sha256": "bbf944a7f94953c35d4a0f2adc20dc902983a3b39ef5084ad9a705fd4f9df47b",
+      "testDefinitions": 0
+    },
+    {
+      "bytes": 27303,
+      "hits": [
+        {
+          "line": 195,
+          "text": "    count, _ = widget.count_and_value(before)\n    if action == \"toggle\":\n        expected.update(count=float(count + 1), enabled=desired)\n    elif action == \"add\":\n        expected.update(count=float(count + 1))"
+        },
+        {
+          "line": 197,
+          "text": "        expected.update(count=float(count + 1), enabled=desired)\n    elif action == \"add\":\n        expected.update(count=float(count + 1))\n    require(type(current[\"state\"].get(\"revision\")) is int\n            and current[\"state\"][\"revision\"] == before[\"state\"][\"revision\"] + 1"
+        }
+      ],
+      "imports": [
+        {
+          "line": 7,
+          "text": "from pathlib import Path"
+        },
+        {
+          "line": 8,
+          "text": "import copy"
+        },
+        {
+          "line": 9,
+          "text": "import json"
+        },
+        {
+          "line": 10,
+          "text": "import plistlib"
+        },
+        {
+          "line": 11,
+          "text": "import subprocess"
+        },
+        {
+          "line": 12,
+          "text": "import time"
+        },
+        {
+          "line": 13,
+          "text": "import uuid"
+        },
+        {
+          "line": 15,
+          "text": "import observe_widget_families as family"
+        }
+      ],
+      "path": "Scripts/ProductSplit/observe_widget_layout.py",
+      "sha256": "f33202df502e6d0b67be2d15cfdc293da5f704300f871823d14ad42b37659eee",
+      "testDefinitions": 0
+    }
+  ]
+}

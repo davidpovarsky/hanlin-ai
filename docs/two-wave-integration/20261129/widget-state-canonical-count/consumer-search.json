@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "git",
+    "-c",
+    "safe.directory=/mnt/development/projects/git-mirrors/hanlin-ai.git",
+    "--git-dir=/mnt/development/projects/git-mirrors/hanlin-ai.git",
+    "grep",
+    "-n",
+    "-E",
+    "test_widget_state_observer|observe_widget_state|widget[.]require_transition",
+    "1fc20d73526752be16f6ce68d2e6c211ee08cb10",
+    "--",
+    "Scripts/CI/Tests",
+    "Scripts/ProductSplit"
+  ],
+  "returncode": 0,
+  "stderr": "",
+  "stdout": "1fc20d73526752be16f6ce68d2e6c211ee08cb10:Scripts/CI/Tests/test_widget_fixture_producer.py:16:import observe_widget_state as reader\n1fc20d73526752be16f6ce68d2e6c211ee08cb10:Scripts/CI/Tests/test_widget_fixture_producer.py:22:    \"Scripts/ProductSplit/observe_widget_state.py\",\n1fc20d73526752be16f6ce68d2e6c211ee08cb10:Scripts/CI/Tests/test_widget_fixture_producer.py:23:    \"Scripts/CI/Tests/test_widget_state_observer.py\",\n1fc20d73526752be16f6ce68d2e6c211ee08cb10:Scripts/CI/Tests/test_widget_state_observer.py:16:import observe_widget_state as reader\n1fc20d73526752be16f6ce68d2e6c211ee08cb10:Scripts/CI/Tests/test_widget_voiceover_observer.py:15:import test_widget_state_observer as state_controls\n1fc20d73526752be16f6ce68d2e6c211ee08cb10:Scripts/CI/Tests/test_widget_voiceover_observer.py:98:            nonces.append(reader.widget.require_transition(before, after, armed[\"step\"]))\n1fc20d73526752be16f6ce68d2e6c211ee08cb10:Scripts/CI/Tests/test_widget_voiceover_observer.py:245:            nonce = reader.widget.require_transition(before, after, armed[\"step\"])\n1fc20d73526752be16f6ce68d2e6c211ee08cb10:Scripts/ProductSplit/observe_liveactivity_lifecycle.py:24:import observe_widget_state as widget\n1fc20d73526752be16f6ce68d2e6c211ee08cb10:Scripts/ProductSplit/observe_liveactivity_lifecycle.py:57:    \"Scripts/ProductSplit/observe_widget_state.py\",\n1fc20d73526752be16f6ce68d2e6c211ee08cb10:Scripts/ProductSplit/observe_shortcut_surfaces.py:1037:                from observe_widget_state import observe_case\n1fc20d73526752be16f6ce68d2e6c211ee08cb10:Scripts/ProductSplit/observe_widget_components.py:35:    \"Scripts/ProductSplit/observe_widget_state.py\",\n1fc20d73526752be16f6ce68d2e6c211ee08cb10:Scripts/ProductSplit/observe_widget_families.py:17:import observe_widget_state as widget\n1fc20d73526752be16f6ce68d2e6c211ee08cb10:Scripts/ProductSplit/observe_widget_state.py:27:    \"Scripts/ProductSplit/observe_widget_state.py\",\n1fc20d73526752be16f6ce68d2e6c211ee08cb10:Scripts/ProductSplit/observe_widget_state.py:28:    \"Scripts/CI/Tests/test_widget_state_observer.py\",\n1fc20d73526752be16f6ce68d2e6c211ee08cb10:Scripts/ProductSplit/observe_widget_voiceover.py:17:import observe_widget_state as widget\n1fc20d73526752be16f6ce68d2e6c211ee08cb10:Scripts/ProductSplit/observe_widget_voiceover.py:321:        nonce = widget.require_transition(armed[\"before\"], pair, step)\n1fc20d73526752be16f6ce68d2e6c211ee08cb10:Scripts/ProductSplit/run_paired_acceptance.py:1196:        from observe_widget_state import create_inputs\n"
+}

@@ -1,0 +1,34 @@
+{
+  "addedTestDefinitions": 1,
+  "allOtherControlDefinitionsExact": true,
+  "allOtherObserverDefinitionsExact": true,
+  "at": 1795946294.3639078,
+  "compilerExecuted": 0,
+  "gitCommit": false,
+  "nativeExecuted": 0,
+  "originalTestDefinitionsPreserved": 21,
+  "publication": false,
+  "rootReview": {
+    "bytes": 1706,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-widget-state-output-r2-release-r1/receipt.json",
+    "sha256": "f6f9fd446692466ca9d4590e26326a8b0e7a9c8a6bed467d9b8f04a571eaf770"
+  },
+  "source": "1fc20d73526752be16f6ce68d2e6c211ee08cb10",
+  "sourceRows": [
+    {
+      "afterSHA256": "71e42739240c71dc2cdfdbebfb5fb523a84ef5751fe1835ca1b4f51cf00d0fc9",
+      "beforeSHA256": "9ed0704e9ca7e3602fecb995dd412704480e7875d20d8e595e2b0ab09900c3fb",
+      "mode": "0o644",
+      "path": "Scripts/ProductSplit/observe_widget_state.py"
+    },
+    {
+      "afterSHA256": "4dbe3c0a3742f2fe631e535e26e38510db09c10491dd5fd37ccda1bed5a877f7",
+      "beforeSHA256": "0c2f1d995b7c6988d2a15f8b36ef6e0f6a2a956c9db2872f35ee9d8dc6fcaa83",
+      "mode": "0o644",
+      "path": "Scripts/CI/Tests/test_widget_state_observer.py"
+    }
+  ],
+  "testsExecuted": 0,
+  "wholeControlInverse": true,
+  "wholeObserverInverse": true
+}

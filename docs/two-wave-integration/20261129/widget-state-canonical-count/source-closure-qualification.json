@@ -1,0 +1,63 @@
+{
+  "actual1fcTreeComparison": {
+    "all1fcTreeObjectsMatchRetainedC1f": true,
+    "candidateIntersections": [],
+    "differences": [],
+    "totalRows": 596,
+    "uniquePaths": 596
+  },
+  "actualHostExecutionSource": "6b5a334522e4229919667ad505edf2f537334fdf",
+  "actualSDKExecutionSource": "3eaebd50ba5cb52976c96c4313910c40e8fcaa89",
+  "base": "1fc20d73526752be16f6ce68d2e6c211ee08cb10",
+  "candidatePaths": [
+    "Scripts/ProductSplit/observe_widget_state.py",
+    "Scripts/CI/Tests/test_widget_state_observer.py"
+  ],
+  "coverage": "The retained 596-row table includes the accepted 542 unique SDK/Host runtime closure paths, producer inputs and related source authorities. Both candidate paths are absent from all 596 rows, which match actual 1fc Git mode/kind/blob identities. The candidate edits only those two absent paths.",
+  "finiteSets": [
+    {
+      "candidateIntersection": [],
+      "count": 396,
+      "set": "sdk396"
+    },
+    {
+      "candidateIntersection": [],
+      "count": 99,
+      "set": "host99"
+    },
+    {
+      "candidateIntersection": [],
+      "count": 141,
+      "set": "host141"
+    },
+    {
+      "candidateIntersection": [],
+      "count": 13,
+      "set": "host-external13"
+    },
+    {
+      "candidateIntersection": [],
+      "count": 41,
+      "set": "host-nativeAPI41"
+    },
+    {
+      "candidateIntersection": [],
+      "count": 3,
+      "set": "host-schema3"
+    }
+  ],
+  "limits": [
+    "This source-membership qualification does not create or relabel an SDK, Host, compiled app, portable test, or native result.",
+    "Changed State/VoiceOver observer source and any enclosing admitted source closure require exact successor binding.",
+    "Historical comparison-base and workflow preparation rules remain applicable."
+  ],
+  "newSDKOrHostOrCIExecution": false,
+  "retainedBindingAuthority": {
+    "bytes": 52985,
+    "mode": "0o644",
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/share-terminal-broker-audit-c1f-candidate-r1/source-closure-bindings.json.gz",
+    "sha256": "1b3074ee2343d141341e2349854888b65daa1709d223b40290131ca65adc5ac0"
+  },
+  "retainedSource": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+  "schema": 1
+}

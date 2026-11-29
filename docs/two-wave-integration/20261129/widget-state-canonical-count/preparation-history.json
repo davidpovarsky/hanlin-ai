@@ -1,0 +1,37 @@
+{
+  "commonGitConfigChanged": false,
+  "history": [
+    {
+      "materializerInvocations": 0,
+      "phase": "R1 permission preflight",
+      "reason": "H was UID0 mode02755, not writable by UID1002; R1 remained immutable. Root authorized dedicated UID1002 parent and exact path-only R2.",
+      "worktreeCreated": false
+    },
+    {
+      "actualState": "Only .git existed; index absent. The initial clean guard reported staged deletions because the new index had not been initialized. Raw 2,352,277-byte receipt is retained without replacement. No physical tracked file was deleted.",
+      "materializerInvocations": 0,
+      "phase": "R2 new sparse worktree index preparation"
+    },
+    {
+      "action": "git read-tree -mu HEAD once on the owned new worktree with no preexisting index; then unchanged R2 materializer once.",
+      "materializerInvocations": 1,
+      "phase": "Verified absent-index initialization and materializer",
+      "result": "Exactly two reviewed source edits materialized; no tests, commits, native work or publication."
+    },
+    {
+      "phase": "Proof inventory preparation stop",
+      "reason": "The proof builder initially restricted the 21-method count to the first class. The actual unchanged module inventory is 16 evidence controls plus 5 writer controls. It stopped before writing any proof or source file; only the proof-reader selection was corrected."
+    },
+    {
+      "phase": "Proof authority locator preparation stop",
+      "reason": "The second proof builder retained 26 files, then stopped on a summary-derived proposal.json locator. The immutable diagnosis manifest identifies proposed-minimum-correction.json. Existing proof/source bytes are retained; continuation only writes the remaining ledger/receipt/manifest."
+    },
+    {
+      "phase": "Caller evidence path preparation",
+      "reason": "An initially guessed test_liveactivity_lifecycle_observer.py path was absent at exact Git. The actual tracked test_liveactivity_lifecycle.py was identified from ls-tree and read. No test execution."
+    }
+  ],
+  "originalRawPreparationsPreserved": true,
+  "r1OrMaterializerReplay": false,
+  "schema": 1
+}
