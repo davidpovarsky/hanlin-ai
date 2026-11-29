@@ -1067,8 +1067,8 @@ jobs:
     env:
       SPLIT_EVIDENCE: ${{ github.workspace }}/build/app-split-evidence
       GH_TOKEN: ${{ github.token }}
-      HOST_PROOF_RUN_ID: ''
-      HOST_PROOF_MODE: host191-composition-v1
+      HOST_PROOF_RUN_ID: '46291525373'
+      HOST_PROOF_MODE: host191-verified-reuse-v1
       RUNTIME_CORE_ARTIFACT_RUN_ID: '46130310047'
       FOREGROUND_PROOF_RUN_ID: ''
       PAIRED_PROOF_REUSE_REQUIRED: 'false'
@@ -1082,13 +1082,13 @@ jobs:
         run: echo "COMPOSITION_ROUTE_STARTED_UNIX=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v7.0.1
         with:
-          fetch-depth: 7
+          fetch-depth: 8
       - uses: actions/setup-node@v7.1.0
         with:
           node-version: '24.5.0'
       - uses: actions/setup-python@v7.1.0
         with:
-          python-version: '3.12'
+          python-version: '3.12.10'
       - name: Verify actual Mac toolchain, disk and installed simulator tooling
         id: split-platform
         shell: bash
@@ -1157,7 +1157,7 @@ jobs:
         id: composition-inputs
         shell: bash
         run: python3 Scripts/ProductSplit/sdk_mini_composition.py inputs
-      - name: Prepare current native support, run fresh Host191 and foreground53
+      - name: Preserve native archives, verify original Host191 reuse and run foreground53
         id: composition-preparation
         shell: bash
         run: python3 Scripts/ProductSplit/sdk_mini_composition.py prepare
@@ -1191,9 +1191,14 @@ jobs:
           assert node['platform'] == 'darwin' and os.environ['HANLIN_RUN_LONG_JOBS'] == '1'
           assert metadata['tests'] == 'passed' and metadata['jitlessArchiveSmoke'] == 'passed'
           host_tests = None
-          if os.environ.get('HOST_PROOF_MODE') == 'host191-composition-v1':
-              host_tests = json.loads(subprocess.check_output(['python3', 'Scripts/Runtime/host_test_proof_sdk_mini.py',
-                  'verify-metadata', str(metadata_path)], text=True))
+          if os.environ.get('HOST_PROOF_MODE') == 'host191-verified-reuse-v1':
+              host_tests = json.loads(subprocess.check_output(['python3', 'Scripts/Runtime/host191_verified_reuse.py',
+                  'verify', str(metadata_path)], text=True))
+              assert host_tests['status'] == 'REUSED_VERIFIED_PASS'
+              assert host_tests['executedCurrentHostTests'] is False
+              assert host_tests['origin']['runID'] == '46291525373'
+          else:
+              raise RuntimeError('This continuation requires the explicit original Host reuse proof')
           assert metadata['archiveSha256'] == sha(host) == sha(shipping)
           fingerprint = subprocess.check_output([
               'python3', 'Scripts/Runtime/runtime_host_archive.py', 'fingerprint',
@@ -1265,12 +1270,12 @@ jobs:
               'stepOutcomes': json.loads(os.environ['COMPOSITION_PHASE_OUTCOMES']),
               'acceptance': 'Read the original paired-product/acceptance.json; absence is NOT_RUN, never PASS.',
               'nativeReuse': 'Read donor-native-18-readback.json, composition-inputs.receipt.json and composition-current-runtime-artifact-preparation.json:17 old catalog archives remain exact; Node uses actual full-ICU artifact46130310047; NativeScript/Node Host support is genuinely regenerated. Only the original new published catalog is installed.',
-              'hostAndForeground': 'Read actual fresh Host191/lifecycle7/CLI1 and foreground53 originals; absence is NOT_RUN.',
+              'hostAndForeground': 'Host191/lifecycle7/CLI1 are reused only from original run46291525373 with complete unchanged-input/toolchain/archive checks; read host191-reuse.json and its original FAIL receipt. Foreground53 executes currently; absence is NOT_RUN.',
               'currentLifetime5': 'Read composition-lifetime.receipt.json and its complete original Swift log; accepted earlier17+1 is not replayed.',
-              'ownedPhaseCalls': {'inputsMaximum': 9, 'prepareMaximum': 80, 'lifetimeMaximum': 4, 'pairedMaximum': 4, 'totalMaximum': 97, 'originalPerOwnerCap': 80},
+              'ownedPhaseCalls': {'inputsMaximum': 9, 'prepareMaximum': 80, 'hostReuseSubphaseMaximum': 15, 'lifetimeMaximum': 4, 'pairedMaximum': 4, 'totalMaximum': 112, 'originalPerOwnerCap': 80},
               'widgetFixtures': 'Read composition-current-widget-fixtures.json; generated ZIP custody is not rendering acceptance.',
               'assistant5Projection10Adapter2Engine': 'NOT_RUN_BY_PAIRED3',
-              'nativePreparation': 'Original NativeScript preparation and exact artifact-based prepare-runtime-core execute unchanged guards. Fresh current Host191 precedes core synchronization; its original current-source reuse gate must preserve all completed proof bytes. No framework construction is requested.',
+              'nativePreparation': 'Original NativeScript and full-ICU native-source guards remain exact. An explicit core branch verifies the original Host archive and stops on mismatch without automatic tests; the default core sync branch is unchanged. Catalog input hashes record the preparation-script follower. No framework construction is requested.',
               'signingOrAppRelease': 'NOT_RUN'}
           with (root / 'sdk-mini-composition-workflow-outcomes.json').open('x') as stream:
               json.dump(report, stream, indent=2)

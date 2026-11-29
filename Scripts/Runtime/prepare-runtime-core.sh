@@ -129,7 +129,13 @@ cp "${PAYLOAD_ROOT}/Python-VERSIONS" "${python_vendor}/Python-VERSIONS"
 cp "${PAYLOAD_ROOT}/RuntimeHostResources.zip" "${host_resource}"
 # Source-only overlays are valid only while the dependency closure is identical.
 # Exact simulator selectors still need the current Host's required packages.
-python3 "${SCRIPT_DIR}/runtime_host_archive.py" sync "${host_resource}"
+if [[ "${HOST_PROOF_MODE:-}" == "host191-verified-reuse-v1" ]]; then
+  # This explicit continuation must stop on a stale proof; sync may build/tests
+  # on a cache miss, so it is never a fallback for this already-executed cohort.
+  python3 "${SCRIPT_DIR}/host191_verified_reuse.py" install "${host_resource}"
+else
+  python3 "${SCRIPT_DIR}/runtime_host_archive.py" sync "${host_resource}"
+fi
 if [[ -d "${REPOSITORY_ROOT}/build/SimulatorDerivedData" ]]; then
   find "${REPOSITORY_ROOT}/build/SimulatorDerivedData" -name "RuntimeHostResources.zip" -path "*/AI_Hanlin.app/*" -delete || true
 fi

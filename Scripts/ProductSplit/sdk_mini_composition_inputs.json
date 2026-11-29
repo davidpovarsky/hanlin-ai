@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "ready": true,
-  "readinessMeaning": "Exact published source and original artifact bindings are complete. Root source review/publication/explicit dispatch remain separate; no runtime PASS is asserted.",
+  "readinessMeaning": "Frozen source-only successor of the actual2ae preparation failure. Root must review, bind readiness and publish/dispatch once. Original Host191/lifecycle7/CLI1 are eligible only through exact current input/runtime/payload checks; all unrun foreground/lifetime/paired gates remain current execution.",
   "miniCommit": "1cc4ec3d8035798de15473251f1b867430864efe",
   "sdkCommit": "b9992972a5d384db299da53a20eb2d52c0608b16",
   "shippingCommit": "0bc7c8add68c3ba2781672f881ddea74f3738416",
@@ -11850,10 +11850,10 @@
     {
       "path": "Scripts/Runtime/prepare-runtime-core.sh",
       "mode": "100755",
-      "gitBlob": "85d29101a43f4ae65698042e3468ce36259bed85",
-      "bytes": 8965,
-      "sha256": "1ff99fabcbf8f40d515f3f1b944299286c1094a19520f9892a97f99cf8b64540",
-      "sourceDecision": "WHOLE_UNCHANGED025_PRIMARY_RUNTIME_HELPER"
+      "gitBlob": "531b63637eb8330c608ddb1a3f0689fda0d263f3",
+      "bytes": 9284,
+      "sha256": "c9f656c46db49769b8e5fb34e5ae3b81e07d3e3718e9736d97039aadadbecd25",
+      "sourceDecision": "EXACT_2AE_ARCHIVE_LOSS_AND_EXPLICIT_HOST_REUSE_SUCCESSOR"
     },
     {
       "path": "Scripts/Runtime/prepare-runtime-host-query-isolation.sh",
@@ -12037,11 +12037,11 @@
     },
     {
       "path": "Scripts/SDK/native_artifacts.py",
-      "bytes": 50395,
-      "gitBlob": "f82325c1c35992ce1e69b2d6d5fdbcbb656490c9",
+      "bytes": 51056,
+      "gitBlob": "22f7dd65008f82310aff83d623d51065906cb7f5",
       "mode": "100755",
-      "sourceDecision": "PR23_ROOT_SELECTED:KEEP_CURRENT_WHOLE",
-      "sha256": "11fb92eb89f18c5621cc7b7ff8d030921a864b279a449d8406f5e1b310af874e"
+      "sourceDecision": "EXACT_2AE_ARCHIVE_LOSS_AND_EXPLICIT_HOST_REUSE_SUCCESSOR",
+      "sha256": "7077bb4a58244fd9655af78a91b10faf889521a4a30c1584734a7d8c1c809065"
     },
     {
       "path": "Scripts/SDK/tests/test_application_external_packages.py",
@@ -12059,11 +12059,11 @@
     },
     {
       "path": "Scripts/SDK/tests/test_native_artifacts.py",
-      "bytes": 16462,
-      "gitBlob": "655b049f90fc707959b083236d728a9d6397ab03",
+      "bytes": 21654,
+      "gitBlob": "2b4edc29258b2c7420fd939c5dcfe7852d9a7bef",
       "mode": "100644",
-      "sourceDecision": "PR23_ROOT_SELECTED:KEEP_CURRENT_WHOLE",
-      "sha256": "3d27ea0c386d0a97cf22855346a463ab13cf6e7c6ed02c0ca4a344a11dc3b5ad"
+      "sourceDecision": "EXACT_2AE_ARCHIVE_LOSS_AND_EXPLICIT_HOST_REUSE_SUCCESSOR",
+      "sha256": "1f328cfcc0f41229f116b119b43a491a53a6a23a7d8812f26ba21caf772dd26a"
     },
     {
       "path": "Scripts/SDK/tests/test_native_authoring_provenance.py",
@@ -12166,11 +12166,11 @@
     }
   ],
   "physicalSourceReadScope": "Complete four imported roots plus the prior authenticated changed-shipping/build/test closure, all selected non-doc PR23 differences, both selected package outputs and the six unchanged original Runtime helpers. Other immutable source/evidence paths remain bound by the exact final tree, clean initial Git status and finite final allowed changes.",
-  "wholeSourceBytes": 59955510,
+  "wholeSourceBytes": 59961682,
   "fixedSources": {
     "Scripts/SDK/native_artifacts.py": {
-      "bytes": 50395,
-      "sha256": "11fb92eb89f18c5621cc7b7ff8d030921a864b279a449d8406f5e1b310af874e"
+      "bytes": 51056,
+      "sha256": "7077bb4a58244fd9655af78a91b10faf889521a4a30c1584734a7d8c1c809065"
     },
     "Scripts/ProductSplit/restore_host_proof.py": {
       "bytes": 21870,
@@ -12257,8 +12257,8 @@
       "sha256": "28ab23ff6a7a3ce0b1f2ce45e93aaadfee42cc19105b8d64252910c84de4dff8"
     },
     "Scripts/Runtime/prepare-runtime-core.sh": {
-      "bytes": 8965,
-      "sha256": "1ff99fabcbf8f40d515f3f1b944299286c1094a19520f9892a97f99cf8b64540"
+      "bytes": 9284,
+      "sha256": "c9f656c46db49769b8e5fb34e5ae3b81e07d3e3718e9736d97039aadadbecd25"
     },
     "Scripts/Runtime/runtime_bundle_source.py": {
       "bytes": 3022,
@@ -12283,6 +12283,18 @@
     "AI_HLY/Downstream/RuntimeCore/Resources/RuntimeManifest.json": {
       "bytes": 3763,
       "sha256": "4960195c2901c1d2acfb8d7604fdaa5382b88aae9cfe9e95e6fa990d30ca2b63"
+    },
+    "Scripts/SDK/tests/test_native_artifacts.py": {
+      "bytes": 21654,
+      "sha256": "1f328cfcc0f41229f116b119b43a491a53a6a23a7d8812f26ba21caf772dd26a"
+    },
+    "Scripts/Runtime/host191_verified_reuse.py": {
+      "bytes": 33124,
+      "sha256": "2e1dd0cb81e4d08339a8f8315d0ddd4be8c626512fad800ae2781eb6718af916"
+    },
+    "Scripts/Runtime/tests/test_host191_verified_reuse.py": {
+      "bytes": 6808,
+      "sha256": "5019582729a5ff18a4ed74ae3ab731e4cb028029e95b000caae7f44e82801752"
     }
   },
   "entitySHA256": "30c9f16a73a7a485ec6dffbb5fc4eaebb62182ba0c84ac09eee8473d64d47028",
@@ -12314,6 +12326,26 @@
     {
       "status": "M",
       "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json"
+    },
+    {
+      "status": "M",
+      "path": "Scripts/SDK/native_artifacts.py"
+    },
+    {
+      "status": "M",
+      "path": "Scripts/SDK/tests/test_native_artifacts.py"
+    },
+    {
+      "status": "M",
+      "path": "Scripts/Runtime/prepare-runtime-core.sh"
+    },
+    {
+      "status": "A",
+      "path": "Scripts/Runtime/host191_verified_reuse.py"
+    },
+    {
+      "status": "A",
+      "path": "Scripts/Runtime/tests/test_host191_verified_reuse.py"
     }
   ],
   "expectedResolvedPins": [
@@ -12686,7 +12718,7 @@
     "Scripts/NativeScript/dependency-lock.json": "8499976a4ea0a069ed654b09b597d8fabede4bbbfb62227451a68707b851e8e5",
     "Scripts/NativeScript/package-lock.json": "16f569f4bfa6f8806cfe72449866a0dc9a9331f33d2c67170d5292455c48b60b",
     "Scripts/NativeScript/prepare-ios-dependencies.mjs": "d8b92b178857001d13d32359444a5301b32a1dd7a553341d1f0b7f7fbb27ff75",
-    "Scripts/Runtime/prepare-runtime-core.sh": "1ff99fabcbf8f40d515f3f1b944299286c1094a19520f9892a97f99cf8b64540"
+    "Scripts/Runtime/prepare-runtime-core.sh": "c9f656c46db49769b8e5fb34e5ae3b81e07d3e3718e9736d97039aadadbecd25"
   },
   "nativeDonor": {
     "runID": "46252130074",
@@ -12775,9 +12807,29 @@
       "tests": 191,
       "lifecycle": 7,
       "relocatedCLI": 1,
-      "status": "NOT_RUN",
-      "historicalProofReuseAllowed": false,
-      "packedJitlessRequired": true
+      "status": "ELIGIBLE_PENDING_CURRENT_INPUT_RUNTIME_AND_PAYLOAD_CHECK",
+      "historicalProofReuseAllowed": true,
+      "packedJitlessRequired": true,
+      "executedCurrentHostTests": false,
+      "origin": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "sourceCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+        "runID": "46291525373",
+        "runAttempt": 1,
+        "jobID": 141435987203,
+        "artifactID": 15323220233
+      },
+      "originalOverallStatus": "FAIL",
+      "originalHostStatus": "EXECUTED_PASS",
+      "originalInputCount": 151,
+      "originalValidatorBodiesUnchanged": true,
+      "automaticTestFallback": false,
+      "existingDocumentationPolicy": [
+        "docs/miniapp-sdk/README.md",
+        "docs/miniapp-sdk/source-inventory.json",
+        "docs/miniapp-sdk/extension-reachability.json",
+        "docs/miniapp-sdk/extension-reachability.md"
+      ]
     },
     "foreground": {
       "tests": 53,
@@ -12829,8 +12881,19 @@
       "producerRun": "46130310047",
       "nativeCompilerReplay": false,
       "oldRuntimeReleasePublished": false,
-      "currentHostMustExecuteFirst": true,
-      "originalHostReuseGateAndWholeProofPreservation": true
+      "currentHostMustExecuteFirst": false,
+      "originalHostReuseGateAndWholeProofPreservation": true,
+      "currentHostReuseMustBeFullyQualifiedFirst": true,
+      "currentSDKMustBeGenuinelyStaged": true,
+      "originalDefaultSyncBranchUnchanged": true,
+      "noAutomaticHostBuildFallback": true
+    },
+    "archiveAndReuseRegressions": {
+      "status": "NOT_RUN",
+      "methods": 9,
+      "packagingMethods": 3,
+      "reuseGuardMethods": 6,
+      "fixtureNativeAcceptance": false
     }
   },
   "limits": {
@@ -12850,16 +12913,21 @@
     "originalLogCapBytes": 134217728,
     "runtimeGrant": null,
     "maximumLifetimeOwnedCommands": 4,
-    "totalDirectOwnerRunCalls": 97,
+    "totalDirectOwnerRunCalls": 112,
     "currentLifetimeResolveMaximumSeconds": 1200,
     "currentLifetimeTestMaximumSeconds": 1200,
     "maximumInputsOwnedCommands": 9,
     "additionalRuntimeAllowanceBytes": 2147483648,
-    "currentAdmissionBytes": 33434552474,
+    "currentAdmissionBytes": 35582036122,
     "originalRuntimePreparationMaximumSeconds": 1200,
     "originalPackageGenerationMaximumSeconds": 1200,
     "exactRuntimeArtifactBytes": 177638079,
-    "maxRuntimeArchiveMemberBytes": 177484052
+    "maxRuntimeArchiveMemberBytes": 177484052,
+    "maximumHostReuseOwnedCommands": 15,
+    "additionalHostReuseAllowanceBytes": 2147483648,
+    "hostReuseMaximumSeconds": 3600,
+    "hostReuseSDKStageBytes": 1073741824,
+    "hostReusePackedArchiveBytes": 134217728
   },
   "openTestDisposition": {
     "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinScriptWidgetExecutionLifetimeTests.swift",
@@ -13281,5 +13349,131 @@
       "all32KnownGroupsClosed": true
     },
     "runtimeCredit": "No Host191, lifecycle7, CLI1, foreground53, current lifetime5 or paired3 acceptance follows from an import-only preflight."
+  },
+  "failedPreparationCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+  "failedPreparationTree": "a9a6dcd11a25e09175d1b3592abbf0b46eee50d0",
+  "hostEvidenceReuse": {
+    "runID": "46291525373",
+    "runAttempt": 1,
+    "jobID": 141435987203,
+    "artifactID": 15323220233,
+    "artifactBytes": 77398215,
+    "artifactSHA256": "84d304fcf2eee3edbccba4a4acc44c53521ed05e205b2f3c14c450b79d1e95a5",
+    "sourceCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+    "sourceTree": "a9a6dcd11a25e09175d1b3592abbf0b46eee50d0",
+    "sourceInputSHA256": "51929eda52d31bce18601044f8311e8247bc1e3623e67b19c8d9f7d2aed2fdbb",
+    "sourceInputCount": 151,
+    "originalMemberPins": {
+      "app-split-evidence/composition-prepare.receipt.json": {
+        "bytes": 113029,
+        "sha256": "b5c9e00f1c972f0bac508ae92b476b4a21ecfc8fcd67a202dfeb5f4b5ca5f487"
+      },
+      "app-split-evidence/composition-inputs.receipt.json": {
+        "bytes": 153170,
+        "sha256": "82417e2eb343c117abb480c76db9a2c2ba6afb617f4054117244d244987aeb0f"
+      },
+      "app-split-evidence/composition-current-host-copies.json": {
+        "bytes": 16471,
+        "sha256": "d57dfe101dcff378423d30a4b25515c4173713f43c9a65d26c3cd0afb9ab1691"
+      },
+      "app-split-evidence/composition-current-runtime-artifact-preparation.json": {
+        "bytes": 8241,
+        "sha256": "d40eda5d84497ba8e277d690ac44c9e9cdeb00169d87dd0bfcedb70a68df76e2"
+      },
+      "app-split-evidence/composition-prepare-current-original-host191.command.json": {
+        "bytes": 754,
+        "sha256": "e66e781091a45ebfe31e917804dd3c2c9d48c23519b830d82a8ede695315f371"
+      },
+      "app-split-evidence/composition-prepare-current-original-host191.log": {
+        "bytes": 22702,
+        "sha256": "a6cc3222bd9727ee854370858e9cb115f094255fd596b191d8d6d02af076a466"
+      },
+      "app-split-evidence/composition-prepare-current-host191-copy-verification.command.json": {
+        "bytes": 779,
+        "sha256": "acc3905970330d1d6686a332415f99f6ef5ce2f7b21e148263229a14ea3a2f76"
+      },
+      "app-split-evidence/composition-prepare-current-host191-copy-verification.log": {
+        "bytes": 826,
+        "sha256": "663decefaa17ad2e433343dcc2562fd457476e96d4075522dc3ab7de70a84d56"
+      },
+      "app-split-evidence/composition-prepare-current-host191-after-original-core.command.json": {
+        "bytes": 827,
+        "sha256": "25e0c3751af796e65d0927b304751aa43ad1a7e829d521cde1cc83c14ca61d2b"
+      },
+      "app-split-evidence/composition-prepare-current-host191-after-original-core.log": {
+        "bytes": 826,
+        "sha256": "663decefaa17ad2e433343dcc2562fd457476e96d4075522dc3ab7de70a84d56"
+      },
+      "app-split-evidence/host-test-evidence.json": {
+        "bytes": 52481,
+        "sha256": "507190a45cb18f180f1cb3c3fdf59bbb7bdd6d6c05a8a11d3c18bf31abba2d3b"
+      },
+      "app-split-evidence/host-tests-current.log": {
+        "bytes": 19403,
+        "sha256": "8f65e406ba1dbec24def9ea5ab2f18bfcff25d6693e87245862030c3b96b7dc9"
+      },
+      "app-split-evidence/package-lifecycle.log": {
+        "bytes": 896,
+        "sha256": "41c2ea2ad176fd42051f8f058c7a1391108f24a500fbf49009098d560a46512c"
+      },
+      "app-split-evidence/miniapp-cli-relocation.log": {
+        "bytes": 221,
+        "sha256": "a8a456d3f8f58d3e24257428a88b23e8d07132ed857811fc68687851d054a619"
+      },
+      "runtime-host/RuntimeHostResources.zip": {
+        "bytes": 81951119,
+        "sha256": "f4a6908c32709a7b5602ebed00ce62c83d6d232ade9e70818513100972112e99"
+      },
+      "runtime-host/host-metadata.json": {
+        "bytes": 584,
+        "sha256": "4478f08897b75342a921fb440a5fb76c494d52aa040c5f753756c747aec50080"
+      },
+      "runtime-host/runtime-host.sha256": {
+        "bytes": 91,
+        "sha256": "efcf437dac4e812ce40de88fb68c9b1c73596de48616cc2791dc38434ff1f271"
+      }
+    },
+    "qualificationGit": "f4d4f3d45f53c538bf6e92909c6028962f26b758",
+    "originalBundleGit": "9f9a17a330fb52e7d06c93231b2674dc712f9596",
+    "originalValidatorBodies": [
+      {
+        "path": "Scripts/Runtime/host_test_proof_sdk_mini.py",
+        "bytes": 29896,
+        "sha256": "3f268aab18d79c80fbe14dc7f6c3251700bffeb7d4abe32a1fc8c0d4f28c7593"
+      },
+      {
+        "path": "docs/ci/HOST_TEST_PROOF_SDK_MINI_191.md",
+        "bytes": 1958,
+        "sha256": "e3a952fce744e4dcf54c6685d83973deda58d8711da2ca63597b2c15149df43e"
+      }
+    ],
+    "currentHelper": {
+      "bytes": 33124,
+      "sha256": "2e1dd0cb81e4d08339a8f8315d0ddd4be8c626512fad800ae2781eb6718af916"
+    },
+    "originalArchiveAlwaysRetained": true,
+    "originalMetadataAlwaysRetained": true,
+    "currentSDKProducer": "Scripts/MiniApps/stage-sdk.mjs",
+    "currentPackedNonSDKPayloadMustMatchOriginal": true,
+    "currentSDKUsesOriginalSameSDKPolicy": true,
+    "noCurrentHostOrJitlessReplay": true
+  },
+  "archiveDirectoryCorrection": {
+    "sourceBase": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+    "afterSHA256": "7077bb4a58244fd9655af78a91b10faf889521a4a30c1584734a7d8c1c809065",
+    "affectedTargets": [
+      "ReactNativeHeaders",
+      "React"
+    ],
+    "oldMode": "040700",
+    "failedReexportMode": "040755",
+    "actualWholeMemberInventoryGit": "9330dd84382fe3b79510078073cd246f4dbbf6ba",
+    "actualWholeMemberInventorySHA256": "acce5009fe0363e69512c75d677bd724ff7b7f4fc439d3687deeb128285b56a1",
+    "modeOnlyReproductionControlGit": "0bbf7665d7d233ebcdaed9fb8e848d6e21425b90",
+    "observedModeOnlyJob": "job_8833f9f093c6",
+    "originalActualFailReceiptGit": "9bee758ba2c68ad8231a8d4b7da1f15580bfec78",
+    "regularAndSymlinkExtractionUnchanged": true,
+    "allSeventeenArchiveEqualitiesRemainRequired": true,
+    "sourceCorrectedPackagingTests": "NOT_RUN"
   }
 }

@@ -500,12 +500,14 @@ def extract_verified(archive_path: Path, checksum: str, destination: Path, expec
     with zipfile.ZipFile(archive_path) as archive:
         members = archive_members(archive, expected_root)
         links = []
+        directories = []
         for item in members:
             output = destination / item.filename.rstrip("/")
             inside(destination, output)
             mode = item.external_attr >> 16
             if item.is_dir():
                 output.mkdir(parents=True, exist_ok=True)
+                directories.append((output, mode))
             elif stat.S_ISLNK(mode):
                 links.append((output, archive.read(item).decode()))
             else:
@@ -522,6 +524,14 @@ def extract_verified(archive_path: Path, checksum: str, destination: Path, expec
             inside(destination, output)
             if not output.exists():
                 raise ValueError(f"Broken installed symlink: {output}")
+        # Preserve the archive's Unix directory permissions, not the installer's
+        # umask. Restore deepest first after files/aliases so read-only parents
+        # cannot prevent creation of their own authenticated descendants.
+        for output, mode in sorted(directories, key=lambda row: len(row[0].parts), reverse=True):
+            if stat.S_IFMT(mode):
+                output.chmod(stat.S_IMODE(mode))
+                if stat.S_IMODE(output.lstat().st_mode) != stat.S_IMODE(mode):
+                    raise ValueError(f"Artifact directory permissions changed: {output}")
 
 
 def artifact_record(target: str, output: Path, libraries: list[dict]) -> dict:

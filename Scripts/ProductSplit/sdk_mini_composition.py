@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Current composed-source preparation followed by the original paired3 consumer.
 
-Historical archives enter only as PREPARED inputs. The unchanged original
-NativeScript preparer, fresh Host191, exporter, publisher and installer close
-current source identity; no old catalog is installed through a weakened gate.
+Historical native archives enter only as PREPARED inputs. The original
+NativeScript preparer and strict exporter/publisher/installer close the current
+catalog. Host191 is reused only through an explicit whole-original proof join;
+no old catalog is installed through a weakened gate and no test fallback runs.
 """
 import argparse
 import hashlib
@@ -28,6 +29,14 @@ PREVIOUS_ROUTE = "012f11647d6a3d67cbeefdfc0f40a2d9357a0407"
 PREVIOUS_ROUTE_TREE = "412c4f2f17f23b0d1a2e943d916f83c622129311"
 SCHEMA_ROUTE = "927d3f77c7844a2d0ab822ca9607d927c59bda23"
 SCHEMA_ROUTE_TREE = "83cae3d07bcabbeccd8849fa560fde8a4223e95b"
+FAILED_PREPARATION = "2aeabcff4035ae1c2b2171a884e977faea7005c5"
+FAILED_PREPARATION_TREE = "a9a6dcd11a25e09175d1b3592abbf0b46eee50d0"
+HOST_REUSE_RUN = "46291525373"
+HOST_REUSE_ARTIFACT = 15323220233
+HOST_REUSE_JOB = 141435987203
+HOST_REUSE_HELPER = "Scripts/Runtime/host191_verified_reuse.py"
+HOST_REUSE_MODE = "host191-verified-reuse-v1"
+HOST_REUSE_ALLOWANCE_BYTES = 2 * 1024**3
 WIDGET_SCHEMA = "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json"
 SPEC = ROOT / "Scripts/ProductSplit/sdk_mini_composition_inputs.json"
 ORIGINAL = ROOT / "Scripts/ProductSplit/query_isolation_route.py"
@@ -53,6 +62,13 @@ ROUTE_PATHS = {
     "Scripts/Runtime/prepare-runtime-host-sdk-mini-composition.sh",
     "Scripts/Runtime/host_test_proof_sdk_mini.py",
     "docs/ci/HOST_TEST_PROOF_SDK_MINI_191.md",
+    HOST_REUSE_HELPER,
+    "Scripts/Runtime/tests/test_host191_verified_reuse.py",
+}
+ARCHIVE_CORRECTION_PATHS = {
+    "Scripts/SDK/native_artifacts.py",
+    "Scripts/SDK/tests/test_native_artifacts.py",
+    "Scripts/Runtime/prepare-runtime-core.sh",
 }
 DONOR_RUN = "46252130074"
 MAX_CATALOG_BYTES = 256 * 1024
@@ -63,6 +79,7 @@ NATIVE_CHANGED_INPUTS = (
     "RuntimeDependencies.lock.json",
     "Scripts/NativeScript/build-step-metadata-generator-wrapper.py",
     "Scripts/NativeScript/prepare-ios-dependencies.mjs",
+    "Scripts/Runtime/prepare-runtime-core.sh",
 )
 CURRENT_REUSED_TARGETS = ["ReactNativeHeaders","React","ReactNativeDependencies","hermesvm","ExpoModulesJSI","ExpoModulesCore","ExpoModulesWorklets","ExpoUI","ExpoAsset","ExpoBrownfield","Libffi","TNSWidgets","NSCWinterTC","Python","HanlinExpoHeaderSupport","HanlinExpoWidgetRuntimeSupport","HanlinPythonHostSupport"]
 GENERATED_DOCUMENTS = ["docs/miniapp-sdk/source-inventory.json","docs/miniapp-sdk/MANIFEST_REFERENCE.md","docs/miniapp-sdk/extension-reachability.json","docs/miniapp-sdk/extension-reachability.md"]
@@ -122,12 +139,12 @@ def file_identity(path, maximum, owner):
 def load_inputs(original):
     require(sys.platform == "darwin" and platform.machine() == "arm64"
             and sys.version_info >= (3, 12), "Original Darwin arm64 Python3.12 environment required")
-    require(os.environ.get("HOST_PROOF_MODE") == "host191-composition-v1"
-            and not os.environ.get("HOST_PROOF_RUN_ID")
+    require(os.environ.get("HOST_PROOF_MODE") == HOST_REUSE_MODE
+            and os.environ.get("HOST_PROOF_RUN_ID") == HOST_REUSE_RUN
             and not os.environ.get("FOREGROUND_PROOF_RUN_ID")
             and os.environ.get("PAIRED_PROOF_REUSE_REQUIRED") == "false"
             and os.environ.get("HOST_PREREQUISITES_DEFERRED", "false") != "true",
-            "The composed Host191 and foreground must execute without historical reuse markers")
+            "Only explicit original Host191 reuse is allowed; foreground and paired remain current execution")
     require(os.environ.get("PAIRED_TEST_SCOPE") == "cross_product",
             "Only the unchanged original paired3 cohort is selected")
     require(SPEC.is_file() and not SPEC.is_symlink() and SPEC.stat().st_size <= 4 * 1024**2,
@@ -143,6 +160,10 @@ def load_inputs(original):
             and value["previousRouteTree"] == PREVIOUS_ROUTE_TREE
             and value["schemaRouteCommit"] == SCHEMA_ROUTE
             and value["schemaRouteTree"] == SCHEMA_ROUTE_TREE
+            and value["failedPreparationCommit"] == FAILED_PREPARATION
+            and value["failedPreparationTree"] == FAILED_PREPARATION_TREE
+            and value["hostEvidenceReuse"]["runID"] == HOST_REUSE_RUN
+            and value["hostEvidenceReuse"]["artifactID"] == HOST_REUSE_ARTIFACT
             and value["sourceBaseParents"] == [CURRENT_LIFETIME, PR23]
             and value["currentLifetimeCommit"] == CURRENT_LIFETIME
             and value["currentLifetimeTree"] == CURRENT_LIFETIME_TREE,
@@ -158,7 +179,7 @@ def load_inputs(original):
             and sorted(name for name in value["nativeInputs"]
                        if value["nativeInputs"][name] != value["nativeDonor"]["inputSHA256"][name])
                 == sorted(NATIVE_CHANGED_INPUTS),
-            "The exact thirteen unchanged and three changed native inputs are required")
+            "The exact twelve unchanged and four declared changed native inputs are required")
     donor = value["runtimeArtifactDonor"]
     require(donor["runID"] == int(ICU_RUN) and donor["artifact"]["id"] == ICU_ARTIFACT
             and donor["status"] == "ORIGINAL_ARTIFACT_DONOR_ONLY_RELEASE_UNPUBLISHED",
@@ -241,42 +262,51 @@ def fixed_sources(original, value, owner, label, prepared_outputs=None, resolved
 
 
 def head_scope(original, value, owner):
-    identities = owner.run(["git", "rev-parse", "HEAD", "HEAD^{tree}", "HEAD^1", "HEAD^1^{tree}",
-                            "HEAD^1^1", "HEAD^1^1^{tree}", "HEAD^1^1^1", "HEAD^1^1^1^{tree}",
-                            "HEAD^1^1^1^1", "HEAD^1^1^1^1^{tree}", "HEAD^1^1^1^2", "HEAD^1^1^1^2^{tree}",
+    identities = owner.run(["git", "rev-parse", "HEAD", "HEAD^{tree}",
+                            "HEAD^1", "HEAD^1^{tree}",
+                            "HEAD^1^1", "HEAD^1^1^{tree}",
+                            "HEAD^1^1^1", "HEAD^1^1^1^{tree}",
+                            "HEAD^1^1^1^1", "HEAD^1^1^1^1^{tree}",
                             "HEAD^1^1^1^1^1", "HEAD^1^1^1^1^1^{tree}",
-                            "HEAD^1^1^1^1^1^1", "HEAD^1^1^1^1^1^2"],
+                            "HEAD^1^1^1^1^2", "HEAD^1^1^1^1^2^{tree}",
+                            "HEAD^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^{tree}",
+                            "HEAD^1^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^2"],
                            "composition-source-identities", 30).read_text().splitlines()
-    require(len(identities) == 16 and identities[0] == os.environ["GITHUB_SHA"]
-            and identities[2:4] == [SCHEMA_ROUTE, SCHEMA_ROUTE_TREE]
-            and identities[4:6] == [PREVIOUS_ROUTE, PREVIOUS_ROUTE_TREE]
-            and identities[6:8] == [value["sourceBaseCommit"], value["sourceBaseTree"]]
-            and identities[8:10] == [CURRENT_LIFETIME, CURRENT_LIFETIME_TREE]
-            and identities[10:12] == [PR23, value["pr23Tree"]]
-            and identities[12:14] == [value["shippingCommit"], value["shippingTree"]]
-            and identities[14:] == [BASE, SDK],
-            "Exact schema route, original route predecessor, PR23 merge, lifetime follower and original shipping merge required")
-    raw = owner.run(["git", "diff", "--no-renames", "--name-status", identities[6], identities[0]],
+    require(len(identities) == 18 and identities[0] == os.environ["GITHUB_SHA"]
+            and identities[2:4] == [FAILED_PREPARATION, FAILED_PREPARATION_TREE]
+            and identities[4:6] == [SCHEMA_ROUTE, SCHEMA_ROUTE_TREE]
+            and identities[6:8] == [PREVIOUS_ROUTE, PREVIOUS_ROUTE_TREE]
+            and identities[8:10] == [value["sourceBaseCommit"], value["sourceBaseTree"]]
+            and identities[10:12] == [CURRENT_LIFETIME, CURRENT_LIFETIME_TREE]
+            and identities[12:14] == [PR23, value["pr23Tree"]]
+            and identities[14:16] == [value["shippingCommit"], value["shippingTree"]]
+            and identities[16:] == [BASE, SDK],
+            "Exact failed preparation parent, all original route/source generations and merge parents required")
+    raw = owner.run(["git", "diff", "--no-renames", "--name-status", identities[8], identities[0]],
                     "composition-exact-delta", 30).read_text().splitlines()
     expected = {row["status"] + "\t" + row["path"] for row in value["changedPaths"]}
     require(len(raw) == len(expected) == len(value["changedPaths"]) and set(raw) == expected
-            and {row["path"] for row in value["changedPaths"]} == ROUTE_PATHS | {WIDGET_SCHEMA},
-            "Exact six route paths plus the original regenerated widget schema required; no extra shipping edits")
+            and {row["path"] for row in value["changedPaths"]} ==
+                ROUTE_PATHS | ARCHIVE_CORRECTION_PATHS | {WIDGET_SCHEMA},
+            "Only the original finite route/schema plus lossless packaging and explicit reuse correction is allowed")
     require(not owner.run(["git", "status", "--porcelain", "--untracked-files=normal"],
                           "composition-initial-status", 30).read_text().strip(),
             "The composition requires a clean fresh checkout")
     return {"commit": identities[0], "tree": identities[1], "parent": identities[2],
-            "schemaRouteTree": identities[3], "previousRouteCommit": identities[4],
-            "previousRouteTree": identities[5], "sourceBaseCommit": identities[6],
-            "sourceBaseTree": identities[7], "sourceBaseParents": [identities[8], identities[10]],
-            "currentLifetimeCommit": identities[8], "currentLifetimeTree": identities[9],
-            "pr23Commit": identities[10], "pr23Tree": identities[11],
-            "shippingCommit": identities[12], "shippingTree": identities[13],
-            "shippingParents": identities[14:]}
+            "failedPreparationTree": identities[3],
+            "schemaRouteCommit": identities[4], "schemaRouteTree": identities[5],
+            "previousRouteCommit": identities[6], "previousRouteTree": identities[7],
+            "sourceBaseCommit": identities[8], "sourceBaseTree": identities[9],
+            "sourceBaseParents": [identities[10], identities[12]],
+            "currentLifetimeCommit": identities[10], "currentLifetimeTree": identities[11],
+            "pr23Commit": identities[12], "pr23Tree": identities[13],
+            "shippingCommit": identities[14], "shippingTree": identities[15],
+            "shippingParents": identities[16:]}
+
 
 def current_inputs(original, value, owner, evidence):
     """One original package generation and one exact immutable Runtime artifact."""
-    require(shutil.disk_usage(ROOT).free >= original.ADMISSION_BYTES + ICU_ALLOWANCE_BYTES,
+    require(shutil.disk_usage(ROOT).free >= original.ADMISSION_BYTES + ICU_ALLOWANCE_BYTES + HOST_REUSE_ALLOWANCE_BYTES,
             "Original admission plus the finite full-ICU transfer allowance is unavailable")
     identity = head_scope(original, value, owner)
     before = fixed_sources(original, value, owner, "composition-inputs-before")
@@ -463,7 +493,7 @@ def runtime_input_binding(original, value, owner, archive, source_root):
 
 
 def prepare_current_runtime(original, native, value, owner, evidence, private, producer, donor, inputs):
-    """Consume one exact original Runtime artifact after genuine current Host191."""
+    """Consume the original Runtime artifact after explicit unchanged-input Host reuse."""
     runtime = inputs["runtimeZIP"]
     archive = Path(runtime["path"])
     require(archive.parent == Path(inputs["privateRoot"])
@@ -492,9 +522,9 @@ def prepare_current_runtime(original, native, value, owner, evidence, private, p
     command = owner.run(["bash", "Scripts/Runtime/prepare-runtime-core.sh"],
                         "original-full-icu-runtime-preparation", 1200,
                         cwd=producer, environment=environment)
-    require("Reusing verified current RuntimeHostResources.zip and its completed Host/JITless checks."
+    require("Reusing authenticated original Host191 execution with current SDK; no current Host tests executed."
             in command.read_text(),
-            "Original runtime preparation did not reuse the freshly qualified current Host")
+            "Runtime preparation did not take the explicit fail-closed original Host reuse path")
     for name, expected in observed.items():
         after = file_identity(producer / name, 256 * 1024**2, owner)
         require(all(after[key] == expected[key] for key in ("bytes", "sha256", "gitBlob", "mode")),
@@ -502,8 +532,8 @@ def prepare_current_runtime(original, native, value, owner, evidence, private, p
     require(original.digest(producer / "AI_HLY/RuntimeHostResources.zip") ==
             observed["build/runtime-host/RuntimeHostResources.zip"]["sha256"],
             "Original core preparation did not install the genuinely tested current Host")
-    host_verify = owner.run(["python3", "Scripts/Runtime/host_test_proof_sdk_mini.py",
-                             "verify-metadata", "build/runtime-host/host-metadata.json"],
+    host_verify = owner.run(["python3", HOST_REUSE_HELPER,
+                             "verify", "build/runtime-host/host-metadata.json"],
                             "current-host191-after-original-core", 120, cwd=producer,
                             environment=environment)
     require(file_identity(archive, 256 * 1024**2, owner) ==
@@ -811,6 +841,143 @@ def fresh_current_host(original, native, owner, evidence, producer, producer_evi
          "sourceCommit": os.environ["GITHUB_SHA"], "originalChild": original.record(host_log),
          "verification": original.record(verification), "copies": copies,
          "evidenceBodiesRewritten": False, "historicalHostProofReused": False})
+def reuse_current_host(original, native, owner, evidence, producer, producer_evidence, private):
+    """One explicit reuse subphase; its original Owner/cap/clock remain visible."""
+    started = float(os.environ["COMPOSITION_ROUTE_STARTED_UNIX"])
+    reuse_owner = original.Owner(evidence, "composition-host-reuse", started)
+    reuse_owner.deadline = min(owner.deadline, time.time() + 3600)
+    result = {"schemaVersion": 1, "phase": "host-reuse", "status": "RUNNING",
+              "startedUnix": started, "commands": reuse_owner.rows, "failure": None,
+              "maximumDirectOwnerCalls": 15, "originalPerOwnerCallCap": 80,
+              "executedCurrentHostTests": False, "allKnownGroupsClosed": False}
+    copies = []
+    try:
+        environment = os.environ.copy()
+        environment["GITHUB_WORKSPACE"] = str(producer)
+        environment["SPLIT_EVIDENCE"] = str(producer_evidence)
+        temporary = private / "packaging-regression-tmp"
+        temporary.mkdir(mode=0o700)
+        environment["TMPDIR"] = str(temporary)
+        regressions = reuse_owner.run(["python3", "-B", "-m", "unittest", "-v",
+            "Scripts.SDK.tests.test_native_artifacts.NativeArtifactsTests.test_extract_reexport_preserves_every_unix_member_and_archive_digest",
+            "Scripts.SDK.tests.test_native_artifacts.NativeArtifactsTests.test_extract_restores_directory_modes_independently_of_umask",
+            "Scripts.SDK.tests.test_native_artifacts.NativeArtifactsTests.test_directory_mode_restoration_failure_is_refused",
+            "Scripts.Runtime.tests.test_host191_verified_reuse.HostReuseTests"],
+            "lossless-packaging-and-explicit-reuse-regressions", 120, cwd=producer, environment=environment)
+        raw = regressions.read_text()
+        require(re.search(r"(?m)^Ran 9 tests in [0-9.]+s$", raw) and
+                re.search(r"(?m)^OK$", raw) and "skipped" not in raw and "FAILED" not in raw,
+                "All nine new packaging/reuse regressions must actually pass without skip")
+        require(not list(temporary.iterdir()), "Packaging fixture temporary cleanup incomplete")
+        run_path = reuse_owner.run(["gh", "api",
+            f"repos/{original.REPOSITORY}/actions/runs/{HOST_REUSE_RUN}"],
+            "original-host-run", 60)
+        jobs_path = reuse_owner.run(["gh", "api",
+            f"repos/{original.REPOSITORY}/actions/runs/{HOST_REUSE_RUN}/jobs?filter=all&per_page=100"],
+            "original-host-jobs", 60)
+        artifact_path = reuse_owner.run(["gh", "api",
+            f"repos/{original.REPOSITORY}/actions/artifacts/{HOST_REUSE_ARTIFACT}"],
+            "original-host-artifact", 60)
+        require(all(path.stat().st_size <= 1024**2 for path in (run_path, jobs_path, artifact_path)),
+                "Original Host metadata bound exceeded")
+        run, jobs, artifact = [json.loads(path.read_text()) for path in (run_path, jobs_path, artifact_path)]
+        require(run["id"] == int(HOST_REUSE_RUN) and run["run_attempt"] == 1
+                and run["head_sha"] == FAILED_PREPARATION
+                and run["status"] == "completed" and run["conclusion"] == "failure",
+                "The literal failed original run must remain the selected Host origin")
+        selected = [row for row in jobs["jobs"] if row["id"] == HOST_REUSE_JOB]
+        require(len(jobs["jobs"]) == jobs["total_count"] and len(selected) == 1
+                and selected[0]["status"] == "completed" and selected[0]["conclusion"] == "failure"
+                and selected[0]["run_id"] == int(HOST_REUSE_RUN)
+                and selected[0]["head_sha"] == FAILED_PREPARATION,
+                "Exact original failed preparation job is absent or changed")
+        require(artifact["id"] == HOST_REUSE_ARTIFACT
+                and artifact["name"] == "app-split-" + HOST_REUSE_RUN
+                and artifact["expired"] is False
+                and artifact["size_in_bytes"] == 77398215
+                and artifact["digest"] == "sha256:84d304fcf2eee3edbccba4a4acc44c53521ed05e205b2f3c14c450b79d1e95a5"
+                and artifact["workflow_run"]["id"] == int(HOST_REUSE_RUN)
+                and artifact["workflow_run"]["head_sha"] == FAILED_PREPARATION,
+                "Exact original Host artifact is unavailable; no test fallback")
+        archive = private / "host191-original-artifact.zip"
+        reuse_owner.run(["gh", "api",
+            f"repos/{original.REPOSITORY}/actions/artifacts/{HOST_REUSE_ARTIFACT}/zip"],
+            "original-host-artifact-zip", 600, binary=archive, maximum=77398215)
+        # Exact original current-source prerequisites only; no Host/lifecycle/CLI test.
+        prerequisites = [
+            ["node", "Scripts/MiniApps/install-tooling.mjs", "--repository=" + str(producer), "--engine=expo", "--ignore-scripts"],
+            ["node", "Scripts/MiniApps/install-tooling.mjs", "--repository=" + str(producer), "--engine=nativescript", "--ignore-scripts"],
+            ["node", "Scripts/Expo/prepare-types.mjs"],
+            ["node", "Scripts/MiniApps/generate-scriptwidget-types.mjs", "--check"],
+            ["node", "Scripts/Audit/audit-miniapp-sdk.mjs", "--write"],
+            ["node", "Scripts/Audit/audit-miniapp-sdk.mjs", "--check"],
+            ["python3", "Scripts/Audit/audit_miniapp_reachability.py"],
+            ["python3", "Scripts/Audit/audit_miniapp_reachability.py", "--check"]]
+        for number, argv in enumerate(prerequisites, 1):
+            reuse_owner.run(argv, "original-host-prerequisite-" + str(number), 600,
+                            cwd=producer, environment=environment)
+        staged_sdk = producer / "build/host191-reuse-sdk/MiniAppSDK"
+        require(not staged_sdk.exists() and not staged_sdk.is_symlink(),
+                "Current SDK must be genuinely staged into a fresh bounded role")
+        reuse_owner.run(["node", "Scripts/MiniApps/stage-sdk.mjs",
+                         "--repository=" + str(producer), "--output=" + str(staged_sdk)],
+                        "original-current-sdk-for-host-reuse", 600, cwd=producer, environment=environment)
+        restored = reuse_owner.run(["python3", HOST_REUSE_HELPER, "restore", str(archive)],
+            "admit-original-host191", 600, cwd=producer, environment=environment)
+        require(producer_evidence.relative_to(producer) == evidence.relative_to(ROOT),
+                "Historical proof relative paths must remain exact")
+        helper = original.module(producer / HOST_REUSE_HELPER, "current_explicit_host_reuse")
+        for name in sorted(native.PREPARED_SDK_DOCUMENTS):
+            destination = ROOT / name
+            previous = file_identity(destination, 8 * 1024**2, owner)
+            held = evidence / "retained-generated-documents" / name
+            copy_original_file(original, owner, destination, held, 8 * 1024**2)
+            copies.append(copy_original_file(original, owner, producer / name, destination,
+                                             8 * 1024**2, replacement=previous))
+        origin_name = "host191-original-" + HOST_REUSE_RUN
+        for name, pin in helper.PINS.items():
+            copies.append(copy_original_file(original, owner,
+                producer_evidence / origin_name / name, evidence / origin_name / name, pin["bytes"]))
+        for name in ("host-tests-current.log", "package-lifecycle.log", "miniapp-cli-relocation.log",
+                     "host-test-evidence.json", "host191-reuse.json"):
+            copies.append(copy_original_file(original, owner, producer_evidence / name,
+                                              evidence / name, original.LOG_CAP))
+        for name in ("RuntimeHostResources.zip", "host-metadata.json", "runtime-host.sha256"):
+            copies.append(copy_original_file(original, owner, producer / "build/runtime-host" / name,
+                                              ROOT / "build/runtime-host" / name, 128 * 1024**2))
+        copies.append(copy_original_file(original, owner, producer / "build/runtime-host/RuntimeHostResources.zip",
+                                          producer / "AI_HLY/RuntimeHostResources.zip", 128 * 1024**2))
+        os.link(restored, evidence / "native-dependencies.log")
+        verification = owner.run(["python3", HOST_REUSE_HELPER, "verify",
+                                  "build/runtime-host/host-metadata.json"],
+                                 "current-original-host191-reuse-copy-verification", 600)
+        admitted = json.loads(verification.read_text())
+        require(admitted["status"] == "REUSED_VERIFIED_PASS"
+                and admitted["executedCurrentHostTests"] is False
+                and admitted["origin"]["runID"] == HOST_REUSE_RUN
+                and admitted["origin"]["sourceCommit"] == FAILED_PREPARATION
+                and admitted["currentSourceCommit"] == os.environ["GITHUB_SHA"],
+                "Explicit original/current Host reuse join is required")
+        require(len(reuse_owner.rows) == 15, "Exact visible Host reuse command count required")
+        result.update(status="PASS_EXPLICIT_ORIGINAL_HOST_REUSE",
+                      origin=admitted["origin"], originalOverallStatus="FAIL",
+                      regressions=original.record(regressions),
+                      runOriginal=original.record(run_path), jobsOriginal=original.record(jobs_path),
+                      artifactOriginal=original.record(artifact_path),
+                      originalArchive=original.record(archive), verification=original.record(verification),
+                      copies=copies, historicalEvidenceRewritten=False, automaticTestFallback=False)
+    except BaseException as error:
+        result["status"] = "FAIL"
+        result["failure"] = {"type": type(error).__name__, "message": str(error)}
+        raise
+    finally:
+        result["finishedUnix"] = time.time()
+        result["directOwnerCalls"] = len(reuse_owner.rows)
+        result["allKnownGroupsClosed"] = all(row["closed"] for row in reuse_owner.rows)
+        reference = original.json_put(evidence / "composition-host-reuse.receipt.json", result)
+    require(result["allKnownGroupsClosed"], "Host reuse subphase has an unclosed owned group")
+    return reference
+
 
 def foreground(original, owner, evidence):
     owner.run(["python3", "Scripts/ProductSplit/run_portable.py", "--suite", "foreground"],
@@ -843,6 +1010,7 @@ def publish_current_native(original, native, value, owner, evidence, private, pr
               "original-current-complete-native-export", 1200)
     path = assets / "native-artifacts.json"
     raw = path.read_bytes()
+    prepared_ref = original.put(evidence / "native-catalog.current.prepared.original.json", raw)
     current = json.loads(raw)
     require(current["state"] == "prepared" and current["sourceCommit"] == os.environ["GITHUB_SHA"]
             and current["scope"] == "full" and not current["missingTargets"]
@@ -881,7 +1049,6 @@ def publish_current_native(original, native, value, owner, evidence, private, pr
                  for name, row in value["runtimeArtifactDonor"]["nativeBinaries"].items()},
             "Current export must contain the genuine full-ICU donor slices")
     sealed = original.verify_sealed_archive_resources(owner, producer, current, assets, native)
-    prepared_ref = original.put(evidence / "native-catalog.current.prepared.original.json", raw)
     owner.run(["python3", "Scripts/SDK/native_artifacts.py", "verify", "--catalog", str(path),
                "--assets", str(assets)], "original-current-native-verify", 600)
     owner.run(["python3", "Scripts/SDK/native_artifacts.py", "publish", "--catalog", str(path),
@@ -947,7 +1114,7 @@ def generate_current_fixtures(original, owner, evidence):
 
 
 def prepare(original, value, owner, evidence, inputs):
-    require(shutil.disk_usage(ROOT).free >= original.ADMISSION_BYTES + ICU_ALLOWANCE_BYTES,
+    require(shutil.disk_usage(ROOT).free >= original.ADMISSION_BYTES + ICU_ALLOWANCE_BYTES + HOST_REUSE_ALLOWANCE_BYTES,
             "Original conservative current-product admission is unavailable")
     identity = head_scope(original, value, owner)
     require(identity == inputs["source"], "Closed input phase belongs to another source")
@@ -993,7 +1160,7 @@ def prepare(original, value, owner, evidence, inputs):
             require(current["bytes"] == row["bytes"] and current["sha256"] == row["sha256"]
                     and current["mode"] == row["mode"],
                     "Prepared Widgets support must match the original current Host inputs")
-    current_host = fresh_current_host(original, native, owner, evidence, producer, producer_evidence)
+    current_host = reuse_current_host(original, native, owner, evidence, producer, producer_evidence, private)
     runtime_preparation = prepare_current_runtime(
         original, native, value, owner, evidence, private, producer, donor, inputs)
     for name, expected in value["nativeInputs"].items():
@@ -1024,7 +1191,7 @@ def prepare(original, value, owner, evidence, inputs):
                 "Installed original native libraries differ from the published current catalog")
     require(original.digest(ROOT / "AI_HLY/RuntimeHostResources.zip") ==
             original.digest(ROOT / "build/runtime-host/RuntimeHostResources.zip"),
-            "Genuine installed Node Host is not the freshly tested current Host")
+            "Installed Node Host differs from the input-matched original tested archive")
     current_foreground = foreground(original, owner, evidence)
     generated_outputs, fixture_proof = generate_current_fixtures(original, owner, evidence)
     for name in GENERATED_DOCUMENTS:
@@ -1068,6 +1235,8 @@ def prepare(original, value, owner, evidence, inputs):
             "trackedNativePreservation": tracked_proof, "generatedSupportPreservation": support_preservation,
             "generatedSourceOutputs": generated_outputs, "widgetFixtureGeneration": fixture_proof,
             "foreground": current_foreground, "hostTests": original.record(evidence / "host-test-evidence.json"),
+            "hostReuse": original.record(evidence / "host191-reuse.json"),
+            "hostTestsExecutedHere": False,
             "hostMetadata": original.record(ROOT / "build/runtime-host/host-metadata.json"),
             "hostArchive": original.record(ROOT / "AI_HLY/RuntimeHostResources.zip"),
             "pairedUI": "NOT_RUN", "assistant5Projection10Adapter2Engine": "NOT_RUN"}
@@ -1197,8 +1366,12 @@ def paired(original, value, owner, evidence, prepared):
     fixed_sources(original, value, owner, "composition-before-paired", prepared["generatedSourceOutputs"])
     producer = json.loads((evidence / "host-sdk-producer.json").read_text())
     require(producer["status"] == "VERIFIED_HOST_SDK" and producer["sourceCommit"] == os.environ["GITHUB_SHA"]
-            and producer["hostTests"]["status"] == "EXECUTED_PASS",
-            "Actual fresh current Host producer is required")
+            and producer["hostTests"]["status"] == "REUSED_VERIFIED_PASS"
+            and producer["hostTests"]["executedCurrentHostTests"] is False
+            and producer["hostTests"]["origin"]["runID"] == HOST_REUSE_RUN
+            and producer["hostTests"]["origin"]["sourceCommit"] == FAILED_PREPARATION
+            and producer["hostTests"]["currentSourceCommit"] == os.environ["GITHUB_SHA"],
+            "Current input-qualified producer with explicit original Host execution identity is required")
     reference = prepared["nativePublication"]
     require(original.record(reference["path"]) == reference, "Current native publication proof changed")
     publication = json.loads(Path(reference["path"]).read_text())
@@ -1293,6 +1466,16 @@ def main():
         result["freeAfter"] = shutil.disk_usage(ROOT).free
         result["directOwnerCalls"] = len(owner.rows)
         result["allKnownGroupsClosed"] = all(row["closed"] for row in owner.rows)
+        result["totalDirectOwnerCalls"] = len(owner.rows)
+        if args.phase == "prepare":
+            reuse_path = evidence / "composition-host-reuse.receipt.json"
+            if reuse_path.is_file():
+                reuse = json.loads(reuse_path.read_text())
+                result["hostReuseSubphase"] = original.record(reuse_path)
+                result["hostReuseDirectOwnerCalls"] = reuse["directOwnerCalls"]
+                result["totalDirectOwnerCalls"] += reuse["directOwnerCalls"]
+                result["allKnownGroupsClosed"] = (result["allKnownGroupsClosed"]
+                    and reuse["allKnownGroupsClosed"] is True and reuse["startedUnix"] == started)
         reference = original.json_put(evidence / ("composition-" + args.phase + ".receipt.json"), result)
         print(json.dumps({"status": result["status"], "receipt": reference,
                           "allKnownGroupsClosed": result["allKnownGroupsClosed"]}), flush=True)
