@@ -21,7 +21,8 @@ enum ScriptWidgetExecutionCancellation: String, Equatable {
     case completed
 }
 
-final class ScriptWidgetExecutionSession {
+/// Cross-queue cancellation is synchronized by lock; callbacks run after unlock.
+final class ScriptWidgetExecutionSession: @unchecked Sendable {
     static let maximumConcurrentNetworkRequests = 8
     static let maximumTotalNetworkRequests = 32
 
