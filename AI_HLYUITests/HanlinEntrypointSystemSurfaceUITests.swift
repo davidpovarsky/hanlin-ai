@@ -3604,7 +3604,7 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
             "editor.action.com.itorah.hanlinminiapps.HanlinRunMiniAppShortcutIntent.inputType").element
         try tap(inputType.buttons.matching(identifier: "Text").element,
                 "Choose the actual dictionary input mode.")
-        try tap(shortcuts.staticTexts["Dictionary or List (JSON)"].firstMatch, "Choose typed JSON input.")
+        try tap(shortcuts.buttons["Dictionary or List (JSON)"].firstMatch, "Choose typed JSON input.")
         let input = try XCTUnwrap(spec["configuredInput"] as? [String: Any])
         try fillShortcutParameter("Input", value: jsonString(input))
         let mode = try shortcutModeSwitch()
