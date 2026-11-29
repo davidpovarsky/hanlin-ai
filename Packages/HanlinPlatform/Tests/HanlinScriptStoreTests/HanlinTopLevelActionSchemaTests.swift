@@ -87,7 +87,7 @@ struct HanlinTopLevelActionSchemaTests {
             name: "Action schemas", version: "1.0.0",
             unknownFields: [
                 "hanlinRuntime": .string(runtime.rawValue),
-                "actions": .array([.object(action)])
+                "actions": .array([.object(try HanlinObject(uniqueMembers: action.map { (key: $0.key, value: $0.value) }))])
             ]
         )
         let record = HanlinInstalledPackageRecord(
