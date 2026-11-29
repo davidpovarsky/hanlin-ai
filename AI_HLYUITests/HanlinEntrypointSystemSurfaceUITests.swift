@@ -3600,7 +3600,10 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
                 "The current NativeScript surface action is missing from the real entity picker.")
         if shortcuts.buttons["Show More"].firstMatch.exists { shortcuts.buttons["Show More"].firstMatch.tap() }
         else { expandInitialShortcutParameters(identity) }
-        try tap(shortcuts.buttons["Input Type"].firstMatch, "Choose the actual dictionary input mode.")
+        let inputType = shortcuts.otherElements.matching(identifier:
+            "editor.action.com.itorah.hanlinminiapps.HanlinRunMiniAppShortcutIntent.inputType").element
+        try tap(inputType.buttons.matching(identifier: "Text").element,
+                "Choose the actual dictionary input mode.")
         try tap(shortcuts.staticTexts["Dictionary or List (JSON)"].firstMatch, "Choose typed JSON input.")
         let input = try XCTUnwrap(spec["configuredInput"] as? [String: Any])
         try fillShortcutParameter("Input", value: jsonString(input))
@@ -4186,9 +4189,9 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         record["folderCreateObserved"] = true
         _ = try studioEditorCheckpoint("folders-created")
         try studioProjectContext(project, action: "Icon and color", in: mini)
-        try studioReplaceText(mini.textFields["Symbol name"].firstMatch, with: "star.fill")
-        try tap(mini.buttons["Color"].firstMatch, "Choose the actual folder color.")
+        try tap(mini.buttons["Color, Blue"].firstMatch, "Choose the actual folder color.")
         try tap(mini.buttons["Purple"].firstMatch, "Select Purple in the original folder appearance picker.")
+        try studioReplaceText(mini.textFields["Symbol name"].firstMatch, with: "star.fill")
         try tap(mini.navigationBars["Folder appearance"].buttons["Save"].firstMatch, "Save original folder appearance metadata.")
         record["styleSaveObserved"] = true
         _ = try studioEditorCheckpoint("style-saved")
@@ -4243,7 +4246,7 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         try require(completion.waitForExistence(timeout: bounded(90)), "The original TypeScript service produced no toUpperCase completion.")
         capture(mini, "studio-editor-completion")
         try tap(mini.buttons["Documentation for toUpperCase"].firstMatch, "Request actual original completion documentation.")
-        try require(mini.buttons["Open API reference"].firstMatch.waitForExistence(timeout: bounded(60)),
+        try require(mini.links["Open API reference"].firstMatch.waitForExistence(timeout: bounded(60)),
                     "The original completion details did not expose documentation/reference UI.")
         capture(mini, "studio-editor-documentation")
         record["inlineDocumentationObserved"] = true
@@ -4260,7 +4263,7 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         try require(signature.waitForExistence(timeout: bounded(90)), "The original TypeScript parameter signature did not appear.")
         capture(mini, "studio-editor-parameter-hint")
         record["parameterHintObserved"] = true; record["parameterIntermediateSource"] = editor.value as? String
-        try tap(mini.buttons["Open API reference"].firstMatch, "Open the original SDK reference through its shipping Link.")
+        try tap(mini.links["Open API reference"].firstMatch, "Open the original SDK reference through its shipping Link.")
         try require(wait(60) { safari.state == .runningForeground }, "The actual system browser did not open the reference.")
         let address = safari.textFields.firstMatch
         try tap(address, "Read the actual browser address for the opened API reference.")
