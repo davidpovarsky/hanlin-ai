@@ -1,0 +1,214 @@
+{
+  "constructorSHA256": "98c53592ec331c358b1e827e8d2ff2561464777908f86e95f8bb6347140b6955",
+  "focused38": {
+    "PASS": 38,
+    "actualInvocations": 1,
+    "actualReceiptSHA256": "add4a2ebca66c883f427c477e7dc09a2a02cf822d06226bffe0132fcaf46d6ba",
+    "classification": "INPUT_EQUIVALENT_HISTORICAL_RESULT_ONLY",
+    "environment": {
+      "HANLIN_RUN_PACKAGING_NETWORK": null,
+      "NODE_OPTIONS": null,
+      "node": "v24.5.0",
+      "nodePath": "/mnt/development/projects/toolchains/node-v24.5.0-linux-arm64/bin/node",
+      "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+      "pythonExecutable": "/usr/bin/python3",
+      "pyyaml": "6.0.1",
+      "pyyamlPath": "/usr/lib/python3/dist-packages/yaml/__init__.py"
+    },
+    "fiveInputsAfter": [
+      {
+        "bytes": 25536,
+        "mode": "100644",
+        "object": "14e4c2c0f0f13a3ae50af00f61218d5646ca29b4",
+        "path": "Scripts/CI/current_unit_xctestrun.py",
+        "sha256": "08bd700a1aa4dc0000b415efe5e634ebae85f8a56e73a7c9c73fc24294ab79c6"
+      },
+      {
+        "bytes": 15562,
+        "mode": "100644",
+        "object": "bdd2c9f397a646c09b498d2c3caf01c296fc8b34",
+        "path": "Scripts/CI/Tests/test_current_unit_git_timeout_observation.py",
+        "sha256": "209561c41a49cf798d90ff3da2f753c1b2dacff5fcee1623b4531473782577b8"
+      },
+      {
+        "bytes": 29383,
+        "mode": "100644",
+        "object": "d89ac0738737d8cbed97311f67374f924135e1a3",
+        "path": "Scripts/CI/Tests/test_current_unit_xctestrun.py",
+        "sha256": "1200e511ec31145e4968736cb16748471ec70e3440241f27a1e441de4e1f49d7"
+      },
+      {
+        "bytes": 12380,
+        "mode": "100644",
+        "object": "5916371131f92b62d759ccb4aaca173d4c39b7c0",
+        "path": "Scripts/CI/owned_simulator_receipts.py",
+        "sha256": "3491c9c855aefd6e2bb5f5640eee8559d63f03cf0cbd68ab5cb79cd986a246fd"
+      },
+      {
+        "bytes": 220489,
+        "mode": "100644",
+        "object": "f881e304b4793872d9f73e085f60e16ccbb0e014",
+        "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+        "sha256": "01c9f9914cf7c0a546d9cbc5c38e8ca5578886f3181bee66ad5b05ff1d1be8ff"
+      }
+    ],
+    "fiveInputsBefore": [
+      {
+        "bytes": 25536,
+        "mode": "100644",
+        "object": "14e4c2c0f0f13a3ae50af00f61218d5646ca29b4",
+        "path": "Scripts/CI/current_unit_xctestrun.py",
+        "sha256": "08bd700a1aa4dc0000b415efe5e634ebae85f8a56e73a7c9c73fc24294ab79c6"
+      },
+      {
+        "bytes": 15562,
+        "mode": "100644",
+        "object": "bdd2c9f397a646c09b498d2c3caf01c296fc8b34",
+        "path": "Scripts/CI/Tests/test_current_unit_git_timeout_observation.py",
+        "sha256": "209561c41a49cf798d90ff3da2f753c1b2dacff5fcee1623b4531473782577b8"
+      },
+      {
+        "bytes": 29383,
+        "mode": "100644",
+        "object": "d89ac0738737d8cbed97311f67374f924135e1a3",
+        "path": "Scripts/CI/Tests/test_current_unit_xctestrun.py",
+        "sha256": "1200e511ec31145e4968736cb16748471ec70e3440241f27a1e441de4e1f49d7"
+      },
+      {
+        "bytes": 12380,
+        "mode": "100644",
+        "object": "5916371131f92b62d759ccb4aaca173d4c39b7c0",
+        "path": "Scripts/CI/owned_simulator_receipts.py",
+        "sha256": "3491c9c855aefd6e2bb5f5640eee8559d63f03cf0cbd68ab5cb79cd986a246fd"
+      },
+      {
+        "bytes": 220489,
+        "mode": "100644",
+        "object": "f881e304b4793872d9f73e085f60e16ccbb0e014",
+        "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+        "sha256": "01c9f9914cf7c0a546d9cbc5c38e8ca5578886f3181bee66ad5b05ff1d1be8ff"
+      }
+    ],
+    "newTests": 0
+  },
+  "historicalProofDonorCommit": "b327900b29d4c2bde613eb8758650f32c8d2b03b",
+  "historicalProofFiles": [
+    {
+      "bytes": 1339,
+      "copy": "MANIFEST.json",
+      "mode": "100644",
+      "object": "c6f8338c816cacae99db48dceed226fc2c9edede",
+      "path": "docs/verification/current-unit-git-timeout-observation-c1f-20261129/MANIFEST.json",
+      "sha256": "af15867f9a0a28bf356782bab9d0adcd52f91f5625a660835736287fe5cf4b47"
+    },
+    {
+      "bytes": 1289,
+      "copy": "README.md",
+      "mode": "100644",
+      "object": "b82dc586e6075de0a4bfe8d444d79cc688d7f694",
+      "path": "docs/verification/current-unit-git-timeout-observation-c1f-20261129/README.md",
+      "sha256": "eefe66da95ca584e05722ecd64641f8b658e34a701f9efd31781c17c3bc76ba5"
+    },
+    {
+      "bytes": 82044,
+      "copy": "candidate-packet.tar.gz",
+      "mode": "100644",
+      "object": "24ea91d74e7015069e6b079672d9edd7f4ec5a11",
+      "path": "docs/verification/current-unit-git-timeout-observation-c1f-20261129/candidate-packet.tar.gz",
+      "sha256": "dbf10227268e80005491237ac32460a0bdaec7370eae3a459bb5955bc0609045"
+    },
+    {
+      "bytes": 23447,
+      "copy": "planned-source-tree.json",
+      "mode": "100644",
+      "object": "4fe0f211833f9d85247e3c060e9a4a618babc634",
+      "path": "docs/verification/current-unit-git-timeout-observation-c1f-20261129/planned-source-tree.json",
+      "sha256": "08899f796f300ae644519ae6a56396007625149c5ab7a9901633c4f2f395bae6"
+    },
+    {
+      "bytes": 21705,
+      "copy": "portable38-packet.tar.gz",
+      "mode": "100644",
+      "object": "e04aa54873c6aaa58083e9ccc727de92e80cca57",
+      "path": "docs/verification/current-unit-git-timeout-observation-c1f-20261129/portable38-packet.tar.gz",
+      "sha256": "1d03f024c00125b93db2f50eb8b0e1356a4db50054598301d3b091ae056dfc4a"
+    },
+    {
+      "bytes": 5740,
+      "copy": "root-source-release.json",
+      "mode": "100644",
+      "object": "51be6e8baef3e2d362108c8ff624896d39ac564a",
+      "path": "docs/verification/current-unit-git-timeout-observation-c1f-20261129/root-source-release.json",
+      "sha256": "89854a326d47ab77363f40e7282658f2bd9ccb72671b016ce66c4e3e2f12469b"
+    },
+    {
+      "bytes": 1021,
+      "copy": "root-terminal-review.json",
+      "mode": "100644",
+      "object": "3e8c1801d4fcdbc176d977a21e50c25ad0820b0a",
+      "path": "docs/verification/current-unit-git-timeout-observation-c1f-20261129/root-terminal-review.json",
+      "sha256": "facdea15cbf06ffaf7180b6d1264a85db676f8afe5df0d62f7c358a2d97cbc6f"
+    },
+    {
+      "bytes": 30929,
+      "copy": "source-and-ci-impact.json",
+      "mode": "100644",
+      "object": "070d73f8a6bdc63170820dc80ddfaa604fc7ff9c",
+      "path": "docs/verification/current-unit-git-timeout-observation-c1f-20261129/source-and-ci-impact.json",
+      "sha256": "6a85ffe5ddd0abea35bd3e2d0dffb617779fb1026919ea877f97ca43d44d1731"
+    }
+  ],
+  "kind": "EventKit",
+  "limitations": {
+    "actual38": "One historical original execution; exact five source inputs must equal before and after both descendant chains. No new test invocation.",
+    "calendar7": "Historical success/non-timeout semantic equivalence only, not a fresh or byte-disjoint result.",
+    "coverage810": "Inventory union only; no global fresh run.",
+    "native": "Original90 Release failures and focused Debug failures remain; original methods/engines/oracles/limits and fresh Host/build/current-product/result-completeness gates remain.",
+    "original796": "Retains actual c1f execution attribution; not relabeled.",
+    "viewport13": "Historical result with unchanged five imported helper bodies only."
+  },
+  "native": "NOT_RUN; original failures, Debug/Release distinction, original limits and fresh Host/build gates remain.",
+  "parentCommit": "4ea364fb1058ce2e51d4849d4377b9c4e5267bb4",
+  "parentInventory": {
+    "bytes": 3351500,
+    "entries": 20489,
+    "sha256": "621e0dd1c13b9631b24a10c92f87ca973eac94990b3290dcea5ecd9e18f609c9"
+  },
+  "parentTree": "246db14c1d26bda693c8d8b45eb46b67ebbf4643",
+  "priorDiagnosticPathsUnchanged": [
+    "AI_HLYTests/HanlinAppAgentSessionOwnerTests.swift"
+  ],
+  "proposalManifestSHA256": "046702dc8051fbed7c95f338721fce8faf44e621fa07a938b7fa596bd3d33478",
+  "resultingProofIdentity": "Recorded externally in this attempt's execution-receipt.json; this blob does not claim its own future commit hash.",
+  "rootReviewSHA256": "1683a8b8267d2c14b5c05fffd49a84d0b65bb4f6e4b4af33e83da804933e9c16",
+  "schema": 1,
+  "sourceCommit": "e08d24b35156f64333873fa486a14d5ed36b2231",
+  "sourceEdits": [
+    {
+      "before": [
+        "100644",
+        "blob",
+        "21af208a965ea8081019289a640eff488ec104c0"
+      ],
+      "bytes": 25536,
+      "copy": "current_unit_xctestrun.py",
+      "mode": "100644",
+      "object": "14e4c2c0f0f13a3ae50af00f61218d5646ca29b4",
+      "path": "Scripts/CI/current_unit_xctestrun.py",
+      "preimageSHA256": "271a7dedf2a7026f49efdbf7d5e7f0492d88d6ee90aee36d859a33f2221147a6",
+      "sha256": "08bd700a1aa4dc0000b415efe5e634ebae85f8a56e73a7c9c73fc24294ab79c6"
+    },
+    {
+      "before": null,
+      "bytes": 15562,
+      "copy": "test_current_unit_git_timeout_observation.py",
+      "mode": "100644",
+      "object": "bdd2c9f397a646c09b498d2c3caf01c296fc8b34",
+      "path": "Scripts/CI/Tests/test_current_unit_git_timeout_observation.py",
+      "preimageSHA256": null,
+      "sha256": "209561c41a49cf798d90ff3da2f753c1b2dacff5fcee1623b4531473782577b8"
+    }
+  ],
+  "sourceTree": "daa543387baaea8b9a6ee69d6f982fcfbe6b3a44",
+  "wholeParentInverse": true
+}
