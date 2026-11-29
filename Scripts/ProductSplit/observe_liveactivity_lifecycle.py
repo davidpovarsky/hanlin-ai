@@ -605,6 +605,14 @@ def observe_case(args, request, directory, evidence, seen):
                 "The actual presentation index is invalid")
     case = seen.get(run_id)
     if case is not None:
+        if phase == "activity-lifecycle-prepared":
+            require(equal(identity, case["identity"]) and str(directory) == case["directory"]
+                    and equal(request, case["preparedRequest"])
+                    and equal(case["operations"], [request["operation"]])
+                    and equal(case["actions"], ["prepare"])
+                    and equal(case["presentations"], []) and case["finished"] is False,
+                    "The initial admitted preparation request changed or was replayed after progress")
+            return
         require(equal(identity, case["identity"]) and str(directory) == case["directory"]
                 and request.get("attemptID") == case["inputs"]["value"]["attemptID"]
                 and request.get("sourceSHA") == case["inputs"]["value"]["sourceSHA"],
@@ -638,6 +646,7 @@ def observe_case(args, request, directory, evidence, seen):
         target.mkdir(exist_ok=False)
         artifacts = widget.retain_ui_artifacts(directory, target, "activity-lifecycle-prepared")
         case = {"kind": "liveActivityLifecycle", "identity": identity, "directory": str(directory),
+                "preparedRequest": copy.deepcopy(request),
                 "inputs": inputs, "roots": roots, "package": package, "process": process,
                 "owner": owner, "journal": journal, "journalDocument": document,
                 "operations": [copy.deepcopy(request["operation"])], "actions": ["prepare"],

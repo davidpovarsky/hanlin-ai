@@ -5773,7 +5773,9 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         mini.activate()
         let query = mini.buttons.matching(identifier: "activity-lifecycle-" + operation)
         try require(wait(12) { query.count == 1 }, "The exact original lifecycle control is absent or ambiguous.")
-        try reveal(query.element, in: mini, message: "The actual lifecycle control is not visible.")
+        let viewports = mini.scrollViews.containing(.button, identifier: "activity-lifecycle-" + operation)
+        try require(viewports.count == 1, "The exact original lifecycle control must belong to one actual scroll view.")
+        try reveal(query.element, in: viewports.element, message: "The actual lifecycle control is not visible.")
         let began = widgetStateTimestamp()
         let beganUptime = ProcessInfo.processInfo.systemUptime
         try tap(query.element, "Invoke only the original authored " + operation + " control.")

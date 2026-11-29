@@ -4,6 +4,7 @@ Constructed documents exercise admission, not ActivityKit, native AX or gestures
 The two actual authored fixtures and original System10 are never rewritten here.
 """
 import copy
+from contextlib import ExitStack
 from datetime import datetime, timezone
 import json
 from pathlib import Path
@@ -352,6 +353,220 @@ class LiveActivityLifecycleObserverTests(unittest.TestCase):
                 path.write_text(json.dumps(changed))
                 with self.subTest(defect=defect), self.assertRaises(observation.shared.ObservationError):
                     observation.private_journal({"data": data}, {"identity": {}}, req)
+
+
+class LiveActivityPreparedReplayTests(unittest.TestCase):
+    def admitted_prepare(self, root, engine):
+        req = request(engine)
+        req.pop("attemptID")
+        req.pop("sourceSHA")
+        req.update(phase="activity-lifecycle-prepared", operation=tap("prepare", 1),
+                   observedAt=stamp(START + 4),
+                   constructedTypeWitness={"integer": 1, "floating": 1.0,
+                                           "boolean": True, "values": [1, 1.0, True]})
+        directory, evidence = root / "exchange", root / "evidence"
+        directory.mkdir()
+        evidence.mkdir()
+        roots = {key: root / key for key in ("app", "data", "group")}
+        inputs = {"value": {"engine": engine, "createdAt": START / 1000 - 1,
+                            "attemptID": RUN, "sourceSHA": "a" * 40,
+                            "deviceAdmission": {"scope": "CONSTRUCTED_READER_CONTROL"}}}
+        package = {"identity": {"packageID": "owned-package", "generation": 1},
+                   "record": {"sourceDigest": "b" * 64}}
+        context = {"args": type("Args", (), {"device": "constructed-device",
+                    "bundle_id": "com.itorah.hanlinminiapps"})(),
+                   "request": req, "directory": directory, "evidence": evidence,
+                   "roots": roots, "inputs": inputs, "package": package,
+                   "process": {"pid": 42}, "owner": {"scope": "CONSTRUCTED_READER_CONTROL"},
+                   "document": {"path": str(root / "private-journal.json"),
+                                "value": prepared(engine)}, "seen": {}}
+        counts = self.observe_materialized(context, req, context["document"])
+        self.assertEqual(counts, {"roots": 1, "inputs": 1, "code": 1, "process": 1,
+                                 "package": 1, "journal": 1, "owner": 1, "artifacts": 1,
+                                 "responses": 1})
+        identity = json.loads((directory / "identity.json").read_text())
+        self.assertEqual(identity["status"], "READY")
+        self.assertEqual(identity["ordinal"], 1)
+        self.assertEqual(identity["attemptID"], RUN)
+        self.assertEqual(identity["sourceSHA"], "a" * 40)
+        self.assertEqual((directory / "identity.json").read_bytes(),
+                         (evidence / RUN / "identity.json").read_bytes())
+        return context
+
+    def observe_materialized(self, context, req, document):
+        # OS/source readers are explicit constructed boundaries. The real
+        # observe_case, request/journal validators and two-file response writer run.
+        with ExitStack() as stack:
+            mocks = {}
+            for name, target, attribute, value in (
+                ("roots", observation.shared, "product_roots", context["roots"]),
+                ("inputs", observation, "load_inputs", context["inputs"]),
+                ("code", observation.widget, "current_code", None),
+                ("process", observation.products, "process_observation", context["process"]),
+                ("package", observation, "current_package", context["package"]),
+                ("journal", observation, "private_journal", document),
+                ("owner", observation, "native_owner", context["owner"]),
+                ("artifacts", observation.widget, "retain_ui_artifacts",
+                 {"scope": "CONSTRUCTED_READER_CONTROL"}),
+            ):
+                mocks[name] = stack.enter_context(patch.object(target, attribute, return_value=value))
+            mocks["responses"] = stack.enter_context(patch.object(
+                observation.widget, "retain_response", wraps=observation.widget.retain_response))
+            stack.enter_context(patch.object(observation.time, "time", return_value=NOW))
+            observation.observe_case(context["args"], req, context["directory"],
+                                     context["evidence"], context["seen"])
+            return {name: mock.call_count for name, mock in mocks.items()}
+
+    def test_same_initial_prepare_replay_has_no_second_reads_response_or_credit(self):
+        for engine in ("expo", "nativescript"):
+            with self.subTest(engine=engine), tempfile.TemporaryDirectory() as temporary:
+                context = self.admitted_prepare(Path(temporary), engine)
+                req, seen = context["request"], context["seen"]
+                first_request = copy.deepcopy(req)
+                before = copy.deepcopy(seen)
+                original_files = {path: path.read_bytes() for path in (
+                    context["directory"] / "identity.json",
+                    context["evidence"] / RUN / "identity.json")}
+                self.assertNotIn("attemptID", req)
+                self.assertNotIn("sourceSHA", req)
+                self.assertIsNot(seen[RUN]["preparedRequest"], req)
+                self.assertIsNot(seen[RUN]["preparedRequest"]["operation"], req["operation"])
+                with patch.object(observation.shared, "product_roots",
+                                  side_effect=AssertionError("Replay must not read native roots")) as no_io, \
+                     patch.object(observation.widget, "retain_response",
+                                  wraps=observation.widget.retain_response) as no_response:
+                    observation.observe_case(context["args"], json.loads(json.dumps(req)),
+                                             context["directory"], context["evidence"], seen)
+                    no_io.assert_not_called()
+                    no_response.assert_not_called()
+                self.assertEqual(seen, before)
+                self.assertEqual(len(seen[RUN]["operations"]), 1)
+                self.assertEqual(seen[RUN]["actions"], ["prepare"])
+                self.assertFalse(seen[RUN]["finished"])
+                for path, data in original_files.items():
+                    self.assertEqual(path.read_bytes(), data)
+                req["operation"]["beganUptime"] += 1
+                self.assertTrue(observation.equal(seen[RUN]["preparedRequest"], first_request))
+
+    def test_prepare_replay_rejects_changed_fields_directory_and_json_types(self):
+        defects = ("owner", "directory", "operation", "timestamp", "attempt-added",
+                   "source-added", "field-added", "field-removed", "nested-boolean",
+                   "nested-integer", "nested-floating", "nested-array", "operation-number")
+        typed = {"nested-boolean", "nested-integer", "nested-floating",
+                 "nested-array", "operation-number"}
+        for engine in ("expo", "nativescript"):
+            with self.subTest(engine=engine), tempfile.TemporaryDirectory() as temporary:
+                context = self.admitted_prepare(Path(temporary), engine)
+                req, seen = context["request"], context["seen"]
+                before = copy.deepcopy(seen)
+                for defect in defects:
+                    changed, directory = copy.deepcopy(req), context["directory"]
+                    if defect == "owner":
+                        changed["ownerProcessID"] += 1
+                    elif defect == "directory":
+                        directory = directory.parent / "another-exchange"
+                    elif defect == "operation":
+                        changed["operation"]["name"] = "start-a"
+                    elif defect == "timestamp":
+                        changed["observedAt"] = stamp(START + 5)
+                    elif defect == "attempt-added":
+                        changed["attemptID"] = RUN
+                    elif defect == "source-added":
+                        changed["sourceSHA"] = "a" * 40
+                    elif defect == "field-added":
+                        changed["anotherField"] = None
+                    elif defect == "field-removed":
+                        changed.pop("observedAt")
+                    elif defect == "nested-boolean":
+                        changed["constructedTypeWitness"]["boolean"] = 1
+                    elif defect == "nested-integer":
+                        changed["constructedTypeWitness"]["integer"] = 1.0
+                    elif defect == "nested-floating":
+                        changed["constructedTypeWitness"]["floating"] = 1
+                    elif defect == "nested-array":
+                        changed["constructedTypeWitness"]["values"][2] = 1
+                    else:
+                        changed["operation"]["beganUptime"] = int(changed["operation"]["beganUptime"])
+                    if defect in typed:
+                        self.assertEqual(changed, req)  # Ordinary dict equality is insufficient.
+                        self.assertFalse(observation.equal(changed, req))
+                    with self.subTest(defect=defect), \
+                         patch.object(observation.shared, "product_roots") as no_io, \
+                         patch.object(observation.widget, "retain_response") as no_response:
+                        with self.assertRaises(observation.shared.ObservationError):
+                            observation.observe_case(context["args"], changed, directory,
+                                                     context["evidence"], seen)
+                        no_io.assert_not_called()
+                        no_response.assert_not_called()
+                    self.assertEqual(seen, before)
+
+    def test_prepare_replay_rejects_progress_presentations_finish_and_phase_regression(self):
+        for engine in ("expo", "nativescript"):
+            with self.subTest(engine=engine), tempfile.TemporaryDirectory() as temporary:
+                context = self.admitted_prepare(Path(temporary), engine)
+                req, seen = context["request"], context["seen"]
+                initial = copy.deepcopy(seen[RUN])
+                later = copy.deepcopy(req)
+                later.update(phase="activity-lifecycle-operation", operation=tap("start-a", 2),
+                             attemptID=RUN, sourceSHA="a" * 40)
+                document = {"path": context["document"]["path"],
+                            "value": start(context["document"]["value"], "A", "real-A")}
+                counts = self.observe_materialized(context, later, document)
+                self.assertEqual(counts["inputs"], 0)
+                self.assertEqual(counts["responses"], 1)
+                self.assertEqual(seen[RUN]["actions"], ["prepare", "start-a"])
+                self.assertEqual(len(seen[RUN]["operations"]), 2)
+                operation = json.loads((context["directory"] / "operation-2.json").read_text())
+                self.assertEqual(operation["ordinal"], 2)
+                self.assertEqual(operation["status"], "READY")
+                advanced = copy.deepcopy(seen[RUN])
+                cases = [("real-start", advanced)]
+                for name, key, value in (
+                    ("presentation", "presentations", [{"index": 0}]),
+                    ("finished", "finished", True),
+                    ("changed-actions", "actions", ["prepare", "start-a"]),
+                    ("empty-operations", "operations", []),
+                    ("wrong-empty-type", "presentations", {}),
+                ):
+                    changed = copy.deepcopy(initial)
+                    changed[key] = value
+                    cases.append((name, changed))
+                for name, state in cases:
+                    seen[RUN] = state
+                    before = copy.deepcopy(state)
+                    with self.subTest(state=name), \
+                         patch.object(observation.shared, "product_roots") as no_io, \
+                         patch.object(observation.widget, "retain_response") as no_response:
+                        with self.assertRaises(observation.shared.ObservationError):
+                            observation.observe_case(context["args"], req, context["directory"],
+                                                     context["evidence"], seen)
+                        no_io.assert_not_called()
+                        no_response.assert_not_called()
+                    self.assertEqual(seen[RUN], before)
+
+    def test_later_operation_still_requires_exact_admitted_attempt_and_source(self):
+        for engine in ("expo", "nativescript"):
+            with self.subTest(engine=engine), tempfile.TemporaryDirectory() as temporary:
+                context = self.admitted_prepare(Path(temporary), engine)
+                before = copy.deepcopy(context["seen"])
+                for key in ("attemptID", "sourceSHA"):
+                    for missing in (True, False):
+                        req = copy.deepcopy(context["request"])
+                        req.update(phase="activity-lifecycle-operation", operation=tap("start-a", 2),
+                                   attemptID=RUN, sourceSHA="a" * 40)
+                        if missing:
+                            req.pop(key)
+                        else:
+                            req[key] = "foreign"
+                        with self.subTest(key=key, missing=missing), \
+                             patch.object(observation.shared, "product_roots") as no_io, \
+                             patch.object(observation.widget, "retain_response") as no_response:
+                            with self.assertRaises(observation.shared.ObservationError):
+                                observation.observe_case(context["args"], req, context["directory"],
+                                                         context["evidence"], context["seen"])
+                            no_io.assert_not_called()
+                            no_response.assert_not_called()
+                        self.assertEqual(context["seen"], before)
 
 
 if __name__ == "__main__":
