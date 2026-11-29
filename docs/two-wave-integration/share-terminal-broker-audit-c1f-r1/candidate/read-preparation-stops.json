@@ -1,0 +1,44 @@
+[
+  {
+    "kind": "read-only source locator preparation stop",
+    "result": {
+      "cleanup": true,
+      "command": [
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_5a00c25c1e4a48aa8d7518968fa1d1f1/script.py"
+      ],
+      "cwd": null,
+      "duration": 0.21,
+      "hub_request_id": "hreq_5e4369c6b8464864",
+      "interpreter": "python3",
+      "ok": false,
+      "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_5a00c25c1e4a48aa8d7518968fa1d1f1/script.py\", line 23, in <module>\n    b=show(\"Scripts/CI/verify_cache_app_tests.py\").decode();bl=b.splitlines();tr=ast.parse(b)\n      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_5a00c25c1e4a48aa8d7518968fa1d1f1/script.py\", line 8, in show\n    def show(p):return subprocess.run([\"git\",\"-c\",f\"safe.directory={G}\",\"--git-dir=\"+str(G),\"show\",S+\":\"+p],capture_output=True,env=env,check=True).stdout\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['git', '-c', 'safe.directory=/mnt/development/projects/git-mirrors/hanlin-ai.git', '--git-dir=/mnt/development/projects/git-mirrors/hanlin-ai.git', 'show', 'c1f3941f96b20a465b43a5e24b9ac75be2506e6e:Scripts/CI/verify_cache_app_tests.py']' returned non-zero exit status 128.",
+      "returncode": 1,
+      "sudo": false
+    }
+  },
+  {
+    "description": "Two readback calls were rejected by the caller because Sentinel marked their JSON output truncated. No source edit or execution resulted; complete underlying preparation-stop/source authorities remain in their original files.",
+    "kind": "bounded read preparation"
+  },
+  {
+    "kind": "mechanical qualification preparation stop before all packet writes",
+    "qualification": "The accepted proof reports 588 distinct Git objects across source versions, not 588 path rows. Its actual compressed index contains 596 path rows. The exact membership read also identifies one earlier UI change outside the 542 unique SDK/Host/transitive paths; runtime closure equality remains exact. Candidate source was not changed.",
+    "result": {
+      "_notice": "You have 16 unread SentinelX notification(s) (job results and/or announcements). Call notifications_check to read them.",
+      "cleanup": true,
+      "command": [
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_446349732f80423daab73543d2c93c60/script.py"
+      ],
+      "cwd": null,
+      "duration": 0.19,
+      "hub_request_id": "hreq_a58081a2722641f0",
+      "interpreter": "python3",
+      "ok": false,
+      "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_446349732f80423daab73543d2c93c60/script.py\", line 92, in <module>\n    oldbindings=json.loads(gzip.decompress((A/\"actual-git-bindings.json.gz\").read_bytes()));assert len(oldbindings)==588\n                                                                                                   ^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+      "returncode": 1,
+      "sudo": false
+    }
+  }
+]

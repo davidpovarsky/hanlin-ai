@@ -1,0 +1,116 @@
+{
+  "acquisition": {
+    "API": "await HanlinMiniAppHost.shared.requestBroker.auditEvents()",
+    "actorHop": true,
+    "callsPerFailedReceipt": 1,
+    "clearing": false,
+    "newAwait": true,
+    "polling": false,
+    "registeredRouteMutation": false,
+    "retry": false,
+    "throws": false,
+    "when": "Only after the original terminal receipt has already been observed. No await is added on the successful path."
+  },
+  "bounds": {
+    "existingBrokerRetention": 1000,
+    "maximumEmittedMatches": 8,
+    "maximumEncodedRecordBytes": 16384,
+    "readOnlySnapshot": true
+  },
+  "fields": [
+    "schemaVersion",
+    "original test name",
+    "phase=terminal-broker-audit",
+    "processID",
+    "iteration",
+    "invocationID",
+    "receiptStatus",
+    "receiptAttempt",
+    "receiptFailure",
+    "receiptHasResult",
+    "existing callbackPhase",
+    "auditRetentionCount",
+    "auditMatchingCount",
+    "auditRowsTruncated",
+    "readBegin/readReturned timestamps",
+    "per row:timestamp,requestID,allowed,payloadBytes,callerMatches,targetMatches,actionMatches,finiteOutcome"
+  ],
+  "finiteOutcome": {
+    "literals": [
+      "payload_too_large",
+      "route_not_found",
+      "capability_mismatch",
+      "unauthorized",
+      "response_too_large",
+      "success",
+      "cancelled",
+      "routeNotFound",
+      "capabilityMismatch",
+      "payloadTooLarge",
+      "responseTooLarge",
+      "timedOut"
+    ],
+    "other": "Emit constant unrecognized-audit-outcome with no raw outcome text.",
+    "otherHandlerError": "Only test event.outcome.hasPrefix(\"failure: \"), then emit the constant other-handler-error; never emit, hash or substring the remainder."
+  },
+  "goal": "Retain the already-recorded broker boundary when this test observes a failed terminal receipt.",
+  "impact": {
+    "SDKHostReuse": "No reuse claim or new Host work is made by this proposal. Formal consumer/closure qualification belongs to a later candidate, if authorized.",
+    "focusedNativeRoute": "No request prepared or dispatched; original Release failure remains source/configuration scoped.",
+    "productionFilesChanged": 0,
+    "proposedTestPaths": 1
+  },
+  "insertionSite": "The existing if !(receipt.status == .succeeded && receipt.attempt == 1) branch, after receipt acquisition and before the unchanged original expectation.",
+  "interpretation": [
+    "A retained allowed=false known pre-handler outcome localizes broker admission, not a JavaScript callback.",
+    "A retained allowed=true typed handler outcome narrows the error class but may still cover several exact guards.",
+    "other-handler-error preserves the intentionally redacted uncertainty; it is not proof of a callback or particular native/runtime error.",
+    "A success audit followed by a failed queue receipt would distinguish a later completion path if actually observed.",
+    "One actor await after terminal failure is an explicit proposed diagnostic cost; it does not extend any original cap and requires root review before implementation."
+  ],
+  "ownership": {
+    "alsoRecord": "Boolean equality of caller/target/action to the existing owned fixture identifiers; never reinterpret another request's row.",
+    "filter": "event.requestID == receipt.invocationID",
+    "multiple": "Record total matching count and at most8 chronological matching rows, with truncation count.",
+    "noMatch": "No retained matching audit. It is not proof that the broker or handler was never reached."
+  },
+  "preservation": {
+    "engines": [
+      "node",
+      "typeScript",
+      "localPython",
+      "javaScriptCore",
+      "shell"
+    ],
+    "exactOriginalStatements": true,
+    "fullHebrewEmojiPayloadOracle": true,
+    "noNewAssertionNoAddedTestNoBudgetOrSelectorChange": true,
+    "original100MillisecondForegroundWait": true,
+    "original120SecondReceiptWindow": true,
+    "original25MillisecondPolling": true,
+    "originalExpectationLines": 11,
+    "originalIssueRecordLines": 2,
+    "originalNoMethodTimeLimitAttribute": true,
+    "originalReleaseCohort660SecondAllowance": true,
+    "originalRequirementLines": 7,
+    "twoSessionsAndDuplicateBatchAndDisableAssertions": true,
+    "wholeFileInverseRequiredBeforeReview": true
+  },
+  "privacy": {
+    "excluded": [
+      "business payload",
+      "shared text",
+      "result bodies",
+      "JavaScript source",
+      "arbitrary error description",
+      "raw audit outcome when outside the literal allowlist",
+      "credentials",
+      "URLs",
+      "foreign request rows"
+    ]
+  },
+  "schemaVersion": 1,
+  "scope": "One original test method; no production, package, fixture-JavaScript, bridge, executor, capability, workflow or registration changes.",
+  "sourcePath": "AI_HLYTests/NativeScriptShareDeliveryTests.swift",
+  "state": "PROPOSAL_ONLY_NOT_IMPLEMENTED_OR_EXECUTED"
+}

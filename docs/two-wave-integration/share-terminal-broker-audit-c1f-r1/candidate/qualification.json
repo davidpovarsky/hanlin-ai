@@ -1,0 +1,46 @@
+{
+  "Host141Changes": 0,
+  "Host99Changes": 0,
+  "SDK396Changes": 0,
+  "actualFreeBytesBeforeSeal": 734310400,
+  "allOriginalTestsAndFixturesPreserved": true,
+  "at": "2026-11-29T09:15:19.802584+00:00",
+  "base": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+  "branch": "codex/hanlin-share-terminal-observation-c1f-20261129",
+  "changedPaths": [
+    "AI_HLYTests/NativeScriptShareDeliveryTests.swift"
+  ],
+  "commitCreated": false,
+  "gitStatus": " M AI_HLYTests/NativeScriptShareDeliveryTests.swift\n",
+  "limits": [
+    "No actual matching broker audit is yet observed.",
+    "The source change is diagnostic only, not a fix or acceptance result.",
+    "The original failed Release native outcome remains open."
+  ],
+  "maximumPrintedLineBytes": 16384,
+  "maximumRows": 8,
+  "nativeOrCompilerRun": false,
+  "newAwait": 1,
+  "originalExpect": 11,
+  "originalIssue": 2,
+  "originalRequire": 7,
+  "plannerOrCIRun": false,
+  "preparationStopRetained": true,
+  "producer11Changes": 0,
+  "schema": 1,
+  "source": {
+    "bytes": 19257,
+    "path": "candidate.swift",
+    "sha256": "7125121d23f8d86fff83bea45575b4c0fb23880b1ca79137912909afa8e5cec3"
+  },
+  "sourceAPICompatibility": "Actual current broker is an actor; its audit-event struct is Sendable. Current host/main-actor access occurs from the existing MainActor test. No compiler success is claimed.",
+  "sourcePatch": {
+    "bytes": 4047,
+    "path": "git-source.patch",
+    "sha256": "e3933b590d727e583cf692f67bbd16859509416c6cd07784e08a7bed153f500e"
+  },
+  "status": "SOURCE_ONLY_CANDIDATE_FROZEN_FOR_ROOT_REVIEW",
+  "tree": "52fe4d00ff7dec5fe538d79630a72828eaf97053",
+  "wholeInverseExact": true,
+  "worktree": "/mnt/development/projects/worktrees/hanlin-share-terminal-observation-c1f-20261129"
+}

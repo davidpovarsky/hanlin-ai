@@ -1,0 +1,102 @@
+{
+  "candidateImplemented": false,
+  "expectLines": 11,
+  "issueRecordLines": 2,
+  "requireLines": 7,
+  "rows": [
+    {
+      "line": 72,
+      "text": "        let preview = try #require(platform.preview)"
+    },
+    {
+      "line": 73,
+      "text": "        #expect(preview.canInstall)"
+    },
+    {
+      "line": 75,
+      "text": "        let installed = try #require(platform.installedPackages.first(where: { $0.appID.rawValue == appID }))"
+    },
+    {
+      "line": 78,
+      "text": "            let target = try #require(platform.shareActionTargets.first(where: { $0.appID.rawValue == appID }))"
+    },
+    {
+      "line": 79,
+      "text": "            let group = try #require(FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: \"group.com.itorah.chavrusachat\"))"
+    },
+    {
+      "line": 175,
+      "text": "            #expect(platform.activeApplicationID == installedID)"
+    },
+    {
+      "line": 192,
+      "text": "                    try await Task.sleep(for: .milliseconds(100))"
+    },
+    {
+      "line": 193,
+      "text": "                    let queued = try #require(try queue.receipt(for: id))"
+    },
+    {
+      "line": 194,
+      "text": "                    #expect(queued.status == .queued && queued.attempt == 0)"
+    },
+    {
+      "line": 197,
+      "text": "                let deadline = ContinuousClock.now + .seconds(120)"
+    },
+    {
+      "line": 200,
+      "text": "                        try #require(ContinuousClock.now < deadline, \"Actual Share action did not produce a terminal receipt\")"
+    },
+    {
+      "line": 201,
+      "text": "                        try await Task.sleep(for: .milliseconds(25))"
+    },
+    {
+      "line": 207,
+      "text": "                let receipt = try #require(try HanlinScriptExtensionStore().receipt(for: id))"
+    },
+    {
+      "line": 225,
+      "text": "                #expect(receipt.status == .succeeded && receipt.attempt == 1)"
+    },
+    {
+      "line": 229,
+      "text": "                    Issue.record(\"Actual registered JavaScript action result was lost\"); break"
+    },
+    {
+      "line": 231,
+      "text": "                #expect(result[\"caller\"] == .string(\"hanlin.host\"))"
+    },
+    {
+      "line": 232,
+      "text": "                #expect(shared[\"text\"] == .string(fullText))"
+    },
+    {
+      "line": 233,
+      "text": "                #expect(results.count == 5)"
+    },
+    {
+      "line": 235,
+      "text": "                    guard case .object(let runtime) = value else { Issue.record(\"Missing runtime receipt\"); continue }"
+    },
+    {
+      "line": 236,
+      "text": "                    #expect(runtime[\"exitCode\"] == .integer(0))"
+    },
+    {
+      "line": 237,
+      "text": "                    #expect(runtime[\"wasCancelled\"] == .bool(false))"
+    },
+    {
+      "line": 242,
+      "text": "                #expect(try queue.receipt(for: id) == receipt)"
+    },
+    {
+      "line": 245,
+      "text": "            await #expect(throws: (any Error).self) {"
+    }
+  ],
+  "schemaVersion": 1,
+  "source": "AI_HLYTests/NativeScriptShareDeliveryTests.swift"
+}

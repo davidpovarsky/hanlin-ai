@@ -1,0 +1,137 @@
+{
+  "at": "2026-11-29T09:05:47.036299+00:00",
+  "branch": "codex/hanlin-share-terminal-observation-c1f-20261129",
+  "candidate": {
+    "bytes": 19257,
+    "sha256": "7125121d23f8d86fff83bea45575b4c0fb23880b1ca79137912909afa8e5cec3"
+  },
+  "changedPath": "AI_HLYTests/NativeScriptShareDeliveryTests.swift",
+  "commands": [
+    {
+      "argv": [
+        "runuser",
+        "-u",
+        "chatgpt-agent",
+        "--",
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-share-terminal-observation-c1f-20261129",
+        "rev-parse",
+        "HEAD"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e\n"
+    },
+    {
+      "argv": [
+        "runuser",
+        "-u",
+        "chatgpt-agent",
+        "--",
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-share-terminal-observation-c1f-20261129",
+        "read-tree",
+        "-mu",
+        "HEAD"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "runuser",
+        "-u",
+        "chatgpt-agent",
+        "--",
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-share-terminal-observation-c1f-20261129",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "runuser",
+        "-u",
+        "chatgpt-agent",
+        "--",
+        "python3",
+        "-c",
+        "from pathlib import Path; import sys,hashlib; p=Path(sys.argv[1]); assert hashlib.sha256(p.read_bytes()).hexdigest()==sys.argv[2]; b=sys.stdin.buffer.read(); p.write_bytes(b)",
+        "/mnt/development/projects/worktrees/hanlin-share-terminal-observation-c1f-20261129/AI_HLYTests/NativeScriptShareDeliveryTests.swift",
+        "4bc4971edd359e462edc8c7a3675422d7cc94c3e545094053f603d73ea4c0fdf"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "runuser",
+        "-u",
+        "chatgpt-agent",
+        "--",
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-share-terminal-observation-c1f-20261129",
+        "diff",
+        "--binary",
+        "--",
+        "AI_HLYTests/NativeScriptShareDeliveryTests.swift"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "diff --git a/AI_HLYTests/NativeScriptShareDeliveryTests.swift b/AI_HLYTests/NativeScriptShareDeliveryTests.swift\nindex cfca501b0..e01cf6f53 100644\n--- a/AI_HLYTests/NativeScriptShareDeliveryTests.swift\n+++ b/AI_HLYTests/NativeScriptShareDeliveryTests.swift\n@@ -221,6 +221,53 @@ extension HanlinUnifiedHostServicesE2ETests {\n                     } else {\n                         print(\"HANLIN_SHARE_TERMINAL_FAILURE encoding_unavailable iteration=\\(iteration)\")\n                     }\n+\n+                    func terminalAuditOutcome(_ value: String) -> String {\n+                        switch value {\n+                        case \"payload_too_large\", \"route_not_found\", \"capability_mismatch\", \"unauthorized\",\n+                             \"response_too_large\", \"success\", \"cancelled\", \"routeNotFound\",\n+                             \"capabilityMismatch\", \"payloadTooLarge\", \"responseTooLarge\", \"timedOut\":\n+                            return value\n+                        default:\n+                            return value.hasPrefix(\"failure: \") ? \"other-handler-error\" : \"unrecognized-audit-outcome\"\n+                        }\n+                    }\n+                    let auditReadBeganAt = Date().timeIntervalSince1970\n+                    let brokerAudit = await HanlinMiniAppHost.shared.requestBroker.auditEvents()\n+                    let auditReadReturnedAt = Date().timeIntervalSince1970\n+                    let matchingAudit = brokerAudit.filter { $0.requestID == receipt.invocationID }\n+                    let auditRows: [[String: Any]] = matchingAudit.prefix(8).map { event in\n+                        [\n+                            \"timestamp\": event.timestamp.timeIntervalSince1970,\n+                            \"requestID\": event.requestID.uuidString.lowercased(),\n+                            \"allowed\": event.allowed, \"payloadBytes\": event.payloadBytes,\n+                            \"callerMatches\": event.caller.rawValue == \"hanlin.host\",\n+                            \"targetMatches\": event.target.rawValue == appID,\n+                            \"actionMatches\": event.action == target.actionID,\n+                            \"finiteOutcome\": terminalAuditOutcome(event.outcome)\n+                        ]\n+                    }\n+                    let auditFields: [String: Any] = [\n+                        \"schemaVersion\": 1,\n+                        \"test\": \"AI_HLYTests/HanlinUnifiedHostServicesE2ETests/actualOwnedShareDispatchWaitsForTheVMAndPreservesResultsAcrossTwoSessions()\",\n+                        \"phase\": \"terminal-broker-audit\",\n+                        \"processID\": ProcessInfo.processInfo.processIdentifier, \"iteration\": iteration,\n+                        \"invocationID\": receipt.invocationID.uuidString.lowercased(),\n+                        \"receiptStatus\": receipt.status.rawValue, \"receiptAttempt\": receipt.attempt,\n+                        \"receiptFailure\": receipt.failure?.rawValue ?? \"\",\n+                        \"receiptHasResult\": receipt.value != nil, \"callbackPhase\": observedCallbackPhase(),\n+                        \"auditRetentionCount\": brokerAudit.count, \"auditMatchingCount\": matchingAudit.count,\n+                        \"auditRowsTruncated\": matchingAudit.count - auditRows.count,\n+                        \"readBeganAt\": auditReadBeganAt, \"readReturnedAt\": auditReadReturnedAt,\n+                        \"rows\": auditRows\n+                    ]\n+                    let auditPrefix = \"HANLIN_SHARE_TERMINAL_BROKER_AUDIT \"\n+                    if let data = try? JSONSerialization.data(withJSONObject: auditFields, options: [.sortedKeys]),\n+                       data.count + auditPrefix.utf8.count + 1 <= 16_384 {\n+                        print(auditPrefix + String(decoding: data, as: UTF8.self))\n+                    } else {\n+                        print(auditPrefix + \"encoding_unavailable\")\n+                    }\n                 }\n                 #expect(receipt.status == .succeeded && receipt.attempt == 1)\n                 guard case .object(let result) = receipt.value,\n"
+    },
+    {
+      "argv": [
+        "runuser",
+        "-u",
+        "chatgpt-agent",
+        "--",
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-share-terminal-observation-c1f-20261129",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": " M AI_HLYTests/NativeScriptShareDeliveryTests.swift\n"
+    }
+  ],
+  "commonConfigUnchanged": true,
+  "continuation": "Initialized the previously absent isolated index from unchanged HEAD under the existing one-file sparse rule; no prior commands or source writes replayed.",
+  "fileMode": "100644",
+  "gitPatch": {
+    "bytes": 4047,
+    "sha256": "e3933b590d727e583cf692f67bbd16859509416c6cd07784e08a7bed153f500e"
+  },
+  "gitStatus": " M AI_HLYTests/NativeScriptShareDeliveryTests.swift\n",
+  "insertion": {
+    "bytes": 3352,
+    "sha256": "3659e9f378fc508bcbccbaec912a6f26f36d9b7e1d4f039708e3af3c1b04d2ff"
+  },
+  "native": 0,
+  "original": {
+    "bytes": 15905,
+    "sha256": "4bc4971edd359e462edc8c7a3675422d7cc94c3e545094053f603d73ea4c0fdf"
+  },
+  "planner": 0,
+  "preparationStopRetained": true,
+  "schema": 1,
+  "source": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+  "status": "ONE_ISOLATED_SOURCE_EDIT_COMPLETE_NATIVE_AND_TESTS_NOT_RUN",
+  "tests": 0,
+  "wholeInverseExact": true,
+  "worktree": "/mnt/development/projects/worktrees/hanlin-share-terminal-observation-c1f-20261129"
+}

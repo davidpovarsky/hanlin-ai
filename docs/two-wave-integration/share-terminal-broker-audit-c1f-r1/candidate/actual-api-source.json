@@ -1,0 +1,116 @@
+[
+  {
+    "bytes": 21984,
+    "excerpts": [
+      {
+        "end": 38,
+        "start": 32,
+        "text": "}\n\n@MainActor\n@Observable\nfinal class HanlinMiniAppHost {\n    struct SwiftDestination: Identifiable {\n        let id = UUID()"
+      },
+      {
+        "end": 47,
+        "start": 41,
+        "text": "    }\n\n    static let shared = HanlinMiniAppHost()\n\n    private(set) var items: [HanlinMiniAppCatalogItem] = []\n    private(set) var lastError: String?\n    private(set) var hiddenAppIDs: Set<HanlinAppID> = []"
+      },
+      {
+        "end": 54,
+        "start": 48,
+        "text": "\n    let dataStore: HanlinMiniAppDataStore\n    let requestBroker: HanlinMiniAppRequestBroker\n    private let authorization: HanlinMiniAppAuthorizationPolicy\n    private let defaults: UserDefaults\n    private static let hiddenKey = \"hanlin.canonical-mini-apps.hidden.v1\"\n    private let visibilityStore: HanlinMiniAppVisibilityStore?"
+      },
+      {
+        "end": 65,
+        "start": 59,
+        "text": "        authorization = HanlinMiniAppAuthorizationPolicy()\n        let policy = authorization\n        requestBroker = HanlinMiniAppRequestBroker(limits: .personalHost) { request in\n            await policy.authorize(request)\n        }\n        do {\n            let root = try HanlinMiniAppDataStore.applicationSupportRoot()"
+      },
+      {
+        "end": 93,
+        "start": 87,
+        "text": "\n    public func registerFallbackRoutes() async {\n        let broker = requestBroker\n        let store = dataStore\n        let currentTargets = Set(items.map(\\.id))\n        for target in registeredRouteTargets.union(currentTargets) {\n            await broker.unregisterAll(target: target)"
+      },
+      {
+        "end": 199,
+        "start": 193,
+        "text": "    func swiftDestination(for item: HanlinMiniAppCatalogItem,\n                          sharedInput: HanlinValue? = nil,\n                          completeSharedRequest: (@MainActor @Sendable (HanlinValue) async throws -> Void)? = nil) throws -> SwiftDestination {\n        guard !HanlinScriptingPlatform.shared.isTransferringProductData else {\n            throw HanlinProductTransferError.busy\n        }\n        let plan = try HanlinMiniAppLaunchPlan(descriptor: item.descriptor)"
+      },
+      {
+        "end": 212,
+        "start": 206,
+        "text": "        }\n        let store = dataStore\n        let broker = requestBroker\n        let context = HanlinMiniAppHostContext(\n            appID: item.id,\n            storage: HanlinMiniAppStorageContext(appID: item.id, store: store),\n            requestBroker: broker,"
+      },
+      {
+        "end": 216,
+        "start": 210,
+        "text": "            appID: item.id,\n            storage: HanlinMiniAppStorageContext(appID: item.id, store: store),\n            requestBroker: broker,\n            network: Self.fetchStatus,\n            dismiss: {},\n            requestWidgetRefresh: {\n                Task { @MainActor in"
+      },
+      {
+        "end": 220,
+        "start": 214,
+        "text": "            dismiss: {},\n            requestWidgetRefresh: {\n                Task { @MainActor in\n                    try? await HanlinScriptingPlatform.shared.refreshExtensionSnapshot()\n                }\n            },\n            sharedInput: sharedInput,"
+      },
+      {
+        "end": 294,
+        "start": 288,
+        "text": "}\n\n@MainActor\nstruct HanlinMiniAppTransferView: View {\n    enum Mode: Equatable { case send, receive }\n    let mode: Mode\n    @Environment(\\.openURL) private var openURL"
+      }
+    ],
+    "path": "AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift",
+    "retained": {
+      "bytes": 5180,
+      "path": "api-source/HanlinMiniAppHost.swift.gz",
+      "sha256": "de634fe166a817e1acdbdf5a073534b8af5a8ac3a2d8c42ff3c2cac1642d76c0"
+    },
+    "sameCe39AndC1f": true,
+    "sha256": "0f19aee0d55b90cc3d38eecbb50b64357d3ec5968ca198ebec5825f85ef339ea"
+  },
+  {
+    "bytes": 8278,
+    "excerpts": [
+      {
+        "end": 53,
+        "start": 47,
+        "text": "}\n\npublic struct HanlinMiniAppRequestAuditEvent: Codable, Hashable, Sendable {\n    public let timestamp: Date\n    public let requestID: UUID\n    public let caller: HanlinAppID\n    public let target: HanlinAppID"
+      },
+      {
+        "end": 84,
+        "start": 78,
+        "text": "}\n\npublic actor HanlinMiniAppRequestBroker {\n    public typealias Handler = @Sendable (HanlinMiniAppRequest) async throws -> HanlinValue\n    public typealias Authorizer = @Sendable (HanlinMiniAppRequest) async -> Bool\n\n    public struct Limits: Hashable, Sendable {"
+      },
+      {
+        "end": 208,
+        "start": 202,
+        "text": "    }\n\n    public func auditEvents() -> [HanlinMiniAppRequestAuditEvent] {\n        auditLog\n    }\n\n    private func recordAudit(request: HanlinMiniAppRequest, allowed: Bool, outcome: String, bytes: Int) {"
+      },
+      {
+        "end": 223,
+        "start": 217,
+        "text": "            payloadBytes: bytes\n        )\n        auditLog.append(event)\n        if auditLog.count > limits.maximumAuditEvents {\n            auditLog.removeFirst(auditLog.count - limits.maximumAuditEvents)\n        }\n    }"
+      }
+    ],
+    "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
+    "retained": {
+      "bytes": 1802,
+      "path": "api-source/HanlinMiniAppRequestBroker.swift.gz",
+      "sha256": "699ea2a551868a2a71c84ac97fef5059a9e733b8ae34ca322827da69dc456bad"
+    },
+    "sameCe39AndC1f": true,
+    "sha256": "01bf31169e04ca73898fc830d72e0d8824c43563678291823103ac978f114f2c"
+  },
+  {
+    "bytes": 61707,
+    "excerpts": [
+      {
+        "end": 17,
+        "start": 11,
+        "text": "import HanlinNativeScriptCoreSupport\n\n@Suite(\"Unified Host Services E2E\", .serialized)\nstruct HanlinUnifiedHostServicesE2ETests {\n    @Test func expoFileWirePreservesEmptyBinaryAndMissingFiles() async throws {\n        let adapter = ExpoHostServicesAdapter(appID: try HanlinAppID(validating: \"expo-files-\\(UUID().uuidString.lowercased())\"), grantedCapabilities: [])\n        let bytes = Data([0, 255, 128, 10])"
+      }
+    ],
+    "path": "AI_HLYTests/HanlinUnifiedHostServicesE2ETests.swift",
+    "retained": {
+      "bytes": 10818,
+      "path": "api-source/HanlinUnifiedHostServicesE2ETests.swift.gz",
+      "sha256": "8a198d2e7e561da607b34332ffdc9229a5453bf090f42575d26cbe29ff4398c4"
+    },
+    "sameCe39AndC1f": true,
+    "sha256": "e389035a7b8b54b50784babba7143f6d438661c6b99018799484235d2d0c5a80"
+  }
+]

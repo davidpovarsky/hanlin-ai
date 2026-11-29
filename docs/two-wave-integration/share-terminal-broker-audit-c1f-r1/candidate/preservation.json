@@ -1,0 +1,77 @@
+{
+  "allOriginalAssertionIssueAndTimingLinesExact": [
+    "        let preview = try #require(platform.preview)",
+    "        #expect(preview.canInstall)",
+    "        let installed = try #require(platform.installedPackages.first(where: { $0.appID.rawValue == appID }))",
+    "            let target = try #require(platform.shareActionTargets.first(where: { $0.appID.rawValue == appID }))",
+    "            let group = try #require(FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: \"group.com.itorah.chavrusachat\"))",
+    "            #expect(platform.activeApplicationID == installedID)",
+    "                    try await Task.sleep(for: .milliseconds(100))",
+    "                    let queued = try #require(try queue.receipt(for: id))",
+    "                    #expect(queued.status == .queued && queued.attempt == 0)",
+    "                let deadline = ContinuousClock.now + .seconds(120)",
+    "                        try #require(ContinuousClock.now < deadline, \"Actual Share action did not produce a terminal receipt\")",
+    "                        try await Task.sleep(for: .milliseconds(25))",
+    "                let receipt = try #require(try HanlinScriptExtensionStore().receipt(for: id))",
+    "                #expect(receipt.status == .succeeded && receipt.attempt == 1)",
+    "                    Issue.record(\"Actual registered JavaScript action result was lost\"); break",
+    "                #expect(result[\"caller\"] == .string(\"hanlin.host\"))",
+    "                #expect(shared[\"text\"] == .string(fullText))",
+    "                #expect(results.count == 5)",
+    "                    guard case .object(let runtime) = value else { Issue.record(\"Missing runtime receipt\"); continue }",
+    "                    #expect(runtime[\"exitCode\"] == .integer(0))",
+    "                    #expect(runtime[\"wasCancelled\"] == .bool(false))",
+    "                #expect(try queue.receipt(for: id) == receipt)",
+    "            await #expect(throws: (any Error).self) {"
+  ],
+  "allOriginalStatementsByteExactAfterInsertionRemoval": true,
+  "candidate": {
+    "bytes": 19257,
+    "path": "candidate.swift",
+    "sha256": "7125121d23f8d86fff83bea45575b4c0fb23880b1ca79137912909afa8e5cec3"
+  },
+  "candidateAwaitTokens": 15,
+  "fixtureJavaScript": {
+    "bytes": 1824,
+    "exact": true,
+    "sha256": "efc8b8c319df1bb987bd2ec0dfa9b0972d5ee27ad3d4b96f09b4466b352cdb14"
+  },
+  "insertion": {
+    "bytes": 3352,
+    "path": "insertion.swift",
+    "sha256": "3659e9f378fc508bcbccbaec912a6f26f36d9b7e1d4f039708e3af3c1b04d2ff"
+  },
+  "nativeOrCompilerVerified": false,
+  "newAwaitCount": 1,
+  "newAwaitPlacement": "Inside the unchanged failed-terminal-receipt branch, after the unchanged original marker prints, before the original unchanged expectation. Successful receipts bypass the block.",
+  "newTests": 0,
+  "noNewPollingRetryTaskDeadline": true,
+  "original": {
+    "bytes": 15905,
+    "path": "original.swift",
+    "sha256": "4bc4971edd359e462edc8c7a3675422d7cc94c3e545094053f603d73ea4c0fdf"
+  },
+  "original100msForegroundAnd25msPollAnd120sReceiptWindowUnchanged": true,
+  "originalAwaitTokens": 14,
+  "originalCounts": {
+    "#expect(": 11,
+    "#require(": 7,
+    "Issue.record(": 2
+  },
+  "originalDuplicateDisableAndUninstallPathsExact": true,
+  "originalFiveEngineOrderAndTwoSessionLoopExact": true,
+  "originalNoMethodTimeLimitAttribute": true,
+  "originalTestDefinition": "actualOwnedShareDispatchWaitsForTheVMAndPreservesResultsAcrossTwoSessions",
+  "originalTestDefinitionCount": 1,
+  "prefixAndSuffixExact": true,
+  "schema": 1,
+  "sourceMode": "100644",
+  "status": "MECHANICAL_SOURCE_PRESERVATION_ONLY_NO_TEST_EXECUTION",
+  "wholeInverse": {
+    "equalsActualCe39AndC1fGit": true,
+    "reconstructedBytes": 15905,
+    "reconstructedSHA256": "4bc4971edd359e462edc8c7a3675422d7cc94c3e545094053f603d73ea4c0fdf",
+    "removeExactlyOneInsertionAtByteOffset": 14214,
+    "removedBytes": 3352
+  }
+}

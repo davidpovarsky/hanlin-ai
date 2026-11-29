@@ -1,0 +1,85 @@
+{
+  "SwiftAppUnitCompilationRequiredForCandidate": true,
+  "UIWhole52Affected": false,
+  "actualC1fPathsCompared": 596,
+  "actualHost188ExecutionSource": "6b5a334522e4229919667ad505edf2f537334fdf",
+  "actualPortableCIExecutionSource": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+  "actualSDKExecutionSource": "3eaebd50ba5cb52976c96c4313910c40e8fcaa89",
+  "allFiniteRuntimeClosureBytesModesGitObjectsEqual": true,
+  "base": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+  "bindings": {
+    "bytes": 52985,
+    "path": "source-closure-bindings.json.gz",
+    "rawBytes": 390519,
+    "rawSHA256": "0c2f2c1d80c6f2af429c26b451737521d2e9eb5d05b6c98a273cc9b04b9527e1",
+    "sha256": "1b3074ee2343d141341e2349854888b65daa1709d223b40290131ca65adc5ac0"
+  },
+  "candidateProducerIntersections": [],
+  "changedPath": "AI_HLYTests/NativeScriptShareDeliveryTests.swift",
+  "finiteRuntimeUniquePaths": 542,
+  "finiteSets": [
+    {
+      "allByteModeBlobEqual": true,
+      "candidateIntersection": [],
+      "changedFromAccepted093": [],
+      "count": 396,
+      "set": "sdk396"
+    },
+    {
+      "allByteModeBlobEqual": true,
+      "candidateIntersection": [],
+      "changedFromAccepted093": [],
+      "count": 99,
+      "set": "host99"
+    },
+    {
+      "allByteModeBlobEqual": true,
+      "candidateIntersection": [],
+      "changedFromAccepted093": [],
+      "count": 141,
+      "set": "host141"
+    },
+    {
+      "allByteModeBlobEqual": true,
+      "candidateIntersection": [],
+      "changedFromAccepted093": [],
+      "count": 13,
+      "set": "host-external13"
+    },
+    {
+      "allByteModeBlobEqual": true,
+      "candidateIntersection": [],
+      "changedFromAccepted093": [],
+      "count": 41,
+      "set": "host-nativeAPI41"
+    },
+    {
+      "allByteModeBlobEqual": true,
+      "candidateIntersection": [],
+      "changedFromAccepted093": [],
+      "count": 3,
+      "set": "host-schema3"
+    }
+  ],
+  "nativeFailureRemainsOpen": true,
+  "newSDKOrHostOrCIExecution": false,
+  "originalFailureSource": "ce39fe41fb88078111b76bf3e68660efb8dae2c3",
+  "otherRetainedBindingDifferences": [
+    "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift"
+  ],
+  "producerChanges": 0,
+  "producerInputs": 11,
+  "qualificationLimit": "This single test-source insertion leaves these finite production/SDK/Host closures unchanged. It does not create a new compiled product, replay or relabel historical Host/SDK/CI results, or waive the selected native workflow's current source/toolchain/packed-resource requirements. A historical comparison base may still require fresh original Host preparation.",
+  "retainedAccepted093Authority": {
+    "bytes": 4415,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/editor093-sdk-host-reuse-qualification-r1/qualification.json",
+    "sha256": "5e999552e4ee70f3d918a78ce8d54c9ba55af4481fe6fe02e0d34af02c8726c6"
+  },
+  "retainedAcceptedBindings": {
+    "bytes": 56690,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/editor093-sdk-host-reuse-qualification-r1/actual-git-bindings.json.gz",
+    "sha256": "58df9edc599d983e298c855b52f3ba987d28837f7789bb83d60ba38718e1f05d"
+  },
+  "schema": 1,
+  "status": "READ_ONLY_FINITE_SOURCE_MEMBERSHIP_QUALIFIED_NO_NEW_RUNTIME_ACCEPTANCE"
+}

@@ -1,0 +1,128 @@
+{
+  "actual": {
+    "callbackPhase": "awaiting-owned-callback",
+    "durationSeconds": 0.975,
+    "firstIssue": {
+      "expression": "receipt.status == .succeeded && receipt.attempt == 1",
+      "file": "NativeScriptShareDeliveryTests.swift",
+      "line": 225
+    },
+    "foregroundStartSequenceObserved": 1,
+    "invocationID": "11574200-6fe2-4c40-84a6-ff4ad1dbb332",
+    "issues": 2,
+    "iteration": 0,
+    "processID": 54458,
+    "rawLineSpan": [
+      4640,
+      4720
+    ],
+    "rawLogSHA256": "1b19a1a71eb411df9a00a59b1b50a9602bdd5adc3652dfa608005226c2e0cfad",
+    "receipt": {
+      "attempt": 1,
+      "cancellationRequested": false,
+      "failure": "actionFailed",
+      "hasResult": false,
+      "status": "failed"
+    },
+    "secondIssue": {
+      "file": "NativeScriptShareDeliveryTests.swift",
+      "line": 229,
+      "message": "Actual registered JavaScript action result was lost"
+    },
+    "secondIteration": "NOT_REACHED_AFTER_RESULT_GUARD_BREAK",
+    "timing": [
+      {
+        "event": "HANLIN_NS_RUNTIME_CREATED",
+        "rawLine": 4667,
+        "utc": "2026-11-29T02:30:10.869999Z"
+      },
+      {
+        "event": "HANLIN_NS_RUN_MAIN_OK",
+        "rawLine": 4672,
+        "utc": "2026-11-29T02:30:10.915524Z"
+      },
+      {
+        "event": "HANLIN_NS_INITIALIZED_EXTERNAL_ROOT",
+        "rawLine": 4673,
+        "utc": "2026-11-29T02:30:10.915702Z"
+      },
+      {
+        "event": "HANLIN_NS_PRODUCTION_SHUTDOWN_OK",
+        "rawLine": 4674,
+        "utc": "2026-11-29T02:30:11.094913Z"
+      },
+      {
+        "event": "HANLIN_SHARE_TERMINAL_FAILURE",
+        "rawLine": 4675
+      }
+    ],
+    "waitFailureMarkerObserved": false
+  },
+  "allComparedSourceBytesAndModesEqualAtCurrent": true,
+  "attempt": 1,
+  "case": "AI_HLYTests/HanlinUnifiedHostServicesE2ETests/actualOwnedShareDispatchWaitsForTheVMAndPreservesResultsAcrossTwoSessions",
+  "currentSourceCompared": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+  "execution": {
+    "APIRequests": 0,
+    "artifactAcquisitions": 0,
+    "compilerCommands": 0,
+    "nativeCommands": 0,
+    "sourceMutations": 0,
+    "tests": 0
+  },
+  "findings": [
+    {
+      "evidence": "Own raw log lines4640-4720 and exact test lines197-229",
+      "finding": "This is an actual fast terminal failed receipt, not exhaustion of the original120-second queue-receipt wait.",
+      "id": "F1"
+    },
+    {
+      "evidence": "Exact test lines27-65,84-102,187 and207-224",
+      "finding": "The phase scalar is explicitly overwritten with awaiting-owned-callback at submission. JavaScript writes are best-effort try/catch. Its unchanged last value proves neither absent registration nor absent callback execution.",
+      "id": "F2"
+    },
+    {
+      "evidence": "HanlinInvocationExecutor.swift catch-all, lines84-87",
+      "finding": "Unclassified errors intentionally become failed/actionFailed with no arbitrary error text persisted. The terminal enum cannot identify which pre-broker, broker, session-start, registration, callback or decode boundary failed.",
+      "id": "F3"
+    },
+    {
+      "evidence": "HanlinMiniAppRequestBroker.swift lines147-205; HanlinScriptingPlatform.swift lines2702-2705",
+      "finding": "The existing in-memory broker audit retains allowed/outcome/payloadBytes keyed to the exact command UUID. The original test does not collect it.",
+      "id": "F4"
+    },
+    {
+      "evidence": "Exact test lines106-164 and198-205",
+      "finding": "The richer existing snapshot runs only if the receipt wait throws. The actual terminal failure took the separate small terminal-marker branch, so that snapshot was not emitted.",
+      "id": "F5"
+    },
+    {
+      "evidence": "HanlinStoredPackageSnapshot+MiniAppRegistration.swift action-handler mapping; platform launch/headless paths",
+      "finding": "The source already normalizes a declared package-relative handler to the installed source/ entrypoint when appropriate. A missing source/ prefix is not a supported correction from this source review.",
+      "id": "F6"
+    }
+  ],
+  "kind": "read-only-source-and-original-log-diagnosis",
+  "limits": [
+    "No request-ID-bound broker audit, caught underlying error, actual headless phase, or callback history is present in the retained selected evidence.",
+    "The one observed start sequence and later shutdown do not establish whether a subsequent headless start was attempted, rejected, or failed before its runtime-created marker.",
+    "Generic actionFailed does not establish capability denial, cancellation, session overlap, registration failure, missing handler, bridge failure, runtime failure or decoder failure.",
+    "Original source/build context explicitly records tracked_workspace_modified=true. This packet binds exact ce39 Git source and retained product/context authority; it does not invent separately retained compiled hashes for each production file or reverify the whole prepared overlay.",
+    "The descriptor's declared capabilities and the test's five engine sequence are preserved. No capability relaxation is proposed.",
+    "All original logs and failures remain immutable. No current or future native PASS is claimed."
+  ],
+  "methodTimeLimitAttribute": null,
+  "nativeConfiguration": "Release",
+  "nativeInputAuthority": "The unchanged retained source-command-bindings.json records the actual Release27.2 product/test descriptor, hashes, originalargv and tracked-workspace-modified limitation.",
+  "nativeMaximumTestAllowanceSeconds": 660,
+  "originalSource": "ce39fe41fb88078111b76bf3e68660efb8dae2c3",
+  "recordedAt": "2026-11-29T08:50:23.423202+00:00",
+  "runID": 46204646024,
+  "schemaVersion": 1,
+  "sourceAuthorityCount": 18,
+  "sourcesIndex": "source-authorities.json",
+  "status": "NO_DEMONSTRATED_FUNCTIONAL_SOURCE_DEFECT; BOUNDED_FAILURE_OBSERVATION_PROPOSED",
+  "suiteTraits": [
+    "serialized"
+  ]
+}

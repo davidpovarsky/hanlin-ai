@@ -1,0 +1,73 @@
+{
+  "author": {
+    "email": "chatgpt-agent@local",
+    "name": "ChatGPT Agent"
+  },
+  "base": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+  "bytes": 19257,
+  "candidateManifestSHA256": "e6077fa7ca147214d39ee749b8199ff63112cc847a87c5704a45c7d920e945ce",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-share-terminal-observation-c1f-20261129",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exitCode": 0,
+      "stderr": "",
+      "stdout": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-share-terminal-observation-c1f-20261129",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "exitCode": 0,
+      "stderr": "",
+      "stdout": " M AI_HLYTests/NativeScriptShareDeliveryTests.swift\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-share-terminal-observation-c1f-20261129",
+        "diff",
+        "--cached",
+        "--name-only"
+      ],
+      "exitCode": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-share-terminal-observation-c1f-20261129",
+        "config",
+        "--get",
+        "core.hooksPath"
+      ],
+      "exitCode": 1,
+      "stderr": "",
+      "stdout": ""
+    }
+  ],
+  "commonConfigSHA256": "e86484db06633c5bfc074cf1e2db29b634ae9d39cc1ff181d1ec6d1b0408d2a0",
+  "hookExecutableCount": 0,
+  "mode": "100644",
+  "path": "AI_HLYTests/NativeScriptShareDeliveryTests.swift",
+  "review": {
+    "bytes": 2841,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-share-terminal-broker-audit-source-review-r1/receipt.json",
+    "sha256": "54cfcbd93765aa992a8fd2fd2bb5d0e912a3a692f4d87da2fae14c61e17a8332"
+  },
+  "sha256": "7125121d23f8d86fff83bea45575b4c0fb23880b1ca79137912909afa8e5cec3",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-share-terminal-observation-c1f-20261129"
+}

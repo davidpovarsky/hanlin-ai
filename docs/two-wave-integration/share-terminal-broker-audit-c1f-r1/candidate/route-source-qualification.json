@@ -1,0 +1,34 @@
+{
+  "compilerExecuted": false,
+  "component": "unified_host_services",
+  "existingFocusedGroup": "exact_test_selector",
+  "fixturesAndFiveEnginesUnchanged": true,
+  "focusedDiagnosticOption": {
+    "configuration": "Debug",
+    "foregroundWaitMilliseconds": 100,
+    "mainAppSimulatorJobMinutes": 240,
+    "methodAttributeLimit": null,
+    "plannerJobMinutes": 15,
+    "receiptPollMilliseconds": 25,
+    "receiptWindowSeconds": 120,
+    "separateBuildForTestingCommandCap": null,
+    "unitMaximumSeconds": 300
+  },
+  "hostPreparation": "Not decided by this source-only insertion. Any future request must retain actual comparison-base effects and original preparation. Historical Host188 reuse is not automatically claimed.",
+  "nativeExecuted": false,
+  "nativeSelectionOrRequestCreated": false,
+  "originalFailure": {
+    "actualCaseSeconds": 0.975,
+    "configuration": "Release",
+    "failureKind": "Failed terminal receipt and missing result; not a120s timeout.",
+    "maximumTestExecutionAllowanceSeconds": 660,
+    "source": "ce39fe41fb88078111b76bf3e68660efb8dae2c3"
+  },
+  "plannerExecuted": false,
+  "routeDifference": "The existing exact one-method branch is a Debug diagnostic option; it cannot close or relabel the original Release90 failure. No Release override, dummy selector or cap change is introduced.",
+  "schema": 1,
+  "selector": "AI_HLYTests/HanlinUnifiedHostServicesE2ETests/actualOwnedShareDispatchWaitsForTheVMAndPreservesResultsAcrossTwoSessions",
+  "status": "EXISTING_ROUTE_SOURCE_ONLY_NO_REQUEST_OR_PLANNER_EXECUTION",
+  "workflow": ".github/workflows/build-ios26-unsigned-ipa.yml",
+  "workflowID": 310046367
+}

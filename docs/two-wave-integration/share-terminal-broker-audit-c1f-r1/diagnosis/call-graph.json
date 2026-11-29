@@ -1,0 +1,86 @@
+{
+  "causalClaim": "None of these alternatives is selected as the actual cause from the available receipt alone.",
+  "nodes": [
+    {
+      "order": 1,
+      "path": "AI_HLYTests/NativeScriptShareDeliveryTests.swift",
+      "role": "Original foreground launch, real inbox batch, queued0 assertion, dismiss, original terminal wait and result oracles",
+      "symbol": "actualOwnedShareDispatchWaitsForTheVMAndPreservesResultsAcrossTwoSessions"
+    },
+    {
+      "order": 2,
+      "path": "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareActionTarget.swift",
+      "role": "Validate actual target; load actual batch; submit original durable command",
+      "symbol": "submitShareBatch"
+    },
+    {
+      "order": 3,
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "role": "Enqueue/reload, leave Share unstarted while foreground NativeScript owns VM, execute original queue lease after dismissal",
+      "symbol": "submitResumeCommand / processPendingResumeCommands"
+    },
+    {
+      "order": 4,
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationExecutor.swift",
+      "role": "Fenced lease; handler result or classified error; catch-all intentionally stores actionFailed",
+      "symbol": "execute(claim)"
+    },
+    {
+      "order": 5,
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "role": "Restore/validate exact generation/entrypoint; actual Share payload; stable broker call id=command.id",
+      "symbol": "dispatchResumeCommand"
+    },
+    {
+      "order": 6,
+      "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
+      "role": "Authorization/route; existing exact request-ID audit; handler call and error audit before rethrow",
+      "symbol": "request"
+    },
+    {
+      "order": 7,
+      "path": "AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift",
+      "role": "Existing installed route delegates to platform(forInvocationID:)",
+      "symbol": "registerFallbackRoutes"
+    },
+    {
+      "order": 8,
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "role": "Validate installed handler and current generation; reserve VM; start original session; require registered action",
+      "symbol": "executeHeadlessAction"
+    },
+    {
+      "order": 9,
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/HanlinNativeServicesBridge.m",
+      "role": "Return actual bound bridge and forward registration to provider snapshot",
+      "symbol": "activeSessionBridge / registerRequestHandler:capability:handler:"
+    },
+    {
+      "order": 10,
+      "path": "AI_HLY/Downstream/HostServices/Adapters/NativeScriptHostServicesAdapter.swift",
+      "role": "Capture actual registered callback; reject invalidated/mismatched registration; dispatch JS; return decoded result or error",
+      "symbol": "invokeRegisteredAction"
+    },
+    {
+      "order": 11,
+      "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionCompletion.swift",
+      "role": "Exactly-once native callback completion/cancellation; no persisted last-error trace",
+      "symbol": "install / resolve"
+    },
+    {
+      "order": 12,
+      "path": "AI_HLYTests/NativeScriptShareDeliveryTests.swift",
+      "role": "Five actual runtime requests, exact reply/error callback, best-effort last scalar; no durable callback history",
+      "symbol": "authored bundle.mjs callback"
+    }
+  ],
+  "schemaVersion": 1,
+  "unobservedBranches": [
+    "pre-broker payload/store/descriptor error",
+    "broker route/auth rejection",
+    "headless admission/start/registration error",
+    "callback-rejected runtime error",
+    "response decode error",
+    "later completion-store error"
+  ]
+}
