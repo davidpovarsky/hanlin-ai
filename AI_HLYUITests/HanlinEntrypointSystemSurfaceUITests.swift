@@ -1829,9 +1829,13 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
             let count = try XCTUnwrap(Int(fields[3]), "The Home Screen page count is invalid.")
             try require(page > 0 && count > 0 && page <= count,
                         "The current surface is outside the actual Home Screen pages.")
+            // Placed widgets also appear as Icons under the app's label.
             let icons = widgetFamilyVisible(homes[0].descendants(matching: .icon).matching(
                 NSPredicate(format: "label == %@", "Hanlin MiniApps")))
-                .filter { $0.frame.maxY < screen.maxY - 140 }
+                .filter {
+                    $0.frame.maxY < screen.maxY - 140 &&
+                        (($0.value as? String)?.hasPrefix("Widget") != true)
+                }
             try require(icons.count <= 1, "Multiple MiniApps icons are visible on the same Home Screen page.")
             if let icon = icons.first { return icon }
             if page == 1 { reachedFirstPage = true }
