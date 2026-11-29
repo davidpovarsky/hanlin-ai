@@ -232,6 +232,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       RUNTIME_CORE_ARTIFACT_RUN_ID: ${{ inputs.runtime_bundle_artifact_run_id }}
       HOST_PROOF_RUN_ID: ${{ inputs.host_proof_run_id }}
+      HOST_PROOF_MODE: ${{ !inputs.signed_release_archives && inputs.paired_product_acceptance && inputs.paired_test_scope == 'miniapp_complete' && 'host179-v2' || 'archive153-v1' }}
       FOREGROUND_PROOF_RUN_ID: ${{ inputs.paired_product_acceptance && inputs.foreground_proof_run_id || '' }}
       PAIRED_PROOF_REUSE_REQUIRED: ${{ inputs.paired_product_acceptance && inputs.host_proof_run_id != '' && inputs.foreground_proof_run_id != '' }}
       SPLIT_DERIVED_DATA: ${{ github.workspace }}/build/AppSplitDerivedData
@@ -260,8 +261,12 @@ jobs:
             test "$PAIRED_TEST_SCOPE" = 'miniapp_complete'
           fi
           if [ "$PAIRED_PRODUCT_ACCEPTANCE" = 'true' ] && [ "$PAIRED_TEST_SCOPE" = 'miniapp_complete' ]; then
-            # The historical 153-case proof is not the current complete Darwin producer.
-            test -z "$HOST_PROOF_RUN_ID"
+            if [ "$SIGNED_RELEASE_ARCHIVES" = 'true' ]; then
+              test -z "$HOST_PROOF_RUN_ID"
+            else
+              # Version 2 reuses actual Host tests; current SDK/archive validation remains fresh.
+              test "$HOST_PROOF_MODE" = 'host179-v2'
+            fi
             test -z "$FOREGROUND_PROOF_RUN_ID"
           fi
       - name: Validate requested signing preflight scope
@@ -373,7 +378,7 @@ jobs:
           PY
       - name: Reproduce and verify affected package lifecycle on the actual Mac first
         id: split-host-lifecycle
-        if: ${{ !inputs.signed_release_archives && steps.host-proof.outputs.reused != 'true' }}
+        if: ${{ !inputs.signed_release_archives && steps.host-proof.outputs.reused != 'true' && steps.host-proof.outputs.host_prerequisites_deferred != 'true' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -411,6 +416,8 @@ jobs:
         uses: ./.github/actions/prepare-nativescript-metadata-tool
       - name: Prepare existing native dependencies and Runtime host
         id: split-native-preparation
+        env:
+          HOST_PREREQUISITES_DEFERRED: ${{ steps.host-proof.outputs.host_prerequisites_deferred }}
         if: ${{ !inputs.signing_preflight_only }}
         shell: bash
         run: |
@@ -478,6 +485,10 @@ jobs:
               ['node', '-p', 'JSON.stringify({versions:process.versions,platform:process.platform,arch:process.arch})'], text=True))
           assert node['platform'] == 'darwin' and os.environ['HANLIN_RUN_LONG_JOBS'] == '1'
           assert metadata['tests'] == 'passed' and metadata['jitlessArchiveSmoke'] == 'passed'
+          host_tests = None
+          if os.environ.get('HOST_PROOF_MODE') == 'host179-v2':
+              host_tests = json.loads(subprocess.check_output(['python3', 'Scripts/Runtime/host_test_proof.py',
+                  'verify-metadata', str(metadata_path)], text=True))
           assert metadata['archiveSha256'] == sha(host) == sha(shipping)
           fingerprint = subprocess.check_output([
               'python3', 'Scripts/Runtime/runtime_host_archive.py', 'fingerprint',
@@ -512,6 +523,8 @@ jobs:
               'nativeCatalog': {**record(catalog_path), 'inputSHA256': catalog['inputSHA256']} if catalog else None,
               'log': record(out / 'native-dependencies.log'),
           }
+          if host_tests is not None:
+              receipt['hostTests'] = host_tests
           (out / 'host-sdk-producer.json').write_text(json.dumps(receipt, indent=2) + '\n')
           PY
       - name: Upload exact Darwin Host SDK and prepared native provenance immediately
@@ -528,6 +541,14 @@ jobs:
             build/app-split-evidence/miniapp-sdk.json
             build/app-split-evidence/producer-source.patch
             build/app-split-evidence/native-dependencies.log
+            build/app-split-evidence/host-test-evidence.json
+            build/app-split-evidence/host179-source-proof.json
+            build/app-split-evidence/host179-prerequisites-deferred.json
+            build/app-split-evidence/host179-eligibility.json
+            build/app-split-evidence/host179-origin
+            build/app-split-evidence/host-tests-current.log
+            build/app-split-evidence/package-lifecycle.log
+            build/app-split-evidence/miniapp-cli-relocation.log
             build/app-split-evidence/upstream-resolution.json
             build/app-split-evidence/upstream-inputs.patch
             build/app-split-evidence/prepared-native

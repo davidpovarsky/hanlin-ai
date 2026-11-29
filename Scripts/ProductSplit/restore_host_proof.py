@@ -308,22 +308,33 @@ def main():
     run_id = os.environ.get('HOST_PROOF_RUN_ID','')
     result = {'status':'NOT_REQUESTED','scope':'Host prerequisites only'}
     reused = False
+    deferred = False
+    host179 = os.environ.get('HOST_PROOF_MODE') == 'host179-v2'
     if run_id:
         try:
-            result = restore(run_id)
-            reused = True
+            if host179:
+                result = json.loads(output('python3', 'Scripts/Runtime/host_test_proof.py', 'restore', run_id))
+                deferred = result['status'] == 'ELIGIBLE_PENDING_DEPENDENCY_CHECK'
+                if not deferred:
+                    raise ValueError('Host179 lookup did not verify its source proof')
+                (EVIDENCE/'host179-prerequisites-deferred.json').write_text(json.dumps(result,indent=2)+'\n')
+            else:
+                result = restore(run_id)
+                reused = True
         except Exception as error:
+            deferred = False
             result = {'status':'INVALIDATED','origin_run':run_id,
                       'reason':str(error),'next':'Execute actual affected Host prerequisites'}
     (EVIDENCE/'host-reuse.json').write_text(json.dumps(result,indent=2)+'\n')
     with open(os.environ['GITHUB_OUTPUT'],'a') as stream:
         stream.write('reused='+str(reused).lower()+'\n')
+        stream.write('host_prerequisites_deferred='+str(deferred).lower()+'\n')
     print(json.dumps(result))
     # The standalone workflow exposes the shared Host proof input while its
     # separate foreground input is wired only for the paired lane. Reuse the
     # same explicitly supplied origin through the full existing 53-case
     # source/toolchain/receipt verifier; an invalid origin still executes tests.
-    foreground_id = os.environ.get('FOREGROUND_PROOF_RUN_ID','') or run_id
+    foreground_id = os.environ.get('FOREGROUND_PROOF_RUN_ID','') or ('' if host179 else run_id)
     foreground = {'status':'NOT_REQUESTED','scope':'Native foreground prerequisites only'}
     foreground_reused = False
     if foreground_id:

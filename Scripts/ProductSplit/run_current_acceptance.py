@@ -261,6 +261,10 @@ def source_closure(label):
     assert host_metadata["archiveSha256"] == producer["hostArchive"]["sha256"]
     assert host_metadata["sourceInputsHash"] == producer["hostMetadata"]["sourceInputsHash"]
     assert host_metadata["tests"] == host_metadata["jitlessArchiveSmoke"] == "passed"
+    if os.environ.get("HOST_PROOF_MODE") == "host179-v2":
+        host_tests = json.loads(command(["python3", "Scripts/Runtime/host_test_proof.py",
+                                        "verify-metadata", str(paths["hostMetadata"])], timeout=120))
+        assert producer["hostTests"] == host_tests
     manifest = json.loads(paths["sdkManifest"].read_text())
     fingerprint = json.loads(command(["node", "Scripts/MiniApps/stage-sdk.mjs", "--fingerprint",
                                       "--repository", str(ROOT)], timeout=120))

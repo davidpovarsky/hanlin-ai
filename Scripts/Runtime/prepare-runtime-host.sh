@@ -26,8 +26,10 @@ fi
 
 readonly NODE_FINGERPRINT="$(node -p 'JSON.stringify({ versions: process.versions, platform: process.platform, arch: process.arch })')"
 if python3 "${SCRIPT_DIR}/runtime_host_archive.py" reuse "${OUTPUT_ROOT}" --source-root "${HOST_SOURCE}" --node-fingerprint "${NODE_FINGERPRINT}"; then
-  echo "Reusing verified current RuntimeHostResources.zip and its completed Host/JITless checks."
-  exit 0
+  if [[ "${HOST_PROOF_MODE:-}" != "host179-v2" ]] || python3 "${SCRIPT_DIR}/host_test_proof.py" verify-metadata "${OUTPUT_ROOT}/host-metadata.json" >/dev/null; then
+    echo "Reusing verified current RuntimeHostResources.zip and its completed Host/JITless checks."
+    exit 0
+  fi
 fi
 
 rm -rf "${WORK_ROOT}" "${OUTPUT_ROOT}" "${GRAMMAR_TOOL_ROOT}"
@@ -60,7 +62,11 @@ readonly SOURCE_INPUTS_HASH="$(python3 "${SCRIPT_DIR}/runtime_host_archive.py" f
   node apply-host-dependency-patches.mjs
   node "${SCRIPT_DIR}/generate-yarn-unicode-patch.mjs" --root "${WORK_ROOT}"
   node "${SCRIPT_DIR}/generate-yarn-multiline-patch.mjs" --root "${WORK_ROOT}" --compiler-root "${GRAMMAR_TOOL_ROOT}"
-  npm test
+  if [[ "${HOST_PROOF_MODE:-}" == "host179-v2" ]]; then
+    python3 "${SCRIPT_DIR}/host_test_proof.py" run-tests "${WORK_ROOT}"
+  else
+    npm test
+  fi
   rm -rf Tests
   find . -type f -print | LC_ALL=C sort | zip -X -q "${OUTPUT_ROOT}/RuntimeHostResources.zip" -@
 )
@@ -85,6 +91,10 @@ node -e '
     tests: "passed",
   }, null, 2)}\n`);
 ' "${OUTPUT_ROOT}/host-metadata.json" "${host_sha256}" "$(node --version)" "${SOURCE_INPUTS_HASH}"
+
+if [[ "${HOST_PROOF_MODE:-}" == "host179-v2" ]]; then
+  python3 "${SCRIPT_DIR}/host_test_proof.py" bind-metadata "${OUTPUT_ROOT}/host-metadata.json"
+fi
 
 rm -rf "${WORK_ROOT}" "${GRAMMAR_TOOL_ROOT}"
 echo "Prepared RuntimeHostResources.zip (${host_sha256})."
