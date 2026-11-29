@@ -1,0 +1,172 @@
+{
+  "source": "093c5e34d007878f2e629a9343158bf75dd2c425",
+  "payloadCount": 33,
+  "payloadBytes": 832218,
+  "members": [
+    {
+      "path": "build-candidate.py",
+      "bytes": 28994,
+      "sha256": "5f69af285693180cdee740e32875b2996dd603a4678881cda17b5edc257155b5"
+    },
+    {
+      "path": "candidate.swift",
+      "bytes": 383512,
+      "sha256": "401b09e4adf71d429ad70471690c06d2e627a27dec5b3efa240477c37f39a087"
+    },
+    {
+      "path": "external-evidence.json",
+      "bytes": 4581,
+      "sha256": "12c82b325420f7deda8e564f57eb9dbea9334aed1fd2011ec5c448b06559759c"
+    },
+    {
+      "path": "function-preservation.json",
+      "bytes": 66634,
+      "sha256": "7fcc6215c6822a221b386e6f52f6c9f147668b5799e78fb8037a0b432c718f97"
+    },
+    {
+      "path": "guards-and-timing.json",
+      "bytes": 83500,
+      "sha256": "8b22b6d9b7ca9054678ff3d142943e8e4ae7584903be9d06c7486237bd368570"
+    },
+    {
+      "path": "helper-added.swift",
+      "bytes": 1533,
+      "sha256": "d633c51666dbbc98c3a93210af91901343426dbbc3b0b13aaf6aebdfa3f4c790"
+    },
+    {
+      "path": "helpers-candidate.swift",
+      "bytes": 9030,
+      "sha256": "7a2c0939fada911174bec9d362de3ff5509755e7abef30c8f00479314614baba"
+    },
+    {
+      "path": "helpers-original.swift",
+      "bytes": 8853,
+      "sha256": "50d54e3a1793b5c7530e2b29b248bb899076564201b3265c4243306d96210b45"
+    },
+    {
+      "path": "initial-intent-contract.json",
+      "bytes": 11902,
+      "sha256": "69ed70701ce55b6c4c0867f5c4e532f66296d855fae599b59de204660b3f8208"
+    },
+    {
+      "path": "inverse.py",
+      "bytes": 334,
+      "sha256": "75e3019f09708b6e6f93ba00edea8bdff1e3d5205eea3611fc68bbb34a59dd0b"
+    },
+    {
+      "path": "long-running-outcomes.json",
+      "bytes": 22540,
+      "sha256": "75bab45c959aa9499fc0120d0e0c593c871e18badbc3267992912a537357f918"
+    },
+    {
+      "path": "original.swift.gz",
+      "bytes": 72070,
+      "sha256": "46dce6b87c3ca91adc7004003c2d9191a12266cc8c2234440f133650ce3fa532"
+    },
+    {
+      "path": "own-AX-evidence.json",
+      "bytes": 8552,
+      "sha256": "0d4ee5be86ec1e5def5f178c328310612d7662b1fb47f126ed6cfa2114781d6e"
+    },
+    {
+      "path": "own-identity-bindings.json",
+      "bytes": 4072,
+      "sha256": "1831ce2f6da02ec27e0054ad46214b0d6be130787daefb706ccb3a936826bb96"
+    },
+    {
+      "path": "preparation-receipt.json",
+      "bytes": 3556,
+      "sha256": "4ef5edd2676760651ea1d8924094e5f47ea3fdba9a6c481d3d52a2f2910c0f91"
+    },
+    {
+      "path": "preparation-stops.json",
+      "bytes": 1691,
+      "sha256": "ecb09c1faf1266fe68c222ca9a1de35dc044ea509519be0a920cab48bf097bcb"
+    },
+    {
+      "path": "prior-observation-status.json",
+      "bytes": 797,
+      "sha256": "c48298a8c9428301dd75fd8fce0daf5e19e13cc20f359902fa6b80e0b1f6daf6"
+    },
+    {
+      "path": "proposal.json",
+      "bytes": 2311,
+      "sha256": "4d5d3a3bf0b699c1ac658a53d207524996074adb0d07b9d5a8e0872cae120e96"
+    },
+    {
+      "path": "raw/lists-expo-boolean.txt.gz",
+      "bytes": 3806,
+      "sha256": "43f7dceb96923ea4cdad08da8b4d2e580e5d91141b89c1f462d4e0ef581803bb"
+    },
+    {
+      "path": "raw/lists-nativescript-boolean.txt.gz",
+      "bytes": 3854,
+      "sha256": "c72a9dacafaaca728cb8913523cb026c24b9e385528d529ef6503da4b95e9e1d"
+    },
+    {
+      "path": "raw/long-running-expo.txt.gz",
+      "bytes": 3860,
+      "sha256": "d770826d29b94afccee0dba8efd1d33b822faa92ecba33350fccc52d070c3f82"
+    },
+    {
+      "path": "raw/long-running-nativescript.txt.gz",
+      "bytes": 3841,
+      "sha256": "d4a116968b8a78c4b7f54f6575bd38413e61a093e83176b201047d1e26e41ef2"
+    },
+    {
+      "path": "root-lists-review.json",
+      "bytes": 2712,
+      "sha256": "ac7096cb0171f2e2ab8c37abfd6197390f6618bf8e34b289f3e70d4c101ee2cc"
+    },
+    {
+      "path": "route-and-caller-impact.json",
+      "bytes": 5864,
+      "sha256": "1fe17106c4bb83d19fe874e029774c9ba6ad7905d4fb49cbe48c8c86055f2fb5"
+    },
+    {
+      "path": "source/HanlinMiniAppsApp__MiniAppsShortcutIntent.swift.gz",
+      "bytes": 4136,
+      "sha256": "c199be8f04ad04353cf07022e443fc17d0fcc82e09918fe9a06c1982a87a02e3"
+    },
+    {
+      "path": "source/Packages__HanlinWidgetSDK__Sources__HanlinScriptingWidgets__HanlinScriptingAppIntents.swift.gz",
+      "bytes": 1296,
+      "sha256": "9ed2df3600783900fbc48f09764b456c043a0fe633641c7cd73868651228cd42"
+    },
+    {
+      "path": "source/Scripts__ProductSplit__observe_shortcut_concurrency.py.gz",
+      "bytes": 9826,
+      "sha256": "2222a84ab5e790598cd4ca09a9e70c6c864dce8756ae603be57ef0d1f8c0ed6b"
+    },
+    {
+      "path": "source/Scripts__ProductSplit__observe_shortcut_long_running.py.gz",
+      "bytes": 11673,
+      "sha256": "5bf564da9c552058ef2ec08ce3b5f6d06b3b7b43c50199db75e33fb2a779c678"
+    },
+    {
+      "path": "source/Scripts__ProductSplit__observe_shortcut_native_lists.py.gz",
+      "bytes": 9331,
+      "sha256": "32c5ed85ae39001031a2b06564930fa8ba15df3a6d8f10df0830c8ac52176fd9"
+    },
+    {
+      "path": "source/Scripts__ProductSplit__observe_shortcut_surfaces.py.gz",
+      "bytes": 16560,
+      "sha256": "416c2483b8646dfa60a821f85823735136e7ad83b3e3ce7e2ef2144adbea5bcd"
+    },
+    {
+      "path": "source/entity-selection-and-callers.swift",
+      "bytes": 34006,
+      "sha256": "a666ffc9b20e23f9c743aa4d0d028ce7022ecb07594012cf1674bf5280a7596c"
+    },
+    {
+      "path": "source-authorities.json",
+      "bytes": 2708,
+      "sha256": "9f2493e35ed5272ae924bc45cb262c95636872990e4e43911b8a7887e2f33b57"
+    },
+    {
+      "path": "source.patch",
+      "bytes": 4283,
+      "sha256": "bd601eff7cd76bb5cb92346a790b612996de4236b39ddc219581afe7f1e7e291"
+    }
+  ]
+}

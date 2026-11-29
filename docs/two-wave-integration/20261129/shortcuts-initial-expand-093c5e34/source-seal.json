@@ -1,0 +1,55 @@
+{
+  "atUTC": "2026-11-29T04:41:48.273736+00:00",
+  "sourceCommit": "015b4e9fe1ece8bcae747838c58a47e42dc8a589",
+  "sourceTree": "2856d1d7e3fd6244e743045235deb41e410279e7",
+  "parent": "093c5e34d007878f2e629a9343158bf75dd2c425",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-shortcuts-initial-expand-093-20261129",
+  "sourcePath": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+  "sourceBytes": 383512,
+  "sourceSHA256": "401b09e4adf71d429ad70471690c06d2e627a27dec5b3efa240477c37f39a087",
+  "candidateManifestSHA256": "0e9ff0c1ae52b9bda7c91ed9bdcffca60ed64b89af18fdcb340e68b01c53deca",
+  "rootReview": {
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-shortcuts-initial-expand-source-review-r1/receipt.json",
+    "sha256": "8a97eb126c61225a2c68896c4cdbf91b65ed8a23bc1b57196a016fcdbd1945ae"
+  },
+  "explicitIdentity": [
+    "ChatGPT Agent",
+    "chatgpt-agent@local",
+    "ChatGPT Agent",
+    "chatgpt-agent@local"
+  ],
+  "sourceOnlyChangedPaths": [
+    "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift"
+  ],
+  "status": "CLEAN_LOCAL_SOURCE_COMMIT",
+  "commands": [
+    {
+      "argv": [
+        "add",
+        "--",
+        "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "-c",
+        "user.name=ChatGPT Agent",
+        "-c",
+        "user.email=chatgpt-agent@local",
+        "commit",
+        "-m",
+        "test: expand owned MiniApps shortcut parameters"
+      ],
+      "returncode": 0,
+      "stdout": "[codex/hanlin-shortcuts-initial-expand-093-20261129 015b4e9fe] test: expand owned MiniApps shortcut parameters\n 1 file changed, 28 insertions(+)\n",
+      "stderr": ""
+    }
+  ],
+  "tests": 0,
+  "compiler": 0,
+  "native": 0,
+  "published": false
+}

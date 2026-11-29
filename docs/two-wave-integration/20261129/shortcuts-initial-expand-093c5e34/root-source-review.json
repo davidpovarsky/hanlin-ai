@@ -1,0 +1,55 @@
+{
+  "addedHelper": "expandInitialShortcutParameters",
+  "addedLines": 28,
+  "allowedNext": [
+    "isolated source+proof commits",
+    "exact seven-input whole-file Apple typecheck preparation under original120+5+5 supervision"
+  ],
+  "at": "2026-11-29T04:40:02.613101+00:00",
+  "base": "093c5e34d007878f2e629a9343158bf75dd2c425",
+  "candidateBytes": 383512,
+  "candidateSHA256": "401b09e4adf71d429ad70471690c06d2e627a27dec5b3efa240477c37f39a087",
+  "fullInverseEqualsActualGitBase": true,
+  "manifestSHA256": "0e9ff0c1ae52b9bda7c91ed9bdcffca60ed64b89af18fdcb340e68b01c53deca",
+  "nativeRunReleased": false,
+  "observedAX": [
+    {
+      "oneObservedEditor": true,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/shortcuts-initial-expand-093c5e34-r1/candidate-r1/raw/lists-expo-boolean.txt.gz",
+      "rawSHA256": "49a25a29cb095561612a3de097d082e2483268cb828a697d4e471464cbeba019"
+    },
+    {
+      "oneObservedEditor": true,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/shortcuts-initial-expand-093c5e34-r1/candidate-r1/raw/lists-nativescript-boolean.txt.gz",
+      "rawSHA256": "4ce620fc1e2fc8442ad26f28fd9230b059b3c4e428b20555c506aabe47f345f8"
+    },
+    {
+      "oneObservedEditor": true,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/shortcuts-initial-expand-093c5e34-r1/candidate-r1/raw/long-running-expo.txt.gz",
+      "rawSHA256": "d253dd11d68591273a1e636fd1bb4613eb35b2c287785824e0d16be7df403e82"
+    },
+    {
+      "oneObservedEditor": true,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/shortcuts-initial-expand-093c5e34-r1/candidate-r1/raw/long-running-nativescript.txt.gz",
+      "rawSHA256": "8f4f352186dcef597d136761778041e6edad2c673ca8a38081ed4f99ae9a02ff"
+    }
+  ],
+  "onlyChangedOriginalHelpers": [
+    "runMiniAppShortcut",
+    "configureConcurrencyShortcut",
+    "createNativeListShortcut"
+  ],
+  "owner": "/root",
+  "priorObservationCandidateHold": true,
+  "publicationReleased": false,
+  "removedLines": 0,
+  "review": "Exact actual editor and full actionDisplayName row; same-row unique Action(enum), Input(textInput), Expand. Legacy Show More remains exact. No wait/retry or oracle relaxation. Three call locations confirmed independently; every remaining byte recovers actual093. Original52 method bodies and166 other helper bodies preserved as established by full inverse and exact three existing-helper sites.",
+  "scope": {
+    "observedDisclosureCases": 4,
+    "originalCasesAffected": 18,
+    "otherCaseSourceEquivalenceOnly": true,
+    "unrelatedMigrationAndSystemEditorRoutesUnchanged": true
+  },
+  "status": "SOURCE_REVIEW_PASS_ISOLATED_COMMIT_AND_COMPILER_PREPARATION_RELEASED",
+  "verifiedPayloads": 33
+}

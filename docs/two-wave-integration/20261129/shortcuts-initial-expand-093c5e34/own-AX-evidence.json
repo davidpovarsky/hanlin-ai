@@ -1,0 +1,80 @@
+{
+  "actualOwnShortcutsTrees": [
+    {
+      "key": "long-running-expo",
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-long-running-ce39fe41-terminal-r1/selected-own-media-r1/long-running/artifact-selected-members/paired-product/paired-attachments/29BDF7E8-2EAD-429E-B03E-B5FAFFAD3615.txt",
+      "bytes": 33759,
+      "sha256": "d253dd11d68591273a1e636fd1bb4613eb35b2c287785824e0d16be7df403e82",
+      "actualApplicationHeader": "Attributes: Application, 0x10afeb5c0, pid: 80290, label: 'Shortcuts'",
+      "pid": 80290,
+      "case": "testExpoSavedLongRunningBackgroundActionCancelsAfterThreeHundredSeconds",
+      "timestamp": "03:13:51.597",
+      "exactRowLabel": "Run , Run Long Running Expo paced workload,  with , Input",
+      "rowLine": 44,
+      "excerpt": "                                                            Other, 0x106e93980, {{16.0, 113.5}, {404.0, 65.5}}, label: 'Run , Run Long Running Expo paced workload,  with , Input'\n                                                              StaticText, 0x106e93ac0, {{65.3, 116.0}, {39.9, 27.2}}, label: 'Run'\n                                                              Button, 0x106e93c00, {{108.2, 116.0}, {252.8, 27.2}}, identifier: 'enum', label: 'Action', value: Run Long Running E...\n                                                              StaticText, 0x106e93e80, {{184.6, 148.2}, {47.5, 27.2}}, label: 'with'\n                                                              Button, 0x106e91540, {{235.1, 148.2}, {57.6, 27.2}}, identifier: 'textInput', label: 'Input'\n                                                              StaticText, 0x106e91400, {{292.7, 148.2}, {29.3, 27.2}}\n                                                              Button, 0x10a8fd540, {{302.0, 149.5}, {25.0, 25.0}}, label: 'Expand'\n",
+      "editorIdentifierCount": 1,
+      "expandLabelCount": 1,
+      "showMoreLabelCount": 0,
+      "actionValueFullTitleNotAssumed": true
+    },
+    {
+      "key": "long-running-nativescript",
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-long-running-ce39fe41-terminal-r1/selected-own-media-r1/long-running/artifact-selected-members/paired-product/paired-attachments/C189601B-AF68-4404-BA14-EB3BAA85FA50.txt",
+      "bytes": 33773,
+      "sha256": "8f4f352186dcef597d136761778041e6edad2c673ca8a38081ed4f99ae9a02ff",
+      "actualApplicationHeader": "Attributes: Application, 0x1154c7700, pid: 94132, label: 'Shortcuts'",
+      "pid": 94132,
+      "case": "testNativeScriptSavedLongRunningBackgroundActionReturnsAfterThreeHundredSeconds",
+      "timestamp": "03:20:27.679",
+      "exactRowLabel": "Run , Run Long Running NativeScript paced workload,  with , Input",
+      "rowLine": 44,
+      "excerpt": "                                                            Other, 0x116a60280, {{16.0, 113.5}, {404.0, 97.5}}, label: 'Run , Run Long Running NativeScript paced workload,  with , Input'\n                                                              StaticText, 0x116a603c0, {{65.3, 116.0}, {39.9, 27.2}}, label: 'Run'\n                                                              Button, 0x116a60500, {{108.2, 116.0}, {252.8, 27.2}}, identifier: 'enum', label: 'Action', value: Run Long Running N...\n                                                              StaticText, 0x116a60640, {{300.1, 148.2}, {47.5, 27.2}}, label: 'with'\n                                                              Button, 0x116a60780, {{35.0, 180.4}, {57.6, 27.2}}, identifier: 'textInput', label: 'Input'\n                                                              StaticText, 0x116a608c0, {{92.6, 180.4}, {29.3, 27.2}}\n                                                              Button, 0x116a60f00, {{102.0, 181.5}, {25.0, 25.0}}, label: 'Expand'\n",
+      "editorIdentifierCount": 1,
+      "expandLabelCount": 1,
+      "showMoreLabelCount": 0,
+      "actionValueFullTitleNotAssumed": true
+    },
+    {
+      "key": "lists-nativescript-boolean",
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-native-lists-nativescript-ce39fe41-terminal-r1/selected-boolean-ax-r1/nativescript-lists/artifact-selected-members/paired-product/paired-attachments/B5987049-6DF0-46C3-923A-53A383D7E20D.txt",
+      "bytes": 33753,
+      "sha256": "4ce620fc1e2fc8442ad26f28fd9230b059b3c4e428b20555c506aabe47f345f8",
+      "actualApplicationHeader": "Attributes: Application, 0x111dca940, pid: 61222, label: 'Shortcuts'",
+      "pid": 61222,
+      "case": "testNativeScriptSavedBooleanListReopensThenClearsToEmpty",
+      "timestamp": "03:34:32.938",
+      "exactRowLabel": "Run , Echo Native Lists NativeScript,  with , Input",
+      "rowLine": 44,
+      "excerpt": "                                                            Other, 0x108426800, {{16.0, 113.5}, {404.0, 65.5}}, label: 'Run , Echo Native Lists NativeScript,  with , Input'\n                                                              StaticText, 0x108426940, {{65.3, 116.0}, {39.9, 27.2}}, label: 'Run'\n                                                              Button, 0x108426a80, {{108.2, 116.0}, {252.8, 27.2}}, identifier: 'enum', label: 'Action', value: Echo Native Lists ...\n                                                              StaticText, 0x108426e40, {{152.4, 148.2}, {47.5, 27.2}}, label: 'with'\n                                                              Button, 0x108426080, {{202.9, 148.2}, {57.6, 27.2}}, identifier: 'textInput', label: 'Input'\n                                                              StaticText, 0x108426300, {{260.5, 148.2}, {29.3, 27.2}}\n                                                              Button, 0x108426440, {{270.0, 149.5}, {25.0, 25.0}}, label: 'Expand'\n",
+      "editorIdentifierCount": 1,
+      "expandLabelCount": 1,
+      "showMoreLabelCount": 0,
+      "actionValueFullTitleNotAssumed": true
+    },
+    {
+      "key": "lists-expo-boolean",
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-native-lists-expo-ce39fe41-terminal-r1/selected-boolean-ax-r1/expo-lists/artifact-selected-members/paired-product/paired-attachments/A7B273EE-6D2D-4BDA-9F18-D76985EC20FC.txt",
+      "bytes": 33744,
+      "sha256": "49a25a29cb095561612a3de097d082e2483268cb828a697d4e471464cbeba019",
+      "actualApplicationHeader": "Attributes: Application, 0x111d27ac0, pid: 82529, label: 'Shortcuts'",
+      "pid": 82529,
+      "case": "testExpoSavedBooleanListReopensThenClearsToEmpty",
+      "timestamp": "03:40:15.068",
+      "exactRowLabel": "Run , Echo Native Lists Expo,  with , Input",
+      "rowLine": 44,
+      "excerpt": "                                                            Other, 0x1121e1e00, {{16.0, 113.5}, {404.0, 65.5}}, label: 'Run , Echo Native Lists Expo,  with , Input'\n                                                              StaticText, 0x1121e1900, {{65.3, 116.0}, {39.9, 27.2}}, label: 'Run'\n                                                              Button, 0x1121e2080, {{108.2, 116.0}, {216.3, 27.2}}, identifier: 'enum', label: 'Action', value: Echo Native Lists ...\n                                                              StaticText, 0x111d4bc00, {{327.5, 116.0}, {33.5, 27.2}}, label: 'with'\n                                                              Button, 0x111d4bd40, {{77.9, 148.2}, {57.6, 27.2}}, identifier: 'textInput', label: 'Input'\n                                                              StaticText, 0x111d4be80, {{135.5, 148.2}, {29.3, 27.2}}\n                                                              Button, 0x111d4b980, {{145.0, 149.5}, {25.0, 25.0}}, label: 'Expand'\n",
+      "editorIdentifierCount": 1,
+      "expandLabelCount": 1,
+      "showMoreLabelCount": 0,
+      "actionValueFullTitleNotAssumed": true
+    }
+  ],
+  "diagnosis": "The two own LongRunning Input Type failures and both independently retained Boolean Lists trees show a collapsed selected action whose row has Expand, not Show More. The candidate supplies only that observed initial native disclosure interaction.",
+  "rawLimits": [
+    "Native success after tapping Expand has not been observed.",
+    "The other six Lists media were not acquired.",
+    "The other two LongRunning failures retain their distinct termination/snapshot boundaries.",
+    "Basic final AX was SpringBoard-only; no Basic own Expand AX is invented.",
+    "No additional artifact, screenshot or API acquisition was performed."
+  ]
+}

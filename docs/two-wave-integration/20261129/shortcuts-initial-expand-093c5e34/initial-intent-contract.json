@@ -1,0 +1,487 @@
+{
+  "intentPath": "HanlinMiniAppsApp/MiniAppsShortcutIntent.swift",
+  "initialInputType": ".text",
+  "initialInputValue": "",
+  "summary": "Run action with input; Input Type, JSON File and Allow Long Running are nested parameters in DefaultCase.",
+  "sourceLines": [
+    {
+      "line": 1,
+      "text": "import AppIntents"
+    },
+    {
+      "line": 2,
+      "text": "import Foundation"
+    },
+    {
+      "line": 3,
+      "text": "import HanlinPlatformContracts"
+    },
+    {
+      "line": 4,
+      "text": "import HanlinScriptExtensions"
+    },
+    {
+      "line": 5,
+      "text": "import HanlinWidgetUI"
+    },
+    {
+      "line": 6,
+      "text": "import UniformTypeIdentifiers"
+    },
+    {
+      "line": 7,
+      "text": ""
+    },
+    {
+      "line": 8,
+      "text": "/// This execution surface belongs to the independent MiniApps application."
+    },
+    {
+      "line": 9,
+      "text": "/// Hanlin AI continues to consume the shared authoring contracts and old intents."
+    },
+    {
+      "line": 10,
+      "text": "struct HanlinRunMiniAppShortcutIntent: LongRunningIntent, CancellableIntent {"
+    },
+    {
+      "line": 11,
+      "text": "    static let title = LocalizedStringResource(\"Run MiniApp Action\", table: \"HanlinAppIntents\")"
+    },
+    {
+      "line": 12,
+      "text": "    static let description = IntentDescription(LocalizedStringResource(\"Runs a saved MiniApp action and returns its actual text, JSON or file result.\", table: \"HanlinAppIntents\"))"
+    },
+    {
+      "line": 13,
+      "text": "    // The OS selects the mode, including its Open When Run preference."
+    },
+    {
+      "line": 14,
+      "text": "    // Availability of a foreground transition is never treated as a request."
+    },
+    {
+      "line": 15,
+      "text": "    static var supportedModes: IntentModes { [.background, .foreground(.immediate)] }"
+    },
+    {
+      "line": 16,
+      "text": "    static var allowedExecutionTargets: IntentExecutionTargets { .main }"
+    },
+    {
+      "line": 17,
+      "text": ""
+    },
+    {
+      "line": 18,
+      "text": "    @Parameter(title: LocalizedStringResource(\"Action\", table: \"HanlinAppIntents\"))"
+    },
+    {
+      "line": 19,
+      "text": "    var action: HanlinScriptActionEntity"
+    },
+    {
+      "line": 20,
+      "text": ""
+    },
+    {
+      "line": 21,
+      "text": "    @Parameter(title: LocalizedStringResource(\"Input Type\", table: \"HanlinAppIntents\"), default: .text)"
+    },
+    {
+      "line": 22,
+      "text": "    var inputType: MiniAppsShortcutInputType"
+    },
+    {
+      "line": 23,
+      "text": ""
+    },
+    {
+      "line": 24,
+      "text": "    @Parameter(title: LocalizedStringResource(\"Input\", table: \"HanlinAppIntents\"), default: \"\")"
+    },
+    {
+      "line": 25,
+      "text": "    var input: String"
+    },
+    {
+      "line": 26,
+      "text": ""
+    },
+    {
+      "line": 27,
+      "text": "    @Parameter(title: LocalizedStringResource(\"JSON File\", table: \"HanlinAppIntents\"), supportedContentTypes: [.json])"
+    },
+    {
+      "line": 28,
+      "text": "    var jsonFile: IntentFile?"
+    },
+    {
+      "line": 29,
+      "text": ""
+    },
+    {
+      "line": 30,
+      "text": "    @Parameter(title: LocalizedStringResource(\"Allow Long Running\", table: \"HanlinAppIntents\"), default: false)"
+    },
+    {
+      "line": 31,
+      "text": "    var allowLongRunning: Bool"
+    },
+    {
+      "line": 32,
+      "text": ""
+    },
+    {
+      "line": 33,
+      "text": "    // Optional additions preserve previously saved actions with no list fields."
+    },
+    {
+      "line": 34,
+      "text": "    @Parameter(title: LocalizedStringResource(\"Text List\", table: \"HanlinAppIntents\"))"
+    },
+    {
+      "line": 35,
+      "text": "    var textItems: [String]?"
+    },
+    {
+      "line": 36,
+      "text": ""
+    },
+    {
+      "line": 37,
+      "text": "    @Parameter(title: LocalizedStringResource(\"Integer List\", table: \"HanlinAppIntents\"))"
+    },
+    {
+      "line": 38,
+      "text": "    var integerItems: [Int]?"
+    },
+    {
+      "line": 39,
+      "text": ""
+    },
+    {
+      "line": 40,
+      "text": "    @Parameter(title: LocalizedStringResource(\"Number List\", table: \"HanlinAppIntents\"))"
+    },
+    {
+      "line": 41,
+      "text": "    var numberItems: [Double]?"
+    },
+    {
+      "line": 42,
+      "text": ""
+    },
+    {
+      "line": 43,
+      "text": "    @Parameter(title: LocalizedStringResource(\"Boolean List\", table: \"HanlinAppIntents\"))"
+    },
+    {
+      "line": 44,
+      "text": "    var booleanItems: [Bool]?"
+    },
+    {
+      "line": 45,
+      "text": ""
+    },
+    {
+      "line": 46,
+      "text": "    static var parameterSummary: some ParameterSummary {"
+    },
+    {
+      "line": 47,
+      "text": "        Switch(\\.$inputType) {"
+    },
+    {
+      "line": 48,
+      "text": "            Case(.textList) {"
+    },
+    {
+      "line": 49,
+      "text": "                Summary(\"Run \\(\\.$action) with \\(\\.$textItems)\") {"
+    },
+    {
+      "line": 50,
+      "text": "                    \\.$inputType"
+    },
+    {
+      "line": 51,
+      "text": "                    \\.$allowLongRunning"
+    },
+    {
+      "line": 52,
+      "text": "                }"
+    },
+    {
+      "line": 53,
+      "text": "            }"
+    },
+    {
+      "line": 54,
+      "text": "            Case(.integerList) {"
+    },
+    {
+      "line": 55,
+      "text": "                Summary(\"Run \\(\\.$action) with \\(\\.$integerItems)\") {"
+    },
+    {
+      "line": 56,
+      "text": "                    \\.$inputType"
+    },
+    {
+      "line": 57,
+      "text": "                    \\.$allowLongRunning"
+    },
+    {
+      "line": 58,
+      "text": "                }"
+    },
+    {
+      "line": 59,
+      "text": "            }"
+    },
+    {
+      "line": 60,
+      "text": "            Case(.numberList) {"
+    },
+    {
+      "line": 61,
+      "text": "                Summary(\"Run \\(\\.$action) with \\(\\.$numberItems)\") {"
+    },
+    {
+      "line": 62,
+      "text": "                    \\.$inputType"
+    },
+    {
+      "line": 63,
+      "text": "                    \\.$allowLongRunning"
+    },
+    {
+      "line": 64,
+      "text": "                }"
+    },
+    {
+      "line": 65,
+      "text": "            }"
+    },
+    {
+      "line": 66,
+      "text": "            Case(.booleanList) {"
+    },
+    {
+      "line": 67,
+      "text": "                Summary(\"Run \\(\\.$action) with \\(\\.$booleanItems)\") {"
+    },
+    {
+      "line": 68,
+      "text": "                    \\.$inputType"
+    },
+    {
+      "line": 69,
+      "text": "                    \\.$allowLongRunning"
+    },
+    {
+      "line": 70,
+      "text": "                }"
+    },
+    {
+      "line": 71,
+      "text": "            }"
+    },
+    {
+      "line": 72,
+      "text": "            DefaultCase() {"
+    },
+    {
+      "line": 73,
+      "text": "                Summary(\"Run \\(\\.$action) with \\(\\.$input)\") {"
+    },
+    {
+      "line": 74,
+      "text": "                    \\.$inputType"
+    },
+    {
+      "line": 75,
+      "text": "                    \\.$jsonFile"
+    },
+    {
+      "line": 76,
+      "text": "                    \\.$allowLongRunning"
+    },
+    {
+      "line": 77,
+      "text": "                }"
+    },
+    {
+      "line": 78,
+      "text": "            }"
+    },
+    {
+      "line": 79,
+      "text": "        }"
+    },
+    {
+      "line": 80,
+      "text": "    }"
+    },
+    {
+      "line": 81,
+      "text": ""
+    },
+    {
+      "line": 82,
+      "text": "    init() {}"
+    },
+    {
+      "line": 83,
+      "text": ""
+    },
+    {
+      "line": 84,
+      "text": "    /// Decode before creating a command or lease. Only the selected input is read;"
+    },
+    {
+      "line": 85,
+      "text": "    /// an absent optional native list is the same empty array as an explicit []."
+    },
+    {
+      "line": 86,
+      "text": "    func decodedInputValue() throws -> HanlinValue {"
+    },
+    {
+      "line": 87,
+      "text": "        let inputValue: HanlinValue"
+    },
+    {
+      "line": 88,
+      "text": "        switch inputType {"
+    },
+    {
+      "line": 89,
+      "text": "        case .text:"
+    },
+    {
+      "line": 90,
+      "text": "            inputValue = try HanlinShortcutValueCodec.decode(input, as: .text)"
+    },
+    {
+      "line": 91,
+      "text": "        case .json:"
+    },
+    {
+      "line": 92,
+      "text": "            inputValue = try HanlinShortcutValueCodec.decode(input, as: .dictionaryOrList)"
+    },
+    {
+      "line": 93,
+      "text": "        case .jsonFile:"
+    },
+    {
+      "line": 94,
+      "text": "            guard let jsonFile else { throw MiniAppsShortcutError.missingJSONFile }"
+    },
+    {
+      "line": 95,
+      "text": "            guard let text = String(data: jsonFile.data, encoding: .utf8) else {"
+    },
+    {
+      "line": 96,
+      "text": "                throw MiniAppsShortcutError.invalidUTF8"
+    },
+    {
+      "line": 97,
+      "text": "            }"
+    },
+    {
+      "line": 98,
+      "text": "            inputValue = try HanlinShortcutValueCodec.decode(text, as: .dictionaryOrList)"
+    },
+    {
+      "line": 99,
+      "text": "        case .textList:"
+    },
+    {
+      "line": 100,
+      "text": "            inputValue = try HanlinShortcutValueCodec.decodeNativeList(.text(textItems ?? []))"
+    },
+    {
+      "line": 101,
+      "text": "        case .integerList:"
+    },
+    {
+      "line": 102,
+      "text": "            inputValue = try HanlinShortcutValueCodec.decodeNativeList(.integers(integerItems ?? []))"
+    },
+    {
+      "line": 103,
+      "text": "        case .numberList:"
+    },
+    {
+      "line": 104,
+      "text": "            inputValue = try HanlinShortcutValueCodec.decodeNativeList(.numbers(numberItems ?? []))"
+    },
+    {
+      "line": 105,
+      "text": "        case .booleanList:"
+    },
+    {
+      "line": 106,
+      "text": "            inputValue = try HanlinShortcutValueCodec.decodeNativeList(.booleans(booleanItems ?? []))"
+    },
+    {
+      "line": 107,
+      "text": "        }"
+    },
+    {
+      "line": 108,
+      "text": "        return inputValue"
+    },
+    {
+      "line": 109,
+      "text": "    }"
+    },
+    {
+      "line": 110,
+      "text": ""
+    },
+    {
+      "line": 111,
+      "text": "    func perform() async throws -> some IntentResult & ReturnsValue<IntentFile> & ShowsSnippetIntent {"
+    },
+    {
+      "line": 112,
+      "text": "        let inputValue = try decodedInputValue()"
+    },
+    {
+      "line": 113,
+      "text": ""
+    },
+    {
+      "line": 114,
+      "text": "        let runsInForeground = systemContext.currentMode == .foreground"
+    },
+    {
+      "line": 115,
+      "text": "        let store = try await HanlinScriptingPlatform.productExtensionStore()"
+    }
+  ],
+  "identityPublisher": "HanlinScriptActionEntity.displayRepresentation title is actual displayName; the prior tapShortcutActionEntity also binds the package subtitle in the exact picker label.",
+  "initialCallsites": {
+    "runMiniAppShortcut": {
+      "entitySelectionBeforeShowMore": true,
+      "showMoreBeforeFirstInputType": true,
+      "inputTypeNotChangedBeforeDisclosure": true
+    },
+    "configureConcurrencyShortcut": {
+      "entitySelectionBeforeShowMore": true,
+      "showMoreBeforeFirstInputType": true,
+      "inputTypeNotChangedBeforeDisclosure": true
+    },
+    "createNativeListShortcut": {
+      "entitySelectionBeforeShowMore": true,
+      "showMoreBeforeFirstInputType": true,
+      "inputTypeNotChangedBeforeDisclosure": true
+    }
+  },
+  "scopeLimit": "The visible summary exposes the full published action title, not package ID/generation. Exact package identity is admitted by the existing prior entity picker and later original result/receipt checks; this helper does not invent additional native identity evidence."
+}
