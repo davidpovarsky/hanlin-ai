@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "status": "SEALED_READ_ONLY_DIAGNOSIS",
+  "createdAtUTC": "2026-11-29T06:51:54.184204+00:00",
+  "root": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/eventkit-owner-original90-ce39-c1f-source-diagnosis-r1",
+  "source": "ce39fe41fb88078111b76bf3e68660efb8dae2c3",
+  "current": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+  "sourceFiles": 21,
+  "rawSourceBytes": 636333,
+  "diagnosis": {
+    "path": "diagnosis.json",
+    "bytes": 10391,
+    "sha256": "b24b6e9e1462424234d0e555300757e8ed003aaadc0c511801a51c35b3f547b0"
+  },
+  "proposal": {
+    "path": "minimal-test-only-observation-proposal.json",
+    "bytes": 3877,
+    "sha256": "40e0abbce4ed061b7d3ae43ff8fc7d26f1357b74971a86cd7dcc6541ac12a91b"
+  },
+  "sourceEdits": 0,
+  "testExecutions": 0,
+  "nativeExecutions": 0,
+  "newAcquisitions": 0,
+  "freeBytesBefore": 994705408
+}

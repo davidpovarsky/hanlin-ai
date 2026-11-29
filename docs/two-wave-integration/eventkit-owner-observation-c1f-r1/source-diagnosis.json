@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "kind": "read-only source and retained original native-log diagnosis",
+  "status": "OBSERVATION_GAP_NO_FUNCTIONAL_FIX_PROVEN",
+  "source": "ce39fe41fb88078111b76bf3e68660efb8dae2c3",
+  "current": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+  "runID": 46204646024,
+  "case": "HanlinAppAgentSessionOwnerTests.actualEventKitToolRecoversTheOriginalChatAndReadsTheFullDateWindow()",
+  "actual": {
+    "durationSeconds": 36.47,
+    "issues": 1,
+    "error": "HanlinHostError.unresolvedWrite",
+    "errorLocation": "AI_HLYTests/HanlinAppAgentSessionOwnerTests.swift:789:6",
+    "rawLogLines": {
+      "start": 1965,
+      "error": 2146,
+      "end": 2147
+    },
+    "precedingFailedExpectReported": false,
+    "actualPhase": "NOT_RETAINED",
+    "nativeOutcome": "NOT_RETAINED",
+    "actualSessionRunProviderInvocationResultIDs": "NOT_RETAINED",
+    "nativeExecutionWasRepeated": false
+  },
+  "findings": [
+    {
+      "id": "scope",
+      "finding": "The method performs two original owner streams, three owner inline tool calls (valid, reversed-date negative, valid recovery), and one separately cancelled direct API call. The fixture uses real EventKit records and the production default calendar service; the model is the existing deterministic AppPartModel.",
+      "authority": [
+        "AI_HLYTests/HanlinAppAgentSessionOwnerTests.swift:789-895",
+        "AI_HLYTests/CalendarToolTests.swift:116-170"
+      ]
+    },
+    {
+      "id": "catalog",
+      "finding": "The exact canonical calendar source has sensitiveRead risk, but Host catalog writeGuarantee is hostManagedMutation. Only meta tools and the two explicit native MiniApp read tools receive readOnly here. This source fact does not prove that any business write actually occurred.",
+      "authority": [
+        "AI_HLY/Downstream/CanonicalTools/Legacy/LegacyToolCanonicalAdapter.swift:63-75",
+        "AI_HLY/Downstream/ChatCore/HanlinAppHostIntegration.swift:55-81"
+      ]
+    },
+    {
+      "id": "native-outcome",
+      "finding": "The original prepared legacy executor awaits APIManager.executeLegacyTool and appends its actual NativeToolExecutionOutcome. The normal adapter path invokes the installed outcome handler with that exact enum before returning model/UI output.",
+      "authority": [
+        "AI_HLYTests/HanlinAppAgentSessionOwnerTests.swift:820-825",
+        "AI_HLY/Downstream/MCP/ToolIntegration/AssistantToolBridge.swift:378-415",
+        "AI_HLY/Downstream/AgentSkills/HanlinAISDKToolAdapter.swift:805-863"
+      ]
+    },
+    {
+      "id": "correct-invalid-mapping",
+      "finding": "For a hostManagedMutation, succeeded maps to confirmedCommitted; invalidArguments, rejectedByCapability and rejectedByAvailability map to confirmedNoEffect; all other or missing outcomes map to uncertain. The invalidArguments mapping is already correct. Reversed dates are rejected by the request constructor before the provider is called.",
+      "authority": [
+        "AI_HLY/Downstream/ChatCore/HanlinAppHostIntegration.swift:277-290",
+        "AI_HLY/Services/ChatServices/APIManager+LegacyTools.swift:583-620",
+        "AI_HLY/Services/ChatServices/CalendarService.swift:29-48",
+        "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinCalendarRequest.swift:91-121"
+      ]
+    },
+    {
+      "id": "identity",
+      "finding": "Each inline interaction issues a fresh requestID. It is used unchanged as providerCallID; Dispatcher reserves session/run/providerCallID with fresh canonical invocationID and resultID. Host callbacks are keyed by providerCallID, which is passed as NativeToolExecutionContext.toolCallID. Returned Host events are checked against session/run/step/provider/logical identity before metadata persistence.",
+      "authority": [
+        "AI_HLY/Downstream/ChatCore/HanlinAppAgentSessionOwner.swift:80-151",
+        "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinAgentSession.swift:375-379,502-527",
+        "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinHostDispatcher.swift:53-114",
+        "AI_HLY/Downstream/ChatCore/HanlinAppHostIntegration.swift:209-246",
+        "AI_HLY/Downstream/AgentSkills/HanlinAISDKToolAdapter.swift:782-801",
+        "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostEvents.swift:4-40"
+      ]
+    },
+    {
+      "id": "uncertain",
+      "finding": "An exception from host.execute after dispatch entry is conservatively converted by Dispatcher to uncertain for this guarantee. A normal returned uncertain result is first stored as host identity + metadata receipt, then delivered to onHostResult, then causes unresolvedWrite. Actual post-entry exception/outcome was not retained for this failure.",
+      "authority": [
+        "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinHostDispatcher.swift:87-114",
+        "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinAgentSession.swift:519-551"
+      ]
+    },
+    {
+      "id": "pending",
+      "finding": "The Session persists a toolCall before dispatch. Startup and inline admission collect runID+providerCallID keys and remove a key only for a toolResult whose effectState is not uncertain. Pending history therefore also produces unresolvedWrite. The invalid-input negative call catches any thrown error; a pre-result/persistence exception there could remain hidden until recovery, but the retained log does not demonstrate that path.",
+      "authority": [
+        "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinAgentSession.swift:110-120,350-359,494-527",
+        "AI_HLYTests/HanlinAppAgentSessionOwnerTests.swift:858-879"
+      ]
+    },
+    {
+      "id": "owner-live-writer",
+      "finding": "Owner stream also rejects any actual still-running Session for this original conversation, before and after preparation. isRunning means activeRun exists or toolExecutions is nonempty. No actual running-writer snapshot was retained at the failure.",
+      "authority": [
+        "AI_HLY/Downstream/ChatCore/HanlinAppAgentSessionOwner.swift:422-423,540-541",
+        "AI_HLY/Downstream/ChatCore/HanlinAppSplitOriginCoordinator.swift:81-92",
+        "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinAgentSession.swift:45-57"
+      ]
+    },
+    {
+      "id": "cancel-isolation",
+      "finding": "The deliberately cancelled call directly invokes APIManager with a new native context outside owner/adapter/dispatcher. It does not append a Session toolCall or install an outcome-handler entry. Its mere execution cannot establish the cause of a later pending SDK operation.",
+      "authority": [
+        "AI_HLYTests/HanlinAppAgentSessionOwnerTests.swift:868-875",
+        "AI_HLY/Services/ChatServices/APIManager+LegacyTools.swift:578-620"
+      ]
+    },
+    {
+      "id": "nil-branch-limit",
+      "finding": "The adapter missing-tool branch omits its outcome callback, but PreparedTools returns nil only when its immutable authority cannot resolve the alias. This test creates the calendar authority once and does not replace preparedTools. No missing-alias or callback-key mismatch is demonstrated; the unrelated branch is not proposed as a failure fix.",
+      "authority": [
+        "AI_HLY/Downstream/MCP/ToolIntegration/AssistantToolBridge.swift:228-240,378-415",
+        "AI_HLY/Downstream/AgentSkills/HanlinAISDKToolAdapter.swift:832-863",
+        "AI_HLYTests/HanlinAppAgentSessionOwnerTests.swift:808-828"
+      ]
+    },
+    {
+      "id": "timer-limit",
+      "finding": "The real calendar callback owner and partitioned event loop each have existing 30-second limits. A timeout maps to timedOut and thus uncertain under the current Host guarantee. The 36.470-second test duration is not evidence that either specific timer fired, and no timing or permission change is proposed.",
+      "authority": [
+        "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinCalendarCallbackOperation.swift:12-34",
+        "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleCalendarService.swift:49-104,142-175",
+        "AI_HLY/Services/ChatServices/CalendarService.swift:29-48"
+      ]
+    },
+    {
+      "id": "available-hooks",
+      "finding": "The application already forwards actual Host results and run completions to its presentation consumer. AppPresentationRecorder currently drops completed values and inherits the no-op hostResult implementation. These exact existing hooks support bounded test-only metadata observation without a production callback replacement.",
+      "authority": [
+        "AI_HLY/Downstream/ChatCore/HanlinAppAgentSessionOwner.swift:479-503",
+        "AI_HLY/Downstream/ChatCore/HanlinAppAgentPresentationContracts.swift:23-41",
+        "AI_HLYTests/HanlinAppAgentSessionOwnerTests.swift:42-60"
+      ]
+    },
+    {
+      "id": "hook-sufficiency",
+      "finding": "Hooks alone cannot always locate this failure: pending rejection at Session line359 precedes a new run and its completion callback; no Host result exists for a pre-result failure. Host nativeFailure output also intentionally loses the underlying NativeToolExecutionOutcome. A minimal insertion-only phase/native-outcome derivative is justified as an observation proposal, not a fix.",
+      "authority": [
+        "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinAgentSession.swift:343-388",
+        "AI_HLY/Downstream/ChatCore/HanlinAppHostIntegration.swift:277-290"
+      ]
+    }
+  ],
+  "exclusions": [
+    "No observed permission failure, EventKit data failure, callback collision, storeConflict, stale identity, native timeout or second-stream failure is attributed.",
+    "CoreData/CloudKit/process-termination warnings inside the case span are uncorrelated and not assigned as the EventKit cause.",
+    "No guard, writeGuarantee, uncertain/pending logic, reverse-date rejection, callback wait, task cancellation, test deadline or engine selection is relaxed.",
+    "No source edits or tests/native/compiler/Host/API/acquisition actions occurred for this diagnosis."
+  ],
+  "sourceQualification": {
+    "gitSnapshotsCompared": "21 complete ce39/c1f source files, exact bytes; authoritative rows are in source-authorities.json",
+    "effectiveNativeSourceLimit": "The original retained source-command/prepared-source qualifications remain authoritative. This packet adds Git byte comparison, not an independent compiled-product or full effective-upstream-source claim."
+  }
+}

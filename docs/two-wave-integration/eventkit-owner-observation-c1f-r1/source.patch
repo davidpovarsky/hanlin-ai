@@ -1,0 +1,267 @@
+--- a/AI_HLYTests/HanlinAppAgentSessionOwnerTests.swift
++++ b/AI_HLYTests/HanlinAppAgentSessionOwnerTests.swift
+@@ -44,6 +44,7 @@
+     var live: [HanlinAppAgentRowBinding] = []
+     var replayed: [HanlinAppAgentRowBinding] = []
+     var drained: [UUID] = []
++    var eventKitDiagnostic: AppEventKitOwnerDiagnostic?
+     func installed(session: HanlinAgentSession) { installed.append(session.identity) }
+     func validateCompleteParts(_ parts: [HanlinChatStructuredPart]) throws {
+         // This recorder proves application correlation, not official A2UI validation/rendering.
+@@ -52,11 +53,170 @@
+     func receive(_ event: HanlinAgentEvent, binding: HanlinAppAgentRowBinding) throws {
+         if case .structuredPart = event.event { live.append(binding) }
+     }
+-    func completed(_ completion: HanlinAgentRunCompletion) {}
++    func completed(_ completion: HanlinAgentRunCompletion) { eventKitDiagnostic?.completed(completion) }
++    func hostResult(_ result: HanlinHostResultEvent) { eventKitDiagnostic?.hostResult(result) }
+     func invalidated(_ session: HanlinHostSession) {}
+     func producerStreamDrained(runID: UUID) { drained.append(runID) }
+     func replay(_ record: HanlinConversationRecord, bindings: [HanlinAppAgentRowBinding]) throws {
+         try record.validate(); replayed += bindings
++    }
++}
++
++/// Opted in only by the original EventKit owner case; contains no business payloads.
++@MainActor private final class AppEventKitOwnerDiagnostic {
++    enum Phase: String {
++        case preparing, firstStream, initialRead, reversedDates, directCancellation
++        case recoveredRead, secondStream, restoringHistory
++    }
++
++    enum Boundary: String { case streamReturned, streamDrained }
++
++    private let attemptID = UUID()
++    private let conversationID: UUID
++    private let started = ContinuousClock.now
++    private var phase: Phase = .preparing
++    private var rows: [[String: String]] = []
++    private var droppedRows = 0
++    private var finished = false
++    private var observedSession: HanlinHostSession?
++
++    init(conversationID: UUID) { self.conversationID = conversationID }
++
++    func mark(_ value: Phase) {
++        phase = value
++        record("phase")
++    }
++
++    func reached(_ boundary: Boundary) { record(boundary.rawValue) }
++
++    func nativeEntered(callID: String?) { record("nativeEntered", ["providerCallID": uuid(callID)]) }
++
++    func nativeOutcome(_ outcome: NativeToolExecutionOutcome, callID: String?) {
++        record("nativeOutcome", ["providerCallID": uuid(callID), "outcome": outcome.rawValue])
++    }
++
++    func caughtNegative(_ error: any Error) {
++        let code = (error as? HanlinHostError)?.rawValue
++            ?? (error is HanlinInlineToolError ? "inlineToolError" : "other")
++        record("negativeCaught", ["errorCode": code])
++    }
++
++    func hostResult(_ event: HanlinHostResultEvent) {
++        if event.call.session.conversationID == conversationID { observedSession = event.call.session }
++        var values = callFields(event.call)
++        values["resultID"] = event.resultID.uuidString
++        values["effect"] = event.result.effectState.rawValue
++        values["outcome"] = outcomeName(event.result)
++        record("hostResult", values)
++    }
++
++    func completed(_ completion: HanlinAgentRunCompletion) {
++        if completion.session.conversationID == conversationID { observedSession = completion.session }
++        let outcome: String
++        switch completion.outcome {
++        case .completed: outcome = "completed"
++        case .cancelled: outcome = "cancelled"
++        case .failed(let error): outcome = "failed:" + error.rawValue
++        }
++        record("runCompletion", ["sessionID": completion.session.id.uuidString,
++            "canonicalRunID": completion.runID.uuidString, "outcome": outcome])
++    }
++
++    func finish() { finished = true }
++
++    func emitIfIncomplete(owner: HanlinAppAgentSessionOwner, row: ChatRecords) {
++        guard !finished else { return }
++        let session = owner.session?.identity ?? observedSession
++        let payload: [String: Any] = [
++            "schemaVersion": 1, "case": "actualEventKitToolRecoversTheOriginalChatAndReadsTheFullDateWindow",
++            "attemptID": attemptID.uuidString, "conversationID": conversationID.uuidString,
++            "phase": phase.rawValue, "observations": rows, "droppedRows": droppedRows,
++            "ownerHasSession": owner.session != nil, "inlineToolIsRunning": owner.inlineToolIsRunning,
++            "sessionIsRunning": owner.session.map { String($0.isRunning) } ?? "unobserved",
++            "persistedMetadata": persistedMetadata(row: row, session: session)
++        ]
++        guard let data = try? JSONSerialization.data(withJSONObject: payload, options: [.sortedKeys]),
++              data.count <= 65_536, let text = String(data: data, encoding: .utf8) else {
++            print("HANLIN_EVENTKIT_OWNER_DIAGNOSTIC outputUnavailable")
++            return
++        }
++        print("HANLIN_EVENTKIT_OWNER_DIAGNOSTIC " + text)
++    }
++
++    private func record(_ kind: String, _ values: [String: String] = [:]) {
++        guard rows.count < 64 else { droppedRows += 1; return }
++        let elapsed = started.duration(to: .now).components
++        var entry = values
++        entry["kind"] = kind
++        entry["phase"] = phase.rawValue
++        entry["elapsedSeconds"] = String(Double(elapsed.seconds) + Double(elapsed.attoseconds) / 1e18)
++        rows.append(entry)
++    }
++
++    private func uuid(_ value: String?) -> String {
++        guard let value, value.utf8.count <= 64, UUID(uuidString: value) != nil else { return "unobserved" }
++        return value
++    }
++
++    private func callFields(_ call: HanlinHostCallIdentity) -> [String: String] {
++        ["sessionID": call.session.id.uuidString, "canonicalRunID": call.runID.uuidString,
++         "providerCallID": uuid(call.providerCallID), "invocationID": uuid(call.invocationID.rawValue),
++         "step": String(call.step), "conversationMatches": String(call.session.conversationID == conversationID),
++         "logicalToolMatches": String(call.logicalToolID.providerInstanceID.rawValue == "hanlin-legacy"
++            && call.logicalToolID.localToolID.rawValue == "search_calendar_and_reminders")]
++    }
++
++    private func outcomeName(_ result: HanlinHostExecutionResult) -> String {
++        switch result.result.outcome {
++        case .completed: "completed"
++        case .failed: "failed"
++        case .denied: "denied"
++        case .cancelled: "cancelled"
++        case .timedOut: "timedOut"
++        }
++    }
++
++    private func persistedMetadata(row: ChatRecords, session: HanlinHostSession?) -> [String: Any] {
++        guard row.id == conversationID, let session, session.conversationID == conversationID else {
++            return ["status": "originalIdentityUnavailable"]
++        }
++        guard let bytes = row.agentSDKRecordData else { return ["status": "absent"] }
++        guard bytes.count <= 4 * 1_048_576 else { return ["status": "recordByteLimit"] }
++        guard let record = try? JSONDecoder().decode(HanlinConversationRecord.self, from: bytes),
++              record.conversationID == conversationID, record.namespace == session.context.namespace,
++              (try? record.validate()) != nil else { return ["status": "recordInvalid"] }
++        guard record.entries.count <= 128 else { return ["status": "recordEntryLimit"] }
++        var metadata: [[String: String]] = []
++        var pending = Set<String>()
++        for entry in record.entries {
++            var values = ["canonicalRunID": entry.runID.uuidString, "sequence": String(entry.sequence)]
++            switch entry.payload {
++            case .toolCall(let id, let alias, _):
++                guard uuid(id) != "unobserved" else { return ["status": "providerIdentityUnavailable"] }
++                pending.insert(entry.runID.uuidString + id)
++                values["kind"] = "toolCall"
++                values["providerCallID"] = id
++                values["aliasMatches"] = String(alias == "search_calendar_and_reminders")
++            case .toolResult(let id, let result):
++                guard uuid(id) != "unobserved" else { return ["status": "providerIdentityUnavailable"] }
++                if result.effectState != .uncertain { pending.remove(entry.runID.uuidString + id) }
++                values["kind"] = "toolResult"
++                values["providerCallID"] = id
++                values["effect"] = result.effectState.rawValue
++                values["outcome"] = outcomeName(result)
++                values["invocationID"] = uuid(result.result.invocationID.rawValue)
++            case .hostResultIdentity(let id, let call):
++                values.merge(callFields(call)) { _, actual in actual }
++                values["kind"] = "hostResultIdentity"
++                values["resultID"] = id.uuidString
++            default: continue
++            }
++            guard metadata.count < 64 else { return ["status": "metadataEntryLimit"] }
++            metadata.append(values)
++        }
++        // This is the persisted record only; a failed save may leave different live Session entries.
++        return ["status": "observedPersistedOnly", "revision": String(record.revision),
++            "entries": metadata, "pendingKeys": pending.sorted(), "pendingCount": pending.count]
+     }
+ }
+ 
+@@ -804,6 +964,9 @@
+         let owner = HanlinAppAgentSessionOwner(), recorder = AppPresentationRecorder()
+         owner.presentation = recorder
+         defer { owner.cancel() }
++        let diagnostic = AppEventKitOwnerDiagnostic(conversationID: id)
++        recorder.eventKitDiagnostic = diagnostic
++        defer { diagnostic.emitIfIncomplete(owner: owner, row: row) }
+         let api = APIManager(context: context)
+         let sources = LegacyToolCanonicalAdapter.sources(memoryEnabled: false, mapEnabled: false,
+             calendarEnabled: true, searchEnabled: false, knowledgeEnabled: false, codeEnabled: false,
+@@ -819,9 +982,11 @@
+             return .init(modelText: "Unexpected scripting route", outcome: .failed)
+         }, executeLegacy: { name, arguments, toolContext in
+             // The production default invokes the shared SDK EventKit service.
++            diagnostic.nativeEntered(callID: toolContext.toolCallID)
+             let result = await api.executeLegacyTool(name: name, argumentsJSON: arguments,
+                 context: toolContext, continuation: nil)
+             dispatchedOutcomes.append(result.outcome)
++            diagnostic.nativeOutcome(result.outcome, callID: toolContext.toolCallID)
+             return result
+         })
+         let adapter = HanlinAISDKToolAdapter(session: .init(chatID: id.uuidString, isTemporaryChat: false),
+@@ -841,20 +1006,25 @@
+             }
+         }
+         for index in 0..<2 {
++            diagnostic.mark(index == 0 ? .firstStream : .secondStream)
+             let stream = try await owner.stream(request: .init(conversation: row, conversationID: id,
+                 sceneID: scene, rowID: rows[index], uiRunID: runs[index], temporary: false, interaction: nil),
+                 modelContext: context, configuration: config,
+                 engineFactory: { constructions += 1; return factory(config, queue: queue) },
+                 toolAdapter: adapter, messages: [.init(role: .user, text: "Read my calendar, then continue")],
+                 systemPrompt: nil)
++            diagnostic.reached(.streamReturned)
+             for try await event in stream { try owner.receive(event, uiRunID: runs[index]) }
+             try owner.producerStreamDrained(uiRunID: runs[index])
++            diagnostic.reached(.streamDrained)
+             if index == 0 {
++                diagnostic.mark(.initialRead)
+                 let result = try await owner.executeInlineTool(rowID: rows[0], partID: "native-calendar-read",
+                     alias: "search_calendar_and_reminders", arguments: arguments, onEvent: approve)
+                 for title in fixture.titles { #expect(result.contains(title)) }
+                 #expect(dispatchedOutcomes == [.succeeded])
+                 #expect(!owner.inlineToolIsRunning)
++                diagnostic.mark(.reversedDates)
+                 do {
+                     _ = try await owner.executeInlineTool(rowID: rows[0], partID: "native-calendar-invalid",
+                         alias: "search_calendar_and_reminders", arguments: .object([
+@@ -862,9 +1032,10 @@
+                             "event_type": .string("calendar")
+                         ]), onEvent: approve)
+                     Issue.record("Reversed native dates unexpectedly succeeded")
+-                } catch {}
++                } catch { diagnostic.caughtNegative(error) }
+                 #expect(dispatchedOutcomes.last == .invalidArguments)
+                 #expect(!owner.inlineToolIsRunning)
++                diagnostic.mark(.directCancellation)
+                 let cancelled = Task { @MainActor in
+                     await api.executeLegacyTool(name: "search_calendar_and_reminders",
+                         argumentsJSON: String(decoding: try arguments.canonicalJSONData(), as: UTF8.self),
+@@ -872,7 +1043,9 @@
+                 }
+                 cancelled.cancel()
+                 let cancelledResult = try await cancelled.value
++                diagnostic.nativeOutcome(cancelledResult.outcome, callID: nil)
+                 #expect(cancelledResult.outcome == .cancelled && cancelledResult.isError)
++                diagnostic.mark(.recoveredRead)
+                 let recovered = try await owner.executeInlineTool(rowID: rows[0], partID: "native-calendar-recovered",
+                     alias: "search_calendar_and_reminders", arguments: arguments, onEvent: approve)
+                 for title in fixture.titles { #expect(recovered.contains(title)) }
+@@ -886,12 +1059,14 @@
+         #expect(owner.session != nil && !owner.inlineToolIsRunning)
+         let lease = try HanlinConversationRunLease.acquire(container: container, conversationID: id)
+         lease.release()
++        diagnostic.mark(.restoringHistory)
+         await owner.invalidate()
+         let reopened = HanlinAppAgentSessionOwner(), replay = AppPresentationRecorder()
+         reopened.presentation = replay
+         try await reopened.restoreHistory(conversation: row, conversationID: id, sceneID: scene,
+             temporary: false, modelContext: context)
+         #expect(Set(replay.replayed.map(\.reference.rowID)) == Set(rows))
++        diagnostic.finish()
+     }
+     #endif
+ 

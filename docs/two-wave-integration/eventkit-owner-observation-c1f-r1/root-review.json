@@ -1,0 +1,98 @@
+{
+  "atUTC": "2026-11-29T07:07:42.921965+00:00",
+  "authorizedNextStep": "Owner may commit exact reviewed source plus bounded immutable source-review/diagnostic proof documentation on its isolated branch; preserve uncommitted/source identity and do not move integration/main. Actual compiler/native still requires exact original route admission.",
+  "base": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+  "candidate": {
+    "bytes": 215495,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/eventkit-owner-observation-c1f-candidate-r1/candidate.swift",
+    "sha256": "bbc024e4fe016e34bd6fde9d60746ad278e4c002a10632d2a45e35c24159d509"
+  },
+  "candidateManifest": {
+    "bytes": 1788,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/eventkit-owner-observation-c1f-candidate-r1/MANIFEST.json",
+    "sha256": "8f7ef5290d8db3f5d61cc9365c82bb1583ce6e04b5ea4199dc951fcd9644fef2"
+  },
+  "candidateQualification": {
+    "bytes": 2749,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/eventkit-owner-observation-c1f-candidate-r1/qualification.json",
+    "sha256": "14e9a28a0cca76b41af1a96e5695d9dae5ae15966619f124d2ae1365513adf73"
+  },
+  "functionalCauseEstablished": false,
+  "functionalFixClaim": false,
+  "independentlyRehashedPayloads": [
+    {
+      "bytes": 441,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/eventkit-owner-observation-c1f-candidate-r1/application-receipt.json",
+      "sha256": "a0a595a6a081966b016639cc494e4794ab1e2ac27e51d3147d51fbb86b5fe79d"
+    },
+    {
+      "bytes": 7762,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/eventkit-owner-observation-c1f-candidate-r1/candidate-method.swift",
+      "sha256": "e97f644ef4d3322feba5f76712b6d94a25bcfd077e535d4be195cd22bc4d0d5f"
+    },
+    {
+      "bytes": 1295,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/eventkit-owner-observation-c1f-candidate-r1/candidate-recorder.swift",
+      "sha256": "d13cc7f3c7c7ab278e6a76cf690eee9848cbd5c36a0cb5c9314bd42d60910f35"
+    },
+    {
+      "bytes": 215495,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/eventkit-owner-observation-c1f-candidate-r1/candidate.swift",
+      "sha256": "bbc024e4fe016e34bd6fde9d60746ad278e4c002a10632d2a45e35c24159d509"
+    },
+    {
+      "bytes": 7905,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/eventkit-owner-observation-c1f-candidate-r1/diagnostic-helper.swift",
+      "sha256": "328e300a1cd1f99e456da255679175bdc7522630bfc1afb558cede31e245df7f"
+    },
+    {
+      "bytes": 13165,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/eventkit-owner-observation-c1f-candidate-r1/edits.json",
+      "sha256": "b8e1ba3408972f1543c1e36f32d3f2f123db0dfecbebddaa9ca85981cead50b7"
+    },
+    {
+      "bytes": 6872,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/eventkit-owner-observation-c1f-candidate-r1/original-method.swift",
+      "sha256": "dc42f7814a08493b2ce44977525ae974c217e1aa71230eff8cffb7bfd103b7e0"
+    },
+    {
+      "bytes": 1100,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/eventkit-owner-observation-c1f-candidate-r1/original-recorder.swift",
+      "sha256": "63c080f90d07753bf98d0870fc83d47ee66710996e19f87c97fc97ffb46b40d2"
+    },
+    {
+      "bytes": 33932,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/eventkit-owner-observation-c1f-candidate-r1/original.swift.gz",
+      "sha256": "7347ce44e8c58a2112fd4120f1ddf8474218e7e5f8072b020bfabf50d7c54867"
+    },
+    {
+      "bytes": 2749,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/eventkit-owner-observation-c1f-candidate-r1/qualification.json",
+      "sha256": "14e9a28a0cca76b41af1a96e5695d9dae5ae15966619f124d2ae1365513adf73"
+    },
+    {
+      "bytes": 14550,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/eventkit-owner-observation-c1f-candidate-r1/source.patch",
+      "sha256": "9fedf455f87471b1e3ff8784a0db197f8ea0500bffb3b218b07657b0e89cdfe0"
+    }
+  ],
+  "methodInsertionsIndependentlyInverted": 14,
+  "newNative": 0,
+  "newPOST": 0,
+  "newTests": 0,
+  "originalMethodSHA256": "dc42f7814a08493b2ce44977525ae974c217e1aa71230eff8cffb7bfd103b7e0",
+  "path": "AI_HLYTests/HanlinAppAgentSessionOwnerTests.swift",
+  "recorderAdditionsIndependentlyInverted": 3,
+  "review": [
+    "Read complete patch, helper, original and candidate target method and default-nil recorder.",
+    "Every original statement, assertion, await and original2-minute allowance remains recoverable in its original order; other methods and production source unchanged.",
+    "Original negative catch still swallows its original error; diagnostic logger introduces no await, poll, retry or throwing call.",
+    "Actual SDK presentation execution uses request UUID as providerCallID; retained UUID-only observation matches this original route.",
+    "Persisted pending-key projection follows the existing SDK key/removal calculation but is explicitly only persisted metadata, not proof of live unsaved Session state.",
+    "Failure-only bounded output may be absent on assertion-only failures reaching finish; this limitation is retained.",
+    "Diagnostic class and default-nil recorder hooks change no enabled behavior outside the one original opt-in case."
+  ],
+  "schema": 1,
+  "status": "ROOT_SOURCE_REVIEW_ACCEPTED_COMPILE_AND_NATIVE_PENDING",
+  "wholeFileInverseExactToActualGit": true
+}

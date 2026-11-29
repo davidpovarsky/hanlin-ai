@@ -1,0 +1,19 @@
+{
+  "stop": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": false,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_ed28768f4cee4e598b332b0b6e002999/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_ed28768f4cee4e598b332b0b6e002999/script.py\", line 48, in <module>\n    copy_doc(\"source-\"+name,(diagnosis/name).read_bytes())\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_ed28768f4cee4e598b332b0b6e002999/script.py\", line 41, in copy_doc\n    with p.open(\"xb\")as f:f.write(b);f.flush();os.fsync(f.fileno())\n         ^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1015, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileExistsError: [Errno 17] File exists: '/mnt/development/projects/worktrees/hanlin-eventkit-owner-diagnostic-c1f-20261129/docs/two-wave-integration/eventkit-owner-observation-c1f-r1/source-receipt.json'",
+    "duration": 0.27,
+    "returncode": 1,
+    "hub_request_id": "hreq_d98cc8a2f8464aad"
+  },
+  "cause": "Two distinct receipts were initially mapped to source-receipt.json; exclusive creation rejected the second. No overwrite, staging or proof commit occurred.",
+  "continuation": "Verify every already-copied byte; add diagnosis-receipt.json under its distinct name and only remaining files."
+}

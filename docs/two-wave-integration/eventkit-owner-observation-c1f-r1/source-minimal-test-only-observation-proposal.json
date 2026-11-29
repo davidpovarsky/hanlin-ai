@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_PROPOSAL_ONLY_NOT_IMPLEMENTED_IN_THIS_PACKET",
+  "candidateScope": [
+    "AI_HLYTests/HanlinAppAgentSessionOwnerTests.swift"
+  ],
+  "goal": "Distinguish the exact original call phase, real native outcome, conclusive/uncertain Host receipt, and persisted pending identity without changing original behavior.",
+  "hookOnlyAssessment": {
+    "useExistingHooks": [
+      "AppPresentationRecorder.hostResult(_:)",
+      "AppPresentationRecorder.completed(_:)"
+    ],
+    "sufficientFor": "Observing actual returned Host effect/result identities and completed runs.",
+    "insufficientFor": "A pre-run pending rejection has no completion/result hook; a caught reverse-date-path exception may leave a pending entry; Host nativeFailure alone does not preserve the original native outcome."
+  },
+  "proposedMinimalDerivative": [
+    "Add a private MainActor bounded diagnostic sink in the existing test file. Explicit opt-in is local to this one original method; other AppPresentationRecorder instances keep a nil/default observer.",
+    "Add optional recorder observation hooks using the existing protocol calls. Do not replace Session/Host callback dictionaries, replay a tool, or alter the recorder's existing live/replay/drained semantics.",
+    "Insert finite phase assignments immediately before/after the existing first and second stream, initial read, reversed-date call, direct cancellation and recovery statements. Preserve every original statement, assertion, loop and await in the same order; remove only inserted spans to recover the original method bytes.",
+    "Beside the existing executeLegacy dispatchedOutcomes.append, retain the actual toolContext.toolCallID, monotonic elapsed time and NativeToolExecutionOutcome. Do not retain arguments, calendar item names, fixture marker, output/error descriptions or raw business payloads.",
+    "Record actual Host event session/run/step/providerCallID/invocationID/resultID/logicalID, effectState and finite result-outcome/error-code enum. Retain completion session/run/outcome with the same scope. These are observations only.",
+    "On an unexpected throw/incomplete method exit, synchronously project the owned row.agentSDKRecordData only if it is within the existing 4MiB record limit and validates against the original conversation/session namespace. Retain only toolCall/hostResultIdentity/toolResult scalar identities and effects, revision, pending-key projection and actual owner.session.isRunning. No canonical mutation and no raw transcript output.",
+    "Emit a bounded failure-only structured record into the existing original unit-test log/artifact route; explicit missing/invalid/truncated fields rather than fabricated completions. Re-throw the original error unchanged; preserve the original negative do/catch semantics.",
+    "Suggested conservative bounds: at most64 in-memory observation rows and64KiB serialized diagnostic output; at most64 relevant persisted metadata rows. No new await, poll, retry, task, timer, permission decision or external collector.",
+    "Freeze the exact insertion/recorder delta, whole-file inverse, original method-statement/assertion/order ledger, nil-observer behavior and original2-minute test bound for root review before any compiler/native run."
+  ],
+  "plannedImpact": {
+    "productionPaths": [],
+    "newTestDefinitions": 0,
+    "originalTestSelectorUnchanged": true,
+    "originalNativeExecutionRequiredForNewObservation": true,
+    "SDKHostReuse": "No fresh reuse or compile credit asserted by this proposal; exact planned file membership must be mechanically checked with the frozen candidate."
+  },
+  "notAuthorizedByThisPacket": [
+    "native execution",
+    "compiler execution",
+    "CI rerun",
+    "production optimization",
+    "permission bypass",
+    "deadline changes",
+    "uncertain/pending relaxation"
+  ]
+}
