@@ -1,0 +1,30 @@
+{
+  "POST": 0,
+  "all10InputsValuesTypesAndOrderExact": true,
+  "boolCount": 5,
+  "exactWholeForwardAndInverse": true,
+  "inputTypes": {
+    "audit_release_resources": "bool",
+    "foreground_proof_run_id": "str",
+    "host_proof_run_id": "str",
+    "native_test_scope": "str",
+    "paired_product_acceptance": "bool",
+    "paired_test_scope": "str",
+    "prepare_miniapps_registration": "bool",
+    "runtime_bundle_artifact_run_id": "str",
+    "signed_release_archives": "bool",
+    "signing_preflight_only": "bool"
+  },
+  "newRef": "codex/hanlin-ns-lifecycle-direction-3bf-20261129",
+  "newRequestBytes": 507,
+  "newRequestSHA256": "575ffbe30c735eb5a0695524b1a8cc2c19c0c08acdc400e17f247ebe4360f5f1",
+  "oldRef": "codex/hanlin-ns-prehome-observation-f639-20261129",
+  "oldRequest": {
+    "bytes": 508,
+    "mode": 420,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-ns-prehome-3bf59bdd-admission-r1/request.json",
+    "sha256": "ff098971cdbfe13eaad79bec6406080a26db3184c6df85d8282ded1115b55efe"
+  },
+  "onlyTypedFieldChanged": "ref",
+  "stringCount": 5
+}

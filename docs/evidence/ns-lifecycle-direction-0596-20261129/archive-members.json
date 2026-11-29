@@ -1,0 +1,380 @@
+{
+  "actual-compiler-evidence.tar.gz": [
+    {
+      "bytes": 6013,
+      "mode": 420,
+      "path": "MANIFEST.json",
+      "sha256": "0759ddddac2d4f28211429f042e7791bd76aa272eea28a16e26dcd9529a7ffba"
+    },
+    {
+      "bytes": 7716,
+      "mode": 420,
+      "path": "execution/admission.json",
+      "sha256": "0fc31d41b3948c7c5bd7741aad2bdd9dbb3c48b63539b871bdb8f1cebd2eaee1"
+    },
+    {
+      "bytes": 2923,
+      "mode": 420,
+      "path": "execution/launch.json",
+      "sha256": "8d3be1b20e278d17b84be077fba98a62fbad3c2e509d625398d889b33a0c87ca"
+    },
+    {
+      "bytes": 2403,
+      "mode": 420,
+      "path": "execution/receipt.json",
+      "sha256": "cb0ae8e98f590dea27c4698f0756ebdc88294784ded939088cc1593253d7c119"
+    },
+    {
+      "bytes": 337,
+      "mode": 420,
+      "path": "execution/remaining-owned-source-processes.json",
+      "sha256": "ca438820048ed28ddecc6cba96d4dbf1d9f92c9f86533f091540606f0ee660d0"
+    },
+    {
+      "bytes": 1327,
+      "mode": 420,
+      "path": "execution/source-after.json",
+      "sha256": "678a4ae2e3cba863198dbbc853617e49b59a3cf4e1e4851f668b01318bea8975"
+    },
+    {
+      "bytes": 273246,
+      "mode": 420,
+      "path": "execution/source-authorities/AI_HLY.xcodeproj/project.pbxproj",
+      "sha256": "d1545319d516eadd1898c53590c7412d3335097ba65c81354efaa478bfc2e1d8"
+    },
+    {
+      "bytes": 5513,
+      "mode": 420,
+      "path": "execution/source-authorities/AI_HLY.xcodeproj/xcshareddata/xcschemes/AI_HLY.xcscheme",
+      "sha256": "1a37dc5e015ee2e29e873f3e6d6035d6e933ec4eb27848c1263e51c9958af480"
+    },
+    {
+      "bytes": 3843,
+      "mode": 420,
+      "path": "execution/source-authorities/AI_HLY.xcodeproj/xcshareddata/xcschemes/HanlinMiniApps.xcscheme",
+      "sha256": "45badd3c80274ccba347b3a511b3a1f889b6a0e9e2adfa53198870cc79eaaad7"
+    },
+    {
+      "bytes": 25273,
+      "mode": 420,
+      "path": "execution/source-authorities/Scripts/CI/IntegrationValidation/project_graph.py",
+      "sha256": "b55b15a969fb438d32f78db491e65ea51d755019d3f2d563e61e1cffe9f9afbd"
+    },
+    {
+      "bytes": 4263,
+      "mode": 420,
+      "path": "execution/source-authorities/Scripts/ProductSplit/extension_inventory.py",
+      "sha256": "969011d17099fada7c7010528579ec8b3a256b8c7bb25fcfd609789e800068a8"
+    },
+    {
+      "bytes": 15644,
+      "mode": 420,
+      "path": "execution/source-authorities/Scripts/ProductSplit/verify_targets.py",
+      "sha256": "7d98c480a0a9866115527277abd093e897671705a6164e86b5952e00093c1602"
+    },
+    {
+      "bytes": 1327,
+      "mode": 420,
+      "path": "execution/source-before.json",
+      "sha256": "678a4ae2e3cba863198dbbc853617e49b59a3cf4e1e4851f668b01318bea8975"
+    },
+    {
+      "bytes": 386593,
+      "mode": 420,
+      "path": "execution/source/HanlinEntrypointSystemSurfaceUITests.swift",
+      "sha256": "0596ba26003b22ebb8552d0dd9503402069c9593d75bc22fc26975684c513b8f"
+    },
+    {
+      "bytes": 679,
+      "mode": 420,
+      "path": "execution/toolchain-before.json",
+      "sha256": "93b89016d1d078a043b7832273cdcfcff359047a5c61c8507005a3b30a237ab0"
+    },
+    {
+      "bytes": 5479,
+      "mode": 420,
+      "path": "execution/typecheck-controller.py",
+      "sha256": "ab563d5f29ded77aeadf5f64e025cc9b4215befab093d34f49c796c247965170"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "path": "execution/typecheck.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "path": "execution/typecheck.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 526,
+      "mode": 420,
+      "path": "preparation/controller-launch.json",
+      "sha256": "51d7e131ce229f0fcdb52d3a8b26708c08615fd6d97cb11ccd680bf2e69f02cf"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "path": "preparation/controller.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2213,
+      "mode": 420,
+      "path": "preparation/controller.stdout",
+      "sha256": "a057ac155a1e438f7302029128223d6e58c2e35e175ea2224e9b306c6e90f5e5"
+    },
+    {
+      "bytes": 1334,
+      "mode": 420,
+      "path": "preparation/derivation.json",
+      "sha256": "86d38af083b1095fd555487d29ef8cf4e15321f9d312724af3b9217c9da34378"
+    },
+    {
+      "bytes": 698,
+      "mode": 420,
+      "path": "preparation/invocation-intent.json",
+      "sha256": "63d8292f63adc75a5906f816ed741cefbffe8331e992bf7db20b7700085abe12"
+    },
+    {
+      "bytes": 1952,
+      "mode": 420,
+      "path": "preparation/mac-materialization-plan.json",
+      "sha256": "12b9099a420db6eb6c30a8d09b45ab5ec05381bd8b023fd848db0cda6ef66259"
+    },
+    {
+      "bytes": 3208,
+      "mode": 420,
+      "path": "preparation/outer-terminal.json",
+      "sha256": "ff248a27d1358adef0d36b2333c049ac7b1297b5dce586418620e2ace1de8ee9"
+    },
+    {
+      "bytes": 4159,
+      "mode": 420,
+      "path": "preparation/preparation.json",
+      "sha256": "031d3e23a75963857e5fe0cfc36a800a984350866968ac4f1d64e81097c277dd"
+    },
+    {
+      "bytes": 3614,
+      "mode": 420,
+      "path": "preparation/proposal-MANIFEST.json",
+      "sha256": "0d78836a11cf440bf4ad5ea890f736c87d2f1db63f23682256b9eee408f84f97"
+    },
+    {
+      "bytes": 4358,
+      "mode": 420,
+      "path": "preparation/root-source-review.json",
+      "sha256": "ac8fcdf5b9c2bd1179808ac30879e8e1d398c95717fa20eb84de21e9f78e6bfc"
+    },
+    {
+      "bytes": 3148,
+      "mode": 420,
+      "path": "preparation/source-input-bindings.json",
+      "sha256": "00ee3bef4a8bc70725191364483e28fa45f535f89d9ba88b1a846bb0f3a15168"
+    },
+    {
+      "bytes": 15777,
+      "mode": 420,
+      "path": "reconciliation.json",
+      "sha256": "f58bf214fee911ee22262ade493a4b934f1087dfc47d2fa815070257262d0ab9"
+    },
+    {
+      "bytes": 4285,
+      "mode": 420,
+      "path": "sentinel-original-job-observation.json",
+      "sha256": "cf29030df3dba0714bbe824889406174498fb52ea4ce550b0abb1a19e3d05097"
+    }
+  ],
+  "allMembersLosslesslyReconstructedAndCompared": true,
+  "candidate-source-evidence.tar.gz": [
+    {
+      "bytes": 3614,
+      "mode": 420,
+      "path": "MANIFEST.json",
+      "sha256": "0d78836a11cf440bf4ad5ea890f736c87d2f1db63f23682256b9eee408f84f97"
+    },
+    {
+      "bytes": 7716,
+      "mode": 420,
+      "path": "admission.json",
+      "sha256": "0fc31d41b3948c7c5bd7741aad2bdd9dbb3c48b63539b871bdb8f1cebd2eaee1"
+    },
+    {
+      "bytes": 385197,
+      "mode": 420,
+      "path": "baseline/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+      "sha256": "b187e1c53bff1873b9bf51500bbdbf592fead39ac892fc5578c8ca7d7647db36"
+    },
+    {
+      "bytes": 7578,
+      "mode": 420,
+      "path": "baseline/admission.json",
+      "sha256": "5a83bbf1387f7372060eaba6ea26538b942393eb9d976a3578f55acdd66cd0d9"
+    },
+    {
+      "bytes": 5480,
+      "mode": 420,
+      "path": "baseline/typecheck-controller.py",
+      "sha256": "8b9628603268cd2b5b86b79560b10a6d40b245ccec05d48dfd06927f9866c68d"
+    },
+    {
+      "bytes": 1334,
+      "mode": 420,
+      "path": "derivation.json",
+      "sha256": "86d38af083b1095fd555487d29ef8cf4e15321f9d312724af3b9217c9da34378"
+    },
+    {
+      "bytes": 1952,
+      "mode": 420,
+      "path": "mac-materialization-plan.json",
+      "sha256": "12b9099a420db6eb6c30a8d09b45ab5ec05381bd8b023fd848db0cda6ef66259"
+    },
+    {
+      "bytes": 1221,
+      "mode": 420,
+      "path": "own-media-normalized/MANIFEST.json",
+      "sha256": "86f5e7ae2d89c8523587547d1f206dac4020d1441d9ac1b83323c2d87489640d"
+    },
+    {
+      "bytes": 14193,
+      "mode": 420,
+      "path": "own-media-normalized/evidence-bindings.json",
+      "sha256": "722d298f716efd281d5af397b38c610c6675dacde7e54c3c1552a426eb3138bf"
+    },
+    {
+      "bytes": 5680,
+      "mode": 420,
+      "path": "own-media-normalized/observations.json",
+      "sha256": "819f19048b401e867e60ca3f6a8727dbbda6204afd7d982c85b833dcdf0dfb72"
+    },
+    {
+      "bytes": 2123,
+      "mode": 420,
+      "path": "own-media-normalized/reconciliation.json",
+      "sha256": "620c934d515b227e3ade41b133e125bb8bc76cb7c3b88c65d63186ab181ca60e"
+    },
+    {
+      "bytes": 726,
+      "mode": 420,
+      "path": "own-media-normalized/retained-normalizer-schema-stop.json",
+      "sha256": "0908e5cbdec0beff2f1a4999b20b38b3d440ca5006aa4b7d536983dfc6bfd483"
+    },
+    {
+      "bytes": 17694,
+      "mode": 420,
+      "path": "own-media-normalized/source-qualification.json",
+      "sha256": "558888420c8de9ffc5b5098ea5abbbd70ec811c407e40765bd12fefc3e9d6faf"
+    },
+    {
+      "bytes": 67242,
+      "mode": 420,
+      "path": "own-media-normalized/view-only-450px.jpg",
+      "sha256": "b6aa816931ed03c628612c385b0aa48885dea13f77867f11d23e05cd054a3ea4"
+    },
+    {
+      "bytes": 14775,
+      "mode": 420,
+      "path": "prepare-source-only.py",
+      "sha256": "f8dc2fcca0d1a488de78a03ab3fd6bbd3465cd453b08f9d3d3992f59a40b1093"
+    },
+    {
+      "bytes": 18059,
+      "mode": 420,
+      "path": "prior-source-admission/compiler-and-ci-attribution.json",
+      "sha256": "f35f193ebd95bb639565a68d603e29a01de311076c92ce7668e743b2a3dead34"
+    },
+    {
+      "bytes": 13955,
+      "mode": 420,
+      "path": "prior-source-admission/original-plan-and-methods.json",
+      "sha256": "060455a25f78b6b2b720bfccfd4254e219a518920d65a3f75c5b34f10e001505"
+    },
+    {
+      "bytes": 25533,
+      "mode": 420,
+      "path": "qualification.json",
+      "sha256": "f4fdf30f86fe7fa33f354f04c879451dc6d32a20fb473ae7c343c5b92cef1029"
+    },
+    {
+      "bytes": 4358,
+      "mode": 420,
+      "path": "root-source-compiler-release.json",
+      "sha256": "ac8fcdf5b9c2bd1179808ac30879e8e1d398c95717fa20eb84de21e9f78e6bfc"
+    },
+    {
+      "bytes": 273246,
+      "mode": 420,
+      "path": "source-authorities/AI_HLY.xcodeproj/project.pbxproj",
+      "sha256": "d1545319d516eadd1898c53590c7412d3335097ba65c81354efaa478bfc2e1d8"
+    },
+    {
+      "bytes": 5513,
+      "mode": 420,
+      "path": "source-authorities/AI_HLY.xcodeproj/xcshareddata/xcschemes/AI_HLY.xcscheme",
+      "sha256": "1a37dc5e015ee2e29e873f3e6d6035d6e933ec4eb27848c1263e51c9958af480"
+    },
+    {
+      "bytes": 3843,
+      "mode": 420,
+      "path": "source-authorities/AI_HLY.xcodeproj/xcshareddata/xcschemes/HanlinMiniApps.xcscheme",
+      "sha256": "45badd3c80274ccba347b3a511b3a1f889b6a0e9e2adfa53198870cc79eaaad7"
+    },
+    {
+      "bytes": 25273,
+      "mode": 420,
+      "path": "source-authorities/Scripts/CI/IntegrationValidation/project_graph.py",
+      "sha256": "b55b15a969fb438d32f78db491e65ea51d755019d3f2d563e61e1cffe9f9afbd"
+    },
+    {
+      "bytes": 4263,
+      "mode": 420,
+      "path": "source-authorities/Scripts/ProductSplit/extension_inventory.py",
+      "sha256": "969011d17099fada7c7010528579ec8b3a256b8c7bb25fcfd609789e800068a8"
+    },
+    {
+      "bytes": 15644,
+      "mode": 420,
+      "path": "source-authorities/Scripts/ProductSplit/verify_targets.py",
+      "sha256": "7d98c480a0a9866115527277abd093e897671705a6164e86b5952e00093c1602"
+    },
+    {
+      "bytes": 3148,
+      "mode": 420,
+      "path": "source-input-bindings.json",
+      "sha256": "00ee3bef4a8bc70725191364483e28fa45f535f89d9ba88b1a846bb0f3a15168"
+    },
+    {
+      "bytes": 2203,
+      "mode": 420,
+      "path": "source.patch",
+      "sha256": "ce01086a178ee998751a0c260cc35ac95b329537df81e99d9ef3083b4df377cc"
+    },
+    {
+      "bytes": 386593,
+      "mode": 420,
+      "path": "source/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+      "sha256": "0596ba26003b22ebb8552d0dd9503402069c9593d75bc22fc26975684c513b8f"
+    },
+    {
+      "bytes": 5479,
+      "mode": 420,
+      "path": "typecheck-controller.py",
+      "sha256": "ab563d5f29ded77aeadf5f64e025cc9b4215befab093d34f49c796c247965170"
+    }
+  ],
+  "noOriginalDeletedOrMutated": true,
+  "originalRawAXPNGRemainAtOwnSourcePaths": [
+    {
+      "bytes": 23339,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-ns-prehome-3bf59bdd-visibility-failure-media-r1/selected-core-r1/nativescript/artifact-selected-members/F401B29A-081E-4406-90E0-4B5BD4CFF11A.txt",
+      "sha256": "1a051bd8167bf9fce03de4138d648eb134c7f193237825674404e935c338eb3f"
+    },
+    {
+      "bytes": 358197,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-ns-prehome-3bf59bdd-visibility-failure-media-r1/selected-core-r1/nativescript/artifact-selected-members/0283D158-0581-4D18-ADF6-7E52D2CA0EE2.png",
+      "sha256": "9852833ac3367d0598c74fa702dc27a92c5c3966675d867e784935fd510494ae"
+    }
+  ]
+}

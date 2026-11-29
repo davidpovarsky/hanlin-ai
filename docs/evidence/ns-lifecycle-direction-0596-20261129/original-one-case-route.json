@@ -1,0 +1,950 @@
+{
+  "allOriginalCapsUnchanged": true,
+  "currentProspectiveSourceCommit": null,
+  "freshSourcePublicationAndControllerReleaseRequired": true,
+  "inputTypes": {
+    "audit_release_resources": "bool",
+    "foreground_proof_run_id": "str",
+    "host_proof_run_id": "str",
+    "native_test_scope": "str",
+    "paired_product_acceptance": "bool",
+    "paired_test_scope": "str",
+    "prepare_miniapps_registration": "bool",
+    "runtime_bundle_artifact_run_id": "str",
+    "signed_release_archives": "bool",
+    "signing_preflight_only": "bool"
+  },
+  "original97GatesRetainedForFutureDerivative": [
+    {
+      "bytes": 3239,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-editor-093c5e34-source-admission-r1/admission.json",
+      "sha256": "0c5eab10a9397a2f4d157cdbecb012fd7dc4293a3f799e4a18f61681c41df847"
+    },
+    {
+      "bytes": 2160,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-editor-093c5e34-integration-r1/receipt.json",
+      "sha256": "5cc9225f2143c9670131cd7159bbddcf6d7c1a8016637ca88158ce1a0aa85a93"
+    },
+    {
+      "bytes": 3355,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-editor-prefix-files-source-review-r1/receipt.json",
+      "sha256": "dd57feefaa04183638e900e1b82177368236ff79fb10c8ee96311030adad99ed"
+    },
+    {
+      "bytes": 3704,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-editor-remaining-source-release-r1/receipt.json",
+      "sha256": "2fb9d61260240592f2e6370176e31921f41767c8e731f5426a61bd176cebea33"
+    },
+    {
+      "bytes": 1028,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-editor093-original-ci-terminal-review-r1/receipt.json",
+      "sha256": "349d70862eb7bc27d0c8c711f777cd68ba96dfe0965d0572733dc2fd6fd42921"
+    },
+    {
+      "bytes": 1167,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-editor093-source-publication-r1/receipt.json",
+      "sha256": "55c9fd7205c86938e51eec861ba5a9143b65b9c4475e4fed2a9f05d2a2702f29"
+    },
+    {
+      "bytes": 4415,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/editor093-sdk-host-reuse-qualification-r1/qualification.json",
+      "sha256": "5e999552e4ee70f3d918a78ce8d54c9ba55af4481fe6fe02e0d34af02c8726c6"
+    },
+    {
+      "bytes": 2465,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/editor-ui-typecheck-093c5e34-terminal-r1/receipt.json",
+      "sha256": "12a59bc86eba91de6e1ed28c71e575c2ddf8eb2c7359563871693c927034a640"
+    },
+    {
+      "bytes": 3531,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/original-ci-editor-093c5e34-20261129/qualification.json",
+      "sha256": "0835788645ce87ff6f96995af73daea72eb942f72fae45a9905d503ac192c54a"
+    },
+    {
+      "bytes": 3344,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-foreign46209370538-positive-step-scope-r1/receipt.json",
+      "sha256": "e57073532efabe0868d0814174683d7b0703c5bebfcea7679fafbb3fd85fdb26"
+    },
+    {
+      "bytes": 3595,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-foreign46209370538-positive-step-peer-review-r1/receipt.json",
+      "sha256": "d72cc3d4fc2fc654519d366e4f6110be2931d4b39ad35cdb12cfeebf1631a0d1"
+    },
+    {
+      "bytes": 3472,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-ns867-positive-scope-controller-r2-review-r1/receipt.json",
+      "sha256": "43fc0b25e1a1d0d1d8645de2ecc760b0a7fe21db148ab3ecbb5c2254d35a44e5"
+    },
+    {
+      "bytes": 2356,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/editor093-process-observer-terminal-r1/attempt/receipt.json",
+      "sha256": "d4fa5555426012eab644c1a90baf9543ff374a7ecd64640744cb58fe472747bc"
+    },
+    {
+      "bytes": 4169,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/editor093-process-observer-terminal-r1/reconciliation.json",
+      "sha256": "8b02324386bedb23a11a17ade1e9041edbf860a402887a7f90e864137ad5f1ac"
+    },
+    {
+      "bytes": 6579,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/editor093-process-observer-terminal-r1/MANIFEST.json",
+      "sha256": "0aa3a6c188533c97c220f42b5189c6fc457c0b17976c05939dfebfcbd33f0fbc"
+    },
+    {
+      "bytes": 6647,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-shortcuts-expand-c1f-source-publication-r1/receipt.json",
+      "sha256": "2be0fcdddc6085f5203403ca7b901aa3a7455c909e36640b0396f692b79670dd"
+    },
+    {
+      "bytes": 90027,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-shortcuts-expand-c1f3941f-integration-r1/receipt.json",
+      "sha256": "bccc03e5508b6c9794558db6ceb297e3fbefda066bad6f951dc885ed70f68f40"
+    },
+    {
+      "bytes": 2816,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-shortcuts-initial-expand-source-review-r1/receipt.json",
+      "sha256": "8a97eb126c61225a2c68896c4cdbf91b65ed8a23bc1b57196a016fcdbd1945ae"
+    },
+    {
+      "bytes": 5846,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-shortcuts-expand-whole52-compiler-review-r1/receipt.json",
+      "sha256": "55f9f9edcebe03e91172c578010b37871ddc3cade2ca2e55af2578b0726e590b"
+    },
+    {
+      "bytes": 2357,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/shortcuts-initial-expand-ui-typecheck-015b4e9f-terminal-r1/attempt/receipt.json",
+      "sha256": "15a2385a27b684c5910afb3d7423627767233458db53b5d3017fbdfd65a4468a"
+    },
+    {
+      "bytes": 4750,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/shortcuts-initial-expand-ui-typecheck-015b4e9f-terminal-r1/reconciliation.json",
+      "sha256": "d65c347af9400fb834fcd69d8e7b0280044db9ea6329de4a7b6e71603d0f38e6"
+    },
+    {
+      "bytes": 3184,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/original-ci-c1f3941f-20261129/qualification.json",
+      "sha256": "5396d164e733838ab36d5184105624167a0691d1efa69a4560dc859efc8ced66"
+    },
+    {
+      "bytes": 2791,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/original-ci-c1f3941f-20261129/MANIFEST.json",
+      "sha256": "432f51b811141e8e407d948afba04caf9eb7991c8cbbd8c234668e2ca44a5973"
+    },
+    {
+      "bytes": 2323,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/original-ci-c1f3941f-20261129/receipt.json",
+      "sha256": "1dd234089cf389f13cf334d4f781985a91fc7a50599b1497337792127e100ee3"
+    },
+    {
+      "bytes": 2953,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-editor-c1f3941f-concrete-dispatch-review-r1/receipt.json",
+      "sha256": "2d96b41b4b0843082a1d06c94f4e128b55f649abd257034444853aa6ddc2e80c"
+    },
+    {
+      "bytes": 2437,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-c1f-original-ci-terminal-review-r1/receipt.json",
+      "sha256": "1c194756fdcdaf23b0ccc09cc9dbff26a115d2302c6689ed80b19716e2011079"
+    },
+    {
+      "bytes": 3147,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-three-ce39-new-terminal-cores-r1/reconciliation.json",
+      "sha256": "0d88e0f3528b05b55cbaa2d51ae604b2d226a9d4dbe779842f9853234d949579"
+    },
+    {
+      "bytes": 1002,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-three-ce39-new-terminal-cores-r1/MANIFEST.json",
+      "sha256": "c97782c96072591bea2469c70d121e329876b2bf0af790b2da024e1822912c50"
+    },
+    {
+      "bytes": 6566,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-three-ce39-own-media-handoff-r1/reconciliation.json",
+      "sha256": "53948ed333a17f25f091e96ffd5b3bc12cde43d9b88de06d9361e986cdc5568a"
+    },
+    {
+      "bytes": 819,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-three-ce39-own-media-handoff-r1/MANIFEST.json",
+      "sha256": "dacbc8d0aa252b31a86c7deb6fdefecda02aefbb8959ec5201f003303ecda23e"
+    },
+    {
+      "bytes": 6240,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-concurrency-c1f3941f-source-admission-r1/admission.json",
+      "sha256": "ef3f46ea8aee0fbdba2a62ac08954bc41550c3c861234d305d18d5d6b6dc156e"
+    },
+    {
+      "bytes": 1532,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-concurrency-c1f3941f-source-admission-r1/MANIFEST.json",
+      "sha256": "a3b42113a8cbfd89af4dbc2be0dc7886546c4914de93d83c159e8ea79ec4b697"
+    },
+    {
+      "bytes": 1247,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-editor-c1f3941f-dispatch-r1/miniapp_studio_editor_os/run-binding.json",
+      "sha256": "7497b239e2972e7d2045a48e5f09aba8466463601ff174c6c5473f9594005372"
+    },
+    {
+      "bytes": 8925,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-widget-state-observation-publication-r1/receipt.json",
+      "sha256": "c225b956a8ecf3934f24c266b1a94b0829619927cd5ebf802a82be635b378671"
+    },
+    {
+      "bytes": 1622,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-widget-state-observation-branch-r1/receipt.json",
+      "sha256": "d7d978f5287996e0ed9c134a2d64db37714dab219860cb5525d161dacf369b6b"
+    },
+    {
+      "bytes": 73470,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-widget-state-observation-controls-commit-r1/receipt.json",
+      "sha256": "666824c147a802fb83619e3f32edbf3f36ed4c9a4e0f017dae45b39641eed3d0"
+    },
+    {
+      "bytes": 6503,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-widget-state-observation-focused-ci-r1/root-qualification.json",
+      "sha256": "8964fe0d75fda57d6272ea9e8ab3543ff6f358b3fc35edc90bf68820c1b612be"
+    },
+    {
+      "bytes": 2037,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-widget-state-observation-focused-ci-r1/receipt.json",
+      "sha256": "81f052cf9a7cccfcb0d62cbd33aac8a491259817f25fe927a2fe124d2c18dd45"
+    },
+    {
+      "bytes": 1719,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-widget-state-observation-focused-ci-r1/MANIFEST.json",
+      "sha256": "ca19fab1b08bc06b1b1b16dd465ecf367681549200391daf5a10b9cf0970a1fc"
+    },
+    {
+      "bytes": 2033,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-state-rejected-transition-independent-review-r2/independent-review.json",
+      "sha256": "669fc7568c9056efda8003dec56c93a513450d1d41b221ce43c81d73bc6dd0bf"
+    },
+    {
+      "bytes": 981,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/widget-state-rejected-transition-observation-c1f-r2/MANIFEST.json",
+      "sha256": "2f37bacff7b8ad7fc92c824b0365d0426b2e2e677547b2adaccde0641c0daa93"
+    },
+    {
+      "bytes": 7102,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-widget-state-ce39fe41-terminal-r1/normalized-terminal-r1/reconciliation.json",
+      "sha256": "893365e60c9d05678033d707146caa6e118e1d95b96676129cb40c21d58ed509"
+    },
+    {
+      "bytes": 363,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-widget-state-ce39fe41-terminal-r1/normalized-terminal-r1/MANIFEST.json",
+      "sha256": "d7b1490ad26673ccf98a09005b9d0caf42d7021b886e2f69cad35b848509ad5b"
+    },
+    {
+      "bytes": 2737,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-widget-state-ce39fe41-terminal-r1/actual-source-fixture-qualification-r3/receipt.json",
+      "sha256": "87d141e4dc475c932a06b0bb714898e2a667275e9342254163a4abe4d22d911b"
+    },
+    {
+      "bytes": 947,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-widget-state-ce39fe41-terminal-r1/actual-source-fixture-qualification-r3/MANIFEST.json",
+      "sha256": "0f25544bdfc5ada85639a4c87a55cb16654df3c8b042048b35973388f1803686"
+    },
+    {
+      "bytes": 5536,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-widget-state-observation-1fc20d73-source-admission-r1/admission.json",
+      "sha256": "4ba9a1a4c379ebb1e434d87e8aefa1dfc86b41ff8be9bdded496fb42738c1be2"
+    },
+    {
+      "bytes": 1829,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-widget-state-observation-1fc20d73-source-admission-r1/MANIFEST.json",
+      "sha256": "156051c25aed9eb0ced9c4ea6da89328cf76c58769bf411d6d8ff67d01370b68"
+    },
+    {
+      "bytes": 4746,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-concurrency-c1f3941f-concrete-source-review-r1/receipt.json",
+      "sha256": "16e890e2bf55ddd8c983bf18999cf47b9ab1e936d5c1c1b33b5089795c015dcc"
+    },
+    {
+      "bytes": 1261,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-concurrency-c1f3941f-dispatch-r1/miniapp_shortcut_concurrency_os/run-binding.json",
+      "sha256": "84bc1764f54f448fc3084edb5e4b78c6bcbe459720328c80d9ae61de29f7a0a4"
+    },
+    {
+      "bytes": 7170,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-appearance9723-publication-r1/receipt.json",
+      "sha256": "1255df51b91b1e4f8ebe270b1944c1f94dcace5e224e893bd8197dfa987658bf"
+    },
+    {
+      "bytes": 1541,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-appearance9723-compiler-terminal-review-r1/receipt.json",
+      "sha256": "6c9ef8882a11d4f1788cebe12cf3a88fed21d72a83985d09f2ac1f7ae2ff397f"
+    },
+    {
+      "bytes": 1268,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-required-native-ce39fe41-dispatch-r1/miniapp_widget_appearance_controls_os/run-binding.json",
+      "sha256": "777a8af1ac16bfe9864e906f9bb0e59057c60760ee12658e05ee9f0d5d5940ea"
+    },
+    {
+      "bytes": 2397,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-appearance-customize-window-5583c86f-source-admission-r1/actual-compiler-receipt.json",
+      "sha256": "e226e9e86cf793f7d0190c815ccc60988df369a8b7c9a959d855e001367ef658"
+    },
+    {
+      "bytes": 1541,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-appearance-customize-window-5583c86f-source-admission-r1/root-compiler-review.json",
+      "sha256": "6c9ef8882a11d4f1788cebe12cf3a88fed21d72a83985d09f2ac1f7ae2ff397f"
+    },
+    {
+      "bytes": 6291,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-appearance-customize-window-5583c86f-source-admission-r1/root-source-review.json",
+      "sha256": "ab243dae935c3151764d3dfb27daba1c11778fbed350cf4127d90f9311011014"
+    },
+    {
+      "bytes": 1327,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-appearance-customize-window-5583c86f-source-admission-r1/compiler-source-before.json",
+      "sha256": "eeb211b1ce0a53fecbe2a71850bb3a9e1082fd3c5d88038a021f0205132d56d9"
+    },
+    {
+      "bytes": 1327,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-appearance-customize-window-5583c86f-source-admission-r1/compiler-source-after.json",
+      "sha256": "eeb211b1ce0a53fecbe2a71850bb3a9e1082fd3c5d88038a021f0205132d56d9"
+    },
+    {
+      "bytes": 5261,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-appearance-customize-window-5583c86f-source-admission-r1/admission.json",
+      "sha256": "8ee535be174fb1a7141630ff39d823205944b71b7a4461f85aed55f038c67710"
+    },
+    {
+      "bytes": 2611,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-appearance-customize-window-5583c86f-source-admission-r1/MANIFEST.json",
+      "sha256": "f35c2eea9f49b74a2e6d7e449863887226bd58443ffaadf95ccdfe0fddb1b890"
+    },
+    {
+      "bytes": 5527,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-widget-state-1fc-concrete-source-review-r1/receipt.json",
+      "sha256": "e1bbe0d49e6e6d606cb07bceb95d542abf537d1f7a592357ecf29ef0a54ec02d"
+    },
+    {
+      "bytes": 1259,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-widget-state-observation-1fc20d73-dispatch-r1/miniapp_widget_state_os/run-binding.json",
+      "sha256": "412b1ee18c2abe7707aab6155cf1777adc8080b6c92b5f00f5bbc3108b908a64"
+    },
+    {
+      "bytes": 5853,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-activity-replay-viewport-source-controls-review-r1/receipt.json",
+      "sha256": "2b8126a747a50becdb071f75d709760a5cf0b736a71570620eb251fb0596181b"
+    },
+    {
+      "bytes": 2338,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-activity-viewport-compiler-terminal-review-r1/receipt.json",
+      "sha256": "07d31bb70189a8de155eebd28c6603805800031fe17bad31d38c4c4f149164e6"
+    },
+    {
+      "bytes": 7810,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-activity-migration-isolated-publication-r1/receipt.json",
+      "sha256": "bb0450ba0d1b7ce190adb721d7bf28bc4d705f927498b5f232e19a2fd436134d"
+    },
+    {
+      "bytes": 4246,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-activity-replay-viewport-c1f-composition-r1/compiler-source-qualification-r1.json",
+      "sha256": "a09d68ba03aadf8343c806739cd482c81481a8672cd1bc74aa6cc612238c685b"
+    },
+    {
+      "bytes": 2462,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-activity-replay-viewport-c1f-composition-r1/proof-seal-r1/receipt.json",
+      "sha256": "5e37aaa3ae4f8f4d94d85c764eab7276576a63df42b96087b9490a5b0e0e99be"
+    },
+    {
+      "bytes": 2392,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/activity-control-viewport-f8dceaa4-whole52-terminal-r1/execution/receipt.json",
+      "sha256": "ab6029728f5db09d8337eae74916eb943f9242563051c95b8e0ae0be959e330f"
+    },
+    {
+      "bytes": 9081,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/activity-control-viewport-f8dceaa4-whole52-terminal-r1/MANIFEST.json",
+      "sha256": "7dfcf7ae258e84fd761825ef50f180721ed080d1ff92ed15880704a20e7e7044"
+    },
+    {
+      "bytes": 3325,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-activity-prepared-replay-c1f3941f-r1/focused-controls-r1/receipt.json",
+      "sha256": "fd257a874cd1350bc186eca576c3f2a07df42e263c1ae33eadf6c26ce21ab871"
+    },
+    {
+      "bytes": 8852,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-activity-prepared-replay-c1f3941f-r1/focused-controls-r1/reconciliation.json",
+      "sha256": "f6ecc1f43d6f1c7876ece7bffad8319e6498fa5ad933e8a392ff53fe2c547874"
+    },
+    {
+      "bytes": 1990,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-activity-prepared-replay-c1f3941f-r1/focused-controls-r1/MANIFEST.json",
+      "sha256": "8b1fb8e89ad3ba6a72a7251dc59c7d2f221f1fd6ea5c439f268ec850bb0c5424"
+    },
+    {
+      "bytes": 3603,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-ns-import-diagnostic-867c9497-terminal-r1/normalized-core-r1/reconciliation.json",
+      "sha256": "8fa764812565a271122650ae8d89fa14ad35741863437c8e7f6af10dfd7d6885"
+    },
+    {
+      "bytes": 5223,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-ns867-prepared-request-replay-diagnosis-r1/diagnosis.json",
+      "sha256": "ad3e76f9f516b0aa94ce8600bacb55418b3908fa64aa666339e4cdcaa448ebc5"
+    },
+    {
+      "bytes": 1652,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-activity-control-viewport-c1f3941f-r1/scope-metadata-correction-r1.json",
+      "sha256": "168e506558f048acb90b0518e60e5fc5c6cc52f3356037a1eab8658c483453ce"
+    },
+    {
+      "bytes": 1648,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-native-lifecycle-f6394cd0-admission-r1/MANIFEST.json",
+      "sha256": "3f4ef8d6c78ff9593fe0406964d2573d2f6cb357bc4496fd91873d754e452ca1"
+    },
+    {
+      "bytes": 9935,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-native-lifecycle-f6394cd0-admission-r1/admission.json",
+      "sha256": "59c89b8e41ef8cfe2acc0ea9c5bd5f84ca4d9fd18fcdc0a0e6a7e1c2ec79f4a9"
+    },
+    {
+      "bytes": 9386,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-appearance5583-concrete-source-review-r1/receipt.json",
+      "sha256": "d97c0e11469967e63535c5cecc9980244b054d80083c23f0c14cd368f4336b24"
+    },
+    {
+      "bytes": 3991,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-ns-f639-concrete-dispatch-review-r1/receipt.json",
+      "sha256": "16edf7ed18e9d32a8c9d3f1b4fdd44bab81ebe940a9ddf5312faa09b6c2a6063"
+    },
+    {
+      "bytes": 11254,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-native-lifecycle-f6394cd0-dispatch-r1/preflight-stop-r1.json",
+      "sha256": "5a0842339511959463b4efc8caac51ce56fb2546a94aae43ac085bd9e995ad73"
+    },
+    {
+      "bytes": 2024,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-foreign46245006027-scope-qualification-r1/qualification.json",
+      "sha256": "e4e19ab7c967fc6ad9830eeff675abe4e05fcc173e05a5f3f2e719fb84c15e9c"
+    },
+    {
+      "bytes": 3277,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-ns-f639-fresh-continuation-review-r2/receipt.json",
+      "sha256": "d178fe33dcc0c6a5d970288061fc822daaa6a25abfbcbd1323ab8d9a368c02a0"
+    },
+    {
+      "bytes": 2206,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-nativescript-f639-terminal-review-r1/receipt.json",
+      "sha256": "43d1b9c015514d1317d1faae7d1e4c835c3113712e136274d091a6bd711bb3bc"
+    },
+    {
+      "bytes": 2170,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-native-lifecycle-f6394cd0-terminal-r1/normalized-terminal-r1/reconciliation.json",
+      "sha256": "709b770081ef994dfd831ade8d6b524f4f5186478966a5b9e204e29872857ad1"
+    },
+    {
+      "bytes": 693,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-native-lifecycle-f6394cd0-terminal-r1/app-split-index-r1/selected-media-qualified-r1/MANIFEST.json",
+      "sha256": "93dc4f951b2ac459c01dfb2d31ae30fbc6b50294d5b10e618550f1cc648bd724"
+    },
+    {
+      "bytes": 4812,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-native-lifecycle-f6394cd0-terminal-r1/app-split-index-r1/selected-media-qualified-r1/reconciliation.json",
+      "sha256": "ab8aa0dfacda9fdda38d93c5dfe26bf37278d522eb18fdf80cf7d283c46b2702"
+    },
+    {
+      "bytes": 3460,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-ns-f639-prehome-observation-source-review-r1/receipt.json",
+      "sha256": "2e8ed23188d4322af8b1c804dba79d854f204c759d3058a8b2969708db5eccb5"
+    },
+    {
+      "bytes": 3289,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-ns-lifecycle-prehome-capture-f6394cd0-candidate-r1/MANIFEST.json",
+      "sha256": "23dc79607e7ae429f941a6f4034278d1669ddfbfe88f0f54d62cef7f7052537c"
+    },
+    {
+      "bytes": 5472,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-ns-prehome-compiler-ci-proof-seal-r1/receipt.json",
+      "sha256": "3c5b968e749fdb1554e1df52f5cb33d31d04691e555c849625f7b1242efc3ded"
+    },
+    {
+      "bytes": 5944,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-ns-prehome-compiler-ci-proof-seal-r1/MANIFEST.json",
+      "sha256": "9d09a6fa66f9110d4b9eae032452440185da7e8a656638163aa57b44df92351c"
+    },
+    {
+      "bytes": 13323,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/ns-prehome-observation-ui-typecheck-e57757e4-terminal-r1/MANIFEST.json",
+      "sha256": "30cc08b09966a6e036e91a7fa2d42b817d9618773c6e4c56698839c1a4af82a2"
+    },
+    {
+      "bytes": 2354,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/ns-prehome-observation-ui-typecheck-e57757e4-terminal-r1/execution/receipt.json",
+      "sha256": "16328dd47284348a333b2745537005e6c392cc0efb09649d898f80f186101767"
+    },
+    {
+      "bytes": 1201,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-ns-prehome-e577-compiler-terminal-review-r1/receipt.json",
+      "sha256": "cf8f11062deb5530b4f495bb69dc16d7c6a556d93b0bd9c06940c61625ba64d4"
+    },
+    {
+      "bytes": 5071,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-ns-prehome-publication-preflight-r1/receipt.json",
+      "sha256": "627aee66474baae36ff98f76c9791025b07456db3566a2519ed81ed0e87b16e2"
+    },
+    {
+      "bytes": 2044,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-ns-prehome-3bf59bdd-admission-r1/MANIFEST.json",
+      "sha256": "b0190dbaccc92274c7f5363f350aabadc324bd247cb50b3012bb44c4f545a307"
+    },
+    {
+      "bytes": 11627,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-ns-prehome-3bf59bdd-admission-r1/admission.json",
+      "sha256": "f0447250f20d927abb7dc4b3b69450b09ff8d1f8755f6b4704c307a5931c90c3"
+    },
+    {
+      "bytes": 1388,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-ns-prehome3bf-publication-r1/receipt.json",
+      "sha256": "364d7cde16d3f1f636d28e69edf5c2a982f6fa3af0a20c88915a221d112a4e9a"
+    },
+    {
+      "bytes": 4166,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-ns3bf-concrete-native-release-r1/receipt.json",
+      "sha256": "c347054d274a3063a8856b3bd2ba73988c8bc2dce7e3017be29d7b27f9444040"
+    }
+  ],
+  "originalActivatedContract": {
+    "bytes": 33496,
+    "mode": 420,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-ns-prehome-3bf59bdd-dispatch-r1/dispatch-contract.json",
+    "sha256": "ca92ec81636e2346026406e88ef6d68d85dc193ac87e652a62cb5690d90c050d"
+  },
+  "originalAdmission": {
+    "bytes": 11627,
+    "mode": 420,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-ns-prehome-3bf59bdd-admission-r1/admission.json",
+    "sha256": "f0447250f20d927abb7dc4b3b69450b09ff8d1f8755f6b4704c307a5931c90c3"
+  },
+  "originalControllerManifest": {
+    "bytes": 1940,
+    "mode": 420,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-ns-prehome-3bf59bdd-controller-candidate-r1/MANIFEST.json",
+    "sha256": "1ff5c908fd0414f0c11191116332852afa2b23b3fadec9f7ad260a2e82653448"
+  },
+  "originalPlanAndMethods": {
+    "actualRunnerGit": {
+      "bytes": 123158,
+      "gitObject": "cc704a7cee2302a15ef3b0b00824dddceec9fdf2",
+      "mode": "100644",
+      "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+      "sha256": "d13dd6305374a9bfa585d5eaabdbee6ab48c64a4dee708d1b233a83b70dded95",
+      "type": "blob"
+    },
+    "all52OriginalTestSpans": [
+      {
+        "bytes": 8895,
+        "f639BytesEqual": true,
+        "name": "testMiniAppsSystemAppearanceControlsExposeRestorableNativeBaseline",
+        "sha256": "94f272c49cc3cbd7813998f84866fadae2d124063d1f7e0e981c216a31442439"
+      },
+      {
+        "bytes": 93,
+        "f639BytesEqual": true,
+        "name": "testExpoPlacedWidgetInvokesAllFiveRuntimes",
+        "sha256": "a339280b3adf81a7e8ddf9488bc8e4a4742780ce1e969d9543f5f6ce7b3704e7"
+      },
+      {
+        "bytes": 109,
+        "f639BytesEqual": true,
+        "name": "testNativeScriptPlacedWidgetInvokesAllFiveRuntimes",
+        "sha256": "f4543c25185b8c1ff3e6880d3f16f7824261867b17f3220285fc3fc3fba73419"
+      },
+      {
+        "bytes": 99,
+        "f639BytesEqual": true,
+        "name": "testExpoLiveActivityInvokesAllFiveRuntimes",
+        "sha256": "56917a318c72c1d42bfc8e72129c38c8d0f1ce5817c1a2cbcf396cd6443ebc19"
+      },
+      {
+        "bytes": 115,
+        "f639BytesEqual": true,
+        "name": "testNativeScriptLiveActivityInvokesAllFiveRuntimes",
+        "sha256": "21fe9a429a32d06ffa4b52ebfd17995c4d8b93d9e69c07cb8d725c65eeba983c"
+      },
+      {
+        "bytes": 92,
+        "f639BytesEqual": true,
+        "name": "testExpoShortcutInvokesAllFiveRuntimes",
+        "sha256": "62b0dbb0973f5be3753db6442bde96103c2e9adb6257f450151c921c51483ee0"
+      },
+      {
+        "bytes": 108,
+        "f639BytesEqual": true,
+        "name": "testNativeScriptShortcutInvokesAllFiveRuntimes",
+        "sha256": "c0c8edfde73e324a03c280649e591c84146e8b435c2d139771a6febbfb344edd"
+      },
+      {
+        "bytes": 91,
+        "f639BytesEqual": true,
+        "name": "testExpoSystemShareInvokesAllFiveRuntimes",
+        "sha256": "c171fa3e08db692c366ac04a6f1c0fd3572ead2a592ed23e6974eeb3225fc44f"
+      },
+      {
+        "bytes": 107,
+        "f639BytesEqual": true,
+        "name": "testNativeScriptSystemShareInvokesAllFiveRuntimes",
+        "sha256": "7b1cabe97334b330e355e93cee90d96eb7e510612a9c101905f492e782ed4a4b"
+      },
+      {
+        "bytes": 103,
+        "f639BytesEqual": true,
+        "name": "testExpoSystemTranslationInvokesAllFiveRuntimes",
+        "sha256": "f54186b5d29334c7fa6ec6ab27ec11809d47e04965b541dd1756e207db78edf6"
+      },
+      {
+        "bytes": 121,
+        "f639BytesEqual": true,
+        "name": "testNativeScriptSystemTranslationInvokesAllFiveRuntimes",
+        "sha256": "c886610313f2584232ccbd022008ba0f6832cd2cb572b8707fcc2aae94383eae"
+      },
+      {
+        "bytes": 150,
+        "f639BytesEqual": true,
+        "name": "testExpoRunMiniAppActionSavedBackgroundReturnsTypedResult",
+        "sha256": "8c37973631f1b592a10d0fb7cedc44c004cf693275ebce0dfca734cc196b93eb"
+      },
+      {
+        "bytes": 166,
+        "f639BytesEqual": true,
+        "name": "testNativeScriptRunMiniAppActionSavedBackgroundReturnsTypedResult",
+        "sha256": "0b7b72bc06e0e38a17b93666220cbe3664b54f248804e8ec22ffffa675147ed3"
+      },
+      {
+        "bytes": 149,
+        "f639BytesEqual": true,
+        "name": "testExpoRunMiniAppActionSavedForegroundReturnsTypedResult",
+        "sha256": "0a92b592c0239fb99d6c81b35e804187c371b4c14890343c676f5a82c7604ec0"
+      },
+      {
+        "bytes": 167,
+        "f639BytesEqual": true,
+        "name": "testNativeScriptRunMiniAppActionSavedForegroundReturnsTypedResult",
+        "sha256": "0325329f23a56790dd1ea99a6cb64e9a8a432e558f35fda98cbedc6b4283c59a"
+      },
+      {
+        "bytes": 6771,
+        "f639BytesEqual": true,
+        "name": "testMiniAppsPlacedWidgetRetainsLastGoodAfterRealFailureAndRecovers",
+        "sha256": "dc0e242f5e482780c84ce96d6cd57501eb3fa0a9c69e54435f2afcdf72d99ebf"
+      },
+      {
+        "bytes": 6874,
+        "f639BytesEqual": true,
+        "name": "testMiniAppsPlacedWidgetToggleKeepsIndependentInstanceState",
+        "sha256": "f4ceac06e53c493e62387c82504d6638a109a954c13f4a794259cfc82e08f4e2"
+      },
+      {
+        "bytes": 5529,
+        "f639BytesEqual": true,
+        "name": "testMiniAppsPlacedWidgetToggleVoiceOverAnnouncesAndSetsBothValues",
+        "sha256": "651683dfc29fb72d3a76b9772b2da5be09c672a75f711fa617c56884b826309c"
+      },
+      {
+        "bytes": 10400,
+        "f639BytesEqual": true,
+        "name": "testMiniAppsLargeWidgetComponentsTrackActualNativeState",
+        "sha256": "3316b7ff186bcf1e73e477d5f6d4d84d417de76dc3363e761f9650bb005e01c3"
+      },
+      {
+        "bytes": 12715,
+        "f639BytesEqual": true,
+        "name": "testMiniAppsMediumWidgetNativeControlsStayVisibleAcrossStateAndRotation",
+        "sha256": "39697bb2a22e28065aaf317c86e2802a98dbd979583d1ad924d3a40a3f2b196d"
+      },
+      {
+        "bytes": 155,
+        "f639BytesEqual": true,
+        "name": "testMiniAppsSmallWidgetRetainsFamilyAndInstanceAcrossRotation",
+        "sha256": "38e40077370f6ae5bdd9c82d3a451b652bafb7e027b3414e80a7b3543d0b96c6"
+      },
+      {
+        "bytes": 158,
+        "f639BytesEqual": true,
+        "name": "testMiniAppsMediumWidgetRetainsFamilyAndInstanceAcrossRotation",
+        "sha256": "920d48acdd2bedbef2a0a4ff93d33b8a23851e4eb36b13983af5f3c9f889d95b"
+      },
+      {
+        "bytes": 155,
+        "f639BytesEqual": true,
+        "name": "testMiniAppsLargeWidgetRetainsFamilyAndInstanceAcrossRotation",
+        "sha256": "1014d6f709d621a2c50fa2849bfc896929020ae5486e83f9bccef53824c777b0"
+      },
+      {
+        "bytes": 172,
+        "f639BytesEqual": true,
+        "name": "testMiniAppsExtraLargeWidgetRetainsFamilyAndInstanceAcrossRotation",
+        "sha256": "8d3a6f227bd159f38b412a78d70baff9bc75f0790eaf92362d0d67ab7415ab60"
+      },
+      {
+        "bytes": 163,
+        "f639BytesEqual": true,
+        "name": "testNativeScriptOwnerSurvivesThreeOverlappingBackgroundShortcutsInReverseOrder",
+        "sha256": "67a613f7abab69d488d858625b802cd43a2eae3d39ccd7b4c0e2e500749a5cd3"
+      },
+      {
+        "bytes": 163,
+        "f639BytesEqual": true,
+        "name": "testNativeScriptOwnerSurvivesCancellingOneOfThreeOverlappingBackgroundShortcuts",
+        "sha256": "ea82291ea9dbf87b4d3597a2d6dbfb8faf7d7478130ff58d4de1b1ccebe8a84e"
+      },
+      {
+        "bytes": 128,
+        "f639BytesEqual": true,
+        "name": "testStudioExpoHelloWorldCopiesEditsBuildsInstallsAndRuns",
+        "sha256": "f7104b90a733a3b9723a34b4088213fa1bf4085561ab1f33f1c2218a2cd1f8c6"
+      },
+      {
+        "bytes": 135,
+        "f639BytesEqual": true,
+        "name": "testStudioDepartureBudgetCopiesEditsBuildsInstallsAndRuns",
+        "sha256": "a29e21877b36d8eded11fd2956a7778cc7f064c9abab66217ceac7df712c7bf7"
+      },
+      {
+        "bytes": 138,
+        "f639BytesEqual": true,
+        "name": "testStudioNativeScriptHelloWorldCopiesEditsBuildsInstallsAndRuns",
+        "sha256": "8a8aed58c3d54d705df94cc5e5dbbcd038498109db8416738354dd5b7ed2b5db"
+      },
+      {
+        "bytes": 125,
+        "f639BytesEqual": true,
+        "name": "testStudioTableShareCopiesEditsBuildsInstallsAndRuns",
+        "sha256": "418cbc11a471520730e55603f94ac3308a11184540bfceecf8fa7858949911aa"
+      },
+      {
+        "bytes": 136,
+        "f639BytesEqual": true,
+        "name": "testStudioNativeImageDrawingCopiesEditsBuildsInstallsAndRuns",
+        "sha256": "c4bdf16abe403480c038e10019ba95693fb68773a3a7dda6acbfe49498413c82"
+      },
+      {
+        "bytes": 130,
+        "f639BytesEqual": true,
+        "name": "testStudioExpoCreatesMovesStylesAndReopensSource",
+        "sha256": "ef91721d4b6fb6fd41140625bbdfd76619382cae5c17a08fb1e75a49a48a4ca9"
+      },
+      {
+        "bytes": 146,
+        "f639BytesEqual": true,
+        "name": "testStudioNativeScriptCreatesMovesStylesAndReopensSource",
+        "sha256": "3d35491690630c15bfb6bb77df27c50e386b5e5a8c9bf5bac8574bea8728ca16"
+      },
+      {
+        "bytes": 146,
+        "f639BytesEqual": true,
+        "name": "testStudioOriginalTypeScriptHelpPreferencesAndLiveLogExport",
+        "sha256": "ab5f1184cb61967e836acf763659b85f69ca6c04d817b19a54b4e06970d9eff5"
+      },
+      {
+        "bytes": 148,
+        "f639BytesEqual": true,
+        "name": "testStudioImportsActualFilesSourceAndReopensIndependentEdit",
+        "sha256": "59a1a242f63fb2a0a57c14300f31d6936c737646ff67774b5677289deeb08632"
+      },
+      {
+        "bytes": 154,
+        "f639BytesEqual": true,
+        "name": "testStudioTwoRealWindowsConflictReloadAndRecoverSeparateCopy",
+        "sha256": "dec6b1f70f4b1def0f40218a3bd15aa75feae4091f9af026a82c8bd487830fe3"
+      },
+      {
+        "bytes": 160,
+        "f639BytesEqual": true,
+        "name": "testExpoSavedLongRunningBackgroundActionReturnsAfterThreeHundredSeconds",
+        "sha256": "f3b1725a0e15d14f90e666b90c5e41917fab08fbf980a2b97a5d83047de39a5f"
+      },
+      {
+        "bytes": 176,
+        "f639BytesEqual": true,
+        "name": "testNativeScriptSavedLongRunningBackgroundActionReturnsAfterThreeHundredSeconds",
+        "sha256": "f3fb25691b9b8b8cb9e163e3c33dcb2450c2809b3a1b6fc95efc0503865fe375"
+      },
+      {
+        "bytes": 159,
+        "f639BytesEqual": true,
+        "name": "testExpoSavedLongRunningBackgroundActionCancelsAfterThreeHundredSeconds",
+        "sha256": "b6747df2ba37f74e3df7d58ccd936b9aea3fced3f8f5b50139095432d7d182e1"
+      },
+      {
+        "bytes": 175,
+        "f639BytesEqual": true,
+        "name": "testNativeScriptSavedLongRunningBackgroundActionCancelsAfterThreeHundredSeconds",
+        "sha256": "f5dcaed2834d0811b28b98805dad9c8d01efbb1b9a806179815124e91c81fa95"
+      },
+      {
+        "bytes": 118,
+        "f639BytesEqual": true,
+        "name": "testNativeScriptSavedTextListReopensThenClearsToEmpty",
+        "sha256": "83dec1b7b9404eebfec665b9bc5d8acf3af6453bac65640b7f971efe3d03ae90"
+      },
+      {
+        "bytes": 124,
+        "f639BytesEqual": true,
+        "name": "testNativeScriptSavedIntegerListReopensThenClearsToEmpty",
+        "sha256": "5482966a2cc271d2651ac0ede5060eceae391eeb32d0b3d5bc94accb2cfc7cb0"
+      },
+      {
+        "bytes": 122,
+        "f639BytesEqual": true,
+        "name": "testNativeScriptSavedNumberListReopensThenClearsToEmpty",
+        "sha256": "7676f94890a3167ec9388aa4ff4687d4f55e3c90a553a2aa39de6b21fdb8737f"
+      },
+      {
+        "bytes": 126,
+        "f639BytesEqual": true,
+        "name": "testNativeScriptSavedBooleanListReopensThenClearsToEmpty",
+        "sha256": "80c0cd7af58e30bb7c15684c035f3f2a0d588d596a4016d9e3d698963f717e9b"
+      },
+      {
+        "bytes": 125,
+        "f639BytesEqual": true,
+        "name": "testExpoSavedTextListReopensThenClearsToEmpty",
+        "sha256": "c1af792a54b0202b5626e9366a4ad317c36c3e8a091cccbd60ab2792491a41f9"
+      },
+      {
+        "bytes": 131,
+        "f639BytesEqual": true,
+        "name": "testExpoSavedIntegerListReopensThenClearsToEmpty",
+        "sha256": "bdc163fca476101a9cc40d2350e8db11b47cb2bfa8ce8b224ec94faf5ab0689b"
+      },
+      {
+        "bytes": 129,
+        "f639BytesEqual": true,
+        "name": "testExpoSavedNumberListReopensThenClearsToEmpty",
+        "sha256": "3e7d1ac748b6be16b6055c4abb408c2f52cfc407d4a5868630c4c67e2973a59a"
+      },
+      {
+        "bytes": 132,
+        "f639BytesEqual": true,
+        "name": "testExpoSavedBooleanListReopensThenClearsToEmpty",
+        "sha256": "cddce3c6ee3f5efdd5fcb04c1ea91098359050103637548b75acddef57b400c7"
+      },
+      {
+        "bytes": 144,
+        "f639BytesEqual": true,
+        "name": "testNativeScriptSavedJSONListSurvivesFiveToNineParameterAppUpgrade",
+        "sha256": "3138ad0f8390606905e54e47940536f431330b7f22e5a07433aca86065f31982"
+      },
+      {
+        "bytes": 128,
+        "f639BytesEqual": true,
+        "name": "testExpoSavedJSONListSurvivesFiveToNineParameterAppUpgrade",
+        "sha256": "e825fa27e420bcf74ccfdbb4d3767eacfd536f0d2a477dec49c871c32fcd4837"
+      },
+      {
+        "bytes": 242,
+        "f639BytesEqual": true,
+        "name": "testExpoLiveActivityLifecycleKeepsTwoActualIDsAndSystemViewsIndependent",
+        "sha256": "fe6f270c7e763a59e7d17ce3f5f3c439c82fd8518e60ba65d102271d89bdead2"
+      },
+      {
+        "bytes": 266,
+        "f639BytesEqual": true,
+        "name": "testNativeScriptLiveActivityLifecycleKeepsTwoActualIDsAndSystemViewsIndependent",
+        "sha256": "787de909169eedd029cbede8d0a635dcdd26219f5fc2b35dbcadaab37209c082"
+      }
+    ],
+    "budgets": {
+      "A2UIBuildSeconds": 360,
+      "aiBuildForTestingSeconds": 1800,
+      "authoringBuildSeconds": 600,
+      "authoringValidateSeconds": 300,
+      "caseAllowanceSeconds": 420,
+      "caseDeadlineSeconds": 420,
+      "initialUnknownOrientationPreparationSecondsWithinCase": 25,
+      "installSeconds": 300,
+      "jobMinutesIncludingPreparation": 210,
+      "miniAppsBuildSeconds": 3600,
+      "observerSeconds": 2100,
+      "runnerMaximumPerTestSeconds": 600,
+      "simulatorBootSeconds": 300,
+      "testCommandSeconds": 2100
+    },
+    "changedHelper": "activityLifecycleOperation",
+    "definitionCounts": {
+      "changed": 1,
+      "otherUnchanged": 169,
+      "testsExact": 52,
+      "total": 222
+    },
+    "expectedCaseCount": 1,
+    "helperScope": "Failure-only bounded pre-Home capture; no new success-path waits, swipes, selection changes, or error replacement.",
+    "orderedSelectors": [
+      "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests/testNativeScriptLiveActivityLifecycleKeepsTwoActualIDsAndSystemViewsIndependent"
+    ],
+    "originalPlan": {
+      "line": 202,
+      "source": "TEST_PLANS[\"miniapp_liveactivity_lifecycle_nativescript_os\"] = ([\n    \"AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests/testNativeScriptLiveActivityLifecycleKeepsTwoActualIDsAndSystemViewsIndependent\",\n], 1)",
+      "value": [
+        [
+          "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests/testNativeScriptLiveActivityLifecycleKeepsTwoActualIDsAndSystemViewsIndependent"
+        ],
+        1
+      ]
+    },
+    "planKind": "Existing static TEST_PLANS route; AST literal inspection only, no planner process/import/controller invocation.",
+    "runner": {
+      "bytes": 10569,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-native-lifecycle-f6394cd0-admission-r1/all52-methods-and-original-plan.json",
+      "sha256": "7386227c85127124d46366a031c3fb4f7411711fe079b466676667e51c406835"
+    },
+    "schema": 1,
+    "typecheckScope": "Actual local27.0 UI-only e577 PASS, identical seven inputs at3bf; hosted27.2 app/native acceptance still NOT_RUN."
+  },
+  "originalRootRelease": {
+    "bytes": 4166,
+    "mode": 420,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-ns3bf-concrete-native-release-r1/receipt.json",
+    "sha256": "c347054d274a3063a8856b3bd2ba73988c8bc2dce7e3017be29d7b27f9444040"
+  },
+  "prospectiveRoute": {
+    "budgets": {
+      "A2UIBuildSeconds": 360,
+      "aiBuildForTestingSeconds": 1800,
+      "authoringBuildSeconds": 600,
+      "authoringValidateSeconds": 300,
+      "caseAllowanceSeconds": 420,
+      "caseDeadlineSeconds": 420,
+      "initialUnknownOrientationPreparationSecondsWithinCase": 25,
+      "installSeconds": 300,
+      "jobMinutesIncludingPreparation": 210,
+      "miniAppsBuildSeconds": 3600,
+      "observerSeconds": 2100,
+      "runnerMaximumPerTestSeconds": 600,
+      "simulatorBootSeconds": 300,
+      "testCommandSeconds": 2100
+    },
+    "concurrencyGroup": "standalone-miniapps-refs/heads/codex/hanlin-ns-lifecycle-direction-3bf-20261129-paired-miniapp_liveactivity_lifecycle_nativescript_os",
+    "requestBody": {
+      "inputs": {
+        "audit_release_resources": false,
+        "foreground_proof_run_id": "",
+        "host_proof_run_id": "",
+        "native_test_scope": "baseline",
+        "paired_product_acceptance": true,
+        "paired_test_scope": "miniapp_liveactivity_lifecycle_nativescript_os",
+        "prepare_miniapps_registration": false,
+        "runtime_bundle_artifact_run_id": "46130310047",
+        "signed_release_archives": false,
+        "signing_preflight_only": false
+      },
+      "ref": "codex/hanlin-ns-lifecycle-direction-3bf-20261129"
+    },
+    "requestBytes": 507,
+    "requestSHA256": "575ffbe30c735eb5a0695524b1a8cc2c19c0c08acdc400e17f247ebe4360f5f1",
+    "workflowID": 419196373,
+    "workflowName": "Validate standalone MiniApps target",
+    "workflowPath": ".github/workflows/validate-app-split.yml",
+    "workflowSHA256": "18630ddbc058c19137efcba19231c0b35d96d21109d559100a3cd6b275fb191b"
+  },
+  "requestOnlyRefChanged": true,
+  "schema": 1,
+  "scopeUnchanged": true,
+  "separatePRIntegrationBranch": "codex/hanlin-two-wave-integration-20261126",
+  "separatePRIntegrationSource": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+  "sourceBindings": {
+    "bytes": 410019,
+    "mode": 420,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-ns-prehome-3bf59bdd-admission-r1/source-input-bindings.json",
+    "sha256": "e4830fabe88e4399c66c480cf4bef6ef3817cf73ca11fe0909feada69ad6b1cf"
+  },
+  "status": "HELD_SOURCE_ONLY"
+}
