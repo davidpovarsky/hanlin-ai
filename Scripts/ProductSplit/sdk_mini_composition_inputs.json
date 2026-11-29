@@ -12345,7 +12345,7 @@
     },
     {
       "status": "A",
-      "path": "Scripts/Runtime/tests/test_host191_verified_reuse.py"
+      "path": "Scripts/Runtime/Tests/test_host191_verified_reuse.py"
     }
   ],
   "expectedResolvedPins": [
@@ -12889,10 +12889,24 @@
       "noAutomaticHostBuildFallback": true
     },
     "archiveAndReuseRegressions": {
-      "status": "NOT_RUN",
+      "status": "ORIGINAL_THREE_METHOD_PASSES_RETAINED_CURRENT_SIX_PENDING",
       "methods": 9,
       "packagingMethods": 3,
       "reuseGuardMethods": 6,
+      "packagingOrigin": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "runID": "46302672551",
+        "runAttempt": 1,
+        "jobID": 141470898712,
+        "sourceCommit": "956f499481e97c292242e9ecd103ef8d239985ed",
+        "sourceTree": "e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69",
+        "artifactID": 15326503308
+      },
+      "packagingCommandStatus": "FAIL",
+      "packagingCurrentExecution": false,
+      "currentSourceRuntimeRevalidationRequired": true,
+      "currentReuseGuardExecution": "NOT_RUN",
+      "currentReuseGuardSelector": "Scripts.Runtime.Tests.test_host191_verified_reuse.HostReuseTests",
       "fixtureNativeAcceptance": false
     }
   },
@@ -13474,6 +13488,172 @@
     "originalActualFailReceiptGit": "9bee758ba2c68ad8231a8d4b7da1f15580bfec78",
     "regularAndSymlinkExtractionUnchanged": true,
     "allSeventeenArchiveEqualitiesRemainRequired": true,
-    "sourceCorrectedPackagingTests": "NOT_RUN"
+    "sourceCorrectedPackagingTests": "THREE_ACTUAL_METHOD_PASSES_IN_LITERAL_FAILED_RUN_46302672551",
+    "actualPackagingMethodEvidence": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "completeArtifact": {
+        "id": 15326503308,
+        "bytes": 844960,
+        "sha256": "6400bc8363a0e54be40b80fd231742931d7fecfb4707557653def569589bf00b"
+      },
+      "wholeOriginalBundle": {
+        "gitBlob": "996ef6bc266c9c3bc9b03de951d6fa0751c3a1a6",
+        "bytes": 7270784,
+        "sha256": "9a1843a4800fb09f0e72f43c19d3a1c73c60f3d9b3b7b1e1e03e976f198915a2",
+        "wholeOriginalZIPIncluded": true,
+        "originals": 97
+      },
+      "intakeProvider": {
+        "gitBlob": "35da0348dfd6b7ed0597a4d71d59ef4dc7251060",
+        "bytes": 8561,
+        "sha256": "43d090079b88328720fcfb63ee285edcca8b752440a3db7cdc1f0815ab0a5baf"
+      },
+      "literalPrepareReceipt": {
+        "path": "app-split-evidence/composition-prepare.receipt.json",
+        "bytes": 98876,
+        "sha256": "6e0634646add3bc95273f4fa2f8483192cb345c0bb11f5372d5d8de5e11d74f8",
+        "status": "FAIL"
+      },
+      "literalReuseReceipt": {
+        "path": "app-split-evidence/composition-host-reuse.receipt.json",
+        "bytes": 1968,
+        "sha256": "d1b5b551730f57457ff3e7153b59729a008c32fb7838de93a5de9f9b8e8579a5",
+        "status": "FAIL"
+      }
+    }
+  },
+  "failedRegressionCommit": "956f499481e97c292242e9ecd103ef8d239985ed",
+  "failedRegressionTree": "e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69",
+  "archiveRegressionReuse": {
+    "origin": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "runID": "46302672551",
+      "runAttempt": 1,
+      "jobID": 141470898712,
+      "sourceCommit": "956f499481e97c292242e9ecd103ef8d239985ed",
+      "sourceTree": "e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69",
+      "artifactID": 15326503308
+    },
+    "originalOverallStatus": "FAIL",
+    "originalCommandExitCode": 1,
+    "actualMethodPasses": 3,
+    "unexecutedReuseGuardMethods": 6,
+    "sourceRows": {
+      "Scripts/SDK/native_artifacts.py": {
+        "bytes": 51056,
+        "sha256": "7077bb4a58244fd9655af78a91b10faf889521a4a30c1584734a7d8c1c809065",
+        "gitBlob": "22f7dd65008f82310aff83d623d51065906cb7f5",
+        "mode": "100755"
+      },
+      "Scripts/SDK/tests/test_native_artifacts.py": {
+        "bytes": 21654,
+        "sha256": "1f328cfcc0f41229f116b119b43a491a53a6a23a7d8812f26ba21caf772dd26a",
+        "gitBlob": "2b4edc29258b2c7420fd939c5dcfe7852d9a7bef",
+        "mode": "100644"
+      }
+    },
+    "runtime": {
+      "implementation": "cpython",
+      "python": [
+        3,
+        12,
+        10
+      ],
+      "platform": "darwin",
+      "machine": "arm64",
+      "macOS": "27.0.1",
+      "macOSBuild": "26A434"
+    },
+    "runtimeEvidence": {
+      "jobLog": {
+        "gitBlob": "8d78e7be3527a7b63c9187bfbb5405c1e4967e90",
+        "bytes": 259984,
+        "sha256": "a2217f3ad27586c47bc8d212104cf6f4d20d4409ef9b207f9ec7bca93e41e8f0"
+      },
+      "observedLines": [
+        "Successfully set up CPython (3.12.10)",
+        "ProductName:\t\tmacOS",
+        "ProductVersion:\t\t27.0.1",
+        "BuildVersion:\t\t26A434",
+        "arm64"
+      ],
+      "platformAlsoRequiredByExecutedOriginalLoadInputs": true,
+      "compilerDependency": "The three packaging fixtures invoke no Xcode or native compiler."
+    },
+    "originals": {
+      "log": {
+        "path": "app-split-evidence/composition-host-reuse-lossless-packaging-and-explicit-reuse-regressions.log",
+        "bytes": 1275,
+        "sha256": "8ceadb14138d6459104ffbf4db99138dbfb9119ae8cb626f5f9c7c50b1c638e7",
+        "content": "test_extract_reexport_preserves_every_unix_member_and_archive_digest (Scripts.SDK.tests.test_native_artifacts.NativeArtifactsTests.test_extract_reexport_preserves_every_unix_member_and_archive_digest) ... ok\ntest_extract_restores_directory_modes_independently_of_umask (Scripts.SDK.tests.test_native_artifacts.NativeArtifactsTests.test_extract_restores_directory_modes_independently_of_umask) ... ok\ntest_directory_mode_restoration_failure_is_refused (Scripts.SDK.tests.test_native_artifacts.NativeArtifactsTests.test_directory_mode_restoration_failure_is_refused) ... ok\ntests (unittest.loader._FailedTest.tests) ... ERROR\n\n======================================================================\nERROR: tests (unittest.loader._FailedTest.tests)\n----------------------------------------------------------------------\nImportError: Failed to import test module: tests\nTraceback (most recent call last):\n  File \"/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/unittest/loader.py\", line 137, in loadTestsFromName\n    module = __import__(module_name)\n             ^^^^^^^^^^^^^^^^^^^^^^^\nModuleNotFoundError: No module named 'Scripts.Runtime.tests'\n\n\n----------------------------------------------------------------------\nRan 4 tests in 0.032s\n\nFAILED (errors=1)\n"
+      },
+      "command": {
+        "path": "app-split-evidence/composition-host-reuse-lossless-packaging-and-explicit-reuse-regressions.command.json",
+        "bytes": 1383,
+        "sha256": "79095ba2d1b703821cf74aab9955a85d061ba8c5631ea0701c6f74e26bcb3d28",
+        "content": "{\n  \"argv\": [\n    \"python3\",\n    \"-B\",\n    \"-m\",\n    \"unittest\",\n    \"-v\",\n    \"Scripts.SDK.tests.test_native_artifacts.NativeArtifactsTests.test_extract_reexport_preserves_every_unix_member_and_archive_digest\",\n    \"Scripts.SDK.tests.test_native_artifacts.NativeArtifactsTests.test_extract_restores_directory_modes_independently_of_umask\",\n    \"Scripts.SDK.tests.test_native_artifacts.NativeArtifactsTests.test_directory_mode_restoration_failure_is_refused\",\n    \"Scripts.Runtime.tests.test_host191_verified_reuse.HostReuseTests\"\n  ],\n  \"closed\": true,\n  \"cwd\": \"/Users/runner/work/_temp/hanlin-sdk-mini-composition-46302672551-1/current-producer\",\n  \"exitCode\": 1,\n  \"failure\": {\n    \"message\": \"Original command failed: lossless-packaging-and-explicit-reuse-regressions\",\n    \"type\": \"ValueError\"\n  },\n  \"finishedUnix\": 1795981753.3032708,\n  \"log\": \"/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/composition-host-reuse-lossless-packaging-and-explicit-reuse-regressions.log\",\n  \"original\": {\n    \"bytes\": 1275,\n    \"path\": \"/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/composition-host-reuse-lossless-packaging-and-explicit-reuse-regressions.log\",\n    \"sha256\": \"8ceadb14138d6459104ffbf4db99138dbfb9119ae8cb626f5f9c7c50b1c638e7\"\n  },\n  \"pgid\": 7046,\n  \"pid\": 7046,\n  \"signals\": [],\n  \"startedUnix\": 1795981752.078305,\n  \"timeoutSeconds\": 120\n}\n"
+      }
+    },
+    "custody": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "completeArtifact": {
+        "id": 15326503308,
+        "bytes": 844960,
+        "sha256": "6400bc8363a0e54be40b80fd231742931d7fecfb4707557653def569589bf00b"
+      },
+      "wholeOriginalBundle": {
+        "gitBlob": "996ef6bc266c9c3bc9b03de951d6fa0751c3a1a6",
+        "bytes": 7270784,
+        "sha256": "9a1843a4800fb09f0e72f43c19d3a1c73c60f3d9b3b7b1e1e03e976f198915a2",
+        "wholeOriginalZIPIncluded": true,
+        "originals": 97
+      },
+      "intakeProvider": {
+        "gitBlob": "35da0348dfd6b7ed0597a4d71d59ef4dc7251060",
+        "bytes": 8561,
+        "sha256": "43d090079b88328720fcfb63ee285edcca8b752440a3db7cdc1f0815ab0a5baf"
+      },
+      "literalPrepareReceipt": {
+        "path": "app-split-evidence/composition-prepare.receipt.json",
+        "bytes": 98876,
+        "sha256": "6e0634646add3bc95273f4fa2f8483192cb345c0bb11f5372d5d8de5e11d74f8",
+        "status": "FAIL"
+      },
+      "literalReuseReceipt": {
+        "path": "app-split-evidence/composition-host-reuse.receipt.json",
+        "bytes": 1968,
+        "sha256": "d1b5b551730f57457ff3e7153b59729a008c32fb7838de93a5de9f9b8e8579a5",
+        "status": "FAIL"
+      }
+    },
+    "automaticPackagingReplay": false,
+    "freshCurrentSourceAndRuntimeJoinRequired": true,
+    "fixtureNativeAcceptance": false,
+    "originalUnittestReportedTests": 4,
+    "attemptedSelectedMethods": 9,
+    "sourceRecordOriginal": {
+      "path": "app-split-evidence/composition-before-whole-source.json",
+      "bytes": 1037422,
+      "sha256": "9bc450faf2356b22bb66413ad3d0e1ce2ca4d8f2e29bcb11de7aad930e446416",
+      "custody": "Whole raw original in bundle996ef6bc; only exact content/mode identity fields are projected here, with no nanosecond metadata reserialization."
+    }
+  },
+  "regressionPathCorrection": {
+    "before": "Scripts/Runtime/tests/test_host191_verified_reuse.py",
+    "after": "Scripts/Runtime/Tests/test_host191_verified_reuse.py",
+    "wholeUnchanged": {
+      "bytes": 6808,
+      "sha256": "5019582729a5ff18a4ed74ae3ab731e4cb028029e95b000caae7f44e82801752",
+      "gitBlob": "d864321c0d1d4a48b1212f8c18bb19e01f586862"
+    },
+    "fullNamespace": {
+      "existingUpperLeaves": 61,
+      "newLowerLeaves": 1,
+      "afterUpperLeaves": 62,
+      "allExistingBodiesUnchanged": true,
+      "directoryCaseVariantsBefore": 2,
+      "after": 1
+    },
+    "noInitFileOrCaseOverride": true
   }
 }

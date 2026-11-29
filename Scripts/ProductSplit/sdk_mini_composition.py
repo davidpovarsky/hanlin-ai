@@ -13,6 +13,7 @@ import json
 import os
 from pathlib import Path
 import platform
+import plistlib
 import re
 import shutil
 import stat
@@ -31,6 +32,8 @@ SCHEMA_ROUTE = "927d3f77c7844a2d0ab822ca9607d927c59bda23"
 SCHEMA_ROUTE_TREE = "83cae3d07bcabbeccd8849fa560fde8a4223e95b"
 FAILED_PREPARATION = "2aeabcff4035ae1c2b2171a884e977faea7005c5"
 FAILED_PREPARATION_TREE = "a9a6dcd11a25e09175d1b3592abbf0b46eee50d0"
+FAILED_REGRESSION = "956f499481e97c292242e9ecd103ef8d239985ed"
+FAILED_REGRESSION_TREE = "e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69"
 HOST_REUSE_RUN = "46291525373"
 HOST_REUSE_ARTIFACT = 15323220233
 HOST_REUSE_JOB = 141435987203
@@ -63,7 +66,7 @@ ROUTE_PATHS = {
     "Scripts/Runtime/host_test_proof_sdk_mini.py",
     "docs/ci/HOST_TEST_PROOF_SDK_MINI_191.md",
     HOST_REUSE_HELPER,
-    "Scripts/Runtime/tests/test_host191_verified_reuse.py",
+    "Scripts/Runtime/Tests/test_host191_verified_reuse.py",
 }
 ARCHIVE_CORRECTION_PATHS = {
     "Scripts/SDK/native_artifacts.py",
@@ -162,6 +165,8 @@ def load_inputs(original):
             and value["schemaRouteTree"] == SCHEMA_ROUTE_TREE
             and value["failedPreparationCommit"] == FAILED_PREPARATION
             and value["failedPreparationTree"] == FAILED_PREPARATION_TREE
+            and value["failedRegressionCommit"] == FAILED_REGRESSION
+            and value["failedRegressionTree"] == FAILED_REGRESSION_TREE
             and value["hostEvidenceReuse"]["runID"] == HOST_REUSE_RUN
             and value["hostEvidenceReuse"]["artifactID"] == HOST_REUSE_ARTIFACT
             and value["sourceBaseParents"] == [CURRENT_LIFETIME, PR23]
@@ -268,21 +273,23 @@ def head_scope(original, value, owner):
                             "HEAD^1^1^1", "HEAD^1^1^1^{tree}",
                             "HEAD^1^1^1^1", "HEAD^1^1^1^1^{tree}",
                             "HEAD^1^1^1^1^1", "HEAD^1^1^1^1^1^{tree}",
-                            "HEAD^1^1^1^1^2", "HEAD^1^1^1^1^2^{tree}",
                             "HEAD^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^{tree}",
-                            "HEAD^1^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^2"],
+                            "HEAD^1^1^1^1^1^2", "HEAD^1^1^1^1^1^2^{tree}",
+                            "HEAD^1^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^1^{tree}",
+                            "HEAD^1^1^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^1^2"],
                            "composition-source-identities", 30).read_text().splitlines()
-    require(len(identities) == 18 and identities[0] == os.environ["GITHUB_SHA"]
-            and identities[2:4] == [FAILED_PREPARATION, FAILED_PREPARATION_TREE]
-            and identities[4:6] == [SCHEMA_ROUTE, SCHEMA_ROUTE_TREE]
-            and identities[6:8] == [PREVIOUS_ROUTE, PREVIOUS_ROUTE_TREE]
-            and identities[8:10] == [value["sourceBaseCommit"], value["sourceBaseTree"]]
-            and identities[10:12] == [CURRENT_LIFETIME, CURRENT_LIFETIME_TREE]
-            and identities[12:14] == [PR23, value["pr23Tree"]]
-            and identities[14:16] == [value["shippingCommit"], value["shippingTree"]]
-            and identities[16:] == [BASE, SDK],
-            "Exact failed preparation parent, all original route/source generations and merge parents required")
-    raw = owner.run(["git", "diff", "--no-renames", "--name-status", identities[8], identities[0]],
+    require(len(identities) == 20 and identities[0] == os.environ["GITHUB_SHA"]
+            and identities[2:4] == [FAILED_REGRESSION, FAILED_REGRESSION_TREE]
+            and identities[4:6] == [FAILED_PREPARATION, FAILED_PREPARATION_TREE]
+            and identities[6:8] == [SCHEMA_ROUTE, SCHEMA_ROUTE_TREE]
+            and identities[8:10] == [PREVIOUS_ROUTE, PREVIOUS_ROUTE_TREE]
+            and identities[10:12] == [value["sourceBaseCommit"], value["sourceBaseTree"]]
+            and identities[12:14] == [CURRENT_LIFETIME, CURRENT_LIFETIME_TREE]
+            and identities[14:16] == [PR23, value["pr23Tree"]]
+            and identities[16:18] == [value["shippingCommit"], value["shippingTree"]]
+            and identities[18:] == [BASE, SDK],
+            "Exact failed regression/preparation parents, all original route/source generations and merge parents required")
+    raw = owner.run(["git", "diff", "--no-renames", "--name-status", identities[10], identities[0]],
                     "composition-exact-delta", 30).read_text().splitlines()
     expected = {row["status"] + "\t" + row["path"] for row in value["changedPaths"]}
     require(len(raw) == len(expected) == len(value["changedPaths"]) and set(raw) == expected
@@ -293,16 +300,16 @@ def head_scope(original, value, owner):
                           "composition-initial-status", 30).read_text().strip(),
             "The composition requires a clean fresh checkout")
     return {"commit": identities[0], "tree": identities[1], "parent": identities[2],
-            "failedPreparationTree": identities[3],
-            "schemaRouteCommit": identities[4], "schemaRouteTree": identities[5],
-            "previousRouteCommit": identities[6], "previousRouteTree": identities[7],
-            "sourceBaseCommit": identities[8], "sourceBaseTree": identities[9],
-            "sourceBaseParents": [identities[10], identities[12]],
-            "currentLifetimeCommit": identities[10], "currentLifetimeTree": identities[11],
-            "pr23Commit": identities[12], "pr23Tree": identities[13],
-            "shippingCommit": identities[14], "shippingTree": identities[15],
-            "shippingParents": identities[16:]}
-
+            "failedRegressionTree": identities[3],
+            "failedPreparationCommit": identities[4], "failedPreparationTree": identities[5],
+            "schemaRouteCommit": identities[6], "schemaRouteTree": identities[7],
+            "previousRouteCommit": identities[8], "previousRouteTree": identities[9],
+            "sourceBaseCommit": identities[10], "sourceBaseTree": identities[11],
+            "sourceBaseParents": [identities[12], identities[14]],
+            "currentLifetimeCommit": identities[12], "currentLifetimeTree": identities[13],
+            "pr23Commit": identities[14], "pr23Tree": identities[15],
+            "shippingCommit": identities[16], "shippingTree": identities[17],
+            "shippingParents": identities[18:]}
 
 def current_inputs(original, value, owner, evidence):
     """One original package generation and one exact immutable Runtime artifact."""
@@ -841,7 +848,102 @@ def fresh_current_host(original, native, owner, evidence, producer, producer_evi
          "sourceCommit": os.environ["GITHUB_SHA"], "originalChild": original.record(host_log),
          "verification": original.record(verification), "copies": copies,
          "evidenceBodiesRewritten": False, "historicalHostProofReused": False})
-def reuse_current_host(original, native, owner, evidence, producer, producer_evidence, private):
+def reuse_packaging_regressions(original, owner, evidence, producer, value):
+    """Retain three actual method passes within a literal failed command."""
+    proof = value["archiveRegressionReuse"]
+    origin = proof["origin"]
+    require(origin["sourceCommit"] == FAILED_REGRESSION
+            and origin["sourceTree"] == FAILED_REGRESSION_TREE
+            and origin["runID"] == "46302672551" and origin["jobID"] == 141470898712
+            and origin["artifactID"] == 15326503308 and origin["runAttempt"] == 1
+            and proof["originalOverallStatus"] == "FAIL",
+            "Only the exact original failed regression run may supply method evidence")
+    expected_sources = {
+        "Scripts/SDK/native_artifacts.py":
+            (51056, "7077bb4a58244fd9655af78a91b10faf889521a4a30c1584734a7d8c1c809065"),
+        "Scripts/SDK/tests/test_native_artifacts.py":
+            (21654, "1f328cfcc0f41229f116b119b43a491a53a6a23a7d8812f26ba21caf772dd26a"),
+    }
+    require(set(proof["sourceRows"]) == set(expected_sources),
+            "Complete original packaging module and test file are required")
+    current_sources = {}
+    for name, (size, sha) in expected_sources.items():
+        pin = proof["sourceRows"][name]
+        require((pin["bytes"], pin["sha256"]) == (size, sha),
+                "Original physical packaging source pin changed")
+        observations = [file_identity(root / name, 1024**2, owner) for root in (ROOT, producer)]
+        require(all(all(row[key] == pin[key] for key in ("bytes", "sha256", "gitBlob", "mode"))
+                    for row in observations),
+                "Packaging source differs from its original executed version: " + name)
+        current_sources[name] = observations
+    owner.live()
+    with open("/System/Library/CoreServices/SystemVersion.plist", "rb") as stream:
+        raw_system = stream.read(65537)
+    require(len(raw_system) <= 65536, "Bounded original macOS identity required")
+    system = plistlib.loads(raw_system)
+    runtime = {"implementation": sys.implementation.name, "python": list(sys.version_info[:3]),
+               "platform": sys.platform, "machine": platform.machine(),
+               "macOS": system["ProductVersion"], "macOSBuild": system["ProductBuildVersion"]}
+    expected_runtime = {"implementation": "cpython", "python": [3, 12, 10],
+                        "platform": "darwin", "machine": "arm64",
+                        "macOS": "27.0.1", "macOSBuild": "26A434"}
+    require(runtime == proof["runtime"] == expected_runtime
+            and Path(shutil.which("python3") or "").resolve() == Path(sys.executable).resolve(),
+            "Actual Python/macOS runtime differs from the original packaging method execution")
+    original_bodies = {}
+    for role, size, sha in (
+            ("log", 1275, "8ceadb14138d6459104ffbf4db99138dbfb9119ae8cb626f5f9c7c50b1c638e7"),
+            ("command", 1383, "79095ba2d1b703821cf74aab9955a85d061ba8c5631ea0701c6f74e26bcb3d28")):
+        row = proof["originals"][role]
+        data = row["content"].encode("utf-8")
+        require(len(data) == row["bytes"] == size
+                and hashlib.sha256(data).hexdigest() == row["sha256"] == sha,
+                "Whole original packaging " + role + " changed")
+        original_bodies[role] = data
+    command = json.loads(original_bodies["command"])
+    methods = [
+        "test_extract_reexport_preserves_every_unix_member_and_archive_digest",
+        "test_extract_restores_directory_modes_independently_of_umask",
+        "test_directory_mode_restoration_failure_is_refused",
+    ]
+    prefix = "Scripts.SDK.tests.test_native_artifacts.NativeArtifactsTests."
+    require(command["argv"] == ["python3", "-B", "-m", "unittest", "-v"]
+                + [prefix + name for name in methods]
+                + ["Scripts.Runtime.tests.test_host191_verified_reuse.HostReuseTests"]
+            and command["exitCode"] == 1 and command["closed"] is True
+            and command["pid"] == command["pgid"] == 7046 and command["signals"] == []
+            and command["original"]["bytes"] == 1275
+            and command["original"]["sha256"] == proof["originals"]["log"]["sha256"],
+            "Original failed command, selectors and positive closure must remain literal")
+    lines = original_bodies["log"].decode("utf-8").splitlines()
+    expected_lines = [name + " (" + prefix + name + ") ... ok" for name in methods]
+    require(lines[:3] == expected_lines
+            and [line for line in lines if line.endswith(" ... ok")] == expected_lines
+            and lines.count("tests (unittest.loader._FailedTest.tests) ... ERROR") == 1
+            and lines.count("ModuleNotFoundError: No module named 'Scripts.Runtime.tests'") == 1
+            and lines.count("Ran 4 tests in 0.032s") == 1
+            and lines.count("FAILED (errors=1)") == 1,
+            "Exactly three original method passes and the original import failure are required")
+    origin_root = evidence / "packaging-regression-origin-46302672551"
+    origin_root.mkdir(mode=0o700)
+    held = {}
+    for role, data in original_bodies.items():
+        destination = origin_root / ("original." + ("log" if role == "log" else "command.json"))
+        original.put(destination, data)
+        held[role] = original.record(destination)
+        require(held[role]["bytes"] == len(data)
+                and held[role]["sha256"] == hashlib.sha256(data).hexdigest(),
+                "Original method evidence whole readback failed")
+    return original.json_put(evidence / "composition-packaging-three-method-reuse.json",
+        {"status": "REUSED_ORIGINAL_THREE_METHOD_PASS", "origin": origin,
+         "methods": methods, "currentSources": current_sources, "currentRuntime": runtime,
+         "originals": held, "originalCommandExitCode": 1, "originalOverallStatus": "FAIL",
+         "executedCurrentPackagingTests": False, "fixtureNativeAcceptance": False,
+         "originalArtifactAndWholeBundle": proof["custody"],
+         "scope": "Three original packaging methods only; six reuse guards execute separately."})
+
+
+def reuse_current_host(original, native, owner, evidence, producer, producer_evidence, private, value):
     """One explicit reuse subphase; its original Owner/cap/clock remain visible."""
     started = float(os.environ["COMPOSITION_ROUTE_STARTED_UNIX"])
     reuse_owner = original.Owner(evidence, "composition-host-reuse", started)
@@ -858,16 +960,28 @@ def reuse_current_host(original, native, owner, evidence, producer, producer_evi
         temporary = private / "packaging-regression-tmp"
         temporary.mkdir(mode=0o700)
         environment["TMPDIR"] = str(temporary)
+        result["packagingRegressionReuse"] = reuse_packaging_regressions(
+            original, reuse_owner, evidence, producer, value)
         regressions = reuse_owner.run(["python3", "-B", "-m", "unittest", "-v",
-            "Scripts.SDK.tests.test_native_artifacts.NativeArtifactsTests.test_extract_reexport_preserves_every_unix_member_and_archive_digest",
-            "Scripts.SDK.tests.test_native_artifacts.NativeArtifactsTests.test_extract_restores_directory_modes_independently_of_umask",
-            "Scripts.SDK.tests.test_native_artifacts.NativeArtifactsTests.test_directory_mode_restoration_failure_is_refused",
-            "Scripts.Runtime.tests.test_host191_verified_reuse.HostReuseTests"],
-            "lossless-packaging-and-explicit-reuse-regressions", 120, cwd=producer, environment=environment)
+            "Scripts.Runtime.Tests.test_host191_verified_reuse.HostReuseTests"],
+            "explicit-reuse-six-regressions", 120, cwd=producer, environment=environment)
         raw = regressions.read_text()
-        require(re.search(r"(?m)^Ran 9 tests in [0-9.]+s$", raw) and
-                re.search(r"(?m)^OK$", raw) and "skipped" not in raw and "FAILED" not in raw,
-                "All nine new packaging/reuse regressions must actually pass without skip")
+        expected_methods = [
+            "test_source_drift_refuses_reuse_before_archive_validation",
+            "test_actual_runtime_drift_refuses_reuse",
+            "test_changed_sdk_dependency_fingerprint_has_no_fresh_test_fallback",
+            "test_original_archive_policy_refusal_cannot_be_reported_as_reuse",
+            "test_original_documentation_policy_allows_only_named_provenance_change",
+            "test_original_sdk_policy_rejects_changed_javascript_even_with_new_fingerprint",
+        ]
+        actual_methods = re.findall(
+            r"(?m)^(test_[a-z_]+) \(Scripts\.Runtime\.Tests\.test_host191_verified_reuse\.HostReuseTests\.\1\) \.\.\. ok$", raw)
+        require(len(actual_methods) == len(set(actual_methods)) == 6
+                and set(actual_methods) == set(expected_methods)
+                and len(re.findall(r"(?m)^Ran 6 tests in [0-9.]+s$", raw)) == 1
+                and len(re.findall(r"(?m)^OK$", raw)) == 1
+                and "skipped" not in raw and "FAILED" not in raw and "ERROR" not in raw,
+                "All six unexecuted reuse guards must actually pass exactly once without skip")
         require(not list(temporary.iterdir()), "Packaging fixture temporary cleanup incomplete")
         run_path = reuse_owner.run(["gh", "api",
             f"repos/{original.REPOSITORY}/actions/runs/{HOST_REUSE_RUN}"],
@@ -1160,7 +1274,7 @@ def prepare(original, value, owner, evidence, inputs):
             require(current["bytes"] == row["bytes"] and current["sha256"] == row["sha256"]
                     and current["mode"] == row["mode"],
                     "Prepared Widgets support must match the original current Host inputs")
-    current_host = reuse_current_host(original, native, owner, evidence, producer, producer_evidence, private)
+    current_host = reuse_current_host(original, native, owner, evidence, producer, producer_evidence, private, value)
     runtime_preparation = prepare_current_runtime(
         original, native, value, owner, evidence, private, producer, donor, inputs)
     for name, expected in value["nativeInputs"].items():
