@@ -1,0 +1,42 @@
+{
+  "at": "2026-11-28T17:42:14.045906+00:00",
+  "source": "cb31dc2ad8c08569e32a1e8267974031763b5ef8",
+  "status": "SOURCE_PROPOSALS_MECHANICALLY_REVIEWED_NOT_INTEGRATED_OR_NATIVE",
+  "packets": {
+    "family": {
+      "packet": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/widget-placeholder-family-cb31dc2a-r1",
+      "manifestSHA256": "ee7bc6d474370fb47d2c123388d452208053053731e502295192ca8736447398",
+      "payloads": 13,
+      "payloadBytes": 760453
+    },
+    "scope": {
+      "packet": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/widget-appearance-import-scope-cb31dc2a-r1",
+      "manifestSHA256": "bec8bb8ade11b1b5b6b787223bf4fa3985646e1dfc49dba9a1ddd76342538266",
+      "payloads": 10,
+      "payloadBytes": 67266
+    },
+    "observation": {
+      "packet": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/widget-appearance-system-observation-plan-cb31dc2a-r1",
+      "manifestSHA256": "5c124caa6f0dfbc0e06eea1cebe25a608c4a98054ca0efa90c67c7db1df5108c",
+      "payloads": 4,
+      "payloadBytes": 20738
+    }
+  },
+  "familyWholeFileForwardAndReverse": true,
+  "familyAll51CaseBodiesPreserved": true,
+  "familyOtherNonTestBodiesPreserved": 158,
+  "familyPreservedTotal": 209,
+  "familyObserverUnchanged": true,
+  "familyPublicInitializerAuthorityVerified": true,
+  "familyLocalization": "Actual follow-up found7 missing keys; R1 retained, R2 translation candidate is being prepared. Do not integrate R1 alone as complete localization.",
+  "appearanceSourceAuthorities": 14,
+  "sourceExcerptsVerified": 27,
+  "nativeScriptCandidateFiles": 7,
+  "nativeScriptWidgetAndRGBABytesExact": true,
+  "nativeScriptCredit": "NOT_RUN; original validate/build and actual import/VM/window still required",
+  "observationPlanReviewed": true,
+  "observationImplementation": "W2 preparing isolated additive source; no native execution authorized by this receipt",
+  "newTestsOrCompilerRuns": 0,
+  "nativeRuns": 0,
+  "publication": 0
+}

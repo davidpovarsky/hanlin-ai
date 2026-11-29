@@ -1,0 +1,18 @@
+{
+  "base": "3e987a59a92a129de24f94b9873966749629d59a",
+  "changedSourcePaths": [
+    "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift"
+  ],
+  "change": "Share the exact current Contacts staged-alert denial matcher. Preserve MiniApp monitor registration/removal/tap; legacy Run Script Action performs an exact-alert check and real action readiness/tap inside its original12s gate.",
+  "conditions": [
+    "Only one exact staged Contacts alert may be considered.",
+    "Title/body/identifier and deny button identifier/label must match the already-reviewed contract.",
+    "The observed same-frame parent/child pair is accepted only by the unchanged strict leaf rule.",
+    "Direct denial occurs at most once in the legacy wait; persistent, ambiguous or other sheets fail through the original error.",
+    "The monitor protects the real tap if the same exact interruption arrives after the explicit check."
+  ],
+  "nativeAcceptancePending": "Original two System legacy cases must add the correct six-field action, keep typed JSON challenge/identity, run it through real Shortcuts and reconcile all five runtime outcomes under unchanged240s cases.",
+  "testsRun": 0,
+  "compilerRun": 0,
+  "productionChanges": 0
+}

@@ -1,0 +1,29 @@
+{
+  "at": "2026-11-28T19:30:06.522341+00:00",
+  "status": "SOURCE_CONTRACT_REVIEW_AND_ORIGINAL_TWO_MODULE34_PASS_VERIFIED",
+  "base": "e80fec2df24c7f6b034bd3cb5fe9e4773130aa0f",
+  "candidateManifestSHA256": "ef191221394c77104670c62483a4e0c92c845942ddfecca0ee828560b0ac5a76",
+  "sourcePatchSHA256": "daf489fb7fcbf330c31708bbfb9d3872803c0f5a393b3c64298eb6dddeaac6f3",
+  "semanticReview": "Read full original widget_publication and candidate freshness, actual Swift publishExpoWidgetProps and prepare: committed state.values/revision is authoritative. Identity/generation/engine/artifact/unique-state guards and NativeScript freshness remain exact.",
+  "fixtureCorrection": "One existing Expo fixture setup and stale-challenge mutation field corrected to actual producer; original assertions and NS half preserved. Do not claim this old test body byte-identical.",
+  "newPositiveVariants": 2,
+  "newNegativeVariants": 17,
+  "portableManifestSHA256": "426a13df189945c3d967c5b3b65b454e6b3bde49b44af141eb29b3f382c687ea",
+  "portablePayloadsRehashed": 12,
+  "portableBytes": 89860,
+  "actualReceiptSHA256": "e747ccfd7a634cbe0a956c986bd35eb22d13c472834d072af3c741265c119e75",
+  "actualInvocationCount": 1,
+  "actualExit": 0,
+  "actualCommandSeconds": 0.8450552960857749,
+  "actualUnittestReportedSeconds": 0.663,
+  "raw34IdentitiesVerified": true,
+  "allPrior32Retained": true,
+  "all94BeforeAfterInputsIdentical": true,
+  "prior92ActualGitBytesVerified": true,
+  "approvedTwoInputs": {
+    "Scripts/ProductSplit/observe_widget_action_surfaces.py": "8c42f531a7aa89c7438181f1a586a05735c92e81aecf6001388dedca830885c6",
+    "Scripts/ProductSplit/Tests/test_widget_action_surface_observer.py": "03598e5dd34b20516231eb41b308cbd94c0631d0f898c2deecfe4de7f23a6f1c"
+  },
+  "oldAssertionsAndBoundaries": "Original command, no imposed timeout/env override. Unit evidence only; no mainCI/native/actual committed snapshot claim.",
+  "sourceSealAuthorized": true
+}

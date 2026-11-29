@@ -1,0 +1,40 @@
+{
+  "at": "2026-11-29T04:30:55.314355+00:00",
+  "handoffReceipt": {
+    "bytes": 1185,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-native-lists-ce39fe41-boolean-ax-handoff-r1/receipt.json",
+    "sha256": "0eb8b74fdb65597737bfd48c7b4e6de0592fbbea75a73261fd35749148d04780"
+  },
+  "nativeCommands": 0,
+  "owner": "/root",
+  "rawRows": [
+    {
+      "application": "Attributes: Application, 0x111dca940, pid: 61222, label: 'Shortcuts'",
+      "case": "HanlinEntrypointSystemSurfaceUITests/testNativeScriptSavedBooleanListReopensThenClearsToEmpty()",
+      "disclosure": "                                                              Button, 0x108426440, {{270.0, 149.5}, {25.0, 25.0}}, label: 'Expand'",
+      "engine": "nativescript",
+      "ownedActionRow": "                                                            Other, 0x108426800, {{16.0, 113.5}, {404.0, 65.5}}, label: 'Run , Echo Native Lists NativeScript,  with , Input'",
+      "raw": {
+        "bytes": 33753,
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-native-lists-nativescript-ce39fe41-terminal-r1/selected-boolean-ax-r1/nativescript-lists/artifact-selected-members/paired-product/paired-attachments/B5987049-6DF0-46C3-923A-53A383D7E20D.txt",
+        "sha256": "4ce620fc1e2fc8442ad26f28fd9230b059b3c4e428b20555c506aabe47f345f8"
+      }
+    },
+    {
+      "application": "Attributes: Application, 0x111d27ac0, pid: 82529, label: 'Shortcuts'",
+      "case": "HanlinEntrypointSystemSurfaceUITests/testExpoSavedBooleanListReopensThenClearsToEmpty()",
+      "disclosure": "                                                              Button, 0x111d4b980, {{145.0, 149.5}, {25.0, 25.0}}, label: 'Expand'",
+      "engine": "expo",
+      "ownedActionRow": "                                                            Other, 0x1121e1e00, {{16.0, 113.5}, {404.0, 65.5}}, label: 'Run , Echo Native Lists Expo,  with , Input'",
+      "raw": {
+        "bytes": 33744,
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-native-lists-expo-ce39fe41-terminal-r1/selected-boolean-ax-r1/expo-lists/artifact-selected-members/paired-product/paired-attachments/A7B273EE-6D2D-4BDA-9F18-D76985EC20FC.txt",
+        "sha256": "49a25a29cb095561612a3de097d082e2483268cb828a697d4e471464cbeba019"
+      }
+    }
+  ],
+  "scope": "Exactly two Boolean List cases, one per engine. Full owned initial action row with Action(enum), Input(textInput), Expand child. Other six case causes and repaired behavior unproven.",
+  "source": "ce39fe41fb88078111b76bf3e68660efb8dae2c3",
+  "sourceEdits": 0,
+  "status": "TWO_OWN_RAW_SHORTCUTS_AX_READ"
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "executionMode": "SUBAGENT",
+  "agent": "/root/w2_source_resume",
+  "scope": "Own-case Share and Translation helper diagnosis only",
+  "status": "FOUR_OLD_NATIVE_FAILURES_RETAINED_SOURCE_CANDIDATE_AUTHORIZED",
+  "rawSource": "6b5a334522e4229919667ad505edf2f537334fdf",
+  "candidateBase": "e80fec2df24c7f6b034bd3cb5fe9e4773130aa0f",
+  "ownCases": {
+    "testExpoSystemShareInvokesAllFiveRuntimes": {
+      "seen": "Final PNG shows On My iPad content with the unopened Hanlin MiniApps folder. The original log actually synthesized an On My iPad StaticText tap and then a Hanlin MiniApps StaticText tap; the exact staged-folder StaticText never appeared before its original wait failed.",
+      "conclusion": "The original label-leaf navigation did not enter the staged folder. Reuse the existing Files cell-owned folder helper; do not infer the unretained direct Files AX role or a precise hit-test cause."
+    },
+    "testNativeScriptSystemShareInvokesAllFiveRuntimes": {
+      "seen": "Final PNG shows the Locations sidebar with On My iPad. The log repeatedly queries that StaticText but contains no synthesized tap on it before the original location admission failed.",
+      "conclusion": "The leaf exists visually but the original exists/enabled/hittable tap admission did not succeed. The existing location helper tries the actual Files cell before a label."
+    },
+    "testExpoSystemTranslationInvokesAllFiveRuntimes": {
+      "seen": "Final PNG visibly shows Settings search containing Default Apps and No Results; the right pane remains General. The original log typed that exact search and failed finding its result.",
+      "conclusion": "Search did not expose the system settings panel. Use the public global Default Apps URL, then require the real panel and preserve Translation/provider selection."
+    },
+    "testNativeScriptSystemTranslationInvokesAllFiveRuntimes": {
+      "seen": "Final PNG also visibly shows Settings No Results for Default Apps and the General pane, after the exact original search.",
+      "conclusion": "Same independently observed search failure; no Translation capability or installed-provider result was reached."
+    }
+  },
+  "allFourPNGsIndependentlyViewed": true,
+  "AXLimit": "The eight retained media include four final-system accessibility dumps rooted at SpringBoard PID97033 and Files/Settings scenes. They are not direct Files/Settings hierarchies; RemotePlaceholder PID51689 is not attributed as an app process.",
+  "observedCounts": {
+    "starts": 4,
+    "pass": 0,
+    "fail": 4
+  },
+  "proposal": {
+    "share": "Replace only three StaticText tap call sites with the existing unchanged studioTapFilesControl, exact same labels/identity folder/messages and each original12-second wait.",
+    "translation": "Use UIKit's public openDefaultApplicationsSettingsURLString with existing public XCUIApplication.open(_:); positively admit the actual foreground Settings/Default Apps panel and retain direct app AX/PNG. Preserve the real Translation row, provider choice, Safari source and original actions/assertions."
+  },
+  "limits": [
+    "No positive corrected Files/Settings execution is claimed.",
+    "No test, compiler, native launch, new artifact download, region/preferences override or fixture mutation occurred.",
+    "No observation of unavailable Translation capability or absent Hanlin provider was reached by these old failures.",
+    "The source attribution is actual Git plus the retained20-path overlay, not a separately retained compiled UI byte hash."
+  ],
+  "nextGate": "Root source review, then separately admitted Apple compile and original native route."
+}

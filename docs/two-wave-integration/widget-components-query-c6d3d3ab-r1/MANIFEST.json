@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "status": "FROZEN_SOURCE_CANDIDATE_REVIEW_PACKET",
+  "root": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/widget-components-query-c6d3d3ab-r1",
+  "members": [
+    {
+      "path": "README.md",
+      "bytes": 1519,
+      "sha256": "ce0edd56ff3d6cc7d3522b5349e86bfbf2cf7f652ca97f01d69e9afb0e1fe50f"
+    },
+    {
+      "path": "candidate-r1/before.swift",
+      "bytes": 365253,
+      "sha256": "56249308b733b0d01b055acd90fa3e74cc8f79f665bb70b725ee4fe92b71126b"
+    },
+    {
+      "path": "candidate-r1/candidate-helper.swift",
+      "bytes": 3140,
+      "sha256": "3a25eb635e14d8d93551f839d2ce7e120191354dc76210c23c127cd12244d04a"
+    },
+    {
+      "path": "candidate-r1/candidate.swift",
+      "bytes": 365719,
+      "sha256": "451bd15eaf3b40ee8e55a3fd59855c8eaff9a1ecde40bcf4a37ddfce822c91fc"
+    },
+    {
+      "path": "candidate-r1/inverse.json",
+      "bytes": 6221,
+      "sha256": "851b94fb5daa5ca354dbc2eb3dd179bd020fd0eb091e4090d240d99fd746319c"
+    },
+    {
+      "path": "candidate-r1/original-helper.swift",
+      "bytes": 2674,
+      "sha256": "6f81ca1c07d07608d47cbbecd39e85982a44398965b5b3abafe1cffc1f9c397b"
+    },
+    {
+      "path": "candidate-r1/source.patch",
+      "bytes": 3540,
+      "sha256": "857c68e160250c9c61ed55768cc7bbd70f444477fc14bef737087150aa5dafe9"
+    },
+    {
+      "path": "candidate-r1/source.patch.gz",
+      "bytes": 1057,
+      "sha256": "687c7fbe0eaac09fb2df9152e1e938a405fbe90858c0ecd42a84268979b6f9aa"
+    },
+    {
+      "path": "candidate-r1/validation.json",
+      "bytes": 2360,
+      "sha256": "0b3b9bdf8834507eba419bda5d8d54129d8317ed3a5adc0b5702a6d097014307"
+    },
+    {
+      "path": "diagnosis-r1/case-timelines-and-identities.json",
+      "bytes": 38580,
+      "sha256": "5d0898bd79807cab41a8f764590b0bc8bac12a10f4e11d8bc5222e15b89607af"
+    },
+    {
+      "path": "diagnosis-r1/components-configuration-ax-excerpt.txt",
+      "bytes": 2331,
+      "sha256": "c57f78d4008e4cb38118de41d5e684e8fa738a93f90d3cbd1d534d7a2da8ab58"
+    },
+    {
+      "path": "diagnosis-r1/external-evidence-verification.json",
+      "bytes": 42216,
+      "sha256": "212448fa108e5a982887d6ad734d504d42122a79585b30f6dc87fdd9ccadf479"
+    },
+    {
+      "path": "diagnosis-r1/native-components.log.gz",
+      "bytes": 32495,
+      "sha256": "59af3e3e86fc663cf4acc3e635e6a9f83977727d5584e338bccda5685ea97eb5"
+    },
+    {
+      "path": "diagnosis-r1/native-layout.log.gz",
+      "bytes": 24441,
+      "sha256": "938ef91efdad23b9bb8fa21214e49fed3018325fbf3ae4363ac226b5ac52e73e"
+    },
+    {
+      "path": "diagnosis-r1/own-media-qualification.json",
+      "bytes": 10108,
+      "sha256": "1a8ba8ac3f18dc4f8bd4f77157ca8aee99d6ba74cf26d41b723186f611b95049"
+    },
+    {
+      "path": "diagnosis-r1/qualification.json",
+      "bytes": 2607,
+      "sha256": "9476b3697659ca89487b289c08dce7687d00982fab502846b07d14b7ff08bc47"
+    },
+    {
+      "path": "diagnosis-r1/source-and-impact.json",
+      "bytes": 7120,
+      "sha256": "c6e3e01c19a8de1db3765cd52c643b4a36157557eef62902f2b4bede4d294075"
+    },
+    {
+      "path": "diagnosis-r1/source-excerpts/captureWidgetComponents.swift",
+      "bytes": 710,
+      "sha256": "d3d9efc2b7774770660b77964ceebc62231ecb6e7134271b7dd8f6205cffec21"
+    },
+    {
+      "path": "diagnosis-r1/source-excerpts/confirmWidgetComponents.swift",
+      "bytes": 1528,
+      "sha256": "508699ba8b504849d4a2ad9822afd93250ab810d024835f2b9d6f87d3e9d084b"
+    },
+    {
+      "path": "diagnosis-r1/source-excerpts/confirmWidgetLayout.swift",
+      "bytes": 1561,
+      "sha256": "98e5260af7d56d68a17364fc9446c1f9a92db9a45b14de36417ca069d025f0e5"
+    },
+    {
+      "path": "diagnosis-r1/source-excerpts/testMiniAppsLargeWidgetComponentsTrackActualNativeState.swift",
+      "bytes": 10399,
+      "sha256": "df0933463913763b97aee37843a84b56a3c14b9bace39aca663820a6c53b45a7"
+    },
+    {
+      "path": "diagnosis-r1/source-excerpts/widgetComponentPlacement.swift",
+      "bytes": 2674,
+      "sha256": "6f81ca1c07d07608d47cbbecd39e85982a44398965b5b3abafe1cffc1f9c397b"
+    },
+    {
+      "path": "diagnosis-r1/source-excerpts/widgetComponentsObservation.swift",
+      "bytes": 1455,
+      "sha256": "0ea53883e5a331fc83abfebca07740cceb487d28f8a03190be9771976d404530"
+    },
+    {
+      "path": "diagnosis-r1/source-excerpts/widgetLayoutElements.swift",
+      "bytes": 1409,
+      "sha256": "7a3f5f38d131c70748e01b84c4d7ef4ddbecc36e24e839a511536b9da39532a6"
+    },
+    {
+      "path": "diagnosis-r1/stack-excerpts/L00001-L00035.txt",
+      "bytes": 1545,
+      "sha256": "a4f683249c5e91ba3bcb1216810bfd4ed4c15db7162a3acc5b30b2d64851764f"
+    },
+    {
+      "path": "diagnosis-r1/stack-excerpts/L00155-L00175.txt",
+      "bytes": 6067,
+      "sha256": "ae65f7f3d4a3e0db52baa8b4d1e4dfeb338d9d2d62c99e469f2fefe8ff409e44"
+    },
+    {
+      "path": "diagnosis-r1/stack-excerpts/L00478-L00491.txt",
+      "bytes": 3222,
+      "sha256": "4afcfef9b1b0fb24b691b0108504c096d88aa6e46a83172435eb2b0d32eaf452"
+    },
+    {
+      "path": "diagnosis-r1/stack-excerpts/L00844-L00857.txt",
+      "bytes": 3460,
+      "sha256": "28f0972e05e8f0e33a4065005fa865eeea5391931c20d3109ab2c99089d9beef"
+    },
+    {
+      "path": "diagnosis-r1/stack-excerpts/L01086-L01099.txt",
+      "bytes": 3451,
+      "sha256": "313174fb1741b80f24c6d24274cb9dfb5f0d745532f582dfcb79954d8a22bd90"
+    },
+    {
+      "path": "diagnosis-r1/stack-excerpts/L01350-L01363.txt",
+      "bytes": 3251,
+      "sha256": "f192a38883d2e6dcd10e82f1d3b1fe2b013c438e3d28171812b0e8e16e30028e"
+    },
+    {
+      "path": "diagnosis-r1/stack-excerpts/L01585-L01598.txt",
+      "bytes": 3479,
+      "sha256": "3abb33892080c045b5b9371415465f93b0bd7b0b3e299a8d8943dd4da33181b7"
+    },
+    {
+      "path": "diagnosis-r1/stack-excerpts/L01734-L01747.txt",
+      "bytes": 3974,
+      "sha256": "ccac0e0ef5b5f2f7dae2dca579a47922472dbc5fd377ed371cdbfaf2c732fea6"
+    },
+    {
+      "path": "diagnosis-r1/stack-excerpts/L01836-L01849.txt",
+      "bytes": 3718,
+      "sha256": "f2adfc1adec5c7fd73e053e83a342d9ab7c7ca00499b7fed6af8d2c13392aac1"
+    },
+    {
+      "path": "diagnosis-r1/stack-excerpts/L01924-L01937.txt",
+      "bytes": 3431,
+      "sha256": "480a3521fd466e679dc9957b49c95cddb0d6456b0af2c9c85367debd6bb963a1"
+    },
+    {
+      "path": "helper-inputs.json",
+      "bytes": 6006,
+      "sha256": "b5b540509a4d01059e8b5bf58b695a753420f9e82f546fc5ec92d486d54fdfc3"
+    },
+    {
+      "path": "prepare-candidate.py",
+      "bytes": 6438,
+      "sha256": "b44a9e4d65ad382354bbf8653bebcaa49f8bf6f5ecf434d8cc33258c0cd133af"
+    },
+    {
+      "path": "seal-evidence.py",
+      "bytes": 16262,
+      "sha256": "43fceecf857334980dfba10f8822711a496407b38573abd2f16d44e53a871d46"
+    }
+  ],
+  "count": 37,
+  "bytes": 995421
+}

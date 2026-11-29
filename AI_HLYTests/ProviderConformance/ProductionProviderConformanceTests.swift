@@ -30,6 +30,10 @@ private actor ProductionGate {
         isToolStarted = true
     }
 
+    func hasStartedTool() -> Bool {
+        isToolStarted
+    }
+
     func waitForGate(timeoutSeconds: Double = 10) async {
         let deadline = Date().addingTimeInterval(timeoutSeconds)
         while Date() < deadline {
@@ -64,6 +68,10 @@ private final class ProductionDelayedTool: NativeTool, @unchecked Sendable {
 
     static func waitForToolStarted() async {
         await ProductionGate.shared.waitForToolStarted()
+    }
+
+    static func hasStartedTool() async -> Bool {
+        await ProductionGate.shared.hasStartedTool()
     }
 
     static func releaseGate() async {
@@ -168,6 +176,7 @@ struct ProductionProviderConformanceTests {
         var requests: [Data]
         var diagnostics: AgentDiagnosticsSession
         var container: ModelContainer?
+        var originalConversation: OriginalConversationRequestFixture
     }
 
     private static func makeSequentialToolChainValidators(
@@ -230,7 +239,8 @@ struct ProductionProviderConformanceTests {
         modelName: String? = nil,
         profile: ProductionProviderProfile = .openAICompatible,
         ifThink: Bool? = nil,
-        preResponseHook: (@Sendable (Int) async -> Void)? = nil
+        preResponseHook: (@Sendable (Int) async -> Void)? = nil,
+        answerScriptedConsent: Bool = false
     ) async throws -> (result: ConversationResult, manager: APIManager) {
         ProductionConformanceURLProtocol.configure(
             responses: responses,
@@ -266,11 +276,26 @@ struct ProductionProviderConformanceTests {
         let catalog = NativeToolCatalog.shared
         catalog.ensureBuiltinsRegistered()
 
+        let originalConversation = try OriginalConversationRequestFixture(context: context)
         let manager = APIManager(
             context: context,
             chatEngineFactory: { HanlinChatEngine(sessionConfiguration: configuration) }
         )
 
+        let requestGroupID1 = UUID()
+        let requestRunID1 = UUID()
+        let originalRequest1 = try originalConversation.request(groupID: requestGroupID1, runID: requestRunID1)
+        let consentParticipant: OriginalConversationConsentParticipant?
+        if answerScriptedConsent {
+            let scriptedResponses = try responses.map { data in
+                try #require(String(data: data, encoding: .utf8))
+            }
+            consentParticipant = try OriginalConversationConsentParticipant(
+                owner: manager.agentSessionOwner, originalRequest: originalRequest1, responses: scriptedResponses)
+        } else {
+            consentParticipant = nil
+        }
+        defer { consentParticipant?.finish() }
         let stream = try await manager.sendStreamRequest(
             messages: [RequestMessage(
                 role: "user",
@@ -279,12 +304,12 @@ struct ProductionProviderConformanceTests {
                 modelDisplayName: "Conformance Model"
             )],
             modelName: effectiveModel,
-            groupID: UUID(),
-            runID: UUID(),
+            groupID: requestGroupID1,
+            runID: requestRunID1,
             ifSearch: false,
             ifKnowledge: false,
             ifToolUse: true,
-            assistantToolScope: .nativeOnly,
+            assistantToolScope: originalConversation.nativeOnlyScope,
             ifThink: effectiveThink,
             ifAudio: false,
             ifPlanning: false,
@@ -298,7 +323,8 @@ struct ProductionProviderConformanceTests {
             selectedPromptsContent: nil,
             systemMessage: "Conformance test.",
             selectedImageSize: "1024x1024",
-            imageReversePrompt: ""
+            imageReversePrompt: "",
+            agentSDKRequest: originalRequest1
         )
 
         var answer = ""
@@ -318,7 +344,8 @@ struct ProductionProviderConformanceTests {
             events: events,
             requests: ProductionConformanceURLProtocol.allBodies(),
             diagnostics: recordedDiagnostics,
-            container: container
+            container: container,
+            originalConversation: originalConversation
         )
         return (convResult, manager)
     }
@@ -331,7 +358,7 @@ struct ProductionProviderConformanceTests {
             ProductionConformanceFixtures.sseToolCall(
                 id: "call-openai-smoke-1",
                 name: "quick_calculate",
-                arguments: ["expression": "2 + 2"]
+                arguments: ["progress_summary": "Calculate the requested expression.", "expression": "2 + 2"]
             ),
             ProductionConformanceFixtures.sseFinalAnswer("4")
         ]
@@ -381,7 +408,7 @@ struct ProductionProviderConformanceTests {
     func testP01SkillsExposureAndExecution() async throws {
         let responses = [
             ProductionConformanceFixtures.sseToolCall(id: "call-load-1", name: "load_skill", arguments: ["skill_id": "code"]),
-            ProductionConformanceFixtures.sseToolCall(id: "call-py-2", name: "execute_local_python_code", arguments: ["source": "print(6 * 7)"]),
+            ProductionConformanceFixtures.sseToolCall(id: "call-py-2", name: "execute_local_python_code", arguments: ["progress_summary": "Run the requested local Python calculation.", "source": "print(6 * 7)"]),
             ProductionConformanceFixtures.sseFinalAnswer("42 / LOCAL_PYTHON_COMPLETE")
         ]
 
@@ -406,7 +433,8 @@ struct ProductionProviderConformanceTests {
             }
         ]
 
-        let (res, _) = try await runProductionConversation(responses: responses, validators: validators)
+        let (res, _) = try await runProductionConversation(
+            responses: responses, validators: validators, answerScriptedConsent: true)
         #expect(res.answer.contains("42"))
         #expect(res.answer.contains("LOCAL_PYTHON_COMPLETE"))
         #expect(res.diagnostics.status == "completed")
@@ -418,8 +446,8 @@ struct ProductionProviderConformanceTests {
     @Test("P02: Non-fatal tool failure recovers and completes in same turn")
     func testP02FailureRecovery() async throws {
         let responses = [
-            ProductionConformanceFixtures.sseToolCall(id: "call-bad-1", name: "execute_shell_command", arguments: ["program": "nonexistent_binary_xyz"]),
-            ProductionConformanceFixtures.sseToolCall(id: "call-good-2", name: "quick_calculate", arguments: ["expression": "10 + 20"]),
+            ProductionConformanceFixtures.sseToolCall(id: "call-bad-1", name: "execute_shell_command", arguments: ["progress_summary": "Run the requested shell program.", "program": "nonexistent_binary_xyz"]),
+            ProductionConformanceFixtures.sseToolCall(id: "call-good-2", name: "quick_calculate", arguments: ["progress_summary": "Calculate the requested expression.", "expression": "10 + 20"]),
             ProductionConformanceFixtures.sseFinalAnswer("RECOVERED_30")
         ]
 
@@ -435,11 +463,11 @@ struct ProductionProviderConformanceTests {
     @Test("P03: 5-step sequential production tool chain with per-round request validation")
     func testP03FiveStepSequentialTools() async throws {
         let responses = [
-            ProductionConformanceFixtures.sseToolCall(id: "c-1", name: "quick_calculate", arguments: ["expression": "1 + 1"]),
-            ProductionConformanceFixtures.sseToolCall(id: "c-2", name: "quick_calculate", arguments: ["expression": "2 + 2"]),
-            ProductionConformanceFixtures.sseToolCall(id: "c-3", name: "quick_calculate", arguments: ["expression": "4 + 4"]),
-            ProductionConformanceFixtures.sseToolCall(id: "c-4", name: "quick_calculate", arguments: ["expression": "8 + 8"]),
-            ProductionConformanceFixtures.sseToolCall(id: "c-5", name: "quick_calculate", arguments: ["expression": "16 + 16"]),
+            ProductionConformanceFixtures.sseToolCall(id: "c-1", name: "quick_calculate", arguments: ["progress_summary": "Calculate the requested expression.", "expression": "1 + 1"]),
+            ProductionConformanceFixtures.sseToolCall(id: "c-2", name: "quick_calculate", arguments: ["progress_summary": "Calculate the requested expression.", "expression": "2 + 2"]),
+            ProductionConformanceFixtures.sseToolCall(id: "c-3", name: "quick_calculate", arguments: ["progress_summary": "Calculate the requested expression.", "expression": "4 + 4"]),
+            ProductionConformanceFixtures.sseToolCall(id: "c-4", name: "quick_calculate", arguments: ["progress_summary": "Calculate the requested expression.", "expression": "8 + 8"]),
+            ProductionConformanceFixtures.sseToolCall(id: "c-5", name: "quick_calculate", arguments: ["progress_summary": "Calculate the requested expression.", "expression": "16 + 16"]),
             ProductionConformanceFixtures.sseFinalAnswer("CHAIN_COMPLETE_32")
         ]
 
@@ -457,8 +485,8 @@ struct ProductionProviderConformanceTests {
     func testP04ParallelTools() async throws {
         let responses = [
             ProductionConformanceFixtures.sseParallelToolCalls(calls: [
-                (id: "par-1", name: "quick_calculate", arguments: ["expression": "2 * 3"]),
-                (id: "par-2", name: "quick_calculate", arguments: ["expression": "4 * 5"])
+                (id: "par-1", name: "quick_calculate", arguments: ["progress_summary": "Calculate the requested expression.", "expression": "2 * 3"]),
+                (id: "par-2", name: "quick_calculate", arguments: ["progress_summary": "Calculate the requested expression.", "expression": "4 * 5"])
             ]),
             ProductionConformanceFixtures.sseFinalAnswer("PARALLEL_DONE_6_20")
         ]
@@ -475,7 +503,7 @@ struct ProductionProviderConformanceTests {
     func testP05ReasoningToolLoopOpenAICompatible() async throws {
         let toolChunks = ProductionConformanceFixtures.openAIReasoningAndToolCallChunks(
             reasoningContent: "First calculate the sum",
-            calls: [(id: "p05-c1", name: "quick_calculate", arguments: "{\"expression\":\"10+20\"}")],
+            calls: [(id: "p05-c1", name: "quick_calculate", arguments: "{\"progress_summary\":\"Calculate the requested expression.\",\"expression\":\"10+20\"}")],
             id: "p05-resp-1"
         )
         let responses: [Data] = [
@@ -513,7 +541,7 @@ struct ProductionProviderConformanceTests {
         let thinkingToolData = ProductionConformanceFixtures.sseAnthropicToolCall(
             id: "p05-ant-1",
             name: "quick_calculate",
-            arguments: ["expression": "50+50"],
+            arguments: ["progress_summary": "Calculate the requested expression.", "expression": "50+50"],
             thinking: "Let us compute 50 plus 50",
             signature: "sig-p05-ant"
         )
@@ -548,7 +576,7 @@ struct ProductionProviderConformanceTests {
     func testP05ReasoningToolLoopGoogle() async throws {
         let functionCallData = ProductionConformanceFixtures.sseGoogleFunctionCall(
             name: "quick_calculate",
-            arguments: ["expression": "10*10"],
+            arguments: ["progress_summary": "Calculate the requested expression.", "expression": "10*10"],
             thoughtSignature: "sig-p05-google"
         )
         let finalData = ProductionConformanceFixtures.sseGoogleFinalAnswer("GOOGLE_PRODUCT_100")
@@ -583,7 +611,7 @@ struct ProductionProviderConformanceTests {
         let toolChunks = ProductionConformanceFixtures.openAIReasoningAndToolCallChunks(
             reasoningContent: "Calculating product for OpenRouter",
             reasoningDetails: ProductionConformanceFixtures.richOpaqueReasoningDetailsJSON,
-            calls: [(id: "p05-or-1", name: "quick_calculate", arguments: "{\"expression\":\"3 * 3\"}")],
+            calls: [(id: "p05-or-1", name: "quick_calculate", arguments: "{\"progress_summary\":\"Calculate the requested expression.\",\"expression\":\"3 * 3\"}")],
             id: "p05-or-resp-1"
         )
         let responses: [Data] = [
@@ -676,7 +704,7 @@ struct ProductionProviderConformanceTests {
             responses.append(ProductionConformanceFixtures.sseToolCall(
                 id: "c20-\(i + 1)",
                 name: "quick_calculate",
-                arguments: ["expression": "\(i) + 1"]
+                arguments: ["progress_summary": "Calculate the requested expression.", "expression": "\(i) + 1"]
             ))
         }
         responses.append(ProductionConformanceFixtures.sseFinalAnswer("20_STEPS_PRODUCTION_COMPLETE"))
@@ -704,22 +732,26 @@ struct ProductionProviderConformanceTests {
         context.insert(APIKeys(name: "K1", company: "TEST", key: "key", requestURL: ProductionConformanceFixtures.endpointURL, apiType: .openAI))
         try context.save()
 
+        let originalConversation = try OriginalConversationRequestFixture(context: context)
         let manager = APIManager(
             context: context,
             chatEngineFactory: { HanlinChatEngine(sessionConfiguration: configuration) }
         )
 
+        let requestGroupID2 = UUID()
+        let requestRunID2 = UUID()
+        let originalRequest2 = try originalConversation.request(groupID: requestGroupID2, runID: requestRunID2)
         var didThrow = false
         do {
             let stream = try await manager.sendStreamRequest(
                 messages: [RequestMessage(role: "user", text: "Hi", modelName: "m1", modelDisplayName: "M1")],
                 modelName: "m1",
-                groupID: UUID(),
-                runID: UUID(),
+                groupID: requestGroupID2,
+                runID: requestRunID2,
                 ifSearch: false,
                 ifKnowledge: false,
                 ifToolUse: true,
-                assistantToolScope: .nativeOnly,
+                assistantToolScope: originalConversation.nativeOnlyScope,
                 ifThink: false,
                 ifAudio: false,
                 ifPlanning: false,
@@ -733,7 +765,8 @@ struct ProductionProviderConformanceTests {
                 selectedPromptsContent: nil,
                 systemMessage: "",
                 selectedImageSize: "1024x1024",
-                imageReversePrompt: ""
+                imageReversePrompt: "",
+                agentSDKRequest: originalRequest2
             )
             for try await _ in stream {}
         } catch {
@@ -794,23 +827,27 @@ struct ProductionProviderConformanceTests {
         context.insert(APIKeys(name: "KCancel", company: "TEST", key: "key", requestURL: ProductionConformanceFixtures.endpointURL, apiType: .openAI))
         try context.save()
 
+        let originalConversation = try OriginalConversationRequestFixture(context: context)
         let manager = APIManager(
             context: context,
             chatEngineFactory: { HanlinChatEngine(sessionConfiguration: configuration) }
         )
 
+        let requestGroupID3 = UUID()
+        let requestRunID3 = UUID()
+        let originalRequest3 = try originalConversation.request(groupID: requestGroupID3, runID: requestRunID3)
         let runTask = Task { @MainActor () -> (String, Error?) in
             var text = ""
             do {
                 let stream = try await manager.sendStreamRequest(
                     messages: [RequestMessage(role: "user", text: "Cancel test", modelName: "m-cancel", modelDisplayName: "MCancel")],
                     modelName: "m-cancel",
-                    groupID: UUID(),
-                    runID: UUID(),
+                    groupID: requestGroupID3,
+                    runID: requestRunID3,
                     ifSearch: false,
                     ifKnowledge: false,
                     ifToolUse: true,
-                    assistantToolScope: .nativeOnly,
+                    assistantToolScope: originalConversation.nativeOnlyScope,
                     ifThink: false,
                     ifAudio: false,
                     ifPlanning: false,
@@ -824,7 +861,8 @@ struct ProductionProviderConformanceTests {
                     selectedPromptsContent: nil,
                     systemMessage: "",
                     selectedImageSize: "1024x1024",
-                    imageReversePrompt: ""
+                    imageReversePrompt: "",
+                    agentSDKRequest: originalRequest3
                 )
                 for try await item in stream { text += item.content ?? "" }
                 return (text, nil)
@@ -876,7 +914,7 @@ struct ProductionProviderConformanceTests {
         }
 
         let responses = [
-            ProductionConformanceFixtures.sseToolCall(id: "del-1", name: delayedTool.name, arguments: [:]),
+            ProductionConformanceFixtures.sseToolCall(id: "del-1", name: delayedTool.name, arguments: ["progress_summary": "Run the controllable operation and report its result."]),
             ProductionConformanceFixtures.sseFinalAnswer("LATE_FORBIDDEN_TEXT")
         ]
         ProductionConformanceURLProtocol.configure(responses: responses)
@@ -889,23 +927,27 @@ struct ProductionProviderConformanceTests {
         context.insert(APIKeys(name: "KDel", company: "TEST", key: "key", requestURL: ProductionConformanceFixtures.endpointURL, apiType: .openAI))
         try context.save()
 
+        let originalConversation = try OriginalConversationRequestFixture(context: context)
         let manager = APIManager(
             context: context,
             chatEngineFactory: { HanlinChatEngine(sessionConfiguration: configuration) }
         )
 
+        let requestGroupID4 = UUID()
+        let requestRunID4 = UUID()
+        let originalRequest4 = try originalConversation.request(groupID: requestGroupID4, runID: requestRunID4)
         let runTask = Task { @MainActor () -> (String, Error?) in
             var text = ""
             do {
                 let stream = try await manager.sendStreamRequest(
                     messages: [RequestMessage(role: "user", text: "Run delayed", modelName: "m-del", modelDisplayName: "MDel")],
                     modelName: "m-del",
-                    groupID: UUID(),
-                    runID: UUID(),
+                    groupID: requestGroupID4,
+                    runID: requestRunID4,
                     ifSearch: false,
                     ifKnowledge: false,
                     ifToolUse: true,
-                    assistantToolScope: .nativeOnly,
+                    assistantToolScope: originalConversation.nativeOnlyScope,
                     ifThink: false,
                     ifAudio: false,
                     ifPlanning: false,
@@ -919,7 +961,8 @@ struct ProductionProviderConformanceTests {
                     selectedPromptsContent: nil,
                     systemMessage: "",
                     selectedImageSize: "1024x1024",
-                    imageReversePrompt: ""
+                    imageReversePrompt: "",
+                    agentSDKRequest: originalRequest4
                 )
                 for try await item in stream { text += item.content ?? "" }
                 return (text, nil)
@@ -929,6 +972,7 @@ struct ProductionProviderConformanceTests {
         }
 
         await ProductionDelayedTool.waitForToolStarted()
+        #expect(await ProductionDelayedTool.hasStartedTool(), "The actual tool handler must enter before cancellation or replacement")
         manager.cancelCurrentRequest()
         await ProductionDelayedTool.releaseGate()
 
@@ -950,7 +994,7 @@ struct ProductionProviderConformanceTests {
         }
 
         ProductionConformanceURLProtocol.configure(responses: [
-            ProductionConformanceFixtures.sseToolCall(id: "del-a", name: delayedTool.name, arguments: [:]),
+            ProductionConformanceFixtures.sseToolCall(id: "del-a", name: delayedTool.name, arguments: ["progress_summary": "Run the controllable operation and report its result."]),
             ProductionConformanceFixtures.sseFinalAnswer("LATE_A")
         ])
         let configuration = URLSessionConfiguration.ephemeral
@@ -962,24 +1006,27 @@ struct ProductionProviderConformanceTests {
         context.insert(APIKeys(name: "KOverlap", company: "TEST", key: "key", requestURL: ProductionConformanceFixtures.endpointURL, apiType: .openAI))
         try context.save()
 
+        let originalConversation = try OriginalConversationRequestFixture(context: context)
         let manager = APIManager(
             context: context,
             chatEngineFactory: { HanlinChatEngine(sessionConfiguration: configuration) }
         )
 
         let runAID = UUID()
+        let requestGroupID5 = UUID()
+        let originalRequest5 = try originalConversation.request(groupID: requestGroupID5, runID: runAID)
         let runATask = Task { @MainActor () -> (String, Error?) in
             var text = ""
             do {
                 let stream = try await manager.sendStreamRequest(
                     messages: [RequestMessage(role: "user", text: "Start A", modelName: "m-overlap", modelDisplayName: "MOverlap")],
                     modelName: "m-overlap",
-                    groupID: UUID(),
+                    groupID: requestGroupID5,
                     runID: runAID,
                     ifSearch: false,
                     ifKnowledge: false,
                     ifToolUse: true,
-                    assistantToolScope: .nativeOnly,
+                    assistantToolScope: originalConversation.nativeOnlyScope,
                     ifThink: false,
                     ifAudio: false,
                     ifPlanning: false,
@@ -993,7 +1040,8 @@ struct ProductionProviderConformanceTests {
                     selectedPromptsContent: nil,
                     systemMessage: "",
                     selectedImageSize: "1024x1024",
-                    imageReversePrompt: ""
+                    imageReversePrompt: "",
+                    agentSDKRequest: originalRequest5
                 )
                 for try await item in stream { text += item.content ?? "" }
                 return (text, nil)
@@ -1003,22 +1051,26 @@ struct ProductionProviderConformanceTests {
         }
 
         await ProductionDelayedTool.waitForToolStarted()
+        #expect(await ProductionDelayedTool.hasStartedTool(), "The actual tool handler must enter before cancellation or replacement")
 
         // Configure Run B responses while A is blocked on tool
         ProductionConformanceURLProtocol.configure(responses: [
-            ProductionConformanceFixtures.sseToolCall(id: "b-calc", name: "quick_calculate", arguments: ["expression": "7 * 7"]),
+            ProductionConformanceFixtures.sseToolCall(id: "b-calc", name: "quick_calculate", arguments: ["progress_summary": "Calculate the requested expression.", "expression": "7 * 7"]),
             ProductionConformanceFixtures.sseFinalAnswer("RUN_B_FINAL_49")
         ])
 
+        let requestGroupID6 = UUID()
+        let requestRunID6 = UUID()
+        let originalRequest6 = try originalConversation.request(groupID: requestGroupID6, runID: requestRunID6)
         let streamB = try await manager.sendStreamRequest(
             messages: [RequestMessage(role: "user", text: "Start B", modelName: "m-overlap", modelDisplayName: "MOverlap")],
             modelName: "m-overlap",
-            groupID: UUID(),
-            runID: UUID(),
+            groupID: requestGroupID6,
+            runID: requestRunID6,
             ifSearch: false,
             ifKnowledge: false,
             ifToolUse: true,
-            assistantToolScope: .nativeOnly,
+            assistantToolScope: originalConversation.nativeOnlyScope,
             ifThink: false,
             ifAudio: false,
             ifPlanning: false,
@@ -1032,7 +1084,8 @@ struct ProductionProviderConformanceTests {
             selectedPromptsContent: nil,
             systemMessage: "",
             selectedImageSize: "1024x1024",
-            imageReversePrompt: ""
+            imageReversePrompt: "",
+            agentSDKRequest: originalRequest6
         )
 
         var runBText = ""
@@ -1053,7 +1106,7 @@ struct ProductionProviderConformanceTests {
     @Test("P12A: Real application second turn history preserves user and assistant visible text")
     func testP12ARealApplicationSecondTurnHistory() async throws {
         let responsesTurn1 = [
-            ProductionConformanceFixtures.sseToolCall(id: "calc-1", name: "quick_calculate", arguments: ["expression": "100 + 200"]),
+            ProductionConformanceFixtures.sseToolCall(id: "calc-1", name: "quick_calculate", arguments: ["progress_summary": "Calculate the requested expression.", "expression": "100 + 200"]),
             ProductionConformanceFixtures.sseFinalAnswer("Result is 300.")
         ]
 
@@ -1092,6 +1145,9 @@ struct ProductionProviderConformanceTests {
             ]
         )
 
+        let requestGroupID7 = UUID()
+        let requestRunID7 = UUID()
+        let originalRequest7 = try res1.originalConversation.request(groupID: requestGroupID7, runID: requestRunID7)
         let stream2 = try await manager.sendStreamRequest(
             messages: [
                 RequestMessage(role: "user", text: "Calculate 100 + 200", modelName: "conformance-model", modelDisplayName: "Conformance Model"),
@@ -1099,12 +1155,12 @@ struct ProductionProviderConformanceTests {
                 RequestMessage(role: "user", text: "What was the previous result?", modelName: "conformance-model", modelDisplayName: "Conformance Model")
             ],
             modelName: "conformance-model",
-            groupID: UUID(),
-            runID: UUID(),
+            groupID: requestGroupID7,
+            runID: requestRunID7,
             ifSearch: false,
             ifKnowledge: false,
             ifToolUse: true,
-            assistantToolScope: .nativeOnly,
+            assistantToolScope: res1.originalConversation.nativeOnlyScope,
             ifThink: false,
             ifAudio: false,
             ifPlanning: false,
@@ -1118,7 +1174,8 @@ struct ProductionProviderConformanceTests {
             selectedPromptsContent: nil,
             systemMessage: "",
             selectedImageSize: "1024x1024",
-            imageReversePrompt: ""
+            imageReversePrompt: "",
+            agentSDKRequest: originalRequest7
         )
 
         var ans2 = ""

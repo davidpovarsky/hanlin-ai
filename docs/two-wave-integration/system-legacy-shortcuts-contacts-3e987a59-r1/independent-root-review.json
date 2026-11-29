@@ -1,0 +1,54 @@
+{
+  "at": "2026-11-28T19:52:52.215478+00:00",
+  "status": "EXACT_SHARED_HANDLER_AND_LEGACY_SELECTION_SOURCE_REVIEW_PASS",
+  "base": "3e987a59a92a129de24f94b9873966749629d59a",
+  "candidateSHA256": "a866910055aa00ebb76c6d89ca84997bbd341120cca33fd57f35cf98b7ea05cb",
+  "patchSHA256": "9fe750a7aa9ee96915a853e09d527bf79aa3e41e1c05a4d3b560ffe38135f1d1",
+  "candidatePayloadsRehashed": 12,
+  "candidatePayloadBytes": 481629,
+  "diagnosisPayloadsRehashed": 10,
+  "diagnosisPayloadBytes": 103187,
+  "wholeFileInverseExact": true,
+  "sharedMatcherExactAfterIndentation": true,
+  "originalMiniAppMonitorAndFinalTapExact": true,
+  "legacySemanticReview": "One exact staged SpringBoard Contacts alert only; strict original title/body/id and deny leaf; at most one direct denial within original wait12; persistent/ambiguous/other sheets do not pass. Same scoped monitor protects actual final tap; removed on exit.",
+  "preserved": "Original Run Script Action selector, six identity/JSON fields, checkpoint/run tail, original readiness exists/enabled/hittable, 52 test bodies and240s case.",
+  "composedWithCurrentHomeSHA256": "86b9ec4b32766e691e3d43bc9e97234790efcbdf3f17fd4ca7db1f9da967706a",
+  "composedBytes": 364443,
+  "diagnosisCountCorrection": {
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/system6b-legacy-shortcuts-diagnosis-w2-r1/addenda/case-start-count-r2.json",
+    "sha256": "95ff50ceb740801ad82676b7d10cab524e8b03c4b751b4d25b9e05f322e3aa8b",
+    "contents": {
+      "schema": 1,
+      "supersedesOnly": "raw-evidence-verification.json caseSpans[*].actualStartLines",
+      "priorManifestSHA256": "f778e781e996e482b8a2d7d7f838a0c4bbd1926659b5955e9dfdf462d2b2be01",
+      "priorMistake": "Read-only metadata counter searched for an extra apostrophe and reported zero. Both original raw case headers and terminal lines were already retained unchanged; diagnosis.json correctly recorded2starts/2FAIL.",
+      "correctCounts": [
+        {
+          "method": "testExpoShortcutInvokesAllFiveRuntimes",
+          "sourceDecodedSHA256": "4ea16bc48eb62a14bda0fe74d167d3029099f0821341edae25109354313e08ae",
+          "exactOriginalStart": "Test Case '-[AI_HLYUITests.HanlinEntrypointSystemSurfaceUITests testExpoShortcutInvokesAllFiveRuntimes]' started.",
+          "actualStartCount": 1,
+          "actualFailedTerminalCount": 1
+        },
+        {
+          "method": "testNativeScriptShortcutInvokesAllFiveRuntimes",
+          "sourceDecodedSHA256": "445645fac8becb52f2a54e2874a5c66d8ed614ebbc2b7c8524f45e44dbe86770",
+          "exactOriginalStart": "Test Case '-[AI_HLYUITests.HanlinEntrypointSystemSurfaceUITests testNativeScriptShortcutInvokesAllFiveRuntimes]' started.",
+          "actualStartCount": 1,
+          "actualFailedTerminalCount": 1
+        }
+      ],
+      "sourceOrExecutionChange": false,
+      "originalTotals": {
+        "starts": 2,
+        "passes": 0,
+        "failures": 2,
+        "skips": 0
+      }
+    }
+  },
+  "newPermissionGrants": 0,
+  "compilerOrNativeExecution": 0,
+  "next": "Seal source+compact proof including immutable R1 diagnosis and reporting-only count addendum; root composes then original whole52 Apple gate. No new implementation-mirroring test requested."
+}

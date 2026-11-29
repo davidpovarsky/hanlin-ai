@@ -1,0 +1,46 @@
+{
+  "source": "e80fec2df24c7f6b034bd3cb5fe9e4773130aa0f",
+  "callers": [
+    {
+      "caller": "runMiniAppShortcut",
+      "sourceSHA256": "0a5281c169bb5eb4dd6257a2ba4b0dad91a9a6dea3f944094c2bda26075577cd",
+      "originalBodyUnchanged": true,
+      "occurrences": 1
+    },
+    {
+      "caller": "configureConcurrencyShortcut",
+      "sourceSHA256": "5666534e210683ed35a7c6001dd042fa48a22b983a12d12e38df3dab471ecc50",
+      "originalBodyUnchanged": true,
+      "occurrences": 1
+    },
+    {
+      "caller": "createNativeListShortcut",
+      "sourceSHA256": "0599e45476bd63072af68fdca994644e70ba01f6d0ad83e95b92b52f034cc92d",
+      "originalBodyUnchanged": true,
+      "occurrences": 1
+    },
+    {
+      "caller": "createMigrationJSONShortcut",
+      "sourceSHA256": "d59841b4c8089c738c199a2d42fb502fd09d144540f8353e6542fdaefaaadc77",
+      "originalBodyUnchanged": true,
+      "occurrences": 1
+    }
+  ],
+  "actualMigrationChains": [
+    [
+      "testNativeScriptSavedJSONListSurvivesFiveToNineParameterAppUpgrade",
+      "savedShortcutMigration",
+      "createMigrationJSONShortcut",
+      "tapRunMiniAppAction"
+    ],
+    [
+      "testExpoSavedJSONListSurvivesFiveToNineParameterAppUpgrade",
+      "savedShortcutMigration",
+      "createMigrationJSONShortcut",
+      "tapRunMiniAppAction"
+    ]
+  ],
+  "allOriginalBodiesByteExact": true,
+  "legacySystemRunShortcutDoesNotCallMonitor": true,
+  "limit": "An actual prompt remains OS-dependent; the same failure is a concrete setup risk for these consumers, not a claim that every still-running case has failed."
+}

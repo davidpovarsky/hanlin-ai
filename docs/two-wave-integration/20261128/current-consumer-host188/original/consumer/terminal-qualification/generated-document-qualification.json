@@ -1,0 +1,40 @@
+{
+  "source": "6b5a334522e4229919667ad505edf2f537334fdf",
+  "files": [
+    {
+      "path": "docs/miniapp-sdk/extension-reachability.json",
+      "beforeSHA256": "33842cbcb18ade78f5615bb19faaa03c00d1db5e59fc97c4eb9c8fb3306e60ca",
+      "afterSHA256": "509d8619a81f18a9159df127ee2d19c25c4869e88f4d3b7b85767791232ce571",
+      "bytes": 213462,
+      "scalarDifferences": [
+        {
+          "path": "/sourceCommit",
+          "before": "430954cd1cab706a7abbbc7b58dfb1cdbf159cfb",
+          "after": "6b5a334522e4229919667ad505edf2f537334fdf"
+        }
+      ]
+    },
+    {
+      "path": "docs/miniapp-sdk/extension-reachability.md",
+      "beforeSHA256": "891d458b2082b7c0265f58d0c2011119246c6ca8e7fa86ac965f9b62f72e6a28",
+      "afterSHA256": "059bbabc5b6bb27d7c304c0f561488ea191606503cc6a91d07df197717b0c1e7",
+      "bytes": 37885,
+      "unifiedDiff": "--- before\n+++ after\n@@ -2,7 +2,7 @@\n \n Status: **IN_PROGRESS \u2014 source audit only**.\n \n-Base commit: `430954cd1cab706a7abbbc7b58dfb1cdbf159cfb`. Exact current file hashes and line anchors are in [the JSON matrix](extension-reachability.json).\n+Base commit: `6b5a334522e4229919667ad505edf2f537334fdf`. Exact current file hashes and line anchors are in [the JSON matrix](extension-reachability.json).\n Runtime/API/version authority is [source-inventory.json](source-inventory.json); this matrix consumes it rather than maintaining a second SDK contract.\n \n The share, translation, widget and notification ingress categories \u00d7 two native app engines \u00d7 five canonical Host runtimes form 40 cells. Live Activity, Host AppIntent, Shortcuts, Spotlight, camera capture and foreground add 60 more. These 100 cells describe conditional Host-runtime passthrough, not all original widget, control or presentation capabilities. Spotlight without a declared action only opens its prepared app; camera capture reaches a Host handler after the system handoff.\n"
+    },
+    {
+      "path": "docs/miniapp-sdk/source-inventory.json",
+      "beforeSHA256": "db25361d245bcd18ee210d16a0f7d98b7d9543e65ce106048d883a33cd792892",
+      "afterSHA256": "4774bece7cf3b64a8668b64058a7d577bde8c12e110dbbab8d66e53440cf808f",
+      "bytes": 569739,
+      "scalarDifferences": [
+        {
+          "path": "/sourceCommit",
+          "before": "430954cd1cab706a7abbbc7b58dfb1cdbf159cfb",
+          "after": "6b5a334522e4229919667ad505edf2f537334fdf"
+        }
+      ]
+    }
+  ],
+  "generatedByOriginalProducer": true,
+  "manualChanges": false
+}

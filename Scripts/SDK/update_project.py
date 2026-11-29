@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Wire the original Hanlin executable to its single shared SDK implementation."""
-from pathlib import Path
+from pathlib import Path, PurePosixPath
+import importlib.util
 import subprocess
 import argparse,json,os,re,shlex,sys,hashlib
 ROOT=Path(__file__).resolve().parents[2]
@@ -18,6 +19,7 @@ PRODUCTS={"HanlinApplication":"AC1900000000000000000002","HanlinA2UI":"AC1900000
           "HanlinTranslationUI":"AC1900000000000000000043",
           "HanlinWidgetUI":"AC1900000000000000000044",
           "HanlinExpoWidgetsOriginal":"AC1900000000000000000050",
+          "HanlinExpoWidgetsExtension":"AC1900000000000000000056",
           "HanlinKeyboardUI":"AC1900000000000000000060",
           "HanlinNotificationContentUI":"AC1900000000000000000061",
           "HanlinCameraCaptureUI":"AC1900000000000000000062",
@@ -38,7 +40,7 @@ EXTRA_PRODUCT_BUILDS = {
     ("HanlinApp", "HanlinExpoWidgetsOriginal"): "AC1900000000000000000051",
     ("HanlinMiniApps", "HanlinExpoWidgetsOriginal"): "AC1900000000000000000052",
     ("AI_HLYTests", "HanlinExpoWidgetsOriginal"): "AC1900000000000000000053",
-    ("HanlinScriptingWidgets", "HanlinExpoWidgetsOriginal"): "AC1900000000000000000054",
+    ("HanlinScriptingWidgets", "HanlinExpoWidgetsExtension"): "AC1900000000000000000057",
     ("HanlinMiniApps", "HanlinWidgetUI"): "AC1900000000000000000055",
     ("HanlinMiniApps", "HanlinCameraCaptureUI"): "AC1900000000000000000063"
 }
@@ -49,7 +51,7 @@ TARGET_PRODUCTS={
     "ChavrusaChatShare": ["HanlinShareExtensionUI", "HanlinExtensionContracts"],
     "ChavrusaChatNotificationService": ["HanlinNotificationExtension", "HanlinExtensionContracts"],
     "ChavrusaChatTranslationProvider": ["HanlinTranslationUI", "HanlinExtensionContracts"],
-    "HanlinScriptingWidgets": ["HanlinWidgetUI", "HanlinExtensionContracts", "HanlinExpoWidgetsOriginal"],
+    "HanlinScriptingWidgets": ["HanlinWidgetUI", "HanlinExtensionContracts", "HanlinExpoWidgetsExtension"],
 }
 
 class Span:
@@ -150,13 +152,13 @@ def product_is_covered(product, objects, closure):
 
 def widget_cxx_import_flags(package):
     # Read the genuine original producer from the evaluated unified manifest.
-    producers = [target for target in package["targets"] if target["name"] == "ExpoWidgets"]
+    producers = [target for target in package["targets"] if target["name"] == "ExpoWidgetsHost"]
     if len(producers) != 1:
-        raise ValueError("Expected the original ExpoWidgets producer")
+        raise ValueError("Expected the original ExpoWidgets host registration producer")
     settings = [value["kind"] for value in producers[0]["settings"] if value["tool"] == "swift"]
     modes = [value["interoperabilityMode"]["_0"] for value in settings if "interoperabilityMode" in value]
     if modes != ["Cxx"]:
-        raise ValueError("Expected ExpoWidgets' original C++ interoperability contract")
+        raise ValueError("Expected ExpoWidgetsHost's original C++ interoperability contract")
     flags = [flag for value in settings if "unsafeFlags" in value for flag in value["unsafeFlags"]["_0"]]
     # Package-relative absolute paths become repository-relative Xcode inputs;
     # retain the producer's flags, definitions and fallback search paths.
@@ -200,16 +202,96 @@ def wire_expo_cxx_imports(text, package, host_name):
     return text
 
 
+def validate_widget_extension_boundary(package):
+    """Fail before generation if an original WidgetKit product reaches app Core."""
+    targets = {target["name"]: target for target in package["targets"]}
+    products = {product["name"]: product["targets"] for product in package["products"]}
+    if products.get("HanlinExpoWidgetsExtension") != ["ExpoWidgets"]:
+        raise ValueError("The widget extension must retain the original ExpoWidgets module")
+    if products.get("HanlinExpoWidgetsOriginal") != ["ExpoWidgets", "ExpoWidgetsHost"]:
+        raise ValueError("The application must retain original ExpoWidgets host registration")
+    core = targets["ExpoWidgets"]
+    settings = [value["kind"] for value in core["settings"] if value["tool"] == "swift"]
+    flags = [flag for value in settings if "unsafeFlags" in value for flag in value["unsafeFlags"]["_0"]]
+    if "-application-extension" not in flags or any("interoperabilityMode" in value for value in settings):
+        raise ValueError("Original ExpoWidgets must compile with extension-safe native imports")
+    forbidden = {"ExpoWidgetsHost", "HanlinExpoRuntime", "ReactNativeHeaders", "React",
+                 "ReactNativeDependencies", "hermesvm", "ExpoModulesJSI", "ExpoModulesCore",
+                 "ExpoModulesWorklets", "ExpoUI", "ExpoBrownfield", "ExpoAsset"}
+    visited = set()
+
+    def visit(name):
+        if name in forbidden:
+            raise ValueError("Widget extension reaches app-only target: " + name)
+        if name in visited:
+            return
+        if name not in targets:
+            raise ValueError("Missing canonical widget target: " + name)
+        visited.add(name)
+        for dependency in targets[name].get("dependencies", []):
+            if "target" in dependency:
+                visit(dependency["target"][0])
+            elif "byName" in dependency:
+                visit(dependency["byName"][0])
+            elif "product" in dependency:
+                product, owner, *_ = dependency["product"]
+                if product in forbidden:
+                    raise ValueError("Widget extension reaches app-only product: " + product)
+                if not owner:
+                    raise ValueError("Widget dependency requires an explicit package: " + product)
+            else:
+                raise ValueError("Unsupported widget dependency: " + repr(dependency))
+
+    for product in ("HanlinExpoWidgetsExtension", "HanlinWidgetUI", "HanlinCameraCaptureUI"):
+        for name in products[product]:
+            visit(name)
+    return visited
+
+
 def wire_widget_cxx_imports(text, package):
+    validate_widget_extension_boundary(package)
     objects = parse_project(text)["objects"]
-    consumers = {"HanlinApp", "HanlinMiniApps", "AI_HLYTests", "HanlinMiniAppsTests",
-                 "HanlinScriptingWidgets", "HanlinMiniAppsWidgets"}
+    apps = {"HanlinApp", "HanlinMiniApps", "AI_HLYTests", "HanlinMiniAppsTests"}
+    widgets = {"HanlinScriptingWidgets", "HanlinMiniAppsWidgets"}
+    consumers = apps | widgets
     actual = {value.get("name") for value in objects.values()
               if value.get("isa") == "PBXNativeTarget" and value.get("name") in consumers}
     if actual != consumers:
         raise ValueError("Missing native consumer of the original Expo import contract")
-    for name in sorted(consumers):
+    for name in sorted(apps):
         text = wire_expo_cxx_imports(text, package, name)
+
+    # Remove only the original producer's app-only Clang flag pairs from the
+    # extension consumers. Preserve unrelated flags and explicit module scanning.
+    flags = widget_cxx_import_flags(package)
+    pairs = {tuple(flags[index:index + 2]) for index in range(0, len(flags), 2)}
+    for host in objects.values():
+        if host.get("isa") != "PBXNativeTarget" or host.get("name") not in widgets:
+            continue
+        for key in objects[host["buildConfigurationList"]]["buildConfigurations"]:
+            settings = objects[key]["buildSettings"]
+            if settings.get("APPLICATION_EXTENSION_API_ONLY") != "YES":
+                raise ValueError("Widget host must retain APPLICATION_EXTENSION_API_ONLY")
+            current = settings.get("OTHER_SWIFT_FLAGS", ["$(inherited)"])
+            values = shlex.split(current) if isinstance(current, str) else list(current)
+            retained, index = [], 0
+            while index < len(values):
+                if tuple(values[index:index + 2]) in pairs:
+                    index += 2
+                else:
+                    retained.append(values[index])
+                    index += 1
+
+            def extension_settings(block):
+                block = re.sub(r'\n[ \t]*"?SWIFT_OBJC_INTEROP_MODE"? = [^;]+;', '', block, count=1)
+                line = "OTHER_SWIFT_FLAGS = (" + ", ".join(json.dumps(value) for value in retained) + ",);"
+                pattern = r'"?OTHER_SWIFT_FLAGS"? = [^;]+;'
+                if re.search(pattern, block):
+                    return re.sub(pattern, lambda _: line, block, count=1)
+                return re.sub(r'("?buildSettings"? = \{)',
+                              lambda match: match[1] + "\n\t\t\t\t" + line, block, count=1)
+
+            text = edit_object(text, key, extension_settings)
     return text
 
 
@@ -252,6 +334,68 @@ def wire_miniapps_ios_system_resources(text):
     return edit_object(text, phases[0], lambda block: replace_list(block, "files", files))
 
 
+SOURCE_FIXTURE_PHASE = "AC1F" + hashlib.sha256(b"original-source-fixtures").hexdigest()[:20].upper()
+
+
+def original_source_fixture_outputs():
+    """Declare every path created inside the sandboxed, test-only bundle."""
+    producer = ROOT / "Scripts/CI/prepare_original_source_fixtures.py"
+    spec = importlib.util.spec_from_file_location("hanlin_original_source_fixture_inputs", producer)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    relative_files = (*module.input_paths(), "manifest.json")
+    directories = {PurePosixPath(".")}
+    for relative in relative_files:
+        directories.update(PurePosixPath(relative).parents)
+    output_root = "$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/OriginalSourceFixtures.bundle"
+    # A directory-only output did not grant creation of its children in the
+    # observed Xcode sandbox. Include the exact owned directories and files.
+    return ([output_root] +
+            [output_root + "/" + str(path) for path in sorted(directories) if str(path) != "."] +
+            [output_root + "/" + relative for relative in relative_files])
+
+
+def wire_original_source_fixtures(text):
+    """Make original source audits independent of compiler-host paths at runtime."""
+    objects = parse_project(text)["objects"]
+    unit_id, unit = next((key, value) for key, value in objects.items()
+                         if value.get("isa") == "PBXNativeTarget" and value.get("name") == "AI_HLYTests")
+    for key, value in objects.items():
+        if key != unit_id and SOURCE_FIXTURE_PHASE in value.get("buildPhases", []):
+            raise ValueError("Original source fixtures belong only to AI_HLYTests")
+    if SOURCE_FIXTURE_PHASE in objects:
+        existing = objects[SOURCE_FIXTURE_PHASE]
+        if existing.get("isa") != "PBXShellScriptBuildPhase" or existing.get("name") != "Prepare Original Source Fixtures":
+            raise ValueError("The source fixture phase ID belongs to another object")
+    script = ('set -eu\n/usr/bin/env python3 "$SRCROOT/Scripts/CI/prepare_original_source_fixtures.py" '
+              '--source-root "$SRCROOT" --output "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/OriginalSourceFixtures.bundle"\n')
+    body = (
+        '\t\t\tisa = PBXShellScriptBuildPhase;\n'
+        '\t\t\talwaysOutOfDate = 1;\n'
+        '\t\t\tbuildActionMask = 2147483647;\n'
+        '\t\t\tfiles = ();\n'
+        '\t\t\tinputFileListPaths = ("$(SRCROOT)/Scripts/CI/original-source-fixtures.xcfilelist",);\n'
+        '\t\t\tinputPaths = ("$(SRCROOT)/Scripts/CI/prepare_original_source_fixtures.py", '
+        '"$(SRCROOT)/Scripts/CI/original-source-fixtures.xcfilelist",);\n'
+        '\t\t\tname = "Prepare Original Source Fixtures";\n'
+        '\t\t\toutputPaths = (\n' +
+        ''.join('\t\t\t\t' + json.dumps(path) + ',\n' for path in original_source_fixture_outputs()) +
+        '\t\t\t);\n'
+        '\t\t\trunOnlyForDeploymentPostprocessing = 0;\n'
+        '\t\t\tshellPath = /bin/sh;\n'
+        '\t\t\tshellScript = ' + json.dumps(script) + ';\n'
+    )
+    if SOURCE_FIXTURE_PHASE in objects:
+        text = edit_object(text, SOURCE_FIXTURE_PHASE,
+                           lambda _: "\t\t" + SOURCE_FIXTURE_PHASE + " = {\n" + body + "\t\t};\n")
+    else:
+        text = insert_object(text, "PBXShellScriptBuildPhase", SOURCE_FIXTURE_PHASE, body)
+    phases = [key for key in unit["buildPhases"] if key != SOURCE_FIXTURE_PHASE]
+    resources = next(key for key in phases if objects[key]["isa"] == "PBXResourcesBuildPhase")
+    phases.insert(phases.index(resources) + 1, SOURCE_FIXTURE_PHASE)
+    return edit_object(text, unit_id, lambda block: replace_list(block, "buildPhases", phases))
+
+
 def update(package=None):
     if package is None:
         package = json.loads(subprocess.check_output(
@@ -277,6 +421,8 @@ def update(package=None):
     for index,(name,required) in enumerate(TARGET_PRODUCTS.items()):
         key,target=targets[name]
         products=list(target.get("packageProductDependencies",[]))
+        if name == "HanlinScriptingWidgets":
+            products = [ref for ref in products if ref != PRODUCTS["HanlinExpoWidgetsOriginal"]]
         for product in required:
             if PRODUCTS[product] not in products:products.append(PRODUCTS[product])
         owner = HOST_LINK_OWNERS.get(name)
@@ -295,6 +441,9 @@ def update(package=None):
         text=edit_object(text,key,set_products)
         phase=next(k for k in target["buildPhases"] if objects[k]["isa"]=="PBXFrameworksBuildPhase")
         linked=list(objects[phase]["files"])
+        if name == "HanlinScriptingWidgets":
+            linked = [key for key in linked
+                      if objects[key].get("productRef") != PRODUCTS["HanlinExpoWidgetsOriginal"]]
         if owner:
             # Preserve native/system references and independent host products.
             linked = [key for key in linked
@@ -462,6 +611,7 @@ def update(package=None):
     text = wire_miniapps_extensions(text, edit_object, replace_list, insert_object, sdk_products=PRODUCTS)
     text = wire_widget_cxx_imports(text, package)
     text = wire_miniapps_ios_system_resources(text)
+    text = wire_original_source_fixtures(text)
     parse_project(text)
     return text
 

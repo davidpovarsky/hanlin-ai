@@ -1,0 +1,320 @@
+{
+  "schema": 1,
+  "testedGitBase": "6b5a334522e4229919667ad505edf2f537334fdf",
+  "currentGitBase": "3e987a59a92a129de24f94b9873966749629d59a",
+  "sourceAuthorities": [
+    {
+      "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+      "old": {
+        "commit": "6b5a334522e4229919667ad505edf2f537334fdf",
+        "bytes": 338858,
+        "sha256": "8a7ee5200bd83c5d2a6d2355be46ee5d460aa7c57aa58f7567135b1e08dffac7"
+      },
+      "current": {
+        "commit": "3e987a59a92a129de24f94b9873966749629d59a",
+        "bytes": 363167,
+        "sha256": "736b62f9f5c9017556dedd368fa488181295d8e2855d425c05de64c8c6301c13"
+      },
+      "byteEqual": false
+    },
+    {
+      "path": "Scripts/ProductSplit/observe_widget_action_surfaces.py",
+      "old": {
+        "commit": "6b5a334522e4229919667ad505edf2f537334fdf",
+        "bytes": 28626,
+        "sha256": "4c56b55ae4105c9fedf26318d05d4daf851c49f8ea71b622658fe82ead16ee64"
+      },
+      "current": {
+        "commit": "3e987a59a92a129de24f94b9873966749629d59a",
+        "bytes": 28626,
+        "sha256": "4c56b55ae4105c9fedf26318d05d4daf851c49f8ea71b622658fe82ead16ee64"
+      },
+      "byteEqual": true
+    },
+    {
+      "path": "Scripts/ProductSplit/observe_shortcut_surfaces.py",
+      "old": {
+        "commit": "6b5a334522e4229919667ad505edf2f537334fdf",
+        "bytes": 68998,
+        "sha256": "2a558e74b21fc9c70d53e4fa54ebd09bc9563563f0691c944d0981328861c66d"
+      },
+      "current": {
+        "commit": "3e987a59a92a129de24f94b9873966749629d59a",
+        "bytes": 69559,
+        "sha256": "c2c7433aa3e26608467e8a912b93218de6b7cd378a65d1a4516576661648822c"
+      },
+      "byteEqual": false
+    },
+    {
+      "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+      "old": {
+        "commit": "6b5a334522e4229919667ad505edf2f537334fdf",
+        "bytes": 122024,
+        "sha256": "87017761aa2d1837ee3fb2c947405a0b708348ca37fae87b1b45b0c25e94f6fb"
+      },
+      "current": {
+        "commit": "3e987a59a92a129de24f94b9873966749629d59a",
+        "bytes": 123158,
+        "sha256": "d13dd6305374a9bfa585d5eaabdbee6ab48c64a4dee708d1b233a83b70dded95"
+      },
+      "byteEqual": false
+    },
+    {
+      "path": "Fixtures/HostActionSurfaces/expo/App.tsx",
+      "old": {
+        "commit": "6b5a334522e4229919667ad505edf2f537334fdf",
+        "bytes": 7425,
+        "sha256": "7d09e80c5f24291e6375d76def7b7d0208de2607db62a04225cc08f89881dfae"
+      },
+      "current": {
+        "commit": "3e987a59a92a129de24f94b9873966749629d59a",
+        "bytes": 7425,
+        "sha256": "7d09e80c5f24291e6375d76def7b7d0208de2607db62a04225cc08f89881dfae"
+      },
+      "byteEqual": true
+    },
+    {
+      "path": "Fixtures/HostActionSurfaces/expo/proof.ts",
+      "old": {
+        "commit": "6b5a334522e4229919667ad505edf2f537334fdf",
+        "bytes": 14447,
+        "sha256": "8500ec2ddd4d6b102f8bf40b2039eafe24f66f4e816c44a6b13480374b4db486"
+      },
+      "current": {
+        "commit": "3e987a59a92a129de24f94b9873966749629d59a",
+        "bytes": 14447,
+        "sha256": "8500ec2ddd4d6b102f8bf40b2039eafe24f66f4e816c44a6b13480374b4db486"
+      },
+      "byteEqual": true
+    },
+    {
+      "path": "Fixtures/HostActionSurfaces/nativescript/index.ts",
+      "old": {
+        "commit": "6b5a334522e4229919667ad505edf2f537334fdf",
+        "bytes": 6421,
+        "sha256": "22312e186a363920e470437571e8bdddef2b753372758b66f9a363bfef637a2e"
+      },
+      "current": {
+        "commit": "3e987a59a92a129de24f94b9873966749629d59a",
+        "bytes": 6421,
+        "sha256": "22312e186a363920e470437571e8bdddef2b753372758b66f9a363bfef637a2e"
+      },
+      "byteEqual": true
+    },
+    {
+      "path": "Fixtures/HostActionSurfaces/nativescript/proof.ts",
+      "old": {
+        "commit": "6b5a334522e4229919667ad505edf2f537334fdf",
+        "bytes": 19076,
+        "sha256": "19925e21c3f63170e4cf1284702fd675130b5674ffd2289ab36da6e6640b9d28"
+      },
+      "current": {
+        "commit": "3e987a59a92a129de24f94b9873966749629d59a",
+        "bytes": 19076,
+        "sha256": "19925e21c3f63170e4cf1284702fd675130b5674ffd2289ab36da6e6640b9d28"
+      },
+      "byteEqual": true
+    },
+    {
+      "path": "Fixtures/HostActionSurfaces/nativescript/widget.jsx",
+      "old": {
+        "commit": "6b5a334522e4229919667ad505edf2f537334fdf",
+        "bytes": 988,
+        "sha256": "e2f6676b1de3b9130aeb93176c5c8463b03b75d9a3b8fa7cb863ad32409eabb5"
+      },
+      "current": {
+        "commit": "3e987a59a92a129de24f94b9873966749629d59a",
+        "bytes": 988,
+        "sha256": "e2f6676b1de3b9130aeb93176c5c8463b03b75d9a3b8fa7cb863ad32409eabb5"
+      },
+      "byteEqual": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptWidgetLiveActivity.swift",
+      "old": {
+        "commit": "6b5a334522e4229919667ad505edf2f537334fdf",
+        "bytes": 18821,
+        "sha256": "da02231a6919954cfd98af515cd9589b49954c5c0d84014878df747160f4d6cc"
+      },
+      "current": {
+        "commit": "3e987a59a92a129de24f94b9873966749629d59a",
+        "bytes": 18821,
+        "sha256": "da02231a6919954cfd98af515cd9589b49954c5c0d84014878df747160f4d6cc"
+      },
+      "byteEqual": true
+    },
+    {
+      "path": "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinScriptingWidgets.swift",
+      "old": {
+        "commit": "6b5a334522e4229919667ad505edf2f537334fdf",
+        "bytes": 19768,
+        "sha256": "facb857818b43586c678573f296c2770725f4efcbf4f6f663a11817dd70eecdc"
+      },
+      "current": {
+        "commit": "3e987a59a92a129de24f94b9873966749629d59a",
+        "bytes": 21795,
+        "sha256": "c598c2ea812576d57197478708db91e050be3fe15a4ba35137eabc712c47b350"
+      },
+      "byteEqual": false
+    },
+    {
+      "path": "HanlinMiniAppsExtensions/Widgets/HanlinMiniAppsWidgets.swift",
+      "old": {
+        "commit": "6b5a334522e4229919667ad505edf2f537334fdf",
+        "bytes": 871,
+        "sha256": "ee16856a19d7b83de544eb1e05cb8a4049750739eb38b0b7bf77fedef6ba4854"
+      },
+      "current": {
+        "commit": "3e987a59a92a129de24f94b9873966749629d59a",
+        "bytes": 871,
+        "sha256": "ee16856a19d7b83de544eb1e05cb8a4049750739eb38b0b7bf77fedef6ba4854"
+      },
+      "byteEqual": true
+    }
+  ],
+  "functionBindings": [
+    {
+      "name": "observe",
+      "oldSHA256": "c01bbe74bcd802478441c63e7c037a0da9aabaffcc8f19d04348c99138fad00e",
+      "currentSHA256": "c01bbe74bcd802478441c63e7c037a0da9aabaffcc8f19d04348c99138fad00e",
+      "byteEqual": true,
+      "hashBoundary": "function declaration through its closing four-space brace, including one newline"
+    },
+    {
+      "name": "openInstalledFixture",
+      "oldSHA256": "73d283a6e9ae49b99378096924b28b655a334aef2fcfb4f466fe77473fa6d08f",
+      "currentSHA256": "73d283a6e9ae49b99378096924b28b655a334aef2fcfb4f466fe77473fa6d08f",
+      "byteEqual": true,
+      "hashBoundary": "function declaration through its closing four-space brace, including one newline"
+    },
+    {
+      "name": "runPlacedWidget",
+      "oldSHA256": "05f750de17cb15354f80613f98c82820ac54e1c3f4d4bedd8613cdf0b9e74b82",
+      "currentSHA256": "05f750de17cb15354f80613f98c82820ac54e1c3f4d4bedd8613cdf0b9e74b82",
+      "byteEqual": true,
+      "hashBoundary": "function declaration through its closing four-space brace, including one newline"
+    },
+    {
+      "name": "runLiveActivity",
+      "oldSHA256": "a31c89034a6fbce9a75a99615c8f9b68dca9508cb2626687dae477fe21b5afcc",
+      "currentSHA256": "a31c89034a6fbce9a75a99615c8f9b68dca9508cb2626687dae477fe21b5afcc",
+      "byteEqual": true,
+      "hashBoundary": "function declaration through its closing four-space brace, including one newline"
+    },
+    {
+      "name": "widgetHomeScreenIcon",
+      "oldSHA256": "c67e98014e09d13d72ca00edccd4e8539d4f07fb632d56a81945784442204eb0",
+      "currentSHA256": "c67e98014e09d13d72ca00edccd4e8539d4f07fb632d56a81945784442204eb0",
+      "byteEqual": true,
+      "hashBoundary": "function declaration through its closing four-space brace, including one newline"
+    },
+    {
+      "name": "enterWidgetFamilyHomeScreenEditMode",
+      "oldSHA256": "7c74081ecfc95eb709c65904fc8fba6bf7dd3d937a0f8ded835baf876eddd494",
+      "currentSHA256": "7c74081ecfc95eb709c65904fc8fba6bf7dd3d937a0f8ded835baf876eddd494",
+      "byteEqual": true,
+      "hashBoundary": "function declaration through its closing four-space brace, including one newline"
+    },
+    {
+      "name": "response",
+      "oldSHA256": "ca660f14493b5c7c7d46840a0b1ecc2d31d777aa556a96b3b685e8c215c82068",
+      "currentSHA256": "ca660f14493b5c7c7d46840a0b1ecc2d31d777aa556a96b3b685e8c215c82068",
+      "byteEqual": true,
+      "hashBoundary": "function declaration through its closing four-space brace, including one newline"
+    },
+    {
+      "name": "checkpoint",
+      "oldSHA256": "5399aa1acba9fde634775dd9fd317f298ae8606e7aa7328e6442d052c475d0e2",
+      "currentSHA256": "5399aa1acba9fde634775dd9fd317f298ae8606e7aa7328e6442d052c475d0e2",
+      "byteEqual": true,
+      "hashBoundary": "function declaration through its closing four-space brace, including one newline"
+    },
+    {
+      "name": "tap",
+      "oldSHA256": "717f3f2f071171c9b383c5bdaa41c59b0409506077ac4fa1dcf7dbf8fa3a0368",
+      "currentSHA256": "717f3f2f071171c9b383c5bdaa41c59b0409506077ac4fa1dcf7dbf8fa3a0368",
+      "byteEqual": true,
+      "hashBoundary": "function declaration through its closing four-space brace, including one newline"
+    },
+    {
+      "name": "reveal",
+      "oldSHA256": "01770f397a1b67e034d13fb7e12c4abda5d53394706c54642b976b67896ffa97",
+      "currentSHA256": "01770f397a1b67e034d13fb7e12c4abda5d53394706c54642b976b67896ffa97",
+      "byteEqual": true,
+      "hashBoundary": "function declaration through its closing four-space brace, including one newline"
+    },
+    {
+      "name": "wait",
+      "oldSHA256": "513b2aaa65dbe0e114c7717904d0bed023bae1e9c47d53a988dd40c5ed9cf26a",
+      "currentSHA256": "513b2aaa65dbe0e114c7717904d0bed023bae1e9c47d53a988dd40c5ed9cf26a",
+      "byteEqual": true,
+      "hashBoundary": "function declaration through its closing four-space brace, including one newline"
+    },
+    {
+      "name": "bounded",
+      "oldSHA256": "9b145e81643c66b7f85694f45aaea2c8dfee884779eeaade749eb69be4132a33",
+      "currentSHA256": "9b145e81643c66b7f85694f45aaea2c8dfee884779eeaade749eb69be4132a33",
+      "byteEqual": true,
+      "hashBoundary": "function declaration through its closing four-space brace, including one newline"
+    }
+  ],
+  "originalTenSystemMethodsPreserved": [
+    "testExpoPlacedWidgetInvokesAllFiveRuntimes",
+    "testNativeScriptPlacedWidgetInvokesAllFiveRuntimes",
+    "testExpoLiveActivityInvokesAllFiveRuntimes",
+    "testNativeScriptLiveActivityInvokesAllFiveRuntimes",
+    "testExpoShortcutInvokesAllFiveRuntimes",
+    "testNativeScriptShortcutInvokesAllFiveRuntimes",
+    "testExpoSystemShareInvokesAllFiveRuntimes",
+    "testNativeScriptSystemShareInvokesAllFiveRuntimes",
+    "testExpoSystemTranslationInvokesAllFiveRuntimes",
+    "testNativeScriptSystemTranslationInvokesAllFiveRuntimes"
+  ],
+  "trackedPreparationOverlayPaths": [
+    "Fixtures/ExpoNativeAPIProbe/package.json",
+    "Fixtures/ExpoSwiftUIProbe/package.json",
+    "Fixtures/ExpoWidgetsProbe/package.json",
+    "Generated/SwiftUIBridge/HanlinGeneratedViews.swift",
+    "Generated/SwiftUIBridge/bridge-manifest.ts",
+    "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/Generated/HanlinGeneratedViews.swift",
+    "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoHostVersions.swift",
+    "Packages/HanlinExpoUI/package.json",
+    "Packages/HanlinExpoUI/src/generated/bridge-manifest.ts",
+    "Packages/HanlinExpoWidgetSubset/Sources/HanlinExpoWidgetSubset/ExpoUI/Modifiers/ViewModifierRegistry.swift",
+    "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinMiniAppHostVersions.swift",
+    "Scripts/Expo/dependency-lock.json",
+    "Scripts/Expo/package-lock.json",
+    "Scripts/Expo/package.json",
+    "Scripts/ExpoNativeAPI/dependency-lock.json",
+    "Scripts/MiniApps/scriptwidget/upstream/provenance.json",
+    "Scripts/MiniApps/upstream-resolution.json",
+    "Scripts/NativeScript/package-lock.json",
+    "Tools/SwiftUIBridge/configuration.json",
+    "docs/widget-engines/UPSTREAM_SOURCE_MANIFEST.json"
+  ],
+  "relevantAuthorityOverlayIntersection": [],
+  "preparedSourceMembers": [
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-system-surfaces-6b5a3345-terminal-r1/selected-core-r1/system/artifact-selected-members/prepared-native/native-artifacts.json",
+      "bytes": 29917,
+      "sha256": "ae2ad5222a6afea6b34165cffff80f6827af220261bf57f7fb5ab98cc6f3f4e9"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-system-surfaces-6b5a3345-terminal-r1/selected-core-r1/system/artifact-selected-members/prepared-native/upstream-inputs.patch",
+      "bytes": 248091,
+      "sha256": "6deb83d10e54540552c500da85b2d937c5dc20c3fe75ca357d5e1a391065f1d3"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-system-surfaces-6b5a3345-terminal-r1/selected-core-r1/system/artifact-selected-members/prepared-native/upstream-resolution.json",
+      "bytes": 15772,
+      "sha256": "06d15f0f1d7eb7d6eaeb3539b3f62e6bb75c2e100ff155313e94f0c62bf48356"
+    }
+  ],
+  "originalW1SourceQualification": {
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-system-surfaces-6b5a3345-terminal-r1/normalized-terminal-r1/source-qualification.json",
+    "bytes": 114186,
+    "sha256": "b24968db8247c024effa4d8844477a8313e66ee980fafc9946e2b7d9b2cdf250"
+  },
+  "compiledUIFileHashSeparatelyRetained": false,
+  "qualification": "Actual source attribution is tested Git base plus the retained tracked preparation overlay. The packet does not contain a separately retained compiled whole-UI file hash or complete current native product readback."
+}

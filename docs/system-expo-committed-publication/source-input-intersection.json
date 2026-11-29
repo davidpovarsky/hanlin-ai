@@ -1,0 +1,37 @@
+{
+  "candidateBase": "e80fec2df24c7f6b034bd3cb5fe9e4773130aa0f",
+  "sourceSuccessorCompared": "3e987a59a92a129de24f94b9873966749629d59a",
+  "changedPaths": [
+    "Scripts/ProductSplit/observe_widget_action_surfaces.py",
+    "Scripts/ProductSplit/Tests/test_widget_action_surface_observer.py"
+  ],
+  "SDKHostSets": {
+    "sdk396": {
+      "count": 396,
+      "intersection": []
+    },
+    "host99": {
+      "count": 99,
+      "intersection": []
+    }
+  },
+  "reachabilityDocument": {
+    "path": "docs/miniapp-sdk/extension-reachability.json",
+    "source": "3e987a59a92a129de24f94b9873966749629d59a",
+    "bytes": 213462,
+    "sha256": "4a38f385efe7110ab6e186369a830baad50c0e62c6b42d270a52bccba7e65ef7",
+    "sourceRefsCount": 126,
+    "intersection": []
+  },
+  "actualPortable94InputClosure": {
+    "untouchedCurrent3eEqual": 92,
+    "approvedCandidateInputs": 2,
+    "bothCandidatePreimagesExact3e": true,
+    "receipt": {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-system-expo-committed-publication-e80fec2d/portable-r1/receipt.json",
+      "bytes": 1885,
+      "sha256": "e747ccfd7a634cbe0a956c986bd35eb22d13c472834d072af3c741265c119e75"
+    }
+  },
+  "qualification": "Observer/test-only source successor. Both paths have zero396SDK,99Host and126reachability intersection. Existing actual3e runtime/SDK resources may be considered through the unchanged source closure; this is not a new producer, app or native test acceptance claim."
+}

@@ -1,0 +1,84 @@
+--- a/Scripts/CI/original-source-fixtures.xcfilelist
++++ b/Scripts/CI/original-source-fixtures.xcfilelist
+@@ -19,6 +19,8 @@
+ $(SRCROOT)/Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinWritingTool.swift
+ $(SRCROOT)/docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2.json
+ $(SRCROOT)/docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_TRANSITION_467cfcab.json
++$(SRCROOT)/docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_TRANSITION_b8fbe35c.json
++$(SRCROOT)/docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_TRANSITION_8afb193e.json
+ $(SRCROOT)/docs/hanlin-dock-v33-source-parity/SOURCE_REFERENCE_AND_SHA.md
+ $(SRCROOT)/capability-invariants.json
+ $(SRCROOT)/docs/hanlin-platform/personal-runtime-completion/tool-inventory.json
+--- a/Scripts/CI/affected-validation-map.json
++++ b/Scripts/CI/affected-validation-map.json
+@@ -983,7 +983,9 @@
+         "AI_HLYTests/HanlinOrganizerDockParityTests.swift",
+         "AI_HLYTests/NativeComposerLineSizingTests.swift",
+         "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2.json",
+-        "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_TRANSITION_467cfcab.json"
++        "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_TRANSITION_467cfcab.json",
++        "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_TRANSITION_b8fbe35c.json",
++        "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_TRANSITION_8afb193e.json"
+       ],
+       "direct_validation_groups": [
+         "app_unit_tests"
+--- a/Scripts/CI/Tests/test_original_source_fixtures.py
++++ b/Scripts/CI/Tests/test_original_source_fixtures.py
+@@ -38,11 +38,13 @@
+         expected = set(contract["files"]) | {
+             contract_path,
+             "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_TRANSITION_467cfcab.json",
++            "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_TRANSITION_b8fbe35c.json",
++            "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_TRANSITION_8afb193e.json",
+             "docs/hanlin-dock-v33-source-parity/SOURCE_REFERENCE_AND_SHA.md",
+             "capability-invariants.json",
+             "docs/hanlin-platform/personal-runtime-completion/tool-inventory.json",
+         }
+-        self.assertEqual(len(expected), 24)
++        self.assertEqual(len(expected), 26)
+         self.assertEqual(set(fixtures.input_paths()), expected)
+ 
+     def test_snapshot_copies_current_bytes_and_records_the_exact_inputs(self):
+@@ -72,6 +74,11 @@
+         self.assertEqual((self.output / contract).read_bytes(), self.source_bytes[contract])
+         amendment = "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_TRANSITION_467cfcab.json"
+         self.assertEqual((self.output / amendment).read_bytes(), self.source_bytes[amendment])
++        for followup in (
++            "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_TRANSITION_b8fbe35c.json",
++            "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_TRANSITION_8afb193e.json",
++        ):
++            self.assertEqual((self.output / followup).read_bytes(), self.source_bytes[followup])
+ 
+     def test_missing_current_source_cannot_replace_an_existing_valid_snapshot(self):
+         fixtures.prepare(self.root, self.output)
+@@ -160,7 +167,7 @@
+         declared = phase["outputPaths"]
+         self.assertEqual(len(declared), len(set(declared)))
+         self.assertEqual(set(declared), actual)
+-        self.assertEqual(len([path for path in self.output.rglob("*") if path.is_file()]), 25)
++        self.assertEqual(len([path for path in self.output.rglob("*") if path.is_file()]), 27)
+         self.assertIn(output_root + "/AI_HLY", declared)
+         self.assertIn(output_root + "/manifest.json", declared)
+ 
+--- a/Scripts/CI/Tests/test_affected_validation.py
++++ b/Scripts/CI/Tests/test_affected_validation.py
+@@ -21,6 +21,8 @@
+         for path in (
+             "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2.json",
+             "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_TRANSITION_467cfcab.json",
++            "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_TRANSITION_b8fbe35c.json",
++            "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_TRANSITION_8afb193e.json",
+         ):
+             with self.subTest(path=path):
+                 plan = self.plan_files([path])
+--- a/AI_HLY.xcodeproj/project.pbxproj
++++ b/AI_HLY.xcodeproj/project.pbxproj
+@@ -3840,6 +3840,8 @@
+ 				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/OriginalSourceFixtures.bundle/Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinWritingTool.swift",
+ 				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/OriginalSourceFixtures.bundle/docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2.json",
+ 				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/OriginalSourceFixtures.bundle/docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_TRANSITION_467cfcab.json",
++				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/OriginalSourceFixtures.bundle/docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_TRANSITION_b8fbe35c.json",
++				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/OriginalSourceFixtures.bundle/docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_TRANSITION_8afb193e.json",
+ 				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/OriginalSourceFixtures.bundle/docs/hanlin-dock-v33-source-parity/SOURCE_REFERENCE_AND_SHA.md",
+ 				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/OriginalSourceFixtures.bundle/capability-invariants.json",
+ 				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/OriginalSourceFixtures.bundle/docs/hanlin-platform/personal-runtime-completion/tool-inventory.json",

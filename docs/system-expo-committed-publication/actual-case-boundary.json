@@ -1,0 +1,67 @@
+{
+  "run": 46163683449,
+  "attempt": 1,
+  "actualGitBase": "6b5a334522e4229919667ad505edf2f537334fdf",
+  "method": "testExpoPlacedWidgetInvokesAllFiveRuntimes",
+  "actualOutcome": "Failed",
+  "actualSeconds": 59.33457791805267,
+  "nativeLogFailure": [
+    {
+      "line": 430,
+      "text": "/Users/runner/work/hanlin-ai/hanlin-ai/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift:1966: error: -[AI_HLYUITests.HanlinEntrypointSystemSurfaceUITests testExpoPlacedWidgetInvokesAllFiveRuntimes] : failed: caught error: \"The read-only observer did not finish widget.json within this case's bound.\""
+    }
+  ],
+  "identityFile": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-system-surfaces-6b5a3345-terminal-r1/selected-core-r1/system/artifact-selected-members/paired-product/shortcut-observer/f2077d3e-f271-4cbe-816f-6a2cd33e906c/identity.json",
+  "identitySHA256": "05117c3a53aaf6e300f8fb99b0c445b249d5e60ac5f43f3f8e7eac1a8caf0e0b",
+  "challenge": "mx0owlp4-nzih916kohf-866uo4rt88l",
+  "observerFailure": {
+    "retained": {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-system-surfaces-6b5a3345-terminal-r1/selected-evidence-r1/system/artifact-selected-members/paired-product/shortcut-observer/observations.jsonl",
+      "bytes": 1941,
+      "sha256": "840964fae24669fe76afdd80a1f32a3e7bd4bd16d73a3e8c3053b0cde4e0ea96"
+    },
+    "matches": [
+      {
+        "line": 4,
+        "text": "{\"at\": 1795887270.743042, \"error\": \"ObservationError: Publish widget has not committed this actual fresh UI challenge\"}"
+      }
+    ]
+  },
+  "ownPreparationEvidence": [
+    {
+      "name": "6964C9AB-7C4C-43E9-8548-CFC6060EDC86.png",
+      "bytes": 246396,
+      "sha256": "b85da68a8fc1d4dfc8ae26fe835c504095c6ec3e7da391c82e1001fef1fada79",
+      "crc32": "64174f6f",
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-system-surfaces-6b5a3345-terminal-r1/selected-evidence-r1/system/artifact-selected-members/paired-product/paired-attachments/6964C9AB-7C4C-43E9-8548-CFC6060EDC86.png"
+    },
+    {
+      "name": "28819216-25D4-4C3B-A97B-22BA3EBABF92.txt",
+      "bytes": 16333,
+      "sha256": "e3f411fe388de6040b93437799fcfe966ba9583bb705b7733d3a6e10a439e61d",
+      "crc32": "4ba61af1",
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-system-surfaces-6b5a3345-terminal-r1/selected-evidence-r1/system/artifact-selected-members/paired-product/paired-attachments/28819216-25D4-4C3B-A97B-22BA3EBABF92.txt"
+    },
+    {
+      "name": "719B1DEF-438B-494E-8026-F4BE3F14938E.png",
+      "bytes": 246396,
+      "sha256": "b85da68a8fc1d4dfc8ae26fe835c504095c6ec3e7da391c82e1001fef1fada79",
+      "crc32": "64174f6f",
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-system-surfaces-6b5a3345-terminal-r1/selected-evidence-r1/system/artifact-selected-members/paired-product/paired-attachments/719B1DEF-438B-494E-8026-F4BE3F14938E.png"
+    },
+    {
+      "name": "10CFBDF2-F277-4E56-8515-C96619A507A9.txt",
+      "bytes": 16333,
+      "sha256": "481d6928d1a92e567a700f849d366d4be383654ae3bbb874d7ac81a6c339af31",
+      "crc32": "03d1a2f1",
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-system-surfaces-6b5a3345-terminal-r1/selected-evidence-r1/system/artifact-selected-members/paired-product/paired-attachments/10CFBDF2-F277-4E56-8515-C96619A507A9.txt"
+    }
+  ],
+  "qualification": {
+    "actualCase": "FAIL: widget.json observer response absent in original case bound",
+    "producerAcknowledgment": "Own AX/PNG reports prepared-expo-state, published/stateCommitted/catalogVisible true, revision1 for the same fresh challenge; source writer stores state.values and preserves widget descriptors.",
+    "actualPostPublishSnapshotRetained": false,
+    "causality": "Source-contract mismatch aligns with observed reader rejection and producer acknowledgment. The exact rejected runtime state row is not retained. Not a sole-cause claim for all10 System outcomes.",
+    "nativeReplay": false
+  }
+}

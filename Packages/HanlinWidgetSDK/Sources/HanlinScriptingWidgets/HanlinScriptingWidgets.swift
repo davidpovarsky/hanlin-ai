@@ -94,22 +94,30 @@ public struct HanlinWidgetConfigurationIntent: WidgetConfigurationIntent {
 public struct HanlinWidgetEntry: TimelineEntry {
     public init(date: Date, presentation: HanlinPreparedWidget) {
         self.date = date; self.presentation = presentation
+        self.unconfiguredFamily = nil
+    }
+
+    fileprivate init(date: Date, unconfiguredFamily: WidgetFamily) {
+        self.date = date
+        self.presentation = .failure("Choose a widget instance")
+        self.unconfiguredFamily = unconfiguredFamily
     }
 
     public let date: Date
     public let presentation: HanlinPreparedWidget
+    fileprivate let unconfiguredFamily: WidgetFamily?
 }
 public struct HanlinWidgetTimelineProvider: AppIntentTimelineProvider {
     public init() {}
 
-    public func placeholder(in context: Context) -> HanlinWidgetEntry { .init(date: .now, presentation: .failure("Choose a widget instance")) }
+    public func placeholder(in context: Context) -> HanlinWidgetEntry { .init(date: .now, unconfiguredFamily: context.family) }
     public func snapshot(for configuration: HanlinWidgetConfigurationIntent, in context: Context) async -> HanlinWidgetEntry { await prepare(configuration, family: context.family) }
     public func timeline(for configuration: HanlinWidgetConfigurationIntent, in context: Context) async -> Timeline<HanlinWidgetEntry> {
         let entry = await prepare(configuration, family: context.family)
         return Timeline(entries: [entry], policy: .after(entry.date.addingTimeInterval(900)))
     }
     private func prepare(_ configuration: HanlinWidgetConfigurationIntent, family: WidgetFamily) async -> HanlinWidgetEntry {
-        guard let id = configuration.package?.id else { return .init(date: .now, presentation: .failure("Choose a widget instance")) }
+        guard let id = configuration.package?.id else { return .init(date: .now, unconfiguredFamily: family) }
         let familyName: String
         switch family {
         case .systemSmall: familyName = "systemSmall"
@@ -160,7 +168,7 @@ public struct HanlinScriptingWidget: Widget {
     public init(kind: String) { self.kind = kind }
     public var body: some WidgetConfiguration {
         AppIntentConfiguration(kind: kind, intent: HanlinWidgetConfigurationIntent.self, provider: HanlinWidgetTimelineProvider()) { entry in
-            HanlinExtensionSnapshotView(presentation: entry.presentation, usesWidgetContainerBackground: true)
+            HanlinWidgetEntryView(entry: entry)
                 .modifier(PassiveLegacyWidgetURL(url: entry.presentation.passiveLegacyURL))
                 .modifier(HanlinWidgetContainerBackground(presentation: entry.presentation))
         }
@@ -171,6 +179,44 @@ public struct HanlinScriptingWidget: Widget {
         .containerBackgroundRemovable(true)
     }
 }
+/// Only unconfigured placeholders carry WidgetKit's actual family. Configured
+/// entries retain the original renderer and accessibility behavior.
+private struct HanlinWidgetEntryView: View {
+    let entry: HanlinWidgetEntry
+
+    private var unconfiguredFamily: (identifier: String, name: LocalizedStringKey)? {
+        guard let family = entry.unconfiguredFamily else { return nil }
+        switch family {
+        case .systemSmall: return ("systemSmall", "Small")
+        case .systemMedium: return ("systemMedium", "Medium")
+        case .systemLarge: return ("systemLarge", "Large")
+        case .systemExtraLarge: return ("systemExtraLarge", "Extra Large")
+        case .systemExtraLargePortrait: return ("systemExtraLargePortrait", "Extra Large Portrait")
+        case .accessoryCircular: return ("accessoryCircular", "Circular")
+        case .accessoryRectangular: return ("accessoryRectangular", "Rectangular")
+        case .accessoryInline: return ("accessoryInline", "Inline")
+        default: return nil
+        }
+    }
+
+    @ViewBuilder var body: some View {
+        if let family = unconfiguredFamily {
+            ContentUnavailableView {
+                Label(hanlin: "Hanlin Widget", systemImage: "exclamationmark.triangle")
+            } description: {
+                Text("Choose a widget instance", bundle: HanlinLocalization.bundle)
+                Text(family.name, bundle: HanlinLocalization.bundle)
+            } actions: {
+                EmptyView()
+            }
+            .accessibilityValue(Text(family.name, bundle: HanlinLocalization.bundle))
+            .accessibilityIdentifier("hanlin-widget-placeholder-family." + family.identifier)
+        } else {
+            HanlinExtensionSnapshotView(presentation: entry.presentation, usesWidgetContainerBackground: true)
+        }
+    }
+}
+
 /// Preserve an authored clear/material container instead of covering it with
 /// an unconditional opaque host background. WidgetKit controls its removal.
 private struct HanlinWidgetContainerBackground: ViewModifier {
@@ -328,6 +374,12 @@ public struct HanlinPreparedExpoNativeView: View {
                 guard let intent = try? HanlinExpoWidgetsViewRenderer.toggleIntent(target: target, isOn: isOn, context: context) else {
                     return AnyView(SwiftUI.Toggle(isOn: .constant(isOn)) { label }.disabled(true))
                 }
+                if context.presentation == nil, context.environment["liveActivity"] != .bool(true) {
+                    guard let widgetIntent = try? HanlinSetExtensionWidgetValueIntent(wrapping: intent) else {
+                        return AnyView(SwiftUI.Toggle(isOn: .constant(isOn)) { label }.disabled(true))
+                    }
+                    return AnyView(SwiftUI.Toggle(isOn: isOn, intent: widgetIntent) { label })
+                }
                 return AnyView(SwiftUI.Toggle(isOn: isOn, intent: intent) { label })
             }) { target, role, label in
                 if let intent = try? HanlinExpoWidgetsViewRenderer.hostActionIntent(target: target, context: context) {
@@ -335,6 +387,12 @@ public struct HanlinPreparedExpoNativeView: View {
                 }
                 guard let intent = try? HanlinExpoWidgetsViewRenderer.actionIntent(target: target, context: context) else {
                     return AnyView(label.disabled(true).accessibilityHint(Text("Widget action is unavailable", bundle: HanlinLocalization.bundle)))
+                }
+                if context.presentation == nil, context.environment["liveActivity"] != .bool(true) {
+                    guard let widgetIntent = try? HanlinWidgetExtensionActionIntent(wrapping: intent) else {
+                        return AnyView(label.disabled(true).accessibilityHint(Text("Widget action is unavailable", bundle: HanlinLocalization.bundle)))
+                    }
+                    return AnyView(SwiftUI.Button(role: role, intent: widgetIntent) { label })
                 }
                 return AnyView(SwiftUI.Button(role: role, intent: intent) { label })
             }

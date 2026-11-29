@@ -98,7 +98,7 @@ $render(<vstack spacing="2"><hstack spacing="4"><text font="caption">ScriptWidge
     ]), families: allFamilies} }),
     'package.json': expoPackage('hanlin-expo-widget-interactive-matrix'),
     'widget.jsx': `import {VStack,HStack,Text,Label,Toggle,Button,ProgressView,Gauge,Chart,Image,Link} from '@expo/ui/swift-ui';
-import {containerBackground,widgetAccentedRenderingMode,frame,font,accessibilityLabel} from '@expo/ui/swift-ui/modifiers';
+import {containerBackground,widgetAccentedRenderingMode,frame,font,accessibilityLabel,controlSize} from '@expo/ui/swift-ui/modifiers';
 export default function Matrix(props, environment) {
   'widget';
   // Model a temporary source failure using the original public render clock.
@@ -112,6 +112,36 @@ export default function Matrix(props, environment) {
   if (family === 'accessoryInline') return <Text>{'שלום ' + count}</Text>;
   if (family === 'accessoryCircular') return <Gauge value={Math.min(1, count / 10)} min={0} max={1}><Text>{String(count)}</Text></Gauge>;
   if (family === 'accessoryRectangular') return <VStack><Text>שלום Widget</Text><ProgressView value={Math.min(1,count/10)}><Text>{String(count)}</Text></ProgressView></VStack>;
+  // Medium uses the same native content and actions in two authored columns.
+  // The native renderer and all non-Medium layouts retain their existing sizing.
+  if (family === 'systemMedium') return <HStack alignment="top" spacing={4}
+    modifiers={[containerBackground('clear','widget'),font({textStyle:'caption'})]}>
+    <VStack alignment="leading" spacing={2} modifiers={[frame({maxWidth:176}),controlSize('mini')]}>
+      <HStack spacing={4}>
+        <Label systemImage="sparkles"><Text>{family === 'systemExtraLargePortrait' ? 'Portrait · שלום' : 'Native · שלום'}</Text></Label>
+        <Text>{'Matrix count: ' + count}</Text>
+      </HStack>
+      <HStack spacing={4}>
+        <Toggle target="enabled" label="Notifications" isOn={enabled} onIsOnChange={value=>({enabled:value, count:count+1})}
+        modifiers={[accessibilityLabel('Widget notifications')]}/>
+        <ProgressView value={Math.min(1,count/10)}><Text>{String(count) + ' of 10'}</Text></ProgressView>
+      </HStack>
+      <HStack spacing={4}>
+        <Button label="Add" target="increment" onPress={()=>({count:count+1})}/>
+        <Button label="Refresh" target="refresh" {...{widgetRefresh:true}}/>
+        <Link destination="https://example.com/widget"><Text>Details</Text></Link>
+      </HStack>
+      <HStack spacing={4}>
+        <Button label="Fail refresh" target="failRefresh" onPress={()=>({fail:true,retryAfter:now+90000,count:count+1})}/>
+        <Button label="Recover" target="recover" onPress={()=>({fail:false,retryAfter:0,count:count+1})}/>
+        <Image systemName="book.fill" modifiers={[widgetAccentedRenderingMode('accentedDesaturated')]}/>
+      </HStack>
+    </VStack>
+    <VStack spacing={1} modifiers={[frame({width:54})]}>
+      <Gauge value={Math.min(1,count/10)} min={0} max={1} currentValueLabel={<Text>{String(count)}</Text>}><Text>Count</Text></Gauge>
+      <Chart type="bar" data={[{x:'A',y:count},{x:'B',y:10}]} modifiers={[frame({height:44})]}/>
+    </VStack>
+  </HStack>;
   return <VStack spacing={4} modifiers={[containerBackground('clear','widget'),font({textStyle:'caption'})]}>
     <Label systemImage="sparkles"><Text>{family === 'systemExtraLargePortrait' ? 'Portrait · שלום' : 'Native · שלום'}</Text></Label>
     <Text>{'Matrix count: ' + count}</Text>

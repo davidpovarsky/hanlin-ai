@@ -1,0 +1,78 @@
+{
+  "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/old-five-f45-qualified-product-terminal-r3/product-handoff/HanlinMiniApps.xctestrun",
+  "bytes": 18525,
+  "sha256": "249bec01aa2a623e2f543d3f3b96ff39460827f692cdff74efebf07f96e0f8ff",
+  "source": "f45d6edcf20ab18f31fb7b25e33358754e3602d0",
+  "platform": "local Xcode27.0 / SDK27.0; not failed hosted27.2 descriptor",
+  "metadata": {
+    "ContainerInfo": {
+      "ContainerName": "AI_HLY",
+      "SchemeName": "HanlinMiniApps"
+    },
+    "FormatVersion": 1
+  },
+  "targets": {
+    "HanlinMiniAppsBootstrapTests": {
+      "BlueprintName": "HanlinMiniAppsBootstrapTests",
+      "TestHostPath": "__PLATFORMS__/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/xctest",
+      "TestBundlePath": "__TESTROOT__/Debug-iphonesimulator/HanlinMiniAppsBootstrapTests.xctest",
+      "DependentProductPaths": [
+        "__TESTROOT__/Debug-iphonesimulator/HanlinMiniApps.app",
+        "__TESTROOT__/Debug-iphonesimulator/HanlinMiniApps.app/PlugIns/HanlinMiniAppsTests.xctest",
+        "__TESTROOT__/Debug-iphonesimulator/HanlinMiniAppsBootstrapTests.xctest",
+        "__TESTROOT__/Debug-iphonesimulator/HanlinMiniAppsCameraCapture.appex",
+        "__TESTROOT__/Debug-iphonesimulator/HanlinMiniAppsKeyboard.appex",
+        "__TESTROOT__/Debug-iphonesimulator/HanlinMiniAppsNotificationContent.appex",
+        "__TESTROOT__/Debug-iphonesimulator/HanlinMiniAppsNotificationService.appex",
+        "__TESTROOT__/Debug-iphonesimulator/HanlinMiniAppsShare.appex",
+        "__TESTROOT__/Debug-iphonesimulator/HanlinMiniAppsTranslationProvider.appex",
+        "__TESTROOT__/Debug-iphonesimulator/HanlinMiniAppsUITests-Runner.app",
+        "__TESTROOT__/Debug-iphonesimulator/HanlinMiniAppsUITests-Runner.app/PlugIns/HanlinMiniAppsUITests.xctest",
+        "__TESTROOT__/Debug-iphonesimulator/HanlinMiniAppsWidgets.appex"
+      ]
+    },
+    "HanlinMiniAppsTests": {
+      "BlueprintName": "HanlinMiniAppsTests",
+      "TestHostPath": "__TESTROOT__/Debug-iphonesimulator/HanlinMiniApps.app",
+      "TestBundlePath": "__TESTHOST__/PlugIns/HanlinMiniAppsTests.xctest",
+      "TestHostBundleIdentifier": "com.itorah.hanlinminiapps",
+      "DependentProductPaths": [
+        "__TESTROOT__/Debug-iphonesimulator/HanlinMiniApps.app",
+        "__TESTROOT__/Debug-iphonesimulator/HanlinMiniApps.app/PlugIns/HanlinMiniAppsTests.xctest",
+        "__TESTROOT__/Debug-iphonesimulator/HanlinMiniAppsBootstrapTests.xctest",
+        "__TESTROOT__/Debug-iphonesimulator/HanlinMiniAppsCameraCapture.appex",
+        "__TESTROOT__/Debug-iphonesimulator/HanlinMiniAppsKeyboard.appex",
+        "__TESTROOT__/Debug-iphonesimulator/HanlinMiniAppsNotificationContent.appex",
+        "__TESTROOT__/Debug-iphonesimulator/HanlinMiniAppsNotificationService.appex",
+        "__TESTROOT__/Debug-iphonesimulator/HanlinMiniAppsShare.appex",
+        "__TESTROOT__/Debug-iphonesimulator/HanlinMiniAppsTranslationProvider.appex",
+        "__TESTROOT__/Debug-iphonesimulator/HanlinMiniAppsUITests-Runner.app",
+        "__TESTROOT__/Debug-iphonesimulator/HanlinMiniAppsUITests-Runner.app/PlugIns/HanlinMiniAppsUITests.xctest",
+        "__TESTROOT__/Debug-iphonesimulator/HanlinMiniAppsWidgets.appex"
+      ]
+    },
+    "HanlinMiniAppsUITests": {
+      "BlueprintName": "HanlinMiniAppsUITests",
+      "IsUITestBundle": true,
+      "TestHostPath": "__TESTROOT__/Debug-iphonesimulator/HanlinMiniAppsUITests-Runner.app",
+      "UITargetAppPath": "__TESTROOT__/Debug-iphonesimulator/HanlinMiniApps.app",
+      "TestBundlePath": "__TESTHOST__/PlugIns/HanlinMiniAppsUITests.xctest",
+      "TestHostBundleIdentifier": "com.itorah.hanlinminiapps.integration.uitests.xctrunner",
+      "DependentProductPaths": [
+        "__TESTROOT__/Debug-iphonesimulator/HanlinMiniApps.app",
+        "__TESTROOT__/Debug-iphonesimulator/HanlinMiniApps.app/PlugIns/HanlinMiniAppsTests.xctest",
+        "__TESTROOT__/Debug-iphonesimulator/HanlinMiniAppsBootstrapTests.xctest",
+        "__TESTROOT__/Debug-iphonesimulator/HanlinMiniAppsCameraCapture.appex",
+        "__TESTROOT__/Debug-iphonesimulator/HanlinMiniAppsKeyboard.appex",
+        "__TESTROOT__/Debug-iphonesimulator/HanlinMiniAppsNotificationContent.appex",
+        "__TESTROOT__/Debug-iphonesimulator/HanlinMiniAppsNotificationService.appex",
+        "__TESTROOT__/Debug-iphonesimulator/HanlinMiniAppsShare.appex",
+        "__TESTROOT__/Debug-iphonesimulator/HanlinMiniAppsTranslationProvider.appex",
+        "__TESTROOT__/Debug-iphonesimulator/HanlinMiniAppsUITests-Runner.app",
+        "__TESTROOT__/Debug-iphonesimulator/HanlinMiniAppsUITests-Runner.app/PlugIns/HanlinMiniAppsUITests.xctest",
+        "__TESTROOT__/Debug-iphonesimulator/HanlinMiniAppsWidgets.appex"
+      ]
+    }
+  },
+  "nativeReplay": false
+}

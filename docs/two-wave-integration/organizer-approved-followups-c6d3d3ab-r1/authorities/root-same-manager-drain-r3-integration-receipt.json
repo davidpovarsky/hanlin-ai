@@ -1,0 +1,57 @@
+{
+  "at": "2026-11-28T12:36:16.810956+00:00",
+  "base": "0cdd6f802b7543bb16cd109f9b25138382a15631",
+  "sourceDonor": "c48140a7d00d0c5de1ec0933e15738acf930e7e9",
+  "sourceCommit": "8afb193e3ee67492ca4e6b8b750bf76efe4ded0c",
+  "proofDonor": "882fae3267210c85434ed5e450d5ee20dfdf7788",
+  "proofCommit": "f350a0f12c54121d0b3afb4217472ae8143fc83a",
+  "sourceFilesVerified": [
+    {
+      "path": "AI_HLY/Downstream/AgentActivity/AgentRunLifecycleCoordinator.swift",
+      "bytes": 5960,
+      "sha256": "4d02db2ff447c049de237dc26b8296b2d4fc0ff485809b23c7617659ea9b9caa"
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatCore/HanlinAppAgentSessionOwner.swift",
+      "bytes": 47301,
+      "sha256": "5796e44564f289b8c71e7911c18a2aae303a57d6c36c50edcf14102acb83ebf1"
+    },
+    {
+      "path": "AI_HLY/Services/ChatServices/APIManager.swift",
+      "bytes": 232119,
+      "sha256": "6830f2541fb965402b0f86ddbd9ce278591151a184314fcfcdd66a4010541d84"
+    },
+    {
+      "path": "AI_HLYTests/AgentRoundPresentationTests.swift",
+      "bytes": 50957,
+      "sha256": "86ba4ec861fa6010c24847f0b98e55b527f493759edc8e5058c951d46f7ca6ac"
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppAgentSessionOwnerTests.swift",
+      "bytes": 206505,
+      "sha256": "34a8e40fee8f274b2b7831ff106d649b7812ddb97028750b8d653734561ee649"
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinAgentSession.swift",
+      "bytes": 39414,
+      "sha256": "0f33a5a924f267c7d797f49c1cfaec010c63e09ecb408b1988044e7c6c00df69"
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinHostDispatcher.swift",
+      "bytes": 17622,
+      "sha256": "e5d6d0fb7d9f6d71408497bd68e3140c80ac5956aeb218460beffc7ac58207d0"
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+      "bytes": 89008,
+      "sha256": "5c495c2035906be7498e582a2e65c589a3eb8e7a59275e40f5949397fd4e1fdf"
+    }
+  ],
+  "proofPathsVerified": 26,
+  "allGalleryInputsExact": true,
+  "workflowTreeUnchanged": true,
+  "gitStatus": "",
+  "testsExecuted": 0,
+  "nativeExecuted": 0,
+  "bundleSHA256": "ba6a811574b21acf1541898c7ca4d43252ab8c14fccad25f1e53a7403edcb545"
+}

@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "status": "FROZEN_SOURCE_ONLY",
+  "source": "4d65907322b243bb96263a554ab0f19443224f38",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-original95-widget-intents-4d659073-20261128",
+  "paths": [
+    {
+      "path": "Scripts/CI/IntegrationValidation/run_original_native.py",
+      "beforeSHA256": "b8d4e3df9b8f517c596bb65e7d39f0402d0a69863a6983cc1530b51989f1d2e7",
+      "candidateSHA256": "51e3cacc16dd3186199095e3c7fd864f697c4c31c3ebba5eed699b90d6b0ed60",
+      "bytes": 45724
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/original_native/contract.json",
+      "beforeSHA256": "f927fc4ca9af58d08aa1fff4da61ba317b504f14b597855056e90fdf4990b71f",
+      "candidateSHA256": "0ad7f069bddb22740a5a840a51a48c35a1b817291f060d135b870e5cf05bab8d",
+      "bytes": 69808
+    },
+    {
+      "path": "Scripts/CI/Tests/test_original_native_hosted.py",
+      "beforeSHA256": "ac416373819dc4fa2f823d1113c3e04d8fe8e8f384c67e4f8cba577881d68593",
+      "candidateSHA256": "004ea3e0c1d373d09176dc6d0dc6243b5ccb68e404c7e350a5f61e4fca6865aa",
+      "bytes": 19338
+    }
+  ],
+  "sourcePatchSHA256": "a8925cb1b0a2404885d194a5da1e3ed3094ea5b15fcdb2dcb0d1deec5e987ba6",
+  "contractSHA256": "0ad7f069bddb22740a5a840a51a48c35a1b817291f060d135b870e5cf05bab8d",
+  "expectedMapSHA256": "090e7b983d08b9008b2142adee94d21ed326b4629a77974678f8962004c4f365",
+  "original95SelectorsSHA256": "242c7c9cbd63170db62c683a76dfe83998304ef2336c69fcdf43344434c5edf3",
+  "all95OrderedSelectorsUnchanged": true,
+  "all64PriorRowsUnchanged": true,
+  "historical58_79And28ParameterIdentitiesUnchanged": true,
+  "allFiveGenericScriptsAndAllOtherContractFieldsUnchanged": true,
+  "all18PortableTestMethodNamesUnchanged": true,
+  "portableChanges": "Only six count-binding substitutions (64/85 to 66/87, one skip63/84 to65/86, argument count85 to87); original test method current85 name retained.",
+  "adapterWholeFileInverse": true,
+  "contractWholeFileInverse": true,
+  "portableWholeFileInverse": true,
+  "adapterASTChangedFunctions": [
+    "validate_contract",
+    "reconcile",
+    "source_snapshot"
+  ],
+  "allOtherAdapterFunctionASTsUnchanged": 37,
+  "portableASTChangedFunctions": [
+    "synthetic_result",
+    "test_original95_current85_and_historical_subset_are_separate",
+    "test_skipped_native_case_and_zero_exit_after_stop_cannot_pass",
+    "test_native_summary_is_methods_not_argument_total"
+  ],
+  "allOtherPortableFunctionASTsUnchanged": 17,
+  "trackedSourceRows": 395,
+  "trackedSourceBytes": 14559756,
+  "packageFileCount": 376,
+  "newPhysicalClosurePath": "Packages/HanlinWidgetSDK",
+  "widgetSDKFileCount": 10,
+  "sourceTrees": {
+    "Packages/HanlinPlatform": "edaaa29afc7d44b492ebbb73891922aa318ed7e2",
+    "Packages/HanlinPlatform/Sources": "c2bbd9bc94308682912680a6345a03f182174eeb",
+    "Packages/HanlinPlatform/Tests": "e3736b7d00b8d3c470341130da582eade97b721d",
+    "Fixtures/Widgets": "ed78f84a44e890603d5f9a2e37381eca3866be25",
+    "Packages/HanlinWidgetSDK": "f7f510363f851e0bed203e3b9b549e9f2109be54"
+  },
+  "nativeCommandsExecuted": 0,
+  "portableTestsExecuted": 0,
+  "dispatched": false,
+  "originalRequestSHA256": "97cf28f1fa98f362a5708e143a3edde9a6ed22fa0fb5df624ae87237596eccac",
+  "futureGate": "Independent review; root one original full CI; final source/publication and one original hosted95+generic5 request admission."
+}

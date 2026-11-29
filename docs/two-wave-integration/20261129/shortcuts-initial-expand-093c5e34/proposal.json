@@ -1,0 +1,41 @@
+{
+  "status": "SOURCE_ONLY_FOCUSED_CANDIDATE_FOR_ROOT_REVIEW",
+  "source": "093c5e34d007878f2e629a9343158bf75dd2c425",
+  "tree": "c3cc5d8f9866cd569a6fc7d03c3e5c56f753e359",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-shortcuts-initial-expand-093-20261129",
+  "branch": "codex/hanlin-shortcuts-initial-expand-093-20261129",
+  "changedPath": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+  "changedOriginalHelpers": [
+    "runMiniAppShortcut",
+    "configureConcurrencyShortcut",
+    "createNativeListShortcut"
+  ],
+  "addedHelper": "expandInitialShortcutParameters",
+  "design": [
+    "Preserve each original Show More predicate and tap exactly; fallback runs only in else.",
+    "Require foreground Shortcuts and nonempty actual actionDisplayName.",
+    "Require exactly one observed editor and exactly one full named initial default-text summary row within it.",
+    "Require the same row to own exactly one Action button with enum identifier, one Input button with textInput identifier and one Expand button.",
+    "Require the Expand button to exist, be enabled and hittable and remain inside the original case deadline before its sole optional tap.",
+    "Any absent, ambiguous or non-actionable fallback returns; the original Input Type wait, error message and all subsequent typed-result checks remain authoritative."
+  ],
+  "exactObservedRowFormat": "Run , <actionDisplayName>,  with , Input",
+  "whitespaceNote": "The two spaces before with are literal actual AX bytes in all four retained trees. No normalization, geometry, firstMatch title fallback or ordinal inference is added.",
+  "identityLimits": "The prior exact entity picker binds title+package. The summary label binds only the full title; existing later source/owner/generation/result checks remain unchanged. Truncated Action value is not treated as a full title.",
+  "preservation": {
+    "originalTests": 52,
+    "unchangedOriginalFunctions": 218,
+    "originalGuardTimingLinesExact": true,
+    "originalInputTypeWaitSeconds": 12,
+    "originalRouteSelectorsExact": true,
+    "originalShowMoreBranchesExact": true,
+    "genuineMigrationUnchanged": true,
+    "twoCaptureCandidateUnchanged": true
+  },
+  "newWaits": 0,
+  "newRetries": 0,
+  "testsRun": 0,
+  "compilerRun": 0,
+  "nativeRun": 0,
+  "commit": null
+}

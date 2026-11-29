@@ -1,0 +1,117 @@
+{
+  "base": "ce39fe41fb88078111b76bf3e68660efb8dae2c3",
+  "owner": "[SUBAGENT] /root/w2_source_resume",
+  "status": "SOURCE_ONLY_NOT_COMMITTED",
+  "patch": "source.patch",
+  "patchSHA256": "318310cc3084c279c38ed0fa23c1d5c3e86698181111b29de1e3e9940ab32bc6",
+  "preservation": "source-preservation-r3.json",
+  "preservationSHA256": "8c18a5e13a7c882730cccd99b33f0279635a2c810a8851a1bde3c4ada3582ca8",
+  "ownEvidence": [
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-editor-ce39fe41-terminal-r1/selected-own-media-r1/editor/artifact-selected-members/paired-product/paired-attachments/C55AC409-FD45-4484-A7FE-E56B1FE16DAA.png",
+      "bytes": 448813,
+      "sha256": "5f0fb8ed6091f395aaf1a77957ac1ba0d7999a74dff7b64ee68e052292cd301d",
+      "observation": "Files final PNG: native picker still displays the unopened Hanlin MiniApps folder."
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-editor-ce39fe41-terminal-r1/selected-own-media-r1/editor/artifact-selected-members/paired-product/paired-attachments/6B391A07-2472-465F-B5AB-9FD1A16F39D3.txt",
+      "bytes": 35957,
+      "sha256": "9bc1cc8ed99467696e0c1aa14004432492a56db2f26d954b6efea36237354007",
+      "observation": "Unique File View cell Hanlin MiniApps, Container {{429,132},{117.5,190}}; contained Image {{446,136},{84,84}}. The caption starts y225; old cell center y227 lies there."
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-editor-ce39fe41-terminal-r1/selected-own-media-r1/editor/artifact-selected-members/paired-product/paired-attachments/3F06F879-4940-45A6-8095-4B10A2206ADA.png",
+      "bytes": 701356,
+      "sha256": "e1c3fdb8e637c7afa77c92251b2474d97921125a368c7154a7091795fa965638",
+      "observation": "TypeScript final PNG: greeting.toU and actual at/charAt entries, no compiler exception demonstrated."
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-editor-ce39fe41-terminal-r1/selected-own-media-r1/editor/artifact-selected-members/paired-product/paired-attachments/BB630A69-E7A2-4518-BE65-04128EECC3EE.txt",
+      "bytes": 20683,
+      "sha256": "b0dae1377a74da1a87ab99b4309ff23c756fb014922f59b615973b66f6905959",
+      "observation": "TypeScript AX: at, charAt, charCodeAt, codePointAt and 31-page scroll region. Original complete Node completion response not retained."
+    }
+  ],
+  "originalMediaBinding": {
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-editor-ce39fe41-terminal-r1/own-media-verified-handoff-r1/case-member-bindings.json",
+    "sha256": "d7d9e1b15421def35bf83fa4a7a408204e29f1267cf2707ca7bd4ea52351e8e9"
+  },
+  "changes": [
+    {
+      "path": "HanlinMiniAppsApp/MiniAppsStudioProject.swift",
+      "behavior": "Display-only exact typed-prefix selection, using the original fallback insertion UTF-16 range expression. Raw inspection and compiler-provided replacement-span precedence remain unchanged."
+    },
+    {
+      "path": "HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift",
+      "behavior": "Display selected original entries in original order; hide empty popup; keep original version gate, geometry, documentation and insertion action."
+    },
+    {
+      "path": "HanlinMiniAppsTests/MiniAppsStudioProjectTests.swift",
+      "behavior": "Two additive definitions/nine semantic invocations: eight literal UTF-16 prefix/caret cases and original entry/order/replacement metadata preservation. All original tests remain exact; NOT_RUN."
+    },
+    {
+      "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+      "behavior": "Only studioVisibleFilesControl: preserve exact folder identity and unique active File View/cell; activate one real enabled/hittable/nonempty Image contained in that cell. No coordinate guess, double tap or first-match fallback."
+    }
+  ],
+  "callerImpact": {
+    "filesHelper": "studioVisibleFilesControl",
+    "direct": [
+      "studioTapFilesControl",
+      "studioLocalFilesProvider"
+    ],
+    "transitive": [
+      "studioImportFolder",
+      "runShare"
+    ],
+    "affectedCases": [
+      "testStudioImportsActualFilesSourceAndReopensIndependentEdit",
+      "testExpoSystemShareInvokesAllFiveRuntimes",
+      "testNativeScriptSystemShareInvokesAllFiveRuntimes"
+    ],
+    "unchangedBranches": [
+      "On My iPad",
+      "buttons=true"
+    ],
+    "noCallers": [
+      "Shortcuts",
+      "Native Lists",
+      "Recovery",
+      "Widget placement/state/families",
+      "LiveActivity"
+    ],
+    "systemRetry": "Two of original System10 consume the changed helper; all original ten bodies and their original three 12-second Files waits/messages remain exact. Bind one successor source for required retry.",
+    "completionProduct": "MiniApps Studio editor for existing expo/nativescript/scriptwidget authoring engines; original90-second toUpperCase oracle unchanged."
+  },
+  "unchangedServiceAuthorities": [
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-editor.test.mjs",
+      "bytes": 3879,
+      "sha256": "f5afab4fa0a01cab791668adf247add2d97eafb7084a14aea10823bbdbe0500e"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+      "bytes": 66879,
+      "sha256": "06fbe72f889da3befe00c2dfe9b286f062decd59a50c1df9c961df3bcb46b745"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/NodeRuntimeService.swift",
+      "bytes": 52551,
+      "sha256": "ea9011913312038bf72413fb457b9d4e3d7e50f89d10b1ccc79db7f74120e24d"
+    }
+  ],
+  "actualStatus": " M AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift\n M HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift\n M HanlinMiniAppsApp/MiniAppsStudioProject.swift\n M HanlinMiniAppsTests/MiniAppsStudioProjectTests.swift\n",
+  "limits": [
+    "No Swift/Apple compilation, unit/Host/CI/native test or dispatch ran.",
+    "Source/whole-file inverse and preserved body/ledger evidence are mechanical only.",
+    "No actual toUpperCase compiler entry is asserted from the unavailable full Node response.",
+    "The retained PNG/AX establish the actual thumbnail; the new activation and filtered native popup remain unexecuted.",
+    "The four paths have zero intersection with retained SDK396/Host99/Host141/external13/reachability126 authorities; this is not a fresh execution or automatic final reuse approval.",
+    "Rename and two-window changes are separate pending proposals; this packet does not modify either."
+  ],
+  "reportPreparation": [
+    "Two local mirror clone attempts stopped on Git ownership before checkout; retained under parent.",
+    "The first inventory omitted inline @Test declarations, and the second broad .share search included .shared; source-preservation-r3 corrects these report-only issues and retains earlier reports.",
+    "One report Git read used the wrong process UID and stopped before report or source mutation; this final writer runs as the owned UID1002."
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "at": "2026-11-28T19:30:05.525481+00:00",
+  "status": "MINIMAL_SOURCE_REPAIR_REVIEW_PASS_SEAL_AUTHORIZED",
+  "base": "3e987a59a92a129de24f94b9873966749629d59a",
+  "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+  "beforeSHA256": "736b62f9f5c9017556dedd368fa488181295d8e2855d425c05de64c8c6301c13",
+  "candidateSHA256": "f5235d01eb7294a3bd8c5a271a2689336867d0e1521b5d3cd0edd644b9b916f5",
+  "candidateManifestSHA256": "d866ab5e345a45311612f6c26d0b38381e92fd70e83059190ec536aa857949da",
+  "candidatePayloadsRehashed": 10,
+  "candidateBytes": 399154,
+  "diagnosisManifestSHA256": "55862500964372f706bb79be3d18cf3c90da9edc86a95b823e1804b6cd41a486",
+  "diagnosisPayloadsRehashed": 11,
+  "diagnosisBytes": 165453,
+  "wholeFileSingleExpressionInverseExact": true,
+  "helperSemanticReview": "Existing strict visible Home Screen container/page selection excludes Dock/App Library and rejects ambiguity; use established throwing XCTUnwrap call style.",
+  "preserved": "All52 test bodies; original reveal,1.2s press,12s menu requirement, gallery/entity/action tail and240s case; no ActivityKit/runtime change.",
+  "sdk396PathIntersection": [],
+  "host99PathIntersection": [],
+  "next": "Seal source plus compact proof with raw patch retained/gzip exact; combine with Expo observer before one final whole-UI compile/native System route.",
+  "nativeClaim": false
+}

@@ -1,0 +1,262 @@
+{
+  "nativeRun": 46170845078,
+  "rawLog": {
+    "retained": {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-cb31-shortcuts-terminal-r1/selected-core-r1/shortcuts/artifact-selected-members/paired-product/paired-tests.log.gz",
+      "bytes": 13012,
+      "sha256": "caf164208c852128beb4307d48892e82ee9b8c5e17f60c624caf26914745ca18"
+    },
+    "rawBytes": 119306,
+    "rawSHA256": "123af91604018775760c4d74dac22f961bcdaed29549a3b74a71d7e2d9b680e6"
+  },
+  "actualTrace": [
+    {
+      "line": 464,
+      "text": "    t =   135.76s Checking existence of `\"Run MiniApp Action\" StaticText`"
+    },
+    {
+      "line": 465,
+      "text": "    t =   135.99s Find the \"Run MiniApp Action\" StaticText"
+    },
+    {
+      "line": 466,
+      "text": "    t =   136.14s Find the \"Run MiniApp Action\" StaticText"
+    },
+    {
+      "line": 467,
+      "text": "    t =   136.28s Tap \"Run MiniApp Action\" StaticText"
+    },
+    {
+      "line": 468,
+      "text": "    t =   136.28s     Wait for com.apple.shortcuts to idle"
+    },
+    {
+      "line": 469,
+      "text": "    t =   136.28s     Find the \"Run MiniApp Action\" StaticText"
+    },
+    {
+      "line": 470,
+      "text": "    t =   136.49s     Check for interrupting elements affecting \"Run MiniApp Action\" StaticText"
+    },
+    {
+      "line": 471,
+      "text": "    t =   136.50s         Wait for com.apple.springboard to idle"
+    },
+    {
+      "line": 472,
+      "text": "    t =   136.96s     Found 1 interrupting element:"
+    },
+    {
+      "line": 473,
+      "text": "    t =   136.96s         Find the \"kTCCServiceAddressBook-staged-alert\" Alert"
+    },
+    {
+      "line": 474,
+      "text": "    t =   137.00s \"kTCCServiceAddressBook-staged-alert\" Alert from Application 'com.apple.springboard'"
+    },
+    {
+      "line": 475,
+      "text": "    t =   137.00s     Invoking UI interruption monitors for \"kTCCServiceAddressBook-staged-alert\" Alert from Application 'com.apple.springboard'"
+    },
+    {
+      "line": 476,
+      "text": "    t =   137.00s Invoking Deny the observed Shortcuts Contacts suggestion request"
+    },
+    {
+      "line": 477,
+      "text": "    t =   137.00s             Find the \"kTCCServiceAddressBook-staged-alert\" Alert"
+    },
+    {
+      "line": 478,
+      "text": "    t =   137.04s             Find the \"kTCCServiceAddressBook-staged-alert\" Alert"
+    },
+    {
+      "line": 479,
+      "text": "    t =   137.07s             Get number of matches for: Elements matching predicate 'label == \"Allow “Shortcuts” to access your contacts?\"'"
+    },
+    {
+      "line": 480,
+      "text": "    t =   137.13s             Get number of matches for: Elements matching predicate 'label == \"Shortcuts needs access to your contacts to provide suggestions while you type.\"'"
+    },
+    {
+      "line": 481,
+      "text": "    t =   137.16s             Get number of matches for: Elements matching predicate 'label == \"Don’t Allow\"'"
+    },
+    {
+      "line": 482,
+      "text": "    t =   137.20s         Find the \"kTCCServiceAddressBook-staged-alert\" Alert"
+    },
+    {
+      "line": 483,
+      "text": "    t =   137.23s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS \"cancel-button\"')`"
+    },
+    {
+      "line": 484,
+      "text": "    t =   137.27s         Get all elements bound by accessibility element for: Elements matching predicate 'userTestingAttributes CONTAINS \"default-button\"'"
+    },
+    {
+      "line": 485,
+      "text": "    t =   137.32s         Checking existence of `\"kTCCServiceAddressBook-learn-more-button\" Button`"
+    },
+    {
+      "line": 486,
+      "text": "    t =   137.35s Default interruption handler attempting to dismiss alert by tapping \"kTCCServiceAddressBook-learn-more-button\" Button."
+    },
+    {
+      "line": 487,
+      "text": "    t =   137.35s         Tap \"kTCCServiceAddressBook-learn-more-button\" Button"
+    },
+    {
+      "line": 488,
+      "text": "    t =   137.35s             Wait for com.apple.springboard to idle"
+    },
+    {
+      "line": 489,
+      "text": "    t =   137.35s             Find the \"kTCCServiceAddressBook-learn-more-button\" Button"
+    },
+    {
+      "line": 490,
+      "text": "    t =   137.39s             Check for interrupting elements affecting \"kTCCServiceAddressBook-learn-more-button\" Button"
+    },
+    {
+      "line": 491,
+      "text": "    t =   137.48s             Synthesize event"
+    },
+    {
+      "line": 492,
+      "text": "    t =   137.78s             Wait for com.apple.springboard to idle"
+    },
+    {
+      "line": 493,
+      "text": "    t =   138.16s         Waiting 1.0s for \"kTCCServiceAddressBook-staged-alert\" Alert to not exist"
+    },
+    {
+      "line": 494,
+      "text": "    t =   139.16s             Checking `Expect predicate `existsNoRetry == 0` for object \"kTCCServiceAddressBook-staged-alert\" Alert`"
+    },
+    {
+      "line": 495,
+      "text": "    t =   139.16s                 Checking existence of `\"kTCCServiceAddressBook-staged-alert\" Alert`"
+    },
+    {
+      "line": 496,
+      "text": "    t =   139.19s             Checking existence of `\"kTCCServiceAddressBook-staged-alert\" Alert`"
+    },
+    {
+      "line": 497,
+      "text": "    t =   139.22s         Verifying handling..."
+    },
+    {
+      "line": 498,
+      "text": "    t =   139.29s             Wait for com.apple.springboard to idle"
+    },
+    {
+      "line": 499,
+      "text": "    t =   139.31s Confirmed successful handling of interrupting element"
+    },
+    {
+      "line": 500,
+      "text": "    t =   139.31s     Synthesize event"
+    },
+    {
+      "line": 501,
+      "text": "    t =   139.77s     Wait for com.apple.shortcuts to idle"
+    },
+    {
+      "line": 502,
+      "text": "    t =   140.63s Checking existence of `\"Action\" Button`"
+    },
+    {
+      "line": 503,
+      "text": "    t =   140.92s Find the \"Action\" Button"
+    }
+  ],
+  "conclusion": "Custom monitor reached all three short-circuited count checks, then returned without resolving/tapping deny. Default XCTest handler tapped kTCCServiceAddressBook-learn-more-button; all final own-PID AXs show the next Contacts-sharing sheet.",
+  "countLimit": "The new log proves deny.count != 1 through exact source/control flow, but does not print its numeric value. The separate same-OS System first-stage AX records a nested two-button representation; no new-run first-stage AX was retained.",
+  "priorActualHierarchy": {
+    "binding": {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-system-surfaces-6b5a3345-terminal-r1/selected-evidence-r1/system/artifact-selected-members/paired-product/paired-attachments/CDA8ACF1-E660-4A6C-90C0-DC6B5503E064.txt",
+      "bytes": 12532,
+      "sha256": "91c0613c12842b2a9cbdfbd15e87b79a38362e656554ab8ef5d73660ec92a20b"
+    },
+    "rows": [
+      {
+        "line": 126,
+        "text": "                      Button, 0x11120bc00, {{234.0, 655.5}, {140.0, 48.0}}, identifier: 'kTCCServiceAddressBook-deny-button', label: 'Don’t Allow'"
+      },
+      {
+        "line": 127,
+        "text": "                        Button, 0x11120bd40, {{234.0, 655.5}, {140.0, 48.0}}, identifier: 'kTCCServiceAddressBook-deny-button', label: 'Don’t Allow'"
+      }
+    ],
+    "sameIdentifier": "kTCCServiceAddressBook-deny-button",
+    "sameLabel": "Don’t Allow",
+    "sameFrame": "{{234.0, 655.5}, {140.0, 48.0}}",
+    "parentChild": true
+  },
+  "finalOwnCaseAX": [
+    {
+      "method": "testExpoRunMiniAppActionSavedBackgroundReturnsTypedResult",
+      "binding": {
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-cb31-shortcuts-terminal-r1/selected-evidence-r1/shortcuts/artifact-selected-members/paired-product/paired-attachments/792C759B-5266-46D3-A4BC-E632A73945C4.txt",
+        "bytes": 15790,
+        "sha256": "94cee305e25a7a2508277d603807ad9ec513be33becdf693d867c7aff206930a"
+      },
+      "pid": 43714,
+      "observedTitle": "How do you want to share contacts?",
+      "observedButtons": [
+        "Select Contacts",
+        "Share All 6 Contacts"
+      ]
+    },
+    {
+      "method": "testExpoRunMiniAppActionSavedForegroundReturnsTypedResult",
+      "binding": {
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-cb31-shortcuts-terminal-r1/selected-evidence-r1/shortcuts/artifact-selected-members/paired-product/paired-attachments/8773D44C-3324-4803-806A-52198FE0A8A0.txt",
+        "bytes": 15790,
+        "sha256": "73b01fb4a7acb53e5b756423c9f6621f5fa39a40191286f724997aeb47e1a04d"
+      },
+      "pid": 43714,
+      "observedTitle": "How do you want to share contacts?",
+      "observedButtons": [
+        "Select Contacts",
+        "Share All 6 Contacts"
+      ]
+    },
+    {
+      "method": "testNativeScriptRunMiniAppActionSavedBackgroundReturnsTypedResult",
+      "binding": {
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-cb31-shortcuts-terminal-r1/selected-evidence-r1/shortcuts/artifact-selected-members/paired-product/paired-attachments/FC4E8530-7209-4B9A-9CAE-458C33233EC7.txt",
+        "bytes": 15790,
+        "sha256": "a7a953173aff2f159b51d1b494dea2f507cfbca94603ce8117259ed3029339e3"
+      },
+      "pid": 43714,
+      "observedTitle": "How do you want to share contacts?",
+      "observedButtons": [
+        "Select Contacts",
+        "Share All 6 Contacts"
+      ]
+    },
+    {
+      "method": "testNativeScriptRunMiniAppActionSavedForegroundReturnsTypedResult",
+      "binding": {
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-cb31-shortcuts-terminal-r1/selected-evidence-r1/shortcuts/artifact-selected-members/paired-product/paired-attachments/901F3D1C-83B6-4780-B746-BA9CE8AEC04E.txt",
+        "bytes": 15794,
+        "sha256": "dba39e8013d8879eba82f4dbee40ac66d6a715c5019e896b7e17dda8290d3ea6"
+      },
+      "pid": 43714,
+      "observedTitle": "How do you want to share contacts?",
+      "observedButtons": [
+        "Select Contacts",
+        "Share All 6 Contacts"
+      ]
+    }
+  ],
+  "typedInputLimit": "NS foreground log records a canonical entity-button tap before Input Type absence; this does not establish saved execution or a separate product Input Type defect while Contacts still overlays the surface.",
+  "nonChanges": [
+    "No entity identity guard removed",
+    "No case assertion/budget changed",
+    "No retry or cancellation",
+    "No native execution by analysis"
+  ]
+}

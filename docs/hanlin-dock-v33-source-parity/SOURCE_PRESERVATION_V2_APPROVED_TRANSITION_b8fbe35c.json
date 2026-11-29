@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Explicitly accept one previously reviewed APIManager source transition after the immutable V2 contract and preceding approved amendment. This does not retroactively pass a failed source guard or establish native behavior acceptance.",
+  "baseContractPath": "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2.json",
+  "baseContractSHA256": "169e270d596fa000ce9cb043fa55f765cda62fd6043df49eb3bad8e2e160e6e3",
+  "previousAmendmentPath": "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_TRANSITION_467cfcab.json",
+  "previousAmendmentSHA256": "75c2332849daa13718451e8bdf6695901fe9e0af8176fbb70669d07523da2e8b",
+  "acceptedSourceCommit": "b8fbe35c424b7e43a6bf70b9f793e1637d8c9b54",
+  "approvedSourcePatchSHA256": "d7440d8758f807b24b4f5828e10ab3aac599dfc76dd980ab5ef80b9feed3faf2",
+  "approvalEvidence": {
+    "rootSourceIntegrationSHA256": "ca2dd0b5c75fb2d24935b1db712883dbd8a2b6016c2d453d5894c60da46a041d",
+    "reason": "Preserve the original fallback error text and execution identity while sending error presentation through the existing canonical tool card and recording its presentation decision."
+  },
+  "transitions": [
+    {
+      "path": "AI_HLY/Services/ChatServices/APIManager.swift",
+      "from": {
+        "normalizedBytes": 226115,
+        "normalizedSHA256": "fa423e890c1447a77dd8c978bc3124e9385d12098b04aec472303562d312be25"
+      },
+      "to": {
+        "normalizedBytes": 227762,
+        "normalizedSHA256": "d7dbeebf232d1ab00e251920a7af0bdeeb52cf4ea6838e709f86385ff1d15f02"
+      }
+    }
+  ]
+}

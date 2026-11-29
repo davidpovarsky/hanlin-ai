@@ -1,0 +1,40 @@
+{
+  "source": "b75b8d68a7d218c1ebb1117f64a0c474abc1d161",
+  "scope": "canonical audit subprocess environment only; original main CI environment unchanged",
+  "admission": {
+    "authority": {
+      "path": "/dev/shm/hanlin-expo-widgets-sdk-20261124/Scripts/Expo/node_modules/typescript/lib/typescript.js",
+      "sha256": "d3f3cd2b04b7f466f4484df921b744223f7bd1f3e353ec9110bdf52695b983d5",
+      "packageJSONSHA256": "d9b8fb53c67c947fece83bcb73fa8512227ea6a12b110e096fdab8ecdc02b655",
+      "packageName": "@typescript/typescript6",
+      "packageVersion": "6.0.2",
+      "reportedCompilerVersionFromRecordedAuthority": "6.0.3",
+      "resolutionCommand": [
+        "node",
+        "--input-type=module",
+        "-e",
+        "import {createRequire} from 'node:module';console.log(createRequire(new URL('./Scripts/Expo/package.json', import.meta.url)).resolve('typescript'));"
+      ],
+      "resolvedPath": "/dev/shm/hanlin-expo-widgets-sdk-20261124/Scripts/Expo/node_modules/typescript/lib/typescript.js"
+    },
+    "currentObserved": {
+      "resolvedPath": "/dev/shm/hanlin-expo-widgets-sdk-20261124/Scripts/Expo/node_modules/typescript/lib/typescript.js",
+      "version": "6.0.3",
+      "shim": "module.exports = require(\"@typescript/old\");\n"
+    },
+    "packageSHA256": "d9b8fb53c67c947fece83bcb73fa8512227ea6a12b110e096fdab8ecdc02b655",
+    "nodePath": "/dev/shm/hanlin-expo-widgets-sdk-20261124/Scripts/Expo/node_modules",
+    "sourceHead": "b75b8d68a7d218c1ebb1117f64a0c474abc1d161",
+    "status": ""
+  },
+  "priorPreparationStop": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/canonical-audits-b75b8d68-r1",
+  "priorControllerSHA256": "ff84475edada52685e8c71263b21c73cbf785c0ac7d96c9b2b3b68173385c746",
+  "controllerSHA256": "0970b831c4d8c18f5df5d16770f5fff5b069a9dd62114a32c9680e9ed426b064",
+  "onlyControllerChanges": [
+    "owned output path r1 to r2",
+    "NODE_PATH for existing exact pinned TypeScript"
+  ],
+  "originalCommandsUnchanged": true,
+  "nativeLaunches": 0,
+  "atUTC": "2026-11-28T22:17:15.443787+00:00"
+}

@@ -313,6 +313,83 @@ class ShortcutEvidenceControls(unittest.TestCase):
                     with self.assertRaises(observer.ObservationError):
                         observer.installed_catalog(root, identity)
 
+    def _recorded_partial_native_action(self):
+        # This semantic registry entry was retained from an actual earlier
+        # simulator and is also consumed by the original Swift projection test.
+        fixture = Path(__file__).resolve().parents[3] / (
+            "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/"
+            "HanlinCanonicalEntrypointProjectionTests.swift")
+        swift = fixture.read_text()
+        marker = 'private static let storedCatalogEntryJSON = #"""'
+        self.assertEqual(swift.count(marker), 1)
+        entry = json.loads(swift.split(marker, 1)[1].split('"""#', 1)[0])
+        action = next(row for row in entry["entrypoints"] if row["kind"] == "appIntent")
+        self.assertEqual(action["compatibility"], "partial")
+        record = entry["record"]
+        identity = {
+            "identity": {
+                "installedPackageID": record["installedPackageID"],
+                "packageID": record["packageID"],
+                "generation": record["activeGeneration"],
+                "entrypointID": action["id"],
+                "variantID": "unit-canonical-variant",
+            },
+            "appID": "hanlin.surface.expo",
+            "actionID": action["exportedSymbol"],
+            "hostActionHandler": action["sourcePath"],
+        }
+        return entry, identity
+
+    def test_recorded_partial_native_action_is_admitted_without_rewriting_catalog(self):
+        entry, identity = self._recorded_partial_native_action()
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            path = root / "Library/Application Support/Hanlin/ScriptingPlatform/Installed/registry/catalog.json"
+            path.parent.mkdir(parents=True)
+            catalog = {"schemaVersion": 1, "revision": 1, "packages": {
+                identity["identity"]["installedPackageID"]: entry}}
+            before = json.dumps(catalog).encode()
+            path.write_bytes(before)
+            result = observer.installed_catalog(root, identity)
+            self.assertEqual(result["value"], catalog)
+            self.assertEqual(path.read_bytes(), before)
+
+    def test_recorded_partial_native_action_still_rejects_invalid_contracts(self):
+        entry, identity = self._recorded_partial_native_action()
+        changes = [
+            ("compatibility", "unsupported"),
+            ("compatibility", "unknown"),
+            ("compatibility", None),
+            ("compatibility", {}),
+            ("kind", "widget"),
+            ("runtimeProfile", "legacy"),
+            ("runtimePolicyID", "unrelated-policy"),
+            ("supportedContexts", ["mainApplication"]),
+            ("exportedSymbol", "unrelated.action"),
+            ("sourcePath", "source/unrelated.js"),
+            ("enabled", False),
+            ("activeGeneration", identity["identity"]["generation"] + 1),
+        ]
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            path = root / "Library/Application Support/Hanlin/ScriptingPlatform/Installed/registry/catalog.json"
+            path.parent.mkdir(parents=True)
+            for field, value in changes:
+                with self.subTest(field=field, value=value):
+                    candidate = copy.deepcopy(entry)
+                    action = next(row for row in candidate["entrypoints"]
+                                  if row["id"] == identity["identity"]["entrypointID"])
+                    if field == "enabled":
+                        candidate[field] = value
+                    elif field == "activeGeneration":
+                        candidate["record"][field] = value
+                    else:
+                        action[field] = value
+                    path.write_text(json.dumps({"schemaVersion": 1, "revision": 1, "packages": {
+                        identity["identity"]["installedPackageID"]: candidate}}))
+                    with self.assertRaises(observer.ObservationError):
+                        observer.installed_catalog(root, identity)
+
     def test_run_path_and_preparation_schema_are_strict(self):
         values = example()
         for key, value in (("runID", "../../other"), ("fixtureAppID", "another.app"),
@@ -322,6 +399,105 @@ class ShortcutEvidenceControls(unittest.TestCase):
                 request[key] = value
                 with self.assertRaises((observer.ObservationError, ValueError)):
                     observer.validate_request(request)
+
+
+
+
+def widget_example():
+    identity = {"installedPackageID": "installation-1", "packageID": "matrix-package",
+                "generation": 3, "entrypointID": "widget",
+                "variantID": "87654321-1234-1234-1234-123456789abc"}
+    before = {"state": {"revision": 0, "committedNonces": []}, "otherStatesSHA256": "other"}
+    facts = {"identity": identity, "identitySHA256": observer.widget_identity_digest(identity),
+             "program": {"sha256": "a" * 64}, "state": {"revision": 1, "committedNonces": ["native-fail"]},
+             "values": {"count": 1, "fail": True, "retryAfter": 1795747290000},
+             "cache": {"record": {"family": "systemMedium", "renderSHA256": "b" * 64}},
+             "otherStatesSHA256": "other"}
+    extension = {"path": str(Path("/unit-fixture/MiniAppsWidgets.appex/Widget").resolve())}
+    event = {"subsystem": "com.hanlin.ai", "category": "WidgetRender",
+             "timestamp": "2026-11-27 04:00:01.000+0000", "processID": 123,
+             "processImagePath": extension["path"]}
+    event["eventMessage"] = (
+        "widget_render_retained v=1 engine=expo identitySHA256=" + facts["identitySHA256"] +
+        " generation=3 family=systemMedium programSHA256=" + "a" * 64 +
+        " stateRevision=1 renderSHA256=" + "b" * 64 + " pid=123")
+    start = observer._epoch_milliseconds("2026-11-27T04:00:00Z")
+    facts["values"]["retryAfter"] = start + 90000
+    return before, facts, extension, event, start
+
+
+class WidgetRecoveryObservationTests(unittest.TestCase):
+    """Pure negative controls, never Simulator or system-log acceptance evidence."""
+
+    def test_actual_event_fields_must_match_one_current_failed_render(self):
+        baseline, facts, extension, event, start = widget_example()
+        observer.require_widget_transition(facts, baseline, recovered=False)
+        self.assertTrue(observer.matching_widget_fallback(event, facts, extension, start, start + 90000))
+
+    def test_foreign_identity_generation_family_program_revision_render_and_process_are_rejected(self):
+        _, facts, extension, event, start = widget_example()
+        substitutions = [
+            (facts["identitySHA256"], "c" * 64), ("generation=3", "generation=4"),
+            ("family=systemMedium", "family=systemSmall"), ("programSHA256=" + "a" * 64, "programSHA256=" + "d" * 64),
+            ("stateRevision=1", "stateRevision=0"), ("renderSHA256=" + "b" * 64, "renderSHA256=" + "e" * 64),
+            ("pid=123", "pid=124"),
+        ]
+        for old, new in substitutions:
+            with self.subTest(field=old):
+                changed = copy.deepcopy(event)
+                changed["eventMessage"] = changed["eventMessage"].replace(old, new)
+                self.assertFalse(observer.matching_widget_fallback(changed, facts, extension, start, start + 90000))
+        for key, value in [("processID", True), ("processID", 124),
+                           ("processImagePath", "/unit-fixture/HanlinAI.app/Hanlin")]:
+            with self.subTest(field=key, value=value):
+                changed = {**event, key: value}
+                self.assertFalse(observer.matching_widget_fallback(changed, facts, extension, start, start + 90000))
+
+    def test_old_event_and_event_after_authored_failure_window_are_rejected(self):
+        _, facts, extension, event, start = widget_example()
+        for stamp in ["2026-11-27T03:59:59Z", "2026-11-27T04:01:30Z"]:
+            with self.subTest(timestamp=stamp):
+                self.assertFalse(observer.matching_widget_fallback(
+                    {**event, "timestamp": stamp}, facts, extension, start, start + 90000))
+
+    def test_passive_clock_expiry_cannot_satisfy_a_recover_callback(self):
+        baseline, failed, _, _, _ = widget_example()
+        recovered = copy.deepcopy(failed)
+        recovered["state"] = {"revision": 2, "committedNonces": ["native-fail", "native-recover"]}
+        recovered["values"] = {"count": 2, "fail": False, "retryAfter": 0}
+        observer.require_widget_transition(recovered, baseline, recovered=True)
+        for field, value in [("fail", True), ("retryAfter", failed["values"]["retryAfter"]),
+                             ("count", True), ("count", 1)]:
+            with self.subTest(field=field):
+                changed = copy.deepcopy(recovered)
+                changed["values"][field] = value
+                with self.assertRaises(observer.ObservationError):
+                    observer.require_widget_transition(changed, baseline, recovered=True)
+
+    def test_nonce_and_other_instance_changes_cannot_self_validate(self):
+        baseline, failed, _, _, _ = widget_example()
+        recovered = copy.deepcopy(failed)
+        recovered["state"] = {"revision": 2, "committedNonces": ["native-fail", "native-recover"]}
+        recovered["values"] = {"count": 2, "fail": False, "retryAfter": 0}
+        for state, other in [({"revision": 1, "committedNonces": ["native-fail"]}, "other"),
+                             ({"revision": 2, "committedNonces": ["native-fail"]}, "other"),
+                             (recovered["state"], "changed-other-instance")]:
+            with self.subTest(state=state, other=other):
+                changed = {**recovered, "state": state, "otherStatesSHA256": other}
+                with self.assertRaises(observer.ObservationError):
+                    observer.require_widget_transition(changed, baseline, recovered=True)
+
+    def test_widget_request_requires_its_fresh_ui_created_instance_and_exact_scope(self):
+        run_id = str(uuid.uuid4())
+        request = {"schema": 1, "runID": run_id, "surface": "widgetRecovery", "engine": "expo",
+                   "instanceName": "Recovery-" + run_id, "fixtureTitle": "Interactive Widget Matrix",
+                   "expectedFamily": "systemMedium"}
+        self.assertEqual(observer.validate_widget_request(request), run_id)
+        for key, value in [("schema", True), ("instanceName", "Default"), ("expectedFamily", "systemLarge"),
+                           ("fixtureTitle", "Another package"), ("engine", "nativescript")]:
+            with self.subTest(field=key):
+                with self.assertRaises(observer.ObservationError):
+                    observer.validate_widget_request({**request, key: value})
 
 
 if __name__ == "__main__":

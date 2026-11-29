@@ -450,6 +450,7 @@ final class HanlinScriptingPlatform {
         case .importing, .previewReady, .installing: idle = false
         }
         guard idle, !isTransferringProductData, activeStoreOperations == 0,
+              !HanlinMiniAppSystemEntrypoints.shared.hasPendingWork,
               !HanlinScriptingApplicationSession.hasPendingDisposals,
               !isLaunching, !isExecutingHeadlessNativeScriptAction, !isProcessingResumeCommands,
               queuedNativeScriptAdmissions.isEmpty, activeApplicationID == nil, shortcutPresentation == nil,
@@ -551,26 +552,69 @@ final class HanlinScriptingPlatform {
     }
 
     func restore() async {
+        #if DEBUG || HANLIN_TESTING
+        let traceID = UUID().uuidString
+        let traceStart = ProcessInfo.processInfo.systemUptime
+        func trace(_ phase: String) {
+            let elapsed = ProcessInfo.processInfo.systemUptime - traceStart
+            Self.logger.notice("miniapps.catalog.restore id=\(traceID, privacy: .public) pid=\(ProcessInfo.processInfo.processIdentifier, privacy: .public) elapsed=\(elapsed, privacy: .public) phase=\(phase, privacy: .public)")
+        }
+        trace("begin")
+        defer { trace("exit") }
+        #endif
         guard !isTransferringProductData else { return }
+        #if DEBUG || HANLIN_TESTING
+        trace("notification-events.persist.begin")
+        #endif
         persistPendingNotificationEvents()
+        #if DEBUG || HANLIN_TESTING
+        trace("notification-events.persist.end")
+        #endif
         activeStoreOperations += 1
         defer { activeStoreOperations -= 1 }
         guard let store else { return }
         do {
+            #if DEBUG || HANLIN_TESTING
+            trace("grant-store.bind.begin")
+            #endif
             await HanlinHostCapabilityAuthority.shared.usePackageGrantStore(store)
+            #if DEBUG || HANLIN_TESTING
+            trace("grant-store.bind.end")
+            trace("package-store.restore.begin")
+            #endif
             installedPackages = try await store.restore()
+            #if DEBUG || HANLIN_TESTING
+            trace("package-store.restore.end")
+            trace("pending-commands.scan.begin")
+            #endif
             let scan = try extensionStore?.scanPendingCommands(limit: 128)
             pendingResumeCommands = scan?.commands ?? []
             resumeCommandRejections = scan?.rejections ?? []
+            #if DEBUG || HANLIN_TESTING
+            trace("pending-commands.scan.end")
+            #endif
             if !resumeCommandRejections.isEmpty {
                 NativeToolTraceLogger.shared.log("miniapp.invocation.records_unreadable", [
                     "count": resumeCommandRejections.count,
                     "invocationIDs": resumeCommandRejections.compactMap { $0.invocationID?.uuidString }
                 ])
             }
+            #if DEBUG || HANLIN_TESTING
+            trace("extension-snapshot.refresh.begin")
+            #endif
             try await refreshExtensionSnapshot()
+            #if DEBUG || HANLIN_TESTING
+            trace("extension-snapshot.refresh.end")
+            trace("resume-commands.process.begin")
+            #endif
             try await processPendingResumeCommands()
+            #if DEBUG || HANLIN_TESTING
+            trace("resume-commands.process.end")
+            #endif
         } catch {
+            #if DEBUG || HANLIN_TESTING
+            trace("failed")
+            #endif
             bootstrapError = Self.safeMessage(error)
         }
     }
@@ -1932,6 +1976,17 @@ final class HanlinScriptingPlatform {
     }
 
     func refreshExtensionSnapshot() async throws {
+        #if DEBUG || HANLIN_TESTING
+        let traceLogger = Logger(subsystem: "com.hanlin.ai", category: "MiniAppsCatalog")
+        let traceID = UUID().uuidString
+        let traceStart = ProcessInfo.processInfo.systemUptime
+        func trace(_ phase: String) {
+            let elapsed = ProcessInfo.processInfo.systemUptime - traceStart
+            traceLogger.notice("miniapps.catalog.snapshot id=\(traceID, privacy: .public) pid=\(ProcessInfo.processInfo.processIdentifier, privacy: .public) elapsed=\(elapsed, privacy: .public) phase=\(phase, privacy: .public)")
+        }
+        trace("begin")
+        defer { trace("exit") }
+        #endif
         guard !isTransferringProductData else { throw HanlinProductTransferError.busy }
         activeStoreOperations += 1
         defer { activeStoreOperations -= 1 }
@@ -1955,7 +2010,13 @@ final class HanlinScriptingPlatform {
 
         for package in installedPackages where package.enabled {
             do {
+                #if DEBUG || HANLIN_TESTING
+                trace("artifact-root.begin")
+                #endif
                 let artifactRoot = try await store.activeArtifactURL(for: package.record.installedPackageID)
+                #if DEBUG || HANLIN_TESTING
+                trace("artifact-root.returned")
+                #endif
                 let displayName = package.manifest?.name ?? package.record.packageID.rawValue
                 let nativeDeclarations = try package.manifest.map(HanlinNativePresentationMetadata.declarations) ?? [:]
                 func publishNativePresentation(_ entrypointID: String) throws -> HanlinNativePresentationDescriptor? {
@@ -2256,6 +2317,9 @@ final class HanlinScriptingPlatform {
                     }
                 }
             } catch {
+                #if DEBUG || HANLIN_TESTING
+                trace("package-publication.error")
+                #endif
                 let diag = Self.makePublicationDiagnostic(
                     for: package.record.installedPackageID,
                     phase: .hostPublishWidgetProgram,
@@ -2282,7 +2346,13 @@ final class HanlinScriptingPlatform {
                 let displayName = descriptor.name.preferredValue(forLocale: Locale.current.identifier)
                 for family in ["systemSmall", "systemMedium", "systemLarge", "systemExtraLarge"] {
                     do {
+                        #if DEBUG || HANLIN_TESTING
+                        trace("compiled-widget.begin")
+                        #endif
                         let rootNode = try await provider.widget(family)
+                        #if DEBUG || HANLIN_TESTING
+                        trace("compiled-widget.returned")
+                        #endif
                         widgets.append(.init(
                             identity: widgetIdentity,
                             displayName: displayName,
@@ -2292,6 +2362,9 @@ final class HanlinScriptingPlatform {
                             root: rootNode
                         ))
                     } catch {
+                        #if DEBUG || HANLIN_TESTING
+                        trace("compiled-widget.error")
+                        #endif
                         Self.logger.info("Widget provider \(provider.descriptor.id.rawValue) did not produce widget for \(family): \(Self.safeMessage(error))")
                     }
                 }
@@ -2308,7 +2381,13 @@ final class HanlinScriptingPlatform {
 
         let previousSnapshot: HanlinScriptExtensionSnapshot?
         do {
+            #if DEBUG || HANLIN_TESTING
+            trace("snapshot-load.begin")
+            #endif
             previousSnapshot = try extensionStore.load()
+            #if DEBUG || HANLIN_TESTING
+            trace("snapshot-load.returned")
+            #endif
         } catch {
             let diag = Self.makePublicationDiagnostic(
                 for: nil,
@@ -2340,6 +2419,9 @@ final class HanlinScriptingPlatform {
 
         let newSnapshot: HanlinScriptExtensionSnapshot
         do {
+            #if DEBUG || HANLIN_TESTING
+            trace("snapshot-publish.begin")
+            #endif
             newSnapshot = try extensionStore.publishWidgetTemplates(
                 widgets,
                 intentEntities: intentEntities,
@@ -2347,7 +2429,13 @@ final class HanlinScriptingPlatform {
                 nativePresentations: nativePresentations,
                 installedPackageIDs: Set(installedPackages.map { $0.record.installedPackageID })
             )
+            #if DEBUG || HANLIN_TESTING
+            trace("snapshot-publish.returned")
+            #endif
         } catch {
+            #if DEBUG || HANLIN_TESTING
+            trace("snapshot-publish.error")
+            #endif
             let diag = Self.makePublicationDiagnostic(
                 for: nil,
                 phase: .hostPublishSnapshot,
@@ -2362,7 +2450,13 @@ final class HanlinScriptingPlatform {
             throw error
         }
 
+        #if DEBUG || HANLIN_TESTING
+        trace("live-activity.begin")
+        #endif
         await HanlinScriptWidgetLiveActivityController.reconcile(snapshot: newSnapshot)
+        #if DEBUG || HANLIN_TESTING
+        trace("live-activity.returned")
+        #endif
 
         for package in installedPackages where package.enabled {
             let hasNativeWidget = package.entrypoints.contains {
@@ -2394,9 +2488,24 @@ final class HanlinScriptingPlatform {
             ControlCenter.shared.reloadControls(ofKind: HanlinScriptWidgetControlCatalog.toggleKind)
         }
         if HanlinMiniAppSystemEntrypoints.isAvailableForCurrentProduct {
+            #if DEBUG || HANLIN_TESTING
+            trace("system-entrypoints.begin")
+            #endif
             await HanlinMiniAppSystemEntrypoints.shared.reconcile(packages: installedPackages, platform: self)
+            #if DEBUG || HANLIN_TESTING
+            trace("system-entrypoints.returned")
+            #endif
         }
+        #if DEBUG || HANLIN_TESTING
+        trace("compact-config.begin")
+        #endif
         await publishCompactAgentConfig()
+        #if DEBUG || HANLIN_TESTING
+        trace("compact-config.returned")
+        #endif
+        #if DEBUG || HANLIN_TESTING
+        trace("return.ready")
+        #endif
     }
 
     nonisolated static func makePublicationDiagnostic(
@@ -2936,6 +3045,7 @@ final class HanlinScriptingPlatform {
                 }
                 if command.invocation.continueInForeground,
                    !hasNativeScriptApplicationSession || preparedAssistantProgram != nil,
+                   command.invocation.delivery?.source != .share,
                    let appEntry = package.entrypoints.first(where: {
                        $0.kind == .app && $0.runtimeProfile == .hanlinNativeScript
                    }), declaredAction.handler == appEntry.sourcePath {

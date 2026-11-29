@@ -1711,6 +1711,146 @@ struct OriginalSourceNonRegressionTests {
         let appDelegations: [String]
     }
 
+    private struct SourcePreservationAmendment: Decodable {
+        struct Transition: Decodable {
+            let path: String
+            let from: SourcePreservationContract.File
+            let to: SourcePreservationContract.File
+        }
+        let schemaVersion: Int
+        let baseContractPath: String
+        let baseContractSHA256: String
+        let acceptedSourceCommit: String
+        let approvedSourcePatchSHA256: String
+        let transitions: [Transition]
+    }
+
+    private enum SourcePreservationAmendmentError: Error, Equatable {
+        case invalidAuthority, invalidTransitionCount, invalidPath
+        case invalidPreimage, invalidApprovedSource, digestMismatch
+    }
+
+    private func applyingApprovedAmendment(
+        _ data: Data, to contract: SourcePreservationContract
+    ) throws -> SourcePreservationContract {
+        let amendment = try JSONDecoder().decode(SourcePreservationAmendment.self, from: data)
+        guard amendment.schemaVersion == 1,
+              amendment.baseContractPath == "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2.json",
+              amendment.baseContractSHA256 == "169e270d596fa000ce9cb043fa55f765cda62fd6043df49eb3bad8e2e160e6e3",
+              amendment.acceptedSourceCommit == "467cfcab9764334a44584f04dd9f0376cab8e6ed",
+              amendment.approvedSourcePatchSHA256 == "6ce4f9667959c86a8f4bcde2d2556aa3e9713163295650feb53e03e41c0d8b68" else {
+            throw SourcePreservationAmendmentError.invalidAuthority
+        }
+        guard amendment.transitions.count == 1, let transition = amendment.transitions.first else {
+            throw SourcePreservationAmendmentError.invalidTransitionCount
+        }
+        guard transition.path == "AI_HLY/Services/ChatServices/APIManager.swift",
+              let original = contract.files[transition.path] else {
+            throw SourcePreservationAmendmentError.invalidPath
+        }
+        guard transition.from.normalizedBytes == original.normalizedBytes,
+              transition.from.normalizedSHA256 == original.normalizedSHA256 else {
+            throw SourcePreservationAmendmentError.invalidPreimage
+        }
+        guard transition.to.normalizedBytes == 226115,
+              transition.to.normalizedSHA256 == "fa423e890c1447a77dd8c978bc3124e9385d12098b04aec472303562d312be25" else {
+            throw SourcePreservationAmendmentError.invalidApprovedSource
+        }
+        // Hash the entire amendment as delivered, including its approval metadata.
+        // No source bytes under test can generate or amend an expected value.
+        let digest = SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+        guard digest == "75c2332849daa13718451e8bdf6695901fe9e0af8176fbb70669d07523da2e8b" else {
+            throw SourcePreservationAmendmentError.digestMismatch
+        }
+        var files = contract.files
+        files[transition.path] = transition.to
+        return SourcePreservationContract(
+            schemaVersion: contract.schemaVersion,
+            files: files,
+            identifierOwners: contract.identifierOwners,
+            appDelegations: contract.appDelegations
+        )
+    }
+
+    // Each later transition is independently pinned. The original V2 and
+    // 467cfcab amendment validators remain unchanged and run first.
+    private struct ApprovedSourceFollowup {
+        let documentPath: String
+        let sourceCommit: String
+        let sourcePatchSHA256: String
+        let documentSHA256: String
+        let from: SourcePreservationContract.File
+        let to: SourcePreservationContract.File
+    }
+
+    private static let approvedSourceFollowups: [ApprovedSourceFollowup] = [
+        .init(
+            documentPath: "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_TRANSITION_b8fbe35c.json",
+            sourceCommit: "b8fbe35c424b7e43a6bf70b9f793e1637d8c9b54",
+            sourcePatchSHA256: "d7440d8758f807b24b4f5828e10ab3aac599dfc76dd980ab5ef80b9feed3faf2",
+            documentSHA256: "b47472c935494d4ffb756fed153f4ce14a7de27264ba50a6c4066bba1be53c3a",
+            from: .init(normalizedBytes: 226115,
+                        normalizedSHA256: "fa423e890c1447a77dd8c978bc3124e9385d12098b04aec472303562d312be25"),
+            to: .init(normalizedBytes: 227762,
+                      normalizedSHA256: "d7dbeebf232d1ab00e251920a7af0bdeeb52cf4ea6838e709f86385ff1d15f02")
+        ),
+        .init(
+            documentPath: "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_TRANSITION_8afb193e.json",
+            sourceCommit: "8afb193e3ee67492ca4e6b8b750bf76efe4ded0c",
+            sourcePatchSHA256: "0b1d89172705b253c6d63e3180f3cb6fcd10de6d5151416e5985eea09a999eae",
+            documentSHA256: "3091c78bfc4f6868a4bdb59d9e7846dc759e86398d4f9e64da116f2506ddd7c6",
+            from: .init(normalizedBytes: 227762,
+                        normalizedSHA256: "d7dbeebf232d1ab00e251920a7af0bdeeb52cf4ea6838e709f86385ff1d15f02"),
+            to: .init(normalizedBytes: 232119,
+                      normalizedSHA256: "6830f2541fb965402b0f86ddbd9ce278591151a184314fcfcdd66a4010541d84")
+        )
+    ]
+
+    private func applyingApprovedFollowupAmendment(
+        _ data: Data, to contract: SourcePreservationContract,
+        authority: ApprovedSourceFollowup
+    ) throws -> SourcePreservationContract {
+        let amendment = try JSONDecoder().decode(SourcePreservationAmendment.self, from: data)
+        guard amendment.schemaVersion == 1,
+              amendment.baseContractPath == "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2.json",
+              amendment.baseContractSHA256 == "169e270d596fa000ce9cb043fa55f765cda62fd6043df49eb3bad8e2e160e6e3",
+              amendment.acceptedSourceCommit == authority.sourceCommit,
+              amendment.approvedSourcePatchSHA256 == authority.sourcePatchSHA256 else {
+            throw SourcePreservationAmendmentError.invalidAuthority
+        }
+        guard amendment.transitions.count == 1, let transition = amendment.transitions.first else {
+            throw SourcePreservationAmendmentError.invalidTransitionCount
+        }
+        guard transition.path == "AI_HLY/Services/ChatServices/APIManager.swift",
+              let original = contract.files[transition.path] else {
+            throw SourcePreservationAmendmentError.invalidPath
+        }
+        guard original.normalizedBytes == authority.from.normalizedBytes,
+              original.normalizedSHA256 == authority.from.normalizedSHA256,
+              transition.from.normalizedBytes == original.normalizedBytes,
+              transition.from.normalizedSHA256 == original.normalizedSHA256 else {
+            throw SourcePreservationAmendmentError.invalidPreimage
+        }
+        guard transition.to.normalizedBytes == authority.to.normalizedBytes,
+              transition.to.normalizedSHA256 == authority.to.normalizedSHA256 else {
+            throw SourcePreservationAmendmentError.invalidApprovedSource
+        }
+        // This also pins the complete prior-amendment and source-review metadata.
+        // Expected values never come from the protected file under test.
+        let digest = SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+        guard digest == authority.documentSHA256 else {
+            throw SourcePreservationAmendmentError.digestMismatch
+        }
+        var files = contract.files
+        files[transition.path] = transition.to
+        return SourcePreservationContract(
+            schemaVersion: contract.schemaVersion,
+            files: files,
+            identifierOwners: contract.identifierOwners,
+            appDelegations: contract.appDelegations
+        )
+    }
+
     private func preservationContract(repoRoot: URL) throws -> SourcePreservationContract {
         let raw = try Data(contentsOf: repoRoot.appendingPathComponent(
             "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2.json"
@@ -1725,14 +1865,20 @@ struct OriginalSourceNonRegressionTests {
         try #require(contract.files.count == 19)
         try #require(contract.identifierOwners.count == 7)
         try #require(contract.appDelegations.count == 3)
-        return contract
+        let amendmentData = try Data(contentsOf: repoRoot.appendingPathComponent(
+            "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_TRANSITION_467cfcab.json"
+        ))
+        var current = try applyingApprovedAmendment(amendmentData, to: contract)
+        for authority in Self.approvedSourceFollowups {
+            let followupData = try Data(contentsOf: repoRoot.appendingPathComponent(authority.documentPath))
+            current = try applyingApprovedFollowupAmendment(followupData, to: current, authority: authority)
+        }
+        return current
     }
 
     @Test("9.1 Original bubble identifiers retain canonical app and shared SDK ownership")
     func chatViewComponentsAndChatAndFileRetainOriginalIdentifiers() throws {
-        let repoRoot = URL(fileURLWithPath: #filePath)
-            .deletingLastPathComponent()
-            .deletingLastPathComponent()
+        let repoRoot = try OriginalSourceFixtures.root()
         let contract = try preservationContract(repoRoot: repoRoot)
         let componentsPath = "AI_HLY/Views/Components/ChatViewComponents.swift"
         let componentsSource = try String(contentsOf: repoRoot.appendingPathComponent(componentsPath), encoding: .utf8)
@@ -1759,9 +1905,7 @@ struct OriginalSourceNonRegressionTests {
 
     @Test("9.2 Protected chat files and authoritative V3.3 reference metadata remain cryptographically intact")
     func protectedFilesAndReferenceMetadataRemainIntact() throws {
-        let repoRoot = URL(fileURLWithPath: #filePath)
-            .deletingLastPathComponent()
-            .deletingLastPathComponent()
+        let repoRoot = try OriginalSourceFixtures.root()
         let contract = try preservationContract(repoRoot: repoRoot)
 
         func normalizedSHA256AndLength(relativePath: String) throws -> (String, Int) {
@@ -1793,6 +1937,120 @@ struct OriginalSourceNonRegressionTests {
         #expect(sourceRefText.contains("8611c6f7f537296f6ddc365b349f4bf773c2de70728183a94c75ea5731705723"))
         #expect(sourceRefText.contains("9d9ebe09a5f2ec6c590b7ad52cc15db6c967951acca6be42e9044623c642a716"))
         #expect(sourceRefText.contains("1,810") || sourceRefText.contains("1810"))
+    }
+
+
+    @Test("9.3 Approved source amendment rejects wrong preimages, paths, extra entries and byte changes")
+    func approvedSourceAmendmentRejectsUnreviewedTransitions() throws {
+        let repoRoot = try OriginalSourceFixtures.root()
+        _ = try preservationContract(repoRoot: repoRoot)
+        let originalData = try Data(contentsOf: repoRoot.appendingPathComponent(
+            "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2.json"
+        ))
+        let original = try JSONDecoder().decode(SourcePreservationContract.self, from: originalData)
+        let data = try Data(contentsOf: repoRoot.appendingPathComponent(
+            "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_TRANSITION_467cfcab.json"
+        ))
+        let text = String(decoding: data, as: UTF8.self)
+
+        let wrongPreimage = Data(text.replacingOccurrences(
+            of: "1e65885f3fa5aa398cf6a315cd365705986f092de9838692eb305ce87dc78b12",
+            with: String(repeating: "0", count: 64)
+        ).utf8)
+        #expect(throws: SourcePreservationAmendmentError.invalidPreimage) {
+            _ = try applyingApprovedAmendment(wrongPreimage, to: original)
+        }
+
+        let wrongPath = Data(text.replacingOccurrences(
+            of: "AI_HLY/Services/ChatServices/APIManager.swift",
+            with: "AI_HLY/Views/Components/ChatandFile.swift"
+        ).utf8)
+        #expect(throws: SourcePreservationAmendmentError.invalidPath) {
+            _ = try applyingApprovedAmendment(wrongPath, to: original)
+        }
+
+        var document = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        let transitions = try #require(document["transitions"] as? [[String: Any]])
+        document["transitions"] = transitions + transitions
+        let extraEntry = try JSONSerialization.data(withJSONObject: document, options: [.sortedKeys])
+        #expect(throws: SourcePreservationAmendmentError.invalidTransitionCount) {
+            _ = try applyingApprovedAmendment(extraEntry, to: original)
+        }
+
+        var mutatedBytes = data
+        mutatedBytes.append(0x0A)
+        #expect(throws: SourcePreservationAmendmentError.digestMismatch) {
+            _ = try applyingApprovedAmendment(mutatedBytes, to: original)
+        }
+
+        // Preserve the original negative cases above and exercise both later,
+        // explicitly approved transitions against their immutable preimages.
+        var approvedCurrent = try applyingApprovedAmendment(data, to: original)
+        for authority in Self.approvedSourceFollowups {
+            let followupData = try Data(contentsOf: repoRoot.appendingPathComponent(authority.documentPath))
+            let followupText = String(decoding: followupData, as: UTF8.self)
+            let accepted = try applyingApprovedFollowupAmendment(
+                followupData, to: approvedCurrent, authority: authority)
+
+            let wrongAuthority = Data(followupText.replacingOccurrences(
+                of: authority.sourceCommit, with: String(repeating: "0", count: 40)).utf8)
+            #expect(throws: SourcePreservationAmendmentError.invalidAuthority) {
+                _ = try applyingApprovedFollowupAmendment(
+                    wrongAuthority, to: approvedCurrent, authority: authority)
+            }
+            let wrongFollowupPreimage = Data(followupText.replacingOccurrences(
+                of: authority.from.normalizedSHA256, with: String(repeating: "0", count: 64)).utf8)
+            #expect(throws: SourcePreservationAmendmentError.invalidPreimage) {
+                _ = try applyingApprovedFollowupAmendment(
+                    wrongFollowupPreimage, to: approvedCurrent, authority: authority)
+            }
+            let wrongFollowupPath = Data(followupText.replacingOccurrences(
+                of: "AI_HLY/Services/ChatServices/APIManager.swift",
+                with: "AI_HLY/Views/Components/ChatandFile.swift").utf8)
+            #expect(throws: SourcePreservationAmendmentError.invalidPath) {
+                _ = try applyingApprovedFollowupAmendment(
+                    wrongFollowupPath, to: approvedCurrent, authority: authority)
+            }
+            let wrongApprovedSource = Data(followupText.replacingOccurrences(
+                of: authority.to.normalizedSHA256, with: String(repeating: "0", count: 64)).utf8)
+            #expect(throws: SourcePreservationAmendmentError.invalidApprovedSource) {
+                _ = try applyingApprovedFollowupAmendment(
+                    wrongApprovedSource, to: approvedCurrent, authority: authority)
+            }
+            var followupDocument = try #require(JSONSerialization.jsonObject(with: followupData) as? [String: Any])
+            let followupTransitions = try #require(followupDocument["transitions"] as? [[String: Any]])
+            followupDocument["transitions"] = followupTransitions + followupTransitions
+            let extraFollowupEntry = try JSONSerialization.data(withJSONObject: followupDocument, options: [.sortedKeys])
+            #expect(throws: SourcePreservationAmendmentError.invalidTransitionCount) {
+                _ = try applyingApprovedFollowupAmendment(
+                    extraFollowupEntry, to: approvedCurrent, authority: authority)
+            }
+            var changedFollowupBytes = followupData
+            changedFollowupBytes.append(0x0A)
+            #expect(throws: SourcePreservationAmendmentError.digestMismatch) {
+                _ = try applyingApprovedFollowupAmendment(
+                    changedFollowupBytes, to: approvedCurrent, authority: authority)
+            }
+            // Skipping the preceding chain or applying the same transition twice
+            // cannot silently reset a protected-file expectation.
+            #expect(throws: SourcePreservationAmendmentError.invalidPreimage) {
+                _ = try applyingApprovedFollowupAmendment(
+                    followupData, to: original, authority: authority)
+            }
+            #expect(throws: SourcePreservationAmendmentError.invalidPreimage) {
+                _ = try applyingApprovedFollowupAmendment(
+                    followupData, to: accepted, authority: authority)
+            }
+            #expect(accepted.files.count == approvedCurrent.files.count)
+            #expect(accepted.identifierOwners == approvedCurrent.identifierOwners)
+            #expect(accepted.appDelegations == approvedCurrent.appDelegations)
+            for (path, previous) in approvedCurrent.files
+                where path != "AI_HLY/Services/ChatServices/APIManager.swift" {
+                #expect(accepted.files[path]?.normalizedBytes == previous.normalizedBytes)
+                #expect(accepted.files[path]?.normalizedSHA256 == previous.normalizedSHA256)
+            }
+            approvedCurrent = accepted
+        }
     }
 }
 

@@ -1,0 +1,37 @@
+[
+  {
+    "label": "test-owned-key-lifetime",
+    "before": "        let suffix = UUID().uuidString.lowercased()\n",
+    "after": "        let suffix = UUID().uuidString.lowercased()\n        let callbackPhaseKey = \"HanlinShareCallbackPhase_\" + suffix\n        UserDefaults.standard.removeObject(forKey: callbackPhaseKey)\n        defer { UserDefaults.standard.removeObject(forKey: callbackPhaseKey) }\n"
+  },
+  {
+    "label": "fixture-entry-and-callback-phase",
+    "before": "        import { createHostServices } from '@hanlin/host-services';\n        const host = createHostServices();\n        const bridge = HanlinNativeServicesBridge.activeSessionBridge();\n        bridge.registerRequestHandlerCapabilityHandler('share.capture', 'inter-app.share', (caller, json, reply) => {\n          (async () => {\n",
+    "after": "        import { createHostServices } from '@hanlin/host-services';\n        const recordPhase = phase => {\n          try {\n            NSUserDefaults.standardUserDefaults.setObjectForKey(phase, '__HANLIN_SHARE_CALLBACK_PHASE_KEY__');\n          } catch (_) {}\n        };\n        recordPhase('fixture-entry');\n        const host = createHostServices();\n        recordPhase('host-facade-returned');\n        const bridge = HanlinNativeServicesBridge.activeSessionBridge();\n        bridge.registerRequestHandlerCapabilityHandler('share.capture', 'inter-app.share', (caller, json, reply) => {\n          let callbackPhase = 'callback-entered';\n          recordPhase(callbackPhase);\n          (async () => {\n"
+  },
+  {
+    "label": "runtime-and-reply-phase-with-original-reply",
+    "before": "              results.push(await host.executeRuntime(kind, source));\n            }\n            reply(JSON.stringify({caller, input, results}), null);\n          })().catch(error => reply(null, String(error)));\n        });\n        \"\"\"#.utf8).write(to: app.appending(path: \"bundle.mjs\"))\n",
+    "after": "              callbackPhase = 'before-runtime:' + kind;\n              recordPhase(callbackPhase);\n              results.push(await host.executeRuntime(kind, source));\n            }\n            callbackPhase = 'before-reply';\n            recordPhase(callbackPhase);\n            reply(JSON.stringify({caller, input, results}), null);\n          })().catch(error => {\n            const rejectedPhase = callbackPhase;\n            recordPhase('callback-rejected:' + rejectedPhase);\n            reply(null, String(error));\n          });\n        });\n        recordPhase('registration-call-returned');\n        \"\"\"#.replacingOccurrences(of: \"__HANLIN_SHARE_CALLBACK_PHASE_KEY__\", with: callbackPhaseKey).utf8)\n            .write(to: app.appending(path: \"bundle.mjs\"))\n"
+  },
+  {
+    "label": "strict-phase-readback",
+    "before": "            let queue = try HanlinScriptExtensionStore()\n            // Failure-only scalar observation.",
+    "after": "            let queue = try HanlinScriptExtensionStore()\n            // A last-observed, per-test scalar. It is not event history or an\n            // atomic assertion that a VM or callback belongs to this batch.\n            func observedCallbackPhase() -> String {\n                let allowed: Set<String> = [\n                    \"awaiting-owned-callback\", \"fixture-entry\", \"host-facade-returned\",\n                    \"registration-call-returned\", \"callback-entered\", \"before-reply\",\n                    \"before-runtime:node\", \"before-runtime:typeScript\", \"before-runtime:localPython\",\n                    \"before-runtime:javaScriptCore\", \"before-runtime:shell\",\n                    \"callback-rejected:callback-entered\", \"callback-rejected:before-reply\",\n                    \"callback-rejected:before-runtime:node\", \"callback-rejected:before-runtime:typeScript\",\n                    \"callback-rejected:before-runtime:localPython\",\n                    \"callback-rejected:before-runtime:javaScriptCore\", \"callback-rejected:before-runtime:shell\"\n                ]\n                guard let value = UserDefaults.standard.string(forKey: callbackPhaseKey) else { return \"not-observed\" }\n                return allowed.contains(value) ? value : \"unrecognized-observation\"\n            }\n            // Failure-only scalar observation."
+  },
+  {
+    "label": "existing-wait-diagnostic-phase",
+    "before": "                    \"sourceFile\": #fileID, \"phase\": \"terminal-receipt-wait\",\n",
+    "after": "                    \"sourceFile\": #fileID, \"phase\": \"terminal-receipt-wait\",\n                    \"callbackPhase\": observedCallbackPhase(),\n"
+  },
+  {
+    "label": "reset-before-original-batch",
+    "before": "                _ = try inbox.commit(id, items: [item])\n                try await platform.submitShareBatch(id, to: target)\n",
+    "after": "                _ = try inbox.commit(id, items: [item])\n                UserDefaults.standard.set(\"awaiting-owned-callback\", forKey: callbackPhaseKey)\n                try await platform.submitShareBatch(id, to: target)\n"
+  },
+  {
+    "label": "failure-only-already-read-receipt",
+    "before": "                let receipt = try #require(try HanlinScriptExtensionStore().receipt(for: id))\n                #expect(receipt.status == .succeeded && receipt.attempt == 1)\n",
+    "after": "                let receipt = try #require(try HanlinScriptExtensionStore().receipt(for: id))\n                if !(receipt.status == .succeeded && receipt.attempt == 1) {\n                    let fields: [String: Any] = [\n                        \"schemaVersion\": 1, \"phase\": \"terminal-receipt\",\n                        \"processID\": ProcessInfo.processInfo.processIdentifier, \"iteration\": iteration,\n                        \"invocationID\": receipt.invocationID.uuidString.lowercased(),\n                        \"receiptStatus\": receipt.status.rawValue, \"receiptAttempt\": receipt.attempt,\n                        \"receiptFailure\": receipt.failure?.rawValue ?? \"\",\n                        \"receiptCancellationRequested\": receipt.cancellationRequested,\n                        \"receiptHasResult\": receipt.value != nil, \"callbackPhase\": observedCallbackPhase()\n                    ]\n                    if let data = try? JSONSerialization.data(withJSONObject: fields, options: [.sortedKeys]),\n                       data.count <= 4096 {\n                        print(\"HANLIN_SHARE_TERMINAL_FAILURE \" + String(decoding: data, as: UTF8.self))\n                    } else {\n                        print(\"HANLIN_SHARE_TERMINAL_FAILURE encoding_unavailable iteration=\\(iteration)\")\n                    }\n                }\n                #expect(receipt.status == .succeeded && receipt.attempt == 1)\n"
+  }
+]

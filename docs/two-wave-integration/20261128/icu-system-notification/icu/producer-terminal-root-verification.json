@@ -1,0 +1,121 @@
+{
+  "at": "2026-11-28T15:09:44.150728+00:00",
+  "status": "ORIGINAL_FULL_ICU_PRODUCER_AND_IMMUTABLE_ARTIFACT_INDEPENDENTLY_VERIFIED",
+  "source": "d4d1b5e14e9f418e33878539b4e64642896dd3b2",
+  "runID": 46130310047,
+  "attempt": 1,
+  "manifestSHA256": "391dd471906c89d3e8908bb6f55b6296613276119c2c4eb85042b6adfb40dd31",
+  "reconciliationSHA256": "94e5fa4ffb492f7ea2c2356979501677252273cb9749cfdfab13bd7b4f1a84a4",
+  "packetPayloadsVerified": 145,
+  "packetBytesVerified": 210778599,
+  "wholeArtifactsVerified": 4,
+  "wholeArtifactOuterMembersCRCAndSHAVerified": 51,
+  "runtimeBundle": {
+    "path": "hanlin-runtime-c314b28a5a15c7c48fa9ad492e29e4fef3c8b4e235e6b7cd52703f458c86af95.zip",
+    "bytes": 177484052,
+    "compressedBytes": 177484052,
+    "crc32": "d63416c8",
+    "sha256": "74140310a4d93cddadff96cc4798b5539479a1830c3efd6d85ac7b7ad720ac8c",
+    "externalAttr": 2175008800,
+    "mode": 33188,
+    "isDirectory": false
+  },
+  "runtimeMembersCRCAndSHAVerified": 4095,
+  "runtimeRegularFileCount": 3836,
+  "runtimeUncompressedBytes": 410242006,
+  "nativeProducts": [
+    {
+      "path": "NodeMobile.xcframework/ios-arm64-simulator/NodeMobile.framework/NodeMobile",
+      "bytes": 99995904,
+      "sha256": "353324c68fe2dc42053477277fdc4cc48147a381b8b507f041e64f1201b293f0",
+      "architecture": "arm64",
+      "fileType": "MH_DYLIB",
+      "buildVersionCommands": [
+        {
+          "command": "LC_BUILD_VERSION",
+          "platform": 7,
+          "minimumOS": "14.0.0",
+          "sdk": "26.5.0",
+          "tools": 1
+        }
+      ]
+    },
+    {
+      "path": "NodeMobile.xcframework/ios-arm64/NodeMobile.framework/NodeMobile",
+      "bytes": 99526400,
+      "sha256": "ef6d5474b4cabeb359a1a3167a2eadc2218601ea0615e5f77856c28b784a0235",
+      "architecture": "arm64",
+      "fileType": "MH_DYLIB",
+      "buildVersionCommands": [
+        {
+          "command": "LC_BUILD_VERSION",
+          "platform": 2,
+          "minimumOS": "14.0.0",
+          "sdk": "26.5.0",
+          "tools": 1
+        }
+      ]
+    }
+  ],
+  "rangeSelectedSliceMembersVerified": 6,
+  "wholeSliceArtifactDigests": "NOT_CLAIMED",
+  "originalNativeIdentity": "495347df9c4c53f47032f24e0d85b54854b06b3e4ae2f384dd79b247e6e02799",
+  "actualSourceAuthorityCount": 19,
+  "actualNativeIdentityInputs": 12,
+  "embeddedSmoke": {
+    "ok": true,
+    "nodeVersion": "24.5.0",
+    "fs": true,
+    "crypto": true,
+    "url": true,
+    "intl": true,
+    "fetch": true,
+    "workerThreads": true,
+    "descriptorOwnership": true,
+    "fdWarningCount": 0,
+    "tls": true,
+    "hostStartup": true,
+    "webAssembly": true,
+    "hebrew": "\u05e9\u05dc\u05d5\u05dd",
+    "wasmEvidence": {
+      "passed": true,
+      "nonce": 512922,
+      "mode": "wasm-jitless",
+      "noJIT": true,
+      "pointerCompression": true,
+      "imports": true,
+      "memory": true,
+      "trap": true,
+      "invalidModule": true,
+      "worker": true,
+      "externref": true,
+      "refArrayFill": true,
+      "refArrayBounds": true,
+      "multipleInstances": true,
+      "nestedInstances": true,
+      "gc": true,
+      "gcCycles": 8
+    },
+    "hostProtocolVersion": 2,
+    "hostNodeVersion": "24.5.0"
+  },
+  "inheritedRuntimeManifestBlock": "Exact producer lock copy retained; original generator assignment verified. Final consumer lock and regenerated consumer manifest remain separate.",
+  "nodeArchiveChecksumScope": {
+    "sha256": "c30778936a4b25fc510dd998efef1bdadc0cd10c26fb41661f5c309ac30bd8aa",
+    "scope": "Original producer-attested checksum of its temporary ditto XCFramework ZIP; that temporary ZIP was not uploaded. Actual expanded framework bytes are independently verified in the final immutable runtime bundle."
+  },
+  "sevenOutputFieldCandidateReviewed": {
+    "runtimeBundle.sha256": "74140310a4d93cddadff96cc4798b5539479a1830c3efd6d85ac7b7ad720ac8c",
+    "runtimeBundle.verificationStatus": "verified",
+    "runtimeBundle.artifactDependencyHash": "c314b28a5a15c7c48fa9ad492e29e4fef3c8b4e235e6b7cd52703f458c86af95",
+    "runtimeBundle.nativeInputSHA256": "495347df9c4c53f47032f24e0d85b54854b06b3e4ae2f384dd79b247e6e02799",
+    "runtimeBundle.sourceCommit": "d4d1b5e14e9f418e33878539b4e64642896dd3b2",
+    "node.xcframeworkSha256": "c30778936a4b25fc510dd998efef1bdadc0cd10c26fb41661f5c309ac30bd8aa",
+    "node.verificationStatus": "verified"
+  },
+  "releasePublished": false,
+  "reviewerNewBuildsOrNativeTestsOrDownloads": 0,
+  "reviewerReadOnlyCorrection": "Inventory uses null SHA for259 empty directories; reviewer now validates actual zero bytes/CRC and exact type/mode separately from3836 file SHA values.",
+  "currentAppEditorMigrationAndSDK": "NOT_QUALIFIED_BY_THIS_PACKET",
+  "assemblyToolchain": "Xcode26.6/17F113 SDK26.5/23F81a; runtime version not retained, separate from app27.x"
+}

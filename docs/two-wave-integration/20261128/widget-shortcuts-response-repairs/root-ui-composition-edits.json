@@ -1,0 +1,134 @@
+[
+  {
+    "label": "voice",
+    "start": 1813,
+    "end": 1821,
+    "replacement": [
+      "        _ = try XCTUnwrap(selectedIcon, \"The installed MiniApps Home Screen icon is absent.\")\n",
+      "        try enterWidgetFamilyHomeScreenEditMode()\n"
+    ]
+  },
+  {
+    "label": "entity",
+    "start": 2241,
+    "end": 2241,
+    "replacement": [
+      "    private func tapShortcutActionEntity(_ identity: [String: Any], _ message: String) throws {\n",
+      "        let published = try XCTUnwrap(identity[\"identity\"] as? [String: Any])\n",
+      "        let title = try string(identity, \"actionDisplayName\")\n",
+      "        let packageID = try string(published, \"packageID\")\n",
+      "        let expectedLabel = title + \", \" + packageID\n",
+      "        let candidates = shortcuts.collectionViews.buttons.matching(\n",
+      "            NSPredicate(format: \"label == %@\", expectedLabel))\n",
+      "        var selected: XCUIElement?\n",
+      "        try require(wait(12) {\n",
+      "            guard candidates.count == 1 else { return false }\n",
+      "            let candidate = candidates.element(boundBy: 0)\n",
+      "            guard candidate.exists && candidate.isEnabled && candidate.isHittable else { return false }\n",
+      "            selected = candidate\n",
+      "            return true\n",
+      "        }, message)\n",
+      "        try XCTUnwrap(selected, message).tap()\n",
+      "    }\n",
+      "\n"
+    ]
+  },
+  {
+    "label": "contacts",
+    "start": 2253,
+    "end": 2255,
+    "replacement": [
+      "        try tapRunMiniAppAction(\n",
+      "            \"PRODUCT FAILED: the new Run MiniApp Action is absent from the functioning gallery.\")\n"
+    ]
+  },
+  {
+    "label": "entity",
+    "start": 2257,
+    "end": 2259,
+    "replacement": [
+      "        try tapShortcutActionEntity(identity,\n"
+    ]
+  },
+  {
+    "label": "contacts",
+    "start": 2307,
+    "end": 2307,
+    "replacement": [
+      "    }\n",
+      "\n",
+      "    private func tapRunMiniAppAction(_ message: String) throws {\n",
+      "        // The original Shortcuts search can request Contacts for typing suggestions.\n",
+      "        // Handle only that observed interruption while adding the existing action.\n",
+      "        let monitor = addUIInterruptionMonitor(\n",
+      "            withDescription: \"Deny the observed Shortcuts Contacts suggestion request\"\n",
+      "        ) { alert in\n",
+      "            guard alert.elementType == .alert,\n",
+      "                  alert.identifier == \"kTCCServiceAddressBook-staged-alert\" else { return false }\n",
+      "            let title = alert.staticTexts.matching(NSPredicate(\n",
+      "                format: \"label == %@\", \"Allow \\u{201C}Shortcuts\\u{201D} to access your contacts?\"))\n",
+      "            let body = alert.staticTexts.matching(NSPredicate(\n",
+      "                format: \"label == %@\",\n",
+      "                \"Shortcuts needs access to your contacts to provide suggestions while you type.\"))\n",
+      "            let deny = alert.buttons.matching(NSPredicate(\n",
+      "                format: \"label == %@\", \"Don\\u{2019}t Allow\"))\n",
+      "            guard title.count == 1, body.count == 1, deny.count == 1 else { return false }\n",
+      "            let button = deny.element(boundBy: 0)\n",
+      "            guard button.isEnabled && button.isHittable else { return false }\n",
+      "            button.tap()\n",
+      "            return true\n",
+      "        }\n",
+      "        defer { removeUIInterruptionMonitor(monitor) }\n",
+      "        try tap(shortcuts.staticTexts[\"Run MiniApp Action\"].firstMatch, message)\n"
+    ]
+  },
+  {
+    "label": "contacts",
+    "start": 2871,
+    "end": 2873,
+    "replacement": [
+      "        try tapRunMiniAppAction(\n",
+      "            \"The shipping Run MiniApp Action is absent from Shortcuts.\")\n"
+    ]
+  },
+  {
+    "label": "entity",
+    "start": 2874,
+    "end": 2875,
+    "replacement": [
+      "        try tapShortcutActionEntity(identity,\n"
+    ]
+  },
+  {
+    "label": "contacts",
+    "start": 4417,
+    "end": 4418,
+    "replacement": [
+      "        try tapRunMiniAppAction(\"Add the shipping typed action.\")\n"
+    ]
+  },
+  {
+    "label": "entity",
+    "start": 4419,
+    "end": 4420,
+    "replacement": [
+      "        try tapShortcutActionEntity(identity,\n"
+    ]
+  },
+  {
+    "label": "contacts",
+    "start": 4704,
+    "end": 4705,
+    "replacement": [
+      "        try tapRunMiniAppAction(\"Add the original five-parameter action.\")\n"
+    ]
+  },
+  {
+    "label": "entity",
+    "start": 4706,
+    "end": 4707,
+    "replacement": [
+      "        try tapShortcutActionEntity(identity,\n"
+    ]
+  }
+]

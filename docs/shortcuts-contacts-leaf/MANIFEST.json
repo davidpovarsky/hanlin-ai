@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "scope": "Strict observed Contacts deny parent/leaf hierarchy; native acceptance pending",
+  "sourceCommit": "399187acc2ab56fffc685078480e350d5ad84938",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 1298,
+      "sha256": "9e6a330c3fee5177fd2b4d49be9639753ca9d54b61cb2553ee13dde036e96b04"
+    },
+    {
+      "path": "actual-failure-boundary.json",
+      "bytes": 10607,
+      "sha256": "257698b43f3affbfda94e3117625dfcc46b7ce9b0794c8f9904eeba66751ccdc"
+    },
+    {
+      "path": "api-authorities.json",
+      "bytes": 655,
+      "sha256": "54935b780e512681a1feeb3495d834e9d5d12f214cf1bb2cfe3d52c48415e126"
+    },
+    {
+      "path": "consumer-and-migration-callgraph.json",
+      "bytes": 1565,
+      "sha256": "4645f4708429fbe89857eb62d080bca80ba9c0b7ca480829ea085aa5e6d5ec6b"
+    },
+    {
+      "path": "native-monitor-trace.txt.gz",
+      "bytes": 948,
+      "sha256": "28f113451479961a7f6081ea8decc9679a0da6c89e9af48da54afcb0f5f40e8d"
+    },
+    {
+      "path": "observed-deny-hierarchy.txt.gz",
+      "bytes": 719,
+      "sha256": "8084e5769cba8b95653d2b2ceac9af2d61d7faa3359d1e70d079dfb826de2a5d"
+    },
+    {
+      "path": "qualification.json",
+      "bytes": 2944,
+      "sha256": "b0106a7bf12e01e0d1f915675ae76cc7ab022b9dc0ceb4c98bb5611308237889"
+    },
+    {
+      "path": "raw-case-matrix.json",
+      "bytes": 18695,
+      "sha256": "832c2fbc5c0470cd8fdf2db6d0a12d51416aeee23bb70a1d98f523b56803fc02"
+    },
+    {
+      "path": "raw-terminal-reconciliation.json",
+      "bytes": 2992,
+      "sha256": "c840bf8a63d3ba1efce627f741cf26268aca50d37c5af537efeed902f9b49649"
+    },
+    {
+      "path": "root-source-review.json",
+      "bytes": 1340,
+      "sha256": "0519d3b5febe31b2dbfd7a213e1c765f6be856fa055a4d3daddff509c4cd67e3"
+    },
+    {
+      "path": "source-seal.json",
+      "bytes": 660,
+      "sha256": "a57ab3ae348b49314b7ff253cbbb0eb5252a4cdc8fab6c88771239573fff9878"
+    },
+    {
+      "path": "source.patch.gz",
+      "bytes": 708,
+      "sha256": "d453483b77640652497f24a3d5f81e615744b5d29f216ddb3061aaf19e93fa0f"
+    }
+  ],
+  "members": 12,
+  "bytes": 43131,
+  "losslessGzip": {
+    "source.patch.gz": {
+      "rawBytes": 2099,
+      "rawSHA256": "fccb2ed3f19805020cb16bd971d934ae6d4573398d2b9aca33dce5eb9eab3e32"
+    },
+    "native-monitor-trace.txt.gz": {
+      "rawBytes": 3698,
+      "rawSHA256": "80b984adbc13ca3108f773ea7f94d090040f99a69b1f3e6bb48053307f980384"
+    },
+    "observed-deny-hierarchy.txt.gz": {
+      "rawBytes": 2952,
+      "rawSHA256": "e7b6bab400fb6490dcf909e7d61ea6878793cc7f4615d870ad411b9ca4906588"
+    }
+  },
+  "testsRun": 0,
+  "nativeRuns": 0
+}

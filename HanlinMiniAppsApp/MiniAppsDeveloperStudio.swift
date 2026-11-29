@@ -395,13 +395,17 @@ private struct MiniAppsStudioProjectView: View {
                     .disabled(project.isBusy)
                     .overlay(alignment: .topLeading) {
                         if project.showsSuggestions, let inspection = project.inspection,
-                           inspection.version == project.version, !inspection.completions.isEmpty {
-                            completionList(inspection)
-                                .frame(width: min(320, max(100, geometry.size.width - 16)), height: min(150, geometry.size.height / 2))
-                                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 10))
-                                .shadow(radius: 3)
-                                .offset(x: min(max(8, caret.minX), max(8, geometry.size.width - 328)),
-                                        y: min(max(8, caret.maxY + 4), max(8, geometry.size.height - 160)))
+                           inspection.version == project.version {
+                            let completions = inspection.matchingCompletions(in: project.text,
+                                atUTF16Position: project.selection.location)
+                            if !completions.isEmpty {
+                                completionList(completions)
+                                    .frame(width: min(320, max(100, geometry.size.width - 16)), height: min(150, geometry.size.height / 2))
+                                    .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 10))
+                                    .shadow(radius: 3)
+                                    .offset(x: min(max(8, caret.minX), max(8, geometry.size.width - 328)),
+                                            y: min(max(8, caret.maxY + 4), max(8, geometry.size.height - 160)))
+                            }
                         }
                     }
             }
@@ -467,6 +471,8 @@ private struct MiniAppsStudioProjectView: View {
                     }
                     Button("Show suggestions", systemImage: "text.cursor") { project.showsSuggestions = true }
                 } label: { Image(systemName: "ellipsis.circle") }
+                .accessibilityLabel("Editor options")
+                .accessibilityIdentifier("miniapps-studio-editor-options")
             }
         }
         .task(id: "\(project.version):\(project.selection.location):\(project.selectedCompletion ?? "")") {
@@ -514,10 +520,10 @@ private struct MiniAppsStudioProjectView: View {
         do { try work() } catch { project.error = error.localizedDescription }
     }
 
-    private func completionList(_ inspection: MiniAppsEditorInspection) -> some View {
+    private func completionList(_ completions: [MiniAppsEditorInspection.Completion]) -> some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 0) {
-                ForEach(inspection.completions) { completion in
+                ForEach(completions) { completion in
                     HStack {
                         Button(completion.name) { project.apply(completion) }.font(.callout.monospaced())
                             .frame(maxWidth: .infinity, alignment: .leading)
@@ -566,9 +572,10 @@ private struct MiniAppsCodeTextView: UIViewRepresentable {
 
     func updateUIView(_ view: UITextView, context: Context) {
         context.coordinator.parent = self
-        view.isEditable = isEnabled
+        if view.isEditable != isEnabled { view.isEditable = isEnabled }
         if view.text != text { view.text = text }
-        view.font = UIFont(name: fontName, size: fontSize) ?? .monospacedSystemFont(ofSize: fontSize, weight: .regular)
+        let font = UIFont(name: fontName, size: fontSize) ?? .monospacedSystemFont(ofSize: fontSize, weight: .regular)
+        if view.font != font { view.font = font }
         if view.selectedRange != selection, NSMaxRange(selection) <= (view.text as NSString).length { view.selectedRange = selection }
     }
 
@@ -578,7 +585,7 @@ private struct MiniAppsCodeTextView: UIViewRepresentable {
         var parent: MiniAppsCodeTextView
         init(_ parent: MiniAppsCodeTextView) { self.parent = parent }
         func textViewDidChange(_ textView: UITextView) {
-            parent.text = textView.text
+            if parent.text != textView.text { parent.text = textView.text }
             updateSelection(textView)
         }
         func textViewDidChangeSelection(_ textView: UITextView) { updateSelection(textView) }
@@ -586,12 +593,13 @@ private struct MiniAppsCodeTextView: UIViewRepresentable {
             if let text = scrollView as? UITextView { updateCaret(text) }
         }
         private func updateSelection(_ view: UITextView) {
-            parent.selection = view.selectedRange
+            if parent.selection != view.selectedRange { parent.selection = view.selectedRange }
             updateCaret(view)
         }
         private func updateCaret(_ view: UITextView) {
             guard let range = view.selectedTextRange else { return }
-            parent.caret = view.caretRect(for: range.end).offsetBy(dx: -view.contentOffset.x, dy: -view.contentOffset.y)
+            let rect = view.caretRect(for: range.end).offsetBy(dx: -view.contentOffset.x, dy: -view.contentOffset.y)
+            if parent.caret != rect { parent.caret = rect }
         }
     }
 }

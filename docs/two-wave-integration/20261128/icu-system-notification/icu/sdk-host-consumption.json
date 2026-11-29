@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUTC": "2026-11-28T15:06:58.491175+00:00",
+  "base": "076873c7273ba0cbeee4769e72ba8a4d3356ec9c",
+  "nativeProducer": "d4d1b5e14e9f418e33878539b4e64642896dd3b2",
+  "candidatePatchSHA256": "db9acb9f2b1c2333fb4bd33df54bb2c743cc8766133950cb981ba19a6779b7f9",
+  "sdk396Count": 396,
+  "host99Count": 99,
+  "changed13IntersectSDK396": [],
+  "changed13IntersectHost99": [],
+  "sdkAll396CurrentGitEqualProducerGit": true,
+  "sdkActualPreparedMatchesCurrentGit": 393,
+  "actualPreparedGeneratedDocDeltas": [
+    {
+      "path": "docs/miniapp-sdk/extension-reachability.json",
+      "producerGitSHA256": "33842cbcb18ade78f5615bb19faaa03c00d1db5e59fc97c4eb9c8fb3306e60ca",
+      "currentGitSHA256": "33842cbcb18ade78f5615bb19faaa03c00d1db5e59fc97c4eb9c8fb3306e60ca",
+      "actualPreparedSDKSHA256": "5b355e5f0ba4a5f7487e46528a7099c5656cfdc5de6b742c4017f5b5546cdfe4",
+      "currentBaseSHA256": "33842cbcb18ade78f5615bb19faaa03c00d1db5e59fc97c4eb9c8fb3306e60ca",
+      "candidateSHA256": "33842cbcb18ade78f5615bb19faaa03c00d1db5e59fc97c4eb9c8fb3306e60ca",
+      "candidatePathChanged": false
+    },
+    {
+      "path": "docs/miniapp-sdk/extension-reachability.md",
+      "producerGitSHA256": "891d458b2082b7c0265f58d0c2011119246c6ca8e7fa86ac965f9b62f72e6a28",
+      "currentGitSHA256": "891d458b2082b7c0265f58d0c2011119246c6ca8e7fa86ac965f9b62f72e6a28",
+      "actualPreparedSDKSHA256": "d076e441e0380422d86161aac2d794ac835031a88014d0a667cded20bc876520",
+      "currentBaseSHA256": "891d458b2082b7c0265f58d0c2011119246c6ca8e7fa86ac965f9b62f72e6a28",
+      "candidateSHA256": "891d458b2082b7c0265f58d0c2011119246c6ca8e7fa86ac965f9b62f72e6a28",
+      "candidatePathChanged": false
+    },
+    {
+      "path": "docs/miniapp-sdk/source-inventory.json",
+      "producerGitSHA256": "db25361d245bcd18ee210d16a0f7d98b7d9543e65ce106048d883a33cd792892",
+      "currentGitSHA256": "db25361d245bcd18ee210d16a0f7d98b7d9543e65ce106048d883a33cd792892",
+      "actualPreparedSDKSHA256": "c8e3b5747d515786ccf09d83c1a50d39dea00d14cd1875c18870721a1375764a",
+      "currentBaseSHA256": "db25361d245bcd18ee210d16a0f7d98b7d9543e65ce106048d883a33cd792892",
+      "candidateSHA256": "db25361d245bcd18ee210d16a0f7d98b7d9543e65ce106048d883a33cd792892",
+      "candidatePathChanged": false
+    }
+  ],
+  "all99CurrentHostInputBytesEqualActualProducerSource": true,
+  "unchangedConsumedTreesAndTools": [
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host",
+      "producerObject": "d460ae6fa03c5d28c8a1fbfacc5c57d27662e6bd",
+      "baseObject": "d460ae6fa03c5d28c8a1fbfacc5c57d27662e6bd",
+      "equal": true
+    },
+    {
+      "path": "Scripts/MiniApps",
+      "producerObject": "4a1f34faf9454a5972543de45393ec2323420284",
+      "baseObject": "4a1f34faf9454a5972543de45393ec2323420284",
+      "equal": true
+    },
+    {
+      "path": "Scripts/Expo",
+      "producerObject": "2799d096ea9db3e889840432853d5751ab21ea90",
+      "baseObject": "2799d096ea9db3e889840432853d5751ab21ea90",
+      "equal": true
+    },
+    {
+      "path": "Scripts/NativeScript",
+      "producerObject": "c12221f5beda89c6f1afb2287346c92f6fce8779",
+      "baseObject": "c12221f5beda89c6f1afb2287346c92f6fce8779",
+      "equal": true
+    },
+    {
+      "path": "Scripts/Runtime/prepare-runtime-host.sh",
+      "producerObject": "0347bf9d1e532b4e4ade29bb662a5ac0351e0160",
+      "baseObject": "0347bf9d1e532b4e4ade29bb662a5ac0351e0160",
+      "equal": true
+    },
+    {
+      "path": "Scripts/Runtime/runtime_host_archive.py",
+      "producerObject": "22e41aecb0e080c6c47af756f33a35b59929d531",
+      "baseObject": "22e41aecb0e080c6c47af756f33a35b59929d531",
+      "equal": true
+    },
+    {
+      "path": "Scripts/Runtime/generate-runtime-manifest.mjs",
+      "producerObject": "364c236361bd985df6fc0333cb3452835748846c",
+      "baseObject": "364c236361bd985df6fc0333cb3452835748846c",
+      "equal": true
+    },
+    {
+      "path": "Scripts/Runtime/runtime_native_identity.py",
+      "producerObject": "63a340ddfaff66f517e118ab9fabf90847d62632",
+      "baseObject": "63a340ddfaff66f517e118ab9fabf90847d62632",
+      "equal": true
+    },
+    {
+      "path": "Scripts/Runtime/compute-runtime-dependency-hash.mjs",
+      "producerObject": "4b9ebc2c8e58557d33fb1a9986779f49769af8be",
+      "baseObject": "4b9ebc2c8e58557d33fb1a9986779f49769af8be",
+      "equal": true
+    },
+    {
+      "path": "Scripts/Audit/audit-miniapp-sdk.mjs",
+      "producerObject": "220d656c9fa68d39a8b8cc9fe6298accc006f039",
+      "baseObject": "220d656c9fa68d39a8b8cc9fe6298accc006f039",
+      "equal": true
+    },
+    {
+      "path": "Scripts/Audit/audit_miniapp_reachability.py",
+      "producerObject": "edfd7e7015f663adeab41f646806083b9b234208",
+      "baseObject": "edfd7e7015f663adeab41f646806083b9b234208",
+      "equal": true
+    }
+  ],
+  "runtimeLockNodeHostPackagesEqual": true,
+  "dependencyIdentity": "c314b28a5a15c7c48fa9ad492e29e4fef3c8b4e235e6b7cd52703f458c86af95",
+  "originalDependencyIdentityCommand": [
+    "/mnt/development/projects/toolchains/node-v24.5.0-linux-arm64/bin/node",
+    "/mnt/development/projects/worktrees/hanlin-icu-consumer-076873c7-20261128/Scripts/Runtime/compute-runtime-dependency-hash.mjs",
+    "/mnt/development/projects/worktrees/hanlin-icu-consumer-076873c7-20261128/RuntimeDependencies.lock.json"
+  ],
+  "originalDependencyIdentityExitCode": 0,
+  "pinnedOracleNodeSHA256": "47befb5f57df96771ce343d6293349ecf4d46c91110b626423ec3a49d2fee7c1",
+  "limitations": [
+    "Source qualification only; no current SDK packing, actual consumer preparation or app compilation executed.",
+    "Actual d4 SDK remains 393 exact Git inputs plus three generated source-commit documentation inputs. Its prepared fingerprint is not silently relabeled as the final Git fingerprint.",
+    "Native runtime inputs and binary files changed for the app; old shipping app/Editor/migration acceptance is not reusable from Host source equality.",
+    "Host188 provenance is the actual d4 original job: 187 PASS and 1 original SKIP, with no new Host test execution in this candidate.",
+    "Raw produced runtime ZIP and inherited producer RuntimeManifest are immutable. Original prepare-runtime-core validates its exact archive/provenance and generates the consumer RuntimeManifest from this final lock."
+  ],
+  "changed14IntersectSDK396": [],
+  "changed14IntersectHost99": [],
+  "generatedTrackedRuntimeManifest": {
+    "path": "AI_HLY/Downstream/RuntimeCore/Resources/RuntimeManifest.json",
+    "sha256": "4960195c2901c1d2acfb8d7604fdaa5382b88aae9cfe9e95e6fa990d30ca2b63",
+    "bytes": 3763,
+    "onlyFiveOutputScalarChanges": true
+  },
+  "runtimeManifestCanonicalGeneratorExecutedOnce": true
+}

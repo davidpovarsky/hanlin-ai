@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "base": "3e987a59a92a129de24f94b9873966749629d59a",
+  "changedSourcePaths": [
+    "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift"
+  ],
+  "sdkInputAuthority": {
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/current-consumer-6b5a-terminal-r1/consumer/actual-miniapp-sdk.json",
+    "bytes": 5267911,
+    "sha256": "8aa3ac1e713f82bc99c0f81c91adbc9846f840261102c7c3cfb81ee8de2a8fed"
+  },
+  "hostInputAuthority": {
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/post-icu-bundle-closure-main04e33c45-readonly-r1/git-input-and-tree-qualification.json",
+    "bytes": 282274,
+    "sha256": "6500ffeb0d0368072ab2d060b4cde26cf3531c5882857a344839ea0514024879"
+  },
+  "sdkInputCount": 396,
+  "hostInputCount": 99,
+  "candidateSDKPathIntersection": [],
+  "candidateHostPathIntersection": [],
+  "qualification": "Candidate-only path intersection; same single UI source as the verified3e Home candidate,0/396 SDK and0/99 Host. Not an overall SDK/Host/native reuse claim.",
+  "affectedOriginalMethods": [
+    "testExpoShortcutInvokesAllFiveRuntimes",
+    "testNativeScriptShortcutInvokesAllFiveRuntimes"
+  ],
+  "allTenOriginalSystemMethodsRemainSelected": true,
+  "all52OriginalUITestMethodBodiesPreserved": true,
+  "productionOrFixtureChanges": false,
+  "originalRoute": "miniapp_system_surfaces_os",
+  "originalCaseSeconds": 240,
+  "originalObserverAndNativeRunnerSeconds": 5400,
+  "appleCompilation": "NOT_RUN",
+  "OSAcceptance": "NOT_RUN"
+}

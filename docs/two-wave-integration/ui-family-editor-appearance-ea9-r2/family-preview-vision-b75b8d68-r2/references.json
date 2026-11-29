@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "diagnosis": {
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/families-xl-gallery-observability-3e987a59-b75b8d68-r1",
+    "manifestSHA256": "eeb92d620630c0d4c4c566de320662326f57b22f4e1a41f4d63832faf334039f",
+    "ownMedia": "25 independently verified selected original members,3 visually reviewed PNGs; original54-member W1 handoff separately bound."
+  },
+  "initialDraft": {
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/family-preview-vision-b75b8d68-r1",
+    "manifestSHA256": "8e6d1871773b8acbcbce06a89ee7673794efab8364af4adafca190a076267362",
+    "sourceSHA256": "d24cb0dc8a4c062e6c32770fae8194b012aa2a50667dd47cd5aac6b7dc7a08a3",
+    "status": "Retained unexecuted pre-review draft;R2 replaces it."
+  },
+  "publicAPI": {
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/families-xl-gallery-observability-3e987a59-b75b8d68-r1/public-api-and-source-compatibility.json",
+    "sha256": "4c4978af8aaafd6275d822d3a54fc34ad889e16b7f5ae1319ceff2abb9c93a5f",
+    "authority": "Readable primary Apple documentation plus actual source minimum27; no installed Vision declaration/non-deprecation/compiler claim."
+  },
+  "impact": {
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/families-xl-gallery-observability-3e987a59-b75b8d68-r1/prospective-input-impact.json",
+    "sha256": "2870698d07525313ede8e0e037de3a5b2831711e4795c6a3b85a3ab986198626",
+    "SDK396Intersection": 0,
+    "Host99Intersection": 0,
+    "HostFingerprint141Intersection": 0,
+    "qualification": "Exact path intersection with recorded complete inventories only; no new SDK/Host acceptance."
+  },
+  "ownership": {
+    "sourceAgent": "/root/w2_source_resume",
+    "nativeAndOfflineOwner": "/root/mac_build_resume",
+    "integrationAndAdmissionOwner": "/root",
+    "noSharedSourceMutation": true
+  }
+}

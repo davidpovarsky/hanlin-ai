@@ -1,0 +1,36 @@
+{
+  "status": "PRIVATE_COMBINED_THREE_HELPERS_READY_FOR_REACHABILITY_REGEN_AND_GATES",
+  "source": "2b2495d56854956ce924a49cdd831bc11194611c",
+  "tree": "d819da220d7bcfd70b01f094932c49a90cc15290",
+  "base": "e80fec2df24c7f6b034bd3cb5fe9e4773130aa0f",
+  "sourcePath": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+  "sourceSHA256": "736b62f9f5c9017556dedd368fa488181295d8e2855d425c05de64c8c6301c13",
+  "sourceBytes": 363167,
+  "originalTestBodiesExact": 52,
+  "allFunctions": 217,
+  "changedHelpers": [
+    "tapRunMiniAppAction",
+    "runShare",
+    "runTranslation"
+  ],
+  "unchangedFunctions": 214,
+  "sourceFilesChanged": [
+    "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift"
+  ],
+  "proofPaths": 31,
+  "rootReviews": [
+    "b46abd3f133cfa9dd648d7ac70dd5b80f7d1792008e2f0f74f0a562d142497d1",
+    "0519d3b5febe31b2dbfd7a213e1c765f6be856fa055a4d3daddff509c4cd67e3"
+  ],
+  "statusAfter": "",
+  "published": false,
+  "sparseWorkingUIExists": false,
+  "finalVerificationReadStop": "Cherry-pick succeeded and sparse checkout removed out-of-cone physical UI as expected. Initial post-check attempted a physical read; committed Git bytes are now checked against independently composed source.",
+  "nativeCompilerOrTestsExecuted": false,
+  "preservedPreparationStops": [
+    "r1 missing isolated Git objects; exact minimal bundle imported",
+    "r2 uppercase manifest assumption; actual changed-path manifest discovered",
+    "r3 checkout parent ownership mismatch; scoped UID fix and exact admitted HEAD file restored"
+  ],
+  "at": "2026-11-28T18:59:54.931691+00:00"
+}

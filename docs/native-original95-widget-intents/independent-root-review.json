@@ -1,0 +1,49 @@
+{
+  "source": "4d65907322b243bb96263a554ab0f19443224f38",
+  "status": "APPROVED_EXACT3_PATH_SOURCE_AMENDMENT",
+  "packet": {
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/original95-widget-intents-4d659073-r1/MANIFEST.json",
+    "sha256": "4ef02fffc377f65ce439cfebdad9f13bfd117041417be97a3a24d6449e737456",
+    "payloadCount": 15,
+    "payloadBytes": 597348
+  },
+  "wholeAdapterAndControlInverseExact": true,
+  "original95OrderedSelectorsUnchanged": 95,
+  "allFiveGenericCommandsAndAllOriginalCapsGuardsPinsUnchanged": true,
+  "actualSelection": {
+    "methods": 66,
+    "invocations": 87,
+    "addedPlainMethods": 2,
+    "originalRowsExact": 64
+  },
+  "all395GitBlobsSizesModesExact": true,
+  "contractChangedKeys": [
+    "reviewedSource",
+    "provenance",
+    "sourceTrees",
+    "expectedTests"
+  ],
+  "portableTestsRun": 0,
+  "nativeCommandsRun": 0,
+  "dispatchReleased": false,
+  "reviewedCandidatePaths": [
+    {
+      "path": "Scripts/CI/IntegrationValidation/run_original_native.py",
+      "beforeSHA256": "b8d4e3df9b8f517c596bb65e7d39f0402d0a69863a6983cc1530b51989f1d2e7",
+      "candidateSHA256": "51e3cacc16dd3186199095e3c7fd864f697c4c31c3ebba5eed699b90d6b0ed60",
+      "bytes": 45724
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/original_native/contract.json",
+      "beforeSHA256": "f927fc4ca9af58d08aa1fff4da61ba317b504f14b597855056e90fdf4990b71f",
+      "candidateSHA256": "0ad7f069bddb22740a5a840a51a48c35a1b817291f060d135b870e5cf05bab8d",
+      "bytes": 69808
+    },
+    {
+      "path": "Scripts/CI/Tests/test_original_native_hosted.py",
+      "beforeSHA256": "ac416373819dc4fa2f823d1113c3e04d8fe8e8f384c67e4f8cba577881d68593",
+      "candidateSHA256": "004ea3e0c1d373d09176dc6d0dc6243b5ccb68e404c7e350a5f61e4fca6865aa",
+      "bytes": 19338
+    }
+  ]
+}

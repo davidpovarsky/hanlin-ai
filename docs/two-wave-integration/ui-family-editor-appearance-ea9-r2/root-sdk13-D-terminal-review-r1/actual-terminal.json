@@ -1,0 +1,358 @@
+{
+  "status": "ORIGINAL_SDK_SOURCE_PROVENANCE_REFRESH_PACKED_CHECKS_PASSED_HOST188_REUSED_VERIFIED",
+  "route": "ORIGINAL_SDK_STAGE_PACK_VALIDATION_WITH_EXACT_HOST188_REUSE",
+  "source": "3eaebd50ba5cb52976c96c4313910c40e8fcaa89",
+  "startedAt": "2026-11-28T23:07:17.648216+00:00",
+  "phases": [
+    {
+      "name": "node-version",
+      "command": [
+        "/Users/m1/builds/hanlin-two-wave-root-20261126/tool-bin/node",
+        "--version"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source",
+      "startedAt": "2026-11-28T23:07:37.857937+00:00",
+      "log": "/Users/m1/builds/hanlin-two-wave-root-20261126/host-metadata-refresh-3eaebd50-widget-extension-r1/node-version.log",
+      "pid": 95474,
+      "exitCode": 0,
+      "finishedAt": "2026-11-28T23:07:37.934606+00:00",
+      "logSHA256": "2f30156cd7f9137514ea68d53554f583cf6541fd107dbc8ae8a19253379a735a"
+    },
+    {
+      "name": "current-scriptwidget-types-check",
+      "command": [
+        "/Users/m1/builds/hanlin-two-wave-root-20261126/tool-bin/node",
+        "Scripts/MiniApps/generate-scriptwidget-types.mjs",
+        "--check"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source",
+      "startedAt": "2026-11-28T23:07:37.935484+00:00",
+      "log": "/Users/m1/builds/hanlin-two-wave-root-20261126/host-metadata-refresh-3eaebd50-widget-extension-r1/current-scriptwidget-types-check.log",
+      "pid": 95475,
+      "exitCode": 0,
+      "finishedAt": "2026-11-28T23:07:38.006163+00:00",
+      "logSHA256": "778490182e5e05ce51de83f36f55386af20ef093efe1e562ce1c3418ebf539bb"
+    },
+    {
+      "name": "current-sdk-audit",
+      "command": [
+        "/Users/m1/builds/hanlin-two-wave-root-20261126/tool-bin/node",
+        "Scripts/Audit/audit-miniapp-sdk.mjs",
+        "--check"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source",
+      "startedAt": "2026-11-28T23:07:38.006765+00:00",
+      "log": "/Users/m1/builds/hanlin-two-wave-root-20261126/host-metadata-refresh-3eaebd50-widget-extension-r1/current-sdk-audit.log",
+      "pid": 95476,
+      "exitCode": 0,
+      "finishedAt": "2026-11-28T23:07:38.483671+00:00",
+      "logSHA256": "6d938ed7d69471fb67d14ac1b2beae53a4383c809514a5f10888d2b14cfb1b06"
+    },
+    {
+      "name": "current-reachability-audit",
+      "command": [
+        "/Users/m1/builds/hanlin-two-wave-root-20261126/tool-bin/python3",
+        "Scripts/Audit/audit_miniapp_reachability.py",
+        "--check"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source",
+      "startedAt": "2026-11-28T23:07:38.484865+00:00",
+      "log": "/Users/m1/builds/hanlin-two-wave-root-20261126/host-metadata-refresh-3eaebd50-widget-extension-r1/current-reachability-audit.log",
+      "pid": 95478,
+      "exitCode": 0,
+      "finishedAt": "2026-11-28T23:07:41.377830+00:00",
+      "logSHA256": "231e3ea5da8cd01dfdc112d6cb7466ce2b2e6f38070dd193d6bbea0e17f7f39b"
+    },
+    {
+      "name": "current-sdk-fingerprint",
+      "command": [
+        "/Users/m1/builds/hanlin-two-wave-root-20261126/tool-bin/node",
+        "Scripts/MiniApps/stage-sdk.mjs",
+        "--fingerprint",
+        "--repository=/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source",
+      "startedAt": "2026-11-28T23:07:41.378640+00:00",
+      "log": "/Users/m1/builds/hanlin-two-wave-root-20261126/host-metadata-refresh-3eaebd50-widget-extension-r1/current-sdk-fingerprint.log",
+      "pid": 95483,
+      "exitCode": 0,
+      "finishedAt": "2026-11-28T23:07:41.535743+00:00",
+      "logSHA256": "ead1f1aed765e67e08719b3073b1d07d9127ca55607a8ee0a916a6a6d9669d64"
+    },
+    {
+      "name": "restore-accepted-runtime-payload",
+      "command": [
+        "/Users/m1/builds/hanlin-two-wave-root-20261126/tool-bin/python3",
+        "-m",
+        "zipfile",
+        "-e",
+        "/Users/m1/builds/hanlin-two-wave-root-20261126/host-metadata-refresh-3eaebd50-widget-extension-r1/accepted-3e987a59-RuntimeHostResources.zip",
+        "/Users/m1/builds/hanlin-two-wave-root-20261126/runtime-metadata-work-3eaebd50-widget-extension-r1/hanlin-runtime-host"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source",
+      "startedAt": "2026-11-28T23:07:41.537123+00:00",
+      "log": "/Users/m1/builds/hanlin-two-wave-root-20261126/host-metadata-refresh-3eaebd50-widget-extension-r1/restore-accepted-runtime-payload.log",
+      "pid": 95484,
+      "exitCode": 0,
+      "finishedAt": "2026-11-28T23:07:45.635471+00:00",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "original-sdk-stage",
+      "command": [
+        "/Users/m1/builds/hanlin-two-wave-root-20261126/tool-bin/node",
+        "Scripts/MiniApps/stage-sdk.mjs",
+        "--repository=/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source",
+        "--output=/Users/m1/builds/hanlin-two-wave-root-20261126/runtime-metadata-work-3eaebd50-widget-extension-r1/hanlin-runtime-host/MiniAppSDK"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source",
+      "startedAt": "2026-11-28T23:07:47.338439+00:00",
+      "log": "/Users/m1/builds/hanlin-two-wave-root-20261126/host-metadata-refresh-3eaebd50-widget-extension-r1/original-sdk-stage.log",
+      "pid": 95499,
+      "lastObservation": {
+        "at": "2026-11-28T23:07:57.347600+00:00",
+        "freeBytes": 16737996800,
+        "logBytes": 0
+      },
+      "exitCode": 0,
+      "finishedAt": "2026-11-28T23:08:07.153476+00:00",
+      "logSHA256": "255856ae318f543adf945bb32f3d786441c988682e0b4e1c6bd4f369313c5e09"
+    },
+    {
+      "name": "node-fingerprint",
+      "command": [
+        "/Users/m1/builds/hanlin-two-wave-root-20261126/tool-bin/node",
+        "-p",
+        "JSON.stringify({ versions: process.versions, platform: process.platform, arch: process.arch })"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source",
+      "startedAt": "2026-11-28T23:08:10.531816+00:00",
+      "log": "/Users/m1/builds/hanlin-two-wave-root-20261126/host-metadata-refresh-3eaebd50-widget-extension-r1/node-fingerprint.log",
+      "pid": 95571,
+      "exitCode": 0,
+      "finishedAt": "2026-11-28T23:08:10.599390+00:00",
+      "logSHA256": "5d9368cd4b939d652aab8afbd31375396f6312d3f7b6b30c4843c40aab2f32fe"
+    },
+    {
+      "name": "host-input-fingerprint",
+      "command": [
+        "/Users/m1/builds/hanlin-two-wave-root-20261126/tool-bin/python3",
+        "Scripts/Runtime/runtime_host_archive.py",
+        "fingerprint",
+        "--source-root",
+        "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/AI_HLY/Downstream/RuntimeCore/Node/Host",
+        "--node-fingerprint",
+        "{\"versions\":{\"node\":\"24.5.0\",\"acorn\":\"8.15.0\",\"ada\":\"3.2.6\",\"amaro\":\"1.1.1\",\"ares\":\"1.34.5\",\"brotli\":\"1.1.0\",\"cjs_module_lexer\":\"2.1.0\",\"cldr\":\"47.0\",\"icu\":\"77.1\",\"llhttp\":\"9.3.0\",\"modules\":\"137\",\"napi\":\"10\",\"nbytes\":\"0.1.1\",\"ncrypto\":\"0.0.1\",\"nghttp2\":\"1.66.0\",\"openssl\":\"3.5.1\",\"simdjson\":\"3.13.0\",\"simdutf\":\"6.4.0\",\"sqlite\":\"3.50.3\",\"tz\":\"2025b\",\"undici\":\"7.12.0\",\"unicode\":\"16.0\",\"uv\":\"1.51.0\",\"uvwasi\":\"0.0.21\",\"v8\":\"13.6.233.10-node.21\",\"zlib\":\"1.3.1-470d3a2\",\"zstd\":\"1.5.7\"},\"platform\":\"darwin\",\"arch\":\"arm64\"}"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source",
+      "startedAt": "2026-11-28T23:08:10.600371+00:00",
+      "log": "/Users/m1/builds/hanlin-two-wave-root-20261126/host-metadata-refresh-3eaebd50-widget-extension-r1/host-input-fingerprint.log",
+      "pid": 95572,
+      "exitCode": 0,
+      "finishedAt": "2026-11-28T23:08:10.849683+00:00",
+      "logSHA256": "887093e960f69bdb5e2e75c340774b08c932f1511932e9a9f4ca192af627e233"
+    },
+    {
+      "name": "original-post-test-packing",
+      "command": [
+        "/bin/bash",
+        "/Users/m1/builds/hanlin-two-wave-root-20261126/host-metadata-refresh-3eaebd50-widget-extension-r1/original-post-test-packing.sh"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-two-wave-root-20261126/runtime-metadata-work-3eaebd50-widget-extension-r1/hanlin-runtime-host",
+      "startedAt": "2026-11-28T23:08:10.930240+00:00",
+      "log": "/Users/m1/builds/hanlin-two-wave-root-20261126/host-metadata-refresh-3eaebd50-widget-extension-r1/original-post-test-packing.log",
+      "pid": 95574,
+      "exitCode": 0,
+      "finishedAt": "2026-11-28T23:08:18.900387+00:00",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "original-packed-validation-jitless-and-seal",
+      "command": [
+        "/bin/bash",
+        "/Users/m1/builds/hanlin-two-wave-root-20261126/host-metadata-refresh-3eaebd50-widget-extension-r1/original-packed-verification-and-seal.sh"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source",
+      "startedAt": "2026-11-28T23:08:18.901090+00:00",
+      "log": "/Users/m1/builds/hanlin-two-wave-root-20261126/host-metadata-refresh-3eaebd50-widget-extension-r1/original-packed-validation-jitless-and-seal.log",
+      "pid": 95614,
+      "exitCode": 0,
+      "finishedAt": "2026-11-28T23:08:28.313869+00:00",
+      "logSHA256": "c99fa3325415b6a905e5db13cdf371b9200d581d2ab965d5fa8b243871002775"
+    },
+    {
+      "name": "original-archive-reuse-validation",
+      "command": [
+        "/Users/m1/builds/hanlin-two-wave-root-20261126/tool-bin/python3",
+        "Scripts/Runtime/runtime_host_archive.py",
+        "reuse",
+        "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/runtime-host-3eaebd50-widget-extension-r1",
+        "--source-root",
+        "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/AI_HLY/Downstream/RuntimeCore/Node/Host",
+        "--node-fingerprint",
+        "{\"versions\":{\"node\":\"24.5.0\",\"acorn\":\"8.15.0\",\"ada\":\"3.2.6\",\"amaro\":\"1.1.1\",\"ares\":\"1.34.5\",\"brotli\":\"1.1.0\",\"cjs_module_lexer\":\"2.1.0\",\"cldr\":\"47.0\",\"icu\":\"77.1\",\"llhttp\":\"9.3.0\",\"modules\":\"137\",\"napi\":\"10\",\"nbytes\":\"0.1.1\",\"ncrypto\":\"0.0.1\",\"nghttp2\":\"1.66.0\",\"openssl\":\"3.5.1\",\"simdjson\":\"3.13.0\",\"simdutf\":\"6.4.0\",\"sqlite\":\"3.50.3\",\"tz\":\"2025b\",\"undici\":\"7.12.0\",\"unicode\":\"16.0\",\"uv\":\"1.51.0\",\"uvwasi\":\"0.0.21\",\"v8\":\"13.6.233.10-node.21\",\"zlib\":\"1.3.1-470d3a2\",\"zstd\":\"1.5.7\"},\"platform\":\"darwin\",\"arch\":\"arm64\"}"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source",
+      "startedAt": "2026-11-28T23:08:29.283728+00:00",
+      "log": "/Users/m1/builds/hanlin-two-wave-root-20261126/host-metadata-refresh-3eaebd50-widget-extension-r1/original-archive-reuse-validation.log",
+      "pid": 95647,
+      "exitCode": 0,
+      "finishedAt": "2026-11-28T23:08:30.420162+00:00",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "final-current-sdk-fingerprint",
+      "command": [
+        "/Users/m1/builds/hanlin-two-wave-root-20261126/tool-bin/node",
+        "Scripts/MiniApps/stage-sdk.mjs",
+        "--fingerprint",
+        "--repository=/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source",
+      "startedAt": "2026-11-28T23:08:30.421005+00:00",
+      "log": "/Users/m1/builds/hanlin-two-wave-root-20261126/host-metadata-refresh-3eaebd50-widget-extension-r1/final-current-sdk-fingerprint.log",
+      "pid": 95650,
+      "exitCode": 0,
+      "finishedAt": "2026-11-28T23:08:30.671578+00:00",
+      "logSHA256": "ead1f1aed765e67e08719b3073b1d07d9127ca55607a8ee0a916a6a6d9669d64"
+    }
+  ],
+  "newHostTestInvocations": 0,
+  "freshOriginalTwelvePhasePassClaimed": false,
+  "boundary": "Current SDK source provenance and documentation are restaged; unchanged original188 test proof is reused only after exact executable/test/dependency closure qualification. Original packing, packed validation, JITless check and archive reuse validation execute freshly. This is not a fresh188 execution.",
+  "coordinationLocks": {
+    "nativeExclusive": true,
+    "maintenanceShared": true
+  },
+  "currentNativePackageQualification": {
+    "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/handoff/full-platform-4d659073-pass-r1/reconciliation.json",
+    "sha256": "83111d68c0a28c8f9ab4713750261c953808d0d4aff82bdf65168e98f598934c",
+    "actualExecutionSource": "4d65907322b243bb96263a554ab0f19443224f38",
+    "currentPackageTree": "edaaa29afc7d44b492ebbb73891922aa318ed7e2",
+    "currentWidgetSDKTree": "f7f510363f851e0bed203e3b9b549e9f2109be54",
+    "original619": true,
+    "addedPlainMethods": 2,
+    "actual621": true,
+    "original316ParameterRows": true,
+    "scope": "Actual macOS source-native package PASS, not iOS-only IntentExecutionTargets or new Host188 execution"
+  },
+  "protectedOldBefore": {
+    "head": "f45d6edcf20ab18f31fb7b25e33358754e3602d0",
+    "status": "",
+    "rootInode": 55606922,
+    "derivedDataInode": 57121981,
+    "productsInode": 80295652
+  },
+  "acceptedSDK13": {
+    "source": "3e987a59a92a129de24f94b9873966749629d59a",
+    "receiptSHA256": "70976bbc8069f084ca67b138a1c057ce5a688111042233009ad2d509015a1806",
+    "archiveSHA256": "4bb90da5a11bd4342c4149d0d0eba1fb9dd3d2365aa13edccad87f060f68e736",
+    "originalHost188ActualSource": "6b5a334522e4229919667ad505edf2f537334fdf"
+  },
+  "capacity": {
+    "freeStart": 17871110144,
+    "acceptedUncompressedBytes": 357229441,
+    "acceptedSDKBytes": 299976194,
+    "archiveBytes": 81905768,
+    "conservativeIncrementalUpperBoundBytes": 1624128574,
+    "originalPhaseStopReserveBytes": 750000000,
+    "sharedHostGrowthAllowanceBytes": 1000000000,
+    "requiredAtAdmissionBytes": 3374128574,
+    "basis": "Actual retained archive expansion, SDK stage overlap and retained SDK, packed archive copies, packed verification expansion and64MB proof;1GB shared-growth allowance follows observed concurrent free-space changes. No new fixed universal free-space threshold."
+  },
+  "sourceQualification": {
+    "sourceStageReceiptSHA256": "316982a5e8a06b8cf6ffd95f2646e7a9990f99e2c03877872b14b424b99063f8",
+    "sourceAssessmentSHA256": "cfc4a55a65fadb709fa116f43d5fc0c7e7d9499a683855b7dc5eadb121f7e67a",
+    "acceptedProducerSource": "6b5a334522e4229919667ad505edf2f537334fdf",
+    "acceptedGeneratedSeal": "3e987a59a92a129de24f94b9873966749629d59a",
+    "currentSource": "3eaebd50ba5cb52976c96c4313910c40e8fcaa89",
+    "unchangedHostTree": "d460ae6fa03c5d28c8a1fbfacc5c57d27662e6bd",
+    "sdkInputs": 396,
+    "unchangedSDKInputs": 391,
+    "changedSDKInputs": [
+      "docs/miniapp-sdk/extension-reachability.json",
+      "docs/miniapp-sdk/extension-reachability.md",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGenericWidgetActionIntent.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagButton.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagToggle.swift"
+    ],
+    "originalHostTestFiles": 99,
+    "originalTestClosureSHA256": "3a48396dfcf27155074296d19b56ebd03eaebe5387e56f4eb76e1c34865bf96c"
+  },
+  "acceptedArchive": {
+    "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/host-metadata-refresh-3eaebd50-widget-extension-r1/accepted-3e987a59-RuntimeHostResources.zip",
+    "sha256": "4bb90da5a11bd4342c4149d0d0eba1fb9dd3d2365aa13edccad87f060f68e736",
+    "payloadFiles": 28810,
+    "runtimePayloadReusedByteExactly": true
+  },
+  "nodeVersion": "v24.5.0",
+  "original188": {
+    "status": "REUSED_VERIFIED",
+    "actualExecutionSource": "6b5a334522e4229919667ad505edf2f537334fdf",
+    "actualExecutionReceipt": "/Users/m1/builds/hanlin-two-wave-root-20261126/handoff/current-consumer-6b5a-original-r1/receipt.json",
+    "actualExecutionReceiptSHA256": "f2b8100cd7c02a6f582f217ec8193f2c276fabfba8dce4fbaa0c4f108ff2a312",
+    "originalTestSummary": {
+      "tests": 188,
+      "suites": 0,
+      "pass": 188,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "actualLongJobProof": {
+      "proof": "actual-node-job-over-300-seconds",
+      "elapsedMilliseconds": 305041.820333,
+      "executionID": "b3ee3194-e47f-4a2d-9321-df2ba6e54197"
+    },
+    "testClosureSHA256": "3a48396dfcf27155074296d19b56ebd03eaebe5387e56f4eb76e1c34865bf96c",
+    "testInvocationsThisAttempt": 0,
+    "acceptedPayloadFiles": 28810,
+    "changedPayloadFiles": [
+      "MiniAppSDK/docs/miniapp-sdk/extension-reachability.json",
+      "MiniAppSDK/docs/miniapp-sdk/extension-reachability.md",
+      "MiniAppSDK/miniapp-sdk.json"
+    ],
+    "allOtherPayloadBytesAndModesEqual": true,
+    "newArchiveNotYetAccepted": false
+  },
+  "stagedClosure": {
+    "sha256": "9fbb3f4b6e374f4a542184fa6cb06504d2a20eb7324b4364eb03193c058fb012",
+    "files": 28810,
+    "deltaSHA256": "86cdf9e906097e81e331a25591a325faa157fee4d0b0133d08026686e07f3126"
+  },
+  "sourceInputsHash": "6c6fa91c4b5b51bb8de8728ad42e906e0fc708b167e736ea72106fc92abc7bbd",
+  "sdkInputHash": "ccb2c83045ec6fa70d6d701b88034e2e23443aa790bfa0569d791b35ec45ac4e",
+  "originalPackExtractSHA256": "911a4622f94eef57be7952c184f623cebaa1bad9c8a47ad3bddeb4016b7d91c3",
+  "originalPackedValidationExtractSHA256": "8e4bc5c4a631ea51588ecd0686a468f41d61898647de1f60f9429ca737b696a5",
+  "protectedOldAfter": {
+    "head": "f45d6edcf20ab18f31fb7b25e33358754e3602d0",
+    "status": "",
+    "rootInode": 55606922,
+    "derivedDataInode": 57121981,
+    "productsInode": 80295652
+  },
+  "archive": {
+    "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/runtime-host-3eaebd50-widget-extension-r1/RuntimeHostResources.zip",
+    "canonicalPath": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/runtime-host/RuntimeHostResources.zip",
+    "bytes": 81905759,
+    "sha256": "0e199cf6dc8dac8bb2281962c39411f6bc266474e5ecd5cae35b2140d65412f2",
+    "testReuseQualificationSHA256": "a49c7c93fc48416fe150cbd9958c829ad5e199347fc8beb2da3e0e2cd1bd39fb"
+  },
+  "sdk": {
+    "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/fresh-sdk-3eaebd50-widget-extension-r1/MiniAppSDK",
+    "manifestSHA256": "fd8a678b132b5cf77196f48b4b35d579de49d48d6e43fc9a006793f7b09da7f0",
+    "sourceInputHash": "ccb2c83045ec6fa70d6d701b88034e2e23443aa790bfa0569d791b35ec45ac4e",
+    "sourceInputsCount": 396
+  },
+  "hostMetadata": {
+    "nodeVersion": "v24.5.0",
+    "archiveSha256": "0e199cf6dc8dac8bb2281962c39411f6bc266474e5ecd5cae35b2140d65412f2",
+    "sourceInputsHash": "6c6fa91c4b5b51bb8de8728ad42e906e0fc708b167e736ea72106fc92abc7bbd",
+    "jitlessArchiveSmoke": "passed",
+    "npmInstall": "npm ci --omit=dev --ignore-scripts --workspaces=false --no-audit --no-fund",
+    "tests": "passed"
+  },
+  "finishedAt": "2026-11-28T23:08:34.203552+00:00",
+  "freeEnd": 16817262592
+}

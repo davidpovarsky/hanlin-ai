@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "status": "FROZEN_METADATA_ONLY_SOURCE_DELTA_NOT_COMPILED",
+  "base": "ea9a270e83114916486052be9ec7a290ceb92f05",
+  "frozenR1CandidateSHA256": "d67a1a95f16ea6a229353f38123827cf502e82dff31d5141106bae7a025ab4d0",
+  "frozenR1PatchSHA256": "cbd05731c9685d4330514f50eb94aceafa52a68e91b06070696dc5101ae656d8",
+  "incrementalPatchSHA256": "f03dde212f799ae331109e6f06acf75ab24fc38e5330127c093cc5a25f7fec08",
+  "oldHelperSHA256": "8d1455aec3ed9f2ecc2097507b330d919d199ef3e871971afcae8e0eba182ff3",
+  "newHelperSHA256": "8232214956b49a63af06280b76b3c724c56cdccb70d1def72e6eefe6ecd4c088",
+  "wholeHelperInverseExact": true,
+  "changes": [
+    "Add only processIdentityCaptureStartedAt and processIdentityCaptureFinishedAt to the existing nativeObservations summary row.",
+    "Existing observedAt remains the later inventory/summary timestamp."
+  ],
+  "preserved": [
+    "All current control/PID/foreground/geometry/uniqueness checks",
+    "All original test bodies/assertions/deadlines and existing capture actions",
+    "The entire frozen R1 packet and prior own media chronology"
+  ],
+  "limits": [
+    "Reconstructed from already-read exact helper bytes and frozen original builder, not a fresh full-file Git read.",
+    "Full composed candidate hash remains for the root actual source projection.",
+    "No compile/native/tests or Oracle fetch."
+  ],
+  "execution": {
+    "tests": 0,
+    "native": 0,
+    "POST": 0,
+    "remoteCalls": 0
+  }
+}

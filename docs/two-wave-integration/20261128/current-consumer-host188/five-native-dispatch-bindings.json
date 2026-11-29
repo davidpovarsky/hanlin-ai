@@ -1,0 +1,116 @@
+{
+  "source": "6b5a334522e4229919667ad505edf2f537334fdf",
+  "onePOSTEach": true,
+  "routes": [
+    {
+      "scope": "original90",
+      "run": {
+        "id": 46163464533,
+        "run_attempt": 1,
+        "run_number": 1581,
+        "status": "in_progress",
+        "conclusion": null,
+        "html_url": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/46163464533",
+        "head_sha": "6b5a334522e4229919667ad505edf2f537334fdf",
+        "head_branch": "codex/hanlin-two-wave-integration-20261126",
+        "event": "workflow_dispatch",
+        "workflow_id": 310046367,
+        "created_at": "2026-11-28T16:07:37Z",
+        "path": ".github/workflows/build-ios26-unsigned-ipa.yml"
+      },
+      "requestSHA256": "889c152847e3b08747fca9949c11a8d33665eadc63a01e62eddd60ca96e81fa3",
+      "bindingSHA256": "b95f68f00521a0a7348500be8ddf8f6d7a7d6b48ce2142f040f27439b804f35b",
+      "bindingPath": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-five-original-native-6b5a3345-dispatch-r1/original90/run-binding.json",
+      "concurrencyGroup": "Build iOS 26 Unsigned IPA-refs/heads/codex/hanlin-two-wave-integration-20261126-exact-test-run-46163464533",
+      "nativeOutcome": "PENDING"
+    },
+    {
+      "scope": "miniapp_system_surfaces_os",
+      "run": {
+        "id": 46163683449,
+        "run_attempt": 1,
+        "run_number": 229,
+        "status": "queued",
+        "conclusion": null,
+        "html_url": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/46163683449",
+        "head_sha": "6b5a334522e4229919667ad505edf2f537334fdf",
+        "head_branch": "codex/hanlin-two-wave-integration-20261126",
+        "event": "workflow_dispatch",
+        "workflow_id": 419196373,
+        "created_at": "2026-11-28T16:10:06Z",
+        "path": ".github/workflows/validate-app-split.yml"
+      },
+      "requestSHA256": "6fd216b92cf5f9840432f266f973ee2b7e63fc0481d92030a99c29dec7e2b7ab",
+      "bindingSHA256": "2ff8658bcd4bec3c3c6d844f63f0f68997e507543e8de4dd3371b89537d01570",
+      "bindingPath": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-five-original-native-6b5a3345-dispatch-r1/miniapp_system_surfaces_os/run-binding.json",
+      "concurrencyGroup": "standalone-miniapps-refs/heads/codex/hanlin-two-wave-integration-20261126-paired-miniapp_system_surfaces_os",
+      "nativeOutcome": "PENDING"
+    },
+    {
+      "scope": "notification_os",
+      "run": {
+        "id": 46163709348,
+        "run_attempt": 1,
+        "run_number": 230,
+        "status": "queued",
+        "conclusion": null,
+        "html_url": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/46163709348",
+        "head_sha": "6b5a334522e4229919667ad505edf2f537334fdf",
+        "head_branch": "codex/hanlin-two-wave-integration-20261126",
+        "event": "workflow_dispatch",
+        "workflow_id": 419196373,
+        "created_at": "2026-11-28T16:10:22Z",
+        "path": ".github/workflows/validate-app-split.yml"
+      },
+      "requestSHA256": "7d7c01d5da4e691f3b1dd19d4867119f9a140fde2812ba95ddda548edd55dd1b",
+      "bindingSHA256": "1d4389b2472b3e44f06617a8717d4acf8d529b3dc276940e01c32dd24a08d089",
+      "bindingPath": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-five-original-native-6b5a3345-dispatch-r1/notification_os/run-binding.json",
+      "concurrencyGroup": "standalone-miniapps-refs/heads/codex/hanlin-two-wave-integration-20261126-standalone-notification_os",
+      "nativeOutcome": "PENDING"
+    },
+    {
+      "scope": "miniapp_liveactivity_lifecycle_expo_os",
+      "run": {
+        "id": 46163733276,
+        "run_attempt": 1,
+        "run_number": 231,
+        "status": "queued",
+        "conclusion": null,
+        "html_url": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/46163733276",
+        "head_sha": "6b5a334522e4229919667ad505edf2f537334fdf",
+        "head_branch": "codex/hanlin-two-wave-integration-20261126",
+        "event": "workflow_dispatch",
+        "workflow_id": 419196373,
+        "created_at": "2026-11-28T16:10:38Z",
+        "path": ".github/workflows/validate-app-split.yml"
+      },
+      "requestSHA256": "284de0a92f6c74911d1806d1ad0c798759a0094415670e8c84acf26e555a4af7",
+      "bindingSHA256": "ef3fc4e4853a5999bd39150c118b663db8b8ba2ba53756190b779b3dca0edd03",
+      "bindingPath": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-five-original-native-6b5a3345-dispatch-r1/miniapp_liveactivity_lifecycle_expo_os/run-binding.json",
+      "concurrencyGroup": "standalone-miniapps-refs/heads/codex/hanlin-two-wave-integration-20261126-paired-miniapp_liveactivity_lifecycle_expo_os",
+      "nativeOutcome": "PENDING"
+    },
+    {
+      "scope": "miniapp_liveactivity_lifecycle_nativescript_os",
+      "run": {
+        "id": 46163757159,
+        "run_attempt": 1,
+        "run_number": 232,
+        "status": "queued",
+        "conclusion": null,
+        "html_url": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/46163757159",
+        "head_sha": "6b5a334522e4229919667ad505edf2f537334fdf",
+        "head_branch": "codex/hanlin-two-wave-integration-20261126",
+        "event": "workflow_dispatch",
+        "workflow_id": 419196373,
+        "created_at": "2026-11-28T16:10:54Z",
+        "path": ".github/workflows/validate-app-split.yml"
+      },
+      "requestSHA256": "4dea6b80f41c4cb83de8fe79fd86cab7145d7e69c12d7899057790d7cc586e42",
+      "bindingSHA256": "e0c6a3a9233471abcc66d2cef90869fcb4fecac33aefdb5e4316b37dbe7bc6c8",
+      "bindingPath": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-five-original-native-6b5a3345-dispatch-r1/miniapp_liveactivity_lifecycle_nativescript_os/run-binding.json",
+      "concurrencyGroup": "standalone-miniapps-refs/heads/codex/hanlin-two-wave-integration-20261126-paired-miniapp_liveactivity_lifecycle_nativescript_os",
+      "nativeOutcome": "PENDING"
+    }
+  ]
+}

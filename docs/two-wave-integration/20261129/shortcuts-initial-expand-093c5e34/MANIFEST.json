@@ -1,0 +1,104 @@
+{
+  "sourceCommit": "015b4e9fe1ece8bcae747838c58a47e42dc8a589",
+  "base": "093c5e34d007878f2e629a9343158bf75dd2c425",
+  "scope": "Compact immutable source proof; raw evidence retained in H, no executed acceptance",
+  "payloadCount": 16,
+  "payloadBytes": 207599,
+  "members": [
+    {
+      "path": "candidate-source-manifest.json",
+      "bytes": 5640,
+      "sha256": "0e9ff0c1ae52b9bda7c91ed9bdcffca60ed64b89af18fdcb340e68b01c53deca",
+      "origin": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/shortcuts-initial-expand-093c5e34-r1/candidate-r1/MANIFEST.json"
+    },
+    {
+      "path": "proposal.json",
+      "bytes": 2311,
+      "sha256": "4d5d3a3bf0b699c1ac658a53d207524996074adb0d07b9d5a8e0872cae120e96",
+      "origin": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/shortcuts-initial-expand-093c5e34-r1/candidate-r1/proposal.json"
+    },
+    {
+      "path": "function-preservation.json",
+      "bytes": 66634,
+      "sha256": "7fcc6215c6822a221b386e6f52f6c9f147668b5799e78fb8037a0b432c718f97",
+      "origin": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/shortcuts-initial-expand-093c5e34-r1/candidate-r1/function-preservation.json"
+    },
+    {
+      "path": "guards-and-timing.json",
+      "bytes": 83500,
+      "sha256": "8b22b6d9b7ca9054678ff3d142943e8e4ae7584903be9d06c7486237bd368570",
+      "origin": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/shortcuts-initial-expand-093c5e34-r1/candidate-r1/guards-and-timing.json"
+    },
+    {
+      "path": "caller-impact.json",
+      "bytes": 5864,
+      "sha256": "1fe17106c4bb83d19fe874e029774c9ba6ad7905d4fb49cbe48c8c86055f2fb5",
+      "origin": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/shortcuts-initial-expand-093c5e34-r1/candidate-r1/route-and-caller-impact.json"
+    },
+    {
+      "path": "own-AX-evidence.json",
+      "bytes": 8552,
+      "sha256": "0d4ee5be86ec1e5def5f178c328310612d7662b1fb47f126ed6cfa2114781d6e",
+      "origin": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/shortcuts-initial-expand-093c5e34-r1/candidate-r1/own-AX-evidence.json"
+    },
+    {
+      "path": "external-evidence.json",
+      "bytes": 4581,
+      "sha256": "12c82b325420f7deda8e564f57eb9dbea9334aed1fd2011ec5c448b06559759c",
+      "origin": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/shortcuts-initial-expand-093c5e34-r1/candidate-r1/external-evidence.json"
+    },
+    {
+      "path": "initial-intent-contract.json",
+      "bytes": 11902,
+      "sha256": "69ed70701ce55b6c4c0867f5c4e532f66296d855fae599b59de204660b3f8208",
+      "origin": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/shortcuts-initial-expand-093c5e34-r1/candidate-r1/initial-intent-contract.json"
+    },
+    {
+      "path": "prior-observation-status.json",
+      "bytes": 797,
+      "sha256": "c48298a8c9428301dd75fd8fce0daf5e19e13cc20f359902fa6b80e0b1f6daf6",
+      "origin": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/shortcuts-initial-expand-093c5e34-r1/candidate-r1/prior-observation-status.json"
+    },
+    {
+      "path": "root-lists-evidence-review.json",
+      "bytes": 2712,
+      "sha256": "ac7096cb0171f2e2ab8c37abfd6197390f6618bf8e34b289f3e70d4c101ee2cc",
+      "origin": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/shortcuts-initial-expand-093c5e34-r1/candidate-r1/root-lists-review.json"
+    },
+    {
+      "path": "reuse-source-manifest.json",
+      "bytes": 1787,
+      "sha256": "8264ce7d1891f4d1bdce67f30b7b574c3994489ccff18fe65ad087ad6890c2e1",
+      "origin": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/shortcuts-initial-expand-093c5e34-r1/reuse-r1/MANIFEST.json"
+    },
+    {
+      "path": "source-seal.json",
+      "bytes": 1853,
+      "sha256": "b1d48bca9bcbf530417a4532c46a017d186f8aac7aa3e2040f79b0c96a6ba351",
+      "origin": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/shortcuts-initial-expand-093c5e34-r1/seal-r1/source-commit.json"
+    },
+    {
+      "path": "root-source-review.json",
+      "bytes": 2816,
+      "sha256": "8a97eb126c61225a2c68896c4cdbf91b65ed8a23bc1b57196a016fcdbd1945ae",
+      "origin": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-shortcuts-initial-expand-source-review-r1/receipt.json"
+    },
+    {
+      "path": "reuse-qualification.json",
+      "bytes": 4533,
+      "sha256": "49e1704dfcaec5c8cfac46d6a4a5148aba5405d6a15fce19b6c137edfb699d70",
+      "origin": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/shortcuts-initial-expand-093c5e34-r1/reuse-r1/qualification.json"
+    },
+    {
+      "path": "source.patch.gz",
+      "bytes": 1229,
+      "sha256": "3f814dec88c9e6bf6cd0900da819259c1497066af9afca310105648a88914ca2",
+      "origin": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/shortcuts-initial-expand-093c5e34-r1/candidate-r1/source.patch"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2888,
+      "sha256": "8309d1a5261e3857ca774101c6fe52877f3a47967729ab714da82fa8c7ec82b1"
+    }
+  ]
+}

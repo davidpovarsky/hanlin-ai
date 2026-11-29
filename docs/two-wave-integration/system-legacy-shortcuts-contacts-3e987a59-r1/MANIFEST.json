@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "sourceCommit": "562a3ad4522c3e9b6882624350c01ae292b93aa2",
+  "sourceTree": "c370a6a91663506ec8fa8ed44537efc5a5ca2142",
+  "sourceParent": "3e987a59a92a129de24f94b9873966749629d59a",
+  "sourceUI_SHA256": "a866910055aa00ebb76c6d89ca84997bbd341120cca33fd57f35cf98b7ea05cb",
+  "originalCandidateManifestSHA256": "4c7d8d7b62bacf901a8ba9f316b4a4015570b54334b0c8645ae60417c017f45b",
+  "originalDiagnosisManifestSHA256": "f778e781e996e482b8a2d7d7f838a0c4bbd1926659b5955e9dfdf462d2b2be01",
+  "rootReviewSHA256": "20cbec0f0cd792fd7e12dc5c2cf0a72ce9b3f9c0d56304f3e40348e41d78ade2",
+  "newNativeAcceptance": false,
+  "payloadCount": 22,
+  "payloadBytes": 132225,
+  "members": [
+    {
+      "path": "README.md",
+      "bytes": 1939,
+      "sha256": "aaffe46990500e9ba1621584ef9e844714d96d0ef94fe59e961cc3f69f2e4a5c"
+    },
+    {
+      "path": "candidate-r1/MANIFEST.json",
+      "bytes": 1975,
+      "sha256": "4c7d8d7b62bacf901a8ba9f316b4a4015570b54334b0c8645ae60417c017f45b"
+    },
+    {
+      "path": "candidate-r1/diagnosis-binding.json",
+      "bytes": 644,
+      "sha256": "163a6dc5d3aeaa1e51d3115b17812a41ef38c72756425b0cf4cbbf679122305f"
+    },
+    {
+      "path": "candidate-r1/exact-transformations.json",
+      "bytes": 6983,
+      "sha256": "336a0b2f28b703da274970ac314987ea36637790688acef50a1186de475ec064"
+    },
+    {
+      "path": "candidate-r1/proposal.json",
+      "bytes": 1221,
+      "sha256": "b6e3b6bc0b94199826414031c25b8a9926d84c846001f76023cc91f51f3177a1"
+    },
+    {
+      "path": "candidate-r1/source-impact.json",
+      "bytes": 1540,
+      "sha256": "e3a50fb58bdd1808dd9e40e418c9d2dc5ef6d7a26c17177556b63a5a1ae586d3"
+    },
+    {
+      "path": "candidate-r1/source.patch.gz",
+      "bytes": 1701,
+      "sha256": "cfb6f89663a974db185a8ea094900f9e8917c8ddbd2e2c83339880e12cca671b"
+    },
+    {
+      "path": "candidate-r1/validation.json",
+      "bytes": 5733,
+      "sha256": "9c0b6d393e52c97a6174e47783d96cf6ae5f81da50ffc429198b2f03a4b37dfa"
+    },
+    {
+      "path": "diagnosis-r1/MANIFEST.json",
+      "bytes": 1782,
+      "sha256": "f778e781e996e482b8a2d7d7f838a0c4bbd1926659b5955e9dfdf462d2b2be01"
+    },
+    {
+      "path": "diagnosis-r1/README.md",
+      "bytes": 1366,
+      "sha256": "0fbb752c70c70ff989edf3d52842bba019c7c1762e648a8be506e0e150b22720"
+    },
+    {
+      "path": "diagnosis-r1/addenda/case-start-count-r2.json",
+      "bytes": 1356,
+      "sha256": "95ff50ceb740801ad82676b7d10cab524e8b03c4b751b4d25b9e05f322e3aa8b"
+    },
+    {
+      "path": "diagnosis-r1/diagnosis.json",
+      "bytes": 4760,
+      "sha256": "3f79f14be256759a44a94a7ca58cd4a16f4a3a980ad654be1f3d619c36930319"
+    },
+    {
+      "path": "diagnosis-r1/exact-source-binding.json",
+      "bytes": 6352,
+      "sha256": "20ab0557482902f44975a500699e21bd1a0e90742cd0a13ef491a99f3b4e0b6e"
+    },
+    {
+      "path": "diagnosis-r1/exact-source-excerpts.json",
+      "bytes": 37178,
+      "sha256": "9768b4e06bea0147c9f7b21e907363510a54bd8fcd1da98e35ab48a871f1fa5a"
+    },
+    {
+      "path": "diagnosis-r1/intervening-expo-share-contacts.log.gz",
+      "bytes": 1053,
+      "sha256": "04a9b16cde322464446a51f6aff480f08a810e553b0ffdf165cb0a1e601e4e73"
+    },
+    {
+      "path": "diagnosis-r1/own-media-observations.json",
+      "bytes": 24021,
+      "sha256": "d9c340bf25a82fafefc0a531f31ce07298aeaca71d41d836408062a897a2aa64"
+    },
+    {
+      "path": "diagnosis-r1/raw-evidence-verification.json",
+      "bytes": 22985,
+      "sha256": "82b5f68cd94dee3db5e5907e958c58f2bf2dc31f2afc76abff933d8d0f61e469"
+    },
+    {
+      "path": "diagnosis-r1/read-preparation-stop.json",
+      "bytes": 537,
+      "sha256": "230a031546edff9be2123aed4e1d0986ffcacf387ec0a242081b013e28ddd685"
+    },
+    {
+      "path": "diagnosis-r1/testExpoShortcutInvokesAllFiveRuntimes.log.gz",
+      "bytes": 2543,
+      "sha256": "cde434701bb6d3b6dc0fd5dcfa79d6ae6acd86aab38f4d57a99c432663d17d79"
+    },
+    {
+      "path": "diagnosis-r1/testNativeScriptShortcutInvokesAllFiveRuntimes.log.gz",
+      "bytes": 2392,
+      "sha256": "43bcfd56028fe77ca010ebaae784f0d9a7c792d67fce660584641a6c46edd28b"
+    },
+    {
+      "path": "independent-root-review.json",
+      "bytes": 3243,
+      "sha256": "20cbec0f0cd792fd7e12dc5c2cf0a72ce9b3f9c0d56304f3e40348e41d78ade2"
+    },
+    {
+      "path": "source-seal.json",
+      "bytes": 921,
+      "sha256": "3823d0b71cbaf716c75c0319a73cc9692d87fa4e9af2889ef3aa4474e323f658"
+    }
+  ]
+}

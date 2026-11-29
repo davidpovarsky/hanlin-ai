@@ -1,0 +1,90 @@
+{
+  "recordedAt": "2026-11-28T21:48:54.535439+00:00",
+  "kind": "Independent static source/hash verification, not test or fixture execution",
+  "candidateManifest": {
+    "path": "/workspace/scratch/d49eec8920ef/w1-share-diagnostic-P-candidate-r1/MANIFEST.json",
+    "bytes": 1184,
+    "sha256": "cb959f1a8954ca9eb23e5c2d800d95a4a87da1f01c3a9f78890915b59451d7bb"
+  },
+  "membersRehashed": 7,
+  "payloadBytes": 56850,
+  "original": {
+    "path": "/workspace/scratch/d49eec8920ef/w1-share-diagnostic-P-candidate-r1/original/AI_HLYTests/NativeScriptShareDeliveryTests.swift",
+    "bytes": 12246,
+    "sha256": "50f7cfb15e8c7fde04b26840ca0aa6687c6bc34b53ff6a9565f53718db463519"
+  },
+  "candidate": {
+    "path": "/workspace/scratch/d49eec8920ef/w1-share-diagnostic-P-candidate-r1/candidate/AI_HLYTests/NativeScriptShareDeliveryTests.swift",
+    "bytes": 15905,
+    "sha256": "4bc4971edd359e462edc8c7a3675422d7cc94c3e545094053f603d73ea4c0fdf"
+  },
+  "patch": {
+    "path": "/workspace/scratch/d49eec8920ef/w1-share-diagnostic-P-candidate-r1/source.patch",
+    "bytes": 7319,
+    "sha256": "5be717dcae5ae5de82be0fdc5461349458ee0c4ea20f15a4d2ddb917ccbc48db"
+  },
+  "wholeFileForwardAndInverseExact": true,
+  "independentPatchApplicationAndInverseExact": true,
+  "patchHunks": 6,
+  "exactMutationRegions": [
+    "test-owned-key-lifetime",
+    "fixture-entry-and-callback-phase",
+    "runtime-and-reply-phase-with-original-reply",
+    "strict-phase-readback",
+    "existing-wait-diagnostic-phase",
+    "reset-before-original-batch",
+    "failure-only-already-read-receipt"
+  ],
+  "original18AssertionLinesExact": true,
+  "original4TimingLinesExact": true,
+  "allOriginalAwaitLinesExact": true,
+  "allOriginalIssueRecordLinesExact": true,
+  "sameSingleOriginalTestMethod": [
+    "actualOwnedShareDispatchWaitsForTheVMAndPreservesResultsAcrossTwoSessions"
+  ],
+  "all5RuntimeRequestsExact": true,
+  "originalSuccessAndErrorReplyExactlyOnce": true,
+  "allowlistedPhaseValues": [
+    "awaiting-owned-callback",
+    "fixture-entry",
+    "host-facade-returned",
+    "registration-call-returned",
+    "callback-entered",
+    "before-reply",
+    "before-runtime:node",
+    "before-runtime:typeScript",
+    "before-runtime:localPython",
+    "before-runtime:javaScriptCore",
+    "before-runtime:shell",
+    "callback-rejected:callback-entered",
+    "callback-rejected:before-reply",
+    "callback-rejected:before-runtime:node",
+    "callback-rejected:before-runtime:typeScript",
+    "callback-rejected:before-runtime:localPython",
+    "callback-rejected:before-runtime:javaScriptCore",
+    "callback-rejected:before-runtime:shell"
+  ],
+  "unavailableSentinels": [
+    "not-observed",
+    "unrecognized-observation"
+  ],
+  "existingPAuthorities": [
+    {
+      "path": "/workspace/scratch/d49eec8920ef/w1-share-loader-offline-review-r1/app/NativeScriptRuntimeWireTests.swift",
+      "bytes": 23501,
+      "sha256": "c184923313576d396bbf3ee44759a42905145990011352383ca9935f134597db"
+    },
+    {
+      "path": "/workspace/scratch/d49eec8920ef/w1-share-loader-offline-review-r1/app/NativeScriptHostServicesAdapter.swift",
+      "bytes": 26261,
+      "sha256": "7bfcf804f4795147ebe1c308bcff4b82fc92a926cfdddeb7a9d237c4577e1617"
+    }
+  ],
+  "readOnlyPBindingAuthority": {
+    "path": "/workspace/scratch/d49eec8920ef/w1-share-diagnostic-P-candidate-r1/P-git-bindings.json",
+    "bytes": 6227,
+    "sha256": "64a58b7fca00cb99ee7183c55ebc7e41e1de556927e2e73eb0c985cc494721df"
+  },
+  "sourceEdits": 0,
+  "fixtureOrTestOrNativeExecution": 0
+}

@@ -1,0 +1,9 @@
+{
+  "scope": "Review artifact construction only; no candidate, production, test or native command",
+  "command": "python3 organizer-approved-followups-r1/independent-w2-fixture-review-r2/seal_review.py",
+  "exitCode": 1,
+  "error": "NameError: name 'true' is not defined. Did you mean: 'True'?",
+  "location": "Unsealed review metadata literal noDefectFound",
+  "reviewOrManifestWritten": false,
+  "correction": "Changed that Python boolean literal to True in the review-seal script only. Candidate source and completed independent mechanical verification are unchanged."
+}

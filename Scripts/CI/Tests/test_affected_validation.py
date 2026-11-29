@@ -17,6 +17,65 @@ SPEC.loader.exec_module(planner)
 
 
 class AffectedValidationPlannerTests(unittest.TestCase):
+    def test_original_source_amendment_routes_to_the_native_preservation_guard(self) -> None:
+        for path in (
+            "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2.json",
+            "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_TRANSITION_467cfcab.json",
+            "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_TRANSITION_b8fbe35c.json",
+            "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_TRANSITION_8afb193e.json",
+        ):
+            with self.subTest(path=path):
+                plan = self.plan_files([path])
+                self.assertEqual(plan.affected_components, {
+                    "hanlin_organizer_dock_parity_unit_tests": ["directly modified: " + path],
+                })
+                self.assertNotIn(path, plan.no_impact_files)
+                self.assertIn("AI_HLYTests/OriginalSourceNonRegressionTests",
+                              plan.step_outputs["simulator_unit_filter"].split(","))
+                self.assertTrue(plan.step_outputs["run_simulator_unit"])
+                self.assertFalse(plan.step_outputs["run_full_validation"])
+
+    def test_original_source_fixture_helper_selects_its_existing_consumers(self) -> None:
+        path = "AI_HLYTests/OriginalSourceFixtures.swift"
+        plan = self.plan_files([path])
+        self.assertEqual(plan.affected_components, {
+            "original_source_fixture_test_helper": ["directly modified: " + path],
+        })
+        self.assertNotIn(path, plan.no_impact_files)
+        self.assertEqual(set(plan.step_outputs["simulator_unit_filter"].split(",")), {
+            "AI_HLYTests/OriginalSourceNonRegressionTests",
+            "AI_HLYTests/MasterScenarioSemanticAcceptanceTests",
+        })
+        self.assertTrue(plan.step_outputs["run_simulator_unit"])
+        self.assertFalse(plan.step_outputs["run_simulator_targeted_ui"])
+        self.assertFalse(plan.step_outputs["run_full_validation"])
+        self.assertFalse(plan.step_outputs["run_runtimecore_bundle"])
+        self.assertFalse(plan.step_outputs["run_device_build"])
+
+    def test_original_source_fixture_helper_keeps_the_exact_legacy_request(self) -> None:
+        selector = "AI_HLYUITests/HanlinExpoProductionE2ETests/testNativeLegacyWidgetWithHostTerminated"
+        plan = self.plan_files(["AI_HLYTests/OriginalSourceFixtures.swift"],
+                               exact_test_selector=selector,
+                               manual_modes={"simulator_e2e_only": True})
+        self.assertEqual(plan.step_outputs["simulator_ui_filter"], selector)
+        self.assertEqual(plan.step_outputs["simulator_unit_filter"], "")
+        self.assertEqual(plan.step_outputs["simulator_build_for_testing_args"],
+                         "-only-testing:" + selector)
+        self.assertTrue(plan.step_outputs["run_simulator_targeted_ui"])
+        self.assertFalse(plan.step_outputs["run_simulator_unit"])
+        self.assertFalse(plan.step_outputs["run_full_validation"])
+        self.assertFalse(plan.step_outputs["run_runtimecore_bundle"])
+
+    def test_unowned_source_fixture_helper_siblings_still_fail_closed(self) -> None:
+        selector = "AI_HLYUITests/HanlinExpoProductionE2ETests/testNativeLegacyWidgetWithHostTerminated"
+        for path in ("AI_HLYTests/OriginalSourceFixturesCopy.swift",
+                     "AI_HLYTests/Unreviewed/OriginalSourceFixtures.swift"):
+            for exact in (None, selector):
+                with self.subTest(path=path, exact=exact):
+                    with self.assertRaises(planner.UnmappedPathsError) as ctx:
+                        self.plan_files([path], exact_test_selector=exact)
+                    self.assertEqual(ctx.exception.unmapped_paths, [path])
+
     def test_native_api_template_config_uses_the_existing_expo_route(self) -> None:
         selector = "AI_HLYUITests/HanlinExpoNativeAPIIntegrationUITests/testExpoNativeAPIMountAndInteraction"
         plan = self.plan_files(["Fixtures/ExpoNativeAPIProbe/tsconfig.json"], exact_test_selector=selector)
@@ -180,6 +239,205 @@ class AffectedValidationPlannerTests(unittest.TestCase):
             exact_test_selector=exact_test_selector,
         )
 
+    def test_long_running_fixture_sources_use_the_original_split_owner(self) -> None:
+        paths = (
+            "Fixtures/ShortcutLongRunning/expo/App.tsx",
+            "Fixtures/ShortcutLongRunning/expo/hanlin.authoring.json",
+            "Fixtures/ShortcutLongRunning/expo/index.ts",
+            "Fixtures/ShortcutLongRunning/expo/package.json",
+            "Fixtures/ShortcutLongRunning/expo/proof.ts",
+            "Fixtures/ShortcutLongRunning/expo/script.json",
+            "Fixtures/ShortcutLongRunning/expo/tsconfig.json",
+            "Fixtures/ShortcutLongRunning/nativescript/hanlin.authoring.json",
+            "Fixtures/ShortcutLongRunning/nativescript/index.ts",
+            "Fixtures/ShortcutLongRunning/nativescript/package.json",
+            "Fixtures/ShortcutLongRunning/nativescript/proof.ts",
+            "Fixtures/ShortcutLongRunning/nativescript/script.json",
+            "Fixtures/ShortcutLongRunning/nativescript/tsconfig.json",
+        )
+        for path in paths:
+            with self.subTest(path=path):
+                plan = self.plan_files([path])
+                self.assertEqual(plan.affected_components, {
+                    "canonical_product_split": ["directly modified: " + path],
+                })
+                self.assertNotIn(path, plan.no_impact_files)
+                self.assertTrue(plan.step_outputs["run_simulator_unit"])
+                self.assertEqual(set(plan.step_outputs["simulator_unit_filter"].split(",")), {
+                    "AI_HLYTests/HanlinAppSplitOriginTests",
+                    "AI_HLYTests/HanlinAppAgentSessionOwnerTests",
+                })
+                self.assertFalse(plan.step_outputs["run_simulator_targeted_ui"])
+                self.assertEqual(plan.step_outputs["simulator_ui_filter"], "")
+                self.assertFalse(plan.step_outputs["run_full_validation"])
+                self.assertFalse(plan.step_outputs["run_runtimecore_bundle"])
+                self.assertFalse(plan.step_outputs["run_device_build"])
+
+    def test_unreviewed_long_running_fixture_siblings_still_fail_closed(self) -> None:
+        for path in ("Fixtures/ShortcutLongRunning/expo/unreviewed-driver.ts",
+                     "Fixtures/ShortcutLongRunning/nativescript/unreviewed.json",
+                     "Fixtures/ShortcutLongRunning/unreviewed/proof.ts"):
+            with self.subTest(path=path), self.assertRaises(planner.UnmappedPathsError) as ctx:
+                self.plan_files([path])
+            self.assertEqual(ctx.exception.unmapped_paths, [path])
+
+    def test_appearance_fixtures_have_exact_owner_without_unreviewed_siblings(self) -> None:
+        for path in (
+            "Fixtures/WidgetAppearance/expo/script.json",
+            "Fixtures/WidgetAppearance/expo/widget.jsx",
+            "Fixtures/WidgetAppearance/scriptwidget/script.json",
+            "Fixtures/WidgetAppearance/scriptwidget/widget.jsx",
+            "Fixtures/WidgetAppearance/assets/appearance-reference.png",
+        ):
+            with self.subTest(path=path):
+                plan = self.plan_files([path])
+                self.assertEqual(plan.affected_components, {
+                    "canonical_product_split": ["directly modified: " + path],
+                })
+                self.assertEqual(set(plan.step_outputs["simulator_unit_filter"].split(",")), {
+                    "AI_HLYTests/HanlinAppSplitOriginTests", "AI_HLYTests/HanlinAppAgentSessionOwnerTests",
+                })
+                self.assertFalse(plan.step_outputs["run_simulator_targeted_ui"])
+                self.assertFalse(plan.step_outputs["run_full_validation"])
+                self.assertFalse(plan.step_outputs["run_runtimecore_bundle"])
+        for path in (
+            "Fixtures/WidgetAppearance/expo/unreviewed.jsx",
+            "Fixtures/WidgetAppearance/scriptwidget/nested/widget.jsx",
+            "Fixtures/WidgetAppearance/assets/unreviewed.png",
+        ):
+            with self.subTest(path=path), self.assertRaises(planner.UnmappedPathsError) as ctx:
+                self.plan_files([path])
+            self.assertEqual(ctx.exception.unmapped_paths, [path])
+
+    def test_nativescript_appearance_authoring_has_exact_owner(self) -> None:
+        for path in (
+            "Fixtures/WidgetAppearance/nativescript/assets/appearance-reference.png",
+            "Fixtures/WidgetAppearance/nativescript/hanlin.authoring.json",
+            "Fixtures/WidgetAppearance/nativescript/index.ts",
+            "Fixtures/WidgetAppearance/nativescript/package.json",
+            "Fixtures/WidgetAppearance/nativescript/script.json",
+            "Fixtures/WidgetAppearance/nativescript/tsconfig.json",
+            "Fixtures/WidgetAppearance/nativescript/widget.jsx",
+        ):
+            with self.subTest(path=path):
+                plan = self.plan_files([path])
+                self.assertEqual(plan.affected_components, {
+                    "canonical_product_split": ["directly modified: " + path],
+                })
+                self.assertEqual(set(plan.step_outputs["simulator_unit_filter"].split(",")), {
+                    "AI_HLYTests/HanlinAppSplitOriginTests", "AI_HLYTests/HanlinAppAgentSessionOwnerTests",
+                })
+                self.assertFalse(plan.step_outputs["run_simulator_targeted_ui"])
+                self.assertFalse(plan.step_outputs["run_full_validation"])
+                self.assertFalse(plan.step_outputs["run_runtimecore_bundle"])
+        for path in (
+            "Fixtures/WidgetAppearance/nativescript/unreviewed.ts",
+            "Fixtures/WidgetAppearance/nativescript/nested/widget.jsx",
+            "Fixtures/WidgetAppearance/nativescript/assets/unreviewed.png",
+        ):
+            with self.subTest(path=path), self.assertRaises(planner.UnmappedPathsError) as ctx:
+                self.plan_files([path])
+            self.assertEqual(ctx.exception.unmapped_paths, [path])
+
+    def test_component_fixture_has_exact_original_owner_without_unreviewed_siblings(self) -> None:
+        for path in ("Fixtures/WidgetComponents/script.json", "Fixtures/WidgetComponents/widget.jsx"):
+            with self.subTest(path=path):
+                plan = self.plan_files([path])
+                self.assertEqual(plan.affected_components, {
+                    "canonical_product_split": ["directly modified: " + path],
+                })
+                self.assertEqual(set(plan.step_outputs["simulator_unit_filter"].split(",")), {
+                    "AI_HLYTests/HanlinAppSplitOriginTests", "AI_HLYTests/HanlinAppAgentSessionOwnerTests",
+                })
+                self.assertFalse(plan.step_outputs["run_simulator_targeted_ui"])
+                self.assertFalse(plan.step_outputs["run_full_validation"])
+                self.assertFalse(plan.step_outputs["run_runtimecore_bundle"])
+        for path in ("Fixtures/WidgetComponents/unreviewed.jsx", "Fixtures/WidgetComponents/nested/widget.jsx"):
+            with self.subTest(path=path), self.assertRaises(planner.UnmappedPathsError) as ctx:
+                self.plan_files([path])
+            self.assertEqual(ctx.exception.unmapped_paths, [path])
+
+    def test_live_activity_lifecycle_fixtures_use_exact_split_ownership(self) -> None:
+        paths = (
+            "Fixtures/LiveActivityLifecycle/expo/App.tsx",
+            "Fixtures/LiveActivityLifecycle/expo/hanlin.authoring.json",
+            "Fixtures/LiveActivityLifecycle/expo/index.ts",
+            "Fixtures/LiveActivityLifecycle/expo/package.json",
+            "Fixtures/LiveActivityLifecycle/expo/script.json",
+            "Fixtures/LiveActivityLifecycle/expo/tsconfig.json",
+            "Fixtures/LiveActivityLifecycle/nativescript/hanlin.authoring.json",
+            "Fixtures/LiveActivityLifecycle/nativescript/index.ts",
+            "Fixtures/LiveActivityLifecycle/nativescript/package.json",
+            "Fixtures/LiveActivityLifecycle/nativescript/script.json",
+            "Fixtures/LiveActivityLifecycle/nativescript/tsconfig.json",
+            "Fixtures/LiveActivityLifecycle/nativescript/widget.jsx",
+        )
+        for path in paths:
+            with self.subTest(path=path):
+                plan = self.plan_files([path])
+                self.assertEqual(plan.affected_components, {
+                    "canonical_product_split": ["directly modified: " + path],
+                })
+                self.assertNotIn(path, plan.no_impact_files)
+                self.assertTrue(plan.step_outputs["run_simulator_unit"])
+                self.assertEqual(set(plan.step_outputs["simulator_unit_filter"].split(",")), {
+                    "AI_HLYTests/HanlinAppSplitOriginTests",
+                    "AI_HLYTests/HanlinAppAgentSessionOwnerTests",
+                })
+                self.assertFalse(plan.step_outputs["run_simulator_targeted_ui"])
+                self.assertEqual(plan.step_outputs["simulator_ui_filter"], "")
+                self.assertFalse(plan.step_outputs["run_full_validation"])
+                self.assertFalse(plan.step_outputs["run_runtimecore_bundle"])
+                self.assertFalse(plan.step_outputs["run_device_build"])
+        for path in ("Fixtures/LiveActivityLifecycle/expo/unreviewed-driver.ts",
+                     "Fixtures/LiveActivityLifecycle/nativescript/unreviewed.json",
+                     "Fixtures/LiveActivityLifecycle/unreviewed/index.ts"):
+            with self.subTest(path=path), self.assertRaises(planner.UnmappedPathsError) as ctx:
+                self.plan_files([path])
+            self.assertEqual(ctx.exception.unmapped_paths, [path])
+
+    def test_native_list_fixture_inputs_use_the_original_split_owner(self) -> None:
+        paths = (
+            "Fixtures/ShortcutNativeLists/expo/App.tsx",
+            "Fixtures/ShortcutNativeLists/expo/hanlin.authoring.json",
+            "Fixtures/ShortcutNativeLists/expo/index.ts",
+            "Fixtures/ShortcutNativeLists/expo/package.json",
+            "Fixtures/ShortcutNativeLists/expo/proof.ts",
+            "Fixtures/ShortcutNativeLists/expo/script.json",
+            "Fixtures/ShortcutNativeLists/expo/tsconfig.json",
+            "Fixtures/ShortcutNativeLists/nativescript/hanlin.authoring.json",
+            "Fixtures/ShortcutNativeLists/nativescript/index.ts",
+            "Fixtures/ShortcutNativeLists/nativescript/package.json",
+            "Fixtures/ShortcutNativeLists/nativescript/proof.ts",
+            "Fixtures/ShortcutNativeLists/nativescript/script.json",
+            "Fixtures/ShortcutNativeLists/nativescript/tsconfig.json",
+        )
+        for path in paths:
+            with self.subTest(path=path):
+                plan = self.plan_files([path])
+                self.assertEqual(plan.affected_components, {
+                    "canonical_product_split": ["directly modified: " + path],
+                })
+                self.assertNotIn(path, plan.no_impact_files)
+                self.assertTrue(plan.step_outputs["run_simulator_unit"])
+                self.assertEqual(set(plan.step_outputs["simulator_unit_filter"].split(",")), {
+                    "AI_HLYTests/HanlinAppSplitOriginTests",
+                    "AI_HLYTests/HanlinAppAgentSessionOwnerTests",
+                })
+                self.assertFalse(plan.step_outputs["run_simulator_targeted_ui"])
+                self.assertEqual(plan.step_outputs["simulator_ui_filter"], "")
+                self.assertFalse(plan.step_outputs["run_full_validation"])
+                self.assertFalse(plan.step_outputs["run_runtimecore_bundle"])
+                self.assertFalse(plan.step_outputs["run_device_build"])
+
+    def test_unreviewed_native_list_fixture_siblings_still_fail_closed(self) -> None:
+        for path in ("Fixtures/ShortcutNativeLists/expo/unreviewed-driver.ts",
+                     "Fixtures/ShortcutNativeLists/nativescript/unreviewed.json",
+                     "Fixtures/ShortcutNativeLists/unreviewed/proof.ts"):
+            with self.subTest(path=path), self.assertRaises(planner.UnmappedPathsError) as ctx:
+                self.plan_files([path])
+            self.assertEqual(ctx.exception.unmapped_paths, [path])
+
     def test_system_surface_sources_use_the_original_split_owner(self) -> None:
         paths = (
             "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
@@ -210,6 +468,58 @@ class AffectedValidationPlannerTests(unittest.TestCase):
     def test_unreviewed_system_surface_source_still_fails_closed(self) -> None:
         for path in ("Fixtures/HostActionSurfaces/expo/unreviewed-driver.ts",
                      "AI_HLYUITests/UnreviewedSystemSurfaceUITests.swift"):
+            with self.subTest(path=path), self.assertRaises(planner.UnmappedPathsError) as ctx:
+                self.plan_files([path])
+            self.assertEqual(ctx.exception.unmapped_paths, [path])
+
+    def test_original_widget_native_primitives_route_actual_consumers_and_packaging(self) -> None:
+        prefix = "Packages/HanlinExpoWidgetSubset/"
+        paths = (
+            "Package.swift",
+            "Sources/HanlinExpoWidgetSubset/DictionaryContext.swift",
+            "Sources/HanlinExpoWidgetSubset/ExpoUI/Modifiers/ViewModifierRegistry.swift",
+            "Sources/HanlinExpoWidgetSubset/ExpoUI/Modifiers/GlassEffectModifier.swift",
+            "Sources/HanlinExpoWidgetSubset/ExpoUI/Modifiers/HingeObservationModifiers.swift",
+        )
+        for relative in paths:
+            with self.subTest(path=relative):
+                path = prefix + relative
+                plan = self.plan_files([path])
+                self.assertIn("original_widget_native_primitives", plan.affected_components)
+                self.assertNotIn(path, plan.no_impact_files)
+                expected_units = {
+                    "AI_HLYTests/HanlinNativeWidgetRendererTests",
+                    "AI_HLYTests/HanlinOriginalExpoWidgetTests",
+                }
+                if relative == "Package.swift":
+                    # Preserve the independent canonical application-SDK manifest
+                    # owner as well as adding the original native widget consumers.
+                    original_mapping = json.loads(json.dumps(self.mapping_config))
+                    del original_mapping["components"]["original_widget_native_primitives"]
+                    original = planner.plan_affected_validation(
+                        mapping_config=original_mapping, changed_files=[path],
+                        base_sha="abc123", head_sha="def456", event_name="workflow_dispatch",
+                    )
+                    expected_units.update(filter(None, original.step_outputs["simulator_unit_filter"].split(",")))
+                    self.assertEqual(plan.step_outputs["run_simulator_smoke_launch"],
+                                     original.step_outputs["run_simulator_smoke_launch"])
+                self.assertEqual(set(plan.step_outputs["simulator_unit_filter"].split(",")), expected_units)
+                self.assertEqual(plan.step_outputs["simulator_ui_filter"],
+                                 "AI_HLYUITests/HanlinExpoProductionE2ETests/testNativeExpoWidgetSourceActionsWithHostTerminated")
+                for flag in ("run_simulator_unit", "run_simulator_targeted_ui", "stage_scriptui_fixtures",
+                             "run_runtimecore_host", "run_device_build", "run_ipa_packaging"):
+                    self.assertTrue(plan.step_outputs[flag], flag)
+                self.assertEqual(plan.step_outputs["simulator_configuration"], "Release")
+                self.assertFalse(plan.step_outputs["run_full_validation"])
+                self.assertFalse(plan.step_outputs["run_platform_contracts"])
+                self.assertFalse(plan.step_outputs["run_runtimecore_bundle"])
+
+    def test_unowned_widget_native_sibling_still_fails_closed(self) -> None:
+        for path in (
+            "Packages/HanlinExpoWidgetSubset/Sources/UnreviewedSibling/Widget.swift",
+            "Packages/HanlinExpoWidgetSubset/Unreviewed.swift",
+            "Packages/HanlinExpoWidgetSubsetSibling/Sources/HanlinExpoWidgetSubset/Widget.swift",
+        ):
             with self.subTest(path=path), self.assertRaises(planner.UnmappedPathsError) as ctx:
                 self.plan_files([path])
             self.assertEqual(ctx.exception.unmapped_paths, [path])

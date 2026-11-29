@@ -1,0 +1,170 @@
+{
+  "children": 0,
+  "compiler": 0,
+  "diagnostics": {
+    "firstVerifier": "hreq_28f4046a21524ae4",
+    "issue": "Git 100644 denotes nonexecutable tracked mode, not exact local custody permissions; Mini protected source files use0600. Corrected only verifier to compare executable bit while SDK explicit physical permission remains exact.",
+    "secondIssue": "Evidence rows do not declare Git modes; validate regular-file/hash without inventing a mode requirement",
+    "secondVerifier": "hreq_4700016b25664963",
+    "sourceMutation": false,
+    "thirdIssue": "Derived metadata inverse binds candidate4053-byte preimage and original offset names; corrected verifier to choose declared exact preimage and field schema",
+    "thirdVerifier": "hreq_b7491a3f141d4748"
+  },
+  "exactCandidateEndpoint": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+  "exactCurrentEndpoint": "025bb01c6fc83bb62616999e59525dc0285600ab",
+  "generatedMetadata": "SOURCE_DERIVED_NOT_EXECUTED; authentic generator/fixtures/native/current Host gates remain pending",
+  "indexedBodies": 102,
+  "indexedBytes": 5691840,
+  "miniFullInverses": [
+    {
+      "afterGit": "04f06533142fa5b9b170d3c786e4cbb8404ab8ce",
+      "pairs": [
+        {
+          "beforeGit": "47ff782e61665871b1a19288bf59153404f37a30",
+          "operations": 19,
+          "role": "mini"
+        },
+        {
+          "beforeGit": "0c7326e1f9e4dbbb0571252962d269188de9d439",
+          "operations": 1,
+          "role": "sdk"
+        }
+      ],
+      "path": "Packages/HanlinExpoWidgetSubset/Sources/HanlinExpoWidgetSubset/ExpoUI/Modifiers/ViewModifierRegistry.swift"
+    },
+    {
+      "afterGit": "a93242c58b0beeb0e1e9d4c0ee8aa1a571536739",
+      "pairs": [
+        {
+          "beforeGit": "51297b80c9e25f78b82e29d09967cf0391e9fde3",
+          "operations": 8,
+          "role": "mini"
+        },
+        {
+          "beforeGit": "aef98eabcde7ed0b81439ed739de87518499d7de",
+          "operations": 2,
+          "role": "sdk"
+        }
+      ],
+      "path": "Packages/HanlinExpoWidgetSubset/Sources/HanlinExpoWidgetSubset/DictionaryContext.swift"
+    },
+    {
+      "afterGit": "ec00f3bff6cf957d5ce8a79018f839b8910dca7d",
+      "pairs": [
+        {
+          "beforeGit": "679d7518d96a89d8d0565fe41429b319fc027519",
+          "operations": 9,
+          "role": "mini"
+        },
+        {
+          "beforeGit": "fa3ea3903c1650dbef0ea278bf9bbea4c2b5dfa4",
+          "operations": 3,
+          "role": "sdk"
+        }
+      ],
+      "path": "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinScriptingWidgets.swift"
+    },
+    {
+      "afterGit": "d01e5a5220363fb5b3bcee2fb5086d7b2f9c6a17",
+      "pairs": [
+        {
+          "beforeGit": "bb0ef70f0fdbe04b3e478168293242339274568f",
+          "operations": 12,
+          "role": "mini"
+        },
+        {
+          "beforeGit": "eca0f05f53e0f253154904efd4c1e350a34f00ec",
+          "operations": 1,
+          "role": "sdk"
+        }
+      ],
+      "path": "AI_HLY.xcodeproj/project.pbxproj"
+    },
+    {
+      "afterGit": "1d7fe52f83b561f6db164634fe426ef85c44942e",
+      "pairs": [
+        {
+          "beforeGit": "a798eeb5bd1f045344dc411aca16d0098308bc62",
+          "operations": 1,
+          "role": "mini"
+        },
+        {
+          "beforeGit": "cb2584f318f3577473cc36d0797e7fd9e6327eb6",
+          "operations": 18,
+          "role": "sdk"
+        }
+      ],
+      "path": "Scripts/Audit/audit_miniapp_reachability.py"
+    },
+    {
+      "afterGit": "bb790898cd080af0e0daef14a49262023bd746f3",
+      "pairs": [
+        {
+          "beforeGit": "566d5a47a009eb728066d6efedf8fd8f04294090",
+          "operations": 7,
+          "role": "mini"
+        },
+        {
+          "beforeGit": "c7288c09587df1cbbfd43ebc81e37f2ae1ea08b5",
+          "operations": 23,
+          "role": "sdk"
+        }
+      ],
+      "path": ".github/workflows/validate-app-split.yml"
+    },
+    {
+      "afterGit": "f6f427669e0a90004462f1deb59b1999a07ba62e",
+      "pairs": [
+        {
+          "beforeGit": "24de3a6c039eb270044d792d022e7bc0fb157d65",
+          "operations": 37,
+          "role": "mini"
+        },
+        {
+          "beforeGit": "19ee1c1100ab6200aea9817b65fcc3c5d0d866a2",
+          "operations": 163,
+          "role": "sdk"
+        }
+      ],
+      "path": "docs/widget-engines/UPSTREAM_SOURCE_MANIFEST.json"
+    }
+  ],
+  "packets": [
+    {
+      "indexSHA256": "5a959c41a45ea064b8d2954883bd96aa7c702fefa6544e86a2a78d32bdff862b",
+      "indexedBodies": 45,
+      "root": "/Users/m1/builds/pinkha-hanlin-pr23-sdk-source-review-20261129-1"
+    },
+    {
+      "indexSHA256": "998c04cd43f6acd1a7682a1d1fcdf093df72cfd0bfcd86053101ac7d4304bd39",
+      "indexedBodies": 57,
+      "root": "/Users/m1/builds/pinkha-hanlin-pr23-mini-source-review-20261129-1"
+    }
+  ],
+  "sdkFullInverses": [
+    {
+      "beforeRole": "current",
+      "fullInverseOperations": 9,
+      "path": "Package.swift",
+      "wholeAfterGit": "d9f0cf0fa707df8c56216e5d18fb9854307c601b",
+      "wholeBeforeGit": "a1bc04f1ad9c03f86ef43ea1f39277da68fcc2ef"
+    },
+    {
+      "beforeRole": "current",
+      "fullInverseOperations": 31,
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "wholeAfterGit": "bba88dc040c1bfc3f985d254498613b7022a00c6",
+      "wholeBeforeGit": "c1957f744b73e93b5510b1ce55d73efb94e3cc8d"
+    },
+    {
+      "beforeRole": "candidate",
+      "fullInverseOperations": 2,
+      "path": "docs/agent-sdk/unified-package-manifest.json",
+      "wholeAfterGit": "b614923526756dc8166872b2252223d98bb139cf",
+      "wholeBeforeGit": "d3ad3d6f9853d389628ba28bac642e10eec12e21"
+    }
+  ],
+  "sourceMapSHA256": "dd4e0484ac0b009dbebc21e90f24490084465fd94aeb12dcfa772a7b487501ff",
+  "status": "PASS_ROOT_FULL_SOURCE_PACKET_IDENTITIES_AND_INVERSES",
+  "tests": 0
+}

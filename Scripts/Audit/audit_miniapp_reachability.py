@@ -122,7 +122,7 @@ def build() -> dict:
     ref("translationAction", "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinExtensionNodeView.swift", "private var scriptActionIntent: HanlinInvokeScriptActionIntent?")
     ref("widgetBundle", "HanlinScriptingWidgets/HanlinScriptingWidgets.swift", "struct HanlinScriptingWidgetBundle")
     ref("widgetCallback", "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetActionExecutor.swift", "public static func perform(")
-    ref("widgetIntent", "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGenericWidgetActionIntent.swift", "public func perform()")
+    ref("widgetIntent", "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGenericWidgetActionIntent.swift", "public struct HanlinWidgetExtensionActionIntent: AppIntent")
     ref("widgetHostDeclaration", "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinWidgetProgram.swift", "public struct HanlinWidgetHostAction")
     ref("widgetHostCompiler", "Packages/HanlinPlatform/Sources/HanlinWidgetCompiler/HanlinWidgetCompiler.swift", "public static func validateHostActionTargets(")
     ref("widgetHostExecutor", "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetHostAction.swift", "public enum HanlinWidgetHostActionExecutor")

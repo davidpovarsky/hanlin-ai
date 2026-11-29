@@ -1,0 +1,17 @@
+{
+  "status": "EXACT_CONTACTS_NESTED_DENY_LEAF_SOURCE_APPROVED",
+  "base": "e80fec2df24c7f6b034bd3cb5fe9e4773130aa0f",
+  "candidateSHA256": "f699f43ef89c35531bad4f7fc20d2b7990f97abc00210b0064d898276345fc5b",
+  "candidateManifestSHA256": "b004be348342c4c65148596361715470836cad7309a4ae6085e52b6b3f066790",
+  "verifiedCandidateAndTerminalPayloads": 22,
+  "changedHelper": "tapRunMiniAppAction",
+  "unchangedFunctions": 216,
+  "all52TestBodiesExact": true,
+  "wholeFileForwardInverseExact": true,
+  "review": "One matching control or exactly observed same-frame parent/direct-leaf pair; retains exact staged alert/title/body and deny identifier/label, enabled/hittable and all original waits; rejects distinct candidates. Does not grant Contacts or fall back to Continue.",
+  "evidenceLimit": "Current cb31 trace proves deny.count != 1; separate same-OS System first-stage AX proves nested pair. No current first-stage AX was retained.",
+  "migrationApplies": "savedShortcutMigration -> createMigrationJSONShortcut -> tapRunMiniAppAction",
+  "authorization": "Seal isolated source and frozen proof. Root later composes with Share/Translation and regenerated reachability docs, then exact Apple qualification before original native acceptance.",
+  "nativeOrCompilerExecutedByReview": false,
+  "reviewedAt": "2026-11-28T18:53:46.031871+00:00"
+}

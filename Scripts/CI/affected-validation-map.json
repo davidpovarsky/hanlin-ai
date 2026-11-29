@@ -213,6 +213,20 @@
       ],
       "consumers": []
     },
+    "original_source_fixture_test_helper": {
+      "description": "Build-bound original source fixture reader shared by the existing source-parity and FINAL12 tests",
+      "patterns": [
+        "AI_HLYTests/OriginalSourceFixtures.swift"
+      ],
+      "direct_validation_groups": [
+        "app_unit_tests"
+      ],
+      "unit_suites": [
+        "AI_HLYTests/OriginalSourceNonRegressionTests",
+        "AI_HLYTests/MasterScenarioSemanticAcceptanceTests"
+      ],
+      "consumers": []
+    },
     "master_scenario_semantic_acceptance_tests": {
       "description": "Master scenario semantic acceptance tests",
       "patterns": [
@@ -968,7 +982,10 @@
       "patterns": [
         "AI_HLYTests/HanlinOrganizerDockParityTests.swift",
         "AI_HLYTests/NativeComposerLineSizingTests.swift",
-        "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2.json"
+        "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2.json",
+        "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_TRANSITION_467cfcab.json",
+        "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_TRANSITION_b8fbe35c.json",
+        "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_TRANSITION_8afb193e.json"
       ],
       "direct_validation_groups": [
         "app_unit_tests"
@@ -1685,6 +1702,58 @@
         "Fixtures/HostActionSurfaces/nativescript/index.ts",
         "Fixtures/HostActionSurfaces/nativescript/package.json",
         "Fixtures/HostActionSurfaces/nativescript/proof.ts",
+        "Fixtures/LiveActivityLifecycle/expo/App.tsx",
+        "Fixtures/LiveActivityLifecycle/expo/hanlin.authoring.json",
+        "Fixtures/LiveActivityLifecycle/expo/index.ts",
+        "Fixtures/LiveActivityLifecycle/expo/package.json",
+        "Fixtures/LiveActivityLifecycle/expo/script.json",
+        "Fixtures/LiveActivityLifecycle/expo/tsconfig.json",
+        "Fixtures/LiveActivityLifecycle/nativescript/hanlin.authoring.json",
+        "Fixtures/LiveActivityLifecycle/nativescript/index.ts",
+        "Fixtures/LiveActivityLifecycle/nativescript/package.json",
+        "Fixtures/LiveActivityLifecycle/nativescript/script.json",
+        "Fixtures/LiveActivityLifecycle/nativescript/tsconfig.json",
+        "Fixtures/LiveActivityLifecycle/nativescript/widget.jsx",
+        "Fixtures/ShortcutLongRunning/expo/App.tsx",
+        "Fixtures/ShortcutLongRunning/expo/hanlin.authoring.json",
+        "Fixtures/ShortcutLongRunning/expo/index.ts",
+        "Fixtures/ShortcutLongRunning/expo/package.json",
+        "Fixtures/ShortcutLongRunning/expo/proof.ts",
+        "Fixtures/ShortcutLongRunning/expo/script.json",
+        "Fixtures/ShortcutLongRunning/expo/tsconfig.json",
+        "Fixtures/ShortcutLongRunning/nativescript/hanlin.authoring.json",
+        "Fixtures/ShortcutLongRunning/nativescript/index.ts",
+        "Fixtures/ShortcutLongRunning/nativescript/package.json",
+        "Fixtures/ShortcutLongRunning/nativescript/proof.ts",
+        "Fixtures/ShortcutLongRunning/nativescript/script.json",
+        "Fixtures/ShortcutLongRunning/nativescript/tsconfig.json",
+        "Fixtures/ShortcutNativeLists/expo/App.tsx",
+        "Fixtures/ShortcutNativeLists/expo/hanlin.authoring.json",
+        "Fixtures/ShortcutNativeLists/expo/index.ts",
+        "Fixtures/ShortcutNativeLists/expo/package.json",
+        "Fixtures/ShortcutNativeLists/expo/proof.ts",
+        "Fixtures/ShortcutNativeLists/expo/script.json",
+        "Fixtures/ShortcutNativeLists/expo/tsconfig.json",
+        "Fixtures/ShortcutNativeLists/nativescript/hanlin.authoring.json",
+        "Fixtures/ShortcutNativeLists/nativescript/index.ts",
+        "Fixtures/ShortcutNativeLists/nativescript/package.json",
+        "Fixtures/ShortcutNativeLists/nativescript/proof.ts",
+        "Fixtures/ShortcutNativeLists/nativescript/script.json",
+        "Fixtures/ShortcutNativeLists/nativescript/tsconfig.json",
+        "Fixtures/WidgetComponents/script.json",
+        "Fixtures/WidgetComponents/widget.jsx",
+        "Fixtures/WidgetAppearance/expo/script.json",
+        "Fixtures/WidgetAppearance/expo/widget.jsx",
+        "Fixtures/WidgetAppearance/scriptwidget/script.json",
+        "Fixtures/WidgetAppearance/scriptwidget/widget.jsx",
+        "Fixtures/WidgetAppearance/assets/appearance-reference.png",
+        "Fixtures/WidgetAppearance/nativescript/assets/appearance-reference.png",
+        "Fixtures/WidgetAppearance/nativescript/hanlin.authoring.json",
+        "Fixtures/WidgetAppearance/nativescript/index.ts",
+        "Fixtures/WidgetAppearance/nativescript/package.json",
+        "Fixtures/WidgetAppearance/nativescript/script.json",
+        "Fixtures/WidgetAppearance/nativescript/tsconfig.json",
+        "Fixtures/WidgetAppearance/nativescript/widget.jsx",
         "Packages/HanlinMiniAppsBridge/**",
         "HanlinMiniAppsExtensions/**"
       ],
@@ -1917,6 +1986,28 @@
       ],
       "prerequisites": [
         "runtimecore_host"
+      ],
+      "ui_suites": [
+        "AI_HLYUITests/HanlinExpoProductionE2ETests/testNativeExpoWidgetSourceActionsWithHostTerminated"
+      ],
+      "consumers": []
+    },
+    "original_widget_native_primitives": {
+      "description": "Original native SwiftUI primitives shared by original ExpoWidgets and prepared widgets; preserve native renderer/action consumers and packaged extension closure",
+      "patterns": [
+        "Packages/HanlinExpoWidgetSubset/Package.swift",
+        "Packages/HanlinExpoWidgetSubset/Sources/HanlinExpoWidgetSubset/**"
+      ],
+      "direct_validation_groups": [
+        "app_unit_tests",
+        "runtimecore_host",
+        "simulator_targeted_ui",
+        "device_build",
+        "ipa_packaging"
+      ],
+      "unit_suites": [
+        "AI_HLYTests/HanlinNativeWidgetRendererTests",
+        "AI_HLYTests/HanlinOriginalExpoWidgetTests"
       ],
       "ui_suites": [
         "AI_HLYUITests/HanlinExpoProductionE2ETests/testNativeExpoWidgetSourceActionsWithHostTerminated"

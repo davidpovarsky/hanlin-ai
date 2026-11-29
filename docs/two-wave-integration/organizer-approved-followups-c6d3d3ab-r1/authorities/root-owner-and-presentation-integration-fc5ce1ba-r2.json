@@ -1,0 +1,84 @@
+{
+  "at": "2026-11-28T11:09:15.123731+00:00",
+  "base": "fc5ce1bacffbf8b3cd206b83debfac406c0044ed",
+  "head": "9d4c4b0bb7f6a9b69e2d21023beb5151d5bb802e",
+  "tree": "64fbb78cf739987e9c2e26aa566b1f34093d53cb",
+  "branch": "codex/hanlin-two-wave-integration-20261126",
+  "publication": "NOT_YET; public and twelve running OS routes remain exactfc5",
+  "ownerSource": "0edf7784cdbd854bea0266a22f06f182974a4df1",
+  "ownerProof": "3d2692b3b16337e0fd4fec2d608bede9bc7636c1",
+  "presentationDonorSource": "f470dababcfa368236854fa64e7fb24149216696",
+  "presentationDonorProof": "2c325f468091935bbea854216e8ea1e45613f33f",
+  "integratedPresentationSource": "b8fbe35c424b7e43a6bf70b9f793e1637d8c9b54",
+  "integratedPresentationProof": "9d4c4b0bb7f6a9b69e2d21023beb5151d5bb802e",
+  "sourcePaths": [
+    "AI_HLYTests/HanlinAppAgentSessionOwnerTests.swift",
+    "AI_HLY/Services/ChatServices/APIManager.swift"
+  ],
+  "sourceBytesExactlyEqualReviewedCandidates": true,
+  "proofs": [
+    {
+      "commit": "3d2692b3b16337e0fd4fec2d608bede9bc7636c1",
+      "prefix": "docs/miniapp-sdk/evidence/owner-synthetic-stream-20261128",
+      "manifestSHA256": "7b0f48dd758ff0b1c5c08c36db84808168cf20a7194db3280723e2eb431fad83",
+      "payloads": 8,
+      "paths": [
+        "docs/miniapp-sdk/evidence/owner-synthetic-stream-20261128/MANIFEST.json",
+        "docs/miniapp-sdk/evidence/owner-synthetic-stream-20261128/README.md",
+        "docs/miniapp-sdk/evidence/owner-synthetic-stream-20261128/SOURCE_PROOF.json",
+        "docs/miniapp-sdk/evidence/owner-synthetic-stream-20261128/independent-mac-source-review.json",
+        "docs/miniapp-sdk/evidence/owner-synthetic-stream-20261128/independent-root-source-review.json",
+        "docs/miniapp-sdk/evidence/owner-synthetic-stream-20261128/native-owner-failure-evidence.json",
+        "docs/miniapp-sdk/evidence/owner-synthetic-stream-20261128/source-authorities.json",
+        "docs/miniapp-sdk/evidence/owner-synthetic-stream-20261128/source-qualification.json",
+        "docs/miniapp-sdk/evidence/owner-synthetic-stream-20261128/source.patch.gz"
+      ]
+    },
+    {
+      "commit": "2c325f468091935bbea854216e8ea1e45613f33f",
+      "prefix": "docs/two-wave-integration/20261128/fallback-error-presentation",
+      "manifestSHA256": "5ac991773aa1a4e05c35ed842607c06c9c3e5aa2c9a432ceacc96d96ce4c5c64",
+      "payloads": 7,
+      "paths": [
+        "docs/two-wave-integration/20261128/fallback-error-presentation/README.md",
+        "docs/two-wave-integration/20261128/fallback-error-presentation/actual-original-native-failure.json",
+        "docs/two-wave-integration/20261128/fallback-error-presentation/candidate-manifest.json",
+        "docs/two-wave-integration/20261128/fallback-error-presentation/independent-mac-review.json",
+        "docs/two-wave-integration/20261128/fallback-error-presentation/manifest.json",
+        "docs/two-wave-integration/20261128/fallback-error-presentation/source-binding.json",
+        "docs/two-wave-integration/20261128/fallback-error-presentation/source-qualification.json",
+        "docs/two-wave-integration/20261128/fallback-error-presentation/source.patch.gz"
+      ]
+    }
+  ],
+  "reviewHashes": [
+    "9329c43c878bb474086d20022326b793e4b52530bc671cecf0fcb6d9340b6f33",
+    "34026aa96ac76cc2218eecfe1e5b76393ac52ce4f3132ba5284d2cca42e7ddc1",
+    "1a70ede573ef9fbdf10839e606b0608f4c4122129d9bc2681ab3c0e6ddd345ac"
+  ],
+  "changedPaths": [
+    "AI_HLY/Services/ChatServices/APIManager.swift",
+    "AI_HLYTests/HanlinAppAgentSessionOwnerTests.swift",
+    "docs/miniapp-sdk/evidence/owner-synthetic-stream-20261128/MANIFEST.json",
+    "docs/miniapp-sdk/evidence/owner-synthetic-stream-20261128/README.md",
+    "docs/miniapp-sdk/evidence/owner-synthetic-stream-20261128/SOURCE_PROOF.json",
+    "docs/miniapp-sdk/evidence/owner-synthetic-stream-20261128/independent-mac-source-review.json",
+    "docs/miniapp-sdk/evidence/owner-synthetic-stream-20261128/independent-root-source-review.json",
+    "docs/miniapp-sdk/evidence/owner-synthetic-stream-20261128/native-owner-failure-evidence.json",
+    "docs/miniapp-sdk/evidence/owner-synthetic-stream-20261128/source-authorities.json",
+    "docs/miniapp-sdk/evidence/owner-synthetic-stream-20261128/source-qualification.json",
+    "docs/miniapp-sdk/evidence/owner-synthetic-stream-20261128/source.patch.gz",
+    "docs/two-wave-integration/20261128/fallback-error-presentation/README.md",
+    "docs/two-wave-integration/20261128/fallback-error-presentation/actual-original-native-failure.json",
+    "docs/two-wave-integration/20261128/fallback-error-presentation/candidate-manifest.json",
+    "docs/two-wave-integration/20261128/fallback-error-presentation/independent-mac-review.json",
+    "docs/two-wave-integration/20261128/fallback-error-presentation/manifest.json",
+    "docs/two-wave-integration/20261128/fallback-error-presentation/source-binding.json",
+    "docs/two-wave-integration/20261128/fallback-error-presentation/source-qualification.json",
+    "docs/two-wave-integration/20261128/fallback-error-presentation/source.patch.gz"
+  ],
+  "worktreeClean": true,
+  "testsRun": 0,
+  "nativeAcceptance": "NOT_RUN for these two repairs",
+  "remaining": "Await separate precise same-manager drain candidate, compose, then original CI once and native acceptance."
+}

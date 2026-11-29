@@ -1,0 +1,210 @@
+Test Case '-[AI_HLYUITests.HanlinEntrypointSystemSurfaceUITests testMiniAppsSystemAppearanceControlsExposeRestorableNativeBaseline]' started.
+    t =     0.02s Start Test at 2026-11-28 21:52:20.439
+objc[35906]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.lXAqED/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x1066b8310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.lXAqED/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1066ec398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     1.25s Set Up
+    t =     1.25s Getting device orientation
+    t =     1.26s Getting device orientation
+    t =     1.27s Pressing Home button
+    t =     1.91s Find the Application 'com.apple.springboard'
+    t =     3.01s Get all elements bound by index for: Elements matching predicate 'identifier == "dewey-search-field"'
+    t =     3.10s Get all elements bound by index for: Elements matching predicate 'identifier == "Home screen icons"'
+    t =     3.20s Checking existence of `Other (Element at index 0)`
+    t =     3.29s Find the Other (Element at index 0)
+    t =     3.42s Find the "Home screen icons" Other
+    t =     3.69s Find the "Home screen icons" Other
+    t =     3.82s Get all elements bound by index for: Elements matching predicate 'identifier == "Page control"'
+    t =     3.98s Checking existence of `PageIndicator (Element at index 0)`
+    t =     4.12s Find the PageIndicator (Element at index 0)
+    t =     4.27s Find the "Page control" PageIndicator
+    t =     4.38s Find the "Page control" PageIndicator
+    t =     4.48s Find the Application 'com.apple.springboard'
+    t =     4.57s Find the "Page control" PageIndicator
+    t =     4.73s Find the "Page control" PageIndicator
+    t =     4.88s Get all elements bound by index for: Elements matching predicate 'label == "Hanlin MiniApps"'
+    t =     5.06s Checking existence of `Icon (Element at index 0)`
+    t =     5.21s Find the Icon (Element at index 0)
+    t =     5.51s Swipe left Application 'com.apple.springboard'
+    t =     5.51s     Wait for com.apple.springboard to idle
+    t =     5.52s     Find the Application 'com.apple.springboard'
+    t =     5.64s     Check for interrupting elements affecting " " Application
+    t =     5.78s     Synthesize event
+    t =     6.32s     Wait for com.apple.springboard to idle
+    t =     6.47s Find the Application 'com.apple.springboard'
+    t =     6.53s Get all elements bound by index for: Elements matching predicate 'identifier == "dewey-search-field"'
+    t =     6.59s Get all elements bound by index for: Elements matching predicate 'identifier == "Home screen icons"'
+    t =     6.66s Checking existence of `Other (Element at index 0)`
+    t =     6.72s Find the Other (Element at index 0)
+    t =     6.79s Find the "Home screen icons" Other
+    t =     6.85s Find the "Home screen icons" Other
+    t =     6.91s Get all elements bound by index for: Elements matching predicate 'identifier == "Page control"'
+    t =     6.97s Checking existence of `PageIndicator (Element at index 0)`
+    t =     7.03s Find the PageIndicator (Element at index 0)
+    t =     7.14s Find the "Page control" PageIndicator
+    t =     7.25s Find the "Page control" PageIndicator
+    t =     7.35s Find the Application 'com.apple.springboard'
+    t =     7.43s Find the "Page control" PageIndicator
+    t =     7.54s Find the "Page control" PageIndicator
+    t =     7.61s Get all elements bound by index for: Elements matching predicate 'label == "Hanlin MiniApps"'
+    t =     7.72s Checking existence of `Icon (Element at index 0)`
+    t =     7.81s Find the Icon (Element at index 0)
+    t =     7.91s Find the "Hanlin MiniApps" Icon
+    t =     8.02s Find the "Hanlin MiniApps" Icon
+    t =     8.10s Find the Application 'com.apple.springboard'
+    t =     8.18s Find the "Hanlin MiniApps" Icon
+    t =     8.29s Find the "Hanlin MiniApps" Icon
+    t =     8.38s Requesting snapshot of accessibility hierarchy for app with pid 62305
+    t =     9.08s Requesting snapshot of accessibility hierarchy for app with pid 62305
+    t =     9.28s Added attachment named 'appearance-home-baseline-accessibility'
+    t =     9.70s Added attachment named 'appearance-home-baseline'
+    t =     9.71s Requesting snapshot of accessibility hierarchy for app with pid 62305
+    t =    10.44s Requesting snapshot of accessibility hierarchy for app with pid 62305
+    t =    10.60s Find the Application 'com.apple.springboard'
+    t =    10.67s Find the Application 'com.apple.springboard'
+    t =    10.83s Getting device orientation
+    t =    10.87s Added attachment named 'appearance-home-baseline-nodes'
+    t =    10.88s Get number of matches for: Elements matching predicate '"Home screen icons" IN identifiers'
+    t =    10.97s Get all elements bound by index for: Elements matching predicate '"Home screen icons" IN identifiers'
+    t =    11.06s Checking existence of `"Home screen icons" Other`
+    t =    11.12s Find the "Home screen icons" Other
+    t =    11.22s Find the "Home screen icons" Other
+    t =    11.30s Find the "Home screen icons" Other
+    t =    11.37s Find the Application 'com.apple.springboard'
+    t =    11.42s Find the "Home screen icons" Other
+    t =    11.50s Get all elements bound by index for: Elements matching predicate '"Home screen icons" IN identifiers'
+    t =    11.56s Checking existence of `"Home screen icons" Other`
+    t =    11.63s Find the "Home screen icons" Other
+    t =    11.71s Find the "Home screen icons" Other
+    t =    11.79s Find the "Home screen icons" Other
+    t =    11.87s Find the Application 'com.apple.springboard'
+    t =    11.93s Find the "Home screen icons" Other
+    t =    12.01s Find the "Home screen icons" Other
+    t =    12.11s Find the "Home screen icons" Other
+    t =    12.20s Find the "Home screen icons" Other
+    t =    12.27s Find the "Home screen icons" Other
+    t =    12.36s Find the "Home screen icons" Other
+    t =    12.44s Find the "Home screen icons" Other
+    t =    12.51s Find the Application 'com.apple.springboard'
+    t =    12.57s Find the "Home screen icons" Other
+    t =    12.71s Press "Home screen icons" Other[0.50, 0.60] for 1.2 seconds
+    t =    12.71s     Wait for com.apple.springboard to idle
+    t =    12.71s     Find the "Home screen icons" Other
+    t =    12.79s     Check for interrupting elements affecting "Home screen icons" Other
+    t =    12.88s     Synthesize event
+    t =    12.88s         Find the "Home screen icons" Other
+    t =    12.95s         Find the "Home screen icons" Other
+    t =    13.03s         Find the "Home screen icons" Other
+    t =    14.76s     Wait for com.apple.springboard to idle
+    t =    14.80s Waiting 15.0s for Button (First Match) to exist
+
+    t =    15.80s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    15.81s         Checking existence of `Button (First Match)`
+    t =    15.93s Get number of matches for: Elements matching predicate 'label == "Edit"'
+    t =    16.10s Get all elements bound by index for: Elements matching predicate 'label == "Edit"'
+    t =    16.27s Checking existence of `Button (Element at index 0)`
+    t =    16.37s Find the Button (Element at index 0)
+    t =    16.58s Find the "Edit" Button
+    t =    16.71s Find the "Edit" Button
+    t =    16.92s Find the Application 'com.apple.springboard'
+    t =    17.05s Find the "Edit" Button
+    t =    17.18s Get all elements bound by index for: Elements matching predicate 'label == "Edit"'
+    t =    17.26s Checking existence of `Button (Element at index 0)`
+    t =    17.35s Find the Button (Element at index 0)
+    t =    17.47s Find the "Edit" Button
+    t =    17.60s Find the "Edit" Button
+    t =    17.73s Find the Application 'com.apple.springboard'
+    t =    24.44s Find the "Edit" Button
+    t =    24.56s Find the "Edit" Button
+    t =    24.67s Find the "Edit" Button
+    t =    24.80s Find the "Edit" Button
+    t =    24.93s Find the "Edit" Button
+    t =    25.08s Find the "Edit" Button
+    t =    25.20s Find the "Edit" Button
+    t =    25.33s Checking existence of `"Edit" Button`
+    t =    25.41s Find the "Edit" Button
+    t =    25.52s Find the "Edit" Button
+    t =    25.66s Tap "Edit" Button
+    t =    25.66s     Wait for com.apple.springboard to idle
+    t =    25.67s     Find the "Edit" Button
+    t =    25.79s     Check for interrupting elements affecting "Edit" Button
+    t =    25.87s     Synthesize event
+    t =    28.51s     Wait for com.apple.springboard to idle
+    t =    29.08s Requesting snapshot of accessibility hierarchy for app with pid 62305
+    t =    32.37s Requesting snapshot of accessibility hierarchy for app with pid 62305
+    t =    32.63s Added attachment named 'appearance-edit-menu-accessibility'
+    t =    33.19s Added attachment named 'appearance-edit-menu'
+    t =    41.41s Requesting snapshot of accessibility hierarchy for app with pid 62305
+    t =    44.54s Requesting snapshot of accessibility hierarchy for app with pid 62305
+    t =    45.15s Find the Application 'com.apple.springboard'
+    t =    45.43s Find the Application 'com.apple.springboard'
+    t =    45.66s Getting device orientation
+    t =    45.74s Added attachment named 'appearance-edit-menu-nodes'
+    t =    45.86s Requesting snapshot of accessibility hierarchy for app with pid 62305
+    t =    47.57s Requesting snapshot of accessibility hierarchy for app with pid 62305
+    t =    47.75s Added attachment named 'appearance-observation-failure-accessibility'
+    t =    48.06s Added attachment named 'appearance-observation-failure'
+    t =    48.07s Pressing Home button
+    t =    48.56s Find the Application 'com.apple.springboard'
+    t =    48.63s Get all elements bound by index for: Elements matching predicate 'identifier == "dewey-search-field"'
+    t =    48.70s Get all elements bound by index for: Elements matching predicate 'identifier == "Home screen icons"'
+    t =    48.86s Checking existence of `Other (Element at index 0)`
+    t =    48.95s Find the Other (Element at index 0)
+    t =    49.03s Find the "Home screen icons" Other
+    t =    49.11s Find the "Home screen icons" Other
+    t =    49.17s Get all elements bound by index for: Elements matching predicate 'identifier == "Page control"'
+    t =    49.23s Checking existence of `PageIndicator (Element at index 0)`
+    t =    49.28s Find the PageIndicator (Element at index 0)
+    t =    49.37s Find the "Page control" PageIndicator
+    t =    49.42s Find the "Page control" PageIndicator
+    t =    49.47s Find the Application 'com.apple.springboard'
+    t =    49.52s Find the "Page control" PageIndicator
+    t =    49.57s Find the "Page control" PageIndicator
+    t =    49.62s Get all elements bound by index for: Elements matching predicate 'label == "Hanlin MiniApps"'
+    t =    49.66s Checking existence of `Icon (Element at index 0)`
+    t =    49.72s Find the Icon (Element at index 0)
+    t =    49.83s Swipe left Application 'com.apple.springboard'
+    t =    49.83s     Wait for com.apple.springboard to idle
+    t =    49.83s     Find the Application 'com.apple.springboard'
+    t =    49.88s     Check for interrupting elements affecting " " Application
+    t =    49.93s     Synthesize event
+    t =    50.39s     Wait for com.apple.springboard to idle
+    t =    50.57s Find the Application 'com.apple.springboard'
+    t =    50.62s Get all elements bound by index for: Elements matching predicate 'identifier == "dewey-search-field"'
+    t =    50.67s Get all elements bound by index for: Elements matching predicate 'identifier == "Home screen icons"'
+    t =    50.72s Checking existence of `Other (Element at index 0)`
+    t =    50.77s Find the Other (Element at index 0)
+    t =    50.83s Find the "Home screen icons" Other
+    t =    50.89s Find the "Home screen icons" Other
+    t =    50.95s Get all elements bound by index for: Elements matching predicate 'identifier == "Page control"'
+    t =    51.03s Checking existence of `PageIndicator (Element at index 0)`
+    t =    51.11s Find the PageIndicator (Element at index 0)
+    t =    51.22s Find the "Page control" PageIndicator
+    t =    51.31s Find the "Page control" PageIndicator
+    t =    51.39s Find the Application 'com.apple.springboard'
+    t =    51.47s Find the "Page control" PageIndicator
+    t =    51.56s Find the "Page control" PageIndicator
+    t =    51.65s Get all elements bound by index for: Elements matching predicate 'label == "Hanlin MiniApps"'
+    t =    51.72s Checking existence of `Icon (Element at index 0)`
+    t =    51.79s Find the Icon (Element at index 0)
+    t =    51.89s Find the "Hanlin MiniApps" Icon
+    t =    51.98s Find the "Hanlin MiniApps" Icon
+    t =    52.07s Find the Application 'com.apple.springboard'
+    t =    52.15s Find the "Hanlin MiniApps" Icon
+    t =    52.25s Find the "Hanlin MiniApps" Icon
+    t =    52.34s Requesting snapshot of accessibility hierarchy for app with pid 62305
+    t =    53.00s Requesting snapshot of accessibility hierarchy for app with pid 62305
+    t =    53.14s Added attachment named 'appearance-home-cleanup-accessibility'
+    t =    53.43s Added attachment named 'appearance-home-cleanup'
+    t =    53.44s Requesting snapshot of accessibility hierarchy for app with pid 62305
+    t =    54.13s Requesting snapshot of accessibility hierarchy for app with pid 62305
+    t =    54.25s Find the Application 'com.apple.springboard'
+    t =    54.30s Find the Application 'com.apple.springboard'
+    t =    54.45s Getting device orientation
+    t =    54.48s Added attachment named 'appearance-home-cleanup-nodes'
+    t =    54.49s Requesting snapshot of accessibility hierarchy for app with pid 62305
+    t =    55.28s Requesting snapshot of accessibility hierarchy for app with pid 62305
+    t =    55.43s Added attachment named 'appearance-observation-final-home-accessibility'
+    t =    55.72s Added attachment named 'appearance-observation-final-home'
+    t =    55.73s Added attachment named 'appearance-observation-terminal'
+/Users/runner/work/hanlin-ai/hanlin-ai/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift:163: error: -[AI_HLYUITests.HanlinEntrypointSystemSurfaceUITests testMiniAppsSystemAppearanceControlsExposeRestorableNativeBaseline] : failed: caught error: "The actual system snapshot does not uniquely expose the requested navigation control."
+    t =    56.49s Tear Down
+Test Case '-[AI_HLYUITests.HanlinEntrypointSystemSurfaceUITests testMiniAppsSystemAppearanceControlsExposeRestorableNativeBaseline]' failed (59.884 seconds).

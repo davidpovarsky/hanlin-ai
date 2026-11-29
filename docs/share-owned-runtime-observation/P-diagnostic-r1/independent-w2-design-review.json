@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-28T21:28:45.695308+00:00",
+  "reviewer": "/root/w2_source_resume",
+  "scope": "Read-only design sanity check of the failure-only Share observation; no cause diagnosis or implementation approval.",
+  "status": "DESIGN_SUPPORTED_WITH_EXPLICIT_PHASE_QUALIFICATIONS",
+  "inputs": [
+    {
+      "path": "/workspace/scratch/d49eec8920ef/w1-share-capability-proposal-offline-r1/observation-proposal.md",
+      "bytes": 3579,
+      "sha256": "f2208cd6bf9df3571d7a5e89d8474864d725c2b581f66b46f424be046df748d0"
+    },
+    {
+      "path": "/workspace/scratch/d49eec8920ef/w1-share-capability-proposal-offline-r1/assessment.json",
+      "bytes": 4053,
+      "sha256": "779fb3af654a08ff3ac23c55ba276ad1b43a9a7e257ddb33cf22a2a16c47155d"
+    },
+    {
+      "path": "/workspace/scratch/d49eec8920ef/w1-share-capability-P-qualification-r1/mac-git-readback.json",
+      "bytes": 6227,
+      "sha256": "64a58b7fca00cb99ee7183c55ebc7e41e1de556927e2e73eb0c985cc494721df"
+    },
+    {
+      "path": "/workspace/scratch/d49eec8920ef/w1-share-callback-stage-refinement-r1.json",
+      "bytes": 855,
+      "sha256": "a3f47ccad507901b828eebcce5a4d2885749891baf36e4a4ce89de567b98f89f"
+    },
+    {
+      "path": "/workspace/scratch/d49eec8920ef/w1-share-loader-offline-review-r1/app/NativeScriptShareDeliveryTests.swift",
+      "bytes": 12246,
+      "sha256": "50f7cfb15e8c7fde04b26840ca0aa6687c6bc34b53ff6a9565f53718db463519"
+    }
+  ],
+  "testSourceMatchesRetainedPReadback": true,
+  "findings": [
+    {
+      "topic": "Preserving original outcomes",
+      "detail": "A bounded diagnostic immediately before the unchanged status/attempt expectation can use the already-read receipt without altering the original queue read,120 s deadline,25 ms poll,100 ms queued check,two-session loop,five runtime calls,duplicate/disabled checks,cleanup,result guards or thrown-error tail. Exact preservation still requires a future candidate inverse; no code has been supplied for that comparison."
+    },
+    {
+      "topic": "Registration terminology",
+      "required": "Use registration-call-returned, never registered/admitted. The mandatory refinement is correct. A last scalar is not event history: an awaiting reset or a later registration-call-returned value cannot prove that callback entry never happened. Only a positive callback-entered or later callback-internal stage provides positive entry evidence."
+    },
+    {
+      "topic": "Reply boundary",
+      "required": "If the phase is emitted before the unchanged reply(JSON.stringify(...),null), name it before-reply or reply-call-starting. At that point neither JSON serialization nor reply has succeeded; reply-ready/succeeded would overstate the observation. Keep the original reply once and its original result arguments unchanged."
+    },
+    {
+      "topic": "Noninterference",
+      "required": "Catch failures only around the new diagnostic preference operations/encoding. Do not wrap the original registration/runtime/reply operations in an observational catch that could swallow or replace their errors. Rejection observation must keep the preceding fixed local phase, add only a rejection marker, and then execute the original reply(null,String(error)) once."
+    },
+    {
+      "topic": "Scalar content and ownership",
+      "required": "Use a UUID-derived test-only key and fixed finite phase strings from the five original fixture kinds. Validate the readback against that same allowlist; unknown/missing data maps to a fixed sentinel rather than being printed. Do not include input/source/output/error text or label the scalar as current-engine/current-batch truth. One per-test key plus per-batch reset does not itself prove callback/batch ownership or an atomic snapshot."
+    },
+    {
+      "topic": "Failure-only output",
+      "required": "Use status.rawValue,attempt,failure?.rawValue,cancellationRequested,and has-result Boolean from the already-read receipt. Add no second receipt read,require,await,timer,retry or gate. JSON encoding must be best effort and size-bounded; an encoding problem cannot replace the original failed expectation/error."
+    },
+    {
+      "topic": "Cleanup and passing runs",
+      "required": "Keep all existing cleanup intact and remove the owned preference on all exiting paths. Passing executions do incur the proposed synchronous diagnostic writes; only printing is failure-only. Retain that distinction in the source/proof description."
+    }
+  ],
+  "implementationGate": "Root review of exact amended fixture and Swift diagnostic, with original statement/assertion/time-bound preservation and no unsupported registration/native-cause claim.",
+  "execution": {
+    "sourceEdits": 0,
+    "tests": 0,
+    "compiler": 0,
+    "native": 0,
+    "runtimeToolCalls": 0,
+    "newDataAcquisition": 0,
+    "watchers": 0
+  },
+  "limits": [
+    "Reviewed only the listed existing local bytes.",
+    "P equality is independently confirmed for the supplied test file against the retained Mac readback row; the other production rows were not re-fetched or requalified here.",
+    "No claim about the cause of the observed Share failure or whether a future marker will be visible."
+  ]
+}

@@ -4,6 +4,167 @@ import SwiftData
 import Testing
 @testable import AI_Hanlin
 
+/// The direct APIManager fixtures use the same persisted conversation and response-row
+/// identity as the production send path. Reusing this fixture preserves one scene and
+/// conversation across cancellation, supersession and subsequent turns on that manager.
+@MainActor
+final class OriginalConversationRequestFixture {
+    private let context: ModelContext
+    private let conversation: ChatRecords
+    private let conversationID: UUID
+    private let sceneID = UUID()
+
+    init(context: ModelContext) throws {
+        self.context = context
+        let conversationID = UUID()
+        self.conversationID = conversationID
+        conversation = ChatRecords(id: conversationID, name: "Original acceptance conversation", type: "chat")
+        context.insert(conversation)
+        try context.save()
+    }
+
+    var nativeOnlyScope: AssistantToolRequestScope {
+        var scope = AssistantToolRequestScope.nativeOnly
+        scope.chatID = conversationID
+        return scope
+    }
+
+    func request(groupID: UUID, runID: UUID) throws -> HanlinAppAgentSessionOwner.Request {
+        let assistant = ChatMessages(role: "assistant", text: "", groupID: groupID, record: conversation)
+        context.insert(assistant)
+        try context.save()
+        _ = try HanlinAppConversationStore.requireOriginalConversation(context: context,
+            conversation: conversation, conversationID: conversationID, temporary: false)
+        let rowID = assistant.id
+        let rows = try context.fetch(FetchDescriptor<ChatMessages>(predicate: #Predicate { $0.id == rowID }))
+        try #require(rows.count == 1 && rows.first === assistant)
+        try #require(assistant.record === conversation && assistant.groupID == groupID)
+        return .init(conversation: conversation, conversationID: conversationID, sceneID: sceneID,
+            rowID: rowID, uiRunID: runID, temporary: false, interaction: nil)
+    }
+}
+
+@MainActor
+final class OriginalConversationConsentParticipant {
+    private struct ScriptedCall {
+        let alias: String
+        let arguments: Data
+    }
+
+    private let owner: HanlinAppAgentSessionOwner
+    private let originalRequest: HanlinAppAgentSessionOwner.Request
+    private let expectedCalls: [String: ScriptedCall]
+    private let previous: ((HanlinAppToolConsent.Request, Bool?) -> Void)?
+    private var observedRequestIDs = Set<UUID>()
+    private var createdGrantIDs = Set<UUID>()
+    private var installed = true
+
+    init(owner: HanlinAppAgentSessionOwner,
+         originalRequest: HanlinAppAgentSessionOwner.Request,
+         responses: [String]) throws {
+        self.owner = owner
+        self.originalRequest = originalRequest
+        expectedCalls = try Self.scriptedCalls(in: responses)
+        let previous = owner.consent.onChange
+        self.previous = previous
+        owner.consent.onChange = { [weak self, previous] pending, allowed in
+            // Keep the real owner's operation and approval presentation callbacks.
+            previous?(pending, allowed)
+            guard allowed == nil, let self, self.installed else { return }
+            self.observedRequestIDs.insert(pending.id)
+            Task { @MainActor [weak self] in self?.answer(pending) }
+        }
+    }
+
+    private func answer(_ observed: HanlinAppToolConsent.Request) {
+        guard installed, let pending = owner.consent.pending, pending.id == observed.id else { return }
+        guard let expected = expectedCalls[pending.providerCallID],
+              pending.providerApprovalID == nil,
+              pending.tool == expected.alias,
+              pending.originalArgumentsJSON == expected.arguments,
+              owner.pendingApprovalRowID == originalRequest.rowID,
+              let session = owner.session,
+              session.identity.conversationID == originalRequest.conversationID,
+              session.identity.context.sceneID == originalRequest.sceneID,
+              owner.bindings.contains(where: {
+                  $0.session == session.identity
+                      && $0.reference.rowID == originalRequest.rowID
+                      && $0.reference.uiRunID == originalRequest.uiRunID
+                      && $0.canonicalRunID == pending.canonicalRunID
+              }),
+              let scope = pending.approvalScope, scope.isValid,
+              scope.app == session.identity.context.namespace.app,
+              scope.account == session.identity.context.namespace.account,
+              scope.workspace == session.identity.context.namespace.workspace else {
+            Issue.record("The original consent request did not match its scripted call and admitted conversation row.")
+            owner.consent.answer(id: pending.id, allowed: false)
+            return
+        }
+
+        let grants = HanlinToolApprovalStore.shared
+        let before = grants.grants
+        // remember() supersedes a same-permission grant when its manifest changes.
+        // This fixture must preserve every pre-existing grant, including that case.
+        guard !before.contains(where: {
+            let old = $0.scope
+            return old.app == scope.app && old.account == scope.account
+                && old.workspace == scope.workspace && old.providerID == scope.providerID
+                && old.toolID == scope.toolID
+                && old.permissionFingerprint == scope.permissionFingerprint
+                && old.manifestFingerprint != scope.manifestFingerprint
+        }) else {
+            Issue.record("The scripted consent would supersede a pre-existing grant.")
+            owner.consent.answer(id: pending.id, allowed: false)
+            return
+        }
+
+        let beforeIDs = Set(before.map(\.id))
+        // The same entry point used by the shipping consent sheet performs the grant.
+        owner.consent.answer(id: pending.id, allowed: true)
+        createdGrantIDs.formUnion(grants.grants.filter {
+            $0.scope == scope && !beforeIDs.contains($0.id)
+        }.map(\.id))
+    }
+
+    func finish() {
+        guard installed else { return }
+        installed = false
+        if let pending = owner.consent.pending, observedRequestIDs.contains(pending.id) {
+            owner.consent.answer(id: pending.id, allowed: false)
+        }
+        owner.consent.onChange = previous
+        let grants = HanlinToolApprovalStore.shared
+        for id in createdGrantIDs where grants.grants.contains(where: { $0.id == id }) {
+            #expect(grants.revoke(id: id), "The fixture must remove only the grant it created.")
+        }
+    }
+
+    private static func scriptedCalls(in responses: [String]) throws -> [String: ScriptedCall] {
+        var calls: [String: ScriptedCall] = [:]
+        for response in responses {
+            for line in response.split(whereSeparator: \.isNewline) where line.hasPrefix("data: ") {
+                let raw = String(line.dropFirst(6))
+                if raw == "[DONE]" { continue }
+                let payload = try JSONSerialization.jsonObject(with: Data(raw.utf8))
+                let object = try #require(payload as? [String: Any])
+                let choices = try #require(object["choices"] as? [[String: Any]])
+                for choice in choices {
+                    guard let delta = choice["delta"] as? [String: Any] else { continue }
+                    for call in delta["tool_calls"] as? [[String: Any]] ?? [] {
+                        let id = try #require(call["id"] as? String)
+                        let function = try #require(call["function"] as? [String: Any])
+                        let alias = try #require(function["name"] as? String)
+                        let arguments = try #require(function["arguments"] as? String)
+                        try #require(!id.isEmpty && !alias.isEmpty && calls[id] == nil)
+                        calls[id] = .init(alias: alias, arguments: Data(arguments.utf8))
+                    }
+                }
+            }
+        }
+        return calls
+    }
+}
+
 private final class ScriptedAgentURLProtocol: URLProtocol, @unchecked Sendable {
     private static let lock = NSLock()
     private nonisolated(unsafe) static var responses: [Data] = []
@@ -104,6 +265,10 @@ private actor ControllableGate {
         isToolStarted = true
     }
 
+    func hasStartedTool() -> Bool {
+        isToolStarted
+    }
+
     func waitForGate(timeoutSeconds: Double = 10) async {
         let deadline = Date().addingTimeInterval(timeoutSeconds)
         while Date() < deadline {
@@ -126,6 +291,10 @@ private final class ControllableDelayedTool: NativeTool, @unchecked Sendable {
 
     static func waitForToolStarted() async {
         await ControllableGate.shared.waitForToolStarted()
+    }
+
+    static func hasStartedTool() async -> Bool {
+        await ControllableGate.shared.hasStartedTool()
     }
 
     static func releaseGate() async {
@@ -412,11 +581,15 @@ struct AgentRuntimeConversationAcceptanceTests {
         let session = AssistantCapabilitySession()
         session.exposeTools(aliases: [delayedTool.name])
 
+        let originalConversation = try OriginalConversationRequestFixture(context: context)
         let manager = APIManager(
             context: context,
             chatEngineFactory: { HanlinChatEngine(sessionConfiguration: configuration) }
         )
 
+        let requestGroupID1 = UUID()
+        let requestRunID1 = UUID()
+        let originalRequest1 = try originalConversation.request(groupID: requestGroupID1, runID: requestRunID1)
         let runTask = Task { @MainActor () -> (String, [AgentEvent], Error?) in
             var text = ""
             var evts: [AgentEvent] = []
@@ -424,12 +597,12 @@ struct AgentRuntimeConversationAcceptanceTests {
                 let stream = try await manager.sendStreamRequest(
                     messages: [RequestMessage(role: "user", text: "Run delayed tool.", modelName: "acceptance-model", modelDisplayName: "Acceptance Model")],
                     modelName: "acceptance-model",
-                    groupID: UUID(),
-                    runID: UUID(),
+                    groupID: requestGroupID1,
+                    runID: requestRunID1,
                     ifSearch: false,
                     ifKnowledge: false,
                     ifToolUse: true,
-                    assistantToolScope: .nativeOnly,
+                    assistantToolScope: originalConversation.nativeOnlyScope,
                     ifThink: false,
                     ifAudio: false,
                     ifPlanning: false,
@@ -443,7 +616,8 @@ struct AgentRuntimeConversationAcceptanceTests {
                     selectedPromptsContent: nil,
                     systemMessage: "Deterministic acceptance fixture.",
                     selectedImageSize: "1024x1024",
-                    imageReversePrompt: ""
+                    imageReversePrompt: "",
+                    agentSDKRequest: originalRequest1
                 )
                 for try await item in stream {
                     text += item.content ?? ""
@@ -457,6 +631,7 @@ struct AgentRuntimeConversationAcceptanceTests {
 
         // Wait until tool starts executing
         await ControllableDelayedTool.waitForToolStarted()
+        #expect(await ControllableDelayedTool.hasStartedTool(), "The actual tool handler must enter before cancellation or replacement")
 
         // Cancel the current request while tool is mid-execution!
         manager.cancelCurrentRequest()
@@ -512,24 +687,27 @@ struct AgentRuntimeConversationAcceptanceTests {
         let sessionA = AssistantCapabilitySession()
         sessionA.exposeTools(aliases: [delayedTool.name])
 
+        let originalConversation = try OriginalConversationRequestFixture(context: context)
         let manager = APIManager(
             context: context,
             chatEngineFactory: { HanlinChatEngine(sessionConfiguration: configuration) }
         )
 
         let runAID = UUID()
+        let requestGroupID2 = UUID()
+        let originalRequest2 = try originalConversation.request(groupID: requestGroupID2, runID: runAID)
         let runATask = Task { @MainActor () -> (String, Error?) in
             var text = ""
             do {
                 let stream = try await manager.sendStreamRequest(
                     messages: [RequestMessage(role: "user", text: "Start Run A", modelName: "acceptance-model", modelDisplayName: "Acceptance Model")],
                     modelName: "acceptance-model",
-                    groupID: UUID(),
+                    groupID: requestGroupID2,
                     runID: runAID,
                     ifSearch: false,
                     ifKnowledge: false,
                     ifToolUse: true,
-                    assistantToolScope: .nativeOnly,
+                    assistantToolScope: originalConversation.nativeOnlyScope,
                     ifThink: false,
                     ifAudio: false,
                     ifPlanning: false,
@@ -543,7 +721,8 @@ struct AgentRuntimeConversationAcceptanceTests {
                     selectedPromptsContent: nil,
                     systemMessage: "Deterministic acceptance fixture.",
                     selectedImageSize: "1024x1024",
-                    imageReversePrompt: ""
+                    imageReversePrompt: "",
+                    agentSDKRequest: originalRequest2
                 )
                 for try await item in stream {
                     text += item.content ?? ""
@@ -556,6 +735,7 @@ struct AgentRuntimeConversationAcceptanceTests {
 
         // Wait until Run A's tool starts executing
         await ControllableDelayedTool.waitForToolStarted()
+        #expect(await ControllableDelayedTool.hasStartedTool(), "The actual tool handler must enter before cancellation or replacement")
         #expect(AgentRunLifecycleCoordinator.shared.isCurrentRun(runAID))
 
         // Before A finishes, configure Run B responses and start Run B on the SAME APIManager!
@@ -566,15 +746,17 @@ struct AgentRuntimeConversationAcceptanceTests {
 
         let runBID = UUID()
         var runBText = ""
+        let requestGroupID3 = UUID()
+        let originalRequest3 = try originalConversation.request(groupID: requestGroupID3, runID: runBID)
         let streamB = try await manager.sendStreamRequest(
             messages: [RequestMessage(role: "user", text: "Start Run B", modelName: "acceptance-model", modelDisplayName: "Acceptance Model")],
             modelName: "acceptance-model",
-            groupID: UUID(),
+            groupID: requestGroupID3,
             runID: runBID,
             ifSearch: false,
             ifKnowledge: false,
             ifToolUse: true,
-            assistantToolScope: .nativeOnly,
+            assistantToolScope: originalConversation.nativeOnlyScope,
             ifThink: false,
             ifAudio: false,
             ifPlanning: false,
@@ -588,7 +770,8 @@ struct AgentRuntimeConversationAcceptanceTests {
             selectedPromptsContent: nil,
             systemMessage: "Deterministic acceptance fixture.",
             selectedImageSize: "1024x1024",
-            imageReversePrompt: ""
+            imageReversePrompt: "",
+            agentSDKRequest: originalRequest3
         )
         for try await item in streamB {
             runBText += item.content ?? ""
@@ -831,11 +1014,18 @@ struct AgentRuntimeConversationAcceptanceTests {
             }
         }
 
+        let originalConversation = try OriginalConversationRequestFixture(context: context)
         let manager = APIManager(
             context: context,
             chatEngineFactory: { HanlinChatEngine(sessionConfiguration: configuration) }
         )
         do {
+            let requestGroupID4 = UUID()
+            let requestRunID4 = UUID()
+            let originalRequest4 = try originalConversation.request(groupID: requestGroupID4, runID: requestRunID4)
+            let consentParticipant = try OriginalConversationConsentParticipant(
+                owner: manager.agentSessionOwner, originalRequest: originalRequest4, responses: responses)
+            defer { consentParticipant.finish() }
             let stream = try await manager.sendStreamRequest(
                 messages: [RequestMessage(
                     role: "user",
@@ -844,12 +1034,12 @@ struct AgentRuntimeConversationAcceptanceTests {
                     modelDisplayName: "Acceptance Model"
                 )],
                 modelName: "acceptance-model",
-                groupID: UUID(),
-                runID: UUID(),
+                groupID: requestGroupID4,
+                runID: requestRunID4,
                 ifSearch: false,
                 ifKnowledge: false,
                 ifToolUse: true,
-                assistantToolScope: .nativeOnly,
+                assistantToolScope: originalConversation.nativeOnlyScope,
                 ifThink: false,
                 ifAudio: false,
                 ifPlanning: false,
@@ -863,7 +1053,8 @@ struct AgentRuntimeConversationAcceptanceTests {
                 selectedPromptsContent: nil,
                 systemMessage: "Deterministic acceptance fixture.",
                 selectedImageSize: "1024x1024",
-                imageReversePrompt: ""
+                imageReversePrompt: "",
+                agentSDKRequest: originalRequest4
             )
 
             var answer = ""
@@ -908,7 +1099,17 @@ struct AgentRuntimeConversationAcceptanceTests {
     }
 
     private func toolCall(_ id: String, _ name: String, _ arguments: [String: Any]) -> String {
-        let argumentsData = try! JSONSerialization.data(withJSONObject: arguments, options: [.sortedKeys])
+        // Match the required metadata in the published ordinary-tool schemas.
+        // Meta-tools and the deliberately unknown alias keep their exact inputs.
+        let ordinaryTools: Set<String> = [
+            "quick_calculate", "execute_local_python_code", "execute_javascript_code",
+            "execute_typescript_code", "execute_shell_command", "controllable_delayed_tool"
+        ]
+        var suppliedArguments = arguments
+        if ordinaryTools.contains(name), suppliedArguments["progress_summary"] == nil {
+            suppliedArguments["progress_summary"] = "Perform the requested operation and report its result."
+        }
+        let argumentsData = try! JSONSerialization.data(withJSONObject: suppliedArguments, options: [.sortedKeys])
         let argumentsJSON = String(decoding: argumentsData, as: UTF8.self)
         let payload: [String: Any] = [
             "choices": [[

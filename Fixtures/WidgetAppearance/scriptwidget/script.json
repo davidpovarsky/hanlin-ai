@@ -1,0 +1,22 @@
+{
+  "name": "Widget Appearance ScriptWidget",
+  "version": "1.0.0",
+  "entry": "widget.jsx",
+  "kind": "widget",
+  "widgetEngine": "scriptwidget",
+  "hanlinRuntime": "scripting-jsc",
+  "hanlinWidget": {
+    "abiVersion": 1,
+    "sourceFormat": "jsx",
+    "families": [
+      "systemMedium"
+    ],
+    "actions": [
+      {
+        "id": "increment",
+        "kind": "function",
+        "handler": "addAppearance"
+      }
+    ]
+  }
+}

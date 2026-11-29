@@ -1,0 +1,58 @@
+{
+  "runID": 46170845078,
+  "attempt": 1,
+  "source": "cb31dc2ad8c08569e32a1e8267974031763b5ef8",
+  "workflow": "FAILURE",
+  "native": "4 FAIL / 0 PASS / 0 SKIP",
+  "rawStarts": 4,
+  "rawFailedTerminals": 4,
+  "xcresultFailed": 4,
+  "builds": {
+    "MiniApps": "EXECUTED_PASS",
+    "AI": "EXECUTED_PASS"
+  },
+  "status": "INFRA_ERROR",
+  "ui": "TEST_FAILED",
+  "error": "The real system-surface observer did not retain every correlated terminal result",
+  "caseErrors": [
+    {
+      "method": "testExpoRunMiniAppActionSavedBackgroundReturnsTypedResult",
+      "seconds": 156.4,
+      "error": {
+        "line": 585,
+        "text": "/Users/runner/work/hanlin-ai/hanlin-ai/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift:1960: error: -[AI_HLYUITests.HanlinEntrypointSystemSurfaceUITests testExpoRunMiniAppActionSavedBackgroundReturnsTypedResult] : failed: caught error: \"PRODUCT FAILED: the current installed fixture action is absent from the entity picker.\""
+      }
+    },
+    {
+      "method": "testExpoRunMiniAppActionSavedForegroundReturnsTypedResult",
+      "seconds": 61.065,
+      "error": {
+        "line": 826,
+        "text": "/Users/runner/work/hanlin-ai/hanlin-ai/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift:1960: error: -[AI_HLYUITests.HanlinEntrypointSystemSurfaceUITests testExpoRunMiniAppActionSavedForegroundReturnsTypedResult] : failed: caught error: \"PRODUCT FAILED: the current installed fixture action is absent from the entity picker.\""
+      }
+    },
+    {
+      "method": "testNativeScriptRunMiniAppActionSavedBackgroundReturnsTypedResult",
+      "seconds": 97.949,
+      "error": {
+        "line": 1193,
+        "text": "/Users/runner/work/hanlin-ai/hanlin-ai/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift:1960: error: -[AI_HLYUITests.HanlinEntrypointSystemSurfaceUITests testNativeScriptRunMiniAppActionSavedBackgroundReturnsTypedResult] : failed: caught error: \"PRODUCT FAILED: the current installed fixture action is absent from the entity picker.\""
+      }
+    },
+    {
+      "method": "testNativeScriptRunMiniAppActionSavedForegroundReturnsTypedResult",
+      "seconds": 56.093,
+      "error": {
+        "line": 1437,
+        "text": "/Users/runner/work/hanlin-ai/hanlin-ai/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift:1960: error: -[AI_HLYUITests.HanlinEntrypointSystemSurfaceUITests testNativeScriptRunMiniAppActionSavedForegroundReturnsTypedResult] : failed: caught error: \"Choose the actual typed JSON input mode.\""
+      }
+    }
+  ],
+  "identityReady": 4,
+  "completionWritten": 0,
+  "verifiedRawMembers": 42,
+  "verifiedRawBytes": 4372356,
+  "sourceLimit": "cb31 + retained preparation overlay; no standalone compiled-UI hash or full current SDK equality claim",
+  "scopeLimit": "Original four saved JSON/foreground/background cases stopped in setup; no saved-action/result-chain acceptance",
+  "followup": "Root-authorized isolated Contacts deny nested-leaf correction; no native retry authorized."
+}

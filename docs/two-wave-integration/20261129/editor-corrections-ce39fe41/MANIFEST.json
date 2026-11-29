@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "05151c6983aab7ce295771d0366c7428659102d0",
+  "base": "ce39fe41fb88078111b76bf3e68660efb8dae2c3",
+  "attribution": "[SUBAGENT] /root/w2_source_resume",
+  "rootReviews": [
+    "dd57feefaa04183638e900e1b82177368236ff79fb10c8ee96311030adad99ed",
+    "2fb9d61260240592f2e6370176e31921f41767c8e731f5426a61bd176cebea33"
+  ],
+  "sourcePatchRawSHA256": "2904e18f7cc06b9043986aa997dc5c2d9e8138e87334deda4512c8463279720e",
+  "sourcePatchCompressedSHA256": "45adbe240883edf61f4a5d329f668de753dc7995d61f32d72093512efff2dd99",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 1921,
+      "sha256": "e69be59cebba1466b7cd0b3b8a87354f2d371826cd42d706c85dbd887d4845f0"
+    },
+    {
+      "path": "combined-qualification.json",
+      "bytes": 13701,
+      "sha256": "6758119e2abad915035a64d54b0d97bec5e159afac256aad5d42ace697ff9a82"
+    },
+    {
+      "path": "combined-source-manifest.json",
+      "bytes": 1295,
+      "sha256": "8e876051d024d65897100d46288b7feb9054eab324b8b36ea2c4eaa6411d135b"
+    },
+    {
+      "path": "initial-preservation-r3.json",
+      "bytes": 18087,
+      "sha256": "8c18a5e13a7c882730cccd99b33f0279635a2c810a8851a1bde3c4ada3582ca8"
+    },
+    {
+      "path": "initial-scope-evidence-impact.json",
+      "bytes": 7051,
+      "sha256": "f0fe29a32b5bec747e057c8db57570d16ab2382949fd12245f139f28c433cd31"
+    },
+    {
+      "path": "initial-source-manifest.json",
+      "bytes": 3029,
+      "sha256": "8898d92a5dd8ee330405089858f7cbe481233133b4d45b352f0970c06149a986"
+    },
+    {
+      "path": "original-extra26-extractor-and-route.txt",
+      "bytes": 2347,
+      "sha256": "d21936ce9a5e3e4554e667b0bc05387c2f1ad9caaa98e51f0d51c3cbd65f8e84"
+    },
+    {
+      "path": "remaining-helper-manifest.json",
+      "bytes": 1034,
+      "sha256": "a00e970469f6a655539bab8e1e23c6bff27f608db5c689cf47a2a30cb6f13ffe"
+    },
+    {
+      "path": "remaining-helper-proposal.json",
+      "bytes": 10089,
+      "sha256": "30df11e1d891f76a1d0cbd0af7bfd460a0bdf80b5298caf9928f678b2eda4644"
+    },
+    {
+      "path": "retained-history-and-limits.json",
+      "bytes": 2019,
+      "sha256": "9e68b9166cdaf0470333d9ebbebddcac447273179f51fd02a99261d28aa273a9"
+    },
+    {
+      "path": "root-first-two-source-review.json",
+      "bytes": 3355,
+      "sha256": "dd57feefaa04183638e900e1b82177368236ff79fb10c8ee96311030adad99ed"
+    },
+    {
+      "path": "root-remaining-source-release.json",
+      "bytes": 3704,
+      "sha256": "2fb9d61260240592f2e6370176e31921f41767c8e731f5426a61bd176cebea33"
+    },
+    {
+      "path": "separate-suite-isolation.json",
+      "bytes": 2755,
+      "sha256": "0664a7bd2c79192d81b9aaba89f925a90e2766856820a31b30c2a960467518f7"
+    },
+    {
+      "path": "separate-suite-manifest.json",
+      "bytes": 2009,
+      "sha256": "8d5f67e8b926c4dcf80b04d27b7aae5553125ed60372664314eb02578c9c049f"
+    },
+    {
+      "path": "source-seal.json",
+      "bytes": 1367,
+      "sha256": "db65c1769a58fb8efeff3a5a043fa39712afeff97f8c041374ae0447d9f75bb2"
+    },
+    {
+      "path": "source.patch.gz",
+      "bytes": 3765,
+      "sha256": "45adbe240883edf61f4a5d329f668de753dc7995d61f32d72093512efff2dd99"
+    }
+  ],
+  "tests": "NOT_RUN",
+  "native": "NOT_RUN"
+}

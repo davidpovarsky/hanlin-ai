@@ -1,0 +1,47 @@
+[
+  {
+    "method": "testExpoLiveActivityInvokesAllFiveRuntimes",
+    "png": {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-system-surfaces-6b5a3345-terminal-r1/selected-evidence-r1/system/artifact-selected-members/paired-product/paired-attachments/0725E6B4-61BF-4E73-8E1E-3BABD880B92F.png",
+      "bytes": 182724,
+      "sha256": "03a8879fb5bb08d3b80000953b03e20b93541ace8b52002e04275547d9bd42ba"
+    },
+    "ax": {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-system-surfaces-6b5a3345-terminal-r1/selected-evidence-r1/system/artifact-selected-members/paired-product/paired-attachments/6F8F8EF0-9E71-4775-B084-B016E1689B16.txt",
+      "bytes": 15329,
+      "sha256": "c450708d1714e138e7fbebf29be3ba633c2d9f2d49c99e78ff74e041b756c246"
+    },
+    "visual": "MiniApps Surface Expo displays the actual nonempty activity ID and enabled true after Start.",
+    "visuallyInspectedOriginalPNG": true
+  },
+  {
+    "method": "testNativeScriptLiveActivityInvokesAllFiveRuntimes",
+    "png": {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-system-surfaces-6b5a3345-terminal-r1/selected-evidence-r1/system/artifact-selected-members/paired-product/paired-attachments/CA8DDF6E-5C6E-46E8-BC76-1110202DEB88.png",
+      "bytes": 3654509,
+      "sha256": "f9f21b6929570c5ce9c5e969a76ab532388ef46fbe4a09b1cdf3cd6245cee5bc"
+    },
+    "ax": {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-system-surfaces-6b5a3345-terminal-r1/selected-evidence-r1/system/artifact-selected-members/paired-product/paired-attachments/4B5115AB-D0BD-4E1F-8E81-683DEF63DACA.txt",
+      "bytes": 14246,
+      "sha256": "74b79462f3d813df5102ddd0794636ce8121ef84a209c9b2a6c157f5e4968dc7"
+    },
+    "visual": "The own system capture displays Surface Expo, its previous challenge, and Run Expo Surface. It does not expose Run NativeScript Surface. Layered card outlines are not attributed to an activity ID.",
+    "visuallyInspectedOriginalPNG": true
+  },
+  {
+    "method": "testNativeScriptPlacedWidgetInvokesAllFiveRuntimes",
+    "png": {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-system-surfaces-6b5a3345-terminal-r1/selected-evidence-r1/system/artifact-selected-members/paired-product/paired-attachments/B30D83A6-203F-4B75-8397-97A3562EF702.png",
+      "bytes": 3283217,
+      "sha256": "e27a373284b0a6418045294bcd15d8bd1d7aaff83b79552c05578b9e207c72d2"
+    },
+    "ax": {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-system-surfaces-6b5a3345-terminal-r1/selected-evidence-r1/system/artifact-selected-members/paired-product/paired-attachments/2AA2B194-686E-43E4-8840-FDFF3320710E.txt",
+      "bytes": 21376,
+      "sha256": "9807d3aff6563ecca556958eac5f070f47c5474fe1f0fa06d3248ffe1e519fd2"
+    },
+    "visual": "The opened menu is the Dock app context with Open Windows, New Window, Show All Windows, Options. A separate Home icon is visible above the Dock; no Edit Home Screen command is exposed.",
+    "visuallyInspectedOriginalPNG": true
+  }
+]

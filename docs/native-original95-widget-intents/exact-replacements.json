@@ -1,0 +1,82 @@
+{
+  "adapter": [
+    [
+      "original iOS95/current85 or generic5",
+      "original iOS95/current87 or generic5"
+    ],
+    [
+      "CONTRACT_SHA256 = \"f927fc4ca9af58d08aa1fff4da61ba317b504f14b597855056e90fdf4990b71f\"",
+      "CONTRACT_SHA256 = \"0ad7f069bddb22740a5a840a51a48c35a1b817291f060d135b870e5cf05bab8d\""
+    ],
+    [
+      "EXPECTED_SHA256 = \"2a2c9810858b28f560c49de40026c4358023253720cad583920a7bff7e6919e9\"",
+      "EXPECTED_SHA256 = \"090e7b983d08b9008b2142adee94d21ed326b4629a77974678f8962004c4f365\""
+    ],
+    [
+      "== 64\n            and sum(x[\"invocations\"] for x in expected) == 85,",
+      "== 66\n            and sum(x[\"invocations\"] for x in expected) == 87,"
+    ],
+    [
+      "Require all current64 definitions/85 invocations",
+      "Require all current66 definitions/87 invocations"
+    ],
+    [
+      "sum(methods.values()) == 64 and sum(invocations.values()) == 85",
+      "sum(methods.values()) == 66 and sum(invocations.values()) == 87"
+    ],
+    [
+      "Current64/85 totals differ",
+      "Current66/87 totals differ"
+    ],
+    [
+      "summary[\"totalTestCount\"] == 64",
+      "summary[\"totalTestCount\"] == 66"
+    ],
+    [
+      "methods[\"Passed\"] == 64",
+      "methods[\"Passed\"] == 66"
+    ],
+    [
+      "invocations[\"Passed\"] == 85",
+      "invocations[\"Passed\"] == 87"
+    ],
+    [
+      "\"actualDefinitions\": 64, \"actualInvocations\": 85",
+      "\"actualDefinitions\": 66, \"actualInvocations\": 87"
+    ],
+    [
+      "\"additiveDefinitions\": 6",
+      "\"additiveDefinitions\": 8"
+    ],
+    [
+      "\"Packages/HanlinPlatform\", \"Fixtures/Widgets\"]).split(b\"\\0\")",
+      "\"Packages/HanlinPlatform\", \"Fixtures/Widgets\",\n                             \"Packages/HanlinWidgetSDK\"]).split(b\"\\0\")"
+    ]
+  ],
+  "portableFixture": [
+    [
+      "\"totalTestCount\": 64, \"passedTests\": 64",
+      "\"totalTestCount\": 66, \"passedTests\": 66"
+    ],
+    [
+      "\"passedTests\": 85, \"failedTests\": 0",
+      "\"passedTests\": 87, \"failedTests\": 0"
+    ],
+    [
+      "(64, 85, 28)",
+      "(66, 87, 28)"
+    ],
+    [
+      "passedTests=63, skippedTests=1",
+      "passedTests=65, skippedTests=1"
+    ],
+    [
+      "passedTests=84, skippedTests=1",
+      "passedTests=86, skippedTests=1"
+    ],
+    [
+      "summary[\"totalTestCount\"] = 85",
+      "summary[\"totalTestCount\"] = 87"
+    ]
+  ]
+}

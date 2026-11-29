@@ -1,0 +1,21 @@
+{
+  "name": "Widget Appearance Expo",
+  "version": "1.0.0",
+  "entry": "widget.jsx",
+  "kind": "widget",
+  "widgetEngine": "expo",
+  "hanlinRuntime": "hanlin-expo",
+  "hanlinWidget": {
+    "abiVersion": 1,
+    "sourceFormat": "jsx",
+    "families": [
+      "systemMedium"
+    ],
+    "actions": [
+      {
+        "id": "increment",
+        "kind": "expoCallback"
+      }
+    ]
+  }
+}
