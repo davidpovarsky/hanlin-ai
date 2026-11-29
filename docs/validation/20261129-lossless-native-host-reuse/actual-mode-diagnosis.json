@@ -1,0 +1,210 @@
+{
+  "original": {
+    "runID": 46291525373,
+    "jobID": 141435987203,
+    "sourceCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+    "sourceTree": "a9a6dcd11a25e09175d1b3592abbf0b46eee50d0",
+    "status": "FAIL",
+    "failure": "A declared unchanged native/support archive changed: ReactNativeHeaders",
+    "prepareCommands": 46,
+    "inputsCommands": 9,
+    "allClosedExitZero": true,
+    "artifact": {
+      "id": 15323220233,
+      "bytes": 77398215,
+      "sha256": "84d304fcf2eee3edbccba4a4acc44c53521ed05e205b2f3c14c450b79d1e95a5"
+    },
+    "prepareReceipt": {
+      "bytes": 113029,
+      "sha256": "b5c9e00f1c972f0bac508ae92b476b4a21ecfc8fcd67a202dfeb5f4b5ca5f487",
+      "gitBlob": "9bee758ba2c68ad8231a8d4b7da1f15580bfec78"
+    },
+    "wholeOriginalEvidenceBundle": {
+      "bytes": 7445581,
+      "sha256": "d4f0dbb1d33b68777dd29a05d1abcc1fa235ddf5d34f2f975040e6d5b74a7e13",
+      "gitBlob": "9f9a17a330fb52e7d06c93231b2674dc712f9596"
+    }
+  },
+  "inventory": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "gitBlob": "9330dd84382fe3b79510078073cd246f4dbbf6ba",
+    "bytes": 4553039,
+    "sha256": "acce5009fe0363e69512c75d677bd724ff7b7f4fc439d3687deeb128285b56a1",
+    "donors": [
+      {
+        "original": {
+          "assetID": 808003417,
+          "bytes": 2220184,
+          "sha256": "813426d03e3fbce37346923554ee3abb169d0afe3adbc263e68de4e2386304b7",
+          "target": "ReactNativeHeaders"
+        },
+        "memberCount": 1915,
+        "uncompressedBytes": 6480050,
+        "modeHistogram": {
+          "0o100644": 1691,
+          "0o40700": 2,
+          "0o40755": 222
+        },
+        "symlinkCount": 0,
+        "nonDefaultDirectoryRows": [
+          {
+            "name": "ReactNativeHeaders.xcframework/ios-arm64/Headers/",
+            "mode": 16832,
+            "externalAttr": 1103101952,
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "ReactNativeHeaders.xcframework/ios-arm64_x86_64-simulator/Headers/",
+            "mode": 16832,
+            "externalAttr": 1103101952,
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ]
+      },
+      {
+        "original": {
+          "assetID": 808003470,
+          "bytes": 21788218,
+          "sha256": "1dbe7763a2f14aebe5c4e0e6917d711a44604c7c30b3b677b7f7432621f4e7af",
+          "target": "React"
+        },
+        "memberCount": 7626,
+        "uncompressedBytes": 90899156,
+        "modeHistogram": {
+          "0o100644": 6870,
+          "0o100755": 4,
+          "0o40700": 2,
+          "0o40755": 750
+        },
+        "symlinkCount": 0,
+        "nonDefaultDirectoryRows": [
+          {
+            "name": "React.xcframework/ios-arm64/React.framework/Headers/",
+            "mode": 16832,
+            "externalAttr": 1103101952,
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "React.xcframework/ios-arm64_x86_64-simulator/React.framework/Headers/",
+            "mode": 16832,
+            "externalAttr": 1103101952,
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ]
+      }
+    ]
+  },
+  "exactModeCause": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "provider": {
+      "bytes": 10331,
+      "sha256": "93bc97dfa5c98255a75eec956b3788f039b32beab7e5b0e2a35668324888272b",
+      "gitBlob": "8dafd2218f5f1e4805e25f014f4f4acd2c2ce80b"
+    },
+    "control": {
+      "gitBlob": "0bbf7665d7d233ebcdaed9fb8e848d6e21425b90",
+      "bytes": 9840,
+      "sha256": "46080be619206ce955058b5cae600b6b38760c352d9e015f5eb5fc52048cdabe"
+    },
+    "jobID": "job_8833f9f093c6",
+    "startedAt": "2026-11-29T19:12:34.031504+00:00",
+    "finishedAt": "2026-11-29T19:12:39.182054+00:00",
+    "durationSeconds": 5.15,
+    "minimumMemAvailable": 3626467328,
+    "positiveGroups": [
+      {
+        "pgid": 1309668,
+        "exitCode": 0,
+        "closed": true,
+        "signals": []
+      },
+      {
+        "pgid": 1309730,
+        "exitCode": 0,
+        "closed": true,
+        "signals": []
+      }
+    ],
+    "observations": [
+      {
+        "allOtherBytesUnchanged": true,
+        "archiveExtractionOrFileWrites": false,
+        "candidateBytes": 2220184,
+        "candidateSHA256": "7a3f4b8b843a1366395f85fb7a2f851874467f9281a7cdaea9d8736579af2e9e",
+        "changes": [
+          {
+            "afterExternalAttr": 1106051072,
+            "afterHex": "0000ed41",
+            "beforeExternalAttr": 1103101952,
+            "beforeHex": "0000c041",
+            "name": "ReactNativeHeaders.xcframework/ios-arm64/Headers/",
+            "offset": 1950632
+          },
+          {
+            "afterExternalAttr": 1106051072,
+            "afterHex": "0000ed41",
+            "beforeExternalAttr": 1103101952,
+            "beforeHex": "0000c041",
+            "name": "ReactNativeHeaders.xcframework/ios-arm64_x86_64-simulator/Headers/",
+            "offset": 2077371
+          }
+        ],
+        "expectedOriginalFailedExportSHA256": "7a3f4b8b843a1366395f85fb7a2f851874467f9281a7cdaea9d8736579af2e9e",
+        "matchesActualFailedExport": true,
+        "original": {
+          "assetID": 808003417,
+          "bytes": 2220184,
+          "sha256": "813426d03e3fbce37346923554ee3abb169d0afe3adbc263e68de4e2386304b7",
+          "target": "ReactNativeHeaders"
+        },
+        "sourceExporterInvoked": false,
+        "wholeInverseVerified": true
+      },
+      {
+        "allOtherBytesUnchanged": true,
+        "archiveExtractionOrFileWrites": false,
+        "candidateBytes": 21788218,
+        "candidateSHA256": "8e7ae2b64b8e3be6293df7a8523253b9a5d837198438db680c7b77f9c858556e",
+        "changes": [
+          {
+            "afterExternalAttr": 1106051072,
+            "afterHex": "0000ed41",
+            "beforeExternalAttr": 1103101952,
+            "beforeHex": "0000c041",
+            "name": "React.xcframework/ios-arm64/React.framework/Headers/",
+            "offset": 20717265
+          },
+          {
+            "afterExternalAttr": 1106051072,
+            "afterHex": "0000ed41",
+            "beforeExternalAttr": 1103101952,
+            "beforeHex": "0000c041",
+            "name": "React.xcframework/ios-arm64_x86_64-simulator/React.framework/Headers/",
+            "offset": 21220489
+          }
+        ],
+        "expectedOriginalFailedExportSHA256": "8e7ae2b64b8e3be6293df7a8523253b9a5d837198438db680c7b77f9c858556e",
+        "matchesActualFailedExport": true,
+        "original": {
+          "assetID": 808003470,
+          "bytes": 21788218,
+          "sha256": "1dbe7763a2f14aebe5c4e0e6917d711a44604c7c30b3b677b7f7432621f4e7af",
+          "target": "React"
+        },
+        "sourceExporterInvoked": false,
+        "wholeInverseVerified": true
+      }
+    ],
+    "artifactFilesWritten": 0,
+    "sourceExporterInvoked": false
+  },
+  "custodyLimits": [
+    "The authentic donor ZIPs remain their GitHub release assets; their complete member metadata and per-member hashes are retained in the inventory blob.",
+    "The original failed re-export ZIP files were not recovered from the failed run artifact. The exact mode-only in-memory derivative hashes match both original logged failed-export hashes.",
+    "No source-corrected packaging execution or new Host/native/UI acceptance is claimed."
+  ]
+}

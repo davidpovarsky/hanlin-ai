@@ -1,0 +1,1002 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "commit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+    "tree": "a9a6dcd11a25e09175d1b3592abbf0b46eee50d0"
+  },
+  "splices": {
+    "ordering": "Sequential forward; reverse order for inverse.",
+    "offsetUnit": "UTF-8 bytes of the state immediately before each forward splice.",
+    "encoding": "UTF-8",
+    "json": "Original and final JSON use two-space indentation and one terminal LF; JSON operations invert every original byte."
+  },
+  "files": [
+    {
+      "path": "Scripts/SDK/native_artifacts.py",
+      "status": "M",
+      "mode": "100755",
+      "before": {
+        "bytes": 50395,
+        "sha256": "11fb92eb89f18c5621cc7b7ff8d030921a864b279a449d8406f5e1b310af874e",
+        "gitBlob": "f82325c1c35992ce1e69b2d6d5fdbcbb656490c9"
+      },
+      "after": {
+        "bytes": 51056,
+        "sha256": "7077bb4a58244fd9655af78a91b10faf889521a4a30c1584734a7d8c1c809065",
+        "gitBlob": "22f7dd65008f82310aff83d623d51065906cb7f5"
+      },
+      "splices": [
+        {
+          "label": "retain explicit directory metadata",
+          "offsetBytes": 25639,
+          "before": "        links = []\n        for item in members:",
+          "after": "        links = []\n        directories = []\n        for item in members:"
+        },
+        {
+          "label": "retain each directory mode",
+          "offsetBytes": 25857,
+          "before": "            if item.is_dir():\n                output.mkdir(parents=True, exist_ok=True)\n            elif stat.S_ISLNK(mode):",
+          "after": "            if item.is_dir():\n                output.mkdir(parents=True, exist_ok=True)\n                directories.append((output, mode))\n            elif stat.S_ISLNK(mode):"
+        },
+        {
+          "label": "restore directory permissions after descendants",
+          "offsetBytes": 26761,
+          "before": "            if not output.exists():\n                raise ValueError(f\"Broken installed symlink: {output}\")\n\n",
+          "after": "            if not output.exists():\n                raise ValueError(f\"Broken installed symlink: {output}\")\n        # Preserve the archive's Unix directory permissions, not the installer's\n        # umask. Restore deepest first after files/aliases so read-only parents\n        # cannot prevent creation of their own authenticated descendants.\n        for output, mode in sorted(directories, key=lambda row: len(row[0].parts), reverse=True):\n            if stat.S_IFMT(mode):\n                output.chmod(stat.S_IMODE(mode))\n                if stat.S_IMODE(output.lstat().st_mode) != stat.S_IMODE(mode):\n                    raise ValueError(f\"Artifact directory permissions changed: {output}\")\n\n"
+        }
+      ],
+      "wholeForwardAndInverse": true
+    },
+    {
+      "path": "Scripts/SDK/tests/test_native_artifacts.py",
+      "status": "M",
+      "mode": "100644",
+      "before": {
+        "bytes": 16462,
+        "sha256": "3d27ea0c386d0a97cf22855346a463ab13cf6e7c6ed02c0ca4a344a11dc3b5ad",
+        "gitBlob": "655b049f90fc707959b083236d728a9d6397ab03"
+      },
+      "after": {
+        "bytes": 21654,
+        "sha256": "1f328cfcc0f41229f116b119b43a491a53a6a23a7d8812f26ba21caf772dd26a",
+        "gitBlob": "2b4edc29258b2c7420fd939c5dcfe7852d9a7bef"
+      },
+      "splices": [
+        {
+          "label": "three actual directory-loss regressions",
+          "offsetBytes": 5518,
+          "before": "",
+          "after": "    def test_extract_reexport_preserves_every_unix_member_and_archive_digest(self):\n        # Real packaging semantics only; this fixture is not native acceptance.\n        with tempfile.TemporaryDirectory() as directory:\n            root = Path(directory)\n            source = root / \"Native.xcframework\"\n            sealed = source / \"Versions/A/_CodeSignature\"\n            sealed.mkdir(parents=True)\n            (source / \"Versions/A/binary\").write_bytes(b\"packaging-only-fixture\")\n            (source / \"Versions/A/binary\").chmod(0o751)\n            manifest = b'{\"fixture\":\"original-prepared-bytes\"}\\n'\n            (source / \"Versions/A/.artifact-manifest.json\").write_bytes(manifest)\n            (sealed / \"CodeResources\").write_bytes(plistlib.dumps({\n                \"files2\": {\".artifact-manifest.json\": {\n                    \"hash2\": hashlib.sha256(manifest).digest()}}}))\n            (source / \"Versions/Current\").symlink_to(\"A\")\n            (source / \"binary\").symlink_to(\"Versions/Current/binary\")\n            source.chmod(0o750)\n            (source / \"Versions\").chmod(0o700)\n            (source / \"Versions/A\").chmod(0o550)\n            sealed.chmod(0o700)\n            first, second = root / \"first.zip\", root / \"second.zip\"\n            installed = root / \"installed\"\n            installed.mkdir()\n            try:\n                native.archive_paths(first, [(source, native.PurePosixPath(source.name))])\n                native.extract_verified(first, native.digest(first), installed, source.name)\n                native.archive_paths(second, [(installed / source.name, native.PurePosixPath(source.name))])\n                with zipfile.ZipFile(first) as left, zipfile.ZipFile(second) as right:\n                    left_rows = [(item.filename, item.external_attr, item.create_system,\n                                  item.date_time, item.compress_type, left.read(item))\n                                 for item in left.infolist()]\n                    right_rows = [(item.filename, item.external_attr, item.create_system,\n                                   item.date_time, item.compress_type, right.read(item))\n                                  for item in right.infolist()]\n                    self.assertEqual(left_rows, right_rows)\n                self.assertEqual(first.read_bytes(), second.read_bytes())\n                self.assertEqual(native.digest(first), native.digest(second))\n                self.assertEqual((installed / source.name / \"binary\").read_bytes(),\n                                 b\"packaging-only-fixture\")\n            finally:\n                # Restore traversal/write access only within the disposable fixture.\n                for tree in (source, installed / source.name):\n                    if tree.exists():\n                        for path in (tree, tree / \"Versions\", tree / \"Versions/A\",\n                                     tree / \"Versions/A/_CodeSignature\"):\n                            if path.is_dir() and not path.is_symlink():\n                                path.chmod(0o755)\n\n    def test_extract_restores_directory_modes_independently_of_umask(self):\n        with tempfile.TemporaryDirectory() as directory:\n            root = Path(directory)\n            source = root / \"Native.xcframework\"\n            (source / \"Headers\").mkdir(parents=True)\n            (source / \"Headers/header.h\").write_bytes(b\"original-header\")\n            source.chmod(0o755)\n            (source / \"Headers\").chmod(0o700)\n            archive = root / \"native.zip\"\n            native.archive_paths(archive, [(source, native.PurePosixPath(source.name))])\n            installed = root / \"installed\"\n            installed.mkdir()\n            prior_umask = os.umask(0o077)\n            try:\n                native.extract_verified(archive, native.digest(archive), installed, source.name)\n            finally:\n                os.umask(prior_umask)\n            self.assertEqual(stat.S_IMODE((installed / source.name).stat().st_mode), 0o755)\n            self.assertEqual(stat.S_IMODE((installed / source.name / \"Headers\").stat().st_mode), 0o700)\n            self.assertEqual((installed / source.name / \"Headers/header.h\").read_bytes(),\n                             b\"original-header\")\n\n    def test_directory_mode_restoration_failure_is_refused(self):\n        with tempfile.TemporaryDirectory() as directory:\n            root = Path(directory)\n            archive = root / \"native.zip\"\n            with zipfile.ZipFile(archive, \"w\") as stream:\n                item = zipfile.ZipInfo(\"Native.xcframework/\")\n                item.create_system = 3\n                item.external_attr = (stat.S_IFDIR | 0o700) << 16\n                stream.writestr(item, b\"\")\n            installed = root / \"installed\"\n            installed.mkdir()\n            prior_umask = os.umask(0o022)\n            try:\n                with patch.object(Path, \"chmod\", return_value=None):\n                    with self.assertRaisesRegex(ValueError, \"directory permissions changed\"):\n                        native.extract_verified(archive, native.digest(archive), installed,\n                                                \"Native.xcframework\")\n            finally:\n                os.umask(prior_umask)\n\n"
+        }
+      ],
+      "wholeForwardAndInverse": true
+    },
+    {
+      "path": "Scripts/Runtime/prepare-runtime-core.sh",
+      "status": "M",
+      "mode": "100755",
+      "before": {
+        "bytes": 8965,
+        "sha256": "1ff99fabcbf8f40d515f3f1b944299286c1094a19520f9892a97f99cf8b64540",
+        "gitBlob": "85d29101a43f4ae65698042e3468ce36259bed85"
+      },
+      "after": {
+        "bytes": 9284,
+        "sha256": "c9f656c46db49769b8e5fb34e5ae3b81e07d3e3718e9736d97039aadadbecd25",
+        "gitBlob": "531b63637eb8330c608ddb1a3f0689fda0d263f3"
+      },
+      "splices": [
+        {
+          "label": "explicit verified Host reuse branch; default sync preserved",
+          "offsetBytes": 6817,
+          "before": "python3 \"${SCRIPT_DIR}/runtime_host_archive.py\" sync \"${host_resource}\"",
+          "after": "if [[ \"${HOST_PROOF_MODE:-}\" == \"host191-verified-reuse-v1\" ]]; then\n  # This explicit continuation must stop on a stale proof; sync may build/tests\n  # on a cache miss, so it is never a fallback for this already-executed cohort.\n  python3 \"${SCRIPT_DIR}/host191_verified_reuse.py\" install \"${host_resource}\"\nelse\n  python3 \"${SCRIPT_DIR}/runtime_host_archive.py\" sync \"${host_resource}\"\nfi"
+        }
+      ],
+      "wholeForwardAndInverse": true
+    },
+    {
+      "path": "Scripts/Runtime/host191_verified_reuse.py",
+      "status": "A",
+      "mode": "100644",
+      "before": null,
+      "after": {
+        "bytes": 33124,
+        "sha256": "2e1dd0cb81e4d08339a8f8315d0ddd4be8c626512fad800ae2781eb6718af916",
+        "gitBlob": "e1f83d346a3cb5f65046ec1aba583d9bdcec7df0"
+      },
+      "creationInverse": {
+        "before": "ABSENT",
+        "after": {
+          "bytes": 33124,
+          "sha256": "2e1dd0cb81e4d08339a8f8315d0ddd4be8c626512fad800ae2781eb6718af916",
+          "gitBlob": "e1f83d346a3cb5f65046ec1aba583d9bdcec7df0"
+        },
+        "reverse": "remove exactly this new source leaf in a prospective Git-tree inverse only"
+      },
+      "wholeForwardAndInverse": true
+    },
+    {
+      "path": "Scripts/Runtime/tests/test_host191_verified_reuse.py",
+      "status": "A",
+      "mode": "100644",
+      "before": null,
+      "after": {
+        "bytes": 6808,
+        "sha256": "5019582729a5ff18a4ed74ae3ab731e4cb028029e95b000caae7f44e82801752",
+        "gitBlob": "d864321c0d1d4a48b1212f8c18bb19e01f586862"
+      },
+      "creationInverse": {
+        "before": "ABSENT",
+        "after": {
+          "bytes": 6808,
+          "sha256": "5019582729a5ff18a4ed74ae3ab731e4cb028029e95b000caae7f44e82801752",
+          "gitBlob": "d864321c0d1d4a48b1212f8c18bb19e01f586862"
+        },
+        "reverse": "remove exactly this new source leaf in a prospective Git-tree inverse only"
+      },
+      "wholeForwardAndInverse": true
+    },
+    {
+      "path": "Scripts/ProductSplit/sdk_mini_composition.py",
+      "status": "M",
+      "mode": "100644",
+      "before": {
+        "bytes": 87026,
+        "sha256": "83fc1d4f14e67776c2c2347a86f76aa2a29e06a6ed510fd0679ee34b48db3559",
+        "gitBlob": "9f4ad17d967ad98cdaa1dffd50f0da0a00929538"
+      },
+      "after": {
+        "bytes": 99864,
+        "sha256": "d6bcdd4e8e23f72a2ddac2092ef6dfbd1e5c0d55caeb9e1dcac4725d9f990a1a",
+        "gitBlob": "42c464e7778c6f4dc374375b15fb8485622737aa"
+      },
+      "splices": [
+        {
+          "label": "explicit origin and reuse constants",
+          "offsetBytes": 975,
+          "before": "SCHEMA_ROUTE_TREE = \"83cae3d07bcabbeccd8849fa560fde8a4223e95b\"\n",
+          "after": "SCHEMA_ROUTE_TREE = \"83cae3d07bcabbeccd8849fa560fde8a4223e95b\"\nFAILED_PREPARATION = \"2aeabcff4035ae1c2b2171a884e977faea7005c5\"\nFAILED_PREPARATION_TREE = \"a9a6dcd11a25e09175d1b3592abbf0b46eee50d0\"\nHOST_REUSE_RUN = \"46291525373\"\nHOST_REUSE_ARTIFACT = 15323220233\nHOST_REUSE_JOB = 141435987203\nHOST_REUSE_HELPER = \"Scripts/Runtime/host191_verified_reuse.py\"\nHOST_REUSE_MODE = \"host191-verified-reuse-v1\"\nHOST_REUSE_ALLOWANCE_BYTES = 512 * 1024**2\n"
+        },
+        {
+          "label": "additional exact route files",
+          "offsetBytes": 2732,
+          "before": "    \"docs/ci/HOST_TEST_PROOF_SDK_MINI_191.md\",\n}",
+          "after": "    \"docs/ci/HOST_TEST_PROOF_SDK_MINI_191.md\",\n    HOST_REUSE_HELPER,\n    \"Scripts/Runtime/tests/test_host191_verified_reuse.py\",\n}\nARCHIVE_CORRECTION_PATHS = {\n    \"Scripts/SDK/native_artifacts.py\",\n    \"Scripts/SDK/tests/test_native_artifacts.py\",\n    \"Scripts/Runtime/prepare-runtime-core.sh\",\n}"
+        },
+        {
+          "label": "four actual native input followers",
+          "offsetBytes": 3248,
+          "before": "    \"Scripts/NativeScript/prepare-ios-dependencies.mjs\",\n)\nCURRENT_REUSED_TARGETS",
+          "after": "    \"Scripts/NativeScript/prepare-ios-dependencies.mjs\",\n    \"Scripts/Runtime/prepare-runtime-core.sh\",\n)\nCURRENT_REUSED_TARGETS"
+        },
+        {
+          "label": "explicit reuse mode guard",
+          "offsetBytes": 8308,
+          "before": "    require(os.environ.get(\"HOST_PROOF_MODE\") == \"host191-composition-v1\"\n            and not os.environ.get(\"HOST_PROOF_RUN_ID\")",
+          "after": "    require(os.environ.get(\"HOST_PROOF_MODE\") == HOST_REUSE_MODE\n            and os.environ.get(\"HOST_PROOF_RUN_ID\") == HOST_REUSE_RUN"
+        },
+        {
+          "label": "honest guard message",
+          "offsetBytes": 8672,
+          "before": "\"The composed Host191 and foreground must execute without historical reuse markers\"",
+          "after": "\"Only explicit original Host191 reuse is allowed; foreground and paired remain current execution\""
+        },
+        {
+          "label": "failed parent bound data",
+          "offsetBytes": 9667,
+          "before": "            and value[\"schemaRouteTree\"] == SCHEMA_ROUTE_TREE\n            and value[\"sourceBaseParents\"]",
+          "after": "            and value[\"schemaRouteTree\"] == SCHEMA_ROUTE_TREE\n            and value[\"failedPreparationCommit\"] == FAILED_PREPARATION\n            and value[\"failedPreparationTree\"] == FAILED_PREPARATION_TREE\n            and value[\"hostEvidenceReuse\"][\"runID\"] == HOST_REUSE_RUN\n            and value[\"hostEvidenceReuse\"][\"artifactID\"] == HOST_REUSE_ARTIFACT\n            and value[\"sourceBaseParents\"]"
+        },
+        {
+          "label": "four input exact message",
+          "offsetBytes": 11123,
+          "before": "\"The exact thirteen unchanged and three changed native inputs are required\"",
+          "after": "\"The exact twelve unchanged and four declared changed native inputs are required\""
+        },
+        {
+          "label": "whole exact parent-chain successor",
+          "offsetBytes": 16578,
+          "before": "def head_scope(original, value, owner):\n    identities = owner.run([\"git\", \"rev-parse\", \"HEAD\", \"HEAD^{tree}\", \"HEAD^1\", \"HEAD^1^{tree}\",\n                            \"HEAD^1^1\", \"HEAD^1^1^{tree}\", \"HEAD^1^1^1\", \"HEAD^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1\", \"HEAD^1^1^1^1^{tree}\", \"HEAD^1^1^1^2\", \"HEAD^1^1^1^2^{tree}\",\n                            \"HEAD^1^1^1^1^1\", \"HEAD^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^2\"],\n                           \"composition-source-identities\", 30).read_text().splitlines()\n    require(len(identities) == 16 and identities[0] == os.environ[\"GITHUB_SHA\"]\n            and identities[2:4] == [SCHEMA_ROUTE, SCHEMA_ROUTE_TREE]\n            and identities[4:6] == [PREVIOUS_ROUTE, PREVIOUS_ROUTE_TREE]\n            and identities[6:8] == [value[\"sourceBaseCommit\"], value[\"sourceBaseTree\"]]\n            and identities[8:10] == [CURRENT_LIFETIME, CURRENT_LIFETIME_TREE]\n            and identities[10:12] == [PR23, value[\"pr23Tree\"]]\n            and identities[12:14] == [value[\"shippingCommit\"], value[\"shippingTree\"]]\n            and identities[14:] == [BASE, SDK],\n            \"Exact schema route, original route predecessor, PR23 merge, lifetime follower and original shipping merge required\")\n    raw = owner.run([\"git\", \"diff\", \"--no-renames\", \"--name-status\", identities[6], identities[0]],\n                    \"composition-exact-delta\", 30).read_text().splitlines()\n    expected = {row[\"status\"] + \"\\t\" + row[\"path\"] for row in value[\"changedPaths\"]}\n    require(len(raw) == len(expected) == len(value[\"changedPaths\"]) and set(raw) == expected\n            and {row[\"path\"] for row in value[\"changedPaths\"]} == ROUTE_PATHS | {WIDGET_SCHEMA},\n            \"Exact six route paths plus the original regenerated widget schema required; no extra shipping edits\")\n    require(not owner.run([\"git\", \"status\", \"--porcelain\", \"--untracked-files=normal\"],\n                          \"composition-initial-status\", 30).read_text().strip(),\n            \"The composition requires a clean fresh checkout\")\n    return {\"commit\": identities[0], \"tree\": identities[1], \"parent\": identities[2],\n            \"schemaRouteTree\": identities[3], \"previousRouteCommit\": identities[4],\n            \"previousRouteTree\": identities[5], \"sourceBaseCommit\": identities[6],\n            \"sourceBaseTree\": identities[7], \"sourceBaseParents\": [identities[8], identities[10]],\n            \"currentLifetimeCommit\": identities[8], \"currentLifetimeTree\": identities[9],\n            \"pr23Commit\": identities[10], \"pr23Tree\": identities[11],\n            \"shippingCommit\": identities[12], \"shippingTree\": identities[13],\n            \"shippingParents\": identities[14:]}\n",
+          "after": "def head_scope(original, value, owner):\n    identities = owner.run([\"git\", \"rev-parse\", \"HEAD\", \"HEAD^{tree}\",\n                            \"HEAD^1\", \"HEAD^1^{tree}\",\n                            \"HEAD^1^1\", \"HEAD^1^1^{tree}\",\n                            \"HEAD^1^1^1\", \"HEAD^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1\", \"HEAD^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1\", \"HEAD^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^2\", \"HEAD^1^1^1^1^2^{tree}\",\n                            \"HEAD^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^2\"],\n                           \"composition-source-identities\", 30).read_text().splitlines()\n    require(len(identities) == 18 and identities[0] == os.environ[\"GITHUB_SHA\"]\n            and identities[2:4] == [FAILED_PREPARATION, FAILED_PREPARATION_TREE]\n            and identities[4:6] == [SCHEMA_ROUTE, SCHEMA_ROUTE_TREE]\n            and identities[6:8] == [PREVIOUS_ROUTE, PREVIOUS_ROUTE_TREE]\n            and identities[8:10] == [value[\"sourceBaseCommit\"], value[\"sourceBaseTree\"]]\n            and identities[10:12] == [CURRENT_LIFETIME, CURRENT_LIFETIME_TREE]\n            and identities[12:14] == [PR23, value[\"pr23Tree\"]]\n            and identities[14:16] == [value[\"shippingCommit\"], value[\"shippingTree\"]]\n            and identities[16:] == [BASE, SDK],\n            \"Exact failed preparation parent, all original route/source generations and merge parents required\")\n    raw = owner.run([\"git\", \"diff\", \"--no-renames\", \"--name-status\", identities[8], identities[0]],\n                    \"composition-exact-delta\", 30).read_text().splitlines()\n    expected = {row[\"status\"] + \"\\t\" + row[\"path\"] for row in value[\"changedPaths\"]}\n    require(len(raw) == len(expected) == len(value[\"changedPaths\"]) and set(raw) == expected\n            and {row[\"path\"] for row in value[\"changedPaths\"]} ==\n                ROUTE_PATHS | ARCHIVE_CORRECTION_PATHS | {WIDGET_SCHEMA},\n            \"Only the original finite route/schema plus lossless packaging and explicit reuse correction is allowed\")\n    require(not owner.run([\"git\", \"status\", \"--porcelain\", \"--untracked-files=normal\"],\n                          \"composition-initial-status\", 30).read_text().strip(),\n            \"The composition requires a clean fresh checkout\")\n    return {\"commit\": identities[0], \"tree\": identities[1], \"parent\": identities[2],\n            \"failedPreparationTree\": identities[3],\n            \"schemaRouteCommit\": identities[4], \"schemaRouteTree\": identities[5],\n            \"previousRouteCommit\": identities[6], \"previousRouteTree\": identities[7],\n            \"sourceBaseCommit\": identities[8], \"sourceBaseTree\": identities[9],\n            \"sourceBaseParents\": [identities[10], identities[12]],\n            \"currentLifetimeCommit\": identities[10], \"currentLifetimeTree\": identities[11],\n            \"pr23Commit\": identities[12], \"pr23Tree\": identities[13],\n            \"shippingCommit\": identities[14], \"shippingTree\": identities[15],\n            \"shippingParents\": identities[16:]}\n\n"
+        },
+        {
+          "label": "extra Host custody allowance 1",
+          "offsetBytes": 19861,
+          "before": "original.ADMISSION_BYTES + ICU_ALLOWANCE_BYTES",
+          "after": "original.ADMISSION_BYTES + ICU_ALLOWANCE_BYTES + HOST_REUSE_ALLOWANCE_BYTES"
+        },
+        {
+          "label": "extra Host custody allowance 2",
+          "offsetBytes": 63613,
+          "before": "original.ADMISSION_BYTES + ICU_ALLOWANCE_BYTES",
+          "after": "original.ADMISSION_BYTES + ICU_ALLOWANCE_BYTES + HOST_REUSE_ALLOWANCE_BYTES"
+        },
+        {
+          "label": "add explicit bounded reuse subphase",
+          "offsetBytes": 51052,
+          "before": "def fresh_current_host(original, native, owner, evidence, producer, producer_evidence):\n    environment = os.environ.copy()\n    environment[\"GITHUB_WORKSPACE\"] = str(producer)\n    environment[\"SPLIT_EVIDENCE\"] = str(producer_evidence)\n    host_log = owner.run([\"bash\", \"Scripts/Runtime/prepare-runtime-host-sdk-mini-composition.sh\"],\n                         \"current-original-host191\", 3600, cwd=producer, environment=environment)\n    copies = []\n    for name in sorted(native.PREPARED_SDK_DOCUMENTS):\n        destination = ROOT / name\n        previous = file_identity(destination, 8 * 1024**2, owner)\n        held = evidence / \"retained-generated-documents\" / name\n        copy_original_file(original, owner, destination, held, 8 * 1024**2)\n        copies.append(copy_original_file(original, owner, producer / name, destination,\n                                        8 * 1024**2, replacement=previous))\n    require(producer_evidence.relative_to(producer) == evidence.relative_to(ROOT),\n            \"Original Host proof repository-relative paths must remain exact\")\n    for name in (\"host-tests-current.log\", \"package-lifecycle.log\", \"miniapp-cli-relocation.log\",\n                 \"host-test-evidence.json\"):\n        copies.append(copy_original_file(original, owner, producer_evidence / name, evidence / name,\n                                        original.LOG_CAP))\n    for name in (\"RuntimeHostResources.zip\", \"host-metadata.json\", \"runtime-host.sha256\"):\n        copies.append(copy_original_file(original, owner, producer / \"build/runtime-host\" / name,\n                                        ROOT / \"build/runtime-host\" / name, 256 * 1024**2))\n    copies.append(copy_original_file(original, owner, producer / \"build/runtime-host/RuntimeHostResources.zip\",\n                                    producer / \"AI_HLY/RuntimeHostResources.zip\", 256 * 1024**2))\n    os.link(host_log, evidence / \"native-dependencies.log\")\n    verification = owner.run([\"python3\", \"Scripts/Runtime/host_test_proof_sdk_mini.py\",\n                              \"verify-metadata\", \"build/runtime-host/host-metadata.json\"],\n                             \"current-host191-copy-verification\", 120)\n    current = json.loads((ROOT / \"build/runtime-host/host-metadata.json\").read_text())\n    tests = json.loads((evidence / \"host-test-evidence.json\").read_text())\n    require(current[\"hostTests\"] == \"EXECUTED_PASS\" and current[\"jitlessArchiveSmoke\"] == \"passed\"\n            and tests[\"status\"] == \"EXECUTED_PASS\" and tests[\"cohort\"] == \"sdk-mini-191-v1\"\n            and tests[\"executedCurrentHostTests\"] is True\n            and tests[\"currentSourceBinding\"][\"sourceCommit\"] == os.environ[\"GITHUB_SHA\"]\n            and tests[\"results\"][\"host\"][\"counts\"][\"tests\"] == 191\n            and tests[\"results\"][\"lifecycle\"][\"counts\"][\"tests\"] == 7\n            and tests[\"results\"][\"relocatedCLI\"][\"counts\"][\"tests\"] == 1,\n            \"Genuine fresh Host191, lifecycle7, relocatedCLI1 and packed Jitless proof required\")\n    return original.json_put(evidence / \"composition-current-host-copies.json\",\n        {\"status\": \"CURRENT_ORIGINAL_EXECUTION_AND_WHOLE_COPIES\",\n         \"sourceCommit\": os.environ[\"GITHUB_SHA\"], \"originalChild\": original.record(host_log),\n         \"verification\": original.record(verification), \"copies\": copies,\n         \"evidenceBodiesRewritten\": False, \"historicalHostProofReused\": False})\n",
+          "after": "def fresh_current_host(original, native, owner, evidence, producer, producer_evidence):\n    environment = os.environ.copy()\n    environment[\"GITHUB_WORKSPACE\"] = str(producer)\n    environment[\"SPLIT_EVIDENCE\"] = str(producer_evidence)\n    host_log = owner.run([\"bash\", \"Scripts/Runtime/prepare-runtime-host-sdk-mini-composition.sh\"],\n                         \"current-original-host191\", 3600, cwd=producer, environment=environment)\n    copies = []\n    for name in sorted(native.PREPARED_SDK_DOCUMENTS):\n        destination = ROOT / name\n        previous = file_identity(destination, 8 * 1024**2, owner)\n        held = evidence / \"retained-generated-documents\" / name\n        copy_original_file(original, owner, destination, held, 8 * 1024**2)\n        copies.append(copy_original_file(original, owner, producer / name, destination,\n                                        8 * 1024**2, replacement=previous))\n    require(producer_evidence.relative_to(producer) == evidence.relative_to(ROOT),\n            \"Original Host proof repository-relative paths must remain exact\")\n    for name in (\"host-tests-current.log\", \"package-lifecycle.log\", \"miniapp-cli-relocation.log\",\n                 \"host-test-evidence.json\"):\n        copies.append(copy_original_file(original, owner, producer_evidence / name, evidence / name,\n                                        original.LOG_CAP))\n    for name in (\"RuntimeHostResources.zip\", \"host-metadata.json\", \"runtime-host.sha256\"):\n        copies.append(copy_original_file(original, owner, producer / \"build/runtime-host\" / name,\n                                        ROOT / \"build/runtime-host\" / name, 256 * 1024**2))\n    copies.append(copy_original_file(original, owner, producer / \"build/runtime-host/RuntimeHostResources.zip\",\n                                    producer / \"AI_HLY/RuntimeHostResources.zip\", 256 * 1024**2))\n    os.link(host_log, evidence / \"native-dependencies.log\")\n    verification = owner.run([\"python3\", \"Scripts/Runtime/host_test_proof_sdk_mini.py\",\n                              \"verify-metadata\", \"build/runtime-host/host-metadata.json\"],\n                             \"current-host191-copy-verification\", 120)\n    current = json.loads((ROOT / \"build/runtime-host/host-metadata.json\").read_text())\n    tests = json.loads((evidence / \"host-test-evidence.json\").read_text())\n    require(current[\"hostTests\"] == \"EXECUTED_PASS\" and current[\"jitlessArchiveSmoke\"] == \"passed\"\n            and tests[\"status\"] == \"EXECUTED_PASS\" and tests[\"cohort\"] == \"sdk-mini-191-v1\"\n            and tests[\"executedCurrentHostTests\"] is True\n            and tests[\"currentSourceBinding\"][\"sourceCommit\"] == os.environ[\"GITHUB_SHA\"]\n            and tests[\"results\"][\"host\"][\"counts\"][\"tests\"] == 191\n            and tests[\"results\"][\"lifecycle\"][\"counts\"][\"tests\"] == 7\n            and tests[\"results\"][\"relocatedCLI\"][\"counts\"][\"tests\"] == 1,\n            \"Genuine fresh Host191, lifecycle7, relocatedCLI1 and packed Jitless proof required\")\n    return original.json_put(evidence / \"composition-current-host-copies.json\",\n        {\"status\": \"CURRENT_ORIGINAL_EXECUTION_AND_WHOLE_COPIES\",\n         \"sourceCommit\": os.environ[\"GITHUB_SHA\"], \"originalChild\": original.record(host_log),\n         \"verification\": original.record(verification), \"copies\": copies,\n         \"evidenceBodiesRewritten\": False, \"historicalHostProofReused\": False})\ndef reuse_current_host(original, native, owner, evidence, producer, producer_evidence, private):\n    \"\"\"One explicit reuse subphase; its original Owner/cap/clock remain visible.\"\"\"\n    started = float(os.environ[\"COMPOSITION_ROUTE_STARTED_UNIX\"])\n    reuse_owner = original.Owner(evidence, \"composition-host-reuse\", started)\n    reuse_owner.deadline = min(owner.deadline, time.time() + 3600)\n    result = {\"schemaVersion\": 1, \"phase\": \"host-reuse\", \"status\": \"RUNNING\",\n              \"startedUnix\": started, \"commands\": reuse_owner.rows, \"failure\": None,\n              \"maximumDirectOwnerCalls\": 14, \"originalPerOwnerCallCap\": 80,\n              \"executedCurrentHostTests\": False, \"allKnownGroupsClosed\": False}\n    copies = []\n    try:\n        environment = os.environ.copy()\n        environment[\"GITHUB_WORKSPACE\"] = str(producer)\n        environment[\"SPLIT_EVIDENCE\"] = str(producer_evidence)\n        temporary = private / \"packaging-regression-tmp\"\n        temporary.mkdir(mode=0o700)\n        environment[\"TMPDIR\"] = str(temporary)\n        regressions = reuse_owner.run([\"python3\", \"-m\", \"unittest\", \"-v\",\n            \"Scripts.SDK.tests.test_native_artifacts.NativeArtifactsTests.test_extract_reexport_preserves_every_unix_member_and_archive_digest\",\n            \"Scripts.SDK.tests.test_native_artifacts.NativeArtifactsTests.test_extract_restores_symlink_mode_without_changing_target_mode\",\n            \"Scripts.SDK.tests.test_native_artifacts.NativeArtifactsTests.test_unrepresentable_symlink_mode_fails_without_chmod_of_target\",\n            \"Scripts.Runtime.tests.test_host191_verified_reuse.HostReuseTests\"],\n            \"lossless-packaging-and-explicit-reuse-regressions\", 120, cwd=producer, environment=environment)\n        raw = regressions.read_text()\n        require(re.search(r\"(?m)^Ran 7 tests in [0-9.]+s$\", raw) and\n                re.search(r\"(?m)^OK$\", raw) and \"skipped\" not in raw and \"FAILED\" not in raw,\n                \"All seven new packaging/reuse regressions must actually pass without skip\")\n        require(not list(temporary.iterdir()), \"Packaging fixture temporary cleanup incomplete\")\n        run_path = reuse_owner.run([\"gh\", \"api\",\n            f\"repos/{original.REPOSITORY}/actions/runs/{HOST_REUSE_RUN}\"],\n            \"original-host-run\", 60)\n        jobs_path = reuse_owner.run([\"gh\", \"api\",\n            f\"repos/{original.REPOSITORY}/actions/runs/{HOST_REUSE_RUN}/jobs?filter=all&per_page=100\"],\n            \"original-host-jobs\", 60)\n        artifact_path = reuse_owner.run([\"gh\", \"api\",\n            f\"repos/{original.REPOSITORY}/actions/artifacts/{HOST_REUSE_ARTIFACT}\"],\n            \"original-host-artifact\", 60)\n        require(all(path.stat().st_size <= 1024**2 for path in (run_path, jobs_path, artifact_path)),\n                \"Original Host metadata bound exceeded\")\n        run, jobs, artifact = [json.loads(path.read_text()) for path in (run_path, jobs_path, artifact_path)]\n        require(run[\"id\"] == int(HOST_REUSE_RUN) and run[\"run_attempt\"] == 1\n                and run[\"head_sha\"] == FAILED_PREPARATION\n                and run[\"status\"] == \"completed\" and run[\"conclusion\"] == \"failure\",\n                \"The literal failed original run must remain the selected Host origin\")\n        selected = [row for row in jobs[\"jobs\"] if row[\"id\"] == HOST_REUSE_JOB]\n        require(len(jobs[\"jobs\"]) == jobs[\"total_count\"] and len(selected) == 1\n                and selected[0][\"status\"] == \"completed\" and selected[0][\"conclusion\"] == \"failure\"\n                and selected[0][\"run_id\"] == int(HOST_REUSE_RUN)\n                and selected[0][\"head_sha\"] == FAILED_PREPARATION,\n                \"Exact original failed preparation job is absent or changed\")\n        require(artifact[\"id\"] == HOST_REUSE_ARTIFACT\n                and artifact[\"name\"] == \"app-split-\" + HOST_REUSE_RUN\n                and artifact[\"expired\"] is False\n                and artifact[\"size_in_bytes\"] == 77398215\n                and artifact[\"digest\"] == \"sha256:84d304fcf2eee3edbccba4a4acc44c53521ed05e205b2f3c14c450b79d1e95a5\"\n                and artifact[\"workflow_run\"][\"id\"] == int(HOST_REUSE_RUN)\n                and artifact[\"workflow_run\"][\"head_sha\"] == FAILED_PREPARATION,\n                \"Exact original Host artifact is unavailable; no test fallback\")\n        archive = private / \"host191-original-artifact.zip\"\n        reuse_owner.run([\"gh\", \"api\",\n            f\"repos/{original.REPOSITORY}/actions/artifacts/{HOST_REUSE_ARTIFACT}/zip\"],\n            \"original-host-artifact-zip\", 600, binary=archive, maximum=77398215)\n        # Exact original current-source prerequisites only; no Host/lifecycle/CLI test.\n        prerequisites = [\n            [\"node\", \"Scripts/MiniApps/install-tooling.mjs\", \"--repository=\" + str(producer), \"--engine=expo\", \"--ignore-scripts\"],\n            [\"node\", \"Scripts/MiniApps/install-tooling.mjs\", \"--repository=\" + str(producer), \"--engine=nativescript\", \"--ignore-scripts\"],\n            [\"node\", \"Scripts/Expo/prepare-types.mjs\"],\n            [\"node\", \"Scripts/MiniApps/generate-scriptwidget-types.mjs\", \"--check\"],\n            [\"node\", \"Scripts/Audit/audit-miniapp-sdk.mjs\", \"--write\"],\n            [\"node\", \"Scripts/Audit/audit-miniapp-sdk.mjs\", \"--check\"],\n            [\"python3\", \"Scripts/Audit/audit_miniapp_reachability.py\"],\n            [\"python3\", \"Scripts/Audit/audit_miniapp_reachability.py\", \"--check\"]]\n        for number, argv in enumerate(prerequisites, 1):\n            reuse_owner.run(argv, \"original-host-prerequisite-\" + str(number), 600,\n                            cwd=producer, environment=environment)\n        restored = reuse_owner.run([\"python3\", HOST_REUSE_HELPER, \"restore\", str(archive)],\n            \"admit-original-host191\", 600, cwd=producer, environment=environment)\n        require(producer_evidence.relative_to(producer) == evidence.relative_to(ROOT),\n                \"Historical proof relative paths must remain exact\")\n        helper = original.module(producer / HOST_REUSE_HELPER, \"current_explicit_host_reuse\")\n        for name in sorted(native.PREPARED_SDK_DOCUMENTS):\n            destination = ROOT / name\n            previous = file_identity(destination, 8 * 1024**2, owner)\n            held = evidence / \"retained-generated-documents\" / name\n            copy_original_file(original, owner, destination, held, 8 * 1024**2)\n            copies.append(copy_original_file(original, owner, producer / name, destination,\n                                             8 * 1024**2, replacement=previous))\n        origin_name = \"host191-original-\" + HOST_REUSE_RUN\n        for name, pin in helper.PINS.items():\n            copies.append(copy_original_file(original, owner,\n                producer_evidence / origin_name / name, evidence / origin_name / name, pin[\"bytes\"]))\n        for name in (\"host-tests-current.log\", \"package-lifecycle.log\", \"miniapp-cli-relocation.log\",\n                     \"host-test-evidence.json\", \"host191-reuse.json\"):\n            copies.append(copy_original_file(original, owner, producer_evidence / name,\n                                              evidence / name, original.LOG_CAP))\n        for name in (\"RuntimeHostResources.zip\", \"host-metadata.json\", \"runtime-host.sha256\"):\n            copies.append(copy_original_file(original, owner, producer / \"build/runtime-host\" / name,\n                                              ROOT / \"build/runtime-host\" / name, 128 * 1024**2))\n        copies.append(copy_original_file(original, owner, producer / \"build/runtime-host/RuntimeHostResources.zip\",\n                                          producer / \"AI_HLY/RuntimeHostResources.zip\", 128 * 1024**2))\n        os.link(restored, evidence / \"native-dependencies.log\")\n        verification = owner.run([\"python3\", HOST_REUSE_HELPER, \"verify\",\n                                  \"build/runtime-host/host-metadata.json\"],\n                                 \"current-original-host191-reuse-copy-verification\", 600)\n        admitted = json.loads(verification.read_text())\n        require(admitted[\"status\"] == \"REUSED_VERIFIED_PASS\"\n                and admitted[\"executedCurrentHostTests\"] is False\n                and admitted[\"origin\"][\"runID\"] == HOST_REUSE_RUN\n                and admitted[\"origin\"][\"sourceCommit\"] == FAILED_PREPARATION\n                and admitted[\"currentSourceCommit\"] == os.environ[\"GITHUB_SHA\"],\n                \"Explicit original/current Host reuse join is required\")\n        require(len(reuse_owner.rows) == 14, \"Exact visible Host reuse command count required\")\n        result.update(status=\"PASS_EXPLICIT_ORIGINAL_HOST_REUSE\",\n                      origin=admitted[\"origin\"], originalOverallStatus=\"FAIL\",\n                      regressions=original.record(regressions),\n                      runOriginal=original.record(run_path), jobsOriginal=original.record(jobs_path),\n                      artifactOriginal=original.record(artifact_path),\n                      originalArchive=original.record(archive), verification=original.record(verification),\n                      copies=copies, historicalEvidenceRewritten=False, automaticTestFallback=False)\n    except BaseException as error:\n        result[\"status\"] = \"FAIL\"\n        result[\"failure\"] = {\"type\": type(error).__name__, \"message\": str(error)}\n        raise\n    finally:\n        result[\"finishedUnix\"] = time.time()\n        result[\"directOwnerCalls\"] = len(reuse_owner.rows)\n        result[\"allKnownGroupsClosed\"] = all(row[\"closed\"] for row in reuse_owner.rows)\n        reference = original.json_put(evidence / \"composition-host-reuse.receipt.json\", result)\n    require(result[\"allKnownGroupsClosed\"], \"Host reuse subphase has an unclosed owned group\")\n    return reference\n\n"
+        },
+        {
+          "label": "use original-source Host reuse",
+          "offsetBytes": 76725,
+          "before": "    current_host = fresh_current_host(original, native, owner, evidence, producer, producer_evidence)",
+          "after": "    current_host = reuse_current_host(original, native, owner, evidence, producer, producer_evidence, private)"
+        },
+        {
+          "label": "runtime no fallback transcript guard",
+          "offsetBytes": 33941,
+          "before": "    require(\"Reusing verified current RuntimeHostResources.zip and its completed Host/JITless checks.\"\n            in command.read_text(),\n            \"Original runtime preparation did not reuse the freshly qualified current Host\")",
+          "after": "    require(\"Reusing authenticated original Host191 archive; no current Host tests executed.\"\n            in command.read_text(),\n            \"Runtime preparation did not take the explicit fail-closed original Host reuse path\")"
+        },
+        {
+          "label": "runtime exact reuse verification",
+          "offsetBytes": 34732,
+          "before": "    host_verify = owner.run([\"python3\", \"Scripts/Runtime/host_test_proof_sdk_mini.py\",\n                             \"verify-metadata\", \"build/runtime-host/host-metadata.json\"],",
+          "after": "    host_verify = owner.run([\"python3\", HOST_REUSE_HELPER,\n                             \"verify\", \"build/runtime-host/host-metadata.json\"],"
+        },
+        {
+          "label": "retain prepared catalog before strict comparison",
+          "offsetBytes": 65959,
+          "before": "    raw = path.read_bytes()\n    current = json.loads(raw)\n    require(current[\"state\"]",
+          "after": "    raw = path.read_bytes()\n    prepared_ref = original.put(evidence / \"native-catalog.current.prepared.original.json\", raw)\n    current = json.loads(raw)\n    require(current[\"state\"]"
+        },
+        {
+          "label": "remove duplicate late catalog write",
+          "offsetBytes": 68735,
+          "before": "    sealed = original.verify_sealed_archive_resources(owner, producer, current, assets, native)\n    prepared_ref = original.put(evidence / \"native-catalog.current.prepared.original.json\", raw)",
+          "after": "    sealed = original.verify_sealed_archive_resources(owner, producer, current, assets, native)"
+        },
+        {
+          "label": "honest installed Host source wording",
+          "offsetBytes": 79019,
+          "before": "\"Genuine installed Node Host is not the freshly tested current Host\"",
+          "after": "\"Installed Node Host differs from the input-matched original tested archive\""
+        },
+        {
+          "label": "paired exact reused Host predicate",
+          "offsetBytes": 91228,
+          "before": "            and producer[\"hostTests\"][\"status\"] == \"EXECUTED_PASS\",\n            \"Actual fresh current Host producer is required\")",
+          "after": "            and producer[\"hostTests\"][\"status\"] == \"REUSED_VERIFIED_PASS\"\n            and producer[\"hostTests\"][\"executedCurrentHostTests\"] is False\n            and producer[\"hostTests\"][\"origin\"][\"runID\"] == HOST_REUSE_RUN\n            and producer[\"hostTests\"][\"origin\"][\"sourceCommit\"] == FAILED_PREPARATION\n            and producer[\"hostTests\"][\"currentSourceCommit\"] == os.environ[\"GITHUB_SHA\"],\n            \"Current input-qualified producer with explicit original Host execution identity is required\")"
+        },
+        {
+          "label": "aggregate visible nested Owner closure",
+          "offsetBytes": 97937,
+          "before": "        result[\"directOwnerCalls\"] = len(owner.rows)\n        result[\"allKnownGroupsClosed\"] = all(row[\"closed\"] for row in owner.rows)\n        reference = original.json_put",
+          "after": "        result[\"directOwnerCalls\"] = len(owner.rows)\n        result[\"allKnownGroupsClosed\"] = all(row[\"closed\"] for row in owner.rows)\n        result[\"totalDirectOwnerCalls\"] = len(owner.rows)\n        if args.phase == \"prepare\":\n            reuse_path = evidence / \"composition-host-reuse.receipt.json\"\n            if reuse_path.is_file():\n                reuse = json.loads(reuse_path.read_text())\n                result[\"hostReuseSubphase\"] = original.record(reuse_path)\n                result[\"hostReuseDirectOwnerCalls\"] = reuse[\"directOwnerCalls\"]\n                result[\"totalDirectOwnerCalls\"] += reuse[\"directOwnerCalls\"]\n                result[\"allKnownGroupsClosed\"] = (result[\"allKnownGroupsClosed\"]\n                    and reuse[\"allKnownGroupsClosed\"] is True and reuse[\"startedUnix\"] == started)\n        reference = original.json_put"
+        },
+        {
+          "label": "honest module execution scope",
+          "offsetBytes": 106,
+          "before": "Historical archives enter only as PREPARED inputs. The unchanged original\nNativeScript preparer, fresh Host191, exporter, publisher and installer close\ncurrent source identity; no old catalog is installed through a weakened gate.",
+          "after": "Historical native archives enter only as PREPARED inputs. The original\nNativeScript preparer and strict exporter/publisher/installer close the current\ncatalog. Host191 is reused only through an explicit whole-original proof join;\nno old catalog is installed through a weakened gate and no test fallback runs."
+        },
+        {
+          "label": "runtime preparation scope docstring",
+          "offsetBytes": 32217,
+          "before": "    \"\"\"Consume one exact original Runtime artifact after genuine current Host191.\"\"\"",
+          "after": "    \"\"\"Consume the original Runtime artifact after explicit unchanged-input Host reuse.\"\"\""
+        },
+        {
+          "label": "prepared explicit reuse proof",
+          "offsetBytes": 82482,
+          "before": "            \"foreground\": current_foreground, \"hostTests\": original.record(evidence / \"host-test-evidence.json\"),\n            \"hostMetadata\":",
+          "after": "            \"foreground\": current_foreground, \"hostTests\": original.record(evidence / \"host-test-evidence.json\"),\n            \"hostReuse\": original.record(evidence / \"host191-reuse.json\"),\n            \"hostTestsExecutedHere\": False,\n            \"hostMetadata\":"
+        },
+        {
+          "label": "select only actual directory regressions",
+          "offsetBytes": 55802,
+          "before": "test_extract_restores_symlink_mode_without_changing_target_mode",
+          "after": "test_extract_restores_directory_modes_independently_of_umask"
+        },
+        {
+          "label": "select fail-closed directory mode regression",
+          "offsetBytes": 55939,
+          "before": "test_unrepresentable_symlink_mode_fails_without_chmod_of_target",
+          "after": "test_directory_mode_restoration_failure_is_refused"
+        },
+        {
+          "label": "prevent test import bytecode writes",
+          "offsetBytes": 55517,
+          "before": "regressions = reuse_owner.run([\"python3\", \"-m\", \"unittest\", \"-v\",",
+          "after": "regressions = reuse_owner.run([\"python3\", \"-B\", \"-m\", \"unittest\", \"-v\","
+        },
+        {
+          "label": "bounded staged SDK and retained proof allowance",
+          "offsetBytes": 1455,
+          "before": "HOST_REUSE_ALLOWANCE_BYTES = 512 * 1024**2",
+          "after": "HOST_REUSE_ALLOWANCE_BYTES = 2 * 1024**3"
+        },
+        {
+          "label": "visible one original SDK staging call",
+          "offsetBytes": 60042,
+          "before": "        restored = reuse_owner.run([\"python3\", HOST_REUSE_HELPER, \"restore\", str(archive)],",
+          "after": "        staged_sdk = producer / \"build/host191-reuse-sdk/MiniAppSDK\"\n        require(not staged_sdk.exists() and not staged_sdk.is_symlink(),\n                \"Current SDK must be genuinely staged into a fresh bounded role\")\n        reuse_owner.run([\"node\", \"Scripts/MiniApps/stage-sdk.mjs\",\n                         \"--repository=\" + str(producer), \"--output=\" + str(staged_sdk)],\n                        \"original-current-sdk-for-host-reuse\", 600, cwd=producer, environment=environment)\n        restored = reuse_owner.run([\"python3\", HOST_REUSE_HELPER, \"restore\", str(archive)],"
+        },
+        {
+          "label": "host reuse subphase cap",
+          "offsetBytes": 55041,
+          "before": "\"maximumDirectOwnerCalls\": 14, \"originalPerOwnerCallCap\": 80,",
+          "after": "\"maximumDirectOwnerCalls\": 15, \"originalPerOwnerCallCap\": 80,"
+        },
+        {
+          "label": "host reuse actual counted commands",
+          "offsetBytes": 63361,
+          "before": "require(len(reuse_owner.rows) == 14, \"Exact visible Host reuse command count required\")",
+          "after": "require(len(reuse_owner.rows) == 15, \"Exact visible Host reuse command count required\")"
+        },
+        {
+          "label": "genuine current SDK wording",
+          "offsetBytes": 34036,
+          "before": "\"Reusing authenticated original Host191 archive; no current Host tests executed.\"",
+          "after": "\"Reusing authenticated original Host191 execution with current SDK; no current Host tests executed.\""
+        },
+        {
+          "label": "nine focused new regressions",
+          "offsetBytes": 56269,
+          "before": "r\"(?m)^Ran 7 tests in [0-9.]+s$\"",
+          "after": "r\"(?m)^Ran 9 tests in [0-9.]+s$\""
+        },
+        {
+          "label": "honest nine assertion count",
+          "offsetBytes": 56422,
+          "before": "\"All seven new packaging/reuse regressions must actually pass without skip\"",
+          "after": "\"All nine new packaging/reuse regressions must actually pass without skip\""
+        }
+      ],
+      "wholeForwardAndInverse": true
+    },
+    {
+      "path": ".github/workflows/validate-app-split.yml",
+      "status": "M",
+      "mode": "100644",
+      "before": {
+        "bytes": 81457,
+        "sha256": "6c94ea78b78a82caaa5828759397d280c462d90a08fd8bd1df65d4b9152810e7",
+        "gitBlob": "c48282a9d07a0bc60a53b4734b061cc254d4c83f"
+      },
+      "after": {
+        "bytes": 82016,
+        "sha256": "324ed95ca681ab1f20457167109778e81771754a6ef446d60bc16e945112c8a3",
+        "gitBlob": "286bae9c3c11f7343f7c51b16bb411232b2380f7"
+      },
+      "splices": [
+        {
+          "label": "explicit same original Host origin",
+          "offsetBytes": 65196,
+          "before": "      HOST_PROOF_RUN_ID: ''\n      HOST_PROOF_MODE: host191-composition-v1",
+          "after": "      HOST_PROOF_RUN_ID: '46291525373'\n      HOST_PROOF_MODE: host191-verified-reuse-v1"
+        },
+        {
+          "label": "new exact parent depth",
+          "offsetBytes": 65811,
+          "before": "          fetch-depth: 7",
+          "after": "          fetch-depth: 8"
+        },
+        {
+          "label": "actual original Python runtime pin",
+          "offsetBytes": 65979,
+          "before": "          python-version: '3.12'",
+          "after": "          python-version: '3.12.10'"
+        },
+        {
+          "label": "accurate prepare label",
+          "offsetBytes": 71005,
+          "before": "      - name: Prepare current native support, run fresh Host191 and foreground53",
+          "after": "      - name: Preserve native archives, verify original Host191 reuse and run foreground53"
+        },
+        {
+          "label": "separate producer proof reader",
+          "offsetBytes": 72960,
+          "before": "          if os.environ.get('HOST_PROOF_MODE') == 'host191-composition-v1':\n              host_tests = json.loads(subprocess.check_output(['python3', 'Scripts/Runtime/host_test_proof_sdk_mini.py',\n                  'verify-metadata', str(metadata_path)], text=True))",
+          "after": "          if os.environ.get('HOST_PROOF_MODE') == 'host191-verified-reuse-v1':\n              host_tests = json.loads(subprocess.check_output(['python3', 'Scripts/Runtime/host191_verified_reuse.py',\n                  'verify', str(metadata_path)], text=True))\n              assert host_tests['status'] == 'REUSED_VERIFIED_PASS'\n              assert host_tests['executedCurrentHostTests'] is False\n              assert host_tests['origin']['runID'] == '46291525373'\n          else:\n              raise RuntimeError('This continuation requires the explicit original Host reuse proof')"
+        },
+        {
+          "label": "scope report no fresh claim",
+          "offsetBytes": 78824,
+          "before": "              'hostAndForeground': 'Read actual fresh Host191/lifecycle7/CLI1 and foreground53 originals; absence is NOT_RUN.',",
+          "after": "              'hostAndForeground': 'Host191/lifecycle7/CLI1 are reused only from original run46291525373 with complete unchanged-input/toolchain/archive checks; read host191-reuse.json and its original FAIL receipt. Foreground53 executes currently; absence is NOT_RUN.',"
+        },
+        {
+          "label": "explicit subphase call accounting",
+          "offsetBytes": 79246,
+          "before": "              'ownedPhaseCalls': {'inputsMaximum': 9, 'prepareMaximum': 80, 'lifetimeMaximum': 4, 'pairedMaximum': 4, 'totalMaximum': 97, 'originalPerOwnerCap': 80},",
+          "after": "              'ownedPhaseCalls': {'inputsMaximum': 9, 'prepareMaximum': 80, 'hostReuseSubphaseMaximum': 14, 'lifetimeMaximum': 4, 'pairedMaximum': 4, 'totalMaximum': 111, 'originalPerOwnerCap': 80},"
+        },
+        {
+          "label": "explicit core branch reporting",
+          "offsetBytes": 79654,
+          "before": "              'nativePreparation': 'Original NativeScript preparation and exact artifact-based prepare-runtime-core execute unchanged guards. Fresh current Host191 precedes core synchronization; its original current-source reuse gate must preserve all completed proof bytes. No framework construction is requested.',",
+          "after": "              'nativePreparation': 'Original NativeScript and full-ICU native-source guards remain exact. An explicit core branch verifies the original Host archive and stops on mismatch without automatic tests; the default core sync branch is unchanged. Catalog input hashes record the preparation-script follower. No framework construction is requested.',"
+        },
+        {
+          "label": "one genuine current SDK stage in reuse phase",
+          "offsetBytes": 79322,
+          "before": "'hostReuseSubphaseMaximum': 14, 'lifetimeMaximum': 4, 'pairedMaximum': 4, 'totalMaximum': 111",
+          "after": "'hostReuseSubphaseMaximum': 15, 'lifetimeMaximum': 4, 'pairedMaximum': 4, 'totalMaximum': 112"
+        }
+      ],
+      "wholeForwardAndInverse": true
+    },
+    {
+      "path": "Scripts/ProductSplit/sdk_mini_composition_inputs.json",
+      "status": "M",
+      "mode": "100644",
+      "before": {
+        "bytes": 556956,
+        "sha256": "78fb467c10cf57c5c72b5f7a767df08741bb5ea8def8662813b10db640118b21",
+        "gitBlob": "2e60a4dbd9d2b2afb4b3e588adfd592afd42b2bf"
+      },
+      "after": {
+        "bytes": 565213,
+        "sha256": "0e47f3a9143bb6900fb7ee57c01c20206ff0c9b0b3bb22b4c514527afacfe820",
+        "gitBlob": "2d73b572a3c49ccb2f01344b1d9ef9952ba53c1a"
+      },
+      "jsonOperations": [
+        {
+          "path": [
+            "ready"
+          ],
+          "beforePresent": true,
+          "before": true,
+          "after": false
+        },
+        {
+          "path": [
+            "readinessMeaning"
+          ],
+          "beforePresent": true,
+          "before": "Exact published source and original artifact bindings are complete. Root source review/publication/explicit dispatch remain separate; no runtime PASS is asserted.",
+          "after": "Frozen source-only successor of the actual2ae preparation failure. Root must review, bind readiness and publish/dispatch once. Original Host191/lifecycle7/CLI1 are eligible only through exact current input/runtime/payload checks; all unrun foreground/lifetime/paired gates remain current execution."
+        },
+        {
+          "path": [
+            "outsideSourceRows",
+            824
+          ],
+          "beforePresent": true,
+          "before": {
+            "path": "Scripts/SDK/native_artifacts.py",
+            "bytes": 50395,
+            "gitBlob": "f82325c1c35992ce1e69b2d6d5fdbcbb656490c9",
+            "mode": "100755",
+            "sourceDecision": "PR23_ROOT_SELECTED:KEEP_CURRENT_WHOLE",
+            "sha256": "11fb92eb89f18c5621cc7b7ff8d030921a864b279a449d8406f5e1b310af874e"
+          },
+          "after": {
+            "path": "Scripts/SDK/native_artifacts.py",
+            "bytes": 51056,
+            "gitBlob": "22f7dd65008f82310aff83d623d51065906cb7f5",
+            "mode": "100755",
+            "sourceDecision": "EXACT_2AE_ARCHIVE_LOSS_AND_EXPLICIT_HOST_REUSE_SUCCESSOR",
+            "sha256": "7077bb4a58244fd9655af78a91b10faf889521a4a30c1584734a7d8c1c809065"
+          }
+        },
+        {
+          "path": [
+            "fixedSources",
+            "Scripts/SDK/native_artifacts.py"
+          ],
+          "beforePresent": true,
+          "before": {
+            "bytes": 50395,
+            "sha256": "11fb92eb89f18c5621cc7b7ff8d030921a864b279a449d8406f5e1b310af874e"
+          },
+          "after": {
+            "bytes": 51056,
+            "sha256": "7077bb4a58244fd9655af78a91b10faf889521a4a30c1584734a7d8c1c809065"
+          }
+        },
+        {
+          "path": [
+            "outsideSourceRows",
+            827
+          ],
+          "beforePresent": true,
+          "before": {
+            "path": "Scripts/SDK/tests/test_native_artifacts.py",
+            "bytes": 16462,
+            "gitBlob": "655b049f90fc707959b083236d728a9d6397ab03",
+            "mode": "100644",
+            "sourceDecision": "PR23_ROOT_SELECTED:KEEP_CURRENT_WHOLE",
+            "sha256": "3d27ea0c386d0a97cf22855346a463ab13cf6e7c6ed02c0ca4a344a11dc3b5ad"
+          },
+          "after": {
+            "path": "Scripts/SDK/tests/test_native_artifacts.py",
+            "bytes": 21654,
+            "gitBlob": "2b4edc29258b2c7420fd939c5dcfe7852d9a7bef",
+            "mode": "100644",
+            "sourceDecision": "EXACT_2AE_ARCHIVE_LOSS_AND_EXPLICIT_HOST_REUSE_SUCCESSOR",
+            "sha256": "1f328cfcc0f41229f116b119b43a491a53a6a23a7d8812f26ba21caf772dd26a"
+          }
+        },
+        {
+          "path": [
+            "fixedSources",
+            "Scripts/SDK/tests/test_native_artifacts.py"
+          ],
+          "beforePresent": false,
+          "after": {
+            "bytes": 21654,
+            "sha256": "1f328cfcc0f41229f116b119b43a491a53a6a23a7d8812f26ba21caf772dd26a"
+          }
+        },
+        {
+          "path": [
+            "outsideSourceRows",
+            798
+          ],
+          "beforePresent": true,
+          "before": {
+            "path": "Scripts/Runtime/prepare-runtime-core.sh",
+            "mode": "100755",
+            "gitBlob": "85d29101a43f4ae65698042e3468ce36259bed85",
+            "bytes": 8965,
+            "sha256": "1ff99fabcbf8f40d515f3f1b944299286c1094a19520f9892a97f99cf8b64540",
+            "sourceDecision": "WHOLE_UNCHANGED025_PRIMARY_RUNTIME_HELPER"
+          },
+          "after": {
+            "path": "Scripts/Runtime/prepare-runtime-core.sh",
+            "mode": "100755",
+            "gitBlob": "531b63637eb8330c608ddb1a3f0689fda0d263f3",
+            "bytes": 9284,
+            "sha256": "c9f656c46db49769b8e5fb34e5ae3b81e07d3e3718e9736d97039aadadbecd25",
+            "sourceDecision": "EXACT_2AE_ARCHIVE_LOSS_AND_EXPLICIT_HOST_REUSE_SUCCESSOR"
+          }
+        },
+        {
+          "path": [
+            "fixedSources",
+            "Scripts/Runtime/prepare-runtime-core.sh"
+          ],
+          "beforePresent": true,
+          "before": {
+            "bytes": 8965,
+            "sha256": "1ff99fabcbf8f40d515f3f1b944299286c1094a19520f9892a97f99cf8b64540"
+          },
+          "after": {
+            "bytes": 9284,
+            "sha256": "c9f656c46db49769b8e5fb34e5ae3b81e07d3e3718e9736d97039aadadbecd25"
+          }
+        },
+        {
+          "path": [
+            "fixedSources",
+            "Scripts/Runtime/host191_verified_reuse.py"
+          ],
+          "beforePresent": false,
+          "after": {
+            "bytes": 33124,
+            "sha256": "2e1dd0cb81e4d08339a8f8315d0ddd4be8c626512fad800ae2781eb6718af916"
+          }
+        },
+        {
+          "path": [
+            "fixedSources",
+            "Scripts/Runtime/tests/test_host191_verified_reuse.py"
+          ],
+          "beforePresent": false,
+          "after": {
+            "bytes": 6650,
+            "sha256": "d6c89f3ec8309dc4328cad846e558022717390a56e611476b2c1e86528b416be"
+          }
+        },
+        {
+          "path": [
+            "nativeInputs",
+            "Scripts/Runtime/prepare-runtime-core.sh"
+          ],
+          "beforePresent": true,
+          "before": "1ff99fabcbf8f40d515f3f1b944299286c1094a19520f9892a97f99cf8b64540",
+          "after": "c9f656c46db49769b8e5fb34e5ae3b81e07d3e3718e9736d97039aadadbecd25"
+        },
+        {
+          "path": [
+            "wholeSourceBytes"
+          ],
+          "beforePresent": true,
+          "before": 59955510,
+          "after": 59961682
+        },
+        {
+          "path": [
+            "failedPreparationCommit"
+          ],
+          "beforePresent": false,
+          "after": "2aeabcff4035ae1c2b2171a884e977faea7005c5"
+        },
+        {
+          "path": [
+            "failedPreparationTree"
+          ],
+          "beforePresent": false,
+          "after": "a9a6dcd11a25e09175d1b3592abbf0b46eee50d0"
+        },
+        {
+          "path": [
+            "changedPaths"
+          ],
+          "beforePresent": true,
+          "before": [
+            {
+              "status": "M",
+              "path": ".github/workflows/validate-app-split.yml"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/ProductSplit/sdk_mini_composition.py"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/ProductSplit/sdk_mini_composition_inputs.json"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/prepare-runtime-host-sdk-mini-composition.sh"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/host_test_proof_sdk_mini.py"
+            },
+            {
+              "status": "A",
+              "path": "docs/ci/HOST_TEST_PROOF_SDK_MINI_191.md"
+            },
+            {
+              "status": "M",
+              "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json"
+            }
+          ],
+          "after": [
+            {
+              "status": "M",
+              "path": ".github/workflows/validate-app-split.yml"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/ProductSplit/sdk_mini_composition.py"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/ProductSplit/sdk_mini_composition_inputs.json"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/prepare-runtime-host-sdk-mini-composition.sh"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/host_test_proof_sdk_mini.py"
+            },
+            {
+              "status": "A",
+              "path": "docs/ci/HOST_TEST_PROOF_SDK_MINI_191.md"
+            },
+            {
+              "status": "M",
+              "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json"
+            },
+            {
+              "status": "M",
+              "path": "Scripts/SDK/native_artifacts.py"
+            },
+            {
+              "status": "M",
+              "path": "Scripts/SDK/tests/test_native_artifacts.py"
+            },
+            {
+              "status": "M",
+              "path": "Scripts/Runtime/prepare-runtime-core.sh"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/host191_verified_reuse.py"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/tests/test_host191_verified_reuse.py"
+            }
+          ]
+        },
+        {
+          "path": [
+            "limits",
+            "maximumHostReuseOwnedCommands"
+          ],
+          "beforePresent": false,
+          "after": 15
+        },
+        {
+          "path": [
+            "limits",
+            "additionalHostReuseAllowanceBytes"
+          ],
+          "beforePresent": false,
+          "after": 2147483648
+        },
+        {
+          "path": [
+            "limits",
+            "currentAdmissionBytes"
+          ],
+          "beforePresent": true,
+          "before": 33434552474,
+          "after": 35582036122
+        },
+        {
+          "path": [
+            "limits",
+            "totalDirectOwnerRunCalls"
+          ],
+          "beforePresent": true,
+          "before": 97,
+          "after": 112
+        },
+        {
+          "path": [
+            "limits",
+            "hostReuseMaximumSeconds"
+          ],
+          "beforePresent": false,
+          "after": 3600
+        },
+        {
+          "path": [
+            "limits",
+            "hostReuseSDKStageBytes"
+          ],
+          "beforePresent": false,
+          "after": 1073741824
+        },
+        {
+          "path": [
+            "limits",
+            "hostReusePackedArchiveBytes"
+          ],
+          "beforePresent": false,
+          "after": 134217728
+        },
+        {
+          "path": [
+            "currentAcceptance",
+            "host"
+          ],
+          "beforePresent": true,
+          "before": {
+            "cohort": "sdk-mini-191-v1",
+            "tests": 191,
+            "lifecycle": 7,
+            "relocatedCLI": 1,
+            "status": "NOT_RUN",
+            "historicalProofReuseAllowed": false,
+            "packedJitlessRequired": true
+          },
+          "after": {
+            "cohort": "sdk-mini-191-v1",
+            "tests": 191,
+            "lifecycle": 7,
+            "relocatedCLI": 1,
+            "status": "ELIGIBLE_PENDING_CURRENT_INPUT_RUNTIME_AND_PAYLOAD_CHECK",
+            "historicalProofReuseAllowed": true,
+            "packedJitlessRequired": true,
+            "executedCurrentHostTests": false,
+            "origin": {
+              "repository": "davidpovarsky/hanlin-ai",
+              "sourceCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+              "runID": "46291525373",
+              "runAttempt": 1,
+              "jobID": 141435987203,
+              "artifactID": 15323220233
+            },
+            "originalOverallStatus": "FAIL",
+            "originalHostStatus": "EXECUTED_PASS",
+            "originalInputCount": 151,
+            "originalValidatorBodiesUnchanged": true,
+            "automaticTestFallback": false,
+            "existingDocumentationPolicy": [
+              "docs/miniapp-sdk/README.md",
+              "docs/miniapp-sdk/source-inventory.json",
+              "docs/miniapp-sdk/extension-reachability.json",
+              "docs/miniapp-sdk/extension-reachability.md"
+            ]
+          }
+        },
+        {
+          "path": [
+            "currentAcceptance",
+            "runtimeArtifactPreparation"
+          ],
+          "beforePresent": true,
+          "before": {
+            "status": "NOT_RUN",
+            "producerRun": "46130310047",
+            "nativeCompilerReplay": false,
+            "oldRuntimeReleasePublished": false,
+            "currentHostMustExecuteFirst": true,
+            "originalHostReuseGateAndWholeProofPreservation": true
+          },
+          "after": {
+            "status": "NOT_RUN",
+            "producerRun": "46130310047",
+            "nativeCompilerReplay": false,
+            "oldRuntimeReleasePublished": false,
+            "currentHostMustExecuteFirst": false,
+            "originalHostReuseGateAndWholeProofPreservation": true,
+            "currentHostReuseMustBeFullyQualifiedFirst": true,
+            "currentSDKMustBeGenuinelyStaged": true,
+            "originalDefaultSyncBranchUnchanged": true,
+            "noAutomaticHostBuildFallback": true
+          }
+        },
+        {
+          "path": [
+            "currentAcceptance",
+            "archiveAndReuseRegressions"
+          ],
+          "beforePresent": false,
+          "after": {
+            "status": "NOT_RUN",
+            "methods": 9,
+            "packagingMethods": 3,
+            "reuseGuardMethods": 6,
+            "fixtureNativeAcceptance": false
+          }
+        },
+        {
+          "path": [
+            "hostEvidenceReuse"
+          ],
+          "beforePresent": false,
+          "after": {
+            "runID": "46291525373",
+            "runAttempt": 1,
+            "jobID": 141435987203,
+            "artifactID": 15323220233,
+            "artifactBytes": 77398215,
+            "artifactSHA256": "84d304fcf2eee3edbccba4a4acc44c53521ed05e205b2f3c14c450b79d1e95a5",
+            "sourceCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+            "sourceTree": "a9a6dcd11a25e09175d1b3592abbf0b46eee50d0",
+            "sourceInputSHA256": "51929eda52d31bce18601044f8311e8247bc1e3623e67b19c8d9f7d2aed2fdbb",
+            "sourceInputCount": 151,
+            "originalMemberPins": {
+              "app-split-evidence/composition-prepare.receipt.json": {
+                "bytes": 113029,
+                "sha256": "b5c9e00f1c972f0bac508ae92b476b4a21ecfc8fcd67a202dfeb5f4b5ca5f487"
+              },
+              "app-split-evidence/composition-inputs.receipt.json": {
+                "bytes": 153170,
+                "sha256": "82417e2eb343c117abb480c76db9a2c2ba6afb617f4054117244d244987aeb0f"
+              },
+              "app-split-evidence/composition-current-host-copies.json": {
+                "bytes": 16471,
+                "sha256": "d57dfe101dcff378423d30a4b25515c4173713f43c9a65d26c3cd0afb9ab1691"
+              },
+              "app-split-evidence/composition-current-runtime-artifact-preparation.json": {
+                "bytes": 8241,
+                "sha256": "d40eda5d84497ba8e277d690ac44c9e9cdeb00169d87dd0bfcedb70a68df76e2"
+              },
+              "app-split-evidence/composition-prepare-current-original-host191.command.json": {
+                "bytes": 754,
+                "sha256": "e66e781091a45ebfe31e917804dd3c2c9d48c23519b830d82a8ede695315f371"
+              },
+              "app-split-evidence/composition-prepare-current-original-host191.log": {
+                "bytes": 22702,
+                "sha256": "a6cc3222bd9727ee854370858e9cb115f094255fd596b191d8d6d02af076a466"
+              },
+              "app-split-evidence/composition-prepare-current-host191-copy-verification.command.json": {
+                "bytes": 779,
+                "sha256": "acc3905970330d1d6686a332415f99f6ef5ce2f7b21e148263229a14ea3a2f76"
+              },
+              "app-split-evidence/composition-prepare-current-host191-copy-verification.log": {
+                "bytes": 826,
+                "sha256": "663decefaa17ad2e433343dcc2562fd457476e96d4075522dc3ab7de70a84d56"
+              },
+              "app-split-evidence/composition-prepare-current-host191-after-original-core.command.json": {
+                "bytes": 827,
+                "sha256": "25e0c3751af796e65d0927b304751aa43ad1a7e829d521cde1cc83c14ca61d2b"
+              },
+              "app-split-evidence/composition-prepare-current-host191-after-original-core.log": {
+                "bytes": 826,
+                "sha256": "663decefaa17ad2e433343dcc2562fd457476e96d4075522dc3ab7de70a84d56"
+              },
+              "app-split-evidence/host-test-evidence.json": {
+                "bytes": 52481,
+                "sha256": "507190a45cb18f180f1cb3c3fdf59bbb7bdd6d6c05a8a11d3c18bf31abba2d3b"
+              },
+              "app-split-evidence/host-tests-current.log": {
+                "bytes": 19403,
+                "sha256": "8f65e406ba1dbec24def9ea5ab2f18bfcff25d6693e87245862030c3b96b7dc9"
+              },
+              "app-split-evidence/package-lifecycle.log": {
+                "bytes": 896,
+                "sha256": "41c2ea2ad176fd42051f8f058c7a1391108f24a500fbf49009098d560a46512c"
+              },
+              "app-split-evidence/miniapp-cli-relocation.log": {
+                "bytes": 221,
+                "sha256": "a8a456d3f8f58d3e24257428a88b23e8d07132ed857811fc68687851d054a619"
+              },
+              "runtime-host/RuntimeHostResources.zip": {
+                "bytes": 81951119,
+                "sha256": "f4a6908c32709a7b5602ebed00ce62c83d6d232ade9e70818513100972112e99"
+              },
+              "runtime-host/host-metadata.json": {
+                "bytes": 584,
+                "sha256": "4478f08897b75342a921fb440a5fb76c494d52aa040c5f753756c747aec50080"
+              },
+              "runtime-host/runtime-host.sha256": {
+                "bytes": 91,
+                "sha256": "efcf437dac4e812ce40de88fb68c9b1c73596de48616cc2791dc38434ff1f271"
+              }
+            },
+            "qualificationGit": "f4d4f3d45f53c538bf6e92909c6028962f26b758",
+            "originalBundleGit": "9f9a17a330fb52e7d06c93231b2674dc712f9596",
+            "originalValidatorBodies": [
+              {
+                "path": "Scripts/Runtime/host_test_proof_sdk_mini.py",
+                "bytes": 29896,
+                "sha256": "3f268aab18d79c80fbe14dc7f6c3251700bffeb7d4abe32a1fc8c0d4f28c7593"
+              },
+              {
+                "path": "docs/ci/HOST_TEST_PROOF_SDK_MINI_191.md",
+                "bytes": 1958,
+                "sha256": "e3a952fce744e4dcf54c6685d83973deda58d8711da2ca63597b2c15149df43e"
+              }
+            ],
+            "currentHelper": {
+              "bytes": 33124,
+              "sha256": "2e1dd0cb81e4d08339a8f8315d0ddd4be8c626512fad800ae2781eb6718af916"
+            },
+            "originalArchiveAlwaysRetained": true,
+            "originalMetadataAlwaysRetained": true,
+            "currentSDKProducer": "Scripts/MiniApps/stage-sdk.mjs",
+            "currentPackedNonSDKPayloadMustMatchOriginal": true,
+            "currentSDKUsesOriginalSameSDKPolicy": true,
+            "noCurrentHostOrJitlessReplay": true
+          }
+        },
+        {
+          "path": [
+            "archiveDirectoryCorrection"
+          ],
+          "beforePresent": false,
+          "after": {
+            "sourceBase": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+            "afterSHA256": "7077bb4a58244fd9655af78a91b10faf889521a4a30c1584734a7d8c1c809065",
+            "affectedTargets": [
+              "ReactNativeHeaders",
+              "React"
+            ],
+            "oldMode": "040700",
+            "failedReexportMode": "040755",
+            "actualWholeMemberInventoryGit": "9330dd84382fe3b79510078073cd246f4dbbf6ba",
+            "actualWholeMemberInventorySHA256": "acce5009fe0363e69512c75d677bd724ff7b7f4fc439d3687deeb128285b56a1",
+            "modeOnlyReproductionControlGit": "0bbf7665d7d233ebcdaed9fb8e848d6e21425b90",
+            "observedModeOnlyJob": "job_8833f9f093c6",
+            "originalActualFailReceiptGit": "9bee758ba2c68ad8231a8d4b7da1f15580bfec78",
+            "regularAndSymlinkExtractionUnchanged": true,
+            "allSeventeenArchiveEqualitiesRemainRequired": true,
+            "sourceCorrectedPackagingTests": "NOT_RUN"
+          }
+        },
+        {
+          "path": [
+            "fixedSources",
+            "Scripts/Runtime/tests/test_host191_verified_reuse.py"
+          ],
+          "beforePresent": true,
+          "before": {
+            "bytes": 6650,
+            "sha256": "d6c89f3ec8309dc4328cad846e558022717390a56e611476b2c1e86528b416be"
+          },
+          "after": {
+            "bytes": 6808,
+            "sha256": "5019582729a5ff18a4ed74ae3ab731e4cb028029e95b000caae7f44e82801752"
+          }
+        }
+      ],
+      "wholeForwardAndInverse": true
+    }
+  ]
+}

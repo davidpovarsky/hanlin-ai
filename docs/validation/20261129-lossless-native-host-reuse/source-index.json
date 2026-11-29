@@ -1,0 +1,226 @@
+{
+  "schema": "hanlin-lossless-directory-and-host-reuse-source-index-v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "baseline": {
+    "commit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+    "tree": "a9a6dcd11a25e09175d1b3592abbf0b46eee50d0"
+  },
+  "status": "SOURCE_ONLY_READY_FALSE",
+  "files": [
+    {
+      "path": "Scripts/SDK/native_artifacts.py",
+      "status": "M",
+      "mode": "100755",
+      "before": {
+        "bytes": 50395,
+        "sha256": "11fb92eb89f18c5621cc7b7ff8d030921a864b279a449d8406f5e1b310af874e",
+        "gitBlob": "f82325c1c35992ce1e69b2d6d5fdbcbb656490c9"
+      },
+      "after": {
+        "bytes": 51056,
+        "sha256": "7077bb4a58244fd9655af78a91b10faf889521a4a30c1584734a7d8c1c809065",
+        "gitBlob": "22f7dd65008f82310aff83d623d51065906cb7f5"
+      },
+      "splices": 3,
+      "apiSha": "22f7dd65008f82310aff83d623d51065906cb7f5",
+      "wholeReadback": true
+    },
+    {
+      "path": "Scripts/SDK/tests/test_native_artifacts.py",
+      "status": "M",
+      "mode": "100644",
+      "before": {
+        "bytes": 16462,
+        "sha256": "3d27ea0c386d0a97cf22855346a463ab13cf6e7c6ed02c0ca4a344a11dc3b5ad",
+        "gitBlob": "655b049f90fc707959b083236d728a9d6397ab03"
+      },
+      "after": {
+        "bytes": 21654,
+        "sha256": "1f328cfcc0f41229f116b119b43a491a53a6a23a7d8812f26ba21caf772dd26a",
+        "gitBlob": "2b4edc29258b2c7420fd939c5dcfe7852d9a7bef"
+      },
+      "splices": 1,
+      "apiSha": "2b4edc29258b2c7420fd939c5dcfe7852d9a7bef",
+      "wholeReadback": true
+    },
+    {
+      "path": "Scripts/Runtime/prepare-runtime-core.sh",
+      "status": "M",
+      "mode": "100755",
+      "before": {
+        "bytes": 8965,
+        "sha256": "1ff99fabcbf8f40d515f3f1b944299286c1094a19520f9892a97f99cf8b64540",
+        "gitBlob": "85d29101a43f4ae65698042e3468ce36259bed85"
+      },
+      "after": {
+        "bytes": 9284,
+        "sha256": "c9f656c46db49769b8e5fb34e5ae3b81e07d3e3718e9736d97039aadadbecd25",
+        "gitBlob": "531b63637eb8330c608ddb1a3f0689fda0d263f3"
+      },
+      "splices": 1,
+      "apiSha": "531b63637eb8330c608ddb1a3f0689fda0d263f3",
+      "wholeReadback": true
+    },
+    {
+      "path": "Scripts/Runtime/host191_verified_reuse.py",
+      "status": "A",
+      "mode": "100644",
+      "before": null,
+      "after": {
+        "bytes": 33124,
+        "sha256": "2e1dd0cb81e4d08339a8f8315d0ddd4be8c626512fad800ae2781eb6718af916",
+        "gitBlob": "e1f83d346a3cb5f65046ec1aba583d9bdcec7df0"
+      },
+      "apiSha": "e1f83d346a3cb5f65046ec1aba583d9bdcec7df0",
+      "wholeReadback": true
+    },
+    {
+      "path": "Scripts/Runtime/tests/test_host191_verified_reuse.py",
+      "status": "A",
+      "mode": "100644",
+      "before": null,
+      "after": {
+        "bytes": 6808,
+        "sha256": "5019582729a5ff18a4ed74ae3ab731e4cb028029e95b000caae7f44e82801752",
+        "gitBlob": "d864321c0d1d4a48b1212f8c18bb19e01f586862"
+      },
+      "apiSha": "d864321c0d1d4a48b1212f8c18bb19e01f586862",
+      "wholeReadback": true
+    },
+    {
+      "path": "Scripts/ProductSplit/sdk_mini_composition.py",
+      "status": "M",
+      "mode": "100644",
+      "before": {
+        "bytes": 87026,
+        "sha256": "83fc1d4f14e67776c2c2347a86f76aa2a29e06a6ed510fd0679ee34b48db3559",
+        "gitBlob": "9f4ad17d967ad98cdaa1dffd50f0da0a00929538"
+      },
+      "after": {
+        "bytes": 99864,
+        "sha256": "d6bcdd4e8e23f72a2ddac2092ef6dfbd1e5c0d55caeb9e1dcac4725d9f990a1a",
+        "gitBlob": "42c464e7778c6f4dc374375b15fb8485622737aa"
+      },
+      "splices": 32,
+      "apiSha": "42c464e7778c6f4dc374375b15fb8485622737aa",
+      "wholeReadback": true
+    },
+    {
+      "path": ".github/workflows/validate-app-split.yml",
+      "status": "M",
+      "mode": "100644",
+      "before": {
+        "bytes": 81457,
+        "sha256": "6c94ea78b78a82caaa5828759397d280c462d90a08fd8bd1df65d4b9152810e7",
+        "gitBlob": "c48282a9d07a0bc60a53b4734b061cc254d4c83f"
+      },
+      "after": {
+        "bytes": 82016,
+        "sha256": "324ed95ca681ab1f20457167109778e81771754a6ef446d60bc16e945112c8a3",
+        "gitBlob": "286bae9c3c11f7343f7c51b16bb411232b2380f7"
+      },
+      "splices": 9,
+      "apiSha": "286bae9c3c11f7343f7c51b16bb411232b2380f7",
+      "wholeReadback": true
+    },
+    {
+      "path": "Scripts/ProductSplit/sdk_mini_composition_inputs.json",
+      "status": "M",
+      "mode": "100644",
+      "before": {
+        "bytes": 556956,
+        "sha256": "78fb467c10cf57c5c72b5f7a767df08741bb5ea8def8662813b10db640118b21",
+        "gitBlob": "2e60a4dbd9d2b2afb4b3e588adfd592afd42b2bf"
+      },
+      "after": {
+        "bytes": 565213,
+        "sha256": "0e47f3a9143bb6900fb7ee57c01c20206ff0c9b0b3bb22b4c514527afacfe820",
+        "gitBlob": "2d73b572a3c49ccb2f01344b1d9ef9952ba53c1a"
+      },
+      "jsonOperations": 28,
+      "apiSha": "2d73b572a3c49ccb2f01344b1d9ef9952ba53c1a",
+      "wholeReadback": true
+    }
+  ],
+  "dependencies": [
+    {
+      "path": "Scripts/Runtime/host_test_proof_sdk_mini.py",
+      "bytes": 29896,
+      "sha256": "3f268aab18d79c80fbe14dc7f6c3251700bffeb7d4abe32a1fc8c0d4f28c7593",
+      "gitBlob": "f6bccf1acb599ed17990ae86e2916d0e082758dd",
+      "role": "Original 151-input/191+7+1 parser and four-path SDK documentation policy; unchanged",
+      "sourceCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+      "unchanged": true
+    },
+    {
+      "path": "Scripts/Runtime/runtime_host_archive.py",
+      "bytes": 11341,
+      "sha256": "c446a8bcd0bebb30193eab35e6588662d9c989c4e656be020259a94428c0c8c6",
+      "gitBlob": "22e41aecb0e080c6c47af756f33a35b59929d531",
+      "role": "Original source, locked dependency and archive validator; unchanged",
+      "sourceCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+      "unchanged": true
+    },
+    {
+      "path": "Scripts/Runtime/runtime_native_identity.py",
+      "bytes": 3239,
+      "sha256": "2b0430d2bfc8c1e362d3a5f764280459ad14551714613eecc47fae4d36409ff2",
+      "gitBlob": "63a340ddfaff66f517e118ab9fabf90847d62632",
+      "role": "Original native binary input identity; unchanged",
+      "sourceCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+      "unchanged": true
+    },
+    {
+      "path": "Scripts/Runtime/prepare-runtime-host.sh",
+      "bytes": 5467,
+      "sha256": "b4c0d704adfcaa32320ad8aeab2d6b28898aa98f33808bf368c8697fa1494aaf",
+      "gitBlob": "38077c976ab105d4e105cb20e446b88b3948a4f5",
+      "role": "Original default runtime Host builder; unchanged and not invoked in explicit reuse branch",
+      "sourceCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+      "unchanged": true
+    },
+    {
+      "path": "Scripts/Runtime/prepare-runtime-host-sdk-mini-composition.sh",
+      "bytes": 6414,
+      "sha256": "0f4130453c6b36ae6f1440bd7b9bfaf899b0df41728aeb8591f7e25476b744b1",
+      "gitBlob": "29e1d76995b5697c8345badfa4f9f3dc3744252e",
+      "role": "Original fresh Host191 caller; retained whole and not invoked by this continuation",
+      "sourceCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+      "unchanged": true
+    },
+    {
+      "path": "Scripts/MiniApps/stage-sdk.mjs",
+      "bytes": 28751,
+      "sha256": "27f3293d62ec9b6e5981618bf361c56a0ca5d5b74c2c1c11333cc47189d4ebae",
+      "gitBlob": "d57cd1daf46a984d6f43fe0e3b667252c37e6f24",
+      "role": "Genuine current SDK staging and fingerprint producer; unchanged",
+      "sourceCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+      "unchanged": true
+    },
+    {
+      "path": "Scripts/Audit/audit-miniapp-sdk.mjs",
+      "bytes": 22009,
+      "sha256": "8c52aa054a2993e0ae93685cc2031eb769c63ca217ee1c709da2a1b499a1b404",
+      "gitBlob": "220d656c9fa68d39a8b8cc9fe6298accc006f039",
+      "role": "Genuine current source audit/document producer; unchanged",
+      "sourceCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+      "unchanged": true
+    },
+    {
+      "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+      "bytes": 123158,
+      "sha256": "d13dd6305374a9bfa585d5eaabdbee6ab48c64a4dee708d1b233a83b70dded95",
+      "gitBlob": "cc704a7cee2302a15ef3b0b00824dddceec9fdf2",
+      "role": "Original both-product build and paired3; unchanged",
+      "sourceCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+      "unchanged": true
+    }
+  ],
+  "originalValidatorContract": {
+    "path": "docs/ci/HOST_TEST_PROOF_SDK_MINI_191.md",
+    "bytes": 1958,
+    "sha256": "e3a952fce744e4dcf54c6685d83973deda58d8711da2ca63597b2c15149df43e"
+  },
+  "sourceReadbackScope": "All eight afterimages created as immutable Git blobs and whole-read back; no tree, commit, ref, worktree or runtime mutation.",
+  "sourceAfterBytes": 869019
+}

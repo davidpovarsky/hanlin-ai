@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_ONLY_WHOLE_INVERSE_AND_BINDING_PASS",
+  "sourceCandidateExecuted": false,
+  "pythonASTCompilation": "NOT_RUN",
+  "regressions": "NOT_RUN",
+  "rootPublicationAndRuntimeOnly": true,
+  "beforeimages": [
+    {
+      "path": "Scripts/SDK/native_artifacts.py",
+      "actualHead": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+      "bytes": 50395,
+      "sha256": "11fb92eb89f18c5621cc7b7ff8d030921a864b279a449d8406f5e1b310af874e",
+      "gitBlob": "f82325c1c35992ce1e69b2d6d5fdbcbb656490c9",
+      "mode": "100755",
+      "joinedOriginalPhysicalSourceCensus": true
+    },
+    {
+      "path": "Scripts/SDK/tests/test_native_artifacts.py",
+      "actualHead": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+      "bytes": 16462,
+      "sha256": "3d27ea0c386d0a97cf22855346a463ab13cf6e7c6ed02c0ca4a344a11dc3b5ad",
+      "gitBlob": "655b049f90fc707959b083236d728a9d6397ab03",
+      "mode": "100644",
+      "joinedOriginalPhysicalSourceCensus": true
+    },
+    {
+      "path": "Scripts/Runtime/prepare-runtime-core.sh",
+      "actualHead": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+      "bytes": 8965,
+      "sha256": "1ff99fabcbf8f40d515f3f1b944299286c1094a19520f9892a97f99cf8b64540",
+      "gitBlob": "85d29101a43f4ae65698042e3468ce36259bed85",
+      "mode": "100755",
+      "joinedOriginalPhysicalSourceCensus": true
+    },
+    {
+      "path": "Scripts/ProductSplit/sdk_mini_composition.py",
+      "actualHead": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+      "bytes": 87026,
+      "sha256": "83fc1d4f14e67776c2c2347a86f76aa2a29e06a6ed510fd0679ee34b48db3559",
+      "gitBlob": "9f4ad17d967ad98cdaa1dffd50f0da0a00929538",
+      "mode": "100644",
+      "joinedOriginalPhysicalSourceCensus": true
+    },
+    {
+      "path": ".github/workflows/validate-app-split.yml",
+      "actualHead": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+      "bytes": 81457,
+      "sha256": "6c94ea78b78a82caaa5828759397d280c462d90a08fd8bd1df65d4b9152810e7",
+      "gitBlob": "c48282a9d07a0bc60a53b4734b061cc254d4c83f",
+      "mode": "100644",
+      "joinedOriginalPhysicalSourceCensus": true
+    },
+    {
+      "path": "Scripts/ProductSplit/sdk_mini_composition_inputs.json",
+      "actualHead": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+      "bytes": 556956,
+      "sha256": "78fb467c10cf57c5c72b5f7a767df08741bb5ea8def8662813b10db640118b21",
+      "gitBlob": "2e60a4dbd9d2b2afb4b3e588adfd592afd42b2bf",
+      "mode": "100644",
+      "joinedOriginalPhysicalSourceCensus": true
+    }
+  ],
+  "newPathsAbsent": [
+    "Scripts/Runtime/host191_verified_reuse.py",
+    "Scripts/Runtime/tests/test_host191_verified_reuse.py"
+  ],
+  "host": {
+    "inputCount": 151,
+    "inputSHA256": "51929eda52d31bce18601044f8311e8247bc1e3623e67b19c8d9f7d2aed2fdbb",
+    "changedInputPaths": [],
+    "validators": [
+      {
+        "path": "Scripts/Runtime/host_test_proof_sdk_mini.py",
+        "bytes": 29896,
+        "sha256": "3f268aab18d79c80fbe14dc7f6c3251700bffeb7d4abe32a1fc8c0d4f28c7593"
+      },
+      {
+        "path": "docs/ci/HOST_TEST_PROOF_SDK_MINI_191.md",
+        "bytes": 1958,
+        "sha256": "e3a952fce744e4dcf54c6685d83973deda58d8711da2ca63597b2c15149df43e"
+      }
+    ],
+    "unchangedOriginalArchivePolicy": {
+      "path": "Scripts/Runtime/runtime_host_archive.py",
+      "bytes": 11341,
+      "sha256": "c446a8bcd0bebb30193eab35e6588662d9c989c4e656be020259a94428c0c8c6",
+      "gitBlob": "22e41aecb0e080c6c47af756f33a35b59929d531"
+    }
+  },
+  "exporter": {
+    "unchanged": [
+      "digest",
+      "json_write",
+      "relative",
+      "inside",
+      "framework_libraries",
+      "source_inputs",
+      "source_commit",
+      "pinned_files",
+      "verify_source_inputs",
+      "widget_source_hashes",
+      "managed_source_outputs",
+      "node_sdk_source_files",
+      "validate_node_support",
+      "support_paths",
+      "ignored",
+      "entries",
+      "archive_paths",
+      "archive_members",
+      "artifact_record",
+      "export",
+      "load_catalog",
+      "verify",
+      "download",
+      "selected_records",
+      "verify_installed_source",
+      "install",
+      "gh",
+      "publish",
+      "host_stage",
+      "main"
+    ],
+    "changed": [
+      "extract_verified"
+    ],
+    "added": [],
+    "deleted": [],
+    "comparison": "Top-level source declarations including following inter-declaration whitespace, excluding terminal whitespace; no AST or runtime claim."
+  },
+  "controller": {
+    "unchanged": [
+      "require",
+      "original_route",
+      "metadata",
+      "file_identity",
+      "fixed_sources",
+      "runtime_input_binding",
+      "donor_assets",
+      "preserve_generated_support",
+      "scoped_original",
+      "copy_original_file",
+      "prepare_donor_assets",
+      "fresh_current_host",
+      "foreground",
+      "generate_current_fixtures",
+      "lifetime_results",
+      "lifetime",
+      "resolve_dependencies"
+    ],
+    "changed": [
+      "load_inputs",
+      "head_scope",
+      "current_inputs",
+      "prepare_current_runtime",
+      "publish_current_native",
+      "prepare",
+      "paired",
+      "main"
+    ],
+    "added": [
+      "reuse_current_host"
+    ],
+    "deleted": [],
+    "comparison": "Top-level source declarations including following inter-declaration whitespace, excluding terminal whitespace; no AST or runtime claim."
+  },
+  "table": {
+    "sharedRows": 1025,
+    "outsideRows": 842,
+    "sharedRowsExact": true,
+    "outsideChanged": [
+      "Scripts/Runtime/prepare-runtime-core.sh",
+      "Scripts/SDK/native_artifacts.py",
+      "Scripts/SDK/tests/test_native_artifacts.py"
+    ],
+    "native16": 16,
+    "changedFromDonor": [
+      "RuntimeDependencies.lock.json",
+      "Scripts/NativeScript/build-step-metadata-generator-wrapper.py",
+      "Scripts/NativeScript/prepare-ios-dependencies.mjs",
+      "Scripts/Runtime/prepare-runtime-core.sh"
+    ],
+    "currentRuntimeNativeIdentityHolds": true
+  },
+  "nativeBinaryIdentitySource": {
+    "path": "Scripts/Runtime/runtime_native_identity.py",
+    "bytes": 3239,
+    "sha256": "2b0430d2bfc8c1e362d3a5f764280459ad14551714613eecc47fae4d36409ff2",
+    "gitBlob": "63a340ddfaff66f517e118ab9fabf90847d62632",
+    "changed": false,
+    "prepareRuntimeCoreIsNotNativeCompileIdentityInput": true
+  },
+  "workflowOtherJobsExact": true,
+  "inverses": {
+    "wholeBeforeAfter": true,
+    "codeSplices": 46,
+    "jsonPathOperations": 28,
+    "newLeaves": 2,
+    "utf8Offsets": true
+  },
+  "directoryFix": {
+    "changedOnlyFunction": "extract_verified",
+    "directorySplices": 3,
+    "regularExtractionUnchanged": true,
+    "symlinkExtractionAndValidationUnchanged": true,
+    "archivePathsUnchanged": true,
+    "archiveMembersUnchanged": true,
+    "original17ArchiveEqualityGuardsUnchanged": true
+  }
+}

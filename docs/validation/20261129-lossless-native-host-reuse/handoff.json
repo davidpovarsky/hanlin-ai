@@ -1,0 +1,248 @@
+{
+  "schema": "hanlin-lossless-archive-host-reuse-handoff-v1",
+  "status": "SOURCE_IMPLEMENTED_WHOLE_GIT_READBACK_READY_FALSE",
+  "repository": "davidpovarsky/hanlin-ai",
+  "baseline": {
+    "commit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+    "tree": "a9a6dcd11a25e09175d1b3592abbf0b46eee50d0"
+  },
+  "source": [
+    {
+      "path": "Scripts/SDK/native_artifacts.py",
+      "status": "M",
+      "mode": "100755",
+      "before": {
+        "bytes": 50395,
+        "sha256": "11fb92eb89f18c5621cc7b7ff8d030921a864b279a449d8406f5e1b310af874e",
+        "gitBlob": "f82325c1c35992ce1e69b2d6d5fdbcbb656490c9"
+      },
+      "after": {
+        "bytes": 51056,
+        "sha256": "7077bb4a58244fd9655af78a91b10faf889521a4a30c1584734a7d8c1c809065",
+        "gitBlob": "22f7dd65008f82310aff83d623d51065906cb7f5"
+      },
+      "splices": 3
+    },
+    {
+      "path": "Scripts/SDK/tests/test_native_artifacts.py",
+      "status": "M",
+      "mode": "100644",
+      "before": {
+        "bytes": 16462,
+        "sha256": "3d27ea0c386d0a97cf22855346a463ab13cf6e7c6ed02c0ca4a344a11dc3b5ad",
+        "gitBlob": "655b049f90fc707959b083236d728a9d6397ab03"
+      },
+      "after": {
+        "bytes": 21654,
+        "sha256": "1f328cfcc0f41229f116b119b43a491a53a6a23a7d8812f26ba21caf772dd26a",
+        "gitBlob": "2b4edc29258b2c7420fd939c5dcfe7852d9a7bef"
+      },
+      "splices": 1
+    },
+    {
+      "path": "Scripts/Runtime/prepare-runtime-core.sh",
+      "status": "M",
+      "mode": "100755",
+      "before": {
+        "bytes": 8965,
+        "sha256": "1ff99fabcbf8f40d515f3f1b944299286c1094a19520f9892a97f99cf8b64540",
+        "gitBlob": "85d29101a43f4ae65698042e3468ce36259bed85"
+      },
+      "after": {
+        "bytes": 9284,
+        "sha256": "c9f656c46db49769b8e5fb34e5ae3b81e07d3e3718e9736d97039aadadbecd25",
+        "gitBlob": "531b63637eb8330c608ddb1a3f0689fda0d263f3"
+      },
+      "splices": 1
+    },
+    {
+      "path": "Scripts/Runtime/host191_verified_reuse.py",
+      "status": "A",
+      "mode": "100644",
+      "before": null,
+      "after": {
+        "bytes": 33124,
+        "sha256": "2e1dd0cb81e4d08339a8f8315d0ddd4be8c626512fad800ae2781eb6718af916",
+        "gitBlob": "e1f83d346a3cb5f65046ec1aba583d9bdcec7df0"
+      }
+    },
+    {
+      "path": "Scripts/Runtime/tests/test_host191_verified_reuse.py",
+      "status": "A",
+      "mode": "100644",
+      "before": null,
+      "after": {
+        "bytes": 6808,
+        "sha256": "5019582729a5ff18a4ed74ae3ab731e4cb028029e95b000caae7f44e82801752",
+        "gitBlob": "d864321c0d1d4a48b1212f8c18bb19e01f586862"
+      }
+    },
+    {
+      "path": "Scripts/ProductSplit/sdk_mini_composition.py",
+      "status": "M",
+      "mode": "100644",
+      "before": {
+        "bytes": 87026,
+        "sha256": "83fc1d4f14e67776c2c2347a86f76aa2a29e06a6ed510fd0679ee34b48db3559",
+        "gitBlob": "9f4ad17d967ad98cdaa1dffd50f0da0a00929538"
+      },
+      "after": {
+        "bytes": 99864,
+        "sha256": "d6bcdd4e8e23f72a2ddac2092ef6dfbd1e5c0d55caeb9e1dcac4725d9f990a1a",
+        "gitBlob": "42c464e7778c6f4dc374375b15fb8485622737aa"
+      },
+      "splices": 32
+    },
+    {
+      "path": ".github/workflows/validate-app-split.yml",
+      "status": "M",
+      "mode": "100644",
+      "before": {
+        "bytes": 81457,
+        "sha256": "6c94ea78b78a82caaa5828759397d280c462d90a08fd8bd1df65d4b9152810e7",
+        "gitBlob": "c48282a9d07a0bc60a53b4734b061cc254d4c83f"
+      },
+      "after": {
+        "bytes": 82016,
+        "sha256": "324ed95ca681ab1f20457167109778e81771754a6ef446d60bc16e945112c8a3",
+        "gitBlob": "286bae9c3c11f7343f7c51b16bb411232b2380f7"
+      },
+      "splices": 9
+    },
+    {
+      "path": "Scripts/ProductSplit/sdk_mini_composition_inputs.json",
+      "status": "M",
+      "mode": "100644",
+      "before": {
+        "bytes": 556956,
+        "sha256": "78fb467c10cf57c5c72b5f7a767df08741bb5ea8def8662813b10db640118b21",
+        "gitBlob": "2e60a4dbd9d2b2afb4b3e588adfd592afd42b2bf"
+      },
+      "after": {
+        "bytes": 565213,
+        "sha256": "0e47f3a9143bb6900fb7ee57c01c20206ff0c9b0b3bb22b4c514527afacfe820",
+        "gitBlob": "2d73b572a3c49ccb2f01344b1d9ef9952ba53c1a"
+      },
+      "jsonOperations": 28
+    }
+  ],
+  "evidence": [
+    {
+      "name": "source-index.json",
+      "bytes": 8631,
+      "sha256": "6e4cc3eb586b2907f304286ecd9afa4673a0ae8ba4301187d6e00873f0f0fe5c",
+      "gitBlob": "7a673b39af43b79907965def488b31af82635e96",
+      "wholePrimaryReadback": true
+    },
+    {
+      "name": "full-source-inverse.json",
+      "bytes": 75582,
+      "sha256": "4fadf9b2c578152891acca5d87029bb6e1c437604b381872aadcd443156a4678",
+      "gitBlob": "12a4b62aba1f0c615e402b31859dc4701b757d90",
+      "wholePrimaryReadback": true
+    },
+    {
+      "name": "source-proof.json",
+      "bytes": 6745,
+      "sha256": "c3258d97a769497376a5f9b5eb923eee9c6618b347a443d1f00d227de097aa99",
+      "gitBlob": "5414e6b78a01a7f2f904b228d3c2d29aaf5b959a",
+      "wholePrimaryReadback": true
+    },
+    {
+      "name": "actual-mode-diagnosis.json",
+      "bytes": 7486,
+      "sha256": "327191e33083d71c10a5edcf21f52d2f1e279ec5420d3853fcbdb7ff965585e5",
+      "gitBlob": "d73d04685b5082299fb4bb4388bd2e6792a433ca",
+      "wholePrimaryReadback": true
+    },
+    {
+      "name": "run-plan.ready-false.json",
+      "bytes": 6281,
+      "sha256": "1d227b789d5fe9e2e9f054eee96aee337a4a160656e1ea2111e8b556789b8862",
+      "gitBlob": "8113436dda0fb13c7e33c2b4678821fbbd01e010",
+      "wholePrimaryReadback": true
+    }
+  ],
+  "outcome": "Concrete 6 modified +2 added source files, 869019 whole after-bytes; every Git blob was created and primary-GET verified. No commit, tree, ref, worktree, host action or candidate execution.",
+  "cause": "Actual mode-only observation changes exactly two directory040700→040755 central-directory attributes in each authentic donor. Both complete candidate archive hashes equal the hashes logged by the failed exporter; every other byte and whole inverse are verified.",
+  "actualCauseProvider": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "gitBlob": "8dafd2218f5f1e4805e25f014f4f4acd2c2ce80b",
+    "bytes": 10331,
+    "sha256": "93bc97dfa5c98255a75eec956b3788f039b32beab7e5b0e2a35668324888272b",
+    "jobID": "job_8833f9f093c6",
+    "allGroupsClosed": true,
+    "sourceExporterInvoked": false
+  },
+  "implementation": [
+    {
+      "scope": "Directory restoration",
+      "detail": "Only extract_verified changes: retain each original explicit directory mode, restore deepest-first after existing file/link materialization and link validation, and refuse any mode mismatch. Original archive_paths, archive_members, regular-file extraction and symlink bodies remain whole."
+    },
+    {
+      "scope": "Diagnostic custody",
+      "detail": "Retain the exact newly exported catalog before evaluating the unchanged17 original archive equality checks. A future failure retains this original catalog instead of losing it."
+    },
+    {
+      "scope": "Original Host reuse",
+      "detail": "Read the actual failed-run artifact and seventeen exact original proof/payload members. Recheck old run/job/artifact identity, all55 original owned-command closures, all151 physical/Git inputs, both unchanged validators, exact Node/Python/Darwin/architecture/Xcode runtime, unchanged modules/dependencies and original test case names/counts."
+    },
+    {
+      "scope": "Genuine current SDK",
+      "detail": "Run original prerequisites and stage-sdk once. The original source-inventory audit embeds current HEAD, so blindly carrying the old packed SDK would fail the unchanged fingerprint guard. The helper repacks only the genuine current SDK, calls the original four-document same_sdk policy plus complete source-input comparison, retains every non-SDK payload byte and runs the original full current archive validator. No handwritten inventory or forged current execution record."
+    },
+    {
+      "scope": "Truthful metadata",
+      "detail": "Original proof and metadata remain byte-exact under host191-original-46291525373. A distinct current receipt/metadata says REUSED_VERIFIED_PASS, executedCurrentHostTests:false and executedCurrentJitlessSmoke:false, names the real origin, retains originalOverallStatus:FAIL, and refuses all mismatches without a test/build fallback."
+    },
+    {
+      "scope": "Native input follower",
+      "detail": "The explicit core branch is one source splice; default sync remains whole. It is now the fourth declared changed native catalog input. The original true native binary identity producer remains whole and excludes this preparation wrapper; all actual binary, source, signature and17 archive equality guards remain."
+    },
+    {
+      "scope": "Finite owner",
+      "detail": "Reuse has a visible separate original Owner,15 direct calls, at most3600seconds, the same original12480second start/deadline and80 per-owner ceiling. Total conservative direct-call bound112. Input and prepare admission add2GiB to cover new staging and retained originals, reaching35,582,036,122 bytes; live1GiB and other gates unchanged."
+    }
+  ],
+  "preservation": {
+    "codeSplices": 46,
+    "jsonPathOperations": 28,
+    "wholeForwardAndInverse": true,
+    "originalSharedRows": 1025,
+    "originalOutsideRows": 842,
+    "onlyOutsideSourceFollowers": [
+      "Scripts/SDK/native_artifacts.py",
+      "Scripts/SDK/tests/test_native_artifacts.py",
+      "Scripts/Runtime/prepare-runtime-core.sh"
+    ],
+    "all151HostInputPathsUnchanged": true,
+    "bothOriginalProofValidatorsUnchanged": true,
+    "originalArchivePolicyUnchanged": true,
+    "original17ReusedArchiveEqualityGuardsUnchanged": true,
+    "otherWorkflowJobsUnchanged": true,
+    "originalFailureUnchanged": true
+  },
+  "validation": {
+    "newPackagingRegressions": 3,
+    "newReuseBoundaryRegressions": 6,
+    "totalNewMethods": 9,
+    "status": "NOT_RUN",
+    "sourceOnlyWholeInverse": "PASS",
+    "pythonParse": "NOT_RUN",
+    "actualExistingScopes": {
+      "Host191": "Qualified original run46291525373",
+      "lifecycle7": "Qualified original run46291525373",
+      "relocatedCLI1": "Qualified original run46291525373",
+      "nativeScriptFacade3": "Separate actual original preparation scope"
+    },
+    "remaining": "Original foreground53/current5/both-product builds/paired3 and actual corrected packaging/catalog/install are NOT_RUN; this patch does not promote them."
+  },
+  "knownLimits": [
+    "The actual failed re-export ZIP files were not retained in the original artifact; comparison is to their original logged whole digests. Original donor inventories and exact mode-only transformation are retained whole.",
+    "Current reuse deliberately refuses any toolchain/input/payload drift. There is no implicit fallback to a fresh Host run.",
+    "Existing original current NativeScript preparation remains selected and retains its own facade/readiness behavior. No additional manual Host/schema/lifetime replay is selected.",
+    "The frozen spec and plan stay ready:false. Root owns a transparent readiness binding, whole-tree inverse, concurrency window, publication and the single workflow dispatch.",
+    "Root corrected the mode-provider repository label from anytype-swift to hanlin-ai; the initial404 diagnostic was read-only. No evidence body changed."
+  ],
+  "storage": "Git-backed source/evidence only; zero local Oracle/Mac files or runtime actions."
+}

@@ -1,0 +1,121 @@
+{
+  "schema": "hanlin-one-bounded-continuation-plan-v1",
+  "ready": false,
+  "publicationOwner": "/root",
+  "dispatchOwner": "/root",
+  "parentCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+  "futureCommit": null,
+  "futureTree": null,
+  "workflow": ".github/workflows/validate-app-split.yml",
+  "existingRunner": "xcode-27",
+  "expensiveJobGuard": {
+    "paired_product_acceptance": true,
+    "paired_test_scope": "sdk_mini_composition_cross_product",
+    "prepare_miniapps_registration": false,
+    "audit_release_resources": false,
+    "signing_preflight_only": false,
+    "signed_release_archives": false,
+    "unsigned_release_archives": false
+  },
+  "rootBindingRequired": [
+    "Read and accept all eight whole source bodies/inverses and this bounded continuation.",
+    "Flip only ready:false to ready:true in the complete spec in a transparent final data binding; retain this inactive beforeimage.",
+    "Create the sole child of original failed2ae and verify whole tree inverse/modes; no other product changes.",
+    "Confirm the existing authorized hosted concurrency window, then one original workflow_dispatch at that exact child. No automatic retry."
+  ],
+  "admission": {
+    "requiredBytes": 35582036122,
+    "priorBaseAdmissionBytes": 31287068826,
+    "unchangedICUAllowanceBytes": 2147483648,
+    "additionalHostReuseAllowanceBytes": 2147483648,
+    "liveFloorBytes": 1073741824,
+    "historicalFreeBytesNotAdmission": 43224174592,
+    "hostReuseAllocationBasis": "Extra 2GiB covers the genuine <=1GiB staged current SDK, exact77,398,215-byte source artifact, two retained81,951,119-byte original Host payload copies, <=128MiB current packed payload and its main/producer installation copies plus bounded proof/transient metadata. Original native/preparation allowances and all strict live checks remain unchanged.",
+    "jobSeconds": 12600,
+    "activeSeconds": 12480,
+    "hostReusePhaseSeconds": 3600,
+    "archiveDownloadCapBytes": 77398215,
+    "currentSDKStageCapBytes": 1073741824,
+    "currentHostZIPCapBytes": 134217728
+  },
+  "ownedCalls": {
+    "inputsMaximum": 9,
+    "prepareMaximum": 80,
+    "hostReuseSubphaseMaximum": 15,
+    "lifetimeMaximum": 4,
+    "pairedMaximum": 4,
+    "totalMaximum": 112,
+    "originalPerOwnerCap": 80,
+    "allOwnersUseOriginalGlobalStartAndDeadline": true,
+    "hostReuseCalls": {
+      "newRegressionCommand": 1,
+      "originalRunJobArtifactMetadata": 3,
+      "originalArtifactDownload": 1,
+      "originalCurrentSDKPrerequisites": 8,
+      "genuineCurrentSDKStage": 1,
+      "restoreAndAuthenticate": 1
+    }
+  },
+  "regressions": {
+    "status": "NOT_RUN",
+    "methods": [
+      "Scripts.SDK.tests.test_native_artifacts.NativeArtifactsTests.test_extract_reexport_preserves_every_unix_member_and_archive_digest",
+      "Scripts.SDK.tests.test_native_artifacts.NativeArtifactsTests.test_extract_restores_directory_modes_independently_of_umask",
+      "Scripts.SDK.tests.test_native_artifacts.NativeArtifactsTests.test_directory_mode_restoration_failure_is_refused",
+      "Scripts.Runtime.tests.test_host191_verified_reuse.HostReuseTests.test_source_drift_refuses_reuse_before_archive_validation",
+      "Scripts.Runtime.tests.test_host191_verified_reuse.HostReuseTests.test_actual_runtime_drift_refuses_reuse",
+      "Scripts.Runtime.tests.test_host191_verified_reuse.HostReuseTests.test_changed_sdk_dependency_fingerprint_has_no_fresh_test_fallback",
+      "Scripts.Runtime.tests.test_host191_verified_reuse.HostReuseTests.test_original_archive_policy_refusal_cannot_be_reported_as_reuse",
+      "Scripts.Runtime.tests.test_host191_verified_reuse.HostReuseTests.test_original_documentation_policy_allows_only_named_provenance_change",
+      "Scripts.Runtime.tests.test_host191_verified_reuse.HostReuseTests.test_original_sdk_policy_rejects_changed_javascript_even_with_new_fingerprint"
+    ],
+    "selectedCommand": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "Scripts.SDK.tests.test_native_artifacts.NativeArtifactsTests.test_extract_reexport_preserves_every_unix_member_and_archive_digest",
+      "Scripts.SDK.tests.test_native_artifacts.NativeArtifactsTests.test_extract_restores_directory_modes_independently_of_umask",
+      "Scripts.SDK.tests.test_native_artifacts.NativeArtifactsTests.test_directory_mode_restoration_failure_is_refused",
+      "Scripts.Runtime.tests.test_host191_verified_reuse.HostReuseTests"
+    ],
+    "expectedUniqueMethodCount": 9,
+    "reader": "Require original unittest process exit0, Ran9 and OK, no skipped/FAILED; temporary fixture directory empty."
+  },
+  "scope": {
+    "reuseOnly": {
+      "host": 191,
+      "lifecycle": 7,
+      "relocatedCLI": 1,
+      "originRun": 46291525373,
+      "originalHostStatus": "EXECUTED_PASS",
+      "originalOverallStatus": "FAIL",
+      "all151InputsMustMatch": true,
+      "exactRuntimeAndValidatorsRequired": true,
+      "originalNonSDKPayloadMustMatch": true,
+      "onlyOriginalFourDocumentationExceptions": true,
+      "originalEvidenceWholeAndUnrewritten": true,
+      "currentHostTests": false,
+      "currentPackedJitlessTest": false,
+      "noAutomaticTestFallback": true
+    },
+    "mustActuallyFinish": [
+      "Nine new packaging/reuse regressions",
+      "Original current native preparation/export/strict17archive-equality/publication/readback/install/signature checks",
+      "Original foreground53",
+      "Five current ScriptWidget lifetime methods in their separate bounded phase",
+      "Original current dependency resolution and both-product build",
+      "Original paired3"
+    ],
+    "otherTests": "No schema11/17+1 lifetime replay is selected. Original NativeScript preparation retains its original facade-readiness behavior; no additional manual Host or facade acceptance is fabricated.",
+    "stillNotAccepted": [
+      "Current native catalog/publication/install",
+      "Current foreground53",
+      "Current five lifetime methods",
+      "Both current App products and paired3",
+      "Unselected assistant/UI/native cohorts"
+    ]
+  },
+  "failureBehavior": "Any input, toolchain, SDK policy, archive equality, resource, closure or actual result mismatch remains a literal terminal refusal. No rerun, soft success, historical current-source relabel or fallback build."
+}
