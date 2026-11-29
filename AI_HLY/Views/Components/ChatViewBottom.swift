@@ -1567,7 +1567,7 @@ struct ChatViewBottom: View {
         )
         return Button {
             isFeedBack.toggle()
-            popupCoordinator.open(.tools, isInputCurrentlyFocused: isInputActive.wrappedValue)
+            popupCoordinator.toggle(.tools, isInputCurrentlyFocused: isInputActive.wrappedValue)
         } label: {
             ZStack(alignment: .topTrailing) {
                 Image(systemName: (isToolsOpen || isToolsActive) ? "hammer.circle.fill" : "hammer.circle")
