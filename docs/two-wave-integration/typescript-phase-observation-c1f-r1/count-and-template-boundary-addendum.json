@@ -1,0 +1,27 @@
+{
+  "awaitUnits": {
+    "beforeAfterUnchanged": true,
+    "substringAwaitSpace": 211,
+    "wholeWordAwait": 212
+  },
+  "immutableCandidateR1Unchanged": true,
+  "reportingOnly": true,
+  "templateUnits": {
+    "gatePayloadExcludingFinalNewline": {
+      "bytes": 404,
+      "sha256": "718eb60d4981ee7ce8ffe8c9f06e53d18c9cc36f32127b0eae29ac13fef6e142"
+    },
+    "gateSwiftLetIncludingFinalNewline": {
+      "bytes": 442,
+      "sha256": "fcf1ad29525fbb4890653ad63e727028ad96e080de72614803afc2e8739f3d1b"
+    },
+    "rootAndCandidateR1PayloadIncludingFinalNewline": {
+      "bytes": 405,
+      "sha256": "9a5791b35be50ff04efb3685eea57440e5e692cf05465e5a72459ce664de2f83"
+    },
+    "rootSwiftLetExcludingFinalNewline": {
+      "bytes": 441,
+      "sha256": "ecce0b278753cb6db32439a70e1ae60f131a59fb73d894938d0e4952e4415090"
+    }
+  }
+}

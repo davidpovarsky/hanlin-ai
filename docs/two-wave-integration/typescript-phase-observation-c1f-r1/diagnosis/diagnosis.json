@@ -1,0 +1,115 @@
+{
+  "currentSource": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+  "diagnosis": {
+    "actionsNotTaken": [
+      "No source mutation",
+      "No compiler/test/Host/native execution",
+      "No artifact acquisition",
+      "No timeout/selector/assertion change",
+      "No createRequire optimization applied"
+    ],
+    "callGraph": [
+      {
+        "behavior": "Health compile precedes the 15-second entry window. The task compiles the unchanged source and must observe requested-execution stdout before stopping it.",
+        "lines": "169-217",
+        "path": "AI_HLYTests/RuntimeAutonomyV3Tests.swift"
+      },
+      {
+        "behavior": "A separate compiler UUID is awaited. Generation/cancellation and actual compiler success are checked before launching the original request UUID.",
+        "lines": "106-135",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/TypeScriptRuntimeService.swift"
+      },
+      {
+        "behavior": "The actual Host compiler executes as an ordinary durable cancellable Node Worker; its full result is decoded only after the job returns.",
+        "lines": "622-663",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/NodeRuntimeService.swift"
+      },
+      {
+        "behavior": "Lazy TypeScript import, current global package resolution, source parse, program creation, original diagnostics and emit precede return.",
+        "lines": "9-88",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/typescript-compiler.mjs"
+      },
+      {
+        "behavior": "The real default export is awaited and reported; the worker is not terminated merely because it posts a result.",
+        "lines": "15-25",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/execution-worker.mjs"
+      },
+      {
+        "behavior": "Job running state is persisted before releasing the Worker start gate. Natural exit, broker cancel/drain, output-stream finish and durable terminal publication precede return.",
+        "lines": "395-492",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/execution-jobs.mjs"
+      },
+      {
+        "behavior": "Observation delay is 25ms doubling to1000ms. Reporter runs only for changed state/stdoutBytes/stderrBytes; unchanged running/zero output does not produce new callbacks.",
+        "lines": "284-308",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/NodeRuntimeService.swift"
+      }
+    ],
+    "exactObservedBoundary": "The original entry requirement failed before any callback for the requested execution. The last callback for the distinct compiler job reported running with zero stdout/stderr and no result; it is not a final engine snapshot.",
+    "measured": {
+      "compilerFirstObservedSeconds": 15.226071959,
+      "compilerLastObservedSeconds": 15.256240292,
+      "entryClockArmedSeconds": 15.098369375,
+      "failedTestSeconds": 30.107,
+      "failureObservedSeconds": 30.101985334,
+      "healthReturnedSeconds": 15.091255042,
+      "largeCompilerTestSeconds": 15.328,
+      "subsequentThreeCompilerOperationsTestSeconds": 45.517,
+      "taskEnteredSeconds": 15.098468125
+    },
+    "relative": {
+      "failureAfterClockMarkSeconds": 15.003615958999998,
+      "firstCompilerCallbackAfterTaskSeconds": 0.1276038340000003,
+      "lastCompilerCallbackAfterTaskSeconds": 0.15777216699999919
+    },
+    "status": "READ_ONLY_DIAGNOSIS_NO_CAUSAL_FIX_ESTABLISHED",
+    "supportedConclusions": [
+      "All 15 selected source authorities are exact ce39 to c1f.",
+      "No production 15000/15_000 delay was found in the scoped tracked Host search on this path. Swift startup, HTTP request and retry bounds are different; there is no source basis to remove a fixed15s sleep.",
+      "The actual compiler job started promptly enough to produce its first callback about0.128s after task entry. Earlier preparation, health verification and submission therefore cannot explain the entire subsequent observed gap.",
+      "Cancellation, natural worker completion, full output retention and original source/result checks are deliberate contracts and must remain.",
+      "The historical d4 Host archive contains actual TypeScript6.0.3 CommonJS payload56917765 and compiler modulec21a05; the same compiler module is exact ce39/c1f. This is not a newly verified failed-app or current-D archive member.",
+      "The separately retained SDK Expo wrapper is @typescript/typescript6@6.0.2 forwarding to @typescript/old whose actual compiler payload is6.0.3. It was not relabelled as the Host package."
+    ],
+    "unknowns": [
+      "No retained job journal or phase timings locate the native gap inside import, program/diagnostic/emit, result serialization, Worker exit, broker/stdio drain, terminal publication or Swift observation.",
+      "W1 reported no already-qualified UUID-specific artifact member for the two IDs. The central-index name/metadata check does not prove absence from unselected file contents.",
+      "The repeated roughly15s durations do not prove an exact timer, actor deadlock, compiler-performance cause, CJS-loader cause or thread scheduling cause.",
+      "No native correction, passing rerun or performance benefit has been established."
+    ]
+  },
+  "marker": {
+    "logLine": 9836,
+    "marker": "TYPESCRIPT_ENTRY_FAILURE",
+    "value": {
+      "compiler": {
+        "cancellationRequested": "false",
+        "executionID": "F90AD24F-F63C-44EA-825A-EAA9BDBD089C",
+        "firstObservedSeconds": "15.226071959",
+        "hasResult": "false",
+        "lastObservedSeconds": "15.256240292",
+        "state": "running",
+        "stderrBytes": "0",
+        "stdoutBytes": "0"
+      },
+      "compilerObserved": true,
+      "elapsedSeconds": 30.101985334,
+      "event": "TYPESCRIPT_ENTRY_FAILURE_V1",
+      "executionObserved": false,
+      "observationKind": "last_observed_callbacks_not_current_engine_state",
+      "phases": {
+        "entryClockArmed": 15.098369375,
+        "healthReturned": 15.091255042,
+        "taskEntered": 15.098468125
+      },
+      "pid": 54458,
+      "requestID": "CEB12326-070E-478D-AD6C-C617A84EEFB0",
+      "taskErrorObserved": false,
+      "taskReturnObserved": false,
+      "unexpectedCallbacksCappedAt1000": 0
+    }
+  },
+  "runID": "46204646024",
+  "schemaVersion": 1,
+  "source": "ce39fe41fb88078111b76bf3e68660efb8dae2c3"
+}

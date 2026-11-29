@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "status": "FROZEN_SOURCE_ONLY_NOT_COMPILED_NOT_EXECUTED",
+  "source": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+  "failedSource": "ce39fe41fb88078111b76bf3e68660efb8dae2c3",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-typescript-phase-observation-c1f-20261129",
+  "branch": "codex/hanlin-typescript-phase-observation-c1f-20261129",
+  "files": [
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/RuntimeJobStore.swift",
+      "before": {
+        "bytes": 9933,
+        "sha256": "45af1982217198bb8bb75f5a5a8dba8aa888aad3d1c9152154af660a0c49e142",
+        "gitBlob": "9644650c5ce596a4728e9f58cd9d92a9aacd7e06"
+      },
+      "after": {
+        "bytes": 10002,
+        "sha256": "3cb5d21810cfbb6eac3e1ba5e684a2a09268bd34d8aad3bd17b9ab5fc738eef1"
+      },
+      "mode": "100644",
+      "wholeInverseExact": true,
+      "everyOriginalCharacterSurvivesInOrder": true
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/NodeRuntimeService.swift",
+      "before": {
+        "bytes": 52551,
+        "sha256": "ea9011913312038bf72413fb457b9d4e3d7e50f89d10b1ccc79db7f74120e24d",
+        "gitBlob": "e0feef2179372c9961f0d3ce5c9f6926d91f5683"
+      },
+      "after": {
+        "bytes": 56014,
+        "sha256": "43845b27712205b89aae194fcd3578363b0c6105a98809e6a7124928bc3be1c5"
+      },
+      "mode": "100644",
+      "wholeInverseExact": true,
+      "everyOriginalCharacterSurvivesInOrder": true
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/typescript-compiler.mjs",
+      "before": {
+        "bytes": 8341,
+        "sha256": "c21a05fdc704305815e130ad913a2c63b4e705bf06b68bacf0a855e0aab2631e",
+        "gitBlob": "4e4a6b2c53e186555f63accdf4f6c3b6ab03185d"
+      },
+      "after": {
+        "bytes": 9481,
+        "sha256": "140ad0e0093296ab336c09c6cc02a6c475242b68463ebffbdd776ff697a5e597"
+      },
+      "mode": "100644",
+      "wholeInverseExact": true,
+      "everyOriginalCharacterSurvivesInOrder": true
+    },
+    {
+      "path": "AI_HLYTests/RuntimeAutonomyV3Tests.swift",
+      "before": {
+        "bytes": 102068,
+        "sha256": "02015ecd575ff3c445d56c555636a3db7715da5668e0ee564b5d4d637b9a470b",
+        "gitBlob": "086f4a64011c51034e0586bcc5d74d13a0d590a9"
+      },
+      "after": {
+        "bytes": 107700,
+        "sha256": "a0d45d965157d614e2d5a138674ae5edf8d210c76752c879a442b20cb85868f9"
+      },
+      "mode": "100644",
+      "wholeInverseExact": true,
+      "everyOriginalCharacterSurvivesInOrder": true
+    }
+  ],
+  "patch": {
+    "bytes": 23487,
+    "sha256": "07aec7e61f1ff66da31dc18212a37d8b8f69e14c795dddc98256c5da08924a2a"
+  },
+  "wholeFileInversesExact": true,
+  "allOriginalCharactersInOrder": true,
+  "testFile": {
+    "originalAnnotations": 43,
+    "currentAnnotations": 43,
+    "expectCount": 242,
+    "requireCount": 52,
+    "awaitTokenCount": 211,
+    "allUnchanged": true
+  },
+  "targetMethod": {
+    "beforeSHA256": "e5203265290c7781e5b4eac3e62fa8065ee5abdc981dcf87a7c328e1d52e4170",
+    "afterSHA256": "843c3634822e25cb315b2863666d8d8ad368a5e1e8f79de51021ad534ffb626f",
+    "expectCount": 3,
+    "requireCount": 2,
+    "timeLimitMinutes": 2,
+    "entrySeconds": 15,
+    "executedTimerMilliseconds": 30000,
+    "taskCount": 1,
+    "sleepCount": 1,
+    "originalTaskBodyPreservedWithIndentation": true,
+    "soleSemanticInstrumentation": "Synchronous task-local opt-in around creation of the existing Task; health check remains before that scope."
+  },
+  "scope": {
+    "newTests": 0,
+    "newAwaits": 0,
+    "newPolls": 0,
+    "newRetries": 0,
+    "newTasks": 0,
+    "deadlineChanges": 0,
+    "UIPaths": 0,
+    "assertionChanges": 0,
+    "compilerOptionsChanges": 0,
+    "compilerDiagnosticOrderChanges": 0,
+    "productionOptimization": false
+  },
+  "trace": {
+    "optInRequestUUID": "RuntimeJobProgress.typeScriptPhaseObservationRequestID",
+    "file": "Own existing jobs/node/<actual compiler UUID>/typescript-phase-observation.jsonl",
+    "create": "Exclusive wx with mode0600; preexisting file is not overwritten",
+    "maximumRows": 32,
+    "maximumBytes": 65536,
+    "phaseNames": [
+      "compiler.call.begin",
+      "compiler.enter",
+      "typescript-import.begin",
+      "typescript-import.returned",
+      "global-packages.begin",
+      "global-packages.returned",
+      "source-parse.begin",
+      "source-parse.returned",
+      "create-program.begin",
+      "create-program.returned",
+      "pre-emit-diagnostics.begin",
+      "pre-emit-diagnostics.returned",
+      "semantic-diagnostics.begin",
+      "semantic-diagnostics.returned",
+      "syntactic-diagnostics.begin",
+      "syntactic-diagnostics.returned",
+      "emit.begin",
+      "emit.returned",
+      "emit.skipped",
+      "compiler.returning",
+      "compiler.error",
+      "compiler.call.returned"
+    ],
+    "scalars": [
+      "schemaVersion",
+      "requestID",
+      "compilerID",
+      "sequence",
+      "phase",
+      "elapsedMilliseconds"
+    ],
+    "reader": "One synchronous bounded read only in the already-existing emitFailure, requiring exact keys/UUIDs/sequence/finite nondecreasing time and finite phase allowlist; partial tail reported, not fabricated.",
+    "originalOutputCapBytes": 16384,
+    "errors": "Trace failures disable this observation only and are not rethrown into compiler execution.",
+    "noPayload": [
+      "source",
+      "compiler outputs",
+      "diagnostic text",
+      "error descriptions",
+      "foreign file paths",
+      "credentials"
+    ]
+  },
+  "limits": [
+    "No compiler/native run has occurred. Original 15-second cadence remains unexplained.",
+    "The earliest marker follows static compiler-module/Node import loading; a missing file does not localize that earlier work.",
+    "compiler.returning precedes original return expression; compiler.call.returned only follows the actual awaited compiler result.",
+    "A returned compiler marker narrows but does not distinguish Worker exit, broker, stdio drain or final result publication.",
+    "Instrumentation adds bounded synchronous observation work within unchanged original deadlines; it does not promise unchanged measured timing."
+  ],
+  "impact": {
+    "directSDK396": {
+      "set": "sdk396",
+      "count": 396,
+      "matching": []
+    },
+    "directHostTest99": {
+      "set": "host99",
+      "count": 99,
+      "matching": []
+    },
+    "host141": {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/sdk13-final-source-impact-4d659073-r2/actual-host141-git-comparison.json",
+      "sha256": "e9b348227bfd3d1f6db01236e6b4fc0fb2abfc0474c62c4307ed193fe5acbc05",
+      "type": "list",
+      "size": 141,
+      "matches": [
+        {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/typescript-compiler.mjs",
+          "acceptedSHA256": "c21a05fdc704305815e130ad913a2c63b4e705bf06b68bacf0a855e0aab2631e",
+          "bindings": {
+            "6b5a334522e4229919667ad505edf2f537334fdf": {
+              "gitMode": "100644",
+              "gitKind": "blob",
+              "gitBlob": "4e4a6b2c53e186555f63accdf4f6c3b6ab03185d",
+              "bytes": 8341,
+              "sha256": "c21a05fdc704305815e130ad913a2c63b4e705bf06b68bacf0a855e0aab2631e"
+            },
+            "4d65907322b243bb96263a554ab0f19443224f38": {
+              "gitMode": "100644",
+              "gitKind": "blob",
+              "gitBlob": "4e4a6b2c53e186555f63accdf4f6c3b6ab03185d",
+              "bytes": 8341,
+              "sha256": "c21a05fdc704305815e130ad913a2c63b4e705bf06b68bacf0a855e0aab2631e"
+            },
+            "f056523ea5a909d5c2d64197112c4fe0940c44d0": {
+              "gitMode": "100644",
+              "gitKind": "blob",
+              "gitBlob": "4e4a6b2c53e186555f63accdf4f6c3b6ab03185d",
+              "bytes": 8341,
+              "sha256": "c21a05fdc704305815e130ad913a2c63b4e705bf06b68bacf0a855e0aab2631e"
+            }
+          }
+        }
+      ]
+    },
+    "freshPreparationRequired": true,
+    "wholeHostArchiveReuseEligible": false,
+    "Host188ReuseEligible": false,
+    "unchangedOriginalHostTestSourceDoesNotQualifyChangedImplementation": true,
+    "nativeBuild": "Two changed app Swift files plus original AI unit test; UI-only typecheck cannot compile these app paths."
+  },
+  "pendingGates": [
+    "root source/inverse/concurrency/trace review",
+    "original affected Host/compiler controls on exact candidate",
+    "fresh packed Host/resource preparation",
+    "original app/AI unit compilation",
+    "reviewed original TypeScript native execution"
+  ],
+  "allocation": {
+    "freeBefore": 977715200,
+    "W2ReservationBytes": 15000000,
+    "otherReservationsBytes": 110000000,
+    "floorBytes": 500000000
+  }
+}

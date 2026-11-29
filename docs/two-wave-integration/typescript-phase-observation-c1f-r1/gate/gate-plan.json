@@ -1,0 +1,189 @@
+{
+  "base": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+  "branch": "codex/hanlin-typescript-phase-observation-c1f-20261129",
+  "candidateFiles": [
+    {
+      "after": {
+        "bytes": 10002,
+        "sha256": "3cb5d21810cfbb6eac3e1ba5e684a2a09268bd34d8aad3bd17b9ab5fc738eef1"
+      },
+      "before": {
+        "bytes": 9933,
+        "gitBlob": "9644650c5ce596a4728e9f58cd9d92a9aacd7e06",
+        "sha256": "45af1982217198bb8bb75f5a5a8dba8aa888aad3d1c9152154af660a0c49e142"
+      },
+      "everyOriginalCharacterSurvivesInOrder": true,
+      "mode": "100644",
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/RuntimeJobStore.swift",
+      "wholeInverseExact": true
+    },
+    {
+      "after": {
+        "bytes": 56014,
+        "sha256": "43845b27712205b89aae194fcd3578363b0c6105a98809e6a7124928bc3be1c5"
+      },
+      "before": {
+        "bytes": 52551,
+        "gitBlob": "e0feef2179372c9961f0d3ce5c9f6926d91f5683",
+        "sha256": "ea9011913312038bf72413fb457b9d4e3d7e50f89d10b1ccc79db7f74120e24d"
+      },
+      "everyOriginalCharacterSurvivesInOrder": true,
+      "mode": "100644",
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/NodeRuntimeService.swift",
+      "wholeInverseExact": true
+    },
+    {
+      "after": {
+        "bytes": 9481,
+        "sha256": "140ad0e0093296ab336c09c6cc02a6c475242b68463ebffbdd776ff697a5e597"
+      },
+      "before": {
+        "bytes": 8341,
+        "gitBlob": "4e4a6b2c53e186555f63accdf4f6c3b6ab03185d",
+        "sha256": "c21a05fdc704305815e130ad913a2c63b4e705bf06b68bacf0a855e0aab2631e"
+      },
+      "everyOriginalCharacterSurvivesInOrder": true,
+      "mode": "100644",
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/typescript-compiler.mjs",
+      "wholeInverseExact": true
+    },
+    {
+      "after": {
+        "bytes": 107700,
+        "sha256": "a0d45d965157d614e2d5a138674ae5edf8d210c76752c879a442b20cb85868f9"
+      },
+      "before": {
+        "bytes": 102068,
+        "gitBlob": "086f4a64011c51034e0586bcc5d74d13a0d590a9",
+        "sha256": "02015ecd575ff3c445d56c555636a3db7715da5668e0ee564b5d4d637b9a470b"
+      },
+      "everyOriginalCharacterSurvivesInOrder": true,
+      "mode": "100644",
+      "path": "AI_HLYTests/RuntimeAutonomyV3Tests.swift",
+      "wholeInverseExact": true
+    }
+  ],
+  "candidatePacket": "typescript-phase-observation-c1f-candidate-r1",
+  "counts": {
+    "TestAnnotations": 43,
+    "awaitSpaceSubstrings": 211,
+    "awaitWholeWords": 212,
+    "beforeAfterEqual": true,
+    "expectSubstrings": 242,
+    "requireSubstrings": 52
+  },
+  "disabledSourceTemplateProof": "disabled-template-equality.json",
+  "gateOrder": [
+    {
+      "command": [
+        "bash",
+        "Scripts/Runtime/prepare-runtime-host.sh"
+      ],
+      "cwd": "Admitted exact published candidate checkout, separate from active native/migration work",
+      "gate": "Fresh original Host preparation",
+      "rules": [
+        "Run the unchanged canonical preparation once under its existing owner/resource/workflow admission.",
+        "Preserve original tooling/type/SDK/reachability writers and checks, npm pins, grammar tools, dependency patches, actual archive validation and packed --jitless fetch probe.",
+        "The changed compiler.mjs invalidates the prior complete Host fingerprint. Do not relabel historical Host188 or old archive tests as candidate execution.",
+        "Qualify the five existing typescript-jobs.test.mjs outcomes inside this one full npm test. Do not duplicate a focused five-test run first.",
+        "Do not silently skip a failing test, alter its compiler options, or rerun a successful phase.",
+        "Actual current SDK metadata, writer output, all packed member hashes and modes must be read after preparation; pre-preparer 0/396 intersection is not blanket post-writer reuse."
+      ],
+      "status": "NOT_RUN_NOT_RELEASED"
+    },
+    {
+      "expectedSourceDerivedConfiguration": "Debug",
+      "gate": "Original app/unit build and one native diagnostic method",
+      "originalFailedCohortConfiguration": "Release",
+      "rules": [
+        "First focused request is derived from the historical original90 request by ref and exact selector only; all eight other supplied string values remain exact.",
+        "Root publication and W1 source/changed-path/planner/toolchain/runtime-artifact/runner admission remain pending.",
+        "Preserve workflow preparation and current xctestrun product checks, actual selected test verification and raw logs/xcresult.",
+        "Compile both changed app Swift files and the changed test Swift file; a whole52 UI-only check would not compile these paths and is not this gate.",
+        "Preserve original test two-minute limit, compiler-entry 15-second deadline, 30000 ms JS workload, task/reporter/cancel/receipt assertions.",
+        "Unchanged focused allowance calculator yields 300 seconds for this one selector. Original90 cohort used 660. Do not add a dummy selector or invent a configuration override.",
+        "A Debug diagnostic cannot close the original Release/cohort failure; any later Release reproduction retains an actually supported route.",
+        "No native runtime source or binary pins change. Requested existing runtime artifact 46130310047 remains subject to the workflow's actual lock/source/slice validation; no reuse pass is inferred."
+      ],
+      "selector": "AI_HLYTests/RuntimeAutonomyV3Tests/stoppingTypeScriptCancelsItsActualWorkerAndPreservesTheReceipt",
+      "status": "NOT_RUN_NOT_RELEASED",
+      "workflowID": 310046367,
+      "workflowPath": ".github/workflows/build-ios26-unsigned-ipa.yml"
+    }
+  ],
+  "impactSummary": [
+    {
+      "changed": 0,
+      "count": 396,
+      "set": "sdk396"
+    },
+    {
+      "changed": 0,
+      "count": 99,
+      "set": "host99"
+    },
+    {
+      "changed": 1,
+      "count": 141,
+      "set": "host141"
+    },
+    {
+      "changed": 0,
+      "count": 13,
+      "set": "hostExternal13"
+    }
+  ],
+  "layout": {
+    "binding": "The existing failure recorder binds the original request UUID and first distinct compiler callback UUID; it counts unexpected additional identities without rebinding. Health check occurs outside the test's opt-in/reporting scope.",
+    "host": "NodeRuntimeService.launchHost passes fileLayout.root.path to host.mjs. host.mjs constructs ExecutionJobs(root: path.join(root,'jobs','node')).",
+    "identity": "TypeScriptRuntimeService.compileAndExecute creates compilerID separately from the original request.id. NodeRuntimeService passes that actual compilerID in RuntimeExecutionRequest. ExecutionJobs lowercases/validates the UUID, creates and awaits its own 0700 directory, then creates the Worker.",
+    "observationLimits": [
+      "A missing trace does not identify the pre-marker bootstrap phase or prove that a Worker never existed.",
+      "The earliest marker follows static imports. The returned marker does not isolate later Worker exit, stdout drain, broker or final journal publication.",
+      "The observer adds bounded synchronous I/O within unchanged original deadlines; no measured timing equivalence is claimed.",
+      "The failure reader performs one bounded synchronous snapshot at the existing failure boundary; it adds no polling, await, retry, new Task or deadline."
+    ],
+    "root": "RuntimeFileLayout.default.root = HanlinApplicationProcessRuntime.shared.configuration.directory; AppRuntimeCore.shared privately constructs the NodeRuntimeService with that same .default layout.",
+    "trace": "The generated writer and failure-only Swift reader both address root/jobs/node/<actual compilerID lowercase>/typescript-phase-observation.jsonl. The test request.workspace tools/typescript-stop-UUID is a separate execution workspace, not this journal directory."
+  },
+  "limits": [
+    "No additional compiler/test/native/Host/SDK/planner invocation occurred while preparing this plan.",
+    "The successful original portable CI remains attributed to c1f.",
+    "The existing EventKit planner is a separate root-released task, not evidence for this TS request."
+  ],
+  "owner": "/root/w2_source_resume",
+  "portableControls": {
+    "executionPlan": "Qualify within the one unchanged npm test from canonical Host preparation.",
+    "existingHostFile": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/typescript-jobs.test.mjs",
+    "optInLimits": "These five existing controls call the ordinary compiler without observePhase. They exercise original result/error/cancellation paths but do not validate Swift task-local propagation, the generated opt-in phase reader, iOS JITless timing, or the failed native compiler-entry observation.",
+    "pythonAssessment": "Bounded literal-reference and inspected direct-consumer read found metadata/fixture consumers only; the 14 unchanged runtime_host_archive tests use temporary source fixtures and the unchanged archive helper/license. No extra Python rerun is proposed solely for these four files. This is not a complete 65-module dynamic reuse claim; actual prior CI remains attributed to c1f.",
+    "testDefinitions": 5
+  },
+  "preservedLimits": {
+    "compilerEntrySeconds": 15,
+    "focusedXcodeAllowanceSeconds": 300,
+    "javaScriptMilliseconds": 30000,
+    "nativeTestMinutes": 2,
+    "originalCohortAllowanceSeconds": 660,
+    "originalFailureOutputBytes": 16384,
+    "traceBytes": 65536,
+    "traceRows": 32,
+    "workflowPlannerMinutes": 15,
+    "workflowSimulatorJobMinutes": 240
+  },
+  "producerSummary": {
+    "changed": 1,
+    "changedPath": "AI_HLY/Downstream/RuntimeCore/Node/Host",
+    "count": 11
+  },
+  "schemaVersion": 1,
+  "scope": "Opt-in phase observation for the existing native TypeScript cancellation test; no runtime optimization or diagnosed functional fix.",
+  "sourceCommit": "4fb9bd678f77eca4b5bdbd8ef1b36469aa50c72e",
+  "sourceCommitTree": "ed9759bbe77158f2dfd7c6c5a9bb5f3f0bd41ad9",
+  "sourceReview": {
+    "bytes": 5066,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-typescript-phase-observation-source-review-r1/receipt.json",
+    "sha256": "ae3cbab87462dc67f42fd5190046cd0ece1119e542e18b38c0b8addd4b4e3501"
+  },
+  "status": "SOURCE_ONLY_GATE_PLAN_NO_EXECUTION_RELEASE"
+}

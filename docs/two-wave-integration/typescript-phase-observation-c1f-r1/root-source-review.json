@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "owner": "/root",
+  "status": "SOURCE_REVIEW_ACCEPTED_FOR_ISOLATED_COMMIT_PROOF_AND_PUBLICATION_REVIEW",
+  "base": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+  "candidateManifestSHA256": "c27c0f08e3cd107bab69aaec7d688e8ca35672983cfac5fa4b9414082884f733",
+  "patchSHA256": "07aec7e61f1ff66da31dc18212a37d8b8f69e14c795dddc98256c5da08924a2a",
+  "independentChecks": {
+    "all29PayloadsBytesSHA256": true,
+    "fourActualGitOriginalsAndCandidateWorktree": [
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Core/RuntimeJobStore.swift",
+        "actualGitBeforeExact": true,
+        "candidateWorktreeExact": true,
+        "wholeInverse": true,
+        "originalCharactersInOrder": true,
+        "edits": 1
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/NodeRuntimeService.swift",
+        "actualGitBeforeExact": true,
+        "candidateWorktreeExact": true,
+        "wholeInverse": true,
+        "originalCharactersInOrder": true,
+        "edits": 3
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/typescript-compiler.mjs",
+        "actualGitBeforeExact": true,
+        "candidateWorktreeExact": true,
+        "wholeInverse": true,
+        "originalCharactersInOrder": true,
+        "edits": 1
+      },
+      {
+        "path": "AI_HLYTests/RuntimeAutonomyV3Tests.swift",
+        "actualGitBeforeExact": true,
+        "candidateWorktreeExact": true,
+        "wholeInverse": true,
+        "originalCharactersInOrder": true,
+        "edits": 3
+      }
+    ],
+    "all12InternalCompilerEditsReversed": true,
+    "wholeDisabledGeneratedTemplateExact": true,
+    "templateProof": {
+      "innerBytes": 405,
+      "innerSHA256": "9a5791b35be50ff04efb3685eea57440e5e692cf05465e5a72459ce664de2f83",
+      "wholeSwiftLetBytes": 441,
+      "wholeSwiftLetSHA256": "ecce0b278753cb6db32439a70e1ae60f131a59fb73d894938d0e4952e4415090"
+    },
+    "testCounts": {
+      "originalAndCandidateAnnotations": 43,
+      "expects": 242,
+      "requires": 52,
+      "rawWholeWordAwaitIncludingText": 212,
+      "awaitSpaceSubstring": 211,
+      "scope": "Both counts are unchanged; earlier qualification211 is the await-space substring count."
+    },
+    "originalTargetBodyAndActualTypeScriptRuntimeServiceRead": true,
+    "actualHostAndExecutionJobsGitEquality": true
+  },
+  "reviewedBehavior": [
+    "Synchronous TaskLocal UUID binding surrounds the existing single Task; original health check occurs before it, with no new task/await/poll/retry.",
+    "Only compileTypeScript with nonnil test-bound UUID generates the phase prelude/optional callback. Disabled ordinary/project generated template is byte-exact.",
+    "All original compiler statements, options and ordered diagnostics remain, with at most32 finite scalar rows/64KiB, exclusive mode0600 creation, fail-closed tracing only; compiler error rethrows unchanged.",
+    "Failure-only reader snapshots the actual compiler file once, bounds65537 read/32rows, requires exact IDs/keyset/sequence/finite nondecreasing elapsed times and records partial tail without claiming current state.",
+    "Original 15-second entry clock,10ms existing sleep,30-second executed JavaScript timer,2-minute method and16KiB failure output remain."
+  ],
+  "publicAPIReference": {
+    "url": "https://nodejs.org/download/release/v24.5.0/docs/api/worker_threads.html#new-workerfilename-options",
+    "rootRetrieved": "2026-11-29",
+    "rootSourceRef": "turn529632957view0",
+    "paraphrase": "Pinned Node documents enabled raw descriptor tracking by default, with cleanup when a Worker exits. The actual unchanged Worker creation leaves that option at its default. This is API/source reasoning, not native cleanup evidence."
+  },
+  "acceptanceBoundary": {
+    "sourceOnly": true,
+    "compilerNativeRun": false,
+    "originalFailureCause": "UNRESOLVED; no optimization or timer cause established.",
+    "observedMarkerLimits": "Static module loading precedes first marker; compiler.returning precedes the return expression; even call.returned does not distinguish exit/broker/stdio/publication work.",
+    "instrumentationCost": "Bounded synchronous observation can affect timing within unchanged limits."
+  },
+  "resourceGate": {
+    "SDK396Unchanged": true,
+    "packedHostFingerprintChanged": "1 of141: typescript-compiler.mjs",
+    "unchangedHostTest99InsufficientForImplementationReuse": true,
+    "priorHost188OrWholeArchiveReuse": false,
+    "required": "Fresh exact original Host/runtime preparation and its original npm tests once, including original five typescript-jobs controls; qualify them from that run without a duplicate focused execution. Original app/AI unit compile and one reviewed native diagnostic remain required."
+  },
+  "authorizedNext": "Create one isolated source commit with exactly four frozen paths and proof-only child retaining this review, inverse/trace/impact evidence. Root will review exact publication and concrete execution admission. No tests/native/Host/POST from this source review alone.",
+  "atUTC": "2026-11-29T07:56:48.527880+00:00"
+}

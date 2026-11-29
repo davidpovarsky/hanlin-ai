@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "payloadCount": 29,
+  "payloadBytes": 385463,
+  "files": [
+    {
+      "path": "application-receipt.json",
+      "bytes": 453,
+      "sha256": "71b1995a6c1459a0e917bf99589f7371759bb082c2b07a18427f059ced8eb1de"
+    },
+    {
+      "path": "candidate/NodeRuntimeService.swift",
+      "bytes": 56014,
+      "sha256": "43845b27712205b89aae194fcd3578363b0c6105a98809e6a7124928bc3be1c5"
+    },
+    {
+      "path": "candidate/RuntimeAutonomyV3Tests.swift",
+      "bytes": 107700,
+      "sha256": "a0d45d965157d614e2d5a138674ae5edf8d210c76752c879a442b20cb85868f9"
+    },
+    {
+      "path": "candidate/RuntimeJobStore.swift",
+      "bytes": 10002,
+      "sha256": "3cb5d21810cfbb6eac3e1ba5e684a2a09268bd34d8aad3bd17b9ab5fc738eef1"
+    },
+    {
+      "path": "candidate/typescript-compiler.mjs",
+      "bytes": 9481,
+      "sha256": "140ad0e0093296ab336c09c6cc02a6c475242b68463ebffbdd776ff697a5e597"
+    },
+    {
+      "path": "compiler-phase-prelude.swift",
+      "bytes": 3385,
+      "sha256": "024967614204871f1013c33a500334cfb1e62c63e11adf3609dc0e8daefc5376"
+    },
+    {
+      "path": "disabled-source-preservation.json",
+      "bytes": 519,
+      "sha256": "db2565a08b187144be9c9c1cb2583ee2884600e1f81c14653ad5b70d77c7df21"
+    },
+    {
+      "path": "edits.json",
+      "bytes": 54638,
+      "sha256": "1b145f03f75e22e1caa8abff07c54a903157cbc0bb0a9e1cf7ab7df4489d90be"
+    },
+    {
+      "path": "failure-only-phase-reader.swift",
+      "bytes": 5405,
+      "sha256": "0babddaa346179b22912ca297d7fa3d4dccc1e0c3e7f0df6f9875bc07f59c8a0"
+    },
+    {
+      "path": "fragments/compiler-candidate.mjs",
+      "bytes": 5478,
+      "sha256": "dbf1357ce5a70f8d15e7eb70c23afd74b91459df17ac068a34d78f73080efe70"
+    },
+    {
+      "path": "fragments/compiler-original.mjs",
+      "bytes": 4338,
+      "sha256": "46c06077ed27709de85d9f1287b8889738c64208ebfdb7a0d65ad4335da22563"
+    },
+    {
+      "path": "fragments/failure-reader-candidate.swift",
+      "bytes": 13094,
+      "sha256": "97a0da3634f70f6d05ff391573b2f9f4a4bc5ba390b903a55e844dd80af547de"
+    },
+    {
+      "path": "fragments/failure-reader-original.swift",
+      "bytes": 7624,
+      "sha256": "2f64e9144721cd65968ded592d1efb098ff2a14dfcf6999ba7aaddf228f6b406"
+    },
+    {
+      "path": "fragments/node-candidate.swift",
+      "bytes": 4916,
+      "sha256": "428a736162c98fa198efe92a058b8347d54fdfe83c8853bd1fe9aaa3b848a1d9"
+    },
+    {
+      "path": "fragments/node-original.swift",
+      "bytes": 1453,
+      "sha256": "f9b9092669566412fc1f05d5790e3015203ea7e9b75d6dbd0a15ec61c040e7c9"
+    },
+    {
+      "path": "fragments/test-candidate.swift",
+      "bytes": 2770,
+      "sha256": "843c3634822e25cb315b2863666d8d8ad368a5e1e8f79de51021ad534ffb626f"
+    },
+    {
+      "path": "fragments/test-original.swift",
+      "bytes": 2608,
+      "sha256": "e5203265290c7781e5b4eac3e62fa8065ee5abdc981dcf87a7c328e1d52e4170"
+    },
+    {
+      "path": "original/NodeRuntimeService.swift.gz",
+      "bytes": 11483,
+      "sha256": "f3347124b3847ff02109f64e5c765bfec1d1704ae5541187fd85dfa05bc0485d"
+    },
+    {
+      "path": "original/RuntimeAutonomyV3Tests.swift.gz",
+      "bytes": 21317,
+      "sha256": "7a4c6a53fd9de1a65826fe93c02b4053a7cf0123d518e3476b9ab8505039b5a5"
+    },
+    {
+      "path": "original/RuntimeJobStore.swift.gz",
+      "bytes": 2711,
+      "sha256": "8d7c4ca162b6a33d147e8cfcee515a8408fed1e176ad364d07f132b0ba3fd965"
+    },
+    {
+      "path": "original/typescript-compiler.mjs.gz",
+      "bytes": 2615,
+      "sha256": "b6383f8df0bc5121bfdbfb8cf0a346b774fb2d6c0896eabbb93d2105a1f359ce"
+    },
+    {
+      "path": "public-api-binding.json",
+      "bytes": 677,
+      "sha256": "71a4b24fccd79790a1deb79efbb663dd8cb9338ba066b4e75655db4f1dab25ba"
+    },
+    {
+      "path": "qualification.json",
+      "bytes": 8661,
+      "sha256": "4a641267d6cdca6ff820e87dc968e334c62e697f07b093c758a0dbacba5971b7"
+    },
+    {
+      "path": "retained-impact-read-preparation-stop.json",
+      "bytes": 1348,
+      "sha256": "74d479231f4ed0d5f705fb053effe3f6e7b42ec9d26008a73214144a314179e2"
+    },
+    {
+      "path": "source.patch",
+      "bytes": 23487,
+      "sha256": "07aec7e61f1ff66da31dc18212a37d8b8f69e14c795dddc98256c5da08924a2a"
+    },
+    {
+      "path": "unchanged-authorities/TypeScriptRuntimeService.swift.gz",
+      "bytes": 1743,
+      "sha256": "5cd597a01987a29a8f75412953d77b93531f58cc286597c1db8dd11f0e1e6b6e"
+    },
+    {
+      "path": "unchanged-authorities/execution-jobs.mjs.gz",
+      "bytes": 8085,
+      "sha256": "bc0d410014fb54c2f65ba384ccbd551bc54031f16a9b874540166f3c91e02ec1"
+    },
+    {
+      "path": "unchanged-authorities/host.mjs.gz",
+      "bytes": 10418,
+      "sha256": "5762069cc9530e7782b096386219b870cafc755163312c9dddbe8adde1e44119"
+    },
+    {
+      "path": "worktree-preparation.json",
+      "bytes": 3040,
+      "sha256": "b38d6f834dd8ad6484b1994a5507eb8dfe533778199a3b32b21517fa3bb54964"
+    }
+  ]
+}

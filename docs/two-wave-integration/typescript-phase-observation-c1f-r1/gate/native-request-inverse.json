@@ -1,0 +1,1079 @@
+{
+  "branch": "codex/hanlin-typescript-phase-observation-c1f-20261129",
+  "candidateRequest": {
+    "bytes": 567,
+    "sha256": "b80e837fced22855b6cf54a135e63e416e7856f728f4615119028144ba8cf0bf"
+  },
+  "changedJSONFields": [
+    "ref",
+    "inputs.exact_test_selector"
+  ],
+  "compilerEntrySeconds": 15,
+  "javaScriptMilliseconds": 30000,
+  "newFocusedAllowanceSeconds": 300,
+  "nonSelectorInputStringsPreserved": 8,
+  "originalCohortAllowanceSeconds": 660,
+  "originalFailedConfiguration": "Release",
+  "originalMethodMinutes": 2,
+  "originalPlannerBranch": [
+    {
+      "line": 566,
+      "text": "    changed_files: List[str],"
+    },
+    {
+      "line": 567,
+      "text": "    base_sha: str,"
+    },
+    {
+      "line": 568,
+      "text": "    head_sha: str,"
+    },
+    {
+      "line": 569,
+      "text": "    event_name: str,"
+    },
+    {
+      "line": 570,
+      "text": "    full_validation: bool = False,"
+    },
+    {
+      "line": 571,
+      "text": "    target_group: Optional[str] = None,"
+    },
+    {
+      "line": 572,
+      "text": "    manual_modes: Optional[Dict[str, bool]] = None,"
+    },
+    {
+      "line": 573,
+      "text": "    exact_test_selector: Optional[str] = None,"
+    },
+    {
+      "line": 574,
+      "text": "    base_sha_method: str = \"unknown\","
+    },
+    {
+      "line": 575,
+      "text": ") -> ValidationPlan:"
+    },
+    {
+      "line": 576,
+      "text": "    \"\"\"Compute the affected validation plan from changed files and mapping rules.\"\"\""
+    },
+    {
+      "line": 577,
+      "text": "    manual_modes = manual_modes or {}"
+    },
+    {
+      "line": 578,
+      "text": "    no_impact_patterns: List[str] = mapping_config.get(\"no_impact_patterns\", [])"
+    },
+    {
+      "line": 579,
+      "text": "    components: Dict[str, Any] = mapping_config.get(\"components\", {})"
+    },
+    {
+      "line": 580,
+      "text": "    val_groups_config: Dict[str, Any] = mapping_config.get("
+    },
+    {
+      "line": 581,
+      "text": "        \"validation_groups\", {}"
+    },
+    {
+      "line": 582,
+      "text": "    )"
+    },
+    {
+      "line": 583,
+      "text": "    expensive_items: List[Dict[str, str]] = mapping_config.get("
+    },
+    {
+      "line": 584,
+      "text": "        \"expensive_groups_for_summary\", []"
+    },
+    {
+      "line": 585,
+      "text": "    )"
+    },
+    {
+      "line": 586,
+      "text": ""
+    },
+    {
+      "line": 587,
+      "text": "    no_impact_files: List[str] = []"
+    },
+    {
+      "line": 588,
+      "text": "    file_to_components: Dict[str, List[str]] = collections.defaultdict(list)"
+    },
+    {
+      "line": 589,
+      "text": "    unmapped_files: List[str] = []"
+    },
+    {
+      "line": 590,
+      "text": ""
+    },
+    {
+      "line": 591,
+      "text": "    # Map every changed file"
+    },
+    {
+      "line": 592,
+      "text": "    for file_path in changed_files:"
+    },
+    {
+      "line": 593,
+      "text": "        matched_components: List[str] = []"
+    },
+    {
+      "line": 594,
+      "text": "        for comp_name, comp_info in components.items():"
+    },
+    {
+      "line": 595,
+      "text": "            patterns: List[str] = comp_info.get(\"patterns\", [])"
+    },
+    {
+      "line": 596,
+      "text": "            if any(match_pattern(file_path, pat) for pat in patterns):"
+    },
+    {
+      "line": 597,
+      "text": "                matched_components.append(comp_name)"
+    },
+    {
+      "line": 598,
+      "text": "                file_to_components[file_path].append(comp_name)"
+    },
+    {
+      "line": 599,
+      "text": ""
+    },
+    {
+      "line": 600,
+      "text": "        is_no_impact = any("
+    },
+    {
+      "line": 601,
+      "text": "            match_pattern(file_path, pat) for pat in no_impact_patterns"
+    },
+    {
+      "line": 602,
+      "text": "        )"
+    },
+    {
+      "line": 603,
+      "text": "        if is_no_impact and not matched_components:"
+    },
+    {
+      "line": 604,
+      "text": "            no_impact_files.append(file_path)"
+    },
+    {
+      "line": 605,
+      "text": ""
+    },
+    {
+      "line": 606,
+      "text": "        if not is_no_impact and not matched_components:"
+    },
+    {
+      "line": 607,
+      "text": "            unmapped_files.append(file_path)"
+    },
+    {
+      "line": 608,
+      "text": ""
+    },
+    {
+      "line": 609,
+      "text": "    # UNMAPPED FILES GUARD: Fail immediately if unknown files exist."
+    },
+    {
+      "line": 610,
+      "text": "    # NEVER auto-run full validation as fallback."
+    },
+    {
+      "line": 611,
+      "text": "    if unmapped_files:"
+    },
+    {
+      "line": 612,
+      "text": "        raise UnmappedPathsError(unmapped_files)"
+    },
+    {
+      "line": 613,
+      "text": ""
+    },
+    {
+      "line": 614,
+      "text": "    explicit_overrides: List[str] = []"
+    },
+    {
+      "line": 615,
+      "text": "    selected_groups: Dict[str, List[str]] = collections.defaultdict(list)"
+    },
+    {
+      "line": 616,
+      "text": "    affected_components: Dict[str, List[str]] = collections.defaultdict(list)"
+    },
+    {
+      "line": 617,
+      "text": ""
+    },
+    {
+      "line": 618,
+      "text": "    if manual_modes.get(\"runtime_bundle_only\"):"
+    },
+    {
+      "line": 619,
+      "text": "        if full_validation or exact_test_selector or (target_group and target_group != \"runtimecore_bundle\"):"
+    },
+    {
+      "line": 620,
+      "text": "            raise RoutingError(\"runtime_bundle_only cannot be combined with full validation, exact tests or another target\")"
+    },
+    {
+      "line": 621,
+      "text": "        if any(enabled for name, enabled in manual_modes.items() if name != \"runtime_bundle_only\"):"
+    },
+    {
+      "line": 622,
+      "text": "            raise RoutingError(\"runtime_bundle_only cannot be combined with another manual validation mode\")"
+    },
+    {
+      "line": 623,
+      "text": ""
+    },
+    {
+      "line": 624,
+      "text": "    # EXACT TEST SELECTOR GUARD & ROUTING"
+    },
+    {
+      "line": 625,
+      "text": "    if target_group == \"phase2_app_with_motion\" and not exact_test_selector:"
+    },
+    {
+      "line": 626,
+      "text": "        raise RoutingError(\"phase2_app_with_motion requires explicit exact-test-selector coverage\")"
+    },
+    {
+      "line": 627,
+      "text": "    if exact_test_selector:"
+    },
+    {
+      "line": 628,
+      "text": "        exact_test_selector = exact_test_selector.strip()"
+    },
+    {
+      "line": 629,
+      "text": "        selectors = list(dict.fromkeys(part.strip() for part in exact_test_selector.split(\",\")))"
+    },
+    {
+      "line": 630,
+      "text": "        if any(not re.fullmatch(r\"[A-Za-z0-9_]+/[A-Za-z0-9_]+(/[A-Za-z0-9_]+(?:\\((?:[A-Za-z0-9_]+:)*\\))?)?\", part) for part in selectors):"
+    },
+    {
+      "line": 631,
+      "text": "            raise RoutingError("
+    },
+    {
+      "line": 632,
+      "text": "                f\"Invalid exact-test-selector format: '{exact_test_selector}'. \""
+    },
+    {
+      "line": 633,
+      "text": "                \"Expected comma-separated <Bundle>/<Suite>[/<Method>] paths, with optional Swift Testing () or parameter-label signatures; argument values are not accepted.\""
+    },
+    {
+      "line": 634,
+      "text": "            )"
+    },
+    {
+      "line": 635,
+      "text": "        if full_validation:"
+    },
+    {
+      "line": 636,
+      "text": "            raise RoutingError(\"Contradictory options: --exact-test-selector cannot be combined with --full-validation\")"
+    },
+    {
+      "line": 637,
+      "text": ""
+    },
+    {
+      "line": 638,
+      "text": "        ui_selectors = [part for part in selectors if part.startswith(\"AI_HLYUITests/\")]"
+    },
+    {
+      "line": 639,
+      "text": "        unit_selectors = [part for part in selectors if part.startswith(\"AI_HLYTests/\")]"
+    },
+    {
+      "line": 640,
+      "text": "        is_ui = bool(ui_selectors)"
+    },
+    {
+      "line": 641,
+      "text": "        is_unit = bool(unit_selectors)"
+    },
+    {
+      "line": 642,
+      "text": "        if len(ui_selectors) + len(unit_selectors) != len(selectors):"
+    },
+    {
+      "line": 643,
+      "text": "            raise RoutingError("
+    },
+    {
+      "line": 644,
+      "text": "                f\"Unrecognized test bundle in selector: '{exact_test_selector}'. \""
+    },
+    {
+      "line": 645,
+      "text": "                \"Must start with 'AI_HLYTests/' or 'AI_HLYUITests/'.\""
+    },
+    {
+      "line": 646,
+      "text": "            )"
+    },
+    {
+      "line": 647,
+      "text": ""
+    },
+    {
+      "line": 648,
+      "text": "        # These workflow modes gate execution after planning. Accepting an exact"
+    },
+    {
+      "line": 649,
+      "text": "        # selector they suppress can produce a green run with zero requested cases."
+    },
+    {
+      "line": 650,
+      "text": "        for mode, skips_requested_cases in ("
+    },
+    {
+      "line": 651,
+      "text": "            (\"fast_validation_only\", is_ui),"
+    },
+    {
+      "line": 652,
+      "text": "            (\"simulator_e2e_only\", is_unit),"
+    },
+    {
+      "line": 653,
+      "text": "            (\"nativescript_poc_only\", True),"
+    },
+    {
+      "line": 654,
+      "text": "        ):"
+    },
+    {
+      "line": 655,
+      "text": "            if manual_modes.get(mode) and skips_requested_cases:"
+    },
+    {
+      "line": 656,
+      "text": "                raise RoutingError("
+    },
+    {
+      "line": 657,
+      "text": "                    f\"Contradictory options: {mode}=true skips requested exact-test-selector cases. \""
+    },
+    {
+      "line": 658,
+      "text": "                    f\"Disable {mode} to execute every selected case.\""
+    },
+    {
+      "line": 659,
+      "text": "                )"
+    },
+    {
+      "line": 660,
+      "text": ""
+    },
+    {
+      "line": 661,
+      "text": "        exact_test_selector = \",\".join(selectors)"
+    },
+    {
+      "line": 662,
+      "text": "        explicit_overrides.append(f\"exact_test_selector={exact_test_selector}\")"
+    },
+    {
+      "line": 663,
+      "text": "        selected_groups.clear()"
+    },
+    {
+      "line": 664,
+      "text": ""
+    },
+    {
+      "line": 665,
+      "text": "        step_outputs: Dict[str, Any] = {"
+    },
+    {
+      "line": 666,
+      "text": "            \"run_full_validation\": False,"
+    },
+    {
+      "line": 667,
+      "text": "            \"run_phase1\": False,"
+    },
+    {
+      "line": 668,
+      "text": "            \"run_ci_router\": False,"
+    },
+    {
+      "line": 669,
+      "text": "            \"run_scripting_reference\": False,"
+    },
+    {
+      "line": 670,
+      "text": "            \"run_scripting_compiler\": False,"
+    },
+    {
+      "line": 671,
+      "text": "            \"run_platform_contracts\": False,"
+    },
+    {
+      "line": 672,
+      "text": "            \"run_nativescript_dependencies\": False,"
+    },
+    {
+      "line": 673,
+      "text": "            \"run_nativescript_runtime\": False,"
+    },
+    {
+      "line": 674,
+      "text": "            \"run_runtimecore_bundle\": False,"
+    },
+    {
+      "line": 675,
+      "text": "            \"run_runtimecore_host\": False,"
+    },
+    {
+      "line": 676,
+      "text": "            \"run_device_build\": False,"
+    },
+    {
+      "line": 677,
+      "text": "            \"run_ipa_packaging\": False,"
+    },
+    {
+      "line": 678,
+      "text": "            \"run_simulator_job\": True,"
+    },
+    {
+      "line": 679,
+      "text": "            \"run_simulator_unit\": is_unit,"
+    },
+    {
+      "line": 680,
+      "text": "            \"simulator_unit_filter\": \",\".join(unit_selectors),"
+    },
+    {
+      "line": 681,
+      "text": "            \"run_simulator_scripting_acceptance\": False,"
+    },
+    {
+      "line": 682,
+      "text": "            \"run_simulator_targeted_ui\": is_ui,"
+    },
+    {
+      "line": 683,
+      "text": "            \"simulator_ui_filter\": \",\".join(ui_selectors),"
+    },
+    {
+      "line": 684,
+      "text": "            \"stage_scriptui_fixtures\": any(part.split(\"/\")[1].startswith("
+    },
+    {
+      "line": 685,
+      "text": "                (\"HanlinExpo\", \"Expo\", \"HanlinScriptUI\", \"ScriptUI\")) for part in selectors),"
+    },
+    {
+      "line": 686,
+      "text": "            \"run_simulator_shell_acceptance\": False,"
+    },
+    {
+      "line": 687,
+      "text": "            \"run_simulator_mcp_acceptance\": False,"
+    },
+    {
+      "line": 688,
+      "text": "            \"run_simulator_smoke_launch\": False,"
+    },
+    {
+      "line": 689,
+      "text": "            \"run_simulator_nativescript_poc\": False,"
+    },
+    {
+      "line": 690,
+      "text": "            \"run_runtime_tooling_full_acceptance\": False,"
+    },
+    {
+      "line": 691,
+      "text": "            \"exact_test_selector\": exact_test_selector,"
+    },
+    {
+      "line": 692,
+      "text": "            \"base_sha\": base_sha,"
+    },
+    {
+      "line": 693,
+      "text": "            \"head_sha\": head_sha,"
+    },
+    {
+      "line": 694,
+      "text": "            \"changed_files_count\": len(changed_files),"
+    },
+    {
+      "line": 695,
+      "text": "        }"
+    },
+    {
+      "line": 696,
+      "text": ""
+    },
+    {
+      "line": 697,
+      "text": "        if is_ui:"
+    },
+    {
+      "line": 698,
+      "text": "            selected_groups[\"simulator_targeted_ui\"].append(f\"exact selector: {exact_test_selector}\")"
+    },
+    {
+      "line": 699,
+      "text": "            if \"HanlinNativeScriptProductionE2ETests\" in exact_test_selector:"
+    },
+    {
+      "line": 700,
+      "text": "                selected_groups[\"nativescript_runtime\"].append(\"required for NativeScript UI tests\")"
+    },
+    {
+      "line": 701,
+      "text": "                selected_groups[\"nativescript_dependencies\"].append(\"required for NativeScript UI tests\")"
+    },
+    {
+      "line": 702,
+      "text": "                step_outputs[\"run_nativescript_dependencies\"] = True"
+    },
+    {
+      "line": 703,
+      "text": "                step_outputs[\"run_nativescript_runtime\"] = True"
+    },
+    {
+      "line": 704,
+      "text": "                step_outputs[\"run_phase1\"] = True"
+    },
+    {
+      "line": 705,
+      "text": "        if is_unit:"
+    },
+    {
+      "line": 706,
+      "text": "            selected_groups[\"app_unit_tests\"].append(f\"exact selector: {exact_test_selector}\")"
+    },
+    {
+      "line": 707,
+      "text": ""
+    },
+    {
+      "line": 708,
+      "text": "        # Exact test selection narrows execution, not its bundled implementation inputs."
+    },
+    {
+      "line": 709,
+      "text": "        # A changed Host archive must be rebuilt before those app tests consume it."
+    },
+    {
+      "line": 710,
+      "text": "        if any(\"runtimecore_host\" in matches for matches in file_to_components.values()):"
+    },
+    {
+      "line": 711,
+      "text": "            step_outputs[\"run_runtimecore_host\"] = True"
+    },
+    {
+      "line": 712,
+      "text": "            selected_groups[\"runtimecore_host\"].append(\"changed original Host/resource inputs required by the selected app tests\")"
+    },
+    {
+      "line": 713,
+      "text": ""
+    },
+    {
+      "line": 714,
+      "text": "        step_outputs[\"selected_groups\"] = \",\".join(sorted(selected_groups.keys()))"
+    },
+    {
+      "line": 715,
+      "text": ""
+    },
+    {
+      "line": 716,
+      "text": "        sim_config = \"Release\" if \"HanlinNativeScriptProductionE2ETests\" in exact_test_selector else \"Debug\""
+    },
+    {
+      "line": 717,
+      "text": "        step_outputs[\"simulator_configuration\"] = sim_config"
+    },
+    {
+      "line": 718,
+      "text": "        step_outputs[\"simulator_build_for_testing_args\"] = \" \".join(f\"-only-testing:{part}\" for part in selectors)"
+    },
+    {
+      "line": 719,
+      "text": ""
+    },
+    {
+      "line": 720,
+      "text": "        skipped_expensive: Dict[str, str] = {"
+    },
+    {
+      "line": 721,
+      "text": "            item[\"name\"]: f\"suppressed by exact_test_selector '{exact_test_selector}'\""
+    },
+    {
+      "line": 722,
+      "text": "            for item in expensive_items"
+    },
+    {
+      "line": 723,
+      "text": "        }"
+    },
+    {
+      "line": 724,
+      "text": ""
+    },
+    {
+      "line": 725,
+      "text": "        all_known_suites = set()"
+    },
+    {
+      "line": 726,
+      "text": "        for comp in components.values():"
+    },
+    {
+      "line": 727,
+      "text": "            all_known_suites.update(comp.get(\"unit_suites\", []))"
+    },
+    {
+      "line": 728,
+      "text": "            all_known_suites.update(comp.get(\"ui_suites\", []))"
+    },
+    {
+      "line": 729,
+      "text": "        not_required_tests = sorted(suite for suite in all_known_suites"
+    },
+    {
+      "line": 730,
+      "text": "            if not any(part == suite or part.startswith(suite + \"/\") for part in selectors))"
+    },
+    {
+      "line": 731,
+      "text": ""
+    },
+    {
+      "line": 732,
+      "text": "        est_mins = 15 if is_ui else 8"
+    },
+    {
+      "line": 733,
+      "text": "        cost_estimates = {"
+    },
+    {
+      "line": 734,
+      "text": "            \"estimated_duration_minutes\": est_mins,"
+    },
+    {
+      "line": 735,
+      "text": "            \"estimated_duration_human\": f\"~{est_mins} min\","
+    },
+    {
+      "line": 736,
+      "text": "            \"estimated_saved_minutes\": max(0, 180 - est_mins),"
+    },
+    {
+      "line": 737,
+      "text": "            \"estimated_saved_human\": f\"~{180 - est_mins} min saved vs full run (~180 min)\","
+    },
+    {
+      "line": 738,
+      "text": "            \"baseline_full_run_minutes\": 180,"
+    },
+    {
+      "line": 739,
+      "text": "        }"
+    },
+    {
+      "line": 740,
+      "text": "        decisions_rationale = {"
+    },
+    {
+      "line": 741,
+      "text": "            \"exact_test_selector\": f\"Explicit selector '{exact_test_selector}' targeted. All unrelated validation suppressed.\","
+    },
+    {
+      "line": 742,
+      "text": "            \"simulator_job\": \"Required to execute test on iOS simulator\","
+    },
+    {
+      "line": 743,
+      "text": "            \"device_build\": \"Suppressed (not needed for simulator test)\","
+    },
+    {
+      "line": 744,
+      "text": "            \"ipa_packaging\": \"Suppressed (not needed for simulator test)\","
+    },
+    {
+      "line": 745,
+      "text": "        }"
+    },
+    {
+      "line": 746,
+      "text": ""
+    },
+    {
+      "line": 747,
+      "text": "        return ValidationPlan("
+    },
+    {
+      "line": 748,
+      "text": "            base_sha=base_sha,"
+    }
+  ],
+  "originalRequest": {
+    "bytes": 4344,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-required-native-ce39fe41-dispatch-r1/original90/request.json",
+    "sha256": "889c152847e3b08747fca9949c11a8d33665eadc63a01e62eddd60ca96e81fa3"
+  },
+  "plannerExecutedForThisTSRequest": false,
+  "sourceCommit": "4fb9bd678f77eca4b5bdbd8ef1b36469aa50c72e",
+  "sourceDerivedConfiguration": "Debug",
+  "sourceDerivedOnly": true,
+  "status": "BLOCKED_NO_PUBLICATION_PLANNER_OR_DISPATCH",
+  "suppliedInputCount": 9,
+  "wholeRawInverse": true,
+  "workflowID": 310046367,
+  "workflowJobAndCapSource": [
+    {
+      "line": 4,
+      "text": "  workflow_dispatch:"
+    },
+    {
+      "line": 131,
+      "text": "  push:"
+    },
+    {
+      "line": 145,
+      "text": "  chat-regression-native:"
+    },
+    {
+      "line": 149,
+      "text": "    timeout-minutes: 35"
+    },
+    {
+      "line": 153,
+      "text": "        timeout-minutes: 32"
+    },
+    {
+      "line": 167,
+      "text": "  simulator-environment-probe:"
+    },
+    {
+      "line": 171,
+      "text": "    timeout-minutes: 5"
+    },
+    {
+      "line": 186,
+      "text": "  chat-motion-product:"
+    },
+    {
+      "line": 190,
+      "text": "    timeout-minutes: 35"
+    },
+    {
+      "line": 205,
+      "text": "  a2ui-media-replay-ui:"
+    },
+    {
+      "line": 209,
+      "text": "    timeout-minutes: 35"
+    },
+    {
+      "line": 223,
+      "text": "  inspect-existing-native-result:"
+    },
+    {
+      "line": 227,
+      "text": "    timeout-minutes: 10"
+    },
+    {
+      "line": 245,
+      "text": "  skill-format-app-resolution:"
+    },
+    {
+      "line": 249,
+      "text": "    timeout-minutes: 50"
+    },
+    {
+      "line": 260,
+      "text": "        timeout-minutes: 10"
+    },
+    {
+      "line": 267,
+      "text": "        timeout-minutes: 12"
+    },
+    {
+      "line": 270,
+      "text": "        timeout-minutes: 12"
+    },
+    {
+      "line": 300,
+      "text": "  composer-native-host-diagnostic:"
+    },
+    {
+      "line": 304,
+      "text": "    timeout-minutes: 40"
+    },
+    {
+      "line": 308,
+      "text": "        timeout-minutes: 37"
+    },
+    {
+      "line": 322,
+      "text": "  composer-sdk-eligibility-diagnostic:"
+    },
+    {
+      "line": 326,
+      "text": "    timeout-minutes: 40"
+    },
+    {
+      "line": 343,
+      "text": "  composer-metadata-only:"
+    },
+    {
+      "line": 347,
+      "text": "    timeout-minutes: 15"
+    },
+    {
+      "line": 363,
+      "text": "  original-platform-native:"
+    },
+    {
+      "line": 367,
+      "text": "    timeout-minutes: ${{ matrix.outer_minutes }}"
+    },
+    {
+      "line": 384,
+      "text": "        timeout-minutes: 10"
+    },
+    {
+      "line": 389,
+      "text": "        timeout-minutes: 2"
+    },
+    {
+      "line": 402,
+      "text": "        timeout-minutes: ${{ matrix.controller_minutes }}"
+    },
+    {
+      "line": 412,
+      "text": "        timeout-minutes: 10"
+    },
+    {
+      "line": 419,
+      "text": "  agent-sdk-proof:"
+    },
+    {
+      "line": 427,
+      "text": "    timeout-minutes: 60"
+    },
+    {
+      "line": 450,
+      "text": "  presentation-sdk-proof:"
+    },
+    {
+      "line": 454,
+      "text": "    timeout-minutes: 15"
+    },
+    {
+      "line": 468,
+      "text": "  agent-sdk-lock-resolution:"
+    },
+    {
+      "line": 472,
+      "text": "    timeout-minutes: 20"
+    },
+    {
+      "line": 486,
+      "text": "  simulator-parity-ui:"
+    },
+    {
+      "line": 493,
+      "text": "    timeout-minutes: 45"
+    },
+    {
+      "line": 507,
+      "text": "  focused-integration-tests:"
+    },
+    {
+      "line": 511,
+      "text": "    timeout-minutes: ${{ inputs.target_validation_group == 'product_split_integration' && 60 || 30 }}"
+    },
+    {
+      "line": 544,
+      "text": "  focused-composer-tests:"
+    },
+    {
+      "line": 548,
+      "text": "    timeout-minutes: 35"
+    },
+    {
+      "line": 564,
+      "text": "  focused-nativescript-metadata-tests:"
+    },
+    {
+      "line": 568,
+      "text": "    timeout-minutes: 12"
+    },
+    {
+      "line": 602,
+      "text": "  plan-affected-validation:"
+    },
+    {
+      "line": 606,
+      "text": "    timeout-minutes: 15"
+    },
+    {
+      "line": 643,
+      "text": "        timeout-minutes: 1"
+    },
+    {
+      "line": 711,
+      "text": "  validate-hanlin-platform-phase1:"
+    },
+    {
+      "line": 716,
+      "text": "    timeout-minutes: 60"
+    },
+    {
+      "line": 731,
+      "text": "        timeout-minutes: 1"
+    },
+    {
+      "line": 995,
+      "text": "        timeout-minutes: 1"
+    },
+    {
+      "line": 1150,
+      "text": "        timeout-minutes: 1"
+    },
+    {
+      "line": 1166,
+      "text": "  validate-runtime-bundle:"
+    },
+    {
+      "line": 1179,
+      "text": "  build-ios26-unsigned-ipa:"
+    },
+    {
+      "line": 1184,
+      "text": "    timeout-minutes: 60"
+    },
+    {
+      "line": 1201,
+      "text": "        timeout-minutes: 1"
+    },
+    {
+      "line": 1880,
+      "text": "        timeout-minutes: 1"
+    },
+    {
+      "line": 1971,
+      "text": "        timeout-minutes: 1"
+    },
+    {
+      "line": 2056,
+      "text": "  full-app-simulator-smoke:"
+    },
+    {
+      "line": 2061,
+      "text": "    timeout-minutes: 240"
+    },
+    {
+      "line": 2094,
+      "text": "        timeout-minutes: 1"
+    },
+    {
+      "line": 2113,
+      "text": "        timeout-minutes: 8"
+    },
+    {
+      "line": 2724,
+      "text": "        timeout-minutes: 1"
+    },
+    {
+      "line": 2817,
+      "text": "        timeout-minutes: 1"
+    },
+    {
+      "line": 3129,
+      "text": "        timeout-minutes: 25"
+    },
+    {
+      "line": 3527,
+      "text": "        timeout-minutes: 1"
+    },
+    {
+      "line": 3536,
+      "text": "        timeout-minutes: 2"
+    },
+    {
+      "line": 3594,
+      "text": "        timeout-minutes: 2"
+    },
+    {
+      "line": 3652,
+      "text": "  verify-provider-conformance:"
+    },
+    {
+      "line": 3660,
+      "text": "    timeout-minutes: 15"
+    },
+    {
+      "line": 3666,
+      "text": "        timeout-minutes: 1"
+    },
+    {
+      "line": 3715,
+      "text": "        timeout-minutes: 1"
+    },
+    {
+      "line": 3763,
+      "text": "  focused-markdown-renderer-tests:"
+    },
+    {
+      "line": 3767,
+      "text": "  focused-code-fence-webkit-tests:"
+    },
+    {
+      "line": 3771,
+      "text": "  focused-diagnostics-capture-tests:"
+    },
+    {
+      "line": 3777,
+      "text": "  focused-scripting-package-tests:"
+    },
+    {
+      "line": 3786,
+      "text": "  upload-chavrusachat-to-testflight:"
+    }
+  ]
+}

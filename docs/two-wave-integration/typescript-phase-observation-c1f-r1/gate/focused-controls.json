@@ -1,0 +1,22 @@
+{
+  "bytes": 7594,
+  "callsDoNotOptInToNewTrace": true,
+  "currentSourceUnchanged": true,
+  "definitions": 5,
+  "nativeReaderAndTimingNotCovered": true,
+  "packageTestScript": "node --test Tests/*.test.mjs",
+  "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/typescript-jobs.test.mjs",
+  "plannedOriginalCommand": [
+    "npm",
+    "test"
+  ],
+  "separateFiveTestCommandNotScheduled": true,
+  "sha256": "a96406171b1ec35e06be5abe6b9772b5eb9501b883b9295d48d068686228203c",
+  "testNames": [
+    "actual compiler Worker accepts >10MiB durable source and retains full typed output/hash/reopen",
+    "actual project compiler preserves >128 argv values, emits files and reports locked compiler identity",
+    "compiler diagnostics are preserved with actual failing exit and no emitted JavaScript",
+    "virtual source does not replace an installed dependency with the same basename",
+    "actual compiler job cancellation retains entered Worker output and does not block another job"
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "HostPreparation": 0,
+  "SDKProducer": 0,
+  "atUTC": "2026-11-29T08:07:19.368148+00:00",
+  "candidateManifest": {
+    "bytes": 4929,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/typescript-phase-observation-c1f-candidate-r1/MANIFEST.json",
+    "sha256": "c27c0f08e3cd107bab69aaec7d688e8ca35672983cfac5fa4b9414082884f733"
+  },
+  "compiler": 0,
+  "gateManifest": {
+    "bytes": 4376,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/typescript-phase-observation-c1f-gate-plan-r1/MANIFEST.json",
+    "sha256": "dba47f8dbdaf895b1cbc866fd00733c4974ad115df1a23f668332fa8fa728f8e"
+  },
+  "gateScope": "Fresh original full Host npm test once, including five existing compiler controls, and separately reviewed one original Debug native method; original Release failure remains distinct.",
+  "native": 0,
+  "owner": "/root/w2_source_resume",
+  "priorCI": "c1f original pass attribution retained; no candidate run claimed.",
+  "published": false,
+  "rootSourceReview": {
+    "bytes": 5066,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-typescript-phase-observation-source-review-r1/receipt.json",
+    "sha256": "ae3cbab87462dc67f42fd5190046cd0ece1119e542e18b38c0b8addd4b4e3501"
+  },
+  "schemaVersion": 1,
+  "sourceCommit": "4fb9bd678f77eca4b5bdbd8ef1b36469aa50c72e",
+  "sourceFiles": [
+    {
+      "after": {
+        "bytes": 10002,
+        "sha256": "3cb5d21810cfbb6eac3e1ba5e684a2a09268bd34d8aad3bd17b9ab5fc738eef1"
+      },
+      "before": {
+        "bytes": 9933,
+        "gitBlob": "9644650c5ce596a4728e9f58cd9d92a9aacd7e06",
+        "sha256": "45af1982217198bb8bb75f5a5a8dba8aa888aad3d1c9152154af660a0c49e142"
+      },
+      "everyOriginalCharacterSurvivesInOrder": true,
+      "mode": "100644",
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/RuntimeJobStore.swift",
+      "wholeInverseExact": true
+    },
+    {
+      "after": {
+        "bytes": 56014,
+        "sha256": "43845b27712205b89aae194fcd3578363b0c6105a98809e6a7124928bc3be1c5"
+      },
+      "before": {
+        "bytes": 52551,
+        "gitBlob": "e0feef2179372c9961f0d3ce5c9f6926d91f5683",
+        "sha256": "ea9011913312038bf72413fb457b9d4e3d7e50f89d10b1ccc79db7f74120e24d"
+      },
+      "everyOriginalCharacterSurvivesInOrder": true,
+      "mode": "100644",
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/NodeRuntimeService.swift",
+      "wholeInverseExact": true
+    },
+    {
+      "after": {
+        "bytes": 9481,
+        "sha256": "140ad0e0093296ab336c09c6cc02a6c475242b68463ebffbdd776ff697a5e597"
+      },
+      "before": {
+        "bytes": 8341,
+        "gitBlob": "4e4a6b2c53e186555f63accdf4f6c3b6ab03185d",
+        "sha256": "c21a05fdc704305815e130ad913a2c63b4e705bf06b68bacf0a855e0aab2631e"
+      },
+      "everyOriginalCharacterSurvivesInOrder": true,
+      "mode": "100644",
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/typescript-compiler.mjs",
+      "wholeInverseExact": true
+    },
+    {
+      "after": {
+        "bytes": 107700,
+        "sha256": "a0d45d965157d614e2d5a138674ae5edf8d210c76752c879a442b20cb85868f9"
+      },
+      "before": {
+        "bytes": 102068,
+        "gitBlob": "086f4a64011c51034e0586bcc5d74d13a0d590a9",
+        "sha256": "02015ecd575ff3c445d56c555636a3db7715da5668e0ee564b5d4d637b9a470b"
+      },
+      "everyOriginalCharacterSurvivesInOrder": true,
+      "mode": "100644",
+      "path": "AI_HLYTests/RuntimeAutonomyV3Tests.swift",
+      "wholeInverseExact": true
+    }
+  ],
+  "sourceParent": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+  "sourceTree": "ed9759bbe77158f2dfd7c6c5a9bb5f3f0bd41ad9",
+  "status": "SOURCE_AND_PROOF_ONLY",
+  "tests": 0
+}

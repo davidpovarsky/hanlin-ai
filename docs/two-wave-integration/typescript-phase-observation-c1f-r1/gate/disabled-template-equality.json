@@ -1,0 +1,32 @@
+{
+  "allThreeOrdinaryBranchValuesAreEmpty": true,
+  "candidateSwiftLet": {
+    "bytes": 520,
+    "sha256": "2bbbc5b846e9a66f29ef7cc9fef7457efaf7b4ee14121bdd9b697aab72da1cb8"
+  },
+  "disabledProjectedPayload": {
+    "bytes": 404,
+    "sha256": "718eb60d4981ee7ce8ffe8c9f06e53d18c9cc36f32127b0eae29ac13fef6e142"
+  },
+  "disabledProjectedSwiftLet": {
+    "bytes": 442,
+    "sha256": "fcf1ad29525fbb4890653ad63e727028ad96e080de72614803afc2e8739f3d1b"
+  },
+  "limit": "This is exact Swift source-template substitution, not a compiled/generated native execution.",
+  "onlyRemovedInterpolationTokens": [
+    "\\(phaseObservationPrelude)",
+    "\\(phaseObservationOption)",
+    "\\(phaseObservationReturned)"
+  ],
+  "originalPayload": {
+    "bytes": 404,
+    "sha256": "718eb60d4981ee7ce8ffe8c9f06e53d18c9cc36f32127b0eae29ac13fef6e142"
+  },
+  "originalSwiftLet": {
+    "bytes": 442,
+    "sha256": "fcf1ad29525fbb4890653ad63e727028ad96e080de72614803afc2e8739f3d1b"
+  },
+  "sourceCommit": "4fb9bd678f77eca4b5bdbd8ef1b36469aa50c72e",
+  "status": "SOURCE_TEMPLATE_EQUALITY_NOT_RUNTIME_RENDERING",
+  "wholeEquality": true
+}

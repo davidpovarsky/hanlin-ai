@@ -1,0 +1,18 @@
+{
+  "stop": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": false,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_f756b6d7d5004d0984b96148454664b0/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_f756b6d7d5004d0984b96148454664b0/script.py\", line 5, in <module>\n    print(json.dumps({\"plan\":{k:p[k]for k in [\"actualHost188\",\"acceptedCurrentSDK\",\"auditDependency\",\"strictControllerDerivation\"]},\"setsShape\":{k:{\"type\":type(x).__name__,\"length\":len(x),\"first\":x[0]if isinstance(x,list)else list(x)[:5]}for k,x in v[\"sets\"].items()},\"producerBindings\":v[\"producerBindings\"]}))\n                                                                                                                                                                                                                                                         ^^^^^^^^^^^^^^^\nAttributeError: 'list' object has no attribute 'items'",
+    "duration": 0.14,
+    "returncode": 1,
+    "hub_request_id": "hreq_3e23dad6e63f4b65"
+  },
+  "scope": "Read-only schema assumption (sets is a list); no source or evidence change. Subsequent bounded read uses the actual list shape."
+}

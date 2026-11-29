@@ -1,0 +1,8 @@
+{
+  "url": "https://nodejs.org/download/release/v24.5.0/docs/api/worker_threads.html#new-workerfilename-options",
+  "retrieved": "2026-11-29",
+  "sourceRef": "turn957896197view1",
+  "paraphrase": "The pinned Node documentation makes raw descriptor tracking enabled by default and describes closure at Worker exit. Actual unchanged execution-jobs source leaves this option enabled, explicitly documenting that choice.",
+  "nativeVerification": false,
+  "limits": "The writer closes on call.returned, compiler.error, bounds or write error; a stopped Worker retains the existing descriptor-tracking contract. No Worker configuration, stdio, broker or shutdown code is changed."
+}
