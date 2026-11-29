@@ -1,0 +1,45 @@
+{
+  "base": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+  "baseBytes": 383512,
+  "baseSHA256": "401b09e4adf71d429ad70471690c06d2e627a27dec5b3efa240477c37f39a087",
+  "candidatePacket": {
+    "bytes": 3565,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/migration-initial-expand-c1f-candidate-r1/MANIFEST.json",
+    "sha256": "4767ec5da338eeec42b030354fa866409bcc5480e437dacb620d28ab2616ac53"
+  },
+  "limits": "Compact proof copies do not include the full candidate and inverse script; those remain in the hash-bound external candidate packet, and exact before/after whole source is in Git. All original media remains in the terminal packet.",
+  "rawEvidenceLocation": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/migration-initial-expand-c1f-candidate-r1",
+  "rootReview": {
+    "bytes": 4571,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-migration-initial-expand-source-review-r1/receipt.json",
+    "sha256": "01053042a71fc2ce0395e708fb54657e34981da1ec293099544de691904d4859"
+  },
+  "selectedImmutablePayloads": [
+    "qualification.json",
+    "source.patch",
+    "function-preservation.json",
+    "own-evidence-binding.json",
+    "impact.json",
+    "own-editor-row.txt",
+    "original/createMigrationJSONShortcut.swift",
+    "candidate/createMigrationJSONShortcut.swift",
+    "unchanged/expandInitialShortcutParameters.swift",
+    "unchanged/savedShortcutMigration.swift",
+    "preparation-stop.json",
+    "owned-directory-recovery.json",
+    "continuation-preflight.json",
+    "preflight.json",
+    "MANIFEST.json"
+  ],
+  "sourceBytes": 383571,
+  "sourceCommit": "f5c989666e9594e4895c707a0673df9b6dcb1eaa",
+  "sourcePath": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+  "sourceReceipt": {
+    "bytes": 407970,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/migration-initial-expand-c1f-seal-r1/source-receipt.json",
+    "sha256": "00f305667e4dc7204b82a9ab1956eaa4a76cedc747046c0f76fd7abf594d8998"
+  },
+  "sourceSHA256": "c47f611f3a81881b735767258e4d0f8692930b126bf55f0072b9b746d03c351a",
+  "sourceTree": "dfcb4f5373686bf6d2d99259574c25db66cc9af5",
+  "wholeForwardInverseExact": true
+}

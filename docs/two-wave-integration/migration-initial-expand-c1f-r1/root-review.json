@@ -1,0 +1,95 @@
+{
+  "atUTC": "2026-11-29T08:27:16.505858+00:00",
+  "authorization": {
+    "concreteSuccessorRequires": "Exact published source, actual populated-DD/current-product qualification, measured capacity, original caps and genuine old-first flow.",
+    "nativeOrCompilerOrBuild": false,
+    "oneIsolatedSourceCommit": true,
+    "proofOnlyChild": true,
+    "sourcePathsOnly": [
+      "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift"
+    ]
+  },
+  "base": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+  "branch": "codex/hanlin-migration-initial-expand-c1f-20261129",
+  "candidate": {
+    "bytes": 383571,
+    "gitMode": "100644",
+    "sha256": "c47f611f3a81881b735767258e4d0f8692930b126bf55f0072b9b746d03c351a"
+  },
+  "independent": {
+    "actual28GitInputsModesObjectsBytes": true,
+    "all221OtherMemberSpans": true,
+    "all52OriginalTestSpans": true,
+    "candidate21Payloads": true,
+    "encodings": {
+      "gzip": 31,
+      "identity": 146
+    },
+    "losslessOriginalCopies": 177,
+    "onlyAddedElseCallsExistingHelper": true,
+    "originalTerminal187PayloadsAndModes": true,
+    "ownAXSubtreeCounts": {
+      "Action_enum": 1,
+      "Expand": 1,
+      "InputType": 0,
+      "Input_textInput": 1,
+      "ShowMore": 0,
+      "editor": 1,
+      "ownedRow": 1
+    },
+    "ownReadyIdentityMatchesFullRow": true,
+    "raw5AnimationWaitsAnd408720FailureLinesExact": true,
+    "unchangedGuardedHelperRead": true,
+    "wholeCandidateInverseEqualsActualC1f": true
+  },
+  "limits": [
+    "r2 actual bothbuilds/installPASS but nativeFAIL408.720 before saved baseline; upgrade NOT_RUN_NO_BASELINE_AUTHORIZATION.",
+    "Five original60s animation waits remain unresolved and may still affect successor; no claim this correction removes them.",
+    "Initial empty-info-directory ownership preparation stop retained; no test/native execution during this candidate.",
+    "Root inspected own raw AX and rehashed own PNG; visual observations are explicitly attributed to Mac/W2 who viewed it."
+  ],
+  "owner": "/root",
+  "references": [
+    {
+      "bytes": 3565,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/migration-initial-expand-c1f-candidate-r1/MANIFEST.json",
+      "sha256": "4767ec5da338eeec42b030354fa866409bcc5480e437dacb620d28ab2616ac53"
+    },
+    {
+      "bytes": 931,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/migration-initial-expand-c1f-candidate-r1/source.patch",
+      "sha256": "ba8cbeff08953573113d0ccdd350f726fa4fd4b3ba1316acf560b650a5bced9d"
+    },
+    {
+      "bytes": 3056,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/migration-initial-expand-c1f-candidate-r1/qualification.json",
+      "sha256": "06db3e21ba78f47b650dc23a416c49c9f985f3c1cbee7457d5e8f200d99ed42a"
+    },
+    {
+      "bytes": 7849,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/migration-initial-expand-c1f-candidate-r1/own-evidence-binding.json",
+      "sha256": "a41f541ee26f2113c16945a54e537a9f590f65ba7c28457d8085ea33adb5da0a"
+    },
+    {
+      "bytes": 42057,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/current-migration-c1f3941f-nativescript-r2-terminal-r1/MANIFEST.json",
+      "sha256": "581bb6ec9d1edcf4c29468849fa3017a00f546b6c7912d14b50c2c1a611a7d6f"
+    },
+    {
+      "bytes": 10036,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/current-migration-c1f3941f-nativescript-r2-terminal-r1/reconciliation.json",
+      "sha256": "86a2ecf76468d0b10d1a4ddf5b5d7964bf33ba6d897bda8b85a1dce8164893dc"
+    }
+  ],
+  "schema": 1,
+  "sourceBehavior": [
+    "Existing Show More condition/tap remains first; only its false branch calls existing strict Expand helper.",
+    "Live foreground/deadline/unique exact identity row/Action/Input/Expand/enabled/hittable guards remain; screenshot does not establish live hittability.",
+    "Original Input Type, Dictionary or List(JSON), mixed typed values, background mode, Get Text from Input and Show Result checks remain.",
+    "All original saved-before-upgrade, same shortcut/content/generation/container and two-run completion assertions remain.",
+    "No wait, poll, deadline, engine or production code change."
+  ],
+  "sourcePath": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+  "status": "MIGRATION_INITIAL_EXPAND_SOURCE_APPROVED_NATIVE_REMAINS_FAILED",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-migration-initial-expand-c1f-20261129"
+}

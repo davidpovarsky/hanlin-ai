@@ -1,0 +1,187 @@
+{
+  "AX": {
+    "application": "Shortcuts",
+    "counts": {
+      "Action_enum": 1,
+      "Expand": 1,
+      "InputType": 0,
+      "Input_textInput": 1,
+      "ShowMore": 0,
+      "editor": 1,
+      "ownedRow": 1
+    },
+    "enabledAndHittableAreNotEstablishedByCapturedAX": true,
+    "expectedOwnedRowLabel": "Run , Echo Native Lists NativeScript,  with , Input",
+    "exposedOwnershipMatchesExistingHelper": true,
+    "pid": 21155,
+    "region": "Element subtree only; Path to element and Query chain excluded."
+  },
+  "actionIdentity": {
+    "actionDisplayName": "Echo Native Lists NativeScript",
+    "actionID": "native-lists.echo",
+    "appID": "hanlin.shortcutlists.nativescript",
+    "oldParameterCount": 5,
+    "runID": "a44bd03b-3b6e-4005-a116-a991d06ddf2e",
+    "status": "READY"
+  },
+  "evidence": [
+    {
+      "bytes": 42057,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/current-migration-c1f3941f-nativescript-r2-terminal-r1/MANIFEST.json",
+      "sha256": "581bb6ec9d1edcf4c29468849fa3017a00f546b6c7912d14b50c2c1a611a7d6f"
+    },
+    {
+      "bytes": 10036,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/current-migration-c1f3941f-nativescript-r2-terminal-r1/reconciliation.json",
+      "sha256": "86a2ecf76468d0b10d1a4ddf5b5d7964bf33ba6d897bda8b85a1dce8164893dc"
+    },
+    {
+      "bytes": 1220,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/current-migration-c1f3941f-nativescript-r2-terminal-r1/own-failure-source-binding.json",
+      "sha256": "e9b06acf23e8f208dc794d3e83008a6c00958566b7c21cd23c9fea4982d08ccb"
+    },
+    {
+      "bytes": 383512,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/current-migration-c1f3941f-nativescript-r2-terminal-r1/source/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+      "sha256": "401b09e4adf71d429ad70471690c06d2e627a27dec5b3efa240477c37f39a087"
+    },
+    {
+      "bytes": 33271,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/current-migration-c1f3941f-nativescript-r2-terminal-r1/attempt/paired-product/paired-attachments/A629CA45-DA32-4493-88E7-FBF27D1D1B56.txt",
+      "sha256": "d4b79cf7196534c419f0ddda968d86371841ee485d3e85c7fea430b6a28bac5e"
+    },
+    {
+      "bytes": 653389,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/current-migration-c1f3941f-nativescript-r2-terminal-r1/attempt/paired-product/paired-attachments/EFFCC07B-FB28-427F-B356-120FB9FCF84C.png",
+      "sha256": "7c99dfb69d703be9e181306e71205dedc1be7fdcdc14ce4eefa988cbb0170207"
+    },
+    {
+      "bytes": 96989,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/current-migration-c1f3941f-nativescript-r2-terminal-r1/attempt/paired-product/shortcut-observer/a44bd03b-3b6e-4005-a116-a991d06ddf2e/identity.json",
+      "sha256": "480199e3caa064ef387b05418a0cf2a3528075824e7e03c5c6b43d7ba9ad35e1"
+    },
+    {
+      "bytes": 6853,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/current-migration-c1f3941f-nativescript-r2-terminal-r1/attempt/paired-product/paired-tests.log.gz",
+      "sha256": "28900a99ba209ed73d35b26ac06b8431d58c2ca4605bda0bcd81709f0f08ab92"
+    }
+  ],
+  "originalLog": {
+    "compressed": {
+      "bytes": 6853,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/current-migration-c1f3941f-nativescript-r2-terminal-r1/attempt/paired-product/paired-tests.log.gz",
+      "sha256": "28900a99ba209ed73d35b26ac06b8431d58c2ca4605bda0bcd81709f0f08ab92"
+    },
+    "fiveAnimationWaits": [
+      {
+        "elapsedSeconds": 60.04,
+        "endLogLine": 681,
+        "endSeconds": 152.5,
+        "startSeconds": 92.46
+      },
+      {
+        "elapsedSeconds": 60.03,
+        "endLogLine": 689,
+        "endSeconds": 213.07,
+        "startSeconds": 153.04
+      },
+      {
+        "elapsedSeconds": 60.04,
+        "endLogLine": 695,
+        "endSeconds": 273.59,
+        "startSeconds": 213.55
+      },
+      {
+        "elapsedSeconds": 60.05,
+        "endLogLine": 702,
+        "endSeconds": 334.02,
+        "startSeconds": 273.97
+      },
+      {
+        "elapsedSeconds": 60.04,
+        "endLogLine": 708,
+        "endSeconds": 394.56,
+        "startSeconds": 334.52
+      }
+    ],
+    "notFixedOrExtendedByCandidate": true,
+    "rawBytes": 61212,
+    "rawSHA256": "b1db29db680299b51b740d0116bb4844ec0857cc200956745cddd714d257cea0",
+    "selectedOriginalLines": [
+      {
+        "line": 10,
+        "text": "Test Suite 'Selected tests' started at 2026-11-29 08:49:43.160."
+      },
+      {
+        "line": 11,
+        "text": "Test Suite 'AI_HLYUITests.xctest' started at 2026-11-29 08:49:43.163."
+      },
+      {
+        "line": 12,
+        "text": "Test Suite 'HanlinEntrypointSystemSurfaceUITests' started at 2026-11-29 08:49:43.163."
+      },
+      {
+        "line": 13,
+        "text": "Test Case '-[AI_HLYUITests.HanlinEntrypointSystemSurfaceUITests testNativeScriptSavedJSONListSurvivesFiveToNineParameterAppUpgrade]' started."
+      },
+      {
+        "line": 681,
+        "text": "    t =   152.50s App animations complete notification not received, will attempt to continue."
+      },
+      {
+        "line": 689,
+        "text": "    t =   213.07s App animations complete notification not received, will attempt to continue."
+      },
+      {
+        "line": 695,
+        "text": "    t =   273.59s App animations complete notification not received, will attempt to continue."
+      },
+      {
+        "line": 702,
+        "text": "    t =   334.02s App animations complete notification not received, will attempt to continue."
+      },
+      {
+        "line": 708,
+        "text": "    t =   394.56s App animations complete notification not received, will attempt to continue."
+      },
+      {
+        "line": 709,
+        "text": "    t =   394.56s Checking existence of `\"Show More\" Button`"
+      },
+      {
+        "line": 775,
+        "text": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift:5442: error: -[AI_HLYUITests.HanlinEntrypointSystemSurfaceUITests testNativeScriptSavedJSONListSurvivesFiveToNineParameterAppUpgrade] : failed: caught error: \"Select the original legacy JSON input mode.\""
+      },
+      {
+        "line": 777,
+        "text": "Test Case '-[AI_HLYUITests.HanlinEntrypointSystemSurfaceUITests testNativeScriptSavedJSONListSurvivesFiveToNineParameterAppUpgrade]' failed (408.720 seconds)."
+      },
+      {
+        "line": 778,
+        "text": "Test Suite 'HanlinEntrypointSystemSurfaceUITests' failed at 2026-11-29 08:56:31.886."
+      },
+      {
+        "line": 780,
+        "text": "Test Suite 'AI_HLYUITests.xctest' failed at 2026-11-29 08:56:31.891."
+      },
+      {
+        "line": 782,
+        "text": "Test Suite 'Selected tests' failed at 2026-11-29 08:56:31.892."
+      }
+    ],
+    "waitCause": "UNKNOWN"
+  },
+  "originalSource": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+  "originalUI": {
+    "bytes": 383512,
+    "sha256": "401b09e4adf71d429ad70471690c06d2e627a27dec5b3efa240477c37f39a087"
+  },
+  "owner": "/root/w2_source_resume",
+  "schema": 1,
+  "visualInspection": {
+    "limit": "The image does not establish a successful disclosure, a live enabled/hittable control, a saved baseline or an upgrade.",
+    "mechanism": "Sentinel native media read of the exact original PNG; no image derivation.",
+    "observed": "Own Shortcuts editor displays Run MiniApp Action and one collapsed Echo Native Lists NativeScript action row with Input and right-chevron; Input Type and Show More are not visible.",
+    "performedBy": "/root/w2_source_resume"
+  }
+}

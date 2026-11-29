@@ -1,0 +1,76 @@
+{
+  "affectedOriginalTests": [
+    "testNativeScriptSavedJSONListSurvivesFiveToNineParameterAppUpgrade",
+    "testExpoSavedJSONListSurvivesFiveToNineParameterAppUpgrade"
+  ],
+  "changedHelper": "createMigrationJSONShortcut",
+  "changedPaths": [
+    "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift"
+  ],
+  "directCaller": "savedShortcutMigration",
+  "directPythonConsumerMatches": [
+    "c1f3941f96b20a465b43a5e24b9ac75be2506e6e:Scripts/CI/Tests/test_affected_validation.py:443:            \"AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift\",",
+    "c1f3941f96b20a465b43a5e24b9ac75be2506e6e:Scripts/CI/Tests/test_widget_fixture_producer.py:19:    \"AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift\","
+  ],
+  "expoNativeBehavior": "NOT_RUN",
+  "membershipLimit": "This proves that the sole candidate UI path is outside these recorded SDK/Host input sets; it does not relabel any historical SDK/Host execution or native run.",
+  "migrationNative": "NOT_RUN_FOR_CANDIDATE",
+  "noProductRuntimeFixtureRunnerWorkflowSDKManifestOrHostSourceChanged": true,
+  "observedOwnFailureEngine": "nativescript",
+  "otherThreeExistingCallSites": "BYTE_EXACT",
+  "portableCI": "FRESH_IMPACT_QUALIFICATION_OR_ORIGINAL_GATE_PENDING; prior actual c1f CI retains its original attribution.",
+  "recordedMembershipIntersections": [
+    {
+      "changedPathIntersection": [],
+      "count": 396,
+      "set": "sdk396"
+    },
+    {
+      "changedPathIntersection": [],
+      "count": 99,
+      "set": "host99"
+    },
+    {
+      "changedPathIntersection": [],
+      "count": 141,
+      "set": "host141"
+    },
+    {
+      "changedPathIntersection": [],
+      "count": 13,
+      "set": "external"
+    },
+    {
+      "changedPathIntersection": [],
+      "count": 11,
+      "set": "producerBindings"
+    }
+  ],
+  "sharedExpandImplementation": "BYTE_EXACT",
+  "sourceMembershipAuthorities": [
+    {
+      "bytes": 334294,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-final-hosted-ce39fe41-source-admission-r1/sdk-D-to-final-source-inputs.json",
+      "sha256": "41039980669906f801c2427d082e23ccbd2ae38a0d50387c2eee2c0f512f8587"
+    },
+    {
+      "bytes": 151570,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/sdk13-final-source-impact-4d659073-r2/actual-host141-git-comparison.json",
+      "sha256": "e9b348227bfd3d1f6db01236e6b4fc0fb2abfc0474c62c4307ed193fe5acbc05"
+    },
+    {
+      "bytes": 19642,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/sdk13-final-source-impact-4d659073-r2/host188-external-source-closure.json",
+      "sha256": "a08bae58af3632a171853126ac6a8e815c626e2ab2e8f4671fd5c0b2e394426c"
+    }
+  ],
+  "unaffectedHelperFlows": [
+    "runMiniAppShortcut",
+    "configureConcurrencyShortcut",
+    "createNativeListShortcut",
+    "runShortcut",
+    "runShare",
+    "runTranslation"
+  ],
+  "whole52AppleTypecheck": "NOT_RUN_FOR_CANDIDATE"
+}

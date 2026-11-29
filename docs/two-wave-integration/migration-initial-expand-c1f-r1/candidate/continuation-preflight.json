@@ -1,0 +1,11 @@
+{
+  "at": "2026-11-29T08:19:54.800085+00:00",
+  "freeBytesBefore": 826232832,
+  "originalStop": {
+    "bytes": 8056,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/migration-initial-expand-c1f-candidate-r1/preparation-stop.json",
+    "sha256": "f03897dd8f783f739ad5ed73530e175bd6663864ac79817fe7ad853d00e5bf3c"
+  },
+  "requiredFreeBytes": 640000000,
+  "scope": "Continue only unexecuted sparse materialization/source authoring after correcting the new empty info directory owner; no branch recreation, reset or original command replay."
+}

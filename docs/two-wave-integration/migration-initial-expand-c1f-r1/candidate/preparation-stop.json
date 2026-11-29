@@ -1,0 +1,199 @@
+{
+  "at": "2026-11-29T08:18:25.527455+00:00",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-c",
+        "safe.directory=/mnt/development/projects/git-mirrors/hanlin-ai.git",
+        "--git-dir=/mnt/development/projects/git-mirrors/hanlin-ai.git",
+        "for-each-ref",
+        "--format=%(refname)",
+        "refs/heads/codex/hanlin-migration-initial-expand-c1f-20261129"
+      ],
+      "cwd": null,
+      "exitCode": 0,
+      "stderr": "",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 0,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uid": 0
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "safe.directory=/mnt/development/projects/git-mirrors/hanlin-ai.git",
+        "--git-dir=/mnt/development/projects/git-mirrors/hanlin-ai.git",
+        "rev-parse",
+        "c1f3941f96b20a465b43a5e24b9ac75be2506e6e^{tree}"
+      ],
+      "cwd": null,
+      "exitCode": 0,
+      "stderr": "",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 41,
+      "stdoutSHA256": "d570b2d00f92c94cf553d481840ea78655ac36b78412e9ba2570ff236f822d01",
+      "uid": 0
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "safe.directory=/mnt/development/projects/git-mirrors/hanlin-ai.git",
+        "--git-dir=/mnt/development/projects/git-mirrors/hanlin-ai.git",
+        "config",
+        "--local",
+        "--get",
+        "extensions.worktreeConfig"
+      ],
+      "cwd": null,
+      "exitCode": 0,
+      "stderr": "",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 5,
+      "stdoutSHA256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74",
+      "uid": 0
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "safe.directory=/mnt/development/projects/git-mirrors/hanlin-ai.git",
+        "--git-dir=/mnt/development/projects/git-mirrors/hanlin-ai.git",
+        "show",
+        "c1f3941f96b20a465b43a5e24b9ac75be2506e6e:AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift"
+      ],
+      "cwd": null,
+      "exitCode": 0,
+      "stderr": "",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 383512,
+      "stdoutSHA256": "401b09e4adf71d429ad70471690c06d2e627a27dec5b3efa240477c37f39a087",
+      "uid": 0
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "safe.directory=/mnt/development/projects/git-mirrors/hanlin-ai.git",
+        "--git-dir=/mnt/development/projects/git-mirrors/hanlin-ai.git",
+        "grep",
+        "-n",
+        "-F",
+        "HanlinEntrypointSystemSurfaceUITests.swift",
+        "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+        "--",
+        "Scripts/CI/Tests"
+      ],
+      "cwd": null,
+      "exitCode": 0,
+      "stderr": "",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 319,
+      "stdoutSHA256": "6e3d11785dc626cf338a6236be33448cbe75dc5e69eb2fc1cc5f598fa8d3400e",
+      "uid": 0
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "safe.directory=/mnt/development/projects/git-mirrors/hanlin-ai.git",
+        "--git-dir=/mnt/development/projects/git-mirrors/hanlin-ai.git",
+        "worktree",
+        "add",
+        "--no-checkout",
+        "-b",
+        "codex/hanlin-migration-initial-expand-c1f-20261129",
+        "/mnt/development/projects/worktrees/hanlin-migration-initial-expand-c1f-20261129",
+        "c1f3941f96b20a465b43a5e24b9ac75be2506e6e"
+      ],
+      "cwd": null,
+      "exitCode": 0,
+      "stderr": "Preparing worktree (new branch 'codex/hanlin-migration-initial-expand-c1f-20261129')\n",
+      "stderrBytes": 85,
+      "stderrSHA256": "ac637b4e04ef92e315b7547b424454f145265e55748c00ed2f2ed928b618cb95",
+      "stdoutBytes": 0,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uid": 1002
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-migration-initial-expand-c1f-20261129",
+        "config",
+        "--worktree",
+        "core.sparseCheckout",
+        "true"
+      ],
+      "cwd": null,
+      "exitCode": 0,
+      "stderr": "",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 0,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uid": 1002
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-migration-initial-expand-c1f-20261129",
+        "config",
+        "--worktree",
+        "core.sparseCheckoutCone",
+        "false"
+      ],
+      "cwd": null,
+      "exitCode": 0,
+      "stderr": "",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 0,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uid": 1002
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-migration-initial-expand-c1f-20261129",
+        "rev-parse",
+        "--absolute-git-dir"
+      ],
+      "cwd": null,
+      "exitCode": 0,
+      "stderr": "",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 107,
+      "stdoutSHA256": "541df242cb5b50d94b61babe0d0cc9bd6585e753c1eeea310a7122c4b770da90",
+      "uid": 1002
+    },
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import pathlib,sys; p=pathlib.Path(sys.argv[1]); p.parent.mkdir(exist_ok=True); f=p.open('xb'); f.write(sys.stdin.buffer.read()); f.close()",
+        "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-migration-initial-expand-c1f-20261129/info/sparse-checkout"
+      ],
+      "cwd": null,
+      "exitCode": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/usr/lib/python3.12/pathlib.py\", line 1015, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nPermissionError: [Errno 13] Permission denied: '/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-migration-initial-expand-c1f-20261129/info/sparse-checkout'\n",
+      "stderrBytes": 449,
+      "stderrSHA256": "2b01a1886ffceb582ef53efddc074ea55dd91533590a13f3a8fe82d3d7a6c5e5",
+      "stdoutBytes": 0,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uid": 1002
+    }
+  ],
+  "error": "Command failed: {\"argv\": [\"python3\", \"-c\", \"import pathlib,sys; p=pathlib.Path(sys.argv[1]); p.parent.mkdir(exist_ok=True); f=p.open('xb'); f.write(sys.stdin.buffer.read()); f.close()\", \"/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-migration-initial-expand-c1f-20261129/info/sparse-checkout\"], \"cwd\": null, \"uid\": 1002, \"exitCode\": 1, \"stdoutBytes\": 0, \"stdoutSHA256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"stderrBytes\": 449, \"stderrSHA256\": \"2b01a1886ffceb582ef53efddc074ea55dd91533590a13f3a8fe82d3d7a6c5e5\", \"stderr\": \"Traceback (most recent call last):\\n  File \\\"<string>\\\", line 1, in <module>\\n  File \\\"/usr/lib/python3.12/pathlib.py\\\", line 1015, in open\\n    return io.open(self, mode, buffering, encoding, errors, newline)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nPermissionError: [Errno 13] Permission denied: '/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-migration-initial-expand-c1f-20261129/info/sparse-checkout'\\n\"}",
+  "type": "RuntimeError"
+}

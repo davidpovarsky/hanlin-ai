@@ -1,0 +1,50 @@
+{
+  "addedLines": 1,
+  "at": "2026-11-29T08:19:55.124584+00:00",
+  "base": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+  "baseTree": "52fe4d00ff7dec5fe538d79630a72828eaf97053",
+  "before": {
+    "bytes": 383512,
+    "gitMode": "100644",
+    "sha256": "401b09e4adf71d429ad70471690c06d2e627a27dec5b3efa240477c37f39a087"
+  },
+  "branch": "codex/hanlin-migration-initial-expand-c1f-20261129",
+  "candidate": {
+    "bytes": 383571,
+    "gitMode": "100644",
+    "sha256": "c47f611f3a81881b735767258e4d0f8692930b126bf55f0072b9b746d03c351a"
+  },
+  "commonConfigUnchanged": true,
+  "compilerExecuted": false,
+  "freeBytesAfter": 821231616,
+  "gitStatus": " M AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift\n",
+  "instructions": "Current c1f AGENTS.md, PROJECT_AGENT_GUIDANCE.md, owner authorization and team/role guidance read before authoring.",
+  "methodDefinitionCount": 222,
+  "nativeExecuted": false,
+  "onlyInsertedLine": "        else { expandInitialShortcutParameters(identity) }",
+  "originalTestDefinitionsPreserved": 52,
+  "otherMemberFunctionSpansPreserved": 221,
+  "owner": "/root/w2_source_resume",
+  "removedLines": 0,
+  "schema": 1,
+  "semanticLedger": [
+    "Existing Show More condition and tap line is byte-exact and remains first.",
+    "Only its false branch invokes the already reviewed strict owned-row Expand helper.",
+    "Existing helper requires one editor, one exact identity displayName row, one Action enum, one Input textInput and one Expand; final live existence/enabled/hittable/foreground/deadline guards remain unchanged.",
+    "A missing/ambiguous/non-hittable Expand returns without relaxing the subsequent original Input Type assertion.",
+    "All original JSON mode, mixed typed values, background mode, Get Text from Input and Show Result assertions remain byte-exact.",
+    "The shortcut is still saved once under the old five-parameter app before a single in-place upgrade; the current app is not installed early by this change.",
+    "The same saved shortcut, content, generation, container and two-run completion checks remain unchanged.",
+    "The original 420-second case/deadline, runner 600-second allowance and 2100-second observer recording remain unchanged; no wait, poll, retry or deadline is added.",
+    "Five approximately 60-second animation waits are actual prior observations with unknown cause; this disclosure correction does not claim to resolve them.",
+    "Original 52 test definitions and all 221 other member-function spans remain byte-exact; this is source preservation, not runtime acceptance."
+  ],
+  "sourceCommit": null,
+  "sourcePath": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+  "status": "SOURCE_ONLY_CANDIDATE_READY_FOR_INDEPENDENT_REVIEW",
+  "targetOriginalStatementsAndOrderPreserved": true,
+  "testsExecuted": false,
+  "unchangedSharedHelperSHA256": "d633c51666dbbc98c3a93210af91901343426dbbc3b0b13aaf6aebdfa3f4c790",
+  "wholeFileInverseEqualsActualGit": true,
+  "worktree": "/mnt/development/projects/worktrees/hanlin-migration-initial-expand-c1f-20261129"
+}
