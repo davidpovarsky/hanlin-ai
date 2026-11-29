@@ -1,0 +1,36 @@
+{
+  "status": "Retained preparation/reporting history, not native or product results",
+  "entries": [
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/editor-corrections-ce39fe41-r1/isolation-preparation-stop-r1.json",
+      "bytes": 557,
+      "sha256": "ce1ab1750d25ddac204a777d6b3677eda76db185a2b8df22e7cc10faffaba15d"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/editor-corrections-ce39fe41-r1/isolation-preparation-stop-r2.json",
+      "bytes": 335,
+      "sha256": "0909b49b1a73e08f5695caa69736268971f63849ece802ebf0074aa5c92fced7"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/editor-corrections-ce39fe41-r1/candidate-r1/source-preservation.json",
+      "bytes": 17332,
+      "sha256": "d2edebb8ecc924cfef66e4f4d57b8debe16f5bcb1bdb5de7c4d9f3d0d1ce0eca"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/editor-corrections-ce39fe41-r1/candidate-r1/source-preservation-r2.json",
+      "bytes": 18119,
+      "sha256": "10d1d7e47e7238acedf38f7a0efdce4980924e172184501429bf531360814df6"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/editor-corrections-ce39fe41-r1/remaining-helper-proposals-r1/preparation-stop-r1.json",
+      "bytes": 461,
+      "sha256": "9a788ef52cea1da19c67571db62f077868dda1f0859c003764e0063e4fafcdce"
+    }
+  ],
+  "sourceCorrection": "The first candidate's test definitions were separated into MiniAppsStudioCompletionTests only; all three other R1 source paths stayed exact.",
+  "readbackLimits": [
+    "The compiled native UI file is not separately retained in the original Editor failure evidence; source attribution is ce39 Git plus the actual tracked overlay.",
+    "Own AX/PNG/raw logs remain immutable in H/w1-editor-ce39fe41-terminal-r1.",
+    "No original failure is converted to pass by this source seal."
+  ]
+}

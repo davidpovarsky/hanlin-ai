@@ -1,0 +1,30 @@
+112: def inventory(root):
+113:     path = root / INVENTORY
+114:     require(sha256(path) == INVENTORY_SHA256, "The original extra26 inventory changed")
+115:     document = json.loads(path.read_text())
+116:     scope = document["miniappsAdditional"]
+117:     methods = {row["identifier"]: row for row in scope["exactMethods"]}
+118:     require(len(scope["selectors"]) == 6 and len(methods) == 22
+119:             and sum(row["expectedInvocations"] for row in methods.values()) == 26,
+120:             "The original six selectors / 22 definitions / 26 invocations changed")
+121:     scope["originalPaired"] = document["paired"]
+122:     scope["currentSourcePaths"] = list(document["currentPendingSourceBindings"])
+123:     return scope
+527:         argv = ["xcodebuild", "-xctestrun", descriptor, "-destination", "platform=iOS Simulator,id=" + original54["simulator"],
+528:                 "-parallel-testing-enabled", "NO", "-derivedDataPath", str(derived),
+529:                 "-clonedSourcePackagesDirPath", str(root / "build/SourcePackages"),
+530:                 "-skipPackagePluginValidation", "-skipMacroValidation", "CODE_SIGNING_ALLOWED=YES",
+531:                 "CODE_SIGNING_REQUIRED=YES", "CODE_SIGN_IDENTITY=-", "-collect-test-diagnostics", "never",
+532:                 "test-without-building", "-resultBundlePath", str(result)]
+533:         argv += ["-only-testing:" + selector for selector in scope["selectors"]]
+534:         phase = admit_and_execute(payload, lambda: run_native(root, evidence, argv, receipt))
+535:         require(result.is_dir(), "Original extra26 produced no xcresult")
+536:         _, raw = command(["xcrun", "xcresulttool", "get", "test-results", "summary", "--path", str(result)],
+537:                          "extra26-summary.json")
+538:         summary = json.loads(raw)
+539:         _, raw = command(["xcrun", "xcresulttool", "get", "test-results", "tests", "--path", str(result)],
+540:                          "extra26-nodes.json")
+541:         tree = json.loads(raw)
+542:         command([sys.executable, "Scripts/CI/verify_selected_tests.py", "--results", str(evidence / "extra26-nodes.json"),
+543:                  "--selectors", ",".join(scope["selectors"])], "extra26-selected-tests.log")
+544:         reconciliation = reconcile(summary, tree, scope, original54["simulator"], runtimes[0], phase)

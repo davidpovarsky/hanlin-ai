@@ -1,0 +1,46 @@
+{
+  "scope": "R1 to R2 test-suite isolation only",
+  "base": "ce39fe41fb88078111b76bf3e68660efb8dae2c3",
+  "r1ManifestSHA256": "8898d92a5dd8ee330405089858f7cbe481233133b4d45b352f0970c06149a986",
+  "r1SourcePatchSHA256": "318310cc3084c279c38ed0fa23c1d5c3e86698181111b29de1e3e9940ab32bc6",
+  "changedPath": "HanlinMiniAppsTests/MiniAppsStudioProjectTests.swift",
+  "r1SHA256": "3f76f1a7fca27e5e5c154a7c11332520162bcb7160dfecf500d70e1ccb404386",
+  "r2SHA256": "7f0fa5b6a37cc5752e0d9231a6db97dcaa9f88df9b0b2c3e3206a889f53da0f7",
+  "originalWholeFileIsExactPrefix": true,
+  "newTestBodiesVerbatimR1": true,
+  "allOtherCandidatePathsByteExact": true,
+  "sourcePatchSHA256": "e7baab86e856e21e1eb19698422763cc722d3e90a29080e24489baa4f730eeb1",
+  "incrementalPatchSHA256": "65098bb8ee2733874598e27289cc03f6d3f3c6d9fc2190e64465a291108f8bc4",
+  "originalNativeRoute": {
+    "scheme": "HanlinMiniApps",
+    "testTarget": "HanlinMiniAppsTests",
+    "inventory": "docs/two-wave-integration/20261127/native-union-16b4af44.json",
+    "inventorySHA256": "f6ab65b8a897238f52cecefa2cdfe43f38bf359bbd82bbf0251fc7a7f34d3f5e",
+    "actualOriginalSixSelectors": [
+      "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests",
+      "HanlinMiniAppsTests/MiniAppsShortcutIntentTests",
+      "HanlinMiniAppsTests/MiniAppsDeveloperWorkspaceTests",
+      "HanlinMiniAppsTests/MiniAppsStudioLibraryResolutionTests",
+      "HanlinMiniAppsTests/MiniAppsStudioProjectTests",
+      "HanlinMiniAppsTests/NativeScriptWindowOwnershipTests/testClosingWindowReleasesLifecycleCaptureBeforeRuntimeStops"
+    ],
+    "originalDefinitionCount": 22,
+    "originalInvocationCount": 26,
+    "newSuiteExcluded": true,
+    "extractor": "Scripts/ProductSplit/paired_extra26.py:inventory reads the exact hash-bound miniappsAdditional.selectors/exactMethods. It does not discover unlisted suites; test-without-building passes only those six selectors.",
+    "extractorSHA256": "b3ec17758b36e12fe329ce47cb08e483d906134c4185f7a64ae4a910a393835a"
+  },
+  "newFocusedScope": {
+    "selector": "HanlinMiniAppsTests/MiniAppsStudioCompletionTests",
+    "definitions": [
+      "completionPrefixUsesTheActualUTF16Caret(beforeCaret:afterCaret:expected:)",
+      "completionDisplayPreservesOriginalEntriesAndReplacementMetadata()"
+    ],
+    "definitionCount": 2,
+    "semanticInvocationCount": 9,
+    "execution": "NOT_RUN; future sole native owner uses actual current HanlinMiniApps test product/descriptor and this focused suite. Compile-only is not a pass."
+  },
+  "tests": "NOT_RUN",
+  "native": "NOT_RUN",
+  "preparationLimit": "One preceding tool invocation did not produce a usable response; independent readback proved candidate-r2 absent and the original R1 test hash unchanged before this execution."
+}
