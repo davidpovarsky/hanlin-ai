@@ -395,13 +395,17 @@ private struct MiniAppsStudioProjectView: View {
                     .disabled(project.isBusy)
                     .overlay(alignment: .topLeading) {
                         if project.showsSuggestions, let inspection = project.inspection,
-                           inspection.version == project.version, !inspection.completions.isEmpty {
-                            completionList(inspection)
-                                .frame(width: min(320, max(100, geometry.size.width - 16)), height: min(150, geometry.size.height / 2))
-                                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 10))
-                                .shadow(radius: 3)
-                                .offset(x: min(max(8, caret.minX), max(8, geometry.size.width - 328)),
-                                        y: min(max(8, caret.maxY + 4), max(8, geometry.size.height - 160)))
+                           inspection.version == project.version {
+                            let completions = inspection.matchingCompletions(in: project.text,
+                                atUTF16Position: project.selection.location)
+                            if !completions.isEmpty {
+                                completionList(completions)
+                                    .frame(width: min(320, max(100, geometry.size.width - 16)), height: min(150, geometry.size.height / 2))
+                                    .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 10))
+                                    .shadow(radius: 3)
+                                    .offset(x: min(max(8, caret.minX), max(8, geometry.size.width - 328)),
+                                            y: min(max(8, caret.maxY + 4), max(8, geometry.size.height - 160)))
+                            }
                         }
                     }
             }
@@ -516,10 +520,10 @@ private struct MiniAppsStudioProjectView: View {
         do { try work() } catch { project.error = error.localizedDescription }
     }
 
-    private func completionList(_ inspection: MiniAppsEditorInspection) -> some View {
+    private func completionList(_ completions: [MiniAppsEditorInspection.Completion]) -> some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 0) {
-                ForEach(inspection.completions) { completion in
+                ForEach(completions) { completion in
                     HStack {
                         Button(completion.name) { project.apply(completion) }.font(.callout.monospaced())
                             .frame(maxWidth: .infinity, alignment: .leading)

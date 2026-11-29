@@ -4086,16 +4086,9 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
                             "The path field changed beyond the original suffix during clearing.")
                 if !remaining.isEmpty {
                     try require(Date() < deadline, "The original Studio case deadline expired while clearing its observed path suffix.")
-                    field.press(forDuration: 1.2)
-                    var selectAll = mini.menuItems["Select All"].firstMatch
-                    if !selectAll.exists { selectAll = mini.buttons["Select All"].firstMatch }
-                    if !selectAll.exists {
-                        let select = firstButton(mini, ["Select"])
-                        if select.exists && select.isHittable { select.tap() }
-                        selectAll = mini.menuItems["Select All"].firstMatch
-                        if !selectAll.exists { selectAll = mini.buttons["Select All"].firstMatch }
-                    }
-                    try tap(selectAll, "Select the exact observed path suffix using the native selection menu.")
+                    try require(wait(12) { field.exists && field.isEnabled && field.isHittable },
+                                "Select the exact observed path suffix using the native keyboard.")
+                    field.typeKey("a", modifierFlags: .command)
                     try require(field.value as? String == remaining,
                                 "The observed path suffix changed during native selection.")
                     try require(Date() < deadline, "The original Studio case deadline expired while clearing its observed path suffix.")
@@ -4316,7 +4309,7 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         guard state != .notRunning && state != .unknown else { return nil }
         let exact = NSPredicate(format: "label IN %@ OR identifier IN %@", labels as NSArray, labels as NSArray)
         if !buttons && labels != ["On My iPad"] {
-            // Folder names belong to File View cells; their label children are not the folder action.
+            // Bind the exact folder cell, then activate its unique contained thumbnail, not the caption.
             let fileViews = application.collectionViews.matching(identifier: "File View")
                 .allElementsBoundByIndex.filter {
                     $0.exists && $0.isEnabled && $0.isHittable
@@ -4329,7 +4322,15 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
                     .contains { $0.exists && $0.isEnabled && $0.isHittable }
                 return labels.contains(cell.identifier) || containerIdentifiers.contains(cell.identifier) || hasExactName
             }
-            return containers.count == 1 ? containers[0] : nil
+            guard containers.count == 1 else { return nil }
+            let container = containers[0]
+            let bounds = container.frame
+            let thumbnails = container.images.allElementsBoundByIndex.filter { image in
+                guard image.exists && image.isEnabled && image.isHittable else { return false }
+                let frame = image.frame
+                return !frame.isEmpty && bounds.contains(frame)
+            }
+            return thumbnails.count == 1 ? thumbnails[0] : nil
         }
         let queries = buttons ? [application.buttons] : [application.cells, application.staticTexts]
         return queries.flatMap { $0.matching(exact).allElementsBoundByAccessibilityElement }
@@ -4441,8 +4442,19 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         record["windowingSystemProcessID"] = try studioObservedPID(springboard)
         capture(springboard, "studio-editor-new-window-menu")
         try tap(springboard.buttons["New Window"].firstMatch, "Open a genuine second MiniApps scene through the system menu.")
-        try require(wait(30) { mini.state == .runningForeground }, "The system did not activate the new MiniApps window.")
-        let roots = mini.windows.allElementsBoundByAccessibilityElement.filter { $0.buttons["miniapps-open-studio"].firstMatch.exists }
+        var roots: [XCUIElement] = []
+        try require(wait(30) {
+            guard mini.state == .runningForeground else { return false }
+            roots = mini.windows.allElementsBoundByAccessibilityElement.filter { window in
+                guard window.exists && !window.textViews["miniapps-studio-editor"].firstMatch.exists else { return false }
+                let entries = window.buttons.matching(identifier: "miniapps-open-studio")
+                    .allElementsBoundByAccessibilityElement.filter {
+                        $0.exists && $0.isEnabled && $0.isHittable
+                    }
+                return entries.count == 1
+            }
+            return roots.count == 1
+        }, "The system did not activate the new MiniApps window.")
         try require(roots.count == 1, "The actual new catalog window is absent or ambiguous.")
         let newWindow = roots[0]
         record["newWindowCreatedObserved"] = true

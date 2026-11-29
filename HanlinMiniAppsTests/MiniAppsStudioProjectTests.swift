@@ -104,3 +104,50 @@ struct MiniAppsStudioProjectTests {
         try .init(root: FileManager.default.temporaryDirectory.appending(path: "MiniApps-Studio-Lifecycle-" + UUID().uuidString))
     }
 }
+
+@MainActor
+@Suite("MiniApps Studio completion prefix")
+struct MiniAppsStudioCompletionTests {
+    @Test(arguments: [
+        ("", "", ""),
+        ("greeting.", "", ""),
+        ("greeting.toU", "pperCase()", "toU"),
+        ("const emoji = \"😀\";\ngreeting.toU", "", "toU"),
+        ("אבג.תו", "ספת", "תו"),
+        ("value.e\u{301}", "cho", "e\u{301}"),
+        ("value.$_", "name", "$_"),
+        ("value.toU ", "pper", "")
+    ])
+    func completionPrefixUsesTheActualUTF16Caret(beforeCaret: String, afterCaret: String, expected: String) {
+        let source = (beforeCaret + afterCaret) as NSString
+        let range = MiniAppsEditorInspection.completionPrefixRange(in: source, at: beforeCaret.utf16.count)
+        #expect(source.substring(with: range) == expected)
+        #expect(range.location == beforeCaret.utf16.count - expected.utf16.count)
+        #expect(range.length == expected.utf16.count)
+    }
+
+    @Test func completionDisplayPreservesOriginalEntriesAndReplacementMetadata() {
+        let entries: [MiniAppsEditorInspection.Completion] = [
+            .init(name: "charAt", kind: "method", insertText: "charAt", replacementStart: nil, replacementLength: nil),
+            .init(name: "toULocal", kind: "method", insertText: "toULocal()", replacementStart: nil, replacementLength: nil),
+            .init(name: "toUpperCase", kind: "method", insertText: "toUpperCase()", replacementStart: 13, replacementLength: 3),
+            .init(name: "at", kind: "method", insertText: "at", replacementStart: nil, replacementLength: nil),
+            .init(name: "TOUPPERCASE", kind: "method", insertText: "TOUPPERCASE", replacementStart: nil, replacementLength: nil)
+        ]
+        let inspection = MiniAppsEditorInspection(version: 1, file: "index.ts", compilerVersion: "fixture",
+            completions: entries, display: "", documentation: "", signature: "", argumentIndex: nil,
+            diagnostics: [], documentationURL: URL(string: "https://www.typescriptlang.org/docs/")!)
+        let beforeCaret = "😀 greeting.toU"
+        let visible = inspection.matchingCompletions(in: beforeCaret + "pperCase()", atUTF16Position: beforeCaret.utf16.count)
+        #expect(visible.map(\.name) == ["toULocal", "toUpperCase"])
+        #expect(visible.map(\.insertText) == ["toULocal()", "toUpperCase()"])
+        #expect(visible.last?.replacementStart == 13)
+        #expect(visible.last?.replacementLength == 3)
+        #expect(inspection.completions.map(\.name) == entries.map(\.name))
+        let emptyPrefix = "😀 greeting."
+        #expect(inspection.matchingCompletions(in: emptyPrefix, atUTF16Position: emptyPrefix.utf16.count).map(\.name)
+            == entries.map(\.name))
+        let noMatch = "greeting.missing"
+        #expect(inspection.matchingCompletions(in: noMatch, atUTF16Position: noMatch.utf16.count).isEmpty)
+    }
+}
