@@ -157,6 +157,7 @@ struct HanlinCompactChatWorkspace: View {
                 hasInitializedHomeModel = true
             }
         }
+        .accessibilityElement(children: .contain)
         .onDisappear {
             // A full-screen sidebar destination can temporarily cover this
             // workspace. Preserve its history/draft state for the return.
