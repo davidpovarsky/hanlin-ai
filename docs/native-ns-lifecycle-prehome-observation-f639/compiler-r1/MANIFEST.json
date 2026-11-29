@@ -1,0 +1,149 @@
+{
+  "payloadBytes": 82605,
+  "payloadCount": 23,
+  "payloads": [
+    {
+      "bytes": 3737,
+      "mode": "100644",
+      "path": "README.md",
+      "sha256": "1ff181b1a757492d92c1eadc6dbae20948ce2b2c53bde77a3978b09df23103f3"
+    },
+    {
+      "bytes": 2791,
+      "mode": "100644",
+      "path": "ci/c1f-MANIFEST.json",
+      "sha256": "432f51b811141e8e407d948afba04caf9eb7991c8cbbd8c234668e2ca44a5973"
+    },
+    {
+      "bytes": 3184,
+      "mode": "100644",
+      "path": "ci/c1f-qualification.json",
+      "sha256": "5396d164e733838ab36d5184105624167a0691d1efa69a4560dc859efc8ced66"
+    },
+    {
+      "bytes": 2323,
+      "mode": "100644",
+      "path": "ci/c1f-receipt.json",
+      "sha256": "1dd234089cf389f13cf334d4f781985a91fc7a50599b1497337792127e100ee3"
+    },
+    {
+      "bytes": 3167,
+      "mode": "100644",
+      "path": "ci/direct-consumer-qualification.json.gz",
+      "sha256": "2ad182f9ed33f3fa8b5d5cdc92c8a161ef407fe95071df434f96707503761c3a"
+    },
+    {
+      "bytes": 4139,
+      "mode": "100644",
+      "path": "ci/focused-lifecycle14-reuse.json.gz",
+      "sha256": "15166b60a67afaf7ffd56b62b119cf8cbd57a94095065fa5ac968fefed2ef5d6"
+    },
+    {
+      "bytes": 10530,
+      "mode": "100644",
+      "path": "ci/source-comparison.json.gz",
+      "sha256": "268bb091a3aa41f85e6476ab126ce0e17909f96728bdc44039d432fa7f7bf5d2"
+    },
+    {
+      "bytes": 7966,
+      "mode": "100644",
+      "path": "compiler/execution/admission.json",
+      "sha256": "bcffc5d9780693d5e12882218d0768628df1a05903bdcd3c3937d14aff9b152d"
+    },
+    {
+      "bytes": 2923,
+      "mode": "100644",
+      "path": "compiler/execution/launch.json",
+      "sha256": "11067d1b67ba00fa17dc607b5f5b04cf765772c1cc8a5563eeee57f9dd1c1d39"
+    },
+    {
+      "bytes": 2354,
+      "mode": "100644",
+      "path": "compiler/execution/receipt.json",
+      "sha256": "16328dd47284348a333b2745537005e6c392cc0efb09649d898f80f186101767"
+    },
+    {
+      "bytes": 337,
+      "mode": "100644",
+      "path": "compiler/execution/remaining-owned-source-processes.json",
+      "sha256": "c1c2e4a24410a9aaacc54c5ac2872473ed2b0799d13fc7de8775b38f67e1acff"
+    },
+    {
+      "bytes": 1327,
+      "mode": "100644",
+      "path": "compiler/execution/source-after.json",
+      "sha256": "304fc3a041061091cadcb1143fdccbf09d0799415ec1813f50aa1f3a9bdf4798"
+    },
+    {
+      "bytes": 1327,
+      "mode": "100644",
+      "path": "compiler/execution/source-before.json",
+      "sha256": "304fc3a041061091cadcb1143fdccbf09d0799415ec1813f50aa1f3a9bdf4798"
+    },
+    {
+      "bytes": 679,
+      "mode": "100644",
+      "path": "compiler/execution/toolchain-before.json",
+      "sha256": "93b89016d1d078a043b7832273cdcfcff359047a5c61c8507005a3b30a237ab0"
+    },
+    {
+      "bytes": 5479,
+      "mode": "100644",
+      "path": "compiler/execution/typecheck-controller.py.txt",
+      "sha256": "0f6affdbd412234efd71517cd29978de1a8aaa469edc5802eb204ac27507a571"
+    },
+    {
+      "bytes": 0,
+      "mode": "100644",
+      "path": "compiler/execution/typecheck.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "mode": "100644",
+      "path": "compiler/execution/typecheck.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 13323,
+      "mode": "100644",
+      "path": "compiler/original-terminal-manifest.json",
+      "sha256": "30cc08b09966a6e036e91a7fa2d42b817d9618773c6e4c56698839c1a4af82a2"
+    },
+    {
+      "bytes": 1582,
+      "mode": "100644",
+      "path": "compiler/reconciliation.json",
+      "sha256": "9f226e89359051847e14b145faaad1f44283c0c99a52dc9f43358b4a6c5fe64c"
+    },
+    {
+      "bytes": 1201,
+      "mode": "100644",
+      "path": "compiler/root-terminal-review.json",
+      "sha256": "cf8f11062deb5530b4f495bb69dc16d7c6a556d93b0bd9c06940c61625ba64d4"
+    },
+    {
+      "bytes": 4693,
+      "mode": "100644",
+      "path": "compiler/seven-source-equivalence.json",
+      "sha256": "53a4cf272b6b51b5fc724e01a2fc72a5e4ebe9a816dbc868488117af40a3cdf5"
+    },
+    {
+      "bytes": 7109,
+      "mode": "100644",
+      "path": "lossless-bindings.json",
+      "sha256": "c054326534406c8ffbe0c955a4411d37a9d1393a2d81a495e7e6674b92b1d7a9"
+    },
+    {
+      "bytes": 2434,
+      "mode": "100644",
+      "path": "preparation-stops.json",
+      "sha256": "746a77967a223f29ec5f6962fbd396be915dbf4c1e37ed307ae583b1b3b114ce"
+    }
+  ],
+  "prefix": "docs/native-ns-lifecycle-prehome-observation-f639/compiler-r1",
+  "proofParent": "4dfe550b424320a795bfa6b39ebf1fdadf0f6417",
+  "schema": 1,
+  "source": "e57757e449f273d5536584b970fbfe04f153516f",
+  "status": "ACTUAL_COMPILER_AND_BOUNDED_CI_INPUT_QUALIFICATION"
+}

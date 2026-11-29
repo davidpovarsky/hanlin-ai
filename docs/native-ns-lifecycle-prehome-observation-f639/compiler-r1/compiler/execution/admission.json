@@ -1,0 +1,184 @@
+{
+  "schema": 1,
+  "status": "PREPARED_SOURCE_BOUND_COMMAND_NO_NATIVE_EXECUTION",
+  "source": "e57757e449f273d5536584b970fbfe04f153516f",
+  "sourceRows": [
+    {
+      "path": "Scripts/ProductSplit/verify_targets.py",
+      "bytes": 15644,
+      "sha256": "7d98c480a0a9866115527277abd093e897671705a6164e86b5952e00093c1602",
+      "gitBlob": "680c81e83af645a3d4bf9fca5504c7dcaf8b149a",
+      "gitMode": "100644"
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/project_graph.py",
+      "bytes": 25273,
+      "sha256": "b55b15a969fb438d32f78db491e65ea51d755019d3f2d563e61e1cffe9f9afbd",
+      "gitBlob": "b55c8ad18015700b6b866657938219c67203ba49",
+      "gitMode": "100644"
+    },
+    {
+      "path": "Scripts/ProductSplit/extension_inventory.py",
+      "bytes": 4263,
+      "sha256": "969011d17099fada7c7010528579ec8b3a256b8c7bb25fcfd609789e800068a8",
+      "gitBlob": "c9d999f03373778da87bf19f28df5ca5428f2426",
+      "gitMode": "100644"
+    },
+    {
+      "path": "AI_HLY.xcodeproj/project.pbxproj",
+      "bytes": 273246,
+      "sha256": "d1545319d516eadd1898c53590c7412d3335097ba65c81354efaa478bfc2e1d8",
+      "gitBlob": "eca0f05f53e0f253154904efd4c1e350a34f00ec",
+      "gitMode": "100644"
+    },
+    {
+      "path": "AI_HLY.xcodeproj/xcshareddata/xcschemes/HanlinMiniApps.xcscheme",
+      "bytes": 3843,
+      "sha256": "45badd3c80274ccba347b3a511b3a1f889b6a0e9e2adfa53198870cc79eaaad7",
+      "gitBlob": "e4941679bbebe2411aed0e716b2d71f923a28d7b",
+      "gitMode": "100644"
+    },
+    {
+      "path": "AI_HLY.xcodeproj/xcshareddata/xcschemes/AI_HLY.xcscheme",
+      "bytes": 5513,
+      "sha256": "1a37dc5e015ee2e29e873f3e6d6035d6e933ec4eb27848c1263e51c9958af480",
+      "gitBlob": "955191a3ac9879d198999af6cd4810518a10ec89",
+      "gitMode": "100644"
+    }
+  ],
+  "composedSource": {
+    "path": "Git e57757e449f273d5536584b970fbfe04f153516f:AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+    "bytes": 385197,
+    "sha256": "b187e1c53bff1873b9bf51500bbdbf592fead39ac892fc5578c8ca7d7647db36",
+    "gitBlob": "54f9e351dc149e2efa514ab9707887788eeca3f2",
+    "gitMode": "100644",
+    "macPath": "/Users/m1/builds/hanlin-two-wave-root-20261126/ns-prehome-observation-ui-typecheck-e57757e4-r1/source/HanlinEntrypointSystemSurfaceUITests.swift"
+  },
+  "settings": {
+    "HanlinMiniAppsUITests": {
+      "configuration": "Debug",
+      "compilerSettings": {
+        "SWIFT_VERSION": "6.0",
+        "IPHONEOS_DEPLOYMENT_TARGET": "27.0",
+        "ENABLE_TESTABILITY": "YES",
+        "SWIFT_ACTIVE_COMPILATION_CONDITIONS": "DEBUG $(inherited)",
+        "SWIFT_DEFAULT_ACTOR_ISOLATION": null,
+        "SWIFT_STRICT_CONCURRENCY": null
+      }
+    },
+    "AI_HLYUITests": {
+      "configuration": "Debug",
+      "compilerSettings": {
+        "SWIFT_VERSION": "6.0",
+        "IPHONEOS_DEPLOYMENT_TARGET": "27.0",
+        "ENABLE_TESTABILITY": "YES",
+        "SWIFT_ACTIVE_COMPILATION_CONDITIONS": "DEBUG $(inherited)",
+        "SWIFT_DEFAULT_ACTOR_ISOLATION": null,
+        "SWIFT_STRICT_CONCURRENCY": null
+      }
+    }
+  },
+  "originalHelperSHA256": "3dc9e1ed954b9d8cfe4364dc078aff035e40142fc7fbb1179dbbbd630b6712db",
+  "boundHelperSHA256": "04c648cb934a1b2493b472ab986f2fcf17fe200dc71861e62520ead02154b688",
+  "wholeOriginalHelperInverseExact": true,
+  "literalBindingsOnly": [
+    "target HanlinMiniAppsUITests -> AI_HLYUITests",
+    "scheme HanlinMiniApps -> AI_HLY",
+    "module HanlinMiniAppsUITests -> AI_HLYUITests"
+  ],
+  "originalCommand": [
+    "xcrun",
+    "--sdk",
+    "iphonesimulator",
+    "swiftc",
+    "-typecheck",
+    "-module-name",
+    "HanlinMiniAppsUITests",
+    "-swift-version",
+    "6",
+    "-target",
+    "arm64-apple-ios27.0-simulator",
+    "-sdk",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk",
+    "-Isystem",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib",
+    "-module-alias",
+    "Testing=_Testing_Unavailable",
+    "-F",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks",
+    "-F",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk/Developer/Library/Frameworks",
+    "-enable-experimental-feature",
+    "DebugDescriptionMacro",
+    "-enable-testing",
+    "-D",
+    "DEBUG",
+    "/Users/m1/builds/hanlin-two-wave-root-20261126/ns-prehome-observation-ui-typecheck-e57757e4-r1/source/HanlinEntrypointSystemSurfaceUITests.swift"
+  ],
+  "command": [
+    "xcrun",
+    "--sdk",
+    "iphonesimulator",
+    "swiftc",
+    "-typecheck",
+    "-module-name",
+    "AI_HLYUITests",
+    "-swift-version",
+    "6",
+    "-target",
+    "arm64-apple-ios27.0-simulator",
+    "-sdk",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk",
+    "-Isystem",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib",
+    "-module-alias",
+    "Testing=_Testing_Unavailable",
+    "-F",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks",
+    "-F",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk/Developer/Library/Frameworks",
+    "-enable-experimental-feature",
+    "DebugDescriptionMacro",
+    "-enable-testing",
+    "-D",
+    "DEBUG",
+    "/Users/m1/builds/hanlin-two-wave-root-20261126/ns-prehome-observation-ui-typecheck-e57757e4-r1/source/HanlinEntrypointSystemSurfaceUITests.swift"
+  ],
+  "argvDelta": [
+    {
+      "index": 6,
+      "original": "HanlinMiniAppsUITests",
+      "current": "AI_HLYUITests"
+    }
+  ],
+  "deadlineSeconds": 120,
+  "originalDeadlineAuthority": "run_native_acceptance.py command(ui_compile, 'ui-source-typecheck.log', timeout=120)",
+  "scope": "Actual entire composed shared file Apple API/typecheck with actual AI Debug settings and installed Xcode27.0/SDK27.0; not Xcode27.2 app build or UI acceptance.",
+  "native": "NOT_RUN",
+  "noNewAppBuild": true,
+  "noSourceOrTestMutation": true,
+  "atUTC": "2026-11-29T12:57:00.802236+00:00",
+  "sourceProjection": "Exact root-reviewed NS failure-only pre-Home observation source e57757e4; all seven inputs are byte/mode/blob equal in proof child 4dfe550b. The six original companion inputs and original compiler flags/settings/caps remain exact from the actual c118 whole52 PASS. This independent source copy does not modify current c118 checkout, DerivedData, old f45 products or any runtime.",
+  "candidateReviewSHA256": "2e8ed23188d4322af8b1c804dba79d854f204c759d3058a8b2969708db5eccb5",
+  "rootReviewSHA256": "2e8ed23188d4322af8b1c804dba79d854f204c759d3058a8b2969708db5eccb5",
+  "priorAcceptedAdmissionSHA256": "e13a6bf2879cda12a34558b7570931741cd3fbfbfc1773713cec2f4bf0e02962",
+  "reviewedComposition": {
+    "source": "e57757e449f273d5536584b970fbfe04f153516f",
+    "sourceCommit": "e57757e449f273d5536584b970fbfe04f153516f",
+    "tree": "3f631b44fe4856ebb6e8d65941003557de2cd324",
+    "sourceTree": "3f631b44fe4856ebb6e8d65941003557de2cd324",
+    "proofCommit": "4dfe550b424320a795bfa6b39ebf1fdadf0f6417",
+    "proofTree": "37ddf4e22902c2f06c6aedb01f190d1cf2dc9dbf",
+    "sourceSealSHA256": "fd12c0d9c0333cd73993807e5b051b0c30b534a33e3604ace368025ed8478d6f",
+    "proofSealSHA256": "754cc402af17f77b69fe3b2e4ea962538672456242094c54af39e7937a4b786e",
+    "sourceReviewSHA256s": [
+      "2e8ed23188d4322af8b1c804dba79d854f204c759d3058a8b2969708db5eccb5"
+    ],
+    "originalMethods": 52,
+    "methodCount": 52,
+    "sevenInputsEqualSourceAndProof": true
+  },
+  "priorTimedOutReceiptSHA256": "12a59bc86eba91de6e1ed28c71e575c2ddf8eb2c7359563871693c927034a640",
+  "priorSuccessfulReceiptSHA256": "552571702da2153f2f49a1192e198197cddab6d4e214c660232e61441ac9d46c",
+  "priorSuccessfulExecutionSource": "c118fe44b112b1dcaeca0457b86902fab1200a6e"
+}

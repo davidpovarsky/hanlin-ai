@@ -1,0 +1,66 @@
+{
+  "sourceCommit": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+  "command": [
+    "runuser",
+    "-u",
+    "chatgpt-agent",
+    "--",
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Scripts/CI/Tests",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-ci-1aef1ec1-20261128",
+  "startedAt": "2026-11-29T06:13:19.830835+00:00",
+  "finishedAt": "2026-11-29T06:13:56.138364+00:00",
+  "durationSeconds": 36.3074871879071,
+  "exitCode": 0,
+  "originalRunnerSummary": [
+    "Ran 796 tests in 35.793s",
+    "OK (skipped=2)"
+  ],
+  "skips": [
+    "test_staged_artifacts_have_valid_plists_only_ios_slices_and_no_broken_links (test_expo_xcframework_preparation.TestExpoXCFrameworkPreparation.test_staged_artifacts_have_valid_plists_only_ios_slices_and_no_broken_links) ... skipped 'Artifacts directory is not staged'",
+    "test_real_flit_backend_download_build_install_and_import (hanlin_python_packaging_acceptance.PythonPackagingTests.test_real_flit_backend_download_build_install_and_import) ... skipped 'explicit real PyPI/backend integration'"
+  ],
+  "statusAfter": "",
+  "headAfter": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+  "files": {
+    "stdout.log": {
+      "bytes": 6351,
+      "sha256": "bb623e8faf1100d7366efd418d50bf4a44eab0c98e5544272bb0023ec9cbf907",
+      "gzip": {
+        "path": "stdout.log.gz",
+        "bytes": 1058,
+        "sha256": "b6ffda96d4dd780754d63c84b157e88ffd11adb99b567d71fd071b6d353258df",
+        "encoding": "lossless gzip; original bytes unchanged"
+      }
+    },
+    "stderr.log": {
+      "bytes": 157175,
+      "sha256": "0758f7d6cdc946ff426a7eeee918783f4fe90c5541fb2e8b5ddbb453155f91fa",
+      "gzip": {
+        "path": "stderr.log.gz",
+        "bytes": 24432,
+        "sha256": "af95b086c6a5a7b63eaf67436755f758715a4d603e0646fc3b28f1c74444aa8a",
+        "encoding": "lossless gzip; original bytes unchanged"
+      }
+    },
+    "source-inputs.json": {
+      "bytes": 5498509,
+      "sha256": "75767e4bcef5dc76c1c5683c379c261d46cf01765adeace2d2e8570649caba0c"
+    },
+    "start.json": {
+      "bytes": 849,
+      "sha256": "2872966cebbd116769c31c0b2d27c937852c08bda3cc1c4d76961ca7126476bd"
+    }
+  },
+  "nativeExecutedByController": false,
+  "originalTestCommandChanged": false,
+  "controllerImposedTestTimeout": null
+}

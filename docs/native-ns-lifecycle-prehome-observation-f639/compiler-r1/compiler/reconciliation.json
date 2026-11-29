@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "status": "ONE_ACTUAL_WHOLE52_TYPECHECK_PASS",
+  "atUTC": "2026-11-29T13:18:58.077352+00:00",
+  "actualReceipt": {
+    "path": "execution/receipt.json",
+    "bytes": 2354,
+    "sha256": "16328dd47284348a333b2745537005e6c392cc0efb09649d898f80f186101767",
+    "mode": "100644",
+    "originalPath": "/Users/m1/builds/hanlin-two-wave-root-20261126/ns-prehome-observation-ui-typecheck-e57757e4-r1/receipt.json"
+  },
+  "executionSource": "e57757e449f273d5536584b970fbfe04f153516f",
+  "proofSource": "4dfe550b424320a795bfa6b39ebf1fdadf0f6417",
+  "UIBytes": 385197,
+  "UISHA256": "b187e1c53bff1873b9bf51500bbdbf592fead39ac892fc5578c8ca7d7647db36",
+  "actualCommandSeconds": 2.589756291010417,
+  "actualCommandExit": 0,
+  "originalCommandDeadlineSeconds": 120,
+  "originalOwnedShutdownSeconds": [
+    5,
+    5
+  ],
+  "actualPID": 11705,
+  "sevenSourceFilesUnchanged": true,
+  "stdoutBytes": 0,
+  "stderrBytes": 0,
+  "rootExecutionReleaseSHA256": "4c723f208fb445ad64dd88d91e6e517c999699092c1837f87350e2a1822e3139",
+  "sourcePacketManifestSHA256": "6ea7db500f8cb49609ceed7d001c956b0e57e19ea9c5c0e7107bc079f6aac2c5",
+  "currentMigrationSourceUnchanged": "c118fe44b112b1dcaeca0457b86902fab1200a6e",
+  "locksAvailableAfter": true,
+  "noRemainingOwnedSourceProcess": true,
+  "localXcode": "27.0 / 27A266a",
+  "SDK": "iPhoneSimulator27.0",
+  "nativeTestInvocations": 0,
+  "appBuild": "NOT_RUN",
+  "noSimulatorOperation": true,
+  "noSourceCheckoutOrProductsOrDDMutation": true,
+  "scope": "Whole original52-method shared UI typecheck only; no hosted27.2 app/native acceptance."
+}
