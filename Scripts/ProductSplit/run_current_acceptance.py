@@ -29,7 +29,7 @@ DERIVED = Path(os.environ["SPLIT_DERIVED_DATA"]).resolve()
 ID = "current-source-native-gha"
 RUNNER_SHA = "a99b6194f8dd20bc30998ff2ad9e86ec219415a00615b250c65670f7dfcdba7d"
 PRIOR_SECONDS = 706.9951568749966
-HOSTED_HISTORY_SHA256 = "432660db111d91ddf551b9f12a19ad7ced507efc8bff8bcc1d3f300ea52b13c0"
+HOSTED_HISTORY_SHA256 = "acbe98e028b0651e97141c9925e27a79b6879e3e90a892476de508df849a0d2e"
 SCOPE_SECONDS = 10800
 GROUP_KEYS = ("handlerRegression", "routeContractGroup", "newHostedRegression", "assistantHostedRegression")
 
@@ -134,7 +134,7 @@ def run_identity(run_id, run_attempt):
 def continued_history(current_run_id, current_run_attempt):
     # Keep the original five-row validator and raw authorities unchanged.
     original, original_ref = history()
-    path = BASE / "history/hosted-validation-history.json"
+    path = BASE / "history/hosted-validation-history-v2.json"
     assert path.is_file() and not path.is_symlink()
     assert digest(path) == HOSTED_HISTORY_SHA256, "Hosted history manifest changed"
     value = json.loads(path.read_text())

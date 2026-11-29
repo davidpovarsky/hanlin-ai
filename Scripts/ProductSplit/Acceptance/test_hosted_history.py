@@ -39,10 +39,10 @@ class HostedHistoryTests(unittest.TestCase):
         self.module.BASE = self.root / "Acceptance"
         self.folder = self.module.BASE / "history"
         shutil.copytree(HISTORY, self.folder)
-        self.manifest_path = self.folder / "hosted-validation-history.json"
+        self.manifest_path = self.folder / "hosted-validation-history-v2.json"
         self.original_manifest_bytes = self.manifest_path.read_bytes()
         self.original_manifest = json.loads(self.original_manifest_bytes)
-        self.attempt = self.original_manifest["attempts"][0]
+        self.attempt = self.original_manifest["attempts"][-1]
         self.state_path = self.folder / self.attempt["state"]["path"]
         self.ledger_path = self.folder / self.attempt["ledger"]["path"]
         self.state_bytes = self.state_path.read_bytes()
@@ -64,34 +64,49 @@ class HostedHistoryTests(unittest.TestCase):
                 data = json.loads(raw)
                 mutate(data)
                 path.write_text(json.dumps(data, indent=2) + "\n")
-                value["attempts"][0][key].update(bytes=path.stat().st_size,
+                value["attempts"][-1][key].update(bytes=path.stat().st_size,
                                                 sha256=self.module.digest(path))
         if manifest is not None:
             manifest(value)
         self.manifest_path.write_text(json.dumps(value, indent=2) + "\n")
         self.module.HOSTED_HISTORY_SHA256 = self.module.digest(self.manifest_path)
 
-    def test_exact_history_retains_six_rows_and_original_authority(self):
+    def test_exact_history_retains_all_rows_and_original_authorities(self):
         result = self.validate()
         self.assertEqual(len(result["originalHistoricalRows"]), 5)
-        self.assertEqual(len(result["currentValidationHistory"]), 6)
-        self.assertEqual(result["priorChargedSeconds"], 2281.4124167499967)
-        self.assertEqual(result["priorHostedSeconds"], 1574.4172598750001)
-        self.assertEqual(result["remainingCurrentValidationSeconds"], 8518.587583250002)
+        self.assertEqual(len(result["currentValidationHistory"]), 7)
+        self.assertEqual(result["priorChargedSeconds"], 4142.065188249997)
+        self.assertEqual(result["priorHostedSeconds"], 3435.0700313750003)
+        self.assertEqual(result["remainingCurrentValidationSeconds"], 6657.934811750003)
         self.assertEqual(result["currentValidationHistory"], json.loads(self.ledger_bytes)["entries"])
-        retained = result["retainedHostedAuthorities"][0]
-        self.assertEqual((retained["runID"], retained["runAttempt"]), ("45906385786", "1"))
-        self.assertEqual(retained["originalAuthority"], "state.json")
-        self.assertEqual(Path(retained["state"]["path"]).read_bytes(), self.state_bytes)
-        self.assertEqual(Path(retained["ledger"]["path"]).read_bytes(), self.ledger_bytes)
-        self.assertNotEqual(Path(retained["state"]["path"]), self.module.OUTPUT / "state.json")
+        self.assertEqual(len(result["retainedHostedAuthorities"]), 2)
+        for retained, attempt in zip(result["retainedHostedAuthorities"], self.original_manifest["attempts"]):
+            with self.subTest(run=attempt["runID"], attempt=attempt["runAttempt"]):
+                self.assertEqual((retained["runID"], retained["runAttempt"]),
+                                 (attempt["runID"], attempt["runAttempt"]))
+                self.assertEqual(retained["originalAuthority"], "state.json")
+                for key in ["state", "ledger"]:
+                    original = (self.folder / attempt[key]["path"]).read_bytes()
+                    self.assertEqual(Path(retained[key]["path"]).read_bytes(), original)
+                    self.assertEqual(hashlib.sha256(original).hexdigest(), attempt[key]["sha256"])
+                self.assertNotEqual(Path(retained["state"]["path"]), self.module.OUTPUT / "state.json")
+        first_manifest = (self.folder / "hosted-validation-history.json").read_bytes()
+        self.assertEqual(len(first_manifest), 2186)
+        self.assertEqual(hashlib.sha256(first_manifest).hexdigest(),
+                         "432660db111d91ddf551b9f12a19ad7ced507efc8bff8bcc1d3f300ea52b13c0")
+        self.assertEqual(json.loads(first_manifest)["attempts"], self.original_manifest["attempts"][:1])
+        self.assertEqual(json.loads(self.state_bytes)["hostedValidationHistory"]["sha256"],
+                         hashlib.sha256(first_manifest).hexdigest())
 
     def test_same_run_later_attempt_is_distinct(self):
-        self.assertEqual(self.validate("45906385786", "2")["priorChargedSeconds"], 2281.4124167499967)
+        for attempt in self.original_manifest["attempts"]:
+            with self.subTest(run=attempt["runID"]):
+                self.assertEqual(self.validate(attempt["runID"], "2")["priorChargedSeconds"], 4142.065188249997)
 
     def test_same_run_and_attempt_is_rejected(self):
-        with self.assertRaises(AssertionError):
-            self.validate("45906385786", "1")
+        for attempt in self.original_manifest["attempts"]:
+            with self.subTest(run=attempt["runID"]), self.assertRaises(AssertionError):
+                self.validate(attempt["runID"], attempt["runAttempt"])
 
     def test_invalid_run_identities_are_rejected(self):
         for identity in [(True, "1"), ("0", "1"), ("01", "1"), ("1", "0"), ("1", "01"), ("-1", "1")]:
@@ -109,14 +124,29 @@ class HostedHistoryTests(unittest.TestCase):
             self.validate()
 
     def test_untrusted_state_change_is_rejected(self):
-        self.state_path.write_bytes(self.state_bytes + b"\n")
-        with self.assertRaises(AssertionError):
-            self.validate()
+        for attempt in self.original_manifest["attempts"]:
+            path = self.folder / attempt["state"]["path"]
+            original = path.read_bytes()
+            with self.subTest(run=attempt["runID"]):
+                try:
+                    path.write_bytes(original + b"\n")
+                    with self.assertRaises(AssertionError):
+                        self.validate()
+                finally:
+                    path.write_bytes(original)
 
     def test_untrusted_ledger_change_is_rejected(self):
-        self.ledger_path.write_bytes(self.ledger_bytes.replace(b"1574.417", b"1574.418", 1))
-        with self.assertRaises(AssertionError):
-            self.validate()
+        for attempt in self.original_manifest["attempts"]:
+            path = self.folder / attempt["ledger"]["path"]
+            original = path.read_bytes()
+            self.assertTrue(original.endswith(b"\n"))
+            with self.subTest(run=attempt["runID"]):
+                try:
+                    path.write_bytes(original[:-1] + b" ")
+                    with self.assertRaises(AssertionError):
+                        self.validate()
+                finally:
+                    path.write_bytes(original)
 
     def test_original_five_row_validator_still_rejects_changed_history(self):
         path = self.folder / "validation-history.json"
@@ -140,7 +170,7 @@ class HostedHistoryTests(unittest.TestCase):
             self.assertEqual(self.module.main(), 0)
         result = json.loads(stream.getvalue())
         self.assertEqual(result["status"], "VERIFIED_CUMULATIVE_HISTORY")
-        self.assertEqual(result["priorChargedSeconds"], 2281.4124167499967)
+        self.assertEqual(result["priorChargedSeconds"], 4142.065188249997)
         self.assertEqual(before, snapshot())
         self.assertFalse(self.module.OUTPUT.exists())
 
@@ -168,11 +198,11 @@ class HostedHistoryTests(unittest.TestCase):
         self.assertEqual(state["actualElapsedSeconds"], 0.0)
         self.assertEqual(state["errors"], [{"type": "RuntimeError", "message": "portable preflight sentinel"}])
         self.assertEqual(ledger["historicalMacSeconds"], 706.9951568749966)
-        self.assertEqual(ledger["actualTotalSeconds"], 2281.4124167499967)
-        self.assertEqual(ledger["remainingSeconds"], 8518.587583250002)
+        self.assertEqual(ledger["actualTotalSeconds"], 4142.065188249997)
+        self.assertEqual(ledger["remainingSeconds"], 6657.934811750003)
         self.assertEqual(ledger["entries"], json.loads(self.ledger_bytes)["entries"])
         self.assertEqual(len(state["originalHistoricalRows"]), 5)
-        self.assertEqual(len(ledger["retainedHostedAuthorities"]), 1)
+        self.assertEqual(len(ledger["retainedHostedAuthorities"]), 2)
 
     def test_invalid_history_does_not_commit_an_incomplete_ledger(self):
         self.state_path.write_bytes(self.state_bytes + b"\n")
@@ -206,14 +236,14 @@ class HostedHistoryTests(unittest.TestCase):
                 mock.patch.object(self.module.time, "monotonic", side_effect=[10.0, 11.0, 12.0, 22.0, 23.0]), \
                 contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(self.module.coordinate(), 1)
-        worker.wait.assert_called_once_with(timeout=8518.587583250002)
+        worker.wait.assert_called_once_with(timeout=6657.934811750003)
         state = json.loads((self.module.OUTPUT / "state.json").read_text())
         ledger = json.loads((self.module.OUTPUT / "ledger.json").read_text())
         self.assertTrue(state["executionStarted"])
         self.assertEqual(state["status"], "FAILED")
         self.assertEqual(state["actualElapsedSeconds"], 10.0)
-        self.assertEqual(len(ledger["entries"]), 7)
-        self.assertEqual(ledger["entries"][:6], json.loads(self.ledger_bytes)["entries"])
+        self.assertEqual(len(ledger["entries"]), 8)
+        self.assertEqual(ledger["entries"][:7], json.loads(self.ledger_bytes)["entries"])
         self.assertEqual(ledger["entries"][-1], {
             "id": self.module.ID, "runID": "45906385787", "runAttempt": "1", "source": "f" * 40,
             "status": "FAILED", "seconds": 10.0, "authority": "state.json"})
@@ -223,7 +253,7 @@ class HostedHistoryTests(unittest.TestCase):
 
 
 def set_attempt(key, value):
-    return lambda manifest: manifest["attempts"][0].__setitem__(key, value)
+    return lambda manifest: manifest["attempts"][-1].__setitem__(key, value)
 
 
 SEMANTIC_CASES = {
@@ -237,16 +267,18 @@ SEMANTIC_CASES = {
     "uncommitted_charge": {"state": lambda d: d.__setitem__("chargeCommitted", False)},
     "execution_not_started": {"state": lambda d: d.__setitem__("executionStarted", False)},
     "elapsed_mismatch": {"manifest": set_attempt("seconds", 1575.0)},
-    "prior_total_mismatch": {"state": lambda d: d.__setitem__("priorChargedSeconds", 705.0)},
+    "prior_total_mismatch": {"state": lambda d: d.__setitem__("priorChargedSeconds", 706.9951568749966)},
     "remaining_mismatch": {"ledger": lambda d: d.__setitem__("remainingSeconds", 9000.0)},
     "cumulative_total_mismatch": {"ledger": lambda d: d.__setitem__("actualTotalSeconds", 2280.0)},
     "scope_increase": {"ledger": lambda d: d.__setitem__("scopeSeconds", 10801)},
+    "prior_hosted_prefix_dropped": {"ledger": lambda d: d["entries"].pop(5)},
+    "hosted_attempts_reordered": {"manifest": lambda d: d["attempts"].reverse()},
     "historical_prefix_truncated": {"ledger": lambda d: d["entries"].pop(0)},
     "original_rows_reordered": {"state": lambda d: d["originalHistoricalRows"].reverse()},
     "wrong_original_authority": {"ledger": lambda d: d["entries"][-1].__setitem__("authority", "new-state.json")},
-    "state_reference_size_mismatch": {"manifest": lambda d: d["attempts"][0]["state"].__setitem__("bytes", 8108)},
-    "state_reference_hash_mismatch": {"manifest": lambda d: d["attempts"][0]["state"].__setitem__("sha256", "0" * 64)},
-    "reference_escape": {"manifest": lambda d: d["attempts"][0]["state"].__setitem__("path", "../state.json")},
+    "state_reference_size_mismatch": {"manifest": lambda d: d["attempts"][-1]["state"].__setitem__("bytes", 9959)},
+    "state_reference_hash_mismatch": {"manifest": lambda d: d["attempts"][-1]["state"].__setitem__("sha256", "0" * 64)},
+    "reference_escape": {"manifest": lambda d: d["attempts"][-1]["state"].__setitem__("path", "../state.json")},
     "base_history_reference_mismatch": {"manifest": lambda d: d["historicalValidation"].__setitem__("sha256", "0" * 64)},
     "manifest_total_mismatch": {"manifest": lambda d: d.__setitem__("priorChargedSeconds", 2280.0)},
 }
