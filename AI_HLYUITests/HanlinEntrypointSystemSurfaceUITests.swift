@@ -5455,6 +5455,7 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         try tapShortcutActionEntity(identity,
                 "Select the actual old installed array-echo entity once.")
         if shortcuts.buttons["Show More"].firstMatch.exists { shortcuts.buttons["Show More"].firstMatch.tap() }
+        else { expandInitialShortcutParameters(identity) }
         try tap(shortcuts.buttons["Input Type"].firstMatch, "Select the original legacy JSON input mode.")
         try tap(shortcuts.staticTexts["Dictionary or List (JSON)"].firstMatch,
                 "Use the real pre-change dictionary/list JSON choice.")
