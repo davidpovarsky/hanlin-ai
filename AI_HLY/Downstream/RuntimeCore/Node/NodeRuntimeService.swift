@@ -647,10 +647,61 @@ actor NodeRuntimeService {
         let module = try prepareHostRuntime().appending(path: "typescript-compiler.mjs")
         let literal: (String) throws -> String = { String(decoding: try JSONEncoder().encode($0), as: UTF8.self) }
         let input = String(decoding: try JSONSerialization.data(withJSONObject: body), as: UTF8.self)
+        let phaseObservationPrelude: String
+        let phaseObservationOption: String
+        let phaseObservationReturned: String
+        if function == "compileTypeScript", let requestID = RuntimeJobProgress.typeScriptPhaseObservationRequestID {
+            // This opt-in trace belongs to the already-created compiler job only.
+            // The ordinary generated compiler source remains byte-for-byte unchanged.
+            let observationFile = fileLayout.root.appending(
+                path: "jobs/node/\(id.uuidString.lowercased())/typescript-phase-observation.jsonl")
+            phaseObservationPrelude = """
+            import { openSync as phaseOpen, writeSync as phaseWrite, closeSync as phaseClose } from 'node:fs';
+            const observeTypeScriptPhase = (() => {
+              const allowed = new Set(["compiler.call.begin","compiler.enter","typescript-import.begin","typescript-import.returned","global-packages.begin","global-packages.returned","source-parse.begin","source-parse.returned","create-program.begin","create-program.returned","pre-emit-diagnostics.begin","pre-emit-diagnostics.returned","semantic-diagnostics.begin","semantic-diagnostics.returned","syntactic-diagnostics.begin","syntactic-diagnostics.returned","emit.begin","emit.returned","emit.skipped","compiler.returning","compiler.error","compiler.call.returned"]);
+              const requestID = \(try literal(requestID.uuidString.lowercased()));
+              const compilerID = \(try literal(id.uuidString.lowercased()));
+              const file = \(try literal(observationFile.path));
+              const started = performance.now();
+              let descriptor = null, disabled = false, rows = 0, bytes = 0;
+              const close = () => {
+                if (descriptor !== null) {
+                  const owned = descriptor; descriptor = null;
+                  try { phaseClose(owned); } catch {}
+                }
+              };
+              return phase => {
+                if (disabled || !allowed.has(phase)) return;
+                try {
+                  if (rows >= 32) { disabled = true; close(); return; }
+                  const row = Buffer.from(JSON.stringify({
+                    schemaVersion: 1, requestID, compilerID, sequence: rows, phase,
+                    elapsedMilliseconds: performance.now() - started
+                  }) + '\\n');
+                  if (bytes + row.length > 65536) { disabled = true; close(); return; }
+                  if (descriptor === null) descriptor = phaseOpen(file, 'wx', 0o600);
+                  const written = phaseWrite(descriptor, row);
+                  if (written !== row.length) { disabled = true; close(); return; }
+                  rows += 1; bytes += written;
+                  if (phase === 'compiler.call.returned' || phase === 'compiler.error') {
+                    disabled = true; close();
+                  }
+                } catch { disabled = true; close(); }
+              };
+            })();
+            observeTypeScriptPhase('compiler.call.begin');
+            """ + "\n"
+            phaseObservationOption = ", observePhase: observeTypeScriptPhase"
+            phaseObservationReturned = "observeTypeScriptPhase('compiler.call.returned');\n"
+        } else {
+            phaseObservationPrelude = ""
+            phaseObservationOption = ""
+            phaseObservationReturned = ""
+        }
         let source = """
         import { \(function) } from \(try literal(module.absoluteString));
-        const compiled = await \(function)(\(input), {root: \(try literal(fileLayout.root.path))});
-        const receipt = { ...compiled, executionID: \(try literal(id.uuidString.lowercased())) };
+        \(phaseObservationPrelude)const compiled = await \(function)(\(input), {root: \(try literal(fileLayout.root.path))\(phaseObservationOption)});
+        \(phaseObservationReturned)const receipt = { ...compiled, executionID: \(try literal(id.uuidString.lowercased())) };
         console.log(JSON.stringify(receipt));
         process.exitCode = receipt.succeeded ? 0 : 1;
         export default receipt;

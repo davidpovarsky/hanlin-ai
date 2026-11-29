@@ -183,19 +183,21 @@ struct RuntimeAutonomyV3Tests {
             observation.record(record)
             if let inheritedReporter { await inheritedReporter(record) }
         }
-        let task = Task {
-            observation.mark("taskEntered")
-            return try await RuntimeJobProgress.$reporter.withValue(reporter) {
-                do {
-                    let result = try await service.compileAndExecute(
-                        source: "console.log('actual TypeScript worker entered'); export default new Promise(resolve => setTimeout(() => resolve(17), 30000));",
-                        request: request
-                    )
-                    observation.returned(result)
-                    return result
-                } catch {
-                    observation.threw(error)
-                    throw error
+        let task = RuntimeJobProgress.$typeScriptPhaseObservationRequestID.withValue(request.id) {
+            Task {
+                observation.mark("taskEntered")
+                return try await RuntimeJobProgress.$reporter.withValue(reporter) {
+                    do {
+                        let result = try await service.compileAndExecute(
+                            source: "console.log('actual TypeScript worker entered'); export default new Promise(resolve => setTimeout(() => resolve(17), 30000));",
+                            request: request
+                        )
+                        observation.returned(result)
+                        return result
+                    } catch {
+                        observation.threw(error)
+                        throw error
+                    }
                 }
             }
         }
@@ -1568,6 +1570,7 @@ private final class TypeScriptEntryFailureObservation {
         if let firstUnexpectedID { document["firstUnexpectedID"] = firstUnexpectedID.uuidString }
         if let result { document["returnedResult"] = result }
         if let failure { document["thrownError"] = failure }
+        document["compilerPhases"] = compilerPhaseObservation()
         let prefix = "TYPESCRIPT_ENTRY_FAILURE "
         let byteBudget = 16_384 - prefix.utf8.count - 1 // Include the prefix and print's newline.
         do {
@@ -1592,6 +1595,119 @@ private final class TypeScriptEntryFailureObservation {
         } catch {
             print("TYPESCRIPT_ENTRY_FAILURE observation_encoding_failed requestID=\(requestID?.uuidString ?? "not-bound")")
         }
+    }
+
+
+    /// One bounded snapshot of this test's own compiler file; never a new wait.
+    private func compilerPhaseObservation() -> [String: Any] {
+        guard let requestID, let compilerID else {
+            return ["status": "unobserved_identity", "meaning": "no_current_engine_state_inference"]
+        }
+        let file = RuntimeFileLayout.default.root.appending(
+            path: "jobs/node/\(compilerID.uuidString.lowercased())/typescript-phase-observation.jsonl")
+        var summary: [String: Any] = [
+            "status": "unobserved",
+            "requestID": requestID.uuidString.lowercased(),
+            "compilerID": compilerID.uuidString.lowercased(),
+            "meaning": "bounded_recorded_phases_not_current_engine_state"
+        ]
+        do {
+            let attributes = try FileManager.default.attributesOfItem(atPath: file.path)
+            guard attributes[.type] as? FileAttributeType == .typeRegular,
+                  let size = attributes[.size] as? NSNumber, size.int64Value >= 0, size.int64Value <= 65_536,
+                  let permissions = attributes[.posixPermissions] as? NSNumber,
+                  permissions.intValue & 0o777 == 0o600 else {
+                summary["status"] = "unobserved_file_contract"
+                return summary
+            }
+            let handle = try FileHandle(forReadingFrom: file)
+            defer { try? handle.close() }
+            let bytes = try handle.read(upToCount: 65_537) ?? Data()
+            summary["bytesRead"] = bytes.count
+            summary["rawSHA256"] = SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined()
+            guard bytes.count <= 65_536 else {
+                summary["status"] = "unobserved_file_grew_beyond_bound"
+                return summary
+            }
+            let lines = bytes.split(separator: 10, omittingEmptySubsequences: false)
+            let complete = lines.dropLast()
+            let tailBytes = lines.last?.count ?? 0
+            summary["partialTrailingBytes"] = tailBytes
+            guard !complete.isEmpty else {
+                summary["status"] = "unobserved_no_complete_rows"
+                return summary
+            }
+            guard complete.count <= 32 else {
+                summary["status"] = "unobserved_row_bound"
+                return summary
+            }
+            struct PhaseRecord: Decodable {
+                let schemaVersion: Int
+                let requestID: String
+                let compilerID: String
+                let sequence: Int
+                let phase: String
+                let elapsedMilliseconds: Double
+            }
+            let allowed: Set<String> = [
+                "compiler.call.begin",
+                "compiler.enter",
+                "typescript-import.begin",
+                "typescript-import.returned",
+                "global-packages.begin",
+                "global-packages.returned",
+                "source-parse.begin",
+                "source-parse.returned",
+                "create-program.begin",
+                "create-program.returned",
+                "pre-emit-diagnostics.begin",
+                "pre-emit-diagnostics.returned",
+                "semantic-diagnostics.begin",
+                "semantic-diagnostics.returned",
+                "syntactic-diagnostics.begin",
+                "syntactic-diagnostics.returned",
+                "emit.begin",
+                "emit.returned",
+                "emit.skipped",
+                "compiler.returning",
+                "compiler.error",
+                "compiler.call.returned"
+            ]
+            let keys: Set<String> = [
+                "schemaVersion", "requestID", "compilerID", "sequence", "phase", "elapsedMilliseconds"
+            ]
+            var records: [[String: Any]] = []
+            var lastElapsed: Double = 0
+            for (sequence, line) in complete.enumerated() {
+                let raw = Data(line)
+                guard let object = try JSONSerialization.jsonObject(with: raw) as? [String: Any],
+                      Set(object.keys) == keys else {
+                    summary["status"] = "unobserved_record_shape"
+                    return summary
+                }
+                let record = try JSONDecoder().decode(PhaseRecord.self, from: raw)
+                guard record.schemaVersion == 1,
+                      record.requestID == requestID.uuidString.lowercased(),
+                      record.compilerID == compilerID.uuidString.lowercased(),
+                      record.sequence == sequence, allowed.contains(record.phase),
+                      record.elapsedMilliseconds.isFinite,
+                      record.elapsedMilliseconds >= lastElapsed else {
+                    summary["status"] = "unobserved_record_identity_or_order"
+                    return summary
+                }
+                records.append([
+                    "sequence": record.sequence, "phase": record.phase,
+                    "elapsedMilliseconds": record.elapsedMilliseconds
+                ])
+                lastElapsed = record.elapsedMilliseconds
+            }
+            summary["status"] = tailBytes == 0 ? "observed_complete_lines" : "observed_complete_lines_with_partial_tail"
+            summary["records"] = records
+            summary["completeRows"] = records.count
+        } catch {
+            summary["status"] = "unobserved_read_or_decode"
+        }
+        return summary
     }
 
     private func elapsed() -> Double {

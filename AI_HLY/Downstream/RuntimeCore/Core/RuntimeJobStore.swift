@@ -42,6 +42,7 @@ enum RuntimeJobProgress {
     // must finish their actor hop before a compiler result can launch new work.
     typealias Reporter = @MainActor @Sendable (RuntimeJobSnapshot) async -> Void
     @TaskLocal static var reporter: Reporter?
+    @TaskLocal static var typeScriptPhaseObservationRequestID: UUID?
 }
 
 /// One journal contract for native engines. Node writes the same header through its Host.
