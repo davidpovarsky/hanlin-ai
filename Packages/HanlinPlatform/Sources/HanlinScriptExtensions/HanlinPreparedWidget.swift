@@ -4,6 +4,7 @@ import OSLog
 import HanlinPlatformContracts
 import HanlinScriptContracts
 import HanlinScriptUI
+import HanlinScriptWidgetOriginal
 
 public struct HanlinWidgetActionContext: Codable, Hashable, Sendable {
     public let identity: HanlinScriptExtensionIdentity

@@ -1,5 +1,6 @@
 import Foundation
 import HanlinPlatformContracts
+import HanlinScriptWidgetOriginal
 
 /// The original ScriptWidget tree stays in the shared artifact store. ActivityKit
 /// carries its immutable reference, rather than copying an arbitrary view tree
