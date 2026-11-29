@@ -40,6 +40,9 @@ class HostedHistoryTests(unittest.TestCase):
         self.folder = self.module.BASE / "history"
         shutil.copytree(HISTORY, self.folder)
         self.manifest_path = self.folder / "hosted-validation-history-v2.json"
+        # Preserve the exact prior44-case contract against its retained v2 manifest.
+        self.module.HOSTED_HISTORY_FILENAME = self.manifest_path.name
+        self.module.HOSTED_HISTORY_SHA256 = self.module.digest(self.manifest_path)
         self.original_manifest_bytes = self.manifest_path.read_bytes()
         self.original_manifest = json.loads(self.original_manifest_bytes)
         self.attempt = self.original_manifest["attempts"][-1]

@@ -29,7 +29,8 @@ DERIVED = Path(os.environ["SPLIT_DERIVED_DATA"]).resolve()
 ID = "current-source-native-gha"
 RUNNER_SHA = "a99b6194f8dd20bc30998ff2ad9e86ec219415a00615b250c65670f7dfcdba7d"
 PRIOR_SECONDS = 706.9951568749966
-HOSTED_HISTORY_SHA256 = "acbe98e028b0651e97141c9925e27a79b6879e3e90a892476de508df849a0d2e"
+HOSTED_HISTORY_FILENAME = "hosted-validation-history-v3.json"
+HOSTED_HISTORY_SHA256 = "06445337c09d42860c4415bc5d5f8759d7b3a53593b81f79d4a5a8e48e726235"
 SCOPE_SECONDS = 10800
 GROUP_KEYS = ("handlerRegression", "routeContractGroup", "newHostedRegression", "assistantHostedRegression")
 
@@ -134,7 +135,7 @@ def run_identity(run_id, run_attempt):
 def continued_history(current_run_id, current_run_attempt):
     # Keep the original five-row validator and raw authorities unchanged.
     original, original_ref = history()
-    path = BASE / "history/hosted-validation-history-v2.json"
+    path = BASE / "history" / HOSTED_HISTORY_FILENAME
     assert path.is_file() and not path.is_symlink()
     assert digest(path) == HOSTED_HISTORY_SHA256, "Hosted history manifest changed"
     value = json.loads(path.read_text())
@@ -151,10 +152,12 @@ def continued_history(current_run_id, current_run_attempt):
         assert identity not in seen, {"duplicateHostedAttempt": identity}
         seen.add(identity)
         state_path = verify_relative(attempt["state"], path.parent)
-        ledger_path = verify_relative(attempt["ledger"], path.parent)
         state = json.loads(state_path.read_text())
-        ledger = json.loads(ledger_path.read_text())
-        assert state["schema"] == ledger["schema"] == 1
+        # No implicit fallback: a missing ledger is accepted only by the explicit
+        # pinned final-FAILED-state mode. An ordinary ledger reference stays required.
+        ledger_path = None if attempt["ledger"] is None else verify_relative(attempt["ledger"], path.parent)
+        ledger = None if ledger_path is None else json.loads(ledger_path.read_text())
+        assert state["schema"] == 1
         assert attempt["id"] == state["id"] == ID
         assert run_identity(state["runID"], state["runAttempt"]) == identity
         assert state["source"] == attempt["source"] and state["sourceTree"] == attempt["sourceTree"]
@@ -164,8 +167,7 @@ def continued_history(current_run_id, current_run_attempt):
         assert state["originalHistoricalRows"] == original["currentValidationHistory"]
         assert (state["historicalValidation"]["bytes"], state["historicalValidation"]["sha256"]) == (
             original_ref["bytes"], original_ref["sha256"])
-        assert state["validationScopeSeconds"] == ledger["scopeSeconds"] == SCOPE_SECONDS
-        assert ledger["historicalMacSeconds"] == PRIOR_SECONDS
+        assert state["validationScopeSeconds"] == SCOPE_SECONDS
         previous = math.fsum(row["seconds"] for row in rows)
         assert state["priorChargedSeconds"] == previous
         elapsed = state["actualElapsedSeconds"]
@@ -174,18 +176,62 @@ def continued_history(current_run_id, current_run_attempt):
         row = {"id": ID, "runID": identity[0], "runAttempt": identity[1],
                "source": attempt["source"], "status": "FAILED", "seconds": elapsed,
                "authority": "state.json"}
-        # The original ledger row stays byte-for-byte represented, with a separate
-        # identity-to-retained-authority mapping for its original state.json.
-        assert ledger["entries"] == [*rows, row]
+        if ledger is not None:
+            assert "accountingAuthority" not in attempt, "State-only authority cannot replace an available ledger"
+            assert ledger["schema"] == 1 and ledger["scopeSeconds"] == SCOPE_SECONDS
+            assert ledger["historicalMacSeconds"] == PRIOR_SECONDS
+            assert ledger["entries"] == [*rows, row]
+        else:
+            authority = attempt["accountingAuthority"]
+            assert authority["kind"] == "FINAL_FAILED_STATE_WITHOUT_RETAINED_LEDGER"
+            assert authority["ledgerAvailability"] == "NOT_PRESENT_IN_AUTHENTICATED_ARTIFACT"
+            assert authority["originalStateMember"] == "app-split-evidence/current-native/state.json"
+            assert authority["missingLedgerMember"] == "app-split-evidence/current-native/ledger.json"
+            assert attempt["origin"]["workflowConclusion"] == "cancelled"
+            retained_zip = attempt["origin"]["retainedEvidenceZIP"]
+            assert retained_zip["originalStateMember"] == authority["originalStateMember"]
+            assert retained_zip["originalLedgerMember"] is None
+            assert authority["missingLedgerMember"] in retained_zip["missingOriginalMembers"]
+            assert isinstance(state.get("finishedAt"), str) and state["finishedAt"]
+            assert isinstance(state.get("executionStartedAt"), str) and state["executionStartedAt"]
+            prior_path = verify_relative(authority["priorHostedHistory"], path.parent)
+            prior = json.loads(prior_path.read_text())
+            assert prior["schema"] == 1 and prior["successfulReuse"] is False
+            assert prior["attempts"] == value["attempts"][:len(authorities)]
+            assert prior["priorChargedSeconds"] == previous
+            assert prior["remainingCurrentValidationSeconds"] == max(0.0, SCOPE_SECONDS - previous)
+            assert (state["hostedValidationHistory"]["bytes"], state["hostedValidationHistory"]["sha256"]) == (
+                authority["priorHostedHistory"]["bytes"], authority["priorHostedHistory"]["sha256"])
+            assert state["priorHostedSeconds"] == math.fsum(
+                item["seconds"] for item in rows[len(original["currentValidationHistory"]):])
+            observed_authorities = state["retainedHostedAuthorities"]
+            assert len(observed_authorities) == len(authorities)
+            for observed, retained in zip(observed_authorities, authorities):
+                for key in retained.keys() - {"state", "ledger"}:
+                    assert observed[key] == retained[key], {"priorAuthorityField": key}
+                for key in ("state", "ledger"):
+                    if retained[key] is None:
+                        assert observed[key] is None
+                    else:
+                        assert (observed[key]["bytes"], observed[key]["sha256"]) == (
+                            retained[key]["bytes"], retained[key]["sha256"])
+        # This is an in-memory history row derived from the immutable final state.
+        # It is never written as a replacement for an unavailable original ledger.
         rows.append(row)
         total = math.fsum(item["seconds"] for item in rows)
         remaining = max(0.0, SCOPE_SECONDS - total)
-        assert state["totalChargedCurrentValidationSeconds"] == ledger["actualTotalSeconds"] == total
-        assert state["remainingCurrentValidationSeconds"] == ledger["remainingSeconds"] == remaining
-        authorities.append({"id": ID, "runID": identity[0], "runAttempt": identity[1],
-                            "source": attempt["source"], "sourceTree": attempt["sourceTree"],
-                            "state": ref(state_path), "ledger": ref(ledger_path),
-                            "originalAuthority": row["authority"], "origin": attempt["origin"]})
+        assert state["totalChargedCurrentValidationSeconds"] == total
+        assert state["remainingCurrentValidationSeconds"] == remaining
+        if ledger is not None:
+            assert ledger["actualTotalSeconds"] == total and ledger["remainingSeconds"] == remaining
+        retained = {"id": ID, "runID": identity[0], "runAttempt": identity[1],
+                    "source": attempt["source"], "sourceTree": attempt["sourceTree"],
+                    "state": ref(state_path), "ledger": None if ledger_path is None else ref(ledger_path),
+                    "originalAuthority": row["authority"], "origin": attempt["origin"]}
+        if ledger is None:
+            retained["accountingAuthority"] = attempt["accountingAuthority"]
+            retained["ledgerAvailability"] = "NOT_PRESENT_IN_AUTHENTICATED_ARTIFACT"
+        authorities.append(retained)
     total = math.fsum(row["seconds"] for row in rows)
     hosted = math.fsum(row["seconds"] for row in rows[len(original["currentValidationHistory"]):])
     remaining = max(0.0, SCOPE_SECONDS - total)

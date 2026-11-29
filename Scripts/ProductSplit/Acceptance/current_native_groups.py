@@ -451,8 +451,23 @@ def make_resource_checked_command(original, assessment, evidence, derived, decis
         if model == "static":
             amount = extra
         elif model == "remainingBuildAllocation":
-            rows = [allocation(derived / relative) for relative in assessment["buildAllocationPaths"]]
-            amount = max(0, spec["buildAllocationCeilingBytes"] - sum(row["allocatedBytes"] for row in rows)) + extra
+            for relative in assessment["buildAllocationPaths"]:
+                path = derived / relative
+                try:
+                    rows.append(allocation(path))
+                except subprocess.TimeoutExpired as error:
+                    # An unmeasured cache grants no credit against the unchanged
+                    # build ceiling. It is unknown, not an observed empty path.
+                    rows.append({"path": str(path), "exists": True, "allocatedBytes": None,
+                                 "measurementStatus": "TIMED_OUT", "argv": error.cmd,
+                                 "timeoutSeconds": error.timeout,
+                                 "error": {"type": type(error).__name__, "message": str(error)},
+                                 "partialStdout": error.stdout.decode(errors="replace")
+                                     if isinstance(error.stdout, bytes) else error.stdout,
+                                 "partialStderr": error.stderr.decode(errors="replace")
+                                     if isinstance(error.stderr, bytes) else error.stderr})
+            measured = sum(row["allocatedBytes"] for row in rows if row["allocatedBytes"] is not None)
+            amount = max(0, spec["buildAllocationCeilingBytes"] - measured) + extra
         else:
             assert model in {"productInstall", "testWithProductInstall"}, model
             relative = Path(spec["productRelativePath"])
