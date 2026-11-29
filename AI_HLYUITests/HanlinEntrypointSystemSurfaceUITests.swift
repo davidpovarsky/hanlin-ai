@@ -5776,7 +5776,33 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         let viewports = mini.scrollViews.containing(.button, identifier: "activity-lifecycle-" + operation)
         try require(viewports.count == 1, "The exact original lifecycle control must belong to one actual scroll view.")
         do {
-            try reveal(query.element, in: viewports.element, message: "The actual lifecycle control is not visible.")
+            let control = query.element
+            let viewport = viewports.element
+            for _ in 0..<6 {
+                let targetExists = control.exists
+                if targetExists && control.isHittable { break }
+                var targetIsWhollyAboveViewport = false
+                if targetExists {
+                    let targetFrame = control.frame
+                    let viewportFrame = viewport.frame
+                    let targetIsFinite = [targetFrame.minX, targetFrame.minY,
+                        targetFrame.maxX, targetFrame.maxY,
+                        targetFrame.width, targetFrame.height].allSatisfy { $0.isFinite }
+                    let viewportIsFinite = [viewportFrame.minX, viewportFrame.minY,
+                        viewportFrame.maxX, viewportFrame.maxY,
+                        viewportFrame.width, viewportFrame.height].allSatisfy { $0.isFinite }
+                    targetIsWhollyAboveViewport = targetIsFinite && viewportIsFinite &&
+                        targetFrame.width > 0 && targetFrame.height > 0 &&
+                        viewportFrame.width > 0 && viewportFrame.height > 0 &&
+                        targetFrame.maxY <= viewportFrame.minY
+                }
+                if targetIsWhollyAboveViewport {
+                    viewport.swipeDown()
+                } else {
+                    viewport.swipeUp()
+                }
+            }
+            try require(control.exists && control.isHittable, "The actual lifecycle control is not visible.")
         } catch {
             let requested = Date()
             let label = "activity-lifecycle-visibility-failure-" + String(ordinal)
