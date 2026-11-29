@@ -1,0 +1,31 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "Scripts/CI/Tests/test_studio_completion_acceptance.py",
+    "-v"
+  ],
+  "atUTC": "2026-11-29T23:15:02.942995+00:00",
+  "cwd": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-completion9-controller-controls-r1/stage",
+  "elapsedSeconds": 0.4656912935897708,
+  "error": null,
+  "files": [
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-completion9-controller-controls-r1/attempt-r1/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2528,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-completion9-controller-controls-r1/attempt-r1/stderr.log",
+      "sha256": "528b27a7c880ee3f3786d7578f08f700dc6d9a5dee8c1fb5ea91f8d96f5335e5"
+    }
+  ],
+  "finishedAtUTC": "2026-11-29T23:15:03.408868+00:00",
+  "nativeExecutions": 0,
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "returncode": 0,
+  "scope": "15 controller fixture/owned Python child controls on Oracle; no Swift/native product execution",
+  "sourceManifestSHA256": "9f9fb00c654911036fdc8ce90e62cb32ddb8586de85a6d1e58324da18fbb0bea",
+  "timeoutSeconds": 120
+}

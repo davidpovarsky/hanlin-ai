@@ -1,0 +1,172 @@
+{
+  "APIReads": 0,
+  "GitMutations": 0,
+  "allConstantASTsExact": true,
+  "candidateManifestSHA256": "b7ad6555e97fa19267d21f186a9f5a10d6db72d1c983eb571205e7ab97f8a274",
+  "candidateSHA256": "18b8c5c3d0069e49880b794d6fb260426187b3b473132dd979b821680dffafc6",
+  "compilerInvocations": 0,
+  "controls": {
+    "actualFreshSeven": {
+      "bytes": 945,
+      "exitCode": 0,
+      "outerElapsedSeconds": 0.46492729522287846,
+      "pass": 7,
+      "rawStderrSHA256": "b627a411c402b5ca86ce9ad3ae7d99422aa4e308b15590d20d67a74517218782",
+      "receiptPath": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-completion9-controller-controls-r2/attempt-r1/receipt.json",
+      "sha256": "73b66db064c8bdf3af76784cc7704632c16e5b6dc566078da0b9d7e76923ed1c",
+      "timeoutSeconds": 120,
+      "unittestElapsedSeconds": 0.287
+    },
+    "addedMethods": [
+      "test_cleanup_held_for_child_left_by_prior_command",
+      "test_failed_or_unreaped_shutdown_prevents_delete",
+      "test_unreaped_child_receives_only_one_stop_sequence"
+    ],
+    "codeImportedOrExecutedByReviewer": false,
+    "current18Claim": "7 fresh ownership controls plus11 precisely unchanged reconciliation controls reused from the original15; not a new18-method execution",
+    "nativeProductExecutions": 0,
+    "original15BodiesExact": true,
+    "priorActual15": {
+      "pass": 15,
+      "rawStderrSHA256": "528b27a7c880ee3f3786d7578f08f700dc6d9a5dee8c1fb5ea91f8d96f5335e5",
+      "receiptPath": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-completion9-controller-controls-r1/attempt-r1/receipt.json",
+      "sha256": "07f34a29775833f705c9e605d13376861edba0b53a2e9495bd2996b80fae7061",
+      "sourceManifestSHA256": "9f9fb00c654911036fdc8ce90e62cb32ddb8586de85a6d1e58324da18fbb0bea"
+    },
+    "priorThreeInputBytesAndModesVerified": true,
+    "reusedOriginalReconciliationMethods": 11,
+    "sourceManifestSHA256": "cd7ed492a18f3efd12f78e05652a36a57e26cbec6b801a13261ab0a3aa6ce35b",
+    "testSourceSHA256": "0f1764c23f7b3ed48a8caadb8c9293f19beea3df793825a2b6a045723cafb460",
+    "verifiedInputs": [
+      {
+        "bytes": 13059,
+        "mode": 420,
+        "path": "stage/Scripts/CI/Tests/test_studio_completion_acceptance.py",
+        "sha256": "0f1764c23f7b3ed48a8caadb8c9293f19beea3df793825a2b6a045723cafb460"
+      },
+      {
+        "bytes": 27250,
+        "mode": 420,
+        "path": "stage/Scripts/ProductSplit/run_studio_completion_acceptance.py",
+        "sha256": "18b8c5c3d0069e49880b794d6fb260426187b3b473132dd979b821680dffafc6"
+      },
+      {
+        "bytes": 33979,
+        "mode": 420,
+        "path": "stage/Scripts/ProductSplit/paired_extra26.py",
+        "sha256": "b3ec17758b36e12fe329ce47cb08e483d906134c4185f7a64ae4a910a393835a"
+      },
+      {
+        "bytes": 854,
+        "mode": 420,
+        "path": "reuse-qualification.json",
+        "sha256": "d1d391e6ae5a6464d8b9d12a00faf1877314299ba171132bf150483b6a695527"
+      }
+    ]
+  },
+  "findingResolution": [
+    {
+      "detail": "stop_attempted is set before self.stop, and both original stop sites call stop_once. A first stop failure enters the exception path without a second sequence. stopReason uses setdefault so PHASE_TIMEOUT/RESOURCE_FLOOR survives; final childReaped and UNREAPED are explicit. Original SIGINT30/TERM15/KILL10 sequence remains exact.",
+      "id": "F1",
+      "status": "RESOLVED"
+    },
+    {
+      "detail": "cleanup_owned_device polls every recorded own process before each shutdown/delete and again at the end. Any live child holds cleanup. A non-COMPLETED or nonzero shutdown, or raised shutdown error, breaks before delete. Failed/held cleanup sets overall INFRA_ERROR while preserving the distinct native EXECUTED_PASS/result. main returns status only after finally and cleanup.",
+      "id": "F2",
+      "status": "RESOLVED"
+    }
+  ],
+  "freeBeforeBytes": 705720320,
+  "materialBlockers": [],
+  "nativeInvocations": 0,
+  "priorPeer": {
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-completion9-route-r2-independent-review-r1/review.json",
+    "sha256": "cbe20f635faf9459820372d5d2fadcb0bba164c6016b7e262d1c98de285a10bf"
+  },
+  "readerStops": [
+    {
+      "detail": "One read-only batch looked for root-completion9-controller-controls-r2/MANIFEST.json, which does not exist. The actual source-manifest.json and attempt-r1/receipt.json were resolved by listing that one known directory. No tests or candidate source ran.",
+      "kind": "wrong_manifest_location"
+    }
+  ],
+  "remainingLimits": [
+    "Portable controller tests do not establish native Completion9 acceptance.",
+    "No retained actual multi-parameter triple Arguments display was available. The parser still fails closed on unknown or abbreviated native display; all8 full original tuples remain mandatory.",
+    "Source/product/compiler/SDK provenance, actual owned27.2 iPad, real xcresult, exact case/device identity, zero skip and original caps remain required.",
+    "R1 and R2 source packets and their findings remain immutable."
+  ],
+  "reviewer": "w1_review_resume",
+  "schemaVersion": 1,
+  "sealedAtUTC": "2026-11-29T23:36:10.868324+00:00",
+  "status": "PASS_FOCUSED_SUCCESSOR_SOURCE_REVIEW",
+  "subject": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-completion9-native-route-candidate-r3",
+  "unaffected": {
+    "buildSeconds": 3600,
+    "nativeSeconds": 2400,
+    "originalControlBodies": 15,
+    "originalNativeDefinitions": 2,
+    "originalNativeInvocations": 9,
+    "parameterTuples": 8,
+    "sourceHelpers": [
+      "argument_triple",
+      "reconcile",
+      "input_binding"
+    ],
+    "workflowJobMinutes": 210
+  },
+  "verifiedPayloads": [
+    {
+      "bytes": 27250,
+      "mode": 420,
+      "path": "source/Scripts/ProductSplit/run_studio_completion_acceptance.py",
+      "sha256": "18b8c5c3d0069e49880b794d6fb260426187b3b473132dd979b821680dffafc6"
+    },
+    {
+      "bytes": 37428,
+      "mode": 420,
+      "path": "source/.github/workflows/validate-app-split.yml",
+      "sha256": "08244c481ba275be94d1cbd7e58e1c2a1d339cdf218c5c08c905975f7a0485e4"
+    },
+    {
+      "bytes": 36841,
+      "mode": 420,
+      "path": "original-workflow.yml",
+      "sha256": "18630ddbc058c19137efcba19231c0b35d96d21109d559100a3cd6b275fb191b"
+    },
+    {
+      "bytes": 3593,
+      "mode": 420,
+      "path": "workflow.patch",
+      "sha256": "5f3532fab7ae8413961f53ad35e73a80d90676f9400598b33e48be622f329a83"
+    },
+    {
+      "bytes": 1782,
+      "mode": 420,
+      "path": "workflow-whole-inverse.json",
+      "sha256": "fbc4f2a451891d1b279238386eae8615c6530ede2c499d3c69a69ce17824f1df"
+    },
+    {
+      "bytes": 5357,
+      "mode": 420,
+      "path": "r2-to-r3-whole-inverse.json",
+      "sha256": "29b9db8cc56316a093713066735fcf68fa4c031c91af428713728a07c81bbfb8"
+    },
+    {
+      "bytes": 5611,
+      "mode": 420,
+      "path": "r2-to-r3.patch",
+      "sha256": "68609d3d1e328f584f08a0645db2e45b3d2ed113e136f33a6955e13062618947"
+    },
+    {
+      "bytes": 880,
+      "mode": 420,
+      "path": "qualification.json",
+      "sha256": "99ee55d59965b2e1b799676254050228bce41eaa6890054f9baa4b7cd60597e6"
+    }
+  ],
+  "wholeForwardAndInverse": {
+    "exact": true,
+    "operations": 7
+  },
+  "workflowBytesUnchangedFromR2": true
+}

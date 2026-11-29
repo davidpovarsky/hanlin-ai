@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "sourceCommit": "0fd4d64bc35e9436a08f986291e671197b3e4e65",
+  "sourceTree": "15d7722098c3b46b1049247662506372d8c3a590",
+  "parent": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+  "changedPaths": [
+    {
+      "path": ".github/workflows/validate-app-split.yml",
+      "mode": "100644",
+      "bytes": 37428,
+      "sha256": "08244c481ba275be94d1cbd7e58e1c2a1d339cdf218c5c08c905975f7a0485e4",
+      "blob": "c7940a0a9b753a8632af92f758046a191fd24a48"
+    },
+    {
+      "path": "Scripts/CI/Tests/test_studio_completion_acceptance.py",
+      "mode": "100644",
+      "bytes": 13059,
+      "sha256": "0f1764c23f7b3ed48a8caadb8c9293f19beea3df793825a2b6a045723cafb460",
+      "blob": "c623a87beaa8d7a4a35e98216ce6b3cbd1e030dd"
+    },
+    {
+      "path": "Scripts/ProductSplit/run_studio_completion_acceptance.py",
+      "mode": "100644",
+      "bytes": 27250,
+      "sha256": "18b8c5c3d0069e49880b794d6fb260426187b3b473132dd979b821680dffafc6",
+      "blob": "baec5d075fabece200062dbb15acdfad5bd2ff9e"
+    }
+  ],
+  "originalGitInputs": [
+    {
+      "path": ".github/workflows/validate-app-split.yml",
+      "bytes": 36841,
+      "sha256": "18630ddbc058c19137efcba19231c0b35d96d21109d559100a3cd6b275fb191b",
+      "blob": "c7288c09587df1cbbfd43ebc81e37f2ae1ea08b5"
+    },
+    {
+      "path": "Scripts/ProductSplit/paired_extra26.py",
+      "bytes": 33979,
+      "sha256": "b3ec17758b36e12fe329ce47cb08e483d906134c4185f7a64ae4a910a393835a",
+      "blob": "f86d04f5d5a37b971ed0c802b5a3d6d627ae15e6"
+    },
+    {
+      "path": "HanlinMiniAppsTests/MiniAppsStudioProjectTests.swift",
+      "bytes": 8912,
+      "sha256": "7f0fa5b6a37cc5752e0d9231a6db97dcaa9f88df9b0b2c3e3206a889f53da0f7",
+      "blob": "fc2056f2ad0a344595d62f93f212a4a7c77dfe06"
+    },
+    {
+      "path": "HanlinMiniAppsApp/MiniAppsStudioProject.swift",
+      "bytes": 11716,
+      "sha256": "6fb3aef901db5fcb7aa69b58dca00c8f6aba464b06990e25c4eec304e4a70b5b",
+      "blob": "a22688ce220118bc12402fc160aab47cdddec1ee"
+    },
+    {
+      "path": "AI_HLY.xcodeproj/xcshareddata/xcschemes/HanlinMiniApps.xcscheme",
+      "bytes": 3843,
+      "sha256": "45badd3c80274ccba347b3a511b3a1f889b6a0e9e2adfa53198870cc79eaaad7",
+      "blob": "e4941679bbebe2411aed0e716b2d71f923a28d7b"
+    }
+  ],
+  "nativeProductInvocations": 0,
+  "controllerQualification": "7 fresh process-ownership PASS plus11 exact unchanged reconciliation controls reused; prior15 actualPASS retained. Not a fresh18 or native pass."
+}

@@ -1,0 +1,20 @@
+test_a_skipped_argument_does_not_gain_pass_credit (__main__.NativeResultReconciliationControls.test_a_skipped_argument_does_not_gain_pass_credit) ... ok
+test_another_product_or_extra_method_does_not_pass (__main__.NativeResultReconciliationControls.test_another_product_or_extra_method_does_not_pass) ... ok
+test_changed_original_tuple_does_not_pass (__main__.NativeResultReconciliationControls.test_changed_original_tuple_does_not_pass) ... ok
+test_complete_unabbreviated_tuples_preserve_unicode_and_whitespace (__main__.NativeResultReconciliationControls.test_complete_unabbreviated_tuples_preserve_unicode_and_whitespace) ... ok
+test_duplicate_native_argument_identity_does_not_pass (__main__.NativeResultReconciliationControls.test_duplicate_native_argument_identity_does_not_pass) ... ok
+test_exact_fixture_reconciles_two_definitions_nine_invocations (__main__.NativeResultReconciliationControls.test_exact_fixture_reconciles_two_definitions_nine_invocations) ... ok
+test_exit_failure_and_phase_timeout_remain_failures_even_with_pass_nodes (__main__.NativeResultReconciliationControls.test_exit_failure_and_phase_timeout_remain_failures_even_with_pass_nodes) ... ok
+test_missing_argument_does_not_pass (__main__.NativeResultReconciliationControls.test_missing_argument_does_not_pass) ... ok
+test_swift_unicode_escape_is_decoded_without_normalization (__main__.NativeResultReconciliationControls.test_swift_unicode_escape_is_decoded_without_normalization) ... ok
+test_unknown_abbreviated_or_extra_argument_displays_are_rejected (__main__.NativeResultReconciliationControls.test_unknown_abbreviated_or_extra_argument_displays_are_rejected) ... ok
+test_wrong_device_runtime_or_summary_cardinality_is_rejected (__main__.NativeResultReconciliationControls.test_wrong_device_runtime_or_summary_cardinality_is_rejected) ... ok
+test_actual_timeout_stops_and_reaps_only_the_owned_child (__main__.OwnedProcessControls.test_actual_timeout_stops_and_reaps_only_the_owned_child) ... ok
+test_nonzero_exit_is_recorded_without_turning_it_into_success (__main__.OwnedProcessControls.test_nonzero_exit_is_recorded_without_turning_it_into_success) ... ok
+test_spawn_failure_does_not_invent_a_child_pid (__main__.OwnedProcessControls.test_spawn_failure_does_not_invent_a_child_pid) ... ok
+test_success_is_reaped_and_output_path_cannot_be_replayed (__main__.OwnedProcessControls.test_success_is_reaped_and_output_path_cannot_be_replayed) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.299s
+
+OK

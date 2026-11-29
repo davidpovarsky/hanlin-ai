@@ -1,0 +1,12 @@
+test_actual_timeout_stops_and_reaps_only_the_owned_child (__main__.OwnedProcessControls.test_actual_timeout_stops_and_reaps_only_the_owned_child) ... ok
+test_cleanup_held_for_child_left_by_prior_command (__main__.OwnedProcessControls.test_cleanup_held_for_child_left_by_prior_command) ... ok
+test_failed_or_unreaped_shutdown_prevents_delete (__main__.OwnedProcessControls.test_failed_or_unreaped_shutdown_prevents_delete) ... ok
+test_nonzero_exit_is_recorded_without_turning_it_into_success (__main__.OwnedProcessControls.test_nonzero_exit_is_recorded_without_turning_it_into_success) ... ok
+test_spawn_failure_does_not_invent_a_child_pid (__main__.OwnedProcessControls.test_spawn_failure_does_not_invent_a_child_pid) ... ok
+test_success_is_reaped_and_output_path_cannot_be_replayed (__main__.OwnedProcessControls.test_success_is_reaped_and_output_path_cannot_be_replayed) ... ok
+test_unreaped_child_receives_only_one_stop_sequence (__main__.OwnedProcessControls.test_unreaped_child_receives_only_one_stop_sequence) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.287s
+
+OK

@@ -1,0 +1,22 @@
+{
+  "status": "HELD_SOURCE_IMPLEMENTED_NOT_EXECUTED",
+  "newSource": {
+    "path": "source/Scripts/ProductSplit/run_studio_completion_acceptance.py",
+    "bytes": 27250,
+    "sha256": "18b8c5c3d0069e49880b794d6fb260426187b3b473132dd979b821680dffafc6",
+    "mode": 420
+  },
+  "sourceOnly": true,
+  "peerFindingsAddressed": [
+    "F1 one stop sequence only; original stop reason retained; explicit reaped status",
+    "F2 fresh live-child check before every device mutation; failed shutdown prevents delete; overall completion disqualified while native result remains separate"
+  ],
+  "peerReviewSHA256": "cbe20f635faf9459820372d5d2fadcb0bba164c6016b7e262d1c98de285a10bf",
+  "originalDefinitions": 2,
+  "originalInvocations": 9,
+  "originalTupleInvocations": 8,
+  "nativeExecutions": 0,
+  "testsRunHere": 0,
+  "originalBodiesAndOraclesUnchanged": true,
+  "r1Andr2Preserved": true
+}

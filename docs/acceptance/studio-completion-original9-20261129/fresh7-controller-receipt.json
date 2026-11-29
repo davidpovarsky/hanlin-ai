@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "Scripts/CI/Tests/test_studio_completion_acceptance.py",
+    "OwnedProcessControls",
+    "-v"
+  ],
+  "timeoutSeconds": 120,
+  "elapsedSeconds": 0.46492729522287846,
+  "returncode": 0,
+  "error": null,
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "platform": "Linux-6.17.0-1020-oracle-aarch64-with-glibc2.39",
+  "sourceManifestSHA256": "cd7ed492a18f3efd12f78e05652a36a57e26cbec6b801a13261ab0a3aa6ce35b",
+  "sourceBeforeAfterExact": true,
+  "freshControlMethodCount": 7,
+  "reusedUnchangedReconciliationMethodCount": 11,
+  "nativeProductTests": 0,
+  "stdout": {
+    "path": "attempt-r1/stdout.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "path": "attempt-r1/stderr.log",
+    "bytes": 1121,
+    "sha256": "b627a411c402b5ca86ce9ad3ae7d99422aa4e308b15590d20d67a74517218782"
+  }
+}

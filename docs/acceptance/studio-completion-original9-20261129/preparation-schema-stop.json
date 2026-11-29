@@ -1,0 +1,5 @@
+{
+  "output": "{\"oldManifestKeys\": [\"schema\", \"members\", \"scope\", \"testsExecuted\"]}\nTraceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_009d887586124840ad6f57fe6fa5cfca/script.py\", line 12, in <module>\n    for member in oldmf[\"files\"]:\n                  ~~~~~^^^^^^^^^\nKeyError: 'files'",
+  "returncode": 1,
+  "reason": "Actual old source manifest uses members, not files. KeyError before destination creation/source writes/test invocation. Correct only schema accessor."
+}
