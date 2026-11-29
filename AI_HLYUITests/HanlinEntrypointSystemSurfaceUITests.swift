@@ -2857,6 +2857,31 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         try XCTUnwrap(selected, message).tap()
     }
 
+    private func expandInitialShortcutParameters(_ identity: [String: Any]) {
+        guard Date() < deadline, shortcuts.state == .runningForeground,
+              let title = identity["actionDisplayName"] as? String, !title.isEmpty else { return }
+        let editors = shortcuts.otherElements.matching(identifier: "editor")
+        guard editors.count == 1 else { return }
+        let editor = editors.element(boundBy: 0)
+        guard editor.exists else { return }
+        let expectedLabel = "Run , " + title + ",  with , Input"
+        let rows = editor.otherElements.matching(NSPredicate(format: "label == %@", expectedLabel))
+        guard rows.count == 1 else { return }
+        let row = rows.element(boundBy: 0)
+        let actions = row.buttons.matching(
+            NSPredicate(format: "identifier == %@ AND label == %@", "enum", "Action"))
+        let inputs = row.buttons.matching(
+            NSPredicate(format: "identifier == %@ AND label == %@", "textInput", "Input"))
+        let expands = row.buttons.matching(NSPredicate(format: "label == %@", "Expand"))
+        guard actions.count == 1, inputs.count == 1, expands.count == 1 else { return }
+        let expand = expands.element(boundBy: 0)
+        guard row.exists, row.label == expectedLabel,
+              actions.element(boundBy: 0).exists, inputs.element(boundBy: 0).exists,
+              expand.exists, expand.isEnabled, expand.isHittable,
+              shortcuts.state == .runningForeground, Date() < deadline else { return }
+        expand.tap()
+    }
+
     private func runMiniAppShortcut(_ engine: Engine, identity: [String: Any], canPresentUI: Bool) throws {
         try requireSystemApp("shortcuts", identity: identity)
         shortcuts.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
@@ -2876,6 +2901,7 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         try tapShortcutActionEntity(identity,
                 "PRODUCT FAILED: the current installed fixture action is absent from the entity picker.")
         if shortcuts.buttons["Show More"].firstMatch.exists { shortcuts.buttons["Show More"].firstMatch.tap() }
+        else { expandInitialShortcutParameters(identity) }
         try tap(shortcuts.buttons["Input Type"].firstMatch, "Choose the actual typed JSON input mode.")
         try tap(shortcuts.staticTexts["Dictionary or List (JSON)"].firstMatch,
                 "The source-declared Dictionary or List input choice is unavailable.")
@@ -3573,6 +3599,7 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         try tapShortcutActionEntity(identity,
                 "The current NativeScript surface action is missing from the real entity picker.")
         if shortcuts.buttons["Show More"].firstMatch.exists { shortcuts.buttons["Show More"].firstMatch.tap() }
+        else { expandInitialShortcutParameters(identity) }
         try tap(shortcuts.buttons["Input Type"].firstMatch, "Choose the actual dictionary input mode.")
         try tap(shortcuts.staticTexts["Dictionary or List (JSON)"].firstMatch, "Choose typed JSON input.")
         let input = try XCTUnwrap(spec["configuredInput"] as? [String: Any])
@@ -5140,6 +5167,7 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         try tapShortcutActionEntity(identity,
                 "Select the exact current installed action entity.")
         if shortcuts.buttons["Show More"].firstMatch.exists { shortcuts.buttons["Show More"].firstMatch.tap() }
+        else { expandInitialShortcutParameters(identity) }
         try tap(shortcuts.buttons["Input Type"].firstMatch, "Choose the shipping native array mode.")
         try tap(shortcuts.staticTexts[kind.title].firstMatch, "Choose the actual " + kind.title + " enum case.")
         capture(shortcuts, "native-lists-selected-mode")
