@@ -887,7 +887,10 @@ final class HanlinScriptingPlatform {
         let operationID = UUID()
         importOperationID = operationID
         importAttemptID = operationID
+        let diagnostic = MiniAppImportDiagnostic.admitted(sourceURL: sourceURL, importID: operationID)
+        diagnostic?.record(.importPackage, .begin)
         guard let analyzer, let stagingRoot else {
+            diagnostic?.record(.importPackage, .bootstrapUnavailable)
             let message = bootstrapError ?? "Scripting platform is unavailable."
             print("HANLIN_IMPORT_PACKAGE_BOOTSTRAP_GUARD_FAILED: \(message)")
             activity = .failed(message)
@@ -901,22 +904,29 @@ final class HanlinScriptingPlatform {
             let ownedArchive = copyRoot.appending(path: sourceURL.lastPathComponent)
             let accessed = sourceURL.startAccessingSecurityScopedResource()
             defer { if accessed { sourceURL.stopAccessingSecurityScopedResource() } }
-            try FileManager.default.copyItem(at: sourceURL, to: ownedArchive)
+            try MiniAppImportDiagnostic.measure(diagnostic, .archiveCopy) {
+                try FileManager.default.copyItem(at: sourceURL, to: ownedArchive)
+            }
             retainedImportArchive = ownedArchive
             let center = packageCenter
             let result = try await Task.detached(priority: .userInitiated) {
-                let staged = try center.stageAndInspect(
-                    sourceURL: ownedArchive,
-                    stagingParent: stagingRoot
-                )
+                let staged = try MiniAppImportDiagnostic.measure(diagnostic, .stageAndInspect) {
+                    try center.stageAndInspect(
+                        sourceURL: ownedArchive,
+                        stagingParent: stagingRoot
+                    )
+                }
                 do {
-                    return (staged, try analyzer.analyze(staged))
+                    return (staged, try MiniAppImportDiagnostic.measure(diagnostic, .analyze) {
+                        try analyzer.analyze(staged)
+                    })
                 } catch {
                     try? center.discard(staged)
                     throw error
                 }
             }.value
             guard importOperationID == operationID else {
+                diagnostic?.record(.importPackage, .superseded)
                 try? center.discard(result.0)
                 return
             }
@@ -933,14 +943,19 @@ final class HanlinScriptingPlatform {
                         ? "scriptwidget" : "unknown"
                 }
                 do {
-                    checkedReport = try await MiniAppAuthoringService.validate(project: result.0.packageRoot, engine: engine)
+                    diagnostic?.record(.authoringValidate, .begin)
+                    checkedReport = try await MiniAppAuthoringService.validate(project: result.0.packageRoot, engine: engine,
+                                                                              diagnostic: diagnostic)
+                    diagnostic?.record(.authoringValidate, .returned, succeeded: checkedReport?.succeeded)
                 } catch {
+                    diagnostic?.record(.authoringValidate, .error, error: error)
                     checkedReport = .init(engine: engine, operation: "validate", succeeded: false,
                         diagnostics: [.init(code: "AUTHORING_VALIDATION", category: "error",
                             message: error.localizedDescription)])
                 }
             }
             guard importOperationID == operationID else {
+                diagnostic?.record(.importPackage, .superseded)
                 try? center.discard(result.0)
                 return
             }
@@ -949,8 +964,10 @@ final class HanlinScriptingPlatform {
             preview = result.1
             capabilityApprovals = .init(requests: result.1.requestedCapabilities)
             activity = .previewReady
+            diagnostic?.record(.importPackage, .previewReady)
             print("HANLIN_IMPORT_PACKAGE_PREVIEW: canInstall=\(canInstallPreview) entrypoints=\(result.1.entrypoints.count)")
         } catch {
+            diagnostic?.record(.importPackage, .error, error: error)
             guard importOperationID == operationID else { return }
             let message = Self.safeMessage(error)
             print("HANLIN_IMPORT_PACKAGE_CATCH_ERROR: \(message)")

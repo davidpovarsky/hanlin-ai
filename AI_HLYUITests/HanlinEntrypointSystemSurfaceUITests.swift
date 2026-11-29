@@ -5533,6 +5533,14 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         executionTimeAllowance = 420
         deadline = Date().addingTimeInterval(420)
         let runID = UUID().uuidString.lowercased()
+        let previousImportTraceRun = mini.launchEnvironment["HANLIN_MINIAPP_IMPORT_TRACE_RUN_ID"]
+        let previousImportTraceCase = mini.launchEnvironment["HANLIN_MINIAPP_IMPORT_TRACE_CASE"]
+        defer {
+            if engine == .nativescript {
+                mini.launchEnvironment["HANLIN_MINIAPP_IMPORT_TRACE_RUN_ID"] = previousImportTraceRun
+                mini.launchEnvironment["HANLIN_MINIAPP_IMPORT_TRACE_CASE"] = previousImportTraceCase
+            }
+        }
         let documents = try XCTUnwrap(FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first)
         let root = documents.appendingPathComponent("HanlinSystemSurfaceObservation", isDirectory: true)
         let directory = root.appendingPathComponent(runID, isDirectory: true)
@@ -5602,6 +5610,20 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
                         "The new lifecycle pilot requires actual portrait device and Home geometry.")
             mini.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
             mini.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
+            if engine == .nativescript {
+                mini.launchEnvironment["HANLIN_MINIAPP_IMPORT_TRACE_RUN_ID"] = runID
+                mini.launchEnvironment["HANLIN_MINIAPP_IMPORT_TRACE_CASE"] = method
+                let admission: [String: Any] = ["schema": 1, "runID": runID, "testMethod": method,
+                    "category": "MiniAppImportDiagnostic", "scope": "NS_IMPORT_PHASE_OBSERVATION_ONLY"]
+                record["importDiagnosticAdmission"] = admission
+                if let data = try? JSONSerialization.data(withJSONObject: admission, options: [.sortedKeys]),
+                   let text = String(data: data, encoding: .utf8) {
+                    let attachment = XCTAttachment(string: text)
+                    attachment.name = "ns-import-diagnostic-admission"
+                    attachment.lifetime = .keepAlways
+                    add(attachment)
+                }
+            }
             mini.launch()
             try openLiveActivityLifecycleFixture(engine)
             record["ownerProcessID"] = try observedConcurrencyPID("activity-lifecycle-own-process")

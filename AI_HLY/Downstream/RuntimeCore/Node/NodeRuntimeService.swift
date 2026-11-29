@@ -214,8 +214,9 @@ actor NodeRuntimeService {
         return snapshotValue
     }
 
-    func executeJavaScript(_ request: RuntimeExecutionRequest, moduleKind: String? = nil) async throws -> RuntimeExecutionResult {
-        try await executeNodeJob(request, moduleKind: moduleKind)
+    func executeJavaScript(_ request: RuntimeExecutionRequest, moduleKind: String? = nil,
+                           diagnostic: MiniAppImportDiagnostic? = nil) async throws -> RuntimeExecutionResult {
+        try await executeNodeJob(request, moduleKind: moduleKind, diagnostic: diagnostic)
     }
 
     /// Execute the actual entry file as Node's main module, not a synthetic import.
@@ -231,7 +232,8 @@ actor NodeRuntimeService {
     }
 
     private func executeNodeJob(_ request: RuntimeExecutionRequest, moduleKind: String?,
-                                entryPoint: URL? = nil, standardInput: URL? = nil) async throws -> RuntimeExecutionResult {
+                                entryPoint: URL? = nil, standardInput: URL? = nil,
+                                diagnostic: MiniAppImportDiagnostic? = nil) async throws -> RuntimeExecutionResult {
         let operation = RuntimeUserOperation.current
         try operation?.checkInterruption()
         if let operation { userOperations[request.id] = operation }
@@ -246,7 +248,15 @@ actor NodeRuntimeService {
             ?? RuntimePolicy.validatedEnvironment(request.environment)
         let workspace = try fileLayout.validatedWorkspace(request.workspace)
         let resolvedModuleKind = moduleKind ?? Self.inferModuleKind(for: request.source)
-        let host = try await ensureRunning()
+        diagnostic?.record(.nodeHost, .begin, executionID: request.id)
+        let host: RuntimeHostConnection
+        do {
+            host = try await ensureRunning()
+            diagnostic?.record(.nodeHost, .returned, executionID: request.id)
+        } catch {
+            diagnostic?.record(.nodeHost, .error, executionID: request.id, error: error)
+            throw error
+        }
         snapshotValue.state = .executing
         snapshotValue.activeExecutionCount += 1
         defer {
@@ -274,15 +284,26 @@ actor NodeRuntimeService {
             try operation?.checkInterruption()
             try Task.checkCancellation()
             var job: RuntimeJobSnapshot
+            diagnostic?.record(.nodeSubmission, .begin, executionID: request.id)
             do {
-                attemptedSubmission = true
-                job = try await host.decode(RuntimeJobSnapshot.self, path: "/v1/executions", method: "POST", body: input.controlBody)
-            } catch let error as URLError where [.timedOut, .networkConnectionLost].contains(error.code) {
-                // Recover observation of the same ID; never repeat the source after an ambiguous POST.
-                job = try await observeJob(RuntimeJobSnapshot.self, host: host, path: "/v1/executions/\(request.id.uuidString.lowercased())")
+                do {
+                    attemptedSubmission = true
+                    job = try await host.decode(RuntimeJobSnapshot.self, path: "/v1/executions", method: "POST", body: input.controlBody)
+                } catch let error as URLError where [.timedOut, .networkConnectionLost].contains(error.code) {
+                    diagnostic?.record(.nodeSubmission, .ambiguousSubmission, executionID: request.id, error: error)
+                    // Recover observation of the same ID; never repeat the source after an ambiguous POST.
+                    job = try await observeJob(RuntimeJobSnapshot.self, host: host, path: "/v1/executions/\(request.id.uuidString.lowercased())")
+                }
+                diagnostic?.record(.nodeSubmission, .returned, executionID: request.id,
+                                   observedExecutionID: job.executionID)
+            } catch {
+                diagnostic?.record(.nodeSubmission, .error, executionID: request.id, error: error)
+                throw error
             }
             var delayMilliseconds = 25
             var lastProgress = ""
+            var diagnosticSnapshotCount = 0
+            var lastDiagnosticProgress = ""
             while true {
                 if let reason = operation?.snapshot.reason {
                     await interruptExecution(id: request.id, reason: reason)
@@ -291,6 +312,15 @@ actor NodeRuntimeService {
                 try Task.checkCancellation()
                 operation?.recordJobOutput(id: request.id, stdout: job.stdoutBytes, stderr: job.stderrBytes)
                 let progress = "\(job.state.rawValue):\(job.stdoutBytes):\(job.stderrBytes)"
+                // Observe only values fetched by this original loop; never fetch for diagnostics.
+                if let diagnostic, diagnosticSnapshotCount < 16, progress != lastDiagnosticProgress {
+                    diagnosticSnapshotCount += 1
+                    lastDiagnosticProgress = progress
+                    diagnostic.record(.nodeObservation, .snapshot, executionID: request.id,
+                        observedExecutionID: job.executionID, jobState: job.state,
+                        stdoutBytes: job.stdoutBytes, stderrBytes: job.stderrBytes,
+                        snapshotIndex: diagnosticSnapshotCount)
+                }
                 if progress != lastProgress, let observer = RuntimeJobProgress.reporter {
                     await observer(job)
                     lastProgress = progress
@@ -683,17 +713,20 @@ actor NodeRuntimeService {
         return try await runMiniAppAuthoring(RuntimeJSONValue.self, body: body, workspace: workspace)
     }
 
-    func authorMiniApp(operation: String, engine: String, project: URL) async throws -> HanlinMiniAppAuthoringReport {
+    func authorMiniApp(operation: String, engine: String, project: URL,
+                       diagnostic: MiniAppImportDiagnostic? = nil) async throws -> HanlinMiniAppAuthoringReport {
         let workspace = try fileLayout.validatedWorkspace(project)
         return try await runMiniAppAuthoring(HanlinMiniAppAuthoringReport.self,
             body: ["operation": operation, "engine": engine, "projectRoot": workspace.path],
-            workspace: workspace)
+            workspace: workspace, diagnostic: diagnostic)
     }
 
     private func runMiniAppAuthoring<T: Decodable & Sendable>(
-        _ type: T.Type, body: [String: Any], workspace: URL
+        _ type: T.Type, body: [String: Any], workspace: URL, diagnostic: MiniAppImportDiagnostic? = nil
     ) async throws -> T {
-        let hostRoot = try prepareHostRuntime()
+        let hostRoot = try MiniAppImportDiagnostic.measure(diagnostic, .hostResources) {
+            try prepareHostRuntime()
+        }
         let module = hostRoot.appending(path: "miniapp-authoring.mjs")
         let sdk = hostRoot.appending(path: "MiniAppSDK", directoryHint: .isDirectory)
         let id = UUID()
@@ -707,12 +740,24 @@ actor NodeRuntimeService {
         process.exitCode = receipt.succeeded === false ? 1 : 0;
         export default receipt;
         """
-        let result = try await executeJavaScript(.init(id: id, source: source, workspace: workspace), moduleKind: "esm")
+        diagnostic?.record(.nodeExecution, .begin, executionID: id)
+        let result: RuntimeExecutionResult
+        do {
+            result = try await executeJavaScript(.init(id: id, source: source, workspace: workspace), moduleKind: "esm",
+                                                 diagnostic: diagnostic)
+            diagnostic?.record(.nodeExecution, .returned, executionID: id,
+                exitCode: result.exitCode, exitCodePresent: result.exitCode != nil, wasCancelled: result.wasCancelled)
+        } catch {
+            diagnostic?.record(.nodeExecution, .error, executionID: id, error: error)
+            throw error
+        }
         if result.wasCancelled { throw CancellationError() }
         guard let value = result.value else {
             throw RuntimeCoreError.runtimeFailure("MiniApp authoring job \(id) failed. Full output is retained. \(result.stderr)")
         }
-        return try JSONDecoder().decode(type, from: JSONEncoder().encode(value))
+        return try MiniAppImportDiagnostic.measure(diagnostic, .decodeReport) {
+            try JSONDecoder().decode(type, from: JSONEncoder().encode(value))
+        }
     }
 
     func currentConnection() async throws -> RuntimeHostConnection {

@@ -1,5 +1,6 @@
 import Foundation
 import HanlinPlatformContracts
+import OSLog
 import ZIPFoundation
 
 /// One authoring route for agent tools and import preflight. The original Node compiler
@@ -67,8 +68,10 @@ enum MiniAppAuthoringService {
         try await AppRuntimeCore.shared.node.miniAppSDK(engine: engine, resource: resource)
     }
 
-    static func validate(project: URL, engine: String) async throws -> HanlinMiniAppAuthoringReport {
-        try await AppRuntimeCore.shared.node.authorMiniApp(operation: "validate", engine: engine, project: project)
+    static func validate(project: URL, engine: String,
+                         diagnostic: MiniAppImportDiagnostic? = nil) async throws -> HanlinMiniAppAuthoringReport {
+        try await AppRuntimeCore.shared.node.authorMiniApp(operation: "validate", engine: engine, project: project,
+                                                         diagnostic: diagnostic)
     }
 
     static func build(project: URL, engine: String, archive: URL? = nil) async throws -> HanlinMiniAppAuthoringReport {
@@ -84,5 +87,112 @@ enum MiniAppAuthoringService {
         try FileManager.default.createDirectory(at: destination.deletingLastPathComponent(), withIntermediateDirectories: true)
         try FileManager.default.zipItem(at: prepared, to: destination, shouldKeepParent: false)
         return report.withArchive(at: destination.path)
+    }
+}
+
+/// Finite, opt-in diagnostics for one original NativeScript lifecycle import.
+/// Explicit context passing prevents a retained Node task inheriting a test identity.
+struct MiniAppImportDiagnostic: Sendable {
+    enum Phase: String, Sendable {
+        case importPackage = "import"
+        case archiveCopy = "archive-copy"
+        case stageAndInspect = "stage-and-inspect"
+        case analyze = "analyze"
+        case authoringValidate = "authoring-validate"
+        case hostResources = "host-resources"
+        case nodeExecution = "node-execution"
+        case nodeHost = "node-host"
+        case nodeSubmission = "node-submission"
+        case nodeObservation = "node-observation"
+        case decodeReport = "decode-report"
+    }
+
+    enum Event: String, Sendable {
+        case begin, returned, error, superseded, snapshot
+        case ambiguousSubmission = "ambiguous-submission"
+        case bootstrapUnavailable = "bootstrap-unavailable"
+        case previewReady = "preview-ready"
+    }
+
+    private let runID: String
+    private let importID: String
+    private let startedAt: TimeInterval
+    private static let testMethod = "testNativeScriptLiveActivityLifecycleKeepsTwoActualIDsAndSystemViewsIndependent"
+    private static let logger = Logger(subsystem: "com.itorah.hanlinminiapps", category: "MiniAppImportDiagnostic")
+
+    private init(runID: String, importID: UUID) {
+        self.runID = runID
+        self.importID = importID.uuidString.lowercased()
+        self.startedAt = ProcessInfo.processInfo.systemUptime
+    }
+
+    static func admitted(sourceURL: URL, importID: UUID) -> Self? {
+        #if DEBUG || HANLIN_TESTING
+        let environment = ProcessInfo.processInfo.environment
+        guard Bundle.main.bundleIdentifier == "com.itorah.hanlinminiapps",
+              sourceURL.lastPathComponent == "LiveActivityLifecycleNativeScript.hanlinNativeScript",
+              environment["HANLIN_MINIAPP_IMPORT_TRACE_CASE"] == testMethod,
+              let value = environment["HANLIN_MINIAPP_IMPORT_TRACE_RUN_ID"],
+              let uuid = UUID(uuidString: value), uuid.uuidString.lowercased() == value else { return nil }
+        return Self(runID: value, importID: importID)
+        #else
+        return nil
+        #endif
+    }
+
+    /// A returned event means that this call returned, not that import or execution succeeded.
+    func record(_ phase: Phase, _ event: Event, executionID: UUID? = nil,
+                exitCode: Int? = nil, exitCodePresent: Bool? = nil, wasCancelled: Bool? = nil,
+                succeeded: Bool? = nil, error: (any Error)? = nil,
+                observedExecutionID: UUID? = nil, jobState: RuntimeJobState? = nil,
+                stdoutBytes: Int64? = nil, stderrBytes: Int64? = nil, snapshotIndex: Int? = nil) {
+        #if DEBUG || HANLIN_TESTING
+        struct Row: Encodable {
+            let schema: Int
+            let runID: String
+            let importID: String
+            let testMethod: String
+            let pid: Int32
+            let observedAt: TimeInterval
+            let elapsed: TimeInterval
+            let phase: String
+            let event: String
+            let executionID: String?
+            let exitCode: Int?
+            let exitCodePresent: Bool?
+            let wasCancelled: Bool?
+            let succeeded: Bool?
+            let errorType: String?
+            let observedExecutionID: String?
+            let jobState: String?
+            let stdoutBytes: Int64?
+            let stderrBytes: Int64?
+            let snapshotIndex: Int?
+        }
+        let row = Row(schema: 1, runID: runID, importID: importID, testMethod: Self.testMethod,
+            pid: ProcessInfo.processInfo.processIdentifier, observedAt: Date().timeIntervalSince1970,
+            elapsed: ProcessInfo.processInfo.systemUptime - startedAt, phase: phase.rawValue,
+            event: event.rawValue, executionID: executionID?.uuidString.lowercased(),
+            exitCode: exitCode, exitCodePresent: exitCodePresent, wasCancelled: wasCancelled,
+            succeeded: succeeded, errorType: error.map { String(String(reflecting: type(of: $0)).prefix(160)) },
+            observedExecutionID: observedExecutionID?.uuidString.lowercased(), jobState: jobState?.rawValue,
+            stdoutBytes: stdoutBytes, stderrBytes: stderrBytes, snapshotIndex: snapshotIndex)
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys]
+        guard let data = try? encoder.encode(row), let text = String(data: data, encoding: .utf8) else { return }
+        Self.logger.notice("miniapp.import.diagnostic \(text, privacy: .public)")
+        #endif
+    }
+
+    static func measure<T>(_ diagnostic: Self?, _ phase: Phase, _ body: () throws -> T) rethrows -> T {
+        diagnostic?.record(phase, .begin)
+        do {
+            let value = try body()
+            diagnostic?.record(phase, .returned)
+            return value
+        } catch {
+            diagnostic?.record(phase, .error, error: error)
+            throw error
+        }
     }
 }

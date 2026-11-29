@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "sourceMutations": 0,
+  "compilerOrTests": 0,
+  "readonlyPreparationStops": [
+    {
+      "error": "KeyError: old",
+      "reason": "R1 exact edit list includes an explicit append operation; reader initially assumed replacement-only schema."
+    },
+    {
+      "error": "AttributeError: list object has no attribute get",
+      "reason": "UI preservation is a list of225 member records, not a dictionary."
+    }
+  ],
+  "resolution": "Read actual formats; handle append with exact end-suffix inverse and list records without changing frozen source or evidence."
+}
