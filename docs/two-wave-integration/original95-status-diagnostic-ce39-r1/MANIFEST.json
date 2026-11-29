@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "base": "ce39fe41fb88078111b76bf3e68660efb8dae2c3",
+  "sourcePath": "Scripts/CI/IntegrationValidation/run_original_native.py",
+  "sourceSHA256": "3396132984e7f6edaf15426c720c9dc3a0315bac30b2fdbf2c139f2ae9eb002f",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 903,
+      "sha256": "472e8db7988b33ccbd6805db4b79b1af9996303ae97e939346bd6ad39ff1e89b"
+    },
+    {
+      "path": "exception-path-checks.json",
+      "bytes": 1591,
+      "sha256": "584b619c0649df78e677f0fb5f90d58d98eea546328716643b09ea4d65e9a7df"
+    },
+    {
+      "path": "frozen-candidate-packet.tar.gz",
+      "bytes": 30199,
+      "sha256": "13df479f6a7e24a4be7ccdee05dbce70583548440e548f61b724e2bd8f506337"
+    },
+    {
+      "path": "readonly-preparation-stop.json",
+      "bytes": 17208,
+      "sha256": "1b53d6c7ea79a83ee62e15f5080b9af8facd2f75d944e41a3b9a7ccbd5512293"
+    },
+    {
+      "path": "root-source-review.json",
+      "bytes": 1081,
+      "sha256": "eaf495147823cd572bd13a86ab255515d4ec3e5c347c62fc79141fbb7c611966"
+    }
+  ],
+  "nativeExecution": false,
+  "knownFailureCause": "UNKNOWN"
+}

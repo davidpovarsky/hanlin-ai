@@ -468,7 +468,32 @@ class Runner:
     def source_snapshot(self):
         head = self.read(["git", "rev-parse", "HEAD"]).decode().strip()
         require(head == os.environ["GITHUB_SHA"], "Checkout differs from the dispatched source")
-        status = self.read(["git", "status", "--porcelain", "--untracked-files=all"]).decode()
+        status_started_at = now()
+        status_started = time.monotonic()
+        try:
+            status = self.read(["git", "status", "--porcelain", "--untracked-files=all"]).decode()
+        except subprocess.TimeoutExpired as error:
+            # Preserve the original failed read, not a replacement status observation.
+            observation = {"schema": 1, "command": error.cmd, "cwd": str(self.root),
+                           "sourceBoundary": "after" if "sourceBefore" in self.data else "before",
+                           "requestedTimeoutSeconds": 20, "effectiveTimeoutSeconds": error.timeout,
+                           "startedAt": status_started_at, "finishedAt": now(),
+                           "readElapsedSeconds": time.monotonic() - status_started}
+            self.data["sourceStatusTimeout"] = observation
+            try:
+                for name, value in (("stdout", error.output), ("stderr", error.stderr)):
+                    stream = {"available": value is not None, "retained": False}
+                    observation[name] = stream
+                    if value is not None:
+                        path = self.proof / ("source-status-timeout." + name + ".log")
+                        stream.update(path=str(path), bytes=len(value), sha256=sha_bytes(value))
+                        path.write_bytes(value)
+                        stream["retained"] = True
+                self.save()
+            except Exception as observation_error:
+                # Diagnostic retention must not replace the original TimeoutExpired.
+                observation["retentionErrorType"] = type(observation_error).__name__
+            raise
         require(status == "", "Source checkout is dirty")
         trees = {path: self.read(["git", "rev-parse", "HEAD:" + path]).decode().strip()
                  for path in self.contract["sourceTrees"]}

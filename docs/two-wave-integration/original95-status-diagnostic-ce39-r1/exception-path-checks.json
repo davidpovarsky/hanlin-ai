@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "sourceSHA256": "3396132984e7f6edaf15426c720c9dc3a0315bac30b2fdbf2c139f2ae9eb002f",
+  "checks": [
+    {
+      "case": "before-unavailable",
+      "status": "PASS",
+      "sameTimeoutObjectReraised": true,
+      "originalReadCallsOnly": true,
+      "streamAvailabilityNotInvented": true,
+      "injectedRetentionFault": null
+    },
+    {
+      "case": "after-empty",
+      "status": "PASS",
+      "sameTimeoutObjectReraised": true,
+      "originalReadCallsOnly": true,
+      "streamAvailabilityNotInvented": true,
+      "injectedRetentionFault": null
+    },
+    {
+      "case": "after-partial",
+      "status": "PASS",
+      "sameTimeoutObjectReraised": true,
+      "originalReadCallsOnly": true,
+      "streamAvailabilityNotInvented": true,
+      "injectedRetentionFault": null
+    },
+    {
+      "case": "retention-path-failure",
+      "status": "PASS",
+      "sameTimeoutObjectReraised": true,
+      "originalReadCallsOnly": true,
+      "streamAvailabilityNotInvented": false,
+      "injectedRetentionFault": "path"
+    },
+    {
+      "case": "retention-save-failure",
+      "status": "PASS",
+      "sameTimeoutObjectReraised": true,
+      "originalReadCallsOnly": true,
+      "streamAvailabilityNotInvented": false,
+      "injectedRetentionFault": "save"
+    },
+    {
+      "case": "completed-dirty-source-remains-rejected",
+      "status": "PASS",
+      "originalReadCallsOnly": true
+    }
+  ],
+  "scope": "Only actual candidate method compiled from AST with injected read results. No Git status rerun, native command or full controller import."
+}
