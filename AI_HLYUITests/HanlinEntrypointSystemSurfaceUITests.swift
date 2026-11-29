@@ -213,7 +213,60 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         try require(screen.width > 0 && screen.height > 0 &&
                     [screen.minX, screen.minY, screen.width, screen.height].allSatisfy { $0.isFinite },
                     "The actual system screen has no finite observation frame.")
-        let snapshot = try app.snapshot()
+        // The retained full AX for this destination contains a Customize
+        // navigation bar in a different window from app.snapshot()'s root.
+        // Resolve that exact current public window; retain the full AX above.
+        let snapshot: any XCUIElementSnapshot
+        var snapshotRoot: [String: Any] = [
+            "scope": "Application snapshot",
+            "pathOrigin": "The snapshot root; paths are relative to this root"
+        ]
+        if bundle == "com.apple.springboard" &&
+            (label == "appearance-customize-baseline" || label == "appearance-customize-readback") {
+            let bindingStartedAt = widgetStateTimestamp()
+            let windows = app.windows.containing(.navigationBar, identifier: "Customize")
+            try require(windows.count == 1,
+                        "The actual Customize destination has no unique owning native window.")
+            let window = windows.element
+            let navigation = window.navigationBars.matching(identifier: "Customize")
+            try require(navigation.count == 1,
+                        "The actual Customize window has no unique native navigation identity.")
+            let windowSnapshot = try window.snapshot()
+            let navigationSnapshot = try navigation.element.snapshot()
+            let windowFrame = windowSnapshot.frame
+            let navigationFrame = navigationSnapshot.frame
+            try require(windowSnapshot.elementType == .window &&
+                        navigationSnapshot.elementType == .navigationBar &&
+                        navigationSnapshot.identifier == "Customize" &&
+                        [windowFrame.minX, windowFrame.minY, windowFrame.width, windowFrame.height,
+                         navigationFrame.minX, navigationFrame.minY,
+                         navigationFrame.width, navigationFrame.height].allSatisfy { $0.isFinite } &&
+                        windowFrame.width > 0 && windowFrame.height > 0 &&
+                        navigationFrame.width > 0 && navigationFrame.height > 0 &&
+                        screen.contains(windowFrame) && windowFrame.contains(navigationFrame),
+                        "The actual Customize navigation identity is outside its native window.")
+            let currentPID = try studioObservedPID(app)
+            let bindingFinishedAt = widgetStateTimestamp()
+            try require(Date() < deadline && app.state == .runningForeground &&
+                        currentPID == processID && windows.count == 1 && navigation.count == 1 &&
+                        window.exists && window.frame == windowFrame,
+                        "The actual Customize window changed during its bounded observation.")
+            snapshot = windowSnapshot
+            snapshotRoot = [
+                "scope": "Current public Window containing the unique Customize navigation bar",
+                "pathOrigin": "The selected Window snapshot; paths are relative to that window",
+                "bundleIdentifier": bundle, "processID": currentPID,
+                "bindingStartedAt": bindingStartedAt, "bindingFinishedAt": bindingFinishedAt,
+                "windowCount": 1, "navigationCount": 1,
+                "windowType": windowSnapshot.elementType.rawValue,
+                "windowFrame": widgetStateFrame(windowFrame),
+                "navigationType": navigationSnapshot.elementType.rawValue,
+                "navigationIdentifier": navigationSnapshot.identifier,
+                "navigationFrame": widgetStateFrame(navigationFrame)
+            ]
+        } else {
+            snapshot = try app.snapshot()
+        }
         var pending: [(any XCUIElementSnapshot, [Int], [[String: Any]])] = [(snapshot, [], [])]
         var nodes: [AppearanceNativeNode] = []
         while let (node, path, ancestors) = pending.popLast() {
@@ -261,7 +314,8 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
             "processIdentityCaptureStartedAt": identityCaptureStartedAt,
             "processIdentityCaptureFinishedAt": identityCaptureFinishedAt,
             "uptime": ProcessInfo.processInfo.systemUptime, "orientation": widgetFamilyOrientationName(),
-            "screenFrame": widgetStateFrame(screen), "nodes": nodes.map { appearanceNodeJSON($0) },
+            "screenFrame": widgetStateFrame(screen), "snapshotRoot": snapshotRoot,
+            "nodes": nodes.map { appearanceNodeJSON($0) },
             "interpretation": "Raw native AX attributes; no element-type, mode or appearance outcome is inferred"]
         let data = try JSONSerialization.data(withJSONObject: body, options: [.prettyPrinted, .sortedKeys])
         try require(data.count <= 2 * 1024 * 1024,
@@ -275,7 +329,8 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         captures.append(["attachmentLabel": label, "bundleIdentifier": bundle, "processID": processID,
                          "nodeCount": nodes.count, "observedAt": widgetStateTimestamp(),
                          "processIdentityCaptureStartedAt": identityCaptureStartedAt,
-                         "processIdentityCaptureFinishedAt": identityCaptureFinishedAt])
+                         "processIdentityCaptureFinishedAt": identityCaptureFinishedAt,
+                         "snapshotRoot": snapshotRoot])
         record["nativeObservations"] = captures
         try checkpoint("observed-" + label)
         return observation
