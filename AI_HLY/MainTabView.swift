@@ -53,7 +53,9 @@ struct MainTabView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background {
             HanlinRootContentIdentityProbe()
-                .ignoresSafeArea(.container)
+                // Measure the scene independently of the keyboard; only this
+                // background probe extends underneath it. Chat keeps its avoidance.
+                .ignoresSafeArea(.all)
         }
         .fullScreenCover(item: $modal) { destination in
             switch destination {
