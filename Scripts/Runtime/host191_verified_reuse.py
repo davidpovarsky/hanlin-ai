@@ -390,6 +390,89 @@ def current_admission(reader, original, metadata, archive):
             "validatorSources": original["validatorSources"]}
 
 
+def sdk_installation_roots():
+    """Bind installation locations to original commands and this exact owner role."""
+    prior_name = "app-split-evidence/composition-prepare.receipt.json"
+    prior = json.loads(checked(original_file(prior_name), PINS[prior_name]))
+    old_root = "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46291525373-1/current-producer"
+    for engine in ("expo", "nativescript"):
+        argv = ["node", "Scripts/MiniApps/install-tooling.mjs",
+                "--engine=" + engine, "--ignore-scripts"]
+        commands = [row for row in prior["commands"] if row["argv"] == argv]
+        require(len(commands) == 1 and commands[0]["cwd"] == old_root
+                and commands[0]["exitCode"] == 0 and commands[0]["closed"] is True
+                and commands[0]["signals"] == [],
+                "Original exact npm producer/root/closure differs")
+    run_id, attempt = os.environ["GITHUB_RUN_ID"], os.environ["GITHUB_RUN_ATTEMPT"]
+    require(all(value.isascii() and value.isdecimal() and int(value) > 0
+                for value in (run_id, attempt)) and run_id != ORIGIN["runID"],
+            "Fresh actual run/attempt identity required for SDK relocation")
+    temporary = physical(Path(os.environ["RUNNER_TEMP"]))
+    producer = physical(temporary / ("hanlin-sdk-mini-composition-" + run_id + "-" + attempt)
+                        / "current-producer")
+    workspace = physical(Path(os.environ["GITHUB_WORKSPACE"]))
+    require(ROOT in (producer, workspace) and producer.is_dir(),
+            "Current SDK producer must be the original controller's physical run role")
+    return {"originalProducer": old_root, "currentProducer": str(producer),
+            "originalRunID": ORIGIN["runID"], "originalRunAttempt": ORIGIN["runAttempt"],
+            "currentRunID": run_id, "currentRunAttempt": attempt}
+
+
+def same_sdk_after_installation_relocation(reader, original, current, roots):
+    """Only two authenticated npm --prefix operands are location provenance."""
+    require(set(original["engines"]) == set(current["engines"])
+            == {"expo", "nativescript", "scriptwidget"},
+            "The exact original three SDK engines are required")
+    before = copy.deepcopy(original)
+    relocations = []
+    for engine, folder in (("expo", "Expo"), ("nativescript", "NativeScript")):
+        old_prefix = roots["originalProducer"] + "/Scripts/" + folder
+        new_prefix = roots["currentProducer"] + "/Scripts/" + folder
+        for prefix in (old_prefix, new_prefix):
+            value = PurePosixPath(prefix)
+            require(value.is_absolute() and str(value) == prefix
+                    and ".." not in value.parts,
+                    "Installation prefix must be an exact canonical absolute path")
+        expected = ["npm", "ci", "--ignore-scripts", "--no-audit", "--no-fund", "--prefix"]
+        old_command = original["engines"][engine]["installation"]["command"]
+        new_command = current["engines"][engine]["installation"]["command"]
+        require(old_prefix != new_prefix and old_command == expected + [old_prefix]
+                and new_command == expected + [new_prefix],
+                "Only the exact original/current npm installation prefix may relocate")
+        # Comparison-only copy. The two raw manifests and shipping bytes are never rewritten.
+        before["engines"][engine]["installation"]["command"] = list(new_command)
+        relocations.append({"engine": engine, "field": "installation.command[6]",
+                            "original": old_prefix, "current": new_prefix})
+    changes = same_sdk_inputs(reader, before, current)
+    return {"documentationChanges": changes, "installationRelocations": relocations,
+            "allOtherContractFieldsUnchanged": True}
+
+
+def retain_sdk_manifest_pair(old_bytes, current_bytes):
+    """Retain raw complete objects before either contract comparison can refuse."""
+    old_pin = {"bytes": 5272483,
+               "sha256": "80204c5b4041bbcb1529cb2178fc402a4bc3f124ebf8649ee62bc79154deba57"}
+    require(len(old_bytes) == old_pin["bytes"]
+            and hashlib.sha256(old_bytes).hexdigest() == old_pin["sha256"]
+            and len(current_bytes) <= 16 * 1024**2,
+            "Whole original/current SDK manifests must be bounded and authenticated")
+    destination = physical(Path(os.environ["SPLIT_EVIDENCE"]) / "host191-sdk-comparison")
+    require(not destination.exists() and not destination.is_symlink(),
+            "SDK comparison evidence must be create-only")
+    files = {}
+    for role, data in (("original", old_bytes), ("current", current_bytes)):
+        name = role + ".miniapp-sdk.original.json"
+        files[role] = {"name": name, **create(destination / name, data)}
+    observation = {"schemaVersion": 1, "status": "RAW_INPUTS_RETAINED_NOT_ADMITTED",
+                   "files": files, "originalHostRunID": ORIGIN["runID"],
+                   "currentRunID": os.environ["GITHUB_RUN_ID"],
+                   "currentRunAttempt": os.environ["GITHUB_RUN_ATTEMPT"],
+                   "comparisonOnly": True, "historicalEvidenceRewritten": False}
+    pin = create(destination / "observation.json",
+                 (json.dumps(observation, sort_keys=True, indent=2) + "\n").encode())
+    return {"receipt": pin, **observation}
+
+
 def stage_members(stage, manifest):
     stage = physical(stage)
     expected = {row["path"]: {"bytes": row["bytes"], "sha256": row["sha256"]}
@@ -417,12 +500,17 @@ def stage_members(stage, manifest):
 
 def repack_current_sdk(reader, old_archive, output, stage):
     """Original non-SDK payload plus genuine current SDK; no source metadata invention."""
-    manifest = json.loads(checked(stage / "miniapp-sdk.json",
-                                  reference(stage / "miniapp-sdk.json", 16 * 1024**2)))
+    current_manifest_bytes = checked(stage / "miniapp-sdk.json",
+                                     reference(stage / "miniapp-sdk.json", 16 * 1024**2))
+    manifest = json.loads(current_manifest_bytes)
     files = stage_members(stage, manifest)
     with zipfile.ZipFile(old_archive) as previous:
-        old_sdk = json.loads(previous.read("MiniAppSDK/miniapp-sdk.json"))
-        changed_documents = same_sdk_inputs(reader, old_sdk, manifest)
+        old_manifest_bytes = previous.read("MiniAppSDK/miniapp-sdk.json")
+        observation = retain_sdk_manifest_pair(old_manifest_bytes, current_manifest_bytes)
+        old_sdk = json.loads(old_manifest_bytes)
+        roots = sdk_installation_roots()
+        comparison = same_sdk_after_installation_relocation(reader, old_sdk, manifest, roots)
+        changed_documents = comparison["documentationChanges"]
         non_sdk = reader.zip_payload(previous)
         require(not output.exists(), "Fresh current packed Host destination required")
         output.parent.mkdir(parents=True, exist_ok=True)
@@ -470,11 +558,14 @@ def repack_current_sdk(reader, old_archive, output, stage):
                     "Repacking changed an original non-SDK module/dependency byte")
             require(json.loads(current.read("MiniAppSDK/miniapp-sdk.json")) == manifest,
                     "Current SDK manifest differs from the original staging output")
-            same_sdk_inputs(reader, old_sdk, manifest)
+            require(same_sdk_after_installation_relocation(reader, old_sdk, manifest, roots)
+                    == comparison, "SDK relocation proof changed during repacking")
     require(stage_members(stage, manifest) == files, "Staged SDK changed during repacking")
     return {"originalArchive": PINS["runtime-host/RuntimeHostResources.zip"],
             "currentArchive": reference(output), "stagedSDK": files["miniapp-sdk.json"],
             "stagedSDKBytes": sum(row["bytes"] for row in files.values()),
+            "sdkContractObservation": observation,
+            "installationProvenance": {"roots": roots, **comparison},
             "nonSDKPayload": non_sdk, "documentationChanges": changed_documents,
             "documentationPolicy": sorted(reader.DOCUMENTATION_DRIFT),
             "originalSameSDKValidatorUsed": True}
@@ -600,9 +691,32 @@ def verify(metadata_path):
         old_payload = reader.zip_payload(before)
         require(reader.zip_payload(after) == old_payload == result["repacking"]["nonSDKPayload"],
                 "A current non-SDK dependency/module differs from the tested original")
-        old_sdk = json.loads(before.read("MiniAppSDK/miniapp-sdk.json"))
-        new_sdk = json.loads(after.read("MiniAppSDK/miniapp-sdk.json"))
-        changes = same_sdk_inputs(reader, old_sdk, new_sdk)
+        old_bytes = before.read("MiniAppSDK/miniapp-sdk.json")
+        new_bytes = after.read("MiniAppSDK/miniapp-sdk.json")
+        old_sdk, new_sdk = json.loads(old_bytes), json.loads(new_bytes)
+        held = result["repacking"]["sdkContractObservation"]
+        comparison_root = physical(Path(os.environ["SPLIT_EVIDENCE"]) / "host191-sdk-comparison")
+        observation = json.loads(checked(comparison_root / "observation.json", held["receipt"]))
+        require({key: value for key, value in held.items() if key != "receipt"} == observation
+                and observation["schemaVersion"] == 1
+                and observation["status"] == "RAW_INPUTS_RETAINED_NOT_ADMITTED"
+                and set(observation["files"]) == {"original", "current"}
+                and observation["originalHostRunID"] == ORIGIN["runID"]
+                and observation["currentRunID"] == os.environ["GITHUB_RUN_ID"]
+                and observation["currentRunAttempt"] == os.environ["GITHUB_RUN_ATTEMPT"]
+                and observation["comparisonOnly"] is True
+                and observation["historicalEvidenceRewritten"] is False,
+                "Raw SDK comparison custody differs")
+        for role, data in (("original", old_bytes), ("current", new_bytes)):
+            pin = observation["files"][role]
+            require(pin["name"] == role + ".miniapp-sdk.original.json"
+                    and checked(comparison_root / pin["name"], pin) == data,
+                    "Raw old/current SDK object differs from its authenticated archive")
+        roots = sdk_installation_roots()
+        comparison = same_sdk_after_installation_relocation(reader, old_sdk, new_sdk, roots)
+        require(result["repacking"]["installationProvenance"] == {"roots": roots, **comparison},
+                "Exact installation provenance proof differs")
+        changes = comparison["documentationChanges"]
     require(result["status"] == STATUS and result["origin"] == ORIGIN
             and result["originalOverallStatus"] == "FAIL"
             and result["originalHostStatus"] == "EXECUTED_PASS"
