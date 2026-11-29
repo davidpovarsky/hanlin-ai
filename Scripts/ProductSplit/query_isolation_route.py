@@ -58,6 +58,9 @@ COLLISIONS = {
     "Scripts/NativeScript/node_modules/@nativescript/ios/framework/internal/metadata-generator-arm64/bin/build-step-metadata-generator.py",
     "Scripts/NativeScript/node_modules/@nativescript/ios/framework/internal/metadata-generator-arm64/bin/build-step-metadata-generator-upstream.py",
 }
+TRACKED_NATIVE_INPUTS = json.loads("[{\"path\":\"Packages/HanlinExpoNativeAPI/Artifacts/Libffi.xcframework/Info.plist\",\"root\":\"Packages/HanlinExpoNativeAPI/Artifacts/Libffi.xcframework\",\"bytes\":1240,\"gitBlob\":\"7cda69238712f3e7a774e55ad1538ef5caab267e\",\"mode\":\"100644\",\"sha256\":\"f325c4d09803ebb474cd48e065536a8ecc1677e03365a9b9ac21210e26c07b05\"},{\"path\":\"Packages/HanlinExpoNativeAPI/Artifacts/Libffi.xcframework/ios-arm64/Headers/ffi.h\",\"root\":\"Packages/HanlinExpoNativeAPI/Artifacts/Libffi.xcframework\",\"bytes\":13915,\"gitBlob\":\"c747f3b5887e8c2a6f0f6c5f59ce47685994aaca\",\"mode\":\"100644\",\"sha256\":\"d01ff1babadee18dba60094915a04f91dd305a81adbedfc63e80d767a5c1d793\"},{\"path\":\"Packages/HanlinExpoNativeAPI/Artifacts/Libffi.xcframework/ios-arm64/Headers/ffitarget.h\",\"root\":\"Packages/HanlinExpoNativeAPI/Artifacts/Libffi.xcframework\",\"bytes\":2676,\"gitBlob\":\"ecb6d2deae0a9caca6f9e1a57aef61f37c9a8ea2\",\"mode\":\"100644\",\"sha256\":\"ee109c2bc130655caedd91d71543428fb133146c3a0a33c51bffcfbfdacfa2f7\"},{\"path\":\"Packages/HanlinExpoNativeAPI/Artifacts/Libffi.xcframework/ios-arm64_x86_64-simulator/Headers/ffi.h\",\"root\":\"Packages/HanlinExpoNativeAPI/Artifacts/Libffi.xcframework\",\"bytes\":28106,\"gitBlob\":\"952b89fdd4430aed489379d0b741a5f5c232c181\",\"mode\":\"100644\",\"sha256\":\"11bd6e5b58ff0372a722b4f73b869da9cc4bbe46c09f178be3f26256f7ce4510\"},{\"path\":\"Packages/HanlinExpoNativeAPI/Artifacts/Libffi.xcframework/ios-arm64_x86_64-simulator/Headers/ffitarget.h\",\"root\":\"Packages/HanlinExpoNativeAPI/Artifacts/Libffi.xcframework\",\"bytes\":7309,\"gitBlob\":\"ec17373b780860aa18c4c9a41d8b75d81958ed12\",\"mode\":\"100644\",\"sha256\":\"62d0aac2260cdade953ca41cf334ee2d179c7750cd670a5914a40bb604b3278d\"},{\"path\":\"Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/ExpoWidgets.bundle\",\"root\":\"Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle\",\"bytes\":166475,\"gitBlob\":\"e39936e26a5872640505ba2ad0d66add9816e887\",\"mode\":\"100644\",\"sha256\":\"b845ba11339bfcca48e75cdf0d80a553c3ca6cdf20ba38d9fb4082989def047b\"},{\"path\":\"Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/ExpoWidgetsLayoutRegistry.json\",\"root\":\"Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle\",\"bytes\":20,\"gitBlob\":\"806954cda8cb44c282d6da33dd3233ba1cbc4c6d\",\"mode\":\"100644\",\"sha256\":\"71c9d33ca106b100af05bbb627934736fc082bfcf2bb33c412ead9eb0c5840b5\"},{\"path\":\"Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/Info.plist\",\"root\":\"Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle\",\"bytes\":364,\"gitBlob\":\"dab021984f22772067e94392805cb282d5b7b747\",\"mode\":\"100644\",\"sha256\":\"154e660431e57b41f40cfbb214b0a8cea95e005c08c7331fe919746378775fdd\"},{\"path\":\"Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/README.txt\",\"root\":\"Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle\",\"bytes\":166,\"gitBlob\":\"751e16fc414fb21e067beee5e4321b51e7f4487e\",\"mode\":\"100644\",\"sha256\":\"ecab392c89bea2ecf2153f046c9107dec788736ed800907c2c51ab353a5d4a06\"},{\"path\":\"Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/original-runtime-receipt.json\",\"root\":\"Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle\",\"bytes\":6085,\"gitBlob\":\"7c092a712f601759e639eeb1db321534f14d1d01\",\"mode\":\"100644\",\"sha256\":\"c132ed01687193819ac17fc1f6a8c2c91884c3beb1e4045f76b2ae01469a253c\"}]")
+NATIVE_INSTALL_PATHS = ["Packages/HanlinExpoRuntime/Artifacts/ReactNativeHeaders.xcframework","Packages/HanlinExpoRuntime/Artifacts/React.xcframework","Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework","Packages/HanlinExpoRuntime/Artifacts/hermesvm.xcframework","Packages/HanlinExpoRuntime/Artifacts/ExpoModulesJSI.xcframework","Packages/HanlinExpoRuntime/Artifacts/ExpoModulesCore.xcframework","Packages/HanlinExpoRuntime/Artifacts/ExpoModulesWorklets.xcframework","Packages/HanlinExpoRuntime/Artifacts/ExpoUI.xcframework","Packages/HanlinExpoRuntime/Artifacts/ExpoAsset.xcframework","Packages/HanlinExpoRuntime/Artifacts/ExpoBrownfield.xcframework","Packages/HanlinExpoNativeAPI/Artifacts/Libffi.xcframework","Packages/HanlinNativeScriptRuntime/Artifacts/TNSWidgets.xcframework","Packages/HanlinNativeScriptRuntime/Artifacts/NSCWinterTC.xcframework","Vendor/NodeMobile/NodeMobile.xcframework","Vendor/Python/Python.xcframework","Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks","Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders","Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle","Packages/HanlinNativeScriptRuntime/Artifacts/native-api-usage.json","Packages/HanlinNativeScriptRuntime/Artifacts/dependency-closure.json","build/nativescript-metadata-tool/bin","build/nativescript-metadata-tool/provenance.json","Scripts/NativeScript/node_modules/@nativescript/ios/framework/internal/metadata-generator-arm64/bin/build-step-metadata-generator.py","Scripts/NativeScript/node_modules/@nativescript/ios/framework/internal/metadata-generator-arm64/bin/build-step-metadata-generator-upstream.py","AI_HLY/RuntimeHostResources.zip","Vendor/Python/Python-VERSIONS"]
+
 CONFIG = b"SWIFT_ENABLE_EXPLICIT_MODULES = NO\nSWIFT_OBJC_INTEROP_MODE = objcxx\nCLANG_CXX_LANGUAGE_STANDARD = gnu++20\nCLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES = YES\nCLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = NO\n"
 
 def require(value, message):
@@ -240,6 +243,261 @@ def check_host(work):
         "currentSDK": record(work / "MiniAppSDK/miniapp-sdk.json"), "currentInputSHA256": current["inputSHA256"],
         "testsExecutedHere": 0, "next": "The unchanged original run-tests validator rechecks all predicates."})
 
+
+class TrackedNativeInputs:
+    """Preserve only the two authenticated tracked installation collisions."""
+    def __init__(self, owner, evidence, catalog, assets, native):
+        self.owner, self.evidence = owner, evidence
+        self.release_tag = catalog["releaseTag"]
+        self.rows = TRACKED_NATIVE_INPUTS
+        self.roots = sorted({row["root"] for row in self.rows})
+        self.retained = {}
+        self.expected = {}
+        self.before = {}
+        require(len(self.roots) == 2 and len(self.rows) == 10, "Exact two-root tracked input scope required")
+        paths = [item["installPath"] for item in catalog["artifacts"]]
+        paths += [name for item in catalog["supportArtifacts"] for name in item["installPaths"]]
+        require(len(paths) == len(set(paths)) == 26 and set(paths) == set(NATIVE_INSTALL_PATHS),
+                "Complete original native destination set differs")
+        original_receipt = ROOT / ".hanlin-sdk/native-artifacts-installed.json"
+        require(not original_receipt.exists() and not original_receipt.is_symlink(),
+                "This preservation route requires an uninstalled fresh checkout")
+        listing = owner.run(["git", "ls-tree", "-r", "-z", "HEAD", "--", *sorted(paths)],
+                            "tracked-native-original-tree", 30)
+        observed = {}
+        for raw in listing.read_bytes().split(b"\0"):
+            if not raw:
+                continue
+            identity, name = raw.split(b"\t", 1)
+            mode, kind, blob = identity.decode().split()
+            name = name.decode()
+            require(kind == "blob" and name not in observed, "Unexpected tracked native tree member")
+            observed[name] = {"mode": mode, "gitBlob": blob}
+        require(observed == {row["path"]: {"mode": row["mode"], "gitBlob": row["gitBlob"]}
+                             for row in self.rows}, "Tracked native installation scope differs")
+        archives = []
+        for root in self.roots:
+            selected = [item for item in catalog["artifacts"] + catalog["supportArtifacts"]
+                        if root in ([item["installPath"]] if item["kind"] == "xcframework"
+                                    else item["installPaths"])]
+            require(len(selected) == 1, "Tracked root does not have one genuine archive")
+            item = selected[0]
+            archive_path = assets / item["archive"]
+            require(archive_path.stat().st_size == item["bytes"] and digest(archive_path) == item["checksum"],
+                    "Tracked-root archive identity differs")
+            self.before[root] = self.snapshot(ROOT / root, root)
+            with zipfile.ZipFile(archive_path) as archive:
+                members = native.archive_members(archive, item["root"])
+                by_name = {entry.filename.rstrip("/"): entry for entry in members}
+                for row in [value for value in self.rows if value["root"] == root]:
+                    owner.live()
+                    suffix = Path(row["path"]).relative_to(root).as_posix()
+                    member = item["root"] + "/" + (root + "/" if item["kind"] == "host-support" else "") + suffix
+                    require(member in by_name, "Tracked native leaf is absent from its genuine archive")
+                    info = by_name[member]
+                    mode = info.external_attr >> 16
+                    require(not info.is_dir() and not info.flag_bits & 1
+                            and stat.S_IFMT(mode) in (0, stat.S_IFREG) and info.file_size <= 1024**2,
+                            "Tracked archive leaf is not a bounded regular file")
+                    body = archive.read(info)
+                    require(len(body) == info.file_size, "Tracked archive leaf is incomplete")
+                    permissions = (mode & 0o777) or 0o644
+                    expected = {"path": row["path"], "root": root, "archive": item["archive"],
+                                "archiveSHA256": item["checksum"], "member": member,
+                                "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest(),
+                                "gitBlob": hashlib.sha1(b"blob " + str(len(body)).encode() + b"\0" + body).hexdigest(),
+                                "mode": permissions, "gitMode": "100755" if permissions & 0o111 else "100644",
+                                "crc32": info.CRC}
+                    # These five files are actual original SDK source inputs.
+                    # Keep the Host pack and later installed support byte-identical.
+                    if item["kind"] == "host-support":
+                        require(expected["bytes"] == row["bytes"] and expected["sha256"] == row["sha256"]
+                                and permissions == 0o644, "Published support differs from the current Host source inputs")
+                    self.expected[row["path"]] = expected
+            archives.append({"target": item["target"], "archive": record(archive_path), "root": root})
+        require(len(self.expected) == 10, "All ten archive leaf witnesses required before source mutation")
+        self.changed = sorted(row["path"] for row in self.rows
+                              if self.expected[row["path"]]["gitBlob"] != row["gitBlob"]
+                              or self.expected[row["path"]]["gitMode"] != row["mode"])
+        self.preflight = json_put(evidence / "tracked-native-preflight.json",
+                                  {"originalGitTree": record(listing), "originalInputs": self.rows,
+                                   "before": self.before, "archives": archives,
+                                   "installedExpectations": self.expected, "expectedTrackedChanges": self.changed})
+        self.hold = evidence / "retained-tracked-native"
+        self.hold.mkdir(mode=0o700)
+
+    @staticmethod
+    def metadata(value):
+        return {name: getattr(value, "st_" + name) for name in
+                ("dev", "ino", "mode", "nlink", "uid", "gid", "size", "mtime_ns", "ctime_ns")}
+
+    def directory(self, path):
+        relative = Path(path).relative_to(ROOT)
+        require(all(part not in ("", ".", "..") for part in relative.parts), "Invalid physical source path")
+        descriptor = os.open(ROOT, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        try:
+            require(os.fstat(descriptor).st_uid == os.geteuid(), "Checkout owner differs")
+            for part in relative.parts:
+                child = os.open(part, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=descriptor)
+                os.close(descriptor)
+                descriptor = child
+                require(os.fstat(descriptor).st_uid == os.geteuid(), "Tracked input parent owner differs")
+            return descriptor
+        except BaseException:
+            os.close(descriptor)
+            raise
+
+    def file(self, parent, name):
+        descriptor = os.open(name, os.O_RDONLY | os.O_NOFOLLOW, dir_fd=parent)
+        try:
+            before = os.fstat(descriptor)
+            require(stat.S_ISREG(before.st_mode) and before.st_nlink == 1 and before.st_uid == os.geteuid()
+                    and before.st_size <= 1024**2, "Tracked input must be a bounded owned single-link regular file")
+            pieces = []
+            total = 0
+            while True:
+                self.owner.live()
+                piece = os.read(descriptor, 65536)
+                if not piece:
+                    break
+                total += len(piece)
+                require(total <= before.st_size, "Tracked input grew during its read")
+                pieces.append(piece)
+            body = b"".join(pieces)
+            after = os.fstat(descriptor)
+            require(len(body) == before.st_size and self.metadata(before) == self.metadata(after),
+                    "Tracked input changed during its read")
+            return {"bytes": len(body), "sha256": hashlib.sha256(body).hexdigest(),
+                    "gitBlob": hashlib.sha1(b"blob " + str(len(body)).encode() + b"\0" + body).hexdigest(),
+                    "metadata": self.metadata(after)}
+        finally:
+            os.close(descriptor)
+
+    def snapshot(self, path, root):
+        leaves = {Path(row["path"]).relative_to(root).as_posix(): row for row in self.rows if row["root"] == root}
+        directories = {"."}
+        for name in leaves:
+            directories.update(parent.as_posix() for parent in Path(name).parents)
+        expected = set(leaves) | directories
+        result = {}
+
+        def visit(descriptor, relative):
+            self.owner.live()
+            before = os.fstat(descriptor)
+            require(relative in directories and stat.S_ISDIR(before.st_mode)
+                    and before.st_uid == os.geteuid(), "Tracked directory identity differs")
+            result[relative] = {"kind": "directory", "metadata": self.metadata(before)}
+            names = []
+            with os.scandir(descriptor) as entries:
+                for entry in entries:
+                    require(len(names) < len(expected), "Tracked directory inventory exceeds its exact scope")
+                    names.append(entry.name)
+            for name in sorted(names):
+                child_name = name if relative == "." else relative + "/" + name
+                require(child_name in expected and child_name not in result, "Unexpected tracked-root child")
+                if child_name in directories:
+                    child = os.open(name, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=descriptor)
+                    try:
+                        visit(child, child_name)
+                    finally:
+                        os.close(child)
+                else:
+                    actual = self.file(descriptor, name)
+                    wanted = leaves[child_name]
+                    require(actual["bytes"] == wanted["bytes"] and actual["sha256"] == wanted["sha256"]
+                            and actual["gitBlob"] == wanted["gitBlob"]
+                            and stat.S_IMODE(actual["metadata"]["mode"]) == 0o644,
+                            "Original tracked source bytes or mode differ")
+                    result[child_name] = {"kind": "file", **actual}
+            require(self.metadata(before) == self.metadata(os.fstat(descriptor)),
+                    "Tracked directory changed during its census")
+
+        descriptor = self.directory(path)
+        try:
+            visit(descriptor, ".")
+        finally:
+            os.close(descriptor)
+        require(set(result) == expected, "Complete tracked-root inventory differs")
+        return result
+
+    @staticmethod
+    def unchanged(before, after, renamed=False):
+        left = json.loads(json.dumps(before))
+        right = json.loads(json.dumps(after))
+        if renamed:
+            # A same-volume directory rename changes only this root's ctime.
+            left["."]["metadata"].pop("ctime_ns")
+            right["."]["metadata"].pop("ctime_ns")
+        require(left == right, "Preserved tracked source bytes, modes or stable metadata differ")
+
+    def preserve(self, root):
+        require(root in self.roots and root not in self.retained, "Wrong or repeated tracked-root preservation")
+        source = ROOT / root
+        current = self.snapshot(source, root)
+        self.unchanged(self.before[root], current)
+        destination = self.hold / (source.name + ".original")
+        parent = self.directory(source.parent)
+        target = self.directory(self.hold)
+        try:
+            self.owner.live()
+            require(os.fstat(parent).st_dev == os.fstat(target).st_dev == current["."]["metadata"]["dev"],
+                    "Tracked native preservation must remain on the same volume")
+            require(self.metadata(os.stat(source.name, dir_fd=parent, follow_symlinks=False))
+                    == current["."]["metadata"], "Tracked root changed before its preservation")
+            try:
+                os.stat(destination.name, dir_fd=target, follow_symlinks=False)
+            except FileNotFoundError:
+                pass
+            else:
+                raise ValueError("Tracked native preservation already exists")
+            os.rename(source.name, destination.name, src_dir_fd=parent, dst_dir_fd=target)
+            try:
+                os.stat(source.name, dir_fd=parent, follow_symlinks=False)
+            except FileNotFoundError:
+                pass
+            else:
+                raise ValueError("Tracked native original location was recreated during preservation")
+        finally:
+            os.close(parent)
+            os.close(target)
+        after = self.snapshot(destination, root)
+        self.unchanged(current, after, renamed=True)
+        proof = json_put(self.evidence / ("tracked-native-" + source.name + "-preserved.json"),
+                         {"originalPath": str(source), "preservedPath": str(destination),
+                          "before": current, "after": after, "sameVolumeRename": True})
+        self.retained[root] = {"path": destination, "snapshot": after, "proof": proof}
+
+    def installed(self):
+        require(set(self.retained) == set(self.roots), "Both tracked roots must have original preservation")
+        installed = {}
+        preserved = {}
+        for root, value in self.retained.items():
+            current = self.snapshot(value["path"], root)
+            self.unchanged(value["snapshot"], current)
+            preserved[root] = {"path": str(value["path"]), "originalPreservation": value["proof"], "after": current}
+        for name, expected in self.expected.items():
+            path = ROOT / name
+            parent = self.directory(path.parent)
+            try:
+                actual = self.file(parent, path.name)
+            finally:
+                os.close(parent)
+            require(all(actual[key] == expected[key] for key in ("bytes", "sha256", "gitBlob"))
+                    and stat.S_IMODE(actual["metadata"]["mode"]) == expected["mode"],
+                    "Original installer output does not match its authenticated ZIP leaf")
+            installed[name] = actual
+        receipt_path = ROOT / ".hanlin-sdk/native-artifacts-installed.json"
+        receipt = json.loads(receipt_path.read_text())
+        require(receipt.get("releaseTag") == self.release_tag, "Genuine installed release identity differs")
+        for root in self.roots:
+            expected = next(row for row in self.expected.values() if row["root"] == root)
+            require(receipt["paths"].get(root) == expected["archiveSHA256"],
+                    "The original installer did not record the actual published replacement")
+        return json_put(self.evidence / "tracked-native-installed.json",
+                        {"preflight": self.preflight, "preserved": preserved, "installed": installed,
+                         "originalInstallerReceipt": record(receipt_path), "expectedTrackedChanges": self.changed})
+
+
 def prepare(owner, evidence):
     fixed_sources()
     require_environment()
@@ -307,6 +565,8 @@ def prepare(owner, evidence):
         os.link(assets / item["archive"], cache / (item["checksum"] + "-" + item["archive"]))
     common = ["python3", "Scripts/SDK/native_artifacts.py", "install", "--catalog",
               str(assets / "native-artifacts.json"), "--root", str(ROOT), "--cache", str(cache)]
+    tracked_native = TrackedNativeInputs(owner, evidence, catalog, assets, native)
+    tracked_native.preserve("Packages/HanlinExpoNativeAPI/Artifacts/Libffi.xcframework")
     owner.run(common + ["--without-host-support"], "install-original-frameworks", 600)
 
     owner.run(["python3", "Scripts/ProductSplit/restore_host_proof.py"], "original-source-proof-reuse", 1200)
@@ -325,9 +585,9 @@ def prepare(owner, evidence):
             "Fresh current Host must retain original179 reuse and an actual packed JITless pass")
     put(ROOT / "AI_HLY/RuntimeHostResources.zip", (ROOT / "build/runtime-host/RuntimeHostResources.zip").read_bytes())
 
-    # The original installer refuses all unmanaged collisions. Preserve only the
-    # two known generated npm metadata scripts before installing the genuine
-    # published replacements; no source, framework, account or test path moves.
+    tracked_native.preserve("Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle")
+    # Preserve the same two generated npm metadata scripts through the original
+    # independent path. Every other unmanaged support collision still fails.
     collisions = []
     for item in catalog["supportArtifacts"]:
         if item["target"] == "HanlinNodeHostSupport":
@@ -367,9 +627,14 @@ def prepare(owner, evidence):
                str(evidence / "miniapp-documentation-snippets.json")], "original-guide-blocks", 300)
     put(ROOT / "Config.xcconfig", CONFIG)
     fixed_sources()
-    status = owner.run(["git", "diff", "--name-only"], "prepared-source-changes", 30).read_text().splitlines()
-    require(set(status).issubset(UPSTREAM_PATHS | DOC_PATHS), "Unexpected generated product-source change")
+    tracked_native_proof = tracked_native.installed()
+    status = owner.run(["git", "diff", "--name-only", "HEAD"], "prepared-source-changes", 30).read_text().splitlines()
+    tracked_paths = {row["path"] for row in TRACKED_NATIVE_INPUTS}
+    require(set(status).intersection(tracked_paths) == set(tracked_native.changed)
+            and set(status).issubset(UPSTREAM_PATHS | DOC_PATHS | set(tracked_native.changed)),
+            "Only the exact authenticated installed tracked outputs may differ")
     return {"sourceCommit": head, "baseFix": BASE, "nativePreparedCatalogSHA256": CATALOG_SHA,
+            "trackedNativePreservation": tracked_native_proof,
             "nativePublishedCatalog": record(evidence / "prepared-native/native-artifacts.json"),
             "currentHostMetadata": record(ROOT / "build/runtime-host/host-metadata.json"),
             "currentHostArchive": record(ROOT / "AI_HLY/RuntimeHostResources.zip"),
