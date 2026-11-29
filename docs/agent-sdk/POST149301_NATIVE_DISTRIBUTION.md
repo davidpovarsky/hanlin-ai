@@ -16,6 +16,16 @@ All 16 declared native preparation inputs and the published native catalog/asset
 
 The original H1 install and `--check` both exited zero; their retained result has SHA-256 `fa31ccbd51c2b352e381232e526291cb10125b857940c35ca423364bb4ddaf7c`. The H2 publication checkpoint precedes its own exact-pinned cold install/check. Its actual full Git pin, original command receipts and final installation result are recorded in the delivery task and SDK parent linked above. H1 results remain H1 results. App native/UI acceptance for the new Tools-button behavior is pending at this checkpoint and must be attributed to the actual successor app generation; SDK installation alone does not establish that runtime acceptance.
 
+## Swift consumer successor (H3)
+
+H3 carries the single Swift correction from app source [`57540c36c5c391cd554e12f2f703b244737ee927`](https://github.com/davidpovarsky/hanlin-ai/commit/57540c36c5c391cd554e12f2f703b244737ee927). The existing `hanlin-compact-chat-workspace` accessibility container now belongs to the inner workspace surface containing navigation and the persistent composer, separately from the outer scene container. Layout, navigation, gestures, state and original test assertions are unchanged. The exact source file is `AI_HLY/Downstream/ChatInput/OrganizerDock/HanlinCompactChatWorkspace.swift`, SHA-256 `8e4f14e14bc9840f6b650fdde3039d2775cda5de53eb20ffc8e7ec7e2c8992fd`.
+
+The H2 published revision remains `879fd3f0020a43454693117906b49a3db2b4fb50`; its completed original cold install, `--check` and native source verification retain result SHA-256 `adf905d608c515ce646e0ed960e1c43d2b5edffa51a5501bfeda6dad02a60271`. H3 does not relabel that installation or the failed G18 app acceptance as current success.
+
+All 16 declared native preparation inputs are unchanged. The original catalog, 20 public archives and producer receipts retain their H1 provenance. This Swift-only correction needs no native re-export, binary rebuild, asset publication or restamping. The original source verifier remains authoritative for the complete input map and Node Host closure.
+
+This immutable H3 source publication checkpoint precedes its own exact-pinned cold install/check. The actual distribution revision, original command receipts and final result are recorded in the delivery task and SDK parent linked above. App runtime and accessibility acceptance belong to the separate original G19 Apple pipeline; SDK installation alone does not establish them.
+
 ## Catalog compatibility repair
 
 The preceding public catalog, from `0a8e90dcf81c1ce71d01555d64b07d0142362f1d`, had one incompatible entry in its complete 16-file preparation-input map: `Scripts/Expo/package-lock.json`. Its hash was `c08757cf46ac4d5c86a873f676af4a3be585db64ae2e1aa1e8288277d4eb63b8`; the current source hash is `3b31e1c8fd34145df900764a2cda013ab02ecea7f890c969ad5e0a92925d0dd8`. The source change updates only the pinned `@types/react` development dependency from 19.3.1 to 19.3.2.
