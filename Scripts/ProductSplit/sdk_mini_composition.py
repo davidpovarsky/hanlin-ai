@@ -1,0 +1,1290 @@
+#!/usr/bin/env python3
+"""Current composed-source preparation followed by the original paired3 consumer.
+
+Historical archives enter only as PREPARED inputs. The unchanged original
+NativeScript preparer, fresh Host191, exporter, publisher and installer close
+current source identity; no old catalog is installed through a weakened gate.
+"""
+import argparse
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import platform
+import re
+import shutil
+import stat
+import sys
+import time
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[2]
+BASE = "1cc4ec3d8035798de15473251f1b867430864efe"
+SDK = "b9992972a5d384db299da53a20eb2d52c0608b16"
+SOURCE_BASE = "e1d649ead2b081b8051b547822c79fa0d7acc770"
+SOURCE_BASE_TREE = "746ec347c93030f95ed43920cb274d03f1343e28"
+SPEC = ROOT / "Scripts/ProductSplit/sdk_mini_composition_inputs.json"
+ORIGINAL = ROOT / "Scripts/ProductSplit/query_isolation_route.py"
+ORIGINAL_SHA256 = "2f0670a53e752dcc266e2b9cd961a35735f6531330a10a25eaa200ab60e11143"
+LOCK = "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+PLATFORM_LOCK = "Packages/HanlinPlatform/Package.resolved"
+PHASE_MAX_DIRECT_CALLS = {"inputs": 9, "prepare": 80, "lifetime": 4, "paired": 4}
+ICU_ALLOWANCE_BYTES = 2 * 1024**3
+ICU_RUN = "46130310047"
+ICU_ARTIFACT = 15267116282
+CURRENT_LIFETIME = "025bb01c6fc83bb62616999e59525dc0285600ab"
+CURRENT_LIFETIME_TREE = "ddc740836d521f146904c625d6fb13c484cacbe6"
+PR23 = "c1f3941f96b20a465b43a5e24b9ac75be2506e6e"
+RUNTIME_MANIFEST = "AI_HLY/Downstream/RuntimeCore/Resources/RuntimeManifest.json"
+PACKAGE_ROOTS = (
+    "Packages/HanlinAgentSDK", "Packages/HanlinPlatform",
+    "Packages/HanlinPresentationSDK", "Packages/HanlinMiniAppsBridge",
+)
+ROUTE_PATHS = {
+    ".github/workflows/validate-app-split.yml",
+    "Scripts/ProductSplit/sdk_mini_composition.py",
+    "Scripts/ProductSplit/sdk_mini_composition_inputs.json",
+    "Scripts/Runtime/prepare-runtime-host-sdk-mini-composition.sh",
+    "Scripts/Runtime/host_test_proof_sdk_mini.py",
+    "docs/ci/HOST_TEST_PROOF_SDK_MINI_191.md",
+}
+DONOR_RUN = "46252130074"
+MAX_CATALOG_BYTES = 256 * 1024
+MAX_ASSET_BYTES = 1024**3
+
+
+NATIVE_CHANGED_INPUTS = (
+    "RuntimeDependencies.lock.json",
+    "Scripts/NativeScript/build-step-metadata-generator-wrapper.py",
+    "Scripts/NativeScript/prepare-ios-dependencies.mjs",
+)
+CURRENT_REUSED_TARGETS = ["ReactNativeHeaders","React","ReactNativeDependencies","hermesvm","ExpoModulesJSI","ExpoModulesCore","ExpoModulesWorklets","ExpoUI","ExpoAsset","ExpoBrownfield","Libffi","TNSWidgets","NSCWinterTC","Python","HanlinExpoHeaderSupport","HanlinExpoWidgetRuntimeSupport","HanlinPythonHostSupport"]
+GENERATED_DOCUMENTS = ["docs/miniapp-sdk/source-inventory.json","docs/miniapp-sdk/MANIFEST_REFERENCE.md","docs/miniapp-sdk/extension-reachability.json","docs/miniapp-sdk/extension-reachability.md"]
+WIDGET_ARCHIVES = ["Hanlin-Expo-Widget-Counter.hanlinExpo","Hanlin-Expo-Widget-Visuals.hanlinExpo","Hanlin-ScriptWidget-Dashboard.scripting","Hanlin-ScriptWidget-Actions.scripting","Hanlin-Mixed-Native-Widget.hanlinExpo","Hanlin-Widget-Legacy-Regression.scripting","Hanlin-Widget-Invalid-Cases.hanlinExpo","Hanlin-Expo-Widget-Interactive-Matrix.hanlinExpo"]
+WIDGET_OUTPUT_ROOTS = ["Fixtures/Widgets","AI_HLYUITests/Fixtures","AI_HLYTests/Fixtures/WidgetEngineFixtures.bundle"]
+WIDGET_GENERATED_PATHS = ["AI_HLYTests/Fixtures/WidgetEngineFixtures.bundle/Hanlin-Expo-Widget-Counter.hanlinExpo","AI_HLYTests/Fixtures/WidgetEngineFixtures.bundle/Hanlin-Expo-Widget-Interactive-Matrix.hanlinExpo","AI_HLYTests/Fixtures/WidgetEngineFixtures.bundle/Hanlin-Expo-Widget-Visuals.hanlinExpo","AI_HLYTests/Fixtures/WidgetEngineFixtures.bundle/Hanlin-Mixed-Native-Widget.hanlinExpo","AI_HLYTests/Fixtures/WidgetEngineFixtures.bundle/Hanlin-ScriptWidget-Actions.scripting","AI_HLYTests/Fixtures/WidgetEngineFixtures.bundle/Hanlin-ScriptWidget-Dashboard.scripting","AI_HLYTests/Fixtures/WidgetEngineFixtures.bundle/Hanlin-Widget-Invalid-Cases.hanlinExpo","AI_HLYTests/Fixtures/WidgetEngineFixtures.bundle/Hanlin-Widget-Legacy-Regression.scripting","AI_HLYUITests/Fixtures/Hanlin-Expo-Widget-Counter.hanlinExpo","AI_HLYUITests/Fixtures/Hanlin-Expo-Widget-Interactive-Matrix.hanlinExpo","AI_HLYUITests/Fixtures/Hanlin-Expo-Widget-Visuals.hanlinExpo","AI_HLYUITests/Fixtures/Hanlin-Mixed-Native-Widget.hanlinExpo","AI_HLYUITests/Fixtures/Hanlin-ScriptWidget-Actions.scripting","AI_HLYUITests/Fixtures/Hanlin-ScriptWidget-Dashboard.scripting","AI_HLYUITests/Fixtures/Hanlin-Widget-Invalid-Cases.hanlinExpo","AI_HLYUITests/Fixtures/Hanlin-Widget-Legacy-Regression.scripting","Fixtures/Widgets/Hanlin-Expo-Widget-Counter.hanlinExpo","Fixtures/Widgets/Hanlin-Expo-Widget-Interactive-Matrix.hanlinExpo","Fixtures/Widgets/Hanlin-Expo-Widget-Visuals.hanlinExpo","Fixtures/Widgets/Hanlin-Mixed-Native-Widget.hanlinExpo","Fixtures/Widgets/Hanlin-ScriptWidget-Actions.scripting","Fixtures/Widgets/Hanlin-ScriptWidget-Dashboard.scripting","Fixtures/Widgets/Hanlin-Widget-Invalid-Cases.hanlinExpo","Fixtures/Widgets/Hanlin-Widget-Legacy-Regression.scripting","Fixtures/Widgets/SHA256.json"]
+
+def require(value, message):
+    if not value:
+        raise ValueError(message)
+
+
+def original_route():
+    require(ORIGINAL.is_file() and not ORIGINAL.is_symlink(), "Original route is absent")
+    require(hashlib.sha256(ORIGINAL.read_bytes()).hexdigest() == ORIGINAL_SHA256,
+            "Original route or owner source changed")
+    spec = importlib.util.spec_from_file_location("original_query_route", ORIGINAL)
+    result = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(result)
+    return result
+
+
+def metadata(value):
+    return {name: getattr(value, "st_" + name) for name in
+            ("dev", "ino", "mode", "uid", "gid", "nlink", "size", "mtime_ns", "ctime_ns")}
+
+
+def file_identity(path, maximum, owner):
+    path = Path(path)
+    descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+    try:
+        before = os.fstat(descriptor)
+        require(stat.S_ISREG(before.st_mode) and before.st_uid == os.geteuid()
+                and before.st_nlink == 1 and 0 <= before.st_size <= maximum,
+                "Expected a bounded owned single-link source file: " + str(path))
+        git = hashlib.sha1(b"blob " + str(before.st_size).encode() + b"\0")
+        whole = hashlib.sha256()
+        size = 0
+        while True:
+            owner.live()
+            block = os.read(descriptor, 1024 * 1024)
+            if not block:
+                break
+            size += len(block)
+            require(size <= before.st_size, "Source grew while being read")
+            git.update(block)
+            whole.update(block)
+        after = os.fstat(descriptor)
+        require(size == before.st_size and metadata(before) == metadata(after),
+                "Source changed while being read: " + str(path))
+        return {"bytes": size, "sha256": whole.hexdigest(), "gitBlob": git.hexdigest(),
+                "mode": "100755" if before.st_mode & 0o111 else "100644",
+                "metadata": metadata(after)}
+    finally:
+        os.close(descriptor)
+
+def load_inputs(original):
+    require(sys.platform == "darwin" and platform.machine() == "arm64"
+            and sys.version_info >= (3, 12), "Original Darwin arm64 Python3.12 environment required")
+    require(os.environ.get("HOST_PROOF_MODE") == "host191-composition-v1"
+            and not os.environ.get("HOST_PROOF_RUN_ID")
+            and not os.environ.get("FOREGROUND_PROOF_RUN_ID")
+            and os.environ.get("PAIRED_PROOF_REUSE_REQUIRED") == "false"
+            and os.environ.get("HOST_PREREQUISITES_DEFERRED", "false") != "true",
+            "The composed Host191 and foreground must execute without historical reuse markers")
+    require(os.environ.get("PAIRED_TEST_SCOPE") == "cross_product",
+            "Only the unchanged original paired3 cohort is selected")
+    require(SPEC.is_file() and not SPEC.is_symlink() and SPEC.stat().st_size <= 4 * 1024**2,
+            "Bound composition source table is absent")
+    value = json.loads(SPEC.read_text())
+    require(value["schemaVersion"] == 2 and value["ready"] is True
+            and value["miniCommit"] == BASE and value["sdkCommit"] == SDK
+            and value["shippingCommit"] and value["shippingTree"]
+            and value["shippingParents"] == [BASE, SDK]
+            and value["sourceBaseCommit"] == SOURCE_BASE
+            and value["sourceBaseTree"] == SOURCE_BASE_TREE
+            and value["sourceBaseParents"] == [CURRENT_LIFETIME, PR23]
+            and value["currentLifetimeCommit"] == CURRENT_LIFETIME
+            and value["currentLifetimeTree"] == CURRENT_LIFETIME_TREE,
+            "Composition source inputs are inactive or refer to another endpoint")
+    require(value["packageRoots"] == list(PACKAGE_ROOTS), "Four imported package roots differ")
+    require(value["nativeDonor"] is not None and value["nativeDonor"]["runID"] == DONOR_RUN
+            and value["nativeDonor"]["sourceCommit"] == BASE
+            and value["nativeDonor"]["publicationStatus"] ==
+                "ACTUAL_PUBLISHED_CATALOG_AND_ASSETS_READBACK",
+            "Exact original native publication and asset readback required")
+    require(set(value["nativeInputs"]) == set(value["nativeDonor"]["inputSHA256"])
+            and len(value["nativeInputs"]) == 16
+            and sorted(name for name in value["nativeInputs"]
+                       if value["nativeInputs"][name] != value["nativeDonor"]["inputSHA256"][name])
+                == sorted(NATIVE_CHANGED_INPUTS),
+            "The exact thirteen unchanged and three changed native inputs are required")
+    donor = value["runtimeArtifactDonor"]
+    require(donor["runID"] == int(ICU_RUN) and donor["artifact"]["id"] == ICU_ARTIFACT
+            and donor["status"] == "ORIGINAL_ARTIFACT_DONOR_ONLY_RELEASE_UNPUBLISHED",
+            "The actual original full-ICU artifact must remain separate from release publication")
+    return value
+
+
+def fixed_sources(original, value, owner, label, prepared_outputs=None, resolved_lock=None):
+    prepared_outputs = prepared_outputs or {}
+    require(original.digest(ORIGINAL) == ORIGINAL_SHA256, "Original owner/controller source changed")
+    for name, expected in value["fixedSources"].items():
+        actual = original.record(ROOT / name)
+        if name == LOCK and resolved_lock is not None:
+            expected = {key: resolved_lock[key] for key in ("bytes", "sha256")}
+        require({key: actual[key] for key in ("bytes", "sha256")} == expected,
+                "Selected original helper/source changed: " + name)
+    require(original.digest(ROOT / original.ENTITY) == value["entitySHA256"],
+            "Selected synchronous nonisolated query and reconciliation body changed")
+    rows = value["sharedSourceRows"] + value["outsideSourceRows"]
+    require(len(rows) == value["sourceCount"] and len({row["path"] for row in rows}) == len(rows),
+            "Source row count or uniqueness differs")
+    paths = list(PACKAGE_ROOTS) + [row["path"] for row in value["outsideSourceRows"]] + sorted(ROUTE_PATHS)
+    raw = owner.run(["git", "ls-tree", "-r", "-z", "HEAD", "--", *paths],
+                    label + "-git-source-tree", 30).read_bytes()
+    actual_tree = {}
+    for entry in raw.split(b"\0"):
+        if not entry:
+            continue
+        declaration, encoded_path = entry.split(b"\t", 1)
+        mode, kind, blob = declaration.decode().split()
+        path = encoded_path.decode()
+        require(kind == "blob" and path not in actual_tree, "Unexpected source tree entry")
+        actual_tree[path] = {"gitBlob": blob, "mode": mode}
+    expected_tree = {row["path"]: {"gitBlob": row["gitBlob"], "mode": row["mode"]} for row in rows}
+    require(not ROUTE_PATHS.intersection(expected_tree), "Current route binds through its own actual Git tree")
+    require(set(actual_tree) == set(expected_tree) | ROUTE_PATHS
+            and {name: actual_tree[name] for name in expected_tree} == expected_tree,
+            "Complete declared composed-source Git inventory differs")
+    require(set(prepared_outputs).issubset(set(GENERATED_DOCUMENTS) | set(WIDGET_GENERATED_PATHS)
+                                         | {PLATFORM_LOCK}
+                                         | {row["path"] for row in original.TRACKED_NATIVE_INPUTS}),
+            "An undeclared generated output cannot replace a source predicate")
+    whole = {}
+    for name, expected in prepared_outputs.items():
+        observed = file_identity(ROOT / name, 8 * 1024**2, owner)
+        require(all(observed[key] == expected[key] for key in ("bytes", "sha256", "gitBlob", "mode")),
+                "Authenticated generated output changed outside its original producer: " + name)
+    for name in sorted(ROUTE_PATHS):
+        actual = file_identity(ROOT / name, 4 * 1024**2, owner)
+        require(actual["gitBlob"] == actual_tree[name]["gitBlob"]
+                and actual["mode"] == actual_tree[name]["mode"],
+                "Current route bytes differ from its exact candidate Git tree: " + name)
+        whole[name] = actual
+    for row in rows:
+        path = Path(row["path"])
+        require(not path.is_absolute() and all(part not in ("", ".", "..") for part in path.parts),
+                "Invalid source-relative path")
+        actual = file_identity(ROOT / path, 8 * 1024**2, owner)
+        if row["path"] in prepared_outputs:
+            expected = prepared_outputs[row["path"]]
+            require(all(actual[key] == expected[key] for key in ("bytes", "sha256", "gitBlob", "mode")),
+                    "Previously authenticated original generated output changed: " + str(path))
+        elif row["path"] == LOCK and resolved_lock is not None:
+            require(actual["bytes"] == resolved_lock["bytes"] and actual["sha256"] == resolved_lock["sha256"],
+                    "Genuine resolved lock changed")
+        else:
+            require(actual["bytes"] == row["bytes"] and actual["gitBlob"] == row["gitBlob"]
+                    and actual["mode"] == row["mode"], "Whole composed source differs: " + str(path))
+            if "sha256" in row:
+                require(actual["sha256"] == row["sha256"], "Source SHA256 differs: " + str(path))
+        whole[row["path"]] = actual
+    return original.json_put(original.evidence_root() / (label + "-whole-source.json"),
+        {"head": os.environ["GITHUB_SHA"], "sourceBaseCommit": value["sourceBaseCommit"],
+         "sourceBaseTree": value["sourceBaseTree"], "shippingCommit": value["shippingCommit"],
+         "shippingTree": value["shippingTree"], "rows": whole, "count": len(whole),
+         "physicalScope": "Four complete imported roots plus all declared changed shipping/build/test sources.",
+         "wholeRepositoryIdentity": "Exact published sourceBase tree and finite route-child delta; unrelated tracked changes forbidden.",
+         "generatedOverrides": sorted(prepared_outputs),
+         "generatedInputIdentities": prepared_outputs, "resolvedXcodeLock": resolved_lock})
+
+
+def head_scope(original, value, owner):
+    identities = owner.run(["git", "rev-parse", "HEAD", "HEAD^{tree}", "HEAD^1", "HEAD^1^{tree}",
+                            "HEAD^1^1", "HEAD^1^1^{tree}", "HEAD^1^2", "HEAD^1^2^{tree}",
+                            "HEAD^1^1^1", "HEAD^1^1^1^{tree}", "HEAD^1^1^1^1", "HEAD^1^1^1^2"],
+                           "composition-source-identities", 30).read_text().splitlines()
+    require(len(identities) == 12 and identities[0] == os.environ["GITHUB_SHA"]
+            and identities[2:4] == [value["sourceBaseCommit"], value["sourceBaseTree"]]
+            and identities[4:6] == [CURRENT_LIFETIME, CURRENT_LIFETIME_TREE]
+            and identities[6:8] == [PR23, value["pr23Tree"]]
+            and identities[8:10] == [value["shippingCommit"], value["shippingTree"]]
+            and identities[10:] == [BASE, SDK],
+            "Exact PR23 merge, current lifetime follower, original shipping merge and direct route child required")
+    raw = owner.run(["git", "diff", "--no-renames", "--name-status", identities[2], identities[0]],
+                    "composition-exact-delta", 30).read_text().splitlines()
+    expected = {row["status"] + "\t" + row["path"] for row in value["changedPaths"]}
+    require(len(raw) == len(expected) == len(value["changedPaths"]) and set(raw) == expected
+            and {row["path"] for row in value["changedPaths"]} == ROUTE_PATHS,
+            "Exact six-path route successor required; no extra shipping edits")
+    require(not owner.run(["git", "status", "--porcelain", "--untracked-files=normal"],
+                          "composition-initial-status", 30).read_text().strip(),
+            "The composition requires a clean fresh checkout")
+    return {"commit": identities[0], "tree": identities[1], "parent": identities[2],
+            "sourceBaseTree": identities[3], "sourceBaseParents": [identities[4], identities[6]],
+            "currentLifetimeCommit": identities[4], "currentLifetimeTree": identities[5],
+            "pr23Commit": identities[6], "pr23Tree": identities[7],
+            "shippingCommit": identities[8], "shippingTree": identities[9],
+            "shippingParents": identities[10:]}
+
+
+def current_inputs(original, value, owner, evidence):
+    """One original package generation and one exact immutable Runtime artifact."""
+    require(shutil.disk_usage(ROOT).free >= original.ADMISSION_BYTES + ICU_ALLOWANCE_BYTES,
+            "Original admission plus the finite full-ICU transfer allowance is unavailable")
+    identity = head_scope(original, value, owner)
+    before = fixed_sources(original, value, owner, "composition-inputs-before")
+    generated_names = ("Package.swift", "docs/agent-sdk/unified-package-manifest.json")
+    generated_before = {}
+    for name in generated_names:
+        generated_before[name] = file_identity(ROOT / name, 4 * 1024**2, owner)
+        copy_original_file(original, owner, ROOT / name,
+                           evidence / "retained-package-generation" / name, 4 * 1024**2)
+    generation = owner.run(["python3", "Scripts/SDK/generate_manifest.py"],
+                           "original-current-nineteen-package-generation", 1200)
+    generated_after = {}
+    for name in generated_names:
+        generated_after[name] = file_identity(ROOT / name, 4 * 1024**2, owner)
+        require(all(generated_after[name][key] == generated_before[name][key]
+                    for key in ("bytes", "sha256", "gitBlob", "mode")),
+                "Original package generator disagrees with the reviewed source: " + name)
+    package_proof = original.json_put(evidence / "composition-current-package-generation.json",
+        {"status": "ORIGINAL_GENERATOR_EXECUTED_BOTH_SELECTED_OUTPUTS_EQUAL",
+         "command": original.record(generation), "before": generated_before,
+         "after": generated_after, "sourceCommit": identity["commit"],
+         "packageDumpCommands": 19, "originalMaximumConcurrentDumpCommands": 2,
+         "testsExecuted": 0})
+    private = Path(os.environ["RUNNER_TEMP"]).resolve() / (
+        "hanlin-sdk-mini-runtime-input-" + os.environ["GITHUB_RUN_ID"] + "-" +
+        os.environ["GITHUB_RUN_ATTEMPT"])
+    require(not private.exists() and not private.is_symlink(), "Fresh Runtime input root required")
+    private.mkdir(mode=0o700)
+    require(private.stat().st_dev == ROOT.stat().st_dev, "Runtime input volume differs")
+    donor = value["runtimeArtifactDonor"]
+    run_path = owner.run(["gh", "api", f"repos/{original.REPOSITORY}/actions/runs/{ICU_RUN}"],
+                         "full-icu-original-run", 60)
+    artifact_path = owner.run(["gh", "api", f"repos/{original.REPOSITORY}/actions/artifacts/{ICU_ARTIFACT}"],
+                              "full-icu-original-artifact", 60)
+    require(run_path.stat().st_size <= 1024**2 and artifact_path.stat().st_size <= 1024**2,
+            "Runtime metadata bound exceeded")
+    run, artifact = json.loads(run_path.read_text()), json.loads(artifact_path.read_text())
+    source = original.module(ROOT / "Scripts/Runtime/runtime_bundle_source.py",
+                             "original_composition_runtime_bundle_source")
+    source.validate_source(run, [artifact], original.REPOSITORY, donor["artifactName"])
+    require(run["id"] == int(ICU_RUN) and run["run_attempt"] == 1
+            and run["head_sha"] == donor["sourceCommit"]
+            and artifact["id"] == ICU_ARTIFACT and artifact["name"] == donor["artifactName"]
+            and artifact["workflow_run"]["id"] == int(ICU_RUN)
+            and artifact["workflow_run"]["head_sha"] == donor["sourceCommit"]
+            and artifact["size_in_bytes"] == donor["artifact"]["bytes"]
+            and artifact["digest"] == "sha256:" + donor["artifact"]["sha256"],
+            "Exact full-ICU producer or artifact identity differs")
+    outer = private / "runtime-artifact.original.zip"
+    owner.run(["gh", "api", f"repos/{original.REPOSITORY}/actions/artifacts/{ICU_ARTIFACT}/zip"],
+              "full-icu-original-artifact-zip", 600, binary=outer,
+              maximum=donor["artifact"]["bytes"])
+    outer_ref = file_identity(outer, 256 * 1024**2, owner)
+    require(outer_ref["bytes"] == donor["artifact"]["bytes"]
+            and outer_ref["sha256"] == donor["artifact"]["sha256"],
+            "Whole original artifact ZIP differs")
+    inner = private / donor["archiveName"]
+    inventory = []
+    with zipfile.ZipFile(outer) as archive:
+        members = archive.infolist()
+        require(0 < len(members) <= 128 and len({item.filename for item in members}) == len(members)
+                and sum(item.file_size for item in members) <= 256 * 1024**2,
+                "Bounded original artifact inventory required")
+        selected = [item for item in members if item.filename == donor["archiveName"]]
+        require(len(selected) == 1, "The exact original Runtime ZIP member is absent or ambiguous")
+        for item in members:
+            parts = Path(item.filename).parts
+            require(not item.filename.startswith("/") and "\\" not in item.filename
+                    and all(part not in ("", ".", "..") for part in parts)
+                    and not item.flag_bits & 1,
+                    "Invalid original artifact member path or encryption")
+            if item.is_dir():
+                require(item.file_size == 0, "Nonempty artifact directory")
+                continue
+            maximum = donor["innerRuntimeZIP"]["bytes"] if item == selected[0] else 8 * 1024**2
+            require(0 <= item.file_size <= maximum, "Original artifact member size bound")
+            whole, count = hashlib.sha256(), 0
+            destination = inner.open("xb") if item == selected[0] else None
+            try:
+                with archive.open(item) as stream:
+                    while True:
+                        owner.live()
+                        block = stream.read(1024**2)
+                        if not block:
+                            break
+                        count += len(block)
+                        require(count <= maximum, "Artifact member grew beyond its bound")
+                        whole.update(block)
+                        if destination is not None:
+                            destination.write(block)
+                if destination is not None:
+                    destination.flush()
+                    os.fsync(destination.fileno())
+            finally:
+                if destination is not None:
+                    destination.close()
+            require(count == item.file_size, "Incomplete original artifact member")
+            inventory.append({"path": item.filename, "bytes": count, "sha256": whole.hexdigest(),
+                              "crc32": item.CRC, "externalAttributes": item.external_attr})
+        member = selected[0]
+        require(member.file_size == donor["innerRuntimeZIP"]["bytes"]
+                and member.CRC == int(donor["innerRuntimeZIP"]["crc32"], 16)
+                and stat.S_IFMT(member.external_attr >> 16) == stat.S_IFREG,
+                "The retained original inner member identity differs")
+    require(file_identity(outer, 256 * 1024**2, owner) == outer_ref,
+            "Original artifact changed during member reads")
+    source.verify_archive(inner, donor["innerRuntimeZIP"]["sha256"])
+    inner_ref = file_identity(inner, 256 * 1024**2, owner)
+    require(inner_ref["bytes"] == donor["innerRuntimeZIP"]["bytes"],
+            "The full Runtime ZIP length differs")
+    native_proof = runtime_input_binding(original, value, owner, inner, ROOT)
+    after = fixed_sources(original, value, owner, "composition-inputs-after")
+    return {"source": identity, "sourceBefore": before, "sourceAfter": after,
+            "packageGeneration": package_proof, "privateRoot": str(private),
+            "runOriginal": original.record(run_path), "artifactOriginal": original.record(artifact_path),
+            "artifactZIP": {"path": str(outer), **outer_ref},
+            "runtimeZIP": {"path": str(inner), **inner_ref},
+            "outerMemberInventory": inventory, "runtimeInputBinding": native_proof,
+            "releasePublication": "ORIGINAL_RUNTIME_DONOR_UNPUBLISHED",
+            "runtimeExecution": "NOT_RUN"}
+
+
+def runtime_input_binding(original, value, owner, archive, source_root):
+    """Read authentic original members and preserve their original producer scope."""
+    donor = value["runtimeArtifactDonor"]
+    lock = json.loads((source_root / "RuntimeDependencies.lock.json").read_text())
+    require(lock["runtimeBundle"]["sha256"] == donor["innerRuntimeZIP"]["sha256"]
+            and lock["runtimeBundle"]["artifactDependencyHash"] == donor["dependencyHash"]
+            and lock["runtimeBundle"]["nativeInputSHA256"] == donor["nativeInputSHA256"]
+            and lock["runtimeBundle"]["sourceCommit"] == donor["sourceCommit"]
+            and lock["node"]["buildConfiguration"]["internationalization"] == "full-icu",
+            "Current lock is not the exact full-ICU donor projection")
+    native_identity = original.module(source_root / "Scripts/Runtime/runtime_native_identity.py",
+                                       "original_composition_runtime_native_identity")
+    require(native_identity.native_identity(source_root) == donor["nativeInputSHA256"],
+            "Original native input guard rejects Runtime donor reuse")
+    selected = {}
+    with zipfile.ZipFile(archive) as packed:
+        members = packed.infolist()
+        require(len(members) == 4095 and len({item.filename for item in members}) == len(members)
+                and sum(item.file_size for item in members) == 410242006,
+                "Original complete Runtime ZIP inventory differs")
+        table = {item.filename: item for item in members}
+        for name, expected in donor["nativeBinaries"].items():
+            require(name in table and table[name].file_size == expected["bytes"],
+                    "An original full-ICU slice is absent")
+            whole, count = hashlib.sha256(), 0
+            with packed.open(table[name]) as stream:
+                while True:
+                    owner.live()
+                    block = stream.read(1024**2)
+                    if not block:
+                        break
+                    count += len(block)
+                    require(count <= expected["bytes"], "Runtime slice grew")
+                    whole.update(block)
+            require(count == expected["bytes"] and whole.hexdigest() == expected["sha256"],
+                    "Original full-ICU native slice hash differs")
+            selected[name] = {"bytes": count, "sha256": whole.hexdigest(), "crc32": table[name].CRC}
+        for name in ("RuntimeProvenance.json", "RuntimeManifest.json", "NodeMobile-smoke.json"):
+            require(name in table and 0 < table[name].file_size <= 1024**2,
+                    "Original Runtime evidence member is absent or unbounded")
+            body = packed.read(table[name])
+            selected[name] = {"bytes": len(body), "sha256": hashlib.sha256(body).hexdigest(),
+                              "crc32": table[name].CRC, "value": json.loads(body)}
+    provenance = selected["RuntimeProvenance.json"]["value"]
+    require(provenance["dependencyHash"] == donor["dependencyHash"]
+            and provenance["workflowRunID"] == ICU_RUN and provenance["workflowRunAttempt"] == 1
+            and provenance["nodeXCFrameworkSha256"] == lock["node"]["xcframeworkSha256"]
+            and provenance["nodeCommit"] == lock["node"]["commit"]
+            and provenance["nodeSourceSha256"] == lock["node"]["sourceArchive"]["sha256"]
+            and provenance["pythonArchiveSha256"] == lock["python"]["archive"]["sha256"]
+            and provenance["nodeSourcePatches"] == lock["node"]["sourcePatches"]
+            and provenance["nodeBuildConfiguration"] == lock["node"]["buildConfiguration"],
+            "Original runtime producer/provenance differs from the selected source")
+    smoke = selected["NodeMobile-smoke.json"]["value"]
+    require(smoke["ok"] is True and smoke["intl"] is True and smoke["hebrew"] == "שלום"
+            and smoke["descriptorOwnership"] is True and smoke["fdWarningCount"] == 0
+            and smoke["wasmEvidence"]["passed"] is True and smoke["wasmEvidence"]["noJIT"] is True,
+            "Retained original embedded smoke scope is incomplete")
+    return {"nativeInputSHA256": donor["nativeInputSHA256"], "members": selected,
+            "originalProducer": donor["sourceCommit"], "originalRun": ICU_RUN,
+            "currentHostOrAppAcceptance": "NOT_IMPLIED"}
+
+
+def prepare_current_runtime(original, native, value, owner, evidence, private, producer, donor, inputs):
+    """Consume one exact original Runtime artifact after genuine current Host191."""
+    runtime = inputs["runtimeZIP"]
+    archive = Path(runtime["path"])
+    require(archive.parent == Path(inputs["privateRoot"])
+            and file_identity(archive, 256 * 1024**2, owner) ==
+                {key: runtime[key] for key in ("bytes", "sha256", "gitBlob", "mode", "metadata")},
+            "Closed Runtime input changed before original preparation")
+    require(runtime["sha256"] == value["runtimeArtifactDonor"]["innerRuntimeZIP"]["sha256"],
+            "Wrong Runtime archive selected")
+    observed = {}
+    paths = ("build/runtime-host/RuntimeHostResources.zip", "build/runtime-host/host-metadata.json",
+             "build/runtime-host/runtime-host.sha256", *GENERATED_DOCUMENTS)
+    for name in paths:
+        observed[name] = file_identity(producer / name, 256 * 1024**2, owner)
+    for name in ("host-tests-current.log", "package-lifecycle.log", "miniapp-cli-relocation.log",
+                 "host-test-evidence.json"):
+        relative = evidence.relative_to(ROOT) / name
+        observed[relative.as_posix()] = file_identity(producer / relative, original.LOG_CAP, owner)
+    temporary = private / "original-runtime-tmp"
+    temporary.mkdir(mode=0o700)
+    environment = os.environ.copy()
+    environment["GITHUB_WORKSPACE"] = str(producer)
+    environment["SPLIT_EVIDENCE"] = str(producer / evidence.relative_to(ROOT))
+    environment["TMPDIR"] = str(temporary)
+    environment["RUNTIME_CORE_BUNDLE_ARCHIVE"] = str(archive)
+    environment.pop("RUNTIME_CORE_ARTIFACT_RUN_ID", None)
+    command = owner.run(["bash", "Scripts/Runtime/prepare-runtime-core.sh"],
+                        "original-full-icu-runtime-preparation", 1200,
+                        cwd=producer, environment=environment)
+    require("Reusing verified current RuntimeHostResources.zip and its completed Host/JITless checks."
+            in command.read_text(),
+            "Original runtime preparation did not reuse the freshly qualified current Host")
+    for name, expected in observed.items():
+        after = file_identity(producer / name, 256 * 1024**2, owner)
+        require(all(after[key] == expected[key] for key in ("bytes", "sha256", "gitBlob", "mode")),
+                "Original runtime preparation changed the genuine current Host proof/source: " + name)
+    require(original.digest(producer / "AI_HLY/RuntimeHostResources.zip") ==
+            observed["build/runtime-host/RuntimeHostResources.zip"]["sha256"],
+            "Original core preparation did not install the genuinely tested current Host")
+    host_verify = owner.run(["python3", "Scripts/Runtime/host_test_proof_sdk_mini.py",
+                             "verify-metadata", "build/runtime-host/host-metadata.json"],
+                            "current-host191-after-original-core", 120, cwd=producer,
+                            environment=environment)
+    require(file_identity(archive, 256 * 1024**2, owner) ==
+            {key: runtime[key] for key in ("bytes", "sha256", "gitBlob", "mode", "metadata")},
+            "Original Runtime archive changed during preparation")
+    expected_manifest = value["fixedSources"][RUNTIME_MANIFEST]
+    manifest = file_identity(producer / RUNTIME_MANIFEST, 1024**2, owner)
+    require(all(manifest[key] == expected_manifest[key] for key in ("bytes", "sha256")),
+            "Original Runtime manifest generator disagrees with the reviewed consumer manifest")
+    node_libraries = native.framework_libraries(
+        producer / "Vendor/NodeMobile/NodeMobile.xcframework", "NodeMobile")
+    expected_binaries = value["runtimeArtifactDonor"]["nativeBinaries"]
+    require(len(node_libraries) == 2
+            and {row["binary"]: row["binarySHA256"] for row in node_libraries} ==
+                {name.removeprefix("NodeMobile.xcframework/"): row["sha256"]
+                 for name, row in expected_binaries.items()}
+            and all(row["architectures"] == ["arm64"] and row["platform"] == "ios"
+                    for row in node_libraries),
+            "Prepared full-ICU Node is not the two authentic original native slices")
+    for item in donor["artifacts"]:
+        if item["target"] != "NodeMobile":
+            require(native.framework_libraries(producer / item["installPath"], item["target"]) ==
+                    item["libraries"], "Original core preparation changed a retained native library")
+    require(not list(temporary.iterdir()), "Original runtime temporary cleanup is incomplete")
+    return original.json_put(evidence / "composition-current-runtime-artifact-preparation.json",
+        {"status": "ORIGINAL_ARTIFACT_PREPARATION_AND_CURRENT_HOST_REUSE_VERIFIED",
+         "command": original.record(command), "currentHostVerification": original.record(host_verify),
+         "originalRuntimeArchive": runtime, "nodeLibraries": node_libraries,
+         "consumerManifest": manifest, "preservedCurrentHostAndDocuments": observed,
+         "nativeCompilerOrNativeTestReplay": False, "releaseFallbackUsed": False,
+         "originalRuntimeDonorReleasePublished": False,
+         "currentNativeCatalog": "PENDING_ORIGINAL_FULL_EXPORT_PUBLICATION_AND_READBACK"})
+
+
+def donor_assets(original, value, owner, evidence, private):
+    donor = value["nativeDonor"]
+    raw = donor["catalogText"].encode()
+    require(0 < len(raw) == donor["catalogBytes"] <= MAX_CATALOG_BYTES
+            and hashlib.sha256(raw).hexdigest() == donor["catalogSHA256"],
+            "Whole original donor catalog differs")
+    catalog_path = evidence / "donor-native-catalog.published.original.json"
+    original.put(catalog_path, raw)
+    native = original.module(ROOT / "Scripts/SDK/native_artifacts.py", "original_composition_native")
+    catalog = native.load_catalog(catalog_path)
+    require(catalog["state"] == "published" and catalog["sourceCommit"] == BASE
+            and catalog["scope"] == "full" and not catalog["missingTargets"]
+            and len(catalog["artifacts"]) == 15 and len(catalog["supportArtifacts"]) == 5
+            and len(catalog["inputSHA256"]) == 16,
+            "Only the complete actual corrected native publication is admissible")
+    require(catalog["inputSHA256"] == donor["inputSHA256"], "Original donor input table differs")
+    for name, expected in value["nativeInputs"].items():
+        require(original.digest(ROOT / name) == expected, "Current native preparation input differs: " + name)
+    records = [item for item in catalog["artifacts"] if item["target"] != "NodeMobile"] + [
+        item for item in catalog["supportArtifacts"] if item["target"] != "HanlinNodeHostSupport"]
+    require(len(records) == 18 and 0 < sum(item["bytes"] for item in records) <= MAX_ASSET_BYTES,
+            "Only the exact 18 donor archives may enter prepared-input staging")
+    release_path = private / "donor-release.original.json"
+    owner.run(["gh", "api", f"repos/{original.REPOSITORY}/releases/tags/{catalog['releaseTag']}"],
+              "donor-release", 60, binary=release_path, maximum=1024**2)
+    release = json.loads(release_path.read_text())
+    require(release["id"] == donor["releaseID"] and release["tag_name"] == catalog["releaseTag"]
+            and release["target_commitish"] == BASE and release["draft"] is False,
+            "Actual immutable donor release identity differs")
+    by_name = {item["name"]: item for item in release["assets"]}
+    require(len(by_name) == len(release["assets"]) == 21, "Exact donor release asset set required")
+    catalog_asset = by_name.get("native-artifacts.json")
+    require(catalog_asset and catalog_asset["id"] == donor["catalogAssetID"]
+            and catalog_asset["size"] == donor["catalogBytes"]
+            and catalog_asset.get("digest") == "sha256:" + donor["catalogSHA256"],
+            "Published catalog asset identity differs")
+    assets = private / "donor-native-assets"
+    assets.mkdir(mode=0o700)
+    downloads = []
+    for index, item in enumerate(records):
+        asset = by_name.get(item["archive"])
+        require(asset and asset["size"] == item["bytes"]
+                and asset.get("digest") == "sha256:" + item["checksum"]
+                and Path(item["archive"]).name == item["archive"],
+                "Published donor asset metadata differs")
+        target = assets / item["archive"]
+        owner.run(["gh", "api", "-H", "Accept: application/octet-stream",
+                   f"repos/{original.REPOSITORY}/releases/assets/{asset['id']}"],
+                  f"donor-asset-{index:02d}", 300, binary=target, maximum=item["bytes"])
+        actual = original.record(target)
+        require(actual["bytes"] == item["bytes"] and actual["sha256"] == item["checksum"],
+                "Whole published donor asset differs")
+        downloads.append({"target": item["target"], "assetID": asset["id"], "original": actual})
+    # This is a selected verification call, not a fabricated full catalog.
+    # The original complete catalog was validated above and is preserved unchanged.
+    native.verify({"artifacts": [item for item in catalog["artifacts"] if item["target"] != "NodeMobile"],
+                   "supportArtifacts": [item for item in catalog["supportArtifacts"]
+                                        if item["target"] != "HanlinNodeHostSupport"]}, assets)
+    proof = original.json_put(evidence / "donor-native-18-readback.json",
+                              {"scope": "18 authenticated PREPARED donors; final artifact-specific reuse is verified after original regeneration",
+                               "catalogOriginal": original.record(catalog_path),
+                               "releaseOriginal": original.record(release_path), "rows": downloads,
+                               "oldNodeHostDownloadedOrInstalled": False,
+                               "oldNodeMobileDownloadedOrInstalled": False})
+    return native, catalog_path, catalog, assets, proof
+
+
+def preserve_generated_support(original, owner, evidence, catalog, *, root=ROOT):
+    rows = []
+    for item in catalog["supportArtifacts"]:
+        if item["target"] == "HanlinNodeHostSupport":
+            continue
+        for name in item["installPaths"]:
+            path = root / name
+            if path.exists() or path.is_symlink():
+                require(name in original.COLLISIONS and path.resolve().is_relative_to(root)
+                        and not path.is_symlink() and path.is_file(),
+                        "Unexpected unmanaged support collision: " + name)
+                identity = path.stat()
+                require(identity.st_uid == os.geteuid() and identity.st_nlink == 1,
+                        "Generated support ownership differs")
+                before = original.record(path)
+                destination = evidence / "retained-generated-support" / (
+                    hashlib.sha256(name.encode()).hexdigest() + ".original")
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                require(not destination.exists() and not destination.is_symlink(),
+                        "Generated-support preservation already exists")
+                owner.live()
+                path.rename(destination)
+                require(original.digest(destination) == before["sha256"]
+                        and destination.stat().st_size == before["bytes"],
+                        "Generated support preservation differs")
+                rows.append({"original": before, "retained": original.record(destination),
+                             "metadataBefore": metadata(identity), "metadataAfter": metadata(destination.stat())})
+    return original.json_put(evidence / "composition-generated-support-preservation.json", rows)
+
+
+def scoped_original(original, producer):
+    path = producer / "Scripts/ProductSplit/query_isolation_route.py"
+    require(original.digest(path) == ORIGINAL_SHA256, "Private original controller differs")
+    return original.module(path, "original_private_composition_query")
+
+
+class ProducerOwner:
+    """Delegate every child and lifetime decision to the unchanged original owner."""
+    def __init__(self, owner, producer):
+        self.owner, self.producer = owner, producer
+
+    def live(self):
+        self.owner.live()
+
+    def run(self, argv, label, seconds, **kwargs):
+        require(kwargs.get("cwd") in (None, self.producer), "Private producer child escapes its source root")
+        kwargs["cwd"] = self.producer
+        return self.owner.run(argv, "private-" + label, seconds, **kwargs)
+
+
+def copy_original_file(original, owner, source, destination, maximum, *, replacement=None):
+    """Copy observed bytes; replace only a specifically authenticated original leaf."""
+    source, destination = Path(source), Path(destination)
+    before = file_identity(source, maximum, owner)
+    require(not destination.is_symlink(), "Output alias is forbidden")
+    if replacement is None:
+        require(not destination.exists(), "Fresh original-output destination required")
+    else:
+        require(file_identity(destination, maximum, owner) == replacement,
+                "The exact original output preimage changed")
+    require(source.absolute().resolve() == source.absolute()
+            and destination.absolute().resolve(strict=False) == destination.absolute(),
+            "Original-output copy path contains an alias")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    temporary = destination.with_name(destination.name + ".composition-copy")
+    descriptor = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+    try:
+        source_descriptor = os.open(source, os.O_RDONLY | os.O_NOFOLLOW)
+        try:
+            require(metadata(os.fstat(source_descriptor)) == before["metadata"],
+                    "Original output identity changed before copy")
+            while True:
+                owner.live()
+                block = os.read(source_descriptor, 1024 * 1024)
+                if not block:
+                    break
+                view = memoryview(block)
+                while view:
+                    written = os.write(descriptor, view)
+                    require(written > 0, "Original-output copy made no progress")
+                    view = view[written:]
+            require(metadata(os.fstat(source_descriptor)) == before["metadata"],
+                    "Original output changed during descriptor copy")
+        finally:
+            os.close(source_descriptor)
+        os.fchmod(descriptor, stat.S_IMODE(before["metadata"]["mode"]))
+        os.fsync(descriptor)
+    finally:
+        os.close(descriptor)
+    require(file_identity(source, maximum, owner) == before, "Original output changed during its copy")
+    copied = file_identity(temporary, maximum, owner)
+    require(all(copied[key] == before[key] for key in ("bytes", "sha256", "gitBlob", "mode")),
+            "Original output whole-byte or mode copy differs")
+    if replacement is None:
+        require(not destination.exists() and not destination.is_symlink(),
+                "Fresh original-output destination appeared")
+    else:
+        require(file_identity(destination, maximum, owner) == replacement,
+                "Original destination changed before replacement")
+    os.rename(temporary, destination)
+    after = file_identity(destination, maximum, owner)
+    require(all(after[key] == before[key] for key in ("bytes", "sha256", "gitBlob", "mode")),
+            "Installed original-output copy differs")
+    return {"source": str(source), "sourceIdentity": before,
+            "destination": str(destination), "destinationIdentity": after}
+
+
+def prepare_donor_assets(original, native, owner, producer, producer_evidence, catalog, assets, private):
+    """Materialize PREPARED inputs only; the original installer is not called."""
+    scoped = scoped_original(original, producer)
+    view = ProducerOwner(owner, producer)
+    tracked = scoped.TrackedNativeInputs(view, producer_evidence, catalog, assets, native)
+    for root in tracked.roots:
+        tracked.preserve(root)
+    generated = preserve_generated_support(scoped, owner, producer_evidence, catalog, root=producer)
+    rows = []
+    for index, item in enumerate([item for item in catalog["artifacts"] if item["target"] != "NodeMobile"] + [
+            row for row in catalog["supportArtifacts"] if row["target"] != "HanlinNodeHostSupport"]):
+        owner.live()
+        archive = assets / item["archive"]
+        identity = original.record(archive)
+        require(identity["bytes"] == item["bytes"] and identity["sha256"] == item["checksum"],
+                "Prepared donor archive changed")
+        extracted = private / ("prepared-extract-" + str(index))
+        extracted.mkdir(mode=0o700)
+        native.extract_verified(archive, item["checksum"], extracted, item["root"])
+        installed = []
+        paths = [item["installPath"]] if item["kind"] == "xcframework" else item["installPaths"]
+        for name in paths:
+            destination = producer / name
+            native.inside(producer, destination)
+            require(not destination.exists() and not destination.is_symlink(),
+                    "Prepared donor destination is not fresh: " + name)
+            source = extracted / item["root"]
+            if item["kind"] == "host-support":
+                source /= name
+            native.inside(extracted, source)
+            require(source.exists() and not source.is_symlink(), "Prepared archive root is invalid")
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            require(source.stat().st_dev == destination.parent.stat().st_dev,
+                    "Prepared asset transfer must remain on its owned volume")
+            source.rename(destination)
+            installed.append(name)
+        require(original.record(archive) == identity, "Prepared donor archive changed during extraction")
+        if item["kind"] == "xcframework":
+            require(native.framework_libraries(producer / item["installPath"], item["target"]) == item["libraries"],
+                    "Prepared donor native library differs")
+        rows.append({"target": item["target"], "archive": identity, "preparedPaths": installed})
+    require(len(rows) == 18 and not (producer / ".hanlin-sdk/native-artifacts-installed.json").exists(),
+            "Prepared extraction must not claim an installed catalog")
+    preserved = {}
+    for root, value in tracked.retained.items():
+        now = tracked.snapshot(value["path"], root)
+        tracked.unchanged(value["snapshot"], now)
+        preserved[root] = {"original": value["proof"], "after": now}
+    proof = original.json_put(producer_evidence / "composition-prepared-donor.json",
+        {"state": "PREPARED_ONLY", "catalog": catalog["releaseTag"], "rows": rows,
+         "originalTrackedInputs": preserved, "generatedInputPreservation": generated,
+         "installedReceiptCreated": False, "currentNativeOrHostAcceptance": False})
+    return tracked, proof
+
+
+def fresh_current_host(original, native, owner, evidence, producer, producer_evidence):
+    environment = os.environ.copy()
+    environment["GITHUB_WORKSPACE"] = str(producer)
+    environment["SPLIT_EVIDENCE"] = str(producer_evidence)
+    host_log = owner.run(["bash", "Scripts/Runtime/prepare-runtime-host-sdk-mini-composition.sh"],
+                         "current-original-host191", 3600, cwd=producer, environment=environment)
+    copies = []
+    for name in sorted(native.PREPARED_SDK_DOCUMENTS):
+        destination = ROOT / name
+        previous = file_identity(destination, 8 * 1024**2, owner)
+        held = evidence / "retained-generated-documents" / name
+        copy_original_file(original, owner, destination, held, 8 * 1024**2)
+        copies.append(copy_original_file(original, owner, producer / name, destination,
+                                        8 * 1024**2, replacement=previous))
+    require(producer_evidence.relative_to(producer) == evidence.relative_to(ROOT),
+            "Original Host proof repository-relative paths must remain exact")
+    for name in ("host-tests-current.log", "package-lifecycle.log", "miniapp-cli-relocation.log",
+                 "host-test-evidence.json"):
+        copies.append(copy_original_file(original, owner, producer_evidence / name, evidence / name,
+                                        original.LOG_CAP))
+    for name in ("RuntimeHostResources.zip", "host-metadata.json", "runtime-host.sha256"):
+        copies.append(copy_original_file(original, owner, producer / "build/runtime-host" / name,
+                                        ROOT / "build/runtime-host" / name, 256 * 1024**2))
+    copies.append(copy_original_file(original, owner, producer / "build/runtime-host/RuntimeHostResources.zip",
+                                    producer / "AI_HLY/RuntimeHostResources.zip", 256 * 1024**2))
+    os.link(host_log, evidence / "native-dependencies.log")
+    verification = owner.run(["python3", "Scripts/Runtime/host_test_proof_sdk_mini.py",
+                              "verify-metadata", "build/runtime-host/host-metadata.json"],
+                             "current-host191-copy-verification", 120)
+    current = json.loads((ROOT / "build/runtime-host/host-metadata.json").read_text())
+    tests = json.loads((evidence / "host-test-evidence.json").read_text())
+    require(current["hostTests"] == "EXECUTED_PASS" and current["jitlessArchiveSmoke"] == "passed"
+            and tests["status"] == "EXECUTED_PASS" and tests["cohort"] == "sdk-mini-191-v1"
+            and tests["executedCurrentHostTests"] is True
+            and tests["currentSourceBinding"]["sourceCommit"] == os.environ["GITHUB_SHA"]
+            and tests["results"]["host"]["counts"]["tests"] == 191
+            and tests["results"]["lifecycle"]["counts"]["tests"] == 7
+            and tests["results"]["relocatedCLI"]["counts"]["tests"] == 1,
+            "Genuine fresh Host191, lifecycle7, relocatedCLI1 and packed Jitless proof required")
+    return original.json_put(evidence / "composition-current-host-copies.json",
+        {"status": "CURRENT_ORIGINAL_EXECUTION_AND_WHOLE_COPIES",
+         "sourceCommit": os.environ["GITHUB_SHA"], "originalChild": original.record(host_log),
+         "verification": original.record(verification), "copies": copies,
+         "evidenceBodiesRewritten": False, "historicalHostProofReused": False})
+
+def foreground(original, owner, evidence):
+    owner.run(["python3", "Scripts/ProductSplit/run_portable.py", "--suite", "foreground"],
+              "current-original-foreground53", 600)
+    report_path = ROOT / "docs/product-split/foreground-results.json"
+    report = json.loads(report_path.read_text())
+    require(report["status"] == "EXECUTED_PASS" and report["count"] == 53
+            and report["commit_base_at_execution"] == os.environ["GITHUB_SHA"],
+            "Original current-source foreground53 did not pass")
+    for name, digest in report["source_sha256"].items():
+        require(original.digest(ROOT / name) == digest, "Foreground source differs after execution")
+    origin = Path(report["raw_evidence_manifest"]["path"]).parent.resolve()
+    require(origin.is_relative_to((ROOT / "docs/product-split/evidence").resolve()),
+            "Original foreground evidence escaped its scope")
+    destination = evidence / "foreground"
+    destination.mkdir(mode=0o700)
+    shutil.copy2(report_path, destination / report_path.name)
+    shutil.copytree(origin, destination / "raw-origin")
+    return original.record(destination / report_path.name)
+
+
+def publish_current_native(original, native, value, owner, evidence, private, producer, donor):
+    """One original current export and genuine publication; no catalog relabel."""
+    before_signatures = original.verify_native_signatures(
+        owner, producer, donor, "current-prepared-before-export-signatures")
+    assets = private / "current-native-assets"
+    require(not assets.exists() and not assets.is_symlink(), "Fresh current export root required")
+    owner.run(["python3", "Scripts/SDK/native_artifacts.py", "export", "--root", str(ROOT),
+               "--prepared-root", str(producer), "--output", str(assets)],
+              "original-current-complete-native-export", 1200)
+    path = assets / "native-artifacts.json"
+    raw = path.read_bytes()
+    current = json.loads(raw)
+    require(current["state"] == "prepared" and current["sourceCommit"] == os.environ["GITHUB_SHA"]
+            and current["scope"] == "full" and not current["missingTargets"]
+            and len(current["artifacts"]) == 15 and len(current["supportArtifacts"]) == 5
+            and current["inputSHA256"] == value["nativeInputs"]
+            and current["releaseTag"] != donor["releaseTag"],
+            "Genuine complete current prepared catalog required")
+    all_rows = current["artifacts"] + current["supportArtifacts"]
+    require(sum(row["bytes"] for row in all_rows) <= MAX_ASSET_BYTES,
+            "Current original-export archive allowance exceeded")
+    old_by_target = {row["target"]: row for row in donor["artifacts"] + donor["supportArtifacts"]}
+    reused = []
+    for row in all_rows:
+        old = old_by_target[row["target"]]
+        if row["target"] in CURRENT_REUSED_TARGETS:
+            require(row["checksum"] == old["checksum"] and row["bytes"] == old["bytes"]
+                    and row["root"] == old["root"],
+                    "A declared unchanged native/support archive changed: " + row["target"])
+            if row["kind"] == "xcframework":
+                require(row["libraries"] == old["libraries"], "Original reused native library identity changed")
+            reused.append(row["target"])
+        else:
+            require(row["target"] in ("NodeMobile", "HanlinNativeScriptHostSupport", "HanlinNodeHostSupport"),
+                    "An undeclared archive was regenerated")
+    require(set(reused) == set(CURRENT_REUSED_TARGETS) and len(reused) == 17,
+            "All fourteen retained native and three unchanged support archive identities required")
+    require(next(row for row in all_rows if row["target"] == "HanlinNativeScriptHostSupport")["checksum"]
+                != old_by_target["HanlinNativeScriptHostSupport"]["checksum"]
+            and next(row for row in all_rows if row["target"] == "HanlinNodeHostSupport")["checksum"]
+                != old_by_target["HanlinNodeHostSupport"]["checksum"],
+            "Current metadata-wrapper and composed Node support must be genuinely regenerated")
+    node = next(row for row in all_rows if row["target"] == "NodeMobile")
+    require(node["checksum"] != old_by_target["NodeMobile"]["checksum"]
+            and {row["binary"]: row["binarySHA256"] for row in node["libraries"]} ==
+                {name.removeprefix("NodeMobile.xcframework/"): row["sha256"]
+                 for name, row in value["runtimeArtifactDonor"]["nativeBinaries"].items()},
+            "Current export must contain the genuine full-ICU donor slices")
+    sealed = original.verify_sealed_archive_resources(owner, producer, current, assets, native)
+    prepared_ref = original.put(evidence / "native-catalog.current.prepared.original.json", raw)
+    owner.run(["python3", "Scripts/SDK/native_artifacts.py", "verify", "--catalog", str(path),
+               "--assets", str(assets)], "original-current-native-verify", 600)
+    owner.run(["python3", "Scripts/SDK/native_artifacts.py", "publish", "--catalog", str(path),
+               "--assets", str(assets)], "original-current-native-publish", 1200)
+    published_raw = path.read_bytes()
+    published = json.loads(published_raw)
+    require(published["state"] == "published" and published["sourceCommit"] == current["sourceCommit"]
+            and published["releaseTag"] == current["releaseTag"]
+            and published["inputSHA256"] == current["inputSHA256"]
+            and published["artifacts"] == current["artifacts"]
+            and published["supportArtifacts"] == current["supportArtifacts"],
+            "Only original successful publication and asset readback may advance the catalog")
+    published_ref = original.put(evidence / "prepared-native/native-artifacts.json", published_raw)
+    return path, published, assets, {
+        "preparedCatalog": prepared_ref, "publishedCatalog": published_ref,
+        "releaseTag": published["releaseTag"], "reusedArchiveTargets": sorted(reused),
+        "regeneratedArchiveTargets": ["NodeMobile", "HanlinNativeScriptHostSupport", "HanlinNodeHostSupport"],
+        "nodeNativeBinaryScope": "Re-exported actual full-ICU donor; no current native compilation",
+        "beforeExportSignatures": before_signatures, "sealedArchiveResources": sealed}
+
+
+def generate_current_fixtures(original, owner, evidence):
+    """Execute the original fixture generator once; retain every replaced body."""
+    before = {}
+    for name in WIDGET_GENERATED_PATHS:
+        path = ROOT / name
+        before[name] = file_identity(path, 8 * 1024**2, owner)
+        copy_original_file(original, owner, path, evidence / "retained-widget-fixtures" / name, 8 * 1024**2)
+    command = owner.run(["node", "Scripts/Widgets/build-sample-packages.mjs"],
+                        "original-current-widget-fixture-generation", 120)
+    rows = json.loads((ROOT / "Fixtures/Widgets/SHA256.json").read_text())
+    require(len(rows) == len(WIDGET_ARCHIVES)
+            and {row["archive"] for row in rows} == set(WIDGET_ARCHIVES),
+            "Original fixture generator output set differs")
+    after = {}
+    for row in rows:
+        require(isinstance(row["sources"], dict) and row["sources"], "Original fixture source manifest is absent")
+        for prefix in WIDGET_OUTPUT_ROOTS:
+            path = ROOT / prefix / row["archive"]
+            actual = file_identity(path, 8 * 1024**2, owner)
+            require(actual["bytes"] == row["bytes"] and actual["sha256"] == row["sha256"],
+                    "Actual fixture archive differs from its original generated manifest")
+            with zipfile.ZipFile(path) as archive:
+                members = archive.infolist()
+                require(len(members) == len({item.filename for item in members})
+                        and {item.filename for item in members} == set(row["sources"]),
+                        "Original generated fixture member inventory differs")
+                for item in members:
+                    require(not item.is_dir() and not item.flag_bits & 1 and item.file_size <= 1024**2,
+                            "Generated fixture member is not a bounded ordinary source")
+                    body = archive.read(item)
+                    require(len(body) == item.file_size
+                            and hashlib.sha256(body).hexdigest() == row["sources"][item.filename],
+                            "Original generated fixture source or CRC differs")
+            after[(Path(prefix) / row["archive"]).as_posix()] = actual
+    after["Fixtures/Widgets/SHA256.json"] = file_identity(ROOT / "Fixtures/Widgets/SHA256.json", 8 * 1024**2, owner)
+    require(set(after) == set(WIDGET_GENERATED_PATHS), "Complete original fixture output readback required")
+    proof = original.json_put(evidence / "composition-current-widget-fixtures.json",
+        {"status": "ORIGINAL_GENERATOR_EXECUTED_OUTPUTS_VERIFIED", "command": original.record(command),
+         "before": before, "after": after, "sourceCommit": os.environ["GITHUB_SHA"],
+         "actualWidgetImportOrRenderingAcceptance": "NOT_RUN"})
+    return after, proof
+
+
+def prepare(original, value, owner, evidence, inputs):
+    require(shutil.disk_usage(ROOT).free >= original.ADMISSION_BYTES + ICU_ALLOWANCE_BYTES,
+            "Original conservative current-product admission is unavailable")
+    identity = head_scope(original, value, owner)
+    require(identity == inputs["source"], "Closed input phase belongs to another source")
+    before = fixed_sources(original, value, owner, "composition-before")
+    owner.run(["python3", "Scripts/ProductSplit/verify_targets.py"], "original-target-membership", 120)
+    private = Path(os.environ["RUNNER_TEMP"]).resolve() / (
+        "hanlin-sdk-mini-composition-" + os.environ["GITHUB_RUN_ID"] + "-" + os.environ["GITHUB_RUN_ATTEMPT"])
+    private.mkdir(mode=0o700)
+    native, donor_path, donor, assets, donor_proof = donor_assets(original, value, owner, evidence, private)
+    producer = private / "current-producer"
+    require(not producer.exists() and not producer.is_symlink(), "Fresh private current producer required")
+    owner.run(["git", "worktree", "add", "--detach", str(producer), identity["commit"]],
+              "current-producer-worktree", 120)
+    observed = owner.run(["git", "-C", str(producer), "rev-parse", "HEAD", "HEAD^{tree}"],
+                         "current-producer-identity", 30).read_text().splitlines()
+    require(observed == [identity["commit"], identity["tree"]]
+            and producer.stat().st_dev == ROOT.stat().st_dev,
+            "Private producer must be the exact current source on the admitted volume")
+    producer_evidence = producer / evidence.relative_to(ROOT)
+    producer_evidence.mkdir(parents=True, mode=0o700)
+    for engine in ("expo", "nativescript"):
+        owner.run(["node", "Scripts/MiniApps/install-tooling.mjs", "--engine=" + engine, "--ignore-scripts"],
+                  "private-original-" + engine + "-tooling", 600, cwd=producer)
+    private_tracked, prepared_donor = prepare_donor_assets(
+        original, native, owner, producer, producer_evidence, donor, assets, private)
+    preparation = owner.run(["node", "Scripts/NativeScript/prepare-ios-dependencies.mjs"],
+                            "original-current-nativescript-preparation", 3600, cwd=producer)
+    for name, expected in value["nativeInputs"].items():
+        require(original.digest(producer / name) == original.digest(ROOT / name) == expected,
+                "Current native preparation inputs changed: " + name)
+    for item in donor["artifacts"]:
+        if item["target"] == "NodeMobile":
+            continue
+        require(native.framework_libraries(producer / item["installPath"], item["target"]) == item["libraries"],
+                "Original NativeScript preparation changed a declared reused native library")
+    changes = owner.run(["git", "-C", str(producer), "diff", "--name-only", "HEAD"],
+                        "private-original-preparation-source-changes", 30).read_text().splitlines()
+    require(set(changes) == set(private_tracked.changed),
+            "Original native preparation changed source beyond its exact authenticated tracked native outputs")
+    for row in original.TRACKED_NATIVE_INPUTS:
+        if row["root"].endswith("ExpoWidgets.bundle"):
+            current = file_identity(producer / row["path"], 1024**2, owner)
+            require(current["bytes"] == row["bytes"] and current["sha256"] == row["sha256"]
+                    and current["mode"] == row["mode"],
+                    "Prepared Widgets support must match the original current Host inputs")
+    current_host = fresh_current_host(original, native, owner, evidence, producer, producer_evidence)
+    runtime_preparation = prepare_current_runtime(
+        original, native, value, owner, evidence, private, producer, donor, inputs)
+    for name, expected in value["nativeInputs"].items():
+        require(original.digest(producer / name) == original.digest(ROOT / name) == expected,
+                "Original runtime preparation changed a current native input: " + name)
+    catalog_path, catalog, current_assets, publication = publish_current_native(
+        original, native, value, owner, evidence, private, producer, donor)
+    for engine in ("expo", "nativescript"):
+        owner.run(["node", "Scripts/MiniApps/install-tooling.mjs", "--engine=" + engine, "--ignore-scripts"],
+                  "current-original-" + engine + "-tooling", 600)
+    tracked = original.TrackedNativeInputs(owner, evidence, catalog, current_assets, native)
+    for root in tracked.roots:
+        tracked.preserve(root)
+    support_preservation = preserve_generated_support(original, owner, evidence, catalog)
+    cache = private / "current-native-cache"
+    cache.mkdir(mode=0o700)
+    for item in catalog["artifacts"] + catalog["supportArtifacts"]:
+        os.link(current_assets / item["archive"], cache / (item["checksum"] + "-" + item["archive"]))
+    owner.run(["python3", "Scripts/SDK/native_artifacts.py", "install", "--catalog", str(catalog_path),
+               "--root", str(ROOT), "--cache", str(cache)], "original-current-full-native-install", 1200)
+    tracked_proof = tracked.installed()
+    owner.run(["python3", "Scripts/SDK/native_artifacts.py", "verify-source", "--catalog",
+               str(catalog_path), "--root", str(ROOT)], "original-current-native-source-check", 120)
+    installed_signatures = original.verify_native_signatures(
+        owner, ROOT, catalog, "current-installed-native-signatures")
+    for item in catalog["artifacts"]:
+        require(native.framework_libraries(ROOT / item["installPath"], item["target"]) == item["libraries"],
+                "Installed original native libraries differ from the published current catalog")
+    require(original.digest(ROOT / "AI_HLY/RuntimeHostResources.zip") ==
+            original.digest(ROOT / "build/runtime-host/RuntimeHostResources.zip"),
+            "Genuine installed Node Host is not the freshly tested current Host")
+    current_foreground = foreground(original, owner, evidence)
+    generated_outputs, fixture_proof = generate_current_fixtures(original, owner, evidence)
+    for name in GENERATED_DOCUMENTS:
+        generated_outputs[name] = file_identity(ROOT / name, 8 * 1024**2, owner)
+    for row in original.TRACKED_NATIVE_INPUTS:
+        generated_outputs[row["path"]] = file_identity(ROOT / row["path"], 1024**2, owner)
+    for engine in ("expo", "nativescript"):
+        owner.run(["node", "Scripts/MiniApps/install-tooling.mjs", "--engine=" + engine, "--verify"],
+                  "current-" + engine + "-authoring-check", 300)
+    owner.run(["node", "Scripts/MiniApps/check-authoring-examples.mjs", "--sdk-archive",
+               "build/runtime-host/RuntimeHostResources.zip", "--require-sdk-docs", "--report",
+               str(evidence / "miniapp-documentation-snippets.json")], "original-guide-blocks", 300)
+    original.put(ROOT / "Config.xcconfig", original.CONFIG)
+    after = fixed_sources(original, value, owner, "composition-after", generated_outputs)
+    changes = owner.run(["git", "diff", "--name-only", "HEAD"],
+                        "composition-prepared-source-changes", 30).read_text().splitlines()
+    allowed = set(GENERATED_DOCUMENTS) | set(WIDGET_GENERATED_PATHS) | {
+        "docs/product-split/foreground-results.json"} | set(tracked.changed)
+    require(set(changes).intersection({row["path"] for row in original.TRACKED_NATIVE_INPUTS}) ==
+            set(tracked.changed) and set(changes).issubset(allowed),
+            "Preparation changed an undeclared tracked source")
+    private_preserved = {}
+    for root, kept in private_tracked.retained.items():
+        current = private_tracked.snapshot(kept["path"], root)
+        private_tracked.unchanged(kept["snapshot"], current)
+        private_preserved[root] = {"original": kept["proof"], "after": current}
+    publication.update(status="PASS_ORIGINAL_CURRENT_PUBLICATION_INSTALLATION",
+        sourceCommit=identity["commit"], runID=os.environ["GITHUB_RUN_ID"],
+        originalNativeScriptPreparation=original.record(preparation),
+        originalRuntimeArtifactPreparation=runtime_preparation,
+        originalRuntimeArtifactInput=inputs["runtimeZIP"],
+        preparationScope="Original metadata/shared-JS preparation. Its original metadata-tool readiness/build guard remains active.",
+        frameworkConstructionRequested=False, nativeCasesExecutedHere=0,
+        installedSignatures=installed_signatures, originalInstallerReceipt=original.record(
+            ROOT / ".hanlin-sdk/native-artifacts-installed.json"), currentHostCopies=current_host)
+    publication_ref = original.json_put(evidence / "composition-current-native-publication.json", publication)
+    return {"source": identity, "sourceBefore": before, "sourceAfter": after,
+            "originalInputs": inputs, "runtimeArtifactPreparation": runtime_preparation,
+            "donorNativeReadback": donor_proof, "preparedDonor": prepared_donor,
+            "privatePreservedTrackedSources": private_preserved, "nativePublication": publication_ref,
+            "trackedNativePreservation": tracked_proof, "generatedSupportPreservation": support_preservation,
+            "generatedSourceOutputs": generated_outputs, "widgetFixtureGeneration": fixture_proof,
+            "foreground": current_foreground, "hostTests": original.record(evidence / "host-test-evidence.json"),
+            "hostMetadata": original.record(ROOT / "build/runtime-host/host-metadata.json"),
+            "hostArchive": original.record(ROOT / "AI_HLY/RuntimeHostResources.zip"),
+            "pairedUI": "NOT_RUN", "assistant5Projection10Adapter2Engine": "NOT_RUN"}
+
+
+def lifetime_results(raw, expected, suite):
+    require(len(expected) == len(set(expected)) == 5
+            and all(re.fullmatch(r"[A-Za-z_]\w*", name) for name in expected)
+            and suite == "Current ScriptWidget preparation lifetime",
+            "Exactly five source-matched methods in the current named suite required")
+    starts, passes, summaries, preambles, suite_starts, suite_passes = [], [], [], [], [], []
+    for number, line in enumerate(raw.splitlines()):
+        if line == "◇ Test run started.":
+            preambles.append(number)
+            continue
+        start = re.fullmatch(r"◇ Test ([A-Za-z_]\w*)\(\) started\.", line)
+        passed = re.fullmatch(r"✔ Test ([A-Za-z_]\w*)\(\) passed after ([0-9]+(?:\.[0-9]+)?) seconds\.", line)
+        summary = re.fullmatch(r"✔ Test run with (\d+) tests in 1 suite passed after ([0-9]+(?:\.[0-9]+)?) seconds\.", line)
+        suite_start = re.fullmatch(r'◇ Suite "' + re.escape(suite) + r'" started\.', line)
+        suite_pass = re.fullmatch(r'✔ Suite "' + re.escape(suite) + r'" passed after ([0-9]+(?:\.[0-9]+)?) seconds\.', line)
+        if start:
+            starts.append((start.group(1), number))
+        elif passed:
+            passes.append((passed.group(1), number))
+        elif summary:
+            summaries.append((int(summary.group(1)), number))
+        elif suite_start:
+            suite_starts.append(number)
+        elif suite_pass:
+            suite_passes.append(number)
+        elif line.startswith(("◇ Test ", "✔ Test ", "◇ Suite ", "✔ Suite ", "✘", "↷")):
+            raise ValueError("Unqualified Swift Testing event: " + line[:400])
+    require(len(preambles) == len(suite_starts) == len(suite_passes) == 1
+            and len(starts) == len(passes) == 5
+            and {name for name, _ in starts} == {name for name, _ in passes} == set(expected)
+            and len(summaries) == 1 and summaries[0][0] == 5,
+            "Five unique actual starts/passes, one named suite and one exact terminal count required")
+    start_by_name, pass_by_name = dict(starts), dict(passes)
+    require(preambles[0] < suite_starts[0]
+            and all(suite_starts[0] < start_by_name[name] < pass_by_name[name] < suite_passes[0]
+                    for name in expected)
+            and suite_passes[0] < summaries[0][1],
+            "Current-contract test event order differs")
+    return {"status": "PASS_FIVE_ORIGINAL_CURRENT_CONTRACT_METHODS", "tests": 5,
+            "passed": 5, "failed": 0, "skipped": 0, "suites": 1, "suite": suite,
+            "methods": expected, "startLines": start_by_name, "passLines": pass_by_name,
+            "preambleLine": preambles[0], "suiteStartLine": suite_starts[0],
+            "suitePassLine": suite_passes[0], "terminalLine": summaries[0][1],
+            "xctestBoilerplate": "An unrelated zero-XCTest summary is not accepted as these five Swift Testing results."}
+
+
+def lifetime(original, value, owner, evidence, prepared):
+    cfg = value["lifetimePackage"]
+    require(prepared["source"]["commit"] == os.environ["GITHUB_SHA"]
+            and prepared["source"]["parent"] == value["sourceBaseCommit"]
+            and prepared["source"]["sourceBaseTree"] == value["sourceBaseTree"]
+            and prepared["source"]["shippingCommit"] == value["shippingCommit"]
+            and prepared["source"]["shippingTree"] == value["shippingTree"],
+            "The focused phase must inherit the exact closed current preparation")
+    require(cfg["path"] == "Packages/HanlinPlatform" and cfg["expectedTests"] == 5
+            and cfg["status"] == "SOURCE_QUALIFIED_RUNTIME_NOT_RUN"
+            and isinstance(cfg["filter"], str) and cfg["filter"],
+            "The exact current-contract test selection is not bound")
+    outputs = dict(prepared["generatedSourceOutputs"])
+    before = fixed_sources(original, value, owner, "composition-before-lifetime", outputs)
+    test_source = (ROOT / cfg["testSource"]["path"]).read_text()
+    require(re.findall(r"@Test\s+func\s+([A-Za-z_]\w*)\(", test_source) == cfg["methods"]
+            and '@Suite("Current ScriptWidget preparation lifetime", .serialized)' in test_source,
+            "Selected method declarations or named suite differ from the whole authenticated source")
+    original_lock = (ROOT / PLATFORM_LOCK).read_bytes()
+    require(len(original_lock) == cfg["lock"]["bytes"]
+            and hashlib.sha256(original_lock).hexdigest() == cfg["lock"]["sha256"],
+            "Original HanlinPlatform lock changed before genuine resolution")
+    before_lock = original.put(evidence / "lifetime-package-lock.before.original.json", original_lock)
+    resolution = owner.run(["swift", "package", "--package-path", "Packages/HanlinPlatform", "resolve"],
+                           "original-current-lifetime-package-resolution", 1200)
+    resolved_raw = (ROOT / PLATFORM_LOCK).read_bytes()
+    resolved = json.loads(resolved_raw)
+    require(set(resolved) == {"version", "pins", "originHash"} and resolved["version"] == 3
+            and len(resolved["pins"]) == len(cfg["resolvedPins"]) == 6
+            and len({row["identity"] for row in resolved["pins"]}) == 6
+            and {row["identity"]: row for row in resolved["pins"]} ==
+                {row["identity"]: row for row in cfg["resolvedPins"]}
+            and re.fullmatch(r"[0-9a-f]{64}", resolved["originHash"]),
+            "Genuine focused-package resolution changed the exact six dependency pins")
+    after_lock = original.put(evidence / "lifetime-package-lock.after.original.json", resolved_raw)
+    outputs[PLATFORM_LOCK] = file_identity(ROOT / PLATFORM_LOCK, 1024**2, owner)
+    test_log = owner.run(["swift", "test", "--package-path", "Packages/HanlinPlatform",
+                          "--filter", cfg["filter"]],
+                         "original-current-lifetime-five", 1200)
+    tests = lifetime_results(test_log.read_text(), cfg["methods"], cfg["suiteDisplayName"])
+    require((ROOT / PLATFORM_LOCK).read_bytes() == resolved_raw,
+            "Focused-package lock changed after genuine resolution")
+    after = fixed_sources(original, value, owner, "composition-after-lifetime", outputs)
+    return {"source": prepared["source"], "sourceBefore": before, "sourceAfter": after,
+            "resolveCommandLog": original.record(resolution), "testCommandLog": original.record(test_log),
+            "packageLockBefore": before_lock, "packageLockAfter": after_lock,
+            "tests": tests, "generatedSourceOutputs": outputs,
+            "acceptedEarlier17Plus1Replayed": False,
+            "releaseBehavior": "The separately reviewed DEBUG-only test seam is absent from Release."}
+
+
+def resolve_dependencies(original, value, owner, evidence):
+    before = (ROOT / LOCK).read_bytes()
+    expected_original = value["fixedSources"][LOCK]
+    require(len(before) == expected_original["bytes"]
+            and hashlib.sha256(before).hexdigest() == expected_original["sha256"],
+            "The original committed lock changed before genuine resolution")
+    original.put(evidence / "composition-lock.before.original.json", before)
+    owner.run(["xcodebuild", "-resolvePackageDependencies", "-project", "AI_HLY.xcodeproj",
+               "-scheme", "HanlinMiniApps", "-clonedSourcePackagesDirPath", str(ROOT / "build/SourcePackages")],
+              "original-xcode-package-resolution", 1200)
+    raw = (ROOT / LOCK).read_bytes()
+    resolved = json.loads(raw)
+    require(len(resolved["pins"]) == len(value["expectedResolvedPins"])
+            and len({row["identity"] for row in resolved["pins"]}) == len(resolved["pins"]),
+            "Resolved package pin count or uniqueness differs")
+    require({row["identity"]: row for row in resolved["pins"]} ==
+            {row["identity"]: row for row in value["expectedResolvedPins"]},
+            "Genuine resolver produced an unreviewed dependency pin")
+    require(isinstance(resolved.get("originHash"), str) and len(resolved["originHash"]) == 64,
+            "Original resolver originHash is missing")
+    return original.put(evidence / "composition-lock.after.original.json", raw)
+
+
+def paired(original, value, owner, evidence, prepared):
+    fixed_sources(original, value, owner, "composition-before-paired", prepared["generatedSourceOutputs"])
+    producer = json.loads((evidence / "host-sdk-producer.json").read_text())
+    require(producer["status"] == "VERIFIED_HOST_SDK" and producer["sourceCommit"] == os.environ["GITHUB_SHA"]
+            and producer["hostTests"]["status"] == "EXECUTED_PASS",
+            "Actual fresh current Host producer is required")
+    reference = prepared["nativePublication"]
+    require(original.record(reference["path"]) == reference, "Current native publication proof changed")
+    publication = json.loads(Path(reference["path"]).read_text())
+    require(publication["status"] == "PASS_ORIGINAL_CURRENT_PUBLICATION_INSTALLATION"
+            and publication["sourceCommit"] == producer["sourceCommit"]
+            and publication["runID"] == os.environ["GITHUB_RUN_ID"]
+            and publication["frameworkConstructionRequested"] is False,
+            "Current closed original packaging/publication proof is required")
+    catalog_ref = publication["publishedCatalog"]
+    require(original.record(catalog_ref["path"]) == catalog_ref
+            and producer["nativeCatalog"]["sha256"] == catalog_ref["sha256"],
+            "Current producer/native catalog binding differs")
+    require(original.record(ROOT / "AI_HLY/RuntimeHostResources.zip")["sha256"] ==
+            producer["shippingHostArchive"]["sha256"], "Current shipping Host changed")
+    lock = resolve_dependencies(original, value, owner, evidence)
+    owner.run(["python3", "Scripts/ProductSplit/run_paired_acceptance.py"],
+              "original-current-cross-product3", 9000)
+    acceptance_path = evidence / "paired-product/acceptance.json"
+    acceptance = json.loads(acceptance_path.read_text())
+    summary = acceptance["summary"]
+    require(acceptance["status"] == "EXECUTED_PASS" and acceptance["ui"] == "EXECUTED_PASS"
+            and summary["passedTests"] == 3 and summary.get("failedTests", 0) == 0
+            and summary.get("skippedTests", 0) == 0, "Original paired3 acceptance remains incomplete")
+    require(original.record(ROOT / LOCK)["sha256"] == lock["sha256"],
+            "Dependency lock changed after the exact original resolver gate")
+    fixed_sources(original, value, owner, "composition-after-paired", prepared["generatedSourceOutputs"], lock)
+    return {"originalAcceptance": original.record(acceptance_path), "resolvedLock": lock,
+            "scope": "Original paired3 on both actually built current products; no other UI or native-runtime test claim."}
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("phase", choices=("inputs", "prepare", "lifetime", "paired"))
+    args = parser.parse_args()
+    original = original_route()
+    evidence = original.evidence_root()
+    evidence.mkdir(parents=True, exist_ok=True)
+    started = float(os.environ["COMPOSITION_ROUTE_STARTED_UNIX"])
+    require(0 <= time.time() - started < original.ACTIVE_SECONDS, "Original finite job clock expired")
+    owner = original.Owner(evidence, "composition-" + args.phase, started)
+    result = {"schemaVersion": 1, "phase": args.phase, "status": "RUNNING",
+              "startedUnix": started, "commands": owner.rows, "failure": None,
+              "maximumDirectOwnerCalls": PHASE_MAX_DIRECT_CALLS[args.phase],
+              "originalPerOwnerCallCap": 80, "allKnownGroupsClosed": False}
+    try:
+        value = load_inputs(original)
+        if args.phase == "inputs":
+            result["inputs"] = current_inputs(original, value, owner, evidence)
+            result["status"] = "PASS_CURRENT_INPUTS"
+        elif args.phase == "prepare":
+            inputs_path = evidence / "composition-inputs.receipt.json"
+            admitted = json.loads(inputs_path.read_text())
+            require(admitted["status"] == "PASS_CURRENT_INPUTS" and admitted["allKnownGroupsClosed"]
+                    and admitted["startedUnix"] == started,
+                    "Actual closed package generation and original artifact input phase required")
+            result["inputsOriginal"] = original.record(inputs_path)
+            result["prepared"] = prepare(original, value, owner, evidence, admitted["inputs"])
+            result["status"] = "PASS_CURRENT_SOURCE_PREPARATION"
+        else:
+            preparation_path = evidence / "composition-prepare.receipt.json"
+            prior = json.loads(preparation_path.read_text())
+            require(prior["status"] == "PASS_CURRENT_SOURCE_PREPARATION" and prior["allKnownGroupsClosed"]
+                    and prior["startedUnix"] == started, "Actual closed current preparation is required")
+            result["preparationOriginal"] = original.record(preparation_path)
+            if args.phase == "lifetime":
+                result["lifetime"] = lifetime(original, value, owner, evidence, prior["prepared"])
+                result["status"] = "PASS_CURRENT_FIVE_LIFETIME_METHODS"
+            else:
+                lifetime_path = evidence / "composition-lifetime.receipt.json"
+                focused = json.loads(lifetime_path.read_text())
+                require(focused["status"] == "PASS_CURRENT_FIVE_LIFETIME_METHODS"
+                        and focused["allKnownGroupsClosed"] and focused["startedUnix"] == started
+                        and focused["preparationOriginal"] == result["preparationOriginal"]
+                        and focused["lifetime"]["source"] == prior["prepared"]["source"]
+                        and focused["lifetime"]["tests"]["tests"] == 5
+                        and focused["lifetime"]["tests"]["passed"] == 5
+                        and focused["lifetime"]["tests"]["failed"] == 0
+                        and focused["lifetime"]["tests"]["skipped"] == 0,
+                        "The exact five current methods and closed focused owner are required")
+                result["lifetimeOriginal"] = original.record(lifetime_path)
+                prepared = dict(prior["prepared"])
+                prepared["generatedSourceOutputs"] = focused["lifetime"]["generatedSourceOutputs"]
+                result["paired"] = paired(original, value, owner, evidence, prepared)
+                result["status"] = "PASS_ORIGINAL_CURRENT_CROSS_PRODUCT_RUNNER"
+        require(len(owner.rows) <= PHASE_MAX_DIRECT_CALLS[args.phase],
+                "The reviewed direct Owner.run count was exceeded")
+    except BaseException as error:
+        result["status"] = "FAIL"
+        result["failure"] = {"type": type(error).__name__, "message": str(error)}
+    finally:
+        result["finishedUnix"] = time.time()
+        result["freeAfter"] = shutil.disk_usage(ROOT).free
+        result["directOwnerCalls"] = len(owner.rows)
+        result["allKnownGroupsClosed"] = all(row["closed"] for row in owner.rows)
+        reference = original.json_put(evidence / ("composition-" + args.phase + ".receipt.json"), result)
+        print(json.dumps({"status": result["status"], "receipt": reference,
+                          "allKnownGroupsClosed": result["allKnownGroupsClosed"]}), flush=True)
+    if result["status"] == "FAIL" or not result["allKnownGroupsClosed"]:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()
