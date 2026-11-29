@@ -62,16 +62,14 @@ public struct HanlinInstalledMiniAppQuery: EnumerableEntityQuery, EntityStringQu
         }.map(HanlinInstalledMiniAppEntity.init)
     }
 
-    @MainActor
-    public func reindexEntities(for identifiers: [String], indexDescription: CSSearchableIndexDescription) async throws {
+    public nonisolated func reindexEntities(for identifiers: [String], indexDescription: CSSearchableIndexDescription) async throws {
         // A complete reconciliation also removes entities that were disabled or
         // uninstalled while Spotlight retained an older identifier.
         _ = await currentRecords()
         try await HanlinMiniAppSystemEntrypoints.shared.reindexSpotlight()
     }
 
-    @MainActor
-    public func reindexAllEntities(indexDescription: CSSearchableIndexDescription) async throws {
+    public nonisolated func reindexAllEntities(indexDescription: CSSearchableIndexDescription) async throws {
         _ = await currentRecords()
         try await HanlinMiniAppSystemEntrypoints.shared.reindexSpotlight()
     }
