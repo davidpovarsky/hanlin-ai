@@ -1057,7 +1057,7 @@ jobs:
           key: ${{ steps.split-sourcepackages.outputs.cache-primary-key }}
 
   sdk-mini-composition:
-    name: Composed SDK and MiniApps with original paired3
+    name: Closed current preparation, pending lifetime5/paired3 and companion export
     if: ${{ inputs.paired_product_acceptance && inputs.paired_test_scope == 'sdk_mini_composition_cross_product' && !inputs.prepare_miniapps_registration && !inputs.audit_release_resources && !inputs.signing_preflight_only && !inputs.signed_release_archives && !inputs.unsigned_release_archives }}
     runs-on: xcode-27
     timeout-minutes: 210
@@ -1082,7 +1082,7 @@ jobs:
         run: echo "COMPOSITION_ROUTE_STARTED_UNIX=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v7.0.1
         with:
-          fetch-depth: 10
+          fetch-depth: 11
       - uses: actions/setup-node@v7.1.0
         with:
           node-version: '24.5.0'
@@ -1153,14 +1153,10 @@ jobs:
           key: split-derived-v2-${{ runner.os }}-${{ steps.split-platform.outputs.arch }}-${{ steps.split-platform.outputs.xcode_build }}-${{ steps.split-platform.outputs.sdk }}-${{ hashFiles('AI_HLY.xcodeproj/project.pbxproj', 'AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved', 'Packages/**/Package.swift', 'RuntimeDependencies.lock.json', 'Scripts/NativeScript/dependency-lock.json', 'Scripts/Expo/dependency-lock.json', 'Scripts/CI/xcode_cache_inputs.py') }}-${{ hashFiles('AI_HLY/**/*.swift', 'AI_HLYTests/**/*.swift', 'AI_HLYUITests/**/*.swift', 'HanlinMiniAppsApp/**/*.swift', 'HanlinMiniAppsUITests/**/*.swift', 'HanlinMiniAppsTests/**/*.swift', 'Packages/**/*.swift') }}
           restore-keys: |
             split-derived-v2-${{ runner.os }}-${{ steps.split-platform.outputs.arch }}-${{ steps.split-platform.outputs.xcode_build }}-${{ steps.split-platform.outputs.sdk }}-${{ hashFiles('AI_HLY.xcodeproj/project.pbxproj', 'AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved', 'Packages/**/Package.swift', 'RuntimeDependencies.lock.json', 'Scripts/NativeScript/dependency-lock.json', 'Scripts/Expo/dependency-lock.json', 'Scripts/CI/xcode_cache_inputs.py') }}-
-      - name: Generate exact package outputs and authenticate the original full-ICU artifact
-        id: composition-inputs
-        shell: bash
-        run: python3 Scripts/ProductSplit/sdk_mini_composition.py inputs
-      - name: Preserve native archives, verify original Host191 reuse and run foreground53
+      - name: Reinstall the exact current catalog and admit closed preparation without acceptance replay
         id: composition-preparation
         shell: bash
-        run: python3 Scripts/ProductSplit/sdk_mini_composition.py prepare
+        run: python3 Scripts/ProductSplit/sdk_mini_composition.py restore
       - name: Resolve the exact focused package and run five current lifetime methods
         id: composition-lifetime
         shell: bash
@@ -1192,13 +1188,16 @@ jobs:
           assert metadata['tests'] == 'passed' and metadata['jitlessArchiveSmoke'] == 'passed'
           host_tests = None
           if os.environ.get('HOST_PROOF_MODE') == 'host191-verified-reuse-v1':
-              host_tests = json.loads(subprocess.check_output(['python3', 'Scripts/Runtime/host191_verified_reuse.py',
-                  'verify', str(metadata_path)], text=True))
+              host_tests = json.loads(subprocess.check_output(['python3', '-B', 'Scripts/Runtime/current_preparation_reuse.py',
+                  'verify'], text=True))
               assert host_tests['status'] == 'REUSED_VERIFIED_PASS'
               assert host_tests['executedCurrentHostTests'] is False
               assert host_tests['origin']['runID'] == '46291525373'
+              assert host_tests['preparationOrigin']['runID'] == '46312010544'
+              assert host_tests['preparationOrigin']['sourceCommit'] == '5fa883b7437fb05fbea843b26322c1a37872fa89'
+              assert host_tests['currentSourceCommit'] == os.environ['GITHUB_SHA']
           else:
-              raise RuntimeError('This continuation requires the explicit original Host reuse proof')
+              raise RuntimeError('This continuation requires the exact original Host and closed5fa preparation proof')
           assert metadata['archiveSha256'] == sha(host) == sha(shipping)
           fingerprint = subprocess.check_output([
               'python3', 'Scripts/Runtime/runtime_host_archive.py', 'fingerprint',
@@ -1231,7 +1230,11 @@ jobs:
               'sdkInputs': {**record(inputs_path), 'inputSHA256': inputs['sha256']},
               'sourcePatch': record(out / 'producer-source.patch'),
               'nativeCatalog': {**record(catalog_path), 'inputSHA256': catalog['inputSHA256']} if catalog else None,
-              'log': record(out / 'native-dependencies.log'),
+              'log': record(out / 'composition-restore-current-preparation-reuse-admission.log'),
+              'preparationAdoption': record(out / 'composition-preparation-reuse-admission.json'),
+              'sourceBefore': record(out / 'composition-reuse-before-whole-source.json'),
+              'sourceAfter': record(out / 'composition-after-lifetime-whole-source.json'),
+              'compiledCompanionProduct': 'NOT_RUN; this is staged Host/SDK provenance only.',
           }
           if host_tests is not None:
               receipt['hostTests'] = host_tests
@@ -1249,7 +1252,7 @@ jobs:
           python3 Scripts/CI/xcode_cache_inputs.py --repository "$GITHUB_WORKSPACE" capture \
             --manifest "$SPLIT_DERIVED_DATA/CacheMetadata/xcode-build-inputs.json" --head "$GITHUB_SHA" \
             --directory-root . AI_HLY AI_HLYTests AI_HLYUITests HanlinMiniAppsApp HanlinMiniAppsUITests HanlinMiniAppsTests Packages AI_HLY.xcodeproj Vendor Config.xcconfig RuntimeDependencies.lock.json
-      - name: Resolve current dependencies, build both products and run original paired3
+      - name: Resolve, build both products, run original paired3 and export its actual companion
         id: composition-paired
         shell: bash
         run: python3 Scripts/ProductSplit/sdk_mini_composition.py paired
@@ -1258,7 +1261,7 @@ jobs:
         shell: bash
         env:
           COMPOSITION_PHASE_OUTCOMES: >-
-            {"platform":"${{ steps.split-platform.outcome }}","inputs":"${{ steps.composition-inputs.outcome }}","preparation":"${{ steps.composition-preparation.outcome }}","lifetime5":"${{ steps.composition-lifetime.outcome }}","producer":"${{ steps.split-host-sdk-producer.outcome }}","paired3":"${{ steps.composition-paired.outcome }}"}
+            {"platform":"${{ steps.split-platform.outcome }}","preparationAdoption":"${{ steps.composition-preparation.outcome }}","lifetime5":"${{ steps.composition-lifetime.outcome }}","producer":"${{ steps.split-host-sdk-producer.outcome }}","paired3":"${{ steps.composition-paired.outcome }}"}
         run: |
           mkdir -p "$SPLIT_EVIDENCE"
           python3 - <<'PY'
@@ -1269,13 +1272,14 @@ jobs:
               'scope': 'original cross_product3 on the composed SDK and MiniApps source',
               'stepOutcomes': json.loads(os.environ['COMPOSITION_PHASE_OUTCOMES']),
               'acceptance': 'Read the original paired-product/acceptance.json; absence is NOT_RUN, never PASS.',
-              'nativeReuse': 'Read donor-native-18-readback.json, composition-inputs.receipt.json and composition-current-runtime-artifact-preparation.json:17 old catalog archives remain exact; Node uses actual full-ICU artifact46130310047; NativeScript/Node Host support is genuinely regenerated. Only the original new published catalog is installed.',
-              'hostAndForeground': 'Host191/lifecycle7/CLI1 are reused only from original run46291525373 with complete unchanged-input/toolchain/archive checks; read host191-reuse.json and its original FAIL receipt. Foreground53 executes currently; absence is NOT_RUN.',
+              'nativeReuse': 'Read composition-current-native-adoption.json: the exact actual5fa current20 archives are reinstalled by the unchanged original installer. The original publication, source16 and fullICU provenance remain literal; no native preparation/export/publication is replayed.',
+              'hostAndForeground': 'Read composition-preparation-reuse-admission.json and preparation-original-46312010544. Host191/lifecycle7/CLI1 keep their original2ae execution; foreground53 keeps actual5fa portable execution. Both require unchanged full source/runtime/archive inputs and are not replayed here.',
               'currentLifetime5': 'Read composition-lifetime.receipt.json and its complete original Swift log; accepted earlier17+1 is not replayed.',
-              'ownedPhaseCalls': {'inputsMaximum': 9, 'prepareMaximum': 80, 'hostReuseSubphaseMaximum': 15, 'lifetimeMaximum': 4, 'pairedMaximum': 4, 'totalMaximum': 112, 'originalPerOwnerCap': 80},
+              'ownedPhaseCalls': {'restorationMaximum': 57, 'lifetimeMaximum': 4, 'pairedMaximum': 5, 'totalMaximum': 66, 'originalPerOwnerCap': 80},
               'widgetFixtures': 'Read composition-current-widget-fixtures.json; generated ZIP custody is not rendering acceptance.',
+              'companionProduct': 'Read paired-product/producer-manifest.json, raw producer-build-receipt.json and complete1025 pre/post SDK source join. Only the actual original MiniApps build may be exported. A later paired UI failure remains literal; no standalone acceptance is synthesized.',
               'assistant5Projection10Adapter2Engine': 'NOT_RUN_BY_PAIRED3',
-              'nativePreparation': 'Original NativeScript and full-ICU native-source guards remain exact. An explicit core branch verifies the original Host archive and stops on mismatch without automatic tests; the default core sync branch is unchanged. Catalog input hashes record the preparation-script follower. No framework construction is requested.',
+              'nativePreparation': 'The exact actual5fa preparation is restored with immutable catalog20/inputs16, original source/archive/signature validators, full1025 SDK source join and fresh runtime admission. Original failed lifetime receipt remains unchanged. Only deterministic widget fixture regeneration reconstructs effective sources; no completed acceptance replay or framework construction.',
               'signingOrAppRelease': 'NOT_RUN'}
           with (root / 'sdk-mini-composition-workflow-outcomes.json').open('x') as stream:
               json.dump(report, stream, indent=2)

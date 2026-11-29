@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Current composed-source preparation followed by the original paired3 consumer.
+"""Adopt the closed current5fa preparation, then execute only pending phases.
 
-Historical native archives enter only as PREPARED inputs. The original
-NativeScript preparer and strict exporter/publisher/installer close the current
-catalog. Host191 is reused only through an explicit whole-original proof join;
-no old catalog is installed through a weakened gate and no test fallback runs.
+The original preparation producers below remain preserved as source history.
+This continuation installs the exact actual current catalog and reuses closed
+Host191/foreground53 evidence only after full source/runtime/archive admission.
+Original receipts keep their literal source identities and aggregate failures.
 """
 import argparse
 import hashlib
@@ -36,6 +36,10 @@ FAILED_REGRESSION = "956f499481e97c292242e9ecd103ef8d239985ed"
 FAILED_REGRESSION_TREE = "e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69"
 FAILED_SDK_ADMISSION = "e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815"
 FAILED_SDK_ADMISSION_TREE = "48cfcd2cdde3ffae06b6197e08e22c85b626c589"
+FAILED_LIFETIME = "5fa883b7437fb05fbea843b26322c1a37872fa89"
+FAILED_LIFETIME_TREE = "5a61e90a0f796bdf689f38d9bc2aaa117ab899fd"
+PREPARATION_REUSE_HELPER = "Scripts/Runtime/current_preparation_reuse.py"
+COMPANION_EXPORTER = "Scripts/ProductSplit/export_cross_app_simulator.py"
 HOST_REUSE_RUN = "46291525373"
 HOST_REUSE_ARTIFACT = 15323220233
 HOST_REUSE_JOB = 141435987203
@@ -48,7 +52,7 @@ ORIGINAL = ROOT / "Scripts/ProductSplit/query_isolation_route.py"
 ORIGINAL_SHA256 = "2f0670a53e752dcc266e2b9cd961a35735f6531330a10a25eaa200ab60e11143"
 LOCK = "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
 PLATFORM_LOCK = "Packages/HanlinPlatform/Package.resolved"
-PHASE_MAX_DIRECT_CALLS = {"inputs": 9, "prepare": 80, "lifetime": 4, "paired": 4}
+PHASE_MAX_DIRECT_CALLS = {"restore": 57, "lifetime": 4, "paired": 5}
 ICU_ALLOWANCE_BYTES = 2 * 1024**3
 ICU_RUN = "46130310047"
 ICU_ARTIFACT = 15267116282
@@ -70,6 +74,8 @@ ROUTE_PATHS = {
     HOST_REUSE_HELPER,
     "Scripts/Runtime/Tests/test_host191_verified_reuse.py",
     "Scripts/Runtime/Tests/test_sdk_installation_relocation.py",
+    PREPARATION_REUSE_HELPER,
+    "Scripts/Runtime/Tests/test_current_preparation_reuse.py",
 }
 ARCHIVE_CORRECTION_PATHS = {
     "Scripts/SDK/native_artifacts.py",
@@ -150,7 +156,7 @@ def load_inputs(original):
             and not os.environ.get("FOREGROUND_PROOF_RUN_ID")
             and os.environ.get("PAIRED_PROOF_REUSE_REQUIRED") == "false"
             and os.environ.get("HOST_PREREQUISITES_DEFERRED", "false") != "true",
-            "Only explicit original Host191 reuse is allowed; foreground and paired remain current execution")
+            "Only explicit original Host191/preparation reuse is allowed; lifetime and paired remain current execution")
     require(os.environ.get("PAIRED_TEST_SCOPE") == "cross_product",
             "Only the unchanged original paired3 cohort is selected")
     require(SPEC.is_file() and not SPEC.is_symlink() and SPEC.stat().st_size <= 4 * 1024**2,
@@ -172,6 +178,11 @@ def load_inputs(original):
             and value["failedRegressionTree"] == FAILED_REGRESSION_TREE
             and value["failedSDKAdmissionCommit"] == FAILED_SDK_ADMISSION
             and value["failedSDKAdmissionTree"] == FAILED_SDK_ADMISSION_TREE
+            and value["failedLifetimeCommit"] == FAILED_LIFETIME
+            and value["failedLifetimeTree"] == FAILED_LIFETIME_TREE
+            and value["preparationEvidenceReuse"]["origin"]["sourceCommit"] == FAILED_LIFETIME
+            and value["preparationEvidenceReuse"]["origin"]["sourceTree"] == FAILED_LIFETIME_TREE
+            and value["preparationEvidenceReuse"]["status"] == "EXACT_ORIGINAL_EVIDENCE_BOUND"
             and value["hostEvidenceReuse"]["runID"] == HOST_REUSE_RUN
             and value["hostEvidenceReuse"]["artifactID"] == HOST_REUSE_ARTIFACT
             and value["sourceBaseParents"] == [CURRENT_LIFETIME, PR23]
@@ -280,44 +291,59 @@ def head_scope(original, value, owner):
                             "HEAD^1^1^1^1^1", "HEAD^1^1^1^1^1^{tree}",
                             "HEAD^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^{tree}",
                             "HEAD^1^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^1^{tree}",
-                            "HEAD^1^1^1^1^1^1^2", "HEAD^1^1^1^1^1^1^2^{tree}",
                             "HEAD^1^1^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^1^1^{tree}",
-                            "HEAD^1^1^1^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^1^1^2"],
+                            "HEAD^1^1^1^1^1^1^1^2", "HEAD^1^1^1^1^1^1^1^2^{tree}",
+                            "HEAD^1^1^1^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^1^1^1^{tree}",
+                            "HEAD^1^1^1^1^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^1^1^1^2"],
                            "composition-source-identities", 30).read_text().splitlines()
-    require(len(identities) == 22 and identities[0] == os.environ["GITHUB_SHA"]
-            and identities[2:4] == [FAILED_SDK_ADMISSION, FAILED_SDK_ADMISSION_TREE]
-            and identities[4:6] == [FAILED_REGRESSION, FAILED_REGRESSION_TREE]
-            and identities[6:8] == [FAILED_PREPARATION, FAILED_PREPARATION_TREE]
-            and identities[8:10] == [SCHEMA_ROUTE, SCHEMA_ROUTE_TREE]
-            and identities[10:12] == [PREVIOUS_ROUTE, PREVIOUS_ROUTE_TREE]
-            and identities[12:14] == [value["sourceBaseCommit"], value["sourceBaseTree"]]
-            and identities[14:16] == [CURRENT_LIFETIME, CURRENT_LIFETIME_TREE]
-            and identities[16:18] == [PR23, value["pr23Tree"]]
-            and identities[18:20] == [value["shippingCommit"], value["shippingTree"]]
-            and identities[20:] == [BASE, SDK],
-            "Exact failed SDK admission/regression/preparation parents and all original route/source generations required")
-    raw = owner.run(["git", "diff", "--no-renames", "--name-status", identities[12], identities[0]],
+    require(len(identities) == 24 and identities[0] == os.environ["GITHUB_SHA"]
+            and identities[2:4] == [FAILED_LIFETIME, FAILED_LIFETIME_TREE]
+            and identities[4:6] == [FAILED_SDK_ADMISSION, FAILED_SDK_ADMISSION_TREE]
+            and identities[6:8] == [FAILED_REGRESSION, FAILED_REGRESSION_TREE]
+            and identities[8:10] == [FAILED_PREPARATION, FAILED_PREPARATION_TREE]
+            and identities[10:12] == [SCHEMA_ROUTE, SCHEMA_ROUTE_TREE]
+            and identities[12:14] == [PREVIOUS_ROUTE, PREVIOUS_ROUTE_TREE]
+            and identities[14:16] == [value["sourceBaseCommit"], value["sourceBaseTree"]]
+            and identities[16:18] == [CURRENT_LIFETIME, CURRENT_LIFETIME_TREE]
+            and identities[18:20] == [PR23, value["pr23Tree"]]
+            and identities[20:22] == [value["shippingCommit"], value["shippingTree"]]
+            and identities[22:] == [BASE, SDK],
+            "Exact5fa/e77/956/2ae and every original route/source generation required")
+    raw = owner.run(["git", "diff", "--no-renames", "--name-status", identities[14], identities[0]],
                     "composition-exact-delta", 30).read_text().splitlines()
     expected = {row["status"] + "\t" + row["path"] for row in value["changedPaths"]}
     require(len(raw) == len(expected) == len(value["changedPaths"]) and set(raw) == expected
             and {row["path"] for row in value["changedPaths"]} ==
-                ROUTE_PATHS | ARCHIVE_CORRECTION_PATHS | {WIDGET_SCHEMA},
-            "Only the original finite route/schema plus lossless packaging and explicit reuse correction is allowed")
+                ROUTE_PATHS | ARCHIVE_CORRECTION_PATHS | {WIDGET_SCHEMA, COMPANION_EXPORTER},
+            "Only the original finite route/schema and explicit preparation continuation are allowed")
+    child = owner.run(["git", "diff", "--no-renames", "--name-status", FAILED_LIFETIME, identities[0]],
+                      "composition-exact-preparation-child", 30).read_text().splitlines()
+    required_child = {"M\t.github/workflows/validate-app-split.yml",
+        "M\tScripts/ProductSplit/sdk_mini_composition.py",
+        "M\tScripts/ProductSplit/sdk_mini_composition_inputs.json",
+        "A\tScripts/Runtime/current_preparation_reuse.py",
+        "A\tScripts/Runtime/Tests/test_current_preparation_reuse.py",
+        "M\tScripts/ProductSplit/export_cross_app_simulator.py"}
+    require(len(child) == 6 and set(child) == required_child
+            and {row.split("\t", 1)[1] for row in child} ==
+                set(value["preparationEvidenceReuse"]["continuationSourcePaths"]),
+            "The immediate5fa child must contain only the exact4M2A continuation")
     require(not owner.run(["git", "status", "--porcelain", "--untracked-files=normal"],
                           "composition-initial-status", 30).read_text().strip(),
             "The composition requires a clean fresh checkout")
     return {"commit": identities[0], "tree": identities[1], "parent": identities[2],
-            "failedSDKAdmissionTree": identities[3],
-            "failedRegressionCommit": identities[4], "failedRegressionTree": identities[5],
-            "failedPreparationCommit": identities[6], "failedPreparationTree": identities[7],
-            "schemaRouteCommit": identities[8], "schemaRouteTree": identities[9],
-            "previousRouteCommit": identities[10], "previousRouteTree": identities[11],
-            "sourceBaseCommit": identities[12], "sourceBaseTree": identities[13],
-            "sourceBaseParents": [identities[14], identities[16]],
-            "currentLifetimeCommit": identities[14], "currentLifetimeTree": identities[15],
-            "pr23Commit": identities[16], "pr23Tree": identities[17],
-            "shippingCommit": identities[18], "shippingTree": identities[19],
-            "shippingParents": identities[20:]}
+            "failedLifetimeTree": identities[3],
+            "failedSDKAdmissionCommit": identities[4], "failedSDKAdmissionTree": identities[5],
+            "failedRegressionCommit": identities[6], "failedRegressionTree": identities[7],
+            "failedPreparationCommit": identities[8], "failedPreparationTree": identities[9],
+            "schemaRouteCommit": identities[10], "schemaRouteTree": identities[11],
+            "previousRouteCommit": identities[12], "previousRouteTree": identities[13],
+            "sourceBaseCommit": identities[14], "sourceBaseTree": identities[15],
+            "sourceBaseParents": [identities[16], identities[18]],
+            "currentLifetimeCommit": identities[16], "currentLifetimeTree": identities[17],
+            "pr23Commit": identities[18], "pr23Tree": identities[19],
+            "shippingCommit": identities[20], "shippingTree": identities[21],
+            "shippingParents": identities[22:]}
 
 def current_inputs(original, value, owner, evidence):
     """One original package generation and one exact immutable Runtime artifact."""
@@ -1561,6 +1587,230 @@ def prepare(original, value, owner, evidence, inputs):
             "pairedUI": "NOT_RUN", "assistant5Projection10Adapter2Engine": "NOT_RUN"}
 
 
+def restore_preparation(original, value, owner, evidence):
+    """Reinstall the exact published 5fa inputs, then admit its closed evidence."""
+    require(shutil.disk_usage(ROOT).free >= original.ADMISSION_BYTES + ICU_ALLOWANCE_BYTES + HOST_REUSE_ALLOWANCE_BYTES,
+            "Unchanged conservative current-product admission is unavailable")
+    identity = head_scope(original, value, owner)
+    helper = original.module(ROOT / PREPARATION_REUSE_HELPER, "current_preparation_reuse")
+    cfg = value["preparationEvidenceReuse"]
+    before = fixed_sources(original, value, owner, "composition-reuse-before")
+    private = Path(os.environ["RUNNER_TEMP"]).resolve() / (
+        "hanlin-preparation-adoption-" + os.environ["GITHUB_RUN_ID"] + "-" + os.environ["GITHUB_RUN_ATTEMPT"])
+    require(not private.exists() and not private.is_symlink(), "Fresh current adoption root required")
+    private.mkdir(mode=0o700)
+    require(private.stat().st_dev == ROOT.stat().st_dev, "Current adoption volume differs")
+    origin = cfg["origin"]
+    run_log = owner.run(["gh", "api", f"repos/{original.REPOSITORY}/actions/runs/{origin['runID']}"],
+                        "preparation-original-run", 60)
+    jobs_log = owner.run(["gh", "api",
+        f"repos/{original.REPOSITORY}/actions/runs/{origin['runID']}/jobs?filter=all&per_page=100"],
+        "preparation-original-jobs", 60)
+    artifact_log = owner.run(["gh", "api",
+        f"repos/{original.REPOSITORY}/actions/artifacts/{cfg['artifact']['id']}"],
+        "preparation-original-artifact", 60)
+    require(all(path.stat().st_size <= 1024**2 for path in (run_log, jobs_log, artifact_log)),
+            "Original preparation metadata bound exceeded")
+    run, jobs, artifact = [json.loads(path.read_text()) for path in (run_log, jobs_log, artifact_log)]
+    selected = [row for row in jobs["jobs"] if row["id"] == origin["jobID"]]
+    require(run["id"] == int(origin["runID"]) and run["run_attempt"] == 1
+            and run["head_sha"] == origin["sourceCommit"]
+            and run["status"] == "completed" and run["conclusion"] == "failure"
+            and jobs["total_count"] == len(jobs["jobs"]) and len(selected) == 1
+            and selected[0]["run_id"] == int(origin["runID"])
+            and selected[0]["head_sha"] == origin["sourceCommit"]
+            and selected[0]["status"] == "completed" and selected[0]["conclusion"] == "failure",
+            "The literal failed5fa run/job must remain the successful-preparation origin")
+    pin = cfg["artifact"]
+    require(artifact["id"] == pin["id"] and artifact["name"] == pin["name"]
+            and artifact["size_in_bytes"] == pin["bytes"] and artifact["expired"] is False
+            and artifact["digest"] == "sha256:" + pin["sha256"]
+            and artifact["workflow_run"]["id"] == int(origin["runID"])
+            and artifact["workflow_run"]["head_sha"] == origin["sourceCommit"],
+            "Exact current preparation artifact unavailable; no automatic test fallback")
+    archive = private / "preparation.original.zip"
+    owner.run(["gh", "api", f"repos/{original.REPOSITORY}/actions/artifacts/{pin['id']}/zip"],
+              "preparation-original-zip", 600, binary=archive, maximum=pin["bytes"])
+    custody = helper.extract(archive, helper.origin_root(), cfg, original, owner)
+    initial, prior, prior_host, prior_foreground, prior_publication = helper.verify_originals(value, cfg)
+    helper.join_prepared_source(identity, prior["prepared"]["source"], value, os.environ["GITHUB_SHA"])
+    before_join = helper.compare_census(json.loads(Path(before["path"]).read_text()),
+        helper.original_json("app-split-evidence/composition-before-whole-source.json", cfg), cfg)
+    owner.run(["python3", "Scripts/ProductSplit/verify_targets.py"], "current-original-target-membership", 120)
+    regression = owner.run(["python3", "-B", "-m", "unittest", "-v",
+        "Scripts.Runtime.Tests.test_current_preparation_reuse.CurrentPreparationSourceTests.test_parent_and_source_baseline_are_distinct_authenticated_fields"],
+        "preparation-source-lineage-regression", 120)
+    raw = regression.read_text()
+    expected_line = ("test_parent_and_source_baseline_are_distinct_authenticated_fields "
+        "(Scripts.Runtime.Tests.test_current_preparation_reuse.CurrentPreparationSourceTests."
+        "test_parent_and_source_baseline_are_distinct_authenticated_fields) ... ok")
+    require([line for line in raw.splitlines() if line.endswith(" ... ok")] == [expected_line]
+            and len(re.findall(r"(?m)^Ran 1 test in [0-9.]+s$", raw)) == 1
+            and raw.splitlines().count("OK") == 1
+            and not any(token in raw for token in ("skipped", "FAILED", "ERROR")),
+            "Exactly the new source-lineage regression must pass without repeating accepted methods")
+    native = original.module(ROOT / "Scripts/SDK/native_artifacts.py", "original_current_native_adoption")
+    catalog_path = evidence / "prepared-native/native-artifacts.json"
+    source_catalog = helper.original_path("app-split-evidence/prepared-native/native-artifacts.json")
+    copy_original_file(original, owner, source_catalog, catalog_path, MAX_CATALOG_BYTES)
+    catalog = native.load_catalog(catalog_path)
+    current = cfg["currentCatalog"]
+    require(catalog["state"] == "published" and catalog["scope"] == "full"
+            and catalog["sourceCommit"] == origin["sourceCommit"]
+            and catalog["releaseTag"] == current["releaseTag"]
+            and not catalog["missingTargets"]
+            and len(catalog["artifacts"]) == 15 and len(catalog["supportArtifacts"]) == 5
+            and catalog["inputSHA256"] == value["nativeInputs"],
+            "The genuine current15+5 catalog and all16 inputs must match")
+    for name, checksum in value["nativeInputs"].items():
+        require(original.digest(ROOT / name) == checksum, "Current native input changed: " + name)
+    release_path = owner.run(["gh", "api",
+        f"repos/{original.REPOSITORY}/releases/{current['releaseID']}"],
+        "current-native-publication-original", 60)
+    require(release_path.stat().st_size <= 1024**2, "Native release metadata exceeds its bound")
+    release = json.loads(release_path.read_text())
+    require(release["id"] == current["releaseID"] and release["tag_name"] == current["releaseTag"]
+            and release["target_commitish"] == origin["sourceCommit"] and release["draft"] is False,
+            "Original content-addressed publication identity changed")
+    actual_assets = [{"id": row["id"], "name": row["name"], "bytes": row["size"],
+                     "sha256": row.get("digest", "").removeprefix("sha256:")}
+                    for row in release["assets"]]
+    require(len(actual_assets) == len({row["name"] for row in actual_assets}) == 21
+            and sorted(actual_assets, key=lambda row: row["name"]) ==
+                sorted(current["assets"], key=lambda row: row["name"]),
+            "Every original current release asset must retain its exact identity")
+    by_name = {row["name"]: row for row in actual_assets}
+    require(by_name["native-artifacts.json"] == {
+        "id": current["catalogAssetID"], "name": "native-artifacts.json",
+        "bytes": current["bytes"], "sha256": current["sha256"]},
+        "Published catalog asset does not join the whole retained artifact member")
+    assets = private / "current-native-assets"
+    assets.mkdir(mode=0o700)
+    downloads = []
+    records = catalog["artifacts"] + catalog["supportArtifacts"]
+    require(len(records) == 20 and sum(row["bytes"] for row in records) == 289407168,
+            "Exact bounded current archive set differs")
+    for index, item in enumerate(records):
+        asset = by_name[item["archive"]]
+        require(asset["bytes"] == item["bytes"] and asset["sha256"] == item["checksum"]
+                and Path(item["archive"]).name == item["archive"], "Original archive metadata differs")
+        path = assets / item["archive"]
+        owner.run(["gh", "api", "-H", "Accept: application/octet-stream",
+            f"repos/{original.REPOSITORY}/releases/assets/{asset['id']}"],
+            f"current-native-adoption-asset-{index:02d}", 300, binary=path, maximum=item["bytes"])
+        require(original.digest(path) == item["checksum"] and path.stat().st_size == item["bytes"],
+                "Whole current native archive differs")
+        downloads.append({"target": item["target"], "assetID": asset["id"],
+                          "original": original.record(path)})
+    native.verify(catalog, assets)
+    for name in ("RuntimeHostResources.zip", "host-metadata.json", "runtime-host.sha256"):
+        source = helper.original_path("runtime-host/" + name)
+        copy_original_file(original, owner, source, ROOT / "build/runtime-host" / name, 128 * 1024**2)
+    held_documents = []
+    with zipfile.ZipFile(ROOT / "build/runtime-host/RuntimeHostResources.zip") as host:
+        names = host.namelist()
+        require(len(names) == len(set(names)), "Current Host ZIP has duplicate members")
+        for name in GENERATED_DOCUMENTS:
+            expected = cfg["generatedSourceOutputs"][name]
+            body = host.read("MiniAppSDK/" + name)
+            require(len(body) == expected["bytes"] and hashlib.sha256(body).hexdigest() == expected["sha256"],
+                    "Prepared documentation differs from actual5fa")
+            supplied = private / "prepared-documents" / name
+            original.put(supplied, body)
+            before_document = file_identity(ROOT / name, 8 * 1024**2, owner)
+            copy_original_file(original, owner, ROOT / name,
+                evidence / "retained-generated-documents" / name, 8 * 1024**2)
+            held_documents.append(copy_original_file(original, owner, supplied, ROOT / name,
+                8 * 1024**2, replacement=before_document))
+    for engine in ("expo", "nativescript"):
+        owner.run(["node", "Scripts/MiniApps/install-tooling.mjs", "--engine=" + engine, "--ignore-scripts"],
+                  "current-adoption-" + engine + "-tooling", 600)
+    tracked = original.TrackedNativeInputs(owner, evidence, catalog, assets, native)
+    for root in tracked.roots:
+        tracked.preserve(root)
+    support_preservation = preserve_generated_support(original, owner, evidence, catalog)
+    cache = private / "current-native-cache"
+    cache.mkdir(mode=0o700)
+    for item in records:
+        os.link(assets / item["archive"], cache / (item["checksum"] + "-" + item["archive"]))
+    owner.run(["python3", "Scripts/SDK/native_artifacts.py", "install", "--catalog", str(catalog_path),
+               "--root", str(ROOT), "--cache", str(cache)], "original-current-catalog-install", 1200)
+    tracked_proof = tracked.installed()
+    owner.run(["python3", "Scripts/SDK/native_artifacts.py", "verify-source", "--catalog", str(catalog_path),
+               "--root", str(ROOT)], "original-current-catalog-source-check", 120)
+    signatures = original.verify_native_signatures(owner, ROOT, catalog, "current-adopted-native-signatures")
+    for item in catalog["artifacts"]:
+        require(native.framework_libraries(ROOT / item["installPath"], item["target"]) == item["libraries"],
+                "Current installed native slices differ from the genuine catalog")
+    require(original.digest(ROOT / "AI_HLY/RuntimeHostResources.zip") ==
+            original.digest(ROOT / "build/runtime-host/RuntimeHostResources.zip") ==
+                cfg["originalMemberPins"]["runtime-host/RuntimeHostResources.zip"]["sha256"],
+            "Installed actual Host differs from the whole admitted preparation")
+    generated_outputs, fixture_proof = generate_current_fixtures(original, owner, evidence)
+    for name in GENERATED_DOCUMENTS:
+        generated_outputs[name] = file_identity(ROOT / name, 8 * 1024**2, owner)
+    for row in original.TRACKED_NATIVE_INPUTS:
+        generated_outputs[row["path"]] = file_identity(ROOT / row["path"], 1024**2, owner)
+    require(set(generated_outputs) == set(cfg["generatedSourceOutputs"])
+            and all({key: generated_outputs[name][key] for key in helper.IDENTITY_KEYS} ==
+                    cfg["generatedSourceOutputs"][name] for name in generated_outputs),
+            "Every genuine generated/native input must exactly match the closed5fa preparation")
+    original.put(ROOT / "Config.xcconfig", original.CONFIG)
+    after = fixed_sources(original, value, owner, "composition-reuse-after", generated_outputs)
+    after_join = helper.compare_census(json.loads(Path(after["path"]).read_text()),
+        helper.original_json("app-split-evidence/composition-after-whole-source.json", cfg), cfg)
+    changes = owner.run(["git", "diff", "--name-only", "HEAD"],
+                        "current-adopted-effective-source-changes", 30).read_text().splitlines()
+    allowed = set(GENERATED_DOCUMENTS) | set(WIDGET_GENERATED_PATHS) | set(tracked.changed)
+    require(set(changes).issubset(allowed) and
+            set(changes).intersection({row["path"] for row in original.TRACKED_NATIVE_INPUTS}) == set(tracked.changed),
+            "Current reconstruction changed an undeclared tracked source")
+    swift_version = owner.run(["/usr/bin/swiftc", "--version"], "current-portable-toolchain", 30)
+    context = original.json_put(evidence / "composition-preparation-reuse-context.json",
+        {"schemaVersion": 1, "startedUnix": float(os.environ["COMPOSITION_ROUTE_STARTED_UNIX"]),
+         "source": identity, "sourceBefore": before, "sourceAfter": after,
+         "swiftVersion": original.record(swift_version), "origin": origin,
+         "originalCustody": custody, "sourceBeforeJoin": before_join, "sourceAfterJoin": after_join})
+    verified = owner.run(["python3", "-B", PREPARATION_REUSE_HELPER, "admit"],
+                         "current-preparation-reuse-admission", 600)
+    host_proof = json.loads(verified.read_text())
+    require(host_proof["status"] == "REUSED_VERIFIED_PASS" and
+            host_proof["preparationOrigin"] == origin and
+            host_proof["currentSourceCommit"] == identity["commit"] and
+            host_proof["executedCurrentHostTests"] is False,
+            "Current adoption did not qualify the original Host proof")
+    admission_path = evidence / "composition-preparation-reuse-admission.json"
+    admission = json.loads(admission_path.read_text())
+    require(admission["status"] == helper.STATUS and admission["currentSource"] == identity
+            and admission["foreground"]["count"] == 53
+            and admission["foreground"]["executedCurrentForegroundTests"] is False,
+            "Current preparation/foreground reuse admission is incomplete")
+    publication_ref = original.json_put(evidence / "composition-current-native-adoption.json",
+        {"status": "VERIFIED_EXISTING_PUBLICATION_CURRENT_INSTALLATION",
+         "sourceCommit": identity["commit"], "runID": os.environ["GITHUB_RUN_ID"],
+         "runAttempt": os.environ["GITHUB_RUN_ATTEMPT"], "publicationOrigin": origin,
+         "originalPublication": original.record(helper.original_path(
+             "app-split-evidence/composition-current-native-publication.json")),
+         "publishedCatalog": original.record(catalog_path), "releaseOriginal": original.record(release_path),
+         "originalInstallerReceipt": original.record(ROOT / ".hanlin-sdk/native-artifacts-installed.json"),
+         "installedSignatures": signatures, "archiveReadbacks": downloads,
+         "frameworkConstructionRequested": False, "publicationExecutedHere": False,
+         "nativeCasesExecutedHere": 0, "currentPreparationAdmission": original.record(admission_path)})
+    return {"source": identity, "sourceBefore": before, "sourceAfter": after,
+            "originalInputs": original.record(helper.original_path("app-split-evidence/composition-inputs.receipt.json")),
+            "originalPreparation": original.record(helper.original_path("app-split-evidence/composition-prepare.receipt.json")),
+            "originalLifetimeFailure": original.record(helper.original_path("app-split-evidence/composition-lifetime.receipt.json")),
+            "originalCustody": custody, "currentAdoptionContext": context,
+            "currentPreparationAdmission": original.record(admission_path), "nativePublication": publication_ref,
+            "trackedNativePreservation": tracked_proof, "generatedSupportPreservation": support_preservation,
+            "generatedSourceOutputs": generated_outputs, "widgetFixtureGeneration": fixture_proof,
+            "preparedDocumentationCopies": held_documents, "foreground": admission["foreground"],
+            "hostTests": admission["host"], "hostTestsExecutedHere": False,
+            "completedAcceptanceReplayed": False, "hostMetadata": original.record(ROOT / "build/runtime-host/host-metadata.json"),
+            "hostArchive": original.record(ROOT / "AI_HLY/RuntimeHostResources.zip"),
+            "pairedUI": "NOT_RUN", "assistant5Projection10Adapter2Engine": "NOT_RUN"}
+
+
 def lifetime_results(raw, expected, suite):
     require(len(expected) == len(set(expected)) == 5
             and all(re.fullmatch(r"[A-Za-z_]\w*", name) for name in expected)
@@ -1610,7 +1860,11 @@ def lifetime_results(raw, expected, suite):
 def lifetime(original, value, owner, evidence, prepared):
     cfg = value["lifetimePackage"]
     require(prepared["source"]["commit"] == os.environ["GITHUB_SHA"]
-            and prepared["source"]["parent"] == value["sourceBaseCommit"]
+            and prepared["source"]["parent"] == value["failedLifetimeCommit"]
+            and prepared["source"]["failedLifetimeTree"] == value["failedLifetimeTree"]
+            and prepared["source"]["failedSDKAdmissionCommit"] == value["failedSDKAdmissionCommit"]
+            and prepared["source"]["failedSDKAdmissionTree"] == value["failedSDKAdmissionTree"]
+            and prepared["source"]["sourceBaseCommit"] == value["sourceBaseCommit"]
             and prepared["source"]["sourceBaseTree"] == value["sourceBaseTree"]
             and prepared["source"]["shippingCommit"] == value["shippingCommit"]
             and prepared["source"]["shippingTree"] == value["shippingTree"],
@@ -1682,7 +1936,6 @@ def resolve_dependencies(original, value, owner, evidence):
 
 
 def paired(original, value, owner, evidence, prepared):
-    fixed_sources(original, value, owner, "composition-before-paired", prepared["generatedSourceOutputs"])
     producer = json.loads((evidence / "host-sdk-producer.json").read_text())
     require(producer["status"] == "VERIFIED_HOST_SDK" and producer["sourceCommit"] == os.environ["GITHUB_SHA"]
             and producer["hostTests"]["status"] == "REUSED_VERIFIED_PASS"
@@ -1694,11 +1947,13 @@ def paired(original, value, owner, evidence, prepared):
     reference = prepared["nativePublication"]
     require(original.record(reference["path"]) == reference, "Current native publication proof changed")
     publication = json.loads(Path(reference["path"]).read_text())
-    require(publication["status"] == "PASS_ORIGINAL_CURRENT_PUBLICATION_INSTALLATION"
+    require(publication["status"] == "VERIFIED_EXISTING_PUBLICATION_CURRENT_INSTALLATION"
             and publication["sourceCommit"] == producer["sourceCommit"]
             and publication["runID"] == os.environ["GITHUB_RUN_ID"]
+            and publication["publicationOrigin"] == value["preparationEvidenceReuse"]["origin"]
+            and publication["publicationExecutedHere"] is False
             and publication["frameworkConstructionRequested"] is False,
-            "Current closed original packaging/publication proof is required")
+            "Current original-installer adoption and unchanged publication origin are required")
     catalog_ref = publication["publishedCatalog"]
     require(original.record(catalog_ref["path"]) == catalog_ref
             and producer["nativeCatalog"]["sha256"] == catalog_ref["sha256"],
@@ -1706,24 +1961,89 @@ def paired(original, value, owner, evidence, prepared):
     require(original.record(ROOT / "AI_HLY/RuntimeHostResources.zip")["sha256"] ==
             producer["shippingHostArchive"]["sha256"], "Current shipping Host changed")
     lock = resolve_dependencies(original, value, owner, evidence)
-    owner.run(["python3", "Scripts/ProductSplit/run_paired_acceptance.py"],
-              "original-current-cross-product3", 9000)
-    acceptance_path = evidence / "paired-product/acceptance.json"
-    acceptance = json.loads(acceptance_path.read_text())
+    before = fixed_sources(original, value, owner, "composition-before-paired",
+                           prepared["generatedSourceOutputs"], lock)
+    execution_error = None
+    try:
+        owner.run(["python3", "Scripts/ProductSplit/run_paired_acceptance.py"],
+                  "original-current-cross-product3", 9000)
+    except Exception as error:
+        execution_error = error
+    # Export a genuinely built MiniApps product even if a later paired UI gate
+    # failed. The original failed receipt stays literal and is never promoted.
+    paired_command = owner.rows[-1]
+    if not paired_command.get("closed") or paired_command.get("signals"):
+        if execution_error is not None:
+            raise execution_error
+        raise ValueError("The paired owner must close before source readback or export")
+    try:
+        acceptance_path = evidence / "paired-product/acceptance.json"
+        if not acceptance_path.is_file():
+            if execution_error is not None:
+                raise execution_error
+            raise ValueError("The actual original paired receipt is absent")
+        acceptance = json.loads(acceptance_path.read_text())
+        require(original.record(ROOT / LOCK)["sha256"] == lock["sha256"],
+                "Dependency lock changed after the exact original resolver gate")
+        after = fixed_sources(original, value, owner, "composition-after-paired",
+                              prepared["generatedSourceOutputs"], lock)
+        companion = None
+        if acceptance.get("mini_build") == "EXECUTED_PASS":
+            binding = original.json_put(evidence / "composition-companion-export-binding.json",
+                {"schemaVersion": 1, "originKind": "paired-product",
+                 "runID": os.environ["GITHUB_RUN_ID"], "runAttempt": os.environ["GITHUB_RUN_ATTEMPT"],
+                 "source": prepared["source"], "sourceBefore": before, "sourceAfter": after,
+                 "resolvedLock": lock,
+                 "pairedOwnerCommand": original.record(evidence /
+                     "composition-paired-original-current-cross-product3.command.json")})
+            environment = dict(os.environ, SPLIT_EVIDENCE=str(evidence / "paired-product"),
+                               SPLIT_PAIRED_EXPORT_BINDING=binding["path"])
+            try:
+                owner.run(["python3", "-B", COMPANION_EXPORTER], "original-companion-export",
+                          300, environment=environment)
+                manifest_path = evidence / "paired-product/producer-manifest.json"
+                manifest = json.loads(manifest_path.read_text())
+                require(manifest["producer_origin"] == "paired-product"
+                        and manifest["producer_sha"] == os.environ["GITHUB_SHA"]
+                        and manifest["run_id"] == os.environ["GITHUB_RUN_ID"]
+                        and manifest["build_status"] == "EXECUTED_PASS"
+                        and manifest["native_acceptance_status"] == acceptance["status"]
+                        and manifest["complete_sdk_inputs"]["files"] == 1025
+                        and manifest["paired_origin"]["binding"] == binding,
+                        "The actual companion export origin differs")
+                companion = {"manifest": original.record(manifest_path),
+                    "archive": original.record(evidence / "paired-product/HanlinMiniApps-simulator.zip"),
+                    "rawPairedBuildReceipt": original.record(evidence / "paired-product/producer-build-receipt.json"),
+                    "sourceIdentity": original.record(evidence / "paired-product/producer-source-identity.json"),
+                    "originKind": "paired-product", "standaloneNativeAcceptance": "NOT_RUN"}
+                original.json_put(evidence / "composition-companion-export.json", companion)
+            except Exception as export_error:
+                original.json_put(evidence / "composition-companion-export-failure.json",
+                    {"status": "FAIL", "type": type(export_error).__name__, "message": str(export_error),
+                     "originalPairedReceipt": original.record(acceptance_path),
+                     "pairedAggregateStatus": acceptance["status"]})
+                if execution_error is not None:
+                    raise execution_error from export_error
+                raise
+    except Exception as secondary_error:
+        if execution_error is not None and secondary_error is not execution_error:
+            raise execution_error from secondary_error
+        raise
+    if execution_error is not None:
+        raise execution_error
     summary = acceptance["summary"]
     require(acceptance["status"] == "EXECUTED_PASS" and acceptance["ui"] == "EXECUTED_PASS"
             and summary["passedTests"] == 3 and summary.get("failedTests", 0) == 0
             and summary.get("skippedTests", 0) == 0, "Original paired3 acceptance remains incomplete")
-    require(original.record(ROOT / LOCK)["sha256"] == lock["sha256"],
-            "Dependency lock changed after the exact original resolver gate")
-    fixed_sources(original, value, owner, "composition-after-paired", prepared["generatedSourceOutputs"], lock)
+    require(companion is not None, "A passing current paired route must retain its actual companion archive")
     return {"originalAcceptance": original.record(acceptance_path), "resolvedLock": lock,
-            "scope": "Original paired3 on both actually built current products; no other UI or native-runtime test claim."}
+            "sourceBefore": before, "sourceAfter": after, "companionProduct": companion,
+            "scope": "Original paired3 and one export of its actual MiniApps build; no standalone, device or other UI acceptance."}
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("phase", choices=("inputs", "prepare", "lifetime", "paired"))
+    parser.add_argument("phase", choices=("restore", "lifetime", "paired"))
     args = parser.parse_args()
     original = original_route()
     evidence = original.evidence_root()
@@ -1737,23 +2057,15 @@ def main():
               "originalPerOwnerCallCap": 80, "allKnownGroupsClosed": False}
     try:
         value = load_inputs(original)
-        if args.phase == "inputs":
-            result["inputs"] = current_inputs(original, value, owner, evidence)
-            result["status"] = "PASS_CURRENT_INPUTS"
-        elif args.phase == "prepare":
-            inputs_path = evidence / "composition-inputs.receipt.json"
-            admitted = json.loads(inputs_path.read_text())
-            require(admitted["status"] == "PASS_CURRENT_INPUTS" and admitted["allKnownGroupsClosed"]
-                    and admitted["startedUnix"] == started,
-                    "Actual closed package generation and original artifact input phase required")
-            result["inputsOriginal"] = original.record(inputs_path)
-            result["prepared"] = prepare(original, value, owner, evidence, admitted["inputs"])
-            result["status"] = "PASS_CURRENT_SOURCE_PREPARATION"
+        if args.phase == "restore":
+            result["prepared"] = restore_preparation(original, value, owner, evidence)
+            result["status"] = "PASS_CURRENT_PREPARATION_REUSE"
         else:
-            preparation_path = evidence / "composition-prepare.receipt.json"
+            preparation_path = evidence / "composition-restore.receipt.json"
             prior = json.loads(preparation_path.read_text())
-            require(prior["status"] == "PASS_CURRENT_SOURCE_PREPARATION" and prior["allKnownGroupsClosed"]
-                    and prior["startedUnix"] == started, "Actual closed current preparation is required")
+            require(prior["status"] == "PASS_CURRENT_PREPARATION_REUSE" and prior["allKnownGroupsClosed"]
+                    and prior["startedUnix"] == started,
+                    "Actual current owner closure and explicit original preparation adoption are required")
             result["preparationOriginal"] = original.record(preparation_path)
             if args.phase == "lifetime":
                 result["lifetime"] = lifetime(original, value, owner, evidence, prior["prepared"])
@@ -1786,15 +2098,6 @@ def main():
         result["directOwnerCalls"] = len(owner.rows)
         result["allKnownGroupsClosed"] = all(row["closed"] for row in owner.rows)
         result["totalDirectOwnerCalls"] = len(owner.rows)
-        if args.phase == "prepare":
-            reuse_path = evidence / "composition-host-reuse.receipt.json"
-            if reuse_path.is_file():
-                reuse = json.loads(reuse_path.read_text())
-                result["hostReuseSubphase"] = original.record(reuse_path)
-                result["hostReuseDirectOwnerCalls"] = reuse["directOwnerCalls"]
-                result["totalDirectOwnerCalls"] += reuse["directOwnerCalls"]
-                result["allKnownGroupsClosed"] = (result["allKnownGroupsClosed"]
-                    and reuse["allKnownGroupsClosed"] is True and reuse["startedUnix"] == started)
         reference = original.json_put(evidence / ("composition-" + args.phase + ".receipt.json"), result)
         print(json.dumps({"status": result["status"], "receipt": reference,
                           "allKnownGroupsClosed": result["allKnownGroupsClosed"]}), flush=True)
