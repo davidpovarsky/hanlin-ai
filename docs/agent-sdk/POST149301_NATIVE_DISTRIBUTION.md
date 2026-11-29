@@ -6,7 +6,15 @@ This document records the original native publication for app source `c96d2975a2
 
 The actual published release is [sdk-native-v1-e8daa24dda5e6a392f9fbda1a19613e465979d3e8fedaaacf8a675569419870a](https://github.com/davidpovarsky/hanlin-ai/releases/tag/sdk-native-v1-e8daa24dda5e6a392f9fbda1a19613e465979d3e8fedaaacf8a675569419870a). Its [public catalog](https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-e8daa24dda5e6a392f9fbda1a19613e465979d3e8fedaaacf8a675569419870a/native-artifacts.json) has SHA-256 `da5eaca19ca815eea02a232593d5ab2201864577fbf36dd1ae1617a37c3ad4cb`.
 
-The cold consumer install/check follows publication of this exact Git pin. Its actual full revision, original installer/check receipts and final result are recorded in the [delivery task](https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220968704307165) and [SDK parent](https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1219613181643838). This is an immutable publication checkpoint, not a live installation-status page.
+The original H1 cold consumer install/check is pinned to `45d5b1ea288f0b3abfb2b46f3e0bce1d04289203`. Its actual full revision, original installer/check receipts and final result are recorded in the [delivery task](https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220968704307165) and [SDK parent](https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1219613181643838). This is an immutable publication checkpoint, not a live installation-status page.
+
+## Swift consumer successor (H2)
+
+H2 carries the single Swift correction from app source [`9f5128e7b1ec7d34733a44bf79fddaa9b7079dd3`](https://github.com/davidpovarsky/hanlin-ai/commit/9f5128e7b1ec7d34733a44bf79fddaa9b7079dd3): the direct Tools button now toggles its drawer, so a second tap closes it. Programmatic `HanlinComposerPopupCoordinator.open` remains idempotent and preserves the current route. The coordinator and original test assertions are unchanged.
+
+All 16 declared native preparation inputs and the published native catalog/assets remain byte-identical to H1. The original source verifier remains authoritative. This Swift consumer revision does not rebuild, republish or restamp native binaries, producer receipts or the c96/G17 export provenance below.
+
+The original H1 install and `--check` both exited zero; their retained result has SHA-256 `fa31ccbd51c2b352e381232e526291cb10125b857940c35ca423364bb4ddaf7c`. The H2 publication checkpoint precedes its own exact-pinned cold install/check. Its actual full Git pin, original command receipts and final installation result are recorded in the delivery task and SDK parent linked above. H1 results remain H1 results. App native/UI acceptance for the new Tools-button behavior is pending at this checkpoint and must be attributed to the actual successor app generation; SDK installation alone does not establish that runtime acceptance.
 
 ## Catalog compatibility repair
 
