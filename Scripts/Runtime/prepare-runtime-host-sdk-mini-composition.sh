@@ -77,6 +77,7 @@ import importlib.util
 from pathlib import Path
 import sys
 
+sys.path.insert(0, str(Path(sys.argv[1]).resolve().parent))
 spec = importlib.util.spec_from_file_location("original_composition_host_proof", sys.argv[1])
 original = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(original)
