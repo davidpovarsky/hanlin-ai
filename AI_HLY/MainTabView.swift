@@ -7,6 +7,7 @@ import HanlinLocalization
 //
 
 import SwiftUI
+import UIKit
 import SwiftData
 import HanlinProductSplit
 import HanlinChatUI
@@ -50,7 +51,10 @@ struct MainTabView: View {
             onOpenVision: { showsVision = true },
             onOpenLibrary: { modal = .library })
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .accessibilityIdentifier("hanlin-root-content")
+        .background {
+            HanlinRootContentIdentityProbe()
+                .ignoresSafeArea(.container)
+        }
         .fullScreenCover(item: $modal) { destination in
             switch destination {
             case .profile:
@@ -115,6 +119,171 @@ struct MainTabView: View {
         openURL(SplitCompanionCatalogRoute.url) { accepted in
             if !accepted { companionUnavailable = true }
         }
+    }
+}
+
+// Bind the scene identity to its existing native container. A SwiftUI identifier
+// on ListView can rename the compact workspace's accessibility container.
+@MainActor
+private struct HanlinRootContentIdentityProbe: UIViewRepresentable {
+    func makeUIView(context: Context) -> HanlinRootContentIdentityView {
+        HanlinRootContentIdentityView(frame: .zero)
+    }
+
+    func updateUIView(_ view: HanlinRootContentIdentityView, context: Context) {
+        view.reconcile()
+    }
+
+    func sizeThatFits(_ proposal: ProposedViewSize, uiView: HanlinRootContentIdentityView,
+                      context: Context) -> CGSize? {
+        guard let width = proposal.width, let height = proposal.height,
+              width.isFinite, height.isFinite else { return nil }
+        return CGSize(width: max(0, width), height: max(0, height))
+    }
+
+    static func dismantleUIView(_ view: HanlinRootContentIdentityView, coordinator: ()) {
+        view.invalidate()
+    }
+}
+
+@MainActor
+private final class HanlinRootContentIdentityView: UIView {
+    private final class IdentifierLease {
+        let previousIdentifier: String?
+        var owners: Set<UUID> = []
+
+        init(previousIdentifier: String?) {
+            self.previousIdentifier = previousIdentifier
+        }
+    }
+
+    private static let identifier = "hanlin-root-content"
+    private static let leases = NSMapTable<UIView, IdentifierLease>(
+        keyOptions: .weakMemory, valueOptions: .strongMemory)
+    private let ownerID = UUID()
+    private weak var boundView: UIView?
+    private var isActive = true
+    #if DEBUG || HANLIN_TESTING
+    private var diagnosticCount = 0
+    private var lastDiagnostic: String?
+    #endif
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        backgroundColor = .clear
+        isOpaque = false
+        isUserInteractionEnabled = false
+        isAccessibilityElement = false
+        accessibilityElementsHidden = true
+    }
+
+    required init?(coder: NSCoder) {
+        fatalError("HanlinRootContentIdentityView is created programmatically")
+    }
+
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+        reconcile()
+    }
+
+    override func didMoveToSuperview() {
+        super.didMoveToSuperview()
+        reconcile()
+    }
+
+    override func willMove(toSuperview newSuperview: UIView?) {
+        if newSuperview !== superview { releaseBinding() }
+        super.willMove(toSuperview: newSuperview)
+    }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        reconcile()
+    }
+
+    func reconcile() {
+        guard isActive, let window else {
+            releaseBinding()
+            return
+        }
+        var responder: UIResponder? = self
+        while responder != nil, !(responder is UIViewController) {
+            responder = responder?.next
+        }
+        guard let controller = responder as? UIViewController,
+              let host = controller.viewIfLoaded,
+              host !== self, host.window === window, isDescendant(of: host) else {
+            releaseBinding()
+            diagnose("awaiting-containing-view")
+            return
+        }
+        let frame = convert(bounds, to: host)
+        let target = host.bounds
+        let values = [frame.minX, frame.minY, frame.maxX, frame.maxY,
+                      target.minX, target.minY, target.maxX, target.maxY]
+        let tolerance: CGFloat = 1
+        guard values.allSatisfy(\.isFinite), frame.width > 0, frame.height > 0,
+              target.width > 0, target.height > 0,
+              abs(frame.minX - target.minX) <= tolerance,
+              abs(frame.minY - target.minY) <= tolerance,
+              abs(frame.maxX - target.maxX) <= tolerance,
+              abs(frame.maxY - target.maxY) <= tolerance else {
+            releaseBinding()
+            diagnose("geometry-mismatch", frame: frame, target: target)
+            return
+        }
+        if boundView === host {
+            if host.accessibilityIdentifier != Self.identifier {
+                releaseBinding()
+                diagnose("identifier-replaced", frame: frame, target: target)
+            }
+            return
+        }
+        releaseBinding()
+        let lease: IdentifierLease
+        if let existing = Self.leases.object(forKey: host) {
+            guard host.accessibilityIdentifier == Self.identifier else {
+                diagnose("identifier-replaced", frame: frame, target: target)
+                return
+            }
+            lease = existing
+        } else {
+            lease = IdentifierLease(previousIdentifier: host.accessibilityIdentifier)
+            Self.leases.setObject(lease, forKey: host)
+        }
+        lease.owners.insert(ownerID)
+        host.accessibilityIdentifier = Self.identifier
+        boundView = host
+        diagnose("bound-existing-container", frame: frame, target: target)
+    }
+
+    func invalidate() {
+        isActive = false
+        releaseBinding()
+    }
+
+    private func releaseBinding() {
+        guard let host = boundView else { return }
+        boundView = nil
+        guard let lease = Self.leases.object(forKey: host) else { return }
+        lease.owners.remove(ownerID)
+        if lease.owners.isEmpty {
+            if host.accessibilityIdentifier == Self.identifier {
+                host.accessibilityIdentifier = lease.previousIdentifier
+            }
+            Self.leases.removeObject(forKey: host)
+        }
+    }
+
+    private func diagnose(_ reason: String, frame: CGRect? = nil, target: CGRect? = nil) {
+        #if DEBUG || HANLIN_TESTING
+        guard diagnosticCount < 12 else { return }
+        let message = "[HANLIN_ROOT_CONTENT_IDENTITY] \(reason) probe=\(String(describing: frame)) host=\(String(describing: target))"
+        guard message != lastDiagnostic else { return }
+        lastDiagnostic = message
+        diagnosticCount += 1
+        print(message)
+        #endif
     }
 }
 
