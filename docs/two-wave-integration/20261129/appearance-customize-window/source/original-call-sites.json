@@ -1,0 +1,26 @@
+{
+  "actualSourceUI": {
+    "bytes": 383512,
+    "sha256": "401b09e4adf71d429ad70471690c06d2e627a27dec5b3efa240477c37f39a087"
+  },
+  "allOriginalTestsAndOtherMethods": "Preserved through exact R2 whole-file inverse to the independently verified R1 and exact helper inverse to original c1f.",
+  "calls": [
+    {
+      "line": 94,
+      "text": "            // identifier, value, frame and ownership all come from this snapshot.\n            try appearanceTapObservedControl(\"Customize\", from: menu, in: springboard)\n            let baseline = try appearanceObserve(springboard, bundle: \"com.apple.springboard\",\n                                                 label: \"appearance-customize-baseline\")\n            let fields = try appearanceReadableFields(baseline)\n            record[\"customizeBaseline\"] = [\"attachment\": baseline.label,\n                \"readableFieldCount\": fields.count, \"readableFields\": fields,\n                \"classification\": \"Native selected/value fields only; no inferred mode or style grouping\"]\n            try require(!fields.isEmpty,\n                        \"The actual Customize destination exposes no uniquely readable native state fields; retain the partial observation.\")\n            try appearanceRestoreHome(home, label: \"appearance-home-before-settings\")"
+    },
+    {
+      "line": 122,
+      "text": "                                                   label: \"appearance-edit-menu-readback\")\n            try appearanceTapObservedControl(\"Customize\", from: returnMenu, in: springboard)\n            let readback = try appearanceObserve(springboard, bundle: \"com.apple.springboard\",\n                                                 label: \"appearance-customize-readback\")\n            let afterFields = try appearanceReadableFields(readback)\n            record[\"customizeReadback\"] = [\"attachment\": readback.label,\n                \"readableFields\": afterFields, \"matchesBaseline\": afterFields == fields]\n            try require(afterFields == fields,\n                        \"The readable native Customize baseline changed during this observation-only case.\")\n            try appearanceRestoreHome(home, label: \"appearance-home-restored\")\n            homeRestored = true"
+    },
+    {
+      "line": 125,
+      "text": "                                                 label: \"appearance-customize-readback\")\n            let afterFields = try appearanceReadableFields(readback)\n            record[\"customizeReadback\"] = [\"attachment\": readback.label,\n                \"readableFields\": afterFields, \"matchesBaseline\": afterFields == fields]\n            try require(afterFields == fields,\n                        \"The readable native Customize baseline changed during this observation-only case.\")\n            try appearanceRestoreHome(home, label: \"appearance-home-restored\")\n            homeRestored = true\n            if priorOrientation != .unknown && priorOrientation != .faceUp && priorOrientation != .faceDown {\n                try require(XCUIDevice.shared.orientation == priorOrientation,\n                            \"The observation did not retain its actually known original orientation.\")"
+    },
+    {
+      "line": 126,
+      "text": "            let afterFields = try appearanceReadableFields(readback)\n            record[\"customizeReadback\"] = [\"attachment\": readback.label,\n                \"readableFields\": afterFields, \"matchesBaseline\": afterFields == fields]\n            try require(afterFields == fields,\n                        \"The readable native Customize baseline changed during this observation-only case.\")\n            try appearanceRestoreHome(home, label: \"appearance-home-restored\")\n            homeRestored = true\n            if priorOrientation != .unknown && priorOrientation != .faceUp && priorOrientation != .faceDown {\n                try require(XCUIDevice.shared.orientation == priorOrientation,\n                            \"The observation did not retain its actually known original orientation.\")\n            }"
+    }
+  ],
+  "source": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e"
+}

@@ -1,0 +1,75 @@
+{
+  "pid": 5332,
+  "pgid": 5332,
+  "argv": [
+    "xcrun",
+    "--sdk",
+    "iphonesimulator",
+    "swiftc",
+    "-typecheck",
+    "-module-name",
+    "AI_HLYUITests",
+    "-swift-version",
+    "6",
+    "-target",
+    "arm64-apple-ios27.0-simulator",
+    "-sdk",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk",
+    "-Isystem",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib",
+    "-module-alias",
+    "Testing=_Testing_Unavailable",
+    "-F",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks",
+    "-F",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk/Developer/Library/Frameworks",
+    "-enable-experimental-feature",
+    "DebugDescriptionMacro",
+    "-enable-testing",
+    "-D",
+    "DEBUG",
+    "/Users/m1/builds/hanlin-two-wave-root-20261126/appearance-customize-window-ui-typecheck-9723c14e-r1/source/HanlinEntrypointSystemSurfaceUITests.swift"
+  ],
+  "cwd": "/Users/m1/builds/hanlin-two-wave-root-20261126/appearance-customize-window-ui-typecheck-9723c14e-r1",
+  "startedAtUTC": "2026-11-29T07:14:37.532373+00:00",
+  "deadlineSeconds": 120,
+  "sourceRows": [
+    {
+      "path": "source/HanlinEntrypointSystemSurfaceUITests.swift",
+      "bytes": 387163,
+      "sha256": "9723c14e4b2c705f9999c605aeefd9de973b001afd4df9d674223aa787bf6ce7"
+    },
+    {
+      "path": "source-authorities/Scripts/ProductSplit/verify_targets.py",
+      "bytes": 15644,
+      "sha256": "7d98c480a0a9866115527277abd093e897671705a6164e86b5952e00093c1602"
+    },
+    {
+      "path": "source-authorities/Scripts/CI/IntegrationValidation/project_graph.py",
+      "bytes": 25273,
+      "sha256": "b55b15a969fb438d32f78db491e65ea51d755019d3f2d563e61e1cffe9f9afbd"
+    },
+    {
+      "path": "source-authorities/Scripts/ProductSplit/extension_inventory.py",
+      "bytes": 4263,
+      "sha256": "969011d17099fada7c7010528579ec8b3a256b8c7bb25fcfd609789e800068a8"
+    },
+    {
+      "path": "source-authorities/AI_HLY.xcodeproj/project.pbxproj",
+      "bytes": 273246,
+      "sha256": "d1545319d516eadd1898c53590c7412d3335097ba65c81354efaa478bfc2e1d8"
+    },
+    {
+      "path": "source-authorities/AI_HLY.xcodeproj/xcshareddata/xcschemes/HanlinMiniApps.xcscheme",
+      "bytes": 3843,
+      "sha256": "45badd3c80274ccba347b3a511b3a1f889b6a0e9e2adfa53198870cc79eaaad7"
+    },
+    {
+      "path": "source-authorities/AI_HLY.xcodeproj/xcshareddata/xcschemes/AI_HLY.xcscheme",
+      "bytes": 5513,
+      "sha256": "1a37dc5e015ee2e29e873f3e6d6035d6e933ec4eb27848c1263e51c9958af480"
+    }
+  ],
+  "freeBytes": 15553249280,
+  "scope": "Actual entire composed shared file Apple API/typecheck with actual AI Debug settings and installed Xcode27.0/SDK27.0; not Xcode27.2 app build or UI acceptance."
+}

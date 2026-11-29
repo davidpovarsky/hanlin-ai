@@ -1,0 +1,12 @@
+--- a/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift
++++ b/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift
+@@ -221,7 +221,8 @@
+             "scope": "Application snapshot",
+             "pathOrigin": "The snapshot root; paths are relative to this root"
+         ]
+-        if bundle == "com.apple.springboard" && label == "appearance-customize-baseline" {
++        if bundle == "com.apple.springboard" &&
++            (label == "appearance-customize-baseline" || label == "appearance-customize-readback") {
+             let bindingStartedAt = widgetStateTimestamp()
+             let windows = app.windows.containing(.navigationBar, identifier: "Customize")
+             try require(windows.count == 1,

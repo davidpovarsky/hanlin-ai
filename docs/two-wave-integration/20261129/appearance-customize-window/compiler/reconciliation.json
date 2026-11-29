@@ -1,0 +1,208 @@
+{
+  "PProductsDependency": false,
+  "actualCandidateSource": "REVIEWED_APPEARANCE_R2_9723c14e_BASE_c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+  "actualCommandSeconds": 2.8087679999880493,
+  "actualReceiptSHA256": "e226e9e86cf793f7d0190c815ccc60988df369a8b7c9a959d855e001367ef658",
+  "allSevenInputsUnchanged": true,
+  "appBuilds": 0,
+  "candidateSHA256": "9723c14e4b2c705f9999c605aeefd9de973b001afd4df9d674223aa787bf6ce7",
+  "commandExit": 0,
+  "currentMigrationSourceUnchanged": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+  "currentMigrationUIUnchangedSHA256": "401b09e4adf71d429ad70471690c06d2e627a27dec5b3efa240477c37f39a087",
+  "deadlineSeconds": 120,
+  "diagnosticBytes": 0,
+  "nativeTestInvocations": 0,
+  "originalFunctionASTsAndFlagsPreserved": true,
+  "originalPayloadMapping": [
+    {
+      "bytes": 7771,
+      "mode": 420,
+      "originalPath": "/Users/m1/builds/hanlin-two-wave-root-20261126/appearance-customize-window-ui-typecheck-9723c14e-r1/admission.json",
+      "path": "actual/admission.json",
+      "sha256": "89da6ec6c329448c0c7dcfcd19a7e0455eab21dfea093d1624b5b670062264f3"
+    },
+    {
+      "bytes": 2932,
+      "mode": 420,
+      "originalPath": "/Users/m1/builds/hanlin-two-wave-root-20261126/appearance-customize-window-ui-typecheck-9723c14e-r1/launch.json",
+      "path": "actual/launch.json",
+      "sha256": "aa38b36761091c4f4a14c0c80282ed9b22ca6ee3d94ebfa0e0729c9d64ca6261"
+    },
+    {
+      "bytes": 2397,
+      "mode": 420,
+      "originalPath": "/Users/m1/builds/hanlin-two-wave-root-20261126/appearance-customize-window-ui-typecheck-9723c14e-r1/receipt.json",
+      "path": "actual/receipt.json",
+      "sha256": "e226e9e86cf793f7d0190c815ccc60988df369a8b7c9a959d855e001367ef658"
+    },
+    {
+      "bytes": 342,
+      "mode": 420,
+      "originalPath": "/Users/m1/builds/hanlin-two-wave-root-20261126/appearance-customize-window-ui-typecheck-9723c14e-r1/remaining-owned-source-processes.json",
+      "path": "actual/remaining-owned-source-processes.json",
+      "sha256": "76b8c4447ee20752235f6963d4ba31eb61dcc06099acc8b52433e3f5eedebf00"
+    },
+    {
+      "bytes": 387163,
+      "mode": 420,
+      "originalPath": "/Users/m1/builds/hanlin-two-wave-root-20261126/appearance-customize-window-ui-typecheck-9723c14e-r1/source/HanlinEntrypointSystemSurfaceUITests.swift",
+      "path": "actual/source/HanlinEntrypointSystemSurfaceUITests.swift",
+      "sha256": "9723c14e4b2c705f9999c605aeefd9de973b001afd4df9d674223aa787bf6ce7"
+    },
+    {
+      "bytes": 1327,
+      "mode": 420,
+      "originalPath": "/Users/m1/builds/hanlin-two-wave-root-20261126/appearance-customize-window-ui-typecheck-9723c14e-r1/source-after.json",
+      "path": "actual/source-after.json",
+      "sha256": "eeb211b1ce0a53fecbe2a71850bb3a9e1082fd3c5d88038a021f0205132d56d9"
+    },
+    {
+      "bytes": 273246,
+      "mode": 420,
+      "originalPath": "/Users/m1/builds/hanlin-two-wave-root-20261126/appearance-customize-window-ui-typecheck-9723c14e-r1/source-authorities/AI_HLY.xcodeproj/project.pbxproj",
+      "path": "actual/source-authorities/AI_HLY.xcodeproj/project.pbxproj",
+      "sha256": "d1545319d516eadd1898c53590c7412d3335097ba65c81354efaa478bfc2e1d8"
+    },
+    {
+      "bytes": 5513,
+      "mode": 420,
+      "originalPath": "/Users/m1/builds/hanlin-two-wave-root-20261126/appearance-customize-window-ui-typecheck-9723c14e-r1/source-authorities/AI_HLY.xcodeproj/xcshareddata/xcschemes/AI_HLY.xcscheme",
+      "path": "actual/source-authorities/AI_HLY.xcodeproj/xcshareddata/xcschemes/AI_HLY.xcscheme",
+      "sha256": "1a37dc5e015ee2e29e873f3e6d6035d6e933ec4eb27848c1263e51c9958af480"
+    },
+    {
+      "bytes": 3843,
+      "mode": 420,
+      "originalPath": "/Users/m1/builds/hanlin-two-wave-root-20261126/appearance-customize-window-ui-typecheck-9723c14e-r1/source-authorities/AI_HLY.xcodeproj/xcshareddata/xcschemes/HanlinMiniApps.xcscheme",
+      "path": "actual/source-authorities/AI_HLY.xcodeproj/xcshareddata/xcschemes/HanlinMiniApps.xcscheme",
+      "sha256": "45badd3c80274ccba347b3a511b3a1f889b6a0e9e2adfa53198870cc79eaaad7"
+    },
+    {
+      "bytes": 25273,
+      "mode": 420,
+      "originalPath": "/Users/m1/builds/hanlin-two-wave-root-20261126/appearance-customize-window-ui-typecheck-9723c14e-r1/source-authorities/Scripts/CI/IntegrationValidation/project_graph.py",
+      "path": "actual/source-authorities/Scripts/CI/IntegrationValidation/project_graph.py",
+      "sha256": "b55b15a969fb438d32f78db491e65ea51d755019d3f2d563e61e1cffe9f9afbd"
+    },
+    {
+      "bytes": 4263,
+      "mode": 420,
+      "originalPath": "/Users/m1/builds/hanlin-two-wave-root-20261126/appearance-customize-window-ui-typecheck-9723c14e-r1/source-authorities/Scripts/ProductSplit/extension_inventory.py",
+      "path": "actual/source-authorities/Scripts/ProductSplit/extension_inventory.py",
+      "sha256": "969011d17099fada7c7010528579ec8b3a256b8c7bb25fcfd609789e800068a8"
+    },
+    {
+      "bytes": 15644,
+      "mode": 420,
+      "originalPath": "/Users/m1/builds/hanlin-two-wave-root-20261126/appearance-customize-window-ui-typecheck-9723c14e-r1/source-authorities/Scripts/ProductSplit/verify_targets.py",
+      "path": "actual/source-authorities/Scripts/ProductSplit/verify_targets.py",
+      "sha256": "7d98c480a0a9866115527277abd093e897671705a6164e86b5952e00093c1602"
+    },
+    {
+      "bytes": 1327,
+      "mode": 420,
+      "originalPath": "/Users/m1/builds/hanlin-two-wave-root-20261126/appearance-customize-window-ui-typecheck-9723c14e-r1/source-before.json",
+      "path": "actual/source-before.json",
+      "sha256": "eeb211b1ce0a53fecbe2a71850bb3a9e1082fd3c5d88038a021f0205132d56d9"
+    },
+    {
+      "bytes": 679,
+      "mode": 420,
+      "originalPath": "/Users/m1/builds/hanlin-two-wave-root-20261126/appearance-customize-window-ui-typecheck-9723c14e-r1/toolchain-before.json",
+      "path": "actual/toolchain-before.json",
+      "sha256": "93b89016d1d078a043b7832273cdcfcff359047a5c61c8507005a3b30a237ab0"
+    },
+    {
+      "bytes": 5484,
+      "mode": 420,
+      "originalPath": "/Users/m1/builds/hanlin-two-wave-root-20261126/appearance-customize-window-ui-typecheck-9723c14e-r1/typecheck-controller.py",
+      "path": "actual/typecheck-controller.py",
+      "sha256": "7ac0cfd4b22d0dce008a5bab40b96016433f428bfde81d95deb806e9cf028629"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "originalPath": "/Users/m1/builds/hanlin-two-wave-root-20261126/appearance-customize-window-ui-typecheck-9723c14e-r1/typecheck.stderr.log",
+      "path": "actual/typecheck.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "originalPath": "/Users/m1/builds/hanlin-two-wave-root-20261126/appearance-customize-window-ui-typecheck-9723c14e-r1/typecheck.stdout.log",
+      "path": "actual/typecheck.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 282,
+      "mode": 420,
+      "originalPath": "/Users/m1/builds/hanlin-two-wave-root-20261126/handoff/appearance-customize-window-ui-typecheck-9723c14e-preparation-r1/controller-exit.json",
+      "path": "preparation/controller-exit.json",
+      "sha256": "766f66e70471f1c83d1c6b1e6dae5c0d1338faba16a8cb27a09d5ab44e638e9d"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "originalPath": "/Users/m1/builds/hanlin-two-wave-root-20261126/handoff/appearance-customize-window-ui-typecheck-9723c14e-preparation-r1/controller.stderr.log",
+      "path": "preparation/controller.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2207,
+      "mode": 420,
+      "originalPath": "/Users/m1/builds/hanlin-two-wave-root-20261126/handoff/appearance-customize-window-ui-typecheck-9723c14e-preparation-r1/controller.stdout.log",
+      "path": "preparation/controller.stdout.log",
+      "sha256": "1638da8b679cecd5927a1ceb0e0ea1c910a937b7875d0e048a19f0ae1fd1a540"
+    },
+    {
+      "bytes": 723,
+      "mode": 420,
+      "originalPath": "/Users/m1/builds/hanlin-two-wave-root-20261126/handoff/appearance-customize-window-ui-typecheck-9723c14e-preparation-r1/execution-intent.json",
+      "path": "preparation/execution-intent.json",
+      "sha256": "e7cdd3120caadba1380c5432a40cc132797fe2da1af6a7653f320022a8c25717"
+    },
+    {
+      "bytes": 284523,
+      "mode": 420,
+      "originalPath": "/Users/m1/builds/hanlin-two-wave-root-20261126/handoff/appearance-customize-window-ui-typecheck-9723c14e-preparation-r1/prelaunch-processes.stdout",
+      "path": "preparation/prelaunch-processes.stdout",
+      "sha256": "8b400e1d65947e3908917a3590343349ee8fb9ffdc2cc8181c50a79ddfa98f8c"
+    },
+    {
+      "bytes": 4786,
+      "mode": 420,
+      "originalPath": "/Users/m1/builds/hanlin-two-wave-root-20261126/handoff/appearance-customize-window-ui-typecheck-9723c14e-preparation-r1/preparation.json",
+      "path": "preparation/preparation.json",
+      "sha256": "b028f84f9640b51ca1f3b415b043069b249334373aba9ce4d4b7c9a75cb11515"
+    },
+    {
+      "bytes": 7719,
+      "mode": 420,
+      "originalPath": "/Users/m1/builds/hanlin-two-wave-root-20261126/handoff/appearance-customize-window-ui-typecheck-9723c14e-preparation-r1/prior-admission.json",
+      "path": "preparation/prior-admission.json",
+      "sha256": "f83a5c306b0310c2d32e75e7d00203d89a3d27e73571fb2fb7c517441a8b5677"
+    },
+    {
+      "bytes": 5481,
+      "mode": 420,
+      "originalPath": "/Users/m1/builds/hanlin-two-wave-root-20261126/handoff/appearance-customize-window-ui-typecheck-9723c14e-preparation-r1/prior-controller.py",
+      "path": "preparation/prior-controller.py",
+      "sha256": "a6c3a79d509baca31130826cd189d4403b6c4ff60a09b97066e3d8efd373711a"
+    },
+    {
+      "bytes": 6291,
+      "mode": 420,
+      "originalPath": "/Users/m1/builds/hanlin-two-wave-root-20261126/handoff/appearance-customize-window-ui-typecheck-9723c14e-preparation-r1/root-source-review.json",
+      "path": "preparation/root-source-review.json",
+      "sha256": "ab243dae935c3151764d3dfb27daba1c11778fbed350cf4127d90f9311011014"
+    }
+  ],
+  "rootSourceAndExecutionReleaseSHA256": "ab243dae935c3151764d3dfb27daba1c11778fbed350cf4127d90f9311011014",
+  "scope": "Whole shared UI compile only on installed Xcode27.0/SDK27.0. This reviewed candidate has no new Git-source attribution and does not replace native OS acceptance.",
+  "sealedUTC": "2026-11-29T07:20:43.039167+00:00",
+  "status": "ACTUAL_ONCE_WHOLE52_APPEARANCE_CANDIDATE_TYPECHECK_PASS",
+  "termKillGraceSeconds": [
+    5,
+    5
+  ]
+}

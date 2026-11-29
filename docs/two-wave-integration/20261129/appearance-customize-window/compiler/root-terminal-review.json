@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "atUTC": "2026-11-29T07:40:27.775651+00:00",
+  "owner": "/root",
+  "status": "ACTUAL_ONCE_WHOLE52_COMPILER_PASS_INDEPENDENTLY_QUALIFIED",
+  "candidateSHA256": "9723c14e4b2c705f9999c605aeefd9de973b001afd4df9d674223aa787bf6ce7",
+  "baseSource": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+  "actualSourceAttribution": "Reviewed R2 candidate before Git commit; this later review does not relabel its execution.",
+  "actualReceiptSHA256": "e226e9e86cf793f7d0190c815ccc60988df369a8b7c9a959d855e001367ef658",
+  "actualCommandSeconds": 2.8087679999880493,
+  "actualExitCode": 0,
+  "originalDeadlineSeconds": 120,
+  "originalTermKillGraceSeconds": [
+    5,
+    5
+  ],
+  "rootSourceReviewSHA256": "ab243dae935c3151764d3dfb27daba1c11778fbed350cf4127d90f9311011014",
+  "terminalManifestSHA256": "d1eeac2342815fcae11ec72437848790f63ca3cdb632ace5c1896e8de8d51a29",
+  "independentChecks": {
+    "all29PayloadModesBytesAndSHA256": true,
+    "sixAuthorityInputsEqualActualC1fGit": true,
+    "candidateEqualsReviewedR2": true,
+    "allSevenBeforeAfterInputsEqual": true,
+    "originalFourControllerFunctionASTsEqual": true,
+    "actualControllerOnlyAdmissionHashAndUniquePathDiffer": true,
+    "actualSwiftFlagsAndXcode27SDK27ScopeRead": true,
+    "actualZeroDiagnosticBytes": true,
+    "actualOwnedSourceProcessExit1EmptyStdout": true
+  },
+  "noRerun": true,
+  "scope": "Whole shared UI file only.0 tests,0 app builds,0 Simulator/native acceptance. Current migration source remains c1f/UI401b. Appearance original case still required."
+}

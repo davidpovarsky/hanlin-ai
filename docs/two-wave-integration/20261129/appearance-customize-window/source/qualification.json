@@ -1,0 +1,147 @@
+{
+  "actualCase": "testMiniAppsSystemAppearanceControlsExposeRestorableNativeBaseline",
+  "actualEvidence": {
+    "PNGActuallyVisuallyRead": true,
+    "PNGUTC": "2026-11-29T06:06:39.731Z",
+    "capturedNodes": 4,
+    "fullAXDefaultSelected": true,
+    "fullAXUTC": "2026-11-29T06:06:39.396Z",
+    "fullAXUniqueCustomizeNavigationBar": true,
+    "nodesObservedAt": "2026-11-29T06:06:39.856Z"
+  },
+  "actualFailedHelperByteEqualCurrent": true,
+  "actualFailureSource": "ce39fe41fb88078111b76bf3e68660efb8dae2c3",
+  "actualPID": 56336,
+  "actualReadbackObserved": false,
+  "actualRunID": 46206057055,
+  "after": {
+    "bytes": 387163,
+    "sha256": "9723c14e4b2c705f9999c605aeefd9de973b001afd4df9d674223aa787bf6ce7"
+  },
+  "all52BodiesExact": true,
+  "allOtherMethodsExact": true,
+  "atUTC": "2026-11-29T07:06:24.956396+00:00",
+  "baseSource": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+  "before": {
+    "bytes": 383512,
+    "gitRow": "100644 blob 22f245bbf30c69e96861659348863d676e35ab21\tAI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+    "sha256": "401b09e4adf71d429ad70471690c06d2e627a27dec5b3efa240477c37f39a087"
+  },
+  "changedMethods": [
+    "appearanceObserve"
+  ],
+  "changes": [
+    "Only the two explicit original Customize baseline/readback observations use the identical current owning-Window selection.",
+    "R1 current Window/navigation uniqueness, foreground/PID/deadline/geometry guards and root-relative traversal remain byte-exact.",
+    "Original full AX/PNG evidence, typed fields, selected-state values, equality oracle and all 52 case bodies remain byte-exact.",
+    "No new action, wait, coordinate fallback, firstMatch, retry, mode label or state inference."
+  ],
+  "externalEvidence": [
+    {
+      "bytes": 6566,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-three-ce39-own-media-handoff-r1/reconciliation.json",
+      "sha256": "53948ed333a17f25f091e96ffd5b3bc12cde43d9b88de06d9361e986cdc5568a"
+    },
+    {
+      "bytes": 819,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-three-ce39-own-media-handoff-r1/MANIFEST.json",
+      "sha256": "dacbc8d0aa252b31a86c7deb6fdefecda02aefbb8959ec5201f003303ecda23e"
+    },
+    {
+      "bytes": 71658,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-three-ce39-own-media-handoff-r1/verified-own-media.json",
+      "sha256": "a52822ae21d6e721bf591a3e98828dd46850f0dc8d95dc4f6bdf2f12e11a530d"
+    },
+    {
+      "bytes": 3147,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-three-ce39-new-terminal-cores-r1/reconciliation.json",
+      "sha256": "0d88e0f3528b05b55cbaa2d51ae604b2d226a9d4dbe779842f9853234d949579"
+    },
+    {
+      "bytes": 3262568,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-widget-appearance-ce39fe41-terminal-r1/selected-own-media-r1/appearance/artifact-selected-members/paired-product/paired-attachments/34BAAED4-E60F-4B30-B234-BA80CE4DC193.png",
+      "sha256": "4ec85b1cdb681a2b77b2badbda20b9c2c593af856b9f0823a6b00e898892014a"
+    },
+    {
+      "bytes": 20797,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-widget-appearance-ce39fe41-terminal-r1/selected-own-media-r1/appearance/artifact-selected-members/paired-product/paired-attachments/6B593429-EA00-42A9-87D5-624B15B2CF02.txt",
+      "sha256": "534626a4592302ed46d28be2ce9d119b147f5f15400bf2f34dd4bffc3776bcdd"
+    },
+    {
+      "bytes": 3011,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-widget-appearance-ce39fe41-terminal-r1/selected-own-media-r1/appearance/artifact-selected-members/paired-product/paired-attachments/744BBAF2-E989-4E92-A1CA-E84EAF37E0AA.txt",
+      "sha256": "f2fe16a5e817c0dce4bb7668fa326719d8930281cafef9bdd587745f6688decd"
+    },
+    {
+      "bytes": 9502,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-widget-appearance-ce39fe41-terminal-r1/selected-own-media-r1/appearance/artifact-selected-members/paired-product/paired-attachments/62F65F43-31DF-4EF6-903C-CAEC27144854.txt",
+      "sha256": "0d3fc49ff0addb253e2924aeed38e736ad01d8e0df7edca9cfff169cd7de1c1f"
+    },
+    {
+      "bytes": 20797,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-widget-appearance-ce39fe41-terminal-r1/selected-own-media-r1/appearance/artifact-selected-members/paired-product/paired-attachments/F6DF0C91-4A0B-40A6-A6DE-5AE8A487AFF0.txt",
+      "sha256": "61d42b96641125f3e2c184cbf3da6421bb8393f79927f8e47d26fb4adcf2f737"
+    }
+  ],
+  "limits": [
+    "A current source collection defect is supported by the same-run full AX versus four-node snapshot, but a fresh original native case is still required.",
+    "The runtime representation returned by the newly selected Window snapshot is not yet native-qualified.",
+    "No whole-file Swift compile, portable test, source integration, publication, native run or POST was performed."
+  ],
+  "originalCallSites": [
+    {
+      "line": 94,
+      "text": "            // identifier, value, frame and ownership all come from this snapshot.\n            try appearanceTapObservedControl(\"Customize\", from: menu, in: springboard)\n            let baseline = try appearanceObserve(springboard, bundle: \"com.apple.springboard\",\n                                                 label: \"appearance-customize-baseline\")\n            let fields = try appearanceReadableFields(baseline)\n            record[\"customizeBaseline\"] = [\"attachment\": baseline.label,\n                \"readableFieldCount\": fields.count, \"readableFields\": fields,\n                \"classification\": \"Native selected/value fields only; no inferred mode or style grouping\"]\n            try require(!fields.isEmpty,\n                        \"The actual Customize destination exposes no uniquely readable native state fields; retain the partial observation.\")\n            try appearanceRestoreHome(home, label: \"appearance-home-before-settings\")"
+    },
+    {
+      "line": 122,
+      "text": "                                                   label: \"appearance-edit-menu-readback\")\n            try appearanceTapObservedControl(\"Customize\", from: returnMenu, in: springboard)\n            let readback = try appearanceObserve(springboard, bundle: \"com.apple.springboard\",\n                                                 label: \"appearance-customize-readback\")\n            let afterFields = try appearanceReadableFields(readback)\n            record[\"customizeReadback\"] = [\"attachment\": readback.label,\n                \"readableFields\": afterFields, \"matchesBaseline\": afterFields == fields]\n            try require(afterFields == fields,\n                        \"The readable native Customize baseline changed during this observation-only case.\")\n            try appearanceRestoreHome(home, label: \"appearance-home-restored\")\n            homeRestored = true"
+    },
+    {
+      "line": 125,
+      "text": "                                                 label: \"appearance-customize-readback\")\n            let afterFields = try appearanceReadableFields(readback)\n            record[\"customizeReadback\"] = [\"attachment\": readback.label,\n                \"readableFields\": afterFields, \"matchesBaseline\": afterFields == fields]\n            try require(afterFields == fields,\n                        \"The readable native Customize baseline changed during this observation-only case.\")\n            try appearanceRestoreHome(home, label: \"appearance-home-restored\")\n            homeRestored = true\n            if priorOrientation != .unknown && priorOrientation != .faceUp && priorOrientation != .faceDown {\n                try require(XCUIDevice.shared.orientation == priorOrientation,\n                            \"The observation did not retain its actually known original orientation.\")"
+    },
+    {
+      "line": 126,
+      "text": "            let afterFields = try appearanceReadableFields(readback)\n            record[\"customizeReadback\"] = [\"attachment\": readback.label,\n                \"readableFields\": afterFields, \"matchesBaseline\": afterFields == fields]\n            try require(afterFields == fields,\n                        \"The readable native Customize baseline changed during this observation-only case.\")\n            try appearanceRestoreHome(home, label: \"appearance-home-restored\")\n            homeRestored = true\n            if priorOrientation != .unknown && priorOrientation != .faceUp && priorOrientation != .faceDown {\n                try require(XCUIDevice.shared.orientation == priorOrientation,\n                            \"The observation did not retain its actually known original orientation.\")\n            }"
+    }
+  ],
+  "originalMethodCount": 222,
+  "originalTestMethods": 52,
+  "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+  "priorR1": {
+    "manifest": {
+      "bytes": 1311,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-appearance-customize-window-c1f3941f-r1/candidate-r1/MANIFEST.json",
+      "sha256": "b9857a2534e039e9412f3be7c2b595bf197dbde724281e0e92158dc2c08786a4"
+    },
+    "qualification": {
+      "bytes": 5856,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-appearance-customize-window-c1f3941f-r1/candidate-r1/qualification.json",
+      "sha256": "618351cd7fad38ef05bfcc1a7dd462f308f672a9ec8325e0ec61d317af721b03"
+    },
+    "source": {
+      "bytes": 387105,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-appearance-customize-window-c1f3941f-r1/candidate-r1/HanlinEntrypointSystemSurfaceUITests.swift",
+      "sha256": "a1a996fedd81dac1742458873d4e94e64f427853a330c0cbadff77d0673f0378"
+    }
+  },
+  "r2Delta": "Only the same unique current Customize-window branch condition now includes the two explicit original baseline/readback labels.",
+  "r2IncrementalHelperInverseExact": true,
+  "r2IncrementalWholeFileInverseExact": true,
+  "readbackQualification": "The second call and unchanged afterFields == fields oracle are actual original source. Its runtime observation was not reached by the failed original attempt; applicability is source-derived, not native evidence.",
+  "scopeImpact": {
+    "affectedOriginalRoute": "miniapp_widget_appearance_controls_os",
+    "other51Bodies": "byte-exact",
+    "otherObservations": "Home, edit menu and Settings retain app.snapshot exactly",
+    "productionChanged": false,
+    "sameOriginalCallLabels": [
+      "appearance-customize-baseline",
+      "appearance-customize-readback"
+    ],
+    "selectedOriginalCases": 1
+  },
+  "status": "FROZEN_R2_SOURCE_ONLY_PENDING_REVIEW",
+  "threeRegionHelperInverseExact": true,
+  "wholeFileInverseExact": true
+}
