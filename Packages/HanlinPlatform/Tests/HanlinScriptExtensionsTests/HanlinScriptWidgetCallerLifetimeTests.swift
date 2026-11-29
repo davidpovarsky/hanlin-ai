@@ -302,7 +302,11 @@ private final class LifetimeTransportServer: @unchecked Sendable {
         let process = Process()
         process.executableURL = URL(fileURLWithPath: "/usr/bin/env")
         process.arguments = ["python3", "-u", "-c", #"""
+            import faulthandler, sys
+            print('Lifetime HTTP python-entered', flush=True)
+            faulthandler.dump_traceback_later(4, file=sys.stderr)
             import http.server, pathlib, socket, sys, time, urllib.parse
+            print('Lifetime HTTP imports-ready', flush=True)
             root = pathlib.Path(sys.argv[1])
             class Handler(http.server.BaseHTTPRequestHandler):
                 protocol_version = 'HTTP/1.1'
@@ -328,8 +332,12 @@ private final class LifetimeTransportServer: @unchecked Sendable {
                         except (BrokenPipeError, ConnectionResetError):
                             (root / 'cancelled').touch(); return
                     self.send_error(504)
+            print('Lifetime HTTP listener-bind-started', flush=True)
             server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+            print('Lifetime HTTP listener-bound', flush=True)
             (root / 'port').write_text(str(server.server_port))
+            faulthandler.cancel_dump_traceback_later()
+            print('Lifetime HTTP port-published', flush=True)
             server.serve_forever()
             """#, root.path]
         let stdoutFile = root.appending(path: "server.stdout")
@@ -346,6 +354,7 @@ private final class LifetimeTransportServer: @unchecked Sendable {
         do {
             try process.run()
             launched = true
+            print("Lifetime HTTP startup launched pid=\(process.processIdentifier)")
             let portFile = root.appending(path: "port")
             let deadline = ContinuousClock.now.advanced(by: .seconds(5))
             while !FileManager.default.fileExists(atPath: portFile.path),
