@@ -298,9 +298,9 @@ def require_transition(before, current, step):
     expected = copy.deepcopy(old["values"])
     old_count, _ = count_and_value(old)
     if action == "toggle":
-        expected.update(enabled=desired, count=float(old_count + 1))
+        expected.update(enabled=desired, count=old_count + 1)
     elif action == "add":
-        expected.update(count=float(old_count + 1))
+        expected.update(count=old_count + 1)
     require(type(new["state"].get("revision")) is int
             and new["state"]["revision"] == old["state"]["revision"] + 1
             and original.equal_typed_json(new["values"], expected),
