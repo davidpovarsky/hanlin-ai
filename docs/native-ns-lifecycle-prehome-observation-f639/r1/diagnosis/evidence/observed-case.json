@@ -1,0 +1,235 @@
+{
+  "actualThrowSourceRows": [
+    {
+      "line": 5778,
+      "text": "        try reveal(query.element, in: viewports.element, message: \"The actual lifecycle control is not visible.\")"
+    }
+  ],
+  "case": {
+    "children": [
+      {
+        "name": "failed: caught error: \"The actual lifecycle control is not visible.\"",
+        "nodeType": "Failure Message",
+        "sourceLocation": {
+          "filePath": "/Users/runner/work/hanlin-ai/hanlin-ai/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+          "lineNumber": 5731
+        }
+      }
+    ],
+    "duration": "3m 33s",
+    "durationInSeconds": 213.05822002887726,
+    "name": "testNativeScriptLiveActivityLifecycleKeepsTwoActualIDsAndSystemViewsIndependent()",
+    "nodeIdentifier": "HanlinEntrypointSystemSurfaceUITests/testNativeScriptLiveActivityLifecycleKeepsTwoActualIDsAndSystemViewsIndependent()",
+    "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests/testNativeScriptLiveActivityLifecycleKeepsTwoActualIDsAndSystemViewsIndependent",
+    "nodeType": "Test Case",
+    "result": "Failed"
+  },
+  "causalLimit": "Start A was not tapped; six recorded targeted ScrollView swipes did not satisfy original visibility guard. Prepared keyboard/geometry is retained but no post-swipe view is inferred. No ActivityKit request/update/end/system-presentation acceptance.",
+  "failureLogRows": [
+    {
+      "line": 450,
+      "text": "/Users/runner/work/hanlin-ai/hanlin-ai/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift:5731: error: -[AI_HLYUITests.HanlinEntrypointSystemSurfaceUITests testNativeScriptLiveActivityLifecycleKeepsTwoActualIDsAndSystemViewsIndependent] : failed: caught error: \"The actual lifecycle control is not visible.\""
+    }
+  ],
+  "identity": {
+    "actualProcess": {
+      "launchEpoch": 1795950273.0,
+      "parentPID": 66418,
+      "path": "/Users/runner/Library/Developer/CoreSimulator/Devices/64A49A05-0A51-4976-AE16-3B885EC24954/data/Containers/Bundle/Application/8364787B-18EF-4F33-B25B-C904492021B4/HanlinMiniApps.app/HanlinMiniApps",
+      "pid": 23144
+    },
+    "attemptID": "de4379f4-3ed4-40d1-bfee-a778e3f73dbe",
+    "desiredIDs": [],
+    "listedIDs": [],
+    "ordinal": 1,
+    "runID": "9b450d58-de79-49ec-bf63-3af9c5acd7c7",
+    "sourceSHA": "f6394cd095d9b95c0c4014100623c55fc0c4dd95",
+    "status": "READY"
+  },
+  "observer": {
+    "lastObservationError": null,
+    "runs": {
+      "9b450d58-de79-49ec-bf63-3af9c5acd7c7": {
+        "completionWritten": false
+      }
+    },
+    "scope": "Read-only coordination, not an OS acceptance result",
+    "status": "OBSERVER_FINISHED"
+  },
+  "observerErrors": [
+    {
+      "at": 1795950144.394378,
+      "error": "ObservationError: Read-only OS command failed: xcrun simctl get_app_container 64A49A05-0A51-4976-AE16-3B885EC24954 com.itorah.chavrusachat.uitests.xctrunner data: An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=2):\nThe operation couldn\u2019t be completed. No such file or directory\nNo such file or directory\n"
+    },
+    {
+      "at": 1795950242.53477,
+      "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/runner/Library/Developer/CoreSimulator/Devices/64A49A05-0A51-4976-AE16-3B885EC24954/data/Containers/Data/Application/EA5F963A-C2E5-4C02-A255-45D932897BDD/Documents/HanlinSystemSurfaceObservation/active.json'"
+    }
+  ],
+  "prepareTap": [
+    {
+      "line": 369,
+      "text": "    t =   178.87s Tap \"activity-lifecycle-prepare\" Button"
+    }
+  ],
+  "preparedAX": {
+    "observationBoundary": "Prepared capture at native t180.49\u2013181.51, before six swipes; it is not later post-swipe evidence",
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-native-lifecycle-f6394cd0-terminal-r1/app-split-index-r1/selected-core-r1/nativescript/artifact-selected-members/paired-product/shortcut-observer/9b450d58-de79-49ec-bf63-3af9c5acd7c7/activity-lifecycle-prepared-accessibility.txt",
+    "rawSHA256": "6453285bc2632e7ee4bb1f9b8e1f8231166e93a1c1c952ded7fb24051cc822f6",
+    "rows": [
+      {
+        "line": 1,
+        "text": "Attributes: Application, 0x109f961c0, pid: 23144, label: 'Hanlin MiniApps'"
+      },
+      {
+        "line": 3,
+        "text": " \u2192Application, 0x109f961c0, pid: 23144, label: 'Hanlin MiniApps'"
+      },
+      {
+        "line": 25,
+        "text": "                        ScrollView, 0x109fa1cc0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'hanlin-apps-catalog'"
+      },
+      {
+        "line": 100,
+        "text": "                          ScrollView, 0x109f69b80, {{0.0, 116.0}, {402.0, 430.0}}"
+      },
+      {
+        "line": 105,
+        "text": "                              TextField, 0x109f6a1c0, {{20.0, 279.7}, {362.0, 22.0}}, identifier: 'activity-lifecycle-challenge', value: 9b450d58-de79-49ec..., Keyboard Focused"
+      },
+      {
+        "line": 112,
+        "text": "                              Button, 0x109f6aa80, {{20.0, 717.0}, {362.0, 30.0}}, identifier: 'activity-lifecycle-start-a', label: 'Start A'"
+      },
+      {
+        "line": 154,
+        "text": "                  ScrollView, 0x112979f40, {{0.0, 546.0}, {402.0, 44.0}}"
+      },
+      {
+        "line": 167,
+        "text": "            Keyboard, 0x11297af80, {{0.0, 590.0}, {402.0, 226.0}}"
+      },
+      {
+        "line": 169,
+        "text": "                Other, 0x11297b200, {{0.0, 590.0}, {402.0, 226.0}}, identifier: 'UIKeyboardLayoutStar Preview'"
+      },
+      {
+        "line": 215,
+        "text": " \u2192Application, 0x109f961c0, pid: 23144, label: 'Hanlin MiniApps'"
+      },
+      {
+        "line": 219,
+        "text": "    Application, 0x112982a80, pid: 23144, label: 'Hanlin MiniApps'"
+      }
+    ]
+  },
+  "selector": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests/testNativeScriptLiveActivityLifecycleKeepsTwoActualIDsAndSystemViewsIndependent",
+  "sixViewportSwipeRows": [
+    {
+      "line": 387,
+      "text": "    t =   192.41s Swipe up ScrollView (Elements containing elements matching type Button with identifier 'activity-lifecycle-start-a')"
+    },
+    {
+      "line": 395,
+      "text": "    t =   196.58s Swipe up ScrollView at {{0.0, 116.0}, {402.0, 430.0}}"
+    },
+    {
+      "line": 403,
+      "text": "    t =   198.76s Swipe up ScrollView at {{0.0, 116.0}, {402.0, 430.0}}"
+    },
+    {
+      "line": 411,
+      "text": "    t =   200.53s Swipe up ScrollView at {{0.0, 116.0}, {402.0, 430.0}}"
+    },
+    {
+      "line": 419,
+      "text": "    t =   202.06s Swipe up ScrollView at {{0.0, 116.0}, {402.0, 430.0}}"
+    },
+    {
+      "line": 427,
+      "text": "    t =   203.78s Swipe up ScrollView at {{0.0, 116.0}, {402.0, 430.0}}"
+    }
+  ],
+  "summary": {
+    "devicesAndConfigurations": [
+      {
+        "device": {
+          "architecture": "arm64",
+          "deviceId": "64A49A05-0A51-4976-AE16-3B885EC24954",
+          "deviceName": "HanlinPaired-46248895541",
+          "modelName": "iPhone 16 Pro",
+          "osBuildNumber": "24B8117",
+          "osVersion": "27.2",
+          "platform": "iOS Simulator"
+        },
+        "expectedFailures": 0,
+        "failedTests": 1,
+        "passedTests": 0,
+        "skippedTests": 0,
+        "testPlanConfiguration": {
+          "configurationId": "1",
+          "configurationName": "Test Scheme Action"
+        }
+      }
+    ],
+    "environmentDescription": "AI_HLY \u00b7 Built with macOS 27.0.1",
+    "expectedFailures": 0,
+    "failedTests": 1,
+    "finishTime": 1795950473.136,
+    "passedTests": 0,
+    "result": "Failed",
+    "runtimeWarnings": [],
+    "skippedTests": 0,
+    "startTime": 1795950230.295,
+    "statistics": [],
+    "testFailures": [
+      {
+        "failureText": "failed: caught error: \"The actual lifecycle control is not visible.\"",
+        "targetName": "AI_HLYUITests",
+        "testIdentifier": 1,
+        "testIdentifierString": "HanlinEntrypointSystemSurfaceUITests/testNativeScriptLiveActivityLifecycleKeepsTwoActualIDsAndSystemViewsIndependent()",
+        "testIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests/testNativeScriptLiveActivityLifecycleKeepsTwoActualIDsAndSystemViewsIndependent",
+        "testName": "testNativeScriptLiveActivityLifecycleKeepsTwoActualIDsAndSystemViewsIndependent()"
+      }
+    ],
+    "title": "Test - AI_HLY",
+    "topInsights": [],
+    "totalTestCount": 1
+  },
+  "testCommand": {
+    "argv": [
+      "xcodebuild",
+      "-project",
+      "AI_HLY.xcodeproj",
+      "-destination",
+      "platform=iOS Simulator,id=64A49A05-0A51-4976-AE16-3B885EC24954",
+      "-parallel-testing-enabled",
+      "NO",
+      "-derivedDataPath",
+      "/Users/runner/work/hanlin-ai/hanlin-ai/build/AppSplitDerivedData",
+      "-clonedSourcePackagesDirPath",
+      "/Users/runner/work/hanlin-ai/hanlin-ai/build/SourcePackages",
+      "-skipPackagePluginValidation",
+      "-skipMacroValidation",
+      "CODE_SIGNING_ALLOWED=YES",
+      "CODE_SIGNING_REQUIRED=YES",
+      "CODE_SIGN_IDENTITY=-",
+      "-collect-test-diagnostics",
+      "never",
+      "-scheme",
+      "AI_HLY",
+      "test-without-building",
+      "-resultBundlePath",
+      "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/paired-product/Paired.xcresult",
+      "-test-timeouts-enabled",
+      "YES",
+      "-maximum-test-execution-time-allowance",
+      "600",
+      "-only-testing:AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests/testNativeScriptLiveActivityLifecycleKeepsTwoActualIDsAndSystemViewsIndependent"
+    ],
+    "exit": 65,
+    "log": "paired-tests.log",
+    "seconds": 335.2189617919994,
+    "sha256": "dae5751504dccdefcb640c076a6c9b9e652ab33361f4e65775c3ade4522eabe8"
+  }
+}

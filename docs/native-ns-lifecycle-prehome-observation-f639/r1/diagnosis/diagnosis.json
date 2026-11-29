@@ -1,0 +1,230 @@
+{
+  "actualBoundary": "Start A visibility check after six original ScrollView swipes; no Start A tap or ActivityKit start acceptance.",
+  "actualOutcome": {
+    "builds": "MiniApps and AI PASS",
+    "durationSeconds": 213.05822002887726,
+    "originalCaseAllowanceSeconds": 420,
+    "originalCaseDeadlineSeconds": 420,
+    "passed": 0,
+    "result": "FAIL",
+    "runnerMaximumSeconds": 600,
+    "tests": 1
+  },
+  "appPID": 23144,
+  "artifactAcquisition": false,
+  "attempt": 1,
+  "callerLines": [
+    {
+      "line": 5655,
+      "text": "            let first = try activityLifecycleOperation(\"prepare\", ordinal: 1, phase: \"activity-lifecycle-prepared\")"
+    },
+    {
+      "line": 5662,
+      "text": "            let startedA = try activityLifecycleOperation(\"start-a\", ordinal: ordinal + 1)"
+    },
+    {
+      "line": 5676,
+      "text": "            let startedB = try activityLifecycleOperation(\"start-b\", ordinal: ordinal + 1)"
+    },
+    {
+      "line": 5685,
+      "text": "            let updated = try activityLifecycleOperation(\"update-a\", ordinal: ordinal + 1)"
+    },
+    {
+      "line": 5697,
+      "text": "            _ = try activityLifecycleOperation(\"end-a\", ordinal: ordinal + 1)"
+    },
+    {
+      "line": 5705,
+      "text": "            _ = try activityLifecycleOperation(\"end-b\", ordinal: ordinal + 1)"
+    },
+    {
+      "line": 5771,
+      "text": "    private func activityLifecycleOperation(_ operation: String, ordinal: Int,"
+    },
+    {
+      "line": 5806,
+      "text": "            let result = try activityLifecycleOperation(\"list\", ordinal: ordinal + 1)"
+    }
+  ],
+  "chronology": [
+    {
+      "line": 369,
+      "text": "    t =   178.87s Tap \"activity-lifecycle-prepare\" Button"
+    },
+    {
+      "line": 377,
+      "text": "    t =   181.30s Added attachment named 'activity-lifecycle-prepared-accessibility'"
+    },
+    {
+      "line": 378,
+      "text": "    t =   181.51s Added attachment named 'activity-lifecycle-prepared'"
+    },
+    {
+      "line": 380,
+      "text": "    t =   191.69s Open com.itorah.hanlinminiapps"
+    },
+    {
+      "line": 381,
+      "text": "    t =   191.69s     Activate com.itorah.hanlinminiapps"
+    },
+    {
+      "line": 383,
+      "text": "    t =   191.76s Get number of matches for: Elements matching predicate '\"activity-lifecycle-start-a\" IN identifiers'"
+    },
+    {
+      "line": 384,
+      "text": "    t =   191.95s Get number of matches for: Elements containing elements matching type Button with identifier 'activity-lifecycle-start-a'"
+    },
+    {
+      "line": 387,
+      "text": "    t =   192.41s Swipe up ScrollView (Elements containing elements matching type Button with identifier 'activity-lifecycle-start-a')"
+    },
+    {
+      "line": 395,
+      "text": "    t =   196.58s Swipe up ScrollView at {{0.0, 116.0}, {402.0, 430.0}}"
+    },
+    {
+      "line": 403,
+      "text": "    t =   198.76s Swipe up ScrollView at {{0.0, 116.0}, {402.0, 430.0}}"
+    },
+    {
+      "line": 411,
+      "text": "    t =   200.53s Swipe up ScrollView at {{0.0, 116.0}, {402.0, 430.0}}"
+    },
+    {
+      "line": 419,
+      "text": "    t =   202.06s Swipe up ScrollView at {{0.0, 116.0}, {402.0, 430.0}}"
+    },
+    {
+      "line": 427,
+      "text": "    t =   203.78s Swipe up ScrollView at {{0.0, 116.0}, {402.0, 430.0}}"
+    },
+    {
+      "line": 433,
+      "text": "    t =   205.14s Checking existence of `\"activity-lifecycle-start-a\" Button`"
+    },
+    {
+      "line": 434,
+      "text": "    t =   205.34s Find the \"activity-lifecycle-start-a\" Button"
+    },
+    {
+      "line": 435,
+      "text": "    t =   205.77s Pressing Home button"
+    },
+    {
+      "line": 440,
+      "text": "    t =   206.68s Requesting snapshot of accessibility hierarchy for app with pid 23144"
+    },
+    {
+      "line": 442,
+      "text": "    t =   209.60s Added attachment named 'activity-lifecycle-final-mini-accessibility'"
+    },
+    {
+      "line": 443,
+      "text": "    t =   209.87s Added attachment named 'activity-lifecycle-final-mini'"
+    },
+    {
+      "line": 444,
+      "text": "    t =   209.87s Requesting snapshot of accessibility hierarchy for app with pid 66424"
+    },
+    {
+      "line": 450,
+      "text": "/Users/runner/work/hanlin-ai/hanlin-ai/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift:5731: error: -[AI_HLYUITests.HanlinEntrypointSystemSurfaceUITests testNativeScriptLiveActivityLifecycleKeepsTwoActualIDsAndSystemViewsIndependent] : failed: caught error: \"The actual lifecycle control is not visible.\""
+    },
+    {
+      "line": 452,
+      "text": "Test Case '-[AI_HLYUITests.HanlinEntrypointSystemSurfaceUITests testNativeScriptLiveActivityLifecycleKeepsTwoActualIDsAndSystemViewsIndependent]' failed (213.058 seconds)."
+    }
+  ],
+  "compilerInvoked": false,
+  "deviceID": "64A49A05-0A51-4976-AE16-3B885EC24954",
+  "engine": "nativescript",
+  "events": {
+    "countInspected": 2,
+    "first": [
+      [
+        201,
+        431
+      ],
+      [
+        201,
+        231
+      ]
+    ],
+    "firstAndLastSnapshotRawSHA256": "a436593f226f18a91f553675de6542f1ccdf8c900892cc30c2edf3f7b28233de",
+    "last": [
+      [
+        201,
+        430.99999999999994
+      ],
+      [
+        201,
+        230.99999999999994
+      ]
+    ],
+    "limit": "Does not independently establish fresh post-swipe geometry, delivered gesture outcome, keyboard interception, or no movement.",
+    "preparedKeyboard": [
+      0,
+      590,
+      402,
+      226
+    ],
+    "rawSnapshotsByteIdentical": true,
+    "targetPID": 23144,
+    "viewport": [
+      0,
+      116,
+      402,
+      430
+    ]
+  },
+  "nativeInvoked": false,
+  "proposedChange": "One failure-only original capture before unchanged outer Home defer, only while original deadline remains; rethrow original error unchanged.",
+  "proposedHelper": "activityLifecycleOperation",
+  "proposedSourcePath": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+  "rawLog": {
+    "lineCount": 471,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-native-lifecycle-f6394cd0-terminal-r1/app-split-index-r1/selected-core-r1/nativescript/artifact-selected-members/paired-product/paired-tests.log.gz",
+    "rawBytes": 35453,
+    "rawSHA256": "dae5751504dccdefcb640c076a6c9b9e652ab33361f4e65775c3ade4522eabe8",
+    "retainedBytes": 6691,
+    "retainedSHA256": "440375be6848b765cb6799e471d4e261474624279231993614994d2369cc4c9b"
+  },
+  "readOnlyRetainedMediaAccess": true,
+  "runID": 46248895541,
+  "schema": 1,
+  "selector": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests/testNativeScriptLiveActivityLifecycleKeepsTwoActualIDsAndSystemViewsIndependent",
+  "sourceAssessment": {
+    "busy": "Buttons disabled during original operation and re-enabled in finally; prepared identity succeeded. No observed later disabled-state cause.",
+    "cause": "Unresolved. Earlier prepared keyboard/layout and byte-identical first/last snapshots do not establish post-swipe content movement or immobility. Event endpoints target the own PID inside the fixture viewport, not the prepared keyboard rectangle.",
+    "fixture": "Page -> ScrollView -> StackLayout; Prepare JSON message appears above the buttons; no scroll-disable or custom gesture code found in the complete actual index.ts.",
+    "observationGap": "Capture occurs only after successful operation tap or after Home cleanup; failed reveal has no dedicated pre-Home capture.",
+    "reveal": "Exactly six maximum swipes, same exists && isHittable guard; targeted unique containing ScrollView."
+  },
+  "sourceAttributionLimit": "Actual f639 Git authority plus retained prepared-source overlay; no independent compiled-UI source hash asserted.",
+  "sourceMutated": false,
+  "sourceSHA": "f6394cd095d9b95c0c4014100623c55fc0c4dd95",
+  "status": "READ_ONLY_DIAGNOSIS_AND_UNAPPLIED_SOURCE_PROPOSAL",
+  "supportedFinding": "The original outer defer presses Home before final-mini AX/PNG; no fresh pre-Home post-sixth-swipe image/tree is retained.",
+  "ui": {
+    "bytes": 383754,
+    "gitEntry": "100644 blob ff24929dc4e3005bedc9dadba828086ea7e4395c\tAI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+    "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+    "sha256": "f8dceaa401b2930a988dfaa603165ef70071e8d3020e133df413c635aaad0032"
+  },
+  "visualObservations": [
+    {
+      "independentlyViewed": true,
+      "observed": "Own NativeScript lifecycle title, exact challenge, A/B not returned, long Prepare JSON, visible keyboard; operation controls are below the visible content.",
+      "path": "shortcut-observer/9b450d58-de79-49ec-bf63-3af9c5acd7c7/activity-lifecycle-prepared.png",
+      "sha256": "65284cdd9657d6fa7bb2d34dac715adf508343bd636b0d9c15e759d09ab29419"
+    },
+    {
+      "independentlyViewed": true,
+      "observed": "Home icons and dock after recorded Home press; not the failed pre-Home app viewport.",
+      "path": "paired-attachments/2A8B911D-0606-4E47-BEAC-EB8761E0D3F7.png",
+      "sha256": "9da3736297f3e0b9e16112ef5e3a20826eb63aa58f4d920b6ec1bdb8c14a0418"
+    }
+  ]
+}

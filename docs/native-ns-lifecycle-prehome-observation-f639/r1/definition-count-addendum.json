@@ -1,0 +1,18 @@
+{
+  "broaderFourSpaceFunctionDeclarations": {
+    "changedHelper": 1,
+    "definitions": 222,
+    "otherNonTestDefinitionsExact": 169,
+    "testsExact": 52
+  },
+  "compilerASTClaim": false,
+  "difference": "The legacy nonstatic span regex joins unchanged private static widgetFamilyImageTextObservation to its neighboring span. The source candidate is unchanged; whole-file inverse and both partitions are exact.",
+  "legacyCandidateSpanPartition": {
+    "changedHelperSpans": 1,
+    "spans": 221,
+    "tests": 52,
+    "unchangedOtherNonTestSpans": 168
+  },
+  "rootReaderStopsPreservedIn": "root-source-review.json",
+  "schema": 1
+}

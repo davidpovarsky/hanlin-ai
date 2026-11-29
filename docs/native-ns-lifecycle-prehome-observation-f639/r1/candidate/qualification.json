@@ -1,0 +1,47 @@
+{
+  "APIRequests": 0,
+  "after": {
+    "bytes": 385197,
+    "sha256": "b187e1c53bff1873b9bf51500bbdbf592fead39ac892fc5578c8ca7d7647db36"
+  },
+  "allOriginalTestSpansExact": true,
+  "atUTC": "2026-11-29T12:26:17.370966+00:00",
+  "baseSource": "f6394cd095d9b95c0c4014100623c55fc0c4dd95",
+  "baseTree": "f1782febf27ee1bb9bec21bc821a58c9c670bf18",
+  "before": {
+    "bytes": 383754,
+    "sha256": "f8dceaa401b2930a988dfaa603165ef70071e8d3020e133df413c635aaad0032"
+  },
+  "changedFunctions": [
+    "activityLifecycleOperation"
+  ],
+  "compilerInvocations": 0,
+  "functionSpanDefinition": "Each top-level four-space Swift func declaration through the next same-level func declaration, including intervening comments/whitespace; full-file exact inverse is the stronger preservation authority. No Swift AST/compiler claim.",
+  "gitEntry": "100644 blob ff24929dc4e3005bedc9dadba828086ea7e4395c\tAI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+  "isolatedRepresentation": "Complete candidate file under a unique H packet; no Git worktree needed before review.",
+  "nativeInvocations": 0,
+  "newCaptureMaximumPerUncaughtVisibilityFailure": 1,
+  "newDeadlineOrPolling": false,
+  "newTests": 0,
+  "originalTestDefinitions": 52,
+  "published": false,
+  "sameErrorRethrown": true,
+  "sameOriginalAssertionsTapAndResponse": true,
+  "sameOriginalRevealMaximumSwipes": 6,
+  "sameRevealAndCapture": true,
+  "schema": 1,
+  "sharedWorktreeIndexRefMutations": false,
+  "singleReplacement": {
+    "new": "        do {\n            try reveal(query.element, in: viewports.element, message: \"The actual lifecycle control is not visible.\")\n        } catch {\n            let requested = Date()\n            let label = \"activity-lifecycle-visibility-failure-\" + String(ordinal)\n            var observation: [String: Any] = [\n                \"operation\": operation,\n                \"ordinal\": ordinal,\n                \"targetIdentifier\": \"activity-lifecycle-\" + operation,\n                \"attachmentLabel\": label,\n                \"captureRequestedAt\": widgetStateTimestamp(),\n                \"captureRequestedUptime\": ProcessInfo.processInfo.systemUptime,\n                \"remainingOriginalCaseSecondsAtRequest\": max(0, deadline.timeIntervalSince(requested))\n            ]\n            if requested < deadline {\n                observation[\"status\"] = \"CAPTURE_REQUESTED\"\n                record[\"lifecycleVisibilityFailure\"] = observation\n                let text = capture(mini, label)\n                observation[\"status\"] = \"CAPTURE_CALL_RETURNED\"\n                observation[\"captureReturnedAt\"] = widgetStateTimestamp()\n                observation[\"captureReturnedUptime\"] = ProcessInfo.processInfo.systemUptime\n                observation[\"captureReturnedBeforeOriginalDeadline\"] = Date() < deadline\n                observation[\"textReturned\"] = text != nil\n            } else {\n                observation[\"status\"] = \"SKIPPED_ORIGINAL_CASE_DEADLINE\"\n            }\n            record[\"lifecycleVisibilityFailure\"] = observation\n            throw error\n        }\n",
+    "old": "        try reveal(query.element, in: viewports.element, message: \"The actual lifecycle control is not visible.\")\n",
+    "wholeForwardExact": true,
+    "wholeInverseExact": true
+  },
+  "sourcePath": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+  "status": "HELD_SOURCE_CANDIDATE_NO_COMPILER_OR_NATIVE",
+  "successPathNewCaptures": 0,
+  "totalOriginalFunctionSpans": 221,
+  "unchangedCaseDeadlineAndAllowanceSeconds": 420,
+  "unchangedOtherNonTestFunctionSpans": 168,
+  "unchangedRunnerMaximumSeconds": 600
+}

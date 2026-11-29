@@ -1,0 +1,54 @@
+{
+  "actualGitPreimageExact": true,
+  "additionalReadOnlyPreparationStop": {
+    "job": "script_job_9ec0b57350894a04903ec7f6f71ff4fe",
+    "reason": "Reader assumed manifest members; actual packet uses payloads. Manifest itself and all18 hashes were already verified by generic reader. Corrected field selection before any writes or execution."
+  },
+  "all168OtherLegacyNonTestSpansExact": true,
+  "all222IndependentlyParsedFunctionDefinitions": {
+    "changed": 1,
+    "extraPrivateStaticHelperExact": "widgetFamilyImageTextObservation",
+    "otherNonTestDefinitionsExact": 169,
+    "testsExact": 52
+  },
+  "all52OriginalTestSpansExact": true,
+  "atUTC": "2026-11-29T12:36:20.507468+00:00",
+  "baseSource": "f6394cd095d9b95c0c4014100623c55fc0c4dd95",
+  "candidate": {
+    "bytes": 385197,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-ns-lifecycle-prehome-capture-f6394cd0-candidate-r1/candidate/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+    "sha256": "b187e1c53bff1873b9bf51500bbdbf592fead39ac892fc5578c8ca7d7647db36"
+  },
+  "candidatePayloadsVerified": 18,
+  "cause": "UNRESOLVED; original213.058220s native failure is retained and no runtime/keyboard/scroll fix inferred.",
+  "diagnosisPayloadsVerified": 23,
+  "diagnostic": "One existing sequential AX/screen capture is requested only when the unchanged reveal throws and the original deadline remains. Finite scalar interval/status is retained; same original error is rethrown before outer Home cleanup. No success-path capture, activation, gesture, retry, wait or allowance is added. Capture is synchronous/best-effort; no freshness/atomicity/durability promise.",
+  "manifest": {
+    "bytes": 3289,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-ns-lifecycle-prehome-capture-f6394cd0-candidate-r1/MANIFEST.json",
+    "sha256": "23dc79607e7ae429f941a6f4034278d1669ddfbfe88f0f54d62cef7f7052537c"
+  },
+  "newCompilerHere": 0,
+  "newNativeHere": 0,
+  "onlyChangedHelper": "activityLifecycleOperation",
+  "originalBounds": {
+    "caseSeconds": 420,
+    "runnerSeconds": 600,
+    "swipes": 6
+  },
+  "originalRevealCaptureAndOuterCleanupExact": true,
+  "permission": "W2 may create an isolated local source commit from exactf639 with this one source replacement and a lossless proof packet, preserving shared ROOT/index/config/old refs. Prepare a held original whole52 compiler proposal with all seven actual companion inputs and original120-second cap. Mac owner remains the sole Mac executor; no compiler/native/POST/publication is released by this source receipt.",
+  "rootReadOnlyPreparationStop": {
+    "job": "script_job_5192508da4d74dd7a019df0c7c27138c",
+    "reason": "Broader reader found222 definitions rather than candidate221 spans. Candidate span partition groups one private-static helper with its neighbor. Both exact partitions and unchanged static helper independently checked; no source/gate change."
+  },
+  "schema": 1,
+  "sourcePatch": {
+    "bytes": 2401,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-ns-lifecycle-prehome-capture-f6394cd0-candidate-r1/source.patch",
+    "sha256": "880ae1a34455ac0091b1277e26034580dbd5dffb774028f5f3a8c25481763da9"
+  },
+  "sourcePath": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+  "status": "NS_FAILURE_ONLY_PREHOME_OBSERVATION_SOURCE_REVIEWED",
+  "wholeForwardAndReverseExact": true
+}

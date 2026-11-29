@@ -1,0 +1,120 @@
+{
+  "payloads": [
+    {
+      "bytes": 9090,
+      "path": "diagnosis.json",
+      "sha256": "fe7f837679640f07ef2501bdd33a418287da4e35228d4d1dd2460fe592e997d4"
+    },
+    {
+      "bytes": 3239,
+      "path": "evidence-bindings.json",
+      "sha256": "df3e9b1567918bf23e928073a89a06908836c6158f47891df5f8ee4b640e9e53"
+    },
+    {
+      "bytes": 25285,
+      "path": "evidence/decoded-keyed-archive-observations.json",
+      "sha256": "2b106f10b40398cba28d0711468c37138e84a299f3db3adbf5f233d3a85ae2a8"
+    },
+    {
+      "bytes": 9730,
+      "path": "evidence/observed-case.json",
+      "sha256": "a55794af76ab15d6984d4c438955987d08063b15e9238174bda45ba8ec6f5605"
+    },
+    {
+      "bytes": 6691,
+      "path": "evidence/paired-tests.log.gz",
+      "sha256": "440375be6848b765cb6799e471d4e261474624279231993614994d2369cc4c9b"
+    },
+    {
+      "bytes": 16984,
+      "path": "evidence/six-original-media-bindings.json",
+      "sha256": "dbb82ed8a64a28f87c1544aca3e05e0822ca3f02f16de7dcc457224050646a1a"
+    },
+    {
+      "bytes": 146,
+      "path": "fixture-source/hanlin.authoring.json",
+      "sha256": "228cd8d7c2d312b4f5c1ef2ba89a4c4a2e02f9b750a82411346c0da9885971c5"
+    },
+    {
+      "bytes": 11271,
+      "path": "fixture-source/index.ts",
+      "sha256": "c99e8b36bf5e155340f29ff26f549532910c890095a549afd21708e372f2483c"
+    },
+    {
+      "bytes": 293,
+      "path": "fixture-source/package.json",
+      "sha256": "67c8ebb3dc9a091eb9484f0f2a7122cd82cc43567480964cfed04a074790ec9d"
+    },
+    {
+      "bytes": 700,
+      "path": "fixture-source/script.json",
+      "sha256": "bb4dbd0fa034e6f9e29bf39d76f00146f5a7e5e770fa38265ac7c60f37a22885"
+    },
+    {
+      "bytes": 75,
+      "path": "fixture-source/tsconfig.json",
+      "sha256": "4148cad60e1db19b1159ba84bd5e8b9749bf9c90ed607de6fbeeaa942cf2097d"
+    },
+    {
+      "bytes": 923,
+      "path": "fixture-source/widget.jsx",
+      "sha256": "1b61cc1b750e82415cac38a9b6af78fc63154ec98d0f7a4dfcddddf2ccf2bc90"
+    },
+    {
+      "bytes": 5833,
+      "path": "media-qualification.json",
+      "sha256": "f2b7a333550773949f94ca6891b6a4901f1e1bb9f84a09a2b4f4b1f16c94ffd7"
+    },
+    {
+      "bytes": 4084,
+      "path": "proposal.md",
+      "sha256": "77818e00f3180f099dcf913fa1d538b5f8fde7283068843b89a412fd51ba3043"
+    },
+    {
+      "bytes": 1642,
+      "path": "proposed-catch-sequence.swift.txt",
+      "sha256": "7886bc09e383042275aa5100e481d9378c531fb39c5b5d359c466cf032359b39"
+    },
+    {
+      "bytes": 717,
+      "path": "receipt.json",
+      "sha256": "f0da08846cdc5ac56ec31eff99609ceae1820f2b594ff623cacf58a283e2ecbf"
+    },
+    {
+      "bytes": 1687,
+      "path": "source-excerpts/activityLifecycleOperation.swift",
+      "sha256": "42e468ac65f22e619709d8a00375faf453dc13881a509b95fc01469badc9ff70"
+    },
+    {
+      "bytes": 851,
+      "path": "source-excerpts/capture.swift",
+      "sha256": "cd0bdfbdf096bd2d8c7449613c7e2d39c2f70540cbac42c7339482c50f1982e4"
+    },
+    {
+      "bytes": 10606,
+      "path": "source-excerpts/observeLiveActivityLifecycle.swift",
+      "sha256": "6754ec54dec278e6565bd05fbf39b2a735d078b982e7db6587aa4093c546a2c0"
+    },
+    {
+      "bytes": 403,
+      "path": "source-excerpts/reveal.swift",
+      "sha256": "baeaec2cef16a9e912dfa08271c69e052b2703136148c7ab83a369cfee5c92a7"
+    },
+    {
+      "bytes": 242,
+      "path": "source-excerpts/testExpoLiveActivityLifecycleKeepsTwoActualIDsAndSystemViewsIndependent.swift",
+      "sha256": "fe6f270c7e763a59e7d17ce3f5f3c439c82fd8518e60ba65d102271d89bdead2"
+    },
+    {
+      "bytes": 266,
+      "path": "source-excerpts/testNativeScriptLiveActivityLifecycleKeepsTwoActualIDsAndSystemViewsIndependent.swift",
+      "sha256": "787de909169eedd029cbede8d0a635dcdd26219f5fc2b35dbcadaab37209c082"
+    },
+    {
+      "bytes": 3862,
+      "path": "source-qualification.json",
+      "sha256": "88da35129a95ff1db90bd5327aba4801ca762440aa38e2ea5be4df5ee2281070"
+    }
+  ],
+  "schema": 1
+}

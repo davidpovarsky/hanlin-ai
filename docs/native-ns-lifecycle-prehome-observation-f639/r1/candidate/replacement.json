@@ -1,0 +1,14 @@
+{
+  "candidateNotCommitted": true,
+  "operations": [
+    {
+      "new": "        do {\n            try reveal(query.element, in: viewports.element, message: \"The actual lifecycle control is not visible.\")\n        } catch {\n            let requested = Date()\n            let label = \"activity-lifecycle-visibility-failure-\" + String(ordinal)\n            var observation: [String: Any] = [\n                \"operation\": operation,\n                \"ordinal\": ordinal,\n                \"targetIdentifier\": \"activity-lifecycle-\" + operation,\n                \"attachmentLabel\": label,\n                \"captureRequestedAt\": widgetStateTimestamp(),\n                \"captureRequestedUptime\": ProcessInfo.processInfo.systemUptime,\n                \"remainingOriginalCaseSecondsAtRequest\": max(0, deadline.timeIntervalSince(requested))\n            ]\n            if requested < deadline {\n                observation[\"status\"] = \"CAPTURE_REQUESTED\"\n                record[\"lifecycleVisibilityFailure\"] = observation\n                let text = capture(mini, label)\n                observation[\"status\"] = \"CAPTURE_CALL_RETURNED\"\n                observation[\"captureReturnedAt\"] = widgetStateTimestamp()\n                observation[\"captureReturnedUptime\"] = ProcessInfo.processInfo.systemUptime\n                observation[\"captureReturnedBeforeOriginalDeadline\"] = Date() < deadline\n                observation[\"textReturned\"] = text != nil\n            } else {\n                observation[\"status\"] = \"SKIPPED_ORIGINAL_CASE_DEADLINE\"\n            }\n            record[\"lifecycleVisibilityFailure\"] = observation\n            throw error\n        }\n",
+      "occurrences": 1,
+      "old": "        try reveal(query.element, in: viewports.element, message: \"The actual lifecycle control is not visible.\")\n"
+    }
+  ],
+  "schema": 1,
+  "sourceGitBlob": "ff24929dc4e3005bedc9dadba828086ea7e4395c",
+  "wholeFileSHA256After": "b187e1c53bff1873b9bf51500bbdbf592fead39ac892fc5578c8ca7d7647db36",
+  "wholeFileSHA256Before": "f8dceaa401b2930a988dfaa603165ef70071e8d3020e133df413c635aaad0032"
+}

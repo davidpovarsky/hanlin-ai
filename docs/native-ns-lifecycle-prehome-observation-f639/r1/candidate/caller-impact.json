@@ -1,0 +1,32 @@
+{
+  "affectedCallers": [
+    "observeLiveActivityLifecycle",
+    "activityLifecycleListUntilSettled"
+  ],
+  "affectedTestDefinitions": [
+    "testExpoLiveActivityLifecycleKeepsTwoActualIDsAndSystemViewsIndependent",
+    "testNativeScriptLiveActivityLifecycleKeepsTwoActualIDsAndSystemViewsIndependent"
+  ],
+  "directPortablePathReferences": [
+    "f6394cd095d9b95c0c4014100623c55fc0c4dd95:Scripts/CI/Tests/test_affected_validation.py:443:            \"AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift\",",
+    "f6394cd095d9b95c0c4014100623c55fc0c4dd95:Scripts/CI/Tests/test_widget_fixture_producer.py:19:    \"AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift\","
+  ],
+  "limits": [
+    "Existing capture makes sequential AX then screen observations, not atomic or guaranteed-current server snapshots.",
+    "If app is not foreground, existing capture returns an observed-state string, not an application AX tree.",
+    "Existing try? file writes are best effort; textReturned does not prove file persistence.",
+    "An eligible synchronous OS capture may consume the remaining original case allowance; no new time budget or cancellation mechanism is added.",
+    "If capture does not return, no completion is claimed; original defer remains the persistence mechanism."
+  ],
+  "onlyChangedHelper": "activityLifecycleOperation",
+  "otherRoutes": "Original System10, Shortcuts, Lists, migration, widget State and other methods have no call to this helper; their function spans remain exact.",
+  "productionFixtureRuntimeChanges": [],
+  "reuseQualification": "This UI-only candidate makes no new claim about historical portable CI or native reuse; the original failing NS run remains failed. Actual runtime production files are not edited.",
+  "schema": 1,
+  "sourcePath": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+  "validationPending": [
+    "Independent source review",
+    "Actual whole52 Apple UI compiler gate for this changed source",
+    "Any root-selected original native diagnostic with all original selectors/caps/oracles"
+  ]
+}

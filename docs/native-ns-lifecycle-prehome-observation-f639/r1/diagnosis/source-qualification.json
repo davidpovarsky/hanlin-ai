@@ -1,0 +1,103 @@
+{
+  "all52TestDefinitionsUnmodified": true,
+  "callerLines": [
+    {
+      "line": 5655,
+      "text": "            let first = try activityLifecycleOperation(\"prepare\", ordinal: 1, phase: \"activity-lifecycle-prepared\")"
+    },
+    {
+      "line": 5662,
+      "text": "            let startedA = try activityLifecycleOperation(\"start-a\", ordinal: ordinal + 1)"
+    },
+    {
+      "line": 5676,
+      "text": "            let startedB = try activityLifecycleOperation(\"start-b\", ordinal: ordinal + 1)"
+    },
+    {
+      "line": 5685,
+      "text": "            let updated = try activityLifecycleOperation(\"update-a\", ordinal: ordinal + 1)"
+    },
+    {
+      "line": 5697,
+      "text": "            _ = try activityLifecycleOperation(\"end-a\", ordinal: ordinal + 1)"
+    },
+    {
+      "line": 5705,
+      "text": "            _ = try activityLifecycleOperation(\"end-b\", ordinal: ordinal + 1)"
+    },
+    {
+      "line": 5771,
+      "text": "    private func activityLifecycleOperation(_ operation: String, ordinal: Int,"
+    },
+    {
+      "line": 5806,
+      "text": "            let result = try activityLifecycleOperation(\"list\", ordinal: ordinal + 1)"
+    }
+  ],
+  "fixtureSources": {
+    "Fixtures/LiveActivityLifecycle/nativescript/hanlin.authoring.json": {
+      "bytes": 146,
+      "sha256": "228cd8d7c2d312b4f5c1ef2ba89a4c4a2e02f9b750a82411346c0da9885971c5"
+    },
+    "Fixtures/LiveActivityLifecycle/nativescript/index.ts": {
+      "bytes": 11271,
+      "sha256": "c99e8b36bf5e155340f29ff26f549532910c890095a549afd21708e372f2483c"
+    },
+    "Fixtures/LiveActivityLifecycle/nativescript/package.json": {
+      "bytes": 293,
+      "sha256": "67c8ebb3dc9a091eb9484f0f2a7122cd82cc43567480964cfed04a074790ec9d"
+    },
+    "Fixtures/LiveActivityLifecycle/nativescript/script.json": {
+      "bytes": 700,
+      "sha256": "bb4dbd0fa034e6f9e29bf39d76f00146f5a7e5e770fa38265ac7c60f37a22885"
+    },
+    "Fixtures/LiveActivityLifecycle/nativescript/tsconfig.json": {
+      "bytes": 75,
+      "sha256": "4148cad60e1db19b1159ba84bd5e8b9749bf9c90ed607de6fbeeaa942cf2097d"
+    },
+    "Fixtures/LiveActivityLifecycle/nativescript/widget.jsx": {
+      "bytes": 923,
+      "sha256": "1b61cc1b750e82415cac38a9b6af78fc63154ec98d0f7a4dfcddddf2ccf2bc90"
+    }
+  },
+  "scope": "Read-only authority and unapplied proposal; no whole-candidate or compiler claim.",
+  "sourceSHA": "f6394cd095d9b95c0c4014100623c55fc0c4dd95",
+  "sourceSegments": {
+    "activityLifecycleOperation": {
+      "bytes": 1687,
+      "sha256": "42e468ac65f22e619709d8a00375faf453dc13881a509b95fc01469badc9ff70",
+      "startLine": 5771
+    },
+    "capture": {
+      "bytes": 851,
+      "sha256": "cd0bdfbdf096bd2d8c7449613c7e2d39c2f70540cbac42c7339482c50f1982e4",
+      "startLine": 3319
+    },
+    "observeLiveActivityLifecycle": {
+      "bytes": 10606,
+      "sha256": "6754ec54dec278e6565bd05fbf39b2a735d078b982e7db6587aa4093c546a2c0",
+      "startLine": 5571
+    },
+    "reveal": {
+      "bytes": 403,
+      "sha256": "baeaec2cef16a9e912dfa08271c69e052b2703136148c7ab83a369cfee5c92a7",
+      "startLine": 3340
+    },
+    "testExpoLiveActivityLifecycleKeepsTwoActualIDsAndSystemViewsIndependent": {
+      "bytes": 242,
+      "sha256": "fe6f270c7e763a59e7d17ce3f5f3c439c82fd8518e60ba65d102271d89bdead2",
+      "startLine": 5561
+    },
+    "testNativeScriptLiveActivityLifecycleKeepsTwoActualIDsAndSystemViewsIndependent": {
+      "bytes": 266,
+      "sha256": "787de909169eedd029cbede8d0a635dcdd26219f5fc2b35dbcadaab37209c082",
+      "startLine": 5566
+    }
+  },
+  "ui": {
+    "bytes": 383754,
+    "gitEntry": "100644 blob ff24929dc4e3005bedc9dadba828086ea7e4395c\tAI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+    "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+    "sha256": "f8dceaa401b2930a988dfaa603165ef70071e8d3020e133df413c635aaad0032"
+  }
+}

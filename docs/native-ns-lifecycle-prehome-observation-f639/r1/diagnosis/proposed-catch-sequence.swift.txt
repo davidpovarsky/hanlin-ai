@@ -1,0 +1,30 @@
+// UNAPPLIED SOURCE PROPOSAL. The existing reveal statement and error are preserved.
+        do {
+            try reveal(query.element, in: viewports.element, message: "The actual lifecycle control is not visible.")
+        } catch {
+            let requested = Date()
+            let label = "activity-lifecycle-visibility-failure-" + String(ordinal)
+            var observation: [String: Any] = [
+                "operation": operation,
+                "ordinal": ordinal,
+                "targetIdentifier": "activity-lifecycle-" + operation,
+                "attachmentLabel": label,
+                "captureRequestedAt": widgetStateTimestamp(),
+                "captureRequestedUptime": ProcessInfo.processInfo.systemUptime,
+                "remainingOriginalCaseSecondsAtRequest": max(0, deadline.timeIntervalSince(requested))
+            ]
+            if requested < deadline {
+                observation["status"] = "CAPTURE_REQUESTED"
+                record["lifecycleVisibilityFailure"] = observation
+                let text = capture(mini, label)
+                observation["status"] = "CAPTURE_CALL_RETURNED"
+                observation["captureReturnedAt"] = widgetStateTimestamp()
+                observation["captureReturnedUptime"] = ProcessInfo.processInfo.systemUptime
+                observation["captureReturnedBeforeOriginalDeadline"] = Date() < deadline
+                observation["textReturned"] = text != nil
+            } else {
+                observation["status"] = "SKIPPED_ORIGINAL_CASE_DEADLINE"
+            }
+            record["lifecycleVisibilityFailure"] = observation
+            throw error
+        }

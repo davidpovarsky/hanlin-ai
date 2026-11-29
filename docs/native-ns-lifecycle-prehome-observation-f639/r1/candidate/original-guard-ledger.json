@@ -1,0 +1,19 @@
+{
+  "originalCapture": "    private func capture(_ app: XCUIApplication, _ label: String) -> String? {\n        guard let directory = runDirectory else { return nil }\n        let tree = app.state == .runningForeground ? app.debugDescription : \"Observed application state: \\(app.state.rawValue)\"\n        let text = XCTAttachment(string: tree)\n        text.name = label + \"-accessibility\"; text.lifetime = .keepAlways; add(text)\n        try? Data(tree.utf8).write(to: directory.appendingPathComponent(label + \"-accessibility.txt\"), options: .atomic)\n        let screenshot = XCUIScreen.main.screenshot()\n        let image = XCTAttachment(screenshot: screenshot)\n        image.name = label; image.lifetime = .keepAlways; add(image)\n        try? screenshot.pngRepresentation.write(to: directory.appendingPathComponent(label + \".png\"), options: .atomic)\n        return tree\n    }\n\n",
+  "originalKeyStatementsExact": [
+    "try require(wait(12) { query.count == 1 }",
+    "try require(viewports.count == 1",
+    "try require(value[\"status\"] as? String == \"READY\" && value[\"ordinal\"] as? Int == ordinal",
+    "try reveal(query.element, in: viewports.element, message: \"The actual lifecycle control is not visible.\")",
+    "response(operation == \"prepare\" ? \"identity.json\" : \"operation-\" + String(ordinal) + \".json\", timeout: 25)"
+  ],
+  "originalOuterLifecycleUnchangedSHA256": "6754ec54dec278e6565bd05fbf39b2a735d078b982e7db6587aa4093c546a2c0",
+  "originalRequireTapLinesExact": [
+    "        try require(wait(12) { query.count == 1 }, \"The exact original lifecycle control is absent or ambiguous.\")",
+    "        try require(viewports.count == 1, \"The exact original lifecycle control must belong to one actual scroll view.\")",
+    "        try tap(query.element, \"Invoke only the original authored \" + operation + \" control.\")",
+    "        try require(value[\"status\"] as? String == \"READY\" && value[\"ordinal\"] as? Int == ordinal,"
+  ],
+  "originalReveal": "    private func reveal(_ element: XCUIElement, in container: XCUIElement,\n                        message: String, horizontal: Bool = false) throws {\n        for _ in 0..<6 {\n            if element.exists && element.isHittable { break }\n            if horizontal { container.swipeLeft() } else { container.swipeUp() }\n        }\n        try require(element.exists && element.isHittable, message)\n    }\n\n",
+  "schema": 1
+}

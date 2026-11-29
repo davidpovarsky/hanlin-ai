@@ -1,0 +1,56 @@
+{
+  "externalAuthorities": [
+    {
+      "bytes": 1050,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-native-lifecycle-f6394cd0-terminal-r1/normalized-terminal-r1/MANIFEST.json",
+      "sha256": "c8e2fc1ce3274261c3e4c7ffea4c60b393743d9d914a83249d59fb0d88550f04"
+    },
+    {
+      "bytes": 2170,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-native-lifecycle-f6394cd0-terminal-r1/normalized-terminal-r1/reconciliation.json",
+      "sha256": "709b770081ef994dfd831ade8d6b524f4f5186478966a5b9e204e29872857ad1"
+    },
+    {
+      "bytes": 147235,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-native-lifecycle-f6394cd0-terminal-r1/normalized-terminal-r1/source-and-preparation-qualification.json",
+      "sha256": "f7c17e6194778fba6cae26cad0cf647cbfb869ef57dff317a734a6ac0d26244b"
+    },
+    {
+      "bytes": 693,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-native-lifecycle-f6394cd0-terminal-r1/app-split-index-r1/selected-media-qualified-r1/MANIFEST.json",
+      "sha256": "93dc4f951b2ac459c01dfb2d31ae30fbc6b50294d5b10e618550f1cc648bd724"
+    },
+    {
+      "bytes": 4812,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-native-lifecycle-f6394cd0-terminal-r1/app-split-index-r1/selected-media-qualified-r1/reconciliation.json",
+      "sha256": "ab8aa0dfacda9fdda38d93c5dfe26bf37278d522eb18fdf80cf7d283c46b2702"
+    }
+  ],
+  "fullRawLog": {
+    "bytes": 35453,
+    "lines": 471,
+    "sha256": "dae5751504dccdefcb640c076a6c9b9e652ab33361f4e65775c3ade4522eabe8"
+  },
+  "losslessCopies": {
+    "evidence/decoded-keyed-archive-observations.json": {
+      "bytes": 25285,
+      "originalPath": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-native-lifecycle-f6394cd0-terminal-r1/app-split-index-r1/selected-media-qualified-r1/decoded-keyed-archive-observations.json",
+      "sha256": "2b106f10b40398cba28d0711468c37138e84a299f3db3adbf5f233d3a85ae2a8"
+    },
+    "evidence/observed-case.json": {
+      "bytes": 9730,
+      "originalPath": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-native-lifecycle-f6394cd0-terminal-r1/normalized-terminal-r1/observed-case.json",
+      "sha256": "a55794af76ab15d6984d4c438955987d08063b15e9238174bda45ba8ec6f5605"
+    },
+    "evidence/paired-tests.log.gz": {
+      "bytes": 6691,
+      "originalPath": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-native-lifecycle-f6394cd0-terminal-r1/app-split-index-r1/selected-core-r1/nativescript/artifact-selected-members/paired-product/paired-tests.log.gz",
+      "sha256": "440375be6848b765cb6799e471d4e261474624279231993614994d2369cc4c9b"
+    },
+    "evidence/six-original-media-bindings.json": {
+      "bytes": 16984,
+      "originalPath": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-native-lifecycle-f6394cd0-terminal-r1/app-split-index-r1/selected-media-qualified-r1/six-original-media-bindings.json",
+      "sha256": "dbb82ed8a64a28f87c1544aca3e05e0822ca3f02f16de7dcc457224050646a1a"
+    }
+  }
+}
