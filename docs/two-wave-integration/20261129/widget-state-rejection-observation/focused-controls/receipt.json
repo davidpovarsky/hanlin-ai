@@ -1,0 +1,62 @@
+{
+  "command": [
+    "runuser",
+    "-u",
+    "chatgpt-agent",
+    "--",
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Scripts/CI/Tests",
+    "-p",
+    "test_widget_*.py",
+    "-k",
+    "WidgetStateEvidenceControls",
+    "-k",
+    "WidgetResponseWriterControls",
+    "-k",
+    "WidgetFixtureProducerControls",
+    "-v"
+  ],
+  "commandSeconds": 0.801528281532228,
+  "exitCode": 0,
+  "finishedAt": "2026-11-29T06:43:31.370456+00:00",
+  "headAfter": "72a5ceb5f4ba96cc2b0b6559325f0a82f478173c",
+  "imposedTestTimeout": null,
+  "nativeInvocations": 0,
+  "scope": "Two existing direct affected Python modules only; synthetic observer/fixture controls are not native WidgetKit acceptance.",
+  "source": "72a5ceb5f4ba96cc2b0b6559325f0a82f478173c",
+  "sourceAfter": {
+    "bytes": 848035,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-widget-state-observation-focused-ci-r1/source-after.json.gz",
+    "present": 6191,
+    "rawBytes": 5064345,
+    "rawSHA256": "70e579f9977d9e15afd9b13f64433b47ab22860309f09f8b11e6b937f36712eb",
+    "sha256": "8a106710d405a32b6753271e84d3cb51a08084fa9649a53b5dbf0a02cf70ab8c",
+    "tracked": 20474
+  },
+  "sourceBefore": {
+    "bytes": 848035,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-widget-state-observation-focused-ci-r1/source-before.json.gz",
+    "present": 6191,
+    "rawBytes": 5064345,
+    "rawSHA256": "70e579f9977d9e15afd9b13f64433b47ab22860309f09f8b11e6b937f36712eb",
+    "sha256": "8a106710d405a32b6753271e84d3cb51a08084fa9649a53b5dbf0a02cf70ab8c",
+    "tracked": 20474
+  },
+  "sourceBeforeAfterExact": true,
+  "startedAt": "2026-11-29T06:43:25.559803+00:00",
+  "status": "PASS",
+  "statusAfter": "",
+  "stderr.log": {
+    "bytes": 6498,
+    "sha256": "69216d1932c36219a9d0c06f41b467479424b7f92c96c8f93d4ecae5a7019235"
+  },
+  "stdout.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "testCommandInvocations": 1
+}
