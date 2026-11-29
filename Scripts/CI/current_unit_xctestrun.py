@@ -179,13 +179,20 @@ def build_context(repository, products, log, configuration, selectors):
         # launch after simulator boot; never substitute cached/environment state.
         started = time.monotonic()
         status = "ERROR"
+        timeout_error = None
+        started_wall_ns = None
+        try:
+            started_wall_ns = time.time_ns()
+        except Exception:
+            pass
         try:
             value = subprocess.check_output(
                 arguments, cwd=repository, timeout=GIT_CONTEXT_TIMEOUT_SECONDS)
             status = "PASS"
             return value
-        except subprocess.TimeoutExpired:
+        except subprocess.TimeoutExpired as error:
             status = "TIMEOUT"
+            timeout_error = error
             raise
         except subprocess.CalledProcessError:
             status = "FAIL"
@@ -198,6 +205,75 @@ def build_context(repository, products, log, configuration, selectors):
                 "elapsed_seconds": round(time.monotonic() - started, 6),
                 "status": status,
             }), file=sys.stderr)
+            if timeout_error is not None:
+                # Observe only the original exception after the original event.
+                # Missing output is distinct from captured empty bytes. The
+                # requested child name is not a proven launched executable.
+                try:
+                    streams = {}
+                    for name, value in (("output", timeout_error.output),
+                                        ("stderr", timeout_error.stderr)):
+                        if value is None:
+                            streams[name] = {"availability": "unavailable", "bytes": None}
+                        elif type(value) is bytes:
+                            length = len(value)
+                            if length <= 131072:
+                                streams[name] = {
+                                    "availability": "captured", "bytes": length,
+                                    "hash_coverage": "full",
+                                    "sha256": hashlib.sha256(value).hexdigest(),
+                                }
+                            else:
+                                streams[name] = {
+                                    "availability": "captured", "bytes": length,
+                                    "hash_coverage": "bounded_edges", "sha256": None,
+                                    "segments": [
+                                        {"offset": 0, "bytes": 65536,
+                                         "sha256": hashlib.sha256(value[:65536]).hexdigest()},
+                                        {"offset": length - 65536, "bytes": 65536,
+                                         "sha256": hashlib.sha256(value[-65536:]).hexdigest()},
+                                    ],
+                                }
+                        else:
+                            streams[name] = {
+                                "availability": "unsupported_type", "bytes": None,
+                                "type": type(value).__name__,
+                            }
+                    diagnostic = {
+                        "event": "current_unit_git_context_timeout_observation",
+                        "status": "observed",
+                        "command": arguments,
+                        "cwd": str(repository),
+                        "timeout_seconds": GIT_CONTEXT_TIMEOUT_SECONDS,
+                        "exception_timeout_seconds": timeout_error.timeout,
+                        "wrapper_pid": os.getpid(), "wrapper_ppid": os.getppid(),
+                        "python_executable": sys.executable,
+                        "python_version": sys.version,
+                        "python_implementation": sys.implementation.name,
+                        "requested_child_executable": arguments[0],
+                        "actual_child_executable": None, "child_pid": None,
+                        "child_creation_kill_reap_timing": "unavailable",
+                        "wrapper_started_monotonic_seconds": started,
+                        "wrapper_started_unix_nanoseconds": started_wall_ns,
+                        "observation_monotonic_seconds": time.monotonic(),
+                        "observation_unix_nanoseconds": time.time_ns(),
+                        "stderr_capture_mode": "inherited_by_original_command",
+                        "streams": streams,
+                        "record_limit_bytes": 8192,
+                    }
+                    record = json.dumps(diagnostic, sort_keys=True, separators=(",", ":"))
+                    record_bytes = len(record.encode("utf-8")) + 1
+                    if record_bytes > 8192:
+                        record = json.dumps({
+                            "event": "current_unit_git_context_timeout_observation",
+                            "status": "omitted_record_byte_limit",
+                            "record_limit_bytes": 8192,
+                            "observed_record_bytes": record_bytes,
+                        }, sort_keys=True, separators=(",", ":"))
+                    print(record, file=sys.stderr)
+                except Exception:
+                    # No diagnostic failure may replace the original timeout.
+                    pass
 
     head = command(["git", "rev-parse", "HEAD"]).decode().strip()
     source_variable = ("HANLIN_LOCAL_SOURCE_SHA" if identity["run_provider"] == "local-mac"
