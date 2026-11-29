@@ -26,6 +26,25 @@ All 16 declared native preparation inputs are unchanged. The original catalog, 2
 
 This immutable H3 source publication checkpoint precedes its own exact-pinned cold install/check. The actual distribution revision, original command receipts and final result are recorded in the delivery task and SDK parent linked above. App runtime and accessibility acceptance belong to the separate original G19 Apple pipeline; SDK installation alone does not establish them.
 
+## Swift consumer successor (H4)
+
+H4 carries the complete two-file product successor from app source [`b09d0178ccc114c99ac5b61924d0eb55fa028166`](https://github.com/davidpovarsky/hanlin-ai/commit/b09d0178ccc114c99ac5b61924d0eb55fa028166). `AI_HLY/MainTabView.swift` binds the scene identity to its existing native controller view only after same-window ancestry and actual geometry agree; its clear, noninteractive probe is not an accessibility element and carries no substitute test identifier. `HanlinCompactChatWorkspace.swift` restores the original workspace container and identifier. Original tests, controllers, assertions, child actions, navigation and product layout are unchanged.
+
+The exact product bytes are:
+
+| File | SHA-256 |
+| --- | --- |
+| `AI_HLY/MainTabView.swift` | `5d20646b692ec7f396712b7dab18ffe89c169983e14b9a50bbdd8ab28429e6c6` |
+| `AI_HLY/Downstream/ChatInput/OrganizerDock/HanlinCompactChatWorkspace.swift` | `9818c2289bcd2cb981f70f7a47b1bbf386979bc78ae1d2f5a2b557036b847841` |
+
+This checkpoint follows genuine native generation 20 build/seal, authentic retained 149201 store migration, original model UUID selection/cold-reopen roundtrip, and the original follow-latest plus physical-sidebar-drag/reactivation pair. Both critical case nodes actually Passed; native execution, extraction and the original selected-test verifier each exited zero. Their immutable execution receipt is `e633c223f37086f7bff7493e3e3b1f24f1f7956e7f455dcb1a9ae8ebe0c8c01d`, with raw test JSON `b1dde1c8ac2a49b176007978671f97fc51cd5c45a4f9338ffbd93c1f91a9f792`. These passed gates do not establish the remaining complete phone/iPad/unit suites, final root visual review, signed archive/export or TestFlight delivery. Those continue separately on the exact current app source. Failed G18/G19 evidence remains unchanged.
+
+H3 remains distribution `b2c0cb7a1f32daccf05863044b0b48b438bf2478`, app source `57540c36c5c391cd554e12f2f703b244737ee927`. Its genuine cold install, original check and native source verification retain result SHA-256 `89856ea359d5873884f61b168b1c97bf58737a104eea0fecbf7b7519beaf9a66`. H4 preserves that historical baseline and qualifies the existing owned consumer through the documented original installer upgrade, then the original `--check` and `verify-source`. The existing canonical Git object cache and verified native archive cache are reused. H4 does not claim an empty host, an empty native cache or a second cold download.
+
+All 16 declared native preparation inputs and all 235 declared Node SDK fingerprint inputs remain unchanged. The original catalog, 20 public archives and producer provenance are retained; no native or Node artifact is rebuilt, republished or restamped. The original source and ownership verifiers remain authoritative.
+
+This source publication checkpoint precedes the exact new distribution revision's consumer-upgrade execution. The actual full distribution SHA, preserved H3 baseline, capacity admission, original command exits and final upgrade result are recorded under `/mnt/development/projects/evidence/hanlin-sdk-h4-native-root-identity-20261129` and in the delivery records linked above. Installation success belongs only to those actual resulting receipts.
+
 ## Catalog compatibility repair
 
 The preceding public catalog, from `0a8e90dcf81c1ce71d01555d64b07d0142362f1d`, had one incompatible entry in its complete 16-file preparation-input map: `Scripts/Expo/package-lock.json`. Its hash was `c08757cf46ac4d5c86a873f676af4a3be585db64ae2e1aa1e8288277d4eb63b8`; the current source hash is `3b31e1c8fd34145df900764a2cda013ab02ecea7f890c969ad5e0a92925d0dd8`. The source change updates only the pinned `@types/react` development dependency from 19.3.1 to 19.3.2.
