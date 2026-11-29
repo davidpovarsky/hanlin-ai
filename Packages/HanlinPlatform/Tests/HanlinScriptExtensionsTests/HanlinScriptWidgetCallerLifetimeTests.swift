@@ -117,7 +117,11 @@ struct HanlinScriptWidgetCallerLifetimeTests {
                     family: "systemMedium", executionControl: control)
             }
         }
-        let admitted = await Task.detached { queued.wait(timeout: .now() + 5) == .success }.value
+        let admitted: Bool = await withCheckedContinuation { continuation in
+            DispatchQueue.global().async {
+                continuation.resume(returning: queued.wait(timeout: .now() + 5) == .success)
+            }
+        }
         #expect(admitted)
         worker.cancel()
         release.signal()
@@ -208,7 +212,7 @@ private final class LifetimeProbe: @unchecked Sendable {
     }
 
     init(root: URL, program: HanlinWidgetProgram, control: ExecutionControl,
-         transport: ScriptWidgetFetchManager? = nil) throws {
+         transport: HanlinScriptWidgetOriginal.ScriptWidgetFetchManager? = nil) throws {
         try program.validate(engine: .scriptwidget)
         try HanlinOriginalScriptWidgetSession.validatePreparedJavaScript(program.javaScript)
         let context = try #require(JSContext())
@@ -337,11 +341,11 @@ private final class LifetimeTransportServer: @unchecked Sendable {
         }
     }
 
-    func transport() throws -> ScriptWidgetFetchManager {
+    func transport() throws -> HanlinScriptWidgetOriginal.ScriptWidgetFetchManager {
         let configuration = URLSessionConfiguration.ephemeral
         configuration.proxyConfigurations = [ProxyConfiguration(httpCONNECTProxy:
             .hostPort(host: "127.0.0.1", port: try #require(NWEndpoint.Port(rawValue: port))))]
-        return ScriptWidgetFetchManager(configuration: configuration)
+        return HanlinScriptWidgetOriginal.ScriptWidgetFetchManager(configuration: configuration)
     }
 
     func requireEvent(_ name: String) async throws {
