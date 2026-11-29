@@ -780,7 +780,7 @@ jobs:
         run: echo "QUERY_ROUTE_STARTED_UNIX=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v7.0.1
         with:
-          fetch-depth: 4
+          fetch-depth: 5
       - uses: actions/setup-node@v7.1.0
         with:
           node-version: '24.5.0'
@@ -851,7 +851,7 @@ jobs:
           key: split-derived-v2-${{ runner.os }}-${{ steps.split-platform.outputs.arch }}-${{ steps.split-platform.outputs.xcode_build }}-${{ steps.split-platform.outputs.sdk }}-${{ hashFiles('AI_HLY.xcodeproj/project.pbxproj', 'AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved', 'Packages/**/Package.swift', 'RuntimeDependencies.lock.json', 'Scripts/NativeScript/dependency-lock.json', 'Scripts/Expo/dependency-lock.json', 'Scripts/CI/xcode_cache_inputs.py') }}-${{ hashFiles('AI_HLY/**/*.swift', 'AI_HLYTests/**/*.swift', 'AI_HLYUITests/**/*.swift', 'HanlinMiniAppsApp/**/*.swift', 'HanlinMiniAppsUITests/**/*.swift', 'HanlinMiniAppsTests/**/*.swift', 'Packages/**/*.swift') }}
           restore-keys: |
             split-derived-v2-${{ runner.os }}-${{ steps.split-platform.outputs.arch }}-${{ steps.split-platform.outputs.xcode_build }}-${{ steps.split-platform.outputs.sdk }}-${{ hashFiles('AI_HLY.xcodeproj/project.pbxproj', 'AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved', 'Packages/**/Package.swift', 'RuntimeDependencies.lock.json', 'Scripts/NativeScript/dependency-lock.json', 'Scripts/Expo/dependency-lock.json', 'Scripts/CI/xcode_cache_inputs.py') }}-
-      - name: Publish verified retained native inputs and prepare the current Host
+      - name: Regenerate signed native inputs and prepare the current Host
         id: query-preparation
         shell: bash
         run: python3 Scripts/ProductSplit/query_isolation_route.py prepare
@@ -954,7 +954,8 @@ jobs:
               'scope': 'original cross_product3 after the two-splice query conformance fix',
               'stepOutcomes': json.loads(os.environ['QUERY_PHASE_OUTCOMES']),
               'acceptance': 'Read the original paired-product/acceptance.json; absence is NOT_RUN, never PASS.',
-              'nativeRebuild': 'NOT_RUN', 'signingOrAppRelease': 'NOT_RUN'}
+              'nativeRebuild': 'Read native-regeneration.json and the original Expo preparation log; absence is NOT_RUN.',
+              'signingOrAppRelease': 'NOT_RUN'}
           with (root / 'query-isolation-workflow-outcomes.json').open('x') as stream:
               json.dump(report, stream, indent=2)
               stream.write('\n')

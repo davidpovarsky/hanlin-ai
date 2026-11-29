@@ -281,7 +281,7 @@ def support_paths(root: Path, selected: list[str]) -> tuple[dict[str, list[str]]
     return groups, provenance
 
 def ignored(path: Path) -> bool:
-    return path.name in (".DS_Store", ".artifact-manifest.json", "__MACOSX") or path.name.startswith("._")
+    return path.name in (".DS_Store", "__MACOSX") or path.name.startswith("._")
 
 
 def entries(source: Path):
@@ -294,7 +294,7 @@ def entries(source: Path):
 
 
 def archive_paths(output: Path, roots: list[tuple[Path, PurePosixPath]]) -> None:
-    """Stable ZIP layout, file permissions and internal symlinks; no timestamp receipts."""
+    """Stable ZIP layout, original file contents, permissions and internal symlinks."""
     temp = output.with_suffix(".zip.partial")
     try:
         with zipfile.ZipFile(temp, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:

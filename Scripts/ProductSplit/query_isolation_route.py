@@ -33,13 +33,16 @@ PATCH_SHA = "f32a0f812c369ceebbf46ca4112edbbc3302c16b3e281baca55390df724413e5"
 PRODUCER_SHA = "634d1de7c8259da98483930882f6abc903d0a2254c696436ad6ca9cd49a83575"
 HOST_PROOF_RUN = "46198966816"
 FOREGROUND_RUN = "46209370538"
-ADMISSION_BYTES = 18402166938
+ADMISSION_BYTES = 18402166938 + 12 * 1024**3
+REGENERATION_ALLOWANCE_BYTES = 12 * 1024**3
 LIVE_FLOOR = 1024**3
 LOG_CAP = 128 * 1024**2
 JOB_SECONDS = 210 * 60
 ACTIVE_SECONDS = JOB_SECONDS - 120
-PINS = json.loads("{\"Scripts/SDK/native_artifacts.py\":{\"bytes\":40936,\"sha256\":\"6c11725c13a7ba9a47ac1c6e2e6056606ef9f5da4899b265daaf62e326f2574b\"},\"Scripts/ProductSplit/restore_host_proof.py\":{\"bytes\":21870,\"sha256\":\"32839704c91a582774ad269c6b4c8d69cd66e3937d1dc4f7d0bd955b0ffd8901\"},\"Scripts/Runtime/host_test_proof.py\":{\"bytes\":29237,\"sha256\":\"30d88dd9971a6de61d38f938c73142f37ed0125375b290c94aaa5d9d1f14a3d3\"},\"Scripts/Runtime/prepare-runtime-host.sh\":{\"bytes\":5467,\"sha256\":\"b4c0d704adfcaa32320ad8aeab2d6b28898aa98f33808bf368c8697fa1494aaf\"},\"Scripts/Runtime/runtime_host_archive.py\":{\"bytes\":11341,\"sha256\":\"c446a8bcd0bebb30193eab35e6588662d9c989c4e656be020259a94428c0c8c6\"},\"Scripts/ProductSplit/run_paired_acceptance.py\":{\"bytes\":47871,\"sha256\":\"a99b6194f8dd20bc30998ff2ad9e86ec219415a00615b250c65670f7dfcdba7d\"},\"Scripts/ProductSplit/verify_targets.py\":{\"bytes\":13079,\"sha256\":\"1e376e557a614aefda68893c0c0dfea35cf85331f835cbd622414871ac326e29\"},\"Scripts/MiniApps/stage-sdk.mjs\":{\"bytes\":26562,\"sha256\":\"ada2e076e06acdecbbed60043447167203e200e23f79e0be096a5832c67d6cfb\"},\"AI_HLYUITests/HanlinPairedProductUITests.swift\":{\"bytes\":27744,\"sha256\":\"4c578e22ccd2b7e6ade0346ac91b20e9a4b92c28d3f42d0bbdc0fd1881636832\"},\"AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved\":{\"bytes\":9960,\"sha256\":\"610bcbb9a7f90c27e3bd3ecd3b1d139fe3ff72ed18086327d1d96c437de932f5\"},\"docs/product-split/target-membership.json\":{\"bytes\":9419,\"sha256\":\"5d0e3634171214a42ffea47ed98ecf2d4660eb7b77f9977d9ede9d049cf2e521\"},\"Scripts/MiniApps/install-tooling.mjs\":{\"bytes\":10914,\"sha256\":\"6fb5f130d1a381d628ffa5042eff7ce36d48431ed7636a36c28fec20e5b79120\"}}")
+PINS = json.loads("{\"Scripts/SDK/native_artifacts.py\":{\"bytes\":40905,\"sha256\":\"2e4dd0076a3cfa864759143da060e51d88ab72df36910bb9797d5569d0a32956\"},\"Scripts/ProductSplit/restore_host_proof.py\":{\"bytes\":21870,\"sha256\":\"32839704c91a582774ad269c6b4c8d69cd66e3937d1dc4f7d0bd955b0ffd8901\"},\"Scripts/Runtime/host_test_proof.py\":{\"bytes\":29237,\"sha256\":\"30d88dd9971a6de61d38f938c73142f37ed0125375b290c94aaa5d9d1f14a3d3\"},\"Scripts/Runtime/prepare-runtime-host.sh\":{\"bytes\":5467,\"sha256\":\"b4c0d704adfcaa32320ad8aeab2d6b28898aa98f33808bf368c8697fa1494aaf\"},\"Scripts/Runtime/runtime_host_archive.py\":{\"bytes\":11341,\"sha256\":\"c446a8bcd0bebb30193eab35e6588662d9c989c4e656be020259a94428c0c8c6\"},\"Scripts/ProductSplit/run_paired_acceptance.py\":{\"bytes\":47871,\"sha256\":\"a99b6194f8dd20bc30998ff2ad9e86ec219415a00615b250c65670f7dfcdba7d\"},\"Scripts/ProductSplit/verify_targets.py\":{\"bytes\":13079,\"sha256\":\"1e376e557a614aefda68893c0c0dfea35cf85331f835cbd622414871ac326e29\"},\"Scripts/MiniApps/stage-sdk.mjs\":{\"bytes\":26562,\"sha256\":\"ada2e076e06acdecbbed60043447167203e200e23f79e0be096a5832c67d6cfb\"},\"AI_HLYUITests/HanlinPairedProductUITests.swift\":{\"bytes\":27744,\"sha256\":\"4c578e22ccd2b7e6ade0346ac91b20e9a4b92c28d3f42d0bbdc0fd1881636832\"},\"AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved\":{\"bytes\":9960,\"sha256\":\"610bcbb9a7f90c27e3bd3ecd3b1d139fe3ff72ed18086327d1d96c437de932f5\"},\"docs/product-split/target-membership.json\":{\"bytes\":9419,\"sha256\":\"5d0e3634171214a42ffea47ed98ecf2d4660eb7b77f9977d9ede9d049cf2e521\"},\"Scripts/MiniApps/install-tooling.mjs\":{\"bytes\":10914,\"sha256\":\"6fb5f130d1a381d628ffa5042eff7ce36d48431ed7636a36c28fec20e5b79120\"}}")
 WORKFLOW = ".github/workflows/validate-app-split.yml"
+PACKAGING_PATHS = {"Scripts/SDK/native_artifacts.py", "Scripts/SDK/tests/test_native_artifacts.py"}
+PACKAGING_TEST_SHA = "7d52bbf66c7a81bbf8b72cf8b268c0719b5f9d538b11dcfc1b22d38ec0c9f134"
 ADDITIONS = {
     "Scripts/ProductSplit/query_isolation_route.py",
     "Scripts/Runtime/prepare-runtime-host-query-isolation.sh",
@@ -105,6 +108,8 @@ def fixed_sources():
         actual = record(ROOT / name)
         require({key: actual[key] for key in ("bytes", "sha256")} == expected, "Original source changed: " + name)
     require(digest(ROOT / ENTITY) == ENTITY_SHA, "The reviewed two-splice fix is not installed")
+    require(digest(ROOT / "Scripts/SDK/tests/test_native_artifacts.py") == PACKAGING_TEST_SHA,
+            "The reviewed manifest-preservation regression differs")
 
 def evidence_root():
     require(os.environ.get("GITHUB_REPOSITORY") == REPOSITORY, "Wrong repository")
@@ -141,12 +146,12 @@ class Owner:
         require(time.time() < self.deadline, "Original210-minute job needs its cleanup margin")
         require(shutil.disk_usage(ROOT).free >= LIVE_FLOOR, "Original1GiB critical free-space floor")
 
-    def run(self, argv, label, seconds, *, binary=None, maximum=None, environment=None):
+    def run(self, argv, label, seconds, *, binary=None, maximum=None, environment=None, cwd=None):
         self.live()
         require(len(self.rows) < 80, "Finite command set exhausted")
         path = binary or self.evidence / (self.phase + "-" + label + ".log")
         cap = maximum if binary is not None else LOG_CAP
-        row = {"argv": argv, "log": str(path), "timeoutSeconds": seconds,
+        row = {"argv": argv, "cwd": str(ROOT if cwd is None else cwd), "log": str(path), "timeoutSeconds": seconds,
                "startedUnix": time.time(), "signals": [], "closed": True}
         self.rows.append(row)
         process = None
@@ -158,7 +163,7 @@ class Owner:
             if binary is not None:
                 stderr_stream = stderr_path.open("xb")
             with path.open("xb") as output:
-                process = subprocess.Popen(argv, cwd=ROOT, env=environment, stdin=subprocess.DEVNULL,
+                process = subprocess.Popen(argv, cwd=ROOT if cwd is None else cwd, env=environment, stdin=subprocess.DEVNULL,
                     stdout=output, stderr=(stderr_stream if binary is not None else subprocess.STDOUT),
                     start_new_session=True)
                 row.update(pid=process.pid, pgid=process.pid, closed=False)
@@ -498,6 +503,279 @@ class TrackedNativeInputs:
                          "originalInstallerReceipt": record(receipt_path), "expectedTrackedChanges": self.changed})
 
 
+def bind_regenerated_tracked_inputs(tracked, catalog, assets, native):
+    """Bind the same ten retained originals to genuine newly exported ZIP leaves."""
+    require(set(tracked.retained) == set(tracked.roots), "Both original tracked roots must remain retained")
+    require(catalog["state"] == "published" and catalog["releaseTag"] != tracked.release_tag,
+            "A distinct original readback-verified catalog is required")
+    paths = [item["installPath"] for item in catalog["artifacts"]]
+    paths += [name for item in catalog["supportArtifacts"] for name in item["installPaths"]]
+    require(len(paths) == len(set(paths)) == 26 and set(paths) == set(NATIVE_INSTALL_PATHS),
+            "Regenerated native destination set differs")
+    expected, archives = {}, []
+    for root in tracked.roots:
+        selected = [item for item in catalog["artifacts"] + catalog["supportArtifacts"]
+                    if root in ([item["installPath"]] if item["kind"] == "xcframework"
+                                else item["installPaths"])]
+        require(len(selected) == 1, "Regenerated tracked root needs one exact archive")
+        item = selected[0]
+        archive_path = assets / item["archive"]
+        require(archive_path.stat().st_size == item["bytes"] and digest(archive_path) == item["checksum"],
+                "Regenerated tracked archive identity differs")
+        with zipfile.ZipFile(archive_path) as archive:
+            members = native.archive_members(archive, item["root"])
+            by_name = {entry.filename.rstrip("/"): entry for entry in members}
+            for row in [value for value in tracked.rows if value["root"] == root]:
+                tracked.owner.live()
+                suffix = Path(row["path"]).relative_to(root).as_posix()
+                member = item["root"] + "/" + (root + "/" if item["kind"] == "host-support" else "") + suffix
+                require(member in by_name, "Regenerated archive omits an original tracked leaf")
+                info = by_name[member]
+                mode = info.external_attr >> 16
+                require(not info.is_dir() and not info.flag_bits & 1
+                        and stat.S_IFMT(mode) in (0, stat.S_IFREG) and info.file_size <= 1024**2,
+                        "Regenerated tracked member is not a bounded regular file")
+                body = archive.read(info)
+                require(len(body) == info.file_size, "Regenerated tracked member is incomplete")
+                permissions = (mode & 0o777) or 0o644
+                value = {"path": row["path"], "root": root, "archive": item["archive"],
+                         "archiveSHA256": item["checksum"], "member": member,
+                         "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest(),
+                         "gitBlob": hashlib.sha1(b"blob " + str(len(body)).encode() + b"\0" + body).hexdigest(),
+                         "mode": permissions, "gitMode": "100755" if permissions & 0o111 else "100644",
+                         "crc32": info.CRC}
+                if item["kind"] == "host-support":
+                    require(value["bytes"] == row["bytes"] and value["sha256"] == row["sha256"]
+                            and permissions == 0o644,
+                            "Regenerated support cannot change current Host source inputs")
+                expected[row["path"]] = value
+        archives.append({"target": item["target"], "archive": record(archive_path), "root": root})
+    require(len(expected) == 10, "All ten regenerated ZIP leaf witnesses required")
+    changed = sorted(row["path"] for row in tracked.rows
+                     if expected[row["path"]]["gitBlob"] != row["gitBlob"]
+                     or expected[row["path"]]["gitMode"] != row["mode"])
+    prior_preflight = tracked.preflight
+    tracked.preflight = json_put(tracked.evidence / "tracked-native-regenerated-preflight.json",
+        {"originalPreflight": prior_preflight, "originalInputs": tracked.rows,
+         "bootstrapReleaseTag": tracked.release_tag, "regeneratedReleaseTag": catalog["releaseTag"],
+         "archives": archives, "installedExpectations": expected, "expectedTrackedChanges": changed})
+    tracked.release_tag, tracked.expected, tracked.changed = catalog["releaseTag"], expected, changed
+    return tracked.preflight
+
+
+def verify_native_signatures(owner, root, catalog, label):
+    """Verify existing signatures; never create or remove a signature or resource."""
+    rows = []
+    for item in catalog["artifacts"]:
+        owner.live()
+        path = root / item["installPath"]
+        require(path.is_dir() and not path.is_symlink(), "Expected physical XCFramework root")
+        resource = path / "_CodeSignature/CodeResources"
+        manifest = path / ".artifact-manifest.json"
+        if item["target"] in ("hermesvm", "ReactNativeHeaders"):
+            require(resource.is_file() and not resource.is_symlink()
+                    and manifest.is_file() and not manifest.is_symlink(),
+                    "The two failed signed frameworks require complete genuine preparation manifests")
+        row = {"target": item["target"], "path": str(path), "signaturePresent": resource.is_file()}
+        if resource.is_file():
+            row["codeResources"] = record(resource)
+            row["manifest"] = record(manifest) if manifest.is_file() else None
+            log = owner.run(["codesign", "--verify", "--strict", "--verbose=2", str(path)],
+                            label + "-" + item["target"], 120)
+            row.update(status="EXECUTED_PASS_SIGNATURE_VERIFICATION", log=record(log))
+        else:
+            row["status"] = "NO_ROOT_SIGNATURE_PRESENT_NOT_A_SIGNATURE_PASS"
+        rows.append(row)
+    return json_put(owner.evidence / (label + ".json"), rows)
+
+
+def verify_sealed_archive_resources(owner, producer, catalog, assets, native):
+    """Join actual signed resource descriptors and preparation manifests to each ZIP."""
+    rows = []
+    for item in catalog["artifacts"]:
+        source = producer / item["installPath"]
+        archive_path = assets / item["archive"]
+        require(archive_path.stat().st_size == item["bytes"] and digest(archive_path) == item["checksum"],
+                "Regenerated archive identity differs before publication")
+        with zipfile.ZipFile(archive_path) as archive:
+            members = native.archive_members(archive, item["root"])
+            names = {entry.filename.rstrip("/"): entry for entry in members}
+            found = set()
+            for path in native.entries(source):
+                owner.live()
+                if path.name not in (".artifact-manifest.json", "CodeResources"):
+                    continue
+                require(path.is_file() and not path.is_symlink(),
+                        "Sealed descriptor must be a genuine regular prepared file")
+                relative = path.relative_to(source).as_posix()
+                member = item["root"] + "/" + relative
+                require(member in names, "Exported ZIP lost a sealed preparation resource: " + member)
+                info = names[member]
+                require(not info.is_dir() and info.file_size <= 16 * 1024**2
+                        and stat.S_IFMT(info.external_attr >> 16) == stat.S_IFREG,
+                        "Sealed descriptor ZIP member type or size differs")
+                before = record(path)
+                body = archive.read(info)
+                require(len(body) == before["bytes"] == info.file_size
+                        and hashlib.sha256(body).hexdigest() == before["sha256"]
+                        and ((info.external_attr >> 16) & 0o777) == stat.S_IMODE(path.stat().st_mode)
+                        and record(path) == before,
+                        "Exported ZIP changed sealed descriptor bytes or permissions")
+                rows.append({"target": item["target"], "prepared": before, "member": member,
+                             "archiveSHA256": item["checksum"], "crc32": info.CRC,
+                             "mode": stat.S_IMODE(path.stat().st_mode)})
+                found.add(relative)
+            if item["target"] in ("hermesvm", "ReactNativeHeaders"):
+                require({".artifact-manifest.json", "_CodeSignature/CodeResources"}.issubset(found),
+                        "Both actual failed framework roots need complete sealed archive witnesses")
+    return json_put(owner.evidence / "regenerated-sealed-archive-resources.json", rows)
+
+
+def regenerate_native(owner, evidence, private, bootstrap, bootstrap_assets, native, head, tracked):
+    """Original Expo preparation in a fresh source worktree, then real export/publish/install."""
+    producer = private / "complete-native-producer"
+    require(not producer.exists() and not producer.is_symlink(), "Fresh native producer worktree required")
+    owner.run(["git", "worktree", "add", "--detach", str(producer), head], "native-producer-worktree", 120)
+    require(producer.stat().st_dev == ROOT.stat().st_dev,
+            "The finite native worktree and consumer must share the admitted volume")
+    producer_head = owner.run(["git", "-C", str(producer), "rev-parse", "HEAD"],
+                              "native-producer-head", 30).read_text().strip()
+    require(producer_head == head, "Private producer source revision differs")
+    owner.run(["git", "-C", str(producer), "apply", "--check", "--whitespace=nowarn",
+               str(evidence / "upstream-inputs.patch")], "native-producer-upstream-check", 30)
+    owner.run(["git", "-C", str(producer), "apply", "--whitespace=nowarn",
+               str(evidence / "upstream-inputs.patch")], "native-producer-upstream-apply", 30)
+    for name, expected in bootstrap["inputSHA256"].items():
+        require(digest(producer / name) == digest(ROOT / name) == expected,
+                "Original private producer input differs: " + name)
+    require(digest(producer / "Scripts/SDK/native_artifacts.py") == PINS["Scripts/SDK/native_artifacts.py"]["sha256"],
+            "Private exporter differs from the reviewed manifest-preserving source")
+    reuse = ["TNSWidgets", "NSCWinterTC", "NodeMobile", "Python"]
+    bootstrap_cache = private / "native-cache"
+    old_common = ["python3", "Scripts/SDK/native_artifacts.py", "install", "--catalog",
+                  str(bootstrap_assets / "native-artifacts.json"), "--root", str(producer),
+                  "--cache", str(bootstrap_cache)]
+    owner.run(old_common + ["--targets", *reuse, "--without-host-support"],
+              "native-producer-reuse-four-frameworks", 600)
+    owner.run(old_common + ["--targets", "TNSWidgets", "NSCWinterTC", "Python"],
+              "native-producer-reuse-native-support", 600)
+    for name in reuse:
+        old = next(item for item in bootstrap["artifacts"] if item["target"] == name)
+        require(native.framework_libraries(producer / old["installPath"], name) == old["libraries"],
+                "An unaffected reused native framework differs")
+    owner.run(["node", "Scripts/MiniApps/install-tooling.mjs", "--engine=expo", "--ignore-scripts"],
+              "native-producer-original-expo-tooling", 600, cwd=producer)
+    owner.run(["node", "Scripts/Expo/prepare-ios-dependencies.mjs"],
+              "native-producer-original-expo-preparation", 3600, cwd=producer)
+    for name, expected in bootstrap["inputSHA256"].items():
+        require(digest(producer / name) == digest(ROOT / name) == expected,
+                "Original native producer input changed during preparation: " + name)
+    for name in reuse:
+        old = next(item for item in bootstrap["artifacts"] if item["target"] == name)
+        require(native.framework_libraries(producer / old["installPath"], name) == old["libraries"],
+                "Original Expo preparation changed an unaffected reused native framework")
+    # The private original Native API preparer may regenerate its own sources.
+    # Those private sources are not copied into the consumer or the native catalog.
+    private_changes = owner.run(["git", "-C", str(producer), "diff", "--name-only", "HEAD"],
+                                "native-producer-source-changes", 30).read_text().splitlines()
+    private_prefixes = ("Packages/HanlinExpoNativeAPI/Sources/",
+                        "Packages/HanlinExpoNativeAPI/Artifacts/Libffi.xcframework/",
+                        "Packages/HanlinExpoNativeAPI/bridge-source/",
+                        "Packages/HanlinExpoRuntime/Artifacts/",
+                        "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/")
+    require(all(name in UPSTREAM_PATHS | DOC_PATHS | {"Config.xcconfig"}
+                or name.startswith(private_prefixes) for name in private_changes),
+            "Private original producer changed an undeclared source area")
+    for row in TRACKED_NATIVE_INPUTS:
+        if row["root"].endswith("ExpoWidgets.bundle"):
+            value = record(producer / row["path"])
+            require(value["bytes"] == row["bytes"] and value["sha256"] == row["sha256"]
+                    and stat.S_IMODE((producer / row["path"]).stat().st_mode) == 0o644,
+                    "Regenerated Widgets support differs from the qualified current Host sources")
+    source_host = ROOT / "AI_HLY/RuntimeHostResources.zip"
+    target_host = producer / "AI_HLY/RuntimeHostResources.zip"
+    require(not target_host.exists() and not target_host.is_symlink(),
+            "Do not substitute an old Host archive in the fresh producer")
+    host_identity = record(source_host)
+    os.link(source_host, target_host)
+    require(record(target_host)["sha256"] == host_identity["sha256"]
+            and record(target_host)["bytes"] == host_identity["bytes"],
+            "The genuine current Host copy differs")
+    # A source manifest and all root signatures must be complete before export.
+    before_signatures = verify_native_signatures(owner, producer, bootstrap, "regenerated-before-export-signatures")
+    assets = private / "regenerated-native"
+    require(not assets.exists(), "Fresh native export directory required")
+    owner.run(["python3", "Scripts/SDK/native_artifacts.py", "export", "--root", str(ROOT),
+               "--prepared-root", str(producer), "--output", str(assets)],
+              "export-complete-regenerated-native", 1200)
+    generated_path = assets / "native-artifacts.json"
+    generated_bytes = generated_path.read_bytes()
+    generated = json.loads(generated_bytes)
+    require(generated["state"] == "prepared" and generated["sourceCommit"] == head
+            and generated["scope"] == "full" and not generated["missingTargets"]
+            and len(generated["artifacts"]) == 15 and len(generated["supportArtifacts"]) == 5
+            and generated["inputSHA256"] == bootstrap["inputSHA256"]
+            and generated["releaseTag"] != bootstrap["releaseTag"],
+            "Only a complete genuinely regenerated distinct prepared catalog is admissible")
+    for name in reuse:
+        old = next(item for item in bootstrap["artifacts"] if item["target"] == name)
+        current = next(item for item in generated["artifacts"] if item["target"] == name)
+        require(current["libraries"] == old["libraries"],
+                "The regenerated catalog must preserve every unaffected original native library")
+    require(sum(item["bytes"] for item in generated["artifacts"] + generated["supportArtifacts"]) <= 1024**3,
+            "Finite regenerated archive allowance exceeded")
+    sealed_resources = verify_sealed_archive_resources(owner, producer, generated, assets, native)
+    prepared_record = put(evidence / "native-catalog.regenerated.prepared.original.json", generated_bytes)
+    owner.run(["python3", "Scripts/SDK/native_artifacts.py", "verify", "--catalog", str(generated_path),
+               "--assets", str(assets)], "verify-complete-regenerated-native", 600)
+    owner.run(["python3", "Scripts/SDK/native_artifacts.py", "publish", "--catalog", str(generated_path),
+               "--assets", str(assets)], "publish-complete-regenerated-native", 1200)
+    published_bytes = generated_path.read_bytes()
+    published = json.loads(published_bytes)
+    require(published["state"] == "published" and published["releaseTag"] == generated["releaseTag"]
+            and published["sourceCommit"] == head and published["inputSHA256"] == generated["inputSHA256"]
+            and published["artifacts"] == generated["artifacts"]
+            and published["supportArtifacts"] == generated["supportArtifacts"],
+            "Only genuine original publication/readback may advance the catalog")
+    published_record = put(evidence / "prepared-native/native-artifacts.json", published_bytes)
+    cache = private / "regenerated-native-cache"
+    cache.mkdir()
+    for item in published["artifacts"] + published["supportArtifacts"]:
+        os.link(assets / item["archive"], cache / (item["checksum"] + "-" + item["archive"]))
+    binding = bind_regenerated_tracked_inputs(tracked, published, assets, native)
+    common = ["python3", "Scripts/SDK/native_artifacts.py", "install", "--catalog", str(generated_path),
+              "--root", str(ROOT), "--cache", str(cache)]
+    owner.run(common + ["--without-host-support"], "install-regenerated-frameworks", 600)
+    selected = [item["target"] for item in published["artifacts"] if item["target"] != "NodeMobile"]
+    owner.run(common + ["--targets", *selected], "install-regenerated-selected-support", 600)
+    for item in published["artifacts"]:
+        owner.live()
+        require(native.framework_libraries(ROOT / item["installPath"], item["target"]) == item["libraries"],
+                "Consumer native libraries differ from their regenerated catalog")
+    require(record(source_host) == host_identity, "Current qualified Host changed during native regeneration")
+    owner.run(["python3", "Scripts/SDK/native_artifacts.py", "verify-source", "--catalog",
+               str(generated_path), "--root", str(ROOT), "--targets", *selected],
+              "regenerated-native-source-check", 120)
+    after_signatures = verify_native_signatures(owner, ROOT, published, "installed-regenerated-signatures")
+    for name, expected in bootstrap["inputSHA256"].items():
+        require(digest(ROOT / name) == expected, "Consumer native preparation source changed")
+    proof = json_put(evidence / "native-regeneration.json",
+        {"status": "PASS_ORIGINAL_REGENERATION_PUBLICATION_INSTALLATION",
+         "sourceCommit": head, "runID": os.environ["GITHUB_RUN_ID"],
+         "bootstrapCatalogSHA256": CATALOG_SHA, "bootstrapReleaseTag": bootstrap["releaseTag"],
+         "bootstrapUse": "Historical managed bootstrap only; no Apple consumer build used it in this route.",
+         "producerRoot": str(producer), "producerSourceChanges": private_changes,
+         "privateGeneratedSourcesCopiedToConsumer": False, "reusedNativeTargets": reuse,
+         "originalExpoPreparation": "Executed unchanged locked preparer and its original imported producers.",
+         "preparedCatalog": prepared_record, "publishedCatalog": published_record,
+         "releaseTag": published["releaseTag"], "inputSHA256": published["inputSHA256"],
+         "currentHost": host_identity, "trackedInputBinding": binding,
+         "beforeExportSignatures": before_signatures, "sealedArchiveResources": sealed_resources,
+         "installedSignatures": after_signatures,
+         "nativeCasesExecutedHere": 0, "pairedUI": "NOT_RUN"})
+    return published, assets, proof
+
+
 def prepare(owner, evidence):
     fixed_sources()
     require_environment()
@@ -507,8 +785,9 @@ def prepare(owner, evidence):
     head = owner.run(["git", "rev-parse", "HEAD"], "source-head", 30).read_text().strip()
     owner.run(["git", "merge-base", "--is-ancestor", BASE, head], "source-base", 30)
     changes = owner.run(["git", "diff", "--name-status", BASE, head], "source-additions", 30).read_text().splitlines()
-    require(len(changes) == 3 and set(changes) == ({"A\t" + name for name in ADDITIONS} | {"M\t" + WORKFLOW}),
-            "Only the registered-workflow scope and two reviewed route additions may follow the fix")
+    require(len(changes) == 5 and set(changes) == ({"A\t" + name for name in ADDITIONS}
+            | {"M\t" + name for name in PACKAGING_PATHS | {WORKFLOW}}),
+            "Only the original three route paths and two reviewed packaging paths may follow the fix")
     require(not owner.run(["git", "status", "--porcelain", "--untracked-files=normal"], "initial-status", 30).read_text().strip(),
             "The initial checkout is not clean")
     owner.run(["python3", "Scripts/ProductSplit/verify_targets.py"], "original-target-membership", 120)
@@ -558,7 +837,7 @@ def prepare(owner, evidence):
     require(published["state"] == "published" and published["inputSHA256"] == catalog["inputSHA256"]
             and published["artifacts"] == catalog["artifacts"] and published["supportArtifacts"] == catalog["supportArtifacts"],
             "Only the original readback-verified publication may be installed")
-    put(evidence / "prepared-native/native-artifacts.json", (assets / "native-artifacts.json").read_bytes())
+    put(evidence / "native-catalog.bootstrap.published.original.json", (assets / "native-artifacts.json").read_bytes())
     cache = private / "native-cache"
     cache.mkdir()
     for item in catalog["artifacts"] + catalog["supportArtifacts"]:
@@ -625,6 +904,7 @@ def prepare(owner, evidence):
     owner.run(["node", "Scripts/MiniApps/check-authoring-examples.mjs", "--sdk-archive",
                "build/runtime-host/RuntimeHostResources.zip", "--require-sdk-docs", "--report",
                str(evidence / "miniapp-documentation-snippets.json")], "original-guide-blocks", 300)
+    catalog, assets, regeneration = regenerate_native(owner, evidence, private, published, assets, native, head, tracked_native)
     put(ROOT / "Config.xcconfig", CONFIG)
     fixed_sources()
     tracked_native_proof = tracked_native.installed()
@@ -633,14 +913,17 @@ def prepare(owner, evidence):
     require(set(status).intersection(tracked_paths) == set(tracked_native.changed)
             and set(status).issubset(UPSTREAM_PATHS | DOC_PATHS | set(tracked_native.changed)),
             "Only the exact authenticated installed tracked outputs may differ")
-    return {"sourceCommit": head, "baseFix": BASE, "nativePreparedCatalogSHA256": CATALOG_SHA,
+    return {"sourceCommit": head, "baseFix": BASE,
+            "nativePreparedCatalogSHA256": digest(evidence / "native-catalog.regenerated.prepared.original.json"),
+            "retainedBootstrapCatalogSHA256": CATALOG_SHA, "nativeRegeneration": regeneration,
             "trackedNativePreservation": tracked_native_proof,
             "nativePublishedCatalog": record(evidence / "prepared-native/native-artifacts.json"),
             "currentHostMetadata": record(ROOT / "build/runtime-host/host-metadata.json"),
             "currentHostArchive": record(ROOT / "AI_HLY/RuntimeHostResources.zip"),
             "foregroundReuse": record(evidence / "foreground-reuse.json"),
             "hostPrecheck": record(evidence / "query-isolation-host-precheck.json"),
-            "originalArtifact": record(source_zip), "nativeCompilation": "NOT_RUN",
+            "originalArtifact": record(source_zip),
+            "nativeCompilation": "ORIGINAL_EXPO_PREPARER_EXECUTED_SEE_OWNED_LOGS",
             "hostTests": "REUSED_VERIFIED_PASS", "pairedUI": "NOT_RUN"}
 
 def main():
@@ -676,6 +959,22 @@ def main():
             producer = json.loads((evidence / "host-sdk-producer.json").read_text())
             require(producer["status"] == "VERIFIED_HOST_SDK" and producer["hostTests"]["status"] == "REUSED_VERIFIED_PASS",
                     "The original current producer receipt is required")
+            regeneration_ref = prepared["prepared"]["nativeRegeneration"]
+            require(record(regeneration_ref["path"]) == regeneration_ref, "Regeneration proof changed")
+            regeneration = json.loads(Path(regeneration_ref["path"]).read_text())
+            catalog_ref = regeneration["publishedCatalog"]
+            require(record(catalog_ref["path"]) == catalog_ref
+                    and producer["nativeCatalog"]["sha256"] == catalog_ref["sha256"],
+                    "The paired producer must consume the exact regenerated published catalog")
+            current_catalog = json.loads(Path(catalog_ref["path"]).read_text())
+            installed = json.loads((ROOT / ".hanlin-sdk/native-artifacts-installed.json").read_text())
+            require(regeneration["status"] == "PASS_ORIGINAL_REGENERATION_PUBLICATION_INSTALLATION"
+                    and regeneration["sourceCommit"] == producer["sourceCommit"] == os.environ["GITHUB_SHA"]
+                    and regeneration["runID"] == os.environ["GITHUB_RUN_ID"]
+                    and current_catalog["state"] == "published"
+                    and current_catalog["releaseTag"] == regeneration["releaseTag"] == installed["releaseTag"]
+                    and current_catalog["releaseTag"] != regeneration["bootstrapReleaseTag"],
+                    "The historical failing release cannot qualify a consumer build")
             require(record(ROOT / "AI_HLY/RuntimeHostResources.zip")["sha256"] == producer["shippingHostArchive"]["sha256"],
                     "Current shipping Host differs from the original producer receipt")
             owner.run(["python3", "Scripts/ProductSplit/run_paired_acceptance.py"], "original-cross-product3", 9000)

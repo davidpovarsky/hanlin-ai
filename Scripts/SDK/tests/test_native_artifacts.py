@@ -66,6 +66,40 @@ class NativeArtifactsTests(unittest.TestCase):
             self.assertTrue((output / source.name / "current").is_symlink())
             self.assertTrue((output / source.name / "binary").stat().st_mode & stat.S_IXUSR)
 
+    def test_archive_roundtrip_preserves_sealed_preparation_manifest_and_code_resources(self):
+        # Packaging fixture only: these bytes do not claim a genuine code signature.
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "Native.xcframework"
+            (source / "_CodeSignature").mkdir(parents=True)
+            manifest = (b'{"name":"fixture","version":"1","sha256":"fixture",'
+                        b'"stagedAt":"2026-11-29T05:19:28.000Z"}\n')
+            resources = plistlib.dumps({"files2": {".artifact-manifest.json": {
+                "hash2": hashlib.sha256(manifest).digest()}}})
+            originals = {
+                ".artifact-manifest.json": (manifest, 0o640),
+                "_CodeSignature/CodeResources": (resources, 0o644),
+                "binary": (b"packaging-only-native-fixture", 0o755),
+            }
+            for relative, (body, mode) in originals.items():
+                path = source / relative
+                path.write_bytes(body)
+                path.chmod(mode)
+            archive = root / "Native.xcframework.zip"
+            native.archive_paths(archive, [(source, native.PurePosixPath(source.name))])
+            output = root / "installed"
+            output.mkdir()
+            native.extract_verified(archive, native.digest(archive), output, source.name)
+            for relative, (body, mode) in originals.items():
+                with self.subTest(path=relative):
+                    for tree in (source, output / source.name):
+                        self.assertEqual((tree / relative).read_bytes(), body)
+                        self.assertEqual(stat.S_IMODE((tree / relative).stat().st_mode), mode)
+            installed = output / source.name
+            sealed = plistlib.loads((installed / "_CodeSignature/CodeResources").read_bytes())
+            self.assertEqual(sealed["files2"][".artifact-manifest.json"]["hash2"],
+                             hashlib.sha256((installed / ".artifact-manifest.json").read_bytes()).digest())
+
     def test_versioned_framework_metadata_binary_paths_and_link_chain_roundtrip(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
