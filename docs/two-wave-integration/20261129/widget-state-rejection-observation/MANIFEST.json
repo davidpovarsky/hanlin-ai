@@ -1,0 +1,30 @@
+{
+  "baseSource": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+  "originalCandidateManifestSHA256": "2f37bacff7b8ad7fc92c824b0365d0426b2e2e677547b2adaccde0641c0daa93",
+  "originalSHA256": "68b84fcc6475a125e1424c774c9337dde5fbde06f92becec1e6b3782389e8be6",
+  "proofPayloads": [
+    {
+      "bytes": 1643,
+      "path": "README.md",
+      "sha256": "6070d356630c0a03eaf2122cc9b0de45b1d60a7723a87c55454e5c367bd532df"
+    },
+    {
+      "bytes": 3200,
+      "path": "change.patch",
+      "sha256": "a431cabc2de458c30acd5886565a6ad2e5fbd922f6ecd248607a4830ecf6df46"
+    },
+    {
+      "bytes": 2033,
+      "path": "independent-review.json",
+      "sha256": "669fc7568c9056efda8003dec56c93a513450d1d41b221ce43c81d73bc6dd0bf"
+    },
+    {
+      "bytes": 2491,
+      "path": "proposal.json",
+      "sha256": "14c15d73ba6d264915ec822f7cb2d494d4243ec38e4bd6710b5f74d52347e614"
+    }
+  ],
+  "schema": 1,
+  "sourcePath": "Scripts/ProductSplit/observe_widget_state.py",
+  "sourceSHA256": "9ed0704e9ca7e3602fecb995dd412704480e7875d20d8e595e2b0ab09900c3fb"
+}

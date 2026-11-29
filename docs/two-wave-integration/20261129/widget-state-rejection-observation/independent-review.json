@@ -1,0 +1,25 @@
+{
+  "actualFailedRun": 46205673418,
+  "at": "2026-11-29T05:41:05.127793+00:00",
+  "candidateSHA256": "9ed0704e9ca7e3602fecb995dd412704480e7875d20d8e595e2b0ab09900c3fb",
+  "checks": {
+    "bytes": 5136,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-state-rejected-transition-independent-review-r2/checks.json",
+    "sha256": "fbbd935a25f94cf744c939cc8a1e7d0eec2d305c0022081d179c5be7ed5aed14"
+  },
+  "nativeAcceptance": "NOT_RUN",
+  "newRuntimeCommands": 0,
+  "noStateCauseClaim": true,
+  "remainingGate": "Root-controlled integration/portable qualification and any later exact original State diagnostic admission; no dispatch is authorized by this review.",
+  "reviewedSemantics": [
+    "All unchanged transition, variant, source, attempt, container, UI, nonce, revision, cache and final acceptance predicates remain byte-exact; no normal or success response is synthesized.",
+    "Only already-read admitted armed/current pair is captured. No additional application read, mutation, wait, polling branch or effect is introduced.",
+    "Run/source/attempt/input digest/step and both state records are retained at the actual rejection with a separate observed timestamp; existing armedAt is preserved.",
+    "Exclusive-create and the 64 KiB evidence bound preserve the first actual successful write. Retention is best effort and may be absent or incomplete on an I/O failure; no diagnostic presence becomes an acceptance condition.",
+    "R2 protects the retention-error notification as well as encoding/file writes; an ordinary diagnostic exception cannot prevent the surrounding bare rethrow of the original ObservationError.",
+    "Full original inverse and R1-to-R2 inverse verified directly; the earlier verifier-only stops are retained.",
+    "Synthetic integer/float/boolean results remain a comparator demonstration only, not evidence of the actual stored post-action state or its causal role."
+  ],
+  "sourceOrProductMutationByReviewer": false,
+  "status": "APPROVED_SOURCE_ONLY"
+}

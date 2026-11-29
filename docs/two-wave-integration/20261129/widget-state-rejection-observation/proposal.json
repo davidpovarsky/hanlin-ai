@@ -1,0 +1,34 @@
+{
+  "atUTC": "2026-11-29T05:38:05.992044+00:00",
+  "status": "SOURCE_ONLY_ADDITIVE_OBSERVATION_CANDIDATE_NO_COMMIT_OR_NATIVE_RUN",
+  "baseSource": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+  "sourcePath": "Scripts/ProductSplit/observe_widget_state.py",
+  "originalSHA256": "68b84fcc6475a125e1424c774c9337dde5fbde06f92becec1e6b3782389e8be6",
+  "candidateSHA256": "9ed0704e9ca7e3602fecb995dd412704480e7875d20d8e595e2b0ab09900c3fb",
+  "changedExistingFunctions": [
+    "observe_case"
+  ],
+  "unchangedExistingFunctions": 22,
+  "addedFunctions": [
+    "retain_rejected_transition"
+  ],
+  "fullByteInverseExact": true,
+  "originalRequireTransitionByteExact": true,
+  "originalUIBodiesFixturesProductionCodeCapsAndSelectionsUnchanged": true,
+  "actualEvidence": {
+    "run": 46205673418,
+    "source": "ce39fe41fb88078111b76bf3e68660efb8dae2c3",
+    "observerErrorSHA256": "dda138a68ed090ae0e5501e523cf8522ffcb1752b1d2cdad83912b9cc5803abd",
+    "beforeArmedSHA256": "577ea3c871f4122a3551e4a136ee6ee1916a1a58304250606fc8993aac272b58",
+    "ownStep1AXSHA256": "f1e818cec639380de5569f403356a06d6e3d61b9ca1cd82739d40c69866296ec",
+    "ownFinalAXSHA256": "fb1e65b938ff748e437b9b980ca8e7104ce805b81e3c2a9f7e7082ed05964310",
+    "observedUI": "Count1 and switch1 after actual first tap and at final snapshot",
+    "missingEvidence": "No actual rejected post-state snapshot in retained exported member index; absence not claimed for every internal XCResult object"
+  },
+  "hypothesis": "Canonical integer count may differ from the original observer binary64 expectation; actual failing stored type/revision has not been recovered. No sole-cause attribution.",
+  "diagnosticBehavior": "On original transition rejection only, retain first current/before canonical state+decoded values and immutable source/action binding to existing evidence directory; best-effort64KiB cap; never overwrite; always rethrow original ObservationError. No app state read/write beyond existing pair, no new wait/retry.",
+  "scope": "Candidate is for separately attributed original State diagnostic only; current publishedc1f and original failed outcome remain unchanged.",
+  "priorCandidateManifestSHA256": "a003e28cdb42f6cc01640a9b64f7ffaa1b634aaf4d4544e07f62df26fe6780b5",
+  "independentReviewFinding": "W1 found diagnostic print could itself raise BrokenPipeError/OSError and mask original assertion. R2 makes this notification best-effort too; all original validation/acceptance remains unchanged.",
+  "revision": "R2"
+}
