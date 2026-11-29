@@ -137,7 +137,7 @@ struct HanlinScriptWidgetCallerLifetimeTests {
     }
 
     @Test func callerDeadlineCancelsTheOriginalRealHTTPTransport() async throws {
-        let server = try LifetimeTransportServer()
+        let server = try await LifetimeTransportServer.start()
         let control = ExecutionControl(deadline: .now.advanced(by: .seconds(2)))
         let program = HanlinWidgetProgram(engine: .scriptwidget,
             sourceSHA256: String(repeating: "a", count: 64),
@@ -243,6 +243,8 @@ private final class LifetimeProbe: @unchecked Sendable {
             context.setObject(started, forKeyedSubscript: "__lifetimeEntered" as NSString)
             context.setObject(done, forKeyedSubscript: "__lifetimeDone" as NSString)
             context.setObject(failed, forKeyedSubscript: "__lifetimeFailed" as NSString)
+            context.setObject("", forKeyedSubscript: "__hanlinAction" as NSString)
+            context.setObject(failed, forKeyedSubscript: "$error" as NSString)
             context.exceptionHandler = { _, error in failed(error?.toString() ?? "Original JS exception") }
             context.evaluateScript(program.javaScript)
             context.evaluateScript("$main().then(__lifetimeDone, error => __lifetimeFailed(String(error)));")
@@ -269,7 +271,7 @@ private final class LifetimeProbe: @unchecked Sendable {
         native.onJavaScriptQueue {
             native.finish()
             context.exceptionHandler = nil
-            for key in ["__lifetimeEntered", "__lifetimeDone", "__lifetimeFailed"] {
+            for key in ["__lifetimeEntered", "__lifetimeDone", "__lifetimeFailed", "__hanlinAction", "$error"] {
                 context.setObject(nil, forKeyedSubscript: key as NSString)
             }
         }
@@ -282,6 +284,16 @@ private final class LifetimeTransportServer: @unchecked Sendable {
     let root: URL
     private let process: Process
     private let port: UInt16
+
+    static func start() async throws -> LifetimeTransportServer {
+        try await withCheckedThrowingContinuation {
+            (continuation: CheckedContinuation<LifetimeTransportServer, Error>) in
+            DispatchQueue.global().async {
+                do { continuation.resume(returning: try LifetimeTransportServer()) }
+                catch { continuation.resume(throwing: error) }
+            }
+        }
+    }
 
     init() throws {
         let root = FileManager.default.temporaryDirectory.appending(
@@ -320,10 +332,20 @@ private final class LifetimeTransportServer: @unchecked Sendable {
             (root / 'port').write_text(str(server.server_port))
             server.serve_forever()
             """#, root.path]
-        process.standardOutput = FileHandle.nullDevice
-        process.standardError = FileHandle.nullDevice
+        let stdoutFile = root.appending(path: "server.stdout")
+        let stderrFile = root.appending(path: "server.stderr")
+        try Data().write(to: stdoutFile)
+        try Data().write(to: stderrFile)
+        let serverOutput = try FileHandle(forWritingTo: stdoutFile)
+        let serverError = try FileHandle(forWritingTo: stderrFile)
+        defer { try? serverOutput.close(); try? serverError.close() }
+        process.standardOutput = serverOutput
+        process.standardError = serverError
+        let startupStarted = ContinuousClock.now
+        var launched = false
         do {
             try process.run()
+            launched = true
             let portFile = root.appending(path: "port")
             let deadline = ContinuousClock.now.advanced(by: .seconds(5))
             while !FileManager.default.fileExists(atPath: portFile.path),
@@ -335,8 +357,22 @@ private final class LifetimeTransportServer: @unchecked Sendable {
             self.root = root
             self.process = process
         } catch {
-            if process.isRunning { process.terminate(); process.waitUntilExit() }
-            try? FileManager.default.removeItem(at: root)
+            let runningBeforeCleanup = process.isRunning
+            if launched {
+                if runningBeforeCleanup { process.terminate() }
+                process.waitUntilExit()
+            }
+            let terminal = launched
+                ? "status=\(process.terminationStatus) reason=\(process.terminationReason.rawValue)"
+                : "not launched"
+            print("Lifetime HTTP startup failed: \(error); elapsed=\(startupStarted.duration(to: .now)); runningBeforeCleanup=\(runningBeforeCleanup); \(terminal); original files retained at \(root.path)")
+            for outputFile in [stdoutFile, stderrFile] {
+                if let input = try? FileHandle(forReadingFrom: outputFile) {
+                    defer { try? input.close() }
+                    let prefix = (try? input.read(upToCount: 8192)) ?? Data()
+                    print("Lifetime HTTP \(outputFile.lastPathComponent) (at most 8192 original bytes):\n\(String(decoding: prefix, as: UTF8.self))")
+                }
+            }
             throw error
         }
     }
