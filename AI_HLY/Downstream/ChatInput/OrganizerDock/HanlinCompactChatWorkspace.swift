@@ -157,8 +157,6 @@ struct HanlinCompactChatWorkspace: View {
                 hasInitializedHomeModel = true
             }
         }
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("hanlin-compact-chat-workspace")
         .onDisappear {
             // A full-screen sidebar destination can temporarily cover this
             // workspace. Preserve its history/draft state for the return.
@@ -178,6 +176,9 @@ struct HanlinCompactChatWorkspace: View {
             }
         }
         .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
+        // Keep the navigation and persistent composer distinct from the scene container.
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("hanlin-compact-chat-workspace")
         // Both flexible slots accept the same keyboard-time proposal. The
         // outer effect keeps this exact subtree mounted while revealing History.
         .onGeometryChange(for: CGSize.self) { proxy in
