@@ -11,6 +11,9 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
 EVIDENCE = Path(os.environ['SPLIT_EVIDENCE'])
+# Both contracts retain the same 53 actual cases and full source/hash/compiled
+# lineage checks. Version 2 records the current complete 38-source closure.
+FOREGROUND_SOURCE_CONTRACTS = {35: 1, 38: 2}
 
 
 def output(*arguments):
@@ -132,7 +135,7 @@ def validate_foreground(packed, origin_sha, platform, toolchain, compiler_tools)
         raise ValueError('Foreground Swift version or actual compiler fingerprint changed')
     expected = {p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest()
                 for p in foreground_inputs()}
-    if len(expected) != 35 or report.get('source_sha256') != expected:
+    if len(expected) not in FOREGROUND_SOURCE_CONTRACTS or report.get('source_sha256') != expected:
         raise ValueError('Foreground source/test closure or content changed')
     binaries = report.get('binaries', [])
     if len(binaries) != 1 or binaries[0].get('group') != 'foreground':
@@ -297,7 +300,9 @@ def restore_foreground(run_id):
             staged.rename(destination)
         return {'status':'REUSED_VERIFIED_PASS','origin_run':run_id,'origin_sha':run['head_sha'],
                 'current_sha':output('git','rev-parse','HEAD').strip(),'origin_job':job['id'],
-                'artifact_id':artifact['id'],'artifact_sha256':digest,'count':53,'source_files':35,
+                'artifact_id':artifact['id'],'artifact_sha256':digest,'count':53,
+                'source_files':len(report['source_sha256']),
+                'source_contract_version':FOREGROUND_SOURCE_CONTRACTS[len(report['source_sha256'])],
                 'runner_sources':2,'toolchain':report['toolchain'],
                 'scope':'Original native foreground prerequisites only; both products still build and paired UI NOT_RUN'}
 
@@ -308,18 +313,33 @@ def main():
     run_id = os.environ.get('HOST_PROOF_RUN_ID','')
     result = {'status':'NOT_REQUESTED','scope':'Host prerequisites only'}
     reused = False
+    deferred = False
+    host179 = os.environ.get('HOST_PROOF_MODE') == 'host179-v2'
     if run_id:
         try:
-            result = restore(run_id)
-            reused = True
+            if host179:
+                result = json.loads(output('python3', 'Scripts/Runtime/host_test_proof.py', 'restore', run_id))
+                deferred = result['status'] == 'ELIGIBLE_PENDING_DEPENDENCY_CHECK'
+                if not deferred:
+                    raise ValueError('Host179 lookup did not verify its source proof')
+                (EVIDENCE/'host179-prerequisites-deferred.json').write_text(json.dumps(result,indent=2)+'\n')
+            else:
+                result = restore(run_id)
+                reused = True
         except Exception as error:
+            deferred = False
             result = {'status':'INVALIDATED','origin_run':run_id,
                       'reason':str(error),'next':'Execute actual affected Host prerequisites'}
     (EVIDENCE/'host-reuse.json').write_text(json.dumps(result,indent=2)+'\n')
     with open(os.environ['GITHUB_OUTPUT'],'a') as stream:
         stream.write('reused='+str(reused).lower()+'\n')
+        stream.write('host_prerequisites_deferred='+str(deferred).lower()+'\n')
     print(json.dumps(result))
-    foreground_id = os.environ.get('FOREGROUND_PROOF_RUN_ID','')
+    # The standalone workflow exposes the shared Host proof input while its
+    # separate foreground input is wired only for the paired lane. Reuse the
+    # same explicitly supplied origin through the full existing 53-case
+    # source/toolchain/receipt verifier; an invalid origin still executes tests.
+    foreground_id = os.environ.get('FOREGROUND_PROOF_RUN_ID','') or ('' if host179 else run_id)
     foreground = {'status':'NOT_REQUESTED','scope':'Native foreground prerequisites only'}
     foreground_reused = False
     if foreground_id:
@@ -333,7 +353,11 @@ def main():
     with open(os.environ['GITHUB_OUTPUT'],'a') as stream:
         stream.write('foreground_reused='+str(foreground_reused).lower()+'\n')
     print(json.dumps(foreground))
-    if os.environ.get('PAIRED_PROOF_REUSE_REQUIRED') == 'true' and not (reused and foreground_reused):
+    # Host179 defers only after authenticated source eligibility. The existing
+    # preparation phase must still verify actual dependencies and packed output;
+    # reused=false remains truthful until those mandatory gates finish.
+    host_lookup_verified = reused or (host179 and deferred)
+    if os.environ.get('PAIRED_PROOF_REUSE_REQUIRED') == 'true' and not (host_lookup_verified and foreground_reused):
         raise SystemExit('Requested paired proof reuse was invalidated; original receipts retained. '
                          'Inspect the mismatch before executing any prerequisite suite.')
 

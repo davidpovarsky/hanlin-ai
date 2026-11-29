@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "status": "ACTUAL_FAILED_HOSTED_HISTORY_CONTINUATION",
+  "validationScopeSeconds": 10800,
+  "historicalValidation": {
+    "path": "validation-history.json",
+    "bytes": 10089,
+    "sha256": "0326aa7a386f548545590a75ff907cf4e88ffe2af93d6b4f3e8b60808f551930"
+  },
+  "historicalMacSeconds": 706.9951568749966,
+  "priorHostedSeconds": 4109.105415166,
+  "priorChargedSeconds": 4816.100572040997,
+  "remainingCurrentValidationSeconds": 5983.899427959003,
+  "successfulReuse": false,
+  "attempts": [
+    {
+      "id": "current-source-native-gha",
+      "runID": "45906385786",
+      "runAttempt": "1",
+      "source": "8fa64c4d3842cbebb40234609e94a1959d685daf",
+      "sourceTree": "ac2e9a98d40e693e97c8c3b4dbee58c5505318a8",
+      "status": "FAILED",
+      "seconds": 1574.4172598750001,
+      "state": {
+        "path": "hosted-45906385786-1-state.json",
+        "bytes": 8107,
+        "sha256": "5653e81860df2aaaf79eceef27b6d5a80f5548240eea99bf6c9a5a55bce57837"
+      },
+      "ledger": {
+        "path": "hosted-45906385786-1-ledger.json",
+        "bytes": 4106,
+        "sha256": "98d4ec05619243a55c03e5b76261fc56d7a202ab02209a2d82292f3a55299fc7"
+      },
+      "origin": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "runURL": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/45906385786/attempts/1",
+        "artifactID": 15160581487,
+        "artifactName": "app-split-45906385786",
+        "artifactBytes": 418776113,
+        "artifactSHA256": "c26a66254b2440591da783629f46163b5ab83e9f645f1793de35690436f0e487",
+        "retainedEvidenceZIP": {
+          "bytes": 1637815,
+          "sha256": "662790867a5fe390357e2da59f1db2d6a6c9e33e844a4aa7271b5ae94145f4dc",
+          "originalStateMember": "app-split-evidence/current-native/state.json",
+          "originalLedgerMember": "app-split-evidence/current-native/ledger.json"
+        }
+      }
+    },
+    {
+      "id": "current-source-native-gha",
+      "runID": "46198966816",
+      "runAttempt": "1",
+      "source": "71445a9c1df4eb40f5d3b5729e3c2b077aa004f1",
+      "sourceTree": "9d23a19976841e216e04eb4ea30465a267e75a8c",
+      "status": "FAILED",
+      "seconds": 1860.6527715000002,
+      "state": {
+        "path": "hosted-46198966816-1-state.json",
+        "bytes": 9958,
+        "sha256": "c0a30636aee12ee67676d5ffb7958d1af9399479af50c849cb561ac55c640f45"
+      },
+      "ledger": {
+        "path": "hosted-46198966816-1-ledger.json",
+        "bytes": 6226,
+        "sha256": "7ffc5e8a71c8f7de490c15268337dc1f91e35e988ec6fa01445fc8a5d677105d"
+      },
+      "origin": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "runURL": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/46198966816/attempts/1",
+        "artifactID": 15286962476,
+        "artifactName": "app-split-46198966816",
+        "artifactBytes": 418870663,
+        "artifactSHA256": "4db96fe34507bf87521b983045f10764220df1b55726c8db489d26414d3ec579",
+        "retainedEvidenceZIP": {
+          "bytes": 1648073,
+          "sha256": "1248d5f33165dd92ce7dac623fc30a8b93a68a336002acfc32ccad106bac75f5",
+          "originalStateMember": "app-split-evidence/current-native/state.json",
+          "originalLedgerMember": "app-split-evidence/current-native/ledger.json"
+        }
+      }
+    },
+    {
+      "id": "current-source-native-gha",
+      "runID": "46209370538",
+      "runAttempt": "1",
+      "source": "5c55f4c7948383b4144c0639d07f1daa3e58c4f0",
+      "sourceTree": "339a6121c0f938eb44a5c0a29f315b60e6f5a414",
+      "status": "FAILED",
+      "seconds": 674.035383791,
+      "state": {
+        "path": "hosted-46209370538-1-state.json",
+        "bytes": 11457,
+        "sha256": "8649ef4cc3bd8aa08686b37fbeb1d52ab501744b0c58bcc135ac023a36f43ded"
+      },
+      "ledger": null,
+      "accountingAuthority": {
+        "kind": "FINAL_FAILED_STATE_WITHOUT_RETAINED_LEDGER",
+        "ledgerAvailability": "NOT_PRESENT_IN_AUTHENTICATED_ARTIFACT",
+        "originalStateMember": "app-split-evidence/current-native/state.json",
+        "missingLedgerMember": "app-split-evidence/current-native/ledger.json",
+        "priorHostedHistory": {
+          "path": "hosted-validation-history-v2.json",
+          "bytes": 3564,
+          "sha256": "acbe98e028b0651e97141c9925e27a79b6879e3e90a892476de508df849a0d2e"
+        }
+      },
+      "origin": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "runURL": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/46209370538/attempts/1",
+        "workflowConclusion": "cancelled",
+        "artifactID": 15292080141,
+        "artifactName": "app-split-46209370538",
+        "artifactBytes": 415347824,
+        "artifactSHA256": "49bfd0ac96a042d7b65fda1284b064ac1ce6acda8b575ccc4a5e5df552845eee",
+        "retainedEvidenceZIP": {
+          "bytes": 788590,
+          "sha256": "b37cb0121fb8fa5ff6c3bfc711d6cc2a25d48340b798db89dc80d302c94471c5",
+          "originalStateMember": "app-split-evidence/current-native/state.json",
+          "originalLedgerMember": null,
+          "missingOriginalMembers": [
+            "app-split-evidence/current-native/ledger.json",
+            "app-split-evidence/current-native/after-source-closure.json"
+          ]
+        },
+        "retainedEvidenceCatalog": {
+          "bytes": 31423,
+          "sha256": "1a174ef17c4eb99ed5d5fe3c8c08b0d4fd6cd22275ca4eb92a85d227fbe91696"
+        }
+      }
+    }
+  ],
+  "boundary": "All original raw authorities remain unchanged. The cancelled46209370538 workflow has a committed final native FAILED state and no retained original ledger. Its exact charge is carried from that state with ledger:null and explicit authenticated-artifact absence; no missing raw ledger/after-closure is reconstructed, no original result becomes PASS, and the next actual run creates only its own ledger."
+}

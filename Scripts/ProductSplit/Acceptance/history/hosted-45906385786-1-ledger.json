@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "scopeSeconds": 10800,
+  "historicalMacSeconds": 706.9951568749966,
+  "entries": [
+    {
+      "id": "current-source-builds-v1",
+      "authority": {
+        "path": "/Users/m1/builds/hanlin-current-entrypoints-20261126/validation/current-source-builds-v1/state.json",
+        "bytes": 7157,
+        "sha256": "a3523c3f47c8fc4845fce453712023b5666f72410ad5ace7f88afc9c4558005d"
+      },
+      "status": "FAILED",
+      "seconds": 505.0227289169852,
+      "retainedAuthority": {
+        "path": "current-source-builds-v1-state.json",
+        "bytes": 7157,
+        "sha256": "a3523c3f47c8fc4845fce453712023b5666f72410ad5ace7f88afc9c4558005d"
+      }
+    },
+    {
+      "id": "camera-isolated-conformance-probe-v1",
+      "authority": {
+        "path": "/Users/m1/builds/hanlin-camera-conformance-probe-20261126-v1/state.json",
+        "bytes": 16498,
+        "sha256": "2ab21e2361388d3c0dd8d1996af11bf4db6e17adb8a6a243de0ee8c44e086bee"
+      },
+      "status": "FAILED",
+      "seconds": 1.6203245419892482,
+      "retainedAuthority": {
+        "path": "camera-isolated-conformance-probe-v1-state.json",
+        "bytes": 16498,
+        "sha256": "2ab21e2361388d3c0dd8d1996af11bf4db6e17adb8a6a243de0ee8c44e086bee"
+      }
+    },
+    {
+      "id": "camera-isolated-conformance-probe-v2",
+      "authority": {
+        "path": "/Users/m1/builds/hanlin-camera-conformance-probe-20261126-v2/state.json",
+        "bytes": 32839,
+        "sha256": "90c339722bf856629aaf44b0883e8580d3dfde01508efd3fc8f241369333ef25"
+      },
+      "status": "BASELINES_FAILED_CANDIDATES_PASSED",
+      "seconds": 25.275434000010137,
+      "retainedAuthority": {
+        "path": "camera-isolated-conformance-probe-v2-state.json",
+        "bytes": 32839,
+        "sha256": "90c339722bf856629aaf44b0883e8580d3dfde01508efd3fc8f241369333ef25"
+      }
+    },
+    {
+      "id": "current-source-swiftpm-v1",
+      "authority": {
+        "path": "/Users/m1/builds/hanlin-current-entrypoints-20261126/validation/current-source-swiftpm-v1/state.json",
+        "bytes": 4526,
+        "sha256": "262736a12db1ae311550e54770da20caaaa9c37310d90a78fa872bcaf4c839f9"
+      },
+      "status": "FAILED",
+      "seconds": 173.54221920800046,
+      "retainedAuthority": {
+        "path": "current-source-swiftpm-v1-state.json",
+        "bytes": 4526,
+        "sha256": "262736a12db1ae311550e54770da20caaaa9c37310d90a78fa872bcaf4c839f9"
+      }
+    },
+    {
+      "id": "current-source-swiftpm-v1-supervision",
+      "authority": {
+        "path": "/Users/m1/builds/hanlin-current-entrypoints-20261126/validation/current-source-swiftpm-v1-supervision/state.json",
+        "bytes": 2420,
+        "sha256": "d14ab36d110a229aa488e91950480745274ac2f509aec5136ff59782722a8435"
+      },
+      "controller": {
+        "path": "/Users/m1/builds/hanlin-current-entrypoints-20261126/validation/current-independent-swiftpm-controls-v1/supervise-current-swiftpm-v1.py",
+        "bytes": 6396,
+        "sha256": "19c237580de1d42aeec0eb1443f34643d2dfdd6ad36d82e745461b575d680259"
+      },
+      "status": "FAILED",
+      "secondsField": "additionalObservedElapsedSeconds",
+      "seconds": 1.534450208011549,
+      "retainedAuthority": {
+        "path": "current-source-swiftpm-v1-supervision-state.json",
+        "bytes": 2420,
+        "sha256": "d14ab36d110a229aa488e91950480745274ac2f509aec5136ff59782722a8435"
+      },
+      "retainedController": {
+        "path": "supervise-current-swiftpm-v1.py",
+        "bytes": 6396,
+        "sha256": "19c237580de1d42aeec0eb1443f34643d2dfdd6ad36d82e745461b575d680259"
+      }
+    },
+    {
+      "id": "current-source-native-gha",
+      "runID": "45906385786",
+      "runAttempt": "1",
+      "source": "8fa64c4d3842cbebb40234609e94a1959d685daf",
+      "status": "FAILED",
+      "seconds": 1574.4172598750001,
+      "authority": "state.json"
+    }
+  ],
+  "actualTotalSeconds": 2281.4124167499967,
+  "remainingSeconds": 8518.587583250002,
+  "boundary": "All historical elapsed charges remain unchanged. Current row is actual hosted execution plus verification/cleanup; no current row before worker dispatch."
+}

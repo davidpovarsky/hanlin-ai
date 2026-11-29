@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "status": "ACTUAL_FAILED_HOSTED_HISTORY_CONTINUATION",
+  "validationScopeSeconds": 10800,
+  "historicalValidation": {
+    "path": "validation-history.json",
+    "bytes": 10089,
+    "sha256": "0326aa7a386f548545590a75ff907cf4e88ffe2af93d6b4f3e8b60808f551930"
+  },
+  "historicalMacSeconds": 706.9951568749966,
+  "priorHostedSeconds": 1574.4172598750001,
+  "priorChargedSeconds": 2281.4124167499967,
+  "remainingCurrentValidationSeconds": 8518.587583250002,
+  "successfulReuse": false,
+  "attempts": [
+    {
+      "id": "current-source-native-gha",
+      "runID": "45906385786",
+      "runAttempt": "1",
+      "source": "8fa64c4d3842cbebb40234609e94a1959d685daf",
+      "sourceTree": "ac2e9a98d40e693e97c8c3b4dbee58c5505318a8",
+      "status": "FAILED",
+      "seconds": 1574.4172598750001,
+      "state": {
+        "path": "hosted-45906385786-1-state.json",
+        "bytes": 8107,
+        "sha256": "5653e81860df2aaaf79eceef27b6d5a80f5548240eea99bf6c9a5a55bce57837"
+      },
+      "ledger": {
+        "path": "hosted-45906385786-1-ledger.json",
+        "bytes": 4106,
+        "sha256": "98d4ec05619243a55c03e5b76261fc56d7a202ab02209a2d82292f3a55299fc7"
+      },
+      "origin": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "runURL": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/45906385786/attempts/1",
+        "artifactID": 15160581487,
+        "artifactName": "app-split-45906385786",
+        "artifactBytes": 418776113,
+        "artifactSHA256": "c26a66254b2440591da783629f46163b5ab83e9f645f1793de35690436f0e487",
+        "retainedEvidenceZIP": {
+          "bytes": 1637815,
+          "sha256": "662790867a5fe390357e2da59f1db2d6a6c9e33e844a4aa7271b5ae94145f4dc",
+          "originalStateMember": "app-split-evidence/current-native/state.json",
+          "originalLedgerMember": "app-split-evidence/current-native/ledger.json"
+        }
+      }
+    }
+  ],
+  "boundary": "Original failed execution charges only. All raw history records remain unchanged. The prior hosted row authority state.json resolves through its runID/runAttempt retained state mapping; it never denotes a new current run. No prior result is reused as a current PASS."
+}

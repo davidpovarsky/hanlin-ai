@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "scopeSeconds": 10800,
+  "historicalMacSeconds": 706.9951568749966,
+  "priorHostedSeconds": 1574.4172598750001,
+  "hostedValidationHistory": {
+    "path": "/Users/runner/work/hanlin-ai/hanlin-ai/Scripts/ProductSplit/Acceptance/history/hosted-validation-history.json",
+    "bytes": 2186,
+    "sha256": "432660db111d91ddf551b9f12a19ad7ced507efc8bff8bcc1d3f300ea52b13c0"
+  },
+  "retainedHostedAuthorities": [
+    {
+      "id": "current-source-native-gha",
+      "runID": "45906385786",
+      "runAttempt": "1",
+      "source": "8fa64c4d3842cbebb40234609e94a1959d685daf",
+      "sourceTree": "ac2e9a98d40e693e97c8c3b4dbee58c5505318a8",
+      "state": {
+        "path": "/Users/runner/work/hanlin-ai/hanlin-ai/Scripts/ProductSplit/Acceptance/history/hosted-45906385786-1-state.json",
+        "bytes": 8107,
+        "sha256": "5653e81860df2aaaf79eceef27b6d5a80f5548240eea99bf6c9a5a55bce57837"
+      },
+      "ledger": {
+        "path": "/Users/runner/work/hanlin-ai/hanlin-ai/Scripts/ProductSplit/Acceptance/history/hosted-45906385786-1-ledger.json",
+        "bytes": 4106,
+        "sha256": "98d4ec05619243a55c03e5b76261fc56d7a202ab02209a2d82292f3a55299fc7"
+      },
+      "originalAuthority": "state.json",
+      "origin": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "runURL": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/45906385786/attempts/1",
+        "artifactID": 15160581487,
+        "artifactName": "app-split-45906385786",
+        "artifactBytes": 418776113,
+        "artifactSHA256": "c26a66254b2440591da783629f46163b5ab83e9f645f1793de35690436f0e487",
+        "retainedEvidenceZIP": {
+          "bytes": 1637815,
+          "sha256": "662790867a5fe390357e2da59f1db2d6a6c9e33e844a4aa7271b5ae94145f4dc",
+          "originalStateMember": "app-split-evidence/current-native/state.json",
+          "originalLedgerMember": "app-split-evidence/current-native/ledger.json"
+        }
+      }
+    }
+  ],
+  "entries": [
+    {
+      "id": "current-source-builds-v1",
+      "authority": {
+        "path": "/Users/m1/builds/hanlin-current-entrypoints-20261126/validation/current-source-builds-v1/state.json",
+        "bytes": 7157,
+        "sha256": "a3523c3f47c8fc4845fce453712023b5666f72410ad5ace7f88afc9c4558005d"
+      },
+      "status": "FAILED",
+      "seconds": 505.0227289169852,
+      "retainedAuthority": {
+        "path": "current-source-builds-v1-state.json",
+        "bytes": 7157,
+        "sha256": "a3523c3f47c8fc4845fce453712023b5666f72410ad5ace7f88afc9c4558005d"
+      }
+    },
+    {
+      "id": "camera-isolated-conformance-probe-v1",
+      "authority": {
+        "path": "/Users/m1/builds/hanlin-camera-conformance-probe-20261126-v1/state.json",
+        "bytes": 16498,
+        "sha256": "2ab21e2361388d3c0dd8d1996af11bf4db6e17adb8a6a243de0ee8c44e086bee"
+      },
+      "status": "FAILED",
+      "seconds": 1.6203245419892482,
+      "retainedAuthority": {
+        "path": "camera-isolated-conformance-probe-v1-state.json",
+        "bytes": 16498,
+        "sha256": "2ab21e2361388d3c0dd8d1996af11bf4db6e17adb8a6a243de0ee8c44e086bee"
+      }
+    },
+    {
+      "id": "camera-isolated-conformance-probe-v2",
+      "authority": {
+        "path": "/Users/m1/builds/hanlin-camera-conformance-probe-20261126-v2/state.json",
+        "bytes": 32839,
+        "sha256": "90c339722bf856629aaf44b0883e8580d3dfde01508efd3fc8f241369333ef25"
+      },
+      "status": "BASELINES_FAILED_CANDIDATES_PASSED",
+      "seconds": 25.275434000010137,
+      "retainedAuthority": {
+        "path": "camera-isolated-conformance-probe-v2-state.json",
+        "bytes": 32839,
+        "sha256": "90c339722bf856629aaf44b0883e8580d3dfde01508efd3fc8f241369333ef25"
+      }
+    },
+    {
+      "id": "current-source-swiftpm-v1",
+      "authority": {
+        "path": "/Users/m1/builds/hanlin-current-entrypoints-20261126/validation/current-source-swiftpm-v1/state.json",
+        "bytes": 4526,
+        "sha256": "262736a12db1ae311550e54770da20caaaa9c37310d90a78fa872bcaf4c839f9"
+      },
+      "status": "FAILED",
+      "seconds": 173.54221920800046,
+      "retainedAuthority": {
+        "path": "current-source-swiftpm-v1-state.json",
+        "bytes": 4526,
+        "sha256": "262736a12db1ae311550e54770da20caaaa9c37310d90a78fa872bcaf4c839f9"
+      }
+    },
+    {
+      "id": "current-source-swiftpm-v1-supervision",
+      "authority": {
+        "path": "/Users/m1/builds/hanlin-current-entrypoints-20261126/validation/current-source-swiftpm-v1-supervision/state.json",
+        "bytes": 2420,
+        "sha256": "d14ab36d110a229aa488e91950480745274ac2f509aec5136ff59782722a8435"
+      },
+      "controller": {
+        "path": "/Users/m1/builds/hanlin-current-entrypoints-20261126/validation/current-independent-swiftpm-controls-v1/supervise-current-swiftpm-v1.py",
+        "bytes": 6396,
+        "sha256": "19c237580de1d42aeec0eb1443f34643d2dfdd6ad36d82e745461b575d680259"
+      },
+      "status": "FAILED",
+      "secondsField": "additionalObservedElapsedSeconds",
+      "seconds": 1.534450208011549,
+      "retainedAuthority": {
+        "path": "current-source-swiftpm-v1-supervision-state.json",
+        "bytes": 2420,
+        "sha256": "d14ab36d110a229aa488e91950480745274ac2f509aec5136ff59782722a8435"
+      },
+      "retainedController": {
+        "path": "supervise-current-swiftpm-v1.py",
+        "bytes": 6396,
+        "sha256": "19c237580de1d42aeec0eb1443f34643d2dfdd6ad36d82e745461b575d680259"
+      }
+    },
+    {
+      "id": "current-source-native-gha",
+      "runID": "45906385786",
+      "runAttempt": "1",
+      "source": "8fa64c4d3842cbebb40234609e94a1959d685daf",
+      "status": "FAILED",
+      "seconds": 1574.4172598750001,
+      "authority": "state.json"
+    },
+    {
+      "id": "current-source-native-gha",
+      "runID": "46198966816",
+      "runAttempt": "1",
+      "source": "71445a9c1df4eb40f5d3b5729e3c2b077aa004f1",
+      "status": "FAILED",
+      "seconds": 1860.6527715000002,
+      "authority": "state.json"
+    }
+  ],
+  "actualTotalSeconds": 4142.065188249997,
+  "remainingSeconds": 6657.934811750003,
+  "boundary": "All historical elapsed charges remain unchanged. Current row is actual hosted execution plus verification/cleanup; no current row before worker dispatch."
+}
