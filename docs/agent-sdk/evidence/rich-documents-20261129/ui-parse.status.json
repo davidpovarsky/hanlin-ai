@@ -1,0 +1,42 @@
+{
+  "results": [
+    {
+      "platform": "macosx",
+      "command": [
+        "/usr/bin/swiftc",
+        "-frontend",
+        "-parse",
+        "-target",
+        "arm64-apple-macos26.0",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+        "/Users/m1/builds/hanlin-rich-document-proof-20261129/ui-parse-source/HanlinRichDocumentView.swift",
+        "/Users/m1/builds/hanlin-rich-document-proof-20261129/ui-parse-source/HanlinRichDocumentCatalog.swift",
+        "/Users/m1/builds/hanlin-rich-document-proof-20261129/ui-parse-source/OpenUIBlock.swift",
+        "/Users/m1/builds/hanlin-rich-document-proof-20261129/ui-parse-source/OpenUIRendererConfiguration.swift",
+        "/Users/m1/builds/hanlin-rich-document-proof-20261129/ui-parse-source/NativeOpenUINode.swift"
+      ],
+      "exitCode": 0
+    },
+    {
+      "platform": "iphonesimulator",
+      "command": [
+        "/usr/bin/swiftc",
+        "-frontend",
+        "-parse",
+        "-target",
+        "arm64-apple-ios27.0-simulator",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk",
+        "/Users/m1/builds/hanlin-rich-document-proof-20261129/ui-parse-source/HanlinRichDocumentView.swift",
+        "/Users/m1/builds/hanlin-rich-document-proof-20261129/ui-parse-source/HanlinRichDocumentCatalog.swift",
+        "/Users/m1/builds/hanlin-rich-document-proof-20261129/ui-parse-source/OpenUIBlock.swift",
+        "/Users/m1/builds/hanlin-rich-document-proof-20261129/ui-parse-source/OpenUIRendererConfiguration.swift",
+        "/Users/m1/builds/hanlin-rich-document-proof-20261129/ui-parse-source/NativeOpenUINode.swift"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "scope": "Syntax only, consumer native module compilation remains required",
+  "finished": 1795972701.922168
+}

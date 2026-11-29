@@ -1,0 +1,417 @@
+#if canImport(SwiftUI) && canImport(WebKit) && (canImport(UIKit) || canImport(AppKit))
+import SwiftUI
+import Observation
+import HanlinPresentationKit
+import HanlinRichUI
+import HanlinLocalization
+
+/// Inline document content uses precisely the same original Markdown and OpenUI
+/// implementations as Hanlin chat. Hosts persist each returned snapshot through
+/// their existing task/reminder mutation, undo, outbox and sync path.
+@MainActor
+public struct HanlinRichDocumentView: View {
+    public let document: HanlinRichDocument
+    public let onChange: @MainActor (HanlinRichDocument) -> Void
+    public let perform: @MainActor (PresentationAction) async throws -> PresentationValue
+    @State private var session: HanlinRichDocumentSession
+
+    public init(document: HanlinRichDocument,
+                onChange: @escaping @MainActor (HanlinRichDocument) -> Void,
+                perform: @escaping @MainActor (PresentationAction) async throws -> PresentationValue) {
+        self.document = document; self.onChange = onChange; self.perform = perform
+        _session = State(initialValue: HanlinRichDocumentSession(document: document))
+    }
+
+    public var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            if session.isUnavailable, let error = session.error {
+                Label { localized(error) } icon: { Image(systemName: "exclamationmark.circle") }
+                    .font(.callout).foregroundStyle(.secondary)
+                    .accessibilityIdentifier("hanlin-rich-document-error")
+                if !document.plainText.isEmpty { Text(document.plainText).textSelection(.enabled) }
+            } else {
+                ForEach(session.document.parts) { part in
+                    switch part.payload {
+                    case .markdown(let text):
+                        #if canImport(UIKit)
+                        HanlinMarkdownView(text: text)
+                        #else
+                        Text((try? AttributedString(markdown: text)) ?? AttributedString(text)).textSelection(.enabled)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        #endif
+                    case .openUI:
+                        OpenUIBlock(part: part, state: session.state, perform: perform)
+                    }
+                }
+                if let error = session.error {
+                    localized(error).font(.callout).foregroundStyle(.secondary)
+                        .accessibilityIdentifier("hanlin-rich-document-state-error")
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("hanlin-rich-document")
+        .onAppear { session.onChange = onChange; session.receive(document) }
+        .onChange(of: document) { _, next in session.onChange = onChange; session.receive(next) }
+    }
+}
+
+@MainActor @Observable
+private final class HanlinRichDocumentSession {
+    private(set) var document: HanlinRichDocument
+    private(set) var state: MessageOpenUIStateStore
+    private(set) var error: String?
+    private(set) var isUnavailable = false
+    @ObservationIgnored var onChange: (@MainActor (HanlinRichDocument) -> Void)?
+
+    init(document: HanlinRichDocument) {
+        self.document = document
+        state = MessageOpenUIStateStore(snapshot: document.snapshot)
+        do { _ = try document.encodedJSON() }
+        catch { self.error = error.localizedDescription; isUnavailable = true }
+        observeState()
+    }
+
+    func receive(_ document: HanlinRichDocument) {
+        guard document != self.document || isUnavailable else { return }
+        do { _ = try document.encodedJSON() }
+        catch { self.error = error.localizedDescription; isUnavailable = true; return }
+        self.document = document; error = nil; isUnavailable = false
+        state.onChange = nil
+        state = MessageOpenUIStateStore(snapshot: document.snapshot)
+        observeState()
+    }
+
+    private func observeState() {
+        state.onChange = { [weak self] snapshot in
+            guard let self else { return }
+            var next = document; next.snapshot = snapshot
+            do {
+                _ = try next.encodedJSON()
+                document = next; error = nil; onChange?(next)
+            } catch {
+                // Keep the last durable snapshot. An oversized renderer update
+                // cannot silently replace or truncate the host's saved content.
+                self.error = error.localizedDescription
+                state.onChange = nil
+                state = MessageOpenUIStateStore(snapshot: document.snapshot)
+                observeState()
+            }
+        }
+    }
+}
+
+/// Human authoring adds original catalog blocks and edits their native controls.
+/// Source code is never required in the normal content-creation flow.
+@MainActor
+public struct HanlinRichDocumentEditor: View {
+    @Binding private var document: HanlinRichDocument
+    private let actions: [HanlinRichDocumentAction]
+    private let perform: @MainActor (PresentationAction) async throws -> PresentationValue
+    @State private var insertion: HanlinRichDocumentTemplate?
+    @State private var editingText = false
+    @State private var textDrafts: [String: String] = [:]
+    @State private var arrangingContent = false
+    @State private var partDrafts: [MessageRichPart] = []
+    @State private var error: String?
+
+    public init(document: Binding<HanlinRichDocument>, actions: [HanlinRichDocumentAction] = [],
+                perform: @escaping @MainActor (PresentationAction) async throws -> PresentationValue) {
+        _document = document; self.actions = actions; self.perform = perform
+    }
+
+    public var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            HStack {
+                Menu {
+                    ForEach(HanlinRichDocumentTemplate.allCases.filter { $0 != .action || !actions.isEmpty }) { template in
+                        Button { insertion = template } label: {
+                            Label { templateLabel(template) } icon: { Image(systemName: template.systemImage) }
+                        }
+                        .accessibilityIdentifier("hanlin-rich-template-\(template.rawValue)")
+                    }
+                } label: { Label { localized("Add content") } icon: { Image(systemName: "plus.circle") } }
+                .accessibilityIdentifier("hanlin-rich-document-add")
+                Spacer()
+                if !document.parts.isEmpty {
+                    Button {
+                        partDrafts = document.parts; arrangingContent = true
+                    } label: { Image(systemName: "list.bullet") }
+                    .accessibilityLabel(Text("Arrange content", bundle: HanlinLocalization.bundle))
+                    .accessibilityIdentifier("hanlin-rich-document-arrange")
+                }
+                if document.parts.contains(where: { if case .markdown = $0.payload { true } else { false } }) {
+                    Button {
+                        textDrafts = Dictionary(uniqueKeysWithValues: document.parts.compactMap { part in
+                            if case .markdown(let text) = part.payload { return (part.id, text) }
+                            return nil
+                        })
+                        editingText = true
+                    } label: { localized("Edit text") }
+                    .accessibilityIdentifier("hanlin-rich-document-edit-text")
+                }
+            }
+            if document.source.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                ContentUnavailableView {
+                    Label { localized("Rich content") } icon: { Image(systemName: "doc.richtext") }
+                } description: { localized("Add text, checklists, cards, tables, charts or forms.") }
+            } else {
+                HanlinRichDocumentView(document: document, onChange: { document = $0 }, perform: perform)
+            }
+            if let error { localized(error).font(.callout).foregroundStyle(.red).accessibilityIdentifier("hanlin-rich-editor-error") }
+        }
+        .sheet(item: $insertion) { template in
+            HanlinRichDocumentInsertion(template: template, actions: actions) { input in
+                document = try HanlinRichDocumentAuthoring.appending(template, input: input, to: document)
+            }
+        }
+        .sheet(isPresented: $editingText) { textEditorSheet }
+        .sheet(isPresented: $arrangingContent) { arrangementSheet }
+    }
+
+    private var textEditorSheet: some View {
+            NavigationStack {
+                VStack(alignment: .leading, spacing: 12) {
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 16) {
+                            ForEach(document.parts) { part in
+                                if case .markdown = part.payload {
+                                    TextEditor(text: Binding(get: { textDrafts[part.id] ?? "" },
+                                        set: { textDrafts[part.id] = $0 }))
+                                        .frame(minHeight: 150)
+                                        .accessibilityLabel(Text("Text", bundle: HanlinLocalization.bundle))
+                                        .accessibilityIdentifier("hanlin-rich-document-text-\(part.streamOrder)")
+                                }
+                            }
+                        }
+                    }
+                    if let error { localized(error).foregroundStyle(.red) }
+                }
+                .padding()
+                .navigationTitle(Text("Edit text", bundle: HanlinLocalization.bundle))
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button { editingText = false; error = nil } label: { localized("Cancel") }
+                    }
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button {
+                            do {
+                                var next = document
+                                // Preserve rich programs, field state and the original
+                                // chronology of prose between interactive sections.
+                                let sections = document.parts.map { part -> String in
+                                    switch part.payload {
+                                    case .markdown(let previous):
+                                        let replacement = textDrafts[part.id] ?? previous
+                                        if !previous.isEmpty {
+                                            next.plainText = next.plainText.replacingOccurrences(of: previous,
+                                                with: replacement)
+                                        }
+                                        return replacement
+                                    case .openUI(let program, let target):
+                                        return "```openui-lang renderTarget=\(target.rawValue)\n\(program)\n```"
+                                    }
+                                }
+                                next.source = sections.joined(separator: "\n")
+                                _ = try next.encodedJSON(); document = next; editingText = false; error = nil
+                            } catch { self.error = error.localizedDescription }
+                        } label: { localized("Save") }
+                    }
+                }
+            }
+            .frame(minWidth: 320, minHeight: 280)
+    }
+
+    private var arrangementSheet: some View {
+            NavigationStack {
+                List {
+                    ForEach(partDrafts) { part in
+                        HStack {
+                            switch part.payload {
+                            case .markdown(let text): Text(text).lineLimit(2)
+                            case .openUI: Label { localized("Rich content") } icon: { Image(systemName: "rectangle.and.hand.point.up.left") }
+                            }
+                            Spacer()
+                            Menu {
+                                Button {
+                                    if let index = partDrafts.firstIndex(where: { $0.id == part.id }), index > 0 {
+                                        partDrafts.swapAt(index, index - 1)
+                                    }
+                                } label: { localized("Move up") }
+                                .disabled(partDrafts.first?.id == part.id)
+                                Button {
+                                    if let index = partDrafts.firstIndex(where: { $0.id == part.id }), index < partDrafts.count - 1 {
+                                        partDrafts.swapAt(index, index + 1)
+                                    }
+                                } label: { localized("Move down") }
+                                .disabled(partDrafts.last?.id == part.id)
+                                Button(role: .destructive) { partDrafts.removeAll { $0.id == part.id } } label: { localized("Remove") }
+                                    .accessibilityIdentifier("hanlin-rich-arrange-remove-\(part.streamOrder)")
+                            } label: { Image(systemName: "ellipsis.circle") }
+                            .accessibilityLabel(Text("Edit content", bundle: HanlinLocalization.bundle))
+                        }
+                    }
+                    .onMove { partDrafts.move(fromOffsets: $0, toOffset: $1) }
+                    .onDelete { partDrafts.remove(atOffsets: $0) }
+                }
+                .navigationTitle(Text("Arrange content", bundle: HanlinLocalization.bundle))
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button { arrangingContent = false; error = nil } label: { localized("Cancel") }
+                    }
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button {
+                            do {
+                                var next = document
+                                next.source = partDrafts.map { part in
+                                    switch part.payload {
+                                    case .markdown(let text): return text
+                                    case .openUI(let program, let target):
+                                        return "```openui-lang renderTarget=\(target.rawValue)\n\(program)\n```"
+                                    }
+                                }.joined(separator: "\n")
+                                if partDrafts.isEmpty { next.plainText = ""; next.snapshot.values = [:] }
+                                _ = try next.encodedJSON(); document = next; arrangingContent = false; error = nil
+                            } catch { self.error = error.localizedDescription }
+                        } label: { localized("Save") }
+                        .accessibilityIdentifier("hanlin-rich-arrange-save")
+                    }
+                }
+            }
+            .frame(minWidth: 320, minHeight: 280)
+    }
+
+}
+
+@MainActor
+private struct HanlinRichDocumentInsertion: View {
+    private struct Row: Identifiable { let id: Int; var label = ""; var value = "" }
+    let template: HanlinRichDocumentTemplate
+    let actions: [HanlinRichDocumentAction]
+    let insert: (HanlinRichDocumentTemplateInput) throws -> Void
+    @Environment(\.dismiss) private var dismiss
+    @State private var title = ""
+    @State private var content = ""
+    @State private var actionID = ""
+    @State private var rows = [Row(id: 0)]
+    @State private var firstColumn = ""
+    @State private var secondColumn = ""
+    @State private var error: String?
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                if template == .action {
+                    Picker(selection: $actionID) {
+                        localized("Choose action").tag("")
+                        ForEach(actions) { action in Text(action.title).tag(action.id) }
+                    } label: { localized("Action") }
+                    .accessibilityIdentifier("hanlin-rich-insert-action")
+                } else {
+                    if template == .table {
+                        TextField(text: $firstColumn) { localized("First column") }
+                            .accessibilityIdentifier("hanlin-rich-insert-first-column")
+                        TextField(text: $secondColumn) { localized("Second column") }
+                            .accessibilityIdentifier("hanlin-rich-insert-second-column")
+                    } else if template != .text {
+                        TextField(text: $title) {
+                            localized("Title")
+                        }
+                        .accessibilityIdentifier("hanlin-rich-insert-title")
+                    }
+                    if template == .link {
+                        TextField("https://", text: $content)
+                            .accessibilityLabel(Text("Link", bundle: HanlinLocalization.bundle))
+                    } else if [.checklist, .table, .chart, .form].contains(template) {
+                        Section {
+                            ForEach($rows) { $row in
+                                HStack(alignment: .top) {
+                                    TextField(text: $row.label) { localized(template == .form ? "Field label" : "Label") }
+                                        .accessibilityIdentifier("hanlin-rich-insert-row-label-\(row.id)")
+                                    if template == .table || template == .chart {
+                                        TextField(text: $row.value) { localized("Value") }
+                                            .accessibilityIdentifier("hanlin-rich-insert-row-value-\(row.id)")
+                                    }
+                                    if rows.count > 1 {
+                                        Button { rows.removeAll { $0.id == row.id } } label: {
+                                            Image(systemName: "minus.circle")
+                                        }
+                                        .buttonStyle(.borderless)
+                                        .accessibilityLabel(Text("Remove row", bundle: HanlinLocalization.bundle))
+                                    }
+                                }
+                            }
+                            Button { rows.append(Row(id: (rows.map(\.id).max() ?? -1) + 1)) } label: {
+                                Label { localized("Add row") } icon: { Image(systemName: "plus.circle") }
+                            }
+                            .accessibilityIdentifier("hanlin-rich-insert-add-row")
+                        } header: { localized("Items") }
+                    } else {
+                        VStack(alignment: .leading, spacing: 8) {
+                            insertionHint(template).font(.callout).foregroundStyle(.secondary)
+                            TextEditor(text: $content).frame(minHeight: 150)
+                                .accessibilityLabel(Text("Content", bundle: HanlinLocalization.bundle))
+                                .accessibilityIdentifier("hanlin-rich-insert-content")
+                        }
+                    }
+                }
+                if let error { localized(error).foregroundStyle(.red).accessibilityIdentifier("hanlin-rich-insert-error") }
+            }
+            .navigationTitle(templateTitle(template))
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button { dismiss() } label: { localized("Cancel") }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button {
+                        do {
+                            let body: String
+                            if [.checklist, .form].contains(template) {
+                                body = rows.map(\.label).joined(separator: "\n")
+                            } else if [.table, .chart].contains(template) {
+                                body = rows.filter { !$0.label.isEmpty || !$0.value.isEmpty }
+                                    .map { $0.label + " | " + $0.value }.joined(separator: "\n")
+                            } else { body = content }
+                            let heading = template == .table ? firstColumn + " | " + secondColumn : title
+                            try insert(.init(title: heading, content: body,
+                                action: actions.first { $0.id == actionID },
+                                editLabel: String(localized: "Edit content", bundle: HanlinLocalization.bundle)))
+                            dismiss()
+                        } catch { self.error = error.localizedDescription }
+                    } label: { localized("Add") }
+                    .accessibilityIdentifier("hanlin-rich-insert-confirm")
+                }
+            }
+        }
+        .frame(minWidth: 320, minHeight: 360)
+    }
+}
+
+private func localized(_ key: String) -> Text { Text(LocalizedStringKey(key), bundle: HanlinLocalization.bundle) }
+
+private func templateTitle(_ template: HanlinRichDocumentTemplate) -> Text {
+    switch template {
+    case .text: localized("Text")
+    case .checklist: localized("Checklist")
+    case .card: localized("Card")
+    case .table: localized("Table")
+    case .chart: localized("Chart")
+    case .form: localized("Form")
+    case .link: localized("Link")
+    case .action: localized("Action")
+    }
+}
+
+private func templateLabel(_ template: HanlinRichDocumentTemplate) -> Text { templateTitle(template) }
+
+private func insertionHint(_ template: HanlinRichDocumentTemplate) -> Text {
+    switch template {
+    case .checklist: localized("Enter one checklist item per line.")
+    case .table: localized("Enter one row per line: first value | second value.")
+    case .chart: localized("Enter one row per line: label | number.")
+    case .form: localized("Enter one field label per line. Values can be filled in the content.")
+    default: localized("Content")
+    }
+}
+#endif

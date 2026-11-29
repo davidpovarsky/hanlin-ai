@@ -1,0 +1,109 @@
+{
+  "baseRevision": "018981a3af55f4e524c3c3886003991eb243e7c3",
+  "branch": "codex/hanlin-rich-documents-preserving-hosts-20261129",
+  "scope": "Exact original PresentationKit sources plus new tests; not consumer SwiftUI/WebKit validation",
+  "files": [
+    {
+      "source": "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/HanlinRichDocument.swift",
+      "destination": "Sources/HanlinPresentationKit/HanlinRichDocument.swift",
+      "sha256": "48b1913df7538506130f9cdaa48e1c88c1c09c1d695f16fd37d55894cabe7caa",
+      "bytes": 6620
+    },
+    {
+      "source": "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/MessageOpenUIStateStore.swift",
+      "destination": "Sources/HanlinPresentationKit/MessageOpenUIStateStore.swift",
+      "sha256": "637d499055f0e9fcc57b5b499afe094aa85dbe3bb9f555d592ecb6bf561c5b26",
+      "bytes": 6442
+    },
+    {
+      "source": "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/OpenUIInlineParts.swift",
+      "destination": "Sources/HanlinPresentationKit/OpenUIInlineParts.swift",
+      "sha256": "902a002b7f3cb1092234e4a83e9fa1743a0f814502f2ba2bf21338c46eb0f5db",
+      "bytes": 3977
+    },
+    {
+      "source": "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/PresentationValue.swift",
+      "destination": "Sources/HanlinPresentationKit/PresentationValue.swift",
+      "sha256": "6f3965430583bc63f1df64c6d5cd0ae5c61ad6c730814adf9878bcbae3ca881a",
+      "bytes": 2295
+    },
+    {
+      "source": "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/HanlinDesignCatalog.swift",
+      "destination": "Sources/HanlinPresentationKit/HanlinDesignCatalog.swift",
+      "sha256": "58a33bd987cc324ba44fa9c64ce911772c2f88c16f4b78e9f1bf4122716741db",
+      "bytes": 5224
+    },
+    {
+      "source": "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/HanlinActivityDisclosureState.swift",
+      "destination": "Sources/HanlinPresentationKit/HanlinActivityDisclosureState.swift",
+      "sha256": "8876d867d6aed5771cd251cbaa2e6f9c5b4579218b26fa6cef19a1640d976b69",
+      "bytes": 1244
+    },
+    {
+      "source": "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/HanlinToolIconSet.swift",
+      "destination": "Sources/HanlinPresentationKit/HanlinToolIconSet.swift",
+      "sha256": "f64258a4d2def0c90e202c26e08bb34a23b77e7d18ed03388b0407fa6caf51a2",
+      "bytes": 4786
+    },
+    {
+      "source": "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/HanlinRichDocumentTemplates.swift",
+      "destination": "Sources/HanlinPresentationKit/HanlinRichDocumentTemplates.swift",
+      "sha256": "3049d8ca50e57ad929659c549d00bbf892554ea604d87b1d812dfc141a201fe2",
+      "bytes": 9677
+    },
+    {
+      "source": "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/PresentationProfile.swift",
+      "destination": "Sources/HanlinPresentationKit/PresentationProfile.swift",
+      "sha256": "f7964967239fb3d55c0fe215360de2370e921b0ae05627e49e41092c5f068029",
+      "bytes": 7982
+    },
+    {
+      "source": "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/HanlinCitations.swift",
+      "destination": "Sources/HanlinPresentationKit/HanlinCitations.swift",
+      "sha256": "91cfd8b2ba1480b17da80e22b9a91f540af04aa1312c3edf98f042feca759963",
+      "bytes": 13931
+    },
+    {
+      "source": "Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/HanlinRichDocumentTests.swift",
+      "destination": "Tests/HanlinPresentationKitTests/HanlinRichDocumentTests.swift",
+      "sha256": "463ec49315889eea40bd032a1ce93d579dddcbb81dd32db130f790c9752feb67",
+      "bytes": 9058
+    },
+    {
+      "source": "Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/Fixtures/rich-document-v1.json",
+      "destination": "Tests/HanlinPresentationKitTests/Fixtures/rich-document-v1.json",
+      "sha256": "983100b40cadfb264aa3dd1285c39aa98c2a78014c470c823ce530a50a69e419",
+      "bytes": 38734
+    },
+    {
+      "source": "Scripts/OpenUI/package.json",
+      "destination": "Scripts/OpenUI/package.json",
+      "sha256": "104f7f18fc61cfd58c59bf380e7df0c800dccb48f1a4317bea59bff9fedf7572",
+      "bytes": 535
+    },
+    {
+      "source": "Scripts/OpenUI/package-lock.json",
+      "destination": "Scripts/OpenUI/package-lock.json",
+      "sha256": "be4f037a6b2030605906d348606b18687d65034c0bae43c51e2022800397e3d9",
+      "bytes": 156284
+    },
+    {
+      "source": "Scripts/OpenUI/native-runtime.mjs",
+      "destination": "Scripts/OpenUI/native-runtime.mjs",
+      "sha256": "546b05bdbca62843f0b23866ec129a50e8b3e2d90eeec072490421058403ec28",
+      "bytes": 9727
+    },
+    {
+      "source": "Scripts/OpenUI/state-wire.mjs",
+      "destination": "Scripts/OpenUI/state-wire.mjs",
+      "sha256": "9c36e2c2a85980a423fa2bf8ae7648c87dc86fe3be60f4717871e2a5b58adb98",
+      "bytes": 1072
+    },
+    {
+      "source": "Scripts/OpenUI/rich-document.test.mjs",
+      "destination": "Scripts/OpenUI/rich-document.test.mjs",
+      "sha256": "1133428e993d9214ee30079ed394f4201d8b67de7f866302e496b192a44a694d",
+      "bytes": 4927
+    }
+  ]
+}

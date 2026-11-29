@@ -1,0 +1,44 @@
+[
+  {
+    "expectedComponent" : "CheckBoxGroup",
+    "program" : "$doc_00000000000000000000000000000001_title = \"אריזה \/ Packing\"\n$doc_00000000000000000000000000000001_item0 = \"Documents\"\n$doc_00000000000000000000000000000001_item1 = \"Charger\"\n$doc_00000000000000000000000000000001_checked = {}\nroot = Stack([Card([Stack([TextContent($doc_00000000000000000000000000000001_title, \"large-heavy\"), CheckBoxGroup(\"doc_00000000000000000000000000000001\", [CheckBoxItem($doc_00000000000000000000000000000001_item0, \"\", \"item0\"), CheckBoxItem($doc_00000000000000000000000000000001_item1, \"\", \"item1\")], null, $doc_00000000000000000000000000000001_checked), Accordion([AccordionItem(\"doc_00000000000000000000000000000001_edit\", \"Edit content\", [Form(\"doc_00000000000000000000000000000001_form\", Buttons([]), [FormControl(\"אריזה \/ Packing\", Input(\"doc_00000000000000000000000000000001_title\", \"אריזה \/ Packing\", \"text\", null, $doc_00000000000000000000000000000001_title)), FormControl(\"Documents\", Input(\"doc_00000000000000000000000000000001_item0\", \"Documents\", \"text\", null, $doc_00000000000000000000000000000001_item0)), FormControl(\"Charger\", Input(\"doc_00000000000000000000000000000001_item1\", \"Charger\", \"text\", null, $doc_00000000000000000000000000000001_item1))])])])])])])\n",
+    "target" : "swiftui",
+    "template" : "checklist"
+  },
+  {
+    "expectedComponent" : "Card",
+    "program" : "$doc_00000000000000000000000000000002_title = \"כרטיס \/ Card\"\n$doc_00000000000000000000000000000002_text = \"A quote: \\\"keep this\\\"\\nSecond line.\"\nroot = Stack([Card([Stack([TextContent($doc_00000000000000000000000000000002_title, \"large-heavy\"), TextContent($doc_00000000000000000000000000000002_text), Accordion([AccordionItem(\"doc_00000000000000000000000000000002_edit\", \"Edit content\", [Form(\"doc_00000000000000000000000000000002_form\", Buttons([]), [FormControl(\"כרטיס \/ Card\", Input(\"doc_00000000000000000000000000000002_title\", \"כרטיס \/ Card\", \"text\", null, $doc_00000000000000000000000000000002_title)), FormControl(\"A quote: \\\"keep this\\\"\\nSecond line.\", TextArea(\"doc_00000000000000000000000000000002_text\", \"A quote: \\\"keep this\\\"\\nSecond line.\", 3, null, $doc_00000000000000000000000000000002_text))])])])])])])\n",
+    "target" : "swiftui",
+    "template" : "card"
+  },
+  {
+    "expectedComponent" : "EditableTable",
+    "program" : "root = Stack([EditableTable(\"doc_00000000000000000000000000000003\", [{type: \"text\", key: \"label\", header: \"Item\"}, {type: \"text\", key: \"value\", header: \"Quantity\"}], [{id: \"row0\", values: [\"Documents\", \"1\"]}, {id: \"row1\", values: [\"Charger\", \"2\"]}])])\n",
+    "target" : "react",
+    "template" : "table"
+  },
+  {
+    "expectedComponent" : "BarChart",
+    "program" : "$doc_00000000000000000000000000000004_label0 = \"Travel\"\n$doc_00000000000000000000000000000004_value0 = [20.0]\n$doc_00000000000000000000000000000004_label1 = \"Food\"\n$doc_00000000000000000000000000000004_value1 = [12.0]\nroot = Stack([Card([Stack([TextContent(\"Budget\", \"large-heavy\"), BarChart([$doc_00000000000000000000000000000004_label0, $doc_00000000000000000000000000000004_label1], [Series(\"Budget\", [$doc_00000000000000000000000000000004_value0[0], $doc_00000000000000000000000000000004_value1[0]])]), Accordion([AccordionItem(\"doc_00000000000000000000000000000004_edit\", \"Edit content\", [Form(\"doc_00000000000000000000000000000004_form\", Buttons([]), [FormControl(\"Travel\", Input(\"doc_00000000000000000000000000000004_label0\", \"Travel\", \"text\", null, $doc_00000000000000000000000000000004_label0)), FormControl(\"Travel\", Slider(\"doc_00000000000000000000000000000004_value0\", \"continuous\", 0.0, 100.0, 1, [20.0], \"Travel\", null, $doc_00000000000000000000000000000004_value0)), FormControl(\"Food\", Input(\"doc_00000000000000000000000000000004_label1\", \"Food\", \"text\", null, $doc_00000000000000000000000000000004_label1)), FormControl(\"Food\", Slider(\"doc_00000000000000000000000000000004_value1\", \"continuous\", 0.0, 100.0, 1, [12.0], \"Food\", null, $doc_00000000000000000000000000000004_value1))])])])])])])\n",
+    "target" : "swiftui",
+    "template" : "chart"
+  },
+  {
+    "expectedComponent" : "Form",
+    "program" : "$doc_00000000000000000000000000000005_field0 = \"\"\n$doc_00000000000000000000000000000005_field1 = \"\"\nroot = Stack([Card([TextContent(\"Details\", \"large-heavy\"), Form(\"doc_00000000000000000000000000000005\", Buttons([]), [FormControl(\"Name\", Input(\"doc_00000000000000000000000000000005_field0\", \"Name\", \"text\", null, $doc_00000000000000000000000000000005_field0)), FormControl(\"Address\", Input(\"doc_00000000000000000000000000000005_field1\", \"Address\", \"text\", null, $doc_00000000000000000000000000000005_field1))])])])\n",
+    "target" : "swiftui",
+    "template" : "form"
+  },
+  {
+    "expectedComponent" : "Button",
+    "program" : "root = Stack([Buttons([Button(\"Open source\", @OpenUrl(\"https:\/\/example.com\/reference\"))])])\n",
+    "target" : "swiftui",
+    "template" : "link"
+  },
+  {
+    "expectedComponent" : "Button",
+    "program" : "root = Stack([Buttons([Button(\"Complete task\", @ToAssistant(\"Complete task\", {hanlinDocumentAction: \"complete\"}))])])\n",
+    "target" : "swiftui",
+    "template" : "action"
+  }
+]
