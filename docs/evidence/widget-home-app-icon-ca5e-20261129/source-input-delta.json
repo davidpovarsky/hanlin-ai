@@ -1,0 +1,38 @@
+{
+  "actualOriginalRows": 854,
+  "completeParentPreservationProof": "source-preservation.json",
+  "derivedFixtureOutputsNotReused": true,
+  "freshFinalCommitBindingRequired": true,
+  "freshOriginalFixtureAndSDKAppPreparationRequired": true,
+  "originalBinding": {
+    "bytes": 379258,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-widget-state-canonical-d94d4266-source-admission-r1/source-input-bindings.json",
+    "sha256": "0c70cf6ebe7cd4125785cc8dca7bad5290a6d5c23fc158d5ce832bc8c30f1f06"
+  },
+  "originalEightFixtureProducerInputsExact": true,
+  "prospectiveChangedRows": [
+    {
+      "before": {
+        "authority": "Actual c1f UI Git blob; all other825 qualified093 input objects and modes remain exact",
+        "final": {
+          "gitObject": "22f245bbf30c69e96861659348863d676e35ab21",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+        "retainedActualBytes": 383512,
+        "retainedActualSHA256": "401b09e4adf71d429ad70471690c06d2e627a27dec5b3efa240477c37f39a087"
+      },
+      "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+      "prospective": {
+        "bytes": 383702,
+        "gitObject": "f791b0759b2b3e3b324374767fe2294631953f80",
+        "mode": "100644",
+        "sha256": "ca5e2f9f070c684eb34d45542f8fec3f2d7d467150bbb08c063e01906d08e4c4",
+        "type": "blob"
+      }
+    }
+  ],
+  "schema": 1,
+  "unchangedRows": 853
+}

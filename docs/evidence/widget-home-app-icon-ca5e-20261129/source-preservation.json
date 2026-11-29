@@ -1,0 +1,461 @@
+{
+  "GitObjectWrites": 0,
+  "after": {
+    "bytes": 383702,
+    "mode": "100644",
+    "object": "f791b0759b2b3e3b324374767fe2294631953f80",
+    "sha256": "ca5e2f9f070c684eb34d45542f8fec3f2d7d467150bbb08c063e01906d08e4c4"
+  },
+  "allOther20531ParentLeavesExact": true,
+  "before": {
+    "bytes": 383512,
+    "mode": "100644",
+    "object": "22f245bbf30c69e96861659348863d676e35ab21",
+    "sha256": "401b09e4adf71d429ad70471690c06d2e627a27dec5b3efa240477c37f39a087"
+  },
+  "changedRegion": "widgetHomeScreenIcon",
+  "declarationRegions": 222,
+  "onlySourcePath": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+  "originalStateMethod": {
+    "bytes": 6874,
+    "name": "testMiniAppsPlacedWidgetToggleKeepsIndependentInstanceState",
+    "sha256": "f4ceac06e53c493e62387c82504d6638a109a954c13f4a794259cfc82e08f4e2",
+    "text": "    func testMiniAppsPlacedWidgetToggleKeepsIndependentInstanceState() throws {\n        continueAfterFailure = false\n        executionTimeAllowance = 420\n        deadline = Date().addingTimeInterval(420)\n        let runID = UUID().uuidString.lowercased()\n        let names = [\"A\": \"State-A-\" + runID, \"B\": \"State-B-\" + runID]\n        let documents = try XCTUnwrap(FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first)\n        let root = documents.appendingPathComponent(\"HanlinSystemSurfaceObservation\", isDirectory: true)\n        let directory = root.appendingPathComponent(runID, isDirectory: true)\n        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)\n        exchange = root\n        runDirectory = directory\n        record = [\"schema\": 1, \"runID\": runID, \"engine\": \"expo\", \"surface\": \"widgetState\",\n                  \"fixtureTitle\": \"Interactive Widget Matrix\", \"instanceNames\": names,\n                  \"expectedFamily\": \"systemMedium\", \"startedAt\": widgetStateTimestamp(), \"test\": name,\n                  \"status\": \"RUNNING\", \"placed\": [String](), \"phase\": \"preparing\"]\n        try checkpoint(\"preparing\")\n        defer {\n            capture(springboard, \"widget-state-final-system\")\n            capture(mini, \"widget-state-final-host\")\n            record[\"finishedAt\"] = timestamp()\n            try? writeJSON(record, filename: \"case.json\")\n            try? checkpoint(\"finished\")\n        }\n        do {\n            mini.launchArguments = [\"-AppleLanguages\", \"(en)\", \"-AppleLocale\", \"en_US\"]\n            mini.launchEnvironment[\"HANLIN_UNIT_TEST_HOST\"] = \"0\"\n            mini.launch()\n            try importMatrixWidgetAndCreateInstance(named: try XCTUnwrap(names[\"A\"]))\n            try createSecondWidgetStateInstance(named: try XCTUnwrap(names[\"B\"]))\n            capture(mini, \"widget-state-created-both-variants\")\n            try checkpoint(\"widget-instances-created\")\n            let identity = try response(\"identity.json\", timeout: 25)\n            try require(identity[\"status\"] as? String == \"READY\", \"Both actual fresh widget variants must be admitted.\")\n            record[\"attemptID\"] = try string(identity, \"attemptID\")\n            record[\"sourceSHA\"] = try string(identity, \"sourceSHA\")\n            record[\"installedIdentity\"] = identity\n\n            // Only A is placed while both native states are zero. A's actual\n            // configuration is read before the first Toggle; counts alone are\n            // never used to claim which named variant a placement selected.\n            try placeMatrixWidget(selecting: try XCTUnwrap(names[\"A\"]))\n            var bindings: [String: Any] = [:]\n            bindings[\"A\"] = try confirmWidgetStateConfiguration(\"A\", count: 0, names: names)\n            record[\"configurationBindings\"] = bindings\n            record[\"placed\"] = [\"A\"]\n            record[\"ui\"] = try widgetStateObservations([\"A\": 0])\n            record[\"hostTerminated\"] = mini.state == .notRunning\n            try checkpoint(\"widget-state-placement\")\n            let placementA = try response(\"placement-A.json\", timeout: 25)\n            try require(placementA[\"status\"] as? String == \"READY\",\n                        \"The actual first named placement and zero-state render were not observed.\")\n            try performWidgetStateAction(1, instance: \"A\", action: \"toggle\", desired: true,\n                                         before: [\"A\": 0], after: [\"A\": 1])\n\n            // Now counts1 and0 are distinct navigation anchors. Reopen BOTH\n            // real configuration panels to bind their current physical frames\n            // to the fresh named variants after Home Screen reflow.\n            try placeMatrixWidget(selecting: try XCTUnwrap(names[\"B\"]))\n            bindings[\"A\"] = try confirmWidgetStateConfiguration(\"A\", count: 1, names: names)\n            bindings[\"B\"] = try confirmWidgetStateConfiguration(\"B\", count: 0, names: names)\n            record[\"configurationBindings\"] = bindings\n            record[\"placed\"] = [\"A\", \"B\"]\n            record[\"ui\"] = try widgetStateObservations([\"A\": 1, \"B\": 0])\n            record[\"hostTerminated\"] = mini.state == .notRunning\n            try checkpoint(\"widget-state-placement\")\n            let placementB = try response(\"placement-B.json\", timeout: 25)\n            try require(placementB[\"status\"] as? String == \"READY\",\n                        \"Both actual named placements must be bound before the remaining controls.\")\n            try performWidgetStateAction(2, instance: \"A\", action: \"toggle\", desired: false,\n                                         before: [\"A\": 1, \"B\": 0], after: [\"A\": 2, \"B\": 0])\n            try performWidgetStateAction(3, instance: \"A\", action: \"add\", desired: nil,\n                                         before: [\"A\": 2, \"B\": 0], after: [\"A\": 3, \"B\": 0])\n            try performWidgetStateAction(4, instance: \"B\", action: \"toggle\", desired: true,\n                                         before: [\"A\": 3, \"B\": 0], after: [\"A\": 3, \"B\": 1])\n            try performWidgetStateAction(5, instance: \"B\", action: \"toggle\", desired: false,\n                                         before: [\"A\": 3, \"B\": 1], after: [\"A\": 3, \"B\": 2])\n            try performWidgetStateAction(6, instance: \"B\", action: \"refresh\", desired: nil,\n                                         before: [\"A\": 3, \"B\": 2], after: [\"A\": 3, \"B\": 2])\n\n            bindings[\"A\"] = try confirmWidgetStateConfiguration(\"A\", count: 3, names: names)\n            bindings[\"B\"] = try confirmWidgetStateConfiguration(\"B\", count: 2, names: names)\n            record[\"configurationBindings\"] = bindings\n            record[\"ui\"] = try widgetStateObservations([\"A\": 3, \"B\": 2])\n            record[\"hostTerminated\"] = mini.state == .notRunning\n            try checkpoint(\"widget-state-complete\")\n            let completion = try response(\"completion.json\", timeout: 30)\n            try require(completion[\"status\"] as? String == \"EXECUTED_PASS\"\n                        && completion[\"attemptID\"] as? String == record[\"attemptID\"] as? String\n                        && completion[\"sourceSHA\"] as? String == record[\"sourceSHA\"] as? String,\n                        \"Final evidence must retain both exact current named variants and all six original actions.\")\n            _ = try widgetStateObservations([\"A\": 3, \"B\": 2])\n            try require(mini.state == .notRunning, \"The actual widget controls must leave the MiniApps host terminated.\")\n            record[\"observerCompletion\"] = completion\n            record[\"status\"] = \"EXECUTED_PASS\"\n        } catch {\n            record[\"status\"] = \"FAILED\"\n            record[\"reason\"] = String(describing: error)\n            throw error\n        }\n    }\n\n    // Additive English/medium VoiceOver pilot. Only A is physically placed;\n    // B remains an independently named, unchanged native-state control.\n"
+  },
+  "parentEntries": 20532,
+  "parentInventory": {
+    "bytes": 3358688,
+    "sha256": "14de1a8e7a79aecae2b1dd8dfa361e517a1f07fcb5a7d252cc1ad2fe19576616"
+  },
+  "parentTree": "e7c355f7424a1565ab75c207d340b78c8f8b1125",
+  "priorStateProofPathsPreserved": [
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/MANIFEST.json",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/REVIEW.md",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/caller-impact.json",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/candidate/Scripts/CI/Tests/test_widget_state_observer.py",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/candidate/Scripts/ProductSplit/observe_widget_state.py",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/consumer-search.json",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/consumer-source-bindings.json",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/consumer-source-observations.json",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/consumer-source/Scripts/CI/Tests/test_liveactivity_lifecycle.py.gz",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/consumer-source/Scripts/CI/Tests/test_widget_components_observer.py.gz",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/consumer-source/Scripts/CI/Tests/test_widget_families_observer.py.gz",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/consumer-source/Scripts/CI/Tests/test_widget_fixture_producer.py.gz",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/consumer-source/Scripts/CI/Tests/test_widget_layout_observer.py.gz",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/consumer-source/Scripts/CI/Tests/test_widget_voiceover_observer.py.gz",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/consumer-source/Scripts/ProductSplit/observe_liveactivity_lifecycle.py.gz",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/consumer-source/Scripts/ProductSplit/observe_widget_components.py.gz",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/consumer-source/Scripts/ProductSplit/observe_widget_families.py.gz",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/consumer-source/Scripts/ProductSplit/observe_widget_layout.py.gz",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/consumer-source/Scripts/ProductSplit/observe_widget_voiceover.py.gz",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/external-authorities.json",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/focused-controls/README.md",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/focused-controls/activation-receipt.json",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/focused-controls/actual-48-identities.json",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/focused-controls/checkout-result.json",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/focused-controls/controller.py",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/focused-controls/execution/controller.stderr.log",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/focused-controls/execution/controller.stdout.log",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/focused-controls/execution/receipt.json",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/focused-controls/execution/source-after.json.gz",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/focused-controls/execution/source-before.json.gz",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/focused-controls/execution/stderr.log",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/focused-controls/execution/stdout.log",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/focused-controls/external-evidence-bindings.json",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/focused-controls/launch-intent.json",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/focused-controls/launch.json",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/focused-controls/original-terminal-MANIFEST.json",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/focused-controls/post-execution-source-and-resources.json",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/focused-controls/proof-bindings.json",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/focused-controls/released-admission.json",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/focused-controls/root-release.json",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/focused-controls/terminal-qualification.json",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/inverse-operations.json",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/original/Scripts/CI/Tests/test_widget_state_observer.py.gz",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/original/Scripts/ProductSplit/observe_widget_state.py.gz",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/preparation-history.json",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/qualification.json",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/receipt.json",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/root-source-review.json",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/source-and-review-binding.json",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/source-closure-qualification.json",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/source-write-1.json",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/source-write-2.json",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/source.patch",
+    "docs/two-wave-integration/20261129/widget-state-canonical-count/whole-file-preservation.json",
+    "docs/two-wave-integration/20261129/widget-state-rejection-observation/MANIFEST.json",
+    "docs/two-wave-integration/20261129/widget-state-rejection-observation/README.md",
+    "docs/two-wave-integration/20261129/widget-state-rejection-observation/change.patch",
+    "docs/two-wave-integration/20261129/widget-state-rejection-observation/focused-controls/MANIFEST.json",
+    "docs/two-wave-integration/20261129/widget-state-rejection-observation/focused-controls/receipt.json",
+    "docs/two-wave-integration/20261129/widget-state-rejection-observation/focused-controls/root-qualification.json",
+    "docs/two-wave-integration/20261129/widget-state-rejection-observation/focused-controls/stderr.txt",
+    "docs/two-wave-integration/20261129/widget-state-rejection-observation/independent-review.json",
+    "docs/two-wave-integration/20261129/widget-state-rejection-observation/proposal.json"
+  ],
+  "prospectiveSourceTree": "2dcd139a6ecd4faee92c2818f359e57bb054f734",
+  "schema": 1,
+  "sixActions": [
+    {
+      "action": "toggle",
+      "desiredLiteral": "true",
+      "instance": "A",
+      "ordinal": 1
+    },
+    {
+      "action": "toggle",
+      "desiredLiteral": "false",
+      "instance": "A",
+      "ordinal": 2
+    },
+    {
+      "action": "add",
+      "desiredLiteral": "nil",
+      "instance": "A",
+      "ordinal": 3
+    },
+    {
+      "action": "toggle",
+      "desiredLiteral": "true",
+      "instance": "B",
+      "ordinal": 4
+    },
+    {
+      "action": "toggle",
+      "desiredLiteral": "false",
+      "instance": "B",
+      "ordinal": 5
+    },
+    {
+      "action": "refresh",
+      "desiredLiteral": "nil",
+      "instance": "B",
+      "ordinal": 6
+    }
+  ],
+  "sourceParent": "d94d4266d52135b6f6fce9b634cd1bc53661507d",
+  "testBodiesExact": true,
+  "testBodyRows": [
+    {
+      "afterSHA256": "94f272c49cc3cbd7813998f84866fadae2d124063d1f7e0e981c216a31442439",
+      "beforeSHA256": "94f272c49cc3cbd7813998f84866fadae2d124063d1f7e0e981c216a31442439",
+      "bytes": 8895,
+      "name": "testMiniAppsSystemAppearanceControlsExposeRestorableNativeBaseline"
+    },
+    {
+      "afterSHA256": "a339280b3adf81a7e8ddf9488bc8e4a4742780ce1e969d9543f5f6ce7b3704e7",
+      "beforeSHA256": "a339280b3adf81a7e8ddf9488bc8e4a4742780ce1e969d9543f5f6ce7b3704e7",
+      "bytes": 93,
+      "name": "testExpoPlacedWidgetInvokesAllFiveRuntimes"
+    },
+    {
+      "afterSHA256": "f4543c25185b8c1ff3e6880d3f16f7824261867b17f3220285fc3fc3fba73419",
+      "beforeSHA256": "f4543c25185b8c1ff3e6880d3f16f7824261867b17f3220285fc3fc3fba73419",
+      "bytes": 109,
+      "name": "testNativeScriptPlacedWidgetInvokesAllFiveRuntimes"
+    },
+    {
+      "afterSHA256": "56917a318c72c1d42bfc8e72129c38c8d0f1ce5817c1a2cbcf396cd6443ebc19",
+      "beforeSHA256": "56917a318c72c1d42bfc8e72129c38c8d0f1ce5817c1a2cbcf396cd6443ebc19",
+      "bytes": 99,
+      "name": "testExpoLiveActivityInvokesAllFiveRuntimes"
+    },
+    {
+      "afterSHA256": "21fe9a429a32d06ffa4b52ebfd17995c4d8b93d9e69c07cb8d725c65eeba983c",
+      "beforeSHA256": "21fe9a429a32d06ffa4b52ebfd17995c4d8b93d9e69c07cb8d725c65eeba983c",
+      "bytes": 115,
+      "name": "testNativeScriptLiveActivityInvokesAllFiveRuntimes"
+    },
+    {
+      "afterSHA256": "62b0dbb0973f5be3753db6442bde96103c2e9adb6257f450151c921c51483ee0",
+      "beforeSHA256": "62b0dbb0973f5be3753db6442bde96103c2e9adb6257f450151c921c51483ee0",
+      "bytes": 92,
+      "name": "testExpoShortcutInvokesAllFiveRuntimes"
+    },
+    {
+      "afterSHA256": "c0c8edfde73e324a03c280649e591c84146e8b435c2d139771a6febbfb344edd",
+      "beforeSHA256": "c0c8edfde73e324a03c280649e591c84146e8b435c2d139771a6febbfb344edd",
+      "bytes": 108,
+      "name": "testNativeScriptShortcutInvokesAllFiveRuntimes"
+    },
+    {
+      "afterSHA256": "c171fa3e08db692c366ac04a6f1c0fd3572ead2a592ed23e6974eeb3225fc44f",
+      "beforeSHA256": "c171fa3e08db692c366ac04a6f1c0fd3572ead2a592ed23e6974eeb3225fc44f",
+      "bytes": 91,
+      "name": "testExpoSystemShareInvokesAllFiveRuntimes"
+    },
+    {
+      "afterSHA256": "7b1cabe97334b330e355e93cee90d96eb7e510612a9c101905f492e782ed4a4b",
+      "beforeSHA256": "7b1cabe97334b330e355e93cee90d96eb7e510612a9c101905f492e782ed4a4b",
+      "bytes": 107,
+      "name": "testNativeScriptSystemShareInvokesAllFiveRuntimes"
+    },
+    {
+      "afterSHA256": "f54186b5d29334c7fa6ec6ab27ec11809d47e04965b541dd1756e207db78edf6",
+      "beforeSHA256": "f54186b5d29334c7fa6ec6ab27ec11809d47e04965b541dd1756e207db78edf6",
+      "bytes": 103,
+      "name": "testExpoSystemTranslationInvokesAllFiveRuntimes"
+    },
+    {
+      "afterSHA256": "c886610313f2584232ccbd022008ba0f6832cd2cb572b8707fcc2aae94383eae",
+      "beforeSHA256": "c886610313f2584232ccbd022008ba0f6832cd2cb572b8707fcc2aae94383eae",
+      "bytes": 121,
+      "name": "testNativeScriptSystemTranslationInvokesAllFiveRuntimes"
+    },
+    {
+      "afterSHA256": "8c37973631f1b592a10d0fb7cedc44c004cf693275ebce0dfca734cc196b93eb",
+      "beforeSHA256": "8c37973631f1b592a10d0fb7cedc44c004cf693275ebce0dfca734cc196b93eb",
+      "bytes": 150,
+      "name": "testExpoRunMiniAppActionSavedBackgroundReturnsTypedResult"
+    },
+    {
+      "afterSHA256": "0b7b72bc06e0e38a17b93666220cbe3664b54f248804e8ec22ffffa675147ed3",
+      "beforeSHA256": "0b7b72bc06e0e38a17b93666220cbe3664b54f248804e8ec22ffffa675147ed3",
+      "bytes": 166,
+      "name": "testNativeScriptRunMiniAppActionSavedBackgroundReturnsTypedResult"
+    },
+    {
+      "afterSHA256": "0a92b592c0239fb99d6c81b35e804187c371b4c14890343c676f5a82c7604ec0",
+      "beforeSHA256": "0a92b592c0239fb99d6c81b35e804187c371b4c14890343c676f5a82c7604ec0",
+      "bytes": 149,
+      "name": "testExpoRunMiniAppActionSavedForegroundReturnsTypedResult"
+    },
+    {
+      "afterSHA256": "0325329f23a56790dd1ea99a6cb64e9a8a432e558f35fda98cbedc6b4283c59a",
+      "beforeSHA256": "0325329f23a56790dd1ea99a6cb64e9a8a432e558f35fda98cbedc6b4283c59a",
+      "bytes": 167,
+      "name": "testNativeScriptRunMiniAppActionSavedForegroundReturnsTypedResult"
+    },
+    {
+      "afterSHA256": "dc0e242f5e482780c84ce96d6cd57501eb3fa0a9c69e54435f2afcdf72d99ebf",
+      "beforeSHA256": "dc0e242f5e482780c84ce96d6cd57501eb3fa0a9c69e54435f2afcdf72d99ebf",
+      "bytes": 6771,
+      "name": "testMiniAppsPlacedWidgetRetainsLastGoodAfterRealFailureAndRecovers"
+    },
+    {
+      "afterSHA256": "f4ceac06e53c493e62387c82504d6638a109a954c13f4a794259cfc82e08f4e2",
+      "beforeSHA256": "f4ceac06e53c493e62387c82504d6638a109a954c13f4a794259cfc82e08f4e2",
+      "bytes": 6874,
+      "name": "testMiniAppsPlacedWidgetToggleKeepsIndependentInstanceState"
+    },
+    {
+      "afterSHA256": "651683dfc29fb72d3a76b9772b2da5be09c672a75f711fa617c56884b826309c",
+      "beforeSHA256": "651683dfc29fb72d3a76b9772b2da5be09c672a75f711fa617c56884b826309c",
+      "bytes": 5529,
+      "name": "testMiniAppsPlacedWidgetToggleVoiceOverAnnouncesAndSetsBothValues"
+    },
+    {
+      "afterSHA256": "3316b7ff186bcf1e73e477d5f6d4d84d417de76dc3363e761f9650bb005e01c3",
+      "beforeSHA256": "3316b7ff186bcf1e73e477d5f6d4d84d417de76dc3363e761f9650bb005e01c3",
+      "bytes": 10400,
+      "name": "testMiniAppsLargeWidgetComponentsTrackActualNativeState"
+    },
+    {
+      "afterSHA256": "39697bb2a22e28065aaf317c86e2802a98dbd979583d1ad924d3a40a3f2b196d",
+      "beforeSHA256": "39697bb2a22e28065aaf317c86e2802a98dbd979583d1ad924d3a40a3f2b196d",
+      "bytes": 12715,
+      "name": "testMiniAppsMediumWidgetNativeControlsStayVisibleAcrossStateAndRotation"
+    },
+    {
+      "afterSHA256": "38e40077370f6ae5bdd9c82d3a451b652bafb7e027b3414e80a7b3543d0b96c6",
+      "beforeSHA256": "38e40077370f6ae5bdd9c82d3a451b652bafb7e027b3414e80a7b3543d0b96c6",
+      "bytes": 155,
+      "name": "testMiniAppsSmallWidgetRetainsFamilyAndInstanceAcrossRotation"
+    },
+    {
+      "afterSHA256": "920d48acdd2bedbef2a0a4ff93d33b8a23851e4eb36b13983af5f3c9f889d95b",
+      "beforeSHA256": "920d48acdd2bedbef2a0a4ff93d33b8a23851e4eb36b13983af5f3c9f889d95b",
+      "bytes": 158,
+      "name": "testMiniAppsMediumWidgetRetainsFamilyAndInstanceAcrossRotation"
+    },
+    {
+      "afterSHA256": "1014d6f709d621a2c50fa2849bfc896929020ae5486e83f9bccef53824c777b0",
+      "beforeSHA256": "1014d6f709d621a2c50fa2849bfc896929020ae5486e83f9bccef53824c777b0",
+      "bytes": 155,
+      "name": "testMiniAppsLargeWidgetRetainsFamilyAndInstanceAcrossRotation"
+    },
+    {
+      "afterSHA256": "8d3a6f227bd159f38b412a78d70baff9bc75f0790eaf92362d0d67ab7415ab60",
+      "beforeSHA256": "8d3a6f227bd159f38b412a78d70baff9bc75f0790eaf92362d0d67ab7415ab60",
+      "bytes": 172,
+      "name": "testMiniAppsExtraLargeWidgetRetainsFamilyAndInstanceAcrossRotation"
+    },
+    {
+      "afterSHA256": "67a613f7abab69d488d858625b802cd43a2eae3d39ccd7b4c0e2e500749a5cd3",
+      "beforeSHA256": "67a613f7abab69d488d858625b802cd43a2eae3d39ccd7b4c0e2e500749a5cd3",
+      "bytes": 163,
+      "name": "testNativeScriptOwnerSurvivesThreeOverlappingBackgroundShortcutsInReverseOrder"
+    },
+    {
+      "afterSHA256": "ea82291ea9dbf87b4d3597a2d6dbfb8faf7d7478130ff58d4de1b1ccebe8a84e",
+      "beforeSHA256": "ea82291ea9dbf87b4d3597a2d6dbfb8faf7d7478130ff58d4de1b1ccebe8a84e",
+      "bytes": 163,
+      "name": "testNativeScriptOwnerSurvivesCancellingOneOfThreeOverlappingBackgroundShortcuts"
+    },
+    {
+      "afterSHA256": "f7104b90a733a3b9723a34b4088213fa1bf4085561ab1f33f1c2218a2cd1f8c6",
+      "beforeSHA256": "f7104b90a733a3b9723a34b4088213fa1bf4085561ab1f33f1c2218a2cd1f8c6",
+      "bytes": 128,
+      "name": "testStudioExpoHelloWorldCopiesEditsBuildsInstallsAndRuns"
+    },
+    {
+      "afterSHA256": "a29e21877b36d8eded11fd2956a7778cc7f064c9abab66217ceac7df712c7bf7",
+      "beforeSHA256": "a29e21877b36d8eded11fd2956a7778cc7f064c9abab66217ceac7df712c7bf7",
+      "bytes": 135,
+      "name": "testStudioDepartureBudgetCopiesEditsBuildsInstallsAndRuns"
+    },
+    {
+      "afterSHA256": "8a8aed58c3d54d705df94cc5e5dbbcd038498109db8416738354dd5b7ed2b5db",
+      "beforeSHA256": "8a8aed58c3d54d705df94cc5e5dbbcd038498109db8416738354dd5b7ed2b5db",
+      "bytes": 138,
+      "name": "testStudioNativeScriptHelloWorldCopiesEditsBuildsInstallsAndRuns"
+    },
+    {
+      "afterSHA256": "418cbc11a471520730e55603f94ac3308a11184540bfceecf8fa7858949911aa",
+      "beforeSHA256": "418cbc11a471520730e55603f94ac3308a11184540bfceecf8fa7858949911aa",
+      "bytes": 125,
+      "name": "testStudioTableShareCopiesEditsBuildsInstallsAndRuns"
+    },
+    {
+      "afterSHA256": "c4bdf16abe403480c038e10019ba95693fb68773a3a7dda6acbfe49498413c82",
+      "beforeSHA256": "c4bdf16abe403480c038e10019ba95693fb68773a3a7dda6acbfe49498413c82",
+      "bytes": 136,
+      "name": "testStudioNativeImageDrawingCopiesEditsBuildsInstallsAndRuns"
+    },
+    {
+      "afterSHA256": "ef91721d4b6fb6fd41140625bbdfd76619382cae5c17a08fb1e75a49a48a4ca9",
+      "beforeSHA256": "ef91721d4b6fb6fd41140625bbdfd76619382cae5c17a08fb1e75a49a48a4ca9",
+      "bytes": 130,
+      "name": "testStudioExpoCreatesMovesStylesAndReopensSource"
+    },
+    {
+      "afterSHA256": "3d35491690630c15bfb6bb77df27c50e386b5e5a8c9bf5bac8574bea8728ca16",
+      "beforeSHA256": "3d35491690630c15bfb6bb77df27c50e386b5e5a8c9bf5bac8574bea8728ca16",
+      "bytes": 146,
+      "name": "testStudioNativeScriptCreatesMovesStylesAndReopensSource"
+    },
+    {
+      "afterSHA256": "ab5f1184cb61967e836acf763659b85f69ca6c04d817b19a54b4e06970d9eff5",
+      "beforeSHA256": "ab5f1184cb61967e836acf763659b85f69ca6c04d817b19a54b4e06970d9eff5",
+      "bytes": 146,
+      "name": "testStudioOriginalTypeScriptHelpPreferencesAndLiveLogExport"
+    },
+    {
+      "afterSHA256": "59a1a242f63fb2a0a57c14300f31d6936c737646ff67774b5677289deeb08632",
+      "beforeSHA256": "59a1a242f63fb2a0a57c14300f31d6936c737646ff67774b5677289deeb08632",
+      "bytes": 148,
+      "name": "testStudioImportsActualFilesSourceAndReopensIndependentEdit"
+    },
+    {
+      "afterSHA256": "dec6b1f70f4b1def0f40218a3bd15aa75feae4091f9af026a82c8bd487830fe3",
+      "beforeSHA256": "dec6b1f70f4b1def0f40218a3bd15aa75feae4091f9af026a82c8bd487830fe3",
+      "bytes": 154,
+      "name": "testStudioTwoRealWindowsConflictReloadAndRecoverSeparateCopy"
+    },
+    {
+      "afterSHA256": "f3b1725a0e15d14f90e666b90c5e41917fab08fbf980a2b97a5d83047de39a5f",
+      "beforeSHA256": "f3b1725a0e15d14f90e666b90c5e41917fab08fbf980a2b97a5d83047de39a5f",
+      "bytes": 160,
+      "name": "testExpoSavedLongRunningBackgroundActionReturnsAfterThreeHundredSeconds"
+    },
+    {
+      "afterSHA256": "f3fb25691b9b8b8cb9e163e3c33dcb2450c2809b3a1b6fc95efc0503865fe375",
+      "beforeSHA256": "f3fb25691b9b8b8cb9e163e3c33dcb2450c2809b3a1b6fc95efc0503865fe375",
+      "bytes": 176,
+      "name": "testNativeScriptSavedLongRunningBackgroundActionReturnsAfterThreeHundredSeconds"
+    },
+    {
+      "afterSHA256": "b6747df2ba37f74e3df7d58ccd936b9aea3fced3f8f5b50139095432d7d182e1",
+      "beforeSHA256": "b6747df2ba37f74e3df7d58ccd936b9aea3fced3f8f5b50139095432d7d182e1",
+      "bytes": 159,
+      "name": "testExpoSavedLongRunningBackgroundActionCancelsAfterThreeHundredSeconds"
+    },
+    {
+      "afterSHA256": "f5dcaed2834d0811b28b98805dad9c8d01efbb1b9a806179815124e91c81fa95",
+      "beforeSHA256": "f5dcaed2834d0811b28b98805dad9c8d01efbb1b9a806179815124e91c81fa95",
+      "bytes": 175,
+      "name": "testNativeScriptSavedLongRunningBackgroundActionCancelsAfterThreeHundredSeconds"
+    },
+    {
+      "afterSHA256": "83dec1b7b9404eebfec665b9bc5d8acf3af6453bac65640b7f971efe3d03ae90",
+      "beforeSHA256": "83dec1b7b9404eebfec665b9bc5d8acf3af6453bac65640b7f971efe3d03ae90",
+      "bytes": 118,
+      "name": "testNativeScriptSavedTextListReopensThenClearsToEmpty"
+    },
+    {
+      "afterSHA256": "5482966a2cc271d2651ac0ede5060eceae391eeb32d0b3d5bc94accb2cfc7cb0",
+      "beforeSHA256": "5482966a2cc271d2651ac0ede5060eceae391eeb32d0b3d5bc94accb2cfc7cb0",
+      "bytes": 124,
+      "name": "testNativeScriptSavedIntegerListReopensThenClearsToEmpty"
+    },
+    {
+      "afterSHA256": "7676f94890a3167ec9388aa4ff4687d4f55e3c90a553a2aa39de6b21fdb8737f",
+      "beforeSHA256": "7676f94890a3167ec9388aa4ff4687d4f55e3c90a553a2aa39de6b21fdb8737f",
+      "bytes": 122,
+      "name": "testNativeScriptSavedNumberListReopensThenClearsToEmpty"
+    },
+    {
+      "afterSHA256": "80c0cd7af58e30bb7c15684c035f3f2a0d588d596a4016d9e3d698963f717e9b",
+      "beforeSHA256": "80c0cd7af58e30bb7c15684c035f3f2a0d588d596a4016d9e3d698963f717e9b",
+      "bytes": 126,
+      "name": "testNativeScriptSavedBooleanListReopensThenClearsToEmpty"
+    },
+    {
+      "afterSHA256": "c1af792a54b0202b5626e9366a4ad317c36c3e8a091cccbd60ab2792491a41f9",
+      "beforeSHA256": "c1af792a54b0202b5626e9366a4ad317c36c3e8a091cccbd60ab2792491a41f9",
+      "bytes": 125,
+      "name": "testExpoSavedTextListReopensThenClearsToEmpty"
+    },
+    {
+      "afterSHA256": "bdc163fca476101a9cc40d2350e8db11b47cb2bfa8ce8b224ec94faf5ab0689b",
+      "beforeSHA256": "bdc163fca476101a9cc40d2350e8db11b47cb2bfa8ce8b224ec94faf5ab0689b",
+      "bytes": 131,
+      "name": "testExpoSavedIntegerListReopensThenClearsToEmpty"
+    },
+    {
+      "afterSHA256": "3e7d1ac748b6be16b6055c4abb408c2f52cfc407d4a5868630c4c67e2973a59a",
+      "beforeSHA256": "3e7d1ac748b6be16b6055c4abb408c2f52cfc407d4a5868630c4c67e2973a59a",
+      "bytes": 129,
+      "name": "testExpoSavedNumberListReopensThenClearsToEmpty"
+    },
+    {
+      "afterSHA256": "cddce3c6ee3f5efdd5fcb04c1ea91098359050103637548b75acddef57b400c7",
+      "beforeSHA256": "cddce3c6ee3f5efdd5fcb04c1ea91098359050103637548b75acddef57b400c7",
+      "bytes": 132,
+      "name": "testExpoSavedBooleanListReopensThenClearsToEmpty"
+    },
+    {
+      "afterSHA256": "3138ad0f8390606905e54e47940536f431330b7f22e5a07433aca86065f31982",
+      "beforeSHA256": "3138ad0f8390606905e54e47940536f431330b7f22e5a07433aca86065f31982",
+      "bytes": 144,
+      "name": "testNativeScriptSavedJSONListSurvivesFiveToNineParameterAppUpgrade"
+    },
+    {
+      "afterSHA256": "e825fa27e420bcf74ccfdbb4d3767eacfd536f0d2a477dec49c871c32fcd4837",
+      "beforeSHA256": "e825fa27e420bcf74ccfdbb4d3767eacfd536f0d2a477dec49c871c32fcd4837",
+      "bytes": 128,
+      "name": "testExpoSavedJSONListSurvivesFiveToNineParameterAppUpgrade"
+    },
+    {
+      "afterSHA256": "fe6f270c7e763a59e7d17ce3f5f3c439c82fd8518e60ba65d102271d89bdead2",
+      "beforeSHA256": "fe6f270c7e763a59e7d17ce3f5f3c439c82fd8518e60ba65d102271d89bdead2",
+      "bytes": 242,
+      "name": "testExpoLiveActivityLifecycleKeepsTwoActualIDsAndSystemViewsIndependent"
+    },
+    {
+      "afterSHA256": "787de909169eedd029cbede8d0a635dcdd26219f5fc2b35dbcadaab37209c082",
+      "beforeSHA256": "787de909169eedd029cbede8d0a635dcdd26219f5fc2b35dbcadaab37209c082",
+      "bytes": 266,
+      "name": "testNativeScriptLiveActivityLifecycleKeepsTwoActualIDsAndSystemViewsIndependent"
+    }
+  ],
+  "testMethods": 52,
+  "unchangedOtherRegions": 221,
+  "wholeFileInverse": {
+    "after": "            // Placed widgets also appear as Icons under the app's label.\n            let icons = widgetFamilyVisible(homes[0].descendants(matching: .icon).matching(\n                NSPredicate(format: \"label == %@\", \"Hanlin MiniApps\")))\n                .filter {\n                    $0.frame.maxY < screen.maxY - 140 &&\n                        (($0.value as? String)?.hasPrefix(\"Widget\") != true)\n                }\n",
+    "before": "            let icons = widgetFamilyVisible(homes[0].descendants(matching: .icon).matching(\n                NSPredicate(format: \"label == %@\", \"Hanlin MiniApps\")))\n                .filter { $0.frame.maxY < screen.maxY - 140 }\n",
+    "forwardAndInverseExact": true,
+    "occurrencesEach": 1
+  },
+  "wholeTreeInverseExact": true
+}

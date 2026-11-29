@@ -1,0 +1,70 @@
+{
+  "actualBeforeAfterRawSHA256": "d70d9bce0169e5798b6d3c5930eeacb4bf709367408a25b158fc0b1f109a934e",
+  "actualCompilerReceipt": {
+    "bytes": 2399,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/widget-home-app-icon-ca5e2f9f-whole52-terminal-r1/execution/receipt.json",
+    "sha256": "921310a3c2a34d7941c25d52f758cbff7b87a03a35057f4c7e71c62742b97af2"
+  },
+  "actualExecutionSource": "SOURCE_ONLY_WIDGET_HOME_APP_ICON_ca5e2f9f_BASE_d94d4266d52135b6f6fce9b634cd1bc53661507d",
+  "actualSeconds": 63.13789887499297,
+  "compilerRepeats": 0,
+  "freshActualFinalCommitSevenInputComparisonRequired": true,
+  "localToolchain": "Xcode27.0/27A266a and iPhoneSimulator27.0 only",
+  "noAppBuildOrHosted27_2OrNativeAcceptance": true,
+  "notFinalCommitExecution": true,
+  "original120Plus5Plus5": true,
+  "schema": 1,
+  "sevenInputs": [
+    {
+      "bytes": 383702,
+      "gitMode": "100644",
+      "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+      "prospectiveGitBlob": "f791b0759b2b3e3b324374767fe2294631953f80",
+      "sha256": "ca5e2f9f070c684eb34d45542f8fec3f2d7d467150bbb08c063e01906d08e4c4"
+    },
+    {
+      "bytes": 15644,
+      "gitMode": "100644",
+      "path": "Scripts/ProductSplit/verify_targets.py",
+      "prospectiveGitBlob": "680c81e83af645a3d4bf9fca5504c7dcaf8b149a",
+      "sha256": "7d98c480a0a9866115527277abd093e897671705a6164e86b5952e00093c1602"
+    },
+    {
+      "bytes": 25273,
+      "gitMode": "100644",
+      "path": "Scripts/CI/IntegrationValidation/project_graph.py",
+      "prospectiveGitBlob": "b55c8ad18015700b6b866657938219c67203ba49",
+      "sha256": "b55b15a969fb438d32f78db491e65ea51d755019d3f2d563e61e1cffe9f9afbd"
+    },
+    {
+      "bytes": 4263,
+      "gitMode": "100644",
+      "path": "Scripts/ProductSplit/extension_inventory.py",
+      "prospectiveGitBlob": "c9d999f03373778da87bf19f28df5ca5428f2426",
+      "sha256": "969011d17099fada7c7010528579ec8b3a256b8c7bb25fcfd609789e800068a8"
+    },
+    {
+      "bytes": 273246,
+      "gitMode": "100644",
+      "path": "AI_HLY.xcodeproj/project.pbxproj",
+      "prospectiveGitBlob": "eca0f05f53e0f253154904efd4c1e350a34f00ec",
+      "sha256": "d1545319d516eadd1898c53590c7412d3335097ba65c81354efaa478bfc2e1d8"
+    },
+    {
+      "bytes": 3843,
+      "gitMode": "100644",
+      "path": "AI_HLY.xcodeproj/xcshareddata/xcschemes/HanlinMiniApps.xcscheme",
+      "prospectiveGitBlob": "e4941679bbebe2411aed0e716b2d71f923a28d7b",
+      "sha256": "45badd3c80274ccba347b3a511b3a1f889b6a0e9e2adfa53198870cc79eaaad7"
+    },
+    {
+      "bytes": 5513,
+      "gitMode": "100644",
+      "path": "AI_HLY.xcodeproj/xcshareddata/xcschemes/AI_HLY.xcscheme",
+      "prospectiveGitBlob": "955191a3ac9879d198999af6cd4810518a10ec89",
+      "sha256": "1a37dc5e015ee2e29e873f3e6d6035d6e933ec4eb27848c1263e51c9958af480"
+    }
+  ],
+  "sourceTree": "2dcd139a6ecd4faee92c2818f359e57bb054f734",
+  "status": "ACTUAL_SOURCE_ONLY_WHOLE52_PASS_INPUT_EQUIVALENT_TO_PROSPECTIVE_TREE"
+}

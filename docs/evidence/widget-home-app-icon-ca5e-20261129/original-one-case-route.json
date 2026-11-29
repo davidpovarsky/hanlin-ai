@@ -1,0 +1,233 @@
+{
+  "API": 0,
+  "POST": 0,
+  "candidateRequest": {
+    "bytes": 492,
+    "path": "request.held.json",
+    "sha256": "dc33959cd896caa9eea53a02c8a85fa4e0b280be1bb4fb6dff538497dc1bb370"
+  },
+  "controllerInvocations": 0,
+  "engine": "expo",
+  "fixtureProducer": {
+    "allEightProducerPathsExact": true,
+    "currentSource": "d94d4266d52135b6f6fce9b634cd1bc53661507d",
+    "currentSourceRowsChanged": [
+      "Scripts/CI/Tests/test_widget_state_observer.py",
+      "Scripts/ProductSplit/observe_widget_state.py"
+    ],
+    "derivedPaths": [
+      "Fixtures/Widgets/Hanlin-Expo-Widget-Interactive-Matrix.hanlinExpo",
+      "Fixtures/Widgets/SHA256.json"
+    ],
+    "freshPreparationRequired": "The original hosted workflow must run its unchanged fixture producer and validate its actual run/source/attempt and both derived output hashes. Historical 1fc/ce39 produced bytes are retained evidence, not assumed new outputs. All original source/SDK/app build/command and observer records remain mandatory.",
+    "historicalDerivedOutputs": {
+      "Fixtures/Widgets/Hanlin-Expo-Widget-Interactive-Matrix.hanlinExpo": {
+        "bytes": 2188,
+        "sha256": "4de512066bfeddf6d6d42724b95d00427cf7a89749cbcaa4c509eab0126bae47"
+      },
+      "Fixtures/Widgets/SHA256.json": {
+        "bytes": 4241,
+        "sha256": "af5b0954b47d54371d2608499b819fb697b2db4cf80f1a38c524e6c4e4b5d97c"
+      }
+    },
+    "newProducerInvocations": 0,
+    "priorEvidence": {
+      "bytes": 9029,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-widget-state-observation-1fc20d73-terminal-r1/normalized-core-r1/actual-source-and-producer-binding.json",
+      "sha256": "6d557f6aaaceb1ee59d95cc038e30eb7b6ef574267f105c68f7bf5d31783e6e3"
+    },
+    "priorRunID": 46238636200,
+    "priorRunSource": "1fc20d73526752be16f6ce68d2e6c211ee08cb10",
+    "producerCodeRows": [
+      {
+        "bytes": 13172,
+        "final": {
+          "gitObject": "25753085a9af2542f4331870892cca6b1477363f",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "path": "Scripts/CI/Tests/test_widget_fixture_producer.py",
+        "sha256": "28a59303b8c737dbe2511d408caba09350e6b63963db3ac0265ec8c02e69366c"
+      },
+      {
+        "bytes": 31046,
+        "final": {
+          "gitObject": "fb0a196f446632c28a0bbd3a371aaa798eee72a8",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "path": "Scripts/MiniApps/refresh-original-sources.mjs",
+        "sha256": "2c05b6b7273e13fac12c520e3e33659c2ba67c572bc50d884e2d897911cf6987"
+      },
+      {
+        "bytes": 30102,
+        "final": {
+          "gitObject": "7041af6b9cdfd8720dcda75a538b56e85114ca02",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "path": "Scripts/MiniApps/resolve-upstreams.mjs",
+        "sha256": "4e2c12f497d312db93132f69741b783f6e31b1f2604dd852129f3c61109d7428"
+      },
+      {
+        "bytes": 2220,
+        "final": {
+          "gitObject": "fa754ceaa8b1b310aeedbe35c5744373d72e8f9a",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "path": "Scripts/MiniApps/upstream-fetch.mjs",
+        "sha256": "762ec94347f12c2ae7cc8bf3b6f4296d5d730c6980b8689f67abf8427df59743"
+      },
+      {
+        "bytes": 15458,
+        "final": {
+          "gitObject": "fc3e8f869ec964932f5dc6a7dc0919bf88d4cb85",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "path": "Scripts/ProductSplit/prepare_widget_fixtures.py",
+        "sha256": "2c24e64319ffd6547243b445260ef1448588a9c639dfe2a1103d74dc68e1273a"
+      },
+      {
+        "bytes": 1360,
+        "final": {
+          "gitObject": "1c099bf45fa1e9df78feef41149af232e66fffd5",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "path": "Scripts/Widgets/build-sample-packages.mjs",
+        "sha256": "ab9684c50845292b29f259264425caf70706e0c63eb3ea24a253c2dfe2575c3c"
+      },
+      {
+        "bytes": 2215,
+        "final": {
+          "gitObject": "961bea239d697ed09fde949891f228934da9fc6f",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "path": "Scripts/Widgets/deterministic-zip.mjs",
+        "sha256": "853b5c831fe3cc80c6c52f87991095930f5084c99d43f5999990782cdd4c1da0"
+      },
+      {
+        "bytes": 13246,
+        "final": {
+          "gitObject": "8b7f4881169be619db0a41804eae4d298262ba25",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "path": "Scripts/Widgets/samples.mjs",
+        "sha256": "17276929f27789a85f79f1d5174a67a5a088cde4f92cb0977951d57d3349250d"
+      }
+    ],
+    "schema": 1,
+    "sourceIdentityVerifierByteExact": true
+  },
+  "native": 0,
+  "noPlannerRequiredByExistingRoute": true,
+  "originalBudgets": {
+    "aiBuildForTestingSeconds": 1800,
+    "jobMinutesIncludingPreparation": 210,
+    "miniAppsBuildSeconds": 3600,
+    "observerSeconds": 2100,
+    "originalA2UIGeneratorSeconds": 360,
+    "runnerMaximumPerTestSeconds": 600,
+    "simulatorBootStatusSeconds": 300,
+    "simulatorInstallSeconds": 300,
+    "swiftCaseAllowanceSeconds": 420,
+    "swiftCaseDeadlineSeconds": 420,
+    "testCommandSeconds": 2100
+  },
+  "originalRequest": {
+    "bytes": 500,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-widget-state-canonical-d94d4266-source-admission-r1/request.json",
+    "sha256": "4dc71c58630a0294199c4c84f7e613efdce3c2a32a270aba6ce74efdc49dc08e"
+  },
+  "originalSource": "d94d4266d52135b6f6fce9b634cd1bc53661507d",
+  "priorD94Failure": {
+    "attempt": 1,
+    "caseSeconds": 199.55171704292297,
+    "completionWritten": false,
+    "failed": 1,
+    "firstActionCorrelatedApplied": true,
+    "firstFailure": "Multiple MiniApps icons are visible on the same Home Screen page.",
+    "passed": 0,
+    "reconciliationSHA256": "c7eb0a90d84709fbb0c7a0c6a95590b1c87064c74cebf0443bc41cdd7e2c39ee",
+    "remainingFiveActionsNotReached": true,
+    "runID": 46262077455,
+    "selected": 1,
+    "source": "d94d4266d52135b6f6fce9b634cd1bc53661507d",
+    "wholeCaseAcceptance": false
+  },
+  "prospectiveBranch": "codex/hanlin-widget-home-app-icon-d94-20261129",
+  "prospectiveSourceTree": "2dcd139a6ecd4faee92c2818f359e57bb054f734",
+  "requiredFreshGates": [
+    "Root reviews and publishes the exact source/proof pair; actual final seven-input and854-row bindings are reverified.",
+    "W1 alone derives/activates original controller with exact changed source/ref/request/output/proof bindings; no behavioral guard change.",
+    "Preserve original49 gates plus current61-gate d94 baseline, append authentic new source/compiler/publication/failure proof without dropping prior gates.",
+    "Fresh exact published branch, separate actual PR23/integration authority, immutable workflow bytes and original ten typed string inputs.",
+    "Complete paginated all-branch workflow419 inventory; unknown active scope, semantic overlap or case-insensitive group conflict blocks before branch filtering.",
+    "Unused exclusive intent; accepted or uncertain POST is never replayed; unique exact-source attempt1 binding and one original watcher.",
+    "Fresh original fixture producer/SDK preparation/app builds and all native/observer records with original420/600/2100 and all other caps."
+  ],
+  "runtimeBundleRunID": "46130310047",
+  "runtimeDirectoriesCreated": 0,
+  "schema": 1,
+  "scope": "miniapp_widget_state_os",
+  "selectedCases": 1,
+  "selector": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests/testMiniAppsPlacedWidgetToggleKeepsIndependentInstanceState",
+  "separatePRIntegrationAuthority": {
+    "branch": "codex/hanlin-two-wave-integration-20261126",
+    "freshRevalidationRequired": true,
+    "historicalExpectedSource": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e"
+  },
+  "sixActions": [
+    {
+      "action": "toggle",
+      "desiredLiteral": "true",
+      "instance": "A",
+      "ordinal": 1
+    },
+    {
+      "action": "toggle",
+      "desiredLiteral": "false",
+      "instance": "A",
+      "ordinal": 2
+    },
+    {
+      "action": "add",
+      "desiredLiteral": "nil",
+      "instance": "A",
+      "ordinal": 3
+    },
+    {
+      "action": "toggle",
+      "desiredLiteral": "true",
+      "instance": "B",
+      "ordinal": 4
+    },
+    {
+      "action": "toggle",
+      "desiredLiteral": "false",
+      "instance": "B",
+      "ordinal": 5
+    },
+    {
+      "action": "refresh",
+      "desiredLiteral": "nil",
+      "instance": "B",
+      "ordinal": 6
+    }
+  ],
+  "status": "HELD_ORIGINAL_STATE_ONE_CASE_REQUEST_ONLY_NO_RUNTIME_CONTROLLER_CREATED",
+  "wholeOriginalStateMethod": {
+    "bytes": 6874,
+    "sha256": "f4ceac06e53c493e62387c82504d6638a109a954c13f4a794259cfc82e08f4e2",
+    "unchanged": true
+  },
+  "workflow": {
+    "id": 419196373,
+    "path": ".github/workflows/validate-app-split.yml",
+    "sha256": "18630ddbc058c19137efcba19231c0b35d96d21109d559100a3cd6b275fb191b"
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "actualFocused48ReceiptSHA256": "0795f6c352d592dc4bb673b6069038074985df8efdd22533959de8a2a6ea5aec",
+  "actualFocused48Source": "96cbec4aa6c081c3a9f280fa6c2d60800e65f6c7",
+  "actualOriginal796": {
+    "knownSkips": 2,
+    "passed": 794
+  },
+  "actualOriginal796Source": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+  "actualSelectedModuleSourceRead": [
+    {
+      "bytes": 26801,
+      "classes": [
+        "WidgetStateEvidenceControls",
+        "WidgetResponseWriterControls"
+      ],
+      "importSources": [
+        "from contextlib import ExitStack",
+        "import copy",
+        "import datetime",
+        "import json",
+        "from pathlib import Path",
+        "import plistlib",
+        "import sys",
+        "import tempfile",
+        "import time",
+        "import unittest",
+        "from unittest.mock import patch",
+        "import uuid",
+        "import observe_widget_state as reader"
+      ],
+      "moduleHeader": "\"\"\"Pure evidence controls only: these fixtures are never system acceptance proof.\"\"\"\nfrom contextlib import ExitStack\nimport copy\nimport datetime\nimport json\nfrom pathlib import Path\nimport plistlib\nimport sys\nimport tempfile\nimport time\nimport unittest\nfrom unittest.mock import patch\nimport uuid\n\nsys.path.insert(0, str(Path(__file__).resolve().parents[2] / \"ProductSplit\"))\nimport observe_widget_state as reader\n\nError = reader.original.ObservationError\n\n\ndef stamp(value):\n    return datetime.datetime.fromtimestamp(value, datetime.timezone.utc).isoformat()\n\n\ndef request_fixture():\n    run_id = str(uuid.uuid4())\n    return {\"schema\": 1, \"runID\": run_id, \"surface\": \"widgetState\", \"engine\": \"expo\",\n            \"fixtureTitle\": \"Interactive Widget Matrix\", \"expectedFamily\": \"systemMedium\",\n            \"instanceNames\": {key: \"State-\" + key + \"-\" + run_id for key in (\"A\", \"B\")},\n            \"startedAt\": stamp(time.time() - 60),\n            \"test\": \"-[HanlinEntrypointSystemSurfaceUITests testMiniAppsPlacedWidgetToggleKeepsIndependentInstanceState]\",\n            \"attemptID\": str(uuid.uuid4()), \"sourceSHA\": \"a\" * 40, \"hostTerminated\": True}\n\n\ndef refresh_facts(pair):\n    for key, facts in pair.items():\n        other = \"B\" if key == \"A\" else \"A\"\n        facts[\"otherStatesSHA256\"] = reader.original.digest(json.dumps(pair[other][\"state\"], sort_keys=True).encode())\n        count, enabled = reader.count_and_value(facts)\n        facts[\"cache\"] = {\"record\": {\"renderedAt\": time.time() * 1000, \"family\": \"systemMedium\"},\n                          \"node\": {\"type\": \"VStack\", \"children\": [\n                              {\"type\": \"Text\", \"props\": {\"text\": \"Matrix count: \" + str(count)}},\n                              {\"type\": \"ToggleView\", \"props\": {\"target\": \"enabled\", \"isOn\": enabled}}]}}\n    return pair\n",
+      "path": "Scripts/CI/Tests/test_widget_state_observer.py",
+      "relevantFunctions": [
+        {
+          "line": 275,
+          "name": "test_exact_xctest_ax_and_png_are_retained_without_following_links",
+          "source": "def test_exact_xctest_ax_and_png_are_retained_without_following_links(self):\n        with tempfile.TemporaryDirectory() as folder:\n            root = Path(folder)\n            source, evidence = root / \"runner\", root / \"evidence\"\n            source.mkdir(); evidence.mkdir()\n            (source / \"actual-accessibility.txt\").write_text(\"Actual saved name: State-A-fixture\")\n            (source / \"actual.png\").write_bytes(b\"\\x89PNG\\r\\n\\x1a\\n\" + b\"pure-control\")\n            result = reader.retain_ui_artifacts(source, evidence, \"actual\", expected_text=\"State-A-fixture\")\n            self.assertEqual((evidence / \"actual.png\").read_bytes(), (source / \"actual.png\").read_bytes())\n            self.assertEqual(result[\"actual.png\"][\"bytes\"], 20)\n            with self.assertRaises(Error):\n                reader.retain_ui_artifacts(source, evidence, \"actual\", expected_text=\"another-name\")\n            (source / \"actual.png\").unlink()\n            (source / \"actual.png\").symlink_to(evidence / \"actual.png\")\n            with self.assertRaises(Error):\n                reader.retain_ui_artifacts(source, evidence, \"actual\")"
+        },
+        {
+          "line": 376,
+          "name": "test_all_current_bounded_response_names_round_trip_through_real_writer",
+          "source": "def test_all_current_bounded_response_names_round_trip_through_real_writer(self):\n        names = {\n            \"identity.json\", \"completion.json\", \"widget-baseline.json\",\n            \"widget-armed.json\", \"widget-failure.json\", \"widget-recovery-ready.json\",\n            \"placement-armed.json\", \"placement.json\", \"placement-A.json\",\n            \"placement-B.json\", \"rotation-1.json\", \"rotation-2.json\",\n            \"action-armed.json\",\n        }\n        for prefix, indices in (\n            (\"armed\", range(1, 7)), (\"applied\", range(1, 7)),\n            (\"observation\", range(6)), (\"operation\", range(2, 65)),\n            (\"presentation\", range(7)),\n        ):\n            names.update(prefix + \"-\" + str(index) + \".json\" for index in indices)\n        self.assertEqual(len(names), 101)\n        with tempfile.TemporaryDirectory() as folder:\n            root = Path(folder)\n            directory, evidence = root / \"runner\", root / \"evidence\"\n            directory.mkdir()\n            evidence.mkdir()\n            for name in sorted(names):\n                with self.subTest(name=name):\n                    value = {\"schema\": 1, \"status\": \"CONTROL_ONLY\", \"response\": name,\n                             \"values\": {\"enabled\": False, \"count\": 2, \"text\": \"actual JSON\"}}\n                    reader.retain_response(directory, evidence, name, value)\n                    self.assertEqual(json.loads((directory / name).read_bytes()), value)\n                    self.assertEqual((directory / name).read_bytes(), (evidence / name).read_bytes())\n                    self.assertFalse((directory / (name + \".observer-tmp\")).exists())\n            self.assertEqual({path.name for path in directory.iterdir()}, names)\n            self.assertEqual({path.name for path in evidence.iterdir()}, names)"
+        },
+        {
+          "line": 435,
+          "name": "test_prior_response_or_target_symlink_cannot_be_replaced",
+          "source": "def test_prior_response_or_target_symlink_cannot_be_replaced(self):\n        with tempfile.TemporaryDirectory() as folder:\n            root = Path(folder)\n            directory, evidence = root / \"runner\", root / \"evidence\"\n            directory.mkdir()\n            evidence.mkdir()\n            target = directory / \"placement-armed.json\"\n            original = b'{\"original\": true}\\n'\n            target.write_bytes(original)\n            with self.assertRaisesRegex(Error, \"A prior response must not be overwritten\"):\n                reader.retain_response(directory, evidence, target.name, {\"replacement\": True})\n            self.assertEqual(target.read_bytes(), original)\n            outside = root / \"outside.json\"\n            outside.write_bytes(original)\n            linked = directory / \"operation-2.json\"\n            linked.symlink_to(outside)\n            with self.assertRaisesRegex(Error, \"A prior response must not be overwritten\"):\n                reader.retain_response(directory, evidence, linked.name, {\"replacement\": True})\n            self.assertTrue(linked.is_symlink())\n            self.assertEqual(outside.read_bytes(), original)\n            self.assertEqual(list(evidence.iterdir()), [])\n            self.assertFalse((directory / (target.name + \".observer-tmp\")).exists())\n            self.assertFalse((directory / (linked.name + \".observer-tmp\")).exists())"
+        },
+        {
+          "line": 475,
+          "name": "test_existing_exclusive_temporary_file_is_preserved",
+          "source": "def test_existing_exclusive_temporary_file_is_preserved(self):\n        with tempfile.TemporaryDirectory() as folder:\n            root = Path(folder)\n            directory, evidence = root / \"runner\", root / \"evidence\"\n            directory.mkdir()\n            evidence.mkdir()\n            temporary = directory / \"operation-2.json.observer-tmp\"\n            original = b\"retained in-progress response\"\n            temporary.write_bytes(original)\n            with self.assertRaises(FileExistsError):\n                reader.retain_response(directory, evidence, \"operation-2.json\", {\"status\": \"CONTROL_ONLY\"})\n            self.assertEqual(temporary.read_bytes(), original)\n            self.assertFalse((directory / \"operation-2.json\").exists())\n            self.assertEqual(list(evidence.iterdir()), [])"
+        }
+      ],
+      "sha256": "4dbe3c0a3742f2fe631e535e26e38510db09c10491dd5fd37ccda1bed5a877f7"
+    },
+    {
+      "bytes": 13172,
+      "classes": [
+        "WidgetFixtureProducerControls"
+      ],
+      "importSources": [
+        "from contextlib import ExitStack",
+        "import copy",
+        "import json",
+        "import os",
+        "from pathlib import Path",
+        "import subprocess",
+        "import sys",
+        "import tempfile",
+        "import time",
+        "import unittest",
+        "from unittest.mock import patch",
+        "import prepare_widget_fixtures as producer",
+        "import observe_widget_state as reader"
+      ],
+      "moduleHeader": "\"\"\"Pure admission controls; synthetic bytes are never native/producer evidence.\"\"\"\nfrom contextlib import ExitStack\nimport copy\nimport json\nimport os\nfrom pathlib import Path\nimport subprocess\nimport sys\nimport tempfile\nimport time\nimport unittest\nfrom unittest.mock import patch\n\nsys.path.insert(0, str(Path(__file__).resolve().parents[2] / \"ProductSplit\"))\nimport prepare_widget_fixtures as producer\nimport observe_widget_state as reader\n\nORIGINAL_SOURCE_PATHS = (\n    \"AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift\",\n    \"Scripts/ProductSplit/run_paired_acceptance.py\",\n    \"Scripts/ProductSplit/observe_shortcut_surfaces.py\",\n    \"Scripts/ProductSplit/observe_widget_state.py\",\n    \"Scripts/CI/Tests/test_widget_state_observer.py\",\n    \"Fixtures/Widgets/Hanlin-Expo-Widget-Interactive-Matrix.hanlinExpo\",\n    \"Fixtures/Widgets/SHA256.json\",\n)\n\n\nclass WidgetFixtureProducerControls(unittest.TestCase):\n    def setUp(self):\n        self.temporary = tempfile.TemporaryDirectory()\n        self.addCleanup(self.temporary.cleanup)\n        self.root = Path(self.temporary.name).resolve()\n        self.source = \"a\" * 40\n        self.evidence = self.root / \"build/app-split-evidence/widget-fixture-producer\"\n        self.git = {}\n        for name in set(producer.CODE_INPUTS) | set(ORIGINAL_SOURCE_PATHS[:5]):\n            self.write(name, (\"unchanged source \" + name + \"\\n\").encode())\n            self.git[name] = (self.root / name).read_bytes()\n        archives = [\"Hanlin-Expo-Widget-Counter.hanlinExpo\", \"Hanlin-Expo-Widget-Visuals.hanlinExpo\",\n                    \"Hanlin-ScriptWidget-Dashboard.scripting\", \"Hanlin-ScriptWidget-Actions.scripting\",\n                    \"Hanlin-Mixed-Native-Widget.hanlinExpo\", \"Hanlin-Widget-Legacy-Regression.scripting\",\n                    \"Hanlin-Widget-Invalid-Cases.hanlinExpo\", \"Hanlin-Expo-Widget-Interactive-Matrix.hanlinExpo\"]\n        self.git[producer.MANIFEST] = json.dumps([{\"archive\": name} for name in archives]).encode()\n        self.authored = {str(Path(mirror) / name): (\"authored original recipe \" + name).encode()",
+      "path": "Scripts/CI/Tests/test_widget_fixture_producer.py",
+      "relevantFunctions": [
+        {
+          "line": 30,
+          "name": "setUp",
+          "source": "def setUp(self):\n        self.temporary = tempfile.TemporaryDirectory()\n        self.addCleanup(self.temporary.cleanup)\n        self.root = Path(self.temporary.name).resolve()\n        self.source = \"a\" * 40\n        self.evidence = self.root / \"build/app-split-evidence/widget-fixture-producer\"\n        self.git = {}\n        for name in set(producer.CODE_INPUTS) | set(ORIGINAL_SOURCE_PATHS[:5]):\n            self.write(name, (\"unchanged source \" + name + \"\\n\").encode())\n            self.git[name] = (self.root / name).read_bytes()\n        archives = [\"Hanlin-Expo-Widget-Counter.hanlinExpo\", \"Hanlin-Expo-Widget-Visuals.hanlinExpo\",\n                    \"Hanlin-ScriptWidget-Dashboard.scripting\", \"Hanlin-ScriptWidget-Actions.scripting\",\n                    \"Hanlin-Mixed-Native-Widget.hanlinExpo\", \"Hanlin-Widget-Legacy-Regression.scripting\",\n                    \"Hanlin-Widget-Invalid-Cases.hanlinExpo\", \"Hanlin-Expo-Widget-Interactive-Matrix.hanlinExpo\"]\n        self.git[producer.MANIFEST] = json.dumps([{\"archive\": name} for name in archives]).encode()\n        self.authored = {str(Path(mirror) / name): (\"authored original recipe \" + name).encode()\n                         for name in archives for mirror in producer.MIRRORS}\n        self.authored[producer.MANIFEST] = self.git[producer.MANIFEST]\n        for name, raw in self.authored.items():\n            self.write(name, raw)\n            self.git.setdefault(name, b\"older Git archive with original selected version\")\n        self.expected = {name: {\"sha256\": producer.digest(raw), \"bytes\": len(raw)}\n                         for name, raw in self.authored.items()}\n        versions = {\"@expo/ui\": \"58.0.30\", \"expo-widgets\": \"58.0.30\", \"react\": \"19.3.0\"}\n        self.write_json(producer.EFFECTIVE_INPUTS[0], {\"dependencies\": versions})\n        self.write_json(producer.EFFECTIVE_INPUTS[1], {\"packages\": {\"\": {\"dependencies\": versions},\n                        **{\"node_modules/\" + name: {\"version\": value} for name, value in versions.items()}}})\n        resolved = {\"schemaVersion\": 1, \"versions\": {\"expo\": versions}}\n        self.write_json(producer.EFFECTIVE_INPUTS[2], resolved)\n        self.write_json(producer.EFFECTIVE_INPUTS[3], {**resolved, \"status\": \"applied-awaiting-native-build\",\n                        \"packageLockSHA256\": {\"Expo\": producer.digest((self.root / producer.EFFECTIVE_INPUTS[1]).read_bytes())}})\n        self.stack = ExitStack()\n        self.addCleanup(self.stack.close)\n        self.stack.enter_context(patch.dict(os.environ, {\"GITHUB_ACTIONS\": \"true\", \"GITHUB_SHA\": self.source,\n            \"GITHUB_WORKSPACE\": str(self.root), \"GITHUB_RUN_ID\": \"123\", \"GITHUB_RUN_ATTEMPT\": \"2\",\n            \"SPLIT_EVIDENCE\": str(self.evidence.parent), producer.RECEIPT_ENV: str(self.evidence / \"receipt.json\")}))\n        self.stack.enter_context(patch.object(producer, \"git_bytes\", side_effect=lambda root, source, name: self.git[name]))\n        self.stack.enter_context(patch.object(producer, \"source_head\"))\n        self.node = {\"path\": \"/synthetic-owned-node\", \"version\": \"v24.5.0\", \"sha256\": \"b\" * 64, \"bytes\": 100}\n        self.stack.enter_context(patch.object(producer, \"node_identity\", return_value=self.node))\n        self.recipe = self.stack.enter_context(patch.object(producer, \"recipe_identity\", side_effect=lambda *args: copy.deepcopy(self.expected)))\n        self.run = self.stack.enter_context(patch.object(producer.subprocess, \"run\", side_effect=self.original_producer))\n        producer.prepare(self.root, self.source, self.evidence)\n        self.valid = (self.evidence / \"receipt.json\").read_bytes()"
+        },
+        {
+          "line": 160,
+          "name": "test_actual_package_lock_and_resolver_versions_must_agree",
+          "source": "def test_actual_package_lock_and_resolver_versions_must_agree(self):\n        for index, mutate in [(0, lambda d: d[\"dependencies\"].update({\"@expo/ui\": \"58.0.29\"})),\n                              (1, lambda d: d[\"packages\"][\"node_modules/expo-widgets\"].update(version=\"58.0.29\")),\n                              (2, lambda d: d[\"versions\"][\"expo\"].update(react=\"19.2.0\")),\n                              (3, lambda d: d.update(status=\"failed-inputs-restored\"))]:\n            name = producer.EFFECTIVE_INPUTS[index]\n            before = (self.root / name).read_bytes()\n            value = json.loads(before)\n            mutate(value)\n            self.write_json(name, value)\n            with self.subTest(name=name), self.assertRaises(producer.FixturePreparationError):\n                self.validate()\n            self.write(name, before)"
+        },
+        {
+          "line": 209,
+          "name": "test_failed_original_command_preserves_logs_without_success_receipt",
+          "source": "def test_failed_original_command_preserves_logs_without_success_receipt(self):\n        self.evidence.rename(self.evidence.with_name(\"prior-owned-test-evidence\"))\n        def fail(argv, **kwargs):\n            kwargs[\"stderr\"].write(b\"actual simulated producer failure\\n\")\n            return subprocess.CompletedProcess(argv, 7)\n        self.run.side_effect = fail\n        with self.assertRaises(producer.FixturePreparationError):\n            producer.prepare(self.root, self.source, self.evidence)\n        self.assertFalse((self.evidence / \"receipt.json\").exists())\n        self.assertEqual(json.loads((self.evidence / \"failure.json\").read_text())[\"status\"], \"FAILED\")\n        self.assertIn(b\"producer failure\", (self.evidence / \"producer.stderr.log\").read_bytes())"
+        }
+      ],
+      "sha256": "28a59303b8c737dbe2511d408caba09350e6b63963db3ac0265ec8c02e69366c"
+    },
+    {
+      "bytes": 20256,
+      "classes": [
+        "WidgetVoiceOverEvidenceControls"
+      ],
+      "importSources": [
+        "from contextlib import ExitStack",
+        "import copy",
+        "import json",
+        "from pathlib import Path",
+        "import sys",
+        "import tempfile",
+        "import time",
+        "import unittest",
+        "from unittest.mock import patch",
+        "import uuid",
+        "import observe_widget_voiceover as reader",
+        "import test_widget_state_observer as state_controls"
+      ],
+      "moduleHeader": "\"\"\"Pure evidence controls; none of these records is a native VoiceOver receipt.\"\"\"\nfrom contextlib import ExitStack\nimport copy\nimport json\nfrom pathlib import Path\nimport sys\nimport tempfile\nimport time\nimport unittest\nfrom unittest.mock import patch\nimport uuid\n\nsys.path.insert(0, str(Path(__file__).resolve().parents[2] / \"ProductSplit\"))\nimport observe_widget_voiceover as reader\nimport test_widget_state_observer as state_controls\n\nError = reader.original.ObservationError\nstamp = state_controls.stamp\n\n\ndef fixture(prior=False):\n    now = time.time() - 40\n    request = state_controls.request_fixture()\n    request.update(surface=\"widgetVoiceOver\", requestedSpeechLocale=\"en_US\", priorVoiceOverEnabled=prior,\n                   startedAt=stamp(now), placed=[\"A\"],\n                   test=\"-[HanlinEntrypointSystemSurfaceUITests \" + reader.SELECTOR + \"]\")\n    request[\"instanceNames\"] = {key: \"VoiceOver-\" + key + \"-\" + request[\"runID\"] for key in (\"A\", \"B\")}\n    initial = state_controls.pair_fixture(request)\n    first = state_controls.changed_pair(initial, \"A\", 1, True)\n    final = state_controls.changed_pair(first, \"A\", 2, False)\n    events, previous = [], prior\n    for reason, desired, seconds in [(\"setup\", False, 1), (\"exercise\", True, 4),\n                                     (\"final-configuration\", False, 30), (\"restore-prior\", prior, 34)]:\n        events.append({\"reason\": reason, \"requestedEnabled\": desired, \"beforeEnabled\": previous,\n                       \"afterEnabled\": desired, \"status\": \"OK\",\n                       \"operation\": \"unchanged\" if previous is desired else (\"enable\" if desired else \"disable\"),\n                       \"startedAt\": stamp(now + seconds), \"finishedAt\": stamp(now + seconds + .1),\n                       \"startedUptime\": 1000 + seconds, \"finishedUptime\": 1000 + seconds + .1})\n        previous = desired\n    request[\"voiceOverEvents\"] = events\n    request[\"voiceOverRestoration\"] = {\"priorEnabled\": prior, \"afterEnabled\": prior,\n                                       \"restoredAt\": stamp(now + 35), \"restoredUptime\": 1035.0}\n    return request, initial, first, final, now\n\n",
+      "path": "Scripts/CI/Tests/test_widget_voiceover_observer.py",
+      "relevantFunctions": [
+        {
+          "line": 226,
+          "name": "test_actual_json_artifact_cannot_be_missing_changed_or_linked",
+          "source": "def test_actual_json_artifact_cannot_be_missing_changed_or_linked(self):\n        with tempfile.TemporaryDirectory() as folder:\n            source = Path(folder) / \"runner\"; source.mkdir()\n            evidence = Path(folder) / \"evidence\"; evidence.mkdir()\n            value = {\"utterance\": \"Actual pure-control input only\"}\n            path = source / \"speech.json\"; path.write_text(json.dumps(value))\n            result = reader.retain_json(source, evidence, \"speech.json\", value)\n            self.assertEqual(result[\"sha256\"], reader.original.digest(path.read_bytes()))\n            with self.assertRaises(Error):\n                reader.retain_json(source, evidence, \"speech.json\", {\"utterance\": \"substituted\"})\n            path.unlink(); path.symlink_to(evidence / \"speech.json\")\n            with self.assertRaises(Error):\n                reader.retain_json(source, evidence, \"speech.json\", value)"
+        }
+      ],
+      "sha256": "e2fb41c662f0892e270505cc1f5b6c5453972f0f2041c5002ef92db2b20b3a54"
+    }
+  ],
+  "newCIInvocations": 0,
+  "qualification": "All Python source paths remain exact through the one-Swift-file complete-tree inverse. The48 selected pure-control module source remains exact; the fixture module's Swift-name reference points to its synthetic temporary-root bytes with patched Git inputs, not the real changed UI. Historical receipts retain original96cb/c1f attribution. No new full-suite or native pass is claimed.",
+  "runtimeClosure": {
+    "authority": {
+      "actualHostSource": "6b5a334522e4229919667ad505edf2f537334fdf",
+      "actualSDKSource": "3eaebd50ba5cb52976c96c4313910c40e8fcaa89",
+      "changed": [],
+      "retainedAuthority": {
+        "bytes": 52985,
+        "mode": "0o644",
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/share-terminal-broker-audit-c1f-candidate-r1/source-closure-bindings.json.gz",
+        "sha256": "1b3074ee2343d141341e2349854888b65daa1709d223b40290131ca65adc5ac0"
+      },
+      "rows": 596,
+      "sets": [
+        {
+          "candidateIntersection": [],
+          "count": 396,
+          "set": "sdk396"
+        },
+        {
+          "candidateIntersection": [],
+          "count": 99,
+          "set": "host99"
+        },
+        {
+          "candidateIntersection": [],
+          "count": 141,
+          "set": "host141"
+        },
+        {
+          "candidateIntersection": [],
+          "count": 13,
+          "set": "host-external13"
+        },
+        {
+          "candidateIntersection": [],
+          "count": 41,
+          "set": "host-nativeAPI41"
+        },
+        {
+          "candidateIntersection": [],
+          "count": 3,
+          "set": "host-schema3"
+        }
+      ]
+    },
+    "candidateUIIntersection": [],
+    "freshHostedSDKAndAppPreparationStillRequired": true,
+    "unchangedByWholeParentTreeInverse": true
+  },
+  "schema": 1,
+  "sourceQualificationLimit": "This plan does not claim complete global796 consumer equivalence for a changed shared UI helper. Other lexical UI consumers remain impact-listed and unaccepted; exact original native State case is required."
+}
