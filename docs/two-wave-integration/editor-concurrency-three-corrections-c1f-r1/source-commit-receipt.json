@@ -1,0 +1,102 @@
+{
+  "POST": 0,
+  "atUTC": "2026-11-29T10:54:08.761229+00:00",
+  "branch": "codex/hanlin-editor-concurrency-three-corrections-c1f-20261129",
+  "candidateManifest": {
+    "allocatedBytes": 4096,
+    "bytes": 1369,
+    "mode": "0o644",
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-editor-concurrency-combined-c1f3941f-candidate-r1/MANIFEST.json",
+    "sha256": "d672e64351d0b577a9097002e187380743ae77820b383a95c069a09c0842ac88",
+    "uid": 1002
+  },
+  "capacity": {
+    "freeAfter": 875216896,
+    "freeBefore": 892440576,
+    "maximumIncrementalBound": 14000000,
+    "maximumObservedOwnedAllocation": 2678784,
+    "measurement": "Phase-boundary owned worktree/admin/evidence allocation; transient full index and index.lock are included in the conservative14MB plan, not claimed as continuously sampled.",
+    "minimumAdmission": 654000000,
+    "unchangedGuard": 640000000
+  },
+  "commonConfigurationUnchanged": true,
+  "compiler": "Mac reports candidate execution separately; durable terminal and seven-input Git equality will be bound before proof child.",
+  "donorRelease": {
+    "allocatedBytes": 4096,
+    "bytes": 1928,
+    "mode": "0o644",
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-editor-concurrency-edee-donor-release-r1/receipt.json",
+    "sha256": "3903ba60c275ce8e998f24d0b5941a82b5c8b94d1baf90953bf0e4ee87b5c154",
+    "uid": 1002
+  },
+  "native": 0,
+  "newWorktreeClean": true,
+  "ownSparseDirectoryEntryCountAtInitialCheckpoint": 30,
+  "ownSparseIndex": {
+    "allocatedBytes": 12288,
+    "bytes": 8330,
+    "entries": 77,
+    "mode": "0o664",
+    "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-editor-concurrency-three-corrections-c1f-20261129/index",
+    "sha256": "b03520c01c542d9e144a1bab0276398bb1a3a1b0d5647ae4424939f7aae1342e",
+    "uid": 1002,
+    "version": 3
+  },
+  "owner": "/root/w1_review_resume",
+  "parent": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+  "plan": {
+    "allocatedBytes": 12288,
+    "bytes": 11308,
+    "mode": "0o644",
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-editor-concurrency-minimal-donor-plan-r1/plan.json",
+    "sha256": "c9d68ac468214bad6b7239faadd9d762703b0fd5c69e3705c345daa0acf40013",
+    "uid": 1002
+  },
+  "proofCommit": null,
+  "protectedRootMetadata": {
+    "commonConfig": {
+      "allocatedBytes": 8192,
+      "bytes": 6607,
+      "mode": "0o660",
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/config",
+      "sha256": "e86484db06633c5bfc074cf1e2db29b634ae9d39cc1ff181d1ec6d1b0408d2a0",
+      "uid": 1002
+    },
+    "rootIndex": {
+      "allocatedBytes": 3932160,
+      "bytes": 3931554,
+      "mode": "0o664",
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-two-wave-integration-20261126/index",
+      "sha256": "1f127f524235bd947e81aeed3efe482e6d43f2c95fe0b27f8f525e0862900b21",
+      "uid": 1002
+    },
+    "rootSparsePatterns": {
+      "allocatedBytes": 4096,
+      "bytes": 2428,
+      "mode": "0o664",
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-two-wave-integration-20261126/info/sparse-checkout",
+      "sha256": "c99bd58bb2ee07e8333c4b6bde209ed02ae9263f7c8c1ec2f46874adcd7bfbdf",
+      "uid": 1002
+    },
+    "rootWorktreeConfig": {
+      "allocatedBytes": 4096,
+      "bytes": 82,
+      "mode": "0o664",
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-two-wave-integration-20261126/config.worktree",
+      "sha256": "3d99a66c75b1dc4cc16501fcc80895a021ecda8892b3bf2925d783c503d42a1b",
+      "uid": 1002
+    }
+  },
+  "publication": 0,
+  "rootHeadUnchanged": true,
+  "rootOnlyInitialMaterializedFiles": 24,
+  "rootStatusClean": true,
+  "sourceBytes": 383715,
+  "sourceCommit": "9b492ff817bf7042787f71b13cafda6e92893158",
+  "sourceGitMode": "100644",
+  "sourcePath": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+  "sourceSHA256": "edee1d2eb76f76ad79cfe75a640e855ce84aeb49adfff01b650211497bb621a0",
+  "status": "EXACT_ONE_PATH_SOURCE_COMMITTED_PROOF_CHILD_PENDING_COMPILER_TERMINAL",
+  "tree": "20b588f64d7594ff02be5a57db08a8a80471a55a",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-editor-concurrency-three-corrections-c1f-20261129"
+}

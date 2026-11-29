@@ -1,0 +1,322 @@
+{
+  "POST": 0,
+  "actualCompilerReceipt": {
+    "bytes": 2409,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/editor-concurrency-edee-whole52-terminal-r1/execution/receipt.json",
+    "sha256": "d7d617dd4b17301cfb7234e07516af46ad52fcc4af184c25a434c5e009c6c36f"
+  },
+  "archives": {
+    "candidate": {
+      "archive": {
+        "bytes": 168440,
+        "path": "/mnt/development/projects/worktrees/hanlin-editor-concurrency-three-corrections-c1f-20261129/docs/two-wave-integration/editor-concurrency-three-corrections-c1f-r1/candidate-packet.tar.gz",
+        "sha256": "22acf995b90d5b2653773e9e54070fc66b4200efa8a383659bd080bc0291ec21"
+      },
+      "inner": [
+        {
+          "bytes": 1369,
+          "path": "MANIFEST.json",
+          "sha256": "d672e64351d0b577a9097002e187380743ae77820b383a95c069a09c0842ac88"
+        },
+        {
+          "bytes": 1845,
+          "path": "external-evidence-bindings.json",
+          "sha256": "7a30915bd3399ed57d61affb30b654d2dd632def92fbbf341c411215c52a5ec5"
+        },
+        {
+          "bytes": 72396,
+          "path": "original-ui.swift.gz",
+          "sha256": "66450ffe769f9ebcd9c744097689680810636c4a11d06e1bf0f2cafa5da29933"
+        },
+        {
+          "bytes": 560,
+          "path": "preparation-stop-r1.json",
+          "sha256": "d48703f336c6d7ade7342aa4dbd629b7eac3f1b7fb401ec25454ca7519b7b331"
+        },
+        {
+          "bytes": 1637,
+          "path": "qualification.json",
+          "sha256": "765eea949adf49c0be5c98630f1936ea4e38dbaf74df1aa65c161e0af70e9a2e"
+        },
+        {
+          "bytes": 2275,
+          "path": "root-source-release.json",
+          "sha256": "ea4e17d0b35e410108573393c80ced5c60b64df318e39706c73c5d78843d5c50"
+        },
+        {
+          "bytes": 86459,
+          "path": "source-regions-and-inverses.json",
+          "sha256": "bab22038fc4e4d49407d9680cc8de1ff90653a30c55e3f459c2532b0fbc341a0"
+        },
+        {
+          "bytes": 3629,
+          "path": "source.patch",
+          "sha256": "f06a8717111fe440fd3f5b49f57367f0a23635a0208ce28c698e7f41373d7a1e"
+        },
+        {
+          "bytes": 383715,
+          "path": "source/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+          "sha256": "edee1d2eb76f76ad79cfe75a640e855ce84aeb49adfff01b650211497bb621a0"
+        }
+      ]
+    },
+    "compiler": {
+      "archive": {
+        "bytes": 140645,
+        "path": "/mnt/development/projects/worktrees/hanlin-editor-concurrency-three-corrections-c1f-20261129/docs/two-wave-integration/editor-concurrency-three-corrections-c1f-r1/compiler-packet.tar.gz",
+        "sha256": "0d0a388f47e316ed96ef000ae24886cece899afcac4278a1c48bd05771ea3028"
+      },
+      "inner": [
+        {
+          "bytes": 6167,
+          "path": "MANIFEST.json",
+          "sha256": "19a876465ea75858b80baa03f2b753e9216f424322f4c3705b9080d1be097618"
+        },
+        {
+          "bytes": 7856,
+          "path": "execution/admission.json",
+          "sha256": "a5d375a30b1446325163b6ce9de167fd56c5e993d7271feb3aa374cdd1328b13"
+        },
+        {
+          "bytes": 2951,
+          "path": "execution/launch.json",
+          "sha256": "a848d5389e13fbd6e819f52df2438e67a69923583085d7c488fec6b2e91bfaf7"
+        },
+        {
+          "bytes": 2409,
+          "path": "execution/receipt.json",
+          "sha256": "d7d617dd4b17301cfb7234e07516af46ad52fcc4af184c25a434c5e009c6c36f"
+        },
+        {
+          "bytes": 351,
+          "path": "execution/remaining-owned-source-processes.json",
+          "sha256": "dd0db8ac89e8f7d4b9ed247a82d53b7bb40bd2fe1fe5b64566352481de9e176f"
+        },
+        {
+          "bytes": 1327,
+          "path": "execution/source-after.json",
+          "sha256": "b9a278b4e7254fb6188329ad0b97232407c7d5cfb3462bbf3efa593ad04f8ffd"
+        },
+        {
+          "bytes": 273246,
+          "path": "execution/source-authorities/AI_HLY.xcodeproj/project.pbxproj",
+          "sha256": "d1545319d516eadd1898c53590c7412d3335097ba65c81354efaa478bfc2e1d8"
+        },
+        {
+          "bytes": 5513,
+          "path": "execution/source-authorities/AI_HLY.xcodeproj/xcshareddata/xcschemes/AI_HLY.xcscheme",
+          "sha256": "1a37dc5e015ee2e29e873f3e6d6035d6e933ec4eb27848c1263e51c9958af480"
+        },
+        {
+          "bytes": 3843,
+          "path": "execution/source-authorities/AI_HLY.xcodeproj/xcshareddata/xcschemes/HanlinMiniApps.xcscheme",
+          "sha256": "45badd3c80274ccba347b3a511b3a1f889b6a0e9e2adfa53198870cc79eaaad7"
+        },
+        {
+          "bytes": 25273,
+          "path": "execution/source-authorities/Scripts/CI/IntegrationValidation/project_graph.py",
+          "sha256": "b55b15a969fb438d32f78db491e65ea51d755019d3f2d563e61e1cffe9f9afbd"
+        },
+        {
+          "bytes": 4263,
+          "path": "execution/source-authorities/Scripts/ProductSplit/extension_inventory.py",
+          "sha256": "969011d17099fada7c7010528579ec8b3a256b8c7bb25fcfd609789e800068a8"
+        },
+        {
+          "bytes": 15644,
+          "path": "execution/source-authorities/Scripts/ProductSplit/verify_targets.py",
+          "sha256": "7d98c480a0a9866115527277abd093e897671705a6164e86b5952e00093c1602"
+        },
+        {
+          "bytes": 1327,
+          "path": "execution/source-before.json",
+          "sha256": "b9a278b4e7254fb6188329ad0b97232407c7d5cfb3462bbf3efa593ad04f8ffd"
+        },
+        {
+          "bytes": 383715,
+          "path": "execution/source/HanlinEntrypointSystemSurfaceUITests.swift",
+          "sha256": "edee1d2eb76f76ad79cfe75a640e855ce84aeb49adfff01b650211497bb621a0"
+        },
+        {
+          "bytes": 679,
+          "path": "execution/toolchain-before.json",
+          "sha256": "93b89016d1d078a043b7832273cdcfcff359047a5c61c8507005a3b30a237ab0"
+        },
+        {
+          "bytes": 5493,
+          "path": "execution/typecheck-controller.py",
+          "sha256": "dbc1ad2f0e6ceb549484ede9ccabd6e6a9b05800d63ae51245f5c38eaf9ca0da"
+        },
+        {
+          "bytes": 0,
+          "path": "execution/typecheck.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 0,
+          "path": "execution/typecheck.stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 940,
+          "path": "preparation/compiler-execution-intent.json",
+          "sha256": "76172136f8daa105e0d33b7b7063cc63c24ef35aed5844e8f0c74a373beaa89a"
+        },
+        {
+          "bytes": 3233,
+          "path": "preparation/compiler-launcher.py",
+          "sha256": "00dae124313d0b6f2e2c0870e66ad21ed982ecf8f7453490c89cfd0d5da0f6cc"
+        },
+        {
+          "bytes": 7242,
+          "path": "preparation/preparation.json",
+          "sha256": "efd18985e3dfe568d7ebe86176975af73653cc6e54b9f3344fddd584b09f22e0"
+        },
+        {
+          "bytes": 1981,
+          "path": "preparation/root-execution-review.json",
+          "sha256": "c244d61c0277d2e2e95a0945335505f9fea4cc978aeac7ab4a165583496696ce"
+        },
+        {
+          "bytes": 2275,
+          "path": "preparation/root-source-review.json",
+          "sha256": "ea4e17d0b35e410108573393c80ced5c60b64df318e39706c73c5d78843d5c50"
+        },
+        {
+          "bytes": 2232,
+          "path": "preparation/stage-prerequisite-clarification.json",
+          "sha256": "0bf6bc437b207db231770bb3b95d1ac5a450130fec44650ec1ea7f332e88b228"
+        },
+        {
+          "bytes": 1247,
+          "path": "reconciliation.json",
+          "sha256": "ea32a947a2677c04214aad4634afa07a949aa5c672960a5ecb7d0903138bbeae"
+        },
+        {
+          "bytes": 4654,
+          "path": "source-qualification/MANIFEST.json",
+          "sha256": "2090f8c4c9192ac5eefb43d84e20c8d918674b184d939c74fb0b3ba0ba862399"
+        },
+        {
+          "bytes": 9716,
+          "path": "source-qualification/admission-delta.json",
+          "sha256": "81150d2422510c7895e801d662dbfa06309d1826991fff0c7d2d8368ccc2bb41"
+        },
+        {
+          "bytes": 1152,
+          "path": "source-qualification/controller.patch",
+          "sha256": "5bcaad7457e16ae305eb43ccc41d83af75a810f9d2763fc7ee48e06afe94da80"
+        },
+        {
+          "bytes": 2049,
+          "path": "source-qualification/derivation.json",
+          "sha256": "7d02e4eeb070591b000f6b37f8a6c706e09c89b038a598b302b823522fc0a825"
+        },
+        {
+          "bytes": 2572,
+          "path": "source-qualification/mac-materialization-plan.json",
+          "sha256": "a8dfefb64b5f4aa51cc0e53cfb5ff57c120b4168ef722e9c4c463a109faae4d7"
+        },
+        {
+          "bytes": 1455,
+          "path": "source-qualification/qualification.json",
+          "sha256": "acb9f524ee5426852f08539b7bc37c1b0877e30606dcfe50ecd3b09f41b2457b"
+        },
+        {
+          "bytes": 13649,
+          "path": "source-qualification/source-input-bindings.json",
+          "sha256": "7afba24346b88679978ee989179c102d7c7450154f958972bd8ef018d1a88129"
+        }
+      ]
+    }
+  },
+  "compiler": {
+    "Xcode": "27.0",
+    "appBuild": "NOT_RUN",
+    "deadlineSeconds": 120,
+    "diagnosticBytes": 0,
+    "exit": 0,
+    "killGraceSeconds": [
+      5,
+      5
+    ],
+    "nativeTests": 0,
+    "seconds": 2.81933587504318,
+    "status": "TYPECHECK_PASS",
+    "wholeUITestBodies": 52
+  },
+  "compilerActualAttribution": "Reviewed edee candidate based on c1f, before the later source commit; exact seven input bytes and Git modes separately qualified to 9b492ff8.",
+  "helperChanges": [
+    "studioAssistanceCase: two exact Button queries become exact Link queries",
+    "configureConcurrencyShortcut: unique inputType row/Button Text for initial choice",
+    "studioFilesCase: unchanged Color Blue-to-Purple before unchanged Symbol star.fill"
+  ],
+  "native": 0,
+  "newCompilerInvocation": 0,
+  "originalTestBodiesPreserved": 52,
+  "payloads": [
+    {
+      "bytes": 168440,
+      "path": "candidate-packet.tar.gz",
+      "sha256": "22acf995b90d5b2653773e9e54070fc66b4200efa8a383659bd080bc0291ec21"
+    },
+    {
+      "bytes": 631,
+      "path": "compiler-git-qualification-MANIFEST.json",
+      "sha256": "4f3452ef502167634bf513be55e52112201b55f1ec117ae674e7fd6e4947f8fd"
+    },
+    {
+      "bytes": 7223,
+      "path": "compiler-git-qualification.json",
+      "sha256": "37990330ef43950a90f5ff6a2434ab4d9a3d08be720ff90a420aebe18a66832c"
+    },
+    {
+      "bytes": 140645,
+      "path": "compiler-packet.tar.gz",
+      "sha256": "0d0a388f47e316ed96ef000ae24886cece899afcac4278a1c48bd05771ea3028"
+    },
+    {
+      "bytes": 1823,
+      "path": "identity-read-preparation-stop-r1.json",
+      "sha256": "e6e6a93a75e2cf70b4c3605816598e549037bb36cb56854b3c755f7e5cbbb21a"
+    },
+    {
+      "bytes": 2232,
+      "path": "mac-stage-prerequisite-clarification.json",
+      "sha256": "0bf6bc437b207db231770bb3b95d1ac5a450130fec44650ec1ea7f332e88b228"
+    },
+    {
+      "bytes": 1849,
+      "path": "root-compiler-terminal-review.json",
+      "sha256": "d1fe3b7ae73eb8f979ec610be69e6adc6cddf272db7a69e0f917932bc893a854"
+    },
+    {
+      "bytes": 1928,
+      "path": "root-donor-release.json",
+      "sha256": "3903ba60c275ce8e998f24d0b5941a82b5c8b94d1baf90953bf0e4ee87b5c154"
+    },
+    {
+      "bytes": 4337,
+      "path": "source-commit-receipt.json",
+      "sha256": "ce9d5c817ae58815ec9b32a97bfede52b74330c4d5264de4ca8a4b46a8c9c128"
+    },
+    {
+      "bytes": 5176,
+      "path": "proof-staging-stop-r1.json",
+      "sha256": "735156880f4f90e6a50c510869d222c024b221da411568dc3e34d482ad252ebb"
+    }
+  ],
+  "priorFailures": "Original raw native failures and read-only preparation stop remain preserved. This proof does not claim hosted27.2 or corrected native acceptance.",
+  "proofStagingCorrection": "Exact two archives initially omitted by original Git ignore; guard stopped before commit. Original proof manifest preserved externally and correction evidence included.",
+  "publicRefsChanged": false,
+  "rootTerminalReview": {
+    "bytes": 1849,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-editor-concurrency-edee-terminal-review-r1/receipt.json",
+    "sha256": "d1fe3b7ae73eb8f979ec610be69e6adc6cddf272db7a69e0f917932bc893a854"
+  },
+  "schema": 1,
+  "sourceCommit": "9b492ff817bf7042787f71b13cafda6e92893158",
+  "sourceParent": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+  "sourceSHA256": "edee1d2eb76f76ad79cfe75a640e855ce84aeb49adfff01b650211497bb621a0",
+  "status": "REVIEWED_SOURCE_AND_ACTUAL_CANDIDATE_COMPILER_WITH_SEPARATE_GIT_QUALIFICATION"
+}

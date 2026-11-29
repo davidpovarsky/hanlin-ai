@@ -1,0 +1,40 @@
+{
+  "actualArgvAdmissionLaunchReceiptExact": true,
+  "actualCandidateAttribution": "REVIEWED_EDITOR_CONCURRENCY_edee1d2e_BASE_c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+  "actualCompilerReceipt": {
+    "bytes": 2409,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/editor-concurrency-edee-whole52-terminal-r1/execution/receipt.json",
+    "sha256": "d7d617dd4b17301cfb7234e07516af46ad52fcc4af184c25a434c5e009c6c36f"
+  },
+  "actualExit": 0,
+  "actualSeconds": 2.81933587504318,
+  "appBuilds": 0,
+  "atUTC": "2026-11-29T11:05:52.758873+00:00",
+  "diagnosticBytes": 0,
+  "inputSnapshotsBeforeAfterExact": true,
+  "laterActualGitInputsVerified": 7,
+  "laterExactGitSource": "9b492ff817bf7042787f71b13cafda6e92893158",
+  "localSimulatorSDK": "27.0",
+  "localXcode": "27.0 / 27A266a",
+  "nativeTests": 0,
+  "noRelabeledExecution": true,
+  "originalDeadlineSeconds": 120,
+  "originalStopGraceSeconds": [
+    5,
+    5
+  ],
+  "payloadsVerified": 31,
+  "permission": "W1 may seal compact proof child with this review and reuse actual compiler evidence once; no repeated compiler, hosted/native acceptance or publication is implied.",
+  "qualification": {
+    "bytes": 7223,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-editor-concurrency-edee-donor-seal-r1/compiler-git-qualification-r1/qualification.json",
+    "sha256": "37990330ef43950a90f5ff6a2434ab4d9a3d08be720ff90a420aebe18a66832c"
+  },
+  "schema": 1,
+  "status": "ACTUAL_WHOLE52_COMPILER_PASS_AND_SEVEN_INPUT_GIT_QUALIFICATION_REVIEWED",
+  "terminalManifest": {
+    "bytes": 6167,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/editor-concurrency-edee-whole52-terminal-r1/MANIFEST.json",
+    "sha256": "19a876465ea75858b80baa03f2b753e9216f424322f4c3705b9080d1be097618"
+  }
+}

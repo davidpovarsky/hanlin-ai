@@ -1,0 +1,45 @@
+{
+  "POST": 0,
+  "actualIgnoreRules": [
+    ".gitignore:152:*.gz\tdocs/two-wave-integration/editor-concurrency-three-corrections-c1f-r1/candidate-packet.tar.gz",
+    ".gitignore:152:*.gz\tdocs/two-wave-integration/editor-concurrency-three-corrections-c1f-r1/compiler-packet.tar.gz"
+  ],
+  "compiler": 0,
+  "correction": "Add only the two exact approved proof archives with command-scoped git add --force --sparse. No ignore/config/source change; original archive contents and manifest hashes remain unchanged.",
+  "firstTool": {
+    "_notice": "You have 18 unread SentinelX notification(s) (job results and/or announcements). Call notifications_check to read them.",
+    "cleanup": true,
+    "command": [
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_13e293b0f4d04732bce592b8683ba35e/script.py"
+    ],
+    "cwd": null,
+    "duration": 0.74,
+    "hub_request_id": "hreq_294b423ec8a64436",
+    "interpreter": "python3",
+    "ok": false,
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_13e293b0f4d04732bce592b8683ba35e/script.py\", line 83, in <module>\n    assert sorted(git(W,\"diff\",\"--cached\",\"--name-only\").decode().splitlines())==sorted(x[\"path\"] for x in payloads)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+    "returncode": 1,
+    "sudo": false
+  },
+  "missingExactly": [
+    "docs/two-wave-integration/editor-concurrency-three-corrections-c1f-r1/candidate-packet.tar.gz",
+    "docs/two-wave-integration/editor-concurrency-three-corrections-c1f-r1/compiler-packet.tar.gz"
+  ],
+  "native": 0,
+  "readOnlyDiagnosis": {
+    "cleanup": true,
+    "command": [
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_1de0c83b12084fc0ad5cdd2e08760f6d/script.py"
+    ],
+    "cwd": null,
+    "duration": 0.11,
+    "interpreter": "python3",
+    "ok": true,
+    "output": "{\"head\": {\"exit\": 0, \"stdout\": \"9b492ff817bf7042787f71b13cafda6e92893158\\n\", \"stderr\": \"\"}, \"cached\": {\"exit\": 0, \"stdout\": \"docs/two-wave-integration/editor-concurrency-three-corrections-c1f-r1/MANIFEST.json\\ndocs/two-wave-integration/editor-concurrency-three-corrections-c1f-r1/compiler-git-qualification-MANIFEST.json\\ndocs/two-wave-integration/editor-concurrency-three-corrections-c1f-r1/compiler-git-qualification.json\\ndocs/two-wave-integration/editor-concurrency-three-corrections-c1f-r1/identity-read-preparation-stop-r1.json\\ndocs/two-wave-integration/editor-concurrency-three-corrections-c1f-r1/mac-stage-prerequisite-clarification.json\\ndocs/two-wave-integration/editor-concurrency-three-corrections-c1f-r1/root-compiler-terminal-review.json\\ndocs/two-wave-integration/editor-concurrency-three-corrections-c1f-r1/root-donor-release.json\\ndocs/two-wave-integration/editor-concurrency-three-corrections-c1f-r1/source-commit-receipt.json\\n\", \"stderr\": \"\"}, \"status\": {\"exit\": 0, \"stdout\": \"A  docs/two-wave-integration/editor-concurrency-three-corrections-c1f-r1/MANIFEST.json\\nA  docs/two-wave-integration/editor-concurrency-three-corrections-c1f-r1/compiler-git-qualification-MANIFEST.json\\nA  docs/two-wave-integration/editor-concurrency-three-corrections-c1f-r1/compiler-git-qualification.json\\nA  docs/two-wave-integration/editor-concurrency-three-corrections-c1f-r1/identity-read-preparation-stop-r1.json\\nA  docs/two-wave-integration/editor-concurrency-three-corrections-c1f-r1/mac-stage-prerequisite-clarification.json\\nA  docs/two-wave-integration/editor-concurrency-three-corrections-c1f-r1/root-compiler-terminal-review.json\\nA  docs/two-wave-integration/editor-concurrency-three-corrections-c1f-r1/root-donor-release.json\\nA  docs/two-wave-integration/editor-concurrency-three-corrections-c1f-r1/source-commit-receipt.json\\n\", \"stderr\": \"\"}, \"physical\": [\"docs/two-wave-integration/editor-concurrency-three-corrections-c1f-r1/MANIFEST.json\", \"docs/two-wave-integration/editor-concurrency-three-corrections-c1f-r1/candidate-packet.tar.gz\", \"docs/two-wave-integration/editor-concurrency-three-corrections-c1f-r1/compiler-git-qualification-MANIFEST.json\", \"docs/two-wave-integration/editor-concurrency-three-corrections-c1f-r1/compiler-git-qualification.json\", \"docs/two-wave-integration/editor-concurrency-three-corrections-c1f-r1/compiler-packet.tar.gz\", \"docs/two-wave-integration/editor-concurrency-three-corrections-c1f-r1/identity-read-preparation-stop-r1.json\", \"docs/two-wave-integration/editor-concurrency-three-corrections-c1f-r1/mac-stage-prerequisite-clarification.json\", \"docs/two-wave-integration/editor-concurrency-three-corrections-c1f-r1/root-compiler-terminal-review.json\", \"docs/two-wave-integration/editor-concurrency-three-corrections-c1f-r1/root-donor-release.json\", \"docs/two-wave-integration/editor-concurrency-three-corrections-c1f-r1/source-commit-receipt.json\"], \"gitAttributes\": {\"exit\": 0, \"stdout\": \"\", \"stderr\": \"\"}, \"free\": 858583040}",
+    "returncode": 0,
+    "sudo": false
+  },
+  "status": "RETAINED_PROOF_STAGING_GUARD_STOP_NO_COMMIT"
+}

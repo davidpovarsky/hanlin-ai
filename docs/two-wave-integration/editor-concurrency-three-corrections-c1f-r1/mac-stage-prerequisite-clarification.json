@@ -1,0 +1,37 @@
+{
+  "GitMutations": 0,
+  "atUTC": "2026-11-29T10:43:17.129847+00:00",
+  "clarifiedPrerequisite": "The Mac stage attempt is terminal and no source stage or overlapping source mutation is active; successful staging is not required by this independent seven-copy compiler admission.",
+  "compilerInvocations": 0,
+  "currentMigrationSourceReferencedByControllerOrAdmission": false,
+  "freshMacTerminalAndNoOverlapCheck": "Required from sole Mac owner at materialization/execution boundary; this source-only clarification is not that live check.",
+  "independentSevenInputs": true,
+  "meaning": "Completion denotes terminality and absence of overlap, not successful c118 source staging.",
+  "nativeInvocations": 0,
+  "originalControllerAdmissionAndCapsUntouched": true,
+  "originalPlan": {
+    "bytes": 2572,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-editor-concurrency-edee-whole52-proposal-r1/mac-materialization-plan.json",
+    "sha256": "a8dfefb64b5f4aa51cc0e53cfb5ff57c120b4168ef722e9c4c463a109faae4d7"
+  },
+  "originalPrerequisite": "Mac source stage completed; no overlap",
+  "reportedPriorStageBoundary": "Mac owner reports R3 launcher terminal at capacity with controllerInvocations 0; no successful stage is claimed.",
+  "status": "SOURCE_ONLY_PREREQUISITE_CLARIFICATION",
+  "unchanged": {
+    "MANIFEST.json": {
+      "bytes": 4654,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-editor-concurrency-edee-whole52-proposal-r1/MANIFEST.json",
+      "sha256": "2090f8c4c9192ac5eefb43d84e20c8d918674b184d939c74fb0b3ba0ba862399"
+    },
+    "admission.json": {
+      "bytes": 7856,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-editor-concurrency-edee-whole52-proposal-r1/admission.json",
+      "sha256": "a5d375a30b1446325163b6ce9de167fd56c5e993d7271feb3aa374cdd1328b13"
+    },
+    "typecheck-controller.py": {
+      "bytes": 5493,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-editor-concurrency-edee-whole52-proposal-r1/typecheck-controller.py",
+      "sha256": "dbc1ad2f0e6ceb549484ede9ccabd6e6a9b05800d63ae51245f5c38eaf9ca0da"
+    }
+  }
+}

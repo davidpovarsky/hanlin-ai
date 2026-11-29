@@ -1,0 +1,142 @@
+{
+  "Xcode": "27.0 / 27A266a",
+  "actualCompilerSeconds": 2.81933587504318,
+  "actualCompilerSourceAttribution": "REVIEWED_EDITOR_CONCURRENCY_edee1d2e_BASE_c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+  "actualReceipt": {
+    "bytes": 2409,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/editor-concurrency-edee-whole52-terminal-r1/execution/receipt.json",
+    "sha256": "d7d617dd4b17301cfb7234e07516af46ad52fcc4af184c25a434c5e009c6c36f"
+  },
+  "actualReconciliation": {
+    "bytes": 1247,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/editor-concurrency-edee-whole52-terminal-r1/reconciliation.json",
+    "sha256": "ea32a947a2677c04214aad4634afa07a949aa5c672960a5ecb7d0903138bbeae"
+  },
+  "appBuilds": 0,
+  "atUTC": "2026-11-29T11:00:31.016124+00:00",
+  "attributionLimit": "Compiler ran the reviewed edee candidate before this Git commit. Exact seven-input equality qualifies the later source; no new execution is relabeled.",
+  "compilerTerminalManifest": {
+    "bytes": 6167,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/editor-concurrency-edee-whole52-terminal-r1/MANIFEST.json",
+    "sha256": "19a876465ea75858b80baa03f2b753e9216f424322f4c3705b9080d1be097618"
+  },
+  "diagnosticBytes": 0,
+  "exitCode": 0,
+  "inputs": [
+    {
+      "actualCompiledInput": {
+        "bytes": 383715,
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/editor-concurrency-edee-whole52-terminal-r1/execution/source/HanlinEntrypointSystemSurfaceUITests.swift",
+        "sha256": "edee1d2eb76f76ad79cfe75a640e855ce84aeb49adfff01b650211497bb621a0"
+      },
+      "blob": "aebfce5331e73274a85bbe04f375be668e35ec40",
+      "bytes": 383715,
+      "gitPath": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+      "gitSource": "9b492ff817bf7042787f71b13cafda6e92893158",
+      "mode": "100644",
+      "sha256": "edee1d2eb76f76ad79cfe75a640e855ce84aeb49adfff01b650211497bb621a0"
+    },
+    {
+      "actualCompiledInput": {
+        "bytes": 273246,
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/editor-concurrency-edee-whole52-terminal-r1/execution/source-authorities/AI_HLY.xcodeproj/project.pbxproj",
+        "sha256": "d1545319d516eadd1898c53590c7412d3335097ba65c81354efaa478bfc2e1d8"
+      },
+      "blob": "eca0f05f53e0f253154904efd4c1e350a34f00ec",
+      "bytes": 273246,
+      "gitPath": "AI_HLY.xcodeproj/project.pbxproj",
+      "gitSource": "9b492ff817bf7042787f71b13cafda6e92893158",
+      "mode": "100644",
+      "sha256": "d1545319d516eadd1898c53590c7412d3335097ba65c81354efaa478bfc2e1d8"
+    },
+    {
+      "actualCompiledInput": {
+        "bytes": 5513,
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/editor-concurrency-edee-whole52-terminal-r1/execution/source-authorities/AI_HLY.xcodeproj/xcshareddata/xcschemes/AI_HLY.xcscheme",
+        "sha256": "1a37dc5e015ee2e29e873f3e6d6035d6e933ec4eb27848c1263e51c9958af480"
+      },
+      "blob": "955191a3ac9879d198999af6cd4810518a10ec89",
+      "bytes": 5513,
+      "gitPath": "AI_HLY.xcodeproj/xcshareddata/xcschemes/AI_HLY.xcscheme",
+      "gitSource": "9b492ff817bf7042787f71b13cafda6e92893158",
+      "mode": "100644",
+      "sha256": "1a37dc5e015ee2e29e873f3e6d6035d6e933ec4eb27848c1263e51c9958af480"
+    },
+    {
+      "actualCompiledInput": {
+        "bytes": 3843,
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/editor-concurrency-edee-whole52-terminal-r1/execution/source-authorities/AI_HLY.xcodeproj/xcshareddata/xcschemes/HanlinMiniApps.xcscheme",
+        "sha256": "45badd3c80274ccba347b3a511b3a1f889b6a0e9e2adfa53198870cc79eaaad7"
+      },
+      "blob": "e4941679bbebe2411aed0e716b2d71f923a28d7b",
+      "bytes": 3843,
+      "gitPath": "AI_HLY.xcodeproj/xcshareddata/xcschemes/HanlinMiniApps.xcscheme",
+      "gitSource": "9b492ff817bf7042787f71b13cafda6e92893158",
+      "mode": "100644",
+      "sha256": "45badd3c80274ccba347b3a511b3a1f889b6a0e9e2adfa53198870cc79eaaad7"
+    },
+    {
+      "actualCompiledInput": {
+        "bytes": 25273,
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/editor-concurrency-edee-whole52-terminal-r1/execution/source-authorities/Scripts/CI/IntegrationValidation/project_graph.py",
+        "sha256": "b55b15a969fb438d32f78db491e65ea51d755019d3f2d563e61e1cffe9f9afbd"
+      },
+      "blob": "b55c8ad18015700b6b866657938219c67203ba49",
+      "bytes": 25273,
+      "gitPath": "Scripts/CI/IntegrationValidation/project_graph.py",
+      "gitSource": "9b492ff817bf7042787f71b13cafda6e92893158",
+      "mode": "100644",
+      "sha256": "b55b15a969fb438d32f78db491e65ea51d755019d3f2d563e61e1cffe9f9afbd"
+    },
+    {
+      "actualCompiledInput": {
+        "bytes": 4263,
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/editor-concurrency-edee-whole52-terminal-r1/execution/source-authorities/Scripts/ProductSplit/extension_inventory.py",
+        "sha256": "969011d17099fada7c7010528579ec8b3a256b8c7bb25fcfd609789e800068a8"
+      },
+      "blob": "c9d999f03373778da87bf19f28df5ca5428f2426",
+      "bytes": 4263,
+      "gitPath": "Scripts/ProductSplit/extension_inventory.py",
+      "gitSource": "9b492ff817bf7042787f71b13cafda6e92893158",
+      "mode": "100644",
+      "sha256": "969011d17099fada7c7010528579ec8b3a256b8c7bb25fcfd609789e800068a8"
+    },
+    {
+      "actualCompiledInput": {
+        "bytes": 15644,
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/editor-concurrency-edee-whole52-terminal-r1/execution/source-authorities/Scripts/ProductSplit/verify_targets.py",
+        "sha256": "7d98c480a0a9866115527277abd093e897671705a6164e86b5952e00093c1602"
+      },
+      "blob": "680c81e83af645a3d4bf9fca5504c7dcaf8b149a",
+      "bytes": 15644,
+      "gitPath": "Scripts/ProductSplit/verify_targets.py",
+      "gitSource": "9b492ff817bf7042787f71b13cafda6e92893158",
+      "mode": "100644",
+      "sha256": "7d98c480a0a9866115527277abd093e897671705a6164e86b5952e00093c1602"
+    }
+  ],
+  "laterQualifiedSource": "9b492ff817bf7042787f71b13cafda6e92893158",
+  "nativeTests": 0,
+  "newCompilerInvocations": 0,
+  "originalDeadlineSeconds": 120,
+  "payloadModesChecked": true,
+  "payloadsRehashed": 31,
+  "simulatorSDK": "27.0",
+  "sourceAfter": {
+    "bytes": 1327,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/editor-concurrency-edee-whole52-terminal-r1/execution/source-after.json",
+    "sha256": "b9a278b4e7254fb6188329ad0b97232407c7d5cfb3462bbf3efa593ad04f8ffd"
+  },
+  "sourceBefore": {
+    "bytes": 1327,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/editor-concurrency-edee-whole52-terminal-r1/execution/source-before.json",
+    "sha256": "b9a278b4e7254fb6188329ad0b97232407c7d5cfb3462bbf3efa593ad04f8ffd"
+  },
+  "sourceBeforeAfterExact": true,
+  "sourceParent": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+  "status": "SEVEN_ACTUAL_COMPILER_INPUTS_MATCH_LATER_GIT_SOURCE",
+  "stopGraceSeconds": [
+    5,
+    5
+  ]
+}
