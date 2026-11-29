@@ -5782,6 +5782,7 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
                 let targetExists = control.exists
                 if targetExists && control.isHittable { break }
                 var targetIsWhollyAboveViewport = false
+                var boundedVerticalOffset: CGFloat?
                 if targetExists {
                     let targetFrame = control.frame
                     let viewportFrame = viewport.frame
@@ -5791,12 +5792,26 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
                     let viewportIsFinite = [viewportFrame.minX, viewportFrame.minY,
                         viewportFrame.maxX, viewportFrame.maxY,
                         viewportFrame.width, viewportFrame.height].allSatisfy { $0.isFinite }
-                    targetIsWhollyAboveViewport = targetIsFinite && viewportIsFinite &&
+                    let framesAreUsable = targetIsFinite && viewportIsFinite &&
                         targetFrame.width > 0 && targetFrame.height > 0 &&
-                        viewportFrame.width > 0 && viewportFrame.height > 0 &&
+                        viewportFrame.width > 0 && viewportFrame.height > 0
+                    targetIsWhollyAboveViewport = framesAreUsable &&
                         targetFrame.maxY <= viewportFrame.minY
+                    if framesAreUsable {
+                        let targetOffset = targetFrame.midY - viewportFrame.midY
+                        let maximumOffset = viewportFrame.height / 2
+                        if targetOffset.isFinite && maximumOffset.isFinite &&
+                            maximumOffset > 0 && targetOffset != 0 {
+                            boundedVerticalOffset = min(max(targetOffset, -maximumOffset), maximumOffset)
+                        }
+                    }
                 }
-                if targetIsWhollyAboveViewport {
+                if let offset = boundedVerticalOffset {
+                    let center = viewport.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+                    let start = center.withOffset(CGVector(dx: 0, dy: offset / 2))
+                    let end = center.withOffset(CGVector(dx: 0, dy: -offset / 2))
+                    start.press(forDuration: 0.1, thenDragTo: end)
+                } else if targetIsWhollyAboveViewport {
                     viewport.swipeDown()
                 } else {
                     viewport.swipeUp()
