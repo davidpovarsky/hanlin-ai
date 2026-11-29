@@ -1,104 +1,184 @@
+#if os(macOS)
 import Foundation
+import Network
 import HanlinScriptContracts
-import HanlinScriptExtensions
 import HanlinWidgetCompiler
+@testable import HanlinScriptExtensions
+@testable import HanlinScriptWidgetOriginal
 import Testing
 
-#if os(macOS)
-/// Real loopback transport with observable arrival and disconnection. The
-/// harness deadline only prevents a broken regression from stranding a test.
-final class ScriptWidgetTransportTestServer: @unchecked Sendable {
+private typealias CurrentExecutionControl = HanlinScriptWidgetOriginal.HanlinScriptWidgetExecutionControl
+
+/// Original real CONNECT transport. The runtime still validates the public
+/// request URL, original timeout/byte/query limits and actual cancellation.
+private final class ScriptWidgetTransportTestServer: @unchecked Sendable {
     let root: URL
-    let base: String
     private let process: Process
+    private let port: UInt16
+
+    static func start() async throws -> ScriptWidgetTransportTestServer {
+        try await withCheckedThrowingContinuation {
+            (continuation: CheckedContinuation<ScriptWidgetTransportTestServer, Error>) in
+            DispatchQueue.global().async {
+                do { continuation.resume(returning: try ScriptWidgetTransportTestServer()) }
+                catch { continuation.resume(throwing: error) }
+            }
+        }
+    }
 
     init() throws {
-        let root = FileManager.default.temporaryDirectory.appending(path: "Hanlin-Transport-\(UUID().uuidString)", directoryHint: .isDirectory)
+        let root = FileManager.default.temporaryDirectory.appending(
+            path: "Hanlin-Current-Lifetime-Transport-" + UUID().uuidString, directoryHint: .isDirectory)
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         let process = Process()
         process.executableURL = URL(fileURLWithPath: "/usr/bin/env")
         process.arguments = ["python3", "-u", "-c", #"""
-            import http.server, json, pathlib, socket, sys, time
+            import faulthandler, sys
+            print('Lifetime HTTP python-entered', flush=True)
+            faulthandler.dump_traceback_later(4, file=sys.stderr)
+            import http.server, pathlib, socket, sys, time, urllib.parse
+            print('Lifetime HTTP imports-ready', flush=True)
             root = pathlib.Path(sys.argv[1])
             class Handler(http.server.BaseHTTPRequestHandler):
+                protocol_version = 'HTTP/1.1'
                 def log_message(self, *args): pass
-                def handle_request(self):
-                    if self.path.startswith('/signal/'):
-                        (root / ('started-' + self.path.rsplit('/', 1)[1])).touch()
-                    if self.path.startswith('/hold/'):
-                        name = self.path.rsplit('/', 1)[1]
-                        (root / ('started-' + name)).touch()
+                def do_CONNECT(self):
+                    if self.path != 'transport.hanlin.invalid:80':
+                        self.send_error(403); return
+                    self.tunnel_authority = self.path
+                    self.send_response(200, 'Connection Established')
+                    self.end_headers()
+                    self.close_connection = False
+                def do_GET(self):
+                    path = urllib.parse.urlsplit(self.path).path
+                    allowed = {'/long', '/hold/deadline', '/hold/task', '/signal/queued', '/signal/loop'}
+                    if getattr(self, 'tunnel_authority', None) != 'transport.hanlin.invalid:80' or path not in allowed:
+                        self.send_error(403); return
+                    name = path.rsplit('/', 1)[1]
+                    if path == '/hold/task':
+                        if self.headers.get('X-Widget-Staged') != 'true':
+                            self.send_error(409); return
+                        (root / 'staged-task').touch()
+                    (root / ('started-' + name)).touch()
+                    if path.startswith('/hold/'):
                         self.connection.settimeout(0.05)
                         end = time.monotonic() + 10
                         while time.monotonic() < end:
                             try:
                                 if not self.connection.recv(1, socket.MSG_PEEK):
-                                    (root / ('cancelled-' + name)).touch()
-                                    return
+                                    (root / ('cancelled-' + name)).touch(); return
                             except socket.timeout: pass
                             except (BrokenPipeError, ConnectionResetError):
-                                (root / ('cancelled-' + name)).touch()
-                                return
-                        self.connection.settimeout(None)
-                    if self.path == '/slow': time.sleep(0.5)
-                    if self.path == '/long': time.sleep(5.25)
-                    if self.path == '/parallel': time.sleep(0.15)
-                    if self.path == '/redirect':
-                        self.send_response(302); self.send_header('Location', 'file:///etc/hosts'); self.end_headers(); return
-                    body = self.rfile.read(int(self.headers.get('Content-Length', '0'))).decode()
-                    if self.path == '/large': data = b'R' * (2*1024*1024+1)
-                    elif self.path == '/binary': data = bytes([0, 127, 255])
-                    else: data = json.dumps({'method': self.command, 'body': body, 'header': self.headers.get('X-Widget'), 'type': self.headers.get('Content-Type')}).encode()
-                    self.send_response(503 if self.path == '/status' else 200)
-                    self.send_header('Content-Type', 'application/json'); self.send_header('Retry-After', '3'); self.send_header('Content-Length', str(len(data))); self.end_headers()
-                    try: self.wfile.write(data)
-                    except (BrokenPipeError, ConnectionResetError): pass
-                do_GET = do_POST = do_PUT = do_PATCH = do_DELETE = handle_request
+                                (root / ('cancelled-' + name)).touch(); return
+                        self.send_error(504); return
+                    if path == '/long':
+                        started = time.monotonic()
+                        time.sleep(5.25)
+                        (root / 'elapsed-long').write_text(str(time.monotonic() - started))
+                    data = b'{"transport":"verified"}'
+                    self.send_response(200)
+                    self.send_header('Content-Type', 'application/json')
+                    self.send_header('Content-Length', str(len(data)))
+                    self.end_headers()
+                    try:
+                        self.wfile.write(data)
+                        self.wfile.flush()
+                        (root / ('completed-' + name)).touch()
+                    except (BrokenPipeError, ConnectionResetError):
+                        (root / ('cancelled-' + name)).touch()
+            print('Lifetime HTTP listener-bind-started', flush=True)
             server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+            print('Lifetime HTTP listener-bound', flush=True)
             (root / 'port').write_text(str(server.server_port))
+            faulthandler.cancel_dump_traceback_later()
+            print('Lifetime HTTP port-published', flush=True)
             server.serve_forever()
             """#, root.path]
-        process.standardOutput = FileHandle.nullDevice
-        process.standardError = FileHandle.nullDevice
+        let stdoutFile = root.appending(path: "server.stdout")
+        let stderrFile = root.appending(path: "server.stderr")
+        try Data().write(to: stdoutFile)
+        try Data().write(to: stderrFile)
+        let serverOutput = try FileHandle(forWritingTo: stdoutFile)
+        let serverError = try FileHandle(forWritingTo: stderrFile)
+        defer { try? serverOutput.close(); try? serverError.close() }
+        process.standardOutput = serverOutput
+        process.standardError = serverError
+        let startupStarted = ContinuousClock.now
+        var launched = false
         do {
             try process.run()
+            launched = true
+            print("Lifetime HTTP startup launched pid=\(process.processIdentifier)")
             let portFile = root.appending(path: "port")
             let deadline = ContinuousClock.now.advanced(by: .seconds(5))
-            while !FileManager.default.fileExists(atPath: portFile.path), process.isRunning, ContinuousClock.now < deadline {
+            while !FileManager.default.fileExists(atPath: portFile.path),
+                  process.isRunning, ContinuousClock.now < deadline {
                 Thread.sleep(forTimeInterval: 0.01)
             }
-            let port = try String(contentsOf: portFile, encoding: .utf8)
-            self.base = "http://127.0.0.1:\(port)"
+            let text = try String(contentsOf: portFile, encoding: .utf8)
+            self.port = try #require(UInt16(text))
             self.root = root
             self.process = process
         } catch {
-            if process.isRunning { process.terminate(); process.waitUntilExit() }
-            try? FileManager.default.removeItem(at: root)
+            let runningBeforeCleanup = process.isRunning
+            if launched {
+                if runningBeforeCleanup { process.terminate() }
+                process.waitUntilExit()
+            }
+            let terminal = launched
+                ? "status=\(process.terminationStatus) reason=\(process.terminationReason.rawValue)"
+                : "not launched"
+            print("Lifetime HTTP startup failed: \(error); elapsed=\(startupStarted.duration(to: .now)); runningBeforeCleanup=\(runningBeforeCleanup); \(terminal); original files retained at \(root.path)")
+            for outputFile in [stdoutFile, stderrFile] {
+                if let input = try? FileHandle(forReadingFrom: outputFile) {
+                    defer { try? input.close() }
+                    let prefix = (try? input.read(upToCount: 8192)) ?? Data()
+                    print("Lifetime HTTP \(outputFile.lastPathComponent) (at most 8192 original bytes):\n\(String(decoding: prefix, as: UTF8.self))")
+                }
+            }
             throw error
+        }
+    }
+
+    /// The original prepare call creates its session synchronously on this
+    /// thread. Only DEBUG initialization reads this scoped transport override.
+    /// No URLSession swizzle, global proxy setting or synthetic response is used.
+    func withPreparationTransport<Value>(_ operation: () throws -> Value) throws -> Value {
+        let origin = Thread.current
+        let dictionary = origin.threadDictionary
+        let key = "HanlinScriptWidgetOriginal.fetchManagerForTesting"
+        guard dictionary[key] == nil else {
+            throw HanlinScriptWidgetError("A transport test binding already exists on this thread")
+        }
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.proxyConfigurations = [ProxyConfiguration(httpCONNECTProxy:
+            .hostPort(host: "127.0.0.1", port: try #require(NWEndpoint.Port(rawValue: port))))]
+        dictionary[key] = HanlinScriptWidgetOriginal.ScriptWidgetFetchManager(configuration: configuration)
+        defer {
+            dictionary.removeObject(forKey: key)
+            #expect(Thread.current === origin, "Synchronous preparation changed its transport owner thread")
+            #expect(dictionary[key] == nil, "The scoped transport binding leaked past preparation")
+        }
+        return try operation()
+    }
+
+    func hasEvent(_ name: String) -> Bool {
+        FileManager.default.fileExists(atPath: root.appending(path: name).path)
+    }
+
+    func requireEvent(_ name: String) async throws {
+        let deadline = ContinuousClock.now.advanced(by: .seconds(3))
+        while !FileManager.default.fileExists(atPath: root.appending(path: name).path) {
+            guard ContinuousClock.now < deadline else {
+                throw HanlinScriptWidgetError("The real transport did not record " + name)
+            }
+            try await Task.sleep(for: .milliseconds(10))
         }
     }
 
     deinit {
         if process.isRunning { process.terminate(); process.waitUntilExit() }
         try? FileManager.default.removeItem(at: root)
-    }
-
-    func program(_ source: String) -> HanlinWidgetProgram {
-        .init(engine: .scriptwidget,
-            sourceSHA256: String(repeating: "a", count: 64), compilerSHA256: String(repeating: "b", count: 64),
-            javaScript: "async function $main() { const base = '\(base)'; \(source); $render(ScriptWidget.createElement('text', {}, 'Transport verified')); }",
-            actions: [], families: ["systemMedium"])
-    }
-
-    func waitForEvent(_ event: String) async throws {
-        let deadline = ContinuousClock.now.advanced(by: .seconds(3))
-        while !FileManager.default.fileExists(atPath: root.appending(path: event).path) {
-            guard ContinuousClock.now < deadline else {
-                throw NSError(domain: "ScriptWidgetTransportTest", code: 1,
-                    userInfo: [NSLocalizedDescriptionKey: "Transport event was not observed: \(event)"])
-            }
-            try await Task.sleep(for: .milliseconds(10))
-        }
     }
 }
 
@@ -110,7 +190,11 @@ private struct ScriptWidgetCancellationFixture: Sendable {
         let store = HanlinScriptExtensionStore(root: server.root.appending(path: "store", directoryHint: .isDirectory))
         let identity = HanlinScriptExtensionIdentity(installedPackageID: try .init(validating: "installed.cancellation"),
             packageID: try .init(validating: "package.cancellation"), generation: 1, entrypointID: "widget")
-        let program = server.program(source)
+        // Use the genuine compiler-produced entry point and execution guards.
+        // The public preparation path supplies the original action/error ABI.
+        let program = try HanlinWidgetCompiler.preparePresentation(
+            .init(engine: .scriptwidget, sourcePath: "native/lifetime.tsx", sourceFormat: "tsx"),
+            files: ["native/lifetime.tsx": Data(source.utf8)])
         let artifact = try store.storeArtifact(data: JSONEncoder().encode(program), installedPackageID: identity.installedPackageID, generation: 1)
         let widget = HanlinScriptWidgetSnapshot(identity: identity, displayName: "Cancellation",
             validUntil: .distantFuture, engine: .scriptwidget,
@@ -120,122 +204,201 @@ private struct ScriptWidgetCancellationFixture: Sendable {
         self.entityID = try #require(try store.load()?.widgetInstances.first?.entityID)
         self.store = store
     }
+
+    func prepare(server: ScriptWidgetTransportTestServer, control: CurrentExecutionControl) throws -> HanlinPreparedWidget {
+        try server.withPreparationTransport {
+            HanlinWidgetPreparation.prepare(store: store, entityID: entityID,
+                family: "systemMedium", executionControl: control)
+        }
+    }
 }
 
-extension HanlinDualWidgetEnginesTests {
-    @Test func scriptWidgetDefaultLifetimeAllowsHTTPBeyondFiveSeconds() throws {
-        let server = try ScriptWidgetTransportTestServer()
-        let result = try HanlinScriptWidgetRuntime.shared.run(
-            program: server.program("""
-                if ($runtime.limits.executionMilliseconds !== null || $runtime.limits.systemDataQueries !== null) throw Error('Runtime advertises a host ceiling');
-                await $fetch(base + '/long'); $storage.set('completed', true);
-                """),
-            values: [:], environment: [:])
-        #expect(result.values["completed"] == .bool(true))
-        #expect(result.node.children == [.value(.string("Transport verified"))])
+/// Five original lifetime obligations, adapted to the current bounded network
+/// contract. Every widget executes through the real preparation/store path.
+@Suite("Current ScriptWidget preparation lifetime", .serialized)
+struct HanlinScriptWidgetExecutionLifetimeTests {
+    @Test func scriptWidgetDefaultLifetimeAllowsHTTPBeyondFiveSeconds() async throws {
+        let server = try await ScriptWidgetTransportTestServer.start()
+        let fixture = try ScriptWidgetCancellationFixture(server: server, source: """
+            export default async function render() {
+              if ($runtime.limits.executionMilliseconds !== null) throw Error('Unexpected execution deadline');
+              if ($runtime.limits.systemDataQueries !== 8) throw Error('The existing query limit changed');
+              await $http.get('http://transport.hanlin.invalid/long', {timeoutInterval: 10});
+              $storage.set('completed', true);
+              $render(<text>Transport verified</text>);
+            }
+            """)
+        #expect(HanlinScriptWidgetOriginal.ScriptWidgetFetchPolicy.normalizedTimeout(nil) == 5)
+        #expect(HanlinScriptWidgetOriginal.ScriptWidgetFetchPolicy.normalizedTimeout(0) == 1)
+        #expect(HanlinScriptWidgetOriginal.ScriptWidgetFetchPolicy.normalizedTimeout(20) == 10)
+        #expect(HanlinScriptWidgetOriginal.ScriptWidgetFetchPolicy.validationError(
+            for: try #require(URL(string: "http://127.0.0.1/long"))) != nil)
+        #expect(HanlinScriptWidgetOriginal.ScriptWidgetFetchPolicy.validationError(
+            for: try #require(URL(string: "http://transport.hanlin.invalid/long"))) == nil)
+        let control = CurrentExecutionControl()
+        let cleanup = cleanupTask(control)
+        defer { cleanup.cancel(); control.cancel() }
+        let started = ContinuousClock.now
+        let prepared = try await control.perform { try fixture.prepare(server: server, control: control) }
+        #expect(control.deadline == nil)
+        #expect(started.duration(to: .now) >= .seconds(5))
+        try await server.requireEvent("started-long")
+        try await server.requireEvent("completed-long")
+        let elapsedText = try String(contentsOf: server.root.appending(path: "elapsed-long"), encoding: .utf8)
+        let elapsed = try #require(Double(elapsedText))
+        #expect(elapsed >= 5)
+        guard case let .scriptwidget(node, _) = prepared else {
+            Issue.record("The real request did not produce a prepared native widget: \(prepared)")
+            return
+        }
+        #expect(node.children == [.value(.string("Transport verified"))])
+        let snapshot = try #require(try fixture.store.load())
+        #expect(snapshot.widgetStates.count == 1)
+        #expect(snapshot.widgetStates.first?.values["completed"] == .bool(true))
+        #expect(snapshot.widgetLastSuccessfulRenders.count == 1)
     }
 
     @Test func scriptWidgetCallerDeadlineCancelsRealTransport() async throws {
-        let server = try ScriptWidgetTransportTestServer()
-        let control = HanlinScriptWidgetExecutionControl(deadline: .now.advanced(by: .seconds(1)))
-        defer { control.cancel() }
-        let program = server.program("await $fetch(base + '/hold/deadline');")
-        do {
-            _ = try await control.perform {
-                try HanlinScriptWidgetRuntime.shared.run(program: program, values: [:], environment: [:], executionControl: control)
+        let server = try await ScriptWidgetTransportTestServer.start()
+        let fixture = try ScriptWidgetCancellationFixture(server: server, source: """
+            export default async function render() {
+              await $http.get('http://transport.hanlin.invalid/hold/deadline', {timeoutInterval: 10});
+              $render(<text>Unexpected completion</text>);
             }
+            """)
+        let control = CurrentExecutionControl(deadline: .now.advanced(by: .seconds(1)))
+        let cleanup = cleanupTask(control)
+        defer { cleanup.cancel(); control.cancel() }
+        do {
+            _ = try await control.perform { try fixture.prepare(server: server, control: control) }
             Issue.record("A caller deadline completed pending HTTP")
-        } catch let reason as HanlinScriptWidgetExecutionControl.Interruption {
+        } catch let reason as CurrentExecutionControl.Interruption {
             #expect(reason == .deadlineExceeded)
         }
-        try await server.waitForEvent("started-deadline")
-        try await server.waitForEvent("cancelled-deadline")
+        try await server.requireEvent("started-deadline")
+        try await server.requireEvent("cancelled-deadline")
+        #expect(try fixture.store.load()?.widgetStates.isEmpty == true)
     }
 
     @Test func scriptWidgetTaskCancellationStopsTransportWithoutCommittingStorage() async throws {
-        let server = try ScriptWidgetTransportTestServer()
-        let fixture = try ScriptWidgetCancellationFixture(server: server,
-            source: "$storage.set('staged', true); await $fetch(base + '/hold/task');")
-        let control = HanlinScriptWidgetExecutionControl()
-        let worker = Task {
-            try await control.perform {
-                HanlinWidgetPreparation.prepare(store: fixture.store, entityID: fixture.entityID,
-                    family: "systemMedium", executionControl: control)
+        let server = try await ScriptWidgetTransportTestServer.start()
+        let fixture = try ScriptWidgetCancellationFixture(server: server, source: """
+            export default async function render() {
+              $storage.set('staged', true);
+              if ($storage.get('staged') !== true) throw Error('Storage was not staged');
+              await $http.get('http://transport.hanlin.invalid/hold/task', {
+                timeoutInterval: 10, headers: {'X-Widget-Staged': String($storage.get('staged'))}
+              });
+              $render(<text>Unexpected completion</text>);
             }
+            """)
+        #expect(try fixture.store.load()?.widgetStates.isEmpty == true)
+        let control = CurrentExecutionControl()
+        let cleanupSignal = DispatchSemaphore(value: 0)
+        let cleanupDidFire: @Sendable () -> Bool = {
+            cleanupSignal.wait(timeout: .now()) == .success
         }
-        do { try await server.waitForEvent("started-task") }
-        catch { control.cancel(); _ = try? await worker.value; throw error }
+        let cleanup = cleanupTask(control, fired: cleanupSignal)
+        defer { cleanup.cancel(); control.cancel() }
+        let worker = Task {
+            try await control.perform { try fixture.prepare(server: server, control: control) }
+        }
+        do {
+            try await server.requireEvent("staged-task")
+            try await server.requireEvent("started-task")
+        } catch {
+            worker.cancel()
+            _ = try? await worker.value
+            throw error
+        }
+        let cancelledAt = ContinuousClock.now
         worker.cancel()
         do {
             _ = try await worker.value
             Issue.record("Cancelled owner returned a prepared widget")
-        } catch let reason as HanlinScriptWidgetExecutionControl.Interruption {
+        } catch let reason as CurrentExecutionControl.Interruption {
             #expect(reason == .cancelled)
         }
-        try await server.waitForEvent("cancelled-task")
-        #expect(try fixture.store.load()?.widgetStates.isEmpty == true,
-            "Cancelled execution committed staged script storage")
+        #expect(!cleanupDidFire(), "Emergency cleanup cannot satisfy caller-task cancellation")
+        #expect(cancelledAt.duration(to: .now) < .seconds(3),
+            "The request must close on caller cancellation, before its ten-second transport timeout")
+        try await server.requireEvent("cancelled-task")
+        let snapshot = try #require(try fixture.store.load())
+        #expect(snapshot.widgetStates.isEmpty, "Cancelled execution committed staged script storage")
+        #expect(snapshot.widgetLastSuccessfulRenders.isEmpty, "Cancelled execution published a prepared render")
     }
 
     @Test func scriptWidgetCancellationRejectsQueuedPreparationBeforeSideEffects() async throws {
-        let server = try ScriptWidgetTransportTestServer()
-        let fixture = try ScriptWidgetCancellationFixture(server: server,
-            source: "$storage.set('staged', true); await $fetch(base + '/signal/queued');")
-        let control = HanlinScriptWidgetExecutionControl()
+        let server = try await ScriptWidgetTransportTestServer.start()
+        let fixture = try ScriptWidgetCancellationFixture(server: server, source: """
+            export default async function render() {
+              $storage.set('staged', true);
+              await $http.get('http://transport.hanlin.invalid/signal/queued', {timeoutInterval: 10});
+              $render(<text>Unexpected completion</text>);
+            }
+            """)
+        let control = CurrentExecutionControl()
+        defer { control.cancel() }
         let queued = DispatchSemaphore(value: 0), release = DispatchSemaphore(value: 0)
         let worker = Task {
             try await control.perform {
                 queued.signal()
                 release.wait()
-                return HanlinWidgetPreparation.prepare(store: fixture.store, entityID: fixture.entityID,
-                    family: "systemMedium", executionControl: control)
+                return try fixture.prepare(server: server, control: control)
             }
         }
-        // A worker is waiting for its owner to release queued work. Cancelling
-        // that owner must still be observed at the synchronous preparation boundary.
-        let admitted = await Task.detached { queued.wait(timeout: .now() + 3) == .success }.value
+        let admitted: Bool = await withCheckedContinuation { continuation in
+            DispatchQueue.global().async {
+                continuation.resume(returning: queued.wait(timeout: .now() + 3) == .success)
+            }
+        }
         #expect(admitted, "Preparation worker did not enter the queue")
         worker.cancel()
         release.signal()
         do {
             _ = try await worker.value
             Issue.record("Cancelled queued preparation ran")
-        } catch let reason as HanlinScriptWidgetExecutionControl.Interruption {
+        } catch let reason as CurrentExecutionControl.Interruption {
             #expect(reason == .cancelled)
         }
         #expect(try fixture.store.load()?.widgetStates.isEmpty == true)
-        #expect(!FileManager.default.fileExists(atPath: server.root.appending(path: "started-queued").path))
+        #expect(!server.hasEvent("started-queued"))
+        #expect(!FileManager.default.fileExists(
+            atPath: fixture.store.root.appendingPathComponent("ScriptWidgetOriginal/v1").path))
     }
 
     @Test func scriptWidgetDeadlineInterruptsCompilerGuardedSynchronousLoop() async throws {
-        let server = try ScriptWidgetTransportTestServer()
-        let source = """
+        let server = try await ScriptWidgetTransportTestServer.start()
+        let fixture = try ScriptWidgetCancellationFixture(server: server, source: """
             export default function render() {
-              $http.get('\(server.base)/signal/loop').then(function () {}, function () {});
+              $http.get('http://transport.hanlin.invalid/signal/loop', {timeoutInterval: 10})
+                .then(function () {}, function () {});
               try { while (true) {} }
               catch (_) { while (true) {} }
             }
-            """
-        let program = try HanlinWidgetCompiler.preparePresentation(
-            .init(engine: .scriptwidget, sourcePath: "native/loop.tsx", sourceFormat: "tsx"),
-            files: ["native/loop.tsx": Data(source.utf8)])
-        let control = HanlinScriptWidgetExecutionControl(deadline: .now.advanced(by: .milliseconds(500)))
-        // An independent test cleanup prevents a broken deadline scheduler from
-        // stranding the suite. It produces .cancelled, which cannot pass this test.
-        let cleanup = Task.detached {
-            do { try await Task.sleep(for: .seconds(3)) } catch { return }
-            control.cancel()
-        }
+            """)
+        let control = CurrentExecutionControl(deadline: .now.advanced(by: .milliseconds(500)))
+        // Independent cleanup emits cancelled, which cannot pass deadlineExceeded.
+        let cleanup = cleanupTask(control, delay: .seconds(3))
         defer { cleanup.cancel(); control.cancel() }
         do {
-            _ = try await control.perform {
-                try HanlinScriptWidgetRuntime.shared.run(program: program, values: [:], environment: [:], executionControl: control)
-            }
+            _ = try await control.perform { try fixture.prepare(server: server, control: control) }
             Issue.record("An infinite guarded loop completed")
-        } catch let reason as HanlinScriptWidgetExecutionControl.Interruption {
+        } catch let reason as CurrentExecutionControl.Interruption {
             #expect(reason == .deadlineExceeded)
         }
-        try await server.waitForEvent("started-loop")
+        try await server.requireEvent("started-loop")
+        #expect(try fixture.store.load()?.widgetStates.isEmpty == true)
+    }
+
+    private func cleanupTask(_ control: CurrentExecutionControl,
+                             fired: DispatchSemaphore? = nil,
+                             delay: Duration = .seconds(15)) -> Task<Void, Never> {
+        Task.detached {
+            do { try await Task.sleep(for: delay) } catch { return }
+            fired?.signal()
+            control.cancel()
+        }
     }
 }
 #endif

@@ -2350,9 +2350,9 @@
       "upstream": "Shared/ScriptWidgetRuntime/Widget/Runtime/ScriptWidgetRunningState.swift",
       "upstreamBlob": "9bceec3b5b0c059afaf4c8601dcf5147516b1f3d",
       "local": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetRunningState.swift",
-      "localSHA256": "14a339feeb8f8df1ce8c5ef6f8a8e4f82373a08e2011e8edd2336ea1db0d3002",
+      "localSHA256": "cfae46402c87cd640d7c7644df677ddb149796ee07bcd136b8b014e3217591d1",
       "byteIdentical": false,
-      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Host adaptations configure product storage, native bundle resources, the existing ZIPFoundation archive backend, and externally prepared JavaScript sessions. Original OS providers and JSExport contracts are retained. Trailing-space normalization preserves native source behavior. Hanlin removes fixed total/concurrent request, provider-registration and data-query admission ceilings. The original synchronized session registry, active-state checks, provider/task cancellation and callback cleanup remain; cross-queue cancellation is explicitly Sendable. Current composition retains the shared SDK's caller-owned cancellation and existing resource and Promise limits."
+      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Host adaptations configure product storage, native bundle resources, the existing ZIPFoundation archive backend, and externally prepared JavaScript sessions. Original OS providers and JSExport contracts are retained. Trailing-space normalization preserves native source behavior. Hanlin removes fixed total/concurrent request, provider-registration and data-query admission ceilings. The original synchronized session registry, active-state checks, provider/task cancellation and callback cleanup remain; cross-queue cancellation is explicitly Sendable. Current composition retains the shared SDK's caller-owned cancellation and existing resource and Promise limits. A DEBUG-only thread-scoped native-test initialization supplies the existing fetch-manager override during synchronous widget preparation; Release source and network policies remain unchanged."
     },
     {
       "repository": "everettjf/scriptwidget",

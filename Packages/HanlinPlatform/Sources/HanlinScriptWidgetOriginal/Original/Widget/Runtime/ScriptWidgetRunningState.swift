@@ -328,6 +328,10 @@ class ScriptWidgetRunningState {
         self.package = package
         self.executionSession = ScriptWidgetExecutionSession()
         #if DEBUG
+        // Native tests bind this existing override only for a synchronous
+        // preparation call on the current thread, then restore that scope.
+        fetchManagerForTesting = Thread.current.threadDictionary[
+            "HanlinScriptWidgetOriginal.fetchManagerForTesting"] as? ScriptWidgetFetchManager
         if executionSnapshot == nil, package.managedScope == nil, ScriptManager.usesIsolatedUnitTestBuildCache {
             storageContainerForTesting = ScriptManager.localFallbackDirectoryURL("__Build").deletingLastPathComponent()
             try? FileManager.default.createDirectory(at: storageContainerForTesting!, withIntermediateDirectories: true)
