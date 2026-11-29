@@ -9890,9 +9890,10 @@
     {
       "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
       "bytes": 13230,
-      "gitBlob": "c11eebf747785bfff2730be45a5f410ce174dd04",
+      "gitBlob": "4c0947715124ee7247e1bc1ac2c925d5a5be68f7",
       "mode": "100644",
-      "sourceDecision": "PR23_ROOT_SELECTED:KEEP_CURRENT_WHOLE"
+      "sourceDecision": "ORIGINAL_GENERATOR_EXECUTED_ONE_FETCH_PROVENANCE_FIELD",
+      "sha256": "38f396b30d17969dc979de92303c0dde2648920d91d99976d058321dfe755268"
     },
     {
       "path": "Scripts/MiniApps/stage-sdk.mjs",
@@ -12309,6 +12310,10 @@
     {
       "status": "A",
       "path": "docs/ci/HOST_TEST_PROOF_SDK_MINI_191.md"
+    },
+    {
+      "status": "M",
+      "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json"
     }
   ],
   "expectedResolvedPins": [
@@ -13199,5 +13204,42 @@
     "sourceGuard": "fixed_sources authenticates committed Git rows and route files separately from the exact generated override identity map. Every declared generated path is whole-read against its recorded bytes/SHA256/Git blob/mode before and after later phases. The preparation Git delta is restricted to those finite generated paths, the original tracked native outputs, and the original foreground report.",
     "effectiveRuntimeReceipt": "composition-prepare.receipt.json prepared.generatedSourceOutputs; composition-current-widget-fixtures.json; composition-current-host-copies.json; every later whole-source receipt includes generatedInputIdentities. The genuine SwiftPM/Xcode resolved locks have separate original before/after evidence and exact pin checks.",
     "scope": "Generated custody is not UI/rendering/native acceptance; actual tests remain required."
+  },
+  "previousRouteCommit": "012f11647d6a3d67cbeefdfc0f40a2d9357a0407",
+  "previousRouteTree": "412c4f2f17f23b0d1a2e943d916f83c622129311",
+  "originalWidgetSchemaRegeneration": {
+    "status": "ORIGINAL_GENERATOR_EXECUTED_AND_CHECK_PASSED",
+    "sourceCommit": "012f11647d6a3d67cbeefdfc0f40a2d9357a0407",
+    "actualReceipt": {
+      "path": "/var/lib/pinkha-hanlin-widget-schema-regeneration-012f-20261129-prepared1/generation.receipt.json",
+      "bytes": 15166,
+      "sha256": "52c738014772045da64a4ce8d4ab69a8105268a7a2c426c247553504f5bbc405"
+    },
+    "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
+    "before": {
+      "bytes": 13230,
+      "sha256": "747dff1485ba59332462fbba09190290b925bdc0079e1b2ac86aed273cfd5d0a",
+      "gitBlob": "c11eebf747785bfff2730be45a5f410ce174dd04"
+    },
+    "after": {
+      "bytes": 13230,
+      "sha256": "38f396b30d17969dc979de92303c0dde2648920d91d99976d058321dfe755268",
+      "gitBlob": "4c0947715124ee7247e1bc1ac2c925d5a5be68f7"
+    },
+    "changedField": "/x-original-contract/sources/2/sha256",
+    "beforeFetchSHA256": "33b17754b1298a7bb33c7e0d51632b5bd374c59edc6f897be3e38da26aa6d844",
+    "afterFetchSHA256": "f99eb9842e2e00ed6c732d2d7def685c83ec0017088fc1b62f7e5a3a1bae11e4",
+    "semanticValidationSHA256": "2ba51a3d9c899d0e0145a88030f358944a374622782d10a0d3e116e963a6c16d",
+    "declarationsWholeUnchanged": {
+      "gitBlob": "8059edc4a9617fb8e4177954e66b4aac02efb3f6",
+      "bytes": 2052
+    },
+    "auditSourceWholeUnchanged": "f35b7341e499fa8bf285b49b9d42627b724e86ce",
+    "inputIndex": {
+      "path": "/var/lib/pinkha-hanlin-widget-schema-regeneration-012f-20261129-prepared1/input-index.json",
+      "bytes": 3168,
+      "sha256": "28866985da46bc75595726ad55c2ec520869bb95ab66980126b592a4b2889901"
+    },
+    "runtimeCredit": "No Host191, foreground, lifetime5 or paired3 result is inferred from source regeneration."
   }
 }

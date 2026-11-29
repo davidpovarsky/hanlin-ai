@@ -24,6 +24,9 @@ BASE = "1cc4ec3d8035798de15473251f1b867430864efe"
 SDK = "b9992972a5d384db299da53a20eb2d52c0608b16"
 SOURCE_BASE = "e1d649ead2b081b8051b547822c79fa0d7acc770"
 SOURCE_BASE_TREE = "746ec347c93030f95ed43920cb274d03f1343e28"
+PREVIOUS_ROUTE = "012f11647d6a3d67cbeefdfc0f40a2d9357a0407"
+PREVIOUS_ROUTE_TREE = "412c4f2f17f23b0d1a2e943d916f83c622129311"
+WIDGET_SCHEMA = "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json"
 SPEC = ROOT / "Scripts/ProductSplit/sdk_mini_composition_inputs.json"
 ORIGINAL = ROOT / "Scripts/ProductSplit/query_isolation_route.py"
 ORIGINAL_SHA256 = "2f0670a53e752dcc266e2b9cd961a35735f6531330a10a25eaa200ab60e11143"
@@ -134,6 +137,8 @@ def load_inputs(original):
             and value["shippingParents"] == [BASE, SDK]
             and value["sourceBaseCommit"] == SOURCE_BASE
             and value["sourceBaseTree"] == SOURCE_BASE_TREE
+            and value["previousRouteCommit"] == PREVIOUS_ROUTE
+            and value["previousRouteTree"] == PREVIOUS_ROUTE_TREE
             and value["sourceBaseParents"] == [CURRENT_LIFETIME, PR23]
             and value["currentLifetimeCommit"] == CURRENT_LIFETIME
             and value["currentLifetimeTree"] == CURRENT_LIFETIME_TREE,
@@ -233,32 +238,34 @@ def fixed_sources(original, value, owner, label, prepared_outputs=None, resolved
 
 def head_scope(original, value, owner):
     identities = owner.run(["git", "rev-parse", "HEAD", "HEAD^{tree}", "HEAD^1", "HEAD^1^{tree}",
-                            "HEAD^1^1", "HEAD^1^1^{tree}", "HEAD^1^2", "HEAD^1^2^{tree}",
-                            "HEAD^1^1^1", "HEAD^1^1^1^{tree}", "HEAD^1^1^1^1", "HEAD^1^1^1^2"],
+                            "HEAD^1^1", "HEAD^1^1^{tree}", "HEAD^1^1^1", "HEAD^1^1^1^{tree}",
+                            "HEAD^1^1^2", "HEAD^1^1^2^{tree}", "HEAD^1^1^1^1", "HEAD^1^1^1^1^{tree}",
+                            "HEAD^1^1^1^1^1", "HEAD^1^1^1^1^2"],
                            "composition-source-identities", 30).read_text().splitlines()
-    require(len(identities) == 12 and identities[0] == os.environ["GITHUB_SHA"]
-            and identities[2:4] == [value["sourceBaseCommit"], value["sourceBaseTree"]]
-            and identities[4:6] == [CURRENT_LIFETIME, CURRENT_LIFETIME_TREE]
-            and identities[6:8] == [PR23, value["pr23Tree"]]
-            and identities[8:10] == [value["shippingCommit"], value["shippingTree"]]
-            and identities[10:] == [BASE, SDK],
-            "Exact PR23 merge, current lifetime follower, original shipping merge and direct route child required")
-    raw = owner.run(["git", "diff", "--no-renames", "--name-status", identities[2], identities[0]],
+    require(len(identities) == 14 and identities[0] == os.environ["GITHUB_SHA"]
+            and identities[2:4] == [PREVIOUS_ROUTE, PREVIOUS_ROUTE_TREE]
+            and identities[4:6] == [value["sourceBaseCommit"], value["sourceBaseTree"]]
+            and identities[6:8] == [CURRENT_LIFETIME, CURRENT_LIFETIME_TREE]
+            and identities[8:10] == [PR23, value["pr23Tree"]]
+            and identities[10:12] == [value["shippingCommit"], value["shippingTree"]]
+            and identities[12:] == [BASE, SDK],
+            "Exact executed route predecessor, PR23 merge, lifetime follower and original shipping merge required")
+    raw = owner.run(["git", "diff", "--no-renames", "--name-status", identities[4], identities[0]],
                     "composition-exact-delta", 30).read_text().splitlines()
     expected = {row["status"] + "\t" + row["path"] for row in value["changedPaths"]}
     require(len(raw) == len(expected) == len(value["changedPaths"]) and set(raw) == expected
-            and {row["path"] for row in value["changedPaths"]} == ROUTE_PATHS,
-            "Exact six-path route successor required; no extra shipping edits")
+            and {row["path"] for row in value["changedPaths"]} == ROUTE_PATHS | {WIDGET_SCHEMA},
+            "Exact six route paths plus the original regenerated widget schema required; no extra shipping edits")
     require(not owner.run(["git", "status", "--porcelain", "--untracked-files=normal"],
                           "composition-initial-status", 30).read_text().strip(),
             "The composition requires a clean fresh checkout")
     return {"commit": identities[0], "tree": identities[1], "parent": identities[2],
-            "sourceBaseTree": identities[3], "sourceBaseParents": [identities[4], identities[6]],
-            "currentLifetimeCommit": identities[4], "currentLifetimeTree": identities[5],
-            "pr23Commit": identities[6], "pr23Tree": identities[7],
-            "shippingCommit": identities[8], "shippingTree": identities[9],
-            "shippingParents": identities[10:]}
-
+            "previousRouteTree": identities[3], "sourceBaseCommit": identities[4],
+            "sourceBaseTree": identities[5], "sourceBaseParents": [identities[6], identities[8]],
+            "currentLifetimeCommit": identities[6], "currentLifetimeTree": identities[7],
+            "pr23Commit": identities[8], "pr23Tree": identities[9],
+            "shippingCommit": identities[10], "shippingTree": identities[11],
+            "shippingParents": identities[12:]}
 
 def current_inputs(original, value, owner, evidence):
     """One original package generation and one exact immutable Runtime artifact."""
