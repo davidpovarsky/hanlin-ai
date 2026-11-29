@@ -2,7 +2,7 @@
 
 Status: **IN_PROGRESS — source audit only**.
 
-Base commit: `e0c5352b0936270223737a99e57beb6179e04859`. Exact current file hashes and line anchors are in [the JSON matrix](extension-reachability.json).
+Base commit: `2e81ddd571a03f31499fbba201586c25d3b8d129`. Exact current file hashes and line anchors are in [the JSON matrix](extension-reachability.json).
 Runtime/API/version authority is [source-inventory.json](source-inventory.json); this matrix consumes it rather than maintaining a second SDK contract.
 
 The share, translation, widget and notification ingress categories × two native app engines × five canonical Host runtimes form 40 cells. Live Activity, Host AppIntent, Shortcuts, Spotlight, camera capture, prepared assistant tools and foreground add 70 more. These 110 cells describe conditional Host-runtime passthrough, not all original widget, control or presentation capabilities. Spotlight without a declared action only opens its prepared app; camera capture reaches a Host handler after the system handoff. Prepared assistant tools expose actual installed actions through the AI host catalog and directly await the original native handler response.

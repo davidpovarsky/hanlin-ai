@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "e0c5352b0936270223737a99e57beb6179e04859",
+  "sourceCommit": "2e81ddd571a03f31499fbba201586c25d3b8d129",
   "snapshotIdentity": "Base commit plus exact current hashes; uncommitted audit sources are listed separately",
   "uncommittedSourcePaths": [],
   "status": "IN_PROGRESS_SOURCE_AUDIT",
@@ -1054,7 +1054,7 @@
       "file": "Scripts/Audit/audit_miniapp_reachability.py",
       "line": 2,
       "anchor": "Curated source-backed extension matrix",
-      "sha256": "3812dd6addd231142646e91ba03c463f88802f7edc938341ec41dd765cea079f"
+      "sha256": "fc5f85b0be0cb21794b94582e76e47de66a2810b14a76ac6187b568b6b7e421b"
     },
     "miniAppsBootstrap": {
       "file": "HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
@@ -1240,7 +1240,7 @@
       "file": "docs/miniapp-sdk/README.md",
       "line": 82,
       "anchor": "## Entry points and native surfaces",
-      "sha256": "490fcfd05965cbebb7334169bece0391481425e6c5d1b8cda41b8b5e1017f329"
+      "sha256": "3c08f6cf30e45cff0909799772a092ed8619131cfeca9220897deaf07cae49e8"
     },
     "installedSystemCatalog": {
       "file": "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppSystemCatalog.swift",
@@ -1413,14 +1413,14 @@
     "notificationContentController": {
       "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinNotificationContentUI/HanlinNotificationContentViewController.swift",
       "line": 15,
-      "anchor": "open class HanlinNotificationContentViewController: UIViewController, UNNotificationContentExtension",
-      "sha256": "82c29170477e865e4ce610ecaa1381058e2e4f22bd4c8db2f501b238fd179a88"
+      "anchor": "open class HanlinNotificationContentViewController: UIViewController, @MainActor UNNotificationContentExtension",
+      "sha256": "51d2d6ebb03b74cbcc26ba1449a70c16ba778c102a814e1cf18683f7d04a4eef"
     },
     "notificationContentAction": {
       "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinNotificationContentUI/HanlinNotificationContentViewController.swift",
       "line": 133,
       "anchor": "extensionContext?.performNotificationDefaultAction()",
-      "sha256": "82c29170477e865e4ce610ecaa1381058e2e4f22bd4c8db2f501b238fd179a88"
+      "sha256": "51d2d6ebb03b74cbcc26ba1449a70c16ba778c102a814e1cf18683f7d04a4eef"
     },
     "notificationPresentationPayload": {
       "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNotificationPresentation.swift",
