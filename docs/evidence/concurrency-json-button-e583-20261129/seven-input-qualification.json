@@ -1,0 +1,86 @@
+{
+  "actualBeforeAfterSourceRows": {
+    "bytes": 1327,
+    "mode": 420,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/concurrency-json-button-e583-whole52-terminal-r1/execution/source-before.json",
+    "sha256": "bd703d86331a32c6ecc249fc77c702a13376d52ca702fa18a5a9535e215d9364"
+  },
+  "actualReceipt": {
+    "bytes": 2405,
+    "mode": 420,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/concurrency-json-button-e583-whole52-terminal-r1/execution/receipt.json",
+    "sha256": "0e37839a2acba662ca1ddd47ae1295abf4142892f4e4d51d4b233a27de6854d4"
+  },
+  "allSevenByteEqual": true,
+  "compilerAttributionUnchanged": "SOURCE_ONLY_CONCURRENCY_JSON_BUTTON_e583a425_BASE_3875b0ebffcece8c8b64a2269e3b9ab29d6269e0",
+  "noCompilerOrNativeHere": true,
+  "prospectiveSourceTree": "a13f4a64885a6fa7a034b411fb196f51ee7dce2a",
+  "rows": [
+    {
+      "actualCompilerBeforeAfterExact": true,
+      "bytes": 383711,
+      "mode": "100644",
+      "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+      "prospectiveSourceGitObject": "56d1c3523d0fd171df139fa4b1da639a083b60c0",
+      "sha256": "e583a425aebd1daa27b66fac325b910032c7f6157962af7314536d655191fa53",
+      "sourceBaseGitObject": "aebfce5331e73274a85bbe04f375be668e35ec40"
+    },
+    {
+      "actualCompilerBeforeAfterExact": true,
+      "bytes": 15644,
+      "mode": "100644",
+      "path": "Scripts/ProductSplit/verify_targets.py",
+      "prospectiveSourceGitObject": "680c81e83af645a3d4bf9fca5504c7dcaf8b149a",
+      "sha256": "7d98c480a0a9866115527277abd093e897671705a6164e86b5952e00093c1602",
+      "sourceBaseGitObject": "680c81e83af645a3d4bf9fca5504c7dcaf8b149a"
+    },
+    {
+      "actualCompilerBeforeAfterExact": true,
+      "bytes": 25273,
+      "mode": "100644",
+      "path": "Scripts/CI/IntegrationValidation/project_graph.py",
+      "prospectiveSourceGitObject": "b55c8ad18015700b6b866657938219c67203ba49",
+      "sha256": "b55b15a969fb438d32f78db491e65ea51d755019d3f2d563e61e1cffe9f9afbd",
+      "sourceBaseGitObject": "b55c8ad18015700b6b866657938219c67203ba49"
+    },
+    {
+      "actualCompilerBeforeAfterExact": true,
+      "bytes": 4263,
+      "mode": "100644",
+      "path": "Scripts/ProductSplit/extension_inventory.py",
+      "prospectiveSourceGitObject": "c9d999f03373778da87bf19f28df5ca5428f2426",
+      "sha256": "969011d17099fada7c7010528579ec8b3a256b8c7bb25fcfd609789e800068a8",
+      "sourceBaseGitObject": "c9d999f03373778da87bf19f28df5ca5428f2426"
+    },
+    {
+      "actualCompilerBeforeAfterExact": true,
+      "bytes": 273246,
+      "mode": "100644",
+      "path": "AI_HLY.xcodeproj/project.pbxproj",
+      "prospectiveSourceGitObject": "eca0f05f53e0f253154904efd4c1e350a34f00ec",
+      "sha256": "d1545319d516eadd1898c53590c7412d3335097ba65c81354efaa478bfc2e1d8",
+      "sourceBaseGitObject": "eca0f05f53e0f253154904efd4c1e350a34f00ec"
+    },
+    {
+      "actualCompilerBeforeAfterExact": true,
+      "bytes": 3843,
+      "mode": "100644",
+      "path": "AI_HLY.xcodeproj/xcshareddata/xcschemes/HanlinMiniApps.xcscheme",
+      "prospectiveSourceGitObject": "e4941679bbebe2411aed0e716b2d71f923a28d7b",
+      "sha256": "45badd3c80274ccba347b3a511b3a1f889b6a0e9e2adfa53198870cc79eaaad7",
+      "sourceBaseGitObject": "e4941679bbebe2411aed0e716b2d71f923a28d7b"
+    },
+    {
+      "actualCompilerBeforeAfterExact": true,
+      "bytes": 5513,
+      "mode": "100644",
+      "path": "AI_HLY.xcodeproj/xcshareddata/xcschemes/AI_HLY.xcscheme",
+      "prospectiveSourceGitObject": "955191a3ac9879d198999af6cd4810518a10ec89",
+      "sha256": "1a37dc5e015ee2e29e873f3e6d6035d6e933ec4eb27848c1263e51c9958af480",
+      "sourceBaseGitObject": "955191a3ac9879d198999af6cd4810518a10ec89"
+    }
+  ],
+  "schema": 1,
+  "sourceParent": "3875b0ebffcece8c8b64a2269e3b9ab29d6269e0",
+  "status": "ACTUAL_CANDIDATE_COMPILER_TO_PROSPECTIVE_GIT_TREE_QUALIFIED"
+}

@@ -1,0 +1,81 @@
+{
+  "allProofFilesNew": true,
+  "files": [
+    {
+      "bytes": 139187,
+      "gitPath": "docs/evidence/concurrency-json-button-e583-20261129/actual-compiler-evidence.tar.gz",
+      "mode": "100644",
+      "sha256": "d610a0459ac0821d7cfb38acc9df9f7cba9df6164bcc85e3325a99fa9de15341",
+      "sourcePacketMember": "actual-compiler-evidence.tar.gz"
+    },
+    {
+      "bytes": 7965,
+      "gitPath": "docs/evidence/concurrency-json-button-e583-20261129/archive-members.json",
+      "mode": "100644",
+      "sha256": "23695360b53aadf36c646d4f52e73e7e8dc237bb1e24b0041d0eace608388cfe",
+      "sourcePacketMember": "archive-members.json"
+    },
+    {
+      "bytes": 179913,
+      "gitPath": "docs/evidence/concurrency-json-button-e583-20261129/candidate-source-evidence.tar.gz",
+      "mode": "100644",
+      "sha256": "3309217c3a252c946d884d7a7039087547007d9db3a2a2e6327c6c0c50b17300",
+      "sourcePacketMember": "candidate-source-evidence.tar.gz"
+    },
+    {
+      "bytes": 17526,
+      "gitPath": "docs/evidence/concurrency-json-button-e583-20261129/original-two-case-route.json",
+      "mode": "100644",
+      "sha256": "f3d8fb4fe2ac94168c8e5176d4135e0e219c68101c211ce66f4ef73945b0c094",
+      "sourcePacketMember": "original-two-case-route.json"
+    },
+    {
+      "bytes": 504,
+      "gitPath": "docs/evidence/concurrency-json-button-e583-20261129/request.held.json",
+      "mode": "100644",
+      "sha256": "828434e0d36a35167d0a8b7883b50a162e4af2fd802b16a45b18f60e342f74dc",
+      "sourcePacketMember": "request.held.json"
+    },
+    {
+      "bytes": 669,
+      "gitPath": "docs/evidence/concurrency-json-button-e583-20261129/request.ref-only-inverse.json",
+      "mode": "100644",
+      "sha256": "bb664e79eec4573dcfe75c6e3b8fe1f21fb901cde6b33c236939962ca828dacd",
+      "sourcePacketMember": "request.ref-only-inverse.json"
+    },
+    {
+      "bytes": 3911,
+      "gitPath": "docs/evidence/concurrency-json-button-e583-20261129/seven-input-qualification.json",
+      "mode": "100644",
+      "sha256": "5e0112aa11e88072c84cc88470db3d1ca4e427035099e7259f2b9b304bd996a5",
+      "sourcePacketMember": "seven-input-qualification.json"
+    },
+    {
+      "bytes": 1647,
+      "gitPath": "docs/evidence/concurrency-json-button-e583-20261129/source-input-delta.json",
+      "mode": "100644",
+      "sha256": "4835e6e9dae02123562688bad734126e5d17722bffa2eb33da9d84136bb3785f",
+      "sourcePacketMember": "source-input-delta.json"
+    },
+    {
+      "bytes": 6378,
+      "gitPath": "docs/evidence/concurrency-json-button-e583-20261129/source-plan.json",
+      "mode": "100644",
+      "sha256": "51bc2c98aa83e9453aaa7a796d33dc8c2c9ecdff8c61fdfd0120638a005fb0f6",
+      "sourcePacketMember": "source-plan.json"
+    },
+    {
+      "bytes": 11147,
+      "gitPath": "docs/evidence/concurrency-json-button-e583-20261129/source-tree-objects.json",
+      "mode": "100644",
+      "sha256": "e0d5c3da66d4e11f8e02b3f5c693805901b8d64b9e7f6880cf05fa2e6267bb4a",
+      "sourcePacketMember": "source-tree-objects.json"
+    }
+  ],
+  "noSourceChangeInProofChild": true,
+  "proofFileCountExcludingThisPlan": 10,
+  "schema": 1,
+  "sourcePathExcludedFromProofChild": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+  "status": "HELD_EXACT_PROOF_CHILD_PATH_PLAN",
+  "thisPlanToBeIncluded": "docs/evidence/concurrency-json-button-e583-20261129/proof-files.json"
+}

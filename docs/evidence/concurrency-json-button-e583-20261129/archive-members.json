@@ -1,0 +1,253 @@
+{
+  "actual-compiler-evidence.tar.gz": [
+    {
+      "bytes": 6013,
+      "mode": 420,
+      "path": "MANIFEST.json",
+      "sha256": "2c075b4fd94f21470ca3c165f9d09718048499080b7cbd1c9ed2333e3ba80741"
+    },
+    {
+      "bytes": 7578,
+      "mode": 420,
+      "path": "execution/admission.json",
+      "sha256": "5a83bbf1387f7372060eaba6ea26538b942393eb9d976a3578f55acdd66cd0d9"
+    },
+    {
+      "bytes": 2925,
+      "mode": 420,
+      "path": "execution/launch.json",
+      "sha256": "ff898fabb5ef9ee404205597f23352a6b31dfc6639acac4fa6ebb548206ab5f5"
+    },
+    {
+      "bytes": 2405,
+      "mode": 420,
+      "path": "execution/receipt.json",
+      "sha256": "0e37839a2acba662ca1ddd47ae1295abf4142892f4e4d51d4b233a27de6854d4"
+    },
+    {
+      "bytes": 338,
+      "mode": 420,
+      "path": "execution/remaining-owned-source-processes.json",
+      "sha256": "22a1bd6bdab0ecc71f70832baf1ff447d2b824002dcc6d93876b9250d6303493"
+    },
+    {
+      "bytes": 1327,
+      "mode": 420,
+      "path": "execution/source-after.json",
+      "sha256": "bd703d86331a32c6ecc249fc77c702a13376d52ca702fa18a5a9535e215d9364"
+    },
+    {
+      "bytes": 273246,
+      "mode": 420,
+      "path": "execution/source-authorities/AI_HLY.xcodeproj/project.pbxproj",
+      "sha256": "d1545319d516eadd1898c53590c7412d3335097ba65c81354efaa478bfc2e1d8"
+    },
+    {
+      "bytes": 5513,
+      "mode": 420,
+      "path": "execution/source-authorities/AI_HLY.xcodeproj/xcshareddata/xcschemes/AI_HLY.xcscheme",
+      "sha256": "1a37dc5e015ee2e29e873f3e6d6035d6e933ec4eb27848c1263e51c9958af480"
+    },
+    {
+      "bytes": 3843,
+      "mode": 420,
+      "path": "execution/source-authorities/AI_HLY.xcodeproj/xcshareddata/xcschemes/HanlinMiniApps.xcscheme",
+      "sha256": "45badd3c80274ccba347b3a511b3a1f889b6a0e9e2adfa53198870cc79eaaad7"
+    },
+    {
+      "bytes": 25273,
+      "mode": 420,
+      "path": "execution/source-authorities/Scripts/CI/IntegrationValidation/project_graph.py",
+      "sha256": "b55b15a969fb438d32f78db491e65ea51d755019d3f2d563e61e1cffe9f9afbd"
+    },
+    {
+      "bytes": 4263,
+      "mode": 420,
+      "path": "execution/source-authorities/Scripts/ProductSplit/extension_inventory.py",
+      "sha256": "969011d17099fada7c7010528579ec8b3a256b8c7bb25fcfd609789e800068a8"
+    },
+    {
+      "bytes": 15644,
+      "mode": 420,
+      "path": "execution/source-authorities/Scripts/ProductSplit/verify_targets.py",
+      "sha256": "7d98c480a0a9866115527277abd093e897671705a6164e86b5952e00093c1602"
+    },
+    {
+      "bytes": 1327,
+      "mode": 420,
+      "path": "execution/source-before.json",
+      "sha256": "bd703d86331a32c6ecc249fc77c702a13376d52ca702fa18a5a9535e215d9364"
+    },
+    {
+      "bytes": 383711,
+      "mode": 420,
+      "path": "execution/source/HanlinEntrypointSystemSurfaceUITests.swift",
+      "sha256": "e583a425aebd1daa27b66fac325b910032c7f6157962af7314536d655191fa53"
+    },
+    {
+      "bytes": 679,
+      "mode": 420,
+      "path": "execution/toolchain-before.json",
+      "sha256": "93b89016d1d078a043b7832273cdcfcff359047a5c61c8507005a3b30a237ab0"
+    },
+    {
+      "bytes": 5480,
+      "mode": 420,
+      "path": "execution/typecheck-controller.py",
+      "sha256": "8b9628603268cd2b5b86b79560b10a6d40b245ccec05d48dfd06927f9866c68d"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "path": "execution/typecheck.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "path": "execution/typecheck.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 524,
+      "mode": 420,
+      "path": "preparation/controller-launch.json",
+      "sha256": "43eb24bc2292b923979b84b3e9eca8fd8c40a5fece13d1f00f7fca04211bb6d7"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "path": "preparation/controller.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2215,
+      "mode": 420,
+      "path": "preparation/controller.stdout",
+      "sha256": "a3c0b62659d01c7c9b99d25c1bca937f28bacc01c5a7f2fde881af76c0a38261"
+    },
+    {
+      "bytes": 2104,
+      "mode": 420,
+      "path": "preparation/derivation.json",
+      "sha256": "7c52470d5d847ca971fd2a61e59f2bd362db5049f8c6b76aba01d5464f13d00a"
+    },
+    {
+      "bytes": 699,
+      "mode": 420,
+      "path": "preparation/invocation-intent.json",
+      "sha256": "83857dc8e04586471bbb483eade1ae533ad62d0ea1c8141ab7a38369ffd6e921"
+    },
+    {
+      "bytes": 2563,
+      "mode": 420,
+      "path": "preparation/mac-materialization-plan.json",
+      "sha256": "9d6e2816ebe3ba0a6ba59210f665ded4b0527d01c3df537403e6cafe38cd0d2c"
+    },
+    {
+      "bytes": 3208,
+      "mode": 420,
+      "path": "preparation/outer-terminal.json",
+      "sha256": "208385948aa0df06a8c720754966587b9f7917eaa6758447dcdc12b5a7aafd28"
+    },
+    {
+      "bytes": 4151,
+      "mode": 420,
+      "path": "preparation/preparation.json",
+      "sha256": "8ce67f06ab5e37d14f97cc717ff0a93d337b254377753842380ba18e709b1f29"
+    },
+    {
+      "bytes": 3418,
+      "mode": 420,
+      "path": "preparation/proposal-MANIFEST.json",
+      "sha256": "84aaf9055051f54f5f3da54fea792ce9474ff76a23565af260fe9c3400c163f9"
+    },
+    {
+      "bytes": 5452,
+      "mode": 420,
+      "path": "preparation/root-source-review.json",
+      "sha256": "f605196b34ccc78e9a2cf835f3a1ad05093f73b4c2112ac68bbeb289337c9a62"
+    },
+    {
+      "bytes": 5742,
+      "mode": 420,
+      "path": "preparation/source-input-bindings.json",
+      "sha256": "816e3d2fd10a18e961bc641faa6f5f30158c2483663fc513eea4fa7f0f03c732"
+    },
+    {
+      "bytes": 15757,
+      "mode": 420,
+      "path": "reconciliation.json",
+      "sha256": "c8621d249988ce364813d153e70abc44ccbd8253e2fa3f1883320b04a2d975f2"
+    },
+    {
+      "bytes": 4282,
+      "mode": 420,
+      "path": "sentinel-original-job-observation.json",
+      "sha256": "4d9f00417c7878f762e23e931195bdd1a2aa0a11160d0e61c121e0fe45cec61a"
+    }
+  ],
+  "allMembersLosslesslyReconstructedAndCompared": true,
+  "candidate-source-evidence.tar.gz": [
+    {
+      "bytes": 1730,
+      "mode": 420,
+      "path": "MANIFEST.json",
+      "sha256": "06c9491b1e52b6886d64f5ad81c6bf8da96e042d6b9cdaf77717f9565e23e3dd"
+    },
+    {
+      "bytes": 72472,
+      "mode": 420,
+      "path": "before/HanlinEntrypointSystemSurfaceUITests.swift.gz",
+      "sha256": "cdc27b2570b96c91123528e18ceea2089008c52c77fa56a03a280403b0bebffb"
+    },
+    {
+      "bytes": 52014,
+      "mode": 420,
+      "path": "own-media-source-binding.json",
+      "sha256": "3257bcc4942bfa30a02e816f344caedca8612dab3801cc95cf26a4b4bdf6f51e"
+    },
+    {
+      "bytes": 2642,
+      "mode": 420,
+      "path": "preparation-plan.json",
+      "sha256": "a7b444361be214bcfcc11a6c9ecd1ae63b32c522525f759ac7b4b49ef9e8af0c"
+    },
+    {
+      "bytes": 10259,
+      "mode": 420,
+      "path": "python-ci-reuse.json",
+      "sha256": "160021d9b001d38f27e5a7c169b9ec7e4e5bcf7debd1ee7b60c867fcffefdc1d"
+    },
+    {
+      "bytes": 74951,
+      "mode": 420,
+      "path": "qualification.json",
+      "sha256": "7711898eb75494486df2ef6a8112e6d363a0435f9989fcb74983d0b13f387fc3"
+    },
+    {
+      "bytes": 5452,
+      "mode": 384,
+      "path": "root-source-review.json",
+      "sha256": "f605196b34ccc78e9a2cf835f3a1ad05093f73b4c2112ac68bbeb289337c9a62"
+    },
+    {
+      "bytes": 16172,
+      "mode": 420,
+      "path": "source-impact.json",
+      "sha256": "ac6533dbd637f9e309b909061f06a2e0d13b53f5e4d7da4b31c9dcdd8c26c1ef"
+    },
+    {
+      "bytes": 792,
+      "mode": 420,
+      "path": "source.patch",
+      "sha256": "c44041b7ad7fb83ed7fad30407b6960c335eda7195e4c491131ee12ac4802f7c"
+    },
+    {
+      "bytes": 383711,
+      "mode": 420,
+      "path": "source/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+      "sha256": "e583a425aebd1daa27b66fac325b910032c7f6157962af7314536d655191fa53"
+    }
+  ]
+}

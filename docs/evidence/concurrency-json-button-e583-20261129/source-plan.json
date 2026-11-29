@@ -1,0 +1,117 @@
+{
+  "allocation": {
+    "freeBefore": 1171193856,
+    "maximumPlanAllocatedBytes": 2000000,
+    "minimumFreshFreeBytes": 642000000
+  },
+  "commandsExecutedHere": {
+    "API": 0,
+    "GitObjectWrites": 0,
+    "POST": 0,
+    "compiler": 0,
+    "immutableGitReadsOnly": true,
+    "indexWrites": 0,
+    "native": 0,
+    "publication": 0,
+    "refWrites": 0,
+    "tests": 0
+  },
+  "compiler": {
+    "actualExecutionSource": "SOURCE_ONLY_CONCURRENCY_JSON_BUTTON_e583a425_BASE_3875b0ebffcece8c8b64a2269e3b9ab29d6269e0",
+    "actualLocalXcodeSDK": "27.0; no hosted27.2/native credit",
+    "actualSeconds": 3.032881457998883,
+    "manifest": {
+      "bytes": 6013,
+      "mode": 420,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/concurrency-json-button-e583-whole52-terminal-r1/MANIFEST.json",
+      "sha256": "2c075b4fd94f21470ca3c165f9d09718048499080b7cbd1c9ed2333e3ba80741"
+    },
+    "qualification": "All seven actual before/after compiler bytes equal the prospective single-file source tree. Later Git qualification remains mandatory; no relabeling as execution of a not-yet-created commit.",
+    "receipt": {
+      "bytes": 2405,
+      "mode": 420,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/concurrency-json-button-e583-whole52-terminal-r1/execution/receipt.json",
+      "sha256": "0e37839a2acba662ca1ddd47ae1295abf4142892f4e4d51d4b233a27de6854d4"
+    },
+    "reconciliation": {
+      "bytes": 15757,
+      "mode": 420,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/concurrency-json-button-e583-whole52-terminal-r1/reconciliation.json",
+      "sha256": "c8621d249988ce364813d153e70abc44ccbd8253e2fa3f1883320b04a2d975f2"
+    },
+    "repeatCompilerRequired": false
+  },
+  "compositionMethod": "After explicit root Git lease: index-free exact blob/tree construction and commit-tree, then proof-only child, and one compare-create update-ref of this new local ref only. No checkout, worktree, ordinary index or common configuration mutation.",
+  "nativeAcceptanceRequired": "Fresh original hosted SDK/preparation/app builds on27.2 and both original Concurrency methods, preserving all source/PR/workflow/unknown/semantic/group/resource guards and every original cap.",
+  "nativeRouteStatus": "HELD; only original Concurrency2 prospective. No native POST, launch, planner or watcher here.",
+  "originalFailure": {
+    "attempt": 1,
+    "fail": 2,
+    "firstBoundary": "Choose typed JSON input.",
+    "pass": 0,
+    "preserved": true,
+    "runID": 46263732150,
+    "selected": 2,
+    "source": "3875b0ebffcece8c8b64a2269e3b9ab29d6269e0",
+    "started": 2
+  },
+  "otherCases": {
+    "Editor5": "No release from this plan; remaining independent failures not repaired here.",
+    "LongRunning4": "HELD pending actual corrected Concurrency interaction; all four bodies and shared-helper mapping retained.",
+    "OtherUI": "All52 bodies unchanged; no unrelated acceptance inferred."
+  },
+  "preparedAtUTC": "2026-11-29T18:34:33.572071+00:00",
+  "proofChildMessage": "Retain typed JSON option source and original compiler evidence",
+  "proofDirectory": "docs/evidence/concurrency-json-button-e583-20261129",
+  "proposedNewLocalRef": "refs/heads/codex/hanlin-concurrency-json-button-3875-20261129",
+  "proposedPublicationRef": "refs/heads/codex/hanlin-concurrency-json-button-3875-20261129",
+  "prospectiveSourceTree": "a13f4a64885a6fa7a034b411fb196f51ee7dce2a",
+  "publicationOwner": "Root only; prospective named branch only, no integration/source-stage/PR/main mutation.",
+  "publicationStatus": "NOT_CREATED_OR_PUBLISHED_BY_THIS_PLAN",
+  "pythonCIReuse": {
+    "actualExecutedSource": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+    "actualOriginal796": {
+      "pass": 794,
+      "skip": 2
+    },
+    "basis": "Exact one-line Swift query-category change preserves all65 original Python modules/19 dependencies; actual direct consumers were read and qualified in retained160021d9; root review of reuse remains required.",
+    "newCIInvocations": 0,
+    "qualification": {
+      "bytes": 10259,
+      "mode": 420,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-concurrency-json-button-3875b0eb-candidate-r1/python-ci-reuse.json",
+      "sha256": "160021d9b001d38f27e5a7c169b9ec7e4e5bcf7debd1ee7b60c867fcffefdc1d"
+    }
+  },
+  "requiredFreshGuardsBeforeComposition": [
+    "Root approves this frozen source/proof plan and exact packet hashes.",
+    "Coordinate and obtain the sole scoped Git mutation interval; preserve W2/ROOT/CIWT indexes and common config.",
+    "Fresh free>=642000000; bounded additional allocation<=2000000; expected new ref absent.",
+    "Source parent immutable tree and candidate exact; snapshot every existing local ref and protected HEAD/index/config file; after verify all existing ones unchanged.",
+    "Exactly one source path and exact planned proof-only files; root reviews actual final head/tree/seven-input equality before publication."
+  ],
+  "rootCompilerMechanicalAcceptanceMessage": "Root30payload e583terminal mechanicalacceptPASS. This is W1 transcription of the root message, not an independently generated root receipt.",
+  "schema": 1,
+  "sourceCommitMessage": "Fix typed JSON Shortcuts option lookup using observed button category",
+  "sourceCommitPaths": [
+    {
+      "afterBytes": 383711,
+      "afterGitObject": "56d1c3523d0fd171df139fa4b1da639a083b60c0",
+      "afterSHA256": "e583a425aebd1daa27b66fac325b910032c7f6157962af7314536d655191fa53",
+      "beforeBytes": 383715,
+      "beforeGitObject": "aebfce5331e73274a85bbe04f375be668e35ec40",
+      "beforeSHA256": "edee1d2eb76f76ad79cfe75a640e855ce84aeb49adfff01b650211497bb621a0",
+      "mode": "100644",
+      "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift"
+    }
+  ],
+  "sourceParent": "3875b0ebffcece8c8b64a2269e3b9ab29d6269e0",
+  "sourceParentTree": "e0cb4e1ef9464f8a88514d8659c662db64f59568",
+  "sourceReview": {
+    "bytes": 5452,
+    "mode": 384,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-concurrency-json-button-e583-root-review-r1/root-source-review.json",
+    "sha256": "f605196b34ccc78e9a2cf835f3a1ad05093f73b4c2112ac68bbeb289337c9a62"
+  },
+  "status": "HELD_EXACT_SOURCE_PROOF_AND_ORIGINAL_TWO_CASE_ROUTE_PLAN_NO_GIT_MUTATION"
+}

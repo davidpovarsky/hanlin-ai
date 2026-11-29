@@ -1,0 +1,35 @@
+{
+  "actual845ModeObjectRowsMatched": true,
+  "actualBaseTree": "e0cb4e1ef9464f8a88514d8659c662db64f59568",
+  "changedRow": {
+    "after": {
+      "bytes": 383711,
+      "gitObject": "56d1c3523d0fd171df139fa4b1da639a083b60c0",
+      "mode": "100644",
+      "sha256": "e583a425aebd1daa27b66fac325b910032c7f6157962af7314536d655191fa53",
+      "type": "blob"
+    },
+    "before": {
+      "authority": "Published3875 exactUI edee; only reviewed initialInputType,Link and Color helper regions; all52 original bodies preserved",
+      "final": {
+        "gitObject": "aebfce5331e73274a85bbe04f375be668e35ec40",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+      "retainedActualBytes": 383715,
+      "retainedActualSHA256": "edee1d2eb76f76ad79cfe75a640e855ce84aeb49adfff01b650211497bb621a0"
+    },
+    "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift"
+  },
+  "original845Rows": {
+    "bytes": 374276,
+    "mode": 420,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-concurrency-3875b0eb-source-admission-r1/source-input-bindings.json",
+    "sha256": "c0e7a78f3a0b46d2a4867c38639c47a04f97f032d795d3d3d6c2c956eb484775"
+  },
+  "prospectiveSourceTree": "a13f4a64885a6fa7a034b411fb196f51ee7dce2a",
+  "qualification": "The source tree is constructed by one exact blob replacement only. All other845-map inputs, workflow, fixtures, SDK/Host producer inputs remain byte/object/mode identical to qualified3875. This is source equivalence, not new hosted resource execution.",
+  "schema": 1,
+  "unchangedRows": 844
+}
