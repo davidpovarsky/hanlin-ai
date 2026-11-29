@@ -1,0 +1,71 @@
+{
+  "admission": "Full immutable deep copy of already-admitted prepared request; same identity/directory; exactly first operation/actions; no presentations; finished is False.",
+  "allOtherObserverFunctionsByteExact": 18,
+  "atUTC": "2026-11-29T07:45:47.104143+00:00",
+  "baseSource": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+  "changedPaths": [
+    "Scripts/ProductSplit/observe_liveactivity_lifecycle.py",
+    "Scripts/CI/Tests/test_liveactivity_lifecycle.py"
+  ],
+  "comparison": "Existing shared.equal_typed_json recursively rejects bool/int/float and nested type changes; no Python dictionary equality used to admit replay.",
+  "controlScope": "Real observe_case, request/journal validators and original two-file response writer; source/OS readers explicitly constructed and mocked. No native result inferred.",
+  "executionSource": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-activity-prepared-replay-c1f3941f-r1/execution-source",
+  "materializedClosureFiles": 20,
+  "nativeAttributionLimit": "The original rejected request was not retained, so the actual observer error is not exclusively attributed. Native Start A visibility remains a separate source repair.",
+  "nativeRunCount": 0,
+  "new4TestMethods": [
+    "test_same_initial_prepare_replay_has_no_second_reads_response_or_credit",
+    "test_prepare_replay_rejects_changed_fields_directory_and_json_types",
+    "test_prepare_replay_rejects_progress_presentations_finish_and_phase_regression",
+    "test_later_operation_still_requires_exact_admitted_attempt_and_source"
+  ],
+  "noSecondEffects": "Repeated initial request returns before product_roots/current_code/process/package/journal/native_owner/artifact/response calls. Original later-phase guards and polling loop are unchanged.",
+  "observerChangedFunctions": [
+    "observe_case"
+  ],
+  "original10TestMethodsByteExact": [
+    "test_native_owner_reads_canonical_default_without_computed_json_fields",
+    "test_native_owner_rejects_wrong_instance_template_and_changed_continuity",
+    "test_actual_authored_call_shapes_keep_two_ids_and_isolated_update_end",
+    "test_private_identity_and_immutable_native_prefix_are_required",
+    "test_reused_id_cross_slot_update_and_rejected_call_are_not_success",
+    "test_end_return_does_not_rewrite_list_or_accept_a_foreign_id",
+    "test_seven_capture_contracts_admit_actual_type_values_without_assuming_types",
+    "test_system_evidence_rejects_wrong_window_time_bounds_missing_region_and_empty_context",
+    "test_exact_installed_iphone_runtime_and_distinct_build_profiles_are_required",
+    "test_actual_window_path_accepts_double_separator_and_rejects_foreign_or_escape"
+  ],
+  "postCount": 0,
+  "preserved": [
+    "All original10 tests and assertions",
+    "All original later operation/presentation/source/attempt/native receipt guards",
+    "All52 UI test bodies; UI file untouched",
+    "All fixtures and production files",
+    "All original time bounds and0.25s poll interval"
+  ],
+  "proposal": {
+    "bytes": 2038,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-ns867-prepared-request-replay-diagnosis-r1/proposal.json",
+    "sha256": "5460ffa694391d591bdde9752b5be1af43fea39f2ebbb104656557f3531e3aac"
+  },
+  "sourceAfter": {
+    "bytes": 49358,
+    "sha256": "75b58bbe1c98b0302ea3bf28804384f7fd761d67f7c663f322f134f41b87509d"
+  },
+  "sourceBefore": {
+    "bytes": 48746,
+    "sha256": "d68b34b421d210894c9d3fbab26b043d36bab12741f7aaf3613f5c5b9e071410"
+  },
+  "status": "FROZEN_SOURCE_AND_TESTS_BEFORE_ONCE_FOCUSED_EXECUTION",
+  "testRunCount": 0,
+  "testsAfter": {
+    "bytes": 34497,
+    "sha256": "07bd1cb2b91810a22a54a16052fd1f54316f76b91cb043df09b1b28c64ed9bbc"
+  },
+  "testsBefore": {
+    "bytes": 20867,
+    "sha256": "e1f3bf4e6a9be9b1f4e1a35cc1eca601c9bb79191f0a95f0ebb95ced81d6cbaf"
+  },
+  "wholeObserverTwoRegionInverseExact": true,
+  "wholeTestImportAndAdditionInverseExact": true
+}

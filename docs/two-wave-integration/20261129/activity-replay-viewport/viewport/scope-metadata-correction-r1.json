@@ -1,0 +1,37 @@
+{
+  "atUTC": "2026-11-29T07:42:32.030240+00:00",
+  "authority": {
+    "names": "SCOPES and fixture_contract",
+    "path": "Scripts/ProductSplit/observe_liveactivity_lifecycle.py",
+    "sha256": "d68b34b421d210894c9d3fbab26b043d36bab12741f7aaf3613f5c5b9e071410",
+    "source": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e"
+  },
+  "candidateManifest": {
+    "bytes": 1657,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-activity-control-viewport-c1f3941f-r1/candidate-r1/MANIFEST.json",
+    "sha256": "65213143904aca12e5557575136e39b673c3e8c46d7623f813be277e8b8791e7"
+  },
+  "candidateMutations": 0,
+  "candidateQualification": {
+    "bytes": 6028,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-activity-control-viewport-c1f3941f-r1/candidate-r1/qualification.json",
+    "sha256": "3e0d565cb56fd1e5477ae952bad398ec4cf0e368d2f727b72ea9224efe556056"
+  },
+  "candidateSource": {
+    "bytes": 383754,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-activity-control-viewport-c1f3941f-r1/candidate-r1/HanlinEntrypointSystemSurfaceUITests.swift",
+    "sha256": "f8dceaa401b2930a988dfaa603165ef70071e8d3020e133df413c635aaad0032"
+  },
+  "correctActualOriginalScopes": [
+    "miniapp_liveactivity_lifecycle_expo_os",
+    "miniapp_liveactivity_lifecycle_nativescript_os"
+  ],
+  "field": "scopeImpact.routes",
+  "incorrectR1": [
+    "miniapp_liveactivity_expo_os",
+    "miniapp_liveactivity_nativescript_os"
+  ],
+  "sourceCodeChanges": 0,
+  "status": "METADATA_ONLY_CORRECTION_ORIGINAL_CANDIDATE_RETAINED",
+  "testOrNativeActions": 0
+}

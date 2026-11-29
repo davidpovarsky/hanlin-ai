@@ -1,0 +1,122 @@
+{
+  "actualAndCurrentOperationHelperByteEqual": true,
+  "actualAndCurrentRevealHelperByteEqual": true,
+  "actualFailureSource": "867c9497d16ec8520ebe5da2d233efd1ca9cc93a",
+  "additionalTaps": 0,
+  "additionalWaits": 0,
+  "after": {
+    "bytes": 383754,
+    "sha256": "f8dceaa401b2930a988dfaa603165ef70071e8d3020e133df413c635aaad0032"
+  },
+  "all52BodiesExact": true,
+  "allOther221FunctionsExact": true,
+  "atUTC": "2026-11-29T07:28:35.988020+00:00",
+  "baseSource": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+  "before": {
+    "bytes": 383512,
+    "sha256": "401b09e4adf71d429ad70471690c06d2e627a27dec5b3efa240477c37f39a087"
+  },
+  "change": "Require one current public ScrollView containing the exact requested lifecycle Button; pass that element to the unchanged six-swipe reveal.",
+  "changedMethods": [
+    "activityLifecycleOperation"
+  ],
+  "compilerRuns": 0,
+  "coordinateFallbacks": 0,
+  "externalEvidence": [
+    {
+      "bytes": 23334,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-ns-import-diagnostic-867c9497-terminal-r1/selected-core-r1/ns-activity-diagnostic/artifact-selected-members/paired-product/shortcut-observer/3f698bae-971e-4983-8943-a7cfed58dd29/activity-lifecycle-prepared-accessibility.txt",
+      "sha256": "edf72da65bed6ac21a6252232e72218dce625703cf62342ac79f23d7fc8cac2e"
+    },
+    {
+      "bytes": 6624,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-ns-import-diagnostic-867c9497-terminal-r1/selected-core-r1/ns-activity-diagnostic/artifact-selected-members/paired-product/paired-tests.log.gz",
+      "sha256": "152cb78efbac2ba8ad1e7b5b2cbc9bb3caad4da969281ed346b3de02bb4ebdc2"
+    },
+    {
+      "bytes": 312,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-ns-import-diagnostic-867c9497-terminal-r1/selected-core-r1/ns-activity-diagnostic/artifact-selected-members/paired-product/shortcut-observer/observer.json",
+      "sha256": "85b207e7f9c903dadbebffc504e536bdedf8ca8e4874a429edff039e870051f7"
+    },
+    {
+      "bytes": 811,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-ns-import-diagnostic-867c9497-terminal-r1/selected-core-r1/ns-activity-diagnostic/artifact-selected-members/paired-product/shortcut-observer/observations.jsonl",
+      "sha256": "9fa9b91b662415a69cb2576e394fce7e46de087b6692910cdbfe8e799a3f1922"
+    },
+    {
+      "bytes": 40144,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-ns-import-diagnostic-867c9497-terminal-r1/selected-core-r1/ns-activity-diagnostic/artifact-selected-members/paired-product/shortcut-observer/3f698bae-971e-4983-8943-a7cfed58dd29/identity.json",
+      "sha256": "374f8cba126f500c94ca21216de4f61776d84a573378a187cb63fd06aa94bca5"
+    },
+    {
+      "bytes": 3603,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-ns-import-diagnostic-867c9497-terminal-r1/normalized-core-r1/reconciliation.json",
+      "sha256": "8fa764812565a271122650ae8d89fa14ad35741863437c8e7f6af10dfd7d6885"
+    },
+    {
+      "bytes": 1148,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-ns-import-diagnostic-867c9497-terminal-r1/normalized-core-r1/MANIFEST.json",
+      "sha256": "e43ce3c31d58892c75e1e55db1476a99b996843b1308d154670ed9d1cd21e4ab"
+    }
+  ],
+  "keyboardActions": 0,
+  "limits": [
+    "No actual swipe coordinate is inferred from Application-level event text.",
+    "The prepared AX is one actual observation, not a later current snapshot.",
+    "The independent observer identity rejection is not attributed to the viewport.",
+    "The Expo UUID guard failed before this operation; this candidate does not claim to correct or explain it.",
+    "Source applicability to Expo follows the same exact authored controls within its original ScrollView; no positive Expo native result is claimed."
+  ],
+  "nativeRuns": 0,
+  "originalMethodCount": 222,
+  "originalTestMethods": 52,
+  "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+  "postCount": 0,
+  "preserved": [
+    "Every original operation identifier, button uniqueness 12-second wait, tap, capture, checkpoint and response/status/ordinal assertion",
+    "The original six-iteration reveal helper and all original case/runner/workflow time bounds",
+    "One original Prepare and all original lifecycle operation ordering",
+    "All fixtures, observer code, production code and other UI helpers"
+  ],
+  "scopeImpact": {
+    "legacySystemLiveActivityUnaffected": true,
+    "originalCaseCount": 2,
+    "routes": [
+      "miniapp_liveactivity_expo_os",
+      "miniapp_liveactivity_nativescript_os"
+    ],
+    "sharedHelper": "activityLifecycleOperation"
+  },
+  "sourceAuthorities": [
+    {
+      "bytes": 383512,
+      "mode": "100644",
+      "oid": "22f245bbf30c69e96861659348863d676e35ab21",
+      "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+      "sha256": "401b09e4adf71d429ad70471690c06d2e627a27dec5b3efa240477c37f39a087",
+      "sourceSHA": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+      "type": "blob"
+    },
+    {
+      "bytes": 11271,
+      "mode": "100644",
+      "oid": "d54b063eac57070d39a60a0411fadb20b11ea65f",
+      "path": "Fixtures/LiveActivityLifecycle/nativescript/index.ts",
+      "sha256": "c99e8b36bf5e155340f29ff26f549532910c890095a549afd21708e372f2483c",
+      "sourceSHA": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+      "type": "blob"
+    },
+    {
+      "bytes": 12989,
+      "mode": "100644",
+      "oid": "42faad59d425c8a88d0ebc0c2a278f92cd50fe0e",
+      "path": "Fixtures/LiveActivityLifecycle/expo/App.tsx",
+      "sha256": "f7fa985e93b4cd10c5c1911518028228c36c01b32cf2c598bd7587af3a42ea47",
+      "sourceSHA": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+      "type": "blob"
+    }
+  ],
+  "status": "FROZEN_SOURCE_ONLY_PENDING_ROOT_REVIEW",
+  "testsRun": 0,
+  "wholeFileOneRegionForwardInverseExact": true
+}

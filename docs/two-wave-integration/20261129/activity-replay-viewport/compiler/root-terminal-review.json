@@ -1,0 +1,47 @@
+{
+  "actualSourceAttribution": "REVIEWED_NS_VIEWPORT_f8dceaa4_BASE_c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+  "atUTC": "2026-11-29T08:27:16.279089+00:00",
+  "authorizedNext": "Include actual result with source equality qualification in isolated NS source/proof composition; root publication/native controller review remains.",
+  "candidateUIHash": "f8dceaa401b2930a988dfaa603165ef70071e8d3020e133df413c635aaad0032",
+  "independent": {
+    "all46PayloadsBytesModesAndSHA256": true,
+    "emptyDiagnostics": true,
+    "exactAdmittedCommandAndController": true,
+    "exitCode": 0,
+    "original120Plus5Plus5Limits": true,
+    "rootSourceAndConcreteReleaseBound": true,
+    "seconds": 2.775293832994066,
+    "sevenSourceBeforeAfterBytesExact": true,
+    "sixActualC1fGitCompanions": true
+  },
+  "limits": [
+    "Actual compiler ran on reviewed f8dceaa4 before later d150 Git commit. Final Git source must retain all seven actual inputs exactly.",
+    "Local Xcode27.0/SDK27.0; no app build or native acceptance.",
+    "No repeat of successful CI or compiler is authorized."
+  ],
+  "owner": "/root",
+  "references": [
+    {
+      "bytes": 9081,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/activity-control-viewport-f8dceaa4-whole52-terminal-r1/MANIFEST.json",
+      "sha256": "7dfcf7ae258e84fd761825ef50f180721ed080d1ff92ed15880704a20e7e7044"
+    },
+    {
+      "bytes": 2392,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/activity-control-viewport-f8dceaa4-whole52-terminal-r1/execution/receipt.json",
+      "sha256": "ab6029728f5db09d8337eae74916eb943f9242563051c95b8e0ae0be959e330f"
+    },
+    {
+      "bytes": 17733,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/activity-control-viewport-f8dceaa4-whole52-terminal-r1/reconciliation.json",
+      "sha256": "6e8fa6ae9310a3cc7a252dd3daef3b63f4c32b9662f0bbd7a59a13bcd9501780"
+    },
+    {
+      "bytes": 2832,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/activity-control-viewport-f8dceaa4-whole52-terminal-r1/root-compiler-release.json",
+      "sha256": "28364768e37f85cc68dfd79fb6feee0823814aad1f7a0d32ddd45bebb80b6dff"
+    }
+  ],
+  "schema": 1,
+  "status": "ACTUAL_VIEWPORT_WHOLE52_COMPILER_PASS_QUALIFIED"
+}

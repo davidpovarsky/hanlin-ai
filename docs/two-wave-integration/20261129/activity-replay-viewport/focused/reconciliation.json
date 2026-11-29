@@ -1,0 +1,187 @@
+{
+  "actualCommandElapsedSeconds": 0.3162512155249715,
+  "argv": [
+    "runuser",
+    "-u",
+    "chatgpt-agent",
+    "--",
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Scripts/CI/Tests",
+    "-p",
+    "test_liveactivity_lifecycle.py",
+    "-v"
+  ],
+  "atUTC": "2026-11-29T07:47:28.479166+00:00",
+  "baseSource": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+  "candidateManifest": {
+    "bytes": 1498,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-activity-prepared-replay-c1f3941f-r1/candidate-r1/MANIFEST.json",
+    "sha256": "eaa516e2003aaa0aa99e1e8864c0e196ac8f59e4d84eb7bcaff0dc08265c16f9"
+  },
+  "candidateQualification": {
+    "bytes": 3951,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-activity-prepared-replay-c1f3941f-r1/candidate-r1/qualification.json",
+    "sha256": "a637f355e48ac06f715accfd0a1886b3e9c4f7c6fa49c54082c8e972a73cb5d1"
+  },
+  "cwd": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-activity-prepared-replay-c1f3941f-r1/execution-source",
+  "executionCount": 1,
+  "generatedBytecodeOnlyNewFiles": [
+    "Scripts/CI/Tests/__pycache__/test_liveactivity_lifecycle.cpython-312.pyc",
+    "Scripts/ProductSplit/__pycache__/observe_liveactivity_lifecycle.cpython-312.pyc",
+    "Scripts/ProductSplit/__pycache__/observe_runtime_image_origin.cpython-312.pyc",
+    "Scripts/ProductSplit/__pycache__/observe_share_translation_surfaces.cpython-312.pyc",
+    "Scripts/ProductSplit/__pycache__/observe_shortcut_concurrency.cpython-312.pyc",
+    "Scripts/ProductSplit/__pycache__/observe_shortcut_long_running.cpython-312.pyc",
+    "Scripts/ProductSplit/__pycache__/observe_shortcut_surfaces.cpython-312.pyc",
+    "Scripts/ProductSplit/__pycache__/observe_widget_families.cpython-312.pyc",
+    "Scripts/ProductSplit/__pycache__/observe_widget_state.cpython-312.pyc",
+    "Scripts/ProductSplit/__pycache__/prepare_widget_fixtures.cpython-312.pyc",
+    "Scripts/ProductSplit/__pycache__/simulator_entitlements.cpython-312.pyc"
+  ],
+  "inputAfter": {
+    "bytes": 3912,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-activity-prepared-replay-c1f3941f-r1/focused-controls-r1/source-after.json",
+    "sha256": "f40b6cae65986c317cc2d75a04f75e436a79b8ec3ab0b245a57a123f4ff9ee39"
+  },
+  "inputBefore": {
+    "bytes": 3912,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-activity-prepared-replay-c1f3941f-r1/focused-controls-r1/source-before.json",
+    "sha256": "f40b6cae65986c317cc2d75a04f75e436a79b8ec3ab0b245a57a123f4ff9ee39"
+  },
+  "limits": [
+    "Constructed source/OS read boundaries, real observe_case/request/journal validators and original two-file response writer.",
+    "No native ActivityKit, actual runtime UI or repaired-case success inferred.",
+    "The original rejected request.json remains unavailable, so source replay defect is not exclusive native error attribution.",
+    "The separate Start A viewport candidate remains separately reviewed source."
+  ],
+  "nativeRuns": 0,
+  "noAddedTestDeadline": true,
+  "orderedOutcomes": [
+    {
+      "classification": "original",
+      "identity": "test_liveactivity_lifecycle.LiveActivityLifecycleObserverTests.test_actual_authored_call_shapes_keep_two_ids_and_isolated_update_end",
+      "method": "test_actual_authored_call_shapes_keep_two_ids_and_isolated_update_end",
+      "rawLine": 1,
+      "status": "ok"
+    },
+    {
+      "classification": "original",
+      "identity": "test_liveactivity_lifecycle.LiveActivityLifecycleObserverTests.test_actual_window_path_accepts_double_separator_and_rejects_foreign_or_escape",
+      "method": "test_actual_window_path_accepts_double_separator_and_rejects_foreign_or_escape",
+      "rawLine": 2,
+      "status": "ok"
+    },
+    {
+      "classification": "original",
+      "identity": "test_liveactivity_lifecycle.LiveActivityLifecycleObserverTests.test_end_return_does_not_rewrite_list_or_accept_a_foreign_id",
+      "method": "test_end_return_does_not_rewrite_list_or_accept_a_foreign_id",
+      "rawLine": 3,
+      "status": "ok"
+    },
+    {
+      "classification": "original",
+      "identity": "test_liveactivity_lifecycle.LiveActivityLifecycleObserverTests.test_exact_installed_iphone_runtime_and_distinct_build_profiles_are_required",
+      "method": "test_exact_installed_iphone_runtime_and_distinct_build_profiles_are_required",
+      "rawLine": 4,
+      "status": "ok"
+    },
+    {
+      "classification": "original",
+      "identity": "test_liveactivity_lifecycle.LiveActivityLifecycleObserverTests.test_native_owner_reads_canonical_default_without_computed_json_fields",
+      "method": "test_native_owner_reads_canonical_default_without_computed_json_fields",
+      "rawLine": 5,
+      "status": "ok"
+    },
+    {
+      "classification": "original",
+      "identity": "test_liveactivity_lifecycle.LiveActivityLifecycleObserverTests.test_native_owner_rejects_wrong_instance_template_and_changed_continuity",
+      "method": "test_native_owner_rejects_wrong_instance_template_and_changed_continuity",
+      "rawLine": 6,
+      "status": "ok"
+    },
+    {
+      "classification": "original",
+      "identity": "test_liveactivity_lifecycle.LiveActivityLifecycleObserverTests.test_private_identity_and_immutable_native_prefix_are_required",
+      "method": "test_private_identity_and_immutable_native_prefix_are_required",
+      "rawLine": 7,
+      "status": "ok"
+    },
+    {
+      "classification": "original",
+      "identity": "test_liveactivity_lifecycle.LiveActivityLifecycleObserverTests.test_reused_id_cross_slot_update_and_rejected_call_are_not_success",
+      "method": "test_reused_id_cross_slot_update_and_rejected_call_are_not_success",
+      "rawLine": 8,
+      "status": "ok"
+    },
+    {
+      "classification": "original",
+      "identity": "test_liveactivity_lifecycle.LiveActivityLifecycleObserverTests.test_seven_capture_contracts_admit_actual_type_values_without_assuming_types",
+      "method": "test_seven_capture_contracts_admit_actual_type_values_without_assuming_types",
+      "rawLine": 9,
+      "status": "ok"
+    },
+    {
+      "classification": "original",
+      "identity": "test_liveactivity_lifecycle.LiveActivityLifecycleObserverTests.test_system_evidence_rejects_wrong_window_time_bounds_missing_region_and_empty_context",
+      "method": "test_system_evidence_rejects_wrong_window_time_bounds_missing_region_and_empty_context",
+      "rawLine": 10,
+      "status": "ok"
+    },
+    {
+      "classification": "new_replay_control",
+      "identity": "test_liveactivity_lifecycle.LiveActivityPreparedReplayTests.test_later_operation_still_requires_exact_admitted_attempt_and_source",
+      "method": "test_later_operation_still_requires_exact_admitted_attempt_and_source",
+      "rawLine": 11,
+      "status": "ok"
+    },
+    {
+      "classification": "new_replay_control",
+      "identity": "test_liveactivity_lifecycle.LiveActivityPreparedReplayTests.test_prepare_replay_rejects_changed_fields_directory_and_json_types",
+      "method": "test_prepare_replay_rejects_changed_fields_directory_and_json_types",
+      "rawLine": 12,
+      "status": "ok"
+    },
+    {
+      "classification": "new_replay_control",
+      "identity": "test_liveactivity_lifecycle.LiveActivityPreparedReplayTests.test_prepare_replay_rejects_progress_presentations_finish_and_phase_regression",
+      "method": "test_prepare_replay_rejects_progress_presentations_finish_and_phase_regression",
+      "rawLine": 13,
+      "status": "ok"
+    },
+    {
+      "classification": "new_replay_control",
+      "identity": "test_liveactivity_lifecycle.LiveActivityPreparedReplayTests.test_same_initial_prepare_replay_has_no_second_reads_response_or_credit",
+      "method": "test_same_initial_prepare_replay_has_no_second_reads_response_or_credit",
+      "rawLine": 14,
+      "status": "ok"
+    }
+  ],
+  "postCount": 0,
+  "rawLog": {
+    "bytes": 3123,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-activity-prepared-replay-c1f3941f-r1/focused-controls-r1/stderr.log",
+    "sha256": "6730737c5e648fd808b992ac04721790c138e8e8a8cffc04c6c785f1f8f81870"
+  },
+  "receipt": {
+    "bytes": 3325,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-activity-prepared-replay-c1f3941f-r1/focused-controls-r1/receipt.json",
+    "sha256": "fd257a874cd1350bc186eca576c3f2a07df42e263c1ae33eadf6c26ce21ab871"
+  },
+  "sourceBeforeAfterByteAndModeEqual": true,
+  "sourceRowsBeforeAfter": 20,
+  "status": "FOCUSED_ORIGINAL_LIFECYCLE_FILE_14_PASS_ONCE",
+  "tests": {
+    "error": 0,
+    "fail": 0,
+    "newMethods": 4,
+    "originalMethods": 10,
+    "pass": 14,
+    "skip": 0,
+    "total": 14
+  },
+  "unittestReportedSeconds": 0.09
+}

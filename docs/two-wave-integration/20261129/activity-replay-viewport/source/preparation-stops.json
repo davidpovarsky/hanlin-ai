@@ -1,0 +1,32 @@
+[
+  {
+    "cleanup": true,
+    "command": [
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_a94f22d396804cebb64db5711357cd2e/script.py"
+    ],
+    "cwd": null,
+    "duration": 0.22,
+    "hub_request_id": "hreq_5ea57c358ed1420e",
+    "interpreter": "python3",
+    "ok": false,
+    "output": "{\"dispatchSummary\": {\"path\": \"/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-appearance-customize-window-5583c86f-dispatch-r1/dispatch-summary.json\", \"bytes\": 6408, \"sha256\": \"b2a029e729000631f4b194ccf8303842076e02937ee751bc38b998ffd3edd93d\"}, \"manifest\": {\"path\": \"/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-appearance-customize-window-5583c86f-dispatch-r1/dispatch-MANIFEST.json\", \"bytes\": 19525, \"sha256\": \"20e39c2de1734b0a1b1ff2a42dddf1848b83060fdf673c0370522128d835565d\"}, \"payloadCount\": 62, \"payloadBytes\": 3832413, \"editorArtifactDigestExact\": true, \"actualEditorArtifactDigest\": \"sha256:b77abe612fef11835eb33addbdbb7fccaf1cf40568bc6c128b58f3635e88e405\", \"sealedEditorArtifactDigest\": \"sha256:b77abe612fef11835eb33addbdbb7fccaf1cf40568bc6c128b58f3635e88e405\", \"free\": 821170176}\nTraceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_a94f22d396804cebb64db5711357cd2e/script.py\", line 43, in <module>\n    print(json.dumps({'sourcePlan':{'base':base,'branch':branch,'worktree':str(wt),'worktreeExists':wt.exists(),'branchExists':showref.returncode==0,'gitAuthorName':git('config','user.name').decode().strip(),'ancestorInstructions':instructions}}))\n                                                                                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_a94f22d396804cebb64db5711357cd2e/script.py\", line 35, in git\n    def git(*args):return subprocess.check_output(g+list(args),env=env,timeout=20)\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 466, in check_output\n    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['runuser', '-u', 'chatgpt-agent', '--', 'git', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', '-c', 'safe.directory=/mnt/development/projects/worktrees/hanlin-two-wave-integration-20261126', '-C', '/mnt/development/projects/worktrees/hanlin-two-wave-integration-20261126', 'config', 'user.name']' returned non-zero exit status 1.",
+    "returncode": 1,
+    "sudo": false
+  },
+  {
+    "cleanup": true,
+    "command": [
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_a226d672a7bf49f3b5220401b1968c61/script.py"
+    ],
+    "cwd": null,
+    "duration": 0.15,
+    "hub_request_id": "hreq_dc394dab9dcb4737",
+    "interpreter": "python3",
+    "ok": false,
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_a226d672a7bf49f3b5220401b1968c61/script.py\", line 36, in <module>\n    m=json.loads((root/'MANIFEST.json').read_bytes());rows=m.get('payloads',m.get('members'));assert rows\n                                                                                                     ^^^^\nAssertionError",
+    "returncode": 1,
+    "sudo": false
+  }
+]

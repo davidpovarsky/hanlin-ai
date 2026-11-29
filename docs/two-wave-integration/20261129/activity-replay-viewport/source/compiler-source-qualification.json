@@ -1,0 +1,90 @@
+{
+  "actualCandidateUI": "f8dceaa401b2930a988dfaa603165ef70071e8d3020e133df413c635aaad0032",
+  "actualExecutionLabel": "REVIEWED_NS_VIEWPORT_f8dceaa4_BASE_c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+  "actualExit": 0,
+  "actualManifest": {
+    "bytes": 9081,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/activity-control-viewport-f8dceaa4-whole52-terminal-r1/MANIFEST.json",
+    "sha256": "7dfcf7ae258e84fd761825ef50f180721ed080d1ff92ed15880704a20e7e7044"
+  },
+  "actualReceipt": {
+    "bytes": 2392,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/activity-control-viewport-f8dceaa4-whole52-terminal-r1/execution/receipt.json",
+    "sha256": "ab6029728f5db09d8337eae74916eb943f9242563051c95b8e0ae0be959e330f"
+  },
+  "actualSeconds": 2.775293832994066,
+  "atUTC": "2026-11-29T08:25:56.558239+00:00",
+  "exactBeforeAfterAndGitBindings": [
+    {
+      "actualExecutionFile": "source/HanlinEntrypointSystemSurfaceUITests.swift",
+      "bytes": 383754,
+      "gitBlob": "ff24929dc4e3005bedc9dadba828086ea7e4395c",
+      "gitMode": "100644",
+      "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+      "sha256": "f8dceaa401b2930a988dfaa603165ef70071e8d3020e133df413c635aaad0032"
+    },
+    {
+      "actualExecutionFile": "source-authorities/Scripts/ProductSplit/verify_targets.py",
+      "bytes": 15644,
+      "gitBlob": "680c81e83af645a3d4bf9fca5504c7dcaf8b149a",
+      "gitMode": "100644",
+      "path": "Scripts/ProductSplit/verify_targets.py",
+      "sha256": "7d98c480a0a9866115527277abd093e897671705a6164e86b5952e00093c1602"
+    },
+    {
+      "actualExecutionFile": "source-authorities/Scripts/CI/IntegrationValidation/project_graph.py",
+      "bytes": 25273,
+      "gitBlob": "b55c8ad18015700b6b866657938219c67203ba49",
+      "gitMode": "100644",
+      "path": "Scripts/CI/IntegrationValidation/project_graph.py",
+      "sha256": "b55b15a969fb438d32f78db491e65ea51d755019d3f2d563e61e1cffe9f9afbd"
+    },
+    {
+      "actualExecutionFile": "source-authorities/Scripts/ProductSplit/extension_inventory.py",
+      "bytes": 4263,
+      "gitBlob": "c9d999f03373778da87bf19f28df5ca5428f2426",
+      "gitMode": "100644",
+      "path": "Scripts/ProductSplit/extension_inventory.py",
+      "sha256": "969011d17099fada7c7010528579ec8b3a256b8c7bb25fcfd609789e800068a8"
+    },
+    {
+      "actualExecutionFile": "source-authorities/AI_HLY.xcodeproj/project.pbxproj",
+      "bytes": 273246,
+      "gitBlob": "eca0f05f53e0f253154904efd4c1e350a34f00ec",
+      "gitMode": "100644",
+      "path": "AI_HLY.xcodeproj/project.pbxproj",
+      "sha256": "d1545319d516eadd1898c53590c7412d3335097ba65c81354efaa478bfc2e1d8"
+    },
+    {
+      "actualExecutionFile": "source-authorities/AI_HLY.xcodeproj/xcshareddata/xcschemes/HanlinMiniApps.xcscheme",
+      "bytes": 3843,
+      "gitBlob": "e4941679bbebe2411aed0e716b2d71f923a28d7b",
+      "gitMode": "100644",
+      "path": "AI_HLY.xcodeproj/xcshareddata/xcschemes/HanlinMiniApps.xcscheme",
+      "sha256": "45badd3c80274ccba347b3a511b3a1f889b6a0e9e2adfa53198870cc79eaaad7"
+    },
+    {
+      "actualExecutionFile": "source-authorities/AI_HLY.xcodeproj/xcshareddata/xcschemes/AI_HLY.xcscheme",
+      "bytes": 5513,
+      "gitBlob": "955191a3ac9879d198999af6cd4810518a10ec89",
+      "gitMode": "100644",
+      "path": "AI_HLY.xcodeproj/xcshareddata/xcschemes/AI_HLY.xcscheme",
+      "sha256": "1a37dc5e015ee2e29e873f3e6d6035d6e933ec4eb27848c1263e51c9958af480"
+    }
+  ],
+  "inputCount": 7,
+  "limits": [
+    "Candidate compilation preceded private source commit; no execution attributed to later Git source.",
+    "No app build, Simulator action or lifecycle case acceptance is established.",
+    "Original failure and replay cause uncertainty remain retained."
+  ],
+  "newCompile": 0,
+  "newNative": 0,
+  "originalDeadlineSeconds": 120,
+  "privateSource": "d15012e5b19892273482185083f41649bfed94ba",
+  "schema": 1,
+  "sourceExecutionAttributionPreserved": true,
+  "sourceTree": "83ea2bf71ee4aa4b88b58a7e952bafb85ceaf1dd",
+  "status": "ACTUAL_CANDIDATE_WHOLE52_PASS_EXACT_SEVEN_INPUTS_QUALIFY_PRIVATE_SOURCE",
+  "toolchain": "Installed local Xcode27.0/Simulator SDK27.0; actual packet retains full toolchain data"
+}

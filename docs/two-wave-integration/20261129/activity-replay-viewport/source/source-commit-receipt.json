@@ -1,0 +1,98 @@
+{
+  "POST": 0,
+  "actualChangedPaths": 3,
+  "actualFocused14ReferencedOnly": {
+    "bytes": 3325,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-activity-prepared-replay-c1f3941f-r1/focused-controls-r1/receipt.json",
+    "sha256": "fd257a874cd1350bc186eca576c3f2a07df42e263c1ae33eadf6c26ce21ab871"
+  },
+  "atUTC": "2026-11-29T08:23:18.662968+00:00",
+  "base": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+  "branch": "codex/activity-replay-viewport-c1f-20261129",
+  "clean": true,
+  "compilerQualification": "Actual candidate f8dceaa4 whole52 PASS packet now available; exact seven-input and root terminal qualification pending proof child.",
+  "continuation": {
+    "bytes": 2726,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-activity-replay-viewport-c1f-composition-r1/source-continuation-intent-r1.json",
+    "sha256": "706a62e982953cdfe18edd093f5f00eee0bc6737968496d1012d55e7c06cdfc1"
+  },
+  "identityFromActualBase": [
+    "ChatGPT Agent",
+    "chatgpt-agent@local",
+    "ChatGPT Agent",
+    "chatgpt-agent@local"
+  ],
+  "newCompile": 0,
+  "newNative": 0,
+  "newTests": 0,
+  "owner": "/root/w1_review_resume",
+  "partialWorktreeOnlyThreeChangedPaths": true,
+  "paths": [
+    {
+      "beforeBytes": 383512,
+      "beforeSHA256": "401b09e4adf71d429ad70471690c06d2e627a27dec5b3efa240477c37f39a087",
+      "candidate": {
+        "bytes": 383754,
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-activity-control-viewport-c1f3941f-r1/candidate-r1/HanlinEntrypointSystemSurfaceUITests.swift",
+        "sha256": "f8dceaa401b2930a988dfaa603165ef70071e8d3020e133df413c635aaad0032"
+      },
+      "mode": "100644",
+      "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift"
+    },
+    {
+      "beforeBytes": 48746,
+      "beforeSHA256": "d68b34b421d210894c9d3fbab26b043d36bab12741f7aaf3613f5c5b9e071410",
+      "candidate": {
+        "bytes": 49358,
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-activity-prepared-replay-c1f3941f-r1/candidate-r1/source/Scripts/ProductSplit/observe_liveactivity_lifecycle.py",
+        "sha256": "75b58bbe1c98b0302ea3bf28804384f7fd761d67f7c663f322f134f41b87509d"
+      },
+      "mode": "100644",
+      "path": "Scripts/ProductSplit/observe_liveactivity_lifecycle.py"
+    },
+    {
+      "beforeBytes": 20867,
+      "beforeSHA256": "e1f3bf4e6a9be9b1f4e1a35cc1eca601c9bb79191f0a95f0ebb95ced81d6cbaf",
+      "candidate": {
+        "bytes": 34497,
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-activity-prepared-replay-c1f3941f-r1/candidate-r1/source/Scripts/CI/Tests/test_liveactivity_lifecycle.py",
+        "sha256": "07bd1cb2b91810a22a54a16052fd1f54316f76b91cb043df09b1b28c64ed9bbc"
+      },
+      "mode": "100644",
+      "path": "Scripts/CI/Tests/test_liveactivity_lifecycle.py"
+    }
+  ],
+  "publicRefMutation": false,
+  "retainedPreparationStops": [
+    {
+      "bytes": 3645,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-activity-replay-viewport-c1f-composition-r1/preparation-stops.json",
+      "sha256": "e06f7116371c3d16af9177817835325d5b155bc865e43c86d7eb062758eeeb52"
+    },
+    {
+      "bytes": 12943,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-activity-replay-viewport-c1f-composition-r1/source-composition-stop.json",
+      "sha256": "3557ada05f15e3e603def1eb3f2abbed055a811698e7881e1434f4883c74c5ae"
+    }
+  ],
+  "rootApproval": {
+    "bytes": 5853,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-activity-replay-viewport-source-controls-review-r1/receipt.json",
+    "sha256": "2b8126a747a50becdb071f75d709760a5cf0b736a71570620eb251fb0596181b"
+  },
+  "schema": 1,
+  "sourceBundle": {
+    "bytes": 17038,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-activity-replay-viewport-c1f-composition-r1/source.bundle",
+    "sha256": "988f34ad344002c8be22dcdcd8251b723f9876ad85d5dfb679ce5f61326b6274"
+  },
+  "sourceCommit": "d15012e5b19892273482185083f41649bfed94ba",
+  "sourcePatch": {
+    "bytes": 17803,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-activity-replay-viewport-c1f-composition-r1/source.patch",
+    "sha256": "2df932af6c314f6744d607214dd5ef50a5668ced50affaa17b4e9a290fed7cae"
+  },
+  "sourceTree": "83ea2bf71ee4aa4b88b58a7e952bafb85ceaf1dd",
+  "status": "EXACT_THREE_SOURCE_COMMIT_CLEAN_PRIVATE",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-activity-replay-viewport-c1f-20261129"
+}

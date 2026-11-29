@@ -1,0 +1,220 @@
+Attributes: Application, 0x108b7a800, pid: 69350, label: 'Hanlin MiniApps'
+Element subtree:
+ →Application, 0x108b7a800, pid: 69350, label: 'Hanlin MiniApps'
+    Window (Main), 0x108b7a440, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x108b79b80, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x108b79cc0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x108b79e00, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x108b79f40, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x108b7b0c0, {{0.0, 0.0}, {402.0, 874.0}}
+                NavigationBar, 0x108b7ad00, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Mini Apps'
+                  Other, 0x108b7ae40, {{20.0, 66.0}, {44.3, 36.0}}
+                    Other, 0x108b7af80, {{20.0, 66.0}, {44.3, 36.0}}
+                      Button, 0x108b7abc0, {{20.0, 66.0}, {44.3, 36.0}}, identifier: 'hanlin-apps-edit', label: 'Edit'
+                  Button, 0x108b7aa80, {{80.3, 66.0}, {40.3, 36.0}}, identifier: 'hanlin-apps-torah-capture', label: 'לימוד מצילום'
+                  Button, 0x108b7a940, {{178.0, 66.0}, {37.3, 36.0}}, identifier: 'hanlin-apps-add', label: 'hanlin-apps-add'
+                  Button, 0x108b7a580, {{231.3, 66.0}, {39.3, 36.0}}, identifier: 'miniapps-open-studio', label: 'Developer Studio'
+                  Other, 0x108b7a6c0, {{286.7, 66.0}, {41.7, 36.0}}
+                    Other, 0x107869040, {{286.7, 66.0}, {41.7, 36.0}}
+                      Button, 0x108b60140, {{286.7, 66.0}, {41.7, 36.0}}, identifier: 'miniapps-preferences', label: 'Edit MiniApps and windows'
+                  Button, 0x108b60280, {{344.3, 66.0}, {37.7, 36.0}}, identifier: 'hanlin-miniapps-transfer', label: 'Transfer from Hanlin'
+                Other, 0x108b60000, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x108b60500, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x108b603c0, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x108935040, {{0.0, 0.0}, {402.0, 874.0}}
+                        ScrollView, 0x108934f00, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'hanlin-apps-catalog'
+                          Other, 0x108935680, {{0.0, -285.0}, {402.0, 1073.0}}
+                            Other, 0x108935400, {{24.0, -267.0}, {337.5, 1037.2}}
+                              StaticText, 0x1089352c0, {{24.0, -267.0}, {53.7, 26.3}}, identifier: 'hanlin-miniapps-section-swift', label: 'Swift'
+                              Other, 0x108936e40, {{40.5, -213.2}, {321.0, 733.0}}
+                                Button, 0x108936300, {{40.5, -213.2}, {321.0, 169.0}}, identifier: 'hanlin-package-card-Swift Parity', label: 'Swift Parity'
+                                  Image, 0x108935540, {{310.0, -192.3}, {30.3, 27.0}}, identifier: 'swift', label: 'Swift Programming Language Bird Logo'
+                                  StaticText, 0x108936580, {{59.0, -105.0}, {105.3, 24.0}}, label: 'Swift Parity'
+                                  StaticText, 0x108936440, {{59.0, -77.0}, {139.0, 14.3}}, label: 'Native SwiftPM Mini App'
+                                Button, 0x1089366c0, {{53.0, -200.7}, {38.0, 38.0}}, identifier: 'hanlin-app-actions-hanlin.demo.swift-parity', label: 'App Actions'
+                                  Button, 0x108936bc0, {{53.0, -200.7}, {38.0, 38.0}}
+                                    Image, 0x108b8ad00, {{64.0, -183.7}, {16.0, 3.7}}, identifier: 'ellipsis', label: 'More'
+                                Button, 0x108b8ae40, {{40.5, -25.2}, {321.0, 169.0}}, identifier: 'hanlin-package-card-Sefaria', label: 'Sefaria'
+                                  Image, 0x108b8b0c0, {{305.7, -4.3}, {34.0, 29.7}}, identifier: 'books.vertical.fill', label: 'Bookshelf'
+                                  StaticText, 0x108b8b340, {{59.0, 83.0}, {64.7, 24.0}}, label: 'Sefaria'
+                                  StaticText, 0x108b8a580, {{59.0, 111.0}, {214.3, 14.3}}, label: 'Search, read, save and revisit sources'
+                                Button, 0x108b89540, {{53.0, -12.7}, {38.0, 38.0}}, identifier: 'hanlin-app-actions-nativeapp.sefaria', label: 'App Actions'
+                                  Button, 0x108b88c80, {{53.0, -12.7}, {38.0, 38.0}}
+                                    Image, 0x108b48000, {{64.0, 4.7}, {16.0, 3.7}}, identifier: 'ellipsis', label: 'More'
+                                Button, 0x108b48140, {{40.5, 162.8}, {321.0, 169.0}}, identifier: 'hanlin-package-card-Text Studio', label: 'Text Studio'
+                                  Image, 0x108b48280, {{306.7, 183.7}, {33.0, 20.3}}, identifier: 'textformat.alt', label: 'Text Formatting'
+                                  StaticText, 0x108b483c0, {{59.0, 271.0}, {103.0, 24.0}}, label: 'Text Studio'
+                                  StaticText, 0x108b48500, {{59.0, 299.0}, {238.0, 14.3}}, label: 'Write, inspect, transform and keep history'
+                                Button, 0x108b48640, {{53.0, 175.3}, {38.0, 38.0}}, identifier: 'hanlin-app-actions-nativeapp.textstudio', label: 'App Actions'
+                                  Button, 0x108b48780, {{53.0, 175.3}, {38.0, 38.0}}
+                                    Image, 0x108b488c0, {{64.0, 192.7}, {16.0, 3.7}}, identifier: 'ellipsis', label: 'More'
+                                Button, 0x108b48a00, {{40.5, 350.8}, {321.0, 169.0}}, identifier: 'hanlin-package-card-Wikipedia', label: 'Wikipedia'
+                                  Image, 0x108b48b40, {{313.0, 371.7}, {27.7, 27.7}}, identifier: 'globe.americas.fill', label: 'Globe Showing The Americas, Filled'
+                                  StaticText, 0x108b48c80, {{59.0, 459.0}, {90.7, 24.0}}, label: 'Wikipedia'
+                                  StaticText, 0x108b48dc0, {{59.0, 487.0}, {201.3, 14.3}}, label: 'Explore, save and revisit knowledge'
+                                Button, 0x108b48f00, {{53.0, 363.3}, {38.0, 38.0}}, identifier: 'hanlin-app-actions-nativeapp.wikipedia', label: 'App Actions'
+                                  Button, 0x108b49040, {{53.0, 363.3}, {38.0, 38.0}}
+                                    Image, 0x108b49180, {{64.0, 380.3}, {16.0, 3.7}}, identifier: 'ellipsis', label: 'More'
+                              StaticText, 0x108b492c0, {{24.0, 547.3}, {127.7, 26.3}}, identifier: 'hanlin-miniapps-section-nativeScript', label: 'NativeScript'
+                              Other, 0x108b49400, {{40.5, 601.2}, {321.0, 169.0}}
+                                Button, 0x108b49540, {{40.5, 601.2}, {321.0, 169.0}}, identifier: 'hanlin-package-card-Live Activity Lifecycle NativeScript', label: 'Live Activity Lifecycle NativeScript'
+                                  StaticText, 0x108b49680, {{59.0, 668.3}, {202.0, 49.0}}, label: 'Live Activity Lifecycle NativeScript'
+                                  StaticText, 0x108b497c0, {{59.0, 721.3}, {278.0, 30.3}}, label: 'Separate original API lifecycle fixture with real activity IDs, eight authored region markers, and a private returned-operation journal.'
+                                  Image, 0x108b49900, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'rectangle.badge.clock', label: 'rectangle.badge.clock'
+                                Button, 0x108b49a40, {{53.0, 613.7}, {38.0, 38.0}}, identifier: 'hanlin-app-actions-hanlin.activity.lifecycle.nativescript', label: 'App Actions'
+                                  Button, 0x108b49b80, {{53.0, 613.7}, {38.0, 38.0}}
+                                    Image, 0x108b49cc0, {{64.0, 631.0}, {16.0, 3.7}}, identifier: 'ellipsis', label: 'More'
+                          Other, 0x108b49e00, {{0.0, 0.0}, {402.0, 874.0}}
+                            Other, 0x108b49f40, {{0.0, 0.0}, {402.0, 156.0}}
+                            Other, 0x108b4a080, {{0.0, 586.0}, {402.0, 162.0}}
+                          Other, 0x108b4a1c0, {{0.0, 0.0}, {402.0, 874.0}}
+                            Other, 0x108b4a300, {{0.0, 0.0}, {402.0, 156.0}}
+                          Other, 0x108b4a440, {{369.0, 116.0}, {30.0, 430.0}}, label: 'Vertical scroll bar, 3 pages', value: 62%
+                            Other, 0x108b4a580, {{396.0, 231.0}, {3.0, 244.3}}
+                          Other, 0x108b4a6c0, {{369.0, 116.0}, {30.0, 430.0}}, label: 'Vertical scroll bar, 3 pages', value: 62%
+                            Other, 0x108b4a800, {{396.0, 231.0}, {3.0, 244.3}}
+                Toolbar, 0x108b4a940, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                  Other, 0x108b4aa80, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x108b4abc0, {{0.0, 62.0}, {402.0, 812.0}}
+                      Other, 0x108b4ad00, {{0.0, 62.0}, {402.0, 812.0}}
+                        Other, 0x108b4ae40, {{0.0, 62.0}, {0.0, 0.0}}
+                          Other, 0x108b4af80, {{28.0, 798.0}, {346.0, 48.0}}
+                            Other, 0x108b4b0c0, {{28.0, 798.0}, {346.0, 48.0}}
+                              Other, 0x108b4b200, {{28.0, 808.0}, {346.0, 28.0}}
+                                SearchField, 0x108b4b340, {{28.0, 808.0}, {346.0, 28.0}}, label: 'Search Apps', placeholderValue: 'Search Apps'
+                                  Image, 0x108b4b480, {{40.0, 812.0}, {20.7, 19.3}}, identifier: 'magnifyingglass', label: 'Search'
+      Other, 0x108b4b5c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x108b4b700, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x108b4b840, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x108b4b980, {{0.0, 0.0}, {402.0, 874.0}}
+              NavigationBar, 0x108b4bac0, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting'
+                Other, 0x108b4bc00, {{313.7, 66.0}, {68.3, 36.0}}
+                  Other, 0x108b4bd40, {{313.7, 66.0}, {68.3, 36.0}}
+                    Button, 0x108b4be80, {{313.7, 66.0}, {68.3, 36.0}}, identifier: 'hanlin-script-app-close', label: 'Close'
+              Other, 0x108b54000, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x108b54140, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x108b54280, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x108b543c0, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x108b54500, {{0.0, 116.0}, {402.0, 430.0}}
+                        Other, 0x108b54640, {{0.0, 116.0}, {402.0, 430.0}}
+                          ScrollView, 0x108b54780, {{0.0, 116.0}, {402.0, 430.0}}
+                            Other, 0x108b548c0, {{0.0, 116.0}, {402.0, 1264.3}}
+                              StaticText, 0x108b54a00, {{20.0, 136.0}, {362.0, 52.7}}, label: 'Original NativeScript Live Activity lifecycle'
+                              StaticText, 0x108b54b40, {{20.0, 198.7}, {362.0, 40.7}}, label: 'Actual installed owner/generation and rendered regions must be observed outside this fixture.'
+                              StaticText, 0x108b54c80, {{20.0, 249.3}, {362.0, 20.3}}, label: 'Fresh case UUID:'
+                              TextField, 0x108b54dc0, {{20.0, 279.7}, {362.0, 22.0}}, identifier: 'activity-lifecycle-challenge', value: 3f698bae-971e-4983..., Keyboard Focused
+                              StaticText, 0x108b54f00, {{20.0, 301.7}, {362.0, 40.7}}, identifier: 'activity-lifecycle-status', label: 'Run: 3f698bae-971e-4983-8943-a7cfed58dd29'
+                              StaticText, 0x108b55040, {{20.0, 352.3}, {362.0, 20.3}}, identifier: 'activity-lifecycle-a-id', label: 'Activity ID A: not returned'
+                              StaticText, 0x108b55180, {{20.0, 382.7}, {362.0, 20.3}}, identifier: 'activity-lifecycle-b-id', label: 'Activity ID B: not returned'
+                              StaticText, 0x108b552c0, {{20.0, 413.0}, {362.0, 264.0}}, identifier: 'activity-lifecycle-message', label: '{"ordinal":1,"operation":"prepare","requestedAtEpochMilliseconds":1795934335798,"calls":[{"method":"File.exists(private State journal)","requestedAtEpochMilliseconds":1795934335798,"outcome":"returned","observedReturnAtEpochMilliseconds":1795934335798,"result":false},{"method":"host.liveActivities.list","requestedAtEpochMilliseconds":1795934335798,"outcome":"returned","observedReturnAtEpochMilliseconds":1795934335876,"result":[]}],"outcome":"returned","completedAtEpochMilliseconds":1795934335876}'
+                              Button, 0x108b55400, {{20.0, 687.0}, {362.0, 30.0}}, identifier: 'activity-lifecycle-prepare', label: 'Prepare challenge'
+                                StaticText, 0x108b55540, {{139.0, 693.0}, {124.0, 18.0}}, label: 'Prepare challenge'
+                              Button, 0x108b55680, {{20.0, 717.0}, {362.0, 30.0}}, identifier: 'activity-lifecycle-start-a', label: 'Start A'
+                                StaticText, 0x108b557c0, {{177.0, 723.0}, {48.0, 18.0}}, label: 'Start A'
+                              Button, 0x108b55900, {{20.0, 747.0}, {362.0, 30.0}}, identifier: 'activity-lifecycle-start-b', label: 'Start B'
+                                StaticText, 0x108b55a40, {{177.0, 753.0}, {48.0, 18.0}}, label: 'Start B'
+                              Button, 0x108b55b80, {{20.0, 777.0}, {362.0, 30.0}}, identifier: 'activity-lifecycle-list', label: 'List'
+                                StaticText, 0x108b55cc0, {{188.7, 783.0}, {25.0, 18.0}}, label: 'List'
+                              Button, 0x108b55e00, {{20.0, 807.0}, {362.0, 30.0}}, identifier: 'activity-lifecycle-update-a', label: 'Update A'
+                                StaticText, 0x108b55f40, {{168.7, 813.0}, {65.0, 18.0}}, label: 'Update A'
+                              Button, 0x108b56080, {{20.0, 837.0}, {362.0, 30.0}}, identifier: 'activity-lifecycle-end-a', label: 'End A'
+                                StaticText, 0x108b561c0, {{180.7, 843.0}, {41.0, 18.0}}, label: 'End A'
+                              Button, 0x108b56300, {{20.0, 867.0}, {362.0, 30.0}}, identifier: 'activity-lifecycle-end-b', label: 'End B'
+                                StaticText, 0x108b56440, {{181.0, 873.0}, {40.0, 18.0}}, label: 'End B'
+                              TextView, 0x108b56580, {{20.0, 897.0}, {362.0, 220.0}}, identifier: 'activity-lifecycle-journal', value: {"schemaVersion":1...
+                                TextView, 0x108b566c0, {{25.0, 905.0}, {351.3, 331.2}}, label: '{"schemaVersion":1,"engine":"nativescript","appID":"hanlin.activity.lifecycle.nativescript","runUUID":"3f698bae-971e-4983-8943-a7cfed58dd29","preparedAtEpochMilliseconds":1795934335876,"listScope":"Original current installed-owner ActivityKit list","storage":{"area":"state","filename":"activity-lifecycle.json","literalStatePath":"/Users/runner/Library/Developer/CoreSimulator/Devices/42E25F87-72AD-4D5D-B42F-4112843F091B/data/Containers/Data/Application/F8668611-7DA8-46A3-BE54-1465209E3C7E/Library/Application Support/Hanlin/MiniApps/hanlin.activity.lifecycle.nativescript/Windows/e6f18434-e3b2-49ea-9179-63a841798889/State//activity-lifecycle.json","ownerWindowID":"e6f18434-e3b2-49ea-9179-63a841798889"},"slots":{"A":null,"B":null},"lastObservedIDs":[],"observations":[{"ordinal":1,"operation":"prepare","requestedAtEpochMilliseconds":1795934335798,"calls":[{"method":"File.exists(private State journal)","requestedAtEpochMilliseconds":1795934335798,"outcome":"returned","observedReturnAtEpochMilliseconds":1795934335798,"result":false},{"method":"host.liveActivities.list","requestedAtEpochMilliseconds":1795934335798,"outcome":"returned","observedReturnAtEpochMilliseconds":1795934335876,"result":[]}],"outcome":"returned","completedAtEpochMilliseconds":1795934335876}]}'
+                                Other, 0x108b56800, {{349.0, 897.0}, {30.0, 220.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                                  Other, 0x108b56940, {{376.0, 1089.0}, {3.0, 25.0}}
+                                Other, 0x108b56a80, {{20.0, 1084.0}, {362.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                  Other, 0x108b56bc0, {{23.0, 1111.0}, {356.0, 3.0}}
+                              StaticText, 0x108b56d00, {{20.0, 1117.0}, {362.0, 182.7}}, label: 'Actual State journal: /Users/runner/Library/Developer/CoreSimulator/Devices/42E25F87-72AD-4D5D-B42F-4112843F091B/data/Containers/Data/Application/F8668611-7DA8-46A3-BE54-1465209E3C7E/Library/Application Support/Hanlin/MiniApps/hanlin.activity.lifecycle.nativescript/Windows/e6f18434-e3b2-49ea-9179-63a841798889/State//activity-lifecycle.json'
+                              StaticText, 0x108b56e40, {{20.0, 1309.7}, {362.0, 40.7}}, label: 'Actual owner window: e6f18434-e3b2-49ea-9179-63a841798889'
+                            Other, 0x108b56f80, {{369.0, 116.0}, {30.0, 430.0}}, label: 'Vertical scroll bar, 3 pages', value: 0%
+                              Other, 0x108b570c0, {{396.0, 119.0}, {3.0, 806.0}}
+                            Other, 0x108b57200, {{0.0, 513.0}, {402.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                              Other, 0x108b57340, {{65.0, 540.0}, {272.0, 3.0}}
+                            Other, 0x108b57480, {{369.0, 116.0}, {30.0, 430.0}}, label: 'Vertical scroll bar, 3 pages', value: 0%
+                              Other, 0x108b575c0, {{396.0, 119.0}, {3.0, 806.0}}
+                            Other, 0x108b57700, {{0.0, 513.0}, {402.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                              Other, 0x108b57840, {{65.0, 540.0}, {272.0, 3.0}}
+              Toolbar, 0x108b57980, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                Other, 0x108b57ac0, {{0.0, 0.0}, {402.0, 874.0}}
+    Window, 0x108b57c00, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x108b57d40, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x108b57e80, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1116c8000, {{0.0, 546.0}, {402.0, 328.0}}
+          Other, 0x1116c8140, {{0.0, 546.0}, {402.0, 328.0}}, identifier: 'inputView'
+    Window, 0x1116c8280, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1116c83c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1116c8500, {{0.0, 546.0}, {402.0, 328.0}}
+          Other, 0x1116c8640, {{0.0, 546.0}, {402.0, 44.0}}, identifier: 'SystemInputAssistantView'
+            Other, 0x1116c8780, {{0.0, 546.0}, {402.0, 44.0}}
+              Other, 0x1116c88c0, {{0.0, 546.0}, {402.0, 44.0}}, identifier: 'CenterPageView'
+                Other, 0x1116c8a00, {{0.0, -54.0}, {402.0, 1244.0}}
+                  ScrollView, 0x1116c8b40, {{0.0, 546.0}, {402.0, 44.0}}
+                Other, 0x1116c8c80, {{0.0, 546.0}, {402.0, 44.0}}
+                  Other, 0x1116c8dc0, {{0.0, 546.0}, {402.0, 44.0}}
+                    Other, 0x1116c8f00, {{0.0, 546.0}, {402.0, 44.0}}, label: 'Typing Predictions'
+                      Other, 0x1116c9040, {{0.0, 546.0}, {402.0, 44.0}}
+                        Other, 0x1116c9180, {{0.0, 546.0}, {402.0, 44.0}}
+                          Button, 0x1116c92c0, {{0.0, 546.0}, {134.0, 44.0}}
+                          Button, 0x1116c9400, {{134.0, 546.0}, {134.0, 44.0}}
+                          Button, 0x1116c9540, {{268.0, 546.0}, {134.0, 44.0}}
+          Other, 0x1116c9680, {{0.0, 546.0}, {402.0, 329.0}}
+            Other, 0x1116c97c0, {{0.0, 546.0}, {402.0, 329.0}}
+              Other, 0x1116c9900, {{0.0, 546.0}, {402.0, 329.0}}
+          Other, 0x1116c9a40, {{0.0, 590.0}, {402.0, 226.0}}
+            Keyboard, 0x1116c9b80, {{0.0, 590.0}, {402.0, 226.0}}
+              Other, 0x1116c9cc0, {{0.0, 590.0}, {402.0, 226.0}}
+                Other, 0x1116c9e00, {{0.0, 590.0}, {402.0, 226.0}}, identifier: 'UIKeyboardLayoutStar Preview'
+                  Key, 0x1116c9f40, {{0.0, 590.0}, {0.0, 0.0}}, label: 'Padding-Left'
+                  Key, 0x1116ca080, {{4.7, 597.0}, {39.3, 54.0}}, label: 'Q'
+                  Key, 0x1116ca1c0, {{44.0, 597.0}, {39.7, 54.0}}, label: 'W'
+                  Key, 0x1116ca300, {{83.7, 597.0}, {39.3, 54.0}}, label: 'E'
+                  Key, 0x1116ca440, {{123.0, 597.0}, {39.7, 54.0}}, label: 'R'
+                  Key, 0x1116ca580, {{162.7, 597.0}, {39.3, 54.0}}, label: 'T'
+                  Key, 0x1116ca6c0, {{202.0, 597.0}, {39.7, 54.0}}, label: 'Y'
+                  Key, 0x1116ca800, {{241.7, 597.0}, {39.3, 54.0}}, label: 'U'
+                  Key, 0x1116ca940, {{281.0, 597.0}, {39.7, 54.0}}, label: 'I'
+                  Key, 0x1116caa80, {{320.7, 597.0}, {39.3, 54.0}}, label: 'O'
+                  Key, 0x1116cabc0, {{360.0, 597.0}, {39.7, 54.0}}, label: 'P'
+                  Key, 0x1116cad00, {{0.0, 590.0}, {0.0, 0.0}}, label: 'Padding-Right'
+                  Key, 0x1116cae40, {{0.0, 590.0}, {0.0, 0.0}}, label: 'Padding-Left'
+                  Key, 0x1116caf80, {{24.3, 651.0}, {39.3, 54.0}}, label: 'A'
+                  Key, 0x1116cb0c0, {{63.7, 651.0}, {39.7, 54.0}}, label: 'S'
+                  Key, 0x1116cb200, {{103.3, 651.0}, {39.3, 54.0}}, label: 'D'
+                  Key, 0x1116cb340, {{142.7, 651.0}, {39.7, 54.0}}, label: 'F'
+                  Key, 0x1116cb480, {{182.3, 651.0}, {39.3, 54.0}}, label: 'G'
+                  Key, 0x1116cb5c0, {{221.7, 651.0}, {39.7, 54.0}}, label: 'H'
+                  Key, 0x1116cb700, {{261.3, 651.0}, {39.3, 54.0}}, label: 'J'
+                  Key, 0x1116cb840, {{300.7, 651.0}, {39.7, 54.0}}, label: 'K'
+                  Key, 0x1116cb980, {{340.3, 651.0}, {39.3, 54.0}}, label: 'L'
+                  Key, 0x1116cbac0, {{0.0, 590.0}, {0.0, 0.0}}, label: 'Padding-Right'
+                  Button, 0x1116cbc00, {{4.7, 705.0}, {51.3, 54.0}}, identifier: 'shift', label: 'shift', Selected
+                  Key, 0x1116cbd40, {{0.0, 590.0}, {0.0, 0.0}}, label: 'Padding-Left'
+                  Key, 0x1116cbe80, {{63.7, 705.0}, {39.7, 54.0}}, label: 'Z'
+                  Key, 0x1116cc000, {{103.3, 705.0}, {39.3, 54.0}}, label: 'X'
+                  Key, 0x1116cc140, {{142.7, 705.0}, {39.7, 54.0}}, label: 'C'
+                  Key, 0x1116cc280, {{182.3, 705.0}, {39.3, 54.0}}, label: 'V'
+                  Key, 0x1116cc3c0, {{221.7, 705.0}, {39.7, 54.0}}, label: 'B'
+                  Key, 0x1116cc500, {{261.3, 705.0}, {39.3, 54.0}}, label: 'N'
+                  Key, 0x1116cc640, {{300.7, 705.0}, {39.7, 54.0}}, label: 'M'
+                  Key, 0x1116cc780, {{0.0, 590.0}, {0.0, 0.0}}, label: 'Padding-Right'
+                  Key, 0x1116cc8c0, {{348.0, 705.0}, {51.7, 54.0}}, identifier: 'delete', label: 'delete'
+                  Key, 0x1116cca00, {{4.7, 759.0}, {98.7, 54.0}}, identifier: 'more', label: 'numbers'
+                  Key, 0x1116ccb40, {{103.3, 759.0}, {197.3, 54.0}}, identifier: 'space', label: 'space'
+                  Button, 0x1116ccc80, {{300.7, 759.0}, {99.0, 54.0}}, identifier: 'Return', label: 'return'
+          Other, 0x1116ccdc0, {{0.0, 590.0}, {402.0, 284.0}}
+            Button, 0x1116ccf00, {{8.5, 805.7}, {68.1, 68.7}}, label: 'Emoji'
+              StaticText, 0x1116cd040, {{8.5, 805.7}, {0.0, 0.0}}
+            Button, 0x1116cd180, {{325.4, 805.4}, {68.1, 68.7}}, identifier: 'dictation', label: 'Dictate'
+              StaticText, 0x1116cd2c0, {{325.4, 805.4}, {0.0, 0.0}}
+            Button, 0x1116cd400, {{325.4, 805.4}, {68.1, 68.7}}, identifier: 'dictation', label: 'Dictate'
+              StaticText, 0x1116cd540, {{325.4, 805.4}, {0.0, 0.0}}
+Path to element:
+ →Application, 0x108b7a800, pid: 69350, label: 'Hanlin MiniApps'
+Query chain:
+ →Find: Application 'com.itorah.hanlinminiapps'
+  Output: {
+    Application, 0x1116cd680, pid: 69350, label: 'Hanlin MiniApps'
+  }

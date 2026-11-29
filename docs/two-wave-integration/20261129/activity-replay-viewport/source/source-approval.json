@@ -1,0 +1,129 @@
+{
+  "atUTC": "2026-11-29T08:12:12.931163+00:00",
+  "authorization": {
+    "compilerConcreteAdmissionRequired": true,
+    "compilerOwner": "/root/mac_build_resume",
+    "compilerSeconds": 120,
+    "compilerStopGraceSeconds": [
+      5,
+      5
+    ],
+    "compilerUIHash": "f8dceaa401b2930a988dfaa603165ef70071e8d3020e133df413c635aaad0032",
+    "isolatedSourceCommitAndProofComposition": true,
+    "nativePOST": false,
+    "oneOriginalWhole52ViewportCompiler": true,
+    "originalCIFullRerun": false,
+    "sourcePathsOnly": [
+      "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+      "Scripts/ProductSplit/observe_liveactivity_lifecycle.py",
+      "Scripts/CI/Tests/test_liveactivity_lifecycle.py"
+    ]
+  },
+  "base": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+  "focusedActual": {
+    "command": "runuser -u chatgpt-agent -- python3 -m unittest discover -s Scripts/CI/Tests -p test_liveactivity_lifecycle.py -v",
+    "controllerSeconds": 0.3162512155249715,
+    "errors": 0,
+    "executionCount": 1,
+    "failed": 0,
+    "passed": 14,
+    "skipped": 0,
+    "sourceAndNativeReaders": "Explicitly constructed mocks; real observe_case, request/journal validators and response writers exercised",
+    "unittestSeconds": 0.09
+  },
+  "independentReview": {
+    "actualGitAndExecutionModeRows": 20,
+    "actualSourcesBeforeAfterExact": true,
+    "addedTestMethodsOnly": 4,
+    "all52UIBodiesExact": true,
+    "allSevenRawSwipeRowsRetained": true,
+    "candidateReplayPayloads": 9,
+    "candidateViewportPayloads": 10,
+    "focusedControlPayloads": 13,
+    "generatedFilesOnly": 11,
+    "originalGitBlobsAndModesExact": true,
+    "originalTestBodiesByteExact": 10,
+    "otherObserverFunctionsExact": 18,
+    "otherUIMethodsExact": 221,
+    "ownPreparedAXScrollViewAncestors": 1,
+    "ownPreparedAXStartAOccurrences": 1,
+    "raw14IdentitiesOrderAndOutcomesVerified": true,
+    "wholeReplayObserverAndTestInversesExact": true,
+    "wholeViewportHelperInverseExact": true
+  },
+  "limits": [
+    "Source and focused controls do not establish native acceptance or exclusive cause of the original identity rejection.",
+    "Viewport compiler has not run. Original52 compiler only; current migration source/products remain separate.",
+    "Typed exact initial replay earns no second response, read or progress credit. Later phase regression and all original identity metadata guards remain."
+  ],
+  "owner": "/root",
+  "preservation": {
+    "laterMetadataGuardsUnchanged": true,
+    "original12SecondWaitAnd25SecondResponseAndOrdinalChecks": true,
+    "originalEnginesAndBodyOracles": true,
+    "originalRejectedRequestNotRetained": true,
+    "pollSeconds": 0.25,
+    "viewportRevealSwipes": 6
+  },
+  "references": [
+    {
+      "bytes": 1657,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-activity-control-viewport-c1f3941f-r1/candidate-r1/MANIFEST.json",
+      "sha256": "65213143904aca12e5557575136e39b673c3e8c46d7623f813be277e8b8791e7"
+    },
+    {
+      "bytes": 1031,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-activity-control-viewport-c1f3941f-r1/candidate-r1/source.patch",
+      "sha256": "108091016c4267ed0cc2ce15c6dee7f41d818f4d0d36a02f60257c91c7bd7cc9"
+    },
+    {
+      "bytes": 383754,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-activity-control-viewport-c1f3941f-r1/candidate-r1/HanlinEntrypointSystemSurfaceUITests.swift",
+      "sha256": "f8dceaa401b2930a988dfaa603165ef70071e8d3020e133df413c635aaad0032"
+    },
+    {
+      "bytes": 1652,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-activity-control-viewport-c1f3941f-r1/scope-metadata-correction-r1.json",
+      "sha256": "168e506558f048acb90b0518e60e5fc5c6cc52f3356037a1eab8658c483453ce"
+    },
+    {
+      "bytes": 1498,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-activity-prepared-replay-c1f3941f-r1/candidate-r1/MANIFEST.json",
+      "sha256": "eaa516e2003aaa0aa99e1e8864c0e196ac8f59e4d84eb7bcaff0dc08265c16f9"
+    },
+    {
+      "bytes": 15980,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-activity-prepared-replay-c1f3941f-r1/candidate-r1/source.patch",
+      "sha256": "a24ff61defb84b03880dabba8bce854aa611a5d5d15648fd9b364a935ce934c1"
+    },
+    {
+      "bytes": 3325,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-activity-prepared-replay-c1f3941f-r1/focused-controls-r1/receipt.json",
+      "sha256": "fd257a874cd1350bc186eca576c3f2a07df42e263c1ae33eadf6c26ce21ab871"
+    },
+    {
+      "bytes": 8852,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-activity-prepared-replay-c1f3941f-r1/focused-controls-r1/reconciliation.json",
+      "sha256": "f6ecc1f43d6f1c7876ece7bffad8319e6498fa5ad933e8a392ff53fe2c547874"
+    },
+    {
+      "bytes": 1990,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-activity-prepared-replay-c1f3941f-r1/focused-controls-r1/MANIFEST.json",
+      "sha256": "8b1fb8e89ad3ba6a72a7251dc59c7d2f221f1fd6ea5c439f268ec850bb0c5424"
+    }
+  ],
+  "schema": 1,
+  "scopeMetadata": {
+    "correctScopes": [
+      "miniapp_liveactivity_lifecycle_expo_os",
+      "miniapp_liveactivity_lifecycle_nativescript_os"
+    ],
+    "correction": {
+      "bytes": 1652,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-activity-control-viewport-c1f3941f-r1/scope-metadata-correction-r1.json",
+      "sha256": "168e506558f048acb90b0518e60e5fc5c6cc52f3356037a1eab8658c483453ce"
+    },
+    "originalR1Preserved": true
+  },
+  "status": "SOURCE_AND_ACTUAL_FOCUSED_CONTROLS_APPROVED_NATIVE_PENDING"
+}

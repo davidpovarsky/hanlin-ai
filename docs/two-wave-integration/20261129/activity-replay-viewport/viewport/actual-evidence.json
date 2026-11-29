@@ -1,0 +1,142 @@
+{
+  "actualAppSwipeRows": [
+    {
+      "line": 306,
+      "text": "    t =   183.98s Swipe up Application 'com.itorah.hanlinminiapps'"
+    },
+    {
+      "line": 381,
+      "text": "    t =   214.68s Swipe up Application 'com.itorah.hanlinminiapps'"
+    },
+    {
+      "line": 390,
+      "text": "    t =   218.10s Swipe up Application 'com.itorah.hanlinminiapps'"
+    },
+    {
+      "line": 398,
+      "text": "    t =   219.61s Swipe up Application 'com.itorah.hanlinminiapps'"
+    },
+    {
+      "line": 406,
+      "text": "    t =   221.93s Swipe up Application 'com.itorah.hanlinminiapps'"
+    },
+    {
+      "line": 414,
+      "text": "    t =   224.41s Swipe up Application 'com.itorah.hanlinminiapps'"
+    },
+    {
+      "line": 422,
+      "text": "    t =   226.24s Swipe up Application 'com.itorah.hanlinminiapps'"
+    }
+  ],
+  "actualRunID": 46218966280,
+  "attempt": 1,
+  "exactStartAAncestors": [
+    {
+      "line": 101,
+      "text": "                            Other, 0x108b548c0, {{0.0, 116.0}, {402.0, 1264.3}}"
+    },
+    {
+      "line": 100,
+      "text": "                          ScrollView, 0x108b54780, {{0.0, 116.0}, {402.0, 430.0}}"
+    },
+    {
+      "line": 99,
+      "text": "                        Other, 0x108b54640, {{0.0, 116.0}, {402.0, 430.0}}"
+    },
+    {
+      "line": 98,
+      "text": "                      Other, 0x108b54500, {{0.0, 116.0}, {402.0, 430.0}}"
+    },
+    {
+      "line": 97,
+      "text": "                    Other, 0x108b543c0, {{0.0, 0.0}, {402.0, 874.0}}"
+    },
+    {
+      "line": 96,
+      "text": "                  Other, 0x108b54280, {{0.0, 0.0}, {402.0, 874.0}}"
+    },
+    {
+      "line": 95,
+      "text": "                Other, 0x108b54140, {{0.0, 0.0}, {402.0, 874.0}}"
+    },
+    {
+      "line": 94,
+      "text": "              Other, 0x108b54000, {{0.0, 0.0}, {402.0, 874.0}}"
+    },
+    {
+      "line": 89,
+      "text": "            Other, 0x108b4b980, {{0.0, 0.0}, {402.0, 874.0}}"
+    },
+    {
+      "line": 88,
+      "text": "          Other, 0x108b4b840, {{0.0, 0.0}, {402.0, 874.0}}"
+    },
+    {
+      "line": 87,
+      "text": "        Other, 0x108b4b700, {{0.0, 0.0}, {402.0, 874.0}}"
+    },
+    {
+      "line": 86,
+      "text": "      Other, 0x108b4b5c0, {{0.0, 0.0}, {402.0, 874.0}}"
+    },
+    {
+      "line": 4,
+      "text": "    Window (Main), 0x108b7a440, {{0.0, 0.0}, {402.0, 874.0}}"
+    },
+    {
+      "line": 3,
+      "text": " \u2192Application, 0x108b7a800, pid: 69350, label: 'Hanlin MiniApps'"
+    },
+    {
+      "line": 2,
+      "text": "Element subtree:"
+    }
+  ],
+  "limits": [
+    "No actual swipe coordinate is inferred from Application-level event text.",
+    "The prepared AX is one actual observation, not a later current snapshot.",
+    "The independent observer identity rejection is not attributed to the viewport.",
+    "The Expo UUID guard failed before this operation; this candidate does not claim to correct or explain it.",
+    "Source applicability to Expo follows the same exact authored controls within its original ScrollView; no positive Expo native result is claimed."
+  ],
+  "nativeRows": [
+    {
+      "line": 100,
+      "text": "                          ScrollView, 0x108b54780, {{0.0, 116.0}, {402.0, 430.0}}"
+    },
+    {
+      "line": 105,
+      "text": "                              TextField, 0x108b54dc0, {{20.0, 279.7}, {362.0, 22.0}}, identifier: 'activity-lifecycle-challenge', value: 3f698bae-971e-4983..., Keyboard Focused"
+    },
+    {
+      "line": 110,
+      "text": "                              Button, 0x108b55400, {{20.0, 687.0}, {362.0, 30.0}}, identifier: 'activity-lifecycle-prepare', label: 'Prepare challenge'"
+    },
+    {
+      "line": 112,
+      "text": "                              Button, 0x108b55680, {{20.0, 717.0}, {362.0, 30.0}}, identifier: 'activity-lifecycle-start-a', label: 'Start A'"
+    },
+    {
+      "line": 167,
+      "text": "            Keyboard, 0x1116c9b80, {{0.0, 590.0}, {402.0, 226.0}}"
+    }
+  ],
+  "originalLog": {
+    "bytes": 6624,
+    "decompressedBytes": 35052,
+    "decompressedSHA256": "d22616398d8876431942d73b5673b004da92ef691d67800ce679ffb56be07638",
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-ns-import-diagnostic-867c9497-terminal-r1/selected-core-r1/ns-activity-diagnostic/artifact-selected-members/paired-product/paired-tests.log.gz",
+    "sha256": "152cb78efbac2ba8ad1e7b5b2cbc9bb3caad4da969281ed346b3de02bb4ebdc2"
+  },
+  "ownProcessID": 69350,
+  "preparedAX": {
+    "bytes": 23334,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-ns-import-diagnostic-867c9497-terminal-r1/selected-core-r1/ns-activity-diagnostic/artifact-selected-members/paired-product/shortcut-observer/3f698bae-971e-4983-8943-a7cfed58dd29/activity-lifecycle-prepared-accessibility.txt",
+    "sha256": "edf72da65bed6ac21a6252232e72218dce625703cf62342ac79f23d7fc8cac2e"
+  },
+  "sourceRelationship": "The unchanged helper passes XCUIApplication mini to unchanged reveal, whose six iterations call container.swipeUp. The actual own prepared AX places Start A in exactly one fixture ScrollView, outside its 430-point visible height with the keyboard present. This candidate passes that unique current ScrollView instead.",
+  "sourceSHA": "867c9497d16ec8520ebe5da2d233efd1ca9cc93a",
+  "testMethod": "testNativeScriptLiveActivityLifecycleKeepsTwoActualIDsAndSystemViewsIndependent",
+  "viewportCountInOwnStartAAncestorChain": 1
+}

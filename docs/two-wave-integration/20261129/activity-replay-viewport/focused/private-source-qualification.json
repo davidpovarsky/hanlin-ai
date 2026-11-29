@@ -1,0 +1,134 @@
+{
+  "actualExecutionSourceDirectory": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-activity-prepared-replay-c1f3941f-r1/execution-source",
+  "actualReceipt": {
+    "bytes": 3325,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-activity-prepared-replay-c1f3941f-r1/focused-controls-r1/receipt.json",
+    "sha256": "fd257a874cd1350bc186eca576c3f2a07df42e263c1ae33eadf6c26ce21ab871"
+  },
+  "newTests": 0,
+  "same20Inputs": [
+    {
+      "bytes": 34497,
+      "gitObject": "f280f86e56fd6905a657183fe495145d70c18d18",
+      "path": "Scripts/CI/Tests/test_liveactivity_lifecycle.py",
+      "sha256": "07bd1cb2b91810a22a54a16052fd1f54316f76b91cb043df09b1b28c64ed9bbc"
+    },
+    {
+      "bytes": 49358,
+      "gitObject": "dccca8ff29bc24152dd42991292ebc9cbb4c4437",
+      "path": "Scripts/ProductSplit/observe_liveactivity_lifecycle.py",
+      "sha256": "75b58bbe1c98b0302ea3bf28804384f7fd761d67f7c663f322f134f41b87509d"
+    },
+    {
+      "bytes": 43046,
+      "gitObject": "5997de38541b86f589ed72a98cbbc4510e23919e",
+      "path": "Scripts/ProductSplit/observe_runtime_image_origin.py",
+      "sha256": "fab2f99e9ee1cdb251c949453d8cfcef23a9b38a26d034c0b31d82e7831bc9e1"
+    },
+    {
+      "bytes": 38887,
+      "gitObject": "65e01145bbc2d06665161273251fd0a8a0dc7d78",
+      "path": "Scripts/ProductSplit/observe_share_translation_surfaces.py",
+      "sha256": "2e0f924d57cf0204758ad458f01b1208d86ade00a7883375f1f9e375bbfc4e9d"
+    },
+    {
+      "bytes": 38746,
+      "gitObject": "51673768bab0659b74a8c7b693b3ba1bb81cd6fa",
+      "path": "Scripts/ProductSplit/observe_shortcut_concurrency.py",
+      "sha256": "ade0b57d32fc718610017d845cfd27ea8762afffd5fa6827a3653e34397897bd"
+    },
+    {
+      "bytes": 44208,
+      "gitObject": "ffd2d640ee4e024449d5f2dc5af59ddc59683280",
+      "path": "Scripts/ProductSplit/observe_shortcut_long_running.py",
+      "sha256": "8d4296b354401a2fd79544792066886cab7a05a3c42b441483475c54994424de"
+    },
+    {
+      "bytes": 21091,
+      "gitObject": "db0b01b82cbc51b38504b2ff6a32b5d0490d840a",
+      "path": "Scripts/ProductSplit/observe_shortcut_migration.py",
+      "sha256": "a4530ff78bea59e0794e0184b7f13fa6cf35465f0c0e13390e5cad51fcd66685"
+    },
+    {
+      "bytes": 33694,
+      "gitObject": "0c673f4f5386ddac6044f2ae204aa4792d27c2c2",
+      "path": "Scripts/ProductSplit/observe_shortcut_native_lists.py",
+      "sha256": "97e261005e8f31caa1e555ebcb5235093e872d135f4ce6694d453ee639ee89fe"
+    },
+    {
+      "bytes": 69559,
+      "gitObject": "11ec981ffc85bdb0c08745ed1631a76bda3685f2",
+      "path": "Scripts/ProductSplit/observe_shortcut_surfaces.py",
+      "sha256": "c2c7433aa3e26608467e8a912b93218de6b7cd378a65d1a4516576661648822c"
+    },
+    {
+      "bytes": 36178,
+      "gitObject": "65184f2d50d43fccc0c12ab5a8d6fab6fbb44159",
+      "path": "Scripts/ProductSplit/observe_studio_editor.py",
+      "sha256": "6869bd11abc46488d9c039352e8adc328d1370ce5bcafadc108973b941ad5b12"
+    },
+    {
+      "bytes": 33457,
+      "gitObject": "9967b6c977429d687e47b1a5c9f1d1c7558e6864",
+      "path": "Scripts/ProductSplit/observe_studio_gallery.py",
+      "sha256": "bf1a6df1b649f04c3a573da1a481359d8be45b63d81a323ee343d920eec0f4fa"
+    },
+    {
+      "bytes": 28963,
+      "gitObject": "a9331f3515b883a255297d353ffd2961535060eb",
+      "path": "Scripts/ProductSplit/observe_widget_action_surfaces.py",
+      "sha256": "8c42f531a7aa89c7438181f1a586a05735c92e81aecf6001388dedca830885c6"
+    },
+    {
+      "bytes": 34243,
+      "gitObject": "4ddb759e3962d9eb6c74a849016f16fa79c1e33e",
+      "path": "Scripts/ProductSplit/observe_widget_components.py",
+      "sha256": "49cb57bc123ca0e92170c730e6cca15b81efa47ba7fb62c35e7c24689d1998d9"
+    },
+    {
+      "bytes": 26054,
+      "gitObject": "06e17f2a51957f2dd338e2e439f6652187dbb2ad",
+      "path": "Scripts/ProductSplit/observe_widget_families.py",
+      "sha256": "fb495451007a99545155d6f45ea365d46edbd221c99165d8135e5bc5c09f84e4"
+    },
+    {
+      "bytes": 27303,
+      "gitObject": "60f6bcf7ba2fe8ca4cc46b306923a25b05a7d7ac",
+      "path": "Scripts/ProductSplit/observe_widget_layout.py",
+      "sha256": "f33202df502e6d0b67be2d15cfdc293da5f704300f871823d14ad42b37659eee"
+    },
+    {
+      "bytes": 30167,
+      "gitObject": "d61ddb3e772717e1052d501c16b0c230f0c9ab5b",
+      "path": "Scripts/ProductSplit/observe_widget_state.py",
+      "sha256": "68b84fcc6475a125e1424c774c9337dde5fbde06f92becec1e6b3782389e8be6"
+    },
+    {
+      "bytes": 25391,
+      "gitObject": "24ae952ce6e5c26e7f22db57e148dd6e2c30e1d1",
+      "path": "Scripts/ProductSplit/observe_widget_voiceover.py",
+      "sha256": "bbf944a7f94953c35d4a0f2adc20dc902983a3b39ef5084ad9a705fd4f9df47b"
+    },
+    {
+      "bytes": 15458,
+      "gitObject": "fc3e8f869ec964932f5dc6a7dc0919bf88d4cb85",
+      "path": "Scripts/ProductSplit/prepare_widget_fixtures.py",
+      "sha256": "2c24e64319ffd6547243b445260ef1448588a9c639dfe2a1103d74dc68e1273a"
+    },
+    {
+      "bytes": 23282,
+      "gitObject": "9a28712bee174d932a6bd86239b4a3753422f14d",
+      "path": "Scripts/ProductSplit/shortcut_migration_contract.py",
+      "sha256": "20c83ee0cb50bf4ecf628e1d346083dea13b7628c7c51c7c451251d7bdcf53d7"
+    },
+    {
+      "bytes": 3658,
+      "gitObject": "252ad38403dbd7fe5bcf9c3d30c5e8ab63a3b9d0",
+      "path": "Scripts/ProductSplit/simulator_entitlements.py",
+      "sha256": "aa1cfcd4f371dd25a637bc56ab281ef94f8bcdcc2bb415b9125dd0b0aa0b27a8"
+    }
+  ],
+  "schema": 1,
+  "source": "d15012e5b19892273482185083f41649bfed94ba",
+  "sourceOnlyReuse": true
+}

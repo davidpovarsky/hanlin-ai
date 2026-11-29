@@ -1,0 +1,193 @@
+{
+  "payloadBytes": 198572,
+  "payloadCount": 37,
+  "payloads": [
+    {
+      "bytes": 2016,
+      "path": "README.md",
+      "sha256": "cccf4ed65a10218f5cd7bc75634be23a131dc28e4cf51a8cc3cf88f1337ed291"
+    },
+    {
+      "bytes": 7796,
+      "path": "compiler/admission.json",
+      "sha256": "922b36358a357540dd0b0dd64ba09e9eb4c3063529d8b53f80a7185941969d0a"
+    },
+    {
+      "bytes": 9081,
+      "path": "compiler/manifest.json",
+      "sha256": "7dfcf7ae258e84fd761825ef50f180721ed080d1ff92ed15880704a20e7e7044"
+    },
+    {
+      "bytes": 2392,
+      "path": "compiler/receipt.json",
+      "sha256": "ab6029728f5db09d8337eae74916eb943f9242563051c95b8e0ae0be959e330f"
+    },
+    {
+      "bytes": 17733,
+      "path": "compiler/reconciliation.json",
+      "sha256": "6e8fa6ae9310a3cc7a252dd3daef3b63f4c32b9662f0bbd7a59a13bcd9501780"
+    },
+    {
+      "bytes": 2338,
+      "path": "compiler/root-terminal-review.json",
+      "sha256": "07d31bb70189a8de155eebd28c6603805800031fe17bad31d38c4c4f149164e6"
+    },
+    {
+      "bytes": 1327,
+      "path": "compiler/source-after.json",
+      "sha256": "7db09c7c9fdec495c2bdee1f24e13be37a7577037c5a3a3431010c10e35a679c"
+    },
+    {
+      "bytes": 1327,
+      "path": "compiler/source-before.json",
+      "sha256": "7db09c7c9fdec495c2bdee1f24e13be37a7577037c5a3a3431010c10e35a679c"
+    },
+    {
+      "bytes": 679,
+      "path": "compiler/toolchain-before.json",
+      "sha256": "93b89016d1d078a043b7832273cdcfcff359047a5c61c8507005a3b30a237ab0"
+    },
+    {
+      "bytes": 5482,
+      "path": "compiler/typecheck-controller.py.txt",
+      "sha256": "7d825ecdda91a94dfedce7d7e22d574761029df14f185bedeb8528e0a8400be0"
+    },
+    {
+      "bytes": 1990,
+      "path": "focused/manifest.json",
+      "sha256": "8b1fb8e89ad3ba6a72a7251dc59c7d2f221f1fd6ea5c439f268ec850bb0c5424"
+    },
+    {
+      "bytes": 5571,
+      "path": "focused/private-source-qualification.json",
+      "sha256": "36837b2c87794acd2cbfaddbfacabf37da82f6a01a5d841b59fe37c873bc8753"
+    },
+    {
+      "bytes": 3325,
+      "path": "focused/receipt.json",
+      "sha256": "fd257a874cd1350bc186eca576c3f2a07df42e263c1ae33eadf6c26ce21ab871"
+    },
+    {
+      "bytes": 8852,
+      "path": "focused/reconciliation.json",
+      "sha256": "f6ecc1f43d6f1c7876ece7bffad8319e6498fa5ad933e8a392ff53fe2c547874"
+    },
+    {
+      "bytes": 3912,
+      "path": "focused/source-after.json",
+      "sha256": "f40b6cae65986c317cc2d75a04f75e436a79b8ec3ab0b245a57a123f4ff9ee39"
+    },
+    {
+      "bytes": 3912,
+      "path": "focused/source-before.json",
+      "sha256": "f40b6cae65986c317cc2d75a04f75e436a79b8ec3ab0b245a57a123f4ff9ee39"
+    },
+    {
+      "bytes": 694,
+      "path": "focused/stderr.log.gz",
+      "sha256": "364435aec4e8fdf7a3aea824f52e2e0640af0dd9ba4bf64c93bb26644c8b270f"
+    },
+    {
+      "bytes": 1498,
+      "path": "replay/candidate-manifest.json",
+      "sha256": "eaa516e2003aaa0aa99e1e8864c0e196ac8f59e4d84eb7bcaff0dc08265c16f9"
+    },
+    {
+      "bytes": 3951,
+      "path": "replay/qualification-r1.json",
+      "sha256": "a637f355e48ac06f715accfd0a1886b3e9c4f7c6fa49c54082c8e972a73cb5d1"
+    },
+    {
+      "bytes": 9709,
+      "path": "replay/source-bindings.json",
+      "sha256": "3a2597aca68c43e5dea3a58da7da901b905d7fcdf972940451754fd4a07e5645"
+    },
+    {
+      "bytes": 23587,
+      "path": "retained-external-evidence.json",
+      "sha256": "4a5a0d6a8d1a8d8e760b1c4bbe8a61b1106c9e13e71a6b795afd1731930c211c"
+    },
+    {
+      "bytes": 4246,
+      "path": "source/compiler-source-qualification.json",
+      "sha256": "a09d68ba03aadf8343c806739cd482c81481a8672cd1bc74aa6cc612238c685b"
+    },
+    {
+      "bytes": 3645,
+      "path": "source/preparation-stops.json",
+      "sha256": "e06f7116371c3d16af9177817835325d5b155bc865e43c86d7eb062758eeeb52"
+    },
+    {
+      "bytes": 5853,
+      "path": "source/source-approval.json",
+      "sha256": "2b8126a747a50becdb071f75d709760a5cf0b736a71570620eb251fb0596181b"
+    },
+    {
+      "bytes": 4721,
+      "path": "source/source-commit-receipt.json",
+      "sha256": "1326a5411d697171681789f9ca5db234eba8a84d12494a2ca177131d3e9a4505"
+    },
+    {
+      "bytes": 1484,
+      "path": "source/source-manifest.json",
+      "sha256": "ed9639053c97f4052fdb66e7e25eb558ae3987d2e9ec627e2af77738c5361793"
+    },
+    {
+      "bytes": 4093,
+      "path": "source/source.patch.gz",
+      "sha256": "456385847a9a1d15c7346541b421aec6b5dfd7dd55d29d87e006129c5fdefa49"
+    },
+    {
+      "bytes": 2726,
+      "path": "source/sparse-staging-continuation.json",
+      "sha256": "706a62e982953cdfe18edd093f5f00eee0bc6737968496d1012d55e7c06cdfc1"
+    },
+    {
+      "bytes": 12943,
+      "path": "source/sparse-staging-stop.json",
+      "sha256": "3557ada05f15e3e603def1eb3f2abbed055a811698e7881e1434f4883c74c5ae"
+    },
+    {
+      "bytes": 5486,
+      "path": "viewport/actual-evidence.json",
+      "sha256": "94da1c7c4c3689e38739368096a37d70887e6c31aaee6d362632c4a5d7ce3f9e"
+    },
+    {
+      "bytes": 23334,
+      "path": "viewport/actual-prepared-accessibility.txt",
+      "sha256": "edf72da65bed6ac21a6252232e72218dce625703cf62342ac79f23d7fc8cac2e"
+    },
+    {
+      "bytes": 1686,
+      "path": "viewport/approved-helper.swift.txt",
+      "sha256": "c43fbfa98daf3d737ffd1e35b4704dea98a691c417a899b7ddd160fd8248060c"
+    },
+    {
+      "bytes": 1657,
+      "path": "viewport/candidate-manifest.json",
+      "sha256": "65213143904aca12e5557575136e39b673c3e8c46d7623f813be277e8b8791e7"
+    },
+    {
+      "bytes": 1444,
+      "path": "viewport/original-helper.swift.txt",
+      "sha256": "21948d778103bdbe7ec96e8bcf571dc1dc4ab4179781d774bf2942ef03ef707e"
+    },
+    {
+      "bytes": 6028,
+      "path": "viewport/qualification-r1.json",
+      "sha256": "3e0d565cb56fd1e5477ae952bad398ec4cf0e368d2f727b72ea9224efe556056"
+    },
+    {
+      "bytes": 1652,
+      "path": "viewport/scope-metadata-correction-r1.json",
+      "sha256": "168e506558f048acb90b0518e60e5fc5c6cc52f3356037a1eab8658c483453ce"
+    },
+    {
+      "bytes": 402,
+      "path": "viewport/unchanged-reveal.swift.txt",
+      "sha256": "01770f397a1b67e034d13fb7e12c4abda5d53394706c54642b976b67896ffa97"
+    }
+  ],
+  "schema": 1,
+  "sourceCommit": "d15012e5b19892273482185083f41649bfed94ba"
+}

@@ -1,0 +1,71 @@
+{
+  "POSTCount": 0,
+  "argv": [
+    "runuser",
+    "-u",
+    "chatgpt-agent",
+    "--",
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Scripts/CI/Tests",
+    "-p",
+    "test_liveactivity_lifecycle.py",
+    "-v"
+  ],
+  "candidateManifest": {
+    "bytes": 1498,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-activity-prepared-replay-c1f3941f-r1/candidate-r1/MANIFEST.json",
+    "sha256": "eaa516e2003aaa0aa99e1e8864c0e196ac8f59e4d84eb7bcaff0dc08265c16f9"
+  },
+  "controllerPID": 3649411,
+  "cwd": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-activity-prepared-replay-c1f3941f-r1/execution-source",
+  "elapsedSeconds": 0.3162512155249715,
+  "executionPlan": {
+    "bytes": 10886,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-activity-prepared-replay-c1f3941f-r1/candidate-r1/execution-plan.json",
+    "sha256": "a21cbc2db64aa9f519e3b38e1ee3424a0a18c6abe492225bbbb9c7bf77338aa6"
+  },
+  "executions": 1,
+  "exitCode": 0,
+  "finishedAt": "2026-11-29T07:46:36.586447+00:00",
+  "nativeRuns": 0,
+  "newFiles": [
+    "Scripts/CI/Tests/__pycache__/test_liveactivity_lifecycle.cpython-312.pyc",
+    "Scripts/ProductSplit/__pycache__/observe_liveactivity_lifecycle.cpython-312.pyc",
+    "Scripts/ProductSplit/__pycache__/observe_runtime_image_origin.cpython-312.pyc",
+    "Scripts/ProductSplit/__pycache__/observe_share_translation_surfaces.cpython-312.pyc",
+    "Scripts/ProductSplit/__pycache__/observe_shortcut_concurrency.cpython-312.pyc",
+    "Scripts/ProductSplit/__pycache__/observe_shortcut_long_running.cpython-312.pyc",
+    "Scripts/ProductSplit/__pycache__/observe_shortcut_surfaces.cpython-312.pyc",
+    "Scripts/ProductSplit/__pycache__/observe_widget_families.cpython-312.pyc",
+    "Scripts/ProductSplit/__pycache__/observe_widget_state.cpython-312.pyc",
+    "Scripts/ProductSplit/__pycache__/prepare_widget_fixtures.cpython-312.pyc",
+    "Scripts/ProductSplit/__pycache__/simulator_entitlements.cpython-312.pyc"
+  ],
+  "newTestDeadline": null,
+  "sourceAfter": {
+    "bytes": 3912,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-activity-prepared-replay-c1f3941f-r1/focused-controls-r1/source-after.json",
+    "sha256": "f40b6cae65986c317cc2d75a04f75e436a79b8ec3ab0b245a57a123f4ff9ee39"
+  },
+  "sourceBefore": {
+    "bytes": 3912,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-activity-prepared-replay-c1f3941f-r1/focused-controls-r1/source-before.json",
+    "sha256": "f40b6cae65986c317cc2d75a04f75e436a79b8ec3ab0b245a57a123f4ff9ee39"
+  },
+  "sourceBeforeAfterEqual": true,
+  "startedAt": "2026-11-29T07:46:36.268109+00:00",
+  "stderr": {
+    "bytes": 3123,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-activity-prepared-replay-c1f3941f-r1/focused-controls-r1/stderr.log",
+    "sha256": "6730737c5e648fd808b992ac04721790c138e8e8a8cffc04c6c785f1f8f81870"
+  },
+  "stdout": {
+    "bytes": 0,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-activity-prepared-replay-c1f3941f-r1/focused-controls-r1/stdout.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
