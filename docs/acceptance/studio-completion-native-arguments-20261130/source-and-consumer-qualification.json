@@ -1,0 +1,114 @@
+{
+  "API": 0,
+  "actualFocusedControls": {
+    "additive6": 6,
+    "methods": 24,
+    "original18": 18,
+    "originalTimeout": 120,
+    "qualification": {
+      "bytes": 3039,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-completion-native-argument-focused24-r1/terminal-qualification.json",
+      "sha256": "a711c92898f3cb6c7db6f3eff574fff064bcc9fb539c08002b4eec829a25dc02"
+    },
+    "receipt": {
+      "bytes": 2109,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-completion-native-argument-focused24-r1/receipt.json",
+      "sha256": "61e7cff949d573f05634cbf7b487439be1ad25c79cae13e2088a1a94d84e70c2"
+    },
+    "sourceFiles": 3
+  },
+  "allExistingScopesAndMigrationSourcesPreserved": true,
+  "archives": {
+    "candidate-packet.tar.gz": {
+      "bytes": 33992,
+      "sha256": "cb799c826b2b6450d7587c02f50f64af12d4ed970f66f48ba1e2f2aeb0f5ec1e"
+    },
+    "focused24-packet.tar.gz": {
+      "bytes": 26777,
+      "sha256": "5f6403d71bb75c9e073ff6851e4cb5feb5abab3b27b0ebb5910a62f09c7187ca"
+    },
+    "original-native-terminal-packet.tar.gz": {
+      "bytes": 142643,
+      "sha256": "f0f3c98e57f7b7a24e02bec7633ac0e836e41e8804295ff1f74892e68efb2f86"
+    }
+  },
+  "baseCommit": "a8d1e90b6a7cf788c8a74cc55b04411106951847",
+  "baseTree": "f2fe2674dbf9d82cca9f25ed7f110f41e0528c9c",
+  "exactSourcePaths": [
+    "Scripts/CI/Tests/test_studio_completion_acceptance.py",
+    "Scripts/ProductSplit/run_studio_completion_acceptance.py"
+  ],
+  "localGitWrites": 0,
+  "nativeHistory": {
+    "actualOriginalNativeInvocations": "9 PASS",
+    "afterTestInputsAndProducts": "UNOBSERVED; no retrospective complete-route PASS",
+    "originalRoute": "INFRA_ERROR: result display parser stopped before final post-test input/product snapshots",
+    "runID": 46332938365,
+    "source": "5350520b017167666d149e6f32ee9dfdf4781f28"
+  },
+  "newNative": 0,
+  "newTests": 0,
+  "originalArgumentTuples": 8,
+  "originalBudgets": {
+    "admissionFreeBytes": 3000000000,
+    "attachmentExportSeconds": 60,
+    "continuousFreeBytes": 1073741824,
+    "jobMinutesIncludingPreparation": 210,
+    "miniAppsBuildForTestingSeconds": 3600,
+    "nativeUnitPhaseSeconds": 2400,
+    "newPerMethodTimeLimit": null,
+    "ordinaryCommandDefaultSeconds": 120,
+    "originalDefinitions": 2,
+    "originalInvocations": 9,
+    "originalNativeArgumentCount": 8,
+    "ownedCommandKillReapSeconds": 5,
+    "ownedCommandTermSeconds": 5,
+    "ownedDeviceDeleteSeconds": 120,
+    "ownedDeviceShutdownSeconds": 120,
+    "simulatorBootStatusSeconds": 300,
+    "sourceSnapshotGitCommandSeconds": 120,
+    "toolchainAndResultReadSeconds": 60
+  },
+  "originalDefinitions": 2,
+  "originalInvocations": 9,
+  "originalMethodsAndProductSourceUnchanged": true,
+  "schema": 1,
+  "sourceClosure": {
+    "additionalPreservedMigrationInputs": 8,
+    "changedRows": 3,
+    "historicalRawAttributionRetained": true,
+    "historicalRows": 882,
+    "unchangedImmutableObjects": 879
+  },
+  "sourceSHA256": {
+    "Scripts/CI/Tests/test_studio_completion_acceptance.py": "5f7bcf1861c7cea8e1a17f99ec2847a8f5d6672c3a09b6cb7474ca430bc53416",
+    "Scripts/ProductSplit/run_studio_completion_acceptance.py": "a03dd4ec3371597acbb4efb74068bfb19bcd73609130f08b252132601536e31e"
+  },
+  "sourceTree": "17f21ac12b7054bd35b7172739e17a83a1190ca9",
+  "status": "SOURCE_COMPOSITION_QUALIFIED_CONTROLS_ONLY_NATIVE_ROUTE_PENDING",
+  "workflowBinding": {
+    "CompletionScopeEvaluation": "The new exclusion and dedicated job both compare exactly with miniapp_shortcut_migration_nativescript_os. Original miniapp_studio_completion remains on its unchanged miniapps execution body; the original210min job and original build/test caps remain exact.",
+    "old535": {
+      "bytes": 37428,
+      "gitBlob": "c7940a0a9b753a8632af92f758046a191fd24a48",
+      "sha256": "08244c481ba275be94d1cbd7e58e1c2a1d339cdf218c5c08c905975f7a0485e4"
+    },
+    "parserPatchChangesWorkflow": false,
+    "publishedMigrationAndNewParserSource": {
+      "bytes": 42477,
+      "gitBlob": "33c97321572b2e8921ad55037022570d94614fb1",
+      "sha256": "28e1b462a29bf96ef5f20083fd275a8512524e0f7ee785fc450427a4cd801a47"
+    },
+    "publishedMigrationWholeInverse": {
+      "choiceInsertion": ", miniapp_shortcut_migration_nativescript_os]",
+      "dedicatedJobSuffixBytes": 4929,
+      "dedicatedJobSuffixSHA256": "46a6dd747d70adbce63a8733d0fa6ecacd29ae2fb934d1b75d82aa538abfe48d",
+      "miniappsExclusionInsertion": " || inputs.paired_test_scope == 'miniapp_shortcut_migration_nativescript_os'",
+      "originalWholeWorkflowRecovered": true
+    },
+    "requiredDispatchBindingChange": "Bind actual published final parser proof/tree and existing migration workflow SHA28e1b462, not historical535 workflow SHA08244c48. Preserve every old gate and original request value except branch ref.",
+    "schema": 1,
+    "workflowPath": ".github/workflows/validate-app-split.yml"
+  },
+  "workflowChangedByThisPatch": false
+}

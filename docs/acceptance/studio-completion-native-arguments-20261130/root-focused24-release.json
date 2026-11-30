@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "Scripts/CI/Tests/test_studio_completion_acceptance.py",
+    "-v"
+  ],
+  "atUTC": "2026-11-30T03:47:33.274719+00:00",
+  "controllerSHA256": "5b9271edfc743e749abde2f499f492284891bc858abcc1c9068b8394bd6814c6",
+  "executionPacketManifestSHA256": "0ab29decc579f20bfcda3ee058e51845073638686d23c0395ce92b80603a8941",
+  "freshFree": 2139013120,
+  "nativeInvocationsAuthorized": 0,
+  "oneInvocation": true,
+  "peerReviewSHA256": "6d499863b0032117be48459421eda217345d3f0c1fb3522b2b5f699c4d664c82",
+  "previousNativeOutcome": "9 passed; route INFRA_ERROR; after-test source/product guards unobserved",
+  "publicationAuthorizedByThisReview": false,
+  "schema": 1,
+  "selection": {
+    "additive": 6,
+    "original": 18,
+    "required": 24
+  },
+  "sourceCandidateManifestSHA256": "6661ab59034ad011359f9e415f77395a05603b7b77452e84031e5d54506143ad",
+  "sourceReview": "Root read the complete runtime patch, six additive controls, focused owner, exact admission/three-input closure and peer review; full candidate and actual original native evidence read by independent peer. All18 original control bodies and native/product/runtime guards retained. Full original native records carry values; lossy display only uniquely selects a separately bound complete record.",
+  "status": "ROOT_RELEASED_ONE_ORIGINAL_FOCUSED24_CONTROL_MODULE",
+  "timeoutSeconds": 120
+}

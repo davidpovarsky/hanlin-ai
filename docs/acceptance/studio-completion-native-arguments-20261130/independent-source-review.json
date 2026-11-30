@@ -1,0 +1,69 @@
+{
+  "actions": {
+    "APIInvocations": 0,
+    "GitCommands": 0,
+    "GitMutations": 0,
+    "candidateImports": 0,
+    "controlRuns": 0,
+    "nativeRuns": 0
+  },
+  "actualEvidence": {
+    "attempt": 1,
+    "nativeElapsedSeconds": 38.67168304200004,
+    "nativeExitCode": 0,
+    "nativeInvocationsPassed": 9,
+    "originalError": "Missing argument separator",
+    "originalRouteStatus": "INFRA_ERROR",
+    "postTestInputAndProductGuards": "UNOBSERVED: parser stopped before captures/comparison",
+    "runID": 46332938365,
+    "source": "5350520b017167666d149e6f32ee9dfdf4781f28",
+    "terminalManifestSHA256": "e9ac7b7b7177840012e9a9b88f548082f95424cde377334c00fe3f9e0f583343",
+    "terminalReconciliationSHA256": "ecf5c2dd8909767958af1c09555c61529ca51b0aa74f9d634f3938b3f060abb2"
+  },
+  "atUTC": "2026-11-30T03:35:46.455435+00:00",
+  "boundsQualification": "The8192-byte cap applies to each pending target record and8 is the target-record count. The existing full owned log is streamed and hashed; these are not claims of an8192-byte total log or peak-memory cap. Original build/native timers are unchanged.",
+  "candidateManifestSHA256": "6661ab59034ad011359f9e415f77395a05603b7b77452e84031e5d54506143ad",
+  "candidateRoot": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-completion-native-argument-reconciliation-5350520b-candidate-r1",
+  "controlsAssessment": "Six new controls cover actual inner quotes/multiline values, actual display-to-full-record reconciliation, missing/duplicate/changed/flattened values, own receipt path/length/digest mismatch, ambiguous/abbreviated/trailing displays, and partial/overlapping/extra/oversized records. All18 original bodies remain byte-exact. No controls were imported or executed by reviewer.",
+  "controlsSHA256": "5f7bcf1861c7cea8e1a17f99ec2847a8f5d6672c3a09b6cb7474ca430bc53416",
+  "dataflow": "The actual route always reads its own receipt-bound native log first. It validates full byte count/SHA/path and exactly all eight original tuple values. The human display, including observed LF-to-space presentation, selects only a unique full log record. It never reconstructs a newline from display alone and has no exception fallback to the legacy decoder.",
+  "materialBlockers": [],
+  "originalParent": "5350520b017167666d149e6f32ee9dfdf4781f28",
+  "preservedGuards": [
+    "Exactly2 selected definitions,8 distinct original tuple invocations and9 total invocations",
+    "Original parameter values and unique native argument URLs",
+    "Original method/argument outcomes,summary counts,device/runtime/build andnative phase status/exit",
+    "Original source/compiler/SDK andcurrent product/descriptor before-after checks after reconciliation",
+    "Original process ownership,cleanup andphase/job/resource bounds"
+  ],
+  "recommendation": "Release one original focused module of18old+6new controls with the unchanged existing import closure and120-second wrapper after root review. No native rerun or publication authorized by this receipt.",
+  "reviewer": "/root/w2_source_resume",
+  "runtimeSHA256": "a03dd4ec3371597acbb4efb74068bfb19bcd73609130f08b252132601536e31e",
+  "schema": 1,
+  "sourceReview": {
+    "all11PayloadHashesModesVerified": true,
+    "all18OriginalControlBodiesExact": true,
+    "allChangedFunctionsAnd6NewControlsRead": true,
+    "fiveWholeRuntimeOperationsAndInverseExact": true,
+    "fullRuntimeRead": true,
+    "newDefinition": "native_argument_records",
+    "onlyChangedOriginalDefinitions": [
+      "argument_triple",
+      "reconcile",
+      "main"
+    ],
+    "unchangedDefinitions": [
+      "cleanup_owned_device",
+      "input_binding",
+      "whitespace",
+      "walk",
+      "__init__",
+      "command",
+      "stop",
+      "stop_once"
+    ],
+    "wholeControlInsertionInverseExact": true,
+    "workflowNativeTestsAndOriginalBudgetsUnchanged": true
+  },
+  "status": "PASS_SOURCE_REVIEW_RECOMMEND_ORIGINAL_FOCUSED24_AFTER_ROOT_RELEASE"
+}
