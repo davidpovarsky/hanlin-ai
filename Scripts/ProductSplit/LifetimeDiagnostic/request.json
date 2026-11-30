@@ -1,0 +1,162 @@
+{
+  "schema": "hanlin-scriptwidget-five-diagnostic-request-v1",
+  "ready": true,
+  "baseCommit": "4f1be30b4ee52e1d7836eea87464cf082382a4bf",
+  "baseTree": "f687db1e43d11a1fcdbff7a527b7c4ee0e8f30cf",
+  "publication": "One isolated exact direct child of4f, no active product/source pin update; Root alone publishes/activates/dispatches",
+  "inputs": {
+    "gitBlob": "d923be03c1ee904853012380f63f27cbb2f2144c",
+    "bytes": 309619,
+    "sha256": "4cad6eb6e177541f5bd482fb32902de49c3dbbbc60ee4cec4a5fbfeb656d13d3"
+  },
+  "controlFiles": {
+    "Scripts/ProductSplit/scriptwidget_lifetime_diagnostic.py": {
+      "gitBlob": "69b5109a14118039fcfe63f9041271b3ef37b2f3",
+      "bytes": 43135,
+      "sha256": "69adc8e5cfc534df1f083ab0a47f53c041c03e13026b4b124c2dc46ac7f72408"
+    },
+    "Scripts/ProductSplit/query_isolation_route_observed.py": {
+      "gitBlob": "6916e1acc279338482a2366bc2d180cdd5f8d8c1",
+      "bytes": 71616,
+      "sha256": "84298faf2ed9e0846c9b035e5e7432b48b8e87f188407cb02fa01e686999d6e9"
+    },
+    "Scripts/ProductSplit/LifetimeDiagnostic/darwin_owned_processes.py": {
+      "gitBlob": "01171c2e81a171f93d30415be5ed56713c22bd2f",
+      "bytes": 29312,
+      "sha256": "e3ec669b83da36b773e943ab77486b9566a218d695c12ceffd649a098f73b577"
+    },
+    "Scripts/ProductSplit/LifetimeDiagnostic/inputs.json": {
+      "gitBlob": "d923be03c1ee904853012380f63f27cbb2f2144c",
+      "bytes": 309619,
+      "sha256": "4cad6eb6e177541f5bd482fb32902de49c3dbbbc60ee4cec4a5fbfeb656d13d3"
+    },
+    ".github/workflows/validate-app-split.yml": {
+      "gitBlob": "1200db3af538fed486d52a10a2a2d7455ff9ecc1",
+      "bytes": 85919,
+      "sha256": "e19eee0cf28e15a37c9edcbae430229fa0861a86213dc14e2d31a965ca96bd35"
+    }
+  },
+  "publishedChanges": {
+    "Scripts/ProductSplit/scriptwidget_lifetime_diagnostic.py": "A",
+    "Scripts/ProductSplit/query_isolation_route_observed.py": "A",
+    "Scripts/ProductSplit/LifetimeDiagnostic/darwin_owned_processes.py": "A",
+    "Scripts/ProductSplit/LifetimeDiagnostic/inputs.json": "A",
+    ".github/workflows/validate-app-split.yml": "M",
+    "Scripts/ProductSplit/LifetimeDiagnostic/request.json": "A"
+  },
+  "limits": {
+    "originalCurrentAdmissionBytes": 35582036122,
+    "originalLiveFloorBytes": 1073741824,
+    "originalOwnedGrowthBytes": 12884901888,
+    "originalJobMinutes": 210,
+    "originalActiveSeconds": 12480,
+    "originalPerOwnerAndCombinedDirectCommands": 80,
+    "plannedMaximumDirectCommands": 21,
+    "resolverSeconds": 1200,
+    "testSeconds": 1200,
+    "gitReadSeconds": 30,
+    "toolchainReadSeconds": 30,
+    "oneStackSampleSeconds": 3,
+    "oneStackOwnerCommandSeconds": 10,
+    "originalDirectGroupCleanup": "SIGTERM10/SIGKILL5/reap1 and original group-ESRCH checks unchanged",
+    "witnessedDescendantCleanup": "Individual exact current PID/birth/user/executable identity only; TERM10/KILL5; positive PID and observed-PGID closure separate; original root closure is consumed without reprobing after its positive ESRCH",
+    "observerThreadJoinMaximumSeconds": 45,
+    "originalLogCapBytes": 134217728,
+    "markerBytes": 2097152,
+    "fixtureArtifactAggregateBytes": 8388608,
+    "stackBytes": 8388608,
+    "perPhaseAncestryTraceBytes": 8388608,
+    "maximumCompiledRetentionLogicalBytes": 2147483648,
+    "allocationCensus": "Bounded at command phase boundaries; original live floor/deadline poll remains constant-time",
+    "compilerInputsFresh": true,
+    "installerOrHostRestorationInvocations": 0
+  },
+  "runtimeIdentity": {
+    "developerDirectory": "/Applications/Xcode_27.2.app/Contents/Developer",
+    "Xcode": "27.2",
+    "build": "27B52",
+    "macOS": "27.0.1",
+    "macOSBuild": "26A434",
+    "architecture": "arm64",
+    "python": "3.12.10",
+    "SwiftVersionLog": {
+      "bytes": 128,
+      "sha256": "448e3f9c46706640fe62ea0140ecfccbb330baba2076b2916c0423af9642ee06"
+    }
+  },
+  "diagnosticScope": {
+    "originalMethods": 5,
+    "originalFilterUnchanged": true,
+    "originalAssertionsDeadlinesHandlersFamiliesUnchanged": true,
+    "instrumentedSourceOverlayFiles": 5,
+    "originalPackageManifestUnchanged": true,
+    "originalResolverInvokedOnce": true,
+    "authoredResolvedLock": false,
+    "sourceRestoredFinally": true,
+    "completePlatformRows": 384,
+    "productionSDKPinChanged": false,
+    "shippingSourceActivation": false,
+    "productAcceptance": false,
+    "stackCheckpoint": "At most one 3-second sample, only of an ancestry-witnessed Swift Testing helper present for at least 30 seconds with no new flushed diagnostic stage; compiler output/inactivity never grants sampling authority",
+    "checkoutDepth": 3,
+    "lineage": "Head is a sole-parent child of 4f; 4f parent aa992 and exact original tree are observed from three retained commit depths"
+  },
+  "compiledRetention": {
+    "status": "NOT_RUN",
+    "inputDirectory": "Packages/HanlinPlatform/.build/arm64-apple-macosx/debug",
+    "wholeModeAndLinkInventory": "compiled-inputs.original.json",
+    "providerArchiveIdentity": null,
+    "meaning": "Current instrumented compiler bytes plus separate original metadata, not a qualified relocation or an unmodified current test/product result."
+  },
+  "historicalFailure": {
+    "runID": "46355513518",
+    "restore54": "PASS",
+    "lifetime": "FAIL_1200_SECOND_DEADLINE",
+    "printedTestEvents": 0,
+    "bodyEntry": "UNOBSERVED",
+    "orphanPID": 12695,
+    "orphanIdentity": "UNOBSERVED",
+    "companion": "NOT_BUILT"
+  },
+  "activation": {
+    "rootWindow": "W3-scriptwidget-authenticated-origin-chain-20261130-1",
+    "owner": "Root only; one isolated direct child of4f",
+    "sourceReview": "3596bb10aaec531c54858f2523e7c5f1868fa339",
+    "pureBoundaryTests": {
+      "count": 10,
+      "status": "PASS",
+      "elapsedSeconds": 0.0720130359986797,
+      "scope": "Exact authentication function over owned temporary filesystem fixtures; no SwiftPM/native invocation"
+    },
+    "priorActualRun": "46374792700",
+    "priorResult": "FAIL at original origin equality gate after genuine resolver PASS34.724822s; five lifetime tests NOT_RUN",
+    "priorObservedOrigin": "NOT_RETAINED; local mirror route is source-supported inference only",
+    "change": "Authenticate exact pinned direct remote or original owned SwiftPM mirror+remote+objects alternate; retain independent observation before returning or refusing",
+    "unchanged": "Original6 pins/384 Platform leaves/5 overlays, all owner and resource/deadline bounds, five methods/filter, no shipping pin update"
+  },
+  "actualRun": null,
+  "observerPredecessor": {
+    "runID": "46370584793",
+    "sourceCommit": "cd584fd1e91ad85b54685cc940420f4108006007",
+    "status": "FAIL",
+    "custodyHandoff": "6a345cf78dd330802bc6a2b982807625de05bb60",
+    "originalMonitor": "3db645e5aebd7891d257b3e5ea090c58c2da1be4",
+    "actualPredicate": "Child snapshot returned None while the immediate absence predicate returned False",
+    "offendingPID": "NOT_RECORDED",
+    "underlyingOSCause": "UNPROVEN",
+    "diagnosticTestInvocations": 0,
+    "compiledInputs": "NOT_PRESENT"
+  },
+  "provisionalObservationPolicy": {
+    "signalAuthority": false,
+    "adoptionAuthority": false,
+    "rawBSDAndKillZeroEvidenceRetained": true,
+    "combinedOwnedAndProvisionalCount": 512,
+    "pollSeconds": 0.05,
+    "commandDeadlineUnchanged": true,
+    "cleanupBudget": "Existing TERM10/KILL5 windows only; pending records receive no signals",
+    "terminalPositiveAbsenceRequired": true,
+    "identityReuseRemainsFailure": true,
+    "closedPIDNotReprobed": true
+  }
+}
