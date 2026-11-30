@@ -204,6 +204,15 @@ TEST_PLANS["miniapp_liveactivity_lifecycle_nativescript_os"] = ([
 ], 1)
 
 
+def ai_build_scheme_for_scope(scope, selectors):
+    """Keep the two original UI-only routes out of the unit-test build target."""
+    if scope not in {"miniapp_widget_state_os", "miniapp_shortcut_concurrency_os"}:
+        return "AI_HLY"
+    if not selectors or any(selector.split("/", 1)[0] != "AI_HLYUITests" for selector in selectors):
+        raise RuntimeError("The focused UI build requires only AI_HLYUITests selectors")
+    return "AI_HLYSystemSurfaceUI"
+
+
 def select_paired_runtime(runtimes, sdk, requested=None):
     identifier = requested or "com.apple.CoreSimulator.SimRuntime.iOS-" + sdk.replace(".", "-")
     if not identifier.startswith("com.apple.CoreSimulator.SimRuntime.iOS-"):
@@ -1452,7 +1461,7 @@ def main():
             "--derived-data-path", str(derived),
             "--evidence", str(EVIDENCE / "original-a2ui-schemas")],
             "original-a2ui-generator.log", timeout=360)
-        command(base + ["-scheme", "AI_HLY", "build-for-testing",
+        command(base + ["-scheme", ai_build_scheme_for_scope(TEST_SCOPE, selectors), "build-for-testing",
             "-resultBundlePath", str(EVIDENCE / "AIBuild.xcresult")], "ai-build.log", timeout=1800)
         if descriptor_routes is not None:
             record_original_build(descriptor_routes, "hanlin",
