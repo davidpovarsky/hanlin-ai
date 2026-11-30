@@ -23,7 +23,7 @@ def array(values):
     return "[" + ", ".join(values) + "]"
 
 PLATFORMS = {"ios":"iOS","macos":"macOS","tvos":"tvOS","watchos":"watchOS",
-             "visionos":"visionOS","linux":"linux","windows":"windows"}
+             "visionos":"visionOS","maccatalyst":"macCatalyst","linux":"linux","windows":"windows"}
 
 def condition(value):
     if not value: return ""

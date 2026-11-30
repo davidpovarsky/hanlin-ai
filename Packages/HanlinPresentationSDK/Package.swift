@@ -46,7 +46,7 @@ let package = Package(
         .target(name: "HanlinChatUI", dependencies: ["HanlinPresentationKit", "HanlinRichUI", "HanlinLocalization",
                 .product(name: "HanlinPlatformContracts", package: "HanlinPlatform"),
                 .product(name: "SwiftStreamingMarkdown", package: "hanlin-streaming-markdown",
-                         condition: .when(platforms: [.iOS]))],
+                         condition: .when(platforms: [.iOS, .macCatalyst]))],
                 resources: [
                     .copy("CodeFences/Resources/HanlinCodeFenceAssets.json"),
                     .copy("CodeFences/Resources/HanlinCodeFenceRenderer.js"),

@@ -483,7 +483,7 @@ let package = Package(
         ),
         .target(
             name: "HanlinChatUI",
-            dependencies: [.target(name: "HanlinPresentationKit"), .target(name: "HanlinRichUI"), .target(name: "HanlinLocalization"), .target(name: "HanlinPlatformContracts"), .product(name: "SwiftStreamingMarkdown", package: "hanlin-streaming-markdown", condition: .when(platforms: [.iOS]))],
+            dependencies: [.target(name: "HanlinPresentationKit"), .target(name: "HanlinRichUI"), .target(name: "HanlinLocalization"), .target(name: "HanlinPlatformContracts"), .product(name: "SwiftStreamingMarkdown", package: "hanlin-streaming-markdown", condition: .when(platforms: [.iOS, .macCatalyst]))],
             path: "Packages/HanlinPresentationSDK/Sources/HanlinChatUI",
             resources: [.copy("CodeFences/Resources/HanlinCodeFenceAssets.json"), .copy("CodeFences/Resources/HanlinCodeFenceRenderer.js"), .copy("CodeFences/Resources/HanlinCodeFenceRenderer.css"), .copy("CodeFences/Resources/HanlinCodeFenceRenderer.js.LEGAL.txt"), .copy("CodeFences/Resources/HanlinCodeFenceThirdPartyLicenses.txt")]
         ),
