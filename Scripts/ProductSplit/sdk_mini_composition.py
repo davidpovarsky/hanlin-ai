@@ -44,6 +44,11 @@ FAILED_FIXTURE_STARTUP = "63bc8aa918cae7bf3ec0b6d2e6a868564afe39e5"
 FAILED_FIXTURE_STARTUP_TREE = "b75653d21286bcaa4c854927894b1fc69945f0c7"
 FAILED_FIXTURE_FAMILY = "aa992d9685af97c45ab15891eed3f6ea3d17293a"
 FAILED_FIXTURE_FAMILY_TREE = "de81f1ca3f00653607129fdce34175b1f85f4275"
+COMPANION_PARENT = "4f1be30b4ee52e1d7836eea87464cf082382a4bf"
+COMPANION_PARENT_TREE = "f687db1e43d11a1fcdbff7a527b7c4ee0e8f30cf"
+LIFETIME_REUSE_HELPER = "Scripts/Runtime/lifetime_unmodified_reuse.py"
+OBSERVED_OWNER = "Scripts/ProductSplit/query_isolation_route_observed.py"
+DESCENDANT_MONITOR = "Scripts/ProductSplit/LifetimeDiagnostic/darwin_owned_processes.py"
 LIFETIME_FIXTURE = "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinScriptWidgetExecutionLifetimeTests.swift"
 PREPARATION_REUSE_HELPER = "Scripts/Runtime/current_preparation_reuse.py"
 COMPANION_EXPORTER = "Scripts/ProductSplit/export_cross_app_simulator.py"
@@ -59,7 +64,7 @@ ORIGINAL = ROOT / "Scripts/ProductSplit/query_isolation_route.py"
 ORIGINAL_SHA256 = "2f0670a53e752dcc266e2b9cd961a35735f6531330a10a25eaa200ab60e11143"
 LOCK = "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
 PLATFORM_LOCK = "Packages/HanlinPlatform/Package.resolved"
-PHASE_MAX_DIRECT_CALLS = {"restore": 59, "lifetime": 4, "paired": 5}
+PHASE_MAX_DIRECT_CALLS = {"restore": 60, "lifetime-reuse": 7, "paired": 5}
 ICU_ALLOWANCE_BYTES = 2 * 1024**3
 ICU_RUN = "46130310047"
 ICU_ARTIFACT = 15267116282
@@ -82,6 +87,7 @@ ROUTE_PATHS = {
     "Scripts/Runtime/Tests/test_host191_verified_reuse.py",
     "Scripts/Runtime/Tests/test_sdk_installation_relocation.py",
     PREPARATION_REUSE_HELPER,
+    LIFETIME_REUSE_HELPER, OBSERVED_OWNER, DESCENDANT_MONITOR,
     "Scripts/Runtime/Tests/test_current_preparation_reuse.py",
     "Scripts/Runtime/Tests/test_system_compiler_admission.py",
 }
@@ -164,7 +170,7 @@ def load_inputs(original):
             and not os.environ.get("FOREGROUND_PROOF_RUN_ID")
             and os.environ.get("PAIRED_PROOF_REUSE_REQUIRED") == "false"
             and os.environ.get("HOST_PREREQUISITES_DEFERRED", "false") != "true",
-            "Only explicit original Host191/preparation reuse is allowed; lifetime and paired remain current execution")
+            "Only explicit original Host191/preparation and unmodified-five reuse is allowed; paired requires current execution")
     require(os.environ.get("PAIRED_TEST_SCOPE") == "cross_product",
             "Only the unchanged original paired3 cohort is selected")
     require(SPEC.is_file() and not SPEC.is_symlink() and SPEC.stat().st_size <= 4 * 1024**2,
@@ -188,6 +194,8 @@ def load_inputs(original):
             and value["failedSDKAdmissionTree"] == FAILED_SDK_ADMISSION_TREE
             and value["failedLifetimeCommit"] == FAILED_LIFETIME
             and value["failedLifetimeTree"] == FAILED_LIFETIME_TREE
+            and value["companionContinuation"]["source"]["commit"] == COMPANION_PARENT
+            and value["companionContinuation"]["source"]["tree"] == COMPANION_PARENT_TREE
             and value["failedFixtureFamilyCommit"] == FAILED_FIXTURE_FAMILY
             and value["failedFixtureFamilyTree"] == FAILED_FIXTURE_FAMILY_TREE
             and value["preparationEvidenceReuse"]["fixtureFamilyCorrection"]["source"]["commit"] == FAILED_FIXTURE_FAMILY
@@ -303,8 +311,7 @@ def fixed_sources(original, value, owner, label, prepared_outputs=None, resolved
 
 
 def head_scope(original, value, owner):
-    identities = owner.run(["git", "rev-parse", "HEAD", "HEAD^{tree}",
-                            "HEAD^1", "HEAD^1^{tree}",
+    identities = owner.run(["git", "rev-parse", "HEAD", "HEAD^{tree}", "HEAD^1", "HEAD^1^{tree}",
                             "HEAD^1^1", "HEAD^1^1^{tree}",
                             "HEAD^1^1^1", "HEAD^1^1^1^{tree}",
                             "HEAD^1^1^1^1", "HEAD^1^1^1^1^{tree}",
@@ -315,13 +322,16 @@ def head_scope(original, value, owner):
                             "HEAD^1^1^1^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^1^1^1^{tree}",
                             "HEAD^1^1^1^1^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^1^1^1^1^{tree}",
                             "HEAD^1^1^1^1^1^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^1^1^1^1^1^{tree}",
-                            "HEAD^1^1^1^1^1^1^1^1^1^1^2", "HEAD^1^1^1^1^1^1^1^1^1^1^2^{tree}",
                             "HEAD^1^1^1^1^1^1^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^1^1^1^1^1^1^{tree}",
-                            "HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^1^1^1^1^1^1^2"],
+                            "HEAD^1^1^1^1^1^1^1^1^1^1^1^2", "HEAD^1^1^1^1^1^1^1^1^1^1^1^2^{tree}",
+                            "HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^{tree}",
+                            "HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^2"],
                            "composition-source-identities", 30).read_text().splitlines()
-    require(len(identities) == 30, "The current child and all fourteen exact ancestor operands are required")
+    require(len(identities) == 32, "The current companion child and all fifteen exact ancestor generations are required")
+    companion_head, identities = identities[:2], identities[2:]
+    require(companion_head[0] == os.environ["GITHUB_SHA"], "Actual companion source differs")
     current_head, family_parent, identities = identities[:2], identities[2:4], identities[4:]
-    require(current_head[0] == os.environ["GITHUB_SHA"]
+    require(current_head == [COMPANION_PARENT, COMPANION_PARENT_TREE]
             and family_parent == [FAILED_FIXTURE_FAMILY, FAILED_FIXTURE_FAMILY_TREE]
             and identities[:2] == [FAILED_FIXTURE_STARTUP, FAILED_FIXTURE_STARTUP_TREE]
             and identities[2:4] == [FAILED_CURRENT_ADMISSION, FAILED_CURRENT_ADMISSION_TREE]
@@ -337,7 +347,7 @@ def head_scope(original, value, owner):
             and identities[22:24] == [value["shippingCommit"], value["shippingTree"]]
             and identities[24:] == [BASE, SDK],
             "Exact aa992/63bc/b77/5fa/e77/956/2ae and every original route/source generation required")
-    raw = owner.run(["git", "diff", "--no-renames", "--name-status", identities[16], current_head[0]],
+    raw = owner.run(["git", "diff", "--no-renames", "--name-status", identities[16], companion_head[0]],
                     "composition-exact-delta", 30).read_text().splitlines()
     expected = {row["status"] + "\t" + row["path"] for row in value["changedPaths"]}
     require(len(raw) == len(expected) == len(value["changedPaths"]) and set(raw) == expected
@@ -355,7 +365,8 @@ def head_scope(original, value, owner):
     require(len(child) == 6 and set(child) == required_child
             and {row.split("\t", 1)[1] for row in child} ==
                 set(value["preparationEvidenceReuse"]["continuationSourcePaths"]) -
-                    {"Scripts/Runtime/Tests/test_system_compiler_admission.py"},
+                    {"Scripts/Runtime/Tests/test_system_compiler_admission.py",
+                     LIFETIME_REUSE_HELPER, OBSERVED_OWNER, DESCENDANT_MONITOR},
             "The original immediate5fa child must retain its exact4M2A continuation")
     correction = owner.run(["git", "diff", "--no-renames", "--name-status",
                             FAILED_CURRENT_ADMISSION, identities[0]],
@@ -377,6 +388,16 @@ def head_scope(original, value, owner):
                 "M\tScripts/Runtime/current_preparation_reuse.py",
                 "M\t" + LIFETIME_FIXTURE},
             "The direct aa992 child may contain only the exact five reviewed fixture/control modifications")
+    companion_child = owner.run(["git", "diff", "--no-renames", "--name-status",
+                                 COMPANION_PARENT, companion_head[0]],
+                                "composition-exact-companion-child", 30).read_text().splitlines()
+    require(len(companion_child) == 7 and set(companion_child) == {
+                "M\t.github/workflows/validate-app-split.yml",
+                "M\tScripts/ProductSplit/sdk_mini_composition.py",
+                "M\tScripts/ProductSplit/sdk_mini_composition_inputs.json",
+                "M\tScripts/Runtime/current_preparation_reuse.py",
+                "A\t" + LIFETIME_REUSE_HELPER, "A\t" + OBSERVED_OWNER, "A\t" + DESCENDANT_MONITOR},
+            "Only the exact four-control/three-addition companion child is allowed")
     require(not owner.run(["git", "status", "--porcelain", "--untracked-files=normal"],
                           "composition-initial-status", 30).read_text().strip(),
             "The composition requires a clean fresh checkout")
@@ -397,8 +418,10 @@ def head_scope(original, value, owner):
                         "parent": identities[2], "preparationPredecessor": previous}
     family_previous = {**fixture_previous, "commit": family_parent[0], "tree": family_parent[1],
                        "parent": identities[0], "fixturePredecessor": fixture_previous}
-    return {**family_previous, "commit": current_head[0], "tree": current_head[1],
-            "parent": family_parent[0], "familyPredecessor": family_previous}
+    companion_previous = {**family_previous, "commit": current_head[0], "tree": current_head[1],
+                          "parent": family_parent[0], "familyPredecessor": family_previous}
+    return {**companion_previous, "commit": companion_head[0], "tree": companion_head[1],
+            "parent": current_head[0], "companionPredecessor": companion_previous}
 
 
 def current_inputs(original, value, owner, evidence):
@@ -1703,7 +1726,7 @@ def restore_preparation(original, value, owner, evidence):
               "preparation-original-zip", 600, binary=archive, maximum=pin["bytes"])
     custody = helper.extract(archive, helper.origin_root(), cfg, original, owner)
     initial, prior, prior_host, prior_foreground, prior_publication = helper.verify_originals(value, cfg)
-    helper.join_family_preparation_source(identity, prior["prepared"]["source"], value, os.environ["GITHUB_SHA"])
+    helper.join_companion_preparation_source(identity, prior["prepared"]["source"], value, os.environ["GITHUB_SHA"])
     before_join = helper.compare_census(json.loads(Path(before["path"]).read_text()),
         helper.original_json("app-split-evidence/composition-before-whole-source.json", cfg), cfg)
     owner.run(["python3", "Scripts/ProductSplit/verify_targets.py"], "current-original-target-membership", 120)
@@ -1985,6 +2008,45 @@ def lifetime(original, value, owner, evidence, prepared):
             "releaseBehavior": "The separately reviewed DEBUG-only test seam is absent from Release."}
 
 
+def observed_owner(original, value, evidence, phase, started):
+    for path in (OBSERVED_OWNER, DESCENDANT_MONITOR, LIFETIME_REUSE_HELPER):
+        expected = value["fixedSources"][path]
+        actual = original.record(ROOT / path)
+        require({key: actual[key] for key in ("bytes", "sha256")} == expected,
+                "The exact qualified ownership/reuse source changed: " + path)
+    selected = original.module(ROOT / OBSERVED_OWNER, "composition_observed_owner")
+    require(selected.ROOT == ROOT and selected.ACTIVE_SECONDS == original.ACTIVE_SECONDS
+            and selected.LIVE_FLOOR == original.LIVE_FLOOR and selected.LOG_CAP == original.LOG_CAP,
+            "Observed owner must preserve the original root, clock, free-space and log bounds")
+    return selected.Owner(evidence, phase, started)
+
+
+def run_observed(original, value, owner, evidence, argv, label, seconds):
+    require(label in ("original-xcode-package-resolution", "original-current-cross-product3")
+            and getattr(owner, "diagnostic_descendants", None) is None,
+            "Only the actual resolver/paired command may attach this one ownership observer")
+    expected = value["fixedSources"][DESCENDANT_MONITOR]
+    actual = original.record(ROOT / DESCENDANT_MONITOR)
+    require({key: actual[key] for key in ("bytes", "sha256")} == expected,
+            "Witnessed ownership source changed")
+    monitor = original.module(ROOT / DESCENDANT_MONITOR, "composition_descendants_" + label.replace("-", "_"))
+    owner.diagnostic_descendants = monitor.DescendantMonitor(
+        evidence / ("composition-paired-" + label + ".descendants.jsonl"), live=owner.live)
+    try:
+        return owner.run(argv, label, seconds)
+    finally:
+        owner.diagnostic_descendants = None
+
+
+def reuse_lifetime(original, value, owner, evidence, prepared):
+    expected = value["fixedSources"][LIFETIME_REUSE_HELPER]
+    actual = original.record(ROOT / LIFETIME_REUSE_HELPER)
+    require({key: actual[key] for key in ("bytes", "sha256")} == expected,
+            "Unmodified-five admission source changed")
+    helper = original.module(ROOT / LIFETIME_REUSE_HELPER, "composition_unmodified_five")
+    return helper.adopt(original, value, owner, evidence, prepared, sys.modules[__name__])
+
+
 def resolve_dependencies(original, value, owner, evidence):
     before = (ROOT / LOCK).read_bytes()
     expected_original = value["fixedSources"][LOCK]
@@ -1992,7 +2054,8 @@ def resolve_dependencies(original, value, owner, evidence):
             and hashlib.sha256(before).hexdigest() == expected_original["sha256"],
             "The original committed lock changed before genuine resolution")
     original.put(evidence / "composition-lock.before.original.json", before)
-    owner.run(["xcodebuild", "-resolvePackageDependencies", "-project", "AI_HLY.xcodeproj",
+    run_observed(original, value, owner, evidence,
+              ["xcodebuild", "-resolvePackageDependencies", "-project", "AI_HLY.xcodeproj",
                "-scheme", "HanlinMiniApps", "-clonedSourcePackagesDirPath", str(ROOT / "build/SourcePackages")],
               "original-xcode-package-resolution", 1200)
     raw = (ROOT / LOCK).read_bytes()
@@ -2005,6 +2068,9 @@ def resolve_dependencies(original, value, owner, evidence):
             "Genuine resolver produced an unreviewed dependency pin")
     require(isinstance(resolved.get("originHash"), str) and len(resolved["originHash"]) == 64,
             "Original resolver originHash is missing")
+    reuse = original.module(ROOT / LIFETIME_REUSE_HELPER, "composition_six_pin_join")
+    original.json_put(evidence / "composition-lifetime-full-graph-join.json",
+                      reuse.join_full_dependency_graph(value, raw))
     return original.put(evidence / "composition-lock.after.original.json", raw)
 
 
@@ -2038,14 +2104,17 @@ def paired(original, value, owner, evidence, prepared):
                            prepared["generatedSourceOutputs"], lock)
     execution_error = None
     try:
-        owner.run(["python3", "Scripts/ProductSplit/run_paired_acceptance.py"],
+        run_observed(original, value, owner, evidence,
+                     ["python3", "Scripts/ProductSplit/run_paired_acceptance.py"],
                   "original-current-cross-product3", 9000)
     except Exception as error:
         execution_error = error
     # Export a genuinely built MiniApps product even if a later paired UI gate
     # failed. The original failed receipt stays literal and is never promoted.
     paired_command = owner.rows[-1]
-    if not paired_command.get("closed") or paired_command.get("signals"):
+    if (not paired_command.get("closed") or paired_command.get("signals")
+            or paired_command.get("descendantClosure", {}).get("closed") is not True
+            or paired_command.get("descendantClosure", {}).get("failures") != []):
         if execution_error is not None:
             raise execution_error
         raise ValueError("The paired owner must close before source readback or export")
@@ -2116,7 +2185,7 @@ def paired(original, value, owner, evidence, prepared):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("phase", choices=("restore", "lifetime", "paired"))
+    parser.add_argument("phase", choices=("restore", "lifetime-reuse", "paired"))
     args = parser.parse_args()
     original = original_route()
     evidence = original.evidence_root()
@@ -2130,6 +2199,9 @@ def main():
               "originalPerOwnerCallCap": 80, "allKnownGroupsClosed": False}
     try:
         value = load_inputs(original)
+        if args.phase == "paired":
+            owner = observed_owner(original, value, evidence, "composition-paired", started)
+            result["commands"] = owner.rows
         if args.phase == "restore":
             result["prepared"] = restore_preparation(original, value, owner, evidence)
             result["status"] = "PASS_CURRENT_PREPARATION_REUSE"
@@ -2140,13 +2212,17 @@ def main():
                     and prior["startedUnix"] == started,
                     "Actual current owner closure and explicit original preparation adoption are required")
             result["preparationOriginal"] = original.record(preparation_path)
-            if args.phase == "lifetime":
-                result["lifetime"] = lifetime(original, value, owner, evidence, prior["prepared"])
-                result["status"] = "PASS_CURRENT_FIVE_LIFETIME_METHODS"
+            if args.phase == "lifetime-reuse":
+                result["lifetime"] = reuse_lifetime(original, value, owner, evidence, prior["prepared"])
+                result["status"] = "REUSED_VERIFIED_UNMODIFIED_FIVE_PASS"
             else:
                 lifetime_path = evidence / "composition-lifetime.receipt.json"
                 focused = json.loads(lifetime_path.read_text())
-                require(focused["status"] == "PASS_CURRENT_FIVE_LIFETIME_METHODS"
+                require(focused["status"] == "REUSED_VERIFIED_UNMODIFIED_FIVE_PASS"
+                        and focused["lifetime"]["status"] == focused["status"]
+                        and focused["lifetime"]["origin"] == value["unmodifiedFiveReuse"]["origin"]
+                        and focused["lifetime"]["testsExecutedHere"] == 0
+                        and focused["lifetime"]["focusedResolverExecutedHere"] is False
                         and focused["allKnownGroupsClosed"] and focused["startedUnix"] == started
                         and focused["preparationOriginal"] == result["preparationOriginal"]
                         and focused["lifetime"]["source"] == prior["prepared"]["source"]
@@ -2154,7 +2230,7 @@ def main():
                         and focused["lifetime"]["tests"]["passed"] == 5
                         and focused["lifetime"]["tests"]["failed"] == 0
                         and focused["lifetime"]["tests"]["skipped"] == 0,
-                        "The exact five current methods and closed focused owner are required")
+                        "The exact accepted unmodified five methods and closed current admission owner are required")
                 result["lifetimeOriginal"] = original.record(lifetime_path)
                 prepared = dict(prior["prepared"])
                 prepared["generatedSourceOutputs"] = focused["lifetime"]["generatedSourceOutputs"]
@@ -2171,10 +2247,15 @@ def main():
         result["directOwnerCalls"] = len(owner.rows)
         result["allKnownGroupsClosed"] = all(row["closed"] for row in owner.rows)
         result["totalDirectOwnerCalls"] = len(owner.rows)
-        reference = original.json_put(evidence / ("composition-" + args.phase + ".receipt.json"), result)
+        observed = [row["descendantClosure"] for row in owner.rows if "descendantClosure" in row]
+        result["witnessedDescendantsClosed"] = (args.phase != "paired" or (len(observed) == 2 and
+            all(row["closed"] is True and row["failures"] == [] for row in observed)))
+        result["unobservedDescendantClosureClaimed"] = False
+        reference = original.json_put(evidence / ("composition-" + ("lifetime" if args.phase == "lifetime-reuse" else args.phase) + ".receipt.json"), result)
         print(json.dumps({"status": result["status"], "receipt": reference,
                           "allKnownGroupsClosed": result["allKnownGroupsClosed"]}), flush=True)
-    if result["status"] == "FAIL" or not result["allKnownGroupsClosed"]:
+    if (result["status"] == "FAIL" or not result["allKnownGroupsClosed"]
+            or not result["witnessedDescendantsClosed"]):
         raise SystemExit(1)
 
 
