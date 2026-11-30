@@ -49,6 +49,7 @@ final class HanlinAppAgentSessionOwner {
     @ObservationIgnored var onApprovalEvent: ((UUID?, AgentToolApproval) -> Void)?
     @ObservationIgnored var onAgentEvent: ((HanlinAgentEvent) -> Void)?
     @ObservationIgnored var onDelegationEvent: ((HanlinAgentDelegationEvent) -> Void)?
+    @ObservationIgnored var onDelegationActivityEvents: ((UUID, [AgentEvent]) -> Void)?
     @ObservationIgnored private var childSessions: [UUID: HanlinAgentSession] = [:]
     @ObservationIgnored private var childCoordinators: [UUID: HanlinAgentDelegationCoordinator] = [:]
 
@@ -567,6 +568,11 @@ final class HanlinAppAgentSessionOwner {
         }
     }
 
+
+    func isCurrentDelegation(_ id: UUID, uiRunID: UUID) -> Bool {
+        guard (try? delegationParent(uiRunID: uiRunID)) != nil else { return false }
+        return childCoordinators.values.contains { $0.runningDelegationIDs.contains(id) }
+    }
 
     func cancelDelegation(_ id: UUID, uiRunID: UUID) async throws {
         _ = try delegationParent(uiRunID: uiRunID)

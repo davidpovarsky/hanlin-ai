@@ -4176,7 +4176,19 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                 currentLanguage: Locale.current.identifier,
                 progressSummaryRequired: model.agentCapabilities.supportsProgressSummaryField,
                 supportsReportProgress: model.agentCapabilities.supportsReportProgressTool,
-                callbacks: .init(), reportProgressController: ReportProgressController())
+                callbacks: .init(
+                    onStreamData: { [weak owner = agentSessionOwner] data in
+                        guard let owner, owner.isCurrentDelegation(delegation.id, uiRunID: original.uiRunID) else { return }
+                        owner.onDelegationActivityEvents?(delegation.id, data.agentEvents)
+                    },
+                    onAgentEvent: { [weak owner = agentSessionOwner] event in
+                        guard let owner, owner.isCurrentDelegation(delegation.id, uiRunID: original.uiRunID) else { return }
+                        owner.onDelegationActivityEvents?(delegation.id, [event])
+                    },
+                    onProgressMessage: { [weak owner = agentSessionOwner] message in
+                        guard let owner, owner.isCurrentDelegation(delegation.id, uiRunID: original.uiRunID) else { return }
+                        owner.onDelegationActivityEvents?(delegation.id, [.progressMessage(message)])
+                    }), reportProgressController: ReportProgressController())
         } else { adapter = nil }
         let child = try await agentSessionOwner.makeDelegatedSession(parent: parent, request: original,
             modelContext: context, access: access, engine: engine, adapter: adapter)
