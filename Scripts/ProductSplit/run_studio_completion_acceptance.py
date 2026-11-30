@@ -48,8 +48,66 @@ SUPPORTED_SDK = "27.2"
 SUPPORTED_RUNTIME_BUILD = "24B8117"
 
 
-def argument_triple(display):
-    """Decode three complete quoted values; unknown/abbreviated displays fail closed."""
+def native_argument_records(path, receipt):
+    """Read full original Swift Testing values from the exact owned native log."""
+    path = Path(path)
+    require(isinstance(receipt, dict) and receipt.get("path") == str(path),
+            "Completion native-log path differs from the original command receipt")
+    require(type(receipt.get("bytes")) is int and receipt["bytes"] >= 0,
+            "Completion native-log byte count is unavailable")
+    marker = "◇ Test case passing 3 arguments "
+    ending = " to " + PREFIX_METHOD.split("/", 2)[2] + " started."
+    records, pending = [], None
+    digest, byte_count = hashlib.sha256(), 0
+    with path.open("rb") as stream:
+        for raw_line in stream:
+            digest.update(raw_line)
+            byte_count += len(raw_line)
+            line = raw_line.decode("utf-8")
+            if marker in line:
+                require(pending is None and line.count(marker) == 1,
+                        "Overlapping completion native argument records")
+                pending = line.split(marker, 1)[1]
+            elif pending is not None:
+                pending += line
+            if pending is None:
+                continue
+            require(len(pending.encode("utf-8")) <= 8192,
+                    "Completion native argument record exceeded its finite evidence bound")
+            if ending not in pending:
+                continue
+            text = pending.rstrip("\r\n")
+            require(text.endswith(ending), "Trailing completion native argument record data")
+            text = text[:-len(ending)]
+            before_label = 'beforeCaret → "'
+            after_label = '", afterCaret → "'
+            expected_label = '", expected → "'
+            require(text.startswith(before_label) and text.endswith('"')
+                    and text.count(after_label) == text.count(expected_label) == 1,
+                    "Unknown completion native argument field representation")
+            before, remaining = text[len(before_label):].split(after_label)
+            after, expected = remaining.split(expected_label)
+            records.append((before, after, expected[:-1]))
+            require(len(records) <= 8, "Unexpected additional completion native argument record")
+            pending = None
+    require(pending is None, "Incomplete completion native argument record")
+    require(byte_count == receipt["bytes"] and digest.hexdigest() == receipt.get("sha256"),
+            "Completion native-log bytes differ from the original command receipt")
+    require(collections.Counter(records) == collections.Counter(ORIGINAL_TUPLES),
+            "Full native argument values differ from the unchanged original eight tuples")
+    return tuple(records)
+
+
+def argument_triple(display, native_values=None):
+    """Decode complete values; native human displays require full owned-log records."""
+    if native_values is not None:
+        require(isinstance(display, str), "Argument display is not text")
+        # xcresult's actual human display flattens LF and retains inner quotes.
+        # Recover values only from the separately hash-bound full native records.
+        matches = [values for values in native_values
+                   if display == ", ".join('"' + value.replace("\n", " ") + '"' for value in values)]
+        require(len(matches) == 1, "Native display has no unique full native argument record")
+        return matches[0]
     require(isinstance(display, str), "Argument display is not text")
     text = display.strip()
     if text.startswith("("):
@@ -116,7 +174,7 @@ def argument_triple(display):
     return tuple(values)
 
 
-def reconcile(summary, tree, simulator, runtime, phase):
+def reconcile(summary, tree, simulator, runtime, phase, native_values=None):
     actual = {}
 
     def walk(node, target=None):
@@ -147,7 +205,7 @@ def reconcile(summary, tree, simulator, runtime, phase):
             row["arguments"] = []
             for child in arguments:
                 require(child["result"] in outcomes, "Unknown completion argument outcome")
-                values = argument_triple(child["name"])
+                values = argument_triple(child["name"], native_values=native_values)
                 url = child["nodeIdentifierURL"]
                 require(url.startswith(node["nodeIdentifierURL"] + "?args=") and url.split("?args=", 1)[1],
                         "Native completion argument identity is absent")
@@ -430,7 +488,8 @@ def main():
         runner.command([sys.executable, "Scripts/CI/verify_selected_tests.py", "--results",
                         str(evidence / "completion-nodes.json"), "--selectors", SELECTOR],
                        "selected-tests.log", timeout=60)
-        reconciliation = reconcile(summary, tree, simulator, runtime, phase)
+        native_values = native_argument_records(evidence / "completion-tests.log", phase["log"])
+        reconciliation = reconcile(summary, tree, simulator, runtime, phase, native_values=native_values)
         state["reconciliation"] = write_json(evidence / "reconciliation.json", reconciliation)
         after = input_binding(root, runner, "after-test")
         after_products = product_snapshot(derived)

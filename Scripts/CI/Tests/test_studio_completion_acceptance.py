@@ -234,5 +234,99 @@ class OwnedProcessControls(unittest.TestCase):
 
 
 
+
+# Exact original run46332938365 argument rows, retained as control fixtures only.
+# These are not a new native execution or a replacement for the original tests.
+ACTUAL_NATIVE_ARGUMENT_FIXTURE = [{'values': ['', '', ''], 'nativeStartRecord': '◇ Test case passing 3 arguments beforeCaret → "", afterCaret → "", expected → "" to completionPrefixUsesTheActualUTF16Caret(beforeCaret:afterCaret:expected:) started.', 'display': '"", "", ""', 'url': 'test://com.apple.xcode/AI_HLY/HanlinMiniAppsTests/MiniAppsStudioCompletionTests/completionPrefixUsesTheActualUTF16Caret(beforeCaret:afterCaret:expected:)?args=6b652c4cc4b4442c5f799ef56ba1f1cb2a9e27d06e77f8926b209bbc21e5840e'}, {'values': ['greeting.', '', ''], 'nativeStartRecord': '◇ Test case passing 3 arguments beforeCaret → "greeting.", afterCaret → "", expected → "" to completionPrefixUsesTheActualUTF16Caret(beforeCaret:afterCaret:expected:) started.', 'display': '"greeting.", "", ""', 'url': 'test://com.apple.xcode/AI_HLY/HanlinMiniAppsTests/MiniAppsStudioCompletionTests/completionPrefixUsesTheActualUTF16Caret(beforeCaret:afterCaret:expected:)?args=582ed5c3c26bc99633308cad1d0bd881e08f0856dbee420555d57f85d7d449ee'}, {'values': ['greeting.toU', 'pperCase()', 'toU'], 'nativeStartRecord': '◇ Test case passing 3 arguments beforeCaret → "greeting.toU", afterCaret → "pperCase()", expected → "toU" to completionPrefixUsesTheActualUTF16Caret(beforeCaret:afterCaret:expected:) started.', 'display': '"greeting.toU", "pperCase()", "toU"', 'url': 'test://com.apple.xcode/AI_HLY/HanlinMiniAppsTests/MiniAppsStudioCompletionTests/completionPrefixUsesTheActualUTF16Caret(beforeCaret:afterCaret:expected:)?args=5030ac8320991b8cdc94cade9d3e7de805355f0e096694214ce3b68ca0c171e8'}, {'values': ['const emoji = "😀";\ngreeting.toU', '', 'toU'], 'nativeStartRecord': '◇ Test case passing 3 arguments beforeCaret → "const emoji = "😀";\ngreeting.toU", afterCaret → "", expected → "toU" to completionPrefixUsesTheActualUTF16Caret(beforeCaret:afterCaret:expected:) started.', 'display': '"const emoji = "😀"; greeting.toU", "", "toU"', 'url': 'test://com.apple.xcode/AI_HLY/HanlinMiniAppsTests/MiniAppsStudioCompletionTests/completionPrefixUsesTheActualUTF16Caret(beforeCaret:afterCaret:expected:)?args=e305408c7756e6db4c072672c921f28d6f62722d9bb4e09ba004ded8dc208708'}, {'values': ['אבג.תו', 'ספת', 'תו'], 'nativeStartRecord': '◇ Test case passing 3 arguments beforeCaret → "אבג.תו", afterCaret → "ספת", expected → "תו" to completionPrefixUsesTheActualUTF16Caret(beforeCaret:afterCaret:expected:) started.', 'display': '"אבג.תו", "ספת", "תו"', 'url': 'test://com.apple.xcode/AI_HLY/HanlinMiniAppsTests/MiniAppsStudioCompletionTests/completionPrefixUsesTheActualUTF16Caret(beforeCaret:afterCaret:expected:)?args=111398b0cfd06d2a63a41455a6378b87a4abed4218d23c10d2e0538977450ddd'}, {'values': ['value.é', 'cho', 'é'], 'nativeStartRecord': '◇ Test case passing 3 arguments beforeCaret → "value.é", afterCaret → "cho", expected → "é" to completionPrefixUsesTheActualUTF16Caret(beforeCaret:afterCaret:expected:) started.', 'display': '"value.é", "cho", "é"', 'url': 'test://com.apple.xcode/AI_HLY/HanlinMiniAppsTests/MiniAppsStudioCompletionTests/completionPrefixUsesTheActualUTF16Caret(beforeCaret:afterCaret:expected:)?args=bbeeb734f1bf51029289c1b031fc7189988ad35304f872e2f9e77101eddc53ab'}, {'values': ['value.$_', 'name', '$_'], 'nativeStartRecord': '◇ Test case passing 3 arguments beforeCaret → "value.$_", afterCaret → "name", expected → "$_" to completionPrefixUsesTheActualUTF16Caret(beforeCaret:afterCaret:expected:) started.', 'display': '"value.$_", "name", "$_"', 'url': 'test://com.apple.xcode/AI_HLY/HanlinMiniAppsTests/MiniAppsStudioCompletionTests/completionPrefixUsesTheActualUTF16Caret(beforeCaret:afterCaret:expected:)?args=4b93c37403beca65a4ec0fc3c85313b68186d85fe2be97f6f4e3de0dbebca620'}, {'values': ['value.toU ', 'pper', ''], 'nativeStartRecord': '◇ Test case passing 3 arguments beforeCaret → "value.toU ", afterCaret → "pper", expected → "" to completionPrefixUsesTheActualUTF16Caret(beforeCaret:afterCaret:expected:) started.', 'display': '"value.toU ", "pper", ""', 'url': 'test://com.apple.xcode/AI_HLY/HanlinMiniAppsTests/MiniAppsStudioCompletionTests/completionPrefixUsesTheActualUTF16Caret(beforeCaret:afterCaret:expected:)?args=6569a1b083e9dd89278b46359ddbd48aaba9260770e3a4cbc0a1c3e331b0fabc'}]
+
+
+class ActualNativeArgumentControls(unittest.TestCase):
+    def native_log(self, root, records=None):
+        rows = ACTUAL_NATIVE_ARGUMENT_FIXTURE if records is None else records
+        raw = ("\n".join(row["nativeStartRecord"] for row in rows) + "\n").encode("utf-8")
+        path = root / "original-native.log"
+        path.write_bytes(raw)
+        receipt = {"path": str(path), "bytes": len(raw),
+                   "sha256": module.hashlib.sha256(raw).hexdigest()}
+        return path, receipt
+
+    def test_actual_inner_quotes_and_multiline_values_are_retained_exactly(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path, receipt = self.native_log(Path(temporary))
+            values = module.native_argument_records(path, receipt)
+            self.assertEqual(module.collections.Counter(values),
+                             module.collections.Counter(module.ORIGINAL_TUPLES))
+            self.assertIn(('const emoji = "😀";\ngreeting.toU', "", "toU"), values)
+
+    def test_actual_xcresult_rows_reconcile_only_with_full_native_values(self):
+        summary, tree, runtime, phase = fixture()
+        prefix = tree["testNodes"][0]["children"][0]
+        prefix["nodeIdentifierURL"] = ACTUAL_NATIVE_ARGUMENT_FIXTURE[0]["url"].split("?args=")[0]
+        prefix["children"] = [{"nodeType": "Arguments", "name": row["display"],
+                               "nodeIdentifierURL": row["url"], "result": "Passed"}
+                              for row in ACTUAL_NATIVE_ARGUMENT_FIXTURE]
+        with tempfile.TemporaryDirectory() as temporary:
+            path, receipt = self.native_log(Path(temporary))
+            values = module.native_argument_records(path, receipt)
+            actual = module.reconcile(summary, tree, "fixture-device", runtime, phase,
+                                      native_values=values)
+        self.assertEqual((actual["status"], actual["actualDefinitions"],
+                          actual["actualInvocations"], actual["actualParameterInvocations"]),
+                         ("PASS", 2, 9, 8))
+        self.assertTrue(actual["originalTupleValuesExactlyReconciled"])
+
+    def test_missing_duplicate_changed_or_flattened_native_values_are_rejected(self):
+        for defect in ("missing", "duplicate", "changed", "flattened-newline"):
+            rows = copy.deepcopy(ACTUAL_NATIVE_ARGUMENT_FIXTURE)
+            if defect == "missing":
+                rows.pop()
+            elif defect == "duplicate":
+                rows[-1] = copy.deepcopy(rows[0])
+            else:
+                row = next(x for x in rows if "const emoji" in x["nativeStartRecord"])
+                row["nativeStartRecord"] = row["nativeStartRecord"].replace(
+                    "\ngreeting.toU", " greeting.toU" if defect == "flattened-newline" else "\nchanged.toU")
+            with self.subTest(defect=defect), tempfile.TemporaryDirectory() as temporary:
+                path, receipt = self.native_log(Path(temporary), rows)
+                with self.assertRaises(RuntimeError):
+                    module.native_argument_records(path, receipt)
+
+    def test_log_path_bytes_and_digest_remain_bound_to_own_receipt(self):
+        for defect in ("path", "bytes", "sha256"):
+            with self.subTest(defect=defect), tempfile.TemporaryDirectory() as temporary:
+                path, receipt = self.native_log(Path(temporary))
+                receipt[defect] = (str(path) + ".other" if defect == "path"
+                                   else receipt["bytes"] + 1 if defect == "bytes" else "0" * 64)
+                with self.assertRaises(RuntimeError):
+                    module.native_argument_records(path, receipt)
+
+    def test_unknown_abbreviated_and_ambiguous_displays_are_rejected(self):
+        values = tuple(tuple(x["values"]) for x in ACTUAL_NATIVE_ARGUMENT_FIXTURE)
+        emoji = next(x for x in ACTUAL_NATIVE_ARGUMENT_FIXTURE if "const emoji" in x["display"])
+        for display in ("...", emoji["display"] + " trailing",
+                        emoji["display"].replace("greeting.toU", "greeting.to…"),
+                        emoji["display"].replace('"😀"', '\\"😀\\"')):
+            with self.subTest(display=display), self.assertRaises(RuntimeError):
+                module.argument_triple(display, native_values=values)
+        first = ACTUAL_NATIVE_ARGUMENT_FIXTURE[0]
+        with self.assertRaises(RuntimeError):
+            module.argument_triple(first["display"], native_values=values + (tuple(first["values"]),))
+
+    def test_partial_nested_extra_and_oversized_native_records_are_rejected(self):
+        first = ACTUAL_NATIVE_ARGUMENT_FIXTURE[0]["nativeStartRecord"]
+        for suffix in ('◇ Test case passing 3 arguments beforeCaret → "unfinished',
+                       '◇ Test case passing 3 arguments beforeCaret → "nested\n' + first,
+                       first,
+                       '◇ Test case passing 3 arguments beforeCaret → "' + "x" * 8193):
+            with self.subTest(suffix=suffix[:80]), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                path, _ = self.native_log(root)
+                path.write_bytes(path.read_bytes() + suffix.encode())
+                raw = path.read_bytes()
+                receipt = {"path": str(path), "bytes": len(raw),
+                           "sha256": module.hashlib.sha256(raw).hexdigest()}
+                with self.assertRaises(RuntimeError):
+                    module.native_argument_records(path, receipt)
+
 if __name__ == "__main__":
     unittest.main()
