@@ -1,0 +1,66 @@
+name: Verify the original H6 Application generator
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pinkha-h6-original-generator-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  h6-original-generator:
+    name: Generate the complete original H6 SDK manifest
+    runs-on: xcode-27
+    timeout-minutes: 38
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Observe disk before provider source setup
+        shell: bash
+        run: |
+          /usr/bin/python3 - <<'PY'
+          import json, os, shutil, time
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
+          free = shutil.disk_usage(root).free
+          print(json.dumps({"phase": "before-provider-setup", "at": time.time(),
+                            "freeBytes": free, "requiredFreeBytes": 5041553408}), flush=True)
+          if free < 5041553408:
+              raise SystemExit("Original H6 admission plus eight MiB source/provider charge refused")
+          PY
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Tools/H6OriginalGenerator/
+            /.github/workflows/h6-original-sdk-generation.yml
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12.10'
+      - name: Run the whole original generator once
+        id: generator
+        timeout-minutes: 33
+        shell: bash
+        run: python3 Tools/H6OriginalGenerator/launch.py
+      - name: Preserve complete original source and command evidence
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: h6-original-generator-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/pinkha-h6-generator-${{ github.run_id }}-${{ github.run_attempt }}/evidence
+            ${{ runner.temp }}/pinkha-h6-generator-${{ github.run_id }}-${{ github.run_attempt }}/commands
+            ${{ runner.temp }}/pinkha-h6-generator-${{ github.run_id }}-${{ github.run_attempt }}/receipt.json
+            ${{ runner.temp }}/pinkha-h6-generator-${{ github.run_id }}-${{ github.run_attempt }}.owner
+            ${{ runner.temp }}/pinkha-h6-generator-${{ github.run_id }}-${{ github.run_attempt }}.bound.json
+          include-hidden-files: true
+          compression-level: 0
+          if-no-files-found: warn
+          retention-days: 14
