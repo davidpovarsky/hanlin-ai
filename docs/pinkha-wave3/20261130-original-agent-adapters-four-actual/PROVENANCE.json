@@ -1,0 +1,81 @@
+{
+  "schema": "root-original-agent-four-actual-provenance-v1",
+  "runID": "46412744060",
+  "jobID": "141827561461",
+  "source": "372edbb8c0aa1d850b164430085d863acf756531",
+  "sourceTree": "594fcbc648569c38407bf37c6fc0149cb1aca137",
+  "sourceBranch": "codex/chatgpt-wave3-original-agent-adapters-20261130",
+  "artifactID": 15376126485,
+  "wholeArchive": {
+    "path": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/artifact.original.zip",
+    "bytes": 295844,
+    "sha256": "75f30526faf72e9979a504667422dc73958f75a8c879588d30735af3a28b9d06"
+  },
+  "normalGitZIP": "891ebb3dd328a035e83fefe634f71081f0a3f013",
+  "durableFileID": "libfile_fde3_f-c6785e3aad0c819199b1725c681358f7_d52b211aea588191a4774fdc87e8f421",
+  "memberCount": 57,
+  "expandedBytes": 3109549,
+  "wholeCRCAndSHA256": true,
+  "status": "PASS_FOUR_ORIGINAL_AGENT_ADAPTER_METHODS",
+  "methods": {
+    "status": "PASS_FOUR_ORIGINAL_AGENT_ADAPTER_METHODS",
+    "tests": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "suites": 1,
+    "suite": "Original local text host adapter",
+    "methods": [
+      "localIdentityCannotFallThroughToNetworkAndPreservesMessageRoles",
+      "originalSessionSuppressesLocalToolsThenRetainsRemoteToolContinuation",
+      "cancelKeepsOriginalRunOwnedUntilLocalDriverActuallyReturns",
+      "changedHostLeaseRefusesLateLocalOutputAndStillDrains"
+    ],
+    "startLines": {
+      "changedHostLeaseRefusesLateLocalOutputAndStillDrains": 214,
+      "originalSessionSuppressesLocalToolsThenRetainsRemoteToolContinuation": 215,
+      "cancelKeepsOriginalRunOwnedUntilLocalDriverActuallyReturns": 216,
+      "localIdentityCannotFallThroughToNetworkAndPreservesMessageRoles": 217
+    },
+    "passLines": {
+      "localIdentityCannotFallThroughToNetworkAndPreservesMessageRoles": 218,
+      "changedHostLeaseRefusesLateLocalOutputAndStillDrains": 219,
+      "originalSessionSuppressesLocalToolsThenRetainsRemoteToolContinuation": 220,
+      "cancelKeepsOriginalRunOwnedUntilLocalDriverActuallyReturns": 221
+    },
+    "preambleLine": 210,
+    "suiteStartLine": 213,
+    "suitePassLine": 222,
+    "terminalLine": 223,
+    "xctestBoilerplate": "An unrelated zero-XCTest summary is not accepted as these four Swift Testing results."
+  },
+  "actualSourceRows": 554,
+  "allRowsGitIdentityVerified": true,
+  "authoredExtraSHA256Rows": 10,
+  "otherRows": 544,
+  "allActualSHA256Retained": true,
+  "actualResolvedPins": 6,
+  "commands": 20,
+  "allExitZero": true,
+  "allOriginalGroupsClosed": true,
+  "signals": 0,
+  "actualCompiler": "Xcode27.2/27B52;Swift6.4.2;macOS27.0.1/26A434",
+  "suiteSeconds": 0.07,
+  "buildSeconds": 82.1,
+  "acceptanceScope": "Four original AgentSession/provider methods using original controlled-driver and remote-tool fixtures",
+  "excluded": [
+    "realGGUF inference",
+    "live remote provider",
+    "full AI_Hanlin application",
+    "Anytype UI",
+    "compiled artifact reuse"
+  ],
+  "publicationOnlyRefusals": [
+    {
+      "stage": "aggregate local JSON return",
+      "reason": "exec stdout text limit truncated a3,411,087-byte publication serialization",
+      "productAffected": false,
+      "correction": "seven finite500000-byte local-only chunks; complete original whole SHA and57 member hashes verified; no new download or test"
+    }
+  ]
+}

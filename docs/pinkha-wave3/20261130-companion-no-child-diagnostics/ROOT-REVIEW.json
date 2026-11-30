@@ -1,0 +1,111 @@
+{
+  "schema": "root-companion-diagnostic-source-review-v1",
+  "date": "2026-11-30",
+  "sourceBase": "4f1be30b4ee52e1d7836eea87464cf082382a4bf",
+  "sourceBaseTree": "f687db1e43d11a1fcdbff7a527b7c4ee0e8f30cf",
+  "failedPredecessor": "39a9301028d07a2fcc5f9d9d496d482501e985c3",
+  "wholeBodies": 21,
+  "wholeBytes": 5785858,
+  "UTF8": [
+    {
+      "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+      "ops": 4,
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "path": "Scripts/ProductSplit/sdk_mini_composition.py",
+      "ops": 4,
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "path": "Scripts/Runtime/current_preparation_reuse.py",
+      "ops": 2,
+      "forward": true,
+      "reverse": true
+    }
+  ],
+  "typedJSON": {
+    "path": "Scripts/ProductSplit/sdk_mini_composition_inputs.json",
+    "operations": 9,
+    "wholeSemanticForward": true,
+    "wholeSemanticReverse": true,
+    "wholeBodiesHashVerified": true,
+    "integersLossless": true
+  },
+  "selectedPaths": [
+    {
+      "path": "Scripts/ProductSplit/sdk_mini_composition.py",
+      "status": "M",
+      "mode": "100644",
+      "gitBlob": "eadeaec40d2cb23f772896ed3cae910ddda4cb34"
+    },
+    {
+      "path": "Scripts/Runtime/current_preparation_reuse.py",
+      "status": "M",
+      "mode": "100644",
+      "gitBlob": "80614bbe5ec2f03caef946360f2ce96468f5b8dc"
+    },
+    {
+      "path": "Scripts/ProductSplit/sdk_mini_composition_inputs.json",
+      "status": "M",
+      "mode": "100644",
+      "gitBlob": "9d8e1c56f712136cb626d5de8293782f52eb106f"
+    },
+    {
+      "path": ".github/workflows/validate-app-split.yml",
+      "status": "M",
+      "mode": "100644",
+      "gitBlob": "d7b47ad86279a36ba68fcb0a97492f44c49b9ddd"
+    },
+    {
+      "path": "Scripts/Runtime/lifetime_unmodified_reuse.py",
+      "status": "A",
+      "mode": "100644",
+      "gitBlob": "361b0f5caf289226248332a438096500d02d33c8"
+    },
+    {
+      "path": "Scripts/ProductSplit/query_isolation_route_observed.py",
+      "status": "A",
+      "mode": "100644",
+      "gitBlob": "6916e1acc279338482a2366bc2d180cdd5f8d8c1"
+    },
+    {
+      "path": "Scripts/ProductSplit/LifetimeDiagnostic/darwin_owned_processes.py",
+      "status": "A",
+      "mode": "100644",
+      "gitBlob": "28abb17f585261d6f3a46c894ed588755e4d0d8f"
+    },
+    {
+      "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+      "status": "M",
+      "mode": "100644",
+      "gitBlob": "cf55338be9916c667c51536e63f0079bff65f730"
+    }
+  ],
+  "activation": {
+    "approvedInactive": "5476de6318efcba9ac05be82e2819e3165809373",
+    "active": "9d8e1c56f712136cb626d5de8293782f52eb106f",
+    "change": "exactly one ready:false to ready:true",
+    "executionAuthorization": "User explicitly authorized necessary development/build/test; Root sole dispatcher"
+  },
+  "semanticReview": {
+    "pairedChanges": "One new bounded self/resource/load diagnostic and only two diagnostic call sites; no ps child and no process enumeration or unknown ownership",
+    "resourceGates": "Original sysctl/vm_stat and all real build/test/resource/cleanup gates remain exact",
+    "owner": "6916e1acc279338482a2366bc2d180cdd5f8d8c1",
+    "monitor": "28abb17f585261d6f3a46c894ed588755e4d0d8f",
+    "privateAlarm": "Original60/30s retained, original extra26 phase deadline retained, refuses any already active ITIMER_REAL, restores handler",
+    "diagnosticFile": "64KiB maximum; create-only O_EXCL/O_NOFOLLOW with owned evidence directory",
+    "actualDarwinResult": "NOT_RUN",
+    "newTests": "NOT_RUN",
+    "products": "NOT_RUN"
+  },
+  "failurePreserved": {
+    "runID": "46410584428",
+    "status": "FAIL",
+    "closure": false,
+    "qualification": "0427d1c1df4632ea447b909a63457864865fc161",
+    "unknownBirthUIDPGIDExecutable": "NOT_OBSERVED"
+  }
+}

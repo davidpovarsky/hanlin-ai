@@ -1,0 +1,217 @@
+{
+  "schema": "hanlin-paired-diagnostic-source-proof-v1",
+  "status": "PASS_SOURCE_ONLY",
+  "syntax": {
+    "Scripts/ProductSplit/run_paired_acceptance.py": {
+      "astNodes": 16055,
+      "parsedOnly": true
+    },
+    "Scripts/ProductSplit/sdk_mini_composition.py": {
+      "astNodes": 23783,
+      "parsedOnly": true
+    },
+    "Scripts/Runtime/current_preparation_reuse.py": {
+      "astNodes": 12634,
+      "parsedOnly": true
+    }
+  },
+  "unchangedOriginalFunctions": {
+    "Scripts/ProductSplit/run_paired_acceptance.py": [
+      "authoring_fixtures",
+      "capture_app_intents_metadata",
+      "command",
+      "command_phase_status",
+      "finish_shortcut_observer",
+      "finish_system_surface_input_producer",
+      "fixture_archive",
+      "liveactivity_lifecycle_fixture",
+      "long_running_shortcut_fixtures",
+      "native_list_shortcut_fixture",
+      "record_build_phases",
+      "select_paired_runtime",
+      "shortcut_surface_fixtures",
+      "stage_system_surface_share_input",
+      "start_native_adapter_assets",
+      "start_shortcut_observer",
+      "start_system_surface_input_producer",
+      "system_surface_inputs",
+      "system_surface_share_installed_record",
+      "verify_native_result",
+      "widget_recovery_fixture"
+    ],
+    "Scripts/ProductSplit/sdk_mini_composition.py": [
+      "ProducerOwner",
+      "copy_original_file",
+      "copy_sdk_comparison_originals",
+      "current_inputs",
+      "donor_assets",
+      "file_identity",
+      "fixed_sources",
+      "foreground",
+      "fresh_current_host",
+      "generate_current_fixtures",
+      "lifetime",
+      "lifetime_results",
+      "load_inputs",
+      "main",
+      "metadata",
+      "observed_owner",
+      "original_route",
+      "paired",
+      "prepare",
+      "prepare_current_runtime",
+      "prepare_donor_assets",
+      "preserve_generated_support",
+      "publish_current_native",
+      "require",
+      "resolve_dependencies",
+      "restore_preparation",
+      "reuse_current_host",
+      "reuse_host_guard_regressions",
+      "reuse_lifetime",
+      "reuse_packaging_regressions",
+      "run_observed",
+      "runtime_input_binding",
+      "scoped_original"
+    ],
+    "Scripts/Runtime/current_preparation_reuse.py": [
+      "checked",
+      "closed",
+      "configuration",
+      "create",
+      "dump",
+      "exact_merged_swift_version",
+      "extract",
+      "fixture_source_selection",
+      "foreground_admission",
+      "four_regression_admission",
+      "host_admission",
+      "join_companion_preparation_source",
+      "join_current_preparation_source",
+      "join_family_preparation_source",
+      "join_fixture_preparation_source",
+      "join_prepared_source",
+      "lineage_regression_admission",
+      "live",
+      "load_module",
+      "main",
+      "origin_root",
+      "original_json",
+      "original_path",
+      "paired_export_origin",
+      "physical",
+      "ref",
+      "require",
+      "require_system_compiler_metadata",
+      "retained_original",
+      "stable",
+      "system_compiler_identity",
+      "system_compiler_metadata",
+      "verify",
+      "verify_originals",
+      "whole"
+    ]
+  },
+  "newFunctions": {
+    "Scripts/ProductSplit/run_paired_acceptance.py": [
+      "capture_process_diagnostic"
+    ],
+    "Scripts/ProductSplit/sdk_mini_composition.py": [],
+    "Scripts/Runtime/current_preparation_reuse.py": []
+  },
+  "originalDefinitionsChanged": {
+    "Scripts/ProductSplit/run_paired_acceptance.py": [
+      "main"
+    ],
+    "Scripts/ProductSplit/sdk_mini_composition.py": [
+      "head_scope"
+    ],
+    "Scripts/Runtime/current_preparation_reuse.py": [
+      "compare_census"
+    ]
+  },
+  "runtimeTests": "NOT_RUN",
+  "darwinObservation": "NOT_RUN",
+  "wholeForwardAndReverse": true,
+  "sourceFiles": [
+    {
+      "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+      "mode": "100644",
+      "before": {
+        "bytes": 123158,
+        "sha256": "d13dd6305374a9bfa585d5eaabdbee6ab48c64a4dee708d1b233a83b70dded95",
+        "gitBlob": "cc704a7cee2302a15ef3b0b00824dddceec9fdf2"
+      },
+      "after": {
+        "bytes": 128139,
+        "sha256": "e8f80814d5894a9075b4830d0727cdc133fdee9b84cc38e52e3ff8364f72c0c7",
+        "gitBlob": "cf55338be9916c667c51536e63f0079bff65f730"
+      }
+    },
+    {
+      "path": "Scripts/ProductSplit/sdk_mini_composition.py",
+      "mode": "100644",
+      "before": {
+        "bytes": 153793,
+        "sha256": "5dc7384dc945ef8cb3d2d775c9acf349abe5fb566ba0a55bf82aba2151c76ab9",
+        "gitBlob": "d815e555ed2dab84581fae80c7b5a2c500663f1b"
+      },
+      "after": {
+        "bytes": 153911,
+        "sha256": "a6abe65d6e2a65c61deb998aa090a0e8558ae064d891d3180a7e836e118c0183",
+        "gitBlob": "eadeaec40d2cb23f772896ed3cae910ddda4cb34"
+      }
+    },
+    {
+      "path": "Scripts/Runtime/current_preparation_reuse.py",
+      "mode": "100644",
+      "before": {
+        "bytes": 75092,
+        "sha256": "3b406035769274323ef994a91672ce965a52467520150fc2bfe4bfe080167758",
+        "gitBlob": "73a5c66576aa0e9b51a69e708b8c00c830464522"
+      },
+      "after": {
+        "bytes": 76042,
+        "sha256": "60c43d0165228b71a93809f0a9d0904a31d5f8951f61ee4336c53c3fbe5902c9",
+        "gitBlob": "80614bbe5ec2f03caef946360f2ce96468f5b8dc"
+      }
+    },
+    {
+      "path": "Scripts/ProductSplit/sdk_mini_composition_inputs.json",
+      "mode": "100644",
+      "before": {
+        "bytes": 1506898,
+        "sha256": "544578560477934b38c1fa51a24d315486026609c56d615a9b3cab26b214dce1",
+        "gitBlob": "bd26fdc9c3988201287f84cfe6629c3b7e626e49"
+      },
+      "after": {
+        "bytes": 1509229,
+        "sha256": "d06d589145eb82ce6365ed04a0fb4d654f99dec83aca8df339722d0c6689f267",
+        "gitBlob": "5476de6318efcba9ac05be82e2819e3165809373"
+      }
+    }
+  ],
+  "sourceRowDifference": "Scripts/ProductSplit/run_paired_acceptance.py",
+  "complete1025SharedRowsUnchanged": true,
+  "original3TestPlansAndExpectedCountsUnchanged": true,
+  "originalCommandFunctionUnchanged": true,
+  "originalMonitorOwnerAndAllResourceCapsUnchanged": true,
+  "freshPhysicalRestoreAndResolverStillRequired": true,
+  "originalPSOutputsAreDiagnosticsOnly": {
+    "scope": "Whole original paired runner and the current composed controller/export helper; no parser consumes either ps file.",
+    "originalPaths": [
+      "before-boot-processes.txt",
+      "failure-processes.txt"
+    ],
+    "preservedHostMetrics": [
+      "sysctl hw.memsize hw.ncpu",
+      "vm_stat before boot",
+      "vm_stat failure"
+    ],
+    "replacementScope": "Replace only two diagnostic ps spawns with actual self-identity/resource/load observations; all acceptance, resource, build, command and cleanup predicates are unchanged.",
+    "pythonDocumentation": [
+      "https://docs.python.org/3.12/library/resource.html#resource.getrusage",
+      "https://docs.python.org/3.12/library/os.html#os.getloadavg"
+    ]
+  }
+}

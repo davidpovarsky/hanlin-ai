@@ -1,0 +1,28 @@
+{
+  "argv": [
+    "git",
+    "-C",
+    "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinAgentSDK/.build/checkouts/swift-atomics",
+    "-c",
+    "core.fsmonitor=false",
+    "status",
+    "--porcelain=v1",
+    "-z",
+    "--untracked-files=all"
+  ],
+  "closed": true,
+  "cwd": "/Users/runner/work/hanlin-ai/hanlin-ai",
+  "exitCode": 0,
+  "finishedUnix": 1796039390.21245,
+  "log": "/Users/runner/work/hanlin-ai/hanlin-ai/build/original-agent-adapters/agent-adapters-checkout-06-clean.log",
+  "original": {
+    "bytes": 0,
+    "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/original-agent-adapters/agent-adapters-checkout-06-clean.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "pgid": 24535,
+  "pid": 24535,
+  "signals": [],
+  "startedUnix": 1796039389.5772648,
+  "timeoutSeconds": 30
+}

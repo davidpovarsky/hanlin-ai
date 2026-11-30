@@ -1,0 +1,63 @@
+{
+  "schema": "hanlin-companion-no-child-diagnostics-handoff-v1",
+  "status": "READY_FOR_ROOT_SOURCE_REVIEW_INACTIVE",
+  "repository": "davidpovarsky/hanlin-ai",
+  "publicationBase": "4f1be30b4ee52e1d7836eea87464cf082382a4bf",
+  "publicationBaseTree": "f687db1e43d11a1fcdbff7a527b7c4ee0e8f30cf",
+  "index": {
+    "path": "source-index.json",
+    "bytes": 31210,
+    "sha256": "cd3baa547206df9d3630a8341ac4e17c1c5b0db8cfd6527a167406e2bdc2f974",
+    "gitBlob": "838ab0c06b4637d15b7348055c8d4bb38b37ad8d"
+  },
+  "wholeInverse": {
+    "path": "whole-source-inverse.json",
+    "bytes": 25662,
+    "sha256": "3ee6b27a7ebc9385a5d6636e5361948e0544859949ec37de656dff9cdce2761d",
+    "gitBlob": "27664289630cec6e5a001b068879a6196d92b4f2"
+  },
+  "sourceProof": {
+    "path": "source-proof.json",
+    "bytes": 6883,
+    "sha256": "13b37751b492eb7d79314e693fb1f0cbcf44f9c4cf68646e852e989217f50c8f",
+    "gitBlob": "bd6accd6be608f4ad5bd63bcbb94162232d251d8"
+  },
+  "executionPlan": {
+    "path": "execution-plan.json",
+    "bytes": 7662,
+    "sha256": "33f2e2a29cf7d37c0b0e9f3d557289895309ca06290798bb854eb613f9adc5f9",
+    "gitBlob": "3ad67f77b1241050ef0bfcc42ab7a8e2c814610c"
+  },
+  "change": "Replace only the two nonfunctional ps process-list diagnostics with bounded, actual self/resource/load observations; retain every original build/test/resource/cleanup predicate.",
+  "newFunction": "capture_process_diagnostic",
+  "existingFunctionChanges": [
+    "main (two diagnostic call sites only)",
+    "head_scope (one exact additional control path)",
+    "compare_census (one whole pinned diagnostic-only source delta)"
+  ],
+  "sourceCounts": {
+    "currentDeltaFiles": 4,
+    "fullDirect4fChildPaths": 8,
+    "sequentialUTF8Splices": 10,
+    "typedJSONOperations": 9,
+    "sharedSDKRowsUnchanged": 1025
+  },
+  "unchanged": [
+    "monitor28",
+    "Owner6916",
+    "original command()",
+    "all original paired selectors/assertions",
+    "nine exercised compiler-regression definitions",
+    "workflow/deadlines/disk and process bounds",
+    "all compiled SDK/product source"
+  ],
+  "originalFailure": {
+    "handoff": "b09cbf507335cf47381913e4df81e956ba377ea5",
+    "qualification": "0427d1c1df4632ea447b909a63457864865fc161",
+    "aggregateStatus": "FAIL",
+    "witnessedClosure": false,
+    "unknownChildBirthUIDPGIDExecutable": "NOT_OBSERVED"
+  },
+  "receiverFollower": "Mini must pin this exact helper/spec/control sibling; compatibility664373+77e and all18/16 physical source rows remain unchanged. No generic descendant allowance.",
+  "validation": "Three actual local Python AST parses and complete whole forward/reverse checks only. No new Darwin observation, tests, resolver, build or dispatch."
+}

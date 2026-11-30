@@ -1,0 +1,100 @@
+{
+  "schema": "pinkha-root-original-agent-four-actual-independent-review-v1",
+  "status": "PASS_FOUR_ORIGINAL_AGENT_ADAPTER_METHODS",
+  "source": "372edbb8c0aa1d850b164430085d863acf756531",
+  "tree": "594fcbc648569c38407bf37c6fc0149cb1aca137",
+  "workflowRun": "46412744060",
+  "artifact": {
+    "path": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/artifact.original.zip",
+    "bytes": 295844,
+    "sha256": "75f30526faf72e9979a504667422dc73958f75a8c879588d30735af3a28b9d06"
+  },
+  "originalReceipt": {
+    "name": "receipt.original.json",
+    "type": "file",
+    "bytes": 946686,
+    "sha256": "c13fc4d5ecc7a39abd5dc7e206c8192c70f31aa846798d0445d1961eb9a79c99",
+    "crc32": 2204358094,
+    "archiveMode": 33152,
+    "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/receipt.original.json"
+  },
+  "sourceRows": 554,
+  "sourceRowIdentityPolicy": "All554 declared path/mode/size/Git-blob rows exact; all10 separately declared SHA256 values exact. Actual pre/test/post/restored SHA256 data retained.",
+  "declaredSHA256Rows": 10,
+  "rootVerifierDiagnostic": "Initial verifier erroneously assumed authored SHA256 for all554 rows;544 primary metadata rows have no SHA256 field. No source mismatch or new runtime occurred. Corrected verifier enforces each exact declared field and full Git identities.",
+  "sourceBeforeAndRestoredWholeOriginal": true,
+  "sourceBeforeAndAfterTestWholeEqual": true,
+  "resolverOnlyAllowedLockChange": true,
+  "allSixCheckoutOriginsAndPinsExact": true,
+  "originalSwiftCommandInvocations": 1,
+  "directOwnerCalls": 20,
+  "allDirectGroupsClosed": true,
+  "allWitnessedDescendantsClosed": true,
+  "cleanupFailures": [],
+  "methodResults": {
+    "status": "PASS_FOUR_ORIGINAL_AGENT_ADAPTER_METHODS",
+    "tests": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "suites": 1,
+    "suite": "Original local text host adapter",
+    "methods": [
+      "localIdentityCannotFallThroughToNetworkAndPreservesMessageRoles",
+      "originalSessionSuppressesLocalToolsThenRetainsRemoteToolContinuation",
+      "cancelKeepsOriginalRunOwnedUntilLocalDriverActuallyReturns",
+      "changedHostLeaseRefusesLateLocalOutputAndStillDrains"
+    ],
+    "startLines": {
+      "changedHostLeaseRefusesLateLocalOutputAndStillDrains": 214,
+      "originalSessionSuppressesLocalToolsThenRetainsRemoteToolContinuation": 215,
+      "cancelKeepsOriginalRunOwnedUntilLocalDriverActuallyReturns": 216,
+      "localIdentityCannotFallThroughToNetworkAndPreservesMessageRoles": 217
+    },
+    "passLines": {
+      "localIdentityCannotFallThroughToNetworkAndPreservesMessageRoles": 218,
+      "changedHostLeaseRefusesLateLocalOutputAndStillDrains": 219,
+      "originalSessionSuppressesLocalToolsThenRetainsRemoteToolContinuation": 220,
+      "cancelKeepsOriginalRunOwnedUntilLocalDriverActuallyReturns": 221
+    },
+    "preambleLine": 210,
+    "suiteStartLine": 213,
+    "suitePassLine": 222,
+    "terminalLine": 223,
+    "xctestBoilerplate": "An unrelated zero-XCTest summary is not accepted as these four Swift Testing results."
+  },
+  "actualSwiftLog": {
+    "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/original-agent-adapters/agent-adapters-original-local-adapter-four.log",
+    "bytes": 10998,
+    "sha256": "9489095d59efd71e470a4c1cf67ad21e265965eff8684b6935553e1bbc857bdc",
+    "gitBlob": "6c86fbb1fbeebcfc03d5555e92b5a47581eb98cd",
+    "mode": 420,
+    "metadata": [
+      16777230,
+      2104882,
+      33188,
+      501,
+      20,
+      1,
+      10998,
+      1796039487871065958,
+      1796039487871065958
+    ]
+  },
+  "buildAndTestTerminalLines": [
+    "Build complete! (82.10 sec)",
+    "✔ Test localIdentityCannotFallThroughToNetworkAndPreservesMessageRoles() passed after 0.010 seconds.",
+    "✔ Test changedHostLeaseRefusesLateLocalOutputAndStillDrains() passed after 0.011 seconds.",
+    "✔ Test originalSessionSuppressesLocalToolsThenRetainsRemoteToolContinuation() passed after 0.030 seconds.",
+    "✔ Test cancelKeepsOriginalRunOwnedUntilLocalDriverActuallyReturns() passed after 0.069 seconds.",
+    "✔ Suite \"Original local text host adapter\" passed after 0.070 seconds.",
+    "✔ Test run with 4 tests in 1 suite passed after 0.070 seconds."
+  ],
+  "compiledProductRetention": "NOT_PRESENT",
+  "realGGUFInference": "NOT_RUN",
+  "ApplicationHostAndUI": "NOT_RUN",
+  "sourceApplicability": "31e2 exact one-path installer-only follower outside both complete compiled source roots",
+  "elapsedSeconds": 0.03212645900202915,
+  "additionalBuildsOrTests": 0,
+  "localCustodyCorrection": "Initial proc-self/task PID alias unavailable before target writes or download; corrected observer uses nonreaping waitid WNOWAIT and requires ECHILD before and after."
+}

@@ -1,0 +1,62 @@
+{
+  "schema": "hanlin-companion-durable-original-custody-v1",
+  "status": "PASS_DURABLE_COMPLETE_ORIGINAL",
+  "runID": "46410584428",
+  "artifactID": 15375805257,
+  "libraryFileID": "libfile_fde3_f-3460c8fb67a88191b239044a77a2bace_d52b211aea588191a4774fdc87e8f421",
+  "fileID": "file_00000000cbe88212bcbe10318b22f210",
+  "version": 0,
+  "fileName": "hanlin-companion-46410584428-original.zip",
+  "bytes": 237507021,
+  "sha256": "e1331d01cf546be954b54269c3c3cf6c797cf3a5b31774a21187900f90c7886c",
+  "wholeLocalBeforeAndAfterSHAEqual": true,
+  "sameOriginal601CRCAndSHAIntake": {
+    "path": "intake.receipt.json",
+    "bytes": 615503,
+    "sha256": "5e12217a6404d43f9d14f54052e9dbf14968c31c0040334081c1024df09773c9",
+    "gitBlob": "90a4bb993d6c4b8c2d3e406f79c0ff23d0fbfb94"
+  },
+  "oneBundledUploadInvocationExitCode": 0,
+  "newGitHubDownloads": 0,
+  "originalTotalGitHubDownloads": 1,
+  "uploadsOriginal": {
+    "path": "library-upload.original.json",
+    "bytes": 510,
+    "sha256": "f3a81baf3d0f228efcffd789d4d946fc41d3ac35448ed1043015b460f3d9e2bc",
+    "gitBlob": "de948878178380e216e9d3c164a1ad84399b60b8"
+  },
+  "stderrOriginal": {
+    "path": "library-upload.original.stderr",
+    "bytes": 321,
+    "sha256": "2bb832223e5d0ebfd5aa2845d54a2355f0052b4f5004ceb153430fef407961ee",
+    "gitBlob": "0bc943e151b08a797b65867b853afb6c1a9609a3"
+  },
+  "preflightOriginal": {
+    "path": "library-upload-preflight.json",
+    "bytes": 266,
+    "sha256": "8bf4d017d1e3a3614b8fd12596be122b6d99f75680f1fca0f1cd54d5f2c41c4f",
+    "gitBlob": "db5e36876f2fdb6ee2978875f22e9b6a04d3d161"
+  },
+  "uploadHelpers": [
+    {
+      "path": "library_upload_helpers/library_upload.py",
+      "bytes": 45231,
+      "sha256": "eb6840a6944b92534fb4ed44de15127f4a1590a3d030bf5ce56bce533976ea06",
+      "gitBlob": "0ce5b9b8ad0e995df4042d75a582c7fb2698eb97"
+    },
+    {
+      "path": "library_upload_helpers/library_file_transfer.py",
+      "bytes": 22263,
+      "sha256": "833c58a23fa7d456cd89e27a1bb2c39e9e9db8de5404b6daa9e362d448524f3a",
+      "gitBlob": "90e50654f7b7434468b3ff6f117b6ffd9329a0a8"
+    },
+    {
+      "path": "library_upload_helpers/library_hosted_apps.py",
+      "bytes": 15082,
+      "sha256": "b703a0a20ea9eea6cd0e16e48d8bf36dff80b59fc4d7cb964e3b9312fe6f570b",
+      "gitBlob": "9d28e6baeb31d488868fca6bee16c45163f8d7d5"
+    }
+  ],
+  "failureHandoff": "b09cbf507335cf47381913e4df81e956ba377ea5",
+  "nativeOrAppTestsExecuted": 0
+}

@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "git",
+    "log",
+    "-2",
+    "--first-parent",
+    "--format=tformat:%H%n%P%n%T",
+    "HEAD"
+  ],
+  "closed": true,
+  "cwd": "/Users/runner/work/hanlin-ai/hanlin-ai",
+  "exitCode": 0,
+  "finishedUnix": 1796039357.257107,
+  "log": "/Users/runner/work/hanlin-ai/hanlin-ai/build/original-agent-adapters/agent-adapters-source-lineage.log",
+  "original": {
+    "bytes": 246,
+    "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/original-agent-adapters/agent-adapters-source-lineage.log",
+    "sha256": "17e435009fd0475e352ff626e879d864f9b21ed881164b5c874c35069d14e517"
+  },
+  "pgid": 22400,
+  "pid": 22400,
+  "signals": [],
+  "startedUnix": 1796039356.65072,
+  "timeoutSeconds": 30
+}

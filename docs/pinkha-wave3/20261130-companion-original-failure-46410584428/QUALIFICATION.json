@@ -1,0 +1,258 @@
+{
+  "schema": "hanlin-companion-original-cause-v1",
+  "status": "QUALIFIED_ORIGINAL_FAILURE_NO_COMPANION_PRODUCT",
+  "repository": "davidpovarsky/hanlin-ai",
+  "source": {
+    "commit": "39a9301028d07a2fcc5f9d9d496d482501e985c3",
+    "tree": "afceb1e338de5d6d79254fe3641c034d5a6a36d5",
+    "parent": "4f1be30b4ee52e1d7836eea87464cf082382a4bf"
+  },
+  "run": {
+    "runID": "46410584428",
+    "attempt": "1",
+    "jobID": 141820160082,
+    "workflowID": 419196373,
+    "conclusion": "failure"
+  },
+  "artifact": {
+    "id": 15375805257,
+    "name": "app-split-46410584428",
+    "bytes": 237507021,
+    "sha256": "e1331d01cf546be954b54269c3c3cf6c797cf3a5b31774a21187900f90c7886c",
+    "sameConnectorFileID": "file_00000000f96081f49cc90bbe904583bd",
+    "archivePath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_run46410584428/hanlin-companion-46410584428-original.zip",
+    "wholeMembersCRCAndSHA": 601,
+    "expandedBytes": 292309937,
+    "retainedTextMembers": 484,
+    "retainedTextBytes": 43886416,
+    "githubDownloads": 1
+  },
+  "scopes": {
+    "currentPhysicalPreparation": {
+      "status": "PASS_CURRENT_PREPARATION_REUSE",
+      "directCommands": 55,
+      "original": {
+        "member": "app-split-evidence/composition-restore.receipt.json",
+        "bytes": 299909,
+        "sha256": "51a27056ed593fae9127a59c109529f0e32c5af4719f58e8b41154f8a36191a2",
+        "gitBlob": "d444ceafcdd142490196218f7df112732cd8820e"
+      },
+      "behavioralTestsReplayed": false
+    },
+    "unmodifiedFive": {
+      "status": "REUSED_VERIFIED_UNMODIFIED_FIVE_PASS",
+      "currentDirectCommands": 7,
+      "original": {
+        "member": "app-split-evidence/composition-lifetime.receipt.json",
+        "bytes": 162579,
+        "sha256": "cffcf4b8f9b32a261ab0ddfb93d6104c0fc6dd868045e9a1c83d9d66b98fe18f",
+        "gitBlob": "1a991bd549a82dbbce71947314986521503826b3"
+      },
+      "testsExecutedHere": 0,
+      "executionOriginRunID": "46390710577",
+      "currentCompilerOrAppCredit": false
+    },
+    "currentFullXcodeResolver": {
+      "exitCode": 0,
+      "seconds": 236.92906212806702,
+      "directGroupClosed": true,
+      "signals": [],
+      "witnessedClosure": true,
+      "witnessedRecords": 663,
+      "groups": 418,
+      "provisionalHistories": 20,
+      "events": 1769,
+      "command": {
+        "member": "app-split-evidence/composition-paired-original-xcode-package-resolution.command.json",
+        "bytes": 1439932,
+        "sha256": "ca7b364b109cc1dad0fe52b306694ce5a0f1f4156aeab7379c844d0c22eb2ff3",
+        "gitBlob": "43dcde467bf9a4119f5a98282da32ff8afaa7770"
+      },
+      "trace": {
+        "member": "app-split-evidence/composition-paired-original-xcode-package-resolution.descendants.jsonl",
+        "bytes": 954103,
+        "sha256": "4cc5a200d304cd44db7a504c33556bd08ec777ae58c1ba6961ff39ecdb708283",
+        "gitBlob": "18522c88bccc3831ccaa752cb333a21db8a3c043"
+      },
+      "log": {
+        "member": "app-split-evidence/composition-paired-original-xcode-package-resolution.log",
+        "bytes": 11209,
+        "sha256": "1925b48ff50f12a6b56bebc8f72ce1a76cc1487919f0d225fbdb836bdb989ea6",
+        "gitBlob": "28f0e3169edb5b5946eb6495d505bdc25a4f9be6"
+      }
+    },
+    "pairedRunner": {
+      "status": "FAIL_BEFORE_BUILD",
+      "seconds": 10.68799376487732,
+      "argv": [
+        "python3",
+        "Scripts/ProductSplit/run_paired_acceptance.py"
+      ],
+      "pid": 21618,
+      "pgid": 21618,
+      "exitCodeRecorded": null,
+      "signals": [
+        15
+      ],
+      "directGroupClosed": true,
+      "aggregateWitnessedClosure": false,
+      "admittedIdentityRecords": 12,
+      "admittedIdentityRecordsClosed": 12,
+      "unknownPIDAdopted": false,
+      "originalFailure": {
+        "message": "Darwin descendant observation failed: [{'type': 'ValueError', 'message': 'proc_pidinfo failed or returned a partial identity: 22054/0/1'}]",
+        "type": "ValueError"
+      },
+      "originalCleanupFailure": {
+        "message": "Witnessed descendant identity/group closure remains unresolved: original-current-cross-product3",
+        "type": "ValueError"
+      },
+      "command": {
+        "member": "app-split-evidence/composition-paired-original-current-cross-product3.command.json",
+        "bytes": 25992,
+        "sha256": "5298620240b4b3483bf466b60b75f118386b5546fe3c6dcc56dc19c68ef01020",
+        "gitBlob": "bc64613a27de8b2e6f4c18e69e7594f331209775"
+      },
+      "trace": {
+        "member": "app-split-evidence/composition-paired-original-current-cross-product3.descendants.jsonl",
+        "bytes": 18572,
+        "sha256": "b6136f5fc9f011f7737561431f7703379fef25cbd8a868bd807c153646998d3d",
+        "gitBlob": "e6df7e8b6bba260ac153583ea0094d1c7180e038"
+      },
+      "log": {
+        "member": "app-split-evidence/composition-paired-original-current-cross-product3.log",
+        "bytes": 2959,
+        "sha256": "cf4171775fdf762f9fdd18168ab299b6c6def6a41c7cc842e222491d0a587b8d",
+        "gitBlob": "edd2308470db23b2c2f399ec7cb7cb308387fe96"
+      }
+    },
+    "paired3": "NOT_RUN",
+    "companionBuild": "NOT_RUN",
+    "companionExport": "ABSENT"
+  },
+  "refusedPIDJoin": {
+    "pid": 22054,
+    "literalMonitorFailure": {
+      "message": "proc_pidinfo failed or returned a partial identity: 22054/0/1",
+      "type": "ValueError"
+    },
+    "originalCommandEvents": [
+      {
+        "command_id": "baa012fb37cf48e4862156088e0f0d02",
+        "argv": [
+          "ps",
+          "-axo",
+          "pid,ppid,%cpu,%mem,state,etime,comm"
+        ],
+        "log": "before-boot-processes.txt",
+        "runner_pid": 21618,
+        "pid": null,
+        "started_at": 1796038910.1963782,
+        "timeout": 60,
+        "status": "starting",
+        "observed_at": 1796038910.1964512,
+        "seconds": 0.00011137500007407652,
+        "log_bytes": 0,
+        "completion_recorded": false
+      },
+      {
+        "command_id": "baa012fb37cf48e4862156088e0f0d02",
+        "argv": [
+          "ps",
+          "-axo",
+          "pid,ppid,%cpu,%mem,state,etime,comm"
+        ],
+        "log": "before-boot-processes.txt",
+        "runner_pid": 21618,
+        "pid": 22054,
+        "started_at": 1796038910.1963782,
+        "timeout": 60,
+        "status": "running",
+        "observed_at": 1796038910.200346,
+        "seconds": 0.004004500000064581,
+        "log_bytes": 0,
+        "completion_recorded": false,
+        "observed_returncode": null
+      },
+      {
+        "command_id": "baa012fb37cf48e4862156088e0f0d02",
+        "argv": [
+          "ps",
+          "-axo",
+          "pid,ppid,%cpu,%mem,state,etime,comm"
+        ],
+        "log": "before-boot-processes.txt",
+        "runner_pid": 21618,
+        "pid": 22054,
+        "started_at": 1796038910.1963782,
+        "timeout": 60,
+        "status": "completed",
+        "observed_at": 1796038910.426046,
+        "seconds": 0.22959179100007532,
+        "log_bytes": 78106,
+        "completion_recorded": true,
+        "exit": 0,
+        "observed_returncode": 0
+      }
+    ],
+    "originalCommandCompletion": {
+      "argv": [
+        "ps",
+        "-axo",
+        "pid,ppid,%cpu,%mem,state,etime,comm"
+      ],
+      "exit": 0,
+      "seconds": 0.22888066600000911,
+      "log": "before-boot-processes.txt",
+      "sha256": "32990e01128739ace8af2fbd456a3a13741b0d1cc4db38b0e43c3db7cb84a2cd"
+    },
+    "literalOriginalProcessRow": "22054 21618   0.0  0.0 R<     00:00 ps",
+    "processLog": {
+      "member": "app-split-evidence/paired-product/before-boot-processes.txt",
+      "bytes": 78106,
+      "sha256": "32990e01128739ace8af2fbd456a3a13741b0d1cc4db38b0e43c3db7cb84a2cd",
+      "gitBlob": "ed003c233fe3f5d3af132a5d00ea021737acbcf8"
+    },
+    "proved": [
+      "The original paired command() spawned PID22054 for the literal ps argv.",
+      "The same original command() recorded PID22054 completed/reaped with return code0.",
+      "The original ps output records PPID21618.",
+      "The monitor rejected a zero-byte proc_pidinfo result with errno1 for PID22054."
+    ],
+    "notObserved": [
+      "Child birth identity",
+      "Child actual UID",
+      "Child actual PGID",
+      "Child authenticated executable path",
+      "Exact exec/access/zombie cause"
+    ],
+    "notInferred": [
+      "PID-name ownership",
+      "Inherited PGID as an observation",
+      "Aggregate closure from twelve closed records",
+      "Any current test/build success"
+    ]
+  },
+  "absentOriginalMembers": [
+    "app-split-evidence/paired-product/acceptance.json",
+    "app-split-evidence/paired-product/mini-build.log",
+    "app-split-evidence/paired-product/ai-build.log",
+    "app-split-evidence/paired-product/producer-manifest.json",
+    "app-split-evidence/paired-product/producer-build-receipt.json",
+    "app-split-evidence/paired-product/HanlinMiniApps-simulator.zip"
+  ],
+  "simulator": {
+    "createdUUID": "74135874-1ED1-4188-93B7-D02C65FAB441",
+    "bootCompletion": "NOT_OBSERVED",
+    "deletion": "NOT_OBSERVED",
+    "cleanupInvokedByCustodian": false
+  },
+  "newExecution": {
+    "network": false,
+    "children": 0,
+    "tests": 0,
+    "compilers": 0,
+    "sourceMutation": false
+  },
+  "currentSourceFix": "SEPARATE_UNACTIVATED_PROPOSAL"
+}

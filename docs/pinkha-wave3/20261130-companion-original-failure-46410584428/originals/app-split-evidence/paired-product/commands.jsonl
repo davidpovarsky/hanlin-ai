@@ -1,0 +1,9 @@
+{"argv": ["git", "rev-parse", "HEAD"], "exit": 0, "seconds": 0.016060083000070335, "log": "source-sha.txt", "sha256": "50684669d0f881696590fd0e13214fbd0167fe51a7a44e15aaac19d3f29396d3"}
+{"argv": ["xcrun", "--sdk", "iphonesimulator", "--show-sdk-version"], "exit": 0, "seconds": 5.688359582999965, "log": "sdk.txt", "sha256": "53e1ae253beb3b8a3b99dd2d4ec1eb641d392378329fcdccb560779fdf46de0b"}
+{"argv": ["xcrun", "simctl", "list", "runtimes", "-j"], "exit": 0, "seconds": 2.5272316670000237, "log": "runtimes.json", "sha256": "6e99eddade4973f8666155866581e20ca47aeeaefda6fb6b8dc971b2b7dc2953"}
+{"argv": ["xcrun", "simctl", "list", "devicetypes", "-j"], "exit": 0, "seconds": 0.3486048340000707, "log": "device-types.json", "sha256": "f663b275b7760a98ef28ff760c8efc49703530dd1b45c3d70fa755047bb799a0"}
+{"argv": ["xcrun", "simctl", "create", "HanlinPaired-46410584428", "com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro", "com.apple.CoreSimulator.SimRuntime.iOS-27-2"], "exit": 0, "seconds": 0.6960417499999494, "log": "created-simulator.txt", "sha256": "5dc4eee05c05cfafdc93b9f8cde948b4dfd2cbb4d84cd3da173e39c49e9506ad"}
+{"argv": ["xcrun", "simctl", "help", "get_app_container"], "exit": 0, "seconds": 0.4500745409999354, "log": "container-command-help.txt", "sha256": "62b5b30225c28644c70945a598f2385b4414e2f11c75c4ec2d134d6822f0053b"}
+{"argv": ["sysctl", "hw.memsize", "hw.ncpu"], "exit": 0, "seconds": 0.04009574999997767, "log": "before-boot-host-resources.txt", "sha256": "8f1c8925647f04af1a1be4971bf5da70ce32f357a192f0373e4d2580881772fb"}
+{"argv": ["vm_stat"], "exit": 0, "seconds": 0.012244291000001795, "log": "before-boot-memory.txt", "sha256": "b219b782b4c88ad7de21b596ffbf21ffb0ab0a662c32d3ae9453654c732e4976"}
+{"argv": ["ps", "-axo", "pid,ppid,%cpu,%mem,state,etime,comm"], "exit": 0, "seconds": 0.22888066600000911, "log": "before-boot-processes.txt", "sha256": "32990e01128739ace8af2fbd456a3a13741b0d1cc4db38b0e43c3db7cb84a2cd"}

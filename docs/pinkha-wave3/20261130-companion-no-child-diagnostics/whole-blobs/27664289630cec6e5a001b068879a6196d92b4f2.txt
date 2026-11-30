@@ -1,0 +1,518 @@
+{
+  "schema": "hanlin-paired-diagnostic-whole-source-inverse-v1",
+  "sourceBefore": "39a9301028d07a2fcc5f9d9d496d482501e985c3",
+  "intendedExecutionParent": "4f1be30b4ee52e1d7836eea87464cf082382a4bf",
+  "files": [
+    {
+      "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+      "mode": "100644",
+      "before": {
+        "bytes": 123158,
+        "sha256": "d13dd6305374a9bfa585d5eaabdbee6ab48c64a4dee708d1b233a83b70dded95",
+        "gitBlob": "cc704a7cee2302a15ef3b0b00824dddceec9fdf2"
+      },
+      "after": {
+        "bytes": 128139,
+        "sha256": "e8f80814d5894a9075b4830d0727cdc133fdee9b84cc38e52e3ff8364f72c0c7",
+        "gitBlob": "cf55338be9916c667c51536e63f0079bff65f730"
+      },
+      "sequentialUTF8Splices": [
+        {
+          "byteOffset": 13171,
+          "before": "def command(argv, name, timeout=60, allow_failure=False):\n",
+          "after": "def capture_process_diagnostic(name, timeout=60):\n    \"\"\"Record actual self/load/resource observations without spawning a ps child.\n\n    This is a labelled diagnostic, not a global process listing or an acceptance\n    predicate. The existing sysctl/vm_stat commands and all admission thresholds\n    remain separate. No PID is adopted or signalled by this observation.\n    \"\"\"\n    import resource\n    import signal\n    from LifetimeDiagnostic.darwin_owned_processes import DarwinProcessIdentity\n\n    if name not in {\"before-boot-process-diagnostic.json\", \"failure-process-diagnostic.json\"}:\n        raise RuntimeError(\"Unexpected in-process diagnostic path\")\n    if timeout not in (30, 60):\n        raise RuntimeError(\"Unexpected original diagnostic time bound\")\n    original_timeout = timeout\n    original_deadline_label = {\"before-boot-process-diagnostic.json\": \"before-boot-processes.txt\",\n                               \"failure-process-diagnostic.json\": \"failure-processes.txt\"}[name]\n    if EXTRA26_ORIGINAL54_DEADLINE is not None:\n        timeout = EXTRA26_ORIGINAL54_DEADLINE.limit(original_deadline_label, timeout)\n    previous_timer = signal.getitimer(signal.ITIMER_REAL)\n    if previous_timer != (0.0, 0.0):\n        raise RuntimeError(\"An existing alarm prevents bounded in-process diagnostics\")\n    previous_handler = signal.getsignal(signal.SIGALRM)\n\n    def expired(_signum, _frame):\n        raise TimeoutError(\"In-process diagnostic reached its original time bound\")\n\n    signal.signal(signal.SIGALRM, expired)\n    try:\n        signal.setitimer(signal.ITIMER_REAL, float(timeout))\n        started = time.monotonic()\n        reader = DarwinProcessIdentity()\n        before = reader.self_identity\n        fields = (\"ru_utime\", \"ru_stime\", \"ru_maxrss\", \"ru_ixrss\", \"ru_idrss\", \"ru_isrss\",\n                  \"ru_minflt\", \"ru_majflt\", \"ru_nswap\", \"ru_inblock\", \"ru_oublock\",\n                  \"ru_msgsnd\", \"ru_msgrcv\", \"ru_nsignals\", \"ru_nvcsw\", \"ru_nivcsw\")\n        usage = {}\n        for label, who in ((\"self\", resource.RUSAGE_SELF), (\"waitedChildren\", resource.RUSAGE_CHILDREN)):\n            current = resource.getrusage(who)\n            usage[label] = {field: getattr(current, field) for field in fields}\n        load_average = list(os.getloadavg())\n        observed_at = time.time()\n        after = reader.snapshot(os.getpid())\n        stable = (\"pid\", \"ppid\", \"pgid\", \"uid\", \"gid\", \"ruid\", \"rgid\",\n                  \"startSeconds\", \"startMicroseconds\", \"executable\")\n        if after is None or before[\"executable\"] is None or any(before[key] != after[key] for key in stable):\n            raise RuntimeError(\"Paired process identity changed during its diagnostic observation\")\n        elapsed = time.monotonic() - started\n        if elapsed > timeout:\n            raise RuntimeError(\"In-process diagnostic exceeded its original time bound\")\n        value = {\"schema\": \"hanlin-paired-in-process-diagnostic-v1\",\n            \"scope\": \"paired-runner-self-only; host load; self and waited-child resource accounting\",\n            \"observedAtUnix\": observed_at, \"observationSeconds\": elapsed,\n            \"originalDiagnosticTimeoutSeconds\": original_timeout, \"effectiveDiagnosticTimeoutSeconds\": timeout,\n            \"originalDeadlineLabel\": original_deadline_label,\n            \"identityBefore\": before, \"identityAfter\": after,\n            \"resourceUsage\": usage,\n            \"resourceUnits\": \"Python getrusage native fields without conversion; ru_utime/ru_stime are seconds\",\n            \"hostLoadAverage1m5m15m\": load_average,\n            \"globalProcessListing\": False, \"childrenSpawnedByObservation\": 0,\n            \"processOwnershipOrSignalAuthorityGranted\": False, \"applicationAcceptanceClaimed\": False}\n        raw = (json.dumps(value, indent=2, sort_keys=True, allow_nan=False) + \"\\n\").encode(\"utf-8\")\n        if len(raw) > 64 * 1024:\n            raise RuntimeError(\"In-process diagnostic exceeds its finite evidence bound\")\n        path = EVIDENCE / name\n        parent = EVIDENCE.lstat()\n        if not stat.S_ISDIR(parent.st_mode) or parent.st_uid != os.getuid():\n            raise RuntimeError(\"In-process diagnostic evidence directory is not owned\")\n        descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC, 0o600)\n        with os.fdopen(descriptor, \"wb\") as stream:\n            if stream.write(raw) != len(raw):\n                raise RuntimeError(\"In-process diagnostic write was incomplete\")\n        return {\"path\": str(path), \"bytes\": len(raw), \"sha256\": hashlib.sha256(raw).hexdigest(),\n                \"schema\": value[\"schema\"], \"scope\": value[\"scope\"]}\n    finally:\n        signal.setitimer(signal.ITIMER_REAL, 0.0)\n        signal.signal(signal.SIGALRM, previous_handler)\n\n\ndef command(argv, name, timeout=60, allow_failure=False):\n"
+        },
+        {
+          "byteOffset": 95976,
+          "before": "        command([\"ps\", \"-axo\", \"pid,ppid,%cpu,%mem,state,etime,comm\"], \"before-boot-processes.txt\")\n",
+          "after": "        state.setdefault(\"in_process_diagnostics\", []).append(\n            capture_process_diagnostic(\"before-boot-process-diagnostic.json\"))\n"
+        },
+        {
+          "byteOffset": 123866,
+          "before": "                ([\"ps\", \"-axo\", \"pid,ppid,state,etime,comm\"], \"failure-processes.txt\"),\n",
+          "after": "                (None, \"failure-process-diagnostic.json\"),\n"
+        },
+        {
+          "byteOffset": 124517,
+          "before": "            for argv, name in diagnostics:\n                try:\n                    command(argv, name, timeout=30)\n",
+          "after": "            for argv, name in diagnostics:\n                try:\n                    if argv is None:\n                        state.setdefault(\"in_process_diagnostics\", []).append(\n                            capture_process_diagnostic(name, timeout=30))\n                    else:\n                        command(argv, name, timeout=30)\n"
+        }
+      ]
+    },
+    {
+      "path": "Scripts/ProductSplit/sdk_mini_composition.py",
+      "mode": "100644",
+      "before": {
+        "bytes": 153793,
+        "sha256": "5dc7384dc945ef8cb3d2d775c9acf349abe5fb566ba0a55bf82aba2151c76ab9",
+        "gitBlob": "d815e555ed2dab84581fae80c7b5a2c500663f1b"
+      },
+      "after": {
+        "bytes": 153911,
+        "sha256": "a6abe65d6e2a65c61deb998aa090a0e8558ae064d891d3180a7e836e118c0183",
+        "gitBlob": "eadeaec40d2cb23f772896ed3cae910ddda4cb34"
+      },
+      "sequentialUTF8Splices": [
+        {
+          "byteOffset": 2650,
+          "before": "COMPANION_EXPORTER = \"Scripts/ProductSplit/export_cross_app_simulator.py\"\n",
+          "after": "COMPANION_EXPORTER = \"Scripts/ProductSplit/export_cross_app_simulator.py\"\nPAIRED_RUNNER = \"Scripts/ProductSplit/run_paired_acceptance.py\"\n"
+        },
+        {
+          "byteOffset": 24102,
+          "before": "ROUTE_PATHS | ARCHIVE_CORRECTION_PATHS | {WIDGET_SCHEMA, COMPANION_EXPORTER, LIFETIME_FIXTURE},",
+          "after": "ROUTE_PATHS | ARCHIVE_CORRECTION_PATHS | {WIDGET_SCHEMA, COMPANION_EXPORTER, LIFETIME_FIXTURE, PAIRED_RUNNER},"
+        },
+        {
+          "byteOffset": 27106,
+          "before": "    require(len(companion_child) == 7 and set(companion_child) == {\n",
+          "after": "    require(len(companion_child) == 8 and set(companion_child) == {\n"
+        },
+        {
+          "byteOffset": 27447,
+          "before": "                \"A\\t\" + LIFETIME_REUSE_HELPER, \"A\\t\" + OBSERVED_OWNER, \"A\\t\" + DESCENDANT_MONITOR},\n            \"Only the exact four-control/three-addition companion child is allowed\")\n",
+          "after": "                \"A\\t\" + LIFETIME_REUSE_HELPER, \"A\\t\" + OBSERVED_OWNER, \"A\\t\" + DESCENDANT_MONITOR,\n                \"M\\t\" + PAIRED_RUNNER},\n            \"Only the exact five-control/three-addition companion child is allowed\")\n"
+        }
+      ]
+    },
+    {
+      "path": "Scripts/Runtime/current_preparation_reuse.py",
+      "mode": "100644",
+      "before": {
+        "bytes": 75092,
+        "sha256": "3b406035769274323ef994a91672ce965a52467520150fc2bfe4bfe080167758",
+        "gitBlob": "73a5c66576aa0e9b51a69e708b8c00c830464522"
+      },
+      "after": {
+        "bytes": 76042,
+        "sha256": "60c43d0165228b71a93809f0a9d0904a31d5f8951f61ee4336c53c3fbe5902c9",
+        "gitBlob": "80614bbe5ec2f03caef946360f2ce96468f5b8dc"
+      },
+      "sequentialUTF8Splices": [
+        {
+          "byteOffset": 18720,
+          "before": "    unchanged = []\n    for name, row in predecessor[\"rows\"].items():\n        if name not in allowed and name != fixture[\"path\"]:\n",
+          "after": "    diagnostic = cfg[\"pairedProcessDiagnosticCorrection\"][\"runner\"]\n    require(diagnostic[\"path\"] == \"Scripts/ProductSplit/run_paired_acceptance.py\"\n            and diagnostic[\"mode\"] == \"100644\" and diagnostic[\"path\"] not in allowed\n            and diagnostic[\"before\"] == {\"bytes\": 123158,\n                \"sha256\": \"d13dd6305374a9bfa585d5eaabdbee6ab48c64a4dee708d1b233a83b70dded95\",\n                \"gitBlob\": \"cc704a7cee2302a15ef3b0b00824dddceec9fdf2\"}\n            and {key: predecessor[\"rows\"][diagnostic[\"path\"]][key] for key in IDENTITY_KEYS} ==\n                {**diagnostic[\"before\"], \"mode\": diagnostic[\"mode\"]}\n            and {key: current[\"rows\"][diagnostic[\"path\"]][key] for key in IDENTITY_KEYS} ==\n                {**diagnostic[\"after\"], \"mode\": diagnostic[\"mode\"]},\n            \"Only the exact diagnostic-only paired runner replacement is permitted\")\n    unchanged = []\n    for name, row in predecessor[\"rows\"].items():\n        if name not in allowed and name not in (fixture[\"path\"], diagnostic[\"path\"]):\n"
+        },
+        {
+          "byteOffset": 20180,
+          "before": "    return {\"unchangedPaths\": unchanged, \"reviewedControlPaths\": sorted(allowed),\n            \"testFixtureDifference\": {\"path\": fixture[\"path\"], \"before\": fixture[\"before\"],\n",
+          "after": "    return {\"unchangedPaths\": unchanged, \"reviewedControlPaths\": sorted(allowed),\n            \"processDiagnosticDifference\": diagnostic,\n            \"testFixtureDifference\": {\"path\": fixture[\"path\"], \"before\": fixture[\"before\"],\n"
+        }
+      ]
+    },
+    {
+      "path": "Scripts/ProductSplit/sdk_mini_composition_inputs.json",
+      "mode": "100644",
+      "before": {
+        "bytes": 1506898,
+        "sha256": "544578560477934b38c1fa51a24d315486026609c56d615a9b3cab26b214dce1",
+        "gitBlob": "bd26fdc9c3988201287f84cfe6629c3b7e626e49"
+      },
+      "after": {
+        "bytes": 1509229,
+        "sha256": "d06d589145eb82ce6365ed04a0fb4d654f99dec83aca8df339722d0c6689f267",
+        "gitBlob": "5476de6318efcba9ac05be82e2819e3165809373"
+      },
+      "typedJSONOperations": [
+        {
+          "path": [
+            "ready"
+          ],
+          "beforePresent": true,
+          "before": true,
+          "after": false
+        },
+        {
+          "path": [
+            "fixedSources",
+            "Scripts/ProductSplit/run_paired_acceptance.py"
+          ],
+          "beforePresent": true,
+          "before": {
+            "bytes": 123158,
+            "sha256": "d13dd6305374a9bfa585d5eaabdbee6ab48c64a4dee708d1b233a83b70dded95"
+          },
+          "after": {
+            "bytes": 128139,
+            "sha256": "e8f80814d5894a9075b4830d0727cdc133fdee9b84cc38e52e3ff8364f72c0c7"
+          }
+        },
+        {
+          "path": [
+            "fixedSources",
+            "Scripts/Runtime/current_preparation_reuse.py"
+          ],
+          "beforePresent": true,
+          "before": {
+            "bytes": 75092,
+            "sha256": "3b406035769274323ef994a91672ce965a52467520150fc2bfe4bfe080167758"
+          },
+          "after": {
+            "bytes": 76042,
+            "sha256": "60c43d0165228b71a93809f0a9d0904a31d5f8951f61ee4336c53c3fbe5902c9"
+          }
+        },
+        {
+          "path": [
+            "outsideSourceRows",
+            766
+          ],
+          "beforePresent": true,
+          "before": {
+            "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+            "bytes": 123158,
+            "gitBlob": "cc704a7cee2302a15ef3b0b00824dddceec9fdf2",
+            "mode": "100644",
+            "sourceDecision": "PR23_ROOT_SELECTED:TAKE_CANDIDATE_WHOLE",
+            "sha256": "d13dd6305374a9bfa585d5eaabdbee6ab48c64a4dee708d1b233a83b70dded95"
+          },
+          "after": {
+            "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+            "bytes": 128139,
+            "gitBlob": "cf55338be9916c667c51536e63f0079bff65f730",
+            "mode": "100644",
+            "sourceDecision": "ORIGINAL_PAIRED_RUNNER_DIAGNOSTIC_ONLY_SUCCESSOR",
+            "sha256": "e8f80814d5894a9075b4830d0727cdc133fdee9b84cc38e52e3ff8364f72c0c7"
+          }
+        },
+        {
+          "path": [
+            "wholeSourceBytes"
+          ],
+          "beforePresent": true,
+          "before": 59965859,
+          "after": 59970840
+        },
+        {
+          "path": [
+            "changedPaths"
+          ],
+          "beforePresent": true,
+          "before": [
+            {
+              "status": "M",
+              "path": ".github/workflows/validate-app-split.yml"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/ProductSplit/sdk_mini_composition.py"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/ProductSplit/sdk_mini_composition_inputs.json"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/prepare-runtime-host-sdk-mini-composition.sh"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/host_test_proof_sdk_mini.py"
+            },
+            {
+              "status": "A",
+              "path": "docs/ci/HOST_TEST_PROOF_SDK_MINI_191.md"
+            },
+            {
+              "status": "M",
+              "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json"
+            },
+            {
+              "status": "M",
+              "path": "Scripts/SDK/native_artifacts.py"
+            },
+            {
+              "status": "M",
+              "path": "Scripts/SDK/tests/test_native_artifacts.py"
+            },
+            {
+              "status": "M",
+              "path": "Scripts/Runtime/prepare-runtime-core.sh"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/host191_verified_reuse.py"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/Tests/test_host191_verified_reuse.py"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/Tests/test_sdk_installation_relocation.py"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/current_preparation_reuse.py"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/Tests/test_current_preparation_reuse.py"
+            },
+            {
+              "status": "M",
+              "path": "Scripts/ProductSplit/export_cross_app_simulator.py"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/Tests/test_system_compiler_admission.py"
+            },
+            {
+              "status": "M",
+              "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinScriptWidgetExecutionLifetimeTests.swift"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/ProductSplit/query_isolation_route_observed.py"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/ProductSplit/LifetimeDiagnostic/darwin_owned_processes.py"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/lifetime_unmodified_reuse.py"
+            }
+          ],
+          "after": [
+            {
+              "status": "M",
+              "path": ".github/workflows/validate-app-split.yml"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/ProductSplit/sdk_mini_composition.py"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/ProductSplit/sdk_mini_composition_inputs.json"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/prepare-runtime-host-sdk-mini-composition.sh"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/host_test_proof_sdk_mini.py"
+            },
+            {
+              "status": "A",
+              "path": "docs/ci/HOST_TEST_PROOF_SDK_MINI_191.md"
+            },
+            {
+              "status": "M",
+              "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json"
+            },
+            {
+              "status": "M",
+              "path": "Scripts/SDK/native_artifacts.py"
+            },
+            {
+              "status": "M",
+              "path": "Scripts/SDK/tests/test_native_artifacts.py"
+            },
+            {
+              "status": "M",
+              "path": "Scripts/Runtime/prepare-runtime-core.sh"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/host191_verified_reuse.py"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/Tests/test_host191_verified_reuse.py"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/Tests/test_sdk_installation_relocation.py"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/current_preparation_reuse.py"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/Tests/test_current_preparation_reuse.py"
+            },
+            {
+              "status": "M",
+              "path": "Scripts/ProductSplit/export_cross_app_simulator.py"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/Tests/test_system_compiler_admission.py"
+            },
+            {
+              "status": "M",
+              "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinScriptWidgetExecutionLifetimeTests.swift"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/ProductSplit/query_isolation_route_observed.py"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/ProductSplit/LifetimeDiagnostic/darwin_owned_processes.py"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/lifetime_unmodified_reuse.py"
+            },
+            {
+              "status": "M",
+              "path": "Scripts/ProductSplit/run_paired_acceptance.py"
+            }
+          ]
+        },
+        {
+          "path": [
+            "companionContinuation",
+            "changedPaths"
+          ],
+          "beforePresent": true,
+          "before": [
+            {
+              "status": "M",
+              "path": ".github/workflows/validate-app-split.yml"
+            },
+            {
+              "status": "M",
+              "path": "Scripts/ProductSplit/sdk_mini_composition.py"
+            },
+            {
+              "status": "M",
+              "path": "Scripts/ProductSplit/sdk_mini_composition_inputs.json"
+            },
+            {
+              "status": "M",
+              "path": "Scripts/Runtime/current_preparation_reuse.py"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/ProductSplit/query_isolation_route_observed.py"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/ProductSplit/LifetimeDiagnostic/darwin_owned_processes.py"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/lifetime_unmodified_reuse.py"
+            }
+          ],
+          "after": [
+            {
+              "status": "M",
+              "path": ".github/workflows/validate-app-split.yml"
+            },
+            {
+              "status": "M",
+              "path": "Scripts/ProductSplit/sdk_mini_composition.py"
+            },
+            {
+              "status": "M",
+              "path": "Scripts/ProductSplit/sdk_mini_composition_inputs.json"
+            },
+            {
+              "status": "M",
+              "path": "Scripts/Runtime/current_preparation_reuse.py"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/ProductSplit/query_isolation_route_observed.py"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/ProductSplit/LifetimeDiagnostic/darwin_owned_processes.py"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/lifetime_unmodified_reuse.py"
+            },
+            {
+              "status": "M",
+              "path": "Scripts/ProductSplit/run_paired_acceptance.py"
+            }
+          ]
+        },
+        {
+          "path": [
+            "companionExport",
+            "originalPairedRunner"
+          ],
+          "beforePresent": true,
+          "before": {
+            "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+            "bytes": 123158,
+            "sha256": "d13dd6305374a9bfa585d5eaabdbee6ab48c64a4dee708d1b233a83b70dded95",
+            "gitBlob": "cc704a7cee2302a15ef3b0b00824dddceec9fdf2"
+          },
+          "after": {
+            "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+            "bytes": 128139,
+            "sha256": "e8f80814d5894a9075b4830d0727cdc133fdee9b84cc38e52e3ff8364f72c0c7",
+            "gitBlob": "cf55338be9916c667c51536e63f0079bff65f730"
+          }
+        },
+        {
+          "path": [
+            "preparationEvidenceReuse",
+            "pairedProcessDiagnosticCorrection"
+          ],
+          "beforePresent": false,
+          "before": null,
+          "after": {
+            "status": "EXACT_DIAGNOSTIC_SOURCE_BOUND_RUNTIME_PENDING",
+            "originalFailure": {
+              "repository": "davidpovarsky/hanlin-ai",
+              "runID": "46410584428",
+              "runAttempt": "1",
+              "jobID": 141820160082,
+              "sourceCommit": "39a9301028d07a2fcc5f9d9d496d482501e985c3",
+              "sourceTree": "afceb1e338de5d6d79254fe3641c034d5a6a36d5",
+              "overall": "FAIL",
+              "pairedWitnessedClosure": false,
+              "product": null,
+              "qualification": {
+                "bytes": 9172,
+                "sha256": "c0cb12d69604dd2c8441f14795f1e17eaa6dfa7e6892cee752cef06fbbf117d8",
+                "gitBlob": "0427d1c1df4632ea447b909a63457864865fc161"
+              }
+            },
+            "runner": {
+              "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+              "mode": "100644",
+              "before": {
+                "bytes": 123158,
+                "sha256": "d13dd6305374a9bfa585d5eaabdbee6ab48c64a4dee708d1b233a83b70dded95",
+                "gitBlob": "cc704a7cee2302a15ef3b0b00824dddceec9fdf2"
+              },
+              "after": {
+                "bytes": 128139,
+                "sha256": "e8f80814d5894a9075b4830d0727cdc133fdee9b84cc38e52e3ff8364f72c0c7",
+                "gitBlob": "cf55338be9916c667c51536e63f0079bff65f730"
+              }
+            },
+            "monitorUnchanged": {
+              "bytes": 31012,
+              "sha256": "e8a62df954b35390ae2aa7923280e9d9c8d8667c4e48f7649cb5d89147bcc7e2",
+              "gitBlob": "28abb17f585261d6f3a46c894ed588755e4d0d8f",
+              "path": "Scripts/ProductSplit/LifetimeDiagnostic/darwin_owned_processes.py"
+            },
+            "scope": "Replace only two diagnostic ps spawns with actual self-identity/resource/load observations; all acceptance, resource, build, command and cleanup predicates are unchanged.",
+            "newEvidenceSchema": "hanlin-paired-in-process-diagnostic-v1",
+            "newEvidencePaths": [
+              "paired-product/before-boot-process-diagnostic.json",
+              "paired-product/failure-process-diagnostic.json"
+            ],
+            "globalProcessListingClaimed": false,
+            "unknownPIDSignalOrOwnershipAllowed": false,
+            "priorDarwinDiagnosticAcceptance": "NOT_RUN"
+          }
+        }
+      ]
+    }
+  ]
+}

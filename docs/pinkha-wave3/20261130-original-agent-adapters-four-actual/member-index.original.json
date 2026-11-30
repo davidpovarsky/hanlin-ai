@@ -1,0 +1,529 @@
+{
+  "schema": "pinkha-whole-original-artifact-member-custody-v1",
+  "artifactID": 15376126485,
+  "runID": 46412744060,
+  "source": "372edbb8c0aa1d850b164430085d863acf756531",
+  "archive": {
+    "path": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/artifact.original.zip",
+    "bytes": 295844,
+    "sha256": "75f30526faf72e9979a504667422dc73958f75a8c879588d30735af3a28b9d06"
+  },
+  "memberCount": 57,
+  "expandedBytes": 3109549,
+  "allMembersWholeReadAndCRCVerified": true,
+  "rows": [
+    {
+      "name": "Package.resolved.before.original",
+      "type": "file",
+      "bytes": 1771,
+      "sha256": "543da4b8e9fe589c8d071fa3599d30034cb39bd57e839ba6130f754cdad701ca",
+      "crc32": 576761653,
+      "archiveMode": 33152,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/Package.resolved.before.original"
+    },
+    {
+      "name": "agent-adapters-checkout-01-clean.command.json",
+      "type": "file",
+      "bytes": 840,
+      "sha256": "c35fe8a9f52cf4244c811d93a1c201aa5c4258bd74620c73ebd99050ac966fb5",
+      "crc32": 3084123884,
+      "archiveMode": 33188,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/agent-adapters-checkout-01-clean.command.json"
+    },
+    {
+      "name": "Package.resolved.after-resolve.original",
+      "type": "file",
+      "bytes": 1771,
+      "sha256": "543da4b8e9fe589c8d071fa3599d30034cb39bd57e839ba6130f754cdad701ca",
+      "crc32": 576761653,
+      "archiveMode": 33152,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/Package.resolved.after-resolve.original"
+    },
+    {
+      "name": "agent-adapters-checkout-01-clean.log",
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "crc32": 0,
+      "archiveMode": 33188,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/agent-adapters-checkout-01-clean.log"
+    },
+    {
+      "name": "agent-adapters-checkout-01-revision.command.json",
+      "type": "file",
+      "bytes": 764,
+      "sha256": "4f26c2ea8396f977dffdff98e10f0f7fd16de6cbeabe6d29a76f0982f94a6d13",
+      "crc32": 3471805744,
+      "archiveMode": 33188,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/agent-adapters-checkout-01-revision.command.json"
+    },
+    {
+      "name": "agent-adapters-checkout-01-revision.log",
+      "type": "file",
+      "bytes": 41,
+      "sha256": "94098fe59679476facf34875e5540582a31c5685612df691eb2e69f715642ba7",
+      "crc32": 2422200285,
+      "archiveMode": 33188,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/agent-adapters-checkout-01-revision.log"
+    },
+    {
+      "name": "agent-adapters-checkout-02-clean.command.json",
+      "type": "file",
+      "bytes": 845,
+      "sha256": "a361bf680c838bc18c6686e2cc8f8e24e278749d803f9c9e99385b15b7a4c43e",
+      "crc32": 334288076,
+      "archiveMode": 33188,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/agent-adapters-checkout-02-clean.command.json"
+    },
+    {
+      "name": "agent-adapters-checkout-02-clean.log",
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "crc32": 0,
+      "archiveMode": 33188,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/agent-adapters-checkout-02-clean.log"
+    },
+    {
+      "name": "agent-adapters-checkout-02-revision.command.json",
+      "type": "file",
+      "bytes": 767,
+      "sha256": "6c7ecfdef75b2583681676c58b31dfb2ded2347d962df5e28bf7f04b47f1191d",
+      "crc32": 2859644384,
+      "archiveMode": 33188,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/agent-adapters-checkout-02-revision.command.json"
+    },
+    {
+      "name": "agent-adapters-checkout-02-revision.log",
+      "type": "file",
+      "bytes": 41,
+      "sha256": "b83937f7c636d6b112be5835b7bed033720c19a4ced445cd5a123092e789adef",
+      "crc32": 4243066500,
+      "archiveMode": 33188,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/agent-adapters-checkout-02-revision.log"
+    },
+    {
+      "name": "agent-adapters-checkout-03-clean.command.json",
+      "type": "file",
+      "bytes": 855,
+      "sha256": "cd318b96e72846c84509ebc53e05bc5d607fb9fd654b3b1a03f6e973b12baff5",
+      "crc32": 76472453,
+      "archiveMode": 33188,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/agent-adapters-checkout-03-clean.command.json"
+    },
+    {
+      "name": "agent-adapters-checkout-03-clean.log",
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "crc32": 0,
+      "archiveMode": 33188,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/agent-adapters-checkout-03-clean.log"
+    },
+    {
+      "name": "agent-adapters-checkout-03-revision.command.json",
+      "type": "file",
+      "bytes": 778,
+      "sha256": "d366e30707b5f79b72628861ad407d98ae6f53b5c7f0e559ec4676afc633a549",
+      "crc32": 1553802962,
+      "archiveMode": 33188,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/agent-adapters-checkout-03-revision.command.json"
+    },
+    {
+      "name": "agent-adapters-checkout-04-clean.command.json",
+      "type": "file",
+      "bytes": 843,
+      "sha256": "c8586e1a50867576143cdf43cec3bf670778bdb8ee76d5db56947193f6a4ac8e",
+      "crc32": 867710197,
+      "archiveMode": 33188,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/agent-adapters-checkout-04-clean.command.json"
+    },
+    {
+      "name": "agent-adapters-checkout-03-revision.log",
+      "type": "file",
+      "bytes": 41,
+      "sha256": "ba0bc27ce6aab5fb38ab786d41f4111a5cb35e4997395ce9a78ba96b08582970",
+      "crc32": 2656028318,
+      "archiveMode": 33188,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/agent-adapters-checkout-03-revision.log"
+    },
+    {
+      "name": "agent-adapters-checkout-04-clean.log",
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "crc32": 0,
+      "archiveMode": 33188,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/agent-adapters-checkout-04-clean.log"
+    },
+    {
+      "name": "agent-adapters-checkout-04-revision.command.json",
+      "type": "file",
+      "bytes": 767,
+      "sha256": "f9bbe31692ce880406cef7fd019ce2f996baaa4e829539ce2705b09179796343",
+      "crc32": 3135832234,
+      "archiveMode": 33188,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/agent-adapters-checkout-04-revision.command.json"
+    },
+    {
+      "name": "agent-adapters-checkout-04-revision.log",
+      "type": "file",
+      "bytes": 41,
+      "sha256": "786842a3aaee62ed5c424ee998390befe9ead041b8dc1d8cd1c7ac63dfbaf8e9",
+      "crc32": 1612942814,
+      "archiveMode": 33188,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/agent-adapters-checkout-04-revision.log"
+    },
+    {
+      "name": "agent-adapters-checkout-05-clean.command.json",
+      "type": "file",
+      "bytes": 852,
+      "sha256": "9f9cccef6ff89cd03cd78b5ef955c891e4b1fd1ec02d55cba88e8b1549147ca0",
+      "crc32": 2322252644,
+      "archiveMode": 33188,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/agent-adapters-checkout-05-clean.command.json"
+    },
+    {
+      "name": "agent-adapters-checkout-05-clean.log",
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "crc32": 0,
+      "archiveMode": 33188,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/agent-adapters-checkout-05-clean.log"
+    },
+    {
+      "name": "agent-adapters-checkout-05-revision.command.json",
+      "type": "file",
+      "bytes": 774,
+      "sha256": "8b7cc0381d6a8a9696a2654441d9251078eb2b44abcc794f1f7f518b9f9f2f73",
+      "crc32": 1269959414,
+      "archiveMode": 33188,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/agent-adapters-checkout-05-revision.command.json"
+    },
+    {
+      "name": "agent-adapters-checkout-05-revision.log",
+      "type": "file",
+      "bytes": 41,
+      "sha256": "e4d48bdff95b926ec32413e4db790336071d2802027f30fd56fc433c4b1da53d",
+      "crc32": 939738399,
+      "archiveMode": 33188,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/agent-adapters-checkout-05-revision.log"
+    },
+    {
+      "name": "agent-adapters-checkout-06-clean.command.json",
+      "type": "file",
+      "bytes": 844,
+      "sha256": "4eb3f4bc607eb499584713c6ac45cf57539c354bdb25649d5cbca07ee9d0c5a6",
+      "crc32": 4152092976,
+      "archiveMode": 33188,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/agent-adapters-checkout-06-clean.command.json"
+    },
+    {
+      "name": "agent-adapters-checkout-06-clean.log",
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "crc32": 0,
+      "archiveMode": 33188,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/agent-adapters-checkout-06-clean.log"
+    },
+    {
+      "name": "agent-adapters-checkout-06-revision.command.json",
+      "type": "file",
+      "bytes": 768,
+      "sha256": "90131b80ab572873496f97c82a10e183b1e908f7155aa681febcc23066691244",
+      "crc32": 1056416756,
+      "archiveMode": 33188,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/agent-adapters-checkout-06-revision.command.json"
+    },
+    {
+      "name": "agent-adapters-checkout-06-revision.log",
+      "type": "file",
+      "bytes": 41,
+      "sha256": "8e8693c70e5a1d5d0852f235224dffb1430483d7737c5b787bda0ebe3748748d",
+      "crc32": 2752289728,
+      "archiveMode": 33188,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/agent-adapters-checkout-06-revision.log"
+    },
+    {
+      "name": "agent-adapters-macos-version.command.json",
+      "type": "file",
+      "bytes": 626,
+      "sha256": "9bdad61c65bda7e63690596e98f394b6880a2123df9478c8a687439328e481b0",
+      "crc32": 2372808307,
+      "archiveMode": 33188,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/agent-adapters-macos-version.command.json"
+    },
+    {
+      "name": "agent-adapters-macos-version.log",
+      "type": "file",
+      "bytes": 66,
+      "sha256": "4ef10a0fc370704ea84699cf3851e51488598c5f1ab35cb572eb6b96278a8e5c",
+      "crc32": 2894203878,
+      "archiveMode": 33188,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/agent-adapters-macos-version.log"
+    },
+    {
+      "name": "agent-adapters-original-local-adapter-four.command.json",
+      "type": "file",
+      "bytes": 647523,
+      "sha256": "4e0d0fe5e889b5c0095e9af32b7c7a2a4b88d3a2d1b1f95156be6c7925d6d76d",
+      "crc32": 4040229339,
+      "archiveMode": 33188,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/agent-adapters-original-local-adapter-four.command.json"
+    },
+    {
+      "name": "agent-adapters-original-local-adapter-four.log",
+      "type": "file",
+      "bytes": 10998,
+      "sha256": "9489095d59efd71e470a4c1cf67ad21e265965eff8684b6935553e1bbc857bdc",
+      "crc32": 3340263868,
+      "archiveMode": 33188,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/agent-adapters-original-local-adapter-four.log"
+    },
+    {
+      "name": "agent-adapters-original-six-pin-resolve.command.json",
+      "type": "file",
+      "bytes": 165901,
+      "sha256": "87592a37087aa56920b90bb0af389a7f7e1695bad250881a0286f090e9aae399",
+      "crc32": 1350737606,
+      "archiveMode": 33188,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/agent-adapters-original-six-pin-resolve.command.json"
+    },
+    {
+      "name": "agent-adapters-original-six-pin-resolve.log",
+      "type": "file",
+      "bytes": 3310,
+      "sha256": "8ccb2ab301009cb3a20660da69f6a0502c88f38167ac90ded34c798611c3b7c7",
+      "crc32": 2652337485,
+      "archiveMode": 33188,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/agent-adapters-original-six-pin-resolve.log"
+    },
+    {
+      "name": "agent-adapters-platform-tree-before.command.json",
+      "type": "file",
+      "bytes": 749,
+      "sha256": "6487d6e296cc57cbe274affa489969cdf43fd979de547d36c2e85792f647a536",
+      "crc32": 1372018199,
+      "archiveMode": 33188,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/agent-adapters-platform-tree-before.command.json"
+    },
+    {
+      "name": "agent-adapters-platform-tree-before.log",
+      "type": "file",
+      "bytes": 81178,
+      "sha256": "01b99be49ce2d1bab19de907c7c612d819993eb2fa774ec0dcbf9f9aa636dd6a",
+      "crc32": 2474147740,
+      "archiveMode": 33188,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/agent-adapters-platform-tree-before.log"
+    },
+    {
+      "name": "agent-adapters-source-lineage.command.json",
+      "type": "file",
+      "bytes": 705,
+      "sha256": "9166c4908577bf9b18fca6592a607268920d4a709e042cce130df790f92e03a9",
+      "crc32": 16181529,
+      "archiveMode": 33188,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/agent-adapters-source-lineage.command.json"
+    },
+    {
+      "name": "agent-adapters-source-lineage.log",
+      "type": "file",
+      "bytes": 246,
+      "sha256": "17e435009fd0475e352ff626e879d864f9b21ed881164b5c874c35069d14e517",
+      "crc32": 1612539716,
+      "archiveMode": 33188,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/agent-adapters-source-lineage.log"
+    },
+    {
+      "name": "agent-adapters-source-scope.command.json",
+      "type": "file",
+      "bytes": 725,
+      "sha256": "eb2f234aec75e42efa6ff60886ad8c4da305b838a8cb14315bf8449748ad223d",
+      "crc32": 443992541,
+      "archiveMode": 33188,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/agent-adapters-source-scope.command.json"
+    },
+    {
+      "name": "agent-adapters-source-scope.log",
+      "type": "file",
+      "bytes": 320,
+      "sha256": "34300fc507765eaf4ca9871fee509b119bfe719542dec9d1f551d31112967fa7",
+      "crc32": 2907221651,
+      "archiveMode": 33188,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/agent-adapters-source-scope.log"
+    },
+    {
+      "name": "agent-adapters-swift-version.command.json",
+      "type": "file",
+      "bytes": 641,
+      "sha256": "204dc5b3e1f347d4b43baf350eab83f1e028a67cdb776a3bf8f0bf447757991b",
+      "crc32": 4052797494,
+      "archiveMode": 33188,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/agent-adapters-swift-version.command.json"
+    },
+    {
+      "name": "agent-adapters-swift-version.log",
+      "type": "file",
+      "bytes": 128,
+      "sha256": "448e3f9c46706640fe62ea0140ecfccbb330baba2076b2916c0423af9642ee06",
+      "crc32": 925403282,
+      "archiveMode": 33188,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/agent-adapters-swift-version.log"
+    },
+    {
+      "name": "agent-adapters-xcode-version.command.json",
+      "type": "file",
+      "bytes": 636,
+      "sha256": "472ce03d34d3ca56f68eab17a3274291d8ddc48ac22a87faeb012627e250f246",
+      "crc32": 913182011,
+      "archiveMode": 33188,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/agent-adapters-xcode-version.command.json"
+    },
+    {
+      "name": "agent-adapters-xcode-version.log",
+      "type": "file",
+      "bytes": 31,
+      "sha256": "67c5b47bcf0e788aecae2f9b3af345813bdf7fe736faefb9666a7f4b2bf27ba7",
+      "crc32": 4283013301,
+      "archiveMode": 33188,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/agent-adapters-xcode-version.log"
+    },
+    {
+      "name": "checkout-01-origin.original.json",
+      "type": "file",
+      "bytes": 3749,
+      "sha256": "2b5c8b2f32432d13ffe20e7c9b14a055b5449f2cb16b7835d9fa634ce2a8f1ca",
+      "crc32": 322025492,
+      "archiveMode": 33152,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/checkout-01-origin.original.json"
+    },
+    {
+      "name": "checkout-02-origin.original.json",
+      "type": "file",
+      "bytes": 3780,
+      "sha256": "77134ba9cc64400aa9668d24cd1d823db248b65a5f6d1ebcb09bcf1ab91f63d7",
+      "crc32": 4141472151,
+      "archiveMode": 33152,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/checkout-02-origin.original.json"
+    },
+    {
+      "name": "checkout-03-origin.original.json",
+      "type": "file",
+      "bytes": 3907,
+      "sha256": "012307509c2285971407f87410957fcb17eeecafb8baaaead922f8f1daaf4620",
+      "crc32": 1101724754,
+      "archiveMode": 33152,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/checkout-03-origin.original.json"
+    },
+    {
+      "name": "checkout-04-origin.original.json",
+      "type": "file",
+      "bytes": 3774,
+      "sha256": "f0badc008683b2481ce947f7fe1e6f9f3f9983ef499d2e54a083f7d89a4581f1",
+      "crc32": 3271073644,
+      "archiveMode": 33152,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/checkout-04-origin.original.json"
+    },
+    {
+      "name": "checkout-05-origin.original.json",
+      "type": "file",
+      "bytes": 3861,
+      "sha256": "294d1419749f64f0f6d9d5130ca5115c6a4570fd5a74ca5ac2fead64cbd7c76c",
+      "crc32": 1675491087,
+      "archiveMode": 33152,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/checkout-05-origin.original.json"
+    },
+    {
+      "name": "checkout-06-origin.original.json",
+      "type": "file",
+      "bytes": 3777,
+      "sha256": "c95f8667508b2a5047921cd755ec55a75243440f6ee03a60765b623534a8107c",
+      "crc32": 4187676663,
+      "archiveMode": 33152,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/checkout-06-origin.original.json"
+    },
+    {
+      "name": "compiled-inputs.original.json",
+      "type": "file",
+      "bytes": 60,
+      "sha256": "4279d82d9e6e772c066d5e579b207baf88486e9e55b7aab76f9ff11aad576654",
+      "crc32": 1190080214,
+      "archiveMode": 33152,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/compiled-inputs.original.json"
+    },
+    {
+      "name": "receipt.original.json",
+      "type": "file",
+      "bytes": 946686,
+      "sha256": "c13fc4d5ecc7a39abd5dc7e206c8192c70f31aa846798d0445d1961eb9a79c99",
+      "crc32": 2204358094,
+      "archiveMode": 33152,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/receipt.original.json"
+    },
+    {
+      "name": "resolve-descendants.original.jsonl",
+      "type": "file",
+      "bytes": 107186,
+      "sha256": "0b0b119cde695a7be94c0d83473a9ed09392008c75e26cf73207a9c48ec42dd8",
+      "crc32": 2434707786,
+      "archiveMode": 33152,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/resolve-descendants.original.jsonl"
+    },
+    {
+      "name": "six-checkouts.original.json",
+      "type": "file",
+      "bytes": 8836,
+      "sha256": "4f5297353d76da1201f0c6ae6f784f6d5f895c04b73bc97020d35629d09606d3",
+      "crc32": 3327347719,
+      "archiveMode": 33152,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/six-checkouts.original.json"
+    },
+    {
+      "name": "source-after-test.original.json",
+      "type": "file",
+      "bytes": 173343,
+      "sha256": "ff00d89dc4a15e0c843a06237cac190315d2930dc442b9611a9e4d122336a81a",
+      "crc32": 379249293,
+      "archiveMode": 33152,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/source-after-test.original.json"
+    },
+    {
+      "name": "source-before-test.original.json",
+      "type": "file",
+      "bytes": 173343,
+      "sha256": "ff00d89dc4a15e0c843a06237cac190315d2930dc442b9611a9e4d122336a81a",
+      "crc32": 379249293,
+      "archiveMode": 33152,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/source-before-test.original.json"
+    },
+    {
+      "name": "source-before.original.json",
+      "type": "file",
+      "bytes": 173343,
+      "sha256": "ff00d89dc4a15e0c843a06237cac190315d2930dc442b9611a9e4d122336a81a",
+      "crc32": 379249293,
+      "archiveMode": 33152,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/source-before.original.json"
+    },
+    {
+      "name": "source-restored.original.json",
+      "type": "file",
+      "bytes": 173343,
+      "sha256": "ff00d89dc4a15e0c843a06237cac190315d2930dc442b9611a9e4d122336a81a",
+      "crc32": 379249293,
+      "archiveMode": 33152,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/source-restored.original.json"
+    },
+    {
+      "name": "test-descendants.original.jsonl",
+      "type": "file",
+      "bytes": 403293,
+      "sha256": "592dbae33bfe64a2934ab2c3204d1a794448e841bf3651471c5c449951f27b95",
+      "crc32": 2898801057,
+      "archiveMode": 33152,
+      "localPath": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/members/test-descendants.original.jsonl"
+    }
+  ]
+}

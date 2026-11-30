@@ -1,0 +1,43 @@
+{
+  "schema": "hanlin-companion-failure-handoff-v1",
+  "status": "QUALIFIED_ORIGINAL_FAILURE_NO_COMPANION_PRODUCT",
+  "source": {
+    "commit": "39a9301028d07a2fcc5f9d9d496d482501e985c3",
+    "tree": "afceb1e338de5d6d79254fe3641c034d5a6a36d5",
+    "parent": "4f1be30b4ee52e1d7836eea87464cf082382a4bf"
+  },
+  "run": {
+    "runID": "46410584428",
+    "attempt": "1",
+    "jobID": 141820160082,
+    "workflowID": 419196373,
+    "conclusion": "failure"
+  },
+  "qualification": {
+    "bytes": 9172,
+    "sha256": "c0cb12d69604dd2c8441f14795f1e17eaa6dfa7e6892cee752cef06fbbf117d8",
+    "gitBlob": "0427d1c1df4632ea447b909a63457864865fc161"
+  },
+  "index": {
+    "bytes": 14543,
+    "sha256": "5a02c1c3199c77e34753298be2551a15c0a72972da649b643b0141148dc276f8",
+    "gitBlob": "75725885d42ea0e8ec2cf84c968f459ed54314b7"
+  },
+  "firstCause": {
+    "message": "Darwin descendant observation failed: [{'type': 'ValueError', 'message': 'proc_pidinfo failed or returned a partial identity: 22054/0/1'}]",
+    "type": "ValueError"
+  },
+  "preciseBoundary": "The diagnostic ps command completed, but the monitor could not authenticate its identity. The twelve admitted identities closed; aggregate closure remains false.",
+  "acceptedScopes": [
+    "PASS_CURRENT_PREPARATION_REUSE",
+    "REUSED_VERIFIED_UNMODIFIED_FIVE_PASS",
+    "CURRENT_FULL_XCODE_RESOLVER_EXIT0_AND_WITNESSED_CLOSURE"
+  ],
+  "missing": [
+    "Actual paired build",
+    "Actual paired3",
+    "Companion archive/export"
+  ],
+  "sourceFix": "Separate narrow no-child process diagnostics; monitor/owner/acceptance gates unchanged.",
+  "runtimeRerunAuthorizedByThisPacket": false
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "pinkha-bounded-local-original-agent-four-intake-v1",
+  "status": "PASS_WHOLE_ARTIFACT_CUSTODY_ONLY",
+  "source": "372edbb8c0aa1d850b164430085d863acf756531",
+  "runID": 46412744060,
+  "artifactID": 15376126485,
+  "connectorFileID": "file_00000000528481f48f9533c38b285591",
+  "networkFileReads": 1,
+  "GitHubArtifactDownloads": 1,
+  "archive": {
+    "path": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/artifact.original.zip",
+    "bytes": 295844,
+    "sha256": "75f30526faf72e9979a504667422dc73958f75a8c879588d30735af3a28b9d06"
+  },
+  "memberIndex": {
+    "path": "/workspace/scratch/ae335eba85e3/root-agent-four-original-20261130/member-index.original.json",
+    "bytes": 22376,
+    "sha256": "824cf9d12ab62398ed2358cd37b71d321ca1faf3ecb5af95d1e99f08194f9a2a"
+  },
+  "members": 57,
+  "expandedBytes": 3109549,
+  "wholeCRC": true,
+  "childrenBeforeAndAfterEmpty": true,
+  "applicationOrTestInvocations": 0,
+  "initialFree": 9698045952,
+  "initialMemAvailable": 8653361152,
+  "minimumFree": 2148667024,
+  "minimumMemAvailable": 1610612736,
+  "elapsedSeconds": 0.28843075199984014,
+  "timeoutSeconds": 60,
+  "privateCapabilityPersisted": false
+}

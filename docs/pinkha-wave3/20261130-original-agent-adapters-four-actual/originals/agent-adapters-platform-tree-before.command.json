@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "git",
+    "ls-tree",
+    "-r",
+    "-z",
+    "HEAD",
+    "--",
+    "Packages/HanlinAgentSDK",
+    "Packages/HanlinPlatform"
+  ],
+  "closed": true,
+  "cwd": "/Users/runner/work/hanlin-ai/hanlin-ai",
+  "exitCode": 0,
+  "finishedUnix": 1796039365.388267,
+  "log": "/Users/runner/work/hanlin-ai/hanlin-ai/build/original-agent-adapters/agent-adapters-platform-tree-before.log",
+  "original": {
+    "bytes": 81178,
+    "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/original-agent-adapters/agent-adapters-platform-tree-before.log",
+    "sha256": "01b99be49ce2d1bab19de907c7c612d819993eb2fa774ec0dcbf9f9aa636dd6a"
+  },
+  "pgid": 22750,
+  "pid": 22750,
+  "signals": [],
+  "startedUnix": 1796039364.827709,
+  "timeoutSeconds": 30
+}

@@ -1,0 +1,49 @@
+Fetching https://github.com/apple/swift-atomics.git
+Fetching https://github.com/open-telemetry/opentelemetry-swift-core.git
+[1/15241] Fetching opentelemetry-swift-core
+[2/17177] Fetching opentelemetry-swift-core, swift-atomics
+Fetched https://github.com/apple/swift-atomics.git (1.10s)
+Fetched https://github.com/open-telemetry/opentelemetry-swift-core.git (1.10s)
+Fetching https://github.com/davidpovarsky/swift-ai-sdk.git
+Fetching https://github.com/SwiftyJSON/SwiftyJSON.git
+[1/6320] Fetching swiftyjson
+Fetched https://github.com/SwiftyJSON/SwiftyJSON.git (1.04s)
+Fetching https://github.com/apple/swift-argument-parser
+[1/13486] Fetching swift-ai-sdk
+[6070/32957] Fetching swift-ai-sdk, swift-argument-parser
+Fetched https://github.com/davidpovarsky/swift-ai-sdk.git (2.15s)
+[3700/19471] Fetching swift-argument-parser
+Fetching https://github.com/weichsel/ZIPFoundation.git
+Fetched https://github.com/apple/swift-argument-parser (1.39s)
+[1/7709] Fetching zipfoundation
+Fetched https://github.com/weichsel/ZIPFoundation.git (1.18s)
+Creating working copy for https://github.com/davidpovarsky/swift-ai-sdk.git
+Creating working copy for https://github.com/open-telemetry/opentelemetry-swift-core.git
+Creating working copy for https://github.com/SwiftyJSON/SwiftyJSON.git
+Working copy of https://github.com/open-telemetry/opentelemetry-swift-core.git resolved at 2.6.0
+Creating working copy for https://github.com/apple/swift-atomics.git
+Working copy of https://github.com/davidpovarsky/swift-ai-sdk.git resolved at abf0921c6e89e6521cc2b510ff11016b45a0ef08
+Working copy of https://github.com/SwiftyJSON/SwiftyJSON.git resolved at 5.0.1
+Creating working copy for https://github.com/apple/swift-argument-parser
+Working copy of https://github.com/apple/swift-atomics.git resolved at 1.3.1
+Creating working copy for https://github.com/weichsel/ZIPFoundation.git
+Working copy of https://github.com/apple/swift-argument-parser resolved at 1.8.2
+Working copy of https://github.com/weichsel/ZIPFoundation.git resolved at 0.9.19
+warning: 'zipfoundation': /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinAgentSDK/.build/checkouts/ZIPFoundation/Package@swift-5.9.swift:23:61: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+21 |     name: "ZIPFoundation",
+22 |     platforms: [
+23 |         .macOS(.v10_13), .iOS(.v12), .tvOS(.v12), .watchOS(.v4), .visionOS(.v1)
+   |                                                             `- warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+24 |     ],
+25 |     products: [
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+warning: 'opentelemetry-swift-core': /Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinAgentSDK/.build/checkouts/opentelemetry-swift-core/Package.swift:13:15: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+11 |     .iOS(.v12),
+12 |     .tvOS(.v12),
+13 |     .watchOS(.v4),
+   |               `- warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+14 |     .visionOS(.v1),
+15 |   ],
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>

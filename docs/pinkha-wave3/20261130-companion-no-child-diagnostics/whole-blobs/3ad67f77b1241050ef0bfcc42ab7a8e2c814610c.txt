@@ -1,0 +1,194 @@
+{
+  "schema": "hanlin-companion-no-child-diagnostics-execution-plan-v1",
+  "status": "INACTIVE_SOURCE_PROPOSAL",
+  "executionParent": {
+    "commit": "4f1be30b4ee52e1d7836eea87464cf082382a4bf",
+    "tree": "f687db1e43d11a1fcdbff7a527b7c4ee0e8f30cf"
+  },
+  "failedSiblingRetained": "39a9301028d07a2fcc5f9d9d496d482501e985c3",
+  "exactSourceScope": "Five modified controls plus three existing controlled additions; all product/package/test sources remain the original4f bodies.",
+  "workflow": ".github/workflows/validate-app-split.yml",
+  "registeredWorkflowID": 419196373,
+  "selectedJob": "sdk-mini-composition",
+  "workflowUnchanged": true,
+  "phases": [
+    "restore",
+    "lifetime-reuse",
+    "paired"
+  ],
+  "limits": {
+    "originalJobMinutes": 210,
+    "originalActiveSeconds": 12480,
+    "maximumPrepareOwnedCommands": 80,
+    "maximumPairedOwnedCommands": 5,
+    "originalMaximumPerPhaseOwnedCommands": 80,
+    "originalLiveFloorBytes": 1073741824,
+    "originalAdmissionBytes": 31287068826,
+    "hostOriginalMaximumSeconds": 3600,
+    "nativeScriptPreparationMaximumSeconds": 3600,
+    "foregroundOriginalMaximumSeconds": 600,
+    "pairedOriginalMaximumSeconds": 9000,
+    "resolverOriginalMaximumSeconds": 1200,
+    "maxDonorOrCurrentArchiveBytes": 1073741824,
+    "originalLogCapBytes": 134217728,
+    "runtimeGrant": null,
+    "maximumLifetimeOwnedCommands": 7,
+    "totalDirectOwnerRunCalls": 72,
+    "currentLifetimeResolveMaximumSeconds": 1200,
+    "currentLifetimeTestMaximumSeconds": 1200,
+    "maximumInputsOwnedCommands": 9,
+    "additionalRuntimeAllowanceBytes": 2147483648,
+    "currentAdmissionBytes": 35582036122,
+    "originalRuntimePreparationMaximumSeconds": 1200,
+    "originalPackageGenerationMaximumSeconds": 1200,
+    "exactRuntimeArtifactBytes": 177638079,
+    "maxRuntimeArchiveMemberBytes": 177484052,
+    "maximumHostReuseOwnedCommands": 15,
+    "additionalHostReuseAllowanceBytes": 2147483648,
+    "hostReuseMaximumSeconds": 3600,
+    "hostReuseSDKStageBytes": 1073741824,
+    "hostReusePackedArchiveBytes": 134217728,
+    "hostReuseRawComparisonMaximumBytes": 67108864,
+    "maximumRestorationOwnedCommands": 60,
+    "selectedPhases": [
+      "restore",
+      "lifetime-reuse",
+      "paired"
+    ],
+    "historicalPhaseDeclarationsRetained": [
+      "inputs",
+      "prepare",
+      "host-reuse"
+    ],
+    "currentPreparationZIPBytes": 157454028,
+    "currentPreparationUncompressedBytes": 185180493,
+    "currentCatalogArchiveBytes": 289407168,
+    "restorationUsesOriginalAdmissionAndLiveBounds": true,
+    "originalPairedCallsBeforeCompanionExport": 4,
+    "companionExportMaximumSeconds": 300,
+    "companionArchiveAdmission": {
+      "liveFloorBytes": 1073741824,
+      "ownedAllowance": "2 * actual built-bundle regular-file bytes + 64 MiB",
+      "newArchiveOnly": true,
+      "noCompilerOrAcceptanceReplay": true
+    },
+    "systemCompilerObservationMaximumSeconds": 30,
+    "originalSwiftVersionMaximumSeconds": 30,
+    "newAdmissionRegressionsMaximumSeconds": 120,
+    "physicalRestorationAccounting": {
+      "originalActualB77Commands": 52,
+      "originalActualSignedRoots": 10,
+      "catalogMaximumSignedRoots": 15,
+      "newFixedSystemObservationCalls": 1,
+      "newExactParentDiffCalls": 1,
+      "oldOneMethodExecutionReplacedByNewFourMethodCommand": true,
+      "expectedCallsIfSameTenSignedRoots": 54,
+      "maximumCalls": 59,
+      "originalPerOwnerCallCap": 80,
+      "behavioralReuseDoesNotAssertInstalledFiles": true,
+      "fixtureContinuation": {
+        "original63bcActualCommands": 54,
+        "extraExactFixtureChildDiffCalls": 1,
+        "originalFourTestCommandReplayed": false,
+        "removedFourTestExecutionCalls": 1,
+        "expectedCallsIfSameTenSignedRoots": 54,
+        "maximumCalls": 59
+      },
+      "familyContinuation": {
+        "originalAa992ActualCommands": 54,
+        "addedOwnedCalls": 0,
+        "existingImmediateChildDiffRetargetedTo": "aa992d9685af97c45ab15891eed3f6ea3d17293a",
+        "exactAncestryOperands": 30,
+        "expectedCallsIfSameTenSignedRoots": 54,
+        "maximumCalls": 59,
+        "lifetimeCommands": 4,
+        "allFiveRetestRequired": true
+      },
+      "companionContinuation": {
+        "prior4fMaximum": 59,
+        "newExactDirectChildDiffCalls": 1,
+        "currentMaximum": 60,
+        "sameTenSignedRootsExpectedCalls": 55,
+        "exactAncestryOperands": 32,
+        "checkoutFetchDepth": 15,
+        "acceptedTestsReplayed": false,
+        "actualInstalledFilesNotInherited": true
+      }
+    },
+    "newAdmissionRegressionsCurrentExecution": false,
+    "lifetimeReuseAccounting": {
+      "metadataReads": 3,
+      "exactOriginalArtifactDownload": 1,
+      "currentMacOSAndXcodeReads": 2,
+      "completeCurrentSourceCensus": 1,
+      "directCalls": 7,
+      "currentSwiftObservation": "Existing fresh restoration command, not another invocation",
+      "testsExecuted": 0,
+      "focusedResolversExecuted": 0
+    }
+  },
+  "physicalPrerequisites": "A fresh runner must actually reinstall/reverify original current native/Host inputs and resolve the full Xcode graph. Prior successful receipts do not establish installed files.",
+  "behavioralReuse": {
+    "Host191": "Original explicit source/runtime/archive join remains unchanged",
+    "foreground53": "Original explicit source/runtime/result join remains unchanged",
+    "unmodifiedFive": {
+      "runID": "46390710577",
+      "testsExecutedHere": 0,
+      "focusedResolverExecutedHere": false,
+      "full384SourceAndSixPinsRequired": true
+    },
+    "fourOriginalCompilerRegressions": "Exact imports/nine exercised definitions/runtime and literal original logs remain unchanged"
+  },
+  "originalPairedWorkStillRequired": [
+    "Actual MiniApps build",
+    "Actual original AI_Hanlin build",
+    "Exact original three paired UI methods",
+    "Export the genuinely built MiniApps archive once with full raw receipts and1024+1/genuine-lock provenance"
+  ],
+  "noChildDiagnostic": {
+    "schema": "hanlin-paired-in-process-diagnostic-v1",
+    "helper": {
+      "bytes": 31012,
+      "sha256": "e8a62df954b35390ae2aa7923280e9d9c8d8667c4e48f7649cb5d89147bcc7e2",
+      "gitBlob": "28abb17f585261d6f3a46c894ed588755e4d0d8f",
+      "path": "Scripts/ProductSplit/LifetimeDiagnostic/darwin_owned_processes.py"
+    },
+    "identityScope": "Only the paired runner's own actual Darwin PID/PPID/PGID/UID/birth/executable before/after",
+    "actualMetrics": [
+      "getrusage(RUSAGE_SELF)",
+      "getrusage(RUSAGE_CHILDREN) for waited children",
+      "os.getloadavg()"
+    ],
+    "unchangedGlobalMetrics": [
+      "sysctl hw.memsize hw.ncpu",
+      "vm_stat before boot",
+      "vm_stat on failure"
+    ],
+    "globalProcessListing": false,
+    "childProcesses": 0,
+    "unknownPIDAuthority": false,
+    "timerSeconds": [
+      60,
+      30
+    ],
+    "extra26Original54DeadlinePreserved": true,
+    "timerOwnership": "Refuse an already-active ITIMER_REAL; restore the previous SIGALRM handler in finally.",
+    "fileBytesMaximum": 65536,
+    "filesCreateOnly": true,
+    "runtimeAcceptance": "NOT_RUN"
+  },
+  "sourceQualification": {
+    "wholeForwardReverse": true,
+    "astParseOnly": true,
+    "newDarwinExecution": "NOT_RUN",
+    "acceptedTestsReplayed": false
+  },
+  "activation": "Root independent review, exact source child publication and only ready:false->true; one Root dispatch. No automatic retry.",
+  "existingFailure": {
+    "handoff": "b09cbf507335cf47381913e4df81e956ba377ea5",
+    "qualification": "0427d1c1df4632ea447b909a63457864865fc161",
+    "aggregateStatus": "FAIL",
+    "witnessedClosure": false,
+    "unknownChildBirthUIDPGIDExecutable": "NOT_OBSERVED"
+  }
+}

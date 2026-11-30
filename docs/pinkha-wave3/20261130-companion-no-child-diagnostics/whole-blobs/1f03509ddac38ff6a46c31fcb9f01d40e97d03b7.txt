@@ -1,0 +1,357 @@
+"""Derive an inactive diagnostic-only successor; never import or run its controls."""
+from pathlib import Path
+import ast
+import copy
+import difflib
+import hashlib
+import json
+
+BASE = Path(__file__).resolve().parent
+WORKSPACE = BASE.parent
+BEFORE = BASE / "before"
+AFTER = BASE / "after"
+for directory in (BEFORE, AFTER):
+    directory.mkdir(parents=True, exist_ok=False)
+
+
+def ident(raw):
+    if isinstance(raw, str):
+        raw = raw.encode("utf-8")
+    return {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(),
+            "gitBlob": hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()}
+
+
+def dump(value):
+    return json.dumps(value, indent=2, ensure_ascii=False) + "\n"
+
+
+text_operations = {}
+
+
+def replace(name, text, old, new):
+    assert old != new and text.count(old) == 1, (name, old[:120], text.count(old))
+    offset = len(text[:text.index(old)].encode("utf-8"))
+    text_operations.setdefault(name, []).append({"byteOffset": offset, "before": old, "after": new})
+    return text.replace(old, new, 1)
+
+
+bodies = {
+    "paired.py": (WORKSPACE / "adapter_acceptance1/basis/paired.py").read_text(),
+    "controller.py": (WORKSPACE / "companion_continuation1/after/controller.py").read_text(),
+    "helper.py": (WORKSPACE / "companion_continuation1/after/helper.py").read_text(),
+}
+expected = {
+    "paired.py": "cc704a7cee2302a15ef3b0b00824dddceec9fdf2",
+    "controller.py": "d815e555ed2dab84581fae80c7b5a2c500663f1b",
+    "helper.py": "73a5c66576aa0e9b51a69e708b8c00c830464522",
+}
+for name, text in bodies.items():
+    assert ident(text)["gitBlob"] == expected[name]
+    (BEFORE / name).write_text(text)
+
+source = bodies["paired.py"]
+diagnostic = '''def capture_process_diagnostic(name, timeout=60):
+    """Record actual self/load/resource observations without spawning a ps child.
+
+    This is a labelled diagnostic, not a global process listing or an acceptance
+    predicate. The existing sysctl/vm_stat commands and all admission thresholds
+    remain separate. No PID is adopted or signalled by this observation.
+    """
+    import resource
+    from LifetimeDiagnostic.darwin_owned_processes import DarwinProcessIdentity
+
+    if name not in {"before-boot-process-diagnostic.json", "failure-process-diagnostic.json"}:
+        raise RuntimeError("Unexpected in-process diagnostic path")
+    if timeout not in (30, 60):
+        raise RuntimeError("Unexpected original diagnostic time bound")
+    started = time.monotonic()
+    reader = DarwinProcessIdentity()
+    before = reader.self_identity
+    fields = ("ru_utime", "ru_stime", "ru_maxrss", "ru_ixrss", "ru_idrss", "ru_isrss",
+              "ru_minflt", "ru_majflt", "ru_nswap", "ru_inblock", "ru_oublock",
+              "ru_msgsnd", "ru_msgrcv", "ru_nsignals", "ru_nvcsw", "ru_nivcsw")
+    usage = {}
+    for label, who in (("self", resource.RUSAGE_SELF), ("waitedChildren", resource.RUSAGE_CHILDREN)):
+        current = resource.getrusage(who)
+        usage[label] = {field: getattr(current, field) for field in fields}
+    load_average = list(os.getloadavg())
+    observed_at = time.time()
+    after = reader.snapshot(os.getpid())
+    stable = ("pid", "ppid", "pgid", "uid", "gid", "ruid", "rgid",
+              "startSeconds", "startMicroseconds", "executable")
+    if after is None or before["executable"] is None or any(before[key] != after[key] for key in stable):
+        raise RuntimeError("Paired process identity changed during its diagnostic observation")
+    elapsed = time.monotonic() - started
+    if elapsed > timeout:
+        raise RuntimeError("In-process diagnostic exceeded its original time bound")
+    value = {"schema": "hanlin-paired-in-process-diagnostic-v1",
+        "scope": "paired-runner-self-only; host load; self and waited-child resource accounting",
+        "observedAtUnix": observed_at, "observationSeconds": elapsed,
+        "originalDiagnosticTimeoutSeconds": timeout,
+        "identityBefore": before, "identityAfter": after,
+        "resourceUsage": usage,
+        "resourceUnits": "Python getrusage native fields without conversion; ru_utime/ru_stime are seconds",
+        "hostLoadAverage1m5m15m": load_average,
+        "globalProcessListing": False, "childrenSpawnedByObservation": 0,
+        "processOwnershipOrSignalAuthorityGranted": False, "applicationAcceptanceClaimed": False}
+    raw = (json.dumps(value, indent=2, sort_keys=True, allow_nan=False) + "\\n").encode("utf-8")
+    if len(raw) > 64 * 1024:
+        raise RuntimeError("In-process diagnostic exceeds its finite evidence bound")
+    path = EVIDENCE / name
+    parent = EVIDENCE.lstat()
+    if not stat.S_ISDIR(parent.st_mode) or parent.st_uid != os.getuid():
+        raise RuntimeError("In-process diagnostic evidence directory is not owned")
+    descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC, 0o600)
+    with os.fdopen(descriptor, "wb") as stream:
+        if stream.write(raw) != len(raw):
+            raise RuntimeError("In-process diagnostic write was incomplete")
+    return {"path": str(path), "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(),
+            "schema": value["schema"], "scope": value["scope"]}
+
+
+'''
+diagnostic = diagnostic.replace("    import resource\n", "    import resource\n    import signal\n")
+marker = "    started = time.monotonic()\n"
+assert diagnostic.count(marker) == 1
+prefix, observation = diagnostic.split(marker, 1)
+observation = marker + observation.rstrip() + "\n"
+diagnostic = prefix + '''    original_timeout = timeout
+    original_deadline_label = {"before-boot-process-diagnostic.json": "before-boot-processes.txt",
+                               "failure-process-diagnostic.json": "failure-processes.txt"}[name]
+    if EXTRA26_ORIGINAL54_DEADLINE is not None:
+        timeout = EXTRA26_ORIGINAL54_DEADLINE.limit(original_deadline_label, timeout)
+    previous_timer = signal.getitimer(signal.ITIMER_REAL)
+    if previous_timer != (0.0, 0.0):
+        raise RuntimeError("An existing alarm prevents bounded in-process diagnostics")
+    previous_handler = signal.getsignal(signal.SIGALRM)
+
+    def expired(_signum, _frame):
+        raise TimeoutError("In-process diagnostic reached its original time bound")
+
+    signal.signal(signal.SIGALRM, expired)
+    try:
+        signal.setitimer(signal.ITIMER_REAL, float(timeout))
+''' + "".join("    " + line if line.strip() else line for line in observation.splitlines(keepends=True)) + '''    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0.0)
+        signal.signal(signal.SIGALRM, previous_handler)
+
+
+'''
+diagnostic = diagnostic.replace('"originalDiagnosticTimeoutSeconds": timeout,',
+    '"originalDiagnosticTimeoutSeconds": original_timeout, "effectiveDiagnosticTimeoutSeconds": timeout,\n'
+    '            "originalDeadlineLabel": original_deadline_label,')
+source = replace("paired.py", source, "def command(argv, name, timeout=60, allow_failure=False):\n",
+                 diagnostic + "def command(argv, name, timeout=60, allow_failure=False):\n")
+source = replace("paired.py", source,
+    '        command(["ps", "-axo", "pid,ppid,%cpu,%mem,state,etime,comm"], "before-boot-processes.txt")\n',
+    '        state.setdefault("in_process_diagnostics", []).append(\n'
+    '            capture_process_diagnostic("before-boot-process-diagnostic.json"))\n')
+source = replace("paired.py", source,
+    '                (["ps", "-axo", "pid,ppid,state,etime,comm"], "failure-processes.txt"),\n',
+    '                (None, "failure-process-diagnostic.json"),\n')
+source = replace("paired.py", source,
+    '            for argv, name in diagnostics:\n'
+    '                try:\n'
+    '                    command(argv, name, timeout=30)\n',
+    '            for argv, name in diagnostics:\n'
+    '                try:\n'
+    '                    if argv is None:\n'
+    '                        state.setdefault("in_process_diagnostics", []).append(\n'
+    '                            capture_process_diagnostic(name, timeout=30))\n'
+    '                    else:\n'
+    '                        command(argv, name, timeout=30)\n')
+after_paired = ident(source)
+(AFTER / "paired.py").write_text(source)
+
+source = bodies["controller.py"]
+source = replace("controller.py", source,
+    'COMPANION_EXPORTER = "Scripts/ProductSplit/export_cross_app_simulator.py"\n',
+    'COMPANION_EXPORTER = "Scripts/ProductSplit/export_cross_app_simulator.py"\n'
+    'PAIRED_RUNNER = "Scripts/ProductSplit/run_paired_acceptance.py"\n')
+source = replace("controller.py", source,
+    'ROUTE_PATHS | ARCHIVE_CORRECTION_PATHS | {WIDGET_SCHEMA, COMPANION_EXPORTER, LIFETIME_FIXTURE},',
+    'ROUTE_PATHS | ARCHIVE_CORRECTION_PATHS | {WIDGET_SCHEMA, COMPANION_EXPORTER, LIFETIME_FIXTURE, PAIRED_RUNNER},')
+source = replace("controller.py", source,
+    '    require(len(companion_child) == 7 and set(companion_child) == {\n',
+    '    require(len(companion_child) == 8 and set(companion_child) == {\n')
+source = replace("controller.py", source,
+    '                "A\\t" + LIFETIME_REUSE_HELPER, "A\\t" + OBSERVED_OWNER, "A\\t" + DESCENDANT_MONITOR},\n'
+    '            "Only the exact four-control/three-addition companion child is allowed")\n',
+    '                "A\\t" + LIFETIME_REUSE_HELPER, "A\\t" + OBSERVED_OWNER, "A\\t" + DESCENDANT_MONITOR,\n'
+    '                "M\\t" + PAIRED_RUNNER},\n'
+    '            "Only the exact five-control/three-addition companion child is allowed")\n')
+(AFTER / "controller.py").write_text(source)
+
+source = bodies["helper.py"]
+source = replace("helper.py", source,
+    '    unchanged = []\n'
+    '    for name, row in predecessor["rows"].items():\n'
+    '        if name not in allowed and name != fixture["path"]:\n',
+    '    diagnostic = cfg["pairedProcessDiagnosticCorrection"]["runner"]\n'
+    '    require(diagnostic["path"] == "Scripts/ProductSplit/run_paired_acceptance.py"\n'
+    '            and diagnostic["mode"] == "100644" and diagnostic["path"] not in allowed\n'
+    '            and diagnostic["before"] == {"bytes": 123158,\n'
+    '                "sha256": "d13dd6305374a9bfa585d5eaabdbee6ab48c64a4dee708d1b233a83b70dded95",\n'
+    '                "gitBlob": "cc704a7cee2302a15ef3b0b00824dddceec9fdf2"}\n'
+    '            and {key: predecessor["rows"][diagnostic["path"]][key] for key in IDENTITY_KEYS} ==\n'
+    '                {**diagnostic["before"], "mode": diagnostic["mode"]}\n'
+    '            and {key: current["rows"][diagnostic["path"]][key] for key in IDENTITY_KEYS} ==\n'
+    '                {**diagnostic["after"], "mode": diagnostic["mode"]},\n'
+    '            "Only the exact diagnostic-only paired runner replacement is permitted")\n'
+    '    unchanged = []\n'
+    '    for name, row in predecessor["rows"].items():\n'
+    '        if name not in allowed and name not in (fixture["path"], diagnostic["path"]):\n')
+source = replace("helper.py", source,
+    '    return {"unchangedPaths": unchanged, "reviewedControlPaths": sorted(allowed),\n'
+    '            "testFixtureDifference": {"path": fixture["path"], "before": fixture["before"],\n',
+    '    return {"unchangedPaths": unchanged, "reviewedControlPaths": sorted(allowed),\n'
+    '            "processDiagnosticDifference": diagnostic,\n'
+    '            "testFixtureDifference": {"path": fixture["path"], "before": fixture["before"],\n')
+(AFTER / "helper.py").write_text(source)
+
+spec = json.loads((WORKSPACE / "companion_continuation1/after/spec.json").read_text())
+spec["ready"] = True
+before_spec = dump(spec)
+assert ident(before_spec)["gitBlob"] == "bd26fdc9c3988201287f84cfe6629c3b7e626e49"
+(BEFORE / "spec.json").write_text(before_spec)
+json_operations = []
+
+
+def assign(path, after):
+    target = spec
+    for key in path[:-1]:
+        target = target[key]
+    key = path[-1]
+    present = key in target if isinstance(target, dict) else key < len(target)
+    json_operations.append({"path": path, "beforePresent": present,
+                            "before": copy.deepcopy(target[key]) if present else None,
+                            "after": copy.deepcopy(after)})
+    target[key] = after
+
+
+runner_path = "Scripts/ProductSplit/run_paired_acceptance.py"
+assign(["ready"], False)
+assign(["fixedSources", runner_path], {key: after_paired[key] for key in ("bytes", "sha256")})
+helper_pin = ident((AFTER / "helper.py").read_bytes())
+assign(["fixedSources", "Scripts/Runtime/current_preparation_reuse.py"],
+       {key: helper_pin[key] for key in ("bytes", "sha256")})
+offset, = [i for i, row in enumerate(spec["outsideSourceRows"]) if row["path"] == runner_path]
+old = spec["outsideSourceRows"][offset]
+assign(["outsideSourceRows", offset], {**old, **after_paired,
+       "sourceDecision": "ORIGINAL_PAIRED_RUNNER_DIAGNOSTIC_ONLY_SUCCESSOR"})
+assign(["wholeSourceBytes"], spec["wholeSourceBytes"] + after_paired["bytes"] - ident(bodies["paired.py"])["bytes"])
+assign(["changedPaths"], spec["changedPaths"] + [{"status": "M", "path": runner_path}])
+assign(["companionContinuation", "changedPaths"],
+       spec["companionContinuation"]["changedPaths"] + [{"status": "M", "path": runner_path}])
+assign(["companionExport", "originalPairedRunner"], {"path": runner_path, **after_paired})
+correction = {
+    "status": "EXACT_DIAGNOSTIC_SOURCE_BOUND_RUNTIME_PENDING",
+    "originalFailure": {"repository": "davidpovarsky/hanlin-ai", "runID": "46410584428", "runAttempt": "1",
+        "jobID": 141820160082, "sourceCommit": "39a9301028d07a2fcc5f9d9d496d482501e985c3",
+        "sourceTree": "afceb1e338de5d6d79254fe3641c034d5a6a36d5", "overall": "FAIL",
+        "pairedWitnessedClosure": False, "product": None,
+        "qualification": {"bytes": 9172, "sha256": "c0cb12d69604dd2c8441f14795f1e17eaa6dfa7e6892cee752cef06fbbf117d8",
+            "gitBlob": "0427d1c1df4632ea447b909a63457864865fc161"}},
+    "runner": {"path": runner_path, "mode": "100644", "before": ident(bodies["paired.py"]), "after": after_paired},
+    "monitorUnchanged": spec["companionContinuation"]["witnessedMonitor"],
+    "scope": "Replace only two diagnostic ps spawns with actual self-identity/resource/load observations; all acceptance, resource, build, command and cleanup predicates are unchanged.",
+    "newEvidenceSchema": "hanlin-paired-in-process-diagnostic-v1",
+    "newEvidencePaths": ["paired-product/before-boot-process-diagnostic.json", "paired-product/failure-process-diagnostic.json"],
+    "globalProcessListingClaimed": False, "unknownPIDSignalOrOwnershipAllowed": False,
+    "priorDarwinDiagnosticAcceptance": "NOT_RUN",
+}
+assign(["preparationEvidenceReuse", "pairedProcessDiagnosticCorrection"], correction)
+(AFTER / "spec.json").write_text(dump(spec))
+
+paths = {"paired.py": runner_path, "controller.py": "Scripts/ProductSplit/sdk_mini_composition.py",
+         "helper.py": "Scripts/Runtime/current_preparation_reuse.py",
+         "spec.json": "Scripts/ProductSplit/sdk_mini_composition_inputs.json"}
+inverse = {"schema": "hanlin-paired-diagnostic-whole-source-inverse-v1", "sourceBefore": "39a9301028d07a2fcc5f9d9d496d482501e985c3",
+           "intendedExecutionParent": "4f1be30b4ee52e1d7836eea87464cf082382a4bf", "files": []}
+proof = {"schema": "hanlin-paired-diagnostic-source-proof-v1", "status": "PASS_SOURCE_ONLY",
+         "syntax": {}, "unchangedOriginalFunctions": {}, "newFunctions": {},
+         "originalDefinitionsChanged": {}, "runtimeTests": "NOT_RUN", "darwinObservation": "NOT_RUN"}
+for name, path in paths.items():
+    before = (BEFORE / name).read_bytes()
+    after = (AFTER / name).read_bytes()
+    row = {"path": path, "mode": "100644", "before": ident(before), "after": ident(after)}
+    if name != "spec.json":
+        operations = text_operations[name]
+        forward = before
+        for operation in operations:
+            at = operation["byteOffset"]
+            old, new = operation["before"].encode(), operation["after"].encode()
+            assert forward[at:at + len(old)] == old
+            forward = forward[:at] + new + forward[at + len(old):]
+        assert forward == after
+        reverse = after
+        for operation in reversed(operations):
+            at = operation["byteOffset"]
+            old, new = operation["before"].encode(), operation["after"].encode()
+            assert reverse[at:at + len(new)] == new
+            reverse = reverse[:at] + old + reverse[at + len(new):]
+        assert reverse == before
+        row["sequentialUTF8Splices"] = operations
+        old_tree, new_tree = ast.parse(before), ast.parse(after)
+        def definitions(text, tree):
+            return {node.name: ast.get_source_segment(text, node)
+                    for node in tree.body if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))}
+        a, b = definitions(before.decode(), old_tree), definitions(after.decode(), new_tree)
+        assert set(a) <= set(b)
+        proof["syntax"][path] = {"astNodes": sum(1 for _ in ast.walk(new_tree)), "parsedOnly": True}
+        proof["unchangedOriginalFunctions"][path] = sorted(k for k in a if a[k] == b[k])
+        proof["originalDefinitionsChanged"][path] = sorted(k for k in a if a[k] != b[k])
+        proof["newFunctions"][path] = sorted(set(b) - set(a))
+    else:
+        forward = json.loads(before)
+        for op in json_operations:
+            target = forward
+            for key in op["path"][:-1]: target = target[key]
+            key = op["path"][-1]
+            if op["beforePresent"]: assert target[key] == op["before"]
+            else: assert key not in target
+            target[key] = op["after"]
+        assert dump(forward).encode() == after
+        for op in reversed(json_operations):
+            target = forward
+            for key in op["path"][:-1]: target = target[key]
+            key = op["path"][-1]
+            assert target[key] == op["after"]
+            if op["beforePresent"]: target[key] = op["before"]
+            else: del target[key]
+        assert dump(forward).encode() == before
+        row["typedJSONOperations"] = json_operations
+    inverse["files"].append(row)
+
+assert proof["newFunctions"][runner_path] == ["capture_process_diagnostic"]
+assert proof["originalDefinitionsChanged"][runner_path] == ["main"]
+assert proof["originalDefinitionsChanged"][paths["controller.py"]] == ["head_scope"]
+assert proof["originalDefinitionsChanged"][paths["helper.py"]] == ["compare_census"]
+assert sum(row["bytes"] for row in spec["sharedSourceRows"] + spec["outsideSourceRows"]) == spec["wholeSourceBytes"]
+assert spec["sharedSourceRows"] == json.loads(before_spec)["sharedSourceRows"]
+assert spec["expectedResolvedPins"] == json.loads(before_spec)["expectedResolvedPins"]
+assert spec["unmodifiedFiveReuse"] == json.loads(before_spec)["unmodifiedFiveReuse"]
+proof["wholeForwardAndReverse"] = True
+proof["sourceFiles"] = [{k: row[k] for k in ("path", "mode", "before", "after")} for row in inverse["files"]]
+proof["sourceRowDifference"] = runner_path
+proof["complete1025SharedRowsUnchanged"] = True
+proof["original3TestPlansAndExpectedCountsUnchanged"] = True
+proof["originalCommandFunctionUnchanged"] = True
+proof["originalMonitorOwnerAndAllResourceCapsUnchanged"] = True
+proof["freshPhysicalRestoreAndResolverStillRequired"] = True
+proof["originalPSOutputsAreDiagnosticsOnly"] = {
+    "scope": "Whole original paired runner and the current composed controller/export helper; no parser consumes either ps file.",
+    "originalPaths": ["before-boot-processes.txt", "failure-processes.txt"],
+    "preservedHostMetrics": ["sysctl hw.memsize hw.ncpu", "vm_stat before boot", "vm_stat failure"],
+    "replacementScope": correction["scope"],
+    "pythonDocumentation": ["https://docs.python.org/3.12/library/resource.html#resource.getrusage",
+                            "https://docs.python.org/3.12/library/os.html#os.getloadavg"],
+}
+(BASE / "whole-source-inverse.json").write_text(dump(inverse))
+(BASE / "source-proof.json").write_text(dump(proof))
+(BASE / "source.diff").write_text("".join("".join(difflib.unified_diff(
+    (BEFORE / name).read_text().splitlines(keepends=True), (AFTER / name).read_text().splitlines(keepends=True),
+    fromfile="before/" + path, tofile="after/" + path)) for name, path in paths.items() if name != "spec.json"))
+print(dump({"files": proof["sourceFiles"], "textSplices": sum(len(v) for v in text_operations.values()),
+            "jsonOperations": len(json_operations), "proof": ident((BASE / "source-proof.json").read_bytes()),
+            "inverse": ident((BASE / "whole-source-inverse.json").read_bytes())}))

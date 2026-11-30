@@ -1,0 +1,299 @@
+Command line invocation:
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild -resolvePackageDependencies -project AI_HLY.xcodeproj -scheme HanlinMiniApps -clonedSourcePackagesDirPath /Users/runner/work/hanlin-ai/hanlin-ai/build/SourcePackages
+
+Resolve Package Graph
+
+Fetching from https://github.com/a2ui-project/a2ui
+
+Fetching from https://github.com/davidpovarsky/hanlin-streaming-markdown
+
+Fetching from https://github.com/tree-sitter/swift-tree-sitter
+
+Fetching from https://github.com/tree-sitter/tree-sitter
+
+Fetching from https://github.com/tree-sitter/tree-sitter-bash
+
+Fetching from https://github.com/CoreOffice/CoreXLSX
+
+Fetching from https://github.com/colinc86/LaTeXSwiftUI
+
+Fetching from https://github.com/eastriverlee/LLM.swift/
+
+Fetching from https://github.com/gonzalezreal/MarkdownUI.git
+
+Fetching from https://github.com/danielsaidi/RichTextKit.git
+
+Fetching from https://github.com/tsolomko/SWCompression.git
+
+Fetching from https://github.com/davidpovarsky/swift-ai-sdk.git
+
+Fetching from https://github.com/apple/swift-log.git
+
+Fetching from https://github.com/modelcontextprotocol/swift-sdk.git
+
+Fetching from https://github.com/scinfu/SwiftSoup
+
+Fetching from https://github.com/appstefan/highlightswift
+
+Fetching from https://github.com/junyan72/iosMath
+
+Fetching from https://github.com/ajevans99/swift-json-schema
+
+Fetching from https://github.com/swiftlang/swift-syntax.git
+
+Fetching from https://github.com/apple/swift-atomics.git
+
+Fetching from https://github.com/mattt/eventsource.git
+
+Fetching from https://github.com/weichsel/ZIPFoundation
+
+Fetching from https://github.com/nicklockwood/LRUCache.git
+
+Fetching from https://github.com/tsolomko/BitByteData
+
+Fetching from https://github.com/ordo-one/equatable
+
+Fetching from https://github.com/apple/swift-nio.git
+
+Fetching from https://github.com/apple/swift-collections.git
+
+Fetching from https://github.com/gonzalezreal/NetworkImage
+
+Fetching from https://github.com/swhitty/SwiftDraw
+
+Fetching from https://github.com/maxdesiatov/XMLCoder.git
+
+Fetching from https://github.com/SwiftyJSON/SwiftyJSON.git
+
+Fetching from https://github.com/colinc86/MathJaxSwift
+
+Fetching from https://github.com/swiftlang/swift-markdown.git
+
+Fetching from https://github.com/Kitura/swift-html-entities
+
+Fetching from https://github.com/open-telemetry/opentelemetry-swift-core.git
+
+Fetching from https://github.com/swiftlang/swift-cmark
+
+Fetching from https://github.com/jpsim/Yams.git
+
+Fetching from https://github.com/NativeScript/ios-spm.git
+
+Fetching from https://github.com/apple/swift-system.git
+
+Fetching from https://github.com/apple/swift-argument-parser
+
+Fetching from https://github.com/markiv/SwiftUI-Shimmer
+
+Creating working copy of package ‘SWCompression’
+
+Checking out c729f0baa49e91bafef3921fea663db2b75acc46 of package ‘SWCompression’
+
+Creating working copy of package ‘MarkdownUI’
+
+Checking out 5f613358148239d0292c0cef674a3c2314737f9e of package ‘MarkdownUI’
+
+Creating working copy of package ‘ios-spm’
+
+Checking out 9.1.1 of package ‘ios-spm’
+
+Creating working copy of package ‘XMLCoder’
+
+Checking out 0.14.0 of package ‘XMLCoder’
+
+Creating working copy of package ‘hanlin-streaming-markdown’
+
+Checking out 33b9b65bd58200cc64eee382efb30cd0ae68eb83 of package ‘hanlin-streaming-markdown’
+
+Creating working copy of package ‘BitByteData’
+
+Checking out 2.1.0 of package ‘BitByteData’
+
+Creating working copy of package ‘LRUCache’
+
+Checking out 1.3.0 of package ‘LRUCache’
+
+Creating working copy of package ‘swift-markdown’
+
+Checking out 0.7.3 of package ‘swift-markdown’
+
+Creating working copy of package ‘swift-tree-sitter’
+
+Checking out 08ef81eb8620617b55b08868126707ad72bf754f of package ‘swift-tree-sitter’
+
+Creating working copy of package ‘swift-json-schema’
+
+Checking out 0.13.2 of package ‘swift-json-schema’
+
+Creating working copy of package ‘RichTextKit’
+
+Checking out 8aa44cfa645404ad84e52e3ab7723ecf4b82f92b of package ‘RichTextKit’
+
+Creating working copy of package ‘swift-log’
+
+Checking out 96a2f8a0fa41e9e09af4585e2724c4e825410b91 of package ‘swift-log’
+
+Creating working copy of package ‘swift-syntax’
+
+Checking out 603.0.2 of package ‘swift-syntax’
+
+Creating working copy of package ‘swift-argument-parser’
+
+Checking out 1.8.2 of package ‘swift-argument-parser’
+
+Creating working copy of package ‘ZIPFoundation’
+
+Checking out 0.9.19 of package ‘ZIPFoundation’
+
+Creating working copy of package ‘equatable’
+
+Checking out 1.4.1 of package ‘equatable’
+
+Creating working copy of package ‘LaTeXSwiftUI’
+
+Checking out c45e0fd45f64923c49c5904a9f9626bc8939f05f of package ‘LaTeXSwiftUI’
+
+Creating working copy of package ‘SwiftUI-Shimmer’
+
+Checking out 1.5.1 of package ‘SwiftUI-Shimmer’
+
+Creating working copy of package ‘swift-cmark’
+
+Checking out 0.9.0 of package ‘swift-cmark’
+
+Creating working copy of package ‘highlightswift’
+
+Checking out 99c431b38a1444a5fd6a4978307fbbefe3a7af53 of package ‘highlightswift’
+
+Creating working copy of package ‘swift-nio’
+
+Checking out 2.94.0 of package ‘swift-nio’
+
+Creating working copy of package ‘swift-atomics’
+
+Checking out 1.3.1 of package ‘swift-atomics’
+
+Creating working copy of package ‘swift-ai-sdk’
+
+Checking out abf0921c6e89e6521cc2b510ff11016b45a0ef08 of package ‘swift-ai-sdk’
+
+Creating working copy of package ‘tree-sitter’
+
+Checking out da6fe9beb4f7f67beb75914ca8e0d48ae48d6406 of package ‘tree-sitter’
+
+Creating working copy of package ‘NetworkImage’
+
+Checking out 6.0.1 of package ‘NetworkImage’
+
+Creating working copy of package ‘CoreXLSX’
+
+Checking out 1391f3832ea2eeee5186ea8abb81ea49ed0609cc of package ‘CoreXLSX’
+
+Creating working copy of package ‘iosMath’
+
+Checking out ba9ab7729b151329c54fd895a7c1859981d9484c of package ‘iosMath’
+
+Creating working copy of package ‘SwiftDraw’
+
+Checking out 0.21.0 of package ‘SwiftDraw’
+
+Creating working copy of package ‘a2ui’
+
+Checking out 3ed9601862ecc78027e20ac80ad8b1b98a5d9079 of package ‘a2ui’
+
+Creating working copy of package ‘swift-system’
+
+Checking out 1.4.0 of package ‘swift-system’
+
+Creating working copy of package ‘eventsource’
+
+Checking out 1.1.0 of package ‘eventsource’
+
+Creating working copy of package ‘swift-collections’
+
+Checking out 1.3.0 of package ‘swift-collections’
+
+Creating working copy of package ‘swift-html-entities’
+
+Checking out 4.0.1 of package ‘swift-html-entities’
+
+Creating working copy of package ‘SwiftyJSON’
+
+Checking out 5.0.1 of package ‘SwiftyJSON’
+
+Creating working copy of package ‘LLM.swift’
+
+Checking out 4b2517839f24498bea0695bae8967b359b9a35c4 of package ‘LLM.swift’
+
+Creating working copy of package ‘swift-sdk’
+
+Checking out a0ae212ebf6eab5f754c3129608bc5557637e605 of package ‘swift-sdk’
+
+Creating working copy of package ‘Yams’
+
+Checking out 6.2.2 of package ‘Yams’
+
+Creating working copy of package ‘opentelemetry-swift-core’
+
+Checking out 2.6.0 of package ‘opentelemetry-swift-core’
+
+Creating working copy of package ‘MathJaxSwift’
+
+Checking out 3.4.0 of package ‘MathJaxSwift’
+
+Creating working copy of package ‘SwiftSoup’
+
+Checking out bba848db50462894e7fc0891d018dfecad4ef11e of package ‘SwiftSoup’
+
+Creating working copy of package ‘tree-sitter-bash’
+
+Checking out a06c2e4415e9bc0346c6b86d401879ffb44058f7 of package ‘tree-sitter-bash’
+
+Downloading package prebuilt https://download.swift.org/prebuilts/swift-syntax/603.0.2/swiftlang-6.4.2.1.9-macosx27.2-MacroSupport.zip
+
+
+Resolved source packages:
+  swift-markdown: https://github.com/swiftlang/swift-markdown.git @ 0.7.3
+  LaTeXSwiftUI: https://github.com/colinc86/LaTeXSwiftUI @ c45e0fd
+  SwiftUI-Shimmer: https://github.com/markiv/SwiftUI-Shimmer @ 1.5.1
+  Yams: https://github.com/jpsim/Yams.git @ 6.2.2
+  SwiftStreamingMarkdown: https://github.com/davidpovarsky/hanlin-streaming-markdown @ 33b9b65
+  swift-argument-parser: https://github.com/apple/swift-argument-parser @ 1.8.2
+  SwiftSoup: https://github.com/scinfu/SwiftSoup @ bba848d
+  cmark-gfm: https://github.com/swiftlang/swift-cmark @ 0.9.0
+  Equatable: https://github.com/ordo-one/equatable @ 1.4.1
+  swift-atomics: https://github.com/apple/swift-atomics.git @ 1.3.1
+  NativeScriptSDK: https://github.com/NativeScript/ios-spm.git @ 9.1.1
+  SwiftAISDK: https://github.com/davidpovarsky/swift-ai-sdk.git @ abf0921
+  swift-system: https://github.com/apple/swift-system.git @ 1.4.0
+  swift-syntax: https://github.com/swiftlang/swift-syntax.git @ 603.0.2
+  SwiftDraw: https://github.com/swhitty/SwiftDraw @ 0.21.0
+  swift-collections: https://github.com/apple/swift-collections.git @ 1.3.0
+  swift-log: https://github.com/apple/swift-log.git @ 96a2f8a
+  XMLCoder: https://github.com/maxdesiatov/XMLCoder.git @ 0.14.0
+  MathJaxSwift: https://github.com/colinc86/MathJaxSwift @ 3.4.0
+  mcp-swift-sdk: https://github.com/modelcontextprotocol/swift-sdk.git @ a0ae212
+  BitByteData: https://github.com/tsolomko/BitByteData @ 2.1.0
+  CoreXLSX: https://github.com/CoreOffice/CoreXLSX @ 1391f38
+  TreeSitterBash: https://github.com/tree-sitter/tree-sitter-bash @ a06c2e4
+  ZIPFoundation: https://github.com/weichsel/ZIPFoundation @ 0.9.19
+  RichTextKit: https://github.com/danielsaidi/RichTextKit.git @ 8aa44cf
+  swift-markdown-ui: https://github.com/gonzalezreal/MarkdownUI.git @ 5f61335
+  NetworkImage: https://github.com/gonzalezreal/NetworkImage @ 6.0.1
+  HanlinSDK: /Users/runner/work/hanlin-ai/hanlin-ai @ local
+  LRUCache: https://github.com/nicklockwood/LRUCache.git @ 1.3.0
+  EventSource: https://github.com/mattt/eventsource.git @ 1.1.0
+  SwiftTreeSitter: https://github.com/tree-sitter/swift-tree-sitter @ 08ef81e
+  HTMLEntities: https://github.com/Kitura/swift-html-entities @ 4.0.1
+  LLM: https://github.com/eastriverlee/LLM.swift/ @ 4b25178
+  TreeSitter: https://github.com/tree-sitter/tree-sitter @ da6fe9b
+  iosMath: https://github.com/junyan72/iosMath @ ba9ab77
+  swift-json-schema: https://github.com/ajevans99/swift-json-schema @ 0.13.2
+  A2UISwiftCore: https://github.com/a2ui-project/a2ui @ 3ed9601
+  SwiftyJSON: https://github.com/SwiftyJSON/SwiftyJSON.git @ 5.0.1
+  SWCompression: https://github.com/tsolomko/SWCompression.git @ c729f0b
+  HighlightSwift: https://github.com/appstefan/highlightswift @ 99c431b
+  opentelemetry-swift-core: https://github.com/open-telemetry/opentelemetry-swift-core.git @ 2.6.0
+  swift-nio: https://github.com/apple/swift-nio.git @ 2.94.0
+
+resolved source packages: swift-markdown, LaTeXSwiftUI, SwiftUI-Shimmer, Yams, SwiftStreamingMarkdown, swift-argument-parser, SwiftSoup, cmark-gfm, Equatable, swift-atomics, NativeScriptSDK, SwiftAISDK, swift-system, swift-syntax, SwiftDraw, swift-collections, swift-log, XMLCoder, MathJaxSwift, mcp-swift-sdk, BitByteData, CoreXLSX, TreeSitterBash, ZIPFoundation, RichTextKit, swift-markdown-ui, NetworkImage, HanlinSDK, LRUCache, EventSource, SwiftTreeSitter, HTMLEntities, LLM, TreeSitter, iosMath, swift-json-schema, A2UISwiftCore, SwiftyJSON, SWCompression, HighlightSwift, opentelemetry-swift-core, swift-nio
