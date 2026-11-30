@@ -42,6 +42,8 @@ FAILED_CURRENT_ADMISSION = "b77a1aad9e32be4449095cd1cdda1be586db2792"
 FAILED_CURRENT_ADMISSION_TREE = "4f32a07302df67c486b2316678a04569c8da615a"
 FAILED_FIXTURE_STARTUP = "63bc8aa918cae7bf3ec0b6d2e6a868564afe39e5"
 FAILED_FIXTURE_STARTUP_TREE = "b75653d21286bcaa4c854927894b1fc69945f0c7"
+FAILED_FIXTURE_FAMILY = "aa992d9685af97c45ab15891eed3f6ea3d17293a"
+FAILED_FIXTURE_FAMILY_TREE = "de81f1ca3f00653607129fdce34175b1f85f4275"
 LIFETIME_FIXTURE = "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinScriptWidgetExecutionLifetimeTests.swift"
 PREPARATION_REUSE_HELPER = "Scripts/Runtime/current_preparation_reuse.py"
 COMPANION_EXPORTER = "Scripts/ProductSplit/export_cross_app_simulator.py"
@@ -186,6 +188,10 @@ def load_inputs(original):
             and value["failedSDKAdmissionTree"] == FAILED_SDK_ADMISSION_TREE
             and value["failedLifetimeCommit"] == FAILED_LIFETIME
             and value["failedLifetimeTree"] == FAILED_LIFETIME_TREE
+            and value["failedFixtureFamilyCommit"] == FAILED_FIXTURE_FAMILY
+            and value["failedFixtureFamilyTree"] == FAILED_FIXTURE_FAMILY_TREE
+            and value["preparationEvidenceReuse"]["fixtureFamilyCorrection"]["source"]["commit"] == FAILED_FIXTURE_FAMILY
+            and value["preparationEvidenceReuse"]["fixtureFamilyCorrection"]["source"]["tree"] == FAILED_FIXTURE_FAMILY_TREE
             and value["failedFixtureStartupCommit"] == FAILED_FIXTURE_STARTUP
             and value["failedFixtureStartupTree"] == FAILED_FIXTURE_STARTUP_TREE
             and value["preparationEvidenceReuse"]["fixtureStartupCorrection"]["source"]["commit"] == FAILED_FIXTURE_STARTUP
@@ -308,13 +314,15 @@ def head_scope(original, value, owner):
                             "HEAD^1^1^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^1^1^{tree}",
                             "HEAD^1^1^1^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^1^1^1^{tree}",
                             "HEAD^1^1^1^1^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^1^1^1^1^{tree}",
-                            "HEAD^1^1^1^1^1^1^1^1^1^2", "HEAD^1^1^1^1^1^1^1^1^1^2^{tree}",
                             "HEAD^1^1^1^1^1^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^1^1^1^1^1^{tree}",
-                            "HEAD^1^1^1^1^1^1^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^1^1^1^1^1^2"],
+                            "HEAD^1^1^1^1^1^1^1^1^1^1^2", "HEAD^1^1^1^1^1^1^1^1^1^1^2^{tree}",
+                            "HEAD^1^1^1^1^1^1^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^1^1^1^1^1^1^{tree}",
+                            "HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^1^1^1^1^1^1^2"],
                            "composition-source-identities", 30).read_text().splitlines()
-    require(len(identities) == 28, "The current child and all thirteen original ancestor operands are required")
-    current_head, identities = identities[:2], identities[2:]
+    require(len(identities) == 30, "The current child and all fourteen exact ancestor operands are required")
+    current_head, family_parent, identities = identities[:2], identities[2:4], identities[4:]
     require(current_head[0] == os.environ["GITHUB_SHA"]
+            and family_parent == [FAILED_FIXTURE_FAMILY, FAILED_FIXTURE_FAMILY_TREE]
             and identities[:2] == [FAILED_FIXTURE_STARTUP, FAILED_FIXTURE_STARTUP_TREE]
             and identities[2:4] == [FAILED_CURRENT_ADMISSION, FAILED_CURRENT_ADMISSION_TREE]
             and identities[4:6] == [FAILED_LIFETIME, FAILED_LIFETIME_TREE]
@@ -328,7 +336,7 @@ def head_scope(original, value, owner):
             and identities[20:22] == [PR23, value["pr23Tree"]]
             and identities[22:24] == [value["shippingCommit"], value["shippingTree"]]
             and identities[24:] == [BASE, SDK],
-            "Exact b77/5fa/e77/956/2ae and every original route/source generation required")
+            "Exact aa992/63bc/b77/5fa/e77/956/2ae and every original route/source generation required")
     raw = owner.run(["git", "diff", "--no-renames", "--name-status", identities[16], current_head[0]],
                     "composition-exact-delta", 30).read_text().splitlines()
     expected = {row["status"] + "\t" + row["path"] for row in value["changedPaths"]}
@@ -360,15 +368,15 @@ def head_scope(original, value, owner):
                 "A\tScripts/Runtime/Tests/test_system_compiler_admission.py"},
             "The direct b77 child may contain only the exact4M1A compiler-admission correction")
     fixture_child = owner.run(["git", "diff", "--no-renames", "--name-status",
-                               FAILED_FIXTURE_STARTUP, current_head[0]],
-                              "composition-exact-no-dns-fixture-child", 30).read_text().splitlines()
+                               FAILED_FIXTURE_FAMILY, current_head[0]],
+                              "composition-exact-family-fixture-child", 30).read_text().splitlines()
     require(len(fixture_child) == 5 and set(fixture_child) == {
                 "M\t.github/workflows/validate-app-split.yml",
                 "M\tScripts/ProductSplit/sdk_mini_composition.py",
                 "M\tScripts/ProductSplit/sdk_mini_composition_inputs.json",
                 "M\tScripts/Runtime/current_preparation_reuse.py",
                 "M\t" + LIFETIME_FIXTURE},
-            "The direct 63bc child may contain only the exact five reviewed fixture/control modifications")
+            "The direct aa992 child may contain only the exact five reviewed fixture/control modifications")
     require(not owner.run(["git", "status", "--porcelain", "--untracked-files=normal"],
                           "composition-initial-status", 30).read_text().strip(),
             "The composition requires a clean fresh checkout")
@@ -387,8 +395,10 @@ def head_scope(original, value, owner):
             "shippingParents": identities[24:]}
     fixture_previous = {**previous, "commit": identities[0], "tree": identities[1],
                         "parent": identities[2], "preparationPredecessor": previous}
-    return {**fixture_previous, "commit": current_head[0], "tree": current_head[1],
-            "parent": identities[0], "fixturePredecessor": fixture_previous}
+    family_previous = {**fixture_previous, "commit": family_parent[0], "tree": family_parent[1],
+                       "parent": identities[0], "fixturePredecessor": fixture_previous}
+    return {**family_previous, "commit": current_head[0], "tree": current_head[1],
+            "parent": family_parent[0], "familyPredecessor": family_previous}
 
 
 def current_inputs(original, value, owner, evidence):
@@ -1693,7 +1703,7 @@ def restore_preparation(original, value, owner, evidence):
               "preparation-original-zip", 600, binary=archive, maximum=pin["bytes"])
     custody = helper.extract(archive, helper.origin_root(), cfg, original, owner)
     initial, prior, prior_host, prior_foreground, prior_publication = helper.verify_originals(value, cfg)
-    helper.join_fixture_preparation_source(identity, prior["prepared"]["source"], value, os.environ["GITHUB_SHA"])
+    helper.join_family_preparation_source(identity, prior["prepared"]["source"], value, os.environ["GITHUB_SHA"])
     before_join = helper.compare_census(json.loads(Path(before["path"]).read_text()),
         helper.original_json("app-split-evidence/composition-before-whole-source.json", cfg), cfg)
     owner.run(["python3", "Scripts/ProductSplit/verify_targets.py"], "current-original-target-membership", 120)
@@ -1914,7 +1924,10 @@ def lifetime_results(raw, expected, suite):
 def lifetime(original, value, owner, evidence, prepared):
     cfg = value["lifetimePackage"]
     require(prepared["source"]["commit"] == os.environ["GITHUB_SHA"]
-            and prepared["source"]["parent"] == value["failedFixtureStartupCommit"]
+            and prepared["source"]["parent"] == value["failedFixtureFamilyCommit"]
+            and prepared["source"]["familyPredecessor"]["commit"] == value["failedFixtureFamilyCommit"]
+            and prepared["source"]["familyPredecessor"]["tree"] == value["failedFixtureFamilyTree"]
+            and prepared["source"]["familyPredecessor"]["parent"] == value["failedFixtureStartupCommit"]
             and prepared["source"]["fixturePredecessor"]["commit"] == value["failedFixtureStartupCommit"]
             and prepared["source"]["fixturePredecessor"]["tree"] == value["failedFixtureStartupTree"]
             and prepared["source"]["fixturePredecessor"]["parent"] == value["failedCurrentAdmissionCommit"]

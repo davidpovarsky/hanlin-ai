@@ -353,7 +353,8 @@ def compare_census(current, predecessor, cfg):
                  "Scripts/Runtime/Tests/test_current_preparation_reuse.py",
                  "Scripts/Runtime/Tests/test_system_compiler_admission.py"},
             "Complete physical source membership differs beyond the three reviewed control additions")
-    fixture = cfg["fixtureStartupCorrection"]["fixture"]
+    fixture = {**cfg["fixtureStartupCorrection"]["fixture"],
+               "after": cfg["fixtureFamilyCorrection"]["fixture"]["after"]}
     require(fixture["path"] not in allowed
             and fixture["path"] in predecessor["rows"] and fixture["path"] in current["rows"],
             "The test fixture is a distinct source change, not a control-path exception")
@@ -361,7 +362,7 @@ def compare_census(current, predecessor, cfg):
                 {**fixture["before"], "mode": fixture["mode"]}
             and {key: current["rows"][fixture["path"]][key] for key in IDENTITY_KEYS} ==
                 {**fixture["after"], "mode": fixture["mode"]},
-            "Only the exact whole no-DNS fixture replacement is permitted")
+            "Only the exact whole family-corrected fixture replacement is permitted")
     unchanged = []
     for name, row in predecessor["rows"].items():
         if name not in allowed and name != fixture["path"]:
@@ -411,6 +412,14 @@ def fixture_source_selection(value):
                 "sha256": "3b7ed67db03e0bb94feeacef0a2e0cee7f54916ea16f7236495ca14c8f279954",
                 "gitBlob": "e9f4db13c30d165bd6d7dfe37e7ff4594586d9ff"},
             "Only the reviewed no-DNS loopback fixture successor is allowed")
+    family = value["preparationEvidenceReuse"]["fixtureFamilyCorrection"]["fixture"]
+    require(family == {"path": fixture["path"], "mode": fixture["mode"],
+                "before": fixture["after"],
+                "after": {"bytes": 21870,
+                    "sha256": "8a88b472aabaf0b7f29a024733f632a0a58497d2c4c6f82c44bea6ef0eb5037c",
+                    "gitBlob": "7f0dfe0752bd86acb5286c75bcfd3df2cb2e2b06"},
+                "compiledFamily": "systemLarge"},
+            "Only the exact compiled-family fixture successor is allowed")
     rows = value["sharedSourceRows"]
     names = [row["path"] for row in rows]
     require(len(rows) == len(set(names)) == cfg["originalSharedRows"]["count"] == 1025,
@@ -419,7 +428,7 @@ def fixture_source_selection(value):
     before = fixture["beforeSelection"]
     require(before["path"] == fixture["path"] and before["mode"] == fixture["mode"]
             and {key: before[key] for key in ("bytes", "sha256", "gitBlob")} == fixture["before"]
-            and rows[index] == {**before, **fixture["after"]},
+            and rows[index] == {**before, **family["after"]},
             "The selected test row differs beyond its exact whole source replacement")
     restored = list(rows)
     restored[index] = before
@@ -434,7 +443,9 @@ def fixture_source_selection(value):
     return {"files": 1025, "unchangedRepositoryRows": 1024,
         "changedRepositoryRows": 1, "changedPath": fixture["path"],
         "before": {**fixture["before"], "mode": fixture["mode"]},
-        "after": {**fixture["after"], "mode": fixture["mode"]},
+        "after": {**family["after"], "mode": fixture["mode"]},
+        "previousSelected": {**fixture["after"], "mode": fixture["mode"]},
+        "compiledFamily": family["compiledFamily"],
         "originalSharedRows": pin, "productionAndResourceDifferences": [],
         "full1025EqualityClaimed": False}
 
@@ -458,6 +469,26 @@ def join_fixture_preparation_source(current, historical, value, head):
     for key in set(previous) - {"commit", "tree", "parent"}:
         require(current[key] == previous[key], "A fixture continuation baseline changed: " + key)
     fixture_source_selection(value)
+
+
+def join_family_preparation_source(current, historical, value, head):
+    """Keep aa992's one-pass/four-fail fixture run separate from its current child."""
+    cfg = value["preparationEvidenceReuse"]["fixtureFamilyCorrection"]
+    previous = current["familyPredecessor"]
+    require(previous == cfg["source"]
+            and previous["commit"] == value["failedFixtureFamilyCommit"] ==
+                "aa992d9685af97c45ab15891eed3f6ea3d17293a"
+            and previous["tree"] == value["failedFixtureFamilyTree"] ==
+                "de81f1ca3f00653607129fdce34175b1f85f4275",
+            "The exact failed aa992 family-fixture predecessor is required")
+    join_fixture_preparation_source(previous, historical, value, previous["commit"])
+    require(set(current) == set(previous) | {"familyPredecessor"}
+            and current["commit"] == head and current["commit"] != previous["commit"]
+            and re.fullmatch(r"[0-9a-f]{40}", current["tree"])
+            and current["parent"] == previous["commit"],
+            "Current preparation must be the explicit direct child of aa992")
+    for key in set(previous) - {"commit", "tree", "parent"}:
+        require(current[key] == previous[key], "A family continuation baseline changed: " + key)
 
 
 def four_regression_admission(value, *, write):
@@ -903,7 +934,7 @@ def verify(*, write):
     require(context["schemaVersion"] == 1 and context["startedUnix"] ==
             float(os.environ["COMPOSITION_ROUTE_STARTED_UNIX"]),
             "Current adoption context is from another owner clock")
-    join_fixture_preparation_source(context["source"], prepared["prepared"]["source"], value, os.environ["GITHUB_SHA"])
+    join_family_preparation_source(context["source"], prepared["prepared"]["source"], value, os.environ["GITHUB_SHA"])
     lineage = lineage_regression_admission(value, write=False)
     require(context["lineageRegression"] == lineage,
             "The accepted lineage method's current source/runtime admission changed")
@@ -955,12 +986,12 @@ def paired_export_origin(binding_path):
             and binding["runID"] == os.environ["GITHUB_RUN_ID"]
             and binding["runAttempt"] == os.environ["GITHUB_RUN_ATTEMPT"]
             and source["commit"] == os.environ["GITHUB_SHA"]
-            and source["parent"] == value["failedFixtureStartupCommit"]
+            and source["parent"] == value["failedFixtureFamilyCommit"]
             and source["failedLifetimeTree"] == cfg["origin"]["sourceTree"]
             and source["sourceBaseCommit"] == value["sourceBaseCommit"]
             and source["sourceBaseTree"] == value["sourceBaseTree"],
             "Actual paired export source/run lineage differs")
-    join_fixture_preparation_source(source, cfg["source"], value, os.environ["GITHUB_SHA"])
+    join_family_preparation_source(source, cfg["source"], value, os.environ["GITHUB_SHA"])
     snapshots = []
     for key, name in (("sourceBefore", "composition-before-paired-whole-source.json"),
                       ("sourceAfter", "composition-after-paired-whole-source.json")):
@@ -1001,7 +1032,8 @@ def paired_export_origin(binding_path):
             and sorted(imported["fileSHA256"]) == sdk_paths,
             "Complete imported SDK membership or original marker differs")
     repository_join = fixture_source_selection(value)
-    fixture = cfg["fixtureStartupCorrection"]["fixture"]
+    fixture = {**cfg["fixtureStartupCorrection"]["fixture"],
+               "after": cfg["fixtureFamilyCorrection"]["fixture"]["after"]}
     require(imported["fileSHA256"][fixture["path"]] == fixture["before"]["sha256"],
             "The actual imported SDK test is not the preserved whole beforeimage")
     sdk_rows = {name: {key: before["rows"][name][key] for key in IDENTITY_KEYS}

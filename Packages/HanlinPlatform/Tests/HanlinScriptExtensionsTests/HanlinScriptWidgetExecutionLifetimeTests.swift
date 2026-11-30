@@ -200,10 +200,13 @@ private struct ScriptWidgetCancellationFixture: Sendable {
             .init(engine: .scriptwidget, sourcePath: "native/lifetime.tsx", sourceFormat: "tsx"),
             files: ["native/lifetime.tsx": Data(source.utf8)])
         let artifact = try store.storeArtifact(data: JSONEncoder().encode(program), installedPackageID: identity.installedPackageID, generation: 1)
-        let widget = HanlinScriptWidgetSnapshot(identity: identity, displayName: "Cancellation",
+        let widget = HanlinScriptWidgetSnapshot(identity: identity, displayName: "Cancellation", family: "systemLarge",
             validUntil: .distantFuture, engine: .scriptwidget,
             payload: .scriptwidget(.init(script: "", scriptRef: artifact.ref, scriptSHA256: artifact.sha256)),
             root: .init(kind: .text))
+        guard program.families.contains(widget.family) else {
+            throw HanlinScriptWidgetError("The lifetime fixture snapshot family does not match its compiled program")
+        }
         try store.publishWidgetTemplates([widget], intentEntities: [], translationApps: [], installedPackageIDs: [identity.installedPackageID])
         self.entityID = try #require(try store.load()?.widgetInstances.first?.entityID)
         self.store = store
@@ -212,7 +215,7 @@ private struct ScriptWidgetCancellationFixture: Sendable {
     func prepare(server: ScriptWidgetTransportTestServer, control: CurrentExecutionControl) throws -> HanlinPreparedWidget {
         try server.withPreparationTransport {
             HanlinWidgetPreparation.prepare(store: store, entityID: entityID,
-                family: "systemMedium", executionControl: control)
+                family: "systemLarge", executionControl: control)
         }
     }
 }

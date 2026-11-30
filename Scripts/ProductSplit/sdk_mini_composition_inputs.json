@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "ready": true,
-  "readinessMeaning": "Root-reviewable exact 63bc child: one no-DNS loopback test-fixture replacement plus four route controls. Original54 restoration and four method passes retain their literal origins; genuine current physical prerequisites and five-method retest/paired3/companion remain required. Exactly1024 shared rows remain unchanged; the fixture difference and genuine focused lock are explicit.",
+  "readinessMeaning": "Root-reviewable exact aa992 child: only the lifetime fixture selects its genuine compiled systemLarge family; four route controls bind that one test-only change. Original aa992 restoration54 and one-pass/four-fail/seven-issue lifetime result remain literal. All five methods must execute again, followed by the genuine producer/paired3/companion phases. Exactly1024 shared rows stay unchanged; the one fixture and genuine focused lock remain explicit.",
   "miniCommit": "1cc4ec3d8035798de15473251f1b867430864efe",
   "sdkCommit": "b9992972a5d384db299da53a20eb2d52c0608b16",
   "shippingCommit": "0bc7c8add68c3ba2781672f881ddea74f3738416",
@@ -3326,11 +3326,11 @@
     },
     {
       "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinScriptWidgetExecutionLifetimeTests.swift",
-      "bytes": 21658,
-      "gitBlob": "e9f4db13c30d165bd6d7dfe37e7ff4594586d9ff",
+      "bytes": 21870,
+      "gitBlob": "7f0dfe0752bd86acb5286c75bcfd3df2cb2e2b06",
       "mode": "100644",
       "sourceDecision": "PR23_ROOT_SELECTED:KEEP_CURRENT_WHOLE",
-      "sha256": "3b7ed67db03e0bb94feeacef0a2e0cee7f54916ea16f7236495ca14c8f279954"
+      "sha256": "8a88b472aabaf0b7f29a024733f632a0a58497d2c4c6f82c44bea6ef0eb5037c"
     },
     {
       "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinScriptWidgetOriginalLimitParityTests.swift",
@@ -12167,7 +12167,7 @@
     }
   ],
   "physicalSourceReadScope": "Complete four imported roots plus the prior authenticated changed-shipping/build/test closure, all selected non-doc PR23 differences, both selected package outputs and the six unchanged original Runtime helpers. Other immutable source/evidence paths remain bound by the exact final tree, clean initial Git status and finite final allowed changes.",
-  "wholeSourceBytes": 59965647,
+  "wholeSourceBytes": 59965859,
   "fixedSources": {
     "Scripts/SDK/native_artifacts.py": {
       "bytes": 51056,
@@ -12302,8 +12302,8 @@
       "sha256": "78ff20e5d30d5e25cc31cb206d9fe91af8d8134a0cee6f8159ab0121976d5dae"
     },
     "Scripts/Runtime/current_preparation_reuse.py": {
-      "bytes": 71114,
-      "sha256": "2cc42080f091c2948786ee3b393a4982b9567f03840be158183e65e26843e482"
+      "bytes": 73198,
+      "sha256": "b03c6279122efe2ea31968dbee4e84f446a0b3c967b10a99f201b3e0f79f2386"
     },
     "Scripts/Runtime/Tests/test_current_preparation_reuse.py": {
       "bytes": 4572,
@@ -12949,42 +12949,82 @@
         "scriptWidgetDeadlineInterruptsCompilerGuardedSynchronousLoop"
       ],
       "tests": 5,
-      "status": "CORRECTED_FIXTURE_FIVE_RETEST_NOT_RUN",
+      "status": "COMPILED_FAMILY_FIXTURE_FIVE_RETEST_NOT_RUN",
       "releaseBehaviorUnchanged": true,
       "acceptedEarlier17Plus1Replayed": false,
       "lastAttempt": {
         "repository": "davidpovarsky/hanlin-ai",
-        "runID": "46334890203",
+        "runID": "46347532831",
         "runAttempt": "1",
-        "jobID": 141572830875,
-        "sourceCommit": "63bc8aa918cae7bf3ec0b6d2e6a868564afe39e5",
-        "sourceTree": "b75653d21286bcaa4c854927894b1fc69945f0c7",
-        "immediateParent": "b77a1aad9e32be4449095cd1cdda1be586db2792",
+        "jobID": 141613252644,
+        "sourceCommit": "aa992d9685af97c45ab15891eed3f6ea3d17293a",
+        "sourceTree": "de81f1ca3f00653607129fdce34175b1f85f4275",
+        "immediateParent": "63bc8aa918cae7bf3ec0b6d2e6a868564afe39e5",
         "overall": "FAIL",
         "restore": "PASS_CURRENT_PREPARATION_REUSE",
         "lifetime": "FAIL",
         "paired": "NOT_RUN",
-        "status": "FIVE_STARTED_FIVE_FIXTURE_STARTUP_FAILURES_ZERO_PASSES",
+        "status": "FIVE_STARTED_ONE_PASS_FOUR_FAILURES_SEVEN_ISSUES",
         "directOwnerCalls": 3,
         "closedCommands": 3,
         "resolveExitCode": 0,
         "swiftTestExitCode": 1,
         "methodsStarted": 5,
-        "methodsPassed": 0,
-        "methodsFailed": 5,
-        "behavioralAssertionsReached": false,
+        "methodsPassed": 1,
+        "methodsFailed": 4,
+        "issues": 7,
+        "fixtureTCPStartupPassed": true,
+        "originalFailurePayloadPrinted": false,
+        "passedMethod": "scriptWidgetCancellationRejectsQueuedPreparationBeforeSideEffects",
+        "queuedPassEligibleForSuccessor": false,
         "originalReceipt": {
-          "bytes": 67744,
-          "sha256": "d5a311c9f8c1771b55ba5787f344a1d28a6171941a01b734faf7af983d49a982",
-          "gitBlob": "630ec81271fe0828a14beaac7f70c953446ef465"
+          "repository": "davidpovarsky/hanlin-ai",
+          "bytes": 67740,
+          "sha256": "e14eb7b46a767e4fa764b6e21b8eb230cd426dba5c4cd6f758ad05b9cf958c4a",
+          "gitBlob": "9592f28e70a7005bac781c53f4bd4804194aa4dc",
+          "member": "app-split-evidence/composition-lifetime.receipt.json"
         },
         "originalLog": {
-          "bytes": 46933,
-          "sha256": "8faa06d2dfc9cb5cd2f4eca2b59fdabcbd190f2bcbc47ecb0248912d5e010e42",
-          "gitBlob": "238c384e194ad0881f519e4d678888be3749801e"
+          "repository": "davidpovarsky/hanlin-ai",
+          "bytes": 38461,
+          "sha256": "3b86419d0d30ae0ddd5fa834a224d8bc15f2af84c6b3899307dbee9f45d01c85",
+          "gitBlob": "8bc7c775a1b997f9edc09648a8d245179a577f14",
+          "member": "app-split-evidence/composition-lifetime-original-current-lifetime-five.log"
         }
       },
       "earlierAttempts": [
+        {
+          "repository": "davidpovarsky/hanlin-ai",
+          "runID": "46334890203",
+          "runAttempt": "1",
+          "jobID": 141572830875,
+          "sourceCommit": "63bc8aa918cae7bf3ec0b6d2e6a868564afe39e5",
+          "sourceTree": "b75653d21286bcaa4c854927894b1fc69945f0c7",
+          "immediateParent": "b77a1aad9e32be4449095cd1cdda1be586db2792",
+          "overall": "FAIL",
+          "restore": "PASS_CURRENT_PREPARATION_REUSE",
+          "lifetime": "FAIL",
+          "paired": "NOT_RUN",
+          "status": "FIVE_STARTED_FIVE_FIXTURE_STARTUP_FAILURES_ZERO_PASSES",
+          "directOwnerCalls": 3,
+          "closedCommands": 3,
+          "resolveExitCode": 0,
+          "swiftTestExitCode": 1,
+          "methodsStarted": 5,
+          "methodsPassed": 0,
+          "methodsFailed": 5,
+          "behavioralAssertionsReached": false,
+          "originalReceipt": {
+            "bytes": 67744,
+            "sha256": "d5a311c9f8c1771b55ba5787f344a1d28a6171941a01b734faf7af983d49a982",
+            "gitBlob": "630ec81271fe0828a14beaac7f70c953446ef465"
+          },
+          "originalLog": {
+            "bytes": 46933,
+            "sha256": "8faa06d2dfc9cb5cd2f4eca2b59fdabcbd190f2bcbc47ecb0248912d5e010e42",
+            "gitBlob": "238c384e194ad0881f519e4d678888be3749801e"
+          }
+        },
         {
           "repository": "davidpovarsky/hanlin-ai",
           "runID": "46312010544",
@@ -13139,7 +13179,7 @@
       "exporter": "Scripts/ProductSplit/export_cross_app_simulator.py",
       "buildRequirement": "Actual original paired MiniApps build completed/exit0 with full raw log and terminal event",
       "aggregatePreserved": "A later paired UI failure remains FAIL; no standalone acceptance synthesis",
-      "inputRequirement": "Complete actual1025 physical source/resource rows before and after compile. Repository selection is exactly1024 unchanged rows plus pinned no-DNS test fixture; only the separately recorded genuine focused Platform lock may additionally differ from imported2ae. No full1025 equality claim.",
+      "inputRequirement": "Complete actual1025 physical source/resource rows before and after compile. Repository selection is exactly1024 unchanged rows plus the pinned compiled-family test fixture; only the separately recorded genuine focused Platform lock may additionally differ from imported2ae. No full1025 equality claim.",
       "archive": "paired-product/HanlinMiniApps-simulator.zip"
     },
     "systemCompilerAdmission": {
@@ -13298,6 +13338,16 @@
         "removedFourTestExecutionCalls": 1,
         "expectedCallsIfSameTenSignedRoots": 54,
         "maximumCalls": 59
+      },
+      "familyContinuation": {
+        "originalAa992ActualCommands": 54,
+        "addedOwnedCalls": 0,
+        "existingImmediateChildDiffRetargetedTo": "aa992d9685af97c45ab15891eed3f6ea3d17293a",
+        "exactAncestryOperands": 30,
+        "expectedCallsIfSameTenSignedRoots": 54,
+        "maximumCalls": 59,
+        "lifetimeCommands": 4,
+        "allFiveRetestRequired": true
       }
     },
     "newAdmissionRegressionsCurrentExecution": false
@@ -13311,9 +13361,9 @@
       "gitBlob": "01e3536981d83e709eda989526c5e39a3216d2dd"
     },
     "selected": {
-      "bytes": 21658,
-      "sha256": "3b7ed67db03e0bb94feeacef0a2e0cee7f54916ea16f7236495ca14c8f279954",
-      "gitBlob": "e9f4db13c30d165bd6d7dfe37e7ff4594586d9ff"
+      "bytes": 21870,
+      "sha256": "8a88b472aabaf0b7f29a024733f632a0a58497d2c4c6f82c44bea6ef0eb5037c",
+      "gitBlob": "7f0dfe0752bd86acb5286c75bcfd3df2cb2e2b06"
     },
     "sourceCountRetainsIt": true,
     "originalWholeRef": {
@@ -13330,9 +13380,9 @@
     "intentionalPolicy": "Default HTTP remains5s, explicit clamp1–10s, query quota8, private URL refusal and original byte caps unchanged. The >5s real HTTP method uses the existing explicit10s override.",
     "historicalAcceptance": "Neither the old Mini file nor the new five are counted as accepted17+1. New current5 must actually execute once.",
     "previousSelected": {
-      "bytes": 21405,
-      "sha256": "a0ca823c19d3a748e7b49b6ab4970f3a00857e061897aba4d0a2332c5d58096b",
-      "gitBlob": "452f09f4218ca93ac9ae171ff63a94fb7506f56b"
+      "bytes": 21658,
+      "sha256": "3b7ed67db03e0bb94feeacef0a2e0cee7f54916ea16f7236495ca14c8f279954",
+      "gitBlob": "e9f4db13c30d165bd6d7dfe37e7ff4594586d9ff"
     }
   },
   "lifetimePackage": {
@@ -13446,14 +13496,14 @@
         "gitBlob": "01e3536981d83e709eda989526c5e39a3216d2dd"
       },
       "after": {
+        "bytes": 21870,
+        "sha256": "8a88b472aabaf0b7f29a024733f632a0a58497d2c4c6f82c44bea6ef0eb5037c",
+        "gitBlob": "7f0dfe0752bd86acb5286c75bcfd3df2cb2e2b06"
+      },
+      "previousSelected": {
         "bytes": 21658,
         "sha256": "3b7ed67db03e0bb94feeacef0a2e0cee7f54916ea16f7236495ca14c8f279954",
         "gitBlob": "e9f4db13c30d165bd6d7dfe37e7ff4594586d9ff"
-      },
-      "previousSelected": {
-        "bytes": 21405,
-        "sha256": "a0ca823c19d3a748e7b49b6ab4970f3a00857e061897aba4d0a2332c5d58096b",
-        "gitBlob": "452f09f4218ca93ac9ae171ff63a94fb7506f56b"
       }
     },
     "debugSeam": {
@@ -13491,7 +13541,7 @@
     "hostFingerprintBoundary": "The selected stage-sdk input graph names Platform/Package.swift and source directories, not Platform/Package.resolved or this test. Genuine six-pin lock serialization/originHash changes do not relabel the fresh current Host.",
     "runtimeAcceptance": "NOT_RUN",
     "publishedSourceCommit": null,
-    "sourceStatus": "EXACT_NO_DNS_FIXTURE_SOURCE_CORRECTION_ACTUAL_FIVE_RETEST_PENDING",
+    "sourceStatus": "EXACT_COMPILED_FAMILY_FIXTURE_CORRECTION_ACTUAL_FIVE_RETEST_PENDING",
     "originalResultGrammar": {
       "path": "/var/lib/pinkha-hanlin-b999-original-job-log-20261129-1/job-141322019003.decoded.log",
       "bytes": 80454,
@@ -13578,6 +13628,17 @@
         "effectiveCompilerSDKComparison": "The exact fixture change plus only the existing separately authenticated genuine Platform Package.resolved output; unchanged production/resources.",
         "hostFingerprint": "Original stage-sdk source fingerprint excludes Platform Tests and Package.resolved; all 151 exact Host inputs, original same_sdk and source-fingerprint validators remain unchanged."
       }
+    },
+    "fixtureFamilyCorrection": {
+      "configurationPath": [
+        "preparationEvidenceReuse",
+        "fixtureFamilyCorrection"
+      ],
+      "previousSourceCommit": "aa992d9685af97c45ab15891eed3f6ea3d17293a",
+      "selectedFamily": "systemLarge",
+      "methodsAndAssertionsUnchanged": true,
+      "allFiveRetestRequired": true,
+      "priorQueuedPassIsCurrentCredit": false
     }
   },
   "sourceBaseCommit": "e1d649ead2b081b8051b547822c79fa0d7acc770",
@@ -15163,7 +15224,7 @@
       "sourceLineage1": "b77 actual one-method PASS; literal restoration FAIL retained, exact test/exercised-definition/Python admission required."
     },
     "executionPlan": {
-      "restore": "Early unchanged fixed system-tool and exact stream checks; exact direct63bc lineage; reuse original lineage1 and four actual63bc methods only after whole tested-source/runtime joins; perform genuine fresh download/materialization/install/source/signature prerequisites; unchanged Host191/foreground53 validators. No inherited physical installation.",
+      "restore": "Early unchanged fixed system-tool and exact stream checks; exact direct-aa992 lineage with every original ancestor retained. Reuse only original lineage1 and four actual63bc methods after whole tested-source/runtime joins. Perform genuine fresh download/materialization/install/source/signature prerequisites; unchanged Host191/foreground53 validators. No inherited physical installation or reuse of aa992 lifetime outcomes.",
       "lifetime": "Original exact5 package methods",
       "paired": "Original paired3 plus one actual companion export; a later UI failure stays literal",
       "automaticTestFallback": false,
@@ -15601,6 +15662,329 @@
         "effectiveCompilerSDKComparison": "The exact fixture change plus only the existing separately authenticated genuine Platform Package.resolved output; unchanged production/resources.",
         "hostFingerprint": "Original stage-sdk source fingerprint excludes Platform Tests and Package.resolved; all 151 exact Host inputs, original same_sdk and source-fingerprint validators remain unchanged."
       }
+    },
+    "fixtureFamilyCorrection": {
+      "schemaVersion": 1,
+      "status": "EXACT_AA992_ONE_PASS_FOUR_FAIL_BOUND_CURRENT_FIVE_PENDING",
+      "origin": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "runID": "46347532831",
+        "runAttempt": "1",
+        "jobID": 141613252644,
+        "sourceCommit": "aa992d9685af97c45ab15891eed3f6ea3d17293a",
+        "sourceTree": "de81f1ca3f00653607129fdce34175b1f85f4275",
+        "immediateParent": "63bc8aa918cae7bf3ec0b6d2e6a868564afe39e5",
+        "overall": "FAIL",
+        "restore": "PASS_CURRENT_PREPARATION_REUSE",
+        "lifetime": "FAIL",
+        "paired": "NOT_RUN"
+      },
+      "source": {
+        "commit": "aa992d9685af97c45ab15891eed3f6ea3d17293a",
+        "currentLifetimeCommit": "025bb01c6fc83bb62616999e59525dc0285600ab",
+        "currentLifetimeTree": "ddc740836d521f146904c625d6fb13c484cacbe6",
+        "failedLifetimeTree": "5a61e90a0f796bdf689f38d9bc2aaa117ab899fd",
+        "failedPreparationCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+        "failedPreparationTree": "a9a6dcd11a25e09175d1b3592abbf0b46eee50d0",
+        "failedRegressionCommit": "956f499481e97c292242e9ecd103ef8d239985ed",
+        "failedRegressionTree": "e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69",
+        "failedSDKAdmissionCommit": "e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815",
+        "failedSDKAdmissionTree": "48cfcd2cdde3ffae06b6197e08e22c85b626c589",
+        "fixturePredecessor": {
+          "commit": "63bc8aa918cae7bf3ec0b6d2e6a868564afe39e5",
+          "currentLifetimeCommit": "025bb01c6fc83bb62616999e59525dc0285600ab",
+          "currentLifetimeTree": "ddc740836d521f146904c625d6fb13c484cacbe6",
+          "failedLifetimeTree": "5a61e90a0f796bdf689f38d9bc2aaa117ab899fd",
+          "failedPreparationCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+          "failedPreparationTree": "a9a6dcd11a25e09175d1b3592abbf0b46eee50d0",
+          "failedRegressionCommit": "956f499481e97c292242e9ecd103ef8d239985ed",
+          "failedRegressionTree": "e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69",
+          "failedSDKAdmissionCommit": "e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815",
+          "failedSDKAdmissionTree": "48cfcd2cdde3ffae06b6197e08e22c85b626c589",
+          "parent": "b77a1aad9e32be4449095cd1cdda1be586db2792",
+          "pr23Commit": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+          "pr23Tree": "52fe4d00ff7dec5fe538d79630a72828eaf97053",
+          "preparationPredecessor": {
+            "commit": "b77a1aad9e32be4449095cd1cdda1be586db2792",
+            "currentLifetimeCommit": "025bb01c6fc83bb62616999e59525dc0285600ab",
+            "currentLifetimeTree": "ddc740836d521f146904c625d6fb13c484cacbe6",
+            "failedLifetimeTree": "5a61e90a0f796bdf689f38d9bc2aaa117ab899fd",
+            "failedPreparationCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+            "failedPreparationTree": "a9a6dcd11a25e09175d1b3592abbf0b46eee50d0",
+            "failedRegressionCommit": "956f499481e97c292242e9ecd103ef8d239985ed",
+            "failedRegressionTree": "e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69",
+            "failedSDKAdmissionCommit": "e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815",
+            "failedSDKAdmissionTree": "48cfcd2cdde3ffae06b6197e08e22c85b626c589",
+            "parent": "5fa883b7437fb05fbea843b26322c1a37872fa89",
+            "pr23Commit": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+            "pr23Tree": "52fe4d00ff7dec5fe538d79630a72828eaf97053",
+            "previousRouteCommit": "012f11647d6a3d67cbeefdfc0f40a2d9357a0407",
+            "previousRouteTree": "412c4f2f17f23b0d1a2e943d916f83c622129311",
+            "schemaRouteCommit": "927d3f77c7844a2d0ab822ca9607d927c59bda23",
+            "schemaRouteTree": "83cae3d07bcabbeccd8849fa560fde8a4223e95b",
+            "shippingCommit": "0bc7c8add68c3ba2781672f881ddea74f3738416",
+            "shippingParents": [
+              "1cc4ec3d8035798de15473251f1b867430864efe",
+              "b9992972a5d384db299da53a20eb2d52c0608b16"
+            ],
+            "shippingTree": "f079283567bae65834a9dd4a23c0dab99b7511bb",
+            "sourceBaseCommit": "e1d649ead2b081b8051b547822c79fa0d7acc770",
+            "sourceBaseParents": [
+              "025bb01c6fc83bb62616999e59525dc0285600ab",
+              "c1f3941f96b20a465b43a5e24b9ac75be2506e6e"
+            ],
+            "sourceBaseTree": "746ec347c93030f95ed43920cb274d03f1343e28",
+            "tree": "4f32a07302df67c486b2316678a04569c8da615a"
+          },
+          "previousRouteCommit": "012f11647d6a3d67cbeefdfc0f40a2d9357a0407",
+          "previousRouteTree": "412c4f2f17f23b0d1a2e943d916f83c622129311",
+          "schemaRouteCommit": "927d3f77c7844a2d0ab822ca9607d927c59bda23",
+          "schemaRouteTree": "83cae3d07bcabbeccd8849fa560fde8a4223e95b",
+          "shippingCommit": "0bc7c8add68c3ba2781672f881ddea74f3738416",
+          "shippingParents": [
+            "1cc4ec3d8035798de15473251f1b867430864efe",
+            "b9992972a5d384db299da53a20eb2d52c0608b16"
+          ],
+          "shippingTree": "f079283567bae65834a9dd4a23c0dab99b7511bb",
+          "sourceBaseCommit": "e1d649ead2b081b8051b547822c79fa0d7acc770",
+          "sourceBaseParents": [
+            "025bb01c6fc83bb62616999e59525dc0285600ab",
+            "c1f3941f96b20a465b43a5e24b9ac75be2506e6e"
+          ],
+          "sourceBaseTree": "746ec347c93030f95ed43920cb274d03f1343e28",
+          "tree": "b75653d21286bcaa4c854927894b1fc69945f0c7"
+        },
+        "parent": "63bc8aa918cae7bf3ec0b6d2e6a868564afe39e5",
+        "pr23Commit": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+        "pr23Tree": "52fe4d00ff7dec5fe538d79630a72828eaf97053",
+        "preparationPredecessor": {
+          "commit": "b77a1aad9e32be4449095cd1cdda1be586db2792",
+          "currentLifetimeCommit": "025bb01c6fc83bb62616999e59525dc0285600ab",
+          "currentLifetimeTree": "ddc740836d521f146904c625d6fb13c484cacbe6",
+          "failedLifetimeTree": "5a61e90a0f796bdf689f38d9bc2aaa117ab899fd",
+          "failedPreparationCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+          "failedPreparationTree": "a9a6dcd11a25e09175d1b3592abbf0b46eee50d0",
+          "failedRegressionCommit": "956f499481e97c292242e9ecd103ef8d239985ed",
+          "failedRegressionTree": "e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69",
+          "failedSDKAdmissionCommit": "e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815",
+          "failedSDKAdmissionTree": "48cfcd2cdde3ffae06b6197e08e22c85b626c589",
+          "parent": "5fa883b7437fb05fbea843b26322c1a37872fa89",
+          "pr23Commit": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+          "pr23Tree": "52fe4d00ff7dec5fe538d79630a72828eaf97053",
+          "previousRouteCommit": "012f11647d6a3d67cbeefdfc0f40a2d9357a0407",
+          "previousRouteTree": "412c4f2f17f23b0d1a2e943d916f83c622129311",
+          "schemaRouteCommit": "927d3f77c7844a2d0ab822ca9607d927c59bda23",
+          "schemaRouteTree": "83cae3d07bcabbeccd8849fa560fde8a4223e95b",
+          "shippingCommit": "0bc7c8add68c3ba2781672f881ddea74f3738416",
+          "shippingParents": [
+            "1cc4ec3d8035798de15473251f1b867430864efe",
+            "b9992972a5d384db299da53a20eb2d52c0608b16"
+          ],
+          "shippingTree": "f079283567bae65834a9dd4a23c0dab99b7511bb",
+          "sourceBaseCommit": "e1d649ead2b081b8051b547822c79fa0d7acc770",
+          "sourceBaseParents": [
+            "025bb01c6fc83bb62616999e59525dc0285600ab",
+            "c1f3941f96b20a465b43a5e24b9ac75be2506e6e"
+          ],
+          "sourceBaseTree": "746ec347c93030f95ed43920cb274d03f1343e28",
+          "tree": "4f32a07302df67c486b2316678a04569c8da615a"
+        },
+        "previousRouteCommit": "012f11647d6a3d67cbeefdfc0f40a2d9357a0407",
+        "previousRouteTree": "412c4f2f17f23b0d1a2e943d916f83c622129311",
+        "schemaRouteCommit": "927d3f77c7844a2d0ab822ca9607d927c59bda23",
+        "schemaRouteTree": "83cae3d07bcabbeccd8849fa560fde8a4223e95b",
+        "shippingCommit": "0bc7c8add68c3ba2781672f881ddea74f3738416",
+        "shippingParents": [
+          "1cc4ec3d8035798de15473251f1b867430864efe",
+          "b9992972a5d384db299da53a20eb2d52c0608b16"
+        ],
+        "shippingTree": "f079283567bae65834a9dd4a23c0dab99b7511bb",
+        "sourceBaseCommit": "e1d649ead2b081b8051b547822c79fa0d7acc770",
+        "sourceBaseParents": [
+          "025bb01c6fc83bb62616999e59525dc0285600ab",
+          "c1f3941f96b20a465b43a5e24b9ac75be2506e6e"
+        ],
+        "sourceBaseTree": "746ec347c93030f95ed43920cb274d03f1343e28",
+        "tree": "de81f1ca3f00653607129fdce34175b1f85f4275"
+      },
+      "artifact": {
+        "id": 15344234471,
+        "name": "app-split-46347532831",
+        "size_in_bytes": 235250128,
+        "sha256": "32a67182c914414b83279b91b4b10c74a81543c2d71c067836e64ea3917bec23",
+        "usage": "Historical custody only; no additional artifact download is introduced."
+      },
+      "originals": {
+        "restoreReceipt": {
+          "repository": "davidpovarsky/hanlin-ai",
+          "bytes": 274010,
+          "sha256": "6346e15e67778059ca8080ac616f5556fa70e9dc26cf91f67b0ecf4f756f5cbd",
+          "gitBlob": "9f23b7ba5ab03cda270fb60e1a1bbea8ead00866",
+          "member": "app-split-evidence/composition-restore.receipt.json"
+        },
+        "lifetimeReceipt": {
+          "repository": "davidpovarsky/hanlin-ai",
+          "bytes": 67740,
+          "sha256": "e14eb7b46a767e4fa764b6e21b8eb230cd426dba5c4cd6f758ad05b9cf958c4a",
+          "gitBlob": "9592f28e70a7005bac781c53f4bd4804194aa4dc",
+          "member": "app-split-evidence/composition-lifetime.receipt.json"
+        },
+        "lifetimeLog": {
+          "repository": "davidpovarsky/hanlin-ai",
+          "bytes": 38461,
+          "sha256": "3b86419d0d30ae0ddd5fa834a224d8bc15f2af84c6b3899307dbee9f45d01c85",
+          "gitBlob": "8bc7c775a1b997f9edc09648a8d245179a577f14",
+          "member": "app-split-evidence/composition-lifetime-original-current-lifetime-five.log"
+        },
+        "resolveLog": {
+          "repository": "davidpovarsky/hanlin-ai",
+          "bytes": 5078,
+          "sha256": "d95861f77514b5ad97e999e3427257c96ab996ec256bd857ecd8406349782065",
+          "gitBlob": "984fe607720e77527bf09d8334db664eae379281",
+          "member": "app-split-evidence/composition-lifetime-original-current-lifetime-package-resolution.log"
+        }
+      },
+      "physicalSourceAndLocks": {
+        "sourceAfter": {
+          "bytes": 1063626,
+          "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/composition-reuse-after-whole-source.json",
+          "sha256": "9a3c2089fe49c813869244d542666456adb0c5b0a6c8f9be5db556fa59603e99",
+          "retainedPath": "/Users/m1/builds/pinkha-hanlin-aa992-receipts-intake-20261130-1/composition-reuse-after-whole-source.original.json"
+        },
+        "lockBefore": {
+          "path": "Packages/HanlinPlatform/Package.resolved",
+          "bytes": 1771,
+          "sha256": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d",
+          "gitBlob": "09c0181f5a6df0c2d1b21237c717bfae8f60cca5",
+          "retainedPath": "/Users/m1/builds/pinkha-hanlin-aa992-receipts-intake-20261130-1/lifetime-package-lock.before.original.json"
+        },
+        "lockAfter": {
+          "path": "Packages/HanlinPlatform/Package.resolved",
+          "bytes": 1771,
+          "sha256": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d",
+          "gitBlob": "09c0181f5a6df0c2d1b21237c717bfae8f60cca5",
+          "retainedPath": "/Users/m1/builds/pinkha-hanlin-aa992-receipts-intake-20261130-1/lifetime-package-lock.after.original.json"
+        },
+        "archiveIndex": {
+          "repository": "davidpovarsky/hanlin-ai",
+          "gitBlob": "88d8a7f46ce38d4355a53cbb3d143a05124a98e1",
+          "bytes": 150115,
+          "sha256": "b8b11c2d54bbaa90e520fff408bfb6066ee314853b8fcb5bcde0aaf9f08a13ef"
+        },
+        "rangeProvider": {
+          "repository": "davidpovarsky/hanlin-ai",
+          "bytes": 8038,
+          "sha256": "4e0c5ce51279bed9adb14d7ba9b316df20c570551f7df5ca523d054e9bdd4058",
+          "gitBlob": "e9442b153773ebcf3d001cb5816d38eb6b727be7"
+        },
+        "observedRows": 1879,
+        "observedFixture": {
+          "bytes": 21658,
+          "sha256": "3b7ed67db03e0bb94feeacef0a2e0cee7f54916ea16f7236495ca14c8f279954",
+          "gitBlob": "e9f4db13c30d165bd6d7dfe37e7ff4594586d9ff"
+        },
+        "locksByteIdentical": true,
+        "currentPhysicalPresenceClaimed": false
+      },
+      "fixture": {
+        "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinScriptWidgetExecutionLifetimeTests.swift",
+        "mode": "100644",
+        "before": {
+          "bytes": 21658,
+          "sha256": "3b7ed67db03e0bb94feeacef0a2e0cee7f54916ea16f7236495ca14c8f279954",
+          "gitBlob": "e9f4db13c30d165bd6d7dfe37e7ff4594586d9ff"
+        },
+        "after": {
+          "bytes": 21870,
+          "sha256": "8a88b472aabaf0b7f29a024733f632a0a58497d2c4c6f82c44bea6ef0eb5037c",
+          "gitBlob": "7f0dfe0752bd86acb5286c75bcfd3df2cb2e2b06"
+        },
+        "compiledFamily": "systemLarge"
+      },
+      "fixtureInverse": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "bytes": 2420,
+        "sha256": "83b685bc20819f5b30be3780926d1c312c1f3f65e63beb1087d6f2ce1f927e0c",
+        "gitBlob": "ed2c1ab9816605a57ec1ac717708633ce81dbe21"
+      },
+      "sourceDiagnosis": {
+        "classification": "SOURCE_INFERRED_FIXTURE_FAMILY_ADMISSION_MISMATCH",
+        "actualUnderlyingFailurePayloadPrinted": false,
+        "compiledProgramFamilies": [
+          "systemLarge"
+        ],
+        "originalSnapshotDefaultFamily": "systemMedium",
+        "originalPrepareFamily": "systemMedium",
+        "boundary": "loadProgram rejects a snapshot family absent from program.families before JavaScript execution; prepare returns its failure result.",
+        "unchangedOriginalDefinitions": [
+          {
+            "path": "Packages/HanlinPlatform/Sources/HanlinWidgetCompiler/HanlinWidgetCompiler.swift",
+            "mode": "100644",
+            "bytes": 32842,
+            "gitBlob": "148e1e5f3572f8e3aa48815dc090a0c5a6666846"
+          },
+          {
+            "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionContracts.swift",
+            "mode": "100644",
+            "bytes": 31677,
+            "gitBlob": "56a1e10a0fcad9a6f35b16736946e1f0db36dc76"
+          },
+          {
+            "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedWidget.swift",
+            "mode": "100644",
+            "bytes": 12895,
+            "gitBlob": "db6def1d46b215977cfa0b7a6582b0beeaf371e5"
+          },
+          {
+            "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift",
+            "mode": "100644",
+            "bytes": 27185,
+            "gitBlob": "58817a0f20c9ddf023309ca9c3e77c102f0aa63e"
+          },
+          {
+            "path": "Packages/HanlinPlatform/Sources/HanlinWidgetCompiler/Resources/prepare-widget.js",
+            "mode": "100644",
+            "bytes": 11782,
+            "gitBlob": "75d2d98dc381d07a37a6a83e13c3214b64813c9e"
+          }
+        ],
+        "correction": "Set systemLarge explicitly in both snapshot and prepare; require the snapshot family in the actual compiled program before publication.",
+        "productionChanged": false,
+        "methodBodiesChanged": false,
+        "handlersChanged": false,
+        "deadlinesChanged": false,
+        "cleanupChanged": false
+      },
+      "actualOutcomes": {
+        "restoreCommands": 54,
+        "restoreAllKnownGroupsClosed": true,
+        "lifetimeCommands": 3,
+        "lifetimeAllKnownGroupsClosed": true,
+        "resolveExitCode": 0,
+        "swiftTestExitCode": 1,
+        "buildSeconds": 217.67,
+        "methodsStarted": 5,
+        "methodsPassed": 1,
+        "methodsFailed": 4,
+        "issues": 7,
+        "passedMethod": "scriptWidgetCancellationRejectsQueuedPreparationBeforeSideEffects",
+        "failedMethods": [
+          "scriptWidgetDefaultLifetimeAllowsHTTPBeyondFiveSeconds",
+          "scriptWidgetCallerDeadlineCancelsRealTransport",
+          "scriptWidgetTaskCancellationStopsTransportWithoutCommittingStorage",
+          "scriptWidgetDeadlineInterruptsCompilerGuardedSynchronousLoop"
+        ],
+        "terminalSummary": "✘ Test run with 5 tests in 1 suite failed after 14.447 seconds with 7 issues.",
+        "fixtureTCPStartupPassed": true,
+        "companionBuilt": false,
+        "queuedPassReusedForSuccessor": false,
+        "necessaryCurrentMethods": 5,
+        "currentFiveRuntimeAcceptance": "NOT_RUN",
+        "acceptedEarlier17Plus1Replayed": false,
+        "acceptedHost191Replayed": false,
+        "acceptedForeground53Replayed": false
+      },
+      "evidencePolicy": "Whole named originals remain immutable references and historical outcomes, not current-successor acceptance. The changed shared fixture requires all five methods to execute."
     }
   },
   "companionExport": {
@@ -15652,9 +16036,9 @@
         "gitBlob": "452f09f4218ca93ac9ae171ff63a94fb7506f56b"
       },
       "after": {
-        "bytes": 21658,
-        "sha256": "3b7ed67db03e0bb94feeacef0a2e0cee7f54916ea16f7236495ca14c8f279954",
-        "gitBlob": "e9f4db13c30d165bd6d7dfe37e7ff4594586d9ff"
+        "bytes": 21870,
+        "sha256": "8a88b472aabaf0b7f29a024733f632a0a58497d2c4c6f82c44bea6ef0eb5037c",
+        "gitBlob": "7f0dfe0752bd86acb5286c75bcfd3df2cb2e2b06"
       },
       "mode": "100644",
       "originalSharedRows": {
@@ -15666,11 +16050,19 @@
         "bytes": 202593,
         "sha256": "a07a78ed148cf1261d2d2883e30858ccd95761fd7fd40a38683e5ee75001982c"
       },
-      "full1025EqualityClaimed": false
+      "full1025EqualityClaimed": false,
+      "previousSelected": {
+        "bytes": 21658,
+        "sha256": "3b7ed67db03e0bb94feeacef0a2e0cee7f54916ea16f7236495ca14c8f279954",
+        "gitBlob": "e9f4db13c30d165bd6d7dfe37e7ff4594586d9ff"
+      },
+      "compiledFamily": "systemLarge"
     }
   },
   "failedCurrentAdmissionCommit": "b77a1aad9e32be4449095cd1cdda1be586db2792",
   "failedCurrentAdmissionTree": "4f32a07302df67c486b2316678a04569c8da615a",
   "failedFixtureStartupCommit": "63bc8aa918cae7bf3ec0b6d2e6a868564afe39e5",
-  "failedFixtureStartupTree": "b75653d21286bcaa4c854927894b1fc69945f0c7"
+  "failedFixtureStartupTree": "b75653d21286bcaa4c854927894b1fc69945f0c7",
+  "failedFixtureFamilyCommit": "aa992d9685af97c45ab15891eed3f6ea3d17293a",
+  "failedFixtureFamilyTree": "de81f1ca3f00653607129fdce34175b1f85f4275"
 }

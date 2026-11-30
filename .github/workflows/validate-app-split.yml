@@ -1082,7 +1082,7 @@ jobs:
         run: echo "COMPOSITION_ROUTE_STARTED_UNIX=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v7.0.1
         with:
-          fetch-depth: 13
+          fetch-depth: 14
       - uses: actions/setup-node@v7.1.0
         with:
           node-version: '24.5.0'
@@ -1157,7 +1157,7 @@ jobs:
         id: composition-preparation
         shell: bash
         run: python3 Scripts/ProductSplit/sdk_mini_composition.py restore
-      - name: Resolve the exact focused package and retest five methods with the corrected local fixture
+      - name: Resolve the exact focused package and retest five methods with the compiled family fixture
         id: composition-lifetime
         shell: bash
         run: python3 Scripts/ProductSplit/sdk_mini_composition.py lifetime
@@ -1274,13 +1274,13 @@ jobs:
               'acceptance': 'Read the original paired-product/acceptance.json; absence is NOT_RUN, never PASS.',
               'nativeReuse': 'Read composition-current-native-adoption.json: the exact actual5fa current20 archives are reinstalled by the unchanged original installer. The original publication, source16 and fullICU provenance remain literal; no native preparation/export/publication is replayed.',
               'hostAndForeground': 'Read composition-preparation-reuse-admission.json and preparation-original-46312010544. Host191/lifecycle7/CLI1 keep their original2ae execution; foreground53 keeps actual5fa portable execution. Both require unchanged full source/runtime/archive inputs and are not replayed here.',
-              'currentLifetime5': 'Read composition-lifetime.receipt.json and its complete original Swift log. Original63bc five fixture-startup failures remain literal; all five methods must execute with the one exact no-DNS fixture change. Accepted earlier17+1 is not replayed.',
+              'currentLifetime5': 'Read composition-lifetime.receipt.json and its complete original Swift log. Original63bc five startup failures and aa992 one pass/four failures/seven issues remain literal. All five methods must execute with the exact systemLarge fixture; the old queued-cancellation pass is not current credit. Accepted earlier17+1 is not replayed.',
               'compilerAdmission': 'Read composition-system-compiler-observation.json and the exact merged-stream join. Literal b77 metadata refusal stays separate. Its accepted lineage1 and the four actual63bc admission passes are reused only with whole tested-source/runtime proof. Fresh installed inputs are never inferred from old receipts.',
               'ownedPhaseCalls': {'restorationMaximum': 59, 'lifetimeMaximum': 4, 'pairedMaximum': 5, 'totalMaximum': 68, 'originalPerOwnerCap': 80},
               'widgetFixtures': 'Read composition-current-widget-fixtures.json; generated ZIP custody is not rendering acceptance.',
               'companionProduct': 'Read paired-product/producer-manifest.json, raw producer-build-receipt.json and complete1025 pre/post SDK source join. Only the actual original MiniApps build may be exported. A later paired UI failure remains literal; no standalone acceptance is synthesized.',
               'assistant5Projection10Adapter2Engine': 'NOT_RUN_BY_PAIRED3',
-              'nativePreparation': 'The exact actual5fa preparation is restored with immutable catalog20/inputs16, original source/archive/signature validators, full1025 SDK source join and fresh runtime admission. Original failed lifetime receipt remains unchanged. Only deterministic widget fixture regeneration reconstructs effective sources; no completed acceptance replay or framework construction.',
+              'nativePreparation': 'The exact actual5fa preparation is restored with immutable catalog20/inputs16, original source/archive/signature validators, exact1024 unchanged SDK rows plus one family-corrected test fixture and fresh runtime admission. Original failed lifetime receipt remains unchanged. Only deterministic widget fixture regeneration reconstructs effective sources; no completed acceptance replay or framework construction.',
               'signingOrAppRelease': 'NOT_RUN'}
           with (root / 'sdk-mini-composition-workflow-outcomes.json').open('x') as stream:
               json.dump(report, stream, indent=2)
