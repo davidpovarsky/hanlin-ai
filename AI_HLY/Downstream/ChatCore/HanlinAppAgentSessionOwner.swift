@@ -568,6 +568,13 @@ final class HanlinAppAgentSessionOwner {
     }
 
 
+    func cancelDelegation(_ id: UUID, uiRunID: UUID) async throws {
+        _ = try delegationParent(uiRunID: uiRunID)
+        let owners = childCoordinators.values.filter { $0.runningDelegationIDs.contains(id) }
+        guard owners.count == 1, let owner = owners.first else { throw HanlinHostError.invalidArguments }
+        await owner.cancel(id)
+    }
+
     /// Resolves the already admitted parent; a child never borrows the mutable parent engine.
     func delegationParent(uiRunID: UUID) throws -> HanlinAgentSession {
         guard activeUIRunID == uiRunID, let session,

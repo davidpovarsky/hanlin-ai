@@ -25,6 +25,8 @@ public struct HanlinAgentDelegationResult: Sendable {
     public enum Outcome: String, Codable, Sendable { case completed, cancelled, failed, skipped }
     public let delegationID: UUID
     public let profile: HanlinAgentProfile
+    public let role: String
+    public let parentToolCallID: String?
     public let session: HanlinHostSession?
     public let runID: UUID?
     public let outcome: Outcome
@@ -229,13 +231,15 @@ public final class HanlinAgentDelegationCoordinator {
             }
             if deadline.expired { throw HanlinHostError.deadlineExceeded }
             guard sawFinish else { throw HanlinHostError.invalidRecord }
-            return .init(delegationID: request.id, profile: request.profile, session: child.identity, runID: runID,
+            return .init(delegationID: request.id, profile: request.profile, role: request.role, parentToolCallID: request.parentToolCallID,
+                session: child.identity, runID: runID,
                 outcome: .completed, text: text, structuredParts: parts, usage: usage, error: nil)
         } catch {
             if let session { await session.invalidate() }
             let failure: Error = deadline.expired ? HanlinHostError.deadlineExceeded : error
             let cancelled = !deadline.expired && (error is CancellationError || error as? HanlinHostError == .cancelled || Task.isCancelled)
-            return .init(delegationID: request.id, profile: request.profile, session: session?.identity, runID: runID,
+            return .init(delegationID: request.id, profile: request.profile, role: request.role, parentToolCallID: request.parentToolCallID,
+                session: session?.identity, runID: runID,
                 outcome: cancelled ? .cancelled : .failed, text: text, structuredParts: parts, usage: usage,
                 error: cancelled ? nil : failure.localizedDescription)
         }
@@ -243,7 +247,8 @@ public final class HanlinAgentDelegationCoordinator {
 
     private func result(for request: HanlinAgentDelegationRequest, outcome: HanlinAgentDelegationResult.Outcome,
                         error: String) -> HanlinAgentDelegationResult {
-        .init(delegationID: request.id, profile: request.profile, session: nil, runID: nil,
+        .init(delegationID: request.id, profile: request.profile, role: request.role, parentToolCallID: request.parentToolCallID,
+              session: nil, runID: nil,
               outcome: outcome, text: "", structuredParts: [], usage: nil, error: error)
     }
 }
