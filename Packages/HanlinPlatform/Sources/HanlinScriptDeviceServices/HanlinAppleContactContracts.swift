@@ -14,6 +14,28 @@ public enum HanlinContactOperation: String, Codable, CaseIterable, Sendable {
     case exportVCard = "export_vcard"
     case importVCard = "import_vcard"
 
+    var requestKeys: Set<String> {
+        let fields: [String]
+        switch self {
+        case .authorizationStatus, .requestAccess: fields = []
+        case .search:
+            fields = ["groupIdentifier", "containerIdentifier", "query", "company", "phone", "email",
+                      "birthdayMonth", "birthdayDay", "includeImage", "limit", "offset"]
+        case .get: fields = ["identifier", "includeImage"]
+        case .create: fields = ["item", "containerIdentifier", "includeImage"]
+        case .update: fields = ["identifier", "item", "includeImage"]
+        case .delete: fields = ["identifier"]
+        case .listGroups, .listContainers: fields = ["containerIdentifier"]
+        case .createGroup: fields = ["name", "containerIdentifier"]
+        case .updateGroup: fields = ["groupIdentifier", "name"]
+        case .deleteGroup: fields = ["groupIdentifier"]
+        case .addToGroup, .removeFromGroup: fields = ["identifier", "groupIdentifier"]
+        case .exportVCard: fields = ["identifiers"]
+        case .importVCard: fields = ["vCardBase64", "containerIdentifier", "includeImage"]
+        }
+        return Set(fields + ["operation"])
+    }
+
     public var changesData: Bool {
         switch self {
         case .create, .update, .delete, .createGroup, .updateGroup, .deleteGroup,
@@ -92,6 +114,31 @@ public struct HanlinContactFields: Codable, Sendable {
         if let clearFields, !Set(clearFields).isSubset(of: Self.writableNames.subtracting(["clearFields"])) {
             throw HanlinAppleDeviceServiceError.invalidRequest("contact_clear_fields")
         }
+        if let clearFields, !clearFields.isEmpty {
+            let supplied: [String: Bool] = [
+                "namePrefix": namePrefix != nil,
+                "givenName": givenName != nil,
+                "middleName": middleName != nil,
+                "familyName": familyName != nil,
+                "nameSuffix": nameSuffix != nil,
+                "nickname": nickname != nil,
+                "phoneticGivenName": phoneticGivenName != nil,
+                "phoneticMiddleName": phoneticMiddleName != nil,
+                "phoneticFamilyName": phoneticFamilyName != nil,
+                "organizationName": organizationName != nil,
+                "departmentName": departmentName != nil,
+                "jobTitle": jobTitle != nil,
+                "phones": phones != nil,
+                "emails": emails != nil,
+                "urls": urls != nil,
+                "postalAddresses": postalAddresses != nil,
+                "birthday": birthday != nil,
+                "imageBase64": imageBase64 != nil
+            ]
+            guard clearFields.allSatisfy({ supplied[$0] != true }) else {
+                throw HanlinAppleDeviceServiceError.invalidRequest("contact_patch_conflicting_clear_and_value")
+            }
+        }
         for value in (phones ?? []) + (emails ?? []) + (urls ?? []) {
             guard !value.value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
                 throw HanlinAppleDeviceServiceError.invalidRequest("empty_contact_labeled_value")
@@ -100,7 +147,7 @@ public struct HanlinContactFields: Codable, Sendable {
     }
 }
 
-public struct HanlinContactOperationRequest: Decodable, Sendable {
+public struct HanlinContactOperationRequest: Codable, Sendable {
     public var operation: HanlinContactOperation
     public var identifier: String?
     public var identifiers: [String]?
@@ -119,9 +166,24 @@ public struct HanlinContactOperationRequest: Decodable, Sendable {
     public var item: HanlinContactFields?
     public var vCardBase64: String?
 
+    public init(operation: HanlinContactOperation, identifier: String? = nil, identifiers: [String]? = nil,
+                groupIdentifier: String? = nil, containerIdentifier: String? = nil,
+                query: String? = nil, company: String? = nil, phone: String? = nil, email: String? = nil,
+                birthdayMonth: Int? = nil, birthdayDay: Int? = nil, name: String? = nil,
+                includeImage: Bool? = nil, limit: Int? = nil, offset: Int? = nil,
+                item: HanlinContactFields? = nil, vCardBase64: String? = nil) {
+        self.operation = operation; self.identifier = identifier; self.identifiers = identifiers
+        self.groupIdentifier = groupIdentifier; self.containerIdentifier = containerIdentifier
+        self.query = query; self.company = company; self.phone = phone; self.email = email
+        self.birthdayMonth = birthdayMonth; self.birthdayDay = birthdayDay; self.name = name
+        self.includeImage = includeImage; self.limit = limit; self.offset = offset
+        self.item = item; self.vCardBase64 = vCardBase64
+    }
+
     public static func decode(_ json: String) throws -> Self {
         let data = Data(json.utf8)
         guard let object = try JSONSerialization.jsonObject(with: data) as? [String: Any],
+              !object.values.contains(where: { $0 is NSNull }),
               Set(object.keys).isSubset(of: [
                 "operation", "identifier", "identifiers", "groupIdentifier", "containerIdentifier",
                 "query", "company", "phone", "email", "birthdayMonth", "birthdayDay", "name",
@@ -132,15 +194,64 @@ public struct HanlinContactOperationRequest: Decodable, Sendable {
                   !fields.values.contains(where: { $0 is NSNull }) else {
                 throw HanlinAppleDeviceServiceError.invalidRequest("contact_item_fields")
             }
+            let labeledKeys: Set<String> = ["label", "value"]
+            let postalKeys: Set<String> = ["label", "street", "city", "state", "postalCode", "country",
+                                           "isoCountryCode", "subAdministrativeArea", "subLocality"]
+            for key in ["phones", "emails", "urls", "postalAddresses"] {
+                if let raw = fields[key] {
+                    guard let entries = raw as? [[String: Any]],
+                          entries.allSatisfy({ value in
+                              Set(value.keys).isSubset(of: key == "postalAddresses" ? postalKeys : labeledKeys)
+                                  && !value.values.contains(where: { $0 is NSNull })
+                          }) else {
+                        throw HanlinAppleDeviceServiceError.invalidRequest("contact_nested_fields")
+                    }
+                }
+            }
+            if let raw = fields["birthday"] {
+                guard let birthday = raw as? [String: Any],
+                      Set(birthday.keys).isSubset(of: ["year", "month", "day"]),
+                      !birthday.values.contains(where: { $0 is NSNull }) else {
+                    throw HanlinAppleDeviceServiceError.invalidRequest("contact_birthday_fields")
+                }
+            }
         }
         let request = try JSONDecoder().decode(Self.self, from: data)
+        guard Set(object.keys).isSubset(of: request.operation.requestKeys) else {
+            throw HanlinAppleDeviceServiceError.invalidRequest("contact_fields_not_applicable_to_operation")
+        }
         try request.validate()
         return request
     }
 
     public func validate() throws {
+        let supplied: [String: Bool] = [
+            "identifier": identifier != nil,
+            "identifiers": identifiers != nil,
+            "groupIdentifier": groupIdentifier != nil,
+            "containerIdentifier": containerIdentifier != nil,
+            "query": query != nil,
+            "company": company != nil,
+            "phone": phone != nil,
+            "email": email != nil,
+            "birthdayMonth": birthdayMonth != nil,
+            "birthdayDay": birthdayDay != nil,
+            "name": name != nil,
+            "includeImage": includeImage != nil,
+            "limit": limit != nil,
+            "offset": offset != nil,
+            "item": item != nil,
+            "vCardBase64": vCardBase64 != nil
+        ]
+        let fields = Set(supplied.filter { $0.value }.map(\.key)).union(["operation"])
+        guard fields.isSubset(of: operation.requestKeys) else {
+            throw HanlinAppleDeviceServiceError.invalidRequest("contact_fields_not_applicable_to_operation")
+        }
         func nonempty(_ value: String?) -> Bool {
             !(value?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ?? true)
+        }
+        for value in [identifier, groupIdentifier, containerIdentifier].compactMap({ $0 }) + (identifiers ?? []) {
+            guard nonempty(value) else { throw HanlinAppleDeviceServiceError.invalidRequest("empty_contact_identifier") }
         }
         if [.get, .update, .delete, .addToGroup, .removeFromGroup].contains(operation), !nonempty(identifier) {
             throw HanlinAppleDeviceServiceError.invalidRequest("contact_identifier_required")

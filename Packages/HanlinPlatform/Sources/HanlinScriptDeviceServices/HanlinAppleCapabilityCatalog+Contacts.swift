@@ -51,7 +51,7 @@ extension HanlinAppleCapabilityCatalog {
             if [.create, .update].contains(operation) { required.append("item") }
             if operation == .exportVCard { required.append("identifiers") }
             if operation == .importVCard { required.append("vCardBase64") }
-            if ![.create, .update].contains(operation) { properties.removeValue(forKey: "item") }
+            properties = properties.filter { operation.requestKeys.contains($0.key) }
             let response = object([
                 "operation": ["type": "string", "const": operation.rawValue],
                 "committed": boolean, "authorizationStatus": string,
@@ -77,6 +77,7 @@ extension HanlinAppleCapabilityCatalog {
                     "Limited authorization returns only contacts the user shared with the host.",
                     "The Contacts notes entitlement is not assumed; this contract does not fetch the restricted notes key.",
                     "Mutations use exact contact/group identifiers; a missing update target is never replaced with a new contact.",
+                    "Absent patch fields preserve existing values; clearFields explicitly clears them. Null, unknown nested fields, and conflicting set/clear requests are rejected.",
                     "vCard import adds the requested records; it does not merge potential duplicates automatically.",
                     "A post-commit readback failure is returned as verificationWarning with committed=true, not an invitation to retry the write."
                 ]

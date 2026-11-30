@@ -8,6 +8,14 @@ import Contacts
 @Suite("Native Contacts contracts")
 struct HanlinAppleContactTests {
     @Test(arguments: [
+        #"{"operation":"search","query":null}"#,
+        #"{"operation":"update","identifier":"contact","item":{"givenName":"New","clearFields":["givenName"]}}"#,
+        #"{"operation":"update","identifier":"contact","item":{"phones":[{"label":null,"value":"123"}]}}"#,
+        #"{"operation":"update","identifier":"contact","item":{"postalAddresses":[{"streett":"Typo"}]}}"#,
+        #"{"operation":"update","identifier":"contact","item":{"birthday":{"month":2,"day":3,"year":null}}}"#,
+        #"{"operation":"delete","identifier":"contact","query":"ignored filter must fail"}"#,
+        #"{"operation":"export_vcard","identifiers":[""]}"#,
+
         #"{"operation":"update","item":{"givenName":"New"}}"#,
         #"{"operation":"delete","identifier":" "}"#,
         #"{"operation":"add_to_group","identifier":"contact"}"#,
@@ -57,6 +65,17 @@ struct HanlinAppleContactTests {
         #expect(contact.phoneNumbers.first?.value.stringValue == "+441234567890")
         #expect(contact.jobTitle == "Designer")
         #expect(contact.emailAddresses.first.map { $0.value as String } == "example@example.test")
+    }
+
+    @Test
+    func conflictingNativePatchDoesNotPartiallyModifyContact() {
+        let contact = CNMutableContact()
+        contact.givenName = "Original"
+        var fields = HanlinContactFields()
+        fields.givenName = "New"
+        fields.clearFields = ["givenName"]
+        #expect(throws: (any Error).self) { try HanlinAppleContactsService.apply(fields, to: contact) }
+        #expect(contact.givenName == "Original")
     }
 
     @Test

@@ -22,8 +22,8 @@ public actor HanlinAppleContactsService {
     }
 
     public func execute(_ request: HanlinContactOperationRequest) async throws -> HanlinContactOperationResult {
-        try request.validate()
         try Task.checkCancellation()
+        try request.validate()
         if request.operation == .authorizationStatus {
             return result(request)
         }
