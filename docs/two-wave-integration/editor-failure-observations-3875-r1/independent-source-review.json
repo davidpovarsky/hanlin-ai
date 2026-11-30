@@ -1,0 +1,89 @@
+{
+  "API": 0,
+  "actualGitModeProof": [
+    {
+      "rows": [
+        "100644 blob eca0f05f53e0f253154904efd4c1e350a34f00ec\tAI_HLY.xcodeproj/project.pbxproj",
+        "100644 blob 955191a3ac9879d198999af6cd4810518a10ec89\tAI_HLY.xcodeproj/xcshareddata/xcschemes/AI_HLY.xcscheme",
+        "100644 blob e4941679bbebe2411aed0e716b2d71f923a28d7b\tAI_HLY.xcodeproj/xcshareddata/xcschemes/HanlinMiniApps.xcscheme",
+        "100644 blob aebfce5331e73274a85bbe04f375be668e35ec40\tAI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+        "100644 blob b55c8ad18015700b6b866657938219c67203ba49\tScripts/CI/IntegrationValidation/project_graph.py",
+        "100644 blob c9d999f03373778da87bf19f28df5ca5428f2426\tScripts/ProductSplit/extension_inventory.py",
+        "100644 blob 680c81e83af645a3d4bf9fca5504c7dcaf8b149a\tScripts/ProductSplit/verify_targets.py"
+      ],
+      "source": "3875b0ebffcece8c8b64a2269e3b9ab29d6269e0"
+    },
+    {
+      "rows": [
+        "100644 blob eca0f05f53e0f253154904efd4c1e350a34f00ec\tAI_HLY.xcodeproj/project.pbxproj",
+        "100644 blob 955191a3ac9879d198999af6cd4810518a10ec89\tAI_HLY.xcodeproj/xcshareddata/xcschemes/AI_HLY.xcscheme",
+        "100644 blob e4941679bbebe2411aed0e716b2d71f923a28d7b\tAI_HLY.xcodeproj/xcshareddata/xcschemes/HanlinMiniApps.xcscheme",
+        "100644 blob f791b0759b2b3e3b324374767fe2294631953f80\tAI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+        "100644 blob b55c8ad18015700b6b866657938219c67203ba49\tScripts/CI/IntegrationValidation/project_graph.py",
+        "100644 blob c9d999f03373778da87bf19f28df5ca5428f2426\tScripts/ProductSplit/extension_inventory.py",
+        "100644 blob 680c81e83af645a3d4bf9fca5504c7dcaf8b149a\tScripts/ProductSplit/verify_targets.py"
+      ],
+      "source": "6f3337920a3abea5fff9969de4301851785babd6"
+    }
+  ],
+  "candidate": {
+    "UIBytes": 390858,
+    "UISHA256": "2076acd0f7e06e6873b3329cd3a74d327a010c89830edd19a3dd1a88fb7b4d7b",
+    "manifestSHA256": "140d8fc0be9825927f540fb0bb7c001305c15a465366a621f4c3a464516cd219",
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-editor-failure-observations-3875-6f-source-candidate-r1"
+  },
+  "candidateEdits": 0,
+  "compiler": 0,
+  "completedUTC": "2026-11-30T00:48:50.157961+00:00",
+  "findings": [
+    {
+      "area": "Files",
+      "finding": "Original12-second wait, query, unwrap and tap remain in order inside do. Only studioEditor/import failures call the helper; the same caught Swift error is rethrown."
+    },
+    {
+      "area": "Expo",
+      "finding": "Existing phase capture/checkpoint stay before the original response. Only gallery-ready/expo response-or-validation failure adds subsequent file metadata and optional capture; no success-path polling/journal or SDK fix."
+    },
+    {
+      "area": "Home",
+      "finding": "Exact published6f icon exclusion is a separate donor. The original homes.count==1 require is wrapped only for studioEditor/conflict failure; the computed count/attempt/frame are recorded and same error rethrown."
+    },
+    {
+      "area": "Bounded metadata",
+      "finding": "Once per own canonical lowercase UUID and at most5 UUIDs per instance. Primary JSON <=2048B and completion <=1024B; at most15360B for five captures. No contents of identity.json or temp response are read."
+    },
+    {
+      "area": "Native capture limit",
+      "finding": "Existing capture is unchanged and count-bounded, not byte/time bounded. It is skipped if original deadline already expired but can consume remaining failure-cleanup time or encounter framework abort. Completion does not claim artifact-write success; sequential metadata is not an atomic deadline snapshot."
+    },
+    {
+      "area": "Original tests",
+      "finding": "52 complete test functions exact to actual3875 and6f;219 original declarations exact,3 changed helpers,1 added helper/1 new guard field. Original1200 testcase/1140 deadline, Home5 attempts,45-second Expo and12-second Files limits unchanged."
+    }
+  ],
+  "limits": [
+    "No runtime cause or native acceptance inferred.",
+    "No private XCTest timeout or AX/PNG byte ceiling inferred.",
+    "Compiler preparation is source-only; fresh Mac admission and root release remain required.",
+    "Original Editor0/5 and State native failure/cancellation evidence remains historical and unclosed."
+  ],
+  "native": 0,
+  "readOnlyPreparationStop": {
+    "kind": "SyntaxError in reviewer-only manifest listing before any file write",
+    "originalOutput": "File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_b4e360b191b743fc9f8c037fe17bc0c1/script.py\", line 9\n    if any(word in row.get('path',row.get('name',''))).lower() for word in []):pass\n                                                                             ^\nSyntaxError: unmatched ')'",
+    "originalReturnCode": 1,
+    "resolution": "Removed one malformed unused expression; corrected read succeeded. No candidate/helper execution."
+  },
+  "readScope": [
+    "All23 payloads/modes rehashed",
+    "Entire5303B new failure helper",
+    "Full11239B source diff and all three catch/rethrow boundaries",
+    "Exact six whole-file operations and independent forward/reverse inverse",
+    "Actual3875 and6f Git UI and six companions; original52 complete function bytes",
+    "Original capture/response/observeStudioEditor/wait/bounded/require helpers and explicit limits"
+  ],
+  "reviewer": "mac_build_resume",
+  "schema": 1,
+  "status": "SOURCE_ONLY_INDEPENDENT_REVIEW_PASS_COMPILER_NOT_RUN",
+  "tests": 0
+}

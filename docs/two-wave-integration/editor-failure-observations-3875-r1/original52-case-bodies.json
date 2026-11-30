@@ -1,0 +1,269 @@
+{
+  "schema": 1,
+  "sourceAuthoritySHA256": "8a53746715fba6f62934e0a9000ea32ffceee0cd1c4a13d5aec98b0326164efa",
+  "base": "3875b0ebffcece8c8b64a2269e3b9ab29d6269e0",
+  "publishedHomeDonor": "6f3337920a3abea5fff9969de4301851785babd6",
+  "all52OriginalCaseBodiesExact": true,
+  "caseBodies": [
+    {
+      "bytes": 8074,
+      "name": "testMiniAppsSystemAppearanceControlsExposeRestorableNativeBaseline",
+      "sha256": "b374098a85dfe1d6f7f692842dd962adaa024eefdca3c79858f5db972c86a049"
+    },
+    {
+      "bytes": 1187,
+      "name": "testExpoPlacedWidgetInvokesAllFiveRuntimes",
+      "sha256": "6812899da6e5441660b4e72cc600706cdb915a934186d91333f9e9b5223ace94"
+    },
+    {
+      "bytes": 1094,
+      "name": "testNativeScriptPlacedWidgetInvokesAllFiveRuntimes",
+      "sha256": "6acb485ecb908e1ce4cf23137b8fa1f82286d0dc0ef4272bce193d232d076149"
+    },
+    {
+      "bytes": 985,
+      "name": "testExpoLiveActivityInvokesAllFiveRuntimes",
+      "sha256": "08e9cbe64644c28081552e1d14f0fce8c60d68ae9c7629ddab7ed335224d776d"
+    },
+    {
+      "bytes": 886,
+      "name": "testNativeScriptLiveActivityInvokesAllFiveRuntimes",
+      "sha256": "b70e8676f737c08dbb60dd1199fca4597d461cf9f7fd5edc32fa8e2a734bc936"
+    },
+    {
+      "bytes": 771,
+      "name": "testExpoShortcutInvokesAllFiveRuntimes",
+      "sha256": "96e137f4d36b4cf4acb91e16b26162cec31e2d6724d04d2ac3002206fe842733"
+    },
+    {
+      "bytes": 679,
+      "name": "testNativeScriptShortcutInvokesAllFiveRuntimes",
+      "sha256": "0d5951e64f0536d9572d9acbe1eb860fe6aaf552db18cc43ba339e0cbdf94092"
+    },
+    {
+      "bytes": 571,
+      "name": "testExpoSystemShareInvokesAllFiveRuntimes",
+      "sha256": "89c1acdadd866a0f17fa59b0ff2e9fa7388ee1f1cedabf05053b8426cc4c6a40"
+    },
+    {
+      "bytes": 480,
+      "name": "testNativeScriptSystemShareInvokesAllFiveRuntimes",
+      "sha256": "e90fc6ebbb1721b5a9a141c52170b82721694280750d5e619b6b125b34c9d03f"
+    },
+    {
+      "bytes": 373,
+      "name": "testExpoSystemTranslationInvokesAllFiveRuntimes",
+      "sha256": "60428b22ad25bb5b2ef8bf193df6b55f3412a1804e2c205bb299b27b7992289e"
+    },
+    {
+      "bytes": 270,
+      "name": "testNativeScriptSystemTranslationInvokesAllFiveRuntimes",
+      "sha256": "2d2b52ffe48bd064cf59795cb723921d7e5231378a58ffde57575eeed22ddfff"
+    },
+    {
+      "bytes": 149,
+      "name": "testExpoRunMiniAppActionSavedBackgroundReturnsTypedResult",
+      "sha256": "e63d5e2f432590631aa06942c5bcf6f68a2221eb1c0a02029e1ab110f62665c1"
+    },
+    {
+      "bytes": 165,
+      "name": "testNativeScriptRunMiniAppActionSavedBackgroundReturnsTypedResult",
+      "sha256": "cf675792bc4e211b6a89baea069dd8895238f45d702a2e09bdd7ae94c71dc987"
+    },
+    {
+      "bytes": 148,
+      "name": "testExpoRunMiniAppActionSavedForegroundReturnsTypedResult",
+      "sha256": "1961cb762b45290ce7e4af5afd788ece01b498b3a82ad4638541af77f5b907dc"
+    },
+    {
+      "bytes": 164,
+      "name": "testNativeScriptRunMiniAppActionSavedForegroundReturnsTypedResult",
+      "sha256": "aa62e00506c1ee56c61e3138fa195568204aaad2d26f2c611c4118aae41d84c0"
+    },
+    {
+      "bytes": 6769,
+      "name": "testMiniAppsPlacedWidgetRetainsLastGoodAfterRealFailureAndRecovers",
+      "sha256": "0196ca5ea4b4488a14db401afb37d235cbacb30a93e70d3d5f039afb6fc0b44c"
+    },
+    {
+      "bytes": 6722,
+      "name": "testMiniAppsPlacedWidgetToggleKeepsIndependentInstanceState",
+      "sha256": "d4a6ed38ebf1d0397c4825feeb530fc188f08a983ab486b2f52cf4c2e37d6dcb"
+    },
+    {
+      "bytes": 5527,
+      "name": "testMiniAppsPlacedWidgetToggleVoiceOverAnnouncesAndSetsBothValues",
+      "sha256": "edff89adb6d91d5abd49f61dda2f378443e612890402c3e6f652fedc5527fcb3"
+    },
+    {
+      "bytes": 10398,
+      "name": "testMiniAppsLargeWidgetComponentsTrackActualNativeState",
+      "sha256": "05a1e8a984deecccd57297700b29324c800221bf7fc2de3425a787fd4b33c0e7"
+    },
+    {
+      "bytes": 12713,
+      "name": "testMiniAppsMediumWidgetNativeControlsStayVisibleAcrossStateAndRotation",
+      "sha256": "70085907278ef95cb92823d018a65bf56da8dc9873ba9924f37e2c5c91249caa"
+    },
+    {
+      "bytes": 154,
+      "name": "testMiniAppsSmallWidgetRetainsFamilyAndInstanceAcrossRotation",
+      "sha256": "2459f761c592e99495f0b9a9750ea3a16f42a8abd85c94202089069f893221d0"
+    },
+    {
+      "bytes": 157,
+      "name": "testMiniAppsMediumWidgetRetainsFamilyAndInstanceAcrossRotation",
+      "sha256": "867d617cc88931337f59eead9805f14379b94d83d77c50036b6960c6816465bc"
+    },
+    {
+      "bytes": 154,
+      "name": "testMiniAppsLargeWidgetRetainsFamilyAndInstanceAcrossRotation",
+      "sha256": "765145cbab62167d6de7e8928b48bb5f03f42110a6d9008ba2171a8fbabfa6f4"
+    },
+    {
+      "bytes": 170,
+      "name": "testMiniAppsExtraLargeWidgetRetainsFamilyAndInstanceAcrossRotation",
+      "sha256": "a10576502f91e8e6c6a8e74618638acdbbffde555c2103d016ad8827ad8c3fc8"
+    },
+    {
+      "bytes": 161,
+      "name": "testNativeScriptOwnerSurvivesThreeOverlappingBackgroundShortcutsInReverseOrder",
+      "sha256": "13a6b8ca51c5ffe18002c2a1b1e2c898e985fbb6d4e1d8c71733528c08762805"
+    },
+    {
+      "bytes": 161,
+      "name": "testNativeScriptOwnerSurvivesCancellingOneOfThreeOverlappingBackgroundShortcuts",
+      "sha256": "3dc218ee953dcdcbfb51df6d606794427981eb3f1c5edd64af252472b9e332b4"
+    },
+    {
+      "bytes": 127,
+      "name": "testStudioExpoHelloWorldCopiesEditsBuildsInstallsAndRuns",
+      "sha256": "c95ff94a3190e1a6b2bebd01ba362e554616081c615cfc460b730b01f3d6f674"
+    },
+    {
+      "bytes": 134,
+      "name": "testStudioDepartureBudgetCopiesEditsBuildsInstallsAndRuns",
+      "sha256": "c824bb557db5410ed1c9667f075f0edc990e2b47115a7a868fc4e9301de6169d"
+    },
+    {
+      "bytes": 137,
+      "name": "testStudioNativeScriptHelloWorldCopiesEditsBuildsInstallsAndRuns",
+      "sha256": "2c5c946f36a0cd014eaa72d92706ce593285ea6515379de3325cd1b9c35657fe"
+    },
+    {
+      "bytes": 124,
+      "name": "testStudioTableShareCopiesEditsBuildsInstallsAndRuns",
+      "sha256": "f7715ff91e108e7f615c7e98f2e5de9e34af5665969e16e7ce99908388fde395"
+    },
+    {
+      "bytes": 134,
+      "name": "testStudioNativeImageDrawingCopiesEditsBuildsInstallsAndRuns",
+      "sha256": "a33e6e4249cb20a4830790190d31e92fc50aad69bfed722d97d0a0bdbb111d19"
+    },
+    {
+      "bytes": 129,
+      "name": "testStudioExpoCreatesMovesStylesAndReopensSource",
+      "sha256": "e4a00a05b2437dcbd2ef2a3f0f91ae7c1d43cc08505996f9562900a44f09900c"
+    },
+    {
+      "bytes": 145,
+      "name": "testStudioNativeScriptCreatesMovesStylesAndReopensSource",
+      "sha256": "6207a88ded8a0dc4fb8d4224a5084f7d383050a63e7b6ac31074f7908f13e651"
+    },
+    {
+      "bytes": 145,
+      "name": "testStudioOriginalTypeScriptHelpPreferencesAndLiveLogExport",
+      "sha256": "9cc12e4175d35c9ba7ca33f52d98429081cbe1ba8bb5eafdab604e93d24dd377"
+    },
+    {
+      "bytes": 147,
+      "name": "testStudioImportsActualFilesSourceAndReopensIndependentEdit",
+      "sha256": "4e1fdd78a48dad81ff654592f3cbab7b8d324af0c1acd9a7b2bccba33f5f08d4"
+    },
+    {
+      "bytes": 152,
+      "name": "testStudioTwoRealWindowsConflictReloadAndRecoverSeparateCopy",
+      "sha256": "000bad1bc6637cab41dd9ae9519af37f0fb6fcf5bb742ed6f77b28bdc53e2514"
+    },
+    {
+      "bytes": 158,
+      "name": "testExpoSavedLongRunningBackgroundActionReturnsAfterThreeHundredSeconds",
+      "sha256": "612a63207e332401f8285ce46a1c7f1a54dfe6aa14e3fba38970ed5ea6d075e5"
+    },
+    {
+      "bytes": 174,
+      "name": "testNativeScriptSavedLongRunningBackgroundActionReturnsAfterThreeHundredSeconds",
+      "sha256": "b37fa02e14aba2ecf0f50158adc13fc210cd9ef948b38aae349eaaf83e668d6b"
+    },
+    {
+      "bytes": 157,
+      "name": "testExpoSavedLongRunningBackgroundActionCancelsAfterThreeHundredSeconds",
+      "sha256": "2faaf2be18b5832114886cd48cc6fc07b3cfddb65ed38a07ec38562cdf20e842"
+    },
+    {
+      "bytes": 173,
+      "name": "testNativeScriptSavedLongRunningBackgroundActionCancelsAfterThreeHundredSeconds",
+      "sha256": "994070e510840b81508216401d99d9ab665233b50c27e87310c7af6144c12ed5"
+    },
+    {
+      "bytes": 117,
+      "name": "testNativeScriptSavedTextListReopensThenClearsToEmpty",
+      "sha256": "6c3738370d07f388a23fb0362dee9fc12ae0a11f75f150b365293d18107bb833"
+    },
+    {
+      "bytes": 123,
+      "name": "testNativeScriptSavedIntegerListReopensThenClearsToEmpty",
+      "sha256": "4b36f04f9c0d3cbd3a47ec784a90099344c625d5b95e810509179a2319652239"
+    },
+    {
+      "bytes": 121,
+      "name": "testNativeScriptSavedNumberListReopensThenClearsToEmpty",
+      "sha256": "4a98739fe7d620e7e3321303f737f38703d3f3ed1d8bd8b7333f53f080a45ea7"
+    },
+    {
+      "bytes": 123,
+      "name": "testNativeScriptSavedBooleanListReopensThenClearsToEmpty",
+      "sha256": "5f13d68a381045463a469bd15835547d6eb7cbcae81501bd02d67f486315d44b"
+    },
+    {
+      "bytes": 124,
+      "name": "testExpoSavedTextListReopensThenClearsToEmpty",
+      "sha256": "1661bb40581abddf2f02d65d8f8137445e6e00a01829d073ca08fd12005d0d2c"
+    },
+    {
+      "bytes": 130,
+      "name": "testExpoSavedIntegerListReopensThenClearsToEmpty",
+      "sha256": "c1a09c6658d0d58f301ab0e1a2ecf784b7285cda9a0d98021ce82d7ee3520d26"
+    },
+    {
+      "bytes": 128,
+      "name": "testExpoSavedNumberListReopensThenClearsToEmpty",
+      "sha256": "08c3897e252dc9919b89e5e65425f4dcc54ec3adc74f3a10fef32b9f3170688e"
+    },
+    {
+      "bytes": 130,
+      "name": "testExpoSavedBooleanListReopensThenClearsToEmpty",
+      "sha256": "3703f99276d849eaba8d439ac8d338801cf9874aef6c905d2b9cd02e989f8666"
+    },
+    {
+      "bytes": 142,
+      "name": "testNativeScriptSavedJSONListSurvivesFiveToNineParameterAppUpgrade",
+      "sha256": "a98573e3712b9c7c07b60d9a35f5f377912737f0e65799b4c49ddc4c9765e5dc"
+    },
+    {
+      "bytes": 126,
+      "name": "testExpoSavedJSONListSurvivesFiveToNineParameterAppUpgrade",
+      "sha256": "3b01027f81bd4c2283a7cf2f29a75c11b234b9a6afd180ae76311ba8b5fe5fee"
+    },
+    {
+      "bytes": 240,
+      "name": "testExpoLiveActivityLifecycleKeepsTwoActualIDsAndSystemViewsIndependent",
+      "sha256": "cc0c5f41c62bd6d419c4c02e6242b614a61ec852c99a87fb9c6d37898b171cec"
+    },
+    {
+      "bytes": 264,
+      "name": "testNativeScriptLiveActivityLifecycleKeepsTwoActualIDsAndSystemViewsIndependent",
+      "sha256": "5fd5fb2ab4b8ae9066895f3360f0ca20c85c9860eb3791d6b415b3ce6cc22c5e"
+    }
+  ]
+}

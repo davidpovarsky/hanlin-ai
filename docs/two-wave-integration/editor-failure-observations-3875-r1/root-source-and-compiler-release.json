@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "atUTC": "2026-11-30T01:00:59.812209+00:00",
+  "status": "SOURCE_REVIEW_PASS_RELEASE_ONE_ORIGINAL_WHOLE52_TYPECHECK",
+  "candidateManifestSHA256": "140d8fc0be9825927f540fb0bb7c001305c15a465366a621f4c3a464516cd219",
+  "compilerCapsuleManifestSHA256": "8fbc5455e05f76d14e1840473fe60c8a94ffe2f35b0ce06e2a44ec2dc6c3c896",
+  "candidateUISHA256": "2076acd0f7e06e6873b3329cd3a74d327a010c89830edd19a3dd1a88fb7b4d7b",
+  "rootReadWholePatchAndObservationHelperAndController": true,
+  "verifiedPayloads": [
+    23,
+    20
+  ],
+  "wholeSourceForwardAndInverseOperations": 6,
+  "original52BodiesExactAtActual3875And6f": true,
+  "exact6fDonorSeparatelyReversible": true,
+  "sixCompanionsActualGitAt3875And6f": true,
+  "admissionTypedOperations": 18,
+  "admissionWholeRawInverseExact": true,
+  "controllerTwoLiteralWholeInverseAndAllFourFunctionsExact": true,
+  "archiveMembers": [
+    {
+      "path": "admission.json",
+      "bytes": 7629,
+      "sha256": "947605ce72362e16925a2ae0a4a5b0dbe4dd88926cf10e13ab44f3d1ca93c189",
+      "mode": 420
+    },
+    {
+      "path": "source/HanlinEntrypointSystemSurfaceUITests.swift",
+      "bytes": 390858,
+      "sha256": "2076acd0f7e06e6873b3329cd3a74d327a010c89830edd19a3dd1a88fb7b4d7b",
+      "mode": 420
+    },
+    {
+      "path": "source-authorities/AI_HLY.xcodeproj/project.pbxproj",
+      "bytes": 273246,
+      "sha256": "d1545319d516eadd1898c53590c7412d3335097ba65c81354efaa478bfc2e1d8",
+      "mode": 420
+    },
+    {
+      "path": "source-authorities/AI_HLY.xcodeproj/xcshareddata/xcschemes/AI_HLY.xcscheme",
+      "bytes": 5513,
+      "sha256": "1a37dc5e015ee2e29e873f3e6d6035d6e933ec4eb27848c1263e51c9958af480",
+      "mode": 420
+    },
+    {
+      "path": "source-authorities/AI_HLY.xcodeproj/xcshareddata/xcschemes/HanlinMiniApps.xcscheme",
+      "bytes": 3843,
+      "sha256": "45badd3c80274ccba347b3a511b3a1f889b6a0e9e2adfa53198870cc79eaaad7",
+      "mode": 420
+    },
+    {
+      "path": "source-authorities/Scripts/CI/IntegrationValidation/project_graph.py",
+      "bytes": 25273,
+      "sha256": "b55b15a969fb438d32f78db491e65ea51d755019d3f2d563e61e1cffe9f9afbd",
+      "mode": 420
+    },
+    {
+      "path": "source-authorities/Scripts/ProductSplit/extension_inventory.py",
+      "bytes": 4263,
+      "sha256": "969011d17099fada7c7010528579ec8b3a256b8c7bb25fcfd609789e800068a8",
+      "mode": 420
+    },
+    {
+      "path": "source-authorities/Scripts/ProductSplit/verify_targets.py",
+      "bytes": 15644,
+      "sha256": "7d98c480a0a9866115527277abd093e897671705a6164e86b5952e00093c1602",
+      "mode": 420
+    },
+    {
+      "path": "typecheck-controller.py",
+      "bytes": 5484,
+      "sha256": "4a54bf6a2dc99b7b18af7a75f502d7388cdf606df20188d6672204b21f252bea",
+      "mode": 420
+    }
+  ],
+  "release": {
+    "argv": [
+      "/Users/m1/builds/hanlin-two-wave-root-20261126/tool-bin/python3",
+      "-B",
+      "/Users/m1/builds/hanlin-two-wave-root-20261126/editor-failure-observations-ui-typecheck-2076acd0-r1/typecheck-controller.py"
+    ],
+    "cwd": "/Users/m1/builds/hanlin-two-wave-root-20261126/editor-failure-observations-ui-typecheck-2076acd0-r1",
+    "macPreparation": "/Users/m1/builds/hanlin-two-wave-root-20261126/handoff/editor-failure-observations-2076acd0-preparation-r1",
+    "oneCompilerInvocation": true,
+    "requiredFreshFreeBytes": 817108864,
+    "freshRequirements": [
+      "Exact hostname/UID501/pinned Python3.12.16 and installed Xcode27.0/SDK27.0",
+      "Unused exclusive output and no prior intent/receipt",
+      "No active owned compiler/native/materializer or conflicting locks",
+      "Exact9 payload files including seven source inputs",
+      "Fresh source/proof capacity >=817108864 B",
+      "Exact external root execution-release bytes retained before one original controller invocation"
+    ],
+    "originalCapsSeconds": [
+      120,
+      5,
+      5
+    ],
+    "nativeTests": false,
+    "appBuild": false,
+    "Simulator": false,
+    "automaticRetry": false
+  },
+  "limitations": [
+    "This release credits source review only, not compiler/native success.",
+    "Optional existing AX/PNG capture is count bounded; no hard byte/time cap is claimed. Original1200/1140 Editor limits remain.",
+    "Original Editor0/5 and State canceled run remain unresolved."
+  ],
+  "compilerInvocationsObserved": 0
+}

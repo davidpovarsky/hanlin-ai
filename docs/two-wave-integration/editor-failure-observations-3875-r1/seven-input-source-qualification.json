@@ -1,0 +1,381 @@
+{
+  "schema": 1,
+  "status": "PLANNED_SOURCE_TREE_HAS_EXACT_SEVEN_ACTUAL_COMPILER_INPUTS",
+  "baseSource": "3875b0ebffcece8c8b64a2269e3b9ab29d6269e0",
+  "baseTree": "e0cb4e1ef9464f8a88514d8659c662db64f59568",
+  "plannedSourceTree": "6942c7baf7c0aa64e6fbf6dc6474b4cf00c243cc",
+  "candidateUI": {
+    "repoPath": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+    "gitMode": "100644",
+    "bytes": 390858,
+    "sha256": "2076acd0f7e06e6873b3329cd3a74d327a010c89830edd19a3dd1a88fb7b4d7b",
+    "gitBlob": "b0f48aee35139bf536a897531431fd3eb4230aed"
+  },
+  "sourceDeltaPathCount": 1,
+  "sourceDeltaPaths": [
+    "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift"
+  ],
+  "separateExactPublishedHomeDonor": "6f3337920a3abea5fff9969de4301851785babd6",
+  "all52OriginalCaseBodiesRetained": true,
+  "other219OriginalDeclarationsRetained": true,
+  "sourceOperations": 6,
+  "wholeInverseToBaseExact": true,
+  "sourceTreeInverseToBaseExact": true,
+  "inputs": [
+    {
+      "repoPath": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+      "gitMode": "100644",
+      "plannedBlob": "b0f48aee35139bf536a897531431fd3eb4230aed",
+      "bytes": 390858,
+      "sha256": "2076acd0f7e06e6873b3329cd3a74d327a010c89830edd19a3dd1a88fb7b4d7b",
+      "compiledRelativePath": "source/HanlinEntrypointSystemSurfaceUITests.swift",
+      "actualCandidateNotCommitAttribution": "SOURCE_ONLY_EDITOR_FAILURE_OBSERVATIONS_2076acd0_BASE_3875b0ebffcece8c8b64a2269e3b9ab29d6269e0"
+    },
+    {
+      "repoPath": "Scripts/ProductSplit/verify_targets.py",
+      "gitMode": "100644",
+      "plannedBlob": "680c81e83af645a3d4bf9fca5504c7dcaf8b149a",
+      "bytes": 15644,
+      "sha256": "7d98c480a0a9866115527277abd093e897671705a6164e86b5952e00093c1602",
+      "compiledRelativePath": "source-authorities/Scripts/ProductSplit/verify_targets.py",
+      "baseActualGit": "3875b0ebffcece8c8b64a2269e3b9ab29d6269e0"
+    },
+    {
+      "repoPath": "Scripts/CI/IntegrationValidation/project_graph.py",
+      "gitMode": "100644",
+      "plannedBlob": "b55c8ad18015700b6b866657938219c67203ba49",
+      "bytes": 25273,
+      "sha256": "b55b15a969fb438d32f78db491e65ea51d755019d3f2d563e61e1cffe9f9afbd",
+      "compiledRelativePath": "source-authorities/Scripts/CI/IntegrationValidation/project_graph.py",
+      "baseActualGit": "3875b0ebffcece8c8b64a2269e3b9ab29d6269e0"
+    },
+    {
+      "repoPath": "Scripts/ProductSplit/extension_inventory.py",
+      "gitMode": "100644",
+      "plannedBlob": "c9d999f03373778da87bf19f28df5ca5428f2426",
+      "bytes": 4263,
+      "sha256": "969011d17099fada7c7010528579ec8b3a256b8c7bb25fcfd609789e800068a8",
+      "compiledRelativePath": "source-authorities/Scripts/ProductSplit/extension_inventory.py",
+      "baseActualGit": "3875b0ebffcece8c8b64a2269e3b9ab29d6269e0"
+    },
+    {
+      "repoPath": "AI_HLY.xcodeproj/project.pbxproj",
+      "gitMode": "100644",
+      "plannedBlob": "eca0f05f53e0f253154904efd4c1e350a34f00ec",
+      "bytes": 273246,
+      "sha256": "d1545319d516eadd1898c53590c7412d3335097ba65c81354efaa478bfc2e1d8",
+      "compiledRelativePath": "source-authorities/AI_HLY.xcodeproj/project.pbxproj",
+      "baseActualGit": "3875b0ebffcece8c8b64a2269e3b9ab29d6269e0"
+    },
+    {
+      "repoPath": "AI_HLY.xcodeproj/xcshareddata/xcschemes/HanlinMiniApps.xcscheme",
+      "gitMode": "100644",
+      "plannedBlob": "e4941679bbebe2411aed0e716b2d71f923a28d7b",
+      "bytes": 3843,
+      "sha256": "45badd3c80274ccba347b3a511b3a1f889b6a0e9e2adfa53198870cc79eaaad7",
+      "compiledRelativePath": "source-authorities/AI_HLY.xcodeproj/xcshareddata/xcschemes/HanlinMiniApps.xcscheme",
+      "baseActualGit": "3875b0ebffcece8c8b64a2269e3b9ab29d6269e0"
+    },
+    {
+      "repoPath": "AI_HLY.xcodeproj/xcshareddata/xcschemes/AI_HLY.xcscheme",
+      "gitMode": "100644",
+      "plannedBlob": "955191a3ac9879d198999af6cd4810518a10ec89",
+      "bytes": 5513,
+      "sha256": "1a37dc5e015ee2e29e873f3e6d6035d6e933ec4eb27848c1263e51c9958af480",
+      "compiledRelativePath": "source-authorities/AI_HLY.xcodeproj/xcshareddata/xcschemes/AI_HLY.xcscheme",
+      "baseActualGit": "3875b0ebffcece8c8b64a2269e3b9ab29d6269e0"
+    }
+  ],
+  "actualCompiler": {
+    "receiptSHA256": "0417d448de0d502180eda2c372fcc85a4b4cd4f9dca779267c5924b67b098482",
+    "receiptBytes": 2412,
+    "candidateExecutionSource": "SOURCE_ONLY_EDITOR_FAILURE_OBSERVATIONS_2076acd0_BASE_3875b0ebffcece8c8b64a2269e3b9ab29d6269e0",
+    "commandSeconds": 2.2548532080254517,
+    "exit": 0,
+    "stdoutBytes": 0,
+    "stderrBytes": 0,
+    "sourceBeforeAfterEqual": true,
+    "inputCount": 7,
+    "noRemainingAttemptSourceProcess": true,
+    "toolchain": "Xcode27.0/27A266a and iPhoneSimulator27.0.sdk",
+    "originalCapsSeconds": [
+      120,
+      5,
+      5
+    ],
+    "newCompilerInvocation": false
+  },
+  "rootSourceCompilerReleaseSHA256": "82b8694a0a5e1ab37883d74febc02f40b54158e6ee2027f925e0dfa52436ce0a",
+  "independentSourceReviewSHA256": "64871f73e1fe0f1ee692fe0a83f9245f67e29ce1f2b7264ec2d02a34677a9bc7",
+  "allOtherGitObjectsPreserved": "The source tree changes only the named UI blob; every other existing tree/blob entry is retained exactly. ColorLink materials, production SDK/Host, fixtures, observers, workflows and original case bodies are preserved.",
+  "unchangedTopLevelEntries": [
+    {
+      "path": ".agents",
+      "mode": "40000",
+      "object": "c6f38c80b3ce339aa8604ac7d35432b718514d37"
+    },
+    {
+      "path": ".codex",
+      "mode": "40000",
+      "object": "656c1b2bf45bc4740f0b19ccdace63dc5f6a7ae4"
+    },
+    {
+      "path": ".gitattributes",
+      "mode": "100644",
+      "object": "e9bba26d0d1ac7513117d4ec7abb09372eb13c4c"
+    },
+    {
+      "path": ".github",
+      "mode": "40000",
+      "object": "1b3b7c44541cdcc2bc79abff8268a2301d55323b"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "object": "f576931a47e61c30c22a7b9bb9cf11add87b7028"
+    },
+    {
+      "path": ".renovaterc.json",
+      "mode": "100644",
+      "object": "1497486fa45e2684ad3287d94be17fffcd1ca76d"
+    },
+    {
+      "path": "AGENTS.md",
+      "mode": "100644",
+      "object": "9b44996af167f35c6e660695f651e4cfb20bd82b"
+    },
+    {
+      "path": "AI-HLY-Info.plist",
+      "mode": "100644",
+      "object": "576d816223c9953719068b7407ae77b5144d7e46"
+    },
+    {
+      "path": "AI_HLY.xcodeproj",
+      "mode": "40000",
+      "object": "f0b60ed999f0bd88b6b6880a89839840f309c6d3"
+    },
+    {
+      "path": "AI_HLY",
+      "mode": "40000",
+      "object": "3a96793dd6b95cfb7af1b213b60cd00ae3f7547a"
+    },
+    {
+      "path": "AI_HLYTests",
+      "mode": "40000",
+      "object": "d0dadd8f1a9bf566927092981a6814dae43bf114"
+    },
+    {
+      "path": "CLAUDE (2).md",
+      "mode": "100644",
+      "object": "2c941b51825e2a0a8f894cd01fc6d0102ad90360"
+    },
+    {
+      "path": "CLAUDE.md",
+      "mode": "100644",
+      "object": "437a4bd7d2d3f355e6870df3846e94b6e62050ba"
+    },
+    {
+      "path": "ChavrusaChatNotificationService",
+      "mode": "40000",
+      "object": "78e17ad05e75e2f4c035fa685be8bfa50f9b9e7a"
+    },
+    {
+      "path": "ChavrusaChatShare",
+      "mode": "40000",
+      "object": "faa84354b6b56c36c324e67369e8b1067a2244f3"
+    },
+    {
+      "path": "ChavrusaChatTranslationProvider",
+      "mode": "40000",
+      "object": "d1754c172a5ffe2d986cdbb4d4855103a8d7e4ec"
+    },
+    {
+      "path": "Config.xcconfig.template",
+      "mode": "100644",
+      "object": "1690dbd1e7f327c7210ec32835ea6f347fd6eee0"
+    },
+    {
+      "path": "DemoMiniApps",
+      "mode": "40000",
+      "object": "7ee19c2560398e525b680e9b77431ffad3107f4d"
+    },
+    {
+      "path": "Docs",
+      "mode": "40000",
+      "object": "b5bdf2e92c025e3aa17f3be9a78772e8a8b02385"
+    },
+    {
+      "path": "Examples",
+      "mode": "40000",
+      "object": "ebb30c1f30cc4aea7d88fa3f680b2d1c4f7ddf6d"
+    },
+    {
+      "path": "Fixtures",
+      "mode": "40000",
+      "object": "1c6b40de85d01cdb86bbce01828719bce9d18d06"
+    },
+    {
+      "path": "GEMINI.md",
+      "mode": "100644",
+      "object": "0361798d1e0bff6cb853202b38b9339e3268b9db"
+    },
+    {
+      "path": "Generated",
+      "mode": "40000",
+      "object": "6173142e9c0fae2ab8fd067747dc5d20cdf5d0c6"
+    },
+    {
+      "path": "HanlinMiniAppsApp",
+      "mode": "40000",
+      "object": "519ab6dcf7e75d2d510bea68c567054dac4fd59f"
+    },
+    {
+      "path": "HanlinMiniAppsExtensions",
+      "mode": "40000",
+      "object": "45073f35d90e7623c45e6bc5150b81a2cc4eee4e"
+    },
+    {
+      "path": "HanlinMiniAppsTests",
+      "mode": "40000",
+      "object": "9d0f818bff3db4f6d0b128d079d80eab89fa125f"
+    },
+    {
+      "path": "HanlinMiniAppsUITests",
+      "mode": "40000",
+      "object": "2ebda996295771d705a0874c5a6b55af9bfac613"
+    },
+    {
+      "path": "HanlinScriptingWidgets",
+      "mode": "40000",
+      "object": "7198a338d67c1db798acdf2860e2dc04c7902ac3"
+    },
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "object": "086a5d9b1c58dff46fd273bf5c8248dc3da07a69"
+    },
+    {
+      "path": "PROJECT_AGENT_GUIDANCE.md",
+      "mode": "100644",
+      "object": "5e8d8b3c195ddb5167dc68afac8c4590d0db76b4"
+    },
+    {
+      "path": "PROJECT_BOARD.md",
+      "mode": "100644",
+      "object": "5cc830fddee2ca2e001e8ee29084a45e93922492"
+    },
+    {
+      "path": "Package.swift",
+      "mode": "100644",
+      "object": "f565d03f67d1ddaaaf87c0539fe0565fb09f67a1"
+    },
+    {
+      "path": "Packages",
+      "mode": "40000",
+      "object": "4948dbcd7f682a4c8a1fe5a0e7fe6bfc345ce64c"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "object": "5ed2f67ebe3935703f072b221c1ad8a3e94bb60b"
+    },
+    {
+      "path": "README_CN.md",
+      "mode": "100644",
+      "object": "8d8367a8aba2b101d1065781458cc9d11f1d9cd3"
+    },
+    {
+      "path": "Reference",
+      "mode": "40000",
+      "object": "8563d9faef00691a3248f7029cbab69e3c46fed6"
+    },
+    {
+      "path": "RuntimeDependencies.lock.json",
+      "mode": "100644",
+      "object": "088982b2f1566d4825b2dffedd4cd141d25b8eea"
+    },
+    {
+      "path": "Scripts",
+      "mode": "40000",
+      "object": "d10da0f844cbe5a2e0e174829bb6a733e51f4b53"
+    },
+    {
+      "path": "Skills",
+      "mode": "40000",
+      "object": "d916567dbee703f455e4f3718637a1817dc0b4e7"
+    },
+    {
+      "path": "Tests",
+      "mode": "40000",
+      "object": "2fb945c88706c1ebd1eb2bfb6a359b447f433894"
+    },
+    {
+      "path": "Tools",
+      "mode": "40000",
+      "object": "04dd7d0451b3e6103e9ff2516b4ed5c46e70fe64"
+    },
+    {
+      "path": "Vendor",
+      "mode": "40000",
+      "object": "e4e110f2c38adc705855f9849cc85fdf772bb84a"
+    },
+    {
+      "path": "capability-invariants.json",
+      "mode": "100644",
+      "object": "d985ba0fe1d0c8e9b230d2b813fc0fd04cdb5a83"
+    },
+    {
+      "path": "capability-invariants.md",
+      "mode": "100644",
+      "object": "44dc76ce3c1c2ee187e1e3dd05433c83c7ef9dac"
+    },
+    {
+      "path": "cherry_icon.png",
+      "mode": "100644",
+      "object": "f0c37c6053ca14b4c79caf0f0b45d73100b9de05"
+    },
+    {
+      "path": "docs",
+      "mode": "40000",
+      "object": "4ed67f3b2c6b95a66a76b3d7c8023b5b5ae3c005"
+    },
+    {
+      "path": "logo_3_0.png",
+      "mode": "100644",
+      "object": "25c87a2cf6d4e5b806cdf1ebeba4710a1927ba64"
+    },
+    {
+      "path": "package-lock.json",
+      "mode": "100644",
+      "object": "1dd6769a862e7d436df76cbbe00e261df8a2c6c5"
+    },
+    {
+      "path": "provider-conformance-summary.json",
+      "mode": "100644",
+      "object": "860cea85b1c2646f889ac1e6bb7c51b872bb2c44"
+    },
+    {
+      "path": "recovery-state-before.txt",
+      "mode": "100644",
+      "object": "dd3bb7c7416fca9c6911a41387278a2e6be97f2d"
+    },
+    {
+      "path": "scripts",
+      "mode": "40000",
+      "object": "7c1c4d6e9e6025ef745e0390cebcbb9ddd534be5"
+    },
+    {
+      "path": "test-results.jsonl",
+      "mode": "100644",
+      "object": "ee9794fa4d2155386ff520e74633f587f06c263b"
+    },
+    {
+      "path": "tools",
+      "mode": "40000",
+      "object": "279ef4a16d37d9a5519f42b10e17447350fff5ad"
+    }
+  ],
+  "nativeAcceptance": "NOT_ESTABLISHED",
+  "actualSourceCommit": "NOT_CREATED_BY_THIS_PLAN",
+  "actualProofCommit": "NOT_CREATED_BY_THIS_PLAN"
+}
