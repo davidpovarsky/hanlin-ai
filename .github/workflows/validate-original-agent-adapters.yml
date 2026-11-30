@@ -1,0 +1,58 @@
+name: Original AgentSDK local-provider adapter four
+
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: original-agent-adapters-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  original-agent-adapters:
+    name: Four original AgentSDK methods and genuine six-pin graph
+    runs-on: xcode-27
+    timeout-minutes: 210
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Start the original bounded job clock
+        shell: bash
+        run: echo "ADAPTER_ACCEPTANCE_STARTED_UNIX=$(date +%s)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 3
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12.10'
+      - name: Run the exact source-bound four-method cohort
+        id: adapters
+        shell: bash
+        run: python3 Scripts/CI/run_original_agent_adapters.py
+      - name: Retain original commands, source, graph and process closure
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: original-agent-adapters-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/original-agent-adapters
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Retain genuinely produced package compiler inputs
+        if: ${{ always() && steps.adapters.outputs.compiled_inputs == 'true' }}
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: original-agent-adapters-compiled-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            Packages/HanlinAgentSDK/.build/arm64-apple-macosx/debug
+            Packages/HanlinAgentSDK/.build/workspace-state.json
+            build/original-agent-adapters/compiled-inputs.original.json
+            build/original-agent-adapters/source-before-test.original.json
+            build/original-agent-adapters/Package.resolved.after-resolve.original
+          include-hidden-files: true
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14
