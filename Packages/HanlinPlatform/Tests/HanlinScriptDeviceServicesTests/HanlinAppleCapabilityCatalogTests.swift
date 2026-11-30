@@ -98,4 +98,29 @@ struct HanlinAppleCapabilityCatalogTests {
             try HanlinAppleNotificationTrigger(kind: .timeInterval, seconds: .infinity).validate()
         }
     }
+    @Test
+    func notificationAcknowledgmentsPreserveSystemGuaranteeAcrossWire() throws {
+        let accepted = HanlinAppleMutationReceipt(
+            operationID: "notifications.schedule", ids: ["scheduled"], meaning: .acceptedBySystem
+        )
+        let requested = HanlinAppleMutationReceipt(
+            operationID: "notifications.remove_pending", ids: ["scheduled"], meaning: .requested
+        )
+        let encoder = JSONEncoder()
+        let decoder = JSONDecoder()
+        #expect(try decoder.decode(HanlinAppleMutationReceipt.self, from: encoder.encode(accepted)).committed)
+        #expect(try !decoder.decode(HanlinAppleMutationReceipt.self, from: encoder.encode(requested)).committed)
+        let contradictory = Data(#"{"operationID":"notifications.remove_pending","ids":["scheduled"],"committed":true,"meaning":"requested"}"#.utf8)
+        #expect(throws: (any Error).self) {
+            try decoder.decode(HanlinAppleMutationReceipt.self, from: contradictory)
+        }
+        for operation in ["schedule", "remove_pending", "remove_delivered"] {
+            let descriptor = try #require(HanlinAppleCapabilityCatalog.descriptor(for: "notifications." + operation))
+            let schema = try #require(try JSONSerialization.jsonObject(with: Data(descriptor.responseSchemaJSON.utf8)) as? [String: Any])
+            #expect(schema["type"] as? String == "object")
+            #expect(Set(schema["required"] as? [String] ?? []) == ["operationID", "ids", "committed", "meaning"])
+            #expect(descriptor.swiftSymbol.contains("WithReceipt"))
+        }
+    }
+
 }

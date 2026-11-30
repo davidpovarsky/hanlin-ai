@@ -56,6 +56,40 @@ public actor HanlinAppleNotificationService {
         try await center.add(.init(identifier: notification.id, content: content, trigger: trigger))
     }
 
+
+    /// Returns only after UserNotifications accepts the schedule. Future delivery
+    /// remains subject to system settings, trigger conditions and device state.
+    public func scheduleWithReceipt(
+        _ notification: HanlinScriptLocalNotification
+    ) async throws -> HanlinAppleMutationReceipt {
+        try await schedule(notification)
+        return .init(operationID: "notifications.schedule",
+                     ids: [notification.id], meaning: .acceptedBySystem)
+    }
+
+    /// UserNotifications does not provide a completion callback for removal.
+    /// Call pending() afterwards if the caller needs an observed reconciliation.
+    public func removePendingWithReceipt(ids: [String]) throws -> HanlinAppleMutationReceipt {
+        try Task.checkCancellation()
+        try Self.validateIdentifiers(ids)
+        remove(ids: ids)
+        return .init(operationID: "notifications.remove_pending", ids: ids, meaning: .requested)
+    }
+
+    /// This acknowledges submission, not a verified Notification Center state.
+    public func removeDeliveredWithReceipt(ids: [String]) throws -> HanlinAppleMutationReceipt {
+        try Task.checkCancellation()
+        try Self.validateIdentifiers(ids)
+        removeDelivered(ids: ids)
+        return .init(operationID: "notifications.remove_delivered", ids: ids, meaning: .requested)
+    }
+
+    private nonisolated static func validateIdentifiers(_ ids: [String]) throws {
+        guard ids.allSatisfy({ !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) else {
+            throw HanlinAppleDeviceServiceError.invalidRequest("notification_identifiers")
+        }
+    }
+
     public func remove(ids: [String]) { center.removePendingNotificationRequests(withIdentifiers: ids) }
 
     public func removePending(identifierPrefix: String) async {

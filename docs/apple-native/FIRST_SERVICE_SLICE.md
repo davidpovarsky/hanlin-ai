@@ -100,3 +100,7 @@ cancellation before a service call. Native tests remain NOT_RUN until Mac
 acceptance. The actual iPhoneOS27.0 SDK headers were read: Contacts enumeration
 is implemented with the Swift-supported enumerateContacts API; the enumerator
 alternatives are marked NS_SWIFT_UNAVAILABLE and were not used.
+
+## Shared notification mutation acknowledgment
+
+Schedule and removal wire results now use the same Codable HanlinAppleMutationReceipt as direct Swift. scheduleWithReceipt waits for the existing native schedule implementation and returns committed=true, meaning=acceptedBySystem; this confirms acceptance, not delivery. removePendingWithReceipt and removeDeliveredWithReceipt wrap the existing native removal methods and return committed=false, meaning=requested, because Apple exposes no completion callback. Callers may reconcile with pending/delivered reads. Contract tests cover roundtrip and reject contradictory acknowledgment claims. Native execution of these tests remains pending the coordinator-owned exact-source Mac gate.

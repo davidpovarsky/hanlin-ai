@@ -70,6 +70,11 @@ extension HanlinAppleCapabilityCatalog {
             "deliveredDate": ["type": "string", "format": "date-time"]
         ], required: ["id", "title", "subtitle", "body", "categoryIdentifier", "threadIdentifier", "triggerType"])
         let ids = object(["ids": ["type": "array", "items": string]], required: ["ids"])
+        let receipt = object([
+            "operationID": string, "ids": ["type": "array", "items": string],
+            "committed": boolean,
+            "meaning": ["type": "string", "enum": HanlinAppleMutationReceipt.Meaning.allCases.map(\.rawValue)]
+        ], required: ["operationID", "ids", "committed", "meaning"])
         let specs: [(String, String, String, String, [String: Any], [String: Any], String)] = [
             ("authorization_status", "Read notification authorization", "בדיקת הרשאות התראות", "read",
              object(), status, "authorizationStatus() async"),
@@ -80,11 +85,11 @@ extension HanlinAppleCapabilityCatalog {
             ("delivered", "List delivered app notifications", "רשימת התראות שנמסרו על ידי האפליקציה", "read",
              object(), ["type": "array", "items": snapshot], "delivered() async"),
             ("schedule", "Schedule or replace an app notification", "תזמון או עדכון התראה של האפליקציה", "write",
-             schedule, ["type": "null"], "schedule(_: HanlinScriptLocalNotification) async throws"),
+             schedule, receipt, "scheduleWithReceipt(_: HanlinScriptLocalNotification) async throws -> HanlinAppleMutationReceipt"),
             ("remove_pending", "Cancel pending app notifications", "ביטול התראות ממתינות", "delete",
-             ids, ["type": "null"], "remove(ids: [String])"),
+             ids, receipt, "removePendingWithReceipt(ids: [String]) throws -> HanlinAppleMutationReceipt"),
             ("remove_delivered", "Remove delivered app notifications", "הסרת התראות שנמסרו", "delete",
-             ids, ["type": "null"], "removeDelivered(ids: [String])")
+             ids, receipt, "removeDeliveredWithReceipt(ids: [String]) throws -> HanlinAppleMutationReceipt")
         ]
         return specs.map { action, english, hebrew, effect, request, response, method in
             var result = descriptor(
@@ -96,6 +101,7 @@ extension HanlinAppleCapabilityCatalog {
                 limitations: [
                     "Only notifications belonging to this host application are visible.",
                     "A successful schedule confirms UNUserNotificationCenter accepted the request, not future delivery.",
+                    "Removal returns committed=false, meaning=requested: the system has no completion callback; reconcile with pending/delivered reads.",
                     "Time-sensitive delivery requires the host entitlement and the user's system setting.",
                     "Location/other triggers from native producers are reported by triggerType; this schedule contract currently accepts immediate, timeInterval and calendar."
                 ]
