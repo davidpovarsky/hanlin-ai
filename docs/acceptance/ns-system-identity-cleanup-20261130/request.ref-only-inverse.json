@@ -1,0 +1,24 @@
+{
+  "POSTReleased": false,
+  "allTenInputsValueTypeOrderExact": true,
+  "operations": [
+    {
+      "after": "codex/hanlin-ns-system-identity-cleanup-d27-20261130",
+      "before": "codex/hanlin-ns-lifecycle-bounded-drag-0746-20261129",
+      "count": 1
+    }
+  ],
+  "original": {
+    "bytes": 511,
+    "mode": 420,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-ns-lifecycle-bounded-drag-76073c3d-source-admission-r1/request.json",
+    "sha256": "aeaaa2b5b11fea1ab3a6c3473b422300c437d6febc704dc6ce75a57460d0db52"
+  },
+  "request": {
+    "bytes": 511,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-ns-system-identity-cleanup-d27a49ab-publication-plan-r1/proof/request.held.json",
+    "sha256": "4ec3b4ad5b0283a4d24ab6d6fb8b45de71d9733891ab35cd8d56b0d3aa90e8d1"
+  },
+  "schema": 1,
+  "wholeByteForwardInverse": true
+}

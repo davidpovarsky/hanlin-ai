@@ -1,0 +1,306 @@
+{
+  "CI": "Original c1f796 remains 794PASS+2originalSKIP at its actual source; this plan does not claim a new full CI run or whole-suite reuse. The actual new focused20 and whole52 input closures are exact.",
+  "compiler": {
+    "actualAttribution": "SOURCE_ONLY_NS_SYSTEM_IDENTITY_CLEANUP_b6cb189e_BASE_76073c3d2151d37deae098a04c7f99cfdaf6e287",
+    "actualSeconds": 3.6184902919922024,
+    "actualToolchain": "Local Xcode27.0/27A266a and iPhoneSimulator27.0 only",
+    "allSevenMatchProspectiveSource": true,
+    "deadlineSeconds": 120,
+    "inputs": [
+      {
+        "actualBeforeAfterExact": true,
+        "bytes": 390227,
+        "gitBlob": "65542168b8cab1bd89823f21c60dc83e5562c257",
+        "mode": "100644",
+        "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+        "sha256": "b6cb189e38179b0c67e65ba9dc8e94657f12240d65b2070a46727fadeb75f434"
+      },
+      {
+        "actualBeforeAfterExact": true,
+        "bytes": 15644,
+        "gitBlob": "680c81e83af645a3d4bf9fca5504c7dcaf8b149a",
+        "mode": "100644",
+        "path": "Scripts/ProductSplit/verify_targets.py",
+        "sha256": "7d98c480a0a9866115527277abd093e897671705a6164e86b5952e00093c1602"
+      },
+      {
+        "actualBeforeAfterExact": true,
+        "bytes": 25273,
+        "gitBlob": "b55c8ad18015700b6b866657938219c67203ba49",
+        "mode": "100644",
+        "path": "Scripts/CI/IntegrationValidation/project_graph.py",
+        "sha256": "b55b15a969fb438d32f78db491e65ea51d755019d3f2d563e61e1cffe9f9afbd"
+      },
+      {
+        "actualBeforeAfterExact": true,
+        "bytes": 4263,
+        "gitBlob": "c9d999f03373778da87bf19f28df5ca5428f2426",
+        "mode": "100644",
+        "path": "Scripts/ProductSplit/extension_inventory.py",
+        "sha256": "969011d17099fada7c7010528579ec8b3a256b8c7bb25fcfd609789e800068a8"
+      },
+      {
+        "actualBeforeAfterExact": true,
+        "bytes": 273246,
+        "gitBlob": "eca0f05f53e0f253154904efd4c1e350a34f00ec",
+        "mode": "100644",
+        "path": "AI_HLY.xcodeproj/project.pbxproj",
+        "sha256": "d1545319d516eadd1898c53590c7412d3335097ba65c81354efaa478bfc2e1d8"
+      },
+      {
+        "actualBeforeAfterExact": true,
+        "bytes": 3843,
+        "gitBlob": "e4941679bbebe2411aed0e716b2d71f923a28d7b",
+        "mode": "100644",
+        "path": "AI_HLY.xcodeproj/xcshareddata/xcschemes/HanlinMiniApps.xcscheme",
+        "sha256": "45badd3c80274ccba347b3a511b3a1f889b6a0e9e2adfa53198870cc79eaaad7"
+      },
+      {
+        "actualBeforeAfterExact": true,
+        "bytes": 5513,
+        "gitBlob": "955191a3ac9879d198999af6cd4810518a10ec89",
+        "mode": "100644",
+        "path": "AI_HLY.xcodeproj/xcshareddata/xcschemes/AI_HLY.xcscheme",
+        "sha256": "1a37dc5e015ee2e29e873f3e6d6035d6e933ec4eb27848c1263e51c9958af480"
+      }
+    ],
+    "killSeconds": 5,
+    "manifest": {
+      "bytes": 7462,
+      "mode": 420,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/ns-system-identity-cleanup-b6cb189e-typecheck-terminal-r1/MANIFEST.json",
+      "sha256": "8c3feaa819c4b3ebef9cad179a6eddcc87320d2ac802ad058010c81f5631fbe4"
+    },
+    "noNativeAppOrHosted27_2Credit": true,
+    "receipt": {
+      "bytes": 2412,
+      "mode": 420,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/ns-system-identity-cleanup-b6cb189e-typecheck-terminal-r1/execution/receipt.json",
+      "sha256": "006c1cab936bcaefbdc15ee21e407e5b7180e8863fab06abcd4d895017de0791"
+    },
+    "reconciliation": {
+      "bytes": 2498,
+      "mode": 420,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/ns-system-identity-cleanup-b6cb189e-typecheck-terminal-r1/reconciliation.json",
+      "sha256": "e526178d3a38ded422d45fb94971132a6d67747e64ff263f7ec517e066dec6ca"
+    },
+    "repeatCompiler": false,
+    "rootTerminalReview": {
+      "bytes": 1865,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-ns-system-identity-cleanup-b6cb189e-typecheck-review-r1/receipt.json",
+      "sha256": "6bcffcd3a3d2ec675408b25aca04489906aea7993676f08d4a510d721d6c53c3"
+    },
+    "status": "TYPECHECK_PASS",
+    "termSeconds": 5
+  },
+  "focused20": {
+    "actualPass": 20,
+    "allTwentyMatchProspectiveSource": true,
+    "controllerImposedTestTimeout": null,
+    "elapsedSeconds": 0.6979093980044127,
+    "inputs": [
+      {
+        "bytes": 59288,
+        "gitBlob": "90b155ce09ab66996d3c28debd6d1618eacb0ed9",
+        "gitMode": "100644",
+        "mode": "0644",
+        "path": "Scripts/CI/Tests/test_liveactivity_lifecycle.py",
+        "prospectiveSourceExact": true,
+        "sha256": "54d60f7f9a04b56276b97b1ff7839aeb883c8ad808649703defb8c01787083e6"
+      },
+      {
+        "bytes": 50603,
+        "gitBlob": "20dbb31354a854abff4f02832a37aa10be85baf1",
+        "gitMode": "100644",
+        "mode": "0644",
+        "path": "Scripts/ProductSplit/observe_liveactivity_lifecycle.py",
+        "prospectiveSourceExact": true,
+        "sha256": "cc326fcf7b1ac6ecc5b1b7873200b048231de47f0f10c1e38fc5fc850626810a"
+      },
+      {
+        "bytes": 43046,
+        "gitBlob": "5997de38541b86f589ed72a98cbbc4510e23919e",
+        "gitMode": "100644",
+        "mode": "0644",
+        "path": "Scripts/ProductSplit/observe_runtime_image_origin.py",
+        "prospectiveSourceExact": true,
+        "sha256": "fab2f99e9ee1cdb251c949453d8cfcef23a9b38a26d034c0b31d82e7831bc9e1"
+      },
+      {
+        "bytes": 38887,
+        "gitBlob": "65e01145bbc2d06665161273251fd0a8a0dc7d78",
+        "gitMode": "100644",
+        "mode": "0644",
+        "path": "Scripts/ProductSplit/observe_share_translation_surfaces.py",
+        "prospectiveSourceExact": true,
+        "sha256": "2e0f924d57cf0204758ad458f01b1208d86ade00a7883375f1f9e375bbfc4e9d"
+      },
+      {
+        "bytes": 38746,
+        "gitBlob": "51673768bab0659b74a8c7b693b3ba1bb81cd6fa",
+        "gitMode": "100644",
+        "mode": "0644",
+        "path": "Scripts/ProductSplit/observe_shortcut_concurrency.py",
+        "prospectiveSourceExact": true,
+        "sha256": "ade0b57d32fc718610017d845cfd27ea8762afffd5fa6827a3653e34397897bd"
+      },
+      {
+        "bytes": 44208,
+        "gitBlob": "ffd2d640ee4e024449d5f2dc5af59ddc59683280",
+        "gitMode": "100644",
+        "mode": "0644",
+        "path": "Scripts/ProductSplit/observe_shortcut_long_running.py",
+        "prospectiveSourceExact": true,
+        "sha256": "8d4296b354401a2fd79544792066886cab7a05a3c42b441483475c54994424de"
+      },
+      {
+        "bytes": 21091,
+        "gitBlob": "db0b01b82cbc51b38504b2ff6a32b5d0490d840a",
+        "gitMode": "100644",
+        "mode": "0644",
+        "path": "Scripts/ProductSplit/observe_shortcut_migration.py",
+        "prospectiveSourceExact": true,
+        "sha256": "a4530ff78bea59e0794e0184b7f13fa6cf35465f0c0e13390e5cad51fcd66685"
+      },
+      {
+        "bytes": 33694,
+        "gitBlob": "0c673f4f5386ddac6044f2ae204aa4792d27c2c2",
+        "gitMode": "100644",
+        "mode": "0644",
+        "path": "Scripts/ProductSplit/observe_shortcut_native_lists.py",
+        "prospectiveSourceExact": true,
+        "sha256": "97e261005e8f31caa1e555ebcb5235093e872d135f4ce6694d453ee639ee89fe"
+      },
+      {
+        "bytes": 69559,
+        "gitBlob": "11ec981ffc85bdb0c08745ed1631a76bda3685f2",
+        "gitMode": "100644",
+        "mode": "0644",
+        "path": "Scripts/ProductSplit/observe_shortcut_surfaces.py",
+        "prospectiveSourceExact": true,
+        "sha256": "c2c7433aa3e26608467e8a912b93218de6b7cd378a65d1a4516576661648822c"
+      },
+      {
+        "bytes": 36178,
+        "gitBlob": "65184f2d50d43fccc0c12ab5a8d6fab6fbb44159",
+        "gitMode": "100644",
+        "mode": "0644",
+        "path": "Scripts/ProductSplit/observe_studio_editor.py",
+        "prospectiveSourceExact": true,
+        "sha256": "6869bd11abc46488d9c039352e8adc328d1370ce5bcafadc108973b941ad5b12"
+      },
+      {
+        "bytes": 33457,
+        "gitBlob": "9967b6c977429d687e47b1a5c9f1d1c7558e6864",
+        "gitMode": "100644",
+        "mode": "0644",
+        "path": "Scripts/ProductSplit/observe_studio_gallery.py",
+        "prospectiveSourceExact": true,
+        "sha256": "bf1a6df1b649f04c3a573da1a481359d8be45b63d81a323ee343d920eec0f4fa"
+      },
+      {
+        "bytes": 28963,
+        "gitBlob": "a9331f3515b883a255297d353ffd2961535060eb",
+        "gitMode": "100644",
+        "mode": "0644",
+        "path": "Scripts/ProductSplit/observe_widget_action_surfaces.py",
+        "prospectiveSourceExact": true,
+        "sha256": "8c42f531a7aa89c7438181f1a586a05735c92e81aecf6001388dedca830885c6"
+      },
+      {
+        "bytes": 34243,
+        "gitBlob": "4ddb759e3962d9eb6c74a849016f16fa79c1e33e",
+        "gitMode": "100644",
+        "mode": "0644",
+        "path": "Scripts/ProductSplit/observe_widget_components.py",
+        "prospectiveSourceExact": true,
+        "sha256": "49cb57bc123ca0e92170c730e6cca15b81efa47ba7fb62c35e7c24689d1998d9"
+      },
+      {
+        "bytes": 26054,
+        "gitBlob": "06e17f2a51957f2dd338e2e439f6652187dbb2ad",
+        "gitMode": "100644",
+        "mode": "0644",
+        "path": "Scripts/ProductSplit/observe_widget_families.py",
+        "prospectiveSourceExact": true,
+        "sha256": "fb495451007a99545155d6f45ea365d46edbd221c99165d8135e5bc5c09f84e4"
+      },
+      {
+        "bytes": 27303,
+        "gitBlob": "60f6bcf7ba2fe8ca4cc46b306923a25b05a7d7ac",
+        "gitMode": "100644",
+        "mode": "0644",
+        "path": "Scripts/ProductSplit/observe_widget_layout.py",
+        "prospectiveSourceExact": true,
+        "sha256": "f33202df502e6d0b67be2d15cfdc293da5f704300f871823d14ad42b37659eee"
+      },
+      {
+        "bytes": 30167,
+        "gitBlob": "d61ddb3e772717e1052d501c16b0c230f0c9ab5b",
+        "gitMode": "100644",
+        "mode": "0644",
+        "path": "Scripts/ProductSplit/observe_widget_state.py",
+        "prospectiveSourceExact": true,
+        "sha256": "68b84fcc6475a125e1424c774c9337dde5fbde06f92becec1e6b3782389e8be6"
+      },
+      {
+        "bytes": 25391,
+        "gitBlob": "24ae952ce6e5c26e7f22db57e148dd6e2c30e1d1",
+        "gitMode": "100644",
+        "mode": "0644",
+        "path": "Scripts/ProductSplit/observe_widget_voiceover.py",
+        "prospectiveSourceExact": true,
+        "sha256": "bbf944a7f94953c35d4a0f2adc20dc902983a3b39ef5084ad9a705fd4f9df47b"
+      },
+      {
+        "bytes": 15458,
+        "gitBlob": "fc3e8f869ec964932f5dc6a7dc0919bf88d4cb85",
+        "gitMode": "100644",
+        "mode": "0644",
+        "path": "Scripts/ProductSplit/prepare_widget_fixtures.py",
+        "prospectiveSourceExact": true,
+        "sha256": "2c24e64319ffd6547243b445260ef1448588a9c639dfe2a1103d74dc68e1273a"
+      },
+      {
+        "bytes": 23282,
+        "gitBlob": "9a28712bee174d932a6bd86239b4a3753422f14d",
+        "gitMode": "100644",
+        "mode": "0644",
+        "path": "Scripts/ProductSplit/shortcut_migration_contract.py",
+        "prospectiveSourceExact": true,
+        "sha256": "20c83ee0cb50bf4ecf628e1d346083dea13b7628c7c51c7c451251d7bdcf53d7"
+      },
+      {
+        "bytes": 3658,
+        "gitBlob": "252ad38403dbd7fe5bcf9c3d30c5e8ab63a3b9d0",
+        "gitMode": "100644",
+        "mode": "0644",
+        "path": "Scripts/ProductSplit/simulator_entitlements.py",
+        "prospectiveSourceExact": true,
+        "sha256": "aa1cfcd4f371dd25a637bc56ab281ef94f8bcdcc2bb415b9125dd0b0aa0b27a8"
+      }
+    ],
+    "manifest": {
+      "bytes": 2356,
+      "mode": 420,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-ns-system-identity-cleanup-76073c3d-focused20-preparation-r1/focused-controls-r1/MANIFEST.json",
+      "sha256": "b0b8befa0608516d9111a46bb36c07b71c6dd079565d15793803b40ac96d0c0e"
+    },
+    "old14PlusNew6": true,
+    "qualification": {
+      "bytes": 3185,
+      "mode": 420,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-ns-system-identity-cleanup-76073c3d-focused20-preparation-r1/focused-controls-r1/terminal-qualification.json",
+      "sha256": "a078c5cfa923c54316925c892d27694c221c9459ffcbfdc603bafe37723ff045"
+    },
+    "receipt": {
+      "bytes": 3492,
+      "mode": 420,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-ns-system-identity-cleanup-76073c3d-focused20-preparation-r1/focused-controls-r1/receipt.json",
+      "sha256": "0b9a4b26d1451364ffab54e682a27b5853ccc966bbbed1a257275434c9b456df"
+    },
+    "repeatControls": false
+  },
+  "native": "Original NS7607 0PASS1FAIL209.489999056s retained; corrected source is NOT_RUN.",
+  "schema": 1
+}

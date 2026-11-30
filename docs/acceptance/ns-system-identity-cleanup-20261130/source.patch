@@ -1,0 +1,511 @@
+--- a/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift
++++ b/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift
+@@ -5604,7 +5604,9 @@
+                                     "Cleanup must still belong to this exact foreground challenge.")
+                         let button = mini.buttons.matching(identifier: "activity-lifecycle-end-" + slot.lowercased())
+                         try require(button.count == 1, "Cleanup must have one actual own-slot End control.")
+-                        try reveal(button.element, in: mini, message: "The actual own-slot cleanup control is not visible.")
++                        let viewports = mini.scrollViews.containing(.button, identifier: "activity-lifecycle-end-" + slot.lowercased())
++                        try require(viewports.count == 1, "The exact own-slot cleanup control must belong to one actual scroll view.")
++                        try revealActivityLifecycleCleanup(button.element, in: viewports.element)
+                         endRequested.insert(slot) // Never retry an uncertain actual end.
+                         try tap(button.element, "End only this case's observed actual activity.")
+                         cleanup.append(["slot": slot, "activityID": ownedIDs[slot]!,
+@@ -5768,12 +5770,126 @@
+         capture(mini, "activity-lifecycle-installed")
+     }
+ 
++    private func revealActivityLifecycleCleanup(_ control: XCUIElement, in viewport: XCUIElement) throws {
++        for _ in 0..<6 {
++            let targetExists = control.exists
++            if targetExists && control.isHittable { break }
++            var targetIsWhollyAboveViewport = false
++            var boundedVerticalOffset: CGFloat?
++            if targetExists {
++                let targetFrame = control.frame
++                let viewportFrame = viewport.frame
++                let targetIsFinite = [targetFrame.minX, targetFrame.minY,
++                    targetFrame.maxX, targetFrame.maxY,
++                    targetFrame.width, targetFrame.height].allSatisfy { $0.isFinite }
++                let viewportIsFinite = [viewportFrame.minX, viewportFrame.minY,
++                    viewportFrame.maxX, viewportFrame.maxY,
++                    viewportFrame.width, viewportFrame.height].allSatisfy { $0.isFinite }
++                let framesAreUsable = targetIsFinite && viewportIsFinite &&
++                    targetFrame.width > 0 && targetFrame.height > 0 &&
++                    viewportFrame.width > 0 && viewportFrame.height > 0
++                targetIsWhollyAboveViewport = framesAreUsable &&
++                    targetFrame.maxY <= viewportFrame.minY
++                if framesAreUsable {
++                    let targetOffset = targetFrame.midY - viewportFrame.midY
++                    let maximumOffset = viewportFrame.height / 2
++                    if targetOffset.isFinite && maximumOffset.isFinite &&
++                        maximumOffset > 0 && targetOffset != 0 {
++                        boundedVerticalOffset = min(max(targetOffset, -maximumOffset), maximumOffset)
++                    }
++                }
++            }
++            if let offset = boundedVerticalOffset {
++                let center = viewport.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
++                let start = center.withOffset(CGVector(dx: 0, dy: offset / 2))
++                let end = center.withOffset(CGVector(dx: 0, dy: -offset / 2))
++                start.press(forDuration: 0.1, thenDragTo: end)
++            } else if targetIsWhollyAboveViewport {
++                viewport.swipeDown()
++            } else {
++                viewport.swipeUp()
++            }
++        }
++        try require(control.exists && control.isHittable, "The actual own-slot cleanup control is not visible.")
++    }
++
+     private func activityLifecycleOperation(_ operation: String, ordinal: Int,
+         phase: String = "activity-lifecycle-operation") throws -> [String: Any] {
+         mini.activate()
+         let query = mini.buttons.matching(identifier: "activity-lifecycle-" + operation)
+         try require(wait(12) { query.count == 1 }, "The exact original lifecycle control is absent or ambiguous.")
+-        try reveal(query.element, in: mini, message: "The actual lifecycle control is not visible.")
++        let viewports = mini.scrollViews.containing(.button, identifier: "activity-lifecycle-" + operation)
++        try require(viewports.count == 1, "The exact original lifecycle control must belong to one actual scroll view.")
++        do {
++            let control = query.element
++            let viewport = viewports.element
++            for _ in 0..<6 {
++                let targetExists = control.exists
++                if targetExists && control.isHittable { break }
++                var targetIsWhollyAboveViewport = false
++                var boundedVerticalOffset: CGFloat?
++                if targetExists {
++                    let targetFrame = control.frame
++                    let viewportFrame = viewport.frame
++                    let targetIsFinite = [targetFrame.minX, targetFrame.minY,
++                        targetFrame.maxX, targetFrame.maxY,
++                        targetFrame.width, targetFrame.height].allSatisfy { $0.isFinite }
++                    let viewportIsFinite = [viewportFrame.minX, viewportFrame.minY,
++                        viewportFrame.maxX, viewportFrame.maxY,
++                        viewportFrame.width, viewportFrame.height].allSatisfy { $0.isFinite }
++                    let framesAreUsable = targetIsFinite && viewportIsFinite &&
++                        targetFrame.width > 0 && targetFrame.height > 0 &&
++                        viewportFrame.width > 0 && viewportFrame.height > 0
++                    targetIsWhollyAboveViewport = framesAreUsable &&
++                        targetFrame.maxY <= viewportFrame.minY
++                    if framesAreUsable {
++                        let targetOffset = targetFrame.midY - viewportFrame.midY
++                        let maximumOffset = viewportFrame.height / 2
++                        if targetOffset.isFinite && maximumOffset.isFinite &&
++                            maximumOffset > 0 && targetOffset != 0 {
++                            boundedVerticalOffset = min(max(targetOffset, -maximumOffset), maximumOffset)
++                        }
++                    }
++                }
++                if let offset = boundedVerticalOffset {
++                    let center = viewport.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
++                    let start = center.withOffset(CGVector(dx: 0, dy: offset / 2))
++                    let end = center.withOffset(CGVector(dx: 0, dy: -offset / 2))
++                    start.press(forDuration: 0.1, thenDragTo: end)
++                } else if targetIsWhollyAboveViewport {
++                    viewport.swipeDown()
++                } else {
++                    viewport.swipeUp()
++                }
++            }
++            try require(control.exists && control.isHittable, "The actual lifecycle control is not visible.")
++        } catch {
++            let requested = Date()
++            let label = "activity-lifecycle-visibility-failure-" + String(ordinal)
++            var observation: [String: Any] = [
++                "operation": operation,
++                "ordinal": ordinal,
++                "targetIdentifier": "activity-lifecycle-" + operation,
++                "attachmentLabel": label,
++                "captureRequestedAt": widgetStateTimestamp(),
++                "captureRequestedUptime": ProcessInfo.processInfo.systemUptime,
++                "remainingOriginalCaseSecondsAtRequest": max(0, deadline.timeIntervalSince(requested))
++            ]
++            if requested < deadline {
++                observation["status"] = "CAPTURE_REQUESTED"
++                record["lifecycleVisibilityFailure"] = observation
++                let text = capture(mini, label)
++                observation["status"] = "CAPTURE_CALL_RETURNED"
++                observation["captureReturnedAt"] = widgetStateTimestamp()
++                observation["captureReturnedUptime"] = ProcessInfo.processInfo.systemUptime
++                observation["captureReturnedBeforeOriginalDeadline"] = Date() < deadline
++                observation["textReturned"] = text != nil
++            } else {
++                observation["status"] = "SKIPPED_ORIGINAL_CASE_DEADLINE"
++            }
++            record["lifecycleVisibilityFailure"] = observation
++            throw error
++        }
+         let began = widgetStateTimestamp()
+         let beganUptime = ProcessInfo.processInfo.systemUptime
+         try tap(query.element, "Invoke only the original authored " + operation + " control.")
+--- a/Scripts/ProductSplit/observe_liveactivity_lifecycle.py
++++ b/Scripts/ProductSplit/observe_liveactivity_lifecycle.py
+@@ -561,10 +561,32 @@
+     return copy.deepcopy(row)
+ 
+ 
++def retained_system_application_pid(ax):
++    """Bind an application AX capture to the exact SpringBoard query and PID."""
++    message = "The actual AX attachment is not the system application"
++    require(isinstance(ax, str), message)
++    lines = ax.splitlines()
++    header = re.fullmatch(r"Attributes: Application, 0x[0-9A-Fa-f]+, pid: ([1-9][0-9]*), label: .*",
++                          lines[0] if lines else "")
++    paths = [i for i, line in enumerate(lines) if line == "Path to element:"]
++    queries = [i for i, line in enumerate(lines) if line == "Query chain:"]
++    require(header is not None and len(paths) == len(queries) == 1
++            and paths[0] + 2 == queries[0], message)
++    root = re.fullmatch(r"→Application, 0x[0-9A-Fa-f]+, pid: ([1-9][0-9]*), label: .*",
++                        lines[paths[0] + 1].strip())
++    query = [line.strip() for line in lines[queries[0] + 1:]]
++    require(len(query) == 4 and query[0] == "→Find: Application 'com.apple.springboard'"
++            and query[1] == "Output: {" and query[3] == "}", message)
++    output = re.fullmatch(r"Application, 0x[0-9A-Fa-f]+, pid: ([1-9][0-9]*), label: .*", query[2])
++    require(root is not None and output is not None
++            and header.group(1) == root.group(1) == output.group(1), message)
++    return int(header.group(1))
++
++
+ def retain_presentation(directory, target, row, request):
+     retained = widget.retain_ui_artifacts(directory, target, row["attachmentLabel"])
+     ax = (target / (row["attachmentLabel"] + "-accessibility.txt")).read_text()
+-    require("Application" in ax and "SpringBoard" in ax, "The actual AX attachment is not the system application")
++    retained_system_application_pid(ax)
+     for text in row["elements"]:
+         require(text in ax, "A claimed real region is missing from the retained actual AX tree")
+     for slot in row["forbiddenSlots"]:
+@@ -605,6 +627,14 @@
+                 "The actual presentation index is invalid")
+     case = seen.get(run_id)
+     if case is not None:
++        if phase == "activity-lifecycle-prepared":
++            require(equal(identity, case["identity"]) and str(directory) == case["directory"]
++                    and equal(request, case["preparedRequest"])
++                    and equal(case["operations"], [request["operation"]])
++                    and equal(case["actions"], ["prepare"])
++                    and equal(case["presentations"], []) and case["finished"] is False,
++                    "The initial admitted preparation request changed or was replayed after progress")
++            return
+         require(equal(identity, case["identity"]) and str(directory) == case["directory"]
+                 and request.get("attemptID") == case["inputs"]["value"]["attemptID"]
+                 and request.get("sourceSHA") == case["inputs"]["value"]["sourceSHA"],
+@@ -638,6 +668,7 @@
+         target.mkdir(exist_ok=False)
+         artifacts = widget.retain_ui_artifacts(directory, target, "activity-lifecycle-prepared")
+         case = {"kind": "liveActivityLifecycle", "identity": identity, "directory": str(directory),
++                "preparedRequest": copy.deepcopy(request),
+                 "inputs": inputs, "roots": roots, "package": package, "process": process,
+                 "owner": owner, "journal": journal, "journalDocument": document,
+                 "operations": [copy.deepcopy(request["operation"])], "actions": ["prepare"],
+--- a/Scripts/CI/Tests/test_liveactivity_lifecycle.py
++++ b/Scripts/CI/Tests/test_liveactivity_lifecycle.py
+@@ -4,6 +4,7 @@
+ The two actual authored fixtures and original System10 are never rewritten here.
+ """
+ import copy
++from contextlib import ExitStack
+ from datetime import datetime, timezone
+ import json
+ from pathlib import Path
+@@ -354,5 +355,300 @@
+                     observation.private_journal({"data": data}, {"identity": {}}, req)
+ 
+ 
++class LiveActivityPreparedReplayTests(unittest.TestCase):
++    def admitted_prepare(self, root, engine):
++        req = request(engine)
++        req.pop("attemptID")
++        req.pop("sourceSHA")
++        req.update(phase="activity-lifecycle-prepared", operation=tap("prepare", 1),
++                   observedAt=stamp(START + 4),
++                   constructedTypeWitness={"integer": 1, "floating": 1.0,
++                                           "boolean": True, "values": [1, 1.0, True]})
++        directory, evidence = root / "exchange", root / "evidence"
++        directory.mkdir()
++        evidence.mkdir()
++        roots = {key: root / key for key in ("app", "data", "group")}
++        inputs = {"value": {"engine": engine, "createdAt": START / 1000 - 1,
++                            "attemptID": RUN, "sourceSHA": "a" * 40,
++                            "deviceAdmission": {"scope": "CONSTRUCTED_READER_CONTROL"}}}
++        package = {"identity": {"packageID": "owned-package", "generation": 1},
++                   "record": {"sourceDigest": "b" * 64}}
++        context = {"args": type("Args", (), {"device": "constructed-device",
++                    "bundle_id": "com.itorah.hanlinminiapps"})(),
++                   "request": req, "directory": directory, "evidence": evidence,
++                   "roots": roots, "inputs": inputs, "package": package,
++                   "process": {"pid": 42}, "owner": {"scope": "CONSTRUCTED_READER_CONTROL"},
++                   "document": {"path": str(root / "private-journal.json"),
++                                "value": prepared(engine)}, "seen": {}}
++        counts = self.observe_materialized(context, req, context["document"])
++        self.assertEqual(counts, {"roots": 1, "inputs": 1, "code": 1, "process": 1,
++                                 "package": 1, "journal": 1, "owner": 1, "artifacts": 1,
++                                 "responses": 1})
++        identity = json.loads((directory / "identity.json").read_text())
++        self.assertEqual(identity["status"], "READY")
++        self.assertEqual(identity["ordinal"], 1)
++        self.assertEqual(identity["attemptID"], RUN)
++        self.assertEqual(identity["sourceSHA"], "a" * 40)
++        self.assertEqual((directory / "identity.json").read_bytes(),
++                         (evidence / RUN / "identity.json").read_bytes())
++        return context
++
++    def observe_materialized(self, context, req, document):
++        # OS/source readers are explicit constructed boundaries. The real
++        # observe_case, request/journal validators and two-file response writer run.
++        with ExitStack() as stack:
++            mocks = {}
++            for name, target, attribute, value in (
++                ("roots", observation.shared, "product_roots", context["roots"]),
++                ("inputs", observation, "load_inputs", context["inputs"]),
++                ("code", observation.widget, "current_code", None),
++                ("process", observation.products, "process_observation", context["process"]),
++                ("package", observation, "current_package", context["package"]),
++                ("journal", observation, "private_journal", document),
++                ("owner", observation, "native_owner", context["owner"]),
++                ("artifacts", observation.widget, "retain_ui_artifacts",
++                 {"scope": "CONSTRUCTED_READER_CONTROL"}),
++            ):
++                mocks[name] = stack.enter_context(patch.object(target, attribute, return_value=value))
++            mocks["responses"] = stack.enter_context(patch.object(
++                observation.widget, "retain_response", wraps=observation.widget.retain_response))
++            stack.enter_context(patch.object(observation.time, "time", return_value=NOW))
++            observation.observe_case(context["args"], req, context["directory"],
++                                     context["evidence"], context["seen"])
++            return {name: mock.call_count for name, mock in mocks.items()}
++
++    def test_same_initial_prepare_replay_has_no_second_reads_response_or_credit(self):
++        for engine in ("expo", "nativescript"):
++            with self.subTest(engine=engine), tempfile.TemporaryDirectory() as temporary:
++                context = self.admitted_prepare(Path(temporary), engine)
++                req, seen = context["request"], context["seen"]
++                first_request = copy.deepcopy(req)
++                before = copy.deepcopy(seen)
++                original_files = {path: path.read_bytes() for path in (
++                    context["directory"] / "identity.json",
++                    context["evidence"] / RUN / "identity.json")}
++                self.assertNotIn("attemptID", req)
++                self.assertNotIn("sourceSHA", req)
++                self.assertIsNot(seen[RUN]["preparedRequest"], req)
++                self.assertIsNot(seen[RUN]["preparedRequest"]["operation"], req["operation"])
++                with patch.object(observation.shared, "product_roots",
++                                  side_effect=AssertionError("Replay must not read native roots")) as no_io, \
++                     patch.object(observation.widget, "retain_response",
++                                  wraps=observation.widget.retain_response) as no_response:
++                    observation.observe_case(context["args"], json.loads(json.dumps(req)),
++                                             context["directory"], context["evidence"], seen)
++                    no_io.assert_not_called()
++                    no_response.assert_not_called()
++                self.assertEqual(seen, before)
++                self.assertEqual(len(seen[RUN]["operations"]), 1)
++                self.assertEqual(seen[RUN]["actions"], ["prepare"])
++                self.assertFalse(seen[RUN]["finished"])
++                for path, data in original_files.items():
++                    self.assertEqual(path.read_bytes(), data)
++                req["operation"]["beganUptime"] += 1
++                self.assertTrue(observation.equal(seen[RUN]["preparedRequest"], first_request))
++
++    def test_prepare_replay_rejects_changed_fields_directory_and_json_types(self):
++        defects = ("owner", "directory", "operation", "timestamp", "attempt-added",
++                   "source-added", "field-added", "field-removed", "nested-boolean",
++                   "nested-integer", "nested-floating", "nested-array", "operation-number")
++        typed = {"nested-boolean", "nested-integer", "nested-floating",
++                 "nested-array", "operation-number"}
++        for engine in ("expo", "nativescript"):
++            with self.subTest(engine=engine), tempfile.TemporaryDirectory() as temporary:
++                context = self.admitted_prepare(Path(temporary), engine)
++                req, seen = context["request"], context["seen"]
++                before = copy.deepcopy(seen)
++                for defect in defects:
++                    changed, directory = copy.deepcopy(req), context["directory"]
++                    if defect == "owner":
++                        changed["ownerProcessID"] += 1
++                    elif defect == "directory":
++                        directory = directory.parent / "another-exchange"
++                    elif defect == "operation":
++                        changed["operation"]["name"] = "start-a"
++                    elif defect == "timestamp":
++                        changed["observedAt"] = stamp(START + 5)
++                    elif defect == "attempt-added":
++                        changed["attemptID"] = RUN
++                    elif defect == "source-added":
++                        changed["sourceSHA"] = "a" * 40
++                    elif defect == "field-added":
++                        changed["anotherField"] = None
++                    elif defect == "field-removed":
++                        changed.pop("observedAt")
++                    elif defect == "nested-boolean":
++                        changed["constructedTypeWitness"]["boolean"] = 1
++                    elif defect == "nested-integer":
++                        changed["constructedTypeWitness"]["integer"] = 1.0
++                    elif defect == "nested-floating":
++                        changed["constructedTypeWitness"]["floating"] = 1
++                    elif defect == "nested-array":
++                        changed["constructedTypeWitness"]["values"][2] = 1
++                    else:
++                        changed["operation"]["beganUptime"] = int(changed["operation"]["beganUptime"])
++                    if defect in typed:
++                        self.assertEqual(changed, req)  # Ordinary dict equality is insufficient.
++                        self.assertFalse(observation.equal(changed, req))
++                    with self.subTest(defect=defect), \
++                         patch.object(observation.shared, "product_roots") as no_io, \
++                         patch.object(observation.widget, "retain_response") as no_response:
++                        with self.assertRaises(observation.shared.ObservationError):
++                            observation.observe_case(context["args"], changed, directory,
++                                                     context["evidence"], seen)
++                        no_io.assert_not_called()
++                        no_response.assert_not_called()
++                    self.assertEqual(seen, before)
++
++    def test_prepare_replay_rejects_progress_presentations_finish_and_phase_regression(self):
++        for engine in ("expo", "nativescript"):
++            with self.subTest(engine=engine), tempfile.TemporaryDirectory() as temporary:
++                context = self.admitted_prepare(Path(temporary), engine)
++                req, seen = context["request"], context["seen"]
++                initial = copy.deepcopy(seen[RUN])
++                later = copy.deepcopy(req)
++                later.update(phase="activity-lifecycle-operation", operation=tap("start-a", 2),
++                             attemptID=RUN, sourceSHA="a" * 40)
++                document = {"path": context["document"]["path"],
++                            "value": start(context["document"]["value"], "A", "real-A")}
++                counts = self.observe_materialized(context, later, document)
++                self.assertEqual(counts["inputs"], 0)
++                self.assertEqual(counts["responses"], 1)
++                self.assertEqual(seen[RUN]["actions"], ["prepare", "start-a"])
++                self.assertEqual(len(seen[RUN]["operations"]), 2)
++                operation = json.loads((context["directory"] / "operation-2.json").read_text())
++                self.assertEqual(operation["ordinal"], 2)
++                self.assertEqual(operation["status"], "READY")
++                advanced = copy.deepcopy(seen[RUN])
++                cases = [("real-start", advanced)]
++                for name, key, value in (
++                    ("presentation", "presentations", [{"index": 0}]),
++                    ("finished", "finished", True),
++                    ("changed-actions", "actions", ["prepare", "start-a"]),
++                    ("empty-operations", "operations", []),
++                    ("wrong-empty-type", "presentations", {}),
++                ):
++                    changed = copy.deepcopy(initial)
++                    changed[key] = value
++                    cases.append((name, changed))
++                for name, state in cases:
++                    seen[RUN] = state
++                    before = copy.deepcopy(state)
++                    with self.subTest(state=name), \
++                         patch.object(observation.shared, "product_roots") as no_io, \
++                         patch.object(observation.widget, "retain_response") as no_response:
++                        with self.assertRaises(observation.shared.ObservationError):
++                            observation.observe_case(context["args"], req, context["directory"],
++                                                     context["evidence"], seen)
++                        no_io.assert_not_called()
++                        no_response.assert_not_called()
++                    self.assertEqual(seen[RUN], before)
++
++    def test_later_operation_still_requires_exact_admitted_attempt_and_source(self):
++        for engine in ("expo", "nativescript"):
++            with self.subTest(engine=engine), tempfile.TemporaryDirectory() as temporary:
++                context = self.admitted_prepare(Path(temporary), engine)
++                before = copy.deepcopy(context["seen"])
++                for key in ("attemptID", "sourceSHA"):
++                    for missing in (True, False):
++                        req = copy.deepcopy(context["request"])
++                        req.update(phase="activity-lifecycle-operation", operation=tap("start-a", 2),
++                                   attemptID=RUN, sourceSHA="a" * 40)
++                        if missing:
++                            req.pop(key)
++                        else:
++                            req[key] = "foreign"
++                        with self.subTest(key=key, missing=missing), \
++                             patch.object(observation.shared, "product_roots") as no_io, \
++                             patch.object(observation.widget, "retain_response") as no_response:
++                            with self.assertRaises(observation.shared.ObservationError):
++                                observation.observe_case(context["args"], req, context["directory"],
++                                                         context["evidence"], context["seen"])
++                            no_io.assert_not_called()
++                            no_response.assert_not_called()
++                        self.assertEqual(context["seen"], before)
++
++
++
++
++# Full immutable compact-a AX from original run46328796245; control input only.
++ACTUAL_COMPACT_SYSTEM_AX = "Attributes: Application, 0x113608000, pid: 44071, label: ' '\nElement subtree:\n →Application, 0x113608000, pid: 44071, label: ' '\n    Window, 0x11360abc0, {{0.0, 0.0}, {402.0, 874.0}}\n      Other, 0x11360ad00, {{0.0, 0.0}, {402.0, 874.0}}\n        Other, 0x11360af80, {{0.0, 0.0}, {402.0, 874.0}}\n          Other, 0x11360b200, {{0.0, 0.0}, {402.0, 100.0}}\n        Other, 0x11360b340, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Home screen icons'\n          Other, 0x11360b480, {{0.0, 0.0}, {402.0, 874.0}}\n            Other, 0x11360b5c0, {{0.0, 0.0}, {402.0, 874.0}}\n              Other, 0x11360ae40, {{402.0, 0.0}, {402.0, 874.0}}\n              Icon, 0x111a13d40, {{0.0, 0.0}, {0.0, 0.0}}\n                Icon, 0x111a13700, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'Maps', label: 'Maps'\n                Icon, 0x111a10c80, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'Calendar', label: 'Calendar'\n                Icon, 0x111a12580, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'Calendar', label: 'Calendar', value: Monday, November 30\n                Icon, 0x111a13ac0, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'Photos', label: 'Photos'\n                Icon, 0x111a13c00, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'Maps', label: 'Maps'\n                Icon, 0x111a12440, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'News', label: 'News'\n                Icon, 0x111a10000, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'Health', label: 'Health'\n                Icon, 0x111a10b40, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'Wallet', label: 'Wallet'\n                Icon, 0x111a11f40, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'Siri', label: 'Siri'\n                Icon, 0x111a10780, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'Settings', label: 'Settings'\n              Icon, 0x111a135c0, {{0.0, 0.0}, {0.0, 0.0}}\n                Icon, 0x111a13980, {{28.3, 88.0}, {68.0, 90.7}}, identifier: 'Fitness', label: 'Fitness'\n                  Other, 0x111a10280, {{30.3, 90.0}, {64.0, 78.0}}\n                    Other, 0x111a108c0, {{30.3, 90.0}, {64.0, 64.0}}\n                      Other, 0x111a13480, {{30.3, 90.0}, {64.0, 64.0}}\n                        Other, 0x111a11040, {{30.3, 90.0}, {64.0, 64.0}}\n                    Other, 0x108be0000, {{33.3, 157.0}, {57.7, 19.7}}, identifier: 'label-view'\n                      Other, 0x11362f700, {{33.3, 157.0}, {57.7, 19.7}}\n                        Other, 0x11362c3c0, {{33.3, 157.0}, {57.7, 19.7}}\n                          Image, 0x11362c500, {{0.8, 122.4}, {123.7, 87.7}}\n                          Image, 0x11362c640, {{33.3, 157.0}, {57.7, 19.7}}\n                Icon, 0x11362c780, {{120.7, 88.0}, {68.0, 90.7}}, identifier: 'Watch', label: 'Watch'\n                  Other, 0x11362c8c0, {{122.7, 90.0}, {64.0, 78.0}}\n                    Other, 0x11362c000, {{122.7, 90.0}, {64.0, 64.0}}\n                      Other, 0x11362c140, {{122.7, 90.0}, {64.0, 64.0}}\n                        Other, 0x11362c280, {{122.7, 90.0}, {64.0, 64.0}}\n                    Other, 0x107860500, {{128.3, 157.0}, {52.3, 19.7}}, identifier: 'label-view'\n                      Other, 0x107861040, {{128.3, 157.0}, {52.3, 19.7}}\n                        Other, 0x107861400, {{128.3, 157.0}, {52.3, 19.7}}\n                          Image, 0x107861180, {{95.8, 122.4}, {118.3, 87.7}}\n                          Image, 0x107861540, {{128.3, 157.0}, {52.3, 19.7}}\n                Icon, 0x107862080, {{206.7, 88.0}, {81.3, 90.7}}, identifier: 'Reminders', label: 'Reminders'\n                  Other, 0x1078621c0, {{215.7, 90.0}, {64.0, 78.0}}\n                    Other, 0x107862440, {{215.7, 90.0}, {64.0, 64.0}}\n                      Other, 0x107860b40, {{215.7, 90.0}, {64.0, 64.0}}\n                        Other, 0x107863700, {{215.7, 90.0}, {64.0, 64.0}}\n                    Other, 0x107862300, {{208.7, 157.0}, {77.3, 19.7}}, identifier: 'label-view'\n                      Other, 0x107861900, {{208.7, 157.0}, {77.3, 19.7}}\n                        Other, 0x107861a40, {{208.7, 157.0}, {77.3, 19.7}}\n                          Image, 0x107862f80, {{176.2, 122.4}, {143.3, 87.7}}\n                          Image, 0x107862bc0, {{208.7, 157.0}, {77.3, 19.7}}\n                Icon, 0x1078626c0, {{306.0, 88.0}, {68.0, 90.7}}, identifier: 'Files', label: 'Files'\n                  Other, 0x107862580, {{308.0, 90.0}, {64.0, 78.0}}\n                    Other, 0x107862d00, {{308.0, 90.0}, {64.0, 64.0}}\n                      Other, 0x107863200, {{308.0, 90.0}, {64.0, 64.0}}\n                        Other, 0x107862a80, {{308.0, 90.0}, {64.0, 64.0}}\n                    Other, 0x107863ac0, {{318.3, 157.0}, {42.7, 19.7}}, identifier: 'label-view'\n                      Other, 0x1135d9400, {{318.3, 157.0}, {42.7, 19.7}}\n                        Other, 0x1135d97c0, {{318.3, 157.0}, {42.7, 19.7}}\n                          Image, 0x1135d9f40, {{285.8, 122.4}, {108.7, 87.7}}\n                          Image, 0x1135da080, {{318.3, 157.0}, {42.7, 19.7}}\n                Icon, 0x1135da1c0, {{28.3, 188.3}, {68.0, 90.7}}, identifier: 'Preview', label: 'Preview'\n                  Other, 0x1135da300, {{30.3, 190.3}, {64.0, 78.0}}\n                    Other, 0x1135d9e00, {{30.3, 190.3}, {64.0, 64.0}}\n                      Other, 0x1135d8000, {{30.3, 190.3}, {64.0, 64.0}}\n                        Other, 0x1135d8140, {{30.3, 190.3}, {64.0, 64.0}}\n                    Other, 0x1135da440, {{31.3, 257.3}, {61.3, 19.7}}, identifier: 'label-view'\n                      Other, 0x1135d9900, {{31.3, 257.3}, {61.3, 19.7}}\n                        Other, 0x1135d9a40, {{31.3, 257.3}, {61.3, 19.7}}\n                          Image, 0x1135d9b80, {{-1.2, 222.7}, {127.3, 87.7}}\n                          Image, 0x1135d9cc0, {{31.3, 257.3}, {61.3, 19.7}}\n                Icon, 0x113644000, {{120.7, 188.3}, {68.0, 90.7}}, identifier: 'Utilities', label: 'Utilities folder', value: 2 apps\n                  Icon, 0x113644140, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'Passwords', label: 'Passwords'\n                  Icon, 0x113644280, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'Shortcuts', label: 'Shortcuts'\n                Icon, 0x1136443c0, {{211.3, 188.3}, {72.3, 90.7}}, identifier: 'Contacts', label: 'Contacts'\n                  Other, 0x113644500, {{215.7, 190.3}, {64.0, 78.0}}\n                    Other, 0x113644640, {{215.7, 190.3}, {64.0, 64.0}}\n                      Other, 0x113644780, {{215.7, 190.3}, {64.0, 64.0}}\n                        Other, 0x1136448c0, {{215.7, 190.3}, {64.0, 64.0}}\n                    Other, 0x113644a00, {{213.3, 257.3}, {68.3, 19.7}}, identifier: 'label-view'\n                      Other, 0x113644b40, {{213.3, 257.3}, {68.3, 19.7}}\n                        Other, 0x113644c80, {{213.3, 257.3}, {68.3, 19.7}}\n                          Image, 0x113644dc0, {{180.8, 222.7}, {134.3, 87.7}}\n                          Image, 0x113644f00, {{213.3, 257.3}, {68.3, 19.7}}\n                Icon, 0x113645040, {{304.0, 188.3}, {71.7, 90.7}}, identifier: 'Hanlin AI', label: 'Hanlin AI'\n                  Other, 0x113645180, {{308.0, 190.3}, {64.0, 78.0}}\n                    Other, 0x1136452c0, {{308.0, 190.3}, {64.0, 64.0}}\n                      Other, 0x113645400, {{308.0, 190.3}, {64.0, 64.0}}\n                        Other, 0x113645540, {{308.0, 190.3}, {64.0, 64.0}}\n                    Other, 0x113645680, {{306.0, 257.3}, {67.7, 19.7}}, identifier: 'label-view'\n                      Other, 0x1136457c0, {{306.0, 257.3}, {67.7, 19.7}}\n                        Other, 0x113645900, {{306.0, 257.3}, {67.7, 19.7}}\n                          Image, 0x113645a40, {{273.2, 222.7}, {134.0, 87.7}}\n                          Image, 0x113645b80, {{306.0, 257.3}, {67.7, 19.7}}\n                Icon, 0x113645cc0, {{9.7, 288.7}, {105.0, 94.0}}, identifier: 'Hanlin MiniApps', label: 'Hanlin MiniApps'\n                  Other, 0x113645e00, {{30.3, 290.7}, {64.0, 78.0}}\n                    Other, 0x113645f40, {{30.3, 290.7}, {64.0, 64.0}}\n                      Other, 0x113646080, {{30.3, 290.7}, {64.0, 64.0}}\n                        Other, 0x1136461c0, {{30.3, 290.7}, {64.0, 64.0}}\n                    Other, 0x113646300, {{11.7, 354.7}, {101.0, 26.0}}, identifier: 'label-view'\n                      Other, 0x113646440, {{11.7, 354.7}, {101.0, 26.0}}\n                        Other, 0x113646580, {{11.7, 354.7}, {101.0, 26.0}}\n                          Image, 0x1136466c0, {{-21.0, 319.9}, {167.0, 94.0}}\n                          Image, 0x113646800, {{11.7, 354.7}, {101.0, 26.0}}\n                Icon, 0x113646940, {{102.3, 288.7}, {105.0, 94.0}}, identifier: 'AI_HLYUITests-Runner', label: 'AI_HLYUITests-Runner'\n                  Other, 0x113646a80, {{122.7, 290.7}, {64.0, 78.0}}\n                    Other, 0x113646bc0, {{122.7, 290.7}, {64.0, 64.0}}\n                      Other, 0x113646d00, {{122.7, 290.7}, {64.0, 64.0}}\n                        Other, 0x113646e40, {{122.7, 290.7}, {64.0, 64.0}}\n                    Other, 0x113646f80, {{104.3, 354.7}, {101.0, 26.0}}, identifier: 'label-view'\n                      Other, 0x1136470c0, {{104.3, 354.7}, {101.0, 26.0}}\n                        Other, 0x113647200, {{104.3, 354.7}, {101.0, 26.0}}\n                          Image, 0x113647340, {{71.3, 319.9}, {167.0, 94.0}}\n                          Image, 0x113647480, {{104.3, 354.7}, {101.0, 26.0}}\n              Other, 0x1136475c0, {{162.0, 703.7}, {78.0, 30.0}}, identifier: 'spotlight-pill', label: 'Search', value: Page 2 of 2\n                PageIndicator, 0x113647700, {{162.0, 703.7}, {78.0, 35.0}}, identifier: 'Page control', value: Page 2 of 2\n                Other, 0x113647840, {{162.0, 703.7}, {78.0, 30.0}}, identifier: 'spotlight-pill'\n                  Other, 0x113647980, {{162.0, 703.7}, {78.0, 30.0}}\n                    Image, 0x113647ac0, {{173.7, 713.0}, {11.3, 10.7}}, identifier: 'magnifyingglass', label: 'Search'\n                    StaticText, 0x113647c00, {{188.0, 711.3}, {40.3, 14.3}}, label: 'Search'\n              Other, 0x113647d40, {{0.0, 753.7}, {402.0, 120.3}}\n                Other, 0x113647e80, {{17.0, 753.7}, {368.0, 103.3}}\n                  Other, 0x113648000, {{0.0, 753.7}, {402.0, 103.3}}, label: 'Dock'\n                    Other, 0x113648140, {{0.0, 753.7}, {402.0, 103.3}}\n                    Icon, 0x113648280, {{123.0, 771.3}, {68.0, 68.0}}, identifier: 'Safari', label: 'Safari'\n                      Other, 0x1136483c0, {{125.0, 773.3}, {64.0, 64.0}}\n                        Other, 0x113648500, {{125.0, 773.3}, {64.0, 64.0}}\n                          Other, 0x113648640, {{125.0, 773.3}, {64.0, 64.0}}\n                            Other, 0x113648780, {{125.0, 773.3}, {64.0, 64.0}}\n                    Icon, 0x1136488c0, {{211.0, 771.3}, {68.0, 68.0}}, identifier: 'Messages', label: 'Messages'\n                      Other, 0x113648a00, {{213.0, 773.3}, {64.0, 64.0}}\n                        Other, 0x113648b40, {{213.0, 773.3}, {64.0, 64.0}}\n                          Other, 0x113648c80, {{213.0, 773.3}, {64.0, 64.0}}\n                            Other, 0x113648dc0, {{213.0, 773.3}, {64.0, 64.0}}\n          Other, 0x113648f00, {{0.0, 0.0}, {402.0, 874.0}}\n            Other, 0x113649040, {{0.0, 0.0}, {402.0, 874.0}}\n              Other, 0x113649180, {{0.0, 0.0}, {402.0, 874.0}}\n                Other, 0x1136492c0, {{0.0, 0.0}, {402.0, 874.0}}\n                  Other, 0x113649400, {{0.0, 0.0}, {402.0, 874.0}}\n                    Other, 0x113649540, {{0.0, 0.0}, {402.0, 874.0}}\n                Other, 0x113649680, {{0.0, 0.0}, {402.0, 874.0}}\n                  Other, 0x1136497c0, {{0.0, 0.0}, {402.0, 874.0}}\n            Other, 0x113649900, {{0.0, 0.0}, {402.0, 874.0}}\n              Other, 0x113649a40, {{0.0, 0.0}, {402.0, 874.0}}\n                Other, 0x113649b80, {{0.0, 0.0}, {402.0, 874.0}}\n                  Other, 0x113649cc0, {{0.0, 0.0}, {402.0, 874.0}}\n                    Other, 0x113649e00, {{0.0, 0.0}, {402.0, 874.0}}\n                Other, 0x113649f40, {{0.0, 0.0}, {402.0, 874.0}}\n                  Other, 0x11364a080, {{0.0, 0.0}, {402.0, 874.0}}\n            Other, 0x11364a1c0, {{0.0, 0.0}, {402.0, 874.0}}\n              Other, 0x11364a300, {{0.0, 0.0}, {402.0, 874.0}}\n                Other, 0x11364a440, {{0.0, 0.0}, {402.0, 874.0}}\n                  Other, 0x11364a580, {{0.0, 0.0}, {402.0, 874.0}}\n                    Other, 0x11364a6c0, {{0.0, 0.0}, {402.0, 874.0}}\n                Other, 0x11364a800, {{0.0, 0.0}, {402.0, 874.0}}\n                  Other, 0x11364a940, {{0.0, 0.0}, {402.0, 874.0}}\n        Other, 0x11364aa80, {{0.0, 0.0}, {402.0, 874.0}}\n    Window, 0x11364abc0, {{0.0, 0.0}, {402.0, 874.0}}\n      Other, 0x11364ad00, {{0.0, 0.0}, {402.0, 874.0}}\n        Other, 0x11364ae40, {{0.0, 0.0}, {402.0, 874.0}}\n          Other, 0x11364af80, {{0.0, 0.0}, {402.0, 874.0}}\n          Other, 0x11364b0c0, {{0.0, 0.0}, {402.0, 874.0}}\n          Other, 0x11364b200, {{138.3, 14.0}, {125.3, 36.7}}\n            Other, 0x11364b340, {{138.3, 14.0}, {125.3, 36.7}}\n    Window, 0x11364b480, {{0.0, 0.0}, {402.0, 874.0}}\n      Other, 0x11364b5c0, {{0.0, 0.0}, {402.0, 874.0}}\n        Other, 0x11364b700, {{0.0, 0.0}, {402.0, 874.0}}\n          Other, 0x11364b840, {{0.0, 0.0}, {402.0, 874.0}}\n            Other, 0x11364b980, {{36.7, 14.0}, {328.7, 36.7}}\n              Other, 0x11364bac0, {{35.0, 12.3}, {332.0, 40.0}}\n              Other, 0x11364bc00, {{36.7, 14.0}, {328.7, 36.7}}\n              Other, 0x11364bd40, {{36.7, 14.0}, {328.7, 36.7}}\n                Other, 0x11364be80, {{36.7, 14.0}, {328.7, 36.7}}\n              Other, 0x11364c000, {{37.7, 15.0}, {326.7, 34.7}}\n          Other, 0x11364c140, {{0.0, 0.0}, {402.0, 874.0}}\n            Other, 0x11364c280, {{36.7, 14.0}, {328.7, 36.7}}\n              Other, 0x11364c3c0, {{37.3, 14.7}, {327.3, 35.3}}\n            Other, 0x11364c500, {{138.3, 14.0}, {125.3, 36.7}}\n              Other, 0x11364c640, {{138.3, 14.0}, {125.3, 36.7}}\n          Other, 0x11364c780, {{0.0, 0.0}, {402.0, 874.0}}\n            Other, 0x11364c8c0, {{36.7, 14.0}, {328.7, 36.7}}, identifier: 'jindo-container-view:1,client-identifier:com.apple.chrono.WidgetRenderer-Activities,element-identifier:activity:31109C43-9E81-4FAB-AC31-7CBE48445A9F:0x116c8b180'\n              Other, 0x11364ca00, {{0.0, 10.0}, {402.0, 52.0}}\n              Other, 0x11364cb40, {{36.7, 14.0}, {328.7, 36.7}}\n                Other, 0x11364cc80, {{36.7, 14.0}, {328.7, 36.7}}\n                  Other, 0x11364cdc0, {{36.7, 14.0}, {328.7, 36.7}}\n                    Other, 0x11364cf00, {{36.7, 14.0}, {328.7, 36.7}}\n                      Other, 0x11364d040, {{36.7, 14.0}, {328.7, 36.7}}, identifier: 'regular.view', label: 'LA|3fdf2949-c82a-4feb-9827-19a530e08258|A|compact-leading|R0, LA|3fdf2949-c82a-4feb-9827-19a530e08258|A|compact-trailing|R0'\n                        Other, 0x11364d180, {{36.7, 14.0}, {328.7, 36.7}}\n                          Other, 0x11364d2c0, {{14.0, 14.0}, {374.0, 160.0}}\n                            Other, 0x11364d400, {{14.0, 14.0}, {374.0, 160.0}}\n                              Other, 0x11364d540, {{14.0, 14.0}, {374.0, 160.0}}\n                                Other, 0x11364d680, {{14.0, 14.0}, {374.0, 160.0}}\n                                  Other, 0x11364d7c0, {{36.7, 14.0}, {328.7, 36.7}}\n                                    Other, 0x11364d900, {{36.7, 14.0}, {101.7, 36.7}}\n                                      Other, 0x11364da40, {{36.7, 14.0}, {101.7, 36.7}}\n                                        Other, 0x11364db80, {{36.7, 14.0}, {101.7, 36.7}}\n                                          Other, 0x11364dcc0, {{22.7, -0.0}, {101.7, 36.7}}\n                                            StaticText, 0x11364de00, {{43.7, 24.7}, {90.3, 15.7}}, label: 'LA|3fdf2949-c82a-4feb-9827-19a530e08258|A|compact-leading|R0'\n                                    Other, 0x11364df40, {{263.7, 14.0}, {101.7, 36.7}}\n                                      Other, 0x11364e080, {{263.7, 14.0}, {101.7, 36.7}}\n                                        Other, 0x11364e1c0, {{263.7, 14.0}, {101.7, 36.7}}\n                                          Other, 0x11364e300, {{249.7, -0.0}, {101.7, 36.7}}\n                                            StaticText, 0x11364e440, {{268.0, 24.7}, {90.3, 15.7}}, label: 'LA|3fdf2949-c82a-4feb-9827-19a530e08258|A|compact-trailing|R0'\n                        Other, 0x11364e580, {{36.7, 14.0}, {101.7, 36.7}}\n                          Other, 0x11364e6c0, {{36.7, 14.0}, {101.7, 36.7}}\n                            Other, 0x11364e800, {{36.7, 14.0}, {101.7, 36.7}}\n                        Other, 0x11364e940, {{36.7, 14.0}, {101.7, 36.7}}\n                          Other, 0x11364ea80, {{36.7, 14.0}, {101.7, 36.7}}\n                            Other, 0x11364ebc0, {{36.7, 14.0}, {101.7, 36.7}}\n                        Other, 0x11364ed00, {{263.7, 14.0}, {101.7, 36.7}}\n                          Other, 0x11364ee40, {{263.7, 14.0}, {101.7, 36.7}}\n                            Other, 0x11364ef80, {{263.7, 14.0}, {101.7, 36.7}}\n                Other, 0x11364f0c0, {{36.7, 14.0}, {328.7, 36.7}}\n          Other, 0x11364f200, {{218.0, 28.0}, {9.0, 9.0}}\n    Window, 0x11364f340, {{0.0, 0.0}, {402.0, 874.0}}\n      Other, 0x11364f480, {{0.0, 0.0}, {402.0, 874.0}}\n        Other, 0x11364f5c0, {{0.0, 0.0}, {402.0, 874.0}}\n        Other, 0x11364f700, {{0.0, 0.0}, {402.0, 874.0}}\n        Other, 0x11364f840, {{0.0, 0.0}, {402.0, 874.0}}\n    Window, 0x11364f980, {{0.0, 0.0}, {402.0, 874.0}}\n      Other, 0x11364fac0, {{0.0, 0.0}, {402.0, 874.0}}\n    Window, 0x11364fc00, {{0.0, 0.0}, {402.0, 874.0}}\n      Other, 0x11364fd40, {{0.0, 0.0}, {402.0, 874.0}}\n        Other, 0x11364fe80, {{0.0, 0.0}, {402.0, 874.0}}\n        Other, 0x113654000, {{0.0, 546.0}, {402.0, 328.0}}\n          Other, 0x113654140, {{0.0, 546.0}, {402.0, 328.0}}, identifier: 'inputView'\n    Window, 0x113654280, {{0.0, 0.0}, {402.0, 874.0}}\n      Other, 0x1136543c0, {{0.0, 0.0}, {402.0, 874.0}}\n        Other, 0x113654500, {{0.0, 0.0}, {402.0, 874.0}}\n        Other, 0x113654640, {{0.0, 546.0}, {402.0, 328.0}}\n          Other, 0x113654780, {{0.0, 546.0}, {402.0, 328.0}}, identifier: 'inputView'\n    Window, 0x1136548c0, {{0.0, 0.0}, {134.0, 291.3}}\n      Other, 0x113654a00, {{0.0, 0.0}, {134.0, 291.3}}\n        Other, 0x113654b40, {{0.0, 0.0}, {134.0, 291.3}}\n        Other, 0x113654c80, {{0.0, 182.0}, {134.0, 109.3}}\n          Other, 0x113654dc0, {{0.0, 182.0}, {134.0, 109.3}}, identifier: 'inputView'\n    Window, 0x113654f00, {{0.0, 0.0}, {402.0, 874.0}}\n      Other, 0x113655040, {{0.0, 0.0}, {402.0, 874.0}}\n        Other, 0x113655180, {{0.0, 0.0}, {402.0, 874.0}}\n    Window (Main), 0x1136552c0, {{0.0, 0.0}, {402.0, 874.0}}\n      Other, 0x113655400, {{138.3, 14.0}, {125.3, 36.7}}\n    Window, 0x113655540, {{0.0, 0.0}, {402.0, 874.0}}\n      StatusBar, 0x113655680, {{0.0, 0.0}, {402.0, 54.0}}\n        Other, 0x1136557c0, {{0.0, 0.0}, {402.0, 54.0}}\n          Other, 0x113655900, {{0.0, 0.0}, {402.0, 54.0}}\n    Window, 0x113655a40, {{0.0, 0.0}, {402.0, 874.0}}\n      Other, 0x113655b80, {{0.0, 0.0}, {402.0, 874.0}}\n    Window, 0x113655cc0, {{0.0, 0.0}, {402.0, 874.0}}\n      Other, 0x113655e00, {{0.0, 0.0}, {402.0, 874.0}}\nPath to element:\n →Application, 0x113608000, pid: 44071, label: ' '\nQuery chain:\n →Find: Application 'com.apple.springboard'\n  Output: {\n    Application, 0x113655f40, pid: 44071, label: ' '\n  }\n"
++
++
++class RetainedSystemApplicationIdentityControls(unittest.TestCase):
++    def test_actual_blank_label_binds_exact_bundle_query_and_pid(self):
++        self.assertNotIn("SpringBoard", ACTUAL_COMPACT_SYSTEM_AX)
++        self.assertEqual(observation.retained_system_application_pid(ACTUAL_COMPACT_SYSTEM_AX), 44071)
++
++    def test_wrong_bundle_and_springboard_label_substrings_do_not_pass(self):
++        for bundle in ("com.itorah.hanlinminiapps", "com.apple.SpringBoard",
++                       "prefix.com.apple.springboard", "com.apple.springboard.other"):
++            wrong = ACTUAL_COMPACT_SYSTEM_AX.replace(
++                "→Find: Application 'com.apple.springboard'", "→Find: Application '" + bundle + "'")
++            wrong = wrong.replace("label: ' '", "label: 'SpringBoard'")
++            with self.subTest(bundle=bundle), self.assertRaises(observation.shared.ObservationError):
++                observation.retained_system_application_pid(wrong)
++
++    def test_header_path_and_query_output_must_have_the_same_positive_pid(self):
++        lines = ACTUAL_COMPACT_SYSTEM_AX.splitlines()
++        indexes = [0, lines.index("Path to element:") + 1, lines.index("Query chain:") + 3]
++        for index in indexes:
++            changed = list(lines)
++            changed[index] = changed[index].replace("pid: 44071", "pid: 48011")
++            with self.subTest(index=index), self.assertRaises(observation.shared.ObservationError):
++                observation.retained_system_application_pid("\n".join(changed))
++        with self.assertRaises(observation.shared.ObservationError):
++            observation.retained_system_application_pid(ACTUAL_COMPACT_SYSTEM_AX.replace("pid: 44071", "pid: 0"))
++
++    def test_missing_duplicate_or_extra_application_query_rows_are_rejected(self):
++        for changed in (
++            ACTUAL_COMPACT_SYSTEM_AX.replace("Query chain:", "Other query:"),
++            ACTUAL_COMPACT_SYSTEM_AX + "Query chain:\n →Find: Application 'com.apple.springboard'\n",
++            ACTUAL_COMPACT_SYSTEM_AX.replace("  Output: {", "  Output: {\n    Application, 0x123, pid: 44071, label: ' '"),
++            "Application SpringBoard\nStaticText, label: \"Find: Application 'com.apple.springboard'\"",
++        ):
++            with self.subTest(changed=changed[-120:]), self.assertRaises(observation.shared.ObservationError):
++                observation.retained_system_application_pid(changed)
++
++    def test_retain_presentation_uses_actual_identity_and_keeps_marker_guards(self):
++        label = "activity-lifecycle-compact-a"
++        actual_marker = "LA|3fdf2949-c82a-4feb-9827-19a530e08258|A|compact-leading|R0"
++        row = {"attachmentLabel": label, "elements": {actual_marker: {}},
++               "forbiddenSlots": [], "emptyBannerContextWitnesses": [], "screenFrame": [0, 0, 402, 874]}
++        with tempfile.TemporaryDirectory() as temporary:
++            root = Path(temporary)
++            (root / (label + "-accessibility.txt")).write_text(ACTUAL_COMPACT_SYSTEM_AX)
++            (root / (label + ".png")).write_bytes(b"constructed-png-reader-control")
++            with patch.object(observation.widget, "retain_ui_artifacts", return_value={"files": "CONTROL"}), \
++                 patch.object(observation.family, "png_geometry", return_value={"scope": "CONTROL"}):
++                retained = observation.retain_presentation(root, root, row, {"runID": RUN})
++                self.assertEqual(retained["screenshotPixels"], {"scope": "CONTROL"})
++                changed = copy.deepcopy(row)
++                changed["elements"] = {"MISSING-ACTUAL-REGION": {}}
++                with self.assertRaises(observation.shared.ObservationError):
++                    observation.retain_presentation(root, root, changed, {"runID": RUN})
++
++    def test_retain_presentation_keeps_ended_slot_and_empty_context_guards(self):
++        label = "activity-lifecycle-compact-a"
++        req = {"runID": "3fdf2949-c82a-4feb-9827-19a530e08258"}
++        row = {"attachmentLabel": label, "elements": {}, "forbiddenSlots": [],
++               "emptyBannerContextWitnesses": [], "screenFrame": [0, 0, 402, 874]}
++        with tempfile.TemporaryDirectory() as temporary:
++            root = Path(temporary)
++            (root / (label + "-accessibility.txt")).write_text(ACTUAL_COMPACT_SYSTEM_AX)
++            (root / (label + ".png")).write_bytes(b"constructed-png-reader-control")
++            for defect in ("ended-slot", "empty-context"):
++                changed = copy.deepcopy(row)
++                if defect == "ended-slot":
++                    changed["forbiddenSlots"] = ["A"]
++                else:
++                    changed["emptyBannerContextWitnesses"] = [{"label": "MISSING-CONTEXT"}]
++                with self.subTest(defect=defect), \
++                     patch.object(observation.widget, "retain_ui_artifacts", return_value={"files": "CONTROL"}), \
++                     patch.object(observation.family, "png_geometry") as geometry:
++                    with self.assertRaises(observation.shared.ObservationError):
++                        observation.retain_presentation(root, root, changed, req)
++                    geometry.assert_not_called()
++
+ if __name__ == "__main__":
+     unittest.main()

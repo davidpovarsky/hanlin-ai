@@ -1,0 +1,129 @@
+{
+  "allFourProducerTreesExact": true,
+  "identityChanges": [
+    {
+      "afterIdentity": {
+        "mode": "100644",
+        "sha": "33c97321572b2e8921ad55037022570d94614fb1",
+        "type": "blob"
+      },
+      "before": {
+        "authority": "Exact f639 source admission current Git bytes/modes; independently rechecked at concrete preparation",
+        "final": {
+          "gitObject": "c7288c09587df1cbbfd43ebc81e37f2ae1ea08b5",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "path": ".github/workflows/validate-app-split.yml",
+        "retainedActualBytes": 36841,
+        "retainedActualSHA256": "18630ddbc058c19137efcba19231c0b35d96d21109d559100a3cd6b275fb191b",
+        "scopes": [
+          "original-workflow"
+        ]
+      },
+      "path": ".github/workflows/validate-app-split.yml"
+    },
+    {
+      "afterIdentity": {
+        "mode": "100644",
+        "sha": "65542168b8cab1bd89823f21c60dc83e5562c257",
+        "type": "blob"
+      },
+      "before": {
+        "authority": "Exact current7607 Git raw UI bytes/mode; unchanged759 original rows retained by immutable object identity.",
+        "final": {
+          "gitObject": "e02b6532440dd18470dc374822f0a70b69707196",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+        "retainedActualBytes": 387593,
+        "retainedActualSHA256": "97abbf65239c71945e792226d17dff9e24358bff0bb39cb07bb667099c770900",
+        "scopes": [
+          "approved-three-path-source",
+          "diagnostic-source5"
+        ]
+      },
+      "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift"
+    },
+    {
+      "afterIdentity": {
+        "mode": "100644",
+        "sha": "90b155ce09ab66996d3c28debd6d1618eacb0ed9",
+        "type": "blob"
+      },
+      "before": {
+        "authority": "Exact f639 source admission current Git bytes/modes; independently rechecked at concrete preparation",
+        "final": {
+          "gitObject": "f280f86e56fd6905a657183fe495145d70c18d18",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "path": "Scripts/CI/Tests/test_liveactivity_lifecycle.py",
+        "retainedActualBytes": 34497,
+        "retainedActualSHA256": "07bd1cb2b91810a22a54a16052fd1f54316f76b91cb043df09b1b28c64ed9bbc",
+        "scopes": [
+          "approved-three-path-source"
+        ]
+      },
+      "path": "Scripts/CI/Tests/test_liveactivity_lifecycle.py"
+    },
+    {
+      "afterIdentity": {
+        "mode": "100644",
+        "sha": "20dbb31354a854abff4f02832a37aa10be85baf1",
+        "type": "blob"
+      },
+      "before": {
+        "authority": "Exact f639 source admission current Git bytes/modes; independently rechecked at concrete preparation",
+        "final": {
+          "gitObject": "dccca8ff29bc24152dd42991292ebc9cbb4c4437",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "path": "Scripts/ProductSplit/observe_liveactivity_lifecycle.py",
+        "retainedActualBytes": 49358,
+        "retainedActualSHA256": "75b58bbe1c98b0302ea3bf28804384f7fd761d67f7c663f322f134f41b87509d",
+        "scopes": [
+          "approved-three-path-source"
+        ]
+      },
+      "path": "Scripts/ProductSplit/observe_liveactivity_lifecycle.py"
+    }
+  ],
+  "oldBindings": {
+    "bytes": 410017,
+    "mode": 420,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-ns-lifecycle-bounded-drag-76073c3d-source-admission-r1/source-input-bindings.json",
+    "sha256": "d468baeb2fb81535735365564e9309fb77ed13050e2b7b7d703a3cb930076d85"
+  },
+  "oldLiveGuards": "Full original immutable source, workflow, all-branch unknown/semantic/group inventory, PR/source freshness and resource gates remain mandatory at future admission.",
+  "oldRows": 760,
+  "producerAndFixtureRowsExact": true,
+  "schema": 1,
+  "sourceInputPathsAllPresentInProspectiveTree": true,
+  "unchangedRows": 756,
+  "workflow": {
+    "NSConditionStillTrueForOriginalRequest": true,
+    "NSIsDifferentExactScope": true,
+    "actualNSPairedStepRunAndEnvExact": true,
+    "after": {
+      "bytes": 42477,
+      "gitBlob": "33c97321572b2e8921ad55037022570d94614fb1",
+      "mode": "100644",
+      "sha256": "28e1b462a29bf96ef5f20083fd275a8512524e0f7ee785fc450427a4cd801a47"
+    },
+    "before": {
+      "bytes": 36841,
+      "gitBlob": "c7288c09587df1cbbfd43ebc81e37f2ae1ea08b5",
+      "mode": "100644",
+      "sha256": "18630ddbc058c19137efcba19231c0b35d96d21109d559100a3cd6b275fb191b"
+    },
+    "changedByThisPlan": false,
+    "miniappsAddedJobExclusion": "inputs.paired_test_scope == 'miniapp_shortcut_migration_nativescript_os'",
+    "miniappsJobMinutes": 210,
+    "newCompletionAndMigrationScopesNotSelected": true,
+    "onlyStepConditionAddition": "inputs.paired_test_scope != 'miniapp_studio_completion'",
+    "originalRequestPinsExact": true
+  }
+}
