@@ -169,10 +169,15 @@ struct RuntimeAutonomyV3Tests {
     @Test(.timeLimit(.minutes(2)))
     func stoppingTypeScriptCancelsItsActualWorkerAndPreservesTheReceipt() async throws {
         let observation = TypeScriptEntryFailureObservation()
+        observation.nativeBoundary("test.enter")
         let core = AppRuntimeCore.shared
+        observation.nativeBoundary("node.ensure.begin")
         _ = try await core.ensureStarted(.node)
+        observation.nativeBoundary("node.ensure.returned")
         let service = TypeScriptRuntimeService(node: core.node)
+        observation.nativeBoundary("typescript.health.begin")
         _ = try await service.healthCheck()
+        observation.nativeBoundary("typescript.health.returned")
         observation.mark("healthReturned")
         let workspace = try RuntimeFileLayout.default.workspace(client: .tools, identifier: "typescript-stop-\(UUID().uuidString)")
         defer { try? FileManager.default.removeItem(at: workspace) }
@@ -188,14 +193,17 @@ struct RuntimeAutonomyV3Tests {
                 observation.mark("taskEntered")
                 return try await RuntimeJobProgress.$reporter.withValue(reporter) {
                     do {
+                        observation.nativeBoundary("compileExecute.begin")
                         let result = try await service.compileAndExecute(
                             source: "console.log('actual TypeScript worker entered'); export default new Promise(resolve => setTimeout(() => resolve(17), 30000));",
                             request: request
                         )
                         observation.returned(result)
+                        observation.nativeBoundary("compileExecute.returned")
                         return result
                     } catch {
                         observation.threw(error)
+                        observation.nativeBoundary("compileExecute.threw")
                         throw error
                     }
                 }
@@ -204,18 +212,25 @@ struct RuntimeAutonomyV3Tests {
         defer { task.cancel() }
         let deadline = ContinuousClock.now.advanced(by: .seconds(15))
         observation.mark("entryClockArmed")
+        observation.nativeBoundary("entry.loop.begin")
         var entered = false
         while ContinuousClock.now < deadline {
             if let record = try await core.jobs.refresh(id: request.id, kind: .node), record.stdoutBytes > 0 { entered = true; break }
             try await Task.sleep(for: .milliseconds(10))
         }
+        observation.nativeBoundary("entry.loop.returned", entryObserved: entered)
         if !entered { observation.emitFailure() }
         try #require(entered, "The actual compiled TypeScript worker did not produce entry bytes")
+        observation.nativeBoundary("stop.begin")
         _ = await service.stop()
+        observation.nativeBoundary("stop.returned")
+        observation.nativeBoundary("receipt.await.begin")
         let receipt = try #require(try await task.value.execution)
+        observation.nativeBoundary("receipt.await.returned")
         #expect(receipt.wasCancelled && (receipt.outputFiles?["stdout"]?.bytes ?? 0) > 0)
         #expect(try await core.jobs.snapshot(id: request.id, kind: .node)?.state == .cancelled)
         #expect(await service.snapshot().state == .stopped)
+        observation.nativeBoundary("body.returned")
     }
 
     @Test(.timeLimit(.minutes(2)))
@@ -1465,6 +1480,40 @@ private final class TypeScriptEntryFailureObservation {
     private var unexpectedCallbacks = 0
     private var result: [String: Any]?
     private var failure: [String: Any]?
+
+    // Only the selected diagnostic case calls this method. Its MainActor
+    // context is preserved; no additional task, actor hop, wait, or engine query.
+    private var nativeBoundaryRows = 0
+    private var nativeBoundaryBytes = 0
+
+    @MainActor
+    func nativeBoundary(_ phase: String, entryObserved: Bool? = nil) {
+        let allowed: Set<String> = [
+            "test.enter", "node.ensure.begin", "node.ensure.returned",
+            "typescript.health.begin", "typescript.health.returned",
+            "compileExecute.begin", "compileExecute.returned", "compileExecute.threw",
+            "entry.loop.begin", "entry.loop.returned", "stop.begin", "stop.returned",
+            "receipt.await.begin", "receipt.await.returned", "body.returned"
+        ]
+        guard allowed.contains(phase), nativeBoundaryRows < 16,
+              entryObserved == nil || phase == "entry.loop.returned" else { return }
+        var row: [String: Any] = [
+            "event": "TYPESCRIPT_NATIVE_PHASE_V1",
+            "meaning": "observed_boundary_not_engine_state_or_test_outcome",
+            "phase": phase, "sequence": nativeBoundaryRows + 1,
+            "elapsedSeconds": elapsed(),
+            "pid": Int(ProcessInfo.processInfo.processIdentifier)
+        ]
+        if let entryObserved { row["entryObserved"] = entryObserved }
+        guard let bytes = try? JSONSerialization.data(withJSONObject: row, options: [.sortedKeys]) else { return }
+        let line = "TYPESCRIPT_NATIVE_PHASE " + String(decoding: bytes, as: UTF8.self)
+        let count = line.utf8.count + 1 // Include print's newline.
+        guard count <= 512, nativeBoundaryBytes + count <= 8_192 else { return }
+        nativeBoundaryRows += 1
+        nativeBoundaryBytes += count
+        // Output size is bounded. The latency of synchronous print is not.
+        print(line)
+    }
 
     func mark(_ phase: String) { phases[phase] = elapsed() }
     func bind(_ id: UUID) { requestID = id }
