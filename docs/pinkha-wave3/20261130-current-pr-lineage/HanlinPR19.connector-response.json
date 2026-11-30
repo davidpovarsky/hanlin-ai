@@ -1,0 +1,2422 @@
+{
+  "repository_full_name": "davidpovarsky/hanlin-ai",
+  "base": "4159aa9441ce83171dd4707a8bef09ffccf00c83",
+  "head": "9e35545895e5da16fc7f8e961ee6d42cc75e2140",
+  "status": "ahead",
+  "ahead_by": 1009,
+  "behind_by": 0,
+  "total_commits": 1009,
+  "too_large": null,
+  "base_commit": {
+    "sha": "4159aa9441ce83171dd4707a8bef09ffccf00c83",
+    "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/commits/4159aa9441ce83171dd4707a8bef09ffccf00c83",
+    "html_url": "https://github.com/davidpovarsky/hanlin-ai/commit/4159aa9441ce83171dd4707a8bef09ffccf00c83"
+  },
+  "merge_base_commit": {
+    "sha": "4159aa9441ce83171dd4707a8bef09ffccf00c83",
+    "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/commits/4159aa9441ce83171dd4707a8bef09ffccf00c83",
+    "html_url": "https://github.com/davidpovarsky/hanlin-ai/commit/4159aa9441ce83171dd4707a8bef09ffccf00c83"
+  },
+  "files": [
+    {
+      "filename": ".agents/rules/ai-team-router.md",
+      "status": "modified",
+      "additions": 18,
+      "deletions": 3,
+      "changes": 21,
+      "previous_filename": null
+    },
+    {
+      "filename": ".agents/skills/asana-team-coordination/SKILL.md",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 3,
+      "changes": 8,
+      "previous_filename": null
+    },
+    {
+      "filename": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "status": "modified",
+      "additions": 211,
+      "deletions": 29,
+      "changes": 240,
+      "previous_filename": null
+    },
+    {
+      "filename": ".github/workflows/live-activity-bridge.yml",
+      "status": "added",
+      "additions": 40,
+      "deletions": 0,
+      "changes": 40,
+      "previous_filename": null
+    },
+    {
+      "filename": ".github/workflows/lorvex-apple-account-preflight.yml",
+      "status": "added",
+      "additions": 77,
+      "deletions": 0,
+      "changes": 77,
+      "previous_filename": null
+    },
+    {
+      "filename": ".github/workflows/lorvex-apple-provision-profiles.yml",
+      "status": "added",
+      "additions": 112,
+      "deletions": 0,
+      "changes": 112,
+      "previous_filename": null
+    },
+    {
+      "filename": ".github/workflows/lorvex-apple-register-identifiers.yml",
+      "status": "added",
+      "additions": 85,
+      "deletions": 0,
+      "changes": 85,
+      "previous_filename": null
+    },
+    {
+      "filename": ".github/workflows/lorvex-beta-internal.yml",
+      "status": "added",
+      "additions": 89,
+      "deletions": 0,
+      "changes": 89,
+      "previous_filename": null
+    },
+    {
+      "filename": ".github/workflows/lorvex-secure-secret-transfer.yml",
+      "status": "added",
+      "additions": 50,
+      "deletions": 0,
+      "changes": 50,
+      "previous_filename": null
+    },
+    {
+      "filename": ".github/workflows/lorvex-signed-testflight.yml",
+      "status": "added",
+      "additions": 316,
+      "deletions": 0,
+      "changes": 316,
+      "previous_filename": null
+    },
+    {
+      "filename": ".github/workflows/lorvex-tester-account-probe.yml",
+      "status": "added",
+      "additions": 61,
+      "deletions": 0,
+      "changes": 61,
+      "previous_filename": null
+    },
+    {
+      "filename": ".github/workflows/testflight.yml",
+      "status": "modified",
+      "additions": 9,
+      "deletions": 2,
+      "changes": 11,
+      "previous_filename": null
+    },
+    {
+      "filename": ".github/workflows/upstream-candidate-proof.yml",
+      "status": "added",
+      "additions": 72,
+      "deletions": 0,
+      "changes": 72,
+      "previous_filename": null
+    },
+    {
+      "filename": ".github/workflows/validate-app-split.yml",
+      "status": "modified",
+      "additions": 572,
+      "deletions": 7,
+      "changes": 579,
+      "previous_filename": null
+    },
+    {
+      "filename": ".github/workflows/validate-chat-diagnostics.yml",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 2,
+      "changes": 8,
+      "previous_filename": null
+    },
+    {
+      "filename": "AGENTS.md",
+      "status": "modified",
+      "additions": 19,
+      "deletions": 2,
+      "changes": 21,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY.xcodeproj/project.pbxproj",
+      "status": "modified",
+      "additions": 142,
+      "deletions": 551,
+      "changes": 693,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "status": "modified",
+      "additions": 22,
+      "deletions": 4,
+      "changes": 26,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY.xcodeproj/xcshareddata/xcschemes/AI_HLY.xcscheme",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/ChatView.swift",
+      "status": "modified",
+      "additions": 465,
+      "deletions": 140,
+      "changes": 605,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/AgentActivity/AgentEvent.swift",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 1,
+      "changes": 3,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/AgentActivity/AgentEventAccumulator.swift",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 0,
+      "changes": 7,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/AgentActivity/AgentRunLifecycleCoordinator.swift",
+      "status": "modified",
+      "additions": 51,
+      "deletions": 0,
+      "changes": 51,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/AgentActivity/ProviderEventAdapter.swift",
+      "status": "modified",
+      "additions": 13,
+      "deletions": 6,
+      "changes": 19,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/AgentActivity/Scrolling/ChatAutoFollowController.swift",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/AgentDiagnostics/AgentDiagnosticsRecorder.swift",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/AgentDiagnostics/AgentDiagnosticsSession.swift",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 0,
+      "changes": 4,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/AgentDiagnostics/AgentDiagnosticsView.swift",
+      "status": "modified",
+      "additions": 22,
+      "deletions": 0,
+      "changes": 22,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/AgentDiagnostics/AgentRuntimeUIAcceptanceProvider.swift",
+      "status": "modified",
+      "additions": 235,
+      "deletions": 2,
+      "changes": 237,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/AgentDiagnostics/AgentTokenUsage.swift",
+      "status": "modified",
+      "additions": 55,
+      "deletions": 1,
+      "changes": 56,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/AgentSkills/AssistantCapabilitySession+Selections.swift",
+      "status": "added",
+      "additions": 79,
+      "deletions": 0,
+      "changes": 79,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/AgentSkills/AssistantCapabilitySession.swift",
+      "status": "modified",
+      "additions": 56,
+      "deletions": 1,
+      "changes": 57,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/AgentSkills/HanlinAISDKToolAdapter.swift",
+      "status": "modified",
+      "additions": 19,
+      "deletions": 12,
+      "changes": 31,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/AgentSkills/HanlinSkillIndex.swift",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/AgentSkills/ReadSkillResourceTool.swift",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 1,
+      "changes": 3,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/AgentSkills/SystemSkillsProvider.swift",
+      "status": "modified",
+      "additions": 12,
+      "deletions": 3,
+      "changes": 15,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/AgentSkills/UI/SkillEditorView.swift",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/CanonicalTools/Legacy/LegacyToolCanonicalAdapter.swift",
+      "status": "modified",
+      "additions": 8,
+      "deletions": 4,
+      "changes": 12,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/ChatCore/HanlinAppAgentSessionOwner.swift",
+      "status": "modified",
+      "additions": 157,
+      "deletions": 13,
+      "changes": 170,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/ChatCore/HanlinAppConversationStore.swift",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 0,
+      "changes": 5,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/ChatCore/HanlinAppHostIntegration.swift",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/ChatCore/HanlinConversationMutation.swift",
+      "status": "modified",
+      "additions": 162,
+      "deletions": 9,
+      "changes": 171,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/ChatCore/HanlinConversationStreamProjection.swift",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/ChatCore/HanlinModelPromptCachePreferences.swift",
+      "status": "added",
+      "additions": 23,
+      "deletions": 0,
+      "changes": 23,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/ChatCore/HanlinNativeA2UIAcceptanceProvider.swift",
+      "status": "modified",
+      "additions": 11,
+      "deletions": 2,
+      "changes": 13,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/ChatCore/HanlinSystemPromptSections.swift",
+      "status": "added",
+      "additions": 63,
+      "deletions": 0,
+      "changes": 63,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/ChatInput/HanlinComposerCapabilities.swift",
+      "status": "added",
+      "additions": 189,
+      "deletions": 0,
+      "changes": 189,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/ChatInput/HanlinComposerCapabilityPage.swift",
+      "status": "added",
+      "additions": 45,
+      "deletions": 0,
+      "changes": 45,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/ChatInput/HanlinComposerPopupCoordinator.swift",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/ChatInput/HanlinComposerPopupView.swift",
+      "status": "modified",
+      "additions": 67,
+      "deletions": 124,
+      "changes": 191,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/ChatInput/HanlinDraftPersistence.swift",
+      "status": "modified",
+      "additions": 13,
+      "deletions": 4,
+      "changes": 17,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/ChatInput/HanlinModelPickerPopover.swift",
+      "status": "modified",
+      "additions": 23,
+      "deletions": 9,
+      "changes": 32,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/ChatInput/OrganizerDock/HanlinCompactChatWorkspace.swift",
+      "status": "modified",
+      "additions": 284,
+      "deletions": 104,
+      "changes": 388,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/ChatInput/OrganizerDock/HanlinCompactConversationLibrary.swift",
+      "status": "modified",
+      "additions": 63,
+      "deletions": 32,
+      "changes": 95,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/ChatInput/OrganizerDock/HanlinComposerSessionBridge.swift",
+      "status": "modified",
+      "additions": 22,
+      "deletions": 3,
+      "changes": 25,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/ChatInput/OrganizerDock/HanlinPendingFirstTurn.swift",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/ChatInput/OrganizerDock/HanlinSidebarReveal.swift",
+      "status": "added",
+      "additions": 292,
+      "deletions": 0,
+      "changes": 292,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/ChatPresentation/ChatMarkdownView.swift",
+      "status": "modified",
+      "additions": 12,
+      "deletions": 55,
+      "changes": 67,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/ChatPresentation/ChatMessagePreview.swift",
+      "status": "modified",
+      "additions": 9,
+      "deletions": 138,
+      "changes": 147,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/ChatPresentation/ChatMessagePreviewMetrics.swift",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 12,
+      "changes": 14,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/ChatPresentation/HanlinMessageCitations.swift",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 3,
+      "changes": 10,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/ChatPresentation/HanlinPersonalLibraryView.swift",
+      "status": "modified",
+      "additions": 31,
+      "deletions": 10,
+      "changes": 41,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/Compatibility/LocalLLMStreamingAdapter.swift",
+      "status": "modified",
+      "additions": 132,
+      "deletions": 0,
+      "changes": 132,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/EmbeddedResults/ExpoEmbeddedResultAdapter.swift",
+      "status": "modified",
+      "additions": 52,
+      "deletions": 7,
+      "changes": 59,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/EmbeddedResults/NativeScriptEmbeddedResultAdapter.swift",
+      "status": "modified",
+      "additions": 33,
+      "deletions": 18,
+      "changes": 51,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
+      "status": "modified",
+      "additions": 15,
+      "deletions": 1,
+      "changes": 16,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/HostServices/Adapters/NativeScriptHostServicesAdapter.swift",
+      "status": "modified",
+      "additions": 159,
+      "deletions": 33,
+      "changes": 192,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/HostServices/Core/HanlinMiniAppAssistantService.swift",
+      "status": "added",
+      "additions": 12,
+      "deletions": 0,
+      "changes": 12,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/MCP/Runtime/MCPClientSession.swift",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/MCP/ToolIntegration/AssistantToolBridge.swift",
+      "status": "modified",
+      "additions": 45,
+      "deletions": 9,
+      "changes": 54,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/MCP/ToolIntegration/AssistantToolRequestScope.swift",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "status": "modified",
+      "additions": 34,
+      "deletions": 1,
+      "changes": 35,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsCatalogView.swift",
+      "status": "modified",
+      "additions": 11,
+      "deletions": 2,
+      "changes": 13,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsProvider.swift",
+      "status": "modified",
+      "additions": 42,
+      "deletions": 0,
+      "changes": 42,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-assistant-tools.test.mjs",
+      "status": "added",
+      "additions": 211,
+      "deletions": 0,
+      "changes": 211,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+      "status": "modified",
+      "additions": 127,
+      "deletions": 57,
+      "changes": 184,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-editor.test.mjs",
+      "status": "added",
+      "additions": 66,
+      "deletions": 0,
+      "changes": 66,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-assistant-tools.mjs",
+      "status": "added",
+      "additions": 195,
+      "deletions": 0,
+      "changes": 195,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+      "status": "modified",
+      "additions": 156,
+      "deletions": 65,
+      "changes": 221,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/RuntimeCore/Node/NodeRuntimeService.swift",
+      "status": "modified",
+      "additions": 85,
+      "deletions": 17,
+      "changes": 102,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/RuntimeCore/Resources/RuntimeManifest.json",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 5,
+      "changes": 10,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/RuntimeCore/UI/RuntimeCenterView.swift",
+      "status": "modified",
+      "additions": 41,
+      "deletions": 5,
+      "changes": 46,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/SDK/HanlinApplicationComponents.swift",
+      "status": "modified",
+      "additions": 67,
+      "deletions": 1,
+      "changes": 68,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/SDK/HanlinApplicationContext.swift",
+      "status": "modified",
+      "additions": 12,
+      "deletions": 12,
+      "changes": 24,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/SDK/HanlinApplicationData.swift",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 2,
+      "changes": 6,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/SDK/HanlinApplicationHostModel.swift",
+      "status": "added",
+      "additions": 264,
+      "deletions": 0,
+      "changes": 264,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/SDK/HanlinApplicationLifecycle.swift",
+      "status": "modified",
+      "additions": 8,
+      "deletions": 2,
+      "changes": 10,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/SDK/HanlinApplicationModelConfiguration.swift",
+      "status": "modified",
+      "additions": 126,
+      "deletions": 1,
+      "changes": 127,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/SDK/HanlinApplicationScene.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1,
+      "changes": 1,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/SDK/HanlinConversationComposerView.swift",
+      "status": "modified",
+      "additions": 10,
+      "deletions": 0,
+      "changes": 10,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/SDK/HanlinConversationController.swift",
+      "status": "modified",
+      "additions": 27,
+      "deletions": 9,
+      "changes": 36,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/SDK/HanlinConversationMessageSnapshot.swift",
+      "status": "modified",
+      "additions": 8,
+      "deletions": 1,
+      "changes": 9,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/SDK/HanlinMountedComposerContent.swift",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 1,
+      "changes": 4,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/Scripting/HanlinScriptCanonicalAdapter.swift",
+      "status": "modified",
+      "additions": 57,
+      "deletions": 7,
+      "changes": 64,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/ScriptingPlatform/HanlinInstalledMiniAppEntity.swift",
+      "status": "modified",
+      "additions": 97,
+      "deletions": 9,
+      "changes": 106,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppAssistantAIService.swift",
+      "status": "added",
+      "additions": 496,
+      "deletions": 0,
+      "changes": 496,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppAssistantToolRuntime.swift",
+      "status": "added",
+      "additions": 197,
+      "deletions": 0,
+      "changes": 197,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppCaptureCoordinator.swift",
+      "status": "modified",
+      "additions": 62,
+      "deletions": 6,
+      "changes": 68,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppSpotlightIndex.swift",
+      "status": "modified",
+      "additions": 235,
+      "deletions": 15,
+      "changes": 250,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppSystemEntrypointsView.swift",
+      "status": "modified",
+      "additions": 59,
+      "deletions": 13,
+      "changes": 72,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "status": "modified",
+      "additions": 797,
+      "deletions": 46,
+      "changes": 843,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatformAIIntegration.swift",
+      "status": "modified",
+      "additions": 10,
+      "deletions": 0,
+      "changes": 10,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/ScriptingPlatform/ScriptingPackageCenterViews.swift",
+      "status": "modified",
+      "additions": 13,
+      "deletions": 4,
+      "changes": 17,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Downstream/SystemIntegrations/ChavrusaSystemIntegrations.swift",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 2,
+      "changes": 3,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/ListView.swift",
+      "status": "modified",
+      "additions": 78,
+      "deletions": 56,
+      "changes": 134,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/MainTabView.swift",
+      "status": "modified",
+      "additions": 193,
+      "deletions": 32,
+      "changes": 225,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Model/AllModels.swift",
+      "status": "modified",
+      "additions": 14,
+      "deletions": 0,
+      "changes": 14,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Model/ChatMessages.swift",
+      "status": "modified",
+      "additions": 21,
+      "deletions": 0,
+      "changes": 21,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Model/ChatRecords.swift",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 1,
+      "changes": 7,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/NativeAgentExtensions/ChatIntegration/NativeToolBridge.swift",
+      "status": "modified",
+      "additions": 17,
+      "deletions": 8,
+      "changes": 25,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/NativeAgentExtensions/ToolCatalog/NativeToolCatalogEntry.swift",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 1,
+      "changes": 5,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/NativeAgentExtensions/ToolRuntime/NativeTool.swift",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 1,
+      "changes": 8,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/NativeAgentExtensions/Tools/HanlinMiniAppAssistantToolExports.swift",
+      "status": "added",
+      "additions": 232,
+      "deletions": 0,
+      "changes": 232,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/NativeAppPlatform/AppsHub/NativeAppsCatalogView.swift",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 2,
+      "changes": 5,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/NativeAppPlatform/AppsHub/NativeAppsHubView.swift",
+      "status": "modified",
+      "additions": 13,
+      "deletions": 52,
+      "changes": 65,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/NativeAppPlatform/BuiltinApps/Sefaria/Assistant/NativeAppSefariaTools.swift",
+      "status": "modified",
+      "additions": 17,
+      "deletions": 2,
+      "changes": 19,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Services/ChatServices/APIManager+LegacyTools.swift",
+      "status": "modified",
+      "additions": 54,
+      "deletions": 21,
+      "changes": 75,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Services/ChatServices/APIManager.swift",
+      "status": "modified",
+      "additions": 242,
+      "deletions": 153,
+      "changes": 395,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Services/ChatServices/AutomaticSearch/AutomaticWebSearchCoordinator.swift",
+      "status": "modified",
+      "additions": 187,
+      "deletions": 30,
+      "changes": 217,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Services/ChatServices/CalendarService.swift",
+      "status": "modified",
+      "additions": 48,
+      "deletions": 2,
+      "changes": 50,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Services/ChatServices/CalendarToolSchema.swift",
+      "status": "added",
+      "additions": 100,
+      "deletions": 0,
+      "changes": 100,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Services/ChatServices/ChatTools.swift",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 4,
+      "changes": 9,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Services/ChatServices/MapServices.swift",
+      "status": "modified",
+      "additions": 78,
+      "deletions": 51,
+      "changes": 129,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Services/ChatServices/SystemOptimizer.swift",
+      "status": "modified",
+      "additions": 126,
+      "deletions": 69,
+      "changes": 195,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Views/Components/ChatViewBottom.swift",
+      "status": "modified",
+      "additions": 212,
+      "deletions": 97,
+      "changes": 309,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Views/Components/ChatViewComponents.swift",
+      "status": "modified",
+      "additions": 79,
+      "deletions": 734,
+      "changes": 813,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Views/Components/HanlinCalendarItemOpenButton.swift",
+      "status": "added",
+      "additions": 174,
+      "deletions": 0,
+      "changes": 174,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Views/Components/ListViewComponents.swift",
+      "status": "modified",
+      "additions": 88,
+      "deletions": 31,
+      "changes": 119,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/Views/Components/ModelsViewComponents.swift",
+      "status": "modified",
+      "additions": 180,
+      "deletions": 2,
+      "changes": 182,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/en.lproj/InfoPlist.strings",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 2,
+      "changes": 5,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/he.lproj/InfoPlist.strings",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 2,
+      "changes": 5,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLY/zh-Hans.lproj/InfoPlist.strings",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 2,
+      "changes": 5,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYTests/AgentActivityHeaderPhaseTests.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYTests/AgentRoundPresentationTests.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYTests/AgentRuntimeConversationAcceptanceTests.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYTests/AgentTokenUsageCacheTests.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYTests/AutomaticWebSearchCacheTests.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYTests/CalendarToolTests.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYTests/ChatAutoFollowTests.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYTests/ChatCanonicalPresentationSurvivalTests.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYTests/ChatScrollViewHandleTests.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYTests/ClassicChatRestorationTests.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYTests/Fixtures/WidgetEngineFixtures.bundle/Hanlin-Expo-Widget-Interactive-Matrix.hanlinExpo",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYTests/HanlinA2UIProductPerformanceTests.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYTests/HanlinAppAgentSessionOwnerTests.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYTests/HanlinApplicationEmbeddingTests.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYTests/HanlinComposerCapabilityIntegrationTests.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYTests/HanlinConversationMetadataTests.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYTests/HanlinMiniAppAssistantIntegrationTests.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYTests/HanlinMiniAppAssistantToolAcceptanceTests.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYTests/HanlinMiniAppAssistantToolTests.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYTests/HanlinMiniAppDiscoveryAndCaptureTests.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYTests/HanlinMiniAppHostDiscoveryTests.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYTests/HanlinModelPromptCachePersistenceTests.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYTests/HanlinNativeWidgetRendererTests.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYTests/HanlinOpenUIBridgeTests.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYTests/HanlinOrganizerDockParityTests.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYTests/HanlinOriginalExpoWidgetTests.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYTests/HanlinOriginalScriptWidgetLiveActivityTests.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYTests/HanlinPreparedAssistantToolAdapterTests.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYTests/HanlinPromptCachingIntegrationTests.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYTests/HanlinSidebarGestureTests.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYTests/HanlinUnifiedHostServicesE2ETests.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYTests/LegacyToolMigrationTests.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYTests/MasterScenarioSemanticAcceptanceTests.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYTests/NativeScriptShareDeliveryTests.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYTests/NodeHostHealthRecoveryTests.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYTests/OriginalSourceFixtures.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYTests/PreparedAssistantToolRuntimeTests.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYTests/ProviderConformance/ProductionProviderConformanceTests.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYTests/ProviderModelCatalogTests.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYTests/RuntimeAutonomyV3Tests.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYTests/RuntimeNativeInterruptionTests.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYTests/SkillOpenClawPolicyTests.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYTests/SkillStoreAndImportTests.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYUITests/AgentRuntimeConversationUITests.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYUITests/Fixtures/Hanlin-Expo-Widget-Interactive-Matrix.hanlinExpo",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYUITests/HanlinComposerCapabilitiesUITests.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYUITests/HanlinExpoProductionE2ETests.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYUITests/HanlinMorphComposerUITests.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYUITests/HanlinNativeA2UIChatUITests.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYUITests/HanlinPost149201NavigationUITests.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AI_HLYUITests/HanlinSidebarNavigationUITests.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "ChavrusaChatCameraCapture/ChavrusaChatCameraCapture.entitlements",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "ChavrusaChatCameraCapture/HanlinCameraCapture.swift",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "ChavrusaChatCameraCapture/Info.plist",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "ChavrusaChatKeyboard/ChavrusaChatKeyboard.entitlements",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "ChavrusaChatKeyboard/HanlinKeyboard.swift",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "ChavrusaChatKeyboard/Info.plist",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "ChavrusaChatNotificationContent/ChavrusaChatNotificationContent.entitlements",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "ChavrusaChatNotificationContent/Info.plist",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "ChavrusaChatNotificationContent/NotificationViewController.swift",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Docs/SDK/HanlinMessageBubblePreservation.json",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Docs/SDK/Validation/post149101-activity-20261126/README.md",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Docs/SDK/Validation/post149101-activity-20261126/portable-checks.stdout.txt",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Docs/SDK/Validation/post149101-activity-20261126/portable-result.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Docs/SDK/Validation/post149101-activity-20261126/source-fingerprints.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Docs/SDK/Validation/post149101-activity-20261126/validation-plan.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Docs/SDK/Validation/post149101-metadata-review-20261126/README.md",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Docs/SDK/Validation/post149101-metadata-review-20261126/finish-reason-validation.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Docs/SDK/Validation/post149101-metadata-review-20261126/syntax-validation.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Docs/Validation/Post149101Metadata/portable-metadata.stdout.txt",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Docs/Validation/Post149101Metadata/portable-result.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Docs/Validation/Post149101Metadata/validation-plan.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Docs/Validation/Post149101RuntimeRecovery.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Examples/HanlinLauncherLab/README.md",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Examples/HanlinLauncherLab/Sources/MyApp.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Examples/HanlinLauncherLab/project.yml",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/HostActionSurfaces/README.md",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/HostActionSurfaces/expo/App.tsx",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/HostActionSurfaces/expo/proof.ts",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/HostActionSurfaces/nativescript/index.ts",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/HostActionSurfaces/nativescript/package.json",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/HostActionSurfaces/nativescript/proof.ts",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/LiveActivityLifecycle/expo/App.tsx",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/LiveActivityLifecycle/expo/hanlin.authoring.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/LiveActivityLifecycle/expo/index.ts",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/LiveActivityLifecycle/expo/package.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/LiveActivityLifecycle/expo/script.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/LiveActivityLifecycle/expo/tsconfig.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/LiveActivityLifecycle/nativescript/hanlin.authoring.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/LiveActivityLifecycle/nativescript/index.ts",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/LiveActivityLifecycle/nativescript/package.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/LiveActivityLifecycle/nativescript/script.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/LiveActivityLifecycle/nativescript/tsconfig.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/LiveActivityLifecycle/nativescript/widget.jsx",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/ShortcutLongRunning/expo/App.tsx",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/ShortcutLongRunning/expo/hanlin.authoring.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/ShortcutLongRunning/expo/index.ts",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/ShortcutLongRunning/expo/package.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/ShortcutLongRunning/expo/proof.ts",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/ShortcutLongRunning/expo/script.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/ShortcutLongRunning/expo/tsconfig.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/ShortcutLongRunning/nativescript/hanlin.authoring.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/ShortcutLongRunning/nativescript/index.ts",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/ShortcutLongRunning/nativescript/package.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/ShortcutLongRunning/nativescript/proof.ts",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/ShortcutLongRunning/nativescript/script.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/ShortcutLongRunning/nativescript/tsconfig.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/ShortcutNativeLists/expo/App.tsx",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/ShortcutNativeLists/expo/hanlin.authoring.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/ShortcutNativeLists/expo/index.ts",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/ShortcutNativeLists/expo/package.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/ShortcutNativeLists/expo/proof.ts",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/ShortcutNativeLists/expo/script.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/ShortcutNativeLists/expo/tsconfig.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/ShortcutNativeLists/nativescript/hanlin.authoring.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/ShortcutNativeLists/nativescript/index.ts",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/ShortcutNativeLists/nativescript/package.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/ShortcutNativeLists/nativescript/proof.ts",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/ShortcutNativeLists/nativescript/script.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/ShortcutNativeLists/nativescript/tsconfig.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/WidgetAppearance/assets/appearance-reference.png",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/WidgetAppearance/expo/script.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/WidgetAppearance/expo/widget.jsx",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/WidgetAppearance/nativescript/assets/appearance-reference.png",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/WidgetAppearance/nativescript/hanlin.authoring.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/WidgetAppearance/nativescript/index.ts",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/WidgetAppearance/nativescript/package.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/WidgetAppearance/nativescript/script.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/WidgetAppearance/nativescript/tsconfig.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/WidgetAppearance/nativescript/widget.jsx",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/WidgetAppearance/scriptwidget/script.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/WidgetAppearance/scriptwidget/widget.jsx",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/WidgetComponents/script.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/WidgetComponents/widget.jsx",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Fixtures/Widgets/Hanlin-Expo-Widget-Interactive-Matrix.hanlinExpo",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "GEMINI.md",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "HanlinMiniAppsApp/HanlinMiniApps.entitlements",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "HanlinMiniAppsApp/Info.plist",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "HanlinMiniAppsApp/MiniAppsDeveloperWorkspace.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "HanlinMiniAppsApp/MiniAppsShortcutIntent.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "HanlinMiniAppsApp/MiniAppsStudioDraft.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "HanlinMiniAppsApp/MiniAppsStudioProject.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "HanlinMiniAppsTests/MiniAppsDeveloperWorkspaceTests.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "HanlinMiniAppsTests/MiniAppsShortcutIntentTests.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "HanlinMiniAppsTests/MiniAppsStudioProjectTests.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "HanlinMiniAppsTests/NativeScriptWindowOwnershipTests.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "HanlinMiniAppsUITests/HanlinMiniAppsUITests.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "HanlinMiniAppsUITests/MiniAppsCrossAppPreferencesUITests.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "HanlinMiniAppsUITests/MiniAppsNativeScriptPackageWindowUITests.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "HanlinMiniAppsUITests/MiniAppsNativeScriptWindowUITests.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "HanlinScriptingWidgets/HanlinScriptingWidgets.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "PROJECT_BOARD.md",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Package.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Packages/HanlinAgentSDK/Package.resolved",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Packages/HanlinAgentSDK/Package.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinAgentSession.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinHostDispatcher.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinHostSchemaValidation.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/Providers/HanlinLocalTextProvider.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostIntegration.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Packages/HanlinAgentSDK/Sources/HanlinPersistenceAdapters/HanlinPrivateConversationStore.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HanlinLocalTextProviderTests.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    }
+  ]
+}

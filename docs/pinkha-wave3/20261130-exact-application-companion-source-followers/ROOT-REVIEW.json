@@ -1,0 +1,55 @@
+{
+  "schema": "root-exact-application-companion-followers-v1",
+  "companion": {
+    "proof": "899449bff40ea54336d6f1251d7524c5c7af52b5",
+    "commit": "19a2914573ae281f2cb41510abd78e4543d63734",
+    "tree": "3b9d810aa94619e679911d0cf54eee212a8d1ec5",
+    "originalAndCurrentShare4fParent": true,
+    "eightCurrentRowsMatchRootPublishedTree": true,
+    "exactFourChangedRows": [
+      {
+        "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+        "before": "cc704a7cee2302a15ef3b0b00824dddceec9fdf2",
+        "after": "cf55338be9916c667c51536e63f0079bff65f730"
+      },
+      {
+        "path": "Scripts/ProductSplit/sdk_mini_composition.py",
+        "before": "d815e555ed2dab84581fae80c7b5a2c500663f1b",
+        "after": "eadeaec40d2cb23f772896ed3cae910ddda4cb34"
+      },
+      {
+        "path": "Scripts/Runtime/current_preparation_reuse.py",
+        "before": "73a5c66576aa0e9b51a69e708b8c00c830464522",
+        "after": "80614bbe5ec2f03caef946360f2ce96468f5b8dc"
+      },
+      {
+        "path": "Scripts/ProductSplit/sdk_mini_composition_inputs.json",
+        "before": "bd26fdc9c3988201287f84cfe6629c3b7e626e49",
+        "after": "9d8e1c56f712136cb626d5de8293782f52eb106f"
+      }
+    ],
+    "activeSpecificationWholeEqual": true,
+    "oldFailureRetained": "46410584428"
+  },
+  "application": {
+    "proof": "f1d9d64a5e88d1ca553f03bf5b3b576881913157",
+    "commit": "9e35545895e5da16fc7f8e961ee6d42cc75e2140",
+    "tree": "72a88a9a39b3d17939a0c264fcfc7cf44fb032bb",
+    "onePathExact": "Scripts/SDK/native_artifacts.py",
+    "mode": "100755",
+    "wholeSourceAndTreeInversePreviouslyPASS": true
+  },
+  "sourceCompatibilityOnly": {
+    "originalProof": "664373089cd693ddd1cdb871544235b565c55d57",
+    "installerFollower": "77e9e45e7e0b09559f9ba3ff3a02806325086e8e",
+    "membership": "d99d8b0ca43a77e68db1cff338bfc774883c1fbd",
+    "physicalApplicationRowsRequired": 18,
+    "physicalPairedRowsRequired": 16,
+    "primaryOnlyWitnesses": 2,
+    "genericDescendantsAllowed": false,
+    "whole1025EqualityClaimed": false,
+    "identicalCompiledABIClaimed": false
+  },
+  "runtimeProducts": null,
+  "acceptance": null
+}

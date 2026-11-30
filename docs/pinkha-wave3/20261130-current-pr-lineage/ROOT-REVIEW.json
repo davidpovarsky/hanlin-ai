@@ -1,0 +1,76 @@
+{
+  "schema": "root-current-pr-source-lineage-v1",
+  "date": "2026-11-30",
+  "anytypeFinal": "9ef53cdef655003cdbf59888d911e64dc93c6992",
+  "hanlinApplication": "9e35545895e5da16fc7f8e961ee6d42cc75e2140",
+  "completePRCollections": {
+    "anytype": 2,
+    "hanlin": 23
+  },
+  "latestNoChanges": true,
+  "ancestry": [
+    {
+      "name": "AnytypePR2",
+      "base": "4ce34f33ae515840bfbc9458f5904438200987de",
+      "head": "9ef53cdef655003cdbf59888d911e64dc93c6992",
+      "status": "ahead",
+      "ahead": 1277,
+      "behind": 0,
+      "mergeBase": "4ce34f33ae515840bfbc9458f5904438200987de",
+      "changedFileListingCount": 300,
+      "fileListingNotExhaustive": true
+    },
+    {
+      "name": "HanlinPR23",
+      "base": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+      "head": "9e35545895e5da16fc7f8e961ee6d42cc75e2140",
+      "status": "ahead",
+      "ahead": 77,
+      "behind": 0,
+      "mergeBase": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+      "changedFileListingCount": 300,
+      "fileListingNotExhaustive": true
+    },
+    {
+      "name": "HanlinPR19",
+      "base": "4159aa9441ce83171dd4707a8bef09ffccf00c83",
+      "head": "9e35545895e5da16fc7f8e961ee6d42cc75e2140",
+      "status": "ahead",
+      "ahead": 1009,
+      "behind": 0,
+      "mergeBase": "4159aa9441ce83171dd4707a8bef09ffccf00c83",
+      "changedFileListingCount": 300,
+      "fileListingNotExhaustive": true
+    },
+    {
+      "name": "HanlinPR18",
+      "base": "86a6dde354947be9329fe1e8f4d45a433fe488c4",
+      "head": "9e35545895e5da16fc7f8e961ee6d42cc75e2140",
+      "status": "ahead",
+      "ahead": 678,
+      "behind": 0,
+      "mergeBase": "86a6dde354947be9329fe1e8f4d45a433fe488c4",
+      "changedFileListingCount": 300,
+      "fileListingNotExhaustive": true
+    },
+    {
+      "name": "HanlinPR22EquivalentSnapshot",
+      "base": "006b0efa7b33b3b86848061e0ebdba0b9ab8d63f",
+      "head": "9e35545895e5da16fc7f8e961ee6d42cc75e2140",
+      "status": "ahead",
+      "ahead": 861,
+      "behind": 0,
+      "mergeBase": "006b0efa7b33b3b86848061e0ebdba0b9ab8d63f",
+      "changedFileListingCount": 300,
+      "fileListingNotExhaustive": true
+    }
+  ],
+  "PR22": {
+    "publicationMerge": "cf0d26c7cb0df29f0f3e644e125dd6dd6d5172db",
+    "equivalentCompleteTree": "122aa35603950127dcede32a9e372b66c1c0e9ad",
+    "originalSnapshot": "006b0efa7b33b3b86848061e0ebdba0b9ab8d63f",
+    "sourceTreeEqualityPreviouslyQualified": true,
+    "snapshotNowAncestor": true
+  },
+  "limits": "300-file compare listings are not complete file inventories; ancestry/merge-base and the separately proved whole PR22 tree establish this source lineage, not runtime feature acceptance."
+}

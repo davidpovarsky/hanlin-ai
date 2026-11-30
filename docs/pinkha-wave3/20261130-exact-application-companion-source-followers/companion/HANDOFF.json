@@ -1,0 +1,26 @@
+{
+  "schema": "hanlin-companion-diagnostic-compatibility-handoff-v1",
+  "status": "PASS_SOURCE_ONLY",
+  "selectedCompanion": "19a2914573ae281f2cb41510abd78e4543d63734",
+  "selectedApplicationSDK": "31e2b2e15ed7498cf9555235290abed8d5cb616f",
+  "originalCompatibility": "664373089cd693ddd1cdb871544235b565c55d57",
+  "installerFollower": "77e9e45e7e0b09559f9ba3ff3a02806325086e8e",
+  "declaredMembership": "d99d8b0ca43a77e68db1cff338bfc774883c1fbd",
+  "follower": {
+    "gitBlob": "899449bff40ea54336d6f1251d7524c5c7af52b5",
+    "bytes": 9878,
+    "sha256": "237d06883df462071aa12d6566145a16f8a311632ed994fe39bd0fc96bc479dc"
+  },
+  "scope": "Four exact control/diagnostic rows relative to39a; all2201 original declared source rows,18 receiver rows, remote pins and compiled product source remain exact4f. No execution acceptance or artifact inferred.",
+  "receiverChange": "Require active9d8e, helper80614, controller eade and exact processDiagnosticDifference; preserve original immutable proof and all physical joins.",
+  "actualRun": {
+    "id": "46417764890",
+    "product": null,
+    "acceptance": null
+  },
+  "index": {
+    "gitBlob": "1df8f561f0f09a56d1dc27ee8cd228bbf1c92b38",
+    "bytes": 1124,
+    "sha256": "b98e849ed307c81aa9786bee28dcdee5a5ba8e5d52724f7ac45cfd4e9e4c049e"
+  }
+}

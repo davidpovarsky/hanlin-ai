@@ -1,0 +1,2422 @@
+{
+  "repository_full_name": "davidpovarsky/anytype-swift",
+  "base": "4ce34f33ae515840bfbc9458f5904438200987de",
+  "head": "9ef53cdef655003cdbf59888d911e64dc93c6992",
+  "status": "ahead",
+  "ahead_by": 1277,
+  "behind_by": 0,
+  "total_commits": 1277,
+  "too_large": null,
+  "base_commit": {
+    "sha": "4ce34f33ae515840bfbc9458f5904438200987de",
+    "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/commits/4ce34f33ae515840bfbc9458f5904438200987de",
+    "html_url": "https://github.com/davidpovarsky/anytype-swift/commit/4ce34f33ae515840bfbc9458f5904438200987de"
+  },
+  "merge_base_commit": {
+    "sha": "4ce34f33ae515840bfbc9458f5904438200987de",
+    "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/commits/4ce34f33ae515840bfbc9458f5904438200987de",
+    "html_url": "https://github.com/davidpovarsky/anytype-swift/commit/4ce34f33ae515840bfbc9458f5904438200987de"
+  },
+  "files": [
+    {
+      "filename": ".github/workflows/pinkha-application-build.yml",
+      "status": "added",
+      "additions": 59,
+      "deletions": 0,
+      "changes": 59,
+      "previous_filename": null
+    },
+    {
+      "filename": ".github/workflows/pinkha-application-resolution.yml",
+      "status": "added",
+      "additions": 59,
+      "deletions": 0,
+      "changes": 59,
+      "previous_filename": null
+    },
+    {
+      "filename": ".github/workflows/pinkha-coherent-heart-apple.yml",
+      "status": "modified",
+      "additions": 8,
+      "deletions": 7,
+      "changes": 15,
+      "previous_filename": null
+    },
+    {
+      "filename": ".github/workflows/pinkha-current-any-swift-acceptance.yml",
+      "status": "added",
+      "additions": 64,
+      "deletions": 0,
+      "changes": 64,
+      "previous_filename": null
+    },
+    {
+      "filename": ".github/workflows/pinkha-current-heart-native.yml",
+      "status": "added",
+      "additions": 75,
+      "deletions": 0,
+      "changes": 75,
+      "previous_filename": null
+    },
+    {
+      "filename": ".github/workflows/pinkha-current-native-build.yml",
+      "status": "added",
+      "additions": 61,
+      "deletions": 0,
+      "changes": 61,
+      "previous_filename": null
+    },
+    {
+      "filename": ".github/workflows/pinkha-current-native-ui-failed.yml",
+      "status": "modified",
+      "additions": 11,
+      "deletions": 1,
+      "changes": 12,
+      "previous_filename": null
+    },
+    {
+      "filename": ".github/workflows/pinkha-current-original-swift.yml",
+      "status": "added",
+      "additions": 91,
+      "deletions": 0,
+      "changes": 91,
+      "previous_filename": null
+    },
+    {
+      "filename": ".github/workflows/pinkha-simulator-ui27.yml",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 0,
+      "changes": 3,
+      "previous_filename": null
+    },
+    {
+      "filename": ".github/workflows/torah-inspector-ipados27.yml",
+      "status": "modified",
+      "additions": 59,
+      "deletions": 1,
+      "changes": 60,
+      "previous_filename": null
+    },
+    {
+      "filename": "AnyTypeTests/Pinkha/AnyHanlinAtomicSaveBodyTests.swift",
+      "status": "added",
+      "additions": 150,
+      "deletions": 0,
+      "changes": 150,
+      "previous_filename": null
+    },
+    {
+      "filename": "AnyTypeTests/Pinkha/AnyHanlinWriteApprovalTests.swift",
+      "status": "added",
+      "additions": 70,
+      "deletions": 0,
+      "changes": 70,
+      "previous_filename": null
+    },
+    {
+      "filename": "AnyTypeTests/Pinkha/AnyNativeAttachmentMountedRecoveryTests.swift",
+      "status": "added",
+      "additions": 947,
+      "deletions": 0,
+      "changes": 947,
+      "previous_filename": null
+    },
+    {
+      "filename": "AnyTypeTests/Pinkha/AnyNativeEmptyParagraphDirectionTests.swift",
+      "status": "added",
+      "additions": 153,
+      "deletions": 0,
+      "changes": 153,
+      "previous_filename": null
+    },
+    {
+      "filename": "AnyTypeTests/Pinkha/ChatAutoFollowTests.swift",
+      "status": "added",
+      "additions": 350,
+      "deletions": 0,
+      "changes": 350,
+      "previous_filename": null
+    },
+    {
+      "filename": "AnyTypeTests/Pinkha/ChatScrollViewHandleTests.swift",
+      "status": "added",
+      "additions": 673,
+      "deletions": 0,
+      "changes": 673,
+      "previous_filename": null
+    },
+    {
+      "filename": "AnyTypeTests/Pinkha/HanlinHostCancellationTests.swift",
+      "status": "added",
+      "additions": 148,
+      "deletions": 0,
+      "changes": 148,
+      "previous_filename": null
+    },
+    {
+      "filename": "AnyTypeTests/Pinkha/HanlinMessageSaveIntentTests.swift",
+      "status": "added",
+      "additions": 138,
+      "deletions": 0,
+      "changes": 138,
+      "previous_filename": null
+    },
+    {
+      "filename": "AnyTypeTests/Pinkha/HanlinOriginalMessageProjectionTests.swift",
+      "status": "added",
+      "additions": 151,
+      "deletions": 0,
+      "changes": 151,
+      "previous_filename": null
+    },
+    {
+      "filename": "AnyTypeTests/Pinkha/HanlinSaveMessageConsentLayoutTests.swift",
+      "status": "added",
+      "additions": 56,
+      "deletions": 0,
+      "changes": 56,
+      "previous_filename": null
+    },
+    {
+      "filename": "AnyTypeTests/Pinkha/HanlinSaveMessageJournalTests.swift",
+      "status": "added",
+      "additions": 349,
+      "deletions": 0,
+      "changes": 349,
+      "previous_filename": null
+    },
+    {
+      "filename": "AnyTypeTests/Pinkha/HanlinSaveMessageRouterTests.swift",
+      "status": "added",
+      "additions": 231,
+      "deletions": 0,
+      "changes": 231,
+      "previous_filename": null
+    },
+    {
+      "filename": "AnyTypeTests/Pinkha/HanlinSaveMessageWorkerTests.swift",
+      "status": "added",
+      "additions": 267,
+      "deletions": 0,
+      "changes": 267,
+      "previous_filename": null
+    },
+    {
+      "filename": "AnyTypeTests/Pinkha/PinkhaBootstrapStateManagerTests.swift",
+      "status": "modified",
+      "additions": 564,
+      "deletions": 0,
+      "changes": 564,
+      "previous_filename": null
+    },
+    {
+      "filename": "AnyTypeTests/Pinkha/PinkhaEngineCallbackSelectionTests.swift",
+      "status": "added",
+      "additions": 307,
+      "deletions": 0,
+      "changes": 307,
+      "previous_filename": null
+    },
+    {
+      "filename": "AnyTypeTests/Pinkha/PinkhaHanlinHeartSaveBodyTests.swift",
+      "status": "added",
+      "additions": 200,
+      "deletions": 0,
+      "changes": 200,
+      "previous_filename": null
+    },
+    {
+      "filename": "AnyTypeTests/Pinkha/PinkhaHanlinSaveMessageConversionTests.swift",
+      "status": "added",
+      "additions": 276,
+      "deletions": 0,
+      "changes": 276,
+      "previous_filename": null
+    },
+    {
+      "filename": "AnyTypeTests/Pinkha/PinkhaHanlinSaveMessageStateTests.swift",
+      "status": "added",
+      "additions": 702,
+      "deletions": 0,
+      "changes": 702,
+      "previous_filename": null
+    },
+    {
+      "filename": "AnyTypeTests/Pinkha/PinkhaMiniAppsNativePreparationTests.swift",
+      "status": "modified",
+      "additions": 443,
+      "deletions": 7,
+      "changes": 450,
+      "previous_filename": null
+    },
+    {
+      "filename": "AnyTypeTests/Pinkha/PinkhaTextBlockLeadingMarkerTests.swift",
+      "status": "added",
+      "additions": 102,
+      "deletions": 0,
+      "changes": 102,
+      "previous_filename": null
+    },
+    {
+      "filename": "AnyTypeTests/Pinkha/PropertyCreationSearchTests.swift",
+      "status": "added",
+      "additions": 634,
+      "deletions": 0,
+      "changes": 634,
+      "previous_filename": null
+    },
+    {
+      "filename": "AnyTypeTests/Pinkha/PropertyCreationSelectionTests.swift",
+      "status": "added",
+      "additions": 155,
+      "deletions": 0,
+      "changes": 155,
+      "previous_filename": null
+    },
+    {
+      "filename": "AnyTypeTests/Pinkha/SemanticAnchorPage154MountedPreparationTests.swift",
+      "status": "modified",
+      "additions": 198,
+      "deletions": 0,
+      "changes": 198,
+      "previous_filename": null
+    },
+    {
+      "filename": "AnyTypeTests/Pinkha/TextBlockFocusLifecycleTests.swift",
+      "status": "modified",
+      "additions": 175,
+      "deletions": 0,
+      "changes": 175,
+      "previous_filename": null
+    },
+    {
+      "filename": "AnyTypeTests/Pinkha/TextViewLinkGestureArbitrationTests.swift",
+      "status": "added",
+      "additions": 122,
+      "deletions": 0,
+      "changes": 122,
+      "previous_filename": null
+    },
+    {
+      "filename": "AnyTypeTests/Pinkha/TorahAssociationNativeRepositoryTests.swift",
+      "status": "modified",
+      "additions": 523,
+      "deletions": 0,
+      "changes": 523,
+      "previous_filename": null
+    },
+    {
+      "filename": "AnyTypeTests/Pinkha/TorahNativeDerivedProductIntegrationTests.swift",
+      "status": "modified",
+      "additions": 546,
+      "deletions": 0,
+      "changes": 546,
+      "previous_filename": null
+    },
+    {
+      "filename": "AnyTypeTests/Pinkha/TorahRelatedDocumentActionTests.swift",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 0,
+      "changes": 6,
+      "previous_filename": null
+    },
+    {
+      "filename": "AnyTypeTests/Pinkha/TorahSearchLayoutTests.swift",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 0,
+      "changes": 6,
+      "previous_filename": null
+    },
+    {
+      "filename": "AnyTypeTests/Pinkha/TorahSearchResolutionPublicationTests.swift",
+      "status": "added",
+      "additions": 398,
+      "deletions": 0,
+      "changes": 398,
+      "previous_filename": null
+    },
+    {
+      "filename": "AnyTypeTests/Pinkha/TorahT5NativePaginationTests.swift",
+      "status": "modified",
+      "additions": 10,
+      "deletions": 0,
+      "changes": 10,
+      "previous_filename": null
+    },
+    {
+      "filename": "AnyTypeTests/Pinkha/TorahT5RuntimePairTests.swift",
+      "status": "modified",
+      "additions": 12,
+      "deletions": 2,
+      "changes": 14,
+      "previous_filename": null
+    },
+    {
+      "filename": "AnyTypeTests/Pinkha/TorahT5UIAcceptancePreparationTests.swift",
+      "status": "modified",
+      "additions": 45,
+      "deletions": 7,
+      "changes": 52,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype.xcodeproj/project.pbxproj",
+      "status": "modified",
+      "additions": 187,
+      "deletions": 34,
+      "changes": 221,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "status": "modified",
+      "additions": 361,
+      "deletions": 276,
+      "changes": 637,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/ApplicationLayer/AppScene.swift",
+      "status": "modified",
+      "additions": 10,
+      "deletions": 1,
+      "changes": 11,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/Pinkha/AI/PinkhaHanlinAuthService.swift",
+      "status": "modified",
+      "additions": 351,
+      "deletions": 44,
+      "changes": 395,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/Pinkha/AI/PinkhaHanlinChatPresentation.swift",
+      "status": "modified",
+      "additions": 22,
+      "deletions": 1,
+      "changes": 23,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinCreatePageContext.swift",
+      "status": "modified",
+      "additions": 55,
+      "deletions": 17,
+      "changes": 72,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinCreatePageRunner.swift",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 0,
+      "changes": 3,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinHeartSaveBody.swift",
+      "status": "added",
+      "additions": 357,
+      "deletions": 0,
+      "changes": 357,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinHeartSaveMessageOperation.swift",
+      "status": "added",
+      "additions": 128,
+      "deletions": 0,
+      "changes": 128,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinReadWriteHost.swift",
+      "status": "modified",
+      "additions": 115,
+      "deletions": 26,
+      "changes": 141,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinSaveMessageRunner.swift",
+      "status": "added",
+      "additions": 71,
+      "deletions": 0,
+      "changes": 71,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/Pinkha/Bootstrap/PinkhaBootstrapHook.swift",
+      "status": "modified",
+      "additions": 44,
+      "deletions": 1,
+      "changes": 45,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/Pinkha/Bootstrap/PinkhaBootstrapStateManager.swift",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 45,
+      "changes": 51,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/Pinkha/Bootstrap/PinkhaEngineSceneView.swift",
+      "status": "added",
+      "additions": 873,
+      "deletions": 0,
+      "changes": 873,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/Pinkha/Bootstrap/PinkhaSpaceManifestStore.swift",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 9,
+      "changes": 16,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/Pinkha/Diagnostics/PinkhaHanlinHeartSaveAcceptance.swift",
+      "status": "added",
+      "additions": 169,
+      "deletions": 0,
+      "changes": 169,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/Pinkha/Diagnostics/PinkhaSemanticAnchorMountedObserver.swift",
+      "status": "modified",
+      "additions": 35,
+      "deletions": 1,
+      "changes": 36,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/Pinkha/Diagnostics/PinkhaStage1AcceptanceState.swift",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/Pinkha/Editor/AnytypeHeartSemanticAnchorService.swift",
+      "status": "modified",
+      "additions": 21,
+      "deletions": 0,
+      "changes": 21,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/Pinkha/Editor/PinkhaSemanticAnchorSelectionCoordinator.swift",
+      "status": "modified",
+      "additions": 213,
+      "deletions": 26,
+      "changes": 239,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/Pinkha/Editor/PinkhaSemanticAnchorStrings.swift",
+      "status": "modified",
+      "additions": 24,
+      "deletions": 16,
+      "changes": 40,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/Pinkha/Migration/PinkhaHeartSourceCaptureController.swift",
+      "status": "added",
+      "additions": 361,
+      "deletions": 0,
+      "changes": 361,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/Pinkha/Migration/PinkhaHeartSourceSelection.swift",
+      "status": "added",
+      "additions": 49,
+      "deletions": 0,
+      "changes": 49,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/Pinkha/Migration/PinkhaImportedDocumentsPresentation.swift",
+      "status": "added",
+      "additions": 349,
+      "deletions": 0,
+      "changes": 349,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/Pinkha/Migration/PinkhaImportedDocumentsView.swift",
+      "status": "added",
+      "additions": 201,
+      "deletions": 0,
+      "changes": 201,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/Pinkha/Migration/PinkhaMigrationRunOwner.swift",
+      "status": "added",
+      "additions": 164,
+      "deletions": 0,
+      "changes": 164,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/Pinkha/Migration/PinkhaMigrationSelectionStore.swift",
+      "status": "added",
+      "additions": 725,
+      "deletions": 0,
+      "changes": 725,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/Pinkha/Migration/PinkhaMigrationText.swift",
+      "status": "added",
+      "additions": 13,
+      "deletions": 0,
+      "changes": 13,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/Pinkha/Migration/Resources/PinkhaMigration.xcstrings",
+      "status": "added",
+      "additions": 941,
+      "deletions": 0,
+      "changes": 941,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/Pinkha/MiniApps/PinkhaMiniAppsContext.swift",
+      "status": "modified",
+      "additions": 143,
+      "deletions": 14,
+      "changes": 157,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/Pinkha/MiniApps/PinkhaMiniAppsCoordinator.swift",
+      "status": "modified",
+      "additions": 345,
+      "deletions": 154,
+      "changes": 499,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/Pinkha/MiniApps/PinkhaMiniAppsEditPlan.swift",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 143,
+      "changes": 149,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/Pinkha/MiniApps/PinkhaMiniAppsResultApplier.swift",
+      "status": "modified",
+      "additions": 226,
+      "deletions": 48,
+      "changes": 274,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/Pinkha/MiniApps/PinkhaMiniAppsStrings.swift",
+      "status": "modified",
+      "additions": 15,
+      "deletions": 0,
+      "changes": 15,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/Pinkha/RTL/PinkhaTextBlockLeadingMarkerAdapter.swift",
+      "status": "modified",
+      "additions": 19,
+      "deletions": 11,
+      "changes": 30,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/Pinkha/RTL/PinkhaTextDirectionUIKitAdapter.swift",
+      "status": "modified",
+      "additions": 27,
+      "deletions": 0,
+      "changes": 27,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/Pinkha/Sharing/HeartSpaceSharingService.swift",
+      "status": "added",
+      "additions": 152,
+      "deletions": 0,
+      "changes": 152,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/Pinkha/Torah/Properties/PinkhaPropertyPickerSearchLoader.swift",
+      "status": "added",
+      "additions": 127,
+      "deletions": 0,
+      "changes": 127,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/Pinkha/Torah/Properties/PinkhaPropertyPickerSelection.swift",
+      "status": "added",
+      "additions": 53,
+      "deletions": 0,
+      "changes": 53,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/Pinkha/Torah/Properties/PinkhaTorahNativePropertyCatalog.swift",
+      "status": "modified",
+      "additions": 172,
+      "deletions": 47,
+      "changes": 219,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/Pinkha/Torah/Properties/PinkhaTorahPropertyPolicy.swift",
+      "status": "modified",
+      "additions": 95,
+      "deletions": 2,
+      "changes": 97,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/Pinkha/Torah/Storage/AnytypeTorahAssociationRepository.swift",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 0,
+      "changes": 6,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/Pinkha/Torah/UI/AnytypeTorahNotesService.swift",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 6,
+      "changes": 13,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/Pinkha/Torah/UI/AnytypeTorahSpaceRelatedDocumentsService.swift",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 5,
+      "changes": 11,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/Pinkha/Torah/UI/PinkhaTorahPropertyLocalization.swift",
+      "status": "modified",
+      "additions": 12,
+      "deletions": 0,
+      "changes": 12,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/Pinkha/Torah/UI/Resources/PinkhaTorahProperties.xcstrings",
+      "status": "modified",
+      "additions": 57,
+      "deletions": 12,
+      "changes": 69,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/Pinkha/Torah/UI/TorahEditorHostModifier.swift",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/Pinkha/Torah/UI/TorahEditorSafetyPolicy.swift",
+      "status": "modified",
+      "additions": 31,
+      "deletions": 0,
+      "changes": 31,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/Pinkha/Torah/UI/TorahEditorSession.swift",
+      "status": "modified",
+      "additions": 11,
+      "deletions": 0,
+      "changes": 11,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/Pinkha/Torah/UI/TorahSourcesSearchView.swift",
+      "status": "modified",
+      "additions": 18,
+      "deletions": 11,
+      "changes": 29,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/PresentationLayer/Common/SwiftUI/Search/Common/SearchView/SearchView.swift",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 1,
+      "changes": 3,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/PresentationLayer/Common/UIKit/TextView/CustomTextView+UITextViewDelegate.swift",
+      "status": "modified",
+      "additions": 26,
+      "deletions": 0,
+      "changes": 26,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/PresentationLayer/Common/UIKit/TextView/Interactions/TextViewAttributeSelectionInteraction.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/PresentationLayer/Common/UIKit/TextView/Views/TextViewWithPlaceholder.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/PresentationLayer/Modules/SpceMembers/SpaceMembersView.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/PresentationLayer/Modules/SpceMembers/SpaceMembersViewModel.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/PresentationLayer/TextEditor/Assembly/Page/EditorDocumentWriteLifetime.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/PresentationLayer/TextEditor/Assembly/Page/EditorDocumentWriteOperation.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/PresentationLayer/TextEditor/Assembly/Page/EditorDocumentWriteOwner.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/PresentationLayer/TextEditor/Assembly/Page/PreparedEditorPageDocument.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Base/EditorViewListCell.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/Stylers/TextBlockLeadingView.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentView.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorCollectionView.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageController+DragNDrop.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageController+UICollectionViewDelegate.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageController.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageViewModel.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/PresentationLayer/TextEditor/Set/Views/Popups/RelationsSettings/RelationCreation/PropertyCreationView.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/PresentationLayer/TextEditor/Set/Views/Popups/RelationsSettings/RelationCreation/PropertyCreationViewModel.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/ServiceLayer/Account/AccountManager.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/ServiceLayer/Account/EditorAccountWriteTransition.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/ServiceLayer/ActiveSpaceManager/ActiveSpaceManager.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/ServiceLayer/Auth/AuthService.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/ServiceLayer/Auth/LoginStateService.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/ServiceLayer/Block/Pastboard/PasteboardHelper.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/ServiceLayer/ParticipantStorage/ParticipantsStorage.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/ServiceLayer/ServerConfigirationStorage/ServerConfigirationStorage.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Sources/ServiceLayer/SpaceStorage/SpaceViewsStorage.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Anytype/Supporting files/Info.plist",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "AnytypeTests/AnytypeTests.xctestplan",
+      "status": "renamed",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": "AnyTypeTests/AnytypeTests.xctestplan"
+    },
+    {
+      "filename": "AnytypeTests/PinkhaMiniAppsEditPlannerTests.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Config/Signing/AnytypeOwnerRelease.entitlements",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Docs/Validation/destination-migration-executor-20261124.md",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Docs/Validation/native-choice-target-20261124.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Docs/Validation/native-choice-target-20261124.md",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Docs/Validation/native-choice-target-20261124.patch",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Docs/Validation/native-definition-added-date-20261124.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Docs/Validation/native-definition-added-date-20261124.md",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Docs/Validation/native-definition-coverage-20261124.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Docs/Validation/native-definition-coverage-20261124.md",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Docs/Validation/native-definition-mapping-20261124.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Docs/Validation/native-definition-mapping-20261124.md",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Docs/Validation/prepared-components-v2-apple-20261124.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Docs/Validation/prepared-components-v2-apple-20261124.md",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "MiniApps/FileWorkshop/FileWorkshop.hanlinNativeScript",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "MiniApps/FileWorkshop/ORIGIN.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "MiniApps/FileWorkshop/PACKAGE.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "MiniApps/FileWorkshop/source/nativescript/app/bundle.mjs",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "MiniApps/FileWorkshop/source/nativescript/app/package.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "MiniApps/FileWorkshop/source/script.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/Logger/Package.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyEngine/Sources/PinkhaAnyEngine/AnyHTTPClient.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyEngine/Sources/PinkhaAnyEngine/AnyNativeAccountRunBinding.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyEngine/Sources/PinkhaAnyEngine/AnyNativeFileDurability.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyEngine/Sources/PinkhaAnyEngine/AnyNativeFileUploadResponse.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyEngine/Sources/PinkhaAnyEngine/AnyNativeFileUploadStaging.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyEngine/Sources/PinkhaAnyEngine/AnyNativeFileUploader.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyEngine/Sources/PinkhaAnyEngine/AnyNativeMarkdownBody.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyEngine/Sources/PinkhaAnyEngine/AnyNativeObjectLinks.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyEngine/Tests/Fixtures/authorization_fence_server.py",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyEngine/Tests/Fixtures/file_durability_server.py",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyEngine/Tests/Fixtures/file_readback_server.py",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyEngine/Tests/Fixtures/file_upload_server.py",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyEngine/Tests/Fixtures/markdown_body_server.py",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyEngine/Tests/Fixtures/native_links_server.py",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyEngine/Tests/Fixtures/status_transition_server.py",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyEngine/Tests/PinkhaAnyEngineTests/AnyHTTPAuthorizationFenceTests.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyEngine/Tests/PinkhaAnyEngineTests/AnyHTTPFileReadbackTests.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyEngine/Tests/PinkhaAnyEngineTests/AnyHTTPPreparedFileTests.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyEngine/Tests/PinkhaAnyEngineTests/AnyHTTPResponseTests.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyEngine/Tests/PinkhaAnyEngineTests/AnyNativeFileDurabilityTests.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyEngine/Tests/PinkhaAnyEngineTests/AnyNativeFileUploadHTTPTests.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyEngine/Tests/PinkhaAnyEngineTests/AnyNativeFileUploadTests.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyEngine/Tests/PinkhaAnyEngineTests/AnyNativeMarkdownBodyNativeTests.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyEngine/Tests/PinkhaAnyEngineTests/AnyNativeMarkdownBodyTests.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyEngine/Tests/PinkhaAnyEngineTests/AnyNativeObjectLinksTests.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyEngine/Tests/PinkhaAnyEngineTests/AnyStructuralBoundRouteTests.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Package.resolved",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Package.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Sources/PinkhaAnyHanlin/AnyHanlinAtomicSaveBody.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Sources/PinkhaAnyHanlin/AnyHanlinAtomicSaveMessageOperation.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Sources/PinkhaAnyHanlin/AnyHanlinCreateBinding.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Sources/PinkhaAnyHanlin/AnyHanlinCreationAuthority.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Sources/PinkhaAnyHanlin/AnyHanlinHost.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Sources/PinkhaAnyHanlin/AnyHanlinNativeAccess.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Sources/PinkhaAnyHanlin/AnyHanlinSaveMessageReadback.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Sources/PinkhaAnyHanlin/AnyHanlinSaveMessageRunner.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Sources/PinkhaAnyHanlin/AnyHanlinScope.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Sources/PinkhaAnyHanlin/PinkhaHanlinMarkdownSaveConversion.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinAccountOwner.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinCreatePagePlan.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinCreateRunner.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinHostRouter.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinMessageSaveIntents.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinSaveMessageAtomicBody.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinSaveMessageDocument.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinSaveMessageLedger.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinSaveMessageNativeObservation.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinSaveMessagePlan.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinSaveMessageProgress.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinSaveMessageProgressStore.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinSaveMessageTool.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinWriteJournal.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaMiniAppsLifetime.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaMiniAppsReturnQueue.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/AnyHanlinPresentation.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/AnyHanlinSaveMessageAcceptance.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinApplicationCatalog.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinCatalogControls.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinChatPresentation.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinChatView.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinConsentController.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinMessageActivity.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinMessageSpeech.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinMessageView.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinOriginalMarkdownSavePlanner.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinReceiptPresentationState.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinSaveMessageAcceptanceDriver.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinSaveMessageAcceptanceFixture.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinSaveMessageAcceptancePreparation.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinSaveMessageStopAcceptance.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinStrings.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaMiniAppsConfirmation.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaMiniAppsEditPlan.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaMiniAppsPresentation.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/Resources/PinkhaHanlin.xcstrings",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Tests/PinkhaAnyHanlinTests/NativeMountedOwnerTests.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Tests/PinkhaAnyHanlinTests/PinkhaMiniAppsLifetimeTests.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Tests/PinkhaAnyHanlinTests/PinkhaMiniAppsReturnQueueTests.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHanlin/Tests/PinkhaAnyHanlinTests/SharedHanlinAccountAndProjectionTests.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Package.resolved",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyDestinationAnchoredText.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyDestinationContentProjection.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyDestinationDefinitionCoverage.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyDestinationImmutableRecordAuthority.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyDestinationImmutableRecordChecks.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyDestinationImportedPropertyNamespace.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyDestinationMigrationExecutor.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyDestinationMigrationJournal.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyDestinationMigrationPlan.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyDestinationMigrationVerifier.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyDestinationNativeMigration.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyDestinationSystemCoverage.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyEditorDocumentStore.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyHeartInlineConversion.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyHeartLastOpenedBinding.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyHeartMigrationPrivateStorage.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyHeartNativeBookmarkComposition.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyHeartNativeCaptureDescriptor.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyHeartNativeCapturedFilePlan.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyHeartNativeCapturedImageProjection.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyHeartNativeCapturedRenditionPlan.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyHeartNativeComputedRelationBinding.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyHeartNativeContentComposition.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyHeartNativeContentSelection.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyHeartNativeDefinitionPlan.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyHeartNativeFileBinding.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyHeartNativeMigrationProducer.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyHeartNativeOrdinaryPropertyCompletionPlan.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyHeartNativeOrdinaryPropertySupplement.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyHeartNativePageComposition.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyHeartNativeRuntimeRelationBinding.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyHeartNativeSourceAccountController.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyHeartNativeSourceCaptureCoordinator.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyHeartNativeSourceCaptureDiagnostics.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyHeartNativeSourceFacts.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyHeartNativeSourcePreservation.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyHeartNativeTextBlockPlan.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyHeartNativeTypeReferencePlan.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyHeartOriginalMetadata.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyHeartOriginalNavigation.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyHeartTextBlockPlan.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyInlineMarkdown.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyNativeBlockCreator.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyNativeBookmarkCreationFrame.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyNativeComputedRelationStore.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyNativeFileAttachmentCreator.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyNativeFilePropertyFormat.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyNativeFileReference.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyNativeImportedCatalog.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyNativeImportedContentContext.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyNativeImportedContextOwner.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyNativeImportedContextReference.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyNativeImportedDefaultMetadata.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyNativeImportedDefinitionDirectory.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyNativeImportedDefinitionStore.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyNativeImportedOrdinaryPropertyContext.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyNativeImportedRenditions.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyNativeImportedSourceFacts.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyNativeImportedTypeOrder.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyNativeImportedTypePresentation.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyNativeObjectCreator.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyNativePersonalNavigation.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyNativePreparedDefinitionMigration.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyNativePreparedFileMigration.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyNativePreparedImmutableRecord.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyNativePreparedPropertyUpdate.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyNativePreparedRenditionMigration.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyNativePropertyStore.swift",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyNativeRuntimeStateStore.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyNativeSharedSpacesLimitStore.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyNativeTorahMigrationTargetAccess.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyNativeTypeReferenceStore.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyStructuralDocumentStore.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyStructuralEditorContract.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyStructuralIntentJournal.swift",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    }
+  ]
+}

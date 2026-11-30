@@ -1,0 +1,127 @@
+{
+  "schema": "hanlin-cross-app-native-source-batch-follower-v1",
+  "status": "PASS_SOURCE_SCOPED_NATIVE_INSTALLER_FOLLOWER",
+  "repository": "davidpovarsky/hanlin-ai",
+  "applicationSDK": {
+    "originalCommit": "31e2b2e15ed7498cf9555235290abed8d5cb616f",
+    "originalTree": "8676e2e6629a29be658ae6a2667eb297e41f8ffc",
+    "commit": "9e35545895e5da16fc7f8e961ee6d42cc75e2140",
+    "tree": "72a88a9a39b3d17939a0c264fcfc7cf44fb032bb",
+    "parents": [
+      "31e2b2e15ed7498cf9555235290abed8d5cb616f"
+    ]
+  },
+  "companion": {
+    "commit": "19a2914573ae281f2cb41510abd78e4543d63734",
+    "tree": "3b9d810aa94619e679911d0cf54eee212a8d1ec5",
+    "productSourceCommit": "4f1be30b4ee52e1d7836eea87464cf082382a4bf"
+  },
+  "originalCompatibility": {
+    "gitBlob": "664373089cd693ddd1cdb871544235b565c55d57",
+    "bytes": 62855,
+    "sha256": "e01b115d9df21ef7f91d60635fbcb7ad455ec1bf65c7a15b268564a9b9e8ebd1"
+  },
+  "originalPacketIndex": {
+    "gitBlob": "5965b1e3148e70f877f26a70d73fc31257640bd5",
+    "bytes": 16825,
+    "sha256": "259e23c7481dec6607e884d9463aa0d61722c5cbc4fbedf7857f3ec85bd6c20b"
+  },
+  "declaredMembership": {
+    "gitBlob": "d99d8b0ca43a77e68db1cff338bfc774883c1fbd",
+    "bytes": 7913,
+    "sha256": "ad38a587643d23d8db64a2d6675946ee11097d1fab25de2ea4770a4993f2b13c"
+  },
+  "exactPredecessorFollowers": {
+    "SDKInstaller": "77e9e45e7e0b09559f9ba3ff3a02806325086e8e",
+    "companionDiagnostic": "899449bff40ea54336d6f1251d7524c5c7af52b5"
+  },
+  "changes": [
+    {
+      "path": "Scripts/SDK/native_artifacts.py",
+      "mode": "100755",
+      "before": {
+        "gitBlob": "22f7dd65008f82310aff83d623d51065906cb7f5",
+        "bytes": 51056,
+        "sha256": "7077bb4a58244fd9655af78a91b10faf889521a4a30c1584734a7d8c1c809065"
+      },
+      "after": {
+        "gitBlob": "a76e16ea0f318955da8ba92416b93384dfa19be3",
+        "bytes": 53764,
+        "sha256": "a6b7fde371e7268b2ce38d88a926c6715ca63ff8560099489eaeaf09c7f23164"
+      },
+      "classification": "EXACT_NATIVE_SOURCE_OBJECT_TRANSPORT_ONLY",
+      "sourceBound": "Only already-selected original pinned_files blob IDs; one canonical promisor batch, no refs/FETCH_HEAD/worktree changes; original byte/path/mode/source/revision checks remain.",
+      "wholeInverse": "7874e454680aa0f114c44a65ca0c0361380248b1",
+      "originalDefinitionCountUnchanged": 30
+    }
+  ],
+  "primaryEvidence": [
+    {
+      "path": "commit.original.json",
+      "gitBlob": "172ce2953226c3a213861d02c9df8bc38c546cde",
+      "bytes": 1196,
+      "sha256": "4aea5198334f92cbdc357543587349d51318686bb9f017d52a25467b61601471"
+    },
+    {
+      "path": "compare.original.json",
+      "gitBlob": "32f37d7ca95c41718581d285ba84dd1597281ba6",
+      "bytes": 16478,
+      "sha256": "481187f699f7a55ff361bc6e0a2db03b93c57a845e7888562c9cab22814dde25"
+    }
+  ],
+  "reviewedSourcePacket": {
+    "handoff": "be190a491a37059c99b402de304f76bd6114f4d5",
+    "index": "42149070b74bf5d4a5a14a066529050bfa70cb7a",
+    "scopeProof": "bd4da4194aa4b5250400e9871c41005d5fc16a22",
+    "wholeInverse": "7874e454680aa0f114c44a65ca0c0361380248b1",
+    "wholePayloads": 40,
+    "wholePayloadBytes": 734044,
+    "reconstructionHere": false
+  },
+  "preserved": {
+    "original51PayloadsUnchanged": true,
+    "declaredSourceRows": 2201,
+    "receiverJoinRows": 18,
+    "pairedPhysicalRows": 16,
+    "companionPrimaryOnlyRows": 2,
+    "changedCompiledOrRuntimeRows": 0,
+    "changedPublicProtocolRows": 0,
+    "changedManifestRows": 0,
+    "changedSDKTestRows": 0,
+    "nativeInputsExact": 16,
+    "hostSelectorsExact": 69,
+    "originalFull52GeneratorOutputsUnchanged": true,
+    "original19ManifestsUnchanged": true,
+    "original533ApplicationRowsUnchanged": true,
+    "monitorCumulative": 2048,
+    "monitorUnclosed": 512,
+    "monitorEvents": 8192,
+    "monitorTraceBytes": 8388608
+  },
+  "allowedScopes": [
+    "MINIAPPS_BRIDGE_SCHEMA_V1",
+    "MINIAPP_AUTHORING_TRANSFER_ORIGINAL",
+    "UNCHANGED_NATIVESCRIPT_AND_SCRIPTWIDGET_INTERFACES",
+    "ORIGINAL_REMOTE_COMPACT_AGENT_CONFIGURATION"
+  ],
+  "disallowedClaims": [
+    "FULL_1025_SOURCE_EQUALITY",
+    "IDENTICAL_COMPILED_SDK_OR_ABI",
+    "APPLICATION_LOCAL_LLM_EXECUTION",
+    "APPLICATION_AGENT_PRESET_OR_AGENTSESSION_BEHAVIOR",
+    "GENUINE_APPLICATION_DEPENDENCY_RESOLUTION",
+    "COMPANION_BUILD_OR_CROSS_APP_RUNTIME_ACCEPTANCE"
+  ],
+  "receiverPolicy": "Compose only the exact d07→31e installer follower and31e→9e native-source transport follower with original664373/d99 and exact19a diagnostic follower. Require every original physical source row at its declared Application/companion role. This authorizes no generic descendant, generated-output substitution, new dependency, whole1025 equality or product inference.",
+  "runtime": {
+    "sourceOnly": true,
+    "selected13Installation": null,
+    "applicationResolution": null,
+    "applicationProduct": null,
+    "companionProduct": null,
+    "crossAppAcceptance": null,
+    "nativeBatchRuntimeQualification": null
+  },
+  "sourceChangesHere": 0,
+  "workflowOrRefChangesHere": 0
+}

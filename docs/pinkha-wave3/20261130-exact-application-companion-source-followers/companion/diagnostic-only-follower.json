@@ -1,0 +1,240 @@
+{
+  "schema": "hanlin-cross-app-companion-diagnostic-source-follower-v1",
+  "status": "PASS_SOURCE_SCOPED_DIAGNOSTIC_ONLY_FOLLOWER",
+  "repository": "davidpovarsky/hanlin-ai",
+  "applicationSDK": {
+    "originalCommit": "d07c467bd4f7fc18c81ab1a6ac543f3fc1e36830",
+    "originalTree": "4236363959c793bb3c3693d1495b5c3aa17c0eeb",
+    "commit": "31e2b2e15ed7498cf9555235290abed8d5cb616f",
+    "tree": "8676e2e6629a29be658ae6a2667eb297e41f8ffc",
+    "parents": [
+      "d07c467bd4f7fc18c81ab1a6ac543f3fc1e36830"
+    ]
+  },
+  "companion": {
+    "previousCommit": "39a9301028d07a2fcc5f9d9d496d482501e985c3",
+    "previousTree": "afceb1e338de5d6d79254fe3641c034d5a6a36d5",
+    "commit": "19a2914573ae281f2cb41510abd78e4543d63734",
+    "tree": "3b9d810aa94619e679911d0cf54eee212a8d1ec5",
+    "parents": [
+      "4f1be30b4ee52e1d7836eea87464cf082382a4bf"
+    ],
+    "productSourceCommit": "4f1be30b4ee52e1d7836eea87464cf082382a4bf",
+    "relationship": "EXACT_SIBLINGS_OF_4F_NOT_ANCESTRY_WAIVER"
+  },
+  "originalCompatibility": {
+    "gitBlob": "664373089cd693ddd1cdb871544235b565c55d57",
+    "bytes": 62855,
+    "sha256": "e01b115d9df21ef7f91d60635fbcb7ad455ec1bf65c7a15b268564a9b9e8ebd1"
+  },
+  "originalPacketIndex": {
+    "gitBlob": "5965b1e3148e70f877f26a70d73fc31257640bd5",
+    "bytes": 16825,
+    "sha256": "259e23c7481dec6607e884d9463aa0d61722c5cbc4fbedf7857f3ec85bd6c20b"
+  },
+  "declaredMembership": {
+    "gitBlob": "d99d8b0ca43a77e68db1cff338bfc774883c1fbd",
+    "bytes": 7913,
+    "sha256": "ad38a587643d23d8db64a2d6675946ee11097d1fab25de2ea4770a4993f2b13c"
+  },
+  "installerFollower": {
+    "gitBlob": "77e9e45e7e0b09559f9ba3ff3a02806325086e8e",
+    "bytes": 4243,
+    "sha256": "a22299831dc434250398f6fe8fa296ab2ae3e8e343887ed909c7bb800402c51e"
+  },
+  "primaryEvidence": [
+    {
+      "path": "commit.original.json",
+      "gitBlob": "5b906b7431d91173866f93dc69636995364531bb",
+      "bytes": 1186,
+      "sha256": "6bf89679c48c2592f5979ab8af4ed42bc7c8a8bdd3c9277900388d29226e5ac1"
+    },
+    {
+      "path": "current-merge-base-compare.original.json",
+      "gitBlob": "f66921d737c7dd2b68f9578e136006e4e6428a5d",
+      "bytes": 241472,
+      "sha256": "0ae7861073485972851768d1f114941f54a1f82b0161185ebcaf0558830f4147"
+    },
+    {
+      "path": "previous-compare.original.json",
+      "gitBlob": "6748fb4452fe0b90f5de1edb2bd2f8fb803affe0",
+      "bytes": 225411,
+      "sha256": "760553e30b9d7a3aa55cd121c8d28a6e4b5f6706cd4f551323b213a1b27e47e4"
+    }
+  ],
+  "comparisonSemantics": "GitHub sibling compare reports merge-base-to-current files. Both complete compare bodies are retained and their exact path/blob tables are joined; their difference is the four rows below. It is not misreported as a direct sibling diff.",
+  "selectedChanges": [
+    {
+      "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+      "mode": "100644",
+      "beforeGitBlob": "cc704a7cee2302a15ef3b0b00824dddceec9fdf2",
+      "afterGitBlob": "cf55338be9916c667c51536e63f0079bff65f730",
+      "classification": "DIAGNOSTIC_ONLY_PROCESS_OBSERVATION"
+    },
+    {
+      "path": "Scripts/ProductSplit/sdk_mini_composition.py",
+      "mode": "100644",
+      "beforeGitBlob": "d815e555ed2dab84581fae80c7b5a2c500663f1b",
+      "afterGitBlob": "eadeaec40d2cb23f772896ed3cae910ddda4cb34",
+      "classification": "EXACT_CONTROL_SOURCE_AND_RECEIPT_BINDING"
+    },
+    {
+      "path": "Scripts/ProductSplit/sdk_mini_composition_inputs.json",
+      "mode": "100644",
+      "beforeGitBlob": "bd26fdc9c3988201287f84cfe6629c3b7e626e49",
+      "afterGitBlob": "9d8e1c56f712136cb626d5de8293782f52eb106f",
+      "classification": "EXACT_CONTROL_SOURCE_AND_RECEIPT_BINDING"
+    },
+    {
+      "path": "Scripts/Runtime/current_preparation_reuse.py",
+      "mode": "100644",
+      "beforeGitBlob": "73a5c66576aa0e9b51a69e708b8c00c830464522",
+      "afterGitBlob": "80614bbe5ec2f03caef946360f2ce96468f5b8dc",
+      "classification": "EXACT_CONTROL_SOURCE_AND_RECEIPT_BINDING"
+    }
+  ],
+  "sameWholeSourceFrom4f": {
+    "totalDeltaPaths": 8,
+    "priorDeltaPaths": 7,
+    "relativeChangedPaths": 4,
+    "compiledProductionChanges": 0,
+    "SDKTestChanges": 0,
+    "remotePinChanges": 0,
+    "nativeInputChanges": 0,
+    "receiverSourceRowChanges": 0,
+    "wholeOriginalCompatibilityRowsPreserved": 2201
+  },
+  "activeSpecification": {
+    "gitBlob": "9d8e1c56f712136cb626d5de8293782f52eb106f",
+    "bytes": 1509228,
+    "sha256": "afa230da11b2d66ac1ca27a720ff7eba01146a2c7e8225ef3c9e479213c5997e",
+    "approvedInactiveGitBlob": "5476de6318efcba9ac05be82e2819e3165809373",
+    "onlyActivationDifference": {
+      "path": "/ready",
+      "before": false,
+      "after": true
+    }
+  },
+  "processDiagnosticDifference": {
+    "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+    "mode": "100644",
+    "before": {
+      "bytes": 123158,
+      "sha256": "d13dd6305374a9bfa585d5eaabdbee6ab48c64a4dee708d1b233a83b70dded95",
+      "gitBlob": "cc704a7cee2302a15ef3b0b00824dddceec9fdf2"
+    },
+    "after": {
+      "bytes": 128139,
+      "sha256": "e8f80814d5894a9075b4830d0727cdc133fdee9b84cc38e52e3ff8364f72c0c7",
+      "gitBlob": "cf55338be9916c667c51536e63f0079bff65f730"
+    }
+  },
+  "processDiagnosticCorrection": {
+    "status": "EXACT_DIAGNOSTIC_SOURCE_BOUND_RUNTIME_PENDING",
+    "originalFailure": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "runID": "46410584428",
+      "runAttempt": "1",
+      "jobID": 141820160082,
+      "sourceCommit": "39a9301028d07a2fcc5f9d9d496d482501e985c3",
+      "sourceTree": "afceb1e338de5d6d79254fe3641c034d5a6a36d5",
+      "overall": "FAIL",
+      "pairedWitnessedClosure": false,
+      "product": null,
+      "qualification": {
+        "bytes": 9172,
+        "sha256": "c0cb12d69604dd2c8441f14795f1e17eaa6dfa7e6892cee752cef06fbbf117d8",
+        "gitBlob": "0427d1c1df4632ea447b909a63457864865fc161"
+      }
+    },
+    "runner": {
+      "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+      "mode": "100644",
+      "before": {
+        "bytes": 123158,
+        "sha256": "d13dd6305374a9bfa585d5eaabdbee6ab48c64a4dee708d1b233a83b70dded95",
+        "gitBlob": "cc704a7cee2302a15ef3b0b00824dddceec9fdf2"
+      },
+      "after": {
+        "bytes": 128139,
+        "sha256": "e8f80814d5894a9075b4830d0727cdc133fdee9b84cc38e52e3ff8364f72c0c7",
+        "gitBlob": "cf55338be9916c667c51536e63f0079bff65f730"
+      }
+    },
+    "monitorUnchanged": {
+      "bytes": 31012,
+      "sha256": "e8a62df954b35390ae2aa7923280e9d9c8d8667c4e48f7649cb5d89147bcc7e2",
+      "gitBlob": "28abb17f585261d6f3a46c894ed588755e4d0d8f",
+      "path": "Scripts/ProductSplit/LifetimeDiagnostic/darwin_owned_processes.py"
+    },
+    "scope": "Replace only two diagnostic ps spawns with actual self-identity/resource/load observations; all acceptance, resource, build, command and cleanup predicates are unchanged.",
+    "newEvidenceSchema": "hanlin-paired-in-process-diagnostic-v1",
+    "newEvidencePaths": [
+      "paired-product/before-boot-process-diagnostic.json",
+      "paired-product/failure-process-diagnostic.json"
+    ],
+    "globalProcessListingClaimed": false,
+    "unknownPIDSignalOrOwnershipAllowed": false,
+    "priorDarwinDiagnosticAcceptance": "NOT_RUN"
+  },
+  "implementationEvidence": {
+    "handoff": "3d989dac685cffcd3e9d3895a7ed5905f713ef3a",
+    "sourceIndex": "838ab0c06b4637d15b7348055c8d4bb38b37ad8d",
+    "wholeInverse": "27664289630cec6e5a001b068879a6196d92b4f2",
+    "sourceProof": "bd6accd6be608f4ad5bd63bcbb94162232d251d8",
+    "rootReview": "061c6cc2f3b2d6b9b3bee480aa60afcfd0640d87",
+    "UTF8Splices": 10,
+    "typedJSONOperations": 9,
+    "modeAuthority": "Root independently joined all eight exact path/blob/mode rows to whole tree and whole inverse; no filename-derived mode."
+  },
+  "preserved": {
+    "originalCompatibilityPacketFiles": 51,
+    "wholeOriginalProof": true,
+    "wholeOriginalIndex": true,
+    "declaredClosureRows": 2201,
+    "companionTargetDeclarations": 69,
+    "receiverJoinRows": 18,
+    "pairedPhysicalRows": 16,
+    "companionPrimaryOnlyWitnesses": 2,
+    "originalCatalogKeys": 1306,
+    "additionalCatalogKeys": 3,
+    "wholeDirectRemotePins": 8,
+    "wholeCompanionRemotePins": 41,
+    "wholeNativeInputs": 16,
+    "changedCompiledOrRuntimeRows": 0,
+    "changedPublicProtocolRows": 0,
+    "changedManifestRows": 0,
+    "changedSDKTestRows": 0,
+    "originalProtocolProofAnd18ReceiverRows": true,
+    "originalFiveReuseReaderGitBlob": "361b0f5caf289226248332a438096500d02d33c8",
+    "originalOwnerGitBlob": "6916e1acc279338482a2366bc2d180cdd5f8d8c1",
+    "originalMonitorGitBlob": "28abb17f585261d6f3a46c894ed588755e4d0d8f",
+    "all1025SharedRows": true
+  },
+  "allowedScopes": [
+    "MINIAPPS_BRIDGE_SCHEMA_V1",
+    "MINIAPP_AUTHORING_TRANSFER_ORIGINAL",
+    "UNCHANGED_NATIVESCRIPT_AND_SCRIPTWIDGET_INTERFACES",
+    "ORIGINAL_REMOTE_COMPACT_AGENT_CONFIGURATION"
+  ],
+  "disallowedClaims": [
+    "FULL_1025_SOURCE_EQUALITY",
+    "IDENTICAL_COMPILED_SDK_OR_ABI",
+    "APPLICATION_LOCAL_LLM_EXECUTION",
+    "APPLICATION_AGENT_PRESET_OR_AGENTSESSION_BEHAVIOR",
+    "GENUINE_APPLICATION_DEPENDENCY_RESOLUTION",
+    "COMPANION_BUILD_OR_CROSS_APP_RUNTIME_ACCEPTANCE"
+  ],
+  "receiverPolicy": "Require exact19a source and active specification, helper80614 and original control pins. Join processDiagnosticDifference as one exact diagnostic row outside the unchanged ten control-path set. Require all original18 Application physical source joins,16 companion paired physical joins and the two explicit primary-only companion witnesses. No generic descendant, unknown PID, missing physical-row or new ABI waiver.",
+  "runtime": {
+    "sourceOnly": true,
+    "runID": "46417764890",
+    "product": null,
+    "crossAppAcceptance": null,
+    "actualNewDiagnosticResult": null,
+    "original39aOverall": "FAIL",
+    "original39aPairedWitnessedClosure": false
+  },
+  "sourceChangesHere": 0,
+  "workflowOrRefChangesHere": 0
+}
