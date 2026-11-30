@@ -5,6 +5,7 @@ import XCTest
 @MainActor
 final class HanlinSidebarNavigationUITests: XCTestCase {
     private let app = XCUIApplication()
+    private var isRightToLeft = false
 
     override func setUpWithError() throws { continueAfterFailure = false }
     override func tearDownWithError() throws { app.terminate() }
@@ -20,6 +21,7 @@ final class HanlinSidebarNavigationUITests: XCTestCase {
     }
 
     private func launch(language: String = "en", locale: String = "en_US") {
+        isRightToLeft = language == "he"
         app.launchArguments = ["-AppleLanguages", "(\(language))", "-AppleLocale", locale]
         app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
         app.launchEnvironment["HANLIN_AGENT_RUNTIME_UI_ACCEPTANCE"] = "1"
@@ -52,8 +54,13 @@ final class HanlinSidebarNavigationUITests: XCTestCase {
         waitUntilHittable(close)
         XCTAssertTrue(library.exists)
         let window = app.windows.firstMatch.frame
-        XCTAssertEqual(library.frame.minX, window.minX, accuracy: 2,
-            "The real history layer must reveal from physical left, also in Hebrew.")
+        if isRightToLeft {
+            XCTAssertEqual(library.frame.maxX, window.maxX, accuracy: 2,
+                "Hebrew history must reveal from the physical right edge.")
+        } else {
+            XCTAssertEqual(library.frame.minX, window.minX, accuracy: 2,
+                "English history must reveal from the physical left edge.")
+        }
         XCTAssertLessThan(library.frame.width, window.width * 0.9)
     }
 
@@ -336,18 +343,22 @@ final class HanlinSidebarNavigationUITests: XCTestCase {
 
     func testHebrewHistoryKeepsPhysicalRevealAndMirroredControls() throws {
         launch(language: "he", locale: "he_IL")
-        drag(fromX: 0.20, toX: 0.95, y: 0.25)
+        drag(fromX: 0.80, toX: 0.05, y: 0.25)
         assertOpen()
         let newChat = app.buttons["hanlin-new-chat-button"].firstMatch
         XCTAssertTrue(newChat.waitForExistence(timeout: 10))
         XCTAssertLessThan(newChat.frame.midX, close.frame.midX,
-            "History contents must remain RTL while the layer opens on physical left.")
+            "History contents and the reveal edge must both follow RTL.")
         tap("hanlin-settings-tab")
         XCTAssertTrue(app.descendants(matching: .any)["hanlin-settings-list"]
             .firstMatch.waitForExistence(timeout: 10))
         tap("hanlin-profile-done")
         assertOpen()
-        attach("hebrew-history-physical-left")
+        attach("hebrew-history-physical-right")
+        drag(fromX: 0.04, toX: 0.92, y: 0.25)
+        assertClosed()
+        drag(fromX: 0.80, toX: 0.05, y: 0.25)
+        assertOpen()
         tap("hanlin-history-done")
         assertClosed()
     }

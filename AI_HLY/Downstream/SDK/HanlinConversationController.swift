@@ -278,11 +278,9 @@ public final class HanlinConversationController {
             let models = try context.fetch(FetchDescriptor<AllModels>(
                 sortBy: [SortDescriptor(\AllModels.position, order: .forward)]))
             let model: AllModels
-            if let requested = request.modelRecordID {
-                guard let found = models.first(where: { $0.id == requested && !$0.isHidden }) else {
-                    throw HanlinConversationControllerError.unavailableModel
-                }
-                model = found
+            let access = HanlinApplicationModelAccess(context: context)
+            if let requested = request.modelRecordID ?? record.selectedModelID {
+                model = try access.model(requested)
             } else {
                 let selected = record.useModel ?? -1
                 let index = models.indices.contains(selected) && !models[selected].isHidden
@@ -292,6 +290,7 @@ public final class HanlinConversationController {
                 }
                 model = models[index]
             }
+            try access.requireSelectable(model)
             guard let modelName = model.name else { throw HanlinConversationControllerError.unavailableModel }
             try HanlinComposerCapabilities.validate(request.capabilityAttachments)
             if !request.capabilityAttachments.isEmpty && !model.supportsToolUse {

@@ -27,6 +27,216 @@ struct HanlinApplicationEmbeddingTests {
             kSecAttrService as String: policy.service] as CFDictionary)
     }
 
+
+    private func selectionFixture() throws -> (
+        container: ModelContainer, access: HanlinApplicationModelAccess,
+        first: AllModels, second: AllModels, record: ChatRecords
+    ) {
+        let container = try ModelContainer(for: APIKeys.self, AllModels.self, ChatRecords.self, ChatMessages.self,
+            configurations: ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none))
+        let context = container.mainContext
+        context.insert(APIKeys(name: "Selection provider", company: "SELECTION_FIXTURE", isHidden: false, from: .custom))
+        let first = AllModels(name: "first", displayName: "First model", position: 0, company: "SELECTION_FIXTURE")
+        let second = AllModels(name: "second", displayName: "Second model", position: 1, company: "SELECTION_FIXTURE")
+        let record = ChatRecords(name: "Original selection", type: "chat", useModel: 0)
+        context.insert(first); context.insert(second); context.insert(record)
+        try context.save()
+        return (container, .init(context: context), first, second, record)
+    }
+
+    @Test
+    func stableModelSelectionSurvivesCatalogReorderingAndContextReload() throws {
+        let fixture = try selectionFixture()
+        let selection = try fixture.access.selectModel(fixture.second.id, for: fixture.record)
+        #expect(selection.index == 1 && fixture.record.useModel == 1)
+        #expect(fixture.record.selectedModelID == fixture.second.id)
+        fixture.first.position = 10
+        fixture.second.position = 0
+        try fixture.container.mainContext.save()
+        // The old index now points at the other model. UUID remains authoritative.
+        #expect(try fixture.access.orderedModels()[1].id == fixture.first.id)
+        #expect(try fixture.access.selectedModel(for: fixture.record)?.id == fixture.second.id)
+
+        let reloaded = ModelContext(fixture.container)
+        let record = try #require(reloaded.fetch(FetchDescriptor<ChatRecords>()).first)
+        let access = HanlinApplicationModelAccess(context: reloaded)
+        #expect(record.selectedModelID == fixture.second.id)
+        #expect(try access.selectedModel(for: record)?.id == fixture.second.id)
+    }
+
+    @Test
+    func deletedSelectedModelNeverFallsBackToAnotherModelAtTheOldIndex() throws {
+        let fixture = try selectionFixture()
+        let selectedID = fixture.first.id
+        try fixture.access.selectModel(selectedID, for: fixture.record)
+        fixture.container.mainContext.delete(fixture.first)
+        try fixture.container.mainContext.save()
+        #expect(try fixture.access.orderedModels().first?.id == fixture.second.id)
+        #expect(throws: HanlinApplicationModelConfigurationError.modelNotFound(selectedID)) {
+            try fixture.access.selectedModel(for: fixture.record)
+        }
+        #expect(fixture.record.selectedModelID == selectedID && fixture.record.useModel == 0)
+    }
+
+    @Test
+    func modelActivationPreservesOriginalRowAndDisabledSelectionIsRejected() throws {
+        let fixture = try selectionFixture()
+        try fixture.access.selectModel(fixture.first.id, for: fixture.record)
+        let originalID = fixture.first.persistentModelID
+        let disabled = try fixture.access.setModelEnabled(false, forModel: fixture.first.id)
+        #expect(disabled.isHidden && fixture.first.persistentModelID == originalID)
+        #expect(throws: HanlinApplicationModelConfigurationError.modelUnavailable(fixture.first.id)) {
+            try fixture.access.selectedModel(for: fixture.record)
+        }
+        #expect(throws: HanlinApplicationModelConfigurationError.modelUnavailable(fixture.first.id)) {
+            try fixture.access.selectModel(fixture.first.id, for: fixture.record)
+        }
+        #expect(fixture.record.selectedModelID == fixture.first.id && fixture.record.useModel == 0)
+        let enabled = try fixture.access.setModelEnabled(true, forModel: fixture.first.id)
+        #expect(!enabled.isHidden && fixture.first.persistentModelID == originalID)
+        #expect(try fixture.access.selectedModel(for: fixture.record)?.id == fixture.first.id)
+    }
+
+    @Test
+    func disabledOrMissingProviderRejectsSelectionAndActivationWithoutChangingIdentity() throws {
+        let fixture = try selectionFixture()
+        try fixture.access.selectModel(fixture.first.id, for: fixture.record)
+        let provider = try fixture.access.provider("SELECTION_FIXTURE")
+        provider.isHidden = true
+        try fixture.container.mainContext.save()
+        #expect(throws: HanlinApplicationModelConfigurationError.providerDisabled("SELECTION_FIXTURE")) {
+            try fixture.access.selectModel(fixture.second.id, for: fixture.record)
+        }
+        #expect(throws: HanlinApplicationModelConfigurationError.providerDisabled("SELECTION_FIXTURE")) {
+            try fixture.access.selectedModel(for: fixture.record)
+        }
+        fixture.second.isHidden = true
+        try fixture.container.mainContext.save()
+        #expect(throws: HanlinApplicationModelConfigurationError.providerDisabled("SELECTION_FIXTURE")) {
+            try fixture.access.setModelEnabled(true, forModel: fixture.second.id)
+        }
+        #expect(fixture.second.isHidden)
+        #expect(fixture.record.selectedModelID == fixture.first.id && fixture.record.useModel == 0)
+
+        fixture.container.mainContext.delete(provider)
+        try fixture.container.mainContext.save()
+        #expect(throws: HanlinApplicationModelConfigurationError.providerNotFound("SELECTION_FIXTURE")) {
+            try fixture.access.selectedModel(for: fixture.record)
+        }
+        #expect(fixture.record.selectedModelID == fixture.first.id)
+    }
+
+    @Test
+    func ambiguousModelIdentityCannotChooseAnArbitraryOriginalRow() throws {
+        let fixture = try selectionFixture()
+        try fixture.access.selectModel(fixture.first.id, for: fixture.record)
+        let duplicate = AllModels(id: fixture.first.id, name: "duplicate",
+            displayName: "Duplicate identity", position: 2, company: "SELECTION_FIXTURE")
+        fixture.container.mainContext.insert(duplicate)
+        try fixture.container.mainContext.save()
+        #expect(throws: HanlinApplicationModelConfigurationError.ambiguousModel(fixture.first.id)) {
+            try fixture.access.selectedModel(for: fixture.record)
+        }
+        #expect(throws: HanlinApplicationModelConfigurationError.ambiguousModel(fixture.first.id)) {
+            try fixture.access.selectModel(fixture.first.id, for: fixture.record)
+        }
+        #expect(fixture.record.selectedModelID == fixture.first.id && fixture.record.useModel == 0)
+    }
+
+    @Test
+    func modelSelectionRejectsForeignOrDeletedConversationsAndSupportsExplicitTemporaryRows() throws {
+        let first = try selectionFixture(), second = try selectionFixture()
+        #expect(throws: HanlinApplicationModelConfigurationError.foreignConversation) {
+            try first.access.selectModel(first.first.id, for: second.record)
+        }
+        #expect(second.record.selectedModelID == nil && second.record.useModel == 0)
+        let temporary = ChatRecords(name: "Detached temporary chat", type: "chat")
+        #expect(throws: HanlinApplicationModelConfigurationError.foreignConversation) {
+            try first.access.selectModel(first.first.id, for: temporary)
+        }
+        try first.access.selectModel(first.first.id, for: temporary, temporary: true)
+        #expect(temporary.modelContext == nil && temporary.selectedModelID == first.first.id)
+        #expect(try first.access.selectedModel(for: temporary, temporary: true)?.id == first.first.id)
+        first.container.mainContext.delete(first.record)
+        try first.container.mainContext.save()
+        #expect(throws: HanlinApplicationModelConfigurationError.foreignConversation) {
+            try first.access.selectModel(first.second.id, for: first.record)
+        }
+    }
+
+    @Test
+    func legacyNilModelIdentityReadsTheExistingIndexAndStabilizesOnSelection() throws {
+        let fixture = try selectionFixture()
+        fixture.record.useModel = 1
+        try fixture.container.mainContext.save()
+        #expect(fixture.record.selectedModelID == nil)
+        #expect(try fixture.access.selectedModel(for: fixture.record)?.id == fixture.second.id)
+        #expect(fixture.record.selectedModelID == nil) // Readback does not migrate or choose a default.
+        try fixture.access.selectModel(fixture.second.id, for: fixture.record)
+        #expect(fixture.record.selectedModelID == fixture.second.id && fixture.record.useModel == 1)
+        let empty = ChatRecords(name: "No legacy selection", type: "chat", useModel: -1)
+        fixture.container.mainContext.insert(empty)
+        try fixture.container.mainContext.save()
+        #expect(try fixture.access.selectedModel(for: empty) == nil)
+    }
+
+
+    @Test
+    func originalPickerOmitsUnavailableProvidersWithoutDuplicatingItsFeaturedRows() throws {
+        let fixture = try selectionFixture()
+        let provider = try fixture.access.provider("SELECTION_FIXTURE")
+        let nativeID = UUID()
+        let native = AllModels(id: nativeID, name: "native", displayName: "Native",
+            position: 2, company: "APPLE")
+        let models = [fixture.first, fixture.second, native]
+        #expect(HanlinModelPickerPopover.visibleModelIndices(models, nativeID: nativeID,
+            nativeAvailable: true, providers: [provider]) == [0, 1, 2])
+        provider.isHidden = true
+        #expect(HanlinModelPickerPopover.visibleModelIndices(models, nativeID: nativeID,
+            nativeAvailable: true, providers: [provider]) == [2])
+        #expect(HanlinModelPickerPopover.compactFeaturedIndices(models, selectedModelIndex: 0,
+            nativeID: nativeID, nativeAvailable: true, providers: [provider]) == [2])
+        provider.isHidden = false
+        let duplicate = APIKeys(company: provider.company, isHidden: false)
+        #expect(HanlinModelPickerPopover.visibleModelIndices(models, nativeID: nativeID,
+            nativeAvailable: true, providers: [provider, duplicate]) == [2])
+        #expect(HanlinModelPickerPopover.visibleModelIndices(models, nativeID: nativeID,
+            nativeAvailable: false, providers: []) == [])
+    }
+
+    @Test
+    func failedModelSelectionSaveRestoresBothStableAndLegacyIdentity() throws {
+        let directory = FileManager.default.temporaryDirectory.appending(path: "hanlin-selection-" + UUID().uuidString)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let url = directory.appending(path: "Original.store")
+        @MainActor func database(allowsSave: Bool) throws -> ModelContainer {
+            try ModelContainer(for: APIKeys.self, AllModels.self, ChatRecords.self, ChatMessages.self,
+                configurations: ModelConfiguration(url: url, allowsSave: allowsSave, cloudKitDatabase: .none))
+        }
+        @MainActor func seed() throws -> (UUID, UUID) {
+            let container = try database(allowsSave: true), context = container.mainContext
+            context.insert(APIKeys(company: "SELECTION_FIXTURE", isHidden: false, from: .custom))
+            let first = AllModels(name: "first", displayName: "First", position: 0, company: "SELECTION_FIXTURE")
+            let second = AllModels(name: "second", displayName: "Second", position: 1, company: "SELECTION_FIXTURE")
+            let row = ChatRecords(name: "Persisted selection", type: "chat", useModel: 0)
+            row.selectedModelID = first.id
+            context.insert(first); context.insert(second); context.insert(row)
+            try context.save()
+            return (first.id, second.id)
+        }
+        let (firstID, secondID) = try seed()
+        let container = try database(allowsSave: false), context = container.mainContext
+        context.autosaveEnabled = false
+        let record = try #require(context.fetch(FetchDescriptor<ChatRecords>()).first)
+        let access = HanlinApplicationModelAccess(context: context)
+        #expect(throws: (any Error).self) {
+            try access.selectModel(secondID, for: record)
+        }
+        #expect(record.selectedModelID == firstID && record.useModel == 0)
+        #expect(try access.selectedModel(for: record)?.id == firstID)
+    }
+
     @Test
     func providerCredentialLookupUsesTheRecordsContainer() throws {
         let app = "hanlin.embedding.tests." + UUID().uuidString.lowercased()
@@ -336,6 +546,14 @@ struct HanlinApplicationEmbeddingTests {
         let expectedAnnouncement = String(format: String(localized: "Conversation renamed to %@",
             bundle: HanlinLocalization.bundle), "Renamed שלום")
         #expect(announcement.text == expectedAnnouncement)
+        let localization = try #require(HanlinLocalization.bundle.preferredLocalizations.first)
+        let expectedAnnouncements = [
+            "en": "Conversation renamed to Renamed שלום",
+            "he": "שם השיחה שונה ל־Renamed שלום",
+            "zh-Hans": "对话已重命名为 Renamed שלום"
+        ]
+        let expectedLocalizedAnnouncement = try #require(expectedAnnouncements[localization])
+        #expect(announcement.text == expectedLocalizedAnnouncement)
         #expect(try HanlinConversationMutation.rename(original, title: "Renamed שלום",
             announceChange: true, in: context) == nil)
         #expect(try context.fetch(FetchDescriptor<ChatMessages>()).count == 1)

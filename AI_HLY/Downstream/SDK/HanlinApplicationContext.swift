@@ -106,6 +106,7 @@ enum HanlinConversationCreation {
         let hasCustomTitle = !(suppliedTitle?.isEmpty ?? true)
         let record = ChatRecords(name: hasCustomTitle ? suppliedTitle : defaultTitle,
             type: "chat", lastEdited: Date(), useModel: selectedIndex)
+        record.selectedModelID = models[selectedIndex].id
         record.metadataWasManuallyEdited = hasCustomTitle
         context.insert(record)
         do { try context.save() }

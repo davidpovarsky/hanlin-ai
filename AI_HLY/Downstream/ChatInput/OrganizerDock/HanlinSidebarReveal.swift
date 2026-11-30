@@ -31,24 +31,33 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
         GeometryReader { geometry in
             let width = max(1, geometry.size.width)
             let sidebarWidth = min(310, width * 0.78)
+            let direction = HanlinSidebarDragPolicy.openingSign(for: contentDirection)
+            let physicalLeading: Alignment = direction > 0 ? .leading : .trailing
             let progress = HanlinSidebarDragPolicy.progress(
                 isPresented: isPresented, translation: translation, width: sidebarWidth)
 
-            ZStack(alignment: .leading) {
-                sidebar
-                    .environment(\.layoutDirection, contentDirection)
-                    .frame(width: sidebarWidth, height: geometry.size.height)
-                    .background(Color(uiColor: .secondarySystemGroupedBackground))
-                    .accessibilityElement(children: .contain)
-                    .contentShape(Rectangle())
-                    .scaleEffect(reduceMotion ? 1 : 0.86 + 0.14 * progress,
-                                 anchor: UnitPoint(x: 1, y: 0.5))
-                    .offset(x: reduceMotion ? 0 : 22 * (1 - progress))
-                    .opacity(reduceMotion ? 1 : 0.72 + 0.28 * progress)
-                    .disabled(!isPresented)
-                    .allowsHitTesting(isPresented)
-                    .accessibilityHidden(!isPresented)
-                    .zIndex(0)
+            ZStack(alignment: physicalLeading) {
+                // Keep the conversation mounted, but detach the inactive native
+                // sidebar. A retained NavigationStack can leave its UIKit bar in
+                // front of live chat controls even when its SwiftUI subtree is
+                // disabled. The removal transition completes the closing motion.
+                if isPresented || progress > 0 {
+                    sidebar
+                        .environment(\.layoutDirection, contentDirection)
+                        .frame(width: sidebarWidth, height: geometry.size.height)
+                        .background(Color(uiColor: .secondarySystemGroupedBackground))
+                        .accessibilityElement(children: .contain)
+                        .contentShape(Rectangle())
+                        .scaleEffect(reduceMotion ? 1 : 0.86 + 0.14 * progress,
+                                     anchor: UnitPoint(x: direction > 0 ? 1 : 0, y: 0.5))
+                        .offset(x: reduceMotion ? 0 : direction * 22 * (1 - progress))
+                        .opacity(reduceMotion ? 1 : 0.72 + 0.28 * progress)
+                        .disabled(!isPresented)
+                        .allowsHitTesting(isPresented)
+                        .accessibilityHidden(!isPresented)
+                        .zIndex(0)
+                        .transition(reduceMotion ? .identity : .opacity)
+                }
 
                 ZStack {
                     content
@@ -73,15 +82,15 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
                 .contentShape(Rectangle())
                 .clipShape(RoundedRectangle(cornerRadius: reduceMotion ? 0 : 20 * progress))
                 .shadow(color: .black.opacity(reduceMotion ? 0 : 0.13 * progress),
-                        radius: 18, x: -4)
-                .offset(x: sidebarWidth * progress)
+                        radius: 18, x: -4 * direction)
+                .offset(x: direction * sidebarWidth * progress)
                 .zIndex(1)
             }
-            .frame(width: width, height: geometry.size.height, alignment: .leading)
+            .frame(width: width, height: geometry.size.height, alignment: physicalLeading)
             .contentShape(Rectangle())
             .clipped()
-            // Only physical layer placement is LTR. Each product subtree above
-            // retains the app's actual language, including native RTL toolbars.
+            // Resolve physical offsets exactly once. The physical leading edge
+            // above follows the language; product subtrees keep native RTL/LTR.
             .environment(\.layoutDirection, .leftToRight)
             .gesture(HanlinSidebarPan(
                 configuration: .init(
@@ -103,11 +112,13 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
                 }))
             .animation(settlingAnimation, value: isPresented)
             .onChange(of: geometry.size.width) { _, _ in resetTranslation() }
+            .onChange(of: contentDirection) { _, _ in resetTranslation() }
             .onChange(of: scenePhase) { _, phase in
                 if phase != .active { resetTranslation() }
             }
             .onChange(of: isPresented) { _, _ in translation = 0 }
         }
+        .ignoresSafeArea(.container, edges: .vertical)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("hanlin-sidebar-reveal")
     }
@@ -127,6 +138,10 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
 }
 
 enum HanlinSidebarDragPolicy {
+    static func openingSign(for direction: LayoutDirection) -> CGFloat {
+        direction == .rightToLeft ? -1 : 1
+    }
+
     static func progress(isPresented: Bool, translation: CGFloat, width: CGFloat) -> CGFloat {
         guard width.isFinite, width > 0, translation.isFinite else { return isPresented ? 1 : 0 }
         return min(1, max(0, (isPresented ? 1 : 0) + translation / width))
@@ -154,10 +169,21 @@ struct HanlinSidebarPan: UIGestureRecognizerRepresentable {
         var size: CGSize
         var sidebarWidth: CGFloat
 
+        var openingSign: CGFloat {
+            HanlinSidebarDragPolicy.openingSign(for: contentDirection)
+        }
+
+        func containsSidebar(_ point: CGPoint) -> Bool {
+            isPresented && (openingSign > 0
+                ? point.x < sidebarWidth
+                : point.x > size.width - sidebarWidth)
+        }
+
         func acceptsStart(at point: CGPoint, velocity: CGPoint) -> Bool {
+            let openingVelocity = velocity.x * openingSign
             guard isEnabled, CGRect(origin: .zero, size: size).contains(point),
                   abs(velocity.x) > abs(velocity.y) * 1.3,
-                  isPresented ? velocity.x < 0 : velocity.x > 0 else { return false }
+                  isPresented ? openingVelocity < 0 : openingVelocity > 0 else { return false }
             if !isPresented && reservesBackGesture {
                 let distanceFromBackEdge = contentDirection == .leftToRight
                     ? point.x : size.width - point.x
@@ -191,12 +217,13 @@ struct HanlinSidebarPan: UIGestureRecognizerRepresentable {
     }
 
     func handleUIGestureRecognizerAction(_ recognizer: UIPanGestureRecognizer, context: Context) {
-        let delta = context.converter.localTranslation?.x ?? 0
+        let direction = configuration.openingSign
+        let delta = (context.converter.localTranslation?.x ?? 0) * direction
         switch recognizer.state {
         case .began, .changed:
             onChanged(delta)
         case .ended:
-            onEnded(delta, context.converter.localVelocity?.x ?? 0, false)
+            onEnded(delta, (context.converter.localVelocity?.x ?? 0) * direction, false)
         case .cancelled, .failed:
             onEnded(0, 0, true)
         default:
@@ -217,7 +244,7 @@ struct HanlinSidebarPan: UIGestureRecognizerRepresentable {
 
         func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {
             startPoint = converter.convert(globalPoint: touch.location(in: nil), to: .local)
-            let inSidebar = configuration.isPresented && startPoint.x < configuration.sidebarWidth
+            let inSidebar = configuration.containsSidebar(startPoint)
             return configuration.isEnabled
                 && !Self.preservesNativeInteraction(startingAt: touch.view, inSidebar: inSidebar)
         }

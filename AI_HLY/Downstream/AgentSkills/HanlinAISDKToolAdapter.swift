@@ -1002,6 +1002,10 @@ final class HanlinAISDKToolAdapter {
             if !mappedResources.isEmpty {
                 streamData.resources = mappedResources
             }
+            // Keep this result projection attached to its canonical tool execution.
+            streamData.searchActivityCallID = callID
+            streamData.searchActivityQueries = streamData.searchQueries
+            streamData.searchActivityResources = mappedResources
         } else if alias == "execute_python_code" || alias == "execute_local_python_code" || alias == "execute_javascript_code" {
             let codeSource = (rawArgs?["code"] as? String) ?? (rawArgs?["source"] as? String) ?? ""
             let codeType = alias.contains("javascript") ? "javascript" : "python"

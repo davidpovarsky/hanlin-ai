@@ -1,4 +1,5 @@
 import Foundation
+import HanlinLocalization
 import HanlinChatCore
 import HanlinScriptExtensions
 import SwiftData
@@ -87,9 +88,10 @@ public struct HanlinApplicationModelCapabilities: Equatable, Sendable {
     }
 }
 
-public enum HanlinApplicationModelConfigurationError: LocalizedError, Sendable {
+public enum HanlinApplicationModelConfigurationError: LocalizedError, Equatable, Sendable {
     case invalidProvider, invalidEndpoint, duplicateProvider(String), providerNotFound(String)
     case invalidModel, modelNotFound(UUID), ambiguousModel(UUID)
+    case modelUnavailable(UUID), providerDisabled(String), foreignConversation
     case builtInProviderCannotBeDeleted
 
     public var errorDescription: String? {
@@ -101,6 +103,9 @@ public enum HanlinApplicationModelConfigurationError: LocalizedError, Sendable {
         case .invalidModel: "A model requires a nonempty provider model identifier and display name."
         case .modelNotFound: "The model is not present in this application context."
         case .ambiguousModel: "More than one original model uses this identifier."
+        case .modelUnavailable: String(localized: "The selected model is disabled or unavailable.", bundle: HanlinLocalization.bundle)
+        case .providerDisabled: String(localized: "The selected model provider is disabled.", bundle: HanlinLocalization.bundle)
+        case .foreignConversation: String(localized: "The conversation does not belong to this application context.", bundle: HanlinLocalization.bundle)
         case .builtInProviderCannotBeDeleted: "Disable a built-in provider instead of deleting its catalog definition."
         }
     }
@@ -170,6 +175,27 @@ public extension HanlinApplicationContext {
     }
 
     func deleteModel(_ id: UUID) throws { try modelAccess.deleteModel(id) }
+
+    /// Changes the original catalog visibility, without sending a model request
+    /// or exposing credentials. Enabling requires its provider to be enabled.
+    @discardableResult
+    func setModelEnabled(_ enabled: Bool, forModel id: UUID) throws -> HanlinApplicationModel {
+        try modelAccess.setModelEnabled(enabled, forModel: id)
+    }
+
+    /// Persists a stable original model UUID in this conversation. The legacy
+    /// index is maintained for existing clients, but never overrides that UUID.
+    @discardableResult
+    func selectModel(_ id: UUID, forConversation conversationID: UUID) throws -> HanlinApplicationModel {
+        let selection = try modelAccess.selectModel(id, for: record(conversationID))
+        return .init(selection.model)
+    }
+
+    /// Nil means a legacy conversation has not selected a model. A previously
+    /// selected UUID that was removed/disabled throws instead of changing models.
+    func selectedModel(forConversation conversationID: UUID) throws -> HanlinApplicationModel? {
+        try modelAccess.selectedModel(for: record(conversationID)).map(HanlinApplicationModel.init)
+    }
 
     private var modelAccess: HanlinApplicationModelAccess {
         .init(context: modelContainer.mainContext)
@@ -306,5 +332,85 @@ struct HanlinApplicationModelAccess {
     func deleteModel(_ id: UUID) throws {
         let row = try model(id)
         try ModelRefreshService.removeModelFromDatabase(model: row, context: context)
+    }
+
+    func orderedModels() throws -> [AllModels] {
+        try context.fetch(FetchDescriptor<AllModels>(
+            sortBy: [SortDescriptor(\AllModels.position, order: .forward)]))
+    }
+
+    /// The same readiness boundary serves the original picker, mounted chat and
+    /// public SDK. Credential resolution remains with the original transport.
+    func requireSelectable(_ row: AllModels, allowingHidden: Bool = false) throws {
+        guard !row.isDeleted, row.modelContext?.container === context.container,
+              allowingHidden || !row.isHidden,
+              !(row.name ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            throw HanlinApplicationModelConfigurationError.modelUnavailable(row.id)
+        }
+        if HanlinAppleModelCatalogAdapter.isNative(row) {
+            guard HanlinAppleModelCatalogAdapter.isAvailable else {
+                throw HanlinApplicationModelConfigurationError.modelUnavailable(row.id)
+            }
+            return
+        }
+        guard let identifier = row.company, !identifier.isEmpty else {
+            throw HanlinApplicationModelConfigurationError.invalidModel
+        }
+        let configuredProvider = try provider(identifier)
+        guard !configuredProvider.isHidden else {
+            throw HanlinApplicationModelConfigurationError.providerDisabled(identifier)
+        }
+    }
+
+    func setModelEnabled(_ enabled: Bool, forModel id: UUID) throws -> HanlinApplicationModel {
+        let row = try model(id)
+        if enabled { try requireSelectable(row, allowingHidden: true) }
+        return try updateModel(id, displayName: nil, capabilities: nil, isHidden: !enabled, position: nil)
+    }
+
+    private func requireOwned(_ record: ChatRecords, temporary: Bool = false) throws {
+        guard !record.isDeleted,
+              (temporary && record.modelContext == nil) || record.modelContext?.container === context.container else {
+            throw HanlinApplicationModelConfigurationError.foreignConversation
+        }
+    }
+
+    func selectedModel(for record: ChatRecords, temporary: Bool = false) throws -> AllModels? {
+        try requireOwned(record, temporary: temporary)
+        if let id = record.selectedModelID {
+            let selected = try model(id)
+            try requireSelectable(selected)
+            return selected
+        }
+        let models = try orderedModels()
+        guard let index = record.useModel, models.indices.contains(index) else { return nil }
+        let selected = models[index]
+        try requireSelectable(selected)
+        return selected
+    }
+
+    @discardableResult
+    func selectModel(_ id: UUID, for record: ChatRecords, temporary: Bool = false)
+        throws -> (index: Int, model: AllModels) {
+        try requireOwned(record, temporary: temporary)
+        let selected = try model(id)
+        try requireSelectable(selected)
+        let models = try orderedModels()
+        guard let index = models.firstIndex(where: { $0.id == selected.id }) else {
+            throw HanlinApplicationModelConfigurationError.modelNotFound(id)
+        }
+        let previousID = record.selectedModelID
+        let previousIndex = record.useModel
+        record.selectedModelID = id
+        record.useModel = index
+        if !temporary {
+            do { try context.save() }
+            catch {
+                record.selectedModelID = previousID
+                record.useModel = previousIndex
+                throw error
+            }
+        }
+        return (index, selected)
     }
 }

@@ -38,7 +38,9 @@ class ChatRecords {
     var icon: String?                 // 存储图标名称
     var color: String?                // 颜色的名称
     var input: String? = ""           // 正在输入
-    var useModel: Int? = -1           // 正在使用的模型
+    var useModel: Int? = -1           // Legacy catalog index, retained for existing stores.
+    /// Stable original model identity. Nil preserves the legacy selection until its next write.
+    var selectedModelID: UUID? = nil
     var temperature: Double = -999    // 采样温度参数（默认 不设置）
     var topP: Double = -999           // 累积概率参数（默认 不设置）
     var maxTokens: Int = HanlinChatGenerationDefaults.maxTokens

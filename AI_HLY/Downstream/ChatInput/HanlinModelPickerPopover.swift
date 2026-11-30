@@ -16,6 +16,7 @@ import HanlinAgentCore
 @MainActor
 struct HanlinModelPickerPopover: View {
     @Environment(\.modelContext) private var modelContext
+    @Query private var providers: [APIKeys]
     @Bindable var coordinator: HanlinComposerPopupCoordinator
     let models: [AllModels]
     @Binding var selectedModelIndex: Int
@@ -24,11 +25,15 @@ struct HanlinModelPickerPopover: View {
     let ifToolUse: Bool
     let ifThink: Bool
     let ifAudio: Bool
+    // Embedded hosts own their layout and do not send a native resize acknowledgement.
+    var nativePopoverPresentation = true
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var searchText: String = ""
     @State private var appleOnDeviceAvailable = false
     @Environment(\.scenePhase) private var scenePhase
+
+    private var reduceModelMotion: Bool { reduceMotion || !nativePopoverPresentation }
 
     private var accentColor: Color {
         temporaryRecord ? .primary : .hanlinHLBluefont
@@ -52,12 +57,17 @@ struct HanlinModelPickerPopover: View {
     }
 
     /// Return original array indices so saved useModel selections never shift.
-    static func visibleModelIndices(_ models: [AllModels], nativeID: UUID?, nativeAvailable: Bool) -> [Int] {
+    static func visibleModelIndices(_ models: [AllModels], nativeID: UUID?, nativeAvailable: Bool,
+                                    providers: [APIKeys]? = nil) -> [Int] {
         var includedNative = false
         return models.indices.filter { index in
             let model = models[index]
             guard !model.isHidden else { return false }
-            guard let nativeID, model.id == nativeID else { return true }
+            guard let nativeID, model.id == nativeID else {
+                guard let providers else { return true }
+                let matching = providers.filter { $0.company == model.company }
+                return matching.count == 1 && !matching[0].isHidden
+            }
             guard nativeAvailable, !includedNative else { return false }
             includedNative = true
             return true
@@ -65,13 +75,16 @@ struct HanlinModelPickerPopover: View {
     }
 
     private var visibleIndices: [Int] {
-        Self.visibleModelIndices(models, nativeID: Self.nativeCatalogID, nativeAvailable: appleOnDeviceAvailable)
+        Self.visibleModelIndices(models, nativeID: Self.nativeCatalogID,
+                                 nativeAvailable: appleOnDeviceAvailable, providers: providers)
     }
 
     /// Preserve featured/current rows and expose the one available local row.
     static func compactFeaturedIndices(_ models: [AllModels], selectedModelIndex: Int,
-                                       nativeID: UUID?, nativeAvailable: Bool) -> [Int] {
-        let visible = visibleModelIndices(models, nativeID: nativeID, nativeAvailable: nativeAvailable)
+                                       nativeID: UUID?, nativeAvailable: Bool,
+                                       providers: [APIKeys]? = nil) -> [Int] {
+        let visible = visibleModelIndices(models, nativeID: nativeID, nativeAvailable: nativeAvailable,
+                                          providers: providers)
         var result = Array(visible.prefix(4))
         if visible.contains(selectedModelIndex), !result.contains(selectedModelIndex) {
             result.insert(selectedModelIndex, at: 0)
@@ -85,7 +98,8 @@ struct HanlinModelPickerPopover: View {
 
     private var compactFeaturedIndices: [Int] {
         Self.compactFeaturedIndices(models, selectedModelIndex: selectedModelIndex,
-                                    nativeID: Self.nativeCatalogID, nativeAvailable: appleOnDeviceAvailable)
+                                    nativeID: Self.nativeCatalogID, nativeAvailable: appleOnDeviceAvailable,
+                                    providers: providers)
     }
 
     private var filteredAllIndices: [Int] {
@@ -143,7 +157,7 @@ struct HanlinModelPickerPopover: View {
                     coordinator.modelFrameExpanded = true
                 }
             } else {
-                coordinator.handleModelNavPathChange(reduceMotion: reduceMotion)
+                coordinator.handleModelNavPathChange(reduceMotion: reduceModelMotion)
             }
         }
         .accessibilityElement(children: .contain)
@@ -208,7 +222,7 @@ struct HanlinModelPickerPopover: View {
                 // One action changes the page and preferred size together.
                 Button {
                     searchText = ""
-                    coordinator.pushModelSubroute(.allModels, reduceMotion: reduceMotion)
+                    coordinator.pushModelSubroute(.allModels, reduceMotion: reduceModelMotion)
                 } label: {
                     HStack(spacing: 10) {
                         Image(systemName: "square.grid.2x2")
@@ -250,7 +264,7 @@ struct HanlinModelPickerPopover: View {
         return VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: HanlinControlMetrics.rowSpacing) {
                 Button {
-                    coordinator.popModelSubroute(reduceMotion: reduceMotion)
+                    coordinator.popModelSubroute(reduceMotion: reduceModelMotion)
                 } label: {
                     HStack(spacing: 4) {
                         Image(systemName: "chevron.backward")
