@@ -11,10 +11,13 @@ public struct HanlinAgentDelegationRequest: Sendable, Identifiable {
     public let context: [HanlinAISDKMessage]
     public let dependencies: [UUID]
     public let ancestorAgentIDs: [UUID]
+    public let parentToolCallID: String?
     public init(id: UUID = UUID(), profile: HanlinAgentProfile, task: String, role: String = "",
-                context: [HanlinAISDKMessage] = [], dependencies: [UUID] = [], ancestorAgentIDs: [UUID] = []) {
+                context: [HanlinAISDKMessage] = [], dependencies: [UUID] = [], ancestorAgentIDs: [UUID] = [],
+                parentToolCallID: String? = nil) {
         self.id = id; self.profile = profile; self.task = task; self.role = role
         self.context = context; self.dependencies = dependencies; self.ancestorAgentIDs = ancestorAgentIDs
+        self.parentToolCallID = parentToolCallID
     }
 }
 
@@ -32,7 +35,7 @@ public struct HanlinAgentDelegationResult: Sendable {
 }
 
 public enum HanlinAgentDelegationEvent: Sendable {
-    case started(delegationID: UUID, parentRunID: UUID, profile: HanlinAgentProfile, role: String, session: HanlinHostSession)
+    case started(delegationID: UUID, parentRunID: UUID, profile: HanlinAgentProfile, role: String, session: HanlinHostSession, parentToolCallID: String?)
     case progress(delegationID: UUID, parentRunID: UUID, event: HanlinAgentEvent)
     case finished(parentRunID: UUID, result: HanlinAgentDelegationResult)
 }
@@ -196,7 +199,7 @@ public final class HanlinAgentDelegationCoordinator {
                 maxSteps: request.profile.runtime.maxSteps, agentProfile: request.profile, lineage: lineage)
             runID = child.currentRunID
             onEvent?(.started(delegationID: request.id, parentRunID: parentRunID,
-                profile: request.profile, role: request.role, session: child.identity))
+                profile: request.profile, role: request.role, session: child.identity, parentToolCallID: request.parentToolCallID))
             let timeoutTask: Task<Void, Never>? = request.profile.runtime.timeoutSeconds.map { seconds in
                 Task { @MainActor in
                     do {

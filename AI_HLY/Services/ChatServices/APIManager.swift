@@ -4046,7 +4046,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                 task: instructions.isEmpty ? request.task : instructions + "\n\n" + request.task,
                 role: request.role.isEmpty ? (configuration?.role ?? "") : request.role,
                 context: request.context, dependencies: request.dependencies,
-                ancestorAgentIDs: capabilitySession.agentAncestorIDs)
+                ancestorAgentIDs: capabilitySession.agentAncestorIDs, parentToolCallID: request.parentToolCallID)
         }
         return try await coordinator.runTeam(bound)
     }
