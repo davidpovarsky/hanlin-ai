@@ -59,6 +59,9 @@ public enum ReadSkillResourceTool {
             return "Error: Invalid skill ID format '\(args.skill_id)'."
         }
 
+        guard session.permitsSkill(skillID) else {
+            return "Error: This Skill is disabled in the selected agent profile."
+        }
         guard session.isSkillLoaded(skillID) else {
             return "Error: Skill '\(args.skill_id)' is not currently loaded. Call load_skill first."
         }

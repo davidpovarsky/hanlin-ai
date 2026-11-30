@@ -36,15 +36,21 @@ public struct HanlinConversationRecord: Codable, Hashable, Sendable {
     public let model: HanlinModelReference?
     public let draft: String
     public let entries: [HanlinTranscriptEntry]
+    public let agentProfileSnapshots: [UUID: HanlinAgentProfile]?
+    public let agentRunLineage: [UUID: HanlinAgentRunLineage]?
     public init(formatVersion: Int = Self.currentFormat, namespace: HanlinConversationNamespace,
                 conversationID: UUID, revision: UInt64, model: HanlinModelReference? = nil,
-                draft: String = "", entries: [HanlinTranscriptEntry] = []) {
+                draft: String = "", entries: [HanlinTranscriptEntry] = [],
+                agentProfileSnapshots: [UUID: HanlinAgentProfile]? = nil,
+                agentRunLineage: [UUID: HanlinAgentRunLineage]? = nil) {
         self.formatVersion = formatVersion; self.namespace = namespace; self.conversationID = conversationID
         self.revision = revision; self.model = model; self.draft = draft; self.entries = entries
+        self.agentProfileSnapshots = agentProfileSnapshots; self.agentRunLineage = agentRunLineage
     }
     public func validate() throws {
         // Read old metadata records without rewriting them. New saves use the explicit v2 format.
         guard (1...Self.currentFormat).contains(formatVersion) else { throw HanlinHostError.unsupportedVersion }
+        for profile in agentProfileSnapshots?.values ?? Dictionary<UUID, HanlinAgentProfile>().values { try profile.validate() }
         var last: UInt64?
         var structured = [UUID: HanlinChatStructuredPartSequence]()
         for entry in entries {

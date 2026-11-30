@@ -45,6 +45,9 @@ public final class HanlinAgentSession {
     public let dispatcher: HanlinHostDispatcher
     public var isRunning: Bool { activeRun != nil || !toolExecutions.isEmpty }
     private var activeRun: UUID?
+    public var currentRunID: UUID? { activeRun }
+    private var profileSnapshots: [UUID: HanlinAgentProfile] = [:]
+    private var runLineage: [UUID: HanlinAgentRunLineage] = [:]
     private var record: HanlinConversationRecord?
     private var entries: [HanlinTranscriptEntry] = []
     private var sequence: UInt64 = 0
@@ -58,6 +61,7 @@ public final class HanlinAgentSession {
     private var persistenceTail: Task<Void, Error>?
     private var associatedInvocations: [HanlinToolInvocationID: String] = [:]
     private var currentCatalog: HanlinHostCatalog?
+    private var activeAgentScope: HanlinAgentToolScope?
     private var interactionOrigins = Set<HanlinHostInteractionOrigin>()
     private var observedInteractionOrigins = Set<HanlinHostInteractionOrigin>()
     private var interactionRequests = Set<UUID>()
@@ -79,16 +83,22 @@ public final class HanlinAgentSession {
                        modelReference: HanlinModelReference, maxSteps: Int? = nil,
                        structuredResponse: HanlinNativeStructuredResponse? = nil,
                        presentationReference: String? = nil,
-                       transport: HanlinAISDKTurnTransport? = nil) async throws -> AsyncThrowingStream<HanlinAgentEvent, Error> {
-        try await startStream(messages: messages, systemPrompt: systemPrompt, modelReference: modelReference,
-                              maxSteps: maxSteps, interactionOrigin: nil, structuredResponse: structuredResponse,
-                              presentationReference: presentationReference, transport: transport)
+                       transport: HanlinAISDKTurnTransport? = nil,
+                       agentProfile: HanlinAgentProfile? = nil,
+                       lineage: HanlinAgentRunLineage? = nil) async throws -> AsyncThrowingStream<HanlinAgentEvent, Error> {
+        try agentProfile?.validate()
+        return try await HanlinAgentProfileContext.$current.withValue(agentProfile) {
+            try await startStream(messages: messages, systemPrompt: systemPrompt, modelReference: modelReference,
+                                  maxSteps: maxSteps, interactionOrigin: nil, structuredResponse: structuredResponse,
+                                  presentationReference: presentationReference, transport: transport, lineage: lineage)
+        }
     }
 
     private func startStream(messages: [HanlinAISDKMessage], systemPrompt: String?, modelReference: HanlinModelReference,
                              maxSteps: Int?, interactionOrigin: HanlinHostInteractionOrigin?,
                              structuredResponse: HanlinNativeStructuredResponse?,
-                             presentationReference: String?, transport: HanlinAISDKTurnTransport?) async throws -> AsyncThrowingStream<HanlinAgentEvent, Error> {
+                             presentationReference: String?, transport: HanlinAISDKTurnTransport?,
+                             lineage: HanlinAgentRunLineage? = nil) async throws -> AsyncThrowingStream<HanlinAgentEvent, Error> {
         guard !invalidated else { throw HanlinHostError.staleContext }
         guard !isRunning else { throw HanlinHostError.duplicateInvocation }
         guard host.apiVersion.major == 1 else { throw HanlinHostError.unsupportedVersion }
@@ -102,6 +112,10 @@ public final class HanlinAgentSession {
             try requireActive(run: run)
             if let record { try record.validate() }
             entries = record?.entries ?? []
+            profileSnapshots = record?.agentProfileSnapshots ?? [:]
+            runLineage = record?.agentRunLineage ?? [:]
+            if let profile = HanlinAgentProfileContext.current { profileSnapshots[run] = profile }
+            if let lineage { runLineage[run] = lineage }
             guard entries.last?.sequence != UInt64.max else { throw HanlinHostError.storageLimitExceeded }
             sequence = (entries.last?.sequence).map { $0 + 1 } ?? 0
             step = 0; preparationError = nil
@@ -122,13 +136,21 @@ public final class HanlinAgentSession {
             try await requireCurrent(run: run)
             try catalog.validate()
             guard !invalidated, catalog.context == identity.context, activeRun == run else { throw HanlinHostError.staleContext }
-            currentCatalog = catalog
+            if let profile = HanlinAgentProfileContext.current {
+                if let resolver = capabilities as? any HanlinHostAgentProfileSource {
+                    activeAgentScope = try await resolver.prepareAgentProfile(profile, session: identity)
+                } else {
+                    activeAgentScope = try HanlinAgentToolScope(profile: profile, catalog: catalog)
+                }
+                try await requireCurrent(run: run)
+            } else { activeAgentScope = nil }
+            currentCatalog = try scoped(catalog)
             if let presentationReference {
                 try append(.presentationReference(version: 1, opaqueReference: presentationReference), run: run)
             }
             try await persist(model: modelReference)
             try requireActive(run: run)
-            let definitions = try makeDefinitions(catalog: catalog, run: run, model: modelReference)
+            let definitions = try makeDefinitions(catalog: currentCatalog ?? catalog, run: run, model: modelReference)
             let source = try await engine.stream(messages: messages, baseSystemPrompt: systemPrompt, tools: definitions,
                 maxSteps: maxSteps,
                 dynamicTools: { [weak self] in
@@ -140,11 +162,12 @@ public final class HanlinAgentSession {
                         guard refreshed.context == self.identity.context else { throw HanlinHostError.staleContext }
                         // Existing core reloads when names change. Same-name descriptor changes must
                         // terminate this run explicitly rather than silently use an obsolete schema.
+                        let scoped = try self.scoped(refreshed)
                         if let prior = self.currentCatalog,
-                           Set(prior.tools.map(\.route.alias)) == Set(refreshed.tools.map(\.route.alias)),
-                           prior.revision != refreshed.revision { throw HanlinHostError.staleContext }
-                        self.currentCatalog = refreshed
-                        return try self.makeDefinitions(catalog: refreshed, run: run, model: modelReference)
+                           Set(prior.tools.map(\.route.alias)) == Set(scoped.tools.map(\.route.alias)),
+                           prior.revision != scoped.revision { throw HanlinHostError.staleContext }
+                        self.currentCatalog = scoped
+                        return try self.makeDefinitions(catalog: scoped, run: run, model: modelReference)
                     } catch {
                         if self.activeRun == run { self.preparationError = (error as? HanlinHostError) ?? .denied }
                         return []
@@ -181,7 +204,11 @@ public final class HanlinAgentSession {
                         try await self.requireCurrent(run: run)
                         let scopedCatalog = self.currentCatalog ?? catalog
                         let known = Set(scopedCatalog.tools.map(\.route.alias))
-                        let aliases = prepared?.activeAliases ?? scopedCatalog.tools.map(\.route.alias)
+                        let direct = scopedCatalog.tools.filter {
+                            self.activeAgentScope?.directToolIDs.contains($0.route.logicalToolID) == true
+                        }.map(\.route.alias)
+                        let defaults = self.activeAgentScope == nil ? scopedCatalog.tools.map(\.route.alias) : direct
+                        let aliases = Array(Set((prepared?.activeAliases ?? defaults) + direct)).sorted()
                         guard Set(aliases).isSubset(of: known) else { throw HanlinHostError.unknownTool }
                         return .init(activeToolAliases: aliases, loadedSkillIDs: prepared?.skillIDs ?? [],
                                      loadedSkillInstructions: prepared?.instructions ?? [],
@@ -476,6 +503,14 @@ public final class HanlinAgentSession {
         observedInteractionOrigins = observedInteractionOrigins.filter { $0.runID != run }
     }
 
+    private func scoped(_ catalog: HanlinHostCatalog) throws -> HanlinHostCatalog {
+        guard let activeAgentScope else { return catalog }
+        let available = Set(catalog.tools.map(\.route.logicalToolID))
+        guard activeAgentScope.directToolIDs.isSubset(of: available) else { throw HanlinHostError.unknownTool }
+        return .init(apiVersion: catalog.apiVersion, revision: catalog.revision, context: catalog.context,
+                     tools: catalog.tools.filter { activeAgentScope.allowedToolIDs.contains($0.route.logicalToolID) })
+    }
+
     private func makeDefinitions(catalog: HanlinHostCatalog, run: UUID, model: HanlinModelReference) throws -> [HanlinAISDKToolDefinition] {
         try catalog.tools.map { tool in
             let execution: HanlinAISDKToolDefinition.ProvenanceExecutor = { [weak self] arguments, providerID, provenance in
@@ -603,11 +638,15 @@ public final class HanlinAgentSession {
         // a later callback's transcript; a failed save poisons this run rather than permitting dispatch.
         let previous = persistenceTail
         let snapshot = entries
+        let profiles = profileSnapshots
+        let lineage = runLineage
         let task = Task { @MainActor in
             try await previous?.value
             guard self.record?.revision != UInt64.max else { throw HanlinHostError.storageLimitExceeded }
             let next = HanlinConversationRecord(namespace: self.identity.context.namespace, conversationID: self.identity.conversationID,
-                revision: self.record.map { $0.revision + 1 } ?? 0, model: model, draft: self.record?.draft ?? "", entries: snapshot)
+                revision: self.record.map { $0.revision + 1 } ?? 0, model: model, draft: self.record?.draft ?? "", entries: snapshot,
+                agentProfileSnapshots: profiles.isEmpty ? nil : profiles,
+                agentRunLineage: lineage.isEmpty ? nil : lineage)
             try await self.store.save(next, replacing: self.record?.revision)
             self.record = next
         }

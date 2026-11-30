@@ -2,6 +2,7 @@ import HanlinLocalization
 import Foundation
 
 import HanlinPlatformContracts
+import HanlinHostContracts
 
 @MainActor
 enum AssistantToolBridge {
@@ -292,11 +293,12 @@ enum AssistantToolBridge {
       query: String,
       limit: Int = 10,
       offset: Int = 0,
-      preferredAliases: Set<String> = []
+      preferredAliases: Set<String> = [],
+      allowedAliases: Set<String>? = nil
     ) -> [CanonicalToolSearchRecord] {
       let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
       let terms = trimmed.split(separator: " ").map(String.init)
-      let all = authority.searchableMetadata()
+      let all = authority.searchableMetadata().filter { allowedAliases?.contains($0.alias) ?? true }
       guard !terms.isEmpty else {
         let sorted = all.sorted {
           let p0 = preferredAliases.contains($0.alias) ? 1 : 0
@@ -383,6 +385,11 @@ enum AssistantToolBridge {
       guard let resolution = authority.resolution(alias: alias) else {
         return nil
       }
+      guard context.capabilitySession?.permitsToolAlias(alias) ?? true else {
+        return NativeToolResult(modelText: "This tool is disabled in the selected agent profile. No operation was dispatched.",
+                                outcome: .rejectedByAvailability)
+      }
+      return await HanlinAgentProfileContext.$current.withValue(context.capabilitySession?.agentProfile) {
       var result: NativeToolResult
       var executionContext = context
       executionContext.composerConfiguration = context.capabilitySession?.composerConfiguration(for: alias)
@@ -413,6 +420,7 @@ enum AssistantToolBridge {
       result.diagnostics.backendRoute = backendRouteDescription(resolution.backend)
       result.diagnostics.source = backendSource(resolution.backend)
       return result
+      }
     }
 
     private func backendRouteDescription(

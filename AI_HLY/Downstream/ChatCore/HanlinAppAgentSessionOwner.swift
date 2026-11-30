@@ -553,7 +553,8 @@ final class HanlinAppAgentSessionOwner {
             }
             return try await session.stream(messages: messages, systemPrompt: effectiveSystemPrompt,
                 modelReference: .init(provider: descriptor.kind.rawValue, modelID: descriptor.modelID),
-                structuredResponse: native, presentationReference: referenceData, transport: transport)
+                structuredResponse: native, presentationReference: referenceData, transport: transport,
+                agentProfile: toolAdapter?.session.agentProfile)
         } catch {
             activeUIRunID = nil; activeReference = nil
             activeUserOperation = nil

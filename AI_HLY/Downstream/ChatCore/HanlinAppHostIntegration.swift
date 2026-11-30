@@ -8,7 +8,7 @@ import HanlinPlatformContracts
 /// Projects existing application tool authority into the SDK. Every effect still passes through
 /// the original adapter, NativeToolBridge/MCP policies, OS permission and original result callbacks.
 @MainActor
-final class HanlinAppHostIntegration: HanlinHostIntegration, HanlinHostCapabilitySource, HanlinHostInteractionSource {
+final class HanlinAppHostIntegration: HanlinHostIntegration, HanlinHostAgentProfileSource, HanlinHostInteractionSource {
     nonisolated let apiVersion = HanlinAPIVersion(major: 1, minor: 1)
     let identity: HanlinHostSession
     var splitCoordinator = HanlinAppSplitOriginCoordinator.shared
@@ -99,6 +99,18 @@ final class HanlinAppHostIntegration: HanlinHostIntegration, HanlinHostCapabilit
         catalogCache = .init(adapterID: adapterID, generation: generation,
                              includesSplit: includesSplit, catalog: catalog)
         return catalog
+    }
+
+    func prepareAgentProfile(_ profile: HanlinAgentProfile, session: HanlinHostSession) async throws -> HanlinAgentToolScope {
+        _ = try await context(for: session)
+        guard let toolAdapter, toolAdapter.session.agentProfile == profile else { throw HanlinHostError.staleContext }
+        try await toolAdapter.session.prepareExplicitSelections(using: toolAdapter.preparedTools,
+            catalog: toolAdapter.catalog, store: toolAdapter.skillStore)
+        let current = try await catalog(for: session.context)
+        return try .init(allowedToolIDs: Set(current.tools.map(\.route.logicalToolID)),
+            directToolIDs: Set(current.tools.filter {
+                toolAdapter.session.profileDirectToolAliases.contains($0.route.alias)
+            }.map(\.route.logicalToolID)))
     }
 
     func prepareStep(_ step: Int, session: HanlinHostSession) async throws -> HanlinHostStepPreparation {

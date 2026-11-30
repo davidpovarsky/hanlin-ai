@@ -2517,11 +2517,22 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
     ) async throws -> AsyncThrowingStream<StreamData, Error> {
         
         let stableChatID = assistantToolScope.chatID?.uuidString ?? groupID.uuidString
+        let frozenProfile: HanlinAgentProfile?
+        if let capabilitySession { frozenProfile = capabilitySession.agentProfile }
+        else { frozenProfile = try modelInfo.agentProfileSnapshot() }
+        try modelInfo.persistAgentProfileMigration()
+        if frozenProfile?.tools.contains(where: { $0.exposure == .direct }) == true,
+           !modelInfo.agentCapabilities.supportsNativeToolCalling || !ifToolUse {
+            throw HanlinComposerCapabilityError.toolsUnsupported
+        }
         let session = capabilitySession ?? AssistantCapabilitySession(
             chatID: stableChatID,
             isTemporaryChat: assistantToolScope.isTemporaryChat,
-            capabilityAttachments: assistantToolScope.capabilityAttachments
+            capabilityAttachments: assistantToolScope.capabilityAttachments,
+            agentProfile: frozenProfile
         )
+        let agentToolScope = try HanlinComposerCapabilities.scope(assistantToolScope,
+            attachments: session.catalogAttachments)
         guard session.capabilityAttachments == assistantToolScope.capabilityAttachments else {
             throw HanlinHostError.staleContext
         }
@@ -2760,7 +2771,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                             canvasEnabled: self.isCanvasEnabled()
                         )
                         preparedAssistantTools = try await AssistantToolBridge.prepare(
-                            scope: assistantToolScope,
+                            scope: agentToolScope,
                             legacySources: legacySources,
                             legacyExecutor: { [weak self] toolName, argumentsJSON, context in
                                 guard let self else {
@@ -2785,7 +2796,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                         if let prepared = preparedAssistantTools {
                             try await session.prepareExplicitSelections(using: prepared)
                         }
-                        let modelSkills = await HanlinSkillCatalog.shared.modelVisibleSkills()
+                        let modelSkills = await HanlinSkillCatalog.shared.modelVisibleSkills().filter { session.permitsSkill($0.id) }
                         await session.retainCurrentlyEligibleSkills(modelSkills: modelSkills)
                         if let selection = session.explicitSelectionInstruction,
                            !finalFormattedMessages.contains(where: { ($0["content"] as? String) == selection }) {

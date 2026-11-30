@@ -48,7 +48,7 @@ public enum LoadSkillTool {
                 session.exposeTools(aliases: [args.skill_id])
                 return "Error: '\(args.skill_id)' is a callable tool name, not a skill_id. It is now exposed and ready to call directly as `\(args.skill_id)`."
             }
-            let visible = await catalog.modelVisibleSkills(store: store)
+            let visible = await catalog.modelVisibleSkills(store: store).filter { session.permitsSkill($0.id) }
             if let matchingSkill = visible.first(where: { $0.preferredToolIDs.contains(args.skill_id) }) {
                 return "Error: '\(args.skill_id)' is a tool name belonging to skill '\(matchingSkill.id.rawValue)'. Call `load_skill(skill_id: \"\(matchingSkill.id.rawValue)\")` or call `\(args.skill_id)` directly."
             }
@@ -56,6 +56,9 @@ public enum LoadSkillTool {
             return "Error: Skill '\(args.skill_id)' not found. Available skills: [\(available)]."
         }
 
+        guard session.permitsSkill(descriptor.id) else {
+            return "Error: This Skill is disabled in the selected agent profile."
+        }
         do {
             guard try await catalog.permitsInvocation(descriptor.id, source: .model, store: store) else {
                 return "Error: This Skill is disabled for model invocation or its declared requirements are not available. Review it in Skill Center."
@@ -71,7 +74,7 @@ public enum LoadSkillTool {
             candidateAliases = descriptor.preferredToolIDs.filter { available.contains($0) }
             unavailableAliases = descriptor.preferredToolIDs.filter { !available.contains($0) }
         } else {
-            candidateAliases = descriptor.preferredToolIDs
+            candidateAliases = descriptor.preferredToolIDs.filter(session.permitsToolAlias)
             unavailableAliases = []
         }
 

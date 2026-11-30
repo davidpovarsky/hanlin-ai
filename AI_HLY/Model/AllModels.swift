@@ -8,10 +8,13 @@ import HanlinLocalization
 
 import Foundation
 import HanlinChatCore
+import HanlinHostContracts
 import SwiftData
 
 @Model
 class AllModels {
+    var agentProfileJSON: String? = nil
+    var agentProfileHistoryJSON: String? = nil
     var catalogMetadataJSON: String? = nil
     /// Optional original SwiftData column; existing model rows keep automatic caching.
     var promptCachePolicyJSON: String? = nil
@@ -122,5 +125,82 @@ extension AllModels {
         case .paid: return metadata.rateDescription
         case .unknown: return String(localized: "Price unknown", bundle: HanlinLocalization.bundle)
         }
+    }
+}
+
+extension AllModels {
+    /// UI projection only. Runtime callers use agentProfileSnapshot() so corrupt or newer
+    /// persisted profiles cannot silently fall back to broader legacy capabilities.
+    var agentProfile: HanlinAgentProfile? {
+        try? agentProfileSnapshot()
+    }
+
+    func agentProfileSnapshot() throws -> HanlinAgentProfile? {
+        guard identity == "agent" else { return nil }
+        if let agentProfileJSON {
+            let profile = try HanlinAgentProfile.imported(from: Data(agentProfileJSON.utf8))
+            guard profile.id == id else { throw HanlinAgentProfileError.identityMismatch }
+            return profile
+        }
+        let baseName = (name ?? "").components(separatedBy: "_agent_").first ?? ""
+        let references = (relatedKnowledge ?? "").split(separator: "\n").map(String.init)
+        let migrated = HanlinAgentProfile(id: id, name: displayName ?? name ?? "Agent",
+            icon: icon ?? "", summary: briefDescription ?? "", instructions: characterDesign ?? "",
+            model: .init(provider: company ?? "", modelID: baseName), knowledgeReferences: references)
+        try migrated.validate()
+        return migrated
+    }
+
+    /// Migration uses optional columns in the original SwiftData model. No parallel agent store.
+    func persistAgentProfileMigration() throws {
+        guard agentProfileJSON == nil, let profile = try agentProfileSnapshot() else { return }
+        agentProfileJSON = String(decoding: try profile.exportedData(), as: UTF8.self)
+    }
+
+    var agentProfileHistory: [HanlinAgentProfile] {
+        guard let data = agentProfileHistoryJSON?.data(using: .utf8) else { return [] }
+        return (try? JSONDecoder().decode([HanlinAgentProfile].self, from: data)) ?? []
+    }
+
+    func setAgentProfile(_ profile: HanlinAgentProfile) throws {
+        guard identity == "agent", profile.id == id else { throw HanlinAgentProfileError.identityMismatch }
+        try profile.validate()
+        let current = agentProfileJSON == nil && modelContext == nil ? nil : try agentProfileSnapshot()
+        if let current, profile.revision != current.revision { throw HanlinAgentProfileError.revisionConflict }
+        var updated = profile
+        var history: [HanlinAgentProfile] = []
+        if let raw = agentProfileHistoryJSON {
+            history = try JSONDecoder().decode([HanlinAgentProfile].self, from: Data(raw.utf8))
+        }
+        if let current, current != profile {
+            guard current.revision < Int.max else { throw HanlinAgentProfileError.invalid("Agent revision cannot be advanced.") }
+            if !history.contains(where: { $0.revision == current.revision }) { history.append(current) }
+            updated.revision = current.revision + 1
+        }
+        // Encode everything before changing the original model, preserving atomic ModelContext save.
+        let encoded = String(decoding: try updated.exportedData(), as: UTF8.self)
+        let encodedHistory = String(decoding: try JSONEncoder().encode(history), as: UTF8.self)
+        let existingBase = (name ?? "").components(separatedBy: "_agent_").first ?? ""
+        if existingBase != updated.model.modelID || name == nil {
+            name = updated.model.modelID + "_agent_" + id.uuidString
+        }
+        company = updated.model.provider
+        displayName = updated.name
+        icon = updated.icon
+        briefDescription = updated.summary
+        characterDesign = updated.instructions
+        relatedKnowledge = updated.knowledgeReferences.joined(separator: "\n")
+        agentProfileJSON = encoded
+        agentProfileHistoryJSON = encodedHistory
+    }
+
+    func restoreAgentProfile(revision: Int) throws {
+        guard let current = try agentProfileSnapshot() else { throw HanlinAgentProfileError.identityMismatch }
+        if current.revision == revision { return }
+        guard var historical = agentProfileHistory.first(where: { $0.revision == revision }) else {
+            throw HanlinAgentProfileError.missingRevision(revision)
+        }
+        historical.revision = current.revision
+        try setAgentProfile(historical)
     }
 }

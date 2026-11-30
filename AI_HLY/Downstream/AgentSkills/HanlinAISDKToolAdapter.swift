@@ -151,7 +151,7 @@ final class HanlinAISDKToolAdapter {
         self.reportProgressController = reportProgressController
         self.diagnosticsRecorder = diagnosticsRecorder
         self.currentRoundID = currentRoundID
-        if !preparedTools.mcpAliases.isEmpty {
+        if session.agentProfile == nil, !preparedTools.mcpAliases.isEmpty {
             session.exposeTools(aliases: preparedTools.mcpAliases)
         }
         if session.onRefreshCatalog == nil {
@@ -167,7 +167,7 @@ final class HanlinAISDKToolAdapter {
             chatID: chatUUID,
             temporary: session.isTemporaryChat
         )
-        guard let scope = try? HanlinComposerCapabilities.scope(originalScope, attachments: session.capabilityAttachments) else { return }
+        guard let scope = try? HanlinComposerCapabilities.scope(originalScope, attachments: session.catalogAttachments) else { return }
         if let refreshed = try? await preparedTools.refreshingMCPTools(scope: scope) {
             self.preparedTools = refreshed
             session.syncMCPTools(activeMCPAliases: refreshed.mcpAliases)
@@ -196,6 +196,7 @@ final class HanlinAISDKToolAdapter {
         // 3. Most recently discovered tools via tool_search (reversed)
         // 4. Active skill preferred tool hints and remaining exposed tools
         var prioritizedCandidates: [String] = []
+        prioritizedCandidates.append(contentsOf: session.profileDirectToolAliases.sorted())
         prioritizedCandidates.append(contentsOf: session.explicitlySelectedToolAliases.sorted())
         for alias in preparedTools.mcpAliases.sorted() where session.exposedToolAliases.contains(alias) {
             if !prioritizedCandidates.contains(alias) {
@@ -219,13 +220,14 @@ final class HanlinAISDKToolAdapter {
         }
 
         for alias in prioritizedCandidates {
-            guard preparedTools.authority.schemasByAlias[alias] != nil,
+            guard session.permitsToolAlias(alias), preparedTools.authority.schemasByAlias[alias] != nil,
                   !aliases.contains(alias) else {
                 continue
             }
             let toolBytes = sizes[alias] ?? 400
             if let budget = maxActiveStepSchemaBytes, currentBytes + toolBytes > budget && aliases.count > 6,
-               !session.explicitlySelectedToolAliases.contains(alias) {
+               !session.explicitlySelectedToolAliases.contains(alias),
+               !session.profileDirectToolAliases.contains(alias) {
                 continue
             }
             aliases.append(alias)
@@ -284,6 +286,14 @@ final class HanlinAISDKToolAdapter {
     /// Builds all available tool definitions for the SDK engine.
     /// Dynamic visibility is managed per step via `prepareStep()`.
     func allToolDefinitions() throws -> [HanlinAISDKToolDefinition] {
+        if let budget = maxActiveStepSchemaBytes, session.agentProfile != nil {
+            let sizes = preparedTools.schemaSizes()
+            let required = session.profileDirectToolAliases.union(session.explicitlySelectedToolAliases)
+            let bytes = required.reduce(0) { $0 + (sizes[$1] ?? 400) }
+            guard bytes <= budget else {
+                throw HanlinComposerCapabilityError.invalid("The selected direct tools exceed this model's schema budget. Change the tool selection or model; direct tools were not silently deferred.")
+            }
+        }
         if let cachedToolDefinitions { return cachedToolDefinitions }
         var definitions: [HanlinAISDKToolDefinition] = []
 
@@ -307,7 +317,7 @@ final class HanlinAISDKToolAdapter {
         // 6. Canonical tools (guarantee uniqueness and prevent collision with meta tools)
         var seenNames = Set(definitions.map(\.name))
         for (alias, rawSchema) in preparedTools.authority.schemasByAlias {
-            guard !seenNames.contains(alias) else {
+            guard session.permitsToolAlias(alias), !seenNames.contains(alias) else {
                 continue
             }
             seenNames.insert(alias)
@@ -358,7 +368,7 @@ final class HanlinAISDKToolAdapter {
                 )))
                 let isZh = self.currentLanguage.hasPrefix("zh")
                 self.callbacks.onStreamData?(StreamData(operationalState: isZh ? "加载技能..." : "Loading skill..."))
-                let availableAliases = Set(self.preparedTools.authority.schemasByAlias.keys)
+                let availableAliases = Set(self.preparedTools.authority.schemasByAlias.keys.filter(self.session.permitsToolAlias))
                 let result = await LoadSkillTool.execute(
                     argumentsJSON: argumentsJSON,
                     session: self.session,
@@ -529,7 +539,8 @@ final class HanlinAISDKToolAdapter {
                     session: self.session,
                     searchProvider: { [weak self] q, l, o, _ in
                         guard let self else { return [] }
-                        return self.preparedTools.search(query: q, limit: l, offset: o, preferredAliases: self.session.activeSkillToolHints)
+                        return self.preparedTools.search(query: q, limit: l, offset: o, preferredAliases: self.session.activeSkillToolHints,
+                            allowedAliases: self.session.profileAllowedToolAliases)
                     }
                 )
                 let duration = Date().timeIntervalSince(executionStart)
@@ -747,6 +758,9 @@ final class HanlinAISDKToolAdapter {
         argumentsJSON: String,
         profile: ToolPresentationProfile
     ) async -> HanlinAISDKToolExecutionOutput {
+        guard session.permitsToolAlias(alias) else {
+            return HanlinAISDKToolExecutionOutput(modelText: "This tool is disabled in the selected agent profile. No operation was dispatched.", isError: true)
+        }
         self.session.exposeTools(aliases: [alias])
         var parsedCall = AgentToolCall.parse(
             id: callID,

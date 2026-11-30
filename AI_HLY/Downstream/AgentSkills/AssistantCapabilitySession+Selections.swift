@@ -9,6 +9,7 @@ extension AssistantCapabilitySession {
                                    catalog: HanlinSkillCatalog = .shared,
                                    store: SkillStore = .shared,
                                    capabilityCatalog: [HanlinComposerCapabilityDescriptor]? = nil) async throws {
+        try await prepareAgentProfile(using: prepared, catalog: catalog, store: store, capabilityCatalog: capabilityCatalog)
         guard !capabilityAttachments.isEmpty else { return }
         try HanlinComposerCapabilities.validate(capabilityAttachments, catalog: capabilityCatalog)
         var aliasesByAttachment: [UUID: [String]] = [:]
@@ -68,9 +69,9 @@ extension AssistantCapabilitySession {
     func retainCurrentlyEligibleSkills(modelSkills: [HanlinSkillDescriptor],
                                       catalog: HanlinSkillCatalog = .shared,
                                       store: SkillStore = .shared) async {
-        var allowed = Set(modelSkills.map(\.id))
+        var allowed = Set(modelSkills.map(\.id).filter(permitsSkill))
         for id in explicitlySelectedSkillIDs {
-            if (try? await catalog.permitsInvocation(id, source: .user, store: store)) == true {
+            if permitsSkill(id), (try? await catalog.permitsInvocation(id, source: .user, store: store)) == true {
                 allowed.insert(id)
             }
         }
