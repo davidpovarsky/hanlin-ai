@@ -1,0 +1,75 @@
+{
+  "schema": "independent-shared-darwin-monitor-source-peer-v1",
+  "status": "PASS_SOURCE_ONLY",
+  "repository": "davidpovarsky/hanlin-ai",
+  "scope": "Exact shared monitor3db and owner6916 cleanup integration only; no driver/workflow/resource approval or runtime.",
+  "inputs": {
+    "monitor": {
+      "gitBlob": "3db645e5aebd7891d257b3e5ea090c58c2da1be4",
+      "bytes": 24713,
+      "sha256": "a0ad03f8af37128ef7a9b672e000256cfc7a2599971f847f399b0f4942604af5"
+    },
+    "originalOwner": {
+      "gitBlob": "1708c7e3116310ce46b2d2f20e66484f51bd19fa",
+      "bytes": 70154,
+      "sha256": "2f0670a53e752dcc266e2b9cd961a35735f6531330a10a25eaa200ab60e11143"
+    },
+    "firstObservedOwner": {
+      "gitBlob": "01b7525795c9059117f9a60e9ec67cf49ca88161",
+      "bytes": 71232,
+      "sha256": "f537f0fff55b4b8e16f94cdc78b50d9151078654c4036b25d64c7aa671967a0b"
+    },
+    "correctedOwner": {
+      "gitBlob": "6916e1acc279338482a2366bc2d180cdd5f8d8c1",
+      "bytes": 71616,
+      "sha256": "84298faf2ed9e0846c9b035e5e7432b48b8e87f188407cb02fa01e686999d6e9"
+    },
+    "fullOriginalInverseGit": "5ac6403a5152ac8cfdb2335c00019d5b308454f1",
+    "correctionInverseGit": "fcc24ed9e4e5883ca064625bde7408facff827b5"
+  },
+  "fullForwardAndReverse": {
+    "original5Splices": true,
+    "correction1OwnerSplice": true,
+    "originalOwnerReconstructedExactly": true
+  },
+  "closedFinding": {
+    "before": "Uncaught before_cleanup failure in owner finally could bypass the original root cleanup; e.g. thread.start fails after assigning the Thread and before_cleanup then joins an unstarted thread.",
+    "after": "Corrected owner records descendantPreCleanupFailure, preserves an earlier primary error, and continues all original TERM/KILL/reap/ESRCH/receipt logic.",
+    "runtimeTested": false
+  },
+  "preservation": {
+    "originalOwnerCleanupWholePreserved": true,
+    "originalRootReapAndPositiveESRCHConsumed": true,
+    "noAdditionalRootPIDOrPGIDProbeAfterThatProof": true,
+    "rootProcessPollUsesAlreadyReapedPopenState": true,
+    "monitorStopsAndJoinsBeforeOriginalCleanup": true,
+    "observerJoinUnresolvedCannotPass": true,
+    "traceFDNotClosedWhileObserverMayStillWrite": true,
+    "ownedAncestryOnly": true,
+    "childParentBeforeAfterWitness": true,
+    "PIDBirthUIDRUIDExecutableRecheckBeforeIndividualSignal": true,
+    "noProcessNameAdoption": true,
+    "noGlobalProcessEnumeration": true,
+    "noGroupSignalsByObserver": true,
+    "separateWitnessedGroupsRequirePositiveAbsence": true,
+    "unadmittedChildrenRequirePositiveAbsenceAndHaveNoSignalAuthority": true,
+    "failedOrPartialLibprocIdentityFailsClosed": true
+  },
+  "limits": {
+    "observedProcesses": 512,
+    "childrenPerParent": 128,
+    "depth": 32,
+    "events": 8192,
+    "traceBytes": 8388608,
+    "observerJoinSeconds": 45,
+    "descendantTERMSeconds": 10,
+    "descendantKILLSeconds": 5
+  },
+  "qualifications": [
+    "The Darwin ABI is source-qualified with explicit sizeof/offset and actual-self predicates; it has not been executed by this peer.",
+    "Only witnessed descendants are covered. The helper explicitly does not claim closure of unobserved descendants.",
+    "A failed observer join retains FAIL and cannot establish complete closure; original direct cleanup still runs in corrected6916.",
+    "No generator, compiler, subprocess, host action, test, artifact read or ref mutation was performed by this peer."
+  ],
+  "remainingScopedBlockers": []
+}

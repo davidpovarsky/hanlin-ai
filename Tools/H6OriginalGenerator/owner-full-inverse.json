@@ -1,0 +1,49 @@
+{
+  "schema": "hanlin-h6-owned73bb-descendant-supplement-full-inverse-v1",
+  "before": {
+    "repository": "davidpovarsky/anytype-swift",
+    "gitBlob": "84d83377bf23fa25e7b4cd598bcf3a6fd9159187",
+    "bytes": 63344,
+    "sha256": "73bb6a4f6dde58faa723c38fddd322b6a6ff356fbbee44ecdeb949a77d358e1a"
+  },
+  "after": {
+    "bytes": 65560,
+    "sha256": "5789c70310bcf87710afa4794ce5b4f6069ffbd8d61fb1a4b30e95ad80bb53a3",
+    "gitBlob": "4d0a6d18a1ca7e9e9ecdcb8c1c53e77422c19b18"
+  },
+  "operations": [
+    {
+      "before": "        reason, process, spawn_failure, code = None, None, None, None\n",
+      "after": "        reason, process, spawn_failure, code = None, None, None, None\n        descendant_monitor, descendant_stop_attempted = None, False\n"
+    },
+    {
+      "before": "                try:\n                    write(directory / \"started.json\", outcome)\n",
+      "after": "                try:\n                    if label == \"original-generator-check\":\n                        outcome[\"witnessedDescendantObservationRequested\"] = True\n                        descendant_monitor = self.descendant_monitor_factory(directory / \"descendants.original.jsonl\")\n                        # Timestamp alias only: preserve original startedAt receipt bytes.\n                        descendant_monitor.attach(process, dict(outcome, startedUnix=started))\n                    write(directory / \"started.json\", outcome)\n"
+    },
+    {
+      "before": "                    while process.poll() is None:\n                        minimum = min(minimum, shutil.disk_usage(self.root).free)\n",
+      "after": "                    while process.poll() is None:\n                        if descendant_monitor is not None:\n                            descendant_monitor.check()\n                        minimum = min(minimum, shutil.disk_usage(self.root).free)\n"
+    },
+    {
+      "before": "                    self._terminate_owned_process(process, outcome)\n",
+      "after": "                    if descendant_monitor is not None and not descendant_stop_attempted:\n                        descendant_stop_attempted = True\n                        try:\n                            descendant_monitor.before_cleanup()\n                        except BaseException as observer_exc:\n                            outcome[\"cleanupErrors\"].append(\n                                {\"phase\": \"witnessed-descendant-before-cleanup\", **error(observer_exc)})\n                    self._terminate_owned_process(process, outcome)\n"
+    },
+    {
+      "before": "        command_status = (\"PASS_COMMAND\" if code == 0 and reason is None and spawn_failure is None\n",
+      "after": "        if descendant_monitor is not None and not descendant_stop_attempted:\n            descendant_stop_attempted = True\n            try:\n                descendant_monitor.before_cleanup()\n            except BaseException as observer_exc:\n                outcome[\"cleanupErrors\"].append(\n                    {\"phase\": \"witnessed-descendant-before-cleanup\", **error(observer_exc)})\n        command_status = (\"PASS_COMMAND\" if code == 0 and reason is None and spawn_failure is None\n"
+    },
+    {
+      "before": "        outcome[\"status\"] = (\"PASS_COMMAND\" if command_status == \"PASS_COMMAND\"\n",
+      "after": "        descendant_closed = descendant_monitor is None\n        if descendant_monitor is not None:\n            try:\n                closure = descendant_monitor.finalize(\n                    original_direct_group_closed=(code is not None and group[\"status\"] == \"ABSENT_ESRCH\"))\n                outcome[\"witnessedDescendantClosure\"] = closure\n                write(directory / \"witnessed-descendant-closure.json\", closure)\n                descendant_closed = closure.get(\"closed\") is True\n            except BaseException as observer_exc:\n                outcome[\"cleanupErrors\"].append(\n                    {\"phase\": \"witnessed-descendant-finalize\", **error(observer_exc)})\n                descendant_closed = False\n        outcome[\"status\"] = (\"PASS_COMMAND\" if command_status == \"PASS_COMMAND\"\n"
+    },
+    {
+      "before": "                             and group[\"status\"] == \"ABSENT_ESRCH\" else \"FAIL_COMMAND\")\n",
+      "after": "                             and group[\"status\"] == \"ABSENT_ESRCH\" and descendant_closed else \"FAIL_COMMAND\")\n"
+    }
+  ],
+  "changedDeclaration": "Commands.run",
+  "allOtherSourceWholeEqual": true,
+  "fullForwardAndReverse": true,
+  "originalPolicyFloorUnchanged": true,
+  "scope": "Only original-generator-check adds exact SDK3db witnessed descendant observation. All original direct process/group handling and receipt construction remain in place; root original positive ESRCH is consumed once by the supplement."
+}

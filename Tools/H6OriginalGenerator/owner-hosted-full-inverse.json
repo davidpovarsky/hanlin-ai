@@ -1,0 +1,32 @@
+{
+  "before": {
+    "bytes": 65560,
+    "sha256": "5789c70310bcf87710afa4794ce5b4f6069ffbd8d61fb1a4b30e95ad80bb53a3",
+    "gitBlob": "4d0a6d18a1ca7e9e9ecdcb8c1c53e77422c19b18"
+  },
+  "after": {
+    "bytes": 65546,
+    "sha256": "5c1f5f36347f7598bcb4ce6957b7f2d46b5bc70ad4b49cbb4a317dfbc55e3a7c",
+    "gitBlob": "c40b1d03e8074d9104256cf92eca3de19b0f4edc"
+  },
+  "operations": [
+    {
+      "beforeStart": 166,
+      "beforeEnd": 167,
+      "afterStart": 166,
+      "afterEnd": 167,
+      "before": "        self.environment = dict(os.environ, DEVELOPER_DIR=\"/Applications/Xcode.app/Contents/Developer\")\n",
+      "after": "        self.environment = dict(os.environ, DEVELOPER_DIR=os.environ[\"DEVELOPER_DIR\"])\n"
+    },
+    {
+      "beforeStart": 255,
+      "beforeEnd": 256,
+      "afterStart": 255,
+      "afterEnd": 256,
+      "before": "                    if label == \"original-generator-check\":\n",
+      "after": "                    if label == \"original-generator-generate\":\n"
+    }
+  ],
+  "wholeForward": true,
+  "wholeReverse": true
+}
