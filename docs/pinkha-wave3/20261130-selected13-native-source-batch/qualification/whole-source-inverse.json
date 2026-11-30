@@ -1,0 +1,32 @@
+{
+  "schema": "hanlin-native-source-promisor-batch-whole-inverse-v1",
+  "sourceBase": "31e2b2e15ed7498cf9555235290abed8d5cb616f",
+  "path": "Scripts/SDK/native_artifacts.py",
+  "before": {
+    "git": "22f7dd65008f82310aff83d623d51065906cb7f5",
+    "bytes": 51056,
+    "sha256": "7077bb4a58244fd9655af78a91b10faf889521a4a30c1584734a7d8c1c809065"
+  },
+  "after": {
+    "git": "a76e16ea0f318955da8ba92416b93384dfa19be3",
+    "bytes": 53764,
+    "sha256": "a6b7fde371e7268b2ce38d88a926c6715ca63ff8560099489eaeaf09c7f23164"
+  },
+  "operations": [
+    {
+      "before": "def pinned_files(root: Path, names: tuple[str, ...], revision: str | None = None, *,",
+      "after": "def prefetch_pinned_blobs(root: Path, entries: list[tuple[str, bytes]]) -> None:\n    \"\"\"Fetch only the exact missing source blobs in one canonical promisor batch.\"\"\"\n    object_ids = list(dict.fromkeys(oid for _, oid in entries))\n    if not object_ids:\n        return\n    if len(object_ids) > 100000 or any(not re.fullmatch(rb\"[0-9a-f]{40}\", oid) for oid in object_ids):\n        raise ValueError(\"Pinned native source object inventory is invalid or exceeds 100000 blobs\")\n    query = b\"\".join(oid + b\"\\n\" for oid in object_ids)\n\n    def missing_objects() -> list[bytes]:\n        raw = subprocess.check_output(\n            [\"git\", \"--no-lazy-fetch\", \"-C\", str(root), \"cat-file\",\n             \"--batch-check=%(objectname) %(objecttype)\"], input=query)\n        rows = raw.splitlines()\n        if len(rows) != len(object_ids):\n            raise ValueError(\"Pinned native source object availability inventory differs\")\n        missing = []\n        for oid, row in zip(object_ids, rows):\n            if row == oid + b\" missing\":\n                missing.append(oid)\n            elif row != oid + b\" blob\":\n                raise ValueError(\"Pinned native source object is not the exact expected blob\")\n        return missing\n\n    missing = missing_objects()\n    if not missing:\n        return\n    remote = subprocess.check_output(\n        [\"git\", \"-C\", str(root), \"remote\", \"get-url\", \"origin\"], text=True).strip()\n    promisor = subprocess.check_output(\n        [\"git\", \"-C\", str(root), \"config\", \"--bool\", \"--get\", \"remote.origin.promisor\"],\n        text=True).strip()\n    blob_filter = subprocess.check_output(\n        [\"git\", \"-C\", str(root), \"config\", \"--get\", \"remote.origin.partialclonefilter\"],\n        text=True).strip()\n    if (remote != f\"https://github.com/{REPOSITORY}.git\"\n            or promisor != \"true\" or blob_filter != \"blob:none\"):\n        raise ValueError(\"Missing native source blobs require the canonical blob-filtered promisor origin\")\n    # This is Git's own promisor fetch form, with no destination ref, FETCH_HEAD,\n    # tags, submodules, or automatic maintenance. No worktree path is added.\n    subprocess.run(\n        [\"git\", \"--no-lazy-fetch\", \"-C\", str(root), \"-c\", \"fetch.negotiationAlgorithm=noop\",\n         \"fetch\", \"origin\", \"--no-tags\", \"--no-write-fetch-head\", \"--recurse-submodules=no\",\n         \"--no-auto-maintenance\", \"--refmap=\", \"--filter=blob:none\", \"--stdin\"],\n        input=b\"\".join(oid + b\"\\n\" for oid in missing), check=True,\n        stdout=subprocess.PIPE, stderr=subprocess.PIPE)\n    if missing_objects():\n        raise ValueError(\"Canonical batch fetch did not provide every exact native source blob\")\n\n\ndef pinned_files(root: Path, names: tuple[str, ...], revision: str | None = None, *,",
+      "count": 1
+    },
+    {
+      "before": "    raw = subprocess.check_output([\"git\", \"-C\", str(root), \"cat-file\", \"--batch\"],\n                                  input=b\"\".join(oid + b\"\\n\" for _, oid in entries))\n",
+      "after": "    prefetch_pinned_blobs(root, entries)\n    raw = subprocess.check_output([\"git\", \"--no-lazy-fetch\", \"-C\", str(root), \"cat-file\", \"--batch\"],\n                                  input=b\"\".join(oid + b\"\\n\" for _, oid in entries))\n",
+      "count": 1
+    }
+  ],
+  "wholeForwardReverse": true,
+  "monitorChanged": false,
+  "generatorChanged": false,
+  "catalogChanged": false,
+  "execution": false
+}

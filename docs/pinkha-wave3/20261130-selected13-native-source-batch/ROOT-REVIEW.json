@@ -1,0 +1,60 @@
+{
+  "schema": "root-native-source-batch-review-v1",
+  "date": "2026-11-30",
+  "source": {
+    "parent": "31e2b2e15ed7498cf9555235290abed8d5cb616f",
+    "parentTree": "8676e2e6629a29be658ae6a2667eb297e41f8ffc",
+    "commit": "9e35545895e5da16fc7f8e961ee6d42cc75e2140",
+    "tree": "72a88a9a39b3d17939a0c264fcfc7cf44fb032bb",
+    "path": "Scripts/SDK/native_artifacts.py",
+    "mode": "100755"
+  },
+  "wholePrimaryPacket": {
+    "files": 40,
+    "bytes": 734044,
+    "index": "42149070b74bf5d4a5a14a066529050bfa70cb7a"
+  },
+  "inverse": {
+    "wholeForward": true,
+    "wholeReverse": true,
+    "before": {
+      "git": "22f7dd65008f82310aff83d623d51065906cb7f5",
+      "bytes": 51056,
+      "sha256": "7077bb4a58244fd9655af78a91b10faf889521a4a30c1584734a7d8c1c809065"
+    },
+    "after": {
+      "git": "a76e16ea0f318955da8ba92416b93384dfa19be3",
+      "bytes": 53764,
+      "sha256": "a6b7fde371e7268b2ce38d88a926c6715ca63ff8560099489eaeaf09c7f23164"
+    },
+    "operations": 2
+  },
+  "wholeTreeInverse": "8676e2e6629a29be658ae6a2667eb297e41f8ffc",
+  "primaryCompare": {
+    "ahead": 1,
+    "behind": 0,
+    "modified": 1,
+    "addedLines": 52,
+    "removedLines": 1
+  },
+  "semanticReview": {
+    "ids": "Only original committed source blob OIDs, deduplicated without altering original content order",
+    "availability": "Local-only no-lazy-fetch exact objectname/blob checks before and after one finite batch fetch",
+    "limits": "100000 IDs; no empty-selection fetch; original owner2048 cumulative/512 unclosed, time, event, trace, disk and resource controls unchanged",
+    "authority": "Canonical origin URL, promisor true and blob:none required; exact original Git2.56.1 implementation source reviewed",
+    "sideEffects": "Original object database may gain only selected missing blobs; no ref destination/FETCH_HEAD/tag/submodule/worktree expansion or automatic maintenance",
+    "originalValidation": "Original pinned_files content/header/length/worktree/revision checks exact, now explicitly no-lazy-fetch",
+    "preserved": "Thirty other original declarations;16 catalog roots/69 selectors/native products/full52 package and metadata/19manifests/533Application sources unchanged",
+    "execution": "NOT_RUN"
+  },
+  "actualPredecessorFailure": {
+    "runID": "46411540070",
+    "status": "FAIL",
+    "recordLimit": 2048,
+    "aggregateClosed": false,
+    "all2034AdmittedEventuallyClosed": true,
+    "all14ProvisionalEventuallyAbsent": true,
+    "observed126GroupsAbsent": true,
+    "phaseAttribution": "Inference from original source and ancestry; child argv/OIDs were not recorded"
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "schema": "selected13-native-source-batch-fix-and-third-failure-handoff-v1",
+  "status": "SOURCE_ONLY_READY_FOR_ROOT_REVIEW",
+  "readyToExecute": false,
+  "repository": "davidpovarsky/hanlin-ai",
+  "index": {
+    "git": "42149070b74bf5d4a5a14a066529050bfa70cb7a",
+    "bytes": 11828,
+    "sha256": "6bbd50dea901dcb9fdc09244a6793103ff6fe96c13419748f2f6f4aa2d066a4e"
+  },
+  "sourceBase": "31e2b2e15ed7498cf9555235290abed8d5cb616f",
+  "parentTree": "8676e2e6629a29be658ae6a2667eb297e41f8ffc",
+  "sourceChange": {
+    "path": "Scripts/SDK/native_artifacts.py",
+    "gitMode": "100755",
+    "before": {
+      "path": "before/native_artifacts.py",
+      "git": "22f7dd65008f82310aff83d623d51065906cb7f5",
+      "bytes": 51056,
+      "sha256": "7077bb4a58244fd9655af78a91b10faf889521a4a30c1584734a7d8c1c809065",
+      "mode": "100644",
+      "wholePrimaryReadback": true
+    },
+    "after": {
+      "path": "after/native_artifacts.py",
+      "git": "a76e16ea0f318955da8ba92416b93384dfa19be3",
+      "bytes": 53764,
+      "sha256": "a6b7fde371e7268b2ce38d88a926c6715ca63ff8560099489eaeaf09c7f23164",
+      "mode": "100644",
+      "wholePrimaryReadback": true
+    },
+    "inverse": {
+      "path": "qualification/whole-source-inverse.json",
+      "git": "7874e454680aa0f114c44a65ca0c0361380248b1",
+      "bytes": 4224,
+      "sha256": "7ab67b59bc725a23eadc92bdc9392e9da3f9675aaf0fdd61b1b47023eece8b5d",
+      "mode": "100644",
+      "wholePrimaryReadback": true
+    },
+    "operations": 2,
+    "unchangedOriginalDeclarations": 30,
+    "changedOriginalDeclarations": [
+      "pinned_files"
+    ],
+    "newDeclarations": [
+      "prefetch_pinned_blobs"
+    ]
+  },
+  "review": {
+    "path": "qualification/source-cost-and-scope.json",
+    "git": "bd4da4194aa4b5250400e9871c41005d5fc16a22",
+    "bytes": 12219,
+    "sha256": "d170dbd4f266cec2dcc53c05f37bbeda1a7199cfcdd631cba054376667144eda",
+    "mode": "100644",
+    "wholePrimaryReadback": true
+  },
+  "staticProof": {
+    "path": "qualification/static-proof.json",
+    "git": "e0933d27645ddcf974a32b615d65892acf1009f9",
+    "bytes": 1067,
+    "sha256": "af64bd5a23a636e2c74cedbe28664a6a76aa7c7bcf9480a069179587b97cefab",
+    "mode": "100644",
+    "wholePrimaryReadback": true
+  },
+  "independentPeer": {
+    "path": "qualification/independent-mini-peer.original.json",
+    "git": "c9f6e468ef6ca6c55cb1bb038113d7da811d00a9",
+    "bytes": 3805,
+    "sha256": "c15bc859e19d8861215a03f18e818121d3755f2ff6944797dc667037d3b8eebb",
+    "mode": "100644",
+    "wholePrimaryReadback": true
+  },
+  "reason": "Actual original selected13 installation reached the unchanged 2048 retained-record monitor cap while only7 identities were unclosed. Its trace is dominated by Git and git-remote-http children under the native source validation phase. The exact helper now batches only missing original blob IDs before unchanged byte validation instead of permitting one lazy fetch per missing object.",
+  "actual": {
+    "run": 46411540070,
+    "job": 141823438107,
+    "source": "402bec6cc773626bce0769fd584b5bcbcee2070b",
+    "sdkSource": "31e2b2e15ed7498cf9555235290abed8d5cb616f",
+    "status": "FAIL",
+    "qualification": {
+      "path": "qualification/actual-third-failure.json",
+      "git": "417e604c8cfb8ac1a7d103c2042a087acee63180",
+      "bytes": 21728,
+      "sha256": "d17bf60e350222e90c3740db1c49dce5c3cdcc003f5c8a9fac7ca613a8ce243a",
+      "mode": "100644",
+      "wholePrimaryReadback": true
+    },
+    "originalFailure": {
+      "path": "original/failure.json",
+      "git": "0b4959f4144e6ca2b42909cb0d211026463a984a",
+      "bytes": 24943,
+      "sha256": "584578c469b8a07c48be410617b2fe57c314ec975f09ddf8e7ffae4734763c52",
+      "mode": "100644",
+      "wholePrimaryReadback": true
+    },
+    "originalInterruption": {
+      "path": "original/installation-interruption.json",
+      "git": "4f13990c09dc41698aa4edd23a60f3f10f6b53b2",
+      "bytes": 652,
+      "sha256": "4a267ff2e1e2ee64a7bc2a33fde2a8c6f878a72f768d9ac344e1ebedcb6c0efd",
+      "mode": "100644",
+      "wholePrimaryReadback": true
+    },
+    "originalProcessExit": {
+      "path": "original/installation-process-exit.json",
+      "git": "1319b9a9685988bcc8cdd40305319a82cbaed987",
+      "bytes": 1636,
+      "sha256": "02fec759e6f4ba0233abf19197719a66f27d6dc389580c8261327174b39fc47a",
+      "mode": "100644",
+      "wholePrimaryReadback": true
+    },
+    "aggregateDescendantClosed": false,
+    "positiveAdmittedPIDClosures": 2034,
+    "positiveProvisionalAbsences": 14,
+    "positiveObservedGroupAbsences": 126,
+    "observerSignals": 0,
+    "originalOwnerSignals": [
+      15
+    ],
+    "originalExitCode": -15,
+    "recordedEventPeakUnclosed": 21,
+    "traceScope": "Only witnessed identities; child argv and the exact missing object list were not retained, so the deeper phase/transport attribution is explicitly an inference from whole original source plus ancestry."
+  },
+  "originalCustody": {
+    "artifact": 15375281889,
+    "archiveBytes": 443824099,
+    "archiveSHA256": "810027a2742a07eab0d7ad459b3a2acb279565f4a9aff2ce38bc569684cb6c66",
+    "all160MembersCRCAndSHA256": true,
+    "selectedOriginalFiles": 155,
+    "selectedOriginalBytes": 27328700,
+    "archiveLocalPath": "/workspace/scratch/ae335eba85e3/apple_release/selected13-original-custody-3/resolution.evidence.original.zip",
+    "library": {
+      "local_path": "/workspace/scratch/ae335eba85e3/apple_release/selected13-original-custody-3/resolution.evidence.original.zip",
+      "purpose": "create_library_file",
+      "status": "succeeded",
+      "file_id": "file_000000000100822fa5532ce996285fb5",
+      "library_file_id": "libfile_fde3_f-b769fab0ff3881919ead9ed37a2404c2_d52b211aea588191a4774fdc87e8f421",
+      "file_name": "resolution.evidence.original(2).zip",
+      "local_metadata_applied": true,
+      "path": "/resolution.evidence.original(2).zip",
+      "current_version_number": 0
+    },
+    "intakeReceipt": {
+      "path": "custody/intake-receipt.original.json",
+      "git": "a812ca1ad2f3614d74782e89ec7f58d60e0be506",
+      "bytes": 1752,
+      "sha256": "6f6103c634cd15c702ddf0a7f3b386f94821671bb6eda80db92a86d96f015411",
+      "mode": "100644",
+      "wholePrimaryReadback": true
+    },
+    "memberIndex": {
+      "path": "custody/all-members.original.json",
+      "git": "0451d32b11369f476aa448cc3081b4510b8a9bb1",
+      "bytes": 37122,
+      "sha256": "fddb1fcd7fa61f80f6fe02d146db39b2c63bffa53e151e440987233433b914b5",
+      "mode": "100644",
+      "wholePrimaryReadback": true
+    },
+    "selectedIndex": {
+      "path": "custody/selected-originals-custody.json",
+      "git": "c4166bfcc201bc30b5697ca3d5ffa7e5e697dc9d",
+      "bytes": 72301,
+      "sha256": "c3be0e5d162528a547b64ff1b53dfa77ca36132af5f29a16484c86f52a34c3fb",
+      "mode": "100644",
+      "wholePrimaryReadback": true
+    },
+    "outerCommands": {
+      "path": "original/outer-command-custody.json",
+      "git": "7df2c602d8a4f79f1d085c5b445e58d62fb39a2f",
+      "bytes": 208580,
+      "sha256": "fa3b28f5f17777171f9f6d52ed559ac8b7354832492f2bfbde30790d97459ab7",
+      "mode": "100644",
+      "wholePrimaryReadback": true
+    },
+    "largeOriginals": "Whole result3872958B, closure3595026B, trace2346694B and two large source-list logs remain exact in the qualified archive and selected local originals. Complete member hashes and physical paths are indexed; no excerpt substitutes for these originals."
+  },
+  "preservation": {
+    "monitor": "28abb17f585261d6f3a46c894ed588755e4d0d8f unchanged",
+    "cumulativeRecords": 2048,
+    "unclosedRecords": 512,
+    "eventLimit": 8192,
+    "traceBytes": 8388608,
+    "installDeadlineSeconds": 1800,
+    "installOwnedAllowanceBytes": 5368709120,
+    "coldAndLiveAdmissionChanged": false,
+    "sourceCatalogInput16Changed": false,
+    "nodeSourceSelectors69Changed": false,
+    "full52PackageMetadataChanged": false,
+    "original19ManifestsChanged": false,
+    "application533SourcePathsChanged": false,
+    "installerChanged": false,
+    "nativeProductsChanged": false,
+    "generatorOrNativeOrTestsReplayed": false,
+    "refsOrWorkflowActivated": false
+  },
+  "publication": {
+    "operationalPaths": 1,
+    "evidenceFiles": 40,
+    "evidenceBytes": 734044,
+    "sourceModeProvedThroughThreeOriginalParentTrees": true,
+    "rootOwnsSDKSuccessor": true,
+    "neededConsumerFollowers": "Only the actual new SDK revision and new native-helper bootstrap Git/byte/SHA identities, then their exact source-contract/input/request digest followers. Actual normal-generation origin remains2819/3b075 and committed52d5/0d526; future graph/materialization/full Application acceptance remain pending."
+  },
+  "localDiagnostics": "Original local argument-size refusal occurred before a process was created; bounded source file writes replaced that packaging attempt. A trace-analysis script initially assumed pid instead of recorded childPID and was corrected only in analysis. Library metadata/read-stat correction is retained with its exact original diagnostic. No runtime source, original failure, archive, admission floor or producer receipt was rewritten."
+}

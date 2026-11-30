@@ -1,0 +1,572 @@
+{
+  "acceptance": {
+    "actualResolvedGraph": false,
+    "fullApplicationCompile": false,
+    "generationResultReuse": false,
+    "installation": false,
+    "physicalMaterialization": false,
+    "tests": false
+  },
+  "actualElapsedSeconds": 318.8188228607178,
+  "allAdmittedProcessesPositivelyClosed": 2034,
+  "allObservedGroupsPositivelyAbsent": 126,
+  "allProvisionalObservationsPositivelyAbsent": 14,
+  "archive": {
+    "allMembersCRCAndSHA256": true,
+    "artifact": 15375281889,
+    "bytes": 443824099,
+    "expandedBytes": 475807236,
+    "library": {
+      "current_version_number": 0,
+      "file_id": "file_000000000100822fa5532ce996285fb5",
+      "file_name": "resolution.evidence.original(2).zip",
+      "library_file_id": "libfile_fde3_f-b769fab0ff3881919ead9ed37a2404c2_d52b211aea588191a4774fdc87e8f421",
+      "local_metadata_applied": true,
+      "local_path": "/workspace/scratch/ae335eba85e3/apple_release/selected13-original-custody-3/resolution.evidence.original.zip",
+      "path": "/resolution.evidence.original(2).zip",
+      "purpose": "create_library_file",
+      "status": "succeeded"
+    },
+    "localPath": "/workspace/scratch/ae335eba85e3/apple_release/selected13-original-custody-3/resolution.evidence.original.zip",
+    "memberCount": 160,
+    "sha256": "810027a2742a07eab0d7ad459b3a2acb279565f4a9aff2ce38bc569684cb6c66"
+  },
+  "criticalWholeOriginalRefs": [
+    {
+      "CRC": 3657848732,
+      "bytes": 24943,
+      "gitBlob": "0b4959f4144e6ca2b42909cb0d211026463a984a",
+      "localPath": "/workspace/scratch/ae335eba85e3/apple_release/selected13-original-custody-3/selected-originals/failure.json",
+      "mode": 33188,
+      "path": "failure.json",
+      "sha256": "584578c469b8a07c48be410617b2fe57c314ec975f09ddf8e7ffae4734763c52"
+    },
+    {
+      "CRC": 152194996,
+      "bytes": 3872958,
+      "gitBlob": "81dca02b1c9720ada1c0534431188ead6d0852fc",
+      "localPath": "/workspace/scratch/ae335eba85e3/apple_release/selected13-original-custody-3/selected-originals/application-owned/original-application-install/result.json",
+      "mode": 33152,
+      "path": "application-owned/original-application-install/result.json",
+      "sha256": "c60a1ad72017361664a0c3a0864cba40781d40a9dbfe08fedf702a52795948f9"
+    },
+    {
+      "CRC": 3857968367,
+      "bytes": 3595026,
+      "gitBlob": "bfbd17817596fbda9d15ec97ee6325e33ca4cef2",
+      "localPath": "/workspace/scratch/ae335eba85e3/apple_release/selected13-original-custody-3/selected-originals/application-owned/original-application-install/witnessed-descendant-closure.json",
+      "mode": 33152,
+      "path": "application-owned/original-application-install/witnessed-descendant-closure.json",
+      "sha256": "5b5696ec9227d317df2aadd2356cc1e6c63dc78d16d8512348e596b93a596a78"
+    },
+    {
+      "CRC": 476082030,
+      "bytes": 2346694,
+      "gitBlob": "461deec7f6e714bc6aca212a57c74091372dd321",
+      "localPath": "/workspace/scratch/ae335eba85e3/apple_release/selected13-original-custody-3/selected-originals/application-owned/original-application-install/descendants.original.jsonl",
+      "mode": 33152,
+      "path": "application-owned/original-application-install/descendants.original.jsonl",
+      "sha256": "0fbb6afd179863a94a6f0029349cc5a414f12ec3d598af5474aa6ca062fd1e3d"
+    },
+    {
+      "CRC": 55398142,
+      "bytes": 652,
+      "gitBlob": "4f13990c09dc41698aa4edd23a60f3f10f6b53b2",
+      "localPath": "/workspace/scratch/ae335eba85e3/apple_release/selected13-original-custody-3/selected-originals/application-owned/original-application-install/interruption.json",
+      "mode": 33152,
+      "path": "application-owned/original-application-install/interruption.json",
+      "sha256": "4a267ff2e1e2ee64a7bc2a33fde2a8c6f878a72f768d9ac344e1ebedcb6c0efd"
+    },
+    {
+      "CRC": 32273920,
+      "bytes": 1636,
+      "gitBlob": "1319b9a9685988bcc8cdd40305319a82cbaed987",
+      "localPath": "/workspace/scratch/ae335eba85e3/apple_release/selected13-original-custody-3/selected-originals/application-owned/original-application-install/process-exit.json",
+      "mode": 33152,
+      "path": "application-owned/original-application-install/process-exit.json",
+      "sha256": "02fec759e6f4ba0233abf19197719a66f27d6dc389580c8261327174b39fc47a"
+    },
+    {
+      "CRC": 781598041,
+      "bytes": 868,
+      "gitBlob": "0bc54a8af2a58b3ef930b572df1130f84c5c55ac",
+      "localPath": "/workspace/scratch/ae335eba85e3/apple_release/selected13-original-custody-3/selected-originals/application-owned/original-application-install/started.json",
+      "mode": 33152,
+      "path": "application-owned/original-application-install/started.json",
+      "sha256": "dd34c0f4b14d39af04ca20deb56c97e4c5194e43c6843427e47649eb9b927837"
+    },
+    {
+      "CRC": 0,
+      "bytes": 0,
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "localPath": "/workspace/scratch/ae335eba85e3/apple_release/selected13-original-custody-3/selected-originals/application-owned/original-application-install/original.log",
+      "mode": 33188,
+      "path": "application-owned/original-application-install/original.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "descendantAggregateClosed": false,
+  "descendantFailures": [
+    {
+      "message": "Cumulative process record bound exceeded: {\"retainedOwned\":2034,\"retainedProvisional\":14,\"retainedTotal\":2048,\"unclosedOwned\":7,\"unclosedTotal\":7,\"unresolvedProvisional\":0}",
+      "type": "ValueError"
+    }
+  ],
+  "eventCounts": {
+    "bounded-observation-race": 181,
+    "enumerated-child-already-absent": 3,
+    "observer-created": 1,
+    "observer-failure": 1,
+    "original-direct-closure-consumed": 1,
+    "owned-descendant": 2033,
+    "owned-pid-absent": 2033,
+    "owned-process-transition": 50,
+    "owned-root": 1,
+    "provisional-child-absent": 14,
+    "provisional-child-unadmitted": 14,
+    "witnessed-descendant-closure": 1
+  },
+  "executableCounts": {
+    "/Applications/Xcode_27.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang": 12,
+    "/Applications/Xcode_27.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld": 12,
+    "/Applications/Xcode_27.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver": 40,
+    "/Applications/Xcode_27.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend": 48,
+    "/Applications/Xcode_27.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package": 21,
+    "/Applications/Xcode_27.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/vtool": 3,
+    "/Applications/Xcode_27.app/Contents/Developer/usr/bin/xcodebuild": 25,
+    "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python": 5,
+    "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3.12": 1,
+    "/bin/bash": 15,
+    "/bin/sh": 1,
+    "/opt/homebrew/Cellar/git/2.56.1/bin/git": 1314,
+    "/opt/homebrew/Cellar/git/2.56.1/libexec/git-core/git-remote-http": 500,
+    "/usr/bin/sandbox-exec": 3,
+    "/usr/bin/swift": 10,
+    "/usr/bin/xcrun": 24
+  },
+  "failure": "original-application-install failed: Darwin descendant observation failed: [{'type': 'ValueError', 'message': 'Cumulative process record bound exceeded: {\"retainedOwned\":2034,\"retainedProvisional\":14,\"retainedTotal\":2048,\"unclosedOwned\":7,\"unclosedTotal\":7,\"unresolvedProvisional\":0}'}]",
+  "job": 141823438107,
+  "observerSignals": 0,
+  "originalInstaller": {
+    "argv": [
+      "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+      "/Users/runner/work/anytype-swift/anytype-swift/Tools/Hanlin/prepare_sdk.py",
+      "--mode",
+      "application-v1",
+      "--source",
+      "/Users/runner/work/_temp/pinkha-application-resolution-46411540070-1/canonical-hanlin.git",
+      "--application-contract",
+      "/Users/runner/work/anytype-swift/anytype-swift/Tools/Hanlin/application-source.json",
+      "--application-cache",
+      "/Users/runner/work/_temp/pinkha-application-resolution-46411540070-1/application-native-cache"
+    ],
+    "cleanupErrors": [],
+    "commandStatus": "FAIL_COMMAND",
+    "cwd": "/Users/runner/work/anytype-swift/anytype-swift",
+    "exitCode": -15,
+    "finishedAt": 1796039255.5315788,
+    "freeBytesBefore": 45755703296,
+    "minimumFreeBytes": 43848871936,
+    "ownedGroupObservationStatus": "ABSENT_ESRCH",
+    "ownedGroupPresentAfterExit": false,
+    "pgid": 3571,
+    "pid": 3571,
+    "startedAt": 1796038936.712756,
+    "status": "FAIL_COMMAND",
+    "termination": [
+      {
+        "at": 1796039255.5082712,
+        "pid": 3571,
+        "signal": 15,
+        "status": "SIGNAL_SENT_TO_OWNED_LIVE_CHILD_GROUP",
+        "waitStatus": "CHILD_REAPED"
+      }
+    ],
+    "timeoutSeconds": 1800
+  },
+  "outerPassCommands": [
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "-C",
+        "/Users/runner/work/_temp/pinkha-application-resolution-46411540070-1/canonical-hanlin.git",
+        "show",
+        "31e2b2e15ed7498cf9555235290abed8d5cb616f:docs/native-artifacts.json"
+      ],
+      "name": "application-committed-native-catalog",
+      "original": {
+        "bytes": 1348,
+        "git": "8e6fb90c3f67d05f8fbd071ba701d29be0a65d4d",
+        "path": "/workspace/scratch/ae335eba85e3/apple_release/selected13-original-custody-3/selected-originals/commands/application-committed-native-catalog/result.json",
+        "sha256": "4178734708bf3a3ef84e15056a9353796d593101c8aeda564133e1486abf227a"
+      },
+      "ownedGroupAbsent": true,
+      "pgid": 3555,
+      "pid": 3555,
+      "status": "PASS_EXIT_0"
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "-C",
+        "/Users/runner/work/_temp/pinkha-application-resolution-46411540070-1/canonical-hanlin.git",
+        "show",
+        "31e2b2e15ed7498cf9555235290abed8d5cb616f:Package.swift"
+      ],
+      "name": "application-committed-output-0",
+      "original": {
+        "bytes": 1331,
+        "git": "2b9b09ab63d7d4ab77ee4b20beece5285fe8efea",
+        "path": "/workspace/scratch/ae335eba85e3/apple_release/selected13-original-custody-3/selected-originals/commands/application-committed-output-0/result.json",
+        "sha256": "f20a8596f3f14510bf3bd4a365b21bdf0f03ae97d72c64247c06968e9d3d8cf8"
+      },
+      "ownedGroupAbsent": true,
+      "pgid": 3296,
+      "pid": 3296,
+      "status": "PASS_EXIT_0"
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "-C",
+        "/Users/runner/work/_temp/pinkha-application-resolution-46411540070-1/canonical-hanlin.git",
+        "show",
+        "31e2b2e15ed7498cf9555235290abed8d5cb616f:docs/agent-sdk/unified-package-manifest.json"
+      ],
+      "name": "application-committed-output-1",
+      "original": {
+        "bytes": 1360,
+        "git": "8bbfcebb18bd624547ce703daeefef7b43fe5927",
+        "path": "/workspace/scratch/ae335eba85e3/apple_release/selected13-original-custody-3/selected-originals/commands/application-committed-output-1/result.json",
+        "sha256": "a2bfa54fbb13b56e1bb64049285fb3f1548e6c4231c2ff16bff207666d273a6e"
+      },
+      "ownedGroupAbsent": true,
+      "pgid": 3532,
+      "pid": 3532,
+      "status": "PASS_EXIT_0"
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "core.trustctime=true",
+        "--no-replace-objects",
+        "-C",
+        "/Users/runner/work/anytype-swift/anytype-swift",
+        "ls-files",
+        "-z"
+      ],
+      "name": "before-files",
+      "original": {
+        "bytes": 1299,
+        "git": "3341306467f1ca875287ff59f5c50dc6102977b8",
+        "path": "/workspace/scratch/ae335eba85e3/apple_release/selected13-original-custody-3/selected-originals/commands/before-files/result.json",
+        "sha256": "7e7477bc60b2c411c9e195959c4f7f6c3bf545e09d21d7028d7670291dbca419"
+      },
+      "ownedGroupAbsent": true,
+      "pgid": 2656,
+      "pid": 2656,
+      "status": "PASS_EXIT_0"
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "core.trustctime=true",
+        "--no-replace-objects",
+        "-C",
+        "/Users/runner/work/anytype-swift/anytype-swift",
+        "rev-parse",
+        "HEAD"
+      ],
+      "name": "before-head",
+      "original": {
+        "bytes": 1298,
+        "git": "708eb775c2872953755dfa539f01a9e3d0d435c8",
+        "path": "/workspace/scratch/ae335eba85e3/apple_release/selected13-original-custody-3/selected-originals/commands/before-head/result.json",
+        "sha256": "084b80d0f115098bcb3ee798db0d96f6db7b018a73ee9237a92dea14687b4b0e"
+      },
+      "ownedGroupAbsent": true,
+      "pgid": 2480,
+      "pid": 2480,
+      "status": "PASS_EXIT_0"
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "core.trustctime=true",
+        "--no-replace-objects",
+        "-C",
+        "/Users/runner/work/anytype-swift/anytype-swift",
+        "status",
+        "--porcelain"
+      ],
+      "name": "before-status",
+      "original": {
+        "bytes": 1299,
+        "git": "c96e503be0da7fbaebfa1c00babc0db3539ba962",
+        "path": "/workspace/scratch/ae335eba85e3/apple_release/selected13-original-custody-3/selected-originals/commands/before-status/result.json",
+        "sha256": "882c29baac62396fd5d43c2d50a534e5b2ddfd7f22371d9a3154864959000a0e"
+      },
+      "ownedGroupAbsent": true,
+      "pgid": 2645,
+      "pid": 2645,
+      "status": "PASS_EXIT_0"
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "core.trustctime=true",
+        "--no-replace-objects",
+        "-C",
+        "/Users/runner/work/anytype-swift/anytype-swift",
+        "rev-parse",
+        "HEAD^{tree}"
+      ],
+      "name": "before-tree",
+      "original": {
+        "bytes": 1303,
+        "git": "18c8fcfe8aee3fa5538df47e9bb25378449fe53c",
+        "path": "/workspace/scratch/ae335eba85e3/apple_release/selected13-original-custody-3/selected-originals/commands/before-tree/result.json",
+        "sha256": "9b19302b9f9f32bd318069701e9011f3e3f5567ff298e8ab5e8281ace1c4f8e9"
+      },
+      "ownedGroupAbsent": true,
+      "pgid": 2581,
+      "pid": 2581,
+      "status": "PASS_EXIT_0"
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "core.trustctime=true",
+        "--no-replace-objects",
+        "-C",
+        "/Users/runner/work/anytype-swift/anytype-swift",
+        "ls-tree",
+        "-r",
+        "-d",
+        "-z",
+        "402bec6cc773626bce0769fd584b5bcbcee2070b",
+        "--",
+        "Modules/AnytypeCore",
+        "Modules/AppTarget",
+        "Modules/Assets",
+        "Modules/AsyncTools",
+        "Modules/DeepLinks",
+        "Modules/DesignKit",
+        "Modules/LayoutKit",
+        "Modules/Loc",
+        "Modules/Logger",
+        "Modules/NotificationsCore",
+        "Modules/PinkhaAnyEngine",
+        "Modules/PinkhaAnyHanlin",
+        "Modules/PinkhaAnyHost",
+        "Modules/PinkhaAnyIntegration",
+        "Modules/PinkhaAnyNative",
+        "Modules/PinkhaAnyRuntime",
+        "Modules/PinkhaAnyUI",
+        "Modules/PinkhaEngineHost",
+        "Modules/PinkhaHeart",
+        "Modules/PinkhaHeartEngine",
+        "Modules/PinkhaHeartNative",
+        "Modules/PinkhaKit",
+        "Modules/PinkhaSharing",
+        "Modules/PinkhaTorahPresentation",
+        "Modules/ProtobufMessages",
+        "Modules/SecureService",
+        "Modules/Services",
+        "Modules/SharedContentManager",
+        "Modules/StoredHashMacro"
+      ],
+      "name": "current-module-trees",
+      "original": {
+        "bytes": 2222,
+        "git": "e6b41e6d57e1e0405d3ffb7172bae42601a4165c",
+        "path": "/workspace/scratch/ae335eba85e3/apple_release/selected13-original-custody-3/selected-originals/commands/current-module-trees/result.json",
+        "sha256": "8d9122c8acf8762c76e1e7dd79c51ecd446159e8d7d60ad0ad83350ae9bcb295"
+      },
+      "ownedGroupAbsent": true,
+      "pgid": 2669,
+      "pid": 2669,
+      "status": "PASS_EXIT_0"
+    },
+    {
+      "argv": [
+        "sysctl",
+        "-n",
+        "hw.ncpu"
+      ],
+      "name": "host-cpus",
+      "original": {
+        "bytes": 1123,
+        "git": "d26fe2943e4ae0ab4e362b152d891d95500c3717",
+        "path": "/workspace/scratch/ae335eba85e3/apple_release/selected13-original-custody-3/selected-originals/commands/host-cpus/result.json",
+        "sha256": "51f4ecd4ba0e5216ae9d6a84517afc69d3b3545a83f7f6203ed3b02ec973c051"
+      },
+      "ownedGroupAbsent": true,
+      "pgid": 2456,
+      "pid": 2456,
+      "status": "PASS_EXIT_0"
+    },
+    {
+      "argv": [
+        "sysctl",
+        "-n",
+        "hw.memsize"
+      ],
+      "name": "host-memory",
+      "original": {
+        "bytes": 1132,
+        "git": "2bf1788c152734f462c5fbc327b531cead0f2b8c",
+        "path": "/workspace/scratch/ae335eba85e3/apple_release/selected13-original-custody-3/selected-originals/commands/host-memory/result.json",
+        "sha256": "e122fdd693b6084c2f53d41e26f6b01da58ce0bfcdadd0e42dd326e9a91adc0f"
+      },
+      "ownedGroupAbsent": true,
+      "pgid": 2459,
+      "pid": 2459,
+      "status": "PASS_EXIT_0"
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "-C",
+        "/Users/runner/work/_temp/pinkha-application-resolution-46411540070-1/canonical-hanlin.git",
+        "fetch",
+        "--no-tags",
+        "--depth=1",
+        "https://github.com/davidpovarsky/hanlin-ai.git",
+        "31e2b2e15ed7498cf9555235290abed8d5cb616f"
+      ],
+      "name": "sdk-source-fetch",
+      "original": {
+        "bytes": 1394,
+        "git": "f8d3e5d693048ec4595debe5219faead5b5b8723",
+        "path": "/workspace/scratch/ae335eba85e3/apple_release/selected13-original-custody-3/selected-originals/commands/sdk-source-fetch/result.json",
+        "sha256": "835d56aa2ac9402a58614ac439e348ec4e3eec40f127de9adbad512b3ec9f102"
+      },
+      "ownedGroupAbsent": true,
+      "pgid": 3010,
+      "pid": 3010,
+      "status": "PASS_EXIT_0"
+    },
+    {
+      "argv": [
+        "git",
+        "init",
+        "--bare",
+        "/Users/runner/work/_temp/pinkha-application-resolution-46411540070-1/canonical-hanlin.git"
+      ],
+      "name": "sdk-source-init",
+      "original": {
+        "bytes": 1230,
+        "git": "9f20a6a12027139282208b037ad77e0c3c26be5d",
+        "path": "/workspace/scratch/ae335eba85e3/apple_release/selected13-original-custody-3/selected-originals/commands/sdk-source-init/result.json",
+        "sha256": "caa40297619626aa081c283fe6051ba1005496a6b5c409c28fa4003e8b211c6c"
+      },
+      "ownedGroupAbsent": true,
+      "pgid": 2948,
+      "pid": 2948,
+      "status": "PASS_EXIT_0"
+    },
+    {
+      "argv": [
+        "swift",
+        "--version"
+      ],
+      "name": "swift-version",
+      "original": {
+        "bytes": 1119,
+        "git": "6cd6a8458cc4391e21a5569fab8bc5824af7600e",
+        "path": "/workspace/scratch/ae335eba85e3/apple_release/selected13-original-custody-3/selected-originals/commands/swift-version/result.json",
+        "sha256": "ff53b54278068ea0de38794a11d26c3248807dbcd439b360478a146ce82134a8"
+      },
+      "ownedGroupAbsent": true,
+      "pgid": 2440,
+      "pid": 2440,
+      "status": "PASS_EXIT_0"
+    },
+    {
+      "argv": [
+        "xcodebuild",
+        "-showsdks"
+      ],
+      "name": "xcode-sdks",
+      "original": {
+        "bytes": 1122,
+        "git": "54ee9e5c4630a40c4a23d60e2bdc1bfb09b97a7e",
+        "path": "/workspace/scratch/ae335eba85e3/apple_release/selected13-original-custody-3/selected-originals/commands/xcode-sdks/result.json",
+        "sha256": "ee5c03fdea89079998a1d21d83aaeeb8c582190d0aa7fd212649368d628c7b28"
+      },
+      "ownedGroupAbsent": true,
+      "pgid": 2279,
+      "pid": 2279,
+      "status": "PASS_EXIT_0"
+    },
+    {
+      "argv": [
+        "xcodebuild",
+        "-version"
+      ],
+      "name": "xcode-version",
+      "original": {
+        "bytes": 1123,
+        "git": "c9eed1d7ac6bb05ff108e495fdf740b9645fc0a4",
+        "path": "/workspace/scratch/ae335eba85e3/apple_release/selected13-original-custody-3/selected-originals/commands/xcode-version/result.json",
+        "sha256": "e9497bf18df1c95975bf55f3bf801e49957b49ebd7a870750f08d50b16c8f582"
+      },
+      "ownedGroupAbsent": true,
+      "pgid": 2268,
+      "pid": 2268,
+      "status": "PASS_EXIT_0"
+    }
+  ],
+  "processRecordAccounting": {
+    "closedPIDsReprobedForAccounting": false,
+    "closedRecordsEvicted": false,
+    "cumulativeLimit": 2048,
+    "retainedOwned": 2034,
+    "retainedProvisional": 14,
+    "retainedTotal": 2048,
+    "unclosedLimit": 512,
+    "unclosedOwned": 0,
+    "unclosedTotal": 0,
+    "unresolvedProvisional": 0
+  },
+  "recordedEventPeak": {
+    "scope": "Recorded event reconstruction, not a claim about unobserved OS processes",
+    "unclosed": 21
+  },
+  "retainedSelectedOriginals": {
+    "bytes": 27328700,
+    "completeIndex": {
+      "bytes": 72301,
+      "git": "c4166bfcc201bc30b5697ca3d5ffa7e5e697dc9d",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/selected13-original-custody-3/selected-originals-custody.json",
+      "sha256": "c3be0e5d162528a547b64ff1b53dfa77ca36132af5f29a16484c86f52a34c3fb"
+    },
+    "files": 155
+  },
+  "run": 46411540070,
+  "schema": "selected13-third-run-original-failure-qualification-v1",
+  "scope": "All original FAIL fields remain unchanged. Positive closure of every witnessed identity is a narrower result than aggregate observer success.",
+  "sdkSource": "31e2b2e15ed7498cf9555235290abed8d5cb616f",
+  "source": "402bec6cc773626bce0769fd584b5bcbcee2070b",
+  "status": "QUALIFIED_ORIGINAL_FAIL_NOT_ACCEPTANCE"
+}

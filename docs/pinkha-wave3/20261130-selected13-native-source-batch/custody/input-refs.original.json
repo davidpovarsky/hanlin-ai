@@ -1,0 +1,98 @@
+{
+  "allowanceDerivation": {
+    "archiveBytes": 443824099,
+    "concurrentReserveBytes": 134217728,
+    "controlsIndexesReceiptsBudgetBytes": 33554432,
+    "liveFloorBytes": 2147483648,
+    "originalCopiesPerArchive": 1,
+    "ownedAllowanceBytes": 544487395,
+    "requiredFreeBytes": 2826188771,
+    "requiredMemoryBytes": 1610612736,
+    "selectedOriginalsBudgetBytes": 67108864
+  },
+  "artifactMetadata": [
+    {
+      "archive_download_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/actions/artifacts/15375281889/zip",
+      "created_at": "2026-11-30T11:47:56Z",
+      "digest": "sha256:810027a2742a07eab0d7ad459b3a2acb279565f4a9aff2ce38bc569684cb6c66",
+      "expired": false,
+      "expires_at": "2026-12-14T11:47:36Z",
+      "id": 15375281889,
+      "name": "pinkha-application-resolution-evidence-46411540070-1",
+      "node_id": "MDg6QXJ0aWZhY3QxNTM3NTI4MTg4OQ==",
+      "size_in_bytes": 443824099,
+      "updated_at": "2026-11-30T11:47:56Z",
+      "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/actions/artifacts/15375281889",
+      "workflow_run": {
+        "head_branch": "codex/chatgpt-wave15-final-20261125",
+        "head_repository_id": 1289863025,
+        "head_sha": "402bec6cc773626bce0769fd584b5bcbcee2070b",
+        "id": 46411540070,
+        "repository_id": 1289863025
+      }
+    }
+  ],
+  "files": [
+    {
+      "artifactID": 15375281889,
+      "bytes": 443824099,
+      "connectorHost": "sdmntprnortheu.oaiusercontent.com",
+      "connectorPath": "/files/00000000-fffc-81f4-9024-0d1ae02bb2a8/raw",
+      "fileID": "file_00000000fffc81f490240d1ae02bb2a8",
+      "role": "resolution",
+      "sha256": "810027a2742a07eab0d7ad459b3a2acb279565f4a9aff2ce38bc569684cb6c66"
+    }
+  ],
+  "jobID": 141823438107,
+  "originalHostIntakeRefusal": null,
+  "platformBinding": {
+    "MacExecution": false,
+    "egid": 1000,
+    "euid": 1000,
+    "memorySource": "/proc/meminfo MemAvailable_kB times1024",
+    "platform": "linux",
+    "rssUnit": "KiB converted to bytes"
+  },
+  "priorNumericAdmission": {
+    "MemAvailableBytes": 8614395904,
+    "admitted": true,
+    "archiveBytes": 443824099,
+    "artifactDownloads": 0,
+    "artifactID": 15375281889,
+    "at": 1796039641.325308,
+    "concurrentReserveBytes": 134217728,
+    "freeBytes": 9698521088,
+    "gid": 1000,
+    "liveFloorBytes": 2147483648,
+    "ownedAllowanceBytes": 544487395,
+    "requiredFreeBytes": 2826188771,
+    "requiredMemoryBytes": 1610612736,
+    "schema": "selected13-original-local-predownload-admission-v1",
+    "target": "/workspace/scratch/ae335eba85e3/apple_release/selected13-original-custody-3",
+    "targetAbsent": true,
+    "targetFilesCreated": 0,
+    "uid": 1000
+  },
+  "profile": {
+    "admissionBytes": 2826188771,
+    "deadlineSeconds": 270,
+    "expandedCap": 2147483648,
+    "liveBytes": 2281701376,
+    "memoryAdmissionBytes": 1610612736,
+    "packedCap": 443824099,
+    "retainedCap": 544487395
+  },
+  "root": "/workspace/scratch/ae335eba85e3/apple_release/selected13-original-custody-3",
+  "rootAuthorization": "Sole third original selected13 resolution custody after actual terminal; exact immutable identity/data follower over the executed run2 receiver, with unchanged original resource and lifecycle predicates.",
+  "runID": 46411540070,
+  "schema": "pinkha-original-application-resolution-connector-local-custody-v1",
+  "source": "402bec6cc773626bce0769fd584b5bcbcee2070b",
+  "sourceController": {
+    "bytes": 11953,
+    "gitBlob": "5d6b228fd8e4cb8281515f9269a2a66dfb167a6e",
+    "path": "selected13-2-local-reader.redacted.py",
+    "sameLogic": true,
+    "sha256": "5cf7411626b333b916c2f234fd7dee1e7c15b761a89f39ca1a67a56094d2ee48"
+  },
+  "upstreamArtifactDownloads": 1
+}

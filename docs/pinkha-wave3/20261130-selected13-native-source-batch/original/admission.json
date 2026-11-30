@@ -1,0 +1,33 @@
+{
+  "admissionRequiredBytes": 34896609280,
+  "allocationEstimateBytes": {
+    "boundedMaterializationArchive": 5368709120,
+    "evidence": 1073741824,
+    "nativeDownloadAndExtraction": 2147483648,
+    "originalApplicationSDKAndSourcePackagesShared": 5368709120
+  },
+  "applicationPhaseBudgets": {
+    "originalInstallationSeconds": 1800,
+    "overallCapUnchanged": true,
+    "sharedSDKAndResolverAllowanceBytes": 5368709120,
+    "twoOriginalChecksSecondsEach": 300
+  },
+  "basis": "Fresh runner with no cache/COW credit. Original 30 GiB cold allowance and 2 GiB live floor plus 512 MiB reserve remain unchanged. This distinct phase does no App/UI compilation; its 13 GiB itemized allocation is an estimate, not an observed peak or a lowered admission gate.",
+  "cleanupAndUploadHeadroomSeconds": 1200,
+  "coldWorkspaceAllowanceBytes": 32212254720,
+  "concurrentReserveBytes": 536870912,
+  "initialFreeBytes": 47357431808,
+  "liveFloorBytes": 2147483648,
+  "overallDeadlineSeconds": 20400,
+  "requestSHA256": "d5340733af3c394a92af41089e5660f758e6978bcda88fe0938e1ba85ab7b94e",
+  "scheduling": {
+    "jobs": 2,
+    "reason": "Existing standard xcode-27 arm64 runner has 3 cores and 7 GB RAM; two jobs retain all targets, flags and tests."
+  },
+  "sourceCommit": "402bec6cc773626bce0769fd584b5bcbcee2070b",
+  "terminalEvidenceSeconds": 300,
+  "unchangedConservativeFullBuildColdAllowance": 32212254720,
+  "workflowAttempt": "1",
+  "workflowDeadlineSeconds": 21600,
+  "workflowRun": "46411540070"
+}

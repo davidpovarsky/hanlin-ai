@@ -1,0 +1,28 @@
+{
+  "predownload": {
+    "chunk_id": "d6d0fe",
+    "exit_code": 0,
+    "original_token_count": 144,
+    "output": "{\"MemAvailableBytes\": 8614395904, \"admitted\": true, \"archiveBytes\": 443824099, \"artifactDownloads\": 0, \"artifactID\": 15375281889, \"at\": 1796039641.325308, \"concurrentReserveBytes\": 134217728, \"freeBytes\": 9698521088, \"gid\": 1000, \"liveFloorBytes\": 2147483648, \"ownedAllowanceBytes\": 544487395, \"requiredFreeBytes\": 2826188771, \"requiredMemoryBytes\": 1610612736, \"schema\": \"selected13-original-local-predownload-admission-v1\", \"target\": \"/workspace/scratch/ae335eba85e3/apple_release/selected13-original-custody-3\", \"targetAbsent\": true, \"targetFilesCreated\": 0, \"uid\": 1000}\n",
+    "wall_time_seconds": 0.000206328
+  },
+  "receiver": {
+    "chunk_id": "01c9a9",
+    "exit_code": 0,
+    "original_token_count": 249,
+    "output": "{\"elapsedSeconds\": 25.510363945999416, \"failure\": null, \"files\": [{\"archive\": {\"bytes\": 443824099, \"mode\": 384, \"path\": \"/workspace/scratch/ae335eba85e3/apple_release/selected13-original-custody-3/resolution.evidence.original.zip\", \"sha256\": \"810027a2742a07eab0d7ad459b3a2acb279565f4a9aff2ce38bc569684cb6c66\"}, \"expandedBytes\": 475807236, \"memberCount\": 160, \"memberIndex\": {\"bytes\": 37122, \"mode\": 384, \"path\": \"/workspace/scratch/ae335eba85e3/apple_release/selected13-original-custody-3/resolution.zip-members.original.json\", \"sha256\": \"fddb1fcd7fa61f80f6fe02d146db39b2c63bffa53e151e440987233433b914b5\"}, \"role\": \"resolution\"}], \"freeAfter\": 9250476032, \"peakResidentBytes\": 905445376, \"receipt\": {\"bytes\": 1752, \"mode\": 384, \"path\": \"/workspace/scratch/ae335eba85e3/apple_release/selected13-original-custody-3/receipt.json\", \"sha256\": \"6f6103c634cd15c702ddf0a7f3b386f94821671bb6eda80db92a86d96f015411\"}, \"status\": \"PASS_ONE_EXISTING_CONNECTOR_ZIP_WHOLE_MEMBERS_NO_EXECUTION\", \"summaries\": []}\n",
+    "wall_time_seconds": 2.9089e-05
+  },
+  "selection": {
+    "chunk_id": "b4beaf",
+    "exit_code": 0,
+    "original_token_count": 117,
+    "output": "{\"childrenStarted\": 0, \"elapsedSeconds\": 0.3069998300052248, \"networkRequests\": 0, \"ownedAllocatedBytes\": 471711744, \"ownedLogicalBytes\": 471208273, \"receipt\": {\"bytes\": 72301, \"path\": \"/workspace/scratch/ae335eba85e3/apple_release/selected13-original-custody-3/selected-originals-custody.json\", \"sha256\": \"c3be0e5d162528a547b64ff1b53dfa77ca36132af5f29a16484c86f52a34c3fb\"}, \"selectedBytes\": 27328700, \"selectedFiles\": 155, \"status\": \"PASS_WHOLE_SELECTED_ORIGINALS\"}\n",
+    "wall_time_seconds": 0.259042774
+  },
+  "sourcePreparationRefusal": {
+    "effect": "No command/source import/runtime executed; materialization will use bounded source chunks with whole final hashes.",
+    "error": "exec-server rejected request (-32603): Argument list too long (os error 7)",
+    "status": "LOCAL_PROCESS_NOT_CREATED"
+  }
+}

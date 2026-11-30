@@ -1,0 +1,50 @@
+{
+  "GitHubDownloads": 0,
+  "admission": {
+    "MemAvailableBytes": 8639049728,
+    "freeBytes": 9694367744,
+    "memoryOriginal": {
+      "availableBytes": 8639049728,
+      "method": "Local Linux /proc/meminfo MemAvailable kB times1024; no cache or swap estimate",
+      "totalBytes": 10451427328
+    },
+    "requiredFreeBytes": 2826188771,
+    "requiredMemoryBytes": 1610612736,
+    "unix": 1796039801.5606775
+  },
+  "archivesExpandedOnDisk": false,
+  "childrenStarted": 0,
+  "connectorFileReadAttempts": 1,
+  "elapsedSeconds": 25.510363945999416,
+  "failure": null,
+  "files": [
+    {
+      "archive": {
+        "bytes": 443824099,
+        "mode": 384,
+        "path": "/workspace/scratch/ae335eba85e3/apple_release/selected13-original-custody-3/resolution.evidence.original.zip",
+        "sha256": "810027a2742a07eab0d7ad459b3a2acb279565f4a9aff2ce38bc569684cb6c66"
+      },
+      "expandedBytes": 475807236,
+      "memberCount": 160,
+      "memberIndex": {
+        "bytes": 37122,
+        "mode": 384,
+        "path": "/workspace/scratch/ae335eba85e3/apple_release/selected13-original-custody-3/resolution.zip-members.original.json",
+        "sha256": "fddb1fcd7fa61f80f6fe02d146db39b2c63bffa53e151e440987233433b914b5"
+      },
+      "role": "resolution",
+      "summaries": []
+    }
+  ],
+  "finishedUnix": 1796039827.0703967,
+  "freeAfter": 9250476032,
+  "originalIntakeFloorChanged": false,
+  "peakResidentBytes": 905445376,
+  "retainedLogicalBytesBeforeReceipt": 443877821,
+  "runID": 46411540070,
+  "schema": "pinkha-original-application-resolution-connector-local-custody-v1",
+  "source": "402bec6cc773626bce0769fd584b5bcbcee2070b",
+  "status": "PASS_ONE_EXISTING_CONNECTOR_ZIP_WHOLE_MEMBERS_NO_EXECUTION",
+  "upstreamArtifactDownloads": 1
+}

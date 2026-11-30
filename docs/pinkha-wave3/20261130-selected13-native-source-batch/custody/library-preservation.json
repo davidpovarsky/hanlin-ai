@@ -1,0 +1,60 @@
+{
+  "after": {
+    "atimeNs": "1796040567851599298",
+    "bytes": 443824099,
+    "ctimeNs": "1796040283220753710",
+    "device": 65040,
+    "gid": 1000,
+    "inode": 264348,
+    "mode": 384,
+    "mtimeNs": "1796039823900406084",
+    "nlink": 1,
+    "sha256": "810027a2742a07eab0d7ad459b3a2acb279565f4a9aff2ce38bc569684cb6c66",
+    "uid": 1000
+  },
+  "library": {
+    "current_version_number": 0,
+    "file_id": "file_000000000100822fa5532ce996285fb5",
+    "file_name": "resolution.evidence.original(2).zip",
+    "library_file_id": "libfile_fde3_f-b769fab0ff3881919ead9ed37a2404c2_d52b211aea588191a4774fdc87e8f421",
+    "local_metadata_applied": true,
+    "local_path": "/workspace/scratch/ae335eba85e3/apple_release/selected13-original-custody-3/resolution.evidence.original.zip",
+    "path": "/resolution.evidence.original(2).zip",
+    "purpose": "create_library_file",
+    "status": "succeeded"
+  },
+  "metadataEvent": "Library identity xattrs and ctime updated by the supported upload helper; content, size, path, inode, mode, owner, nlink and mtime retained. Access time is not an immutable custody field.",
+  "original": {
+    "bytes": 443824099,
+    "ctimeNs": "1796039823900406084",
+    "device": 65040,
+    "gid": 1000,
+    "inode": 264348,
+    "libraryMetadataMutationExpected": true,
+    "mode": 384,
+    "mtimeNs": "1796039823900406084",
+    "nlink": 1,
+    "originalArtifactId": 15375281889,
+    "originalConnectorFileId": "file_00000000fffc81f490240d1ae02bb2a8",
+    "path": "/workspace/scratch/ae335eba85e3/apple_release/selected13-original-custody-3/resolution.evidence.original.zip",
+    "sha256": "810027a2742a07eab0d7ad459b3a2acb279565f4a9aff2ce38bc569684cb6c66",
+    "uid": 1000,
+    "xattrNames": []
+  },
+  "qualificationDiagnostic": {
+    "correction": "The first local verifier compared full os.stat_result, including access time. Explicit content/ownership/source timestamps now come from the whole diagnostic; no producer, archive, or original intake guard changed.",
+    "originalProvider": {
+      "chunk_id": "03e836",
+      "exit_code": 1,
+      "original_token_count": 22,
+      "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 6, in <module>\nAssertionError\n",
+      "wall_time_seconds": 0.841926772
+    }
+  },
+  "schema": "original-artifact-library-preservation-v1",
+  "wholeContentReadback": true,
+  "xattrs": {
+    "user.library-file-id": "libfile_fde3_f-b769fab0ff3881919ead9ed37a2404c2_d52b211aea588191a4774fdc87e8f421",
+    "user.library-file-version": "0"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "operations": [
+    {
+      "after": "/selected13-original-custody-3",
+      "before": "/selected13-original-custody-2",
+      "occurrences": 1
+    },
+    {
+      "after": "OWNED=544487395",
+      "before": "OWNED=544230336",
+      "occurrences": 1
+    },
+    {
+      "after": "443824099",
+      "before": "443567040",
+      "occurrences": 2
+    },
+    {
+      "after": "fddb1fcd7fa61f80f6fe02d146db39b2c63bffa53e151e440987233433b914b5",
+      "before": "eb596e1772f11143e16c1281210c383ceedc4be38c6fa30760c1e4764a9b060e",
+      "occurrences": 1
+    },
+    {
+      "after": "0<len(rows)<=160",
+      "before": "0<len(rows)<=158",
+      "occurrences": 1
+    },
+    {
+      "after": "810027a2742a07eab0d7ad459b3a2acb279565f4a9aff2ce38bc569684cb6c66",
+      "before": "b36fe0cbc3ff6923b7a74a13f8fbf6c613624ccb48a6f71527cb233ab2b680dd",
+      "occurrences": 1
+    }
+  ],
+  "scope": "Only exact actual archive/index/root/count and data-derived owned allowance; same64MiB selected original cap and all read/write/metadata/resource/deadline guards.",
+  "wholeForward": true,
+  "wholeReverse": true
+}

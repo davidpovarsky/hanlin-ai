@@ -1,0 +1,42 @@
+{
+  "argv": [
+    "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+    "/Users/runner/work/anytype-swift/anytype-swift/Tools/Hanlin/prepare_sdk.py",
+    "--mode",
+    "application-v1",
+    "--source",
+    "/Users/runner/work/_temp/pinkha-application-resolution-46411540070-1/canonical-hanlin.git",
+    "--application-contract",
+    "/Users/runner/work/anytype-swift/anytype-swift/Tools/Hanlin/application-source.json",
+    "--application-cache",
+    "/Users/runner/work/_temp/pinkha-application-resolution-46411540070-1/application-native-cache"
+  ],
+  "cleanupErrors": [],
+  "commandStatus": "FAIL_COMMAND",
+  "cwd": "/Users/runner/work/anytype-swift/anytype-swift",
+  "exitCode": -15,
+  "finishedAt": 1796039255.5315788,
+  "freeBytesBefore": 45755703296,
+  "interruption": {
+    "message": "Darwin descendant observation failed: [{'type': 'ValueError', 'message': 'Cumulative process record bound exceeded: {\"retainedOwned\":2034,\"retainedProvisional\":14,\"retainedTotal\":2048,\"unclosedOwned\":7,\"unclosedTotal\":7,\"unresolvedProvisional\":0}'}]",
+    "type": "ValueError"
+  },
+  "logBytes": 0,
+  "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "minimumFreeBytes": 43848871936,
+  "pgid": 3571,
+  "pid": 3571,
+  "startedAt": 1796038936.712756,
+  "status": "EXIT_RECORDED_PENDING_GROUP_OBSERVATION",
+  "termination": [
+    {
+      "at": 1796039255.5082712,
+      "pid": 3571,
+      "signal": 15,
+      "status": "SIGNAL_SENT_TO_OWNED_LIVE_CHILD_GROUP",
+      "waitStatus": "CHILD_REAPED"
+    }
+  ],
+  "timeoutSeconds": 1800,
+  "witnessedDescendantObservationRequested": true
+}
