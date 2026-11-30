@@ -2,6 +2,7 @@ import Foundation
 import HanlinPlatformContracts
 
 public enum HanlinAppleServiceFamily: String, Codable, CaseIterable, Hashable, Sendable {
+    case contacts
     case location
     case notifications
     case health
@@ -28,6 +29,11 @@ public struct HanlinAppleServiceAvailability: Codable, Hashable, Sendable {
     }
 
     public static let current: [Self] = [
+        .init(
+            family: .contacts,
+            allowedContexts: [.mainApplication, .appIntent, .backgroundTask],
+            requiredUsageDescriptions: ["NSContactsUsageDescription"]
+        ),
         .init(
             family: .location,
             allowedContexts: [.mainApplication, .appIntent, .backgroundTask],

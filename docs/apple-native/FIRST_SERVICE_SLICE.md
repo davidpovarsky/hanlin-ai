@@ -79,3 +79,24 @@ release gates belong to the coordinator's Mac/integration lane.
 - https://developer.apple.com/documentation/uikit/uidevice
 
 The installed Xcode compiler remains the authority for platform acceptance.
+
+## Contacts service extension
+
+The Contacts slice adds 16 operations to the same catalog (48 total), with a
+single HanlinAppleContactsService actor. It supports limited access, scoped
+search/pagination and contact reads; creation/field patches/deletion; groups and
+membership; containers; and vCard import/export. Stable IDs and committed state
+are preserved. A failed post-commit readback returns a warning with committed=true.
+
+The first Contacts field set includes personal/phonetic names, organization,
+department/job, phone/email/URL labels, structured postal addresses, Gregorian
+birthday and optional image data. Restricted contact notes, social/IM profiles,
+alternate calendars and live ContactsUI selection remain explicit subsequent
+coverage; this slice does not claim their completion.
+
+Contact tests exercise malformed mutations before authorization, field-patch
+preservation against actual CNMutableContact values, exact clearing and
+cancellation before a service call. Native tests remain NOT_RUN until Mac
+acceptance. The actual iPhoneOS27.0 SDK headers were read: Contacts enumeration
+is implemented with the Swift-supported enumerateContacts API; the enumerator
+alternatives are marked NS_SWIFT_UNAVAILABLE and were not used.
