@@ -1,0 +1,74 @@
+{
+  "schema": "root-host56-single-dispatch-source-v1",
+  "original": {
+    "bytes": 9340,
+    "sha256": "d02f1e5d39b6a05f618b1c1b8c8cbfc1ea43a22bd750f73736e0b8280e2e6744",
+    "gitBlob": "69b62fddcfc6cf6d478c968b7c009908fbf476db"
+  },
+  "after": {
+    "bytes": 9357,
+    "sha256": "dd182bc5581a353acf5dd3f11623a2da77b44735386e24f916a662fc1fc1df45",
+    "gitBlob": "8a4b4edbf83e328cf696a197e84b05fffc581070"
+  },
+  "sourceCommit": "56f06088a05dae88bc1a4dbc9fb691cde267cf51",
+  "exactSplices": [
+    {
+      "offset": 6,
+      "beforeUTF8": "Dispatch reviewed Host441 once",
+      "afterUTF8": "Dispatch reviewed completed Host441 continuation once"
+    },
+    {
+      "offset": 88,
+      "beforeUTF8": "codex/chatgpt-wave3-dispatch-host441-20261130",
+      "afterUTF8": "codex/chatgpt-wave3-dispatch-host56-20261130"
+    },
+    {
+      "offset": 1364,
+      "beforeUTF8": "codex/chatgpt-wave3-dispatch-host441-20261130",
+      "afterUTF8": "codex/chatgpt-wave3-dispatch-host56-20261130"
+    },
+    {
+      "offset": 164,
+      "beforeUTF8": "dispatch-reviewed-host441.yml",
+      "afterUTF8": "dispatch-reviewed-host56.yml"
+    },
+    {
+      "offset": 265,
+      "beforeUTF8": "pinkha-wave3-reviewed-host441-dispatch",
+      "afterUTF8": "pinkha-wave3-reviewed-host56-dispatch"
+    },
+    {
+      "offset": 413,
+      "beforeUTF8": "441b0cb4ca01e4bbd4db477cb5ca9e68a514f868",
+      "afterUTF8": "56f06088a05dae88bc1a4dbc9fb691cde267cf51"
+    },
+    {
+      "offset": 1292,
+      "beforeUTF8": "441b0cb4ca01e4bbd4db477cb5ca9e68a514f868",
+      "afterUTF8": "56f06088a05dae88bc1a4dbc9fb691cde267cf51"
+    },
+    {
+      "offset": 4886,
+      "beforeUTF8": "pinkha-reviewed-host441-dispatch",
+      "afterUTF8": "pinkha-reviewed-host56-dispatch"
+    },
+    {
+      "offset": 7429,
+      "beforeUTF8": "already exists for Host441",
+      "afterUTF8": "already exists for Host56"
+    }
+  ],
+  "wholeInverse": true,
+  "policy": "Original4requests/40seconds/12CPU/512MiB/256MiBfree+memory/nochildren/nofilewrites/no redirects/oneMiB response whole",
+  "unchangedDeclarations": [
+    "require",
+    "expired",
+    "capacity",
+    "NoRedirect",
+    "current_source"
+  ],
+  "changedDeclaration": "api User-Agent literal only",
+  "inputs": "Whole original Host441 dispatch11 inputs preserved",
+  "workflowID": 419196373,
+  "actual": "NOT_RUN"
+}

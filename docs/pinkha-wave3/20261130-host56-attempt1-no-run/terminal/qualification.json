@@ -1,0 +1,117 @@
+{
+  "schema": "hanlin-completed-host441-reuse-no-run-terminal-v1",
+  "status": "WORKFLOW_FAILURE_SELECTED_JOB_CANCELLED_NO_RUNNER",
+  "repository": "davidpovarsky/hanlin-ai",
+  "runID": 46482464098,
+  "runAttempt": 1,
+  "workflowID": 419196373,
+  "workflowPath": ".github/workflows/validate-app-split.yml",
+  "sourceCommit": "56f06088a05dae88bc1a4dbc9fb691cde267cf51",
+  "branch": "codex/chatgpt-wave3-companion-diagnostics-20261130",
+  "sourceTree": "63cdd8caa05a82425e4f3088986a7cce04c2d5e5",
+  "sourceHandoff": "594ffe0601e9ad89585b27490393f3bc0752d303",
+  "activeSpec": "3d6c09b52d5f54be9e0f3d9af1eb979f6707e957",
+  "jobID": 142073157443,
+  "jobName": "Completed original Host, qualified five and genuine companion export",
+  "labels": [
+    "xcode-27"
+  ],
+  "runnerID": 0,
+  "steps": 0,
+  "artifactCount": 0,
+  "otherSkippedJobs": 7,
+  "createdAt": "2026-11-30T18:16:25Z",
+  "completedAt": "2026-11-30T18:31:28Z",
+  "providerCause": "UNKNOWN; the terminal source metadata does not state a cancellation reason.",
+  "originalCheckRunURL": "https://api.github.com/repos/davidpovarsky/hanlin-ai/check-runs/142073157443",
+  "checkRunOrAnnotationsRead": false,
+  "freshPreparationExecuted": false,
+  "completedHostReuseExecuted": false,
+  "originalFiveReuseExecuted": false,
+  "companionBuildOrExportExecuted": false,
+  "companionProduct": null,
+  "artifactDownloadCount": 0,
+  "jobLogRequested": false,
+  "retryOrDispatchByCustodian": false,
+  "originals": [
+    {
+      "path": "observation1/run.original.json",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host_reuse_run46482464098/observation1/run.original.json",
+      "mode": "100644",
+      "bytes": 14324,
+      "sha256": "630fbd4f7dd4459c75b4d5725a2a213304ca037e01b6c7a24a6590a704c452d7",
+      "gitBlob": "ec0dfddc00395c45fbf0bbf7f217e0a7a9047145"
+    },
+    {
+      "path": "observation1/jobs.original.json",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host_reuse_run46482464098/observation1/jobs.original.json",
+      "mode": "100644",
+      "bytes": 7609,
+      "sha256": "bf4d701020c2bfa91bbb41a0e3d6623bed78eca8e6e6ceaaf3a62037293599a8",
+      "gitBlob": "8895f5b5e64acf278598465585cf8590eb7429e3"
+    },
+    {
+      "path": "observation2/jobs.original.json",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host_reuse_run46482464098/observation2/jobs.original.json",
+      "mode": "100644",
+      "bytes": 7609,
+      "sha256": "bf4d701020c2bfa91bbb41a0e3d6623bed78eca8e6e6ceaaf3a62037293599a8",
+      "gitBlob": "8895f5b5e64acf278598465585cf8590eb7429e3"
+    },
+    {
+      "path": "observation3/jobs.original.json",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host_reuse_run46482464098/observation3/jobs.original.json",
+      "mode": "100644",
+      "bytes": 7609,
+      "sha256": "bf4d701020c2bfa91bbb41a0e3d6623bed78eca8e6e6ceaaf3a62037293599a8",
+      "gitBlob": "8895f5b5e64acf278598465585cf8590eb7429e3"
+    },
+    {
+      "path": "observation4/jobs.original.json",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host_reuse_run46482464098/observation4/jobs.original.json",
+      "mode": "100644",
+      "bytes": 7609,
+      "sha256": "bf4d701020c2bfa91bbb41a0e3d6623bed78eca8e6e6ceaaf3a62037293599a8",
+      "gitBlob": "8895f5b5e64acf278598465585cf8590eb7429e3"
+    },
+    {
+      "path": "observation5/jobs.original.json",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host_reuse_run46482464098/observation5/jobs.original.json",
+      "mode": "100644",
+      "bytes": 7627,
+      "sha256": "a6fec7a53ba022401454a4bdeb0c8e174f4f93952f6b0e69b543083be06999aa",
+      "gitBlob": "6be0c4e8d46799bbfe805e1e163822544a68dc45"
+    },
+    {
+      "path": "terminal/run.original.json",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host_reuse_run46482464098/terminal/run.original.json",
+      "mode": "100644",
+      "bytes": 14332,
+      "sha256": "51b8c99dff36c3bc8c7855aaa67c37d1975b4bd73ef5f886f20f255cb1c47b3b",
+      "gitBlob": "a002683b47ff369f095f521a1575141bc21ec9b8"
+    },
+    {
+      "path": "terminal/artifacts.original.json",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host_reuse_run46482464098/terminal/artifacts.original.json",
+      "mode": "100644",
+      "bytes": 32,
+      "sha256": "244563f989470892c537c9a4622920af0d228ee4528f7d00c64a06d6cd95856c",
+      "gitBlob": "ccd036f15290ec2e42695f742d9edf63354be932"
+    }
+  ],
+  "historicalHost441Attempt2": {
+    "runID": 46464161362,
+    "runAttempt": 2,
+    "aggregate": "FAIL",
+    "host": 191,
+    "lifecycle": 7,
+    "relocatedCLI": 1,
+    "acceptedExecutionRelabeled": false
+  },
+  "rootControlRun": {
+    "runID": 46482447526,
+    "jobID": 142073087615,
+    "custodian": "/root",
+    "separateFromProductExecution": true
+  }
+}

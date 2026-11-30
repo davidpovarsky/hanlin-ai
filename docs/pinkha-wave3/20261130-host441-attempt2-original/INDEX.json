@@ -1,0 +1,546 @@
+{
+  "schema": "host441-original-primary-readback-index-v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "origin": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "runID": "46464161362",
+    "runAttempt": "2",
+    "jobID": 142022329360,
+    "workflowID": 419196373,
+    "sourceCommit": "441b0cb4ca01e4bbd4db477cb5ca9e68a514f868",
+    "sourceTree": "07ef07fb106c7f17ecdccf4c70ba9c7dcc8c4c51",
+    "parent": "48a0f040c6fa9c63c6c81946dee8586da55b3339",
+    "overall": "FAIL",
+    "host": "EXECUTED_PASS",
+    "paired": "NOT_RUN"
+  },
+  "wholeZIP": {
+    "bytes": 234618057,
+    "sha256": "c3d74f42f5cd110ffb083b73b5656a8b47c36b6997c869c9eab398a784f6ce8d",
+    "libraryFileID": "libfile_fde3_f-f0b10abb36ec819197dfbd8a7b8f1f2c_d52b211aea588191a4774fdc87e8f421",
+    "backingFileID": "file_00000000e9bc822f87ce9966ed6c4cb6",
+    "version": 0,
+    "name": "hanlin-host441-46464161362-attempt2-original.zip",
+    "wholeMembers": 449,
+    "expandedBytes": 272477227,
+    "allOuterMembersCRCAndSHA": true
+  },
+  "files": [
+    {
+      "path": "originals/app-split-evidence/composition-restore.receipt.json",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/originals/app-split-evidence/composition-restore.receipt.json",
+      "role": "RAW_ORIGINAL_MEMBER",
+      "outerMember": "app-split-evidence/composition-restore.receipt.json",
+      "mode": "100644",
+      "bytes": 332426,
+      "sha256": "746f0fe736544357fca7930e4a3d46f1fb7cdb8b8e446c87adbce3a3152b8605",
+      "gitBlob": "a559e7fb9185d2b7e37d3ea32f2aa982e0407652",
+      "gitObjectStatus": "PUBLISHED_AND_WHOLE_PRIMARY_READBACK"
+    },
+    {
+      "path": "originals/app-split-evidence/composition-restore-current-original-host191.command.json",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/originals/app-split-evidence/composition-restore-current-original-host191.command.json",
+      "role": "RAW_ORIGINAL_MEMBER",
+      "outerMember": "app-split-evidence/composition-restore-current-original-host191.command.json",
+      "mode": "100644",
+      "bytes": 194545,
+      "sha256": "2b19d63d2011e513f6371dee095c09117bc3b0114eb2afaa5894bf1479cc4fdd",
+      "gitBlob": "1f8df09bc40e871516897123aa8bc70f26dfda36",
+      "gitObjectStatus": "PUBLISHED_AND_WHOLE_PRIMARY_READBACK"
+    },
+    {
+      "path": "originals/app-split-evidence/composition-restore-current-original-host191.log",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/originals/app-split-evidence/composition-restore-current-original-host191.log",
+      "role": "RAW_ORIGINAL_MEMBER",
+      "outerMember": "app-split-evidence/composition-restore-current-original-host191.log",
+      "mode": "100644",
+      "bytes": 27000,
+      "sha256": "1aaad67200f382d269d2d71bf35d357d4054f5095c80019f0b9fc4cbcc13954d",
+      "gitBlob": "71cf2461cccf633bee2e37bc5519cb99fa62b403",
+      "gitObjectStatus": "PUBLISHED_AND_WHOLE_PRIMARY_READBACK"
+    },
+    {
+      "path": "originals/app-split-evidence/composition-restore-current-original-host191.descendants.jsonl",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/originals/app-split-evidence/composition-restore-current-original-host191.descendants.jsonl",
+      "role": "RAW_ORIGINAL_MEMBER",
+      "outerMember": "app-split-evidence/composition-restore-current-original-host191.descendants.jsonl",
+      "mode": "100644",
+      "bytes": 118938,
+      "sha256": "26635ba30da89c77229939970051969038742007afdc084436e1d51256861d09",
+      "gitBlob": "99ca8ff2001f63532ac0461db654ff927f4d673b",
+      "gitObjectStatus": "PUBLISHED_AND_WHOLE_PRIMARY_READBACK"
+    },
+    {
+      "path": "originals/app-split-evidence/composition-restore-original-host-refreshed-complete-native-export.command.json",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/originals/app-split-evidence/composition-restore-original-host-refreshed-complete-native-export.command.json",
+      "role": "RAW_ORIGINAL_MEMBER",
+      "outerMember": "app-split-evidence/composition-restore-original-host-refreshed-complete-native-export.command.json",
+      "mode": "100644",
+      "bytes": 1121,
+      "sha256": "5368eae10226f2ec244f61737b2b7daf82a16f493c6fbe5a822e79e304ef7659",
+      "gitBlob": "372b6095987e248ba4857438a023a7bce98a09e9",
+      "gitObjectStatus": "PUBLISHED_AND_WHOLE_PRIMARY_READBACK"
+    },
+    {
+      "path": "originals/app-split-evidence/composition-restore-original-host-refreshed-complete-native-export.log",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/originals/app-split-evidence/composition-restore-original-host-refreshed-complete-native-export.log",
+      "role": "RAW_ORIGINAL_MEMBER",
+      "outerMember": "app-split-evidence/composition-restore-original-host-refreshed-complete-native-export.log",
+      "mode": "100644",
+      "bytes": 90,
+      "sha256": "d1cd3548fd2428713a2946bd5f3aec50f384effa54d39653a6038e365d1ddffe",
+      "gitBlob": "0d6582192fc394fc2d355c44e203f4cf709607de",
+      "gitObjectStatus": "PUBLISHED_AND_WHOLE_PRIMARY_READBACK"
+    },
+    {
+      "path": "originals/app-split-evidence/host-test-evidence.json",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/originals/app-split-evidence/host-test-evidence.json",
+      "role": "RAW_ORIGINAL_MEMBER",
+      "outerMember": "app-split-evidence/host-test-evidence.json",
+      "mode": "100644",
+      "bytes": 52481,
+      "sha256": "ad25349c567cb1ec5259009fb0f8e32957db81a9f81c769cd0b627f5074326b8",
+      "gitBlob": "c6f1ff6340fda2a79b3b823e4c747c7541000f6a",
+      "gitObjectStatus": "PUBLISHED_AND_WHOLE_PRIMARY_READBACK"
+    },
+    {
+      "path": "originals/app-split-evidence/host-tests-current.log",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/originals/app-split-evidence/host-tests-current.log",
+      "role": "RAW_ORIGINAL_MEMBER",
+      "outerMember": "app-split-evidence/host-tests-current.log",
+      "mode": "100644",
+      "bytes": 19392,
+      "sha256": "1cf562a91670459f7660587daa4d44312434aaccf8955f9ec2dcfa016aec0382",
+      "gitBlob": "d07e74bd3251e3b81a6a6afef82595ee5271968f",
+      "gitObjectStatus": "PUBLISHED_AND_WHOLE_PRIMARY_READBACK"
+    },
+    {
+      "path": "originals/app-split-evidence/package-lifecycle.log",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/originals/app-split-evidence/package-lifecycle.log",
+      "role": "RAW_ORIGINAL_MEMBER",
+      "outerMember": "app-split-evidence/package-lifecycle.log",
+      "mode": "100644",
+      "bytes": 895,
+      "sha256": "ec17105e8794631dd35d7989f2d41f214586e8c68484c4b7c40a90b4709852a3",
+      "gitBlob": "2b3c619e143913b10fa60240acc5d4aaff401506",
+      "gitObjectStatus": "PUBLISHED_AND_WHOLE_PRIMARY_READBACK"
+    },
+    {
+      "path": "originals/app-split-evidence/miniapp-cli-relocation.log",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/originals/app-split-evidence/miniapp-cli-relocation.log",
+      "role": "RAW_ORIGINAL_MEMBER",
+      "outerMember": "app-split-evidence/miniapp-cli-relocation.log",
+      "mode": "100644",
+      "bytes": 222,
+      "sha256": "ce7964298faf116950ad7aff07d282f73892a1bda4a9fa848a8b84fe80def4a6",
+      "gitBlob": "453497d952018c4c2b7116333575535e7ee51c14",
+      "gitObjectStatus": "PUBLISHED_AND_WHOLE_PRIMARY_READBACK"
+    },
+    {
+      "path": "originals/app-split-evidence/sdk-mini-composition-workflow-outcomes.json",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/originals/app-split-evidence/sdk-mini-composition-workflow-outcomes.json",
+      "role": "RAW_ORIGINAL_MEMBER",
+      "outerMember": "app-split-evidence/sdk-mini-composition-workflow-outcomes.json",
+      "mode": "100644",
+      "bytes": 2923,
+      "sha256": "bf14227a83d22845d437af1e91c2996648a022cfbbf972c37fd667a1f5d6acd7",
+      "gitBlob": "7e40880fe617273112a62ecf359d96cdda6e1165",
+      "gitObjectStatus": "PUBLISHED_AND_WHOLE_PRIMARY_READBACK"
+    },
+    {
+      "path": "originals/runtime-host/host-metadata.json",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/originals/runtime-host/host-metadata.json",
+      "role": "RAW_ORIGINAL_MEMBER",
+      "outerMember": "runtime-host/host-metadata.json",
+      "mode": "100644",
+      "bytes": 584,
+      "sha256": "4eecb262cfebf0b12a145139ac80b0cc3ee8e9d01daddc9bc2ad25727231bdde",
+      "gitBlob": "8cca9c181b3f3638b3d4cf2b74bbd3a95b2d74e8",
+      "gitObjectStatus": "PUBLISHED_AND_WHOLE_PRIMARY_READBACK"
+    },
+    {
+      "path": "terminal/run.original.json",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/terminal/run.original.json",
+      "role": "ORIGINAL_CUSTODY_OR_SOURCE_EVIDENCE",
+      "mode": "100644",
+      "bytes": 13671,
+      "sha256": "ee9929068fdc8c86ed077fa5b31a96593a312dc995298d67fcc94250a5a6718d",
+      "gitBlob": "9b7c85aa8e613c0290237f8c7312c993a4d9267b",
+      "gitObjectStatus": "PUBLISHED_AND_WHOLE_PRIMARY_READBACK"
+    },
+    {
+      "path": "terminal/artifacts.original.json",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/terminal/artifacts.original.json",
+      "role": "ORIGINAL_CUSTODY_OR_SOURCE_EVIDENCE",
+      "mode": "100644",
+      "bytes": 776,
+      "sha256": "ad3c7f75e8de6da4fe5a86a89a3f0dbf0cba2ba8495b4110cf58270308676311",
+      "gitBlob": "8c70b4486a47a1ff9813f212c647146577735e2a",
+      "gitObjectStatus": "PUBLISHED_AND_WHOLE_PRIMARY_READBACK"
+    },
+    {
+      "path": "terminal/job.original.log",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/terminal/job.original.log",
+      "role": "ORIGINAL_CUSTODY_OR_SOURCE_EVIDENCE",
+      "mode": "100644",
+      "bytes": 265859,
+      "sha256": "9d38f218af2fc95e13b870bfaa43e904b70d39f9792564f8c3ce38e828c09bdc",
+      "gitBlob": "dfcfaac33191e95319901ad932c66aa5168519e3",
+      "gitObjectStatus": "PUBLISHED_AND_WHOLE_PRIMARY_READBACK"
+    },
+    {
+      "path": "observation3/jobs.original.json",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/observation3/jobs.original.json",
+      "role": "ORIGINAL_CUSTODY_OR_SOURCE_EVIDENCE",
+      "mode": "100644",
+      "bytes": 11726,
+      "sha256": "7c2ced4a99c0e36ac8004985de6ef82829247b662d3665846a56ceea403247d8",
+      "gitBlob": "66b1ded78d63841b0942a9f954e82d63b142920e",
+      "gitObjectStatus": "PUBLISHED_AND_WHOLE_PRIMARY_READBACK"
+    },
+    {
+      "path": "intake.receipt.json",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/intake.receipt.json",
+      "role": "ORIGINAL_CUSTODY_OR_SOURCE_EVIDENCE",
+      "mode": "100644",
+      "bytes": 260212,
+      "sha256": "f3b732d98abc710100a145b52352244ab4491a536b3e77a416aa58c871d919f5",
+      "gitBlob": "31e9b73a2c4626dfe4e365681f097e88cc99eeae",
+      "gitObjectStatus": "PUBLISHED_AND_WHOLE_PRIMARY_READBACK"
+    },
+    {
+      "path": "selected-supplement.receipt.json",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/selected-supplement.receipt.json",
+      "role": "ORIGINAL_CUSTODY_OR_SOURCE_EVIDENCE",
+      "mode": "100644",
+      "bytes": 4475,
+      "sha256": "2cf936fc6d0acc7abe840eaef5d42a9ede15790b5c143a58a0971be438b9bafe",
+      "gitBlob": "ad1ec1a208d6ac69c8b49bad2114ce2d4a4e8f85",
+      "gitObjectStatus": "PUBLISHED_AND_WHOLE_PRIMARY_READBACK"
+    },
+    {
+      "path": "packed-source-custody.receipt.json",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/packed-source-custody.receipt.json",
+      "role": "ORIGINAL_CUSTODY_OR_SOURCE_EVIDENCE",
+      "mode": "100644",
+      "bytes": 4205,
+      "sha256": "629d939b2810892c379e902263199ed8053aab1f55c15d0fa796efb7b0251880",
+      "gitBlob": "f6269d60c32e86c7a8c8e74b024f20b1d62e56ae",
+      "gitObjectStatus": "PUBLISHED_AND_WHOLE_PRIMARY_READBACK"
+    },
+    {
+      "path": "library-custody.json",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/library-custody.json",
+      "role": "ORIGINAL_CUSTODY_OR_SOURCE_EVIDENCE",
+      "mode": "100644",
+      "bytes": 571,
+      "sha256": "748c0fed99e0238dc9d97f98d6b62946b8107a76873eba1c97954b53f77eff28",
+      "gitBlob": "5bac82627042d1c2833c3d3d29b9b5040316c6eb",
+      "gitObjectStatus": "PUBLISHED_AND_WHOLE_PRIMARY_READBACK"
+    },
+    {
+      "path": "qualification.json",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/qualification.json",
+      "role": "ORIGINAL_CUSTODY_OR_SOURCE_EVIDENCE",
+      "mode": "100644",
+      "bytes": 13190,
+      "sha256": "80628f219cc46d7e6d105d17e352cef97d915f43e9982b9c2391a4b9ac9da3f8",
+      "gitBlob": "86b8d02e9f1b65ebfb5041b5400b27dbc3ec1f6a",
+      "gitObjectStatus": "PUBLISHED_AND_WHOLE_PRIMARY_READBACK"
+    },
+    {
+      "path": "read_originals.py",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/read_originals.py",
+      "role": "ORIGINAL_CUSTODY_OR_SOURCE_EVIDENCE",
+      "mode": "100644",
+      "bytes": 8633,
+      "sha256": "2a768bf3c89e93e7dfac9a980c1e2082e4d4df70a1ed140aa050393e0f5ddb84",
+      "gitBlob": "8b88402e1f053160cc998b18221b032a7869ea80",
+      "gitObjectStatus": "PUBLISHED_AND_WHOLE_PRIMARY_READBACK"
+    },
+    {
+      "path": "read_originals.before.py",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/read_originals.before.py",
+      "role": "ORIGINAL_CUSTODY_OR_SOURCE_EVIDENCE",
+      "mode": "100644",
+      "bytes": 8635,
+      "sha256": "3fbfbcd1295c9999d301f503aec680a825266b69cee4aba2e424ecc12762567e",
+      "gitBlob": "798e4c9bfd695180a6c2baf12d3a61eb6f523cc8",
+      "gitObjectStatus": "PUBLISHED_AND_WHOLE_PRIMARY_READBACK"
+    },
+    {
+      "path": "reader.full-inverse.json",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/reader.full-inverse.json",
+      "role": "ORIGINAL_CUSTODY_OR_SOURCE_EVIDENCE",
+      "mode": "100644",
+      "bytes": 1755,
+      "sha256": "2b8a0aebc6bf384ff58b243d32f63beb94c6a1d10a087c7cc5b92d5b2a0477db",
+      "gitBlob": "c7a575b43a9c7e0d08cdf8022e9a43b15da5a06f",
+      "gitObjectStatus": "PUBLISHED_AND_WHOLE_PRIMARY_READBACK"
+    },
+    {
+      "path": "read_selected_supplement.py",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/read_selected_supplement.py",
+      "role": "ORIGINAL_CUSTODY_OR_SOURCE_EVIDENCE",
+      "mode": "100644",
+      "bytes": 5217,
+      "sha256": "bed952e83c9439270a3743ba59c41602473e81f01d1b9a4fb4c5be6c7241dc52",
+      "gitBlob": "2b8b07f5763f9b888427543e84d4fea02ce2388b",
+      "gitObjectStatus": "PUBLISHED_AND_WHOLE_PRIMARY_READBACK"
+    },
+    {
+      "path": "read_packed_host_sources.py",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/read_packed_host_sources.py",
+      "role": "ORIGINAL_CUSTODY_OR_SOURCE_EVIDENCE",
+      "mode": "100644",
+      "bytes": 6682,
+      "sha256": "2cff0f13be261663f4589aa3e7d41b40af80f96e296f3a9aa3a9c43d00b7aa20",
+      "gitBlob": "09995893d7ed7d543f0115bf6e13809941bf6c51",
+      "gitObjectStatus": "PUBLISHED_AND_WHOLE_PRIMARY_READBACK"
+    },
+    {
+      "path": "qualify_originals.py",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/qualify_originals.py",
+      "role": "ORIGINAL_CUSTODY_OR_SOURCE_EVIDENCE",
+      "mode": "100644",
+      "bytes": 10483,
+      "sha256": "1596df30e1e57376b3e5819646816b2daa7f1765d39bb2f391454f0926c5bcc6",
+      "gitBlob": "4b92cf2d07a3f68f5850df2ad0ef100b83ed909f",
+      "gitObjectStatus": "PUBLISHED_AND_WHOLE_PRIMARY_READBACK"
+    },
+    {
+      "path": "qualify_originals.before-path-correction.py",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/qualify_originals.before-path-correction.py",
+      "role": "ORIGINAL_CUSTODY_OR_SOURCE_EVIDENCE",
+      "mode": "100644",
+      "bytes": 10483,
+      "sha256": "0f10aa3a5e39c2c0643260d96c852747d571faaace72d327e9862c0d30e1a954",
+      "gitBlob": "2dad5a2be8cb2ee30a30c8a984392165d74a7efd",
+      "gitObjectStatus": "PUBLISHED_AND_WHOLE_PRIMARY_READBACK"
+    },
+    {
+      "path": "intake.original.stdout",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/intake.original.stdout",
+      "role": "ORIGINAL_CUSTODY_OR_SOURCE_EVIDENCE",
+      "mode": "100644",
+      "bytes": 3150,
+      "sha256": "84d24bb9538c477ea9587efbdd3ba99c7e70aae42df0fcdff64956623e99ac7b",
+      "gitBlob": "409b87e3fa330b0229ac3aabdb46a6b1a58eb215",
+      "gitObjectStatus": "PUBLISHED_AND_WHOLE_PRIMARY_READBACK"
+    },
+    {
+      "path": "intake.original.stderr",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/intake.original.stderr",
+      "role": "ORIGINAL_CUSTODY_OR_SOURCE_EVIDENCE",
+      "mode": "100644",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "gitObjectStatus": "PUBLISHED_AND_WHOLE_PRIMARY_READBACK"
+    },
+    {
+      "path": "selected-supplement.original.stdout",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/selected-supplement.original.stdout",
+      "role": "ORIGINAL_CUSTODY_OR_SOURCE_EVIDENCE",
+      "mode": "100644",
+      "bytes": 166,
+      "sha256": "18749419ec576561a1b719ffb330e9bf67c34dd9e6996e7585bc08b8972d7de0",
+      "gitBlob": "8a14ead5c1d35c8eaa6789c169088dccef36fed9",
+      "gitObjectStatus": "PUBLISHED_AND_WHOLE_PRIMARY_READBACK"
+    },
+    {
+      "path": "selected-supplement.original.stderr",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/selected-supplement.original.stderr",
+      "role": "ORIGINAL_CUSTODY_OR_SOURCE_EVIDENCE",
+      "mode": "100644",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "gitObjectStatus": "PUBLISHED_AND_WHOLE_PRIMARY_READBACK"
+    },
+    {
+      "path": "packed-source-custody.original.stdout",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/packed-source-custody.original.stdout",
+      "role": "ORIGINAL_CUSTODY_OR_SOURCE_EVIDENCE",
+      "mode": "100644",
+      "bytes": 287,
+      "sha256": "492d023e98dbce022c88de16f6f16407dc32709a42e68353d2e906f2f97fbf81",
+      "gitBlob": "685e9d0325cfa2f989704f1142f8066491db1e92",
+      "gitObjectStatus": "PUBLISHED_AND_WHOLE_PRIMARY_READBACK"
+    },
+    {
+      "path": "packed-source-custody.original.stderr",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/packed-source-custody.original.stderr",
+      "role": "ORIGINAL_CUSTODY_OR_SOURCE_EVIDENCE",
+      "mode": "100644",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "gitObjectStatus": "PUBLISHED_AND_WHOLE_PRIMARY_READBACK"
+    },
+    {
+      "path": "qualification.original.stdout",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/qualification.original.stdout",
+      "role": "ORIGINAL_CUSTODY_OR_SOURCE_EVIDENCE",
+      "mode": "100644",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "gitObjectStatus": "PUBLISHED_AND_WHOLE_PRIMARY_READBACK"
+    },
+    {
+      "path": "qualification.original.stderr",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/qualification.original.stderr",
+      "role": "ORIGINAL_CUSTODY_OR_SOURCE_EVIDENCE",
+      "mode": "100644",
+      "bytes": 925,
+      "sha256": "2590f25da49f289f83da95c173428faa28bd3386eefc33563fd7aed30e154bcb",
+      "gitBlob": "ada982f76ecd9aecc28e58b638dcbb35109f6c53",
+      "gitObjectStatus": "PUBLISHED_AND_WHOLE_PRIMARY_READBACK"
+    },
+    {
+      "path": "qualification2.original.stdout",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/qualification2.original.stdout",
+      "role": "ORIGINAL_CUSTODY_OR_SOURCE_EVIDENCE",
+      "mode": "100644",
+      "bytes": 413,
+      "sha256": "7059cbc4206c42260a4d774370201f2048ea31a09edcb730a8efb1ff3068a5a5",
+      "gitBlob": "8af148255cc83b8b928576161d85e7f646d2000c",
+      "gitObjectStatus": "PUBLISHED_AND_WHOLE_PRIMARY_READBACK"
+    },
+    {
+      "path": "qualification2.original.stderr",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/qualification2.original.stderr",
+      "role": "ORIGINAL_CUSTODY_OR_SOURCE_EVIDENCE",
+      "mode": "100644",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "gitObjectStatus": "PUBLISHED_AND_WHOLE_PRIMARY_READBACK"
+    },
+    {
+      "path": "source-diagnosis/install-tooling.original.mjs",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/source-diagnosis/install-tooling.original.mjs",
+      "role": "ORIGINAL_CUSTODY_OR_SOURCE_EVIDENCE",
+      "mode": "100644",
+      "bytes": 10914,
+      "sha256": "6fb5f130d1a381d628ffa5042eff7ce36d48431ed7636a36c28fec20e5b79120",
+      "gitBlob": "b7689a96c3760d896d547f77c2fbcbd52c692594",
+      "gitObjectStatus": "PUBLISHED_AND_WHOLE_PRIMARY_READBACK"
+    },
+    {
+      "path": "source-diagnosis/prepare-ios-dependencies.original.mjs",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/source-diagnosis/prepare-ios-dependencies.original.mjs",
+      "role": "ORIGINAL_CUSTODY_OR_SOURCE_EVIDENCE",
+      "mode": "100644",
+      "bytes": 79003,
+      "sha256": "d8b92b178857001d13d32359444a5301b32a1dd7a553341d1f0b7f7fbb27ff75",
+      "gitBlob": "245e8695931aa1e8fff780173c144792f1c2eae2",
+      "gitObjectStatus": "PUBLISHED_AND_WHOLE_PRIMARY_READBACK"
+    },
+    {
+      "path": "packed-host-originals/package.json",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/packed-host-originals/package.json",
+      "role": "WHOLE_SELECTED_INNER_ORIGINAL",
+      "outerMember": "runtime-host/RuntimeHostResources.zip",
+      "innerMember": "package.json",
+      "mode": "100644",
+      "bytes": 816,
+      "sha256": "1794af1338974e7f024e67daceb586fb0b7d897a702ce26ab66b690d41e20968",
+      "gitBlob": "37a539d83cc91716ea585fd1eb443a987c2b92b4",
+      "gitObjectStatus": "PUBLISHED_AND_WHOLE_PRIMARY_READBACK"
+    },
+    {
+      "path": "packed-host-originals/package-lock.json",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/packed-host-originals/package-lock.json",
+      "role": "WHOLE_SELECTED_INNER_ORIGINAL",
+      "outerMember": "runtime-host/RuntimeHostResources.zip",
+      "innerMember": "package-lock.json",
+      "mode": "100644",
+      "bytes": 74848,
+      "sha256": "4a1f2ecaae83c3f68cb02b605c03323260bc4bbb32923865d5c654be5736c7b4",
+      "gitBlob": "ccea3044b5412094f6305cd1cb93e18116cc3224",
+      "gitObjectStatus": "PUBLISHED_AND_WHOLE_PRIMARY_READBACK"
+    },
+    {
+      "path": "packed-host-originals/MiniAppSDK/docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/packed-host-originals/MiniAppSDK/docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+      "role": "WHOLE_SELECTED_INNER_ORIGINAL",
+      "outerMember": "runtime-host/RuntimeHostResources.zip",
+      "innerMember": "MiniAppSDK/docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+      "mode": "100644",
+      "bytes": 146477,
+      "sha256": "02dda9c5e88086b2907668a4bf6bf9374d06d6ca0f4577929f0b503aad93d78d",
+      "gitBlob": "af71f6cef42e6383f3d3d387b7c78292a770ad3d",
+      "gitObjectStatus": "PUBLISHED_AND_WHOLE_PRIMARY_READBACK"
+    },
+    {
+      "path": "packed-host-originals/MiniAppSDK/docs/miniapp-sdk/source-inventory.json",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/packed-host-originals/MiniAppSDK/docs/miniapp-sdk/source-inventory.json",
+      "role": "WHOLE_SELECTED_INNER_ORIGINAL",
+      "outerMember": "runtime-host/RuntimeHostResources.zip",
+      "innerMember": "MiniAppSDK/docs/miniapp-sdk/source-inventory.json",
+      "mode": "100644",
+      "bytes": 571227,
+      "sha256": "8960fc17d7160a14abd1211f4312f31e754d5b22942b617e8778e64cdb0892af",
+      "gitBlob": "125adde2a6b6f7a9d78725232499ce55faa7c3c6",
+      "gitObjectStatus": "PUBLISHED_AND_WHOLE_PRIMARY_READBACK"
+    },
+    {
+      "path": "packed-host-originals/MiniAppSDK/docs/miniapp-sdk/extension-reachability.json",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/packed-host-originals/MiniAppSDK/docs/miniapp-sdk/extension-reachability.json",
+      "role": "WHOLE_SELECTED_INNER_ORIGINAL",
+      "outerMember": "runtime-host/RuntimeHostResources.zip",
+      "innerMember": "MiniAppSDK/docs/miniapp-sdk/extension-reachability.json",
+      "mode": "100644",
+      "bytes": 236449,
+      "sha256": "6558708c552854ba72f13c52643e4f0944aaeadaffc7330c11da267e1e4c2e2f",
+      "gitBlob": "4553f02e6cba650ccf5808462101dbb0209f9c6a",
+      "gitObjectStatus": "PUBLISHED_AND_WHOLE_PRIMARY_READBACK"
+    },
+    {
+      "path": "packed-host-originals/MiniAppSDK/docs/miniapp-sdk/extension-reachability.md",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/packed-host-originals/MiniAppSDK/docs/miniapp-sdk/extension-reachability.md",
+      "role": "WHOLE_SELECTED_INNER_ORIGINAL",
+      "outerMember": "runtime-host/RuntimeHostResources.zip",
+      "innerMember": "MiniAppSDK/docs/miniapp-sdk/extension-reachability.md",
+      "mode": "100644",
+      "bytes": 41379,
+      "sha256": "620df4a5ec2dc3de73f00623437e0086bc2008916a7cbd644132c6b8905f54f6",
+      "gitBlob": "8faf54010812369ed51fb9662e26bbf7813a5ba7",
+      "gitObjectStatus": "PUBLISHED_AND_WHOLE_PRIMARY_READBACK"
+    }
+  ],
+  "archiveOnlyRows": [
+    {
+      "outerMember": "runtime-host/RuntimeHostResources.zip",
+      "bytes": 81951109,
+      "sha256": "a443719925fc6089eb9b81b5d338d3d2cbb07e21b688032b41d7a1eb4a214cf7",
+      "custody": "COMPLETE_ORIGINAL_ZIP_LIBRARY",
+      "gitObjectStatus": "NOT_PUBLISHED"
+    },
+    {
+      "outerMember": "runtime-host/runtime-host.sha256",
+      "bytes": 91,
+      "sha256": "193f7b455279d4c6014378a16e71c35e5c73d36864be982bf421304aeb7b471d",
+      "custody": "COMPLETE_ORIGINAL_ZIP_LIBRARY",
+      "gitObjectStatus": "NOT_PUBLISHED"
+    },
+    {
+      "outerMember": "runtime-host/RuntimeHostResources.zip",
+      "innerMember": "MiniAppSDK/miniapp-sdk.json",
+      "bytes": 5272393,
+      "sha256": "56e34517fd250045f9115aa01e21699e7e96e2a0bf08a5c171a7a64b2c43b045",
+      "computedGitBlob": "23e32e8f2bf6160e3511f5f8554bb30042d48d76",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/packed-host-originals/MiniAppSDK/miniapp-sdk.json",
+      "custody": "COMPLETE_ORIGINAL_ZIP_LIBRARY_AND_LOCAL_SELECTED_ORIGINAL",
+      "gitObjectStatus": "COMPUTED_ONLY_NOT_PUBLISHED"
+    }
+  ],
+  "provenanceNote": "A computed Git ID inside an original raw receipt is not a Git publication claim; only completed primary-readback rows are usable Git tree entries.",
+  "innerWholeMemberCRCClaimed": false,
+  "selectedInnerOriginalsQualified": 7,
+  "additionalArtifactFetches": 0,
+  "testsReplayed": 0,
+  "refsAdvanced": false
+}

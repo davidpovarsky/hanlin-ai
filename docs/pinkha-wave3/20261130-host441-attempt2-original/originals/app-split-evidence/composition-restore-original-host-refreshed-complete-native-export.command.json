@@ -1,0 +1,32 @@
+{
+  "argv": [
+    "python3",
+    "Scripts/SDK/native_artifacts.py",
+    "export",
+    "--root",
+    "/Users/runner/work/hanlin-ai/hanlin-ai",
+    "--prepared-root",
+    "/Users/runner/work/hanlin-ai/hanlin-ai",
+    "--output",
+    "/Users/runner/work/_temp/hanlin-preparation-adoption-46464161362-2/host-refreshed-native-assets"
+  ],
+  "closed": true,
+  "cwd": "/Users/runner/work/hanlin-ai/hanlin-ai",
+  "exitCode": 1,
+  "failure": {
+    "message": "Original command failed: original-host-refreshed-complete-native-export",
+    "type": "ValueError"
+  },
+  "finishedUnix": 1796058710.186178,
+  "log": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/composition-restore-original-host-refreshed-complete-native-export.log",
+  "original": {
+    "bytes": 90,
+    "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/composition-restore-original-host-refreshed-complete-native-export.log",
+    "sha256": "d1cd3548fd2428713a2946bd5f3aec50f384effa54d39653a6038e365d1ddffe"
+  },
+  "pgid": 21972,
+  "pid": 21972,
+  "signals": [],
+  "startedUnix": 1796058708.960881,
+  "timeoutSeconds": 1200
+}

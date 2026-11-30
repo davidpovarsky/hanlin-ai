@@ -1,0 +1,97 @@
+{
+  "schema": "host441-packed-source-original-custody-v1",
+  "status": "PASS_SELECTED_PACKED_ORIGINALS",
+  "parentArchive": {
+    "path": "runtime-host/RuntimeHostResources.zip",
+    "bytes": 81951109,
+    "compressedBytes": 76398712,
+    "sha256": "a443719925fc6089eb9b81b5d338d3d2cbb07e21b688032b41d7a1eb4a214cf7",
+    "crc32": 2414014479,
+    "compression": 8,
+    "headerOffset": 158145634,
+    "externalAttr": 2175008800,
+    "directory": false,
+    "wholeCRCAndSHARead": true
+  },
+  "selected": [
+    {
+      "path": "MiniAppSDK/miniapp-sdk.json",
+      "bytes": 5272393,
+      "sha256": "56e34517fd250045f9115aa01e21699e7e96e2a0bf08a5c171a7a64b2c43b045",
+      "gitBlob": "23e32e8f2bf6160e3511f5f8554bb30042d48d76",
+      "crc32": 2616432464,
+      "mode": 33188,
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/packed-host-originals/MiniAppSDK/miniapp-sdk.json"
+    },
+    {
+      "path": "package.json",
+      "bytes": 816,
+      "sha256": "1794af1338974e7f024e67daceb586fb0b7d897a702ce26ab66b690d41e20968",
+      "gitBlob": "37a539d83cc91716ea585fd1eb443a987c2b92b4",
+      "crc32": 3253955713,
+      "mode": 33188,
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/packed-host-originals/package.json"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 74848,
+      "sha256": "4a1f2ecaae83c3f68cb02b605c03323260bc4bbb32923865d5c654be5736c7b4",
+      "gitBlob": "ccea3044b5412094f6305cd1cb93e18116cc3224",
+      "crc32": 3412311859,
+      "mode": 33188,
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/packed-host-originals/package-lock.json"
+    },
+    {
+      "path": "MiniAppSDK/docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+      "bytes": 146477,
+      "sha256": "02dda9c5e88086b2907668a4bf6bf9374d06d6ca0f4577929f0b503aad93d78d",
+      "gitBlob": "af71f6cef42e6383f3d3d387b7c78292a770ad3d",
+      "crc32": 929973267,
+      "mode": 33188,
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/packed-host-originals/MiniAppSDK/docs/miniapp-sdk/MANIFEST_REFERENCE.md"
+    },
+    {
+      "path": "MiniAppSDK/docs/miniapp-sdk/source-inventory.json",
+      "bytes": 571227,
+      "sha256": "8960fc17d7160a14abd1211f4312f31e754d5b22942b617e8778e64cdb0892af",
+      "gitBlob": "125adde2a6b6f7a9d78725232499ce55faa7c3c6",
+      "crc32": 4209264510,
+      "mode": 33188,
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/packed-host-originals/MiniAppSDK/docs/miniapp-sdk/source-inventory.json"
+    },
+    {
+      "path": "MiniAppSDK/docs/miniapp-sdk/extension-reachability.json",
+      "bytes": 236449,
+      "sha256": "6558708c552854ba72f13c52643e4f0944aaeadaffc7330c11da267e1e4c2e2f",
+      "gitBlob": "4553f02e6cba650ccf5808462101dbb0209f9c6a",
+      "crc32": 402800837,
+      "mode": 33188,
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/packed-host-originals/MiniAppSDK/docs/miniapp-sdk/extension-reachability.json"
+    },
+    {
+      "path": "MiniAppSDK/docs/miniapp-sdk/extension-reachability.md",
+      "bytes": 41379,
+      "sha256": "620df4a5ec2dc3de73f00623437e0086bc2008916a7cbd644132c6b8905f54f6",
+      "gitBlob": "8faf54010812369ed51fb9662e26bbf7813a5ba7",
+      "crc32": 1473512192,
+      "mode": 33188,
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/packed-host-originals/MiniAppSDK/docs/miniapp-sdk/extension-reachability.md"
+    }
+  ],
+  "retainedBytes": 6343589,
+  "combinedRetainedBytes": 8936670,
+  "innerInventoryMembers": 28821,
+  "wholeInnerArchiveSHA256": "a443719925fc6089eb9b81b5d338d3d2cbb07e21b688032b41d7a1eb4a214cf7",
+  "wholeInnerMemberCRCClaimed": false,
+  "sourceInputs": 404,
+  "sdkInputSHA256": "0e93d8c8de9a684e9d3e65abf471b48616ece3c1193369a8f40a616d78807363",
+  "initial": {
+    "freeBytes": 4866711552,
+    "memoryAvailable": 8585302016
+  },
+  "elapsedSeconds": 1.2191332030051854,
+  "network": 0,
+  "children": 0,
+  "tests": 0,
+  "outerWholeZIPReplay": false
+}

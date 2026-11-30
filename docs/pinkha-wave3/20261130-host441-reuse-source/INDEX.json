@@ -1,0 +1,328 @@
+{
+  "schema": "hanlin-completed441-source-index-v1",
+  "status": "INACTIVE_SOURCE_ONLY",
+  "repository": "davidpovarsky/hanlin-ai",
+  "parent": {
+    "commit": "441b0cb4ca01e4bbd4db477cb5ca9e68a514f868",
+    "tree": "07ef07fb106c7f17ecdccf4c70ba9c7dcc8c4c51"
+  },
+  "exactDelta": "4M",
+  "sourcePairs": [
+    {
+      "path": "Scripts/ProductSplit/sdk_mini_composition.py",
+      "mode": "100644",
+      "localName": "controller.py",
+      "before": {
+        "bytes": 174416,
+        "sha256": "e06d888c578d25ee38bfaf8ced65f0abb3470d924657838ecddfdba91c874eac",
+        "gitBlob": "64b05137e904c70b52528a0e3ab6f165e3b3b3cd"
+      },
+      "after": {
+        "bytes": 182956,
+        "sha256": "8c7d84a4f4c7e58ae2b2d0e4f9773d23553d1e5d916d78f9563eae8e6c7ff69e",
+        "gitBlob": "775bbf704235db3e650a2fee31171977086669bd"
+      },
+      "wholeForward": "PASS",
+      "wholeInverse": "PASS"
+    },
+    {
+      "path": "Scripts/Runtime/current_preparation_reuse.py",
+      "mode": "100644",
+      "localName": "helper.py",
+      "before": {
+        "bytes": 96691,
+        "sha256": "e327d9bd63bc8cc95105b7598a2be00892996f331e7679a14c72b117a92b1caa",
+        "gitBlob": "39cf3ccc921d6061b9d4308d371eaa02f717c122"
+      },
+      "after": {
+        "bytes": 127872,
+        "sha256": "569671d4863852712cbf8ad95a304d95510d105b36cf0b8557d3210c1f958033",
+        "gitBlob": "0d5f7b151afc54f2d9e701c2100542b5813e9fe9"
+      },
+      "wholeForward": "PASS",
+      "wholeInverse": "PASS"
+    },
+    {
+      "path": ".github/workflows/validate-app-split.yml",
+      "mode": "100644",
+      "localName": "workflow.yml",
+      "before": {
+        "bytes": 83512,
+        "sha256": "da973fc36c3a89a9651f1e17e869bf5c5dd30c729a7415157db64ffa473cc30d",
+        "gitBlob": "17eda469bab85075d3376c47156c3046e7e1efd8"
+      },
+      "after": {
+        "bytes": 83741,
+        "sha256": "54324e187d8449d499b3e7dd9da2cca6b4adc2110c0326e194cc67501c87ad09",
+        "gitBlob": "6d551091ca6bbe08cef5d9654f6e53b03470d1cd"
+      },
+      "wholeForward": "PASS",
+      "wholeInverse": "PASS"
+    },
+    {
+      "path": "Scripts/ProductSplit/sdk_mini_composition_inputs.json",
+      "mode": "100644",
+      "localName": "spec.json",
+      "before": {
+        "bytes": 1528804,
+        "sha256": "54e22f4df5e4eb992500c464c07291ed757479b38baa5df0dc348a6936761c86",
+        "gitBlob": "177120cfc442fcb1ed9df1103d509d70d3f7e005"
+      },
+      "after": {
+        "bytes": 1544006,
+        "sha256": "54f0bf310ff4f11b5969701d82663cc490ae41067914afe4f0f6c8acdfa98f21",
+        "gitBlob": "a633ba4573789a042c4427f28c14d1814580a7e1"
+      },
+      "wholeForward": "PASS",
+      "wholeInverse": "PASS"
+    }
+  ],
+  "sourcePayloads": [
+    {
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host_reuse441_1/after/controller.py",
+      "name": "after/controller.py",
+      "bytes": 182956,
+      "sha256": "8c7d84a4f4c7e58ae2b2d0e4f9773d23553d1e5d916d78f9563eae8e6c7ff69e",
+      "gitBlob": "775bbf704235db3e650a2fee31171977086669bd",
+      "primaryWholeReadback": "PASS"
+    },
+    {
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host_reuse441_1/after/helper.py",
+      "name": "after/helper.py",
+      "bytes": 127872,
+      "sha256": "569671d4863852712cbf8ad95a304d95510d105b36cf0b8557d3210c1f958033",
+      "gitBlob": "0d5f7b151afc54f2d9e701c2100542b5813e9fe9",
+      "primaryWholeReadback": "PASS"
+    },
+    {
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host_reuse441_1/after/workflow.yml",
+      "name": "after/workflow.yml",
+      "bytes": 83741,
+      "sha256": "54324e187d8449d499b3e7dd9da2cca6b4adc2110c0326e194cc67501c87ad09",
+      "gitBlob": "6d551091ca6bbe08cef5d9654f6e53b03470d1cd",
+      "primaryWholeReadback": "PASS"
+    },
+    {
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host_reuse441_1/after/spec.json",
+      "name": "after/spec.json",
+      "bytes": 1544006,
+      "sha256": "54f0bf310ff4f11b5969701d82663cc490ae41067914afe4f0f6c8acdfa98f21",
+      "gitBlob": "a633ba4573789a042c4427f28c14d1814580a7e1",
+      "primaryWholeReadback": "PASS"
+    },
+    {
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host_reuse441_1/full-inverse.json",
+      "name": "full-inverse.json",
+      "bytes": 145198,
+      "sha256": "c0f0d9fbeb7f2dd7701eeddf45b4630faf9b302eb260c873782752e10d430d4a",
+      "gitBlob": "1095b53eb35cc6935141113ddd9ada47e53482a4",
+      "primaryWholeReadback": "PASS"
+    },
+    {
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host_reuse441_1/qualification.json",
+      "name": "qualification.json",
+      "bytes": 12680,
+      "sha256": "a9aaf463fddc4bcd4168add3b0e46c3670a1920b01bbb70d36aff0d37c233c04",
+      "gitBlob": "ccf3d0e2990bb7b4b93d1f805fa2a11da3c1f489",
+      "primaryWholeReadback": "PASS"
+    },
+    {
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host_reuse441_1/declaration-proof.json",
+      "name": "declaration-proof.json",
+      "bytes": 22075,
+      "sha256": "88ceaff81383edb797d056d6ac7232ee28ad12649cff54ea17203f228a510502",
+      "gitBlob": "2be88f3f00538de8f1eb7a77eb34ecaea81a23ac",
+      "primaryWholeReadback": "PASS"
+    },
+    {
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host_reuse441_1/budget-proof.json",
+      "name": "budget-proof.json",
+      "bytes": 7777,
+      "sha256": "5bb8396f0e86ce7f5a8f1ff3d5fdaf87602696cc3f0d8b6a5fd1d4a03674ddfb",
+      "gitBlob": "ad56c3f9b0e33f7cd55c05c877ea9f3f1100c1cc",
+      "primaryWholeReadback": "PASS"
+    },
+    {
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host_reuse441_1/receiver-shape.json",
+      "name": "receiver-shape.json",
+      "bytes": 2100,
+      "sha256": "20abb00b7adec77660f195abc00476c8afa8a39d88fd579b47dbc65876ebd6f6",
+      "gitBlob": "d69705678000e2a6e3fe28b6c8fb3d65e30e9f79",
+      "primaryWholeReadback": "PASS"
+    },
+    {
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host_reuse441_1/source-splices.json",
+      "name": "source-splices.json",
+      "bytes": 83651,
+      "sha256": "ca1fa946fe67ea537fe72bbd5d5482d6382382b89c0c6c52c355bd640a5af1d1",
+      "gitBlob": "8ecef3b1b03102e68740648de4773164dea548c4",
+      "primaryWholeReadback": "PASS"
+    },
+    {
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host_reuse441_1/spec-operations.json",
+      "name": "spec-operations.json",
+      "bytes": 54985,
+      "sha256": "18052d4fcd78c3d655940ef5e3ddf09f9fcc2e82a50bce4cb7aaa32e584c38a3",
+      "gitBlob": "4b8486a6b813ba321cfe334dbee81922a35d1868",
+      "primaryWholeReadback": "PASS"
+    },
+    {
+      "path": "before/controller.py",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host_reuse441_1/before/controller.py",
+      "mode": "100644",
+      "bytes": 174416,
+      "sha256": "e06d888c578d25ee38bfaf8ced65f0abb3470d924657838ecddfdba91c874eac",
+      "gitBlob": "64b05137e904c70b52528a0e3ab6f165e3b3b3cd",
+      "gitObjectStatus": "PENDING_PRIMARY_READBACK",
+      "name": "before/controller.py",
+      "primaryWholeReadback": "PASS"
+    },
+    {
+      "path": "before/helper.py",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host_reuse441_1/before/helper.py",
+      "mode": "100644",
+      "bytes": 96691,
+      "sha256": "e327d9bd63bc8cc95105b7598a2be00892996f331e7679a14c72b117a92b1caa",
+      "gitBlob": "39cf3ccc921d6061b9d4308d371eaa02f717c122",
+      "gitObjectStatus": "PENDING_PRIMARY_READBACK",
+      "name": "before/helper.py",
+      "primaryWholeReadback": "PASS"
+    },
+    {
+      "path": "before/workflow.yml",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host_reuse441_1/before/workflow.yml",
+      "mode": "100644",
+      "bytes": 83512,
+      "sha256": "da973fc36c3a89a9651f1e17e869bf5c5dd30c729a7415157db64ffa473cc30d",
+      "gitBlob": "17eda469bab85075d3376c47156c3046e7e1efd8",
+      "gitObjectStatus": "PENDING_PRIMARY_READBACK",
+      "name": "before/workflow.yml",
+      "primaryWholeReadback": "PASS"
+    },
+    {
+      "path": "before/spec.json",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host_reuse441_1/before/spec.json",
+      "mode": "100644",
+      "bytes": 1528804,
+      "sha256": "54e22f4df5e4eb992500c464c07291ed757479b38baa5df0dc348a6936761c86",
+      "gitBlob": "177120cfc442fcb1ed9df1103d509d70d3f7e005",
+      "gitObjectStatus": "PENDING_PRIMARY_READBACK",
+      "name": "before/spec.json",
+      "primaryWholeReadback": "PASS"
+    },
+    {
+      "path": "derive.py",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host_reuse441_1/derive.py",
+      "mode": "100644",
+      "bytes": 23170,
+      "sha256": "13dd7dc38e2f8fc426c77c883215aa223f2ce37be6465584b13abe0da60e8e88",
+      "gitBlob": "12a7264ae8fd60b1a4e5cf3c4612fb859131e251",
+      "gitObjectStatus": "PENDING_PRIMARY_READBACK",
+      "name": "derive.py",
+      "primaryWholeReadback": "PASS"
+    },
+    {
+      "path": "derive_spec.py",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host_reuse441_1/derive_spec.py",
+      "mode": "100644",
+      "bytes": 16487,
+      "sha256": "529cc52eb706db5457d5d336783e2842c592617c9fa6160993a2b527f1f2040d",
+      "gitBlob": "6c52585f7506871bea08abf727bd3b971f95f573",
+      "gitObjectStatus": "PENDING_PRIMARY_READBACK",
+      "name": "derive_spec.py",
+      "primaryWholeReadback": "PASS"
+    },
+    {
+      "path": "seal.py",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host_reuse441_1/seal.py",
+      "mode": "100644",
+      "bytes": 14365,
+      "sha256": "4a2a3e7ba3f6e24c778827759e4da69dcef713828a403c8b9e04e69b16b2aa8a",
+      "gitBlob": "df413bd6441b64b1c8419ae6f77290bb0dcc0a03",
+      "gitObjectStatus": "PENDING_PRIMARY_READBACK",
+      "name": "seal.py",
+      "primaryWholeReadback": "PASS"
+    },
+    {
+      "path": "new/controller_functions.py",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host_reuse441_1/new/controller_functions.py",
+      "mode": "100644",
+      "bytes": 4684,
+      "sha256": "609473717ca110177b161c5bcab6a1bcfe6e758f9ac6c30eb4a809a36a59af50",
+      "gitBlob": "5090a3b0ccbecab6bb857bddfa8bb6a6e49fb3b4",
+      "gitObjectStatus": "PENDING_PRIMARY_READBACK",
+      "name": "new/controller_functions.py",
+      "primaryWholeReadback": "PASS"
+    },
+    {
+      "path": "new/helper_functions.py",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host_reuse441_1/new/helper_functions.py",
+      "mode": "100644",
+      "bytes": 30334,
+      "sha256": "db41ad123c1b070746b60cd7be35b03a222b127207b8e84e03a47a1be821e2c5",
+      "gitBlob": "c8f1448b30004b9a2f8224051ade2d6c9ce044e8",
+      "gitObjectStatus": "PENDING_PRIMARY_READBACK",
+      "name": "new/helper_functions.py",
+      "primaryWholeReadback": "PASS"
+    }
+  ],
+  "sourcePayloadCount": 20,
+  "sourcePayloadBytes": 4239504,
+  "wholeInverse": {
+    "bytes": 145198,
+    "sha256": "c0f0d9fbeb7f2dd7701eeddf45b4630faf9b302eb260c873782752e10d430d4a",
+    "gitBlob": "1095b53eb35cc6935141113ddd9ada47e53482a4"
+  },
+  "sourceQualification": {
+    "bytes": 12680,
+    "sha256": "a9aaf463fddc4bcd4168add3b0e46c3670a1920b01bbb70d36aff0d37c233c04",
+    "gitBlob": "ccf3d0e2990bb7b4b93d1f805fa2a11da3c1f489"
+  },
+  "explicitBudget": {
+    "bytes": 7777,
+    "sha256": "5bb8396f0e86ce7f5a8f1ff3d5fdaf87602696cc3f0d8b6a5fd1d4a03674ddfb",
+    "gitBlob": "ad56c3f9b0e33f7cd55c05c877ea9f3f1100c1cc"
+  },
+  "receiverShape": {
+    "bytes": 2100,
+    "sha256": "20abb00b7adec77660f195abc00476c8afa8a39d88fd579b47dbc65876ebd6f6",
+    "gitBlob": "d69705678000e2a6e3fe28b6c8fb3d65e30e9f79"
+  },
+  "actualOriginalIndex": {
+    "bytes": 28649,
+    "sha256": "99f9a94b6a8aba32da6c75107c30c2547f292ec01f34f3a57a93ab9183b9e163",
+    "gitBlob": "8cc1f264e54b7ee4483e440d1092488b6d8139c4"
+  },
+  "actualOriginalPayloads": 46,
+  "actualOriginalBytes": 2543244,
+  "archiveOnlyOriginalRoles": [
+    {
+      "outerMember": "runtime-host/RuntimeHostResources.zip",
+      "bytes": 81951109,
+      "sha256": "a443719925fc6089eb9b81b5d338d3d2cbb07e21b688032b41d7a1eb4a214cf7",
+      "custody": "COMPLETE_ORIGINAL_ZIP_LIBRARY",
+      "gitObjectStatus": "NOT_PUBLISHED"
+    },
+    {
+      "outerMember": "runtime-host/runtime-host.sha256",
+      "bytes": 91,
+      "sha256": "193f7b455279d4c6014378a16e71c35e5c73d36864be982bf421304aeb7b471d",
+      "custody": "COMPLETE_ORIGINAL_ZIP_LIBRARY",
+      "gitObjectStatus": "NOT_PUBLISHED"
+    },
+    {
+      "outerMember": "runtime-host/RuntimeHostResources.zip",
+      "innerMember": "MiniAppSDK/miniapp-sdk.json",
+      "bytes": 5272393,
+      "sha256": "56e34517fd250045f9115aa01e21699e7e96e2a0bf08a5c171a7a64b2c43b045",
+      "computedGitBlob": "23e32e8f2bf6160e3511f5f8554bb30042d48d76",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/packed-host-originals/MiniAppSDK/miniapp-sdk.json",
+      "custody": "COMPLETE_ORIGINAL_ZIP_LIBRARY_AND_LOCAL_SELECTED_ORIGINAL",
+      "gitObjectStatus": "COMPUTED_ONLY_NOT_PUBLISHED"
+    }
+  ],
+  "newNativeRuntimeOrTests": "NOT_RUN",
+  "refsAdvanced": false,
+  "actualSuccessorRunID": null,
+  "activation": false
+}

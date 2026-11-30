@@ -1,0 +1,76 @@
+--- executed-original-main
++++ candidate-main
+@@ -1,9 +1,9 @@
+ def main():
+-    receipt={'schema':'pinkha-receiver48-offline-three-actual-v1','status':'FAIL',
++    receipt={'schema':'hanlin-original-application-admission-three-actual-v1','status':'FAIL',
+              'startedAt':START_UNIX,'pid':os.getpid(),'ppid':os.getppid(),'policy':POLICY,
+              'python':sys.version,'pythonExecutable':sys.executable,'selectedMethods':METHODS,
+              'productAcceptance':False,'swiftTests':0,'simulatorTests':0,'remoteCalls':0,
+-             'fixtureScope':'Three new pure48a lineage/role/physical-evidence boundaries only; synthetic rows are fixtures, never products or runtime evidence.'}
++             'fixtureScope':'Three new compiled-identifier/result/old-writer-origin admission boundaries only; synthetic records are fixtures, never Swift/native runtime or product evidence.'}
+     code=1;root_created=False;before=None;staged_before=None
+     try:
+         require(sys.platform=='linux','Explicit local Linux owner')
+@@ -12,7 +12,7 @@
+         receipt['controllerOriginal']=original(Path(__file__).resolve())[0]
+         receipt['validationPlan'],plan_raw=original(PLAN,PLAN_PIN)
+         selected_plan=json.loads(plan_raw)
+-        require(selected_plan['selectors']==['Receiver48SourceBoundaries.'+name for name in METHODS] and len(METHODS)==3,
++        require(selected_plan['methods']==['OriginalApplicationAdmissionTests.'+name for name in METHODS] and len(METHODS)==3,
+                 'Exact sealed three-method validation plan')
+         receipt['freeBefore']=shutil.disk_usage(ROOT.parent).free
+         require(receipt['freeBefore']>=POLICY['freshFreeBytes'],'Fresh pure-test admission')
+@@ -23,7 +23,7 @@
+         resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+         resource.setrlimit(resource.RLIMIT_NOFILE,(POLICY['openFiles'],POLICY['openFiles']))
+         os.umask(0o077);ROOT.mkdir(mode=0o700);root_created=True
+-        for name in ('source','source/after','source/basis','source/validation','tmp'): (ROOT/name).mkdir(mode=0o700)
++        for name in ('source','tmp'): (ROOT/name).mkdir(mode=0o700)
+         before={};staged_before={}
+         for name,pin in PINS.items():
+             row,raw=original(Path(FROZEN[name]),pin);before[name]=row
+@@ -33,21 +33,21 @@
+         write(ROOT/'controller.original.py',Path(__file__).read_bytes())
+         write(ROOT/'policy.json',POLICY)
+         sys.path.insert(0,str(ROOT/'source'))
+-        os.environ['PINKHA_RECEIVER48_SOURCE_ROOT']=str(ROOT/'source')
++        os.environ['APPLICATION_ADMISSION_INPUT']=str(ROOT/'source')
+         os.environ['TMPDIR']=str(ROOT/'tmp')
+         os.chdir(ROOT)
+         signal.signal(signal.SIGALRM,budget)
+         signal.setitimer(signal.ITIMER_REAL,1,1)
+         sys.addaudithook(audit)
+-        test_path=ROOT/'source/validation/test_receiver48_source_boundaries.py'
++        test_path=ROOT/'source/test_original_application_admission.py'
+         tree=ast.parse(test_path.read_bytes(),filename=str(test_path))
+-        classes=[n for n in tree.body if isinstance(n,ast.ClassDef) and n.name=='Receiver48SourceBoundaries']
++        classes=[n for n in tree.body if isinstance(n,ast.ClassDef) and n.name=='OriginalApplicationAdmissionTests']
+         require(len(classes)==1,'Exact original boundary class')
+         declared=[n.name for n in classes[0].body if isinstance(n,ast.FunctionDef) and n.name.startswith('test')]
+         require(declared==METHODS,'Exact three-method source membership')
+-        spec=importlib.util.spec_from_file_location('test_receiver48_source_boundaries',test_path)
++        spec=importlib.util.spec_from_file_location('test_original_application_admission',test_path)
+         module=importlib.util.module_from_spec(spec);sys.modules[spec.name]=module;spec.loader.exec_module(module)
+-        suite=unittest.TestSuite(module.Receiver48SourceBoundaries(name) for name in METHODS)
++        suite=unittest.TestSuite(module.OriginalApplicationAdmissionTests(name) for name in METHODS)
+         with (ROOT/'original.log').open('x',encoding='utf-8') as log:
+             with contextlib.redirect_stdout(log),contextlib.redirect_stderr(log):
+                 actual=unittest.TextTestRunner(stream=log,verbosity=2,resultclass=Result).run(suite)
+@@ -58,14 +58,14 @@
+                 'expectedFailures':len(actual.expectedFailures),'unexpectedSuccesses':len(actual.unexpectedSuccesses),
+                 'successful':actual.wasSuccessful(),'events':EVENTS}
+         receipt['result']=write(ROOT/'result.json',result)
+-        expected_ids=['test_receiver48_source_boundaries.Receiver48SourceBoundaries.'+n for n in METHODS]
++        expected_ids=['test_original_application_admission.OriginalApplicationAdmissionTests.'+n for n in METHODS]
+         require(actual.testsRun==3 and actual.wasSuccessful() and not actual.skipped
+                 and not actual.expectedFailures and not actual.unexpectedSuccesses,'All three actual new boundaries must pass')
+         require([e['id'] for e in EVENTS if e['event']=='started']==expected_ids
+                 and [e['id'] for e in EVENTS if e['event']=='passed']==expected_ids,'Exact three complete terminal events')
+         require(AUDIT['processAttempts']==AUDIT['networkAttempts']==0 and not AUDIT['denied'],
+                 'Pure fixture attempted a prohibited operation')
+-        receipt['status']='PASS_THREE_NEW_PURE_RECEIVER48_BOUNDARIES_ONLY';code=0
++        receipt['status']='PASS_THREE_NEW_PURE_ORIGINAL_APPLICATION_ADMISSIONS_ONLY';code=0
+     except BaseException as exc:
+         receipt['failure']={'type':type(exc).__name__,'message':str(exc),'traceback':traceback.format_exc()}
+     finally:

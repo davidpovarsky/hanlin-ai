@@ -1,0 +1,180 @@
+{
+  "schema": "hanlin-original-application-actual-toolchain-inputs-v1",
+  "source": {
+    "run": "46412744060",
+    "attempt": "1",
+    "commit": "372edbb8c0aa1d850b164430085d863acf756531",
+    "tree": "594fcbc648569c38407bf37c6fc0149cb1aca137",
+    "receipt": {
+      "gitBlob": "079affc7866edfc91795ee2ff350fb2ec52fd7c7",
+      "bytes": 946686,
+      "sha256": "c13fc4d5ecc7a39abd5dc7e206c8192c70f31aa846798d0445d1961eb9a79c99"
+    }
+  },
+  "developerDir": "/Applications/Xcode_27.2.app/Contents/Developer",
+  "toolchain": {
+    "xcode-version": "Xcode 27.2\nBuild version 27B52\n",
+    "swift-version": "swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n",
+    "macos-version": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0.1\nBuildVersion:\t\t26A434\n"
+  },
+  "originalRows": {
+    "xcode": {
+      "gitBlob": "be452d5caed3be6381a461e533eeefc4385442e8",
+      "bytes": 31,
+      "sha256": "67c5b47bcf0e788aecae2f9b3af345813bdf7fe736faefb9666a7f4b2bf27ba7"
+    },
+    "swift": {
+      "gitBlob": "079ddd11ea88c5cc3fc55e2d8799a7b5acb507f2",
+      "bytes": 128,
+      "sha256": "448e3f9c46706640fe62ea0140ecfccbb330baba2076b2916c0423af9642ee06"
+    },
+    "macos": {
+      "gitBlob": "88752e44750f552adad4172155edd182ed8f4816",
+      "bytes": 66,
+      "sha256": "4ef10a0fc370704ea84699cf3851e51488598c5f1ab35cb572eb6b96278a8e5c"
+    }
+  },
+  "physicalCompilerWitnesses": [
+    {
+      "first": {
+        "pid": 24557,
+        "ppid": 24550,
+        "pgid": 24557,
+        "uid": 501,
+        "gid": 20,
+        "ruid": 501,
+        "rgid": 20,
+        "status": 2,
+        "startSeconds": 1796039392,
+        "startMicroseconds": 258806,
+        "comm": "swift-frontend",
+        "name": "swift-frontend",
+        "executable": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend"
+      },
+      "latest": {
+        "pid": 24557,
+        "ppid": 24550,
+        "pgid": 24557,
+        "uid": 501,
+        "gid": 20,
+        "ruid": 501,
+        "rgid": 20,
+        "status": 2,
+        "startSeconds": 1796039392,
+        "startMicroseconds": 258806,
+        "comm": "swift-frontend",
+        "name": "swift-frontend",
+        "executable": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend"
+      },
+      "depth": 1,
+      "parentWitness": {
+        "pid": 24550,
+        "ppid": 22399,
+        "pgid": 24550,
+        "uid": 501,
+        "gid": 20,
+        "ruid": 501,
+        "rgid": 20,
+        "status": 2,
+        "startSeconds": 1796039390,
+        "startMicroseconds": 488966,
+        "comm": "swift-package",
+        "name": "swift-package",
+        "executable": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package"
+      },
+      "parentWitnessAfter": {
+        "pid": 24550,
+        "ppid": 22399,
+        "pgid": 24550,
+        "uid": 501,
+        "gid": 20,
+        "ruid": 501,
+        "rgid": 20,
+        "status": 2,
+        "startSeconds": 1796039390,
+        "startMicroseconds": 488966,
+        "comm": "swift-package",
+        "name": "swift-package",
+        "executable": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package"
+      },
+      "closed": true,
+      "signals": [],
+      "firstObservedMonotonic": 1030.90228875,
+      "closure": "PROC_PIDINFO_ESRCH_AND_KILL0_ESRCH"
+    },
+    {
+      "first": {
+        "pid": 24577,
+        "ppid": 24550,
+        "pgid": 24577,
+        "uid": 501,
+        "gid": 20,
+        "ruid": 501,
+        "rgid": 20,
+        "status": 2,
+        "startSeconds": 1796039394,
+        "startMicroseconds": 918787,
+        "comm": "swift-frontend",
+        "name": "swift-frontend",
+        "executable": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend"
+      },
+      "latest": {
+        "pid": 24577,
+        "ppid": 24550,
+        "pgid": 24577,
+        "uid": 501,
+        "gid": 20,
+        "ruid": 501,
+        "rgid": 20,
+        "status": 2,
+        "startSeconds": 1796039394,
+        "startMicroseconds": 918787,
+        "comm": "swift-driver",
+        "name": "swift-driver",
+        "executable": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver"
+      },
+      "depth": 1,
+      "parentWitness": {
+        "pid": 24550,
+        "ppid": 22399,
+        "pgid": 24550,
+        "uid": 501,
+        "gid": 20,
+        "ruid": 501,
+        "rgid": 20,
+        "status": 2,
+        "startSeconds": 1796039390,
+        "startMicroseconds": 488966,
+        "comm": "swift-package",
+        "name": "swift-package",
+        "executable": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package"
+      },
+      "parentWitnessAfter": {
+        "pid": 24550,
+        "ppid": 22399,
+        "pgid": 24550,
+        "uid": 501,
+        "gid": 20,
+        "ruid": 501,
+        "rgid": 20,
+        "status": 2,
+        "startSeconds": 1796039390,
+        "startMicroseconds": 488966,
+        "comm": "swift-package",
+        "name": "swift-package",
+        "executable": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package"
+      },
+      "closed": true,
+      "signals": [],
+      "firstObservedMonotonic": 1033.571427,
+      "closure": "PROC_PIDINFO_ESRCH_AND_KILL0_ESRCH"
+    }
+  ],
+  "auxiliaryXcode27_1Processes": {
+    "count": 7,
+    "allPositivelyClosed": true,
+    "notClaimedCompiler": true
+  },
+  "sdkPathVersionBuild": "NOT_RETAINED_REQUIRES_CURRENT_OBSERVATION",
+  "currentApplicationAcceptance": false
+}

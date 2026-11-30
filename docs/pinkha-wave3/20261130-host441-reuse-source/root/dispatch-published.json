@@ -1,0 +1,173 @@
+{
+  "source": {
+    "ref": "refs/heads/codex/chatgpt-wave3-companion-diagnostics-20261130",
+    "node_id": "REF_kwDOTTRem9oAPXJlZnMvaGVhZHMvY29kZXgvY2hhdGdwdC13YXZlMy1jb21wYW5pb24tZGlhZ25vc3RpY3MtMjAyNjExMzA",
+    "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/refs/heads/codex/chatgpt-wave3-companion-diagnostics-20261130",
+    "object": {
+      "sha": "56f06088a05dae88bc1a4dbc9fb691cde267cf51",
+      "type": "commit",
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/56f06088a05dae88bc1a4dbc9fb691cde267cf51"
+    }
+  },
+  "peer": {
+    "gitBlob": "20c3475920e4b70b8c923b864d49313749ff95ed",
+    "wholeBody": "{\n  \"boundaries\": {\n    \"ASTParses\": 0,\n    \"artifactReads\": 0,\n    \"candidateImports\": 0,\n    \"dispatches\": 0,\n    \"fullRootInverseRepeated\": false,\n    \"hostActions\": 0,\n    \"newRuntimeCredit\": false,\n    \"refMutations\": 0,\n    \"sourceEdits\": 0,\n    \"testsExecuted\": 0\n  },\n  \"concreteBlockers\": [],\n  \"directWholePrimaryEqualsLocal\": [\n    \"after/controller.py\",\n    \"after/helper.py\",\n    \"full-inverse.json\",\n    \"SOURCE-INDEX.json\",\n    \"HANDOFF.json\"\n  ],\n  \"findings\": [\n    {\n      \"area\": \"Original wrapper and archive ownership\",\n      \"finding\": \"Exact12837976-byte/ba72f71a support ZIP and its one expected current-native-cache hardlink must retain identical dev,inode,mode,UID,GID,nlink,size,mtime,ctime with nlink2. This exception is confined to that archive. Original file_identity and generic helper whole() keep single-link guards. Unchanged support_paths and exact metadataTool/source exporter checks remain mandatory.\"\n    },\n    {\n      \"area\": \"Two literal launcher members\",\n      \"finding\": \"Requires exactly one fixed-path wrapper and upstream archive member,each regular,unencrypted,0755 and at most1MiB. ZipFile.read checks CRC; whole installed bytes/SHA/mode must match. The wrapper must also equal its complete checked-in source. Both bodies are retained/rechecked; archive and source metadata/bytes must remain unchanged. Nothing is synthesized and failed441 launcher bytes receive no success credit.\"\n    },\n    {\n      \"area\": \"Finite authenticated transport\",\n      \"finding\": \"The outer original owner invokes the one restore helper with600s and the unchanged descendant monitor. The helper itself creates no children/tests. Four API GETs authenticate run,attempt2 job,artifact andZIP. Automatic redirects are disabled; at most one explicitly allowed HTTPS Actions storage request is token-free. Same-repository API headers retain the token only on api.github.com; storage capability queries are not written to receipts.\"\n    },\n    {\n      \"area\": \"Whole original artifact custody\",\n      \"finding\": \"Fresh owned paths refuse duplicates. Exact234618057-byte/c3d74f42 artifact must match immutable441/attempt2/job142022329360 and nonexpired metadata. Every449 entry is streamed through CRC/SHA under256MiB packed,512MiB expanded,128MiB per-member/retained,1MiB per-metadata-response and600s bounds. Paths/case/type/encryption are checked; all14 selected roles match exact pins and the complete inventory hash/272477227-byte expanded total is required.\"\n    },\n    {\n      \"area\": \"Separate failed aggregate and genuine Host199\",\n      \"finding\": \"Original42-command aggregate stays FAIL with its terminal exporter exit1 and literal wrapper-refusal log. Only preceding Host191+lifecycle7+relocatedCLI1 receives reused execution credit. Original Host command exit0,102 retained processes positively closed,2048 cumulative/512 unclosed limits,no eviction/reprobe/signals/failures remain exact. The new route does not claim to rerun these199 tests.\"\n    },\n    {\n      \"area\": \"Complete source/runtime/archive joins\",\n      \"finding\": \"Requires an exact direct441 child and separate complete predecessor. Original reader/validators authenticate all151 source inputs,current runtime,original case names/order/counts,the unchanged81951109-byte/a4437199 Host archive,28821 members,all404 SDK fingerprints and exact generated documents/modes. Generated audit sourceCommit remains441; new adoption receipts distinguish the current source/run while preserving all historical original bytes.\"\n    },\n    {\n      \"area\": \"Caller sequencing and pending work\",\n      \"finding\": \"Original19 native installs,slice/signing checks and exact wrapper admission precede the one transport. Genuine Host archive/metadata/docs are restored before the remaining original complete-native export. Original input rebinding remains separate. Current catalog/export,paired companion build/runtime and any App ABI result are pending; neither monitor nor resource/process limits expand.\"\n    }\n  ],\n  \"handoff\": \"594ffe0601e9ad89585b27490393f3bc0752d303\",\n  \"inverse\": {\n    \"bytes\": 145198,\n    \"gitBlob\": \"1095b53eb35cc6935141113ddd9ada47e53482a4\",\n    \"sha256\": \"c0f0d9fbeb7f2dd7701eeddf45b4630faf9b302eb260c873782752e10d430d4a\"\n  },\n  \"repository\": \"davidpovarsky/hanlin-ai\",\n  \"reviewedFunctionBodies\": {\n    \"completed_host_admission\": {\n      \"bytes\": 10902,\n      \"gitBlob\": \"4ccf49210d474ce83727b2c4ba14a1ae66161a0a\",\n      \"sha256\": \"76ac2a446d3a7db3d5c6ea373932a719e04ac939a67347d4b903d39c9b8dfa0c\"\n    },\n    \"completed_host_original\": {\n      \"bytes\": 200,\n      \"gitBlob\": \"5886b7b3cc446f75c54d3188c59e288633228e85\",\n      \"sha256\": \"6ec553ec3d42302505df64cc13ca182cafc6ee2dd3e08dd21bfa7eb4b6fe2c3d\"\n    },\n    \"completed_host_policy\": {\n      \"bytes\": 3833,\n      \"gitBlob\": \"69e8fd49d886cff6bf3ccbe2bd36b93c77b6cf85\",\n      \"sha256\": \"135b0eb49be6d715cd746c7a3ce2ed16bc93a275a8282013fa9e90556b3d279f\"\n    },\n    \"completed_host_root\": {\n      \"bytes\": 252,\n      \"gitBlob\": \"ecf3c4ab594a0bacba46b62a3c1a347c3cbce4a8\",\n      \"sha256\": \"7bf2f8db1e78b0b82b1393907e28e87a27272c72dd568a0fb3098b1e578b3c8e\"\n    },\n    \"join_completed_host_preparation_source\": {\n      \"bytes\": 1162,\n      \"gitBlob\": \"497ad79f85008790322ca03aed76670e9369aae9\",\n      \"sha256\": \"8b19e7711cde87be457c2a83319a730bd00feab97cab3111e5c4388aa6bbbb11\"\n    },\n    \"restore_completed_host_originals\": {\n      \"bytes\": 13980,\n      \"gitBlob\": \"cc96672a4686c1df240d38b3b998f22e29867dc0\",\n      \"sha256\": \"160223f9b505c5c2b9094c40a4c71ab44b2d29f6038a7cdf2995fb1b87c177aa\"\n    },\n    \"retain_original_nativescript_wrapper\": {\n      \"bytes\": 4684,\n      \"gitBlob\": \"5090a3b0ccbecab6bb857bddfa8bb6a6e49fb3b4\",\n      \"sha256\": \"609473717ca110177b161c5bcab6a1bcfe6e758f9ac6c30eb4a809a36a59af50\"\n    }\n  },\n  \"reviewer\": \"apple_release\",\n  \"schema\": \"hanlin-host441-finite-independent-peer-v1\",\n  \"scope\": \"Finite independent semantic review of NativeScript wrapper admission and completed441 Host reuse/transport. Root separately owns the full20-payload source/inverse and activation review.\",\n  \"sourceBodies\": {\n    \"controller.py\": {\n      \"bytes\": 182956,\n      \"gitBlob\": \"775bbf704235db3e650a2fee31171977086669bd\",\n      \"sha256\": \"8c7d84a4f4c7e58ae2b2d0e4f9773d23553d1e5d916d78f9563eae8e6c7ff69e\"\n    },\n    \"helper.py\": {\n      \"bytes\": 127872,\n      \"gitBlob\": \"0d5f7b151afc54f2d9e701c2100542b5813e9fe9\",\n      \"sha256\": \"569671d4863852712cbf8ad95a304d95510d105b36cf0b8557d3210c1f958033\"\n    }\n  },\n  \"sourceIndex\": \"e6984330e7f738815d8fa004f6eb6235ff3c42bc\",\n  \"status\": \"PASS_SOURCE_ONLY\",\n  \"unchangedOriginalGuardBodies\": {\n    \"file_identity\": {\n      \"bytes\": 1280,\n      \"gitBlob\": \"86570d2b22874ec14ae37f29031d428857d89ded\",\n      \"sha256\": \"4a27c56e967eb3d3c31c5d5fcb9ca9592575ceebc417f713d12343adc8d5fdb0\"\n    },\n    \"live\": {\n      \"bytes\": 233,\n      \"gitBlob\": \"41ab1fab838090959dc2eb5930a25d094ee32b45\",\n      \"sha256\": \"40f7c256f8d327113962ab17b5c2be17ade2f085dbcd764d9ed55918956a2032\"\n    },\n    \"metadata\": {\n      \"bytes\": 172,\n      \"gitBlob\": \"7ca76bf4bc02b900c285f9ce44cbf2f437f40dd8\",\n      \"sha256\": \"a6c5d4c618fcd039adf3bdc8bfc556cf5de53d80cf5b9cfef290efc4757223d8\"\n    },\n    \"physical\": {\n      \"bytes\": 195,\n      \"gitBlob\": \"ac40d15af15ba1e92858d2bb40f233113aa336c1\",\n      \"sha256\": \"9bdea805501bba9e4198b6effc795121377768d6ff6519e4c54ed4fbcb242d5b\"\n    },\n    \"whole\": {\n      \"bytes\": 1130,\n      \"gitBlob\": \"89c0dd316dfd2ae2e850f5156da6d545d1fbad8a\",\n      \"sha256\": \"f41881f7dfa906dcccdda59b8549e6b65649b306972c10567595e5ddfa9e8096\"\n    }\n  }\n}\n"
+  },
+  "controlSourceReview": {
+    "schema": "root-host56-single-dispatch-source-v1",
+    "original": {
+      "bytes": 9340,
+      "sha256": "d02f1e5d39b6a05f618b1c1b8c8cbfc1ea43a22bd750f73736e0b8280e2e6744",
+      "gitBlob": "69b62fddcfc6cf6d478c968b7c009908fbf476db"
+    },
+    "after": {
+      "bytes": 9357,
+      "sha256": "dd182bc5581a353acf5dd3f11623a2da77b44735386e24f916a662fc1fc1df45",
+      "gitBlob": "8a4b4edbf83e328cf696a197e84b05fffc581070"
+    },
+    "sourceCommit": "56f06088a05dae88bc1a4dbc9fb691cde267cf51",
+    "exactSplices": [
+      {
+        "offset": 6,
+        "beforeUTF8": "Dispatch reviewed Host441 once",
+        "afterUTF8": "Dispatch reviewed completed Host441 continuation once"
+      },
+      {
+        "offset": 88,
+        "beforeUTF8": "codex/chatgpt-wave3-dispatch-host441-20261130",
+        "afterUTF8": "codex/chatgpt-wave3-dispatch-host56-20261130"
+      },
+      {
+        "offset": 1364,
+        "beforeUTF8": "codex/chatgpt-wave3-dispatch-host441-20261130",
+        "afterUTF8": "codex/chatgpt-wave3-dispatch-host56-20261130"
+      },
+      {
+        "offset": 164,
+        "beforeUTF8": "dispatch-reviewed-host441.yml",
+        "afterUTF8": "dispatch-reviewed-host56.yml"
+      },
+      {
+        "offset": 265,
+        "beforeUTF8": "pinkha-wave3-reviewed-host441-dispatch",
+        "afterUTF8": "pinkha-wave3-reviewed-host56-dispatch"
+      },
+      {
+        "offset": 413,
+        "beforeUTF8": "441b0cb4ca01e4bbd4db477cb5ca9e68a514f868",
+        "afterUTF8": "56f06088a05dae88bc1a4dbc9fb691cde267cf51"
+      },
+      {
+        "offset": 1292,
+        "beforeUTF8": "441b0cb4ca01e4bbd4db477cb5ca9e68a514f868",
+        "afterUTF8": "56f06088a05dae88bc1a4dbc9fb691cde267cf51"
+      },
+      {
+        "offset": 4886,
+        "beforeUTF8": "pinkha-reviewed-host441-dispatch",
+        "afterUTF8": "pinkha-reviewed-host56-dispatch"
+      },
+      {
+        "offset": 7429,
+        "beforeUTF8": "already exists for Host441",
+        "afterUTF8": "already exists for Host56"
+      }
+    ],
+    "wholeInverse": true,
+    "policy": "Original4requests/40seconds/12CPU/512MiB/256MiBfree+memory/nochildren/nofilewrites/no redirects/oneMiB response whole",
+    "unchangedDeclarations": [
+      "require",
+      "expired",
+      "capacity",
+      "NoRedirect",
+      "current_source"
+    ],
+    "changedDeclaration": "api User-Agent literal only",
+    "inputs": "Whole original Host441 dispatch11 inputs preserved",
+    "workflowID": 419196373,
+    "actual": "NOT_RUN"
+  },
+  "primary": {
+    "sha": "cb453e66f9b9d936577b923e04d9e049e9e1c9e6",
+    "node_id": "C_kwDOTTRem9oAKGNiNDUzZTY2ZjliOWQ5MzY1NzdiOTIzZTA0ZDllMDQ5ZTllMWM5ZTY",
+    "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/cb453e66f9b9d936577b923e04d9e049e9e1c9e6",
+    "html_url": "https://github.com/davidpovarsky/hanlin-ai/commit/cb453e66f9b9d936577b923e04d9e049e9e1c9e6",
+    "author": {
+      "name": "davidpovarsky",
+      "email": "davidpovarski1@gmail.com",
+      "date": "2026-11-30T18:14:52Z"
+    },
+    "committer": {
+      "name": "davidpovarsky",
+      "email": "davidpovarski1@gmail.com",
+      "date": "2026-11-30T18:14:52Z"
+    },
+    "tree": {
+      "sha": "dab8351c4c5e873ca331df675e13bf5e403c3194",
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/dab8351c4c5e873ca331df675e13bf5e403c3194"
+    },
+    "message": "ci(hanlin): dispatch reviewed Host441 continuation once\n\nUse the original bounded4-request controller with unchanged inputs/resource/process constraints. Require the exact56f06088 source twice, reject an existing workflow run and dispatch only the reviewed pending companion continuation. No checkout, build or test executes in this control job.",
+    "parents": [
+      {
+        "sha": "56f06088a05dae88bc1a4dbc9fb691cde267cf51",
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/56f06088a05dae88bc1a4dbc9fb691cde267cf51",
+        "html_url": "https://github.com/davidpovarsky/hanlin-ai/commit/56f06088a05dae88bc1a4dbc9fb691cde267cf51"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "compare": {
+    "repository_full_name": "davidpovarsky/hanlin-ai",
+    "base": "56f06088a05dae88bc1a4dbc9fb691cde267cf51",
+    "head": "cb453e66f9b9d936577b923e04d9e049e9e1c9e6",
+    "status": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "total_commits": 1,
+    "too_large": null,
+    "base_commit": {
+      "sha": "56f06088a05dae88bc1a4dbc9fb691cde267cf51",
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/commits/56f06088a05dae88bc1a4dbc9fb691cde267cf51",
+      "html_url": "https://github.com/davidpovarsky/hanlin-ai/commit/56f06088a05dae88bc1a4dbc9fb691cde267cf51"
+    },
+    "merge_base_commit": {
+      "sha": "56f06088a05dae88bc1a4dbc9fb691cde267cf51",
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/commits/56f06088a05dae88bc1a4dbc9fb691cde267cf51",
+      "html_url": "https://github.com/davidpovarsky/hanlin-ai/commit/56f06088a05dae88bc1a4dbc9fb691cde267cf51"
+    },
+    "files": [
+      {
+        "filename": ".github/workflows/dispatch-reviewed-host56.yml",
+        "status": "added",
+        "additions": 174,
+        "deletions": 0,
+        "changes": 174,
+        "previous_filename": null
+      }
+    ]
+  },
+  "fullInverseTree": "63cdd8caa05a82425e4f3088986a7cce04c2d5e5",
+  "initial": {
+    "branch": "codex/chatgpt-wave3-dispatch-host56-20261130"
+  },
+  "publication": {
+    "success": true
+  },
+  "refReadback": {
+    "ref": "refs/heads/codex/chatgpt-wave3-dispatch-host56-20261130",
+    "node_id": "REF_kwDOTTRem9oAN3JlZnMvaGVhZHMvY29kZXgvY2hhdGdwdC13YXZlMy1kaXNwYXRjaC1ob3N0NTYtMjAyNjExMzA",
+    "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/refs/heads/codex/chatgpt-wave3-dispatch-host56-20261130",
+    "object": {
+      "sha": "cb453e66f9b9d936577b923e04d9e049e9e1c9e6",
+      "type": "commit",
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/cb453e66f9b9d936577b923e04d9e049e9e1c9e6"
+    }
+  },
+  "actualDispatch": "PENDING_ORIGINAL_CONTROL_RUN"
+}

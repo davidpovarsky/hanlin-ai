@@ -1,0 +1,15 @@
+✔ actual Arborist tree plans dependency phases, root project phases and skips unchanged build products (87.633583ms)
+✔ immutable package generations preserve old files, reject conflicting commits and retain published generations (42.552416ms)
+✔ root aliases expose the same physical legacy and published generation without mutating reads (20.155209ms)
+✔ competing commits through host root aliases preserve conflict rejection (9.233375ms)
+✔ reading a missing legacy host does not create directories or introduce a missing-path error (2.691667ms)
+✔ npm lifecycle environment retains user values and flattens RFC183 package metadata (5.814ms)
+✔ actual registry extraction and Arborist dependency hooks publish atomically and preserve unchanged builds (1275.552417ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2055.444041

@@ -1,0 +1,1520 @@
+#!/usr/bin/env python3
+"""Adopt the exact closed 5fa preparation without replaying completed acceptance.
+
+Original receipts, generated documents, Host metadata and archives keep their
+original source/run identities. This file emits a separate current adoption.
+The original Host and archive validators are imported whole, never replaced.
+"""
+import argparse
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import shutil
+import stat
+import sys
+import time
+import zipfile
+
+sys.dont_write_bytecode = True
+ROOT = Path(__file__).resolve().parents[2]
+SPEC = ROOT / "Scripts/ProductSplit/sdk_mini_composition_inputs.json"
+ORIGIN_NAME = "preparation-original-46312010544"
+STATUS = "REUSED_VERIFIED_CURRENT_PREPARATION"
+IDENTITY_KEYS = ("bytes", "sha256", "gitBlob", "mode")
+
+
+def require(value, message):
+    if not value:
+        raise ValueError(message)
+
+
+def live():
+    require(time.time() < float(os.environ["COMPOSITION_ROUTE_STARTED_UNIX"]) + 12480,
+            "Original finite job deadline expired")
+    require(shutil.disk_usage(ROOT).free >= 1024**3, "Original 1GiB live floor")
+
+
+def physical(path):
+    path = Path(path).absolute()
+    require(path.resolve(strict=False) == path and not path.is_symlink(),
+            "A preparation proof path is aliased")
+    return path
+
+
+def stable(value):
+    return tuple(getattr(value, "st_" + key) for key in
+                 ("dev", "ino", "size", "mtime_ns", "ctime_ns", "mode", "uid", "gid", "nlink"))
+
+
+def whole(path, maximum=128 * 1024**2, *, system_tool=False):
+    path = physical(path)
+    descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+    try:
+        before = os.fstat(descriptor)
+        require(stat.S_ISREG(before.st_mode)
+                and (before.st_uid == os.geteuid() or
+                     (system_tool and path in (Path("/usr/bin/swiftc"), Path(sys.executable).resolve(strict=True)) and before.st_uid == 0))
+                and before.st_nlink == 1 and 0 <= before.st_size <= maximum,
+                "Bounded owned regular original required")
+        digest, count = hashlib.sha256(), 0
+        while True:
+            live()
+            part = os.read(descriptor, 1024**2)
+            if not part:
+                break
+            count += len(part)
+            require(count <= before.st_size, "Original grew during read")
+            digest.update(part)
+        require(count == before.st_size and stable(before) == stable(os.fstat(descriptor)),
+                "Original changed during read")
+        return {"bytes": count, "sha256": digest.hexdigest()}
+    finally:
+        os.close(descriptor)
+
+
+def system_compiler_metadata(value):
+    return {key: getattr(value, "st_" + key) for key in
+            ("dev", "ino", "size", "mtime_ns", "ctime_ns", "mode", "uid", "gid", "nlink")}
+
+
+def require_system_compiler_metadata(value):
+    require(stat.S_ISREG(value["mode"]), "The fixed system compiler must be regular")
+    require(value["uid"] == 0, "The fixed system compiler must be root-owned")
+    require(value["nlink"] > 0, "The fixed system compiler must have a positive link count")
+    require(value["size"] == 200560 and value["size"] <= 1024**2,
+            "The fixed system compiler must retain its exact original bounded size")
+
+
+def system_compiler_identity(*, observe=False):
+    """Only this fixed Apple tool may have multiple stable hard links."""
+    live()
+    path = Path("/usr/bin/swiftc")
+    initial = path.lstat()
+    resolved = path.resolve(strict=True)
+    observation = {"path": str(path), "resolvedPath": str(resolved),
+        "metadata": system_compiler_metadata(initial), "currentEUID": os.geteuid(),
+        "platform": sys.platform, "architecture": os.uname().machine,
+        "developerDirectory": os.environ.get("DEVELOPER_DIR")}
+    if observe:
+        print(json.dumps({"fixedSystemCompilerObservation": observation}, sort_keys=True), flush=True)
+    require(observation["platform"] == "darwin" and observation["architecture"] == "arm64"
+            and observation["developerDirectory"] ==
+                "/Applications/Xcode_27.2.app/Contents/Developer",
+            "The exact original Apple arm64/Xcode selection is required")
+    require(resolved == path and not stat.S_ISLNK(initial.st_mode),
+            "The fixed system compiler must not be aliased or symbolic")
+    require_system_compiler_metadata(observation["metadata"])
+    descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+    try:
+        before = os.fstat(descriptor)
+        require(stable(initial) == stable(before),
+                "The fixed system compiler changed before its no-follow open")
+        require_system_compiler_metadata(system_compiler_metadata(before))
+        count, digest = 0, hashlib.sha256()
+        while True:
+            live()
+            part = os.read(descriptor, 64 * 1024)
+            if not part:
+                break
+            count += len(part)
+            require(count <= 200560, "The fixed system compiler grew during read")
+            digest.update(part)
+        after = os.fstat(descriptor)
+        path_after = path.lstat()
+        require(stable(initial) == stable(before) == stable(after) == stable(path_after),
+                "The fixed system compiler metadata changed during read")
+        identity = {"bytes": count, "sha256": digest.hexdigest()}
+        require(identity == {"bytes": 200560,
+            "sha256": "34129c71a01a74f7f3b2443521519b2e5447553fa187f5fcafaaf8c42cc192e2"},
+            "The fixed system compiler differs from the whole original Apple tool")
+        return {"schemaVersion": 1, "status": "VERIFIED_FIXED_SYSTEM_COMPILER",
+            **observation, "openedBefore": system_compiler_metadata(before),
+            "openedAfter": system_compiler_metadata(after),
+            "pathAfter": system_compiler_metadata(path_after), "identity": identity,
+            "genericOwnedFilePolicyChanged": False}
+    finally:
+        os.close(descriptor)
+
+
+def exact_merged_swift_version(current, stdout, stderr, reported):
+    require(all(isinstance(body, bytes) for body in (current, stdout, stderr)),
+            "Whole original and current Swift streams are required")
+    require(current == stderr + stdout and stdout.decode("utf-8").strip() == reported,
+            "Fresh Swift output must equal the exact original stderr followed by stdout")
+    return {"bytes": len(current), "sha256": hashlib.sha256(current).hexdigest(),
+        "originalStdout": {"bytes": len(stdout), "sha256": hashlib.sha256(stdout).hexdigest()},
+        "originalStderr": {"bytes": len(stderr), "sha256": hashlib.sha256(stderr).hexdigest()},
+        "comparison": "Exact original stderr + stdout bytes; no current-stream normalization"}
+
+
+def checked(path, pin, maximum=128 * 1024**2):
+    require(whole(path, maximum) == {key: pin[key] for key in ("bytes", "sha256")},
+            "Whole original differs: " + str(path))
+    body = Path(path).read_bytes()
+    require(len(body) == pin["bytes"] and hashlib.sha256(body).hexdigest() == pin["sha256"],
+            "Returned original bytes differ from the authenticated body")
+    return body
+
+
+def ref(path, maximum=128 * 1024**2):
+    return {"path": str(physical(path)), **whole(path, maximum)}
+
+
+def create(path, body, permissions=0o644):
+    path = physical(path)
+    require(not path.exists(), "Create-only proof already exists")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    physical(path.parent)
+    with path.open("xb") as output:
+        output.write(body)
+        output.flush()
+        os.fsync(output.fileno())
+        os.fchmod(output.fileno(), permissions)
+    require(whole(path, max(len(body), 1)) ==
+            {"bytes": len(body), "sha256": hashlib.sha256(body).hexdigest()},
+            "Created whole proof differs")
+
+
+def dump(path, value):
+    create(path, (json.dumps(value, sort_keys=True, indent=2) + "\n").encode())
+    return ref(path)
+
+
+def configuration():
+    value = json.loads(checked(SPEC, ref(SPEC, 4 * 1024**2), 4 * 1024**2))
+    cfg = value["preparationEvidenceReuse"]
+    require(value["ready"] is True and cfg["status"] == "EXACT_ORIGINAL_EVIDENCE_BOUND"
+            and cfg["origin"]["runID"] == "46312010544"
+            and cfg["origin"]["runAttempt"] == "1"
+            and cfg["origin"]["jobID"] == 141500298979
+            and cfg["origin"]["sourceCommit"] == "5fa883b7437fb05fbea843b26322c1a37872fa89"
+            and cfg["origin"]["sourceTree"] == "5a61e90a0f796bdf689f38d9bc2aaa117ab899fd"
+            and cfg["origin"]["overall"] == "FAIL"
+            and cfg["origin"]["lifetime"] == "NOT_RUN",
+            "The exact failed-run/successful-preparation origin is not active")
+    correction = cfg["systemCompilerCorrection"]
+    require(correction["origin"] == {"repository": "davidpovarsky/hanlin-ai",
+                "runID": "46323228453", "runAttempt": "1", "jobID": 141535960713,
+                "sourceCommit": "b77a1aad9e32be4449095cd1cdda1be586db2792",
+                "sourceTree": "4f32a07302df67c486b2316678a04569c8da615a",
+                "immediateParent": cfg["origin"]["sourceCommit"],
+                "overall": "FAIL", "lifetime": "NOT_RUN", "paired": "NOT_RUN"}
+            and correction["status"] == "SOURCE_CORRECTION_ACTUAL_SYSTEM_METADATA_PENDING"
+            and correction["compiler"] == {"path": "/usr/bin/swiftc", "bytes": 200560,
+                "sha256": "34129c71a01a74f7f3b2443521519b2e5447553fa187f5fcafaaf8c42cc192e2"}
+            and correction["testSource"]["path"] ==
+                "Scripts/Runtime/Tests/test_current_preparation_reuse.py"
+            and set(correction["testedDefinitions"]) == {"require", "join_prepared_source"},
+            "The exact b77 failure, original compiler and accepted lineage method are required")
+    shared_assistant_source_selection(value)
+    if "hostRefresh" in cfg:
+        host_refresh_policy(value)
+    return value, cfg
+
+
+def origin_root():
+    evidence = physical(Path(os.environ["SPLIT_EVIDENCE"]))
+    require(evidence == ROOT / "build/app-split-evidence", "Fixed composition evidence role required")
+    return evidence / ORIGIN_NAME
+
+
+def original_path(name):
+    parts = PurePosixPath(name)
+    require(not parts.is_absolute() and str(parts) == name and
+            all(part not in ("", ".", "..") for part in parts.parts),
+            "Invalid original relative role")
+    return physical(origin_root() / name)
+
+
+def original_json(name, cfg):
+    return json.loads(checked(original_path(name), cfg["originalMemberPins"][name]))
+
+
+def extract(archive_path, destination, cfg, original, owner):
+    """Whole outer ZIP authentication precedes any bounded create-only extraction."""
+    require(physical(destination) == origin_root() and not destination.exists(),
+            "Fresh fixed original-custody root required")
+    pin = cfg["artifact"]
+    require(original.record(archive_path)["bytes"] == pin["bytes"]
+            and original.digest(archive_path) == pin["sha256"]
+            and pin["bytes"] == 157454028,
+            "Exact original 5fa artifact required")
+    before = stable(archive_path.stat())
+    inventory, names, folded = [], {}, set()
+    with zipfile.ZipFile(archive_path) as archive:
+        infos = archive.infolist()
+        require(len(infos) == pin["inventory"]["members"] == 313, "Exact original ZIP count differs")
+        total = 0
+        for item in infos:
+            owner.live()
+            name = item.filename
+            path = PurePosixPath(name)
+            require(name and not path.is_absolute() and "\\" not in name
+                    and str(path) == name.rstrip("/")
+                    and all(part not in ("", ".", "..") for part in name.rstrip("/").split("/"))
+                    and name not in names and name.casefold() not in folded
+                    and not item.flag_bits & 1,
+                    "Original ZIP path, case, duplicate or encryption refusal")
+            mode = item.external_attr >> 16
+            require(stat.S_IFMT(mode) in (0, stat.S_IFREG, stat.S_IFDIR)
+                    and (not item.is_dir() or item.file_size == 0)
+                    and 0 <= item.file_size <= 128 * 1024**2,
+                    "Original ZIP type/member bound differs")
+            total += item.file_size
+            names[name] = item
+            folded.add(name.casefold())
+            inventory.append({"name": name, "bytes": item.file_size,
+                "compressedBytes": item.compress_size, "CRC": item.CRC,
+                "externalAttr": item.external_attr, "flags": item.flag_bits})
+        require(total == pin["inventory"]["uncompressedBytes"] == 185180493
+                and hashlib.sha256(json.dumps(inventory, sort_keys=True,
+                    separators=(",", ":")).encode()).hexdigest() == pin["inventory"]["sha256"]
+                and set(cfg["originalMemberPins"]).issubset(names),
+                "Complete original ZIP inventory or selected custody differs")
+        destination.mkdir(mode=0o700)
+        observed = []
+        for item in infos:
+            owner.live()
+            path = physical(destination / item.filename)
+            if item.is_dir():
+                path.mkdir(parents=True, exist_ok=True)
+                continue
+            path.parent.mkdir(parents=True, exist_ok=True)
+            physical(path.parent)
+            count, digest = 0, hashlib.sha256()
+            with archive.open(item) as source, path.open("xb") as output:
+                while True:
+                    owner.live()
+                    part = source.read(1024**2)
+                    if not part:
+                        break
+                    count += len(part)
+                    require(count <= item.file_size, "Original ZIP member grew")
+                    digest.update(part)
+                    output.write(part)
+                output.flush()
+                os.fsync(output.fileno())
+                os.fchmod(output.fileno(), ((item.external_attr >> 16) & 0o777) or 0o644)
+            require(count == item.file_size, "Original ZIP member incomplete")
+            row = {"path": item.filename, "bytes": count, "sha256": digest.hexdigest(),
+                   "externalAttr": item.external_attr, "CRC": item.CRC}
+            if item.filename in cfg["originalMemberPins"]:
+                require({key: row[key] for key in ("bytes", "sha256")} ==
+                        cfg["originalMemberPins"][item.filename], "Named original body differs")
+            require(whole(path) == {key: row[key] for key in ("bytes", "sha256")},
+                    "Whole extracted original readback differs")
+            observed.append(row)
+    require(stable(archive_path.stat()) == before and original.digest(archive_path) == pin["sha256"],
+            "Original ZIP changed during extraction")
+    return original.json_put(destination.parent / "composition-predecessor-original-custody.json",
+        {"schemaVersion": 1, "artifact": original.record(archive_path),
+         "origin": cfg["origin"], "inventory": inventory, "originals": observed,
+         "historicalEvidenceRewritten": False, "testsExecutedHere": 0})
+
+
+def closed(value, status, count):
+    require(value["status"] == status and value["allKnownGroupsClosed"] is True
+            and len(value["commands"]) == value["directOwnerCalls"] == count
+            and value["failure"] is None
+            and all(row["closed"] is True and row["exitCode"] == 0 and row["signals"] == []
+                    for row in value["commands"]), "Original command closure/status differs")
+
+
+def join_prepared_source(current, historical, value, head):
+    cfg = value["preparationEvidenceReuse"]
+    require(historical == cfg["source"]
+            and historical["commit"] == cfg["origin"]["sourceCommit"]
+            and historical["tree"] == cfg["origin"]["sourceTree"]
+            and historical["parent"] == value["failedSDKAdmissionCommit"],
+            "Literal original immediate parent must remain e77, not sourceBaseCommit")
+    require(current["commit"] == head and current["parent"] == cfg["origin"]["sourceCommit"]
+            and current["failedLifetimeTree"] == cfg["origin"]["sourceTree"]
+            and current["failedSDKAdmissionCommit"] == historical["parent"]
+            and current["failedSDKAdmissionTree"] == historical["failedSDKAdmissionTree"],
+            "Current preparation must be the explicit direct child of original 5fa")
+    for key in ("sourceBaseCommit", "sourceBaseTree", "shippingCommit", "shippingTree",
+                "shippingParents", "sourceBaseParents", "currentLifetimeCommit", "currentLifetimeTree",
+                "pr23Commit", "pr23Tree", "previousRouteCommit", "previousRouteTree",
+                "schemaRouteCommit", "schemaRouteTree", "failedRegressionCommit", "failedRegressionTree",
+                "failedPreparationCommit", "failedPreparationTree"):
+        require(current[key] == historical[key], "Current preparation source lineage changed: " + key)
+    require(current["sourceBaseCommit"] == value["sourceBaseCommit"]
+            and current["sourceBaseTree"] == value["sourceBaseTree"]
+            and current["shippingCommit"] == value["shippingCommit"]
+            and current["shippingTree"] == value["shippingTree"],
+            "Source baseline and shipping identities must be compared as separate fields")
+
+
+def shared_assistant_correction(cfg):
+    """Only the exact reviewed two-file relocation is a production-source exception."""
+    correction = cfg["sharedAssistantSourceCorrection"]
+    expected_rows = [{'path': 'AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift', 'mode': '100644', 'before': {'bytes': 209116, 'sha256': '5f8d71fabf29931c32388e568d8e37fd18d75b116f3bd32a9b43eba406a0c3e4', 'gitBlob': 'bba88dc040c1bfc3f985d254498613b7022a00c6'}, 'after': {'bytes': 213014, 'sha256': '62b284f1c6d9b84b9b98c18847bd3d05c7e45d7f8ba530bb3d37822dc3aa1721', 'gitBlob': '5717997a9793d9df6932150cc7bfbb668cc54281'}}, {'path': 'AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppAssistantToolRuntime.swift', 'mode': '100644', 'before': {'bytes': 10419, 'sha256': 'cb4a6ecf79ab1e81c03fba9afe10ec30e34728ac48211e82c3b4636087d87fc5', 'gitBlob': 'acd0495840cf9ca31e05328c92cb2b2cb6a9988e'}, 'after': {'bytes': 7319, 'sha256': '7359d507bb7d2f211da8f95a1cc72726f45fa9f595443ce7120d50596ee26334', 'gitBlob': '64533f81f8fb24d4b273eb8860852defb0f20661'}}]
+    require(correction["schema"] == "hanlin-companion-shared-validator-source-correction-v1"
+            and correction["status"] == "EXACT_TWO_SOURCE_VALIDATOR_RELOCATION_ONLY"
+            and correction["source"] == {
+                "commit": "19a2914573ae281f2cb41510abd78e4543d63734",
+                "tree": "3b9d810aa94619e679911d0cf54eee212a8d1ec5",
+                "parent": "4f1be30b4ee52e1d7836eea87464cf082382a4bf"}
+            and correction["rows"] == expected_rows
+            and correction["originalOutsideSourceRows"] == {'count': 842, 'canonicalFormat': 'UTF8_JSON_SORTED_KEYS_COMPACT_NO_NEWLINE', 'bytes': 186145, 'sha256': '2f35f14fe31d5e660264d23115faa3e7413da9cf724d0f4e219486a8b43168b5', 'gitBlob': '624fe123a5b0923738181b8368f68bbb30016255'},
+            "The exact failed19a parent and two whole validator-relocation bodies are required")
+    return correction
+
+
+def shared_assistant_source_selection(value):
+    """Retain all 842 original outside rows, except exactly the two declared bodies."""
+    correction = shared_assistant_correction(value["preparationEvidenceReuse"])
+    selected = value["outsideSourceRows"]
+    require(len(selected) == len({row["path"] for row in selected}) == 842,
+            "Complete original outside-source membership is required")
+    restored = [dict(row) for row in selected]
+    by_path = {row["path"]: row for row in restored}
+    for delta in correction["rows"]:
+        require(delta["path"] in by_path and delta["path"] not in
+                    {row["path"] for row in value["sharedSourceRows"]},
+                "Validator relocation must remain outside the imported 1025 SDK rows")
+        row = by_path[delta["path"]]
+        require(row["mode"] == delta["mode"]
+                and all(row[key] == delta["after"][key] for key in ("bytes", "gitBlob"))
+                and ("sha256" not in row or row["sha256"] == delta["after"]["sha256"]),
+                "A selected validator body differs from its whole reviewed afterimage")
+        for key in ("bytes", "gitBlob", "sha256"):
+            if key in row:
+                row[key] = delta["before"][key]
+    raw = json.dumps(restored, ensure_ascii=False, sort_keys=True,
+                     separators=(",", ":")).encode("utf-8")
+    pin = correction["originalOutsideSourceRows"]
+    require(len(raw) == pin["bytes"] and hashlib.sha256(raw).hexdigest() == pin["sha256"]
+            and hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == pin["gitBlob"],
+            "An outside row, attribution, mode or source changed beyond the exact two-body relocation")
+    return {"status": "EXACT_840_UNCHANGED_OUTSIDE_ROWS_PLUS_TWO_VALIDATOR_RELOCATIONS",
+            "originalOutsideSourceRows": pin, "rows": correction["rows"],
+            "sharedSDKRowsAlteredByThisCorrection": 0}
+
+
+def join_shared_assistant_preparation_source(current, historical, value, head):
+    """Keep failed19a literal while admitting only its exact direct source correction."""
+    shared_assistant_source_selection(value)
+    correction = shared_assistant_correction(value["preparationEvidenceReuse"])
+    base = value["companionContinuation"]["source"]
+    previous = current["sharedAssistantPredecessor"]
+    expected = {**base, **correction["source"], "companionPredecessor": base}
+    require(previous == expected and "sharedAssistantPredecessor" not in previous,
+            "The whole failed19a source record differs")
+    join_companion_preparation_source(previous, historical, value, previous["commit"])
+    require(set(current) == set(previous) | {"sharedAssistantPredecessor"}
+            and current["commit"] == head and current["commit"] != previous["commit"]
+            and re.fullmatch(r"[0-9a-f]{40}", current["tree"])
+            and current["parent"] == previous["commit"],
+            "The validator correction must be the explicit direct child of failed19a")
+    for key in set(previous) - {"commit", "tree", "parent"}:
+        require(current[key] == previous[key], "A shared-validator source baseline changed: " + key)
+
+
+def compare_census(current, predecessor, cfg, *, generated_documents=None):
+    allowed = set(cfg["continuationSourcePaths"])
+    require(len(allowed) == 10 and set(predecessor["rows"]).issubset(current["rows"])
+            and set(current["rows"]) - set(predecessor["rows"]) ==
+                {"Scripts/Runtime/current_preparation_reuse.py",
+                 "Scripts/Runtime/Tests/test_current_preparation_reuse.py",
+                 "Scripts/Runtime/Tests/test_system_compiler_admission.py",
+                 "Scripts/Runtime/lifetime_unmodified_reuse.py", "Scripts/ProductSplit/query_isolation_route_observed.py",
+                 "Scripts/ProductSplit/LifetimeDiagnostic/darwin_owned_processes.py"},
+            "Complete physical source membership differs beyond the six reviewed control additions")
+    fixture = {**cfg["fixtureStartupCorrection"]["fixture"],
+               "after": cfg["fixtureFamilyCorrection"]["fixture"]["after"]}
+    require(fixture["path"] not in allowed
+            and fixture["path"] in predecessor["rows"] and fixture["path"] in current["rows"],
+            "The test fixture is a distinct source change, not a control-path exception")
+    require({key: predecessor["rows"][fixture["path"]][key] for key in IDENTITY_KEYS} ==
+                {**fixture["before"], "mode": fixture["mode"]}
+            and {key: current["rows"][fixture["path"]][key] for key in IDENTITY_KEYS} ==
+                {**fixture["after"], "mode": fixture["mode"]},
+            "Only the exact whole family-corrected fixture replacement is permitted")
+    diagnostic = cfg["pairedProcessDiagnosticCorrection"]["runner"]
+    require(diagnostic["path"] == "Scripts/ProductSplit/run_paired_acceptance.py"
+            and diagnostic["mode"] == "100644" and diagnostic["path"] not in allowed
+            and diagnostic["before"] == {"bytes": 123158,
+                "sha256": "d13dd6305374a9bfa585d5eaabdbee6ab48c64a4dee708d1b233a83b70dded95",
+                "gitBlob": "cc704a7cee2302a15ef3b0b00824dddceec9fdf2"}
+            and {key: predecessor["rows"][diagnostic["path"]][key] for key in IDENTITY_KEYS} ==
+                {**diagnostic["before"], "mode": diagnostic["mode"]}
+            and {key: current["rows"][diagnostic["path"]][key] for key in IDENTITY_KEYS} ==
+                {**diagnostic["after"], "mode": diagnostic["mode"]},
+            "Only the exact diagnostic-only paired runner replacement is permitted")
+    source_correction = shared_assistant_correction(cfg)
+    relocated = {row["path"]: row for row in source_correction["rows"]}
+    require(not set(relocated).intersection(allowed | {fixture["path"], diagnostic["path"]}),
+            "Production validator relocation is distinct from all control and fixture exceptions")
+    for name, delta in relocated.items():
+        require(name in predecessor["rows"] and name in current["rows"]
+                and {key: predecessor["rows"][name][key] for key in IDENTITY_KEYS} ==
+                    {**delta["before"], "mode": delta["mode"]}
+                and {key: current["rows"][name][key] for key in IDENTITY_KEYS} ==
+                    {**delta["after"], "mode": delta["mode"]},
+                "The physical shared validator relocation differs: " + name)
+    generated = generated_documents or {}
+    if generated:
+        require("hostRefresh" in cfg and set(generated) == {
+            "docs/miniapp-sdk/source-inventory.json", "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+            "docs/miniapp-sdk/extension-reachability.json", "docs/miniapp-sdk/extension-reachability.md"},
+            "Only four actual original fresh-Host documentation outputs may differ")
+        for name, pin in generated.items():
+            require(set(pin) == set(IDENTITY_KEYS)
+                    and {key: predecessor["rows"][name][key] for key in IDENTITY_KEYS} == cfg["generatedSourceOutputs"][name]
+                    and {key: current["rows"][name][key] for key in IDENTITY_KEYS} == pin
+                    and pin["mode"] == cfg["generatedSourceOutputs"][name]["mode"],
+                    "Both whole original/current generated documentation rows must join")
+    unchanged = []
+    for name, row in predecessor["rows"].items():
+        if name not in allowed and name not in (fixture["path"], diagnostic["path"]) and name not in relocated and name not in generated:
+            require({key: current["rows"][name][key] for key in IDENTITY_KEYS} ==
+                    {key: row[key] for key in IDENTITY_KEYS},
+                    "A preparation input/output changed: " + name)
+            unchanged.append(name)
+    for key in ("sourceBaseCommit", "sourceBaseTree", "shippingCommit", "shippingTree"):
+        require(current[key] == predecessor[key], "Current complete source census baseline differs")
+    result = {"unchangedPaths": unchanged, "reviewedControlPaths": sorted(allowed),
+            "processDiagnosticDifference": diagnostic,
+            "sharedAssistantSourceDifference": source_correction["rows"],
+            "testFixtureDifference": {"path": fixture["path"], "before": fixture["before"],
+                                      "after": fixture["after"], "mode": fixture["mode"]},
+            "predecessorCount": predecessor["count"], "currentCount": current["count"]}
+    if generated:
+        result["originalGeneratedDocumentationDifferences"] = [
+            {"path": name, "before": cfg["generatedSourceOutputs"][name], "after": generated[name]}
+            for name in sorted(generated)]
+    return result
+
+
+def join_current_preparation_source(current, historical, value, head):
+    """Keep the actual b77 parent and its actual 5fa parent as distinct records."""
+    correction = value["preparationEvidenceReuse"]["systemCompilerCorrection"]
+    previous = current["preparationPredecessor"]
+    require(previous == correction["source"]
+            and previous["commit"] == value["failedCurrentAdmissionCommit"] ==
+                "b77a1aad9e32be4449095cd1cdda1be586db2792"
+            and previous["tree"] == value["failedCurrentAdmissionTree"] ==
+                "4f32a07302df67c486b2316678a04569c8da615a",
+            "The exact failed b77 preparation predecessor is required")
+    join_prepared_source(previous, historical, value, previous["commit"])
+    require(set(current) == set(previous) | {"preparationPredecessor"}
+            and current["commit"] == head and current["commit"] != previous["commit"]
+            and re.fullmatch(r"[0-9a-f]{40}", current["tree"])
+            and current["parent"] == previous["commit"],
+            "Current preparation must be the explicit direct child of b77")
+    for key in set(previous) - {"commit", "tree", "parent"}:
+        require(current[key] == previous[key], "A current preparation baseline changed: " + key)
+
+
+def fixture_source_selection(value):
+    """Admit one exact test fixture; preserve the other 1,024 repository rows."""
+    cfg = value["preparationEvidenceReuse"]["fixtureStartupCorrection"]
+    fixture = cfg["fixture"]
+    require(fixture["path"] ==
+                "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinScriptWidgetExecutionLifetimeTests.swift"
+            and fixture["mode"] == "100644"
+            and fixture["before"] == {"bytes": 21405,
+                "sha256": "a0ca823c19d3a748e7b49b6ab4970f3a00857e061897aba4d0a2332c5d58096b",
+                "gitBlob": "452f09f4218ca93ac9ae171ff63a94fb7506f56b"}
+            and fixture["after"] == {"bytes": 21658,
+                "sha256": "3b7ed67db03e0bb94feeacef0a2e0cee7f54916ea16f7236495ca14c8f279954",
+                "gitBlob": "e9f4db13c30d165bd6d7dfe37e7ff4594586d9ff"},
+            "Only the reviewed no-DNS loopback fixture successor is allowed")
+    family = value["preparationEvidenceReuse"]["fixtureFamilyCorrection"]["fixture"]
+    require(family == {"path": fixture["path"], "mode": fixture["mode"],
+                "before": fixture["after"],
+                "after": {"bytes": 21870,
+                    "sha256": "8a88b472aabaf0b7f29a024733f632a0a58497d2c4c6f82c44bea6ef0eb5037c",
+                    "gitBlob": "7f0dfe0752bd86acb5286c75bcfd3df2cb2e2b06"},
+                "compiledFamily": "systemLarge"},
+            "Only the exact compiled-family fixture successor is allowed")
+    rows = value["sharedSourceRows"]
+    names = [row["path"] for row in rows]
+    require(len(rows) == len(set(names)) == cfg["originalSharedRows"]["count"] == 1025,
+            "The complete original shared SDK membership is required")
+    index = names.index(fixture["path"])
+    before = fixture["beforeSelection"]
+    require(before["path"] == fixture["path"] and before["mode"] == fixture["mode"]
+            and {key: before[key] for key in ("bytes", "sha256", "gitBlob")} == fixture["before"]
+            and rows[index] == {**before, **family["after"]},
+            "The selected test row differs beyond its exact whole source replacement")
+    restored = list(rows)
+    restored[index] = before
+    canonical = json.dumps(restored, sort_keys=True, separators=(",", ":"),
+                           ensure_ascii=False).encode("utf-8")
+    pin = cfg["originalSharedRows"]
+    require(pin["specGitBlob"] == "f5c7d01ff731c11a5fa86a2a9718b5a0ca17dc16"
+            and len(canonical) == pin["bytes"] == 202593
+            and hashlib.sha256(canonical).hexdigest() == pin["sha256"] ==
+                "a07a78ed148cf1261d2d2883e30858ccd95761fd7fd40a38683e5ee75001982c",
+            "A second shared SDK row or original source attribution changed")
+    return {"files": 1025, "unchangedRepositoryRows": 1024,
+        "changedRepositoryRows": 1, "changedPath": fixture["path"],
+        "before": {**fixture["before"], "mode": fixture["mode"]},
+        "after": {**family["after"], "mode": fixture["mode"]},
+        "previousSelected": {**fixture["after"], "mode": fixture["mode"]},
+        "compiledFamily": family["compiledFamily"],
+        "originalSharedRows": pin, "productionAndResourceDifferences": [],
+        "full1025EqualityClaimed": False}
+
+
+def join_fixture_preparation_source(current, historical, value, head):
+    """Keep 63bc, b77 and 5fa as distinct immutable generations."""
+    cfg = value["preparationEvidenceReuse"]["fixtureStartupCorrection"]
+    previous = current["fixturePredecessor"]
+    require(previous == cfg["source"]
+            and previous["commit"] == value["failedFixtureStartupCommit"] ==
+                "63bc8aa918cae7bf3ec0b6d2e6a868564afe39e5"
+            and previous["tree"] == value["failedFixtureStartupTree"] ==
+                "b75653d21286bcaa4c854927894b1fc69945f0c7",
+            "The exact failed 63bc fixture predecessor is required")
+    join_current_preparation_source(previous, historical, value, previous["commit"])
+    require(set(current) == set(previous) | {"fixturePredecessor"}
+            and current["commit"] == head and current["commit"] != previous["commit"]
+            and re.fullmatch(r"[0-9a-f]{40}", current["tree"])
+            and current["parent"] == previous["commit"],
+            "Current preparation must be the explicit direct child of 63bc")
+    for key in set(previous) - {"commit", "tree", "parent"}:
+        require(current[key] == previous[key], "A fixture continuation baseline changed: " + key)
+    fixture_source_selection(value)
+
+
+def join_family_preparation_source(current, historical, value, head):
+    """Keep aa992's one-pass/four-fail fixture run separate from its current child."""
+    cfg = value["preparationEvidenceReuse"]["fixtureFamilyCorrection"]
+    previous = current["familyPredecessor"]
+    require(previous == cfg["source"]
+            and previous["commit"] == value["failedFixtureFamilyCommit"] ==
+                "aa992d9685af97c45ab15891eed3f6ea3d17293a"
+            and previous["tree"] == value["failedFixtureFamilyTree"] ==
+                "de81f1ca3f00653607129fdce34175b1f85f4275",
+            "The exact failed aa992 family-fixture predecessor is required")
+    join_fixture_preparation_source(previous, historical, value, previous["commit"])
+    require(set(current) == set(previous) | {"familyPredecessor"}
+            and current["commit"] == head and current["commit"] != previous["commit"]
+            and re.fullmatch(r"[0-9a-f]{40}", current["tree"])
+            and current["parent"] == previous["commit"],
+            "Current preparation must be the explicit direct child of aa992")
+    for key in set(previous) - {"commit", "tree", "parent"}:
+        require(current[key] == previous[key], "A family continuation baseline changed: " + key)
+
+
+def join_companion_preparation_source(current, historical, value, head):
+    """Preserve failed4f and accepted003c as separate sources, not interchangeable heads."""
+    if "hostRefreshPredecessor" in current:
+        join_host_refresh_preparation_source(current, historical, value, head)
+        return
+    if "sharedAssistantPredecessor" in current:
+        join_shared_assistant_preparation_source(current, historical, value, head)
+        return
+    previous = current["companionPredecessor"]
+    require(previous == value["companionContinuation"]["source"]
+            and previous["commit"] == "4f1be30b4ee52e1d7836eea87464cf082382a4bf"
+            and previous["tree"] == "f687db1e43d11a1fcdbff7a527b7c4ee0e8f30cf",
+            "The exact composed4f source predecessor is required")
+    join_family_preparation_source(previous, historical, value, previous["commit"])
+    require(set(current) == set(previous) | {"companionPredecessor"}
+            and current["commit"] == head and current["commit"] != previous["commit"]
+            and re.fullmatch(r"[0-9a-f]{40}", current["tree"])
+            and current["parent"] == previous["commit"],
+            "The companion continuation must be the explicit direct child of4f")
+    for key in set(previous) - {"commit", "tree", "parent"}:
+        require(current[key] == previous[key], "A companion source baseline changed: " + key)
+
+
+def four_regression_admission(value, *, write):
+    """Reuse only four actual method passes; retain the later five-method FAIL."""
+    cfg = value["preparationEvidenceReuse"]["fixtureStartupCorrection"]
+    require(cfg["origin"] == {"repository": "davidpovarsky/hanlin-ai",
+                "runID": "46334890203", "runAttempt": "1", "jobID": 141572830875,
+                "sourceCommit": "63bc8aa918cae7bf3ec0b6d2e6a868564afe39e5",
+                "sourceTree": "b75653d21286bcaa4c854927894b1fc69945f0c7",
+                "immediateParent": "b77a1aad9e32be4449095cd1cdda1be586db2792",
+                "overall": "FAIL", "restore": "PASS_CURRENT_PREPARATION_REUSE",
+                "lifetime": "FAIL", "paired": "NOT_RUN"}
+            and cfg["status"] ==
+                "EXACT_63BC_FAILURE_AND_FOUR_METHOD_PASS_BOUND_CURRENT_FIVE_PENDING",
+            "The original 63bc outcomes must remain distinct")
+    originals = cfg["originals"]
+    require(set(originals) == {"restoreReceipt", "lifetimeReceipt", "lifetimeLog", "regressionLog"},
+            "The four whole 63bc original evidence roles are required")
+    bodies = {key: retained_original(pin) for key, pin in originals.items()}
+    restored = json.loads(bodies["restoreReceipt"])
+    closed(restored, "PASS_CURRENT_PREPARATION_REUSE", 54)
+    require(restored["phase"] == "restore" and restored["totalDirectOwnerCalls"] == 54
+            and restored["maximumDirectOwnerCalls"] == 59
+            and restored["prepared"]["source"] == cfg["source"],
+            "The actual closed 54-command restoration source differs")
+    prior_failure = json.loads(bodies["lifetimeReceipt"])
+    require(prior_failure["phase"] == "lifetime" and prior_failure["status"] == "FAIL"
+            and prior_failure["failure"] == {"type": "ValueError",
+                "message": "Original command failed: original-current-lifetime-five"}
+            and prior_failure["allKnownGroupsClosed"] is True
+            and prior_failure["directOwnerCalls"] == prior_failure["totalDirectOwnerCalls"] ==
+                len(prior_failure["commands"]) == 3
+            and [row["exitCode"] for row in prior_failure["commands"]] == [0, 0, 1]
+            and all(row["closed"] is True and row["signals"] == []
+                    for row in prior_failure["commands"])
+            and prior_failure["commands"][2]["argv"] == [
+                "swift", "test", "--package-path", "Packages/HanlinPlatform",
+                "--filter", value["lifetimePackage"]["filter"]]
+            and {key: prior_failure["commands"][2]["original"][key]
+                 for key in ("bytes", "sha256")} ==
+                {key: originals["lifetimeLog"][key] for key in ("bytes", "sha256")},
+            "The later original failed lifetime command must remain literal")
+    failure_log = bodies["lifetimeLog"].decode("utf-8")
+    require(failure_log.splitlines().count(
+                "✘ Test run with 5 tests in 1 suite failed after 25.165 seconds with 5 issues.") == 1
+            and all(failure_log.splitlines().count("◇ Test " + name + "() started.") == 1
+                    for name in value["lifetimePackage"]["methods"])
+            and not any("✔ Test " + name + "() passed" in failure_log
+                        for name in value["lifetimePackage"]["methods"]),
+            "No original fixture failure may be counted as a lifetime pass")
+    selected = cfg["regressions"]
+    require(selected["methods"] ==
+                value["preparationEvidenceReuse"]["systemCompilerCorrection"]["newRegressions"]["methods"]
+            and len(selected["methods"]) == selected["tests"] == 4,
+            "Only the original four compiler-admission methods may be reused")
+    selectors = ["Scripts.Runtime.Tests.test_system_compiler_admission.SystemCompilerAdmissionTests." + name
+                 for name in selected["methods"]]
+    command = restored["commands"][13]
+    require(command["argv"] == ["python3", "-B", "-m", "unittest", "-v", *selectors]
+            and command["timeoutSeconds"] == selected["timeoutSeconds"] == 120
+            and {key: command["original"][key] for key in ("bytes", "sha256")} ==
+                {key: originals["regressionLog"][key] for key in ("bytes", "sha256")}
+            and restored["prepared"]["newAdmissionRegressionLog"] == command["original"],
+            "Original four-method stdout does not join its exact closed command")
+    log = bodies["regressionLog"].decode("utf-8")
+    expected = [name + " (" + selector + ") ... ok"
+                for name, selector in zip(selected["methods"], selectors)]
+    require([line for line in log.splitlines() if line.endswith(" ... ok")] == expected
+            and len(re.findall(r"(?m)^Ran 4 tests in [0-9.]+s$", log)) == 1
+            and log.splitlines().count("OK") == 1
+            and not any(token in log for token in ("skipped", "FAILED", "ERROR")),
+            "The exact original four unique passing methods are required")
+    for role in ("source", "importedFixture"):
+        checked(ROOT / selected[role]["path"], selected[role], 64 * 1024)
+    source = (ROOT / "Scripts/Runtime/current_preparation_reuse.py").read_text()
+    require(source[:source.index("def require(")].encode("utf-8") ==
+                retained_original(selected["importsAndConstants"]),
+            "The original test imports or helper constants changed")
+    for name, pin in selected["testedDefinitions"].items():
+        start = source.index("def " + name + "(")
+        end = source.index("\n\ndef ", start + 1)
+        body = source[start:end].encode("utf-8")
+        require({"bytes": len(body), "sha256": hashlib.sha256(body).hexdigest()} == pin,
+                "An exercised original four-test definition changed: " + name)
+    require(set(selected["testedDefinitions"]) == {
+                "require", "stable", "live", "system_compiler_metadata",
+                "require_system_compiler_metadata", "system_compiler_identity",
+                "exact_merged_swift_version", "join_prepared_source", "join_current_preparation_source"},
+            "The complete original exercised helper boundary is required")
+    runtime = selected["python"]
+    require(runtime == value["preparationEvidenceReuse"]["systemCompilerCorrection"]["python"],
+            "Original four-method runtime and admitted lineage runtime differ")
+    executable = Path(sys.executable).resolve(strict=True)
+    require(sys.version == runtime["version"]
+            and executable == Path(runtime["executable"]["path"]).resolve(strict=True)
+            and whole(executable, 1024**2, system_tool=True) ==
+                {key: runtime["executable"][key] for key in ("bytes", "sha256")},
+            "The current four-method Python runtime differs from its accepted original")
+    directory = physical(Path(os.environ["SPLIT_EVIDENCE"])) / "preparation-original-46334890203"
+    names = {"restoreReceipt": "composition-restore.receipt.original.json",
+        "lifetimeReceipt": "composition-lifetime.receipt.original.json",
+        "lifetimeLog": "lifetime-five.original.log", "regressionLog": "four-regressions.original.log"}
+    references = {}
+    for key, body in bodies.items():
+        path = directory / names[key]
+        if write:
+            create(path, body)
+        checked(path, originals[key], 2 * 1024**2)
+        references[key] = ref(path, 2 * 1024**2)
+    return {"status": "REUSED_VERIFIED_FOUR_METHOD_PASS", "origin": cfg["origin"],
+        "originalAggregateStatus": "FAIL", "originalRestoreStatus": restored["status"],
+        "originalLifetimeStatus": "FAIL", "originalLifetimePasses": 0,
+        "count": 4, "selectors": selectors, "originals": references,
+        "testedDefinitions": selected["testedDefinitions"], "python": runtime,
+        "currentTestSource": ref(ROOT / selected["source"]["path"]),
+        "importedFixture": ref(ROOT / selected["importedFixture"]["path"]),
+        "repositorySDKComparison": fixture_source_selection(value),
+        "executedCurrentFourRegressions": False, "automaticTestFallback": False}
+
+
+def retained_original(pin):
+    body = pin["body"].encode("utf-8")
+    require(len(body) == pin["bytes"]
+            and hashlib.sha256(body).hexdigest() == pin["sha256"]
+            and hashlib.sha1(b"blob " + str(len(body)).encode() + b"\0" + body).hexdigest() ==
+                pin["gitBlob"], "A whole retained b77 original differs")
+    return body
+
+
+def lineage_regression_admission(value, *, write):
+    """Requalify the one executed method; retain the enclosing restore FAIL."""
+    cfg = value["preparationEvidenceReuse"]["systemCompilerCorrection"]
+    originals = cfg["originals"]
+    require(set(originals) == {"restoreReceipt", "lineageLog", "failureLog", "swiftVersion"},
+            "Exact four original b77 evidence roles are required")
+    bodies = {key: retained_original(pin) for key, pin in originals.items()}
+    receipt = json.loads(bodies["restoreReceipt"])
+    require(receipt["status"] == "FAIL" and receipt["phase"] == "restore"
+            and receipt["failure"] == {"type": "ValueError",
+                "message": "Original command failed: current-preparation-reuse-admission"}
+            and receipt["allKnownGroupsClosed"] is True
+            and receipt["directOwnerCalls"] == receipt["totalDirectOwnerCalls"] ==
+                len(receipt["commands"]) == 52
+            and all(row["closed"] is True and row["signals"] == [] for row in receipt["commands"])
+            and all(row["exitCode"] == 0 for row in receipt["commands"][:51])
+            and receipt["commands"][-1]["exitCode"] == 1,
+            "The literal failed b77 restoration and its closed command results changed")
+    selector = ("Scripts.Runtime.Tests.test_current_preparation_reuse.CurrentPreparationSourceTests."
+        "test_parent_and_source_baseline_are_distinct_authenticated_fields")
+    command = receipt["commands"][10]
+    require(command["argv"] == ["python3", "-B", "-m", "unittest", "-v", selector]
+            and command["timeoutSeconds"] == 120,
+            "The original one-method command is not the accepted lineage invocation")
+    for index, role in ((10, "lineageLog"), (50, "swiftVersion"), (51, "failureLog")):
+        require({key: receipt["commands"][index]["original"][key] for key in ("bytes", "sha256")} ==
+                {key: originals[role][key] for key in ("bytes", "sha256")},
+                "A whole b77 log does not join its actual closed owner command")
+    log = bodies["lineageLog"].decode("utf-8")
+    expected = ("test_parent_and_source_baseline_are_distinct_authenticated_fields "
+        "(" + selector + ") ... ok")
+    require([line for line in log.splitlines() if line.endswith(" ... ok")] == [expected]
+            and len(re.findall(r"(?m)^Ran 1 test in [0-9.]+s$", log)) == 1
+            and log.splitlines().count("OK") == 1
+            and not any(token in log for token in ("skipped", "FAILED", "ERROR")),
+            "The original lineage method does not have its exact unique pass")
+    require(bodies["failureLog"].endswith(
+                b"ValueError: Bounded owned regular original required\n"),
+            "The original combined metadata refusal must remain literal")
+    checked(ROOT / cfg["testSource"]["path"], cfg["testSource"], 64 * 1024)
+    source = (ROOT / "Scripts/Runtime/current_preparation_reuse.py").read_text()
+    for name, pin in cfg["testedDefinitions"].items():
+        start = source.index("def " + name + "(")
+        end = source.index("\n\ndef ", start + 1)
+        body = source[start:end].encode("utf-8")
+        require({"bytes": len(body), "sha256": hashlib.sha256(body).hexdigest()} == pin,
+                "An exercised original lineage definition changed: " + name)
+    runtime = cfg["python"]
+    executable = Path(sys.executable).resolve(strict=True)
+    require(sys.version == runtime["version"]
+            and executable == Path(runtime["executable"]["path"]).resolve(strict=True)
+            and whole(executable, 1024**2, system_tool=True) ==
+                {key: runtime["executable"][key] for key in ("bytes", "sha256")},
+            "The actual original lineage Python executable/runtime differs")
+    destination = physical(Path(os.environ["SPLIT_EVIDENCE"])) / "preparation-original-46323228453"
+    names = {"restoreReceipt": "composition-restore.receipt.original.json",
+        "lineageLog": "lineage.original.log", "failureLog": "admission-failure.original.log",
+        "swiftVersion": "swift-version.original.log"}
+    references = {}
+    for key, body in bodies.items():
+        path = destination / names[key]
+        if write:
+            create(path, body)
+        checked(path, originals[key], 2 * 1024**2)
+        references[key] = ref(path, 2 * 1024**2)
+    return {"status": "REUSED_VERIFIED_METHOD_PASS", "origin": cfg["origin"],
+        "originalAggregateStatus": "FAIL", "originalCommandStatus": "PASS",
+        "count": 1, "selector": selector, "originals": references,
+        "currentTestSource": ref(ROOT / cfg["testSource"]["path"]),
+        "testedDefinitions": cfg["testedDefinitions"], "python": runtime,
+        "executedCurrentLineageTests": False, "automaticTestFallback": False}
+
+
+def verify_originals(value, cfg):
+    for name, pin in cfg["originalMemberPins"].items():
+        checked(original_path(name), pin)
+    initial = original_json("app-split-evidence/composition-inputs.receipt.json", cfg)
+    prepared = original_json("app-split-evidence/composition-prepare.receipt.json", cfg)
+    host = original_json("app-split-evidence/composition-host-reuse.receipt.json", cfg)
+    lifetime = original_json("app-split-evidence/composition-lifetime.receipt.json", cfg)
+    closed(initial, "PASS_CURRENT_INPUTS", 9)
+    closed(prepared, "PASS_CURRENT_SOURCE_PREPARATION", 69)
+    closed(host, "PASS_EXPLICIT_ORIGINAL_HOST_REUSE", 15)
+    require(initial["startedUnix"] == prepared["startedUnix"] == host["startedUnix"] == lifetime["startedUnix"]
+            and prepared["totalDirectOwnerCalls"] == 84
+            and initial["inputs"]["source"] == prepared["prepared"]["source"] == cfg["source"]
+            and lifetime["status"] == "FAIL" and lifetime["allKnownGroupsClosed"] is True
+            and lifetime["commands"] == [] and lifetime["directOwnerCalls"] == 0
+            and lifetime["failure"] == {"type": "ValueError",
+                "message": "The focused phase must inherit the exact closed current preparation"},
+            "Preserve the actual preparation PASS and literal zero-command lifetime FAIL")
+    for key in ("generatedSourceOutputs",):
+        actual = prepared["prepared"][key]
+        require(set(actual) == set(cfg[key]) and all(
+            {part: actual[name][part] for part in IDENTITY_KEYS} == cfg[key][name]
+            for name in actual), "Original complete generated output table differs")
+    generation = original_json("app-split-evidence/composition-current-package-generation.json", cfg)
+    require(generation["status"] == "ORIGINAL_GENERATOR_EXECUTED_BOTH_SELECTED_OUTPUTS_EQUAL"
+            and generation["sourceCommit"] == cfg["origin"]["sourceCommit"]
+            and generation["packageDumpCommands"] == 19 and generation["testsExecuted"] == 0
+            and set(generation["before"]) == set(generation["after"]) ==
+                {"Package.swift", "docs/agent-sdk/unified-package-manifest.json"}
+            and all({key: generation["before"][name][key] for key in IDENTITY_KEYS} ==
+                    {key: generation["after"][name][key] for key in IDENTITY_KEYS}
+                    for name in generation["after"]),
+            "Original nineteen-package generation/output proof differs")
+    require(any(row["argv"] == ["python3", "Scripts/SDK/generate_manifest.py"]
+                and row["original"] == generation["command"] for row in initial["commands"]),
+            "Package-generation proof is not an actual original command")
+    foreground = original_json("app-split-evidence/foreground/foreground-results.json", cfg)
+    require(foreground["status"] == "EXECUTED_PASS" and foreground["count"] == 53
+            and foreground["scope"] ==
+                "Actual local Swift and owned disk/process fixtures; Apple apps/SDK/device and production stores NOT_RUN",
+            "Only the exact actual portable foreground cohort can be reused")
+    require(any(row["argv"] == ["python3", "Scripts/ProductSplit/run_portable.py", "--suite", "foreground"]
+                for row in prepared["commands"]), "The original foreground command is absent")
+    publication = original_json("app-split-evidence/composition-current-native-publication.json", cfg)
+    require(publication["status"] == "PASS_ORIGINAL_CURRENT_PUBLICATION_INSTALLATION"
+            and publication["sourceCommit"] == cfg["origin"]["sourceCommit"]
+            and publication["runID"] == cfg["origin"]["runID"]
+            and publication["frameworkConstructionRequested"] is False
+            and publication["nativeCasesExecutedHere"] == 0
+            and publication["releaseTag"] == cfg["currentCatalog"]["releaseTag"]
+            and {key: publication["publishedCatalog"][key] for key in ("bytes", "sha256")} ==
+                {key: cfg["currentCatalog"][key] for key in ("bytes", "sha256")},
+            "Original complete publication/installation provenance differs")
+    return initial, prepared, host, foreground, publication
+
+
+def foreground_admission(foreground, cfg, swift_version_path, system_observation):
+    raw_base = Path(foreground["raw_evidence_manifest"]["path"]).parent
+    local_base = original_path("app-split-evidence/foreground/raw-origin")
+    manifest = json.loads(checked(local_base / "manifest.json", foreground["raw_evidence_manifest"]))
+    require(len(manifest["files"]) == 18 and
+            len({row["path"] for row in manifest["files"]}) == 18,
+            "Complete original portable raw evidence inventory required")
+    def raw(ref_value):
+        path = Path(ref_value["path"])
+        require(path.parent == raw_base, "Original portable evidence path left its exact recorded root")
+        return checked(local_base / path.name, ref_value)
+    for row in manifest["files"]:
+        raw(row)
+    events = [json.loads(line) for line in (local_base / "commands.jsonl").read_text().splitlines()]
+    require(len(events) == 15 and events[0]["kind"] == "invocation"
+            and events[0]["suite"] == "foreground", "Exact original portable invocation/events required")
+    executable = events[0]["python_executable"]
+    actual_python = Path(sys.executable).resolve(strict=True)
+    require(sys.version == events[0]["python"]
+            and Path(executable["path"]).resolve(strict=True) == actual_python
+            and whole(actual_python, 1024**2, system_tool=True) ==
+                {key: executable[key] for key in ("bytes", "sha256")},
+            "Actual original Python executable/runtime differs")
+    labels = ["toolchain", "compile-contracts", "compile-core", "link-foreground",
+              "tests-foreground", "commit-base", "working-tree"]
+    for index, label in enumerate(labels):
+        start, finish = events[index * 2 + 1:index * 2 + 3]
+        require(start["kind"] == "start" and start["label"] == label
+                and finish["kind"] == "completed" and finish["exit_code"] == 0
+                and start["argv"] == finish["argv"] and start["cwd"] == finish["cwd"],
+                "Original portable command order/closure changed")
+        raw(finish["stdout"])
+        raw(finish["stderr"])
+    group = json.loads(raw(events[10]["stdout"]))
+    require(group["status"] == "EXECUTED_PASS" and group["count"] == 53
+            and len(group["tests"]) == len(set(group["tests"])) == 53
+            and foreground["groups"] == [{**group, "group": "foreground"}],
+            "Original raw foreground result, case order or count differs")
+    require(len(foreground["source_sha256"]) == 44, "Exact full portable source closure required")
+    for name, checksum in foreground["source_sha256"].items():
+        path = PurePosixPath(name)
+        require(not path.is_absolute() and ".." not in path.parts and str(path) == name,
+                "Invalid original portable source path")
+        require(whole(ROOT / name)["sha256"] == checksum, "Portable source changed: " + name)
+    old_root = Path(cfg["sourceRoot"])
+    for row in foreground["runner_sources"]:
+        name = Path(row["path"]).relative_to(old_root)
+        checked(ROOT / name, row)
+    require(len(foreground["compiler_tools"]) == 1
+            and foreground["compiler_tools"][0]["path"] == "/usr/bin/swiftc",
+            "Original compiler tool path differs")
+    require(physical(system_observation["path"]) ==
+                physical(Path(os.environ["SPLIT_EVIDENCE"])) / "composition-system-compiler-observation.json",
+            "The fixed early system-compiler observation is required")
+    observed = json.loads(checked(system_observation["path"], system_observation, 64 * 1024))
+    require(system_compiler_identity() == observed
+            and observed["identity"] ==
+                {key: foreground["compiler_tools"][0][key] for key in ("bytes", "sha256")},
+            "The actual fixed system compiler changed after early admission")
+    require(events[1]["argv"] == events[2]["argv"] == ["/usr/bin/swiftc", "--version"],
+            "Original exact Swift version command changed")
+    current_toolchain = checked(swift_version_path, ref(swift_version_path, 64 * 1024), 64 * 1024)
+    stream_join = exact_merged_swift_version(current_toolchain,
+        raw(events[2]["stdout"]), raw(events[2]["stderr"]), foreground["toolchain"])
+    for name, key in (("contracts-provenance.json", "contracts"),
+                      ("core-provenance.json", "catalog_request")):
+        declared = foreground["canonical_provenance"][key]
+        provenance = json.loads(raw(declared["provenance"]))
+        require(declared["status"] == "FRESH_COMPILED_RECORDED_LINEAGE"
+                and Path(declared["provenance"]["path"]).name == name
+                and provenance["outputs"] == declared["outputs"],
+                "Original canonical module provenance differs")
+    binary = json.loads((local_base / "foreground-binary-provenance.json").read_text())
+    require(foreground["binaries"] == [binary] and binary["group"] == "foreground"
+            and binary["compile_event"] == {key: events[8][key] for key in binary["compile_event"]},
+            "Original linked binary/compile provenance differs")
+    return {"status": "REUSED_VERIFIED_PASS", "origin": cfg["origin"],
+            "originalStatus": "EXECUTED_PASS", "count": 53,
+            "originalReport": ref(original_path("app-split-evidence/foreground/foreground-results.json")),
+            "originalRawManifest": ref(local_base / "manifest.json"),
+            "sourceCount": 44, "currentToolchain": ref(swift_version_path),
+            "systemCompilerObservation": system_observation, "exactOriginalStreamJoin": stream_join,
+            "executedCurrentForegroundTests": False,
+            "scope": foreground["scope"], "automaticTestFallback": False}
+
+
+def load_module(path, name):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def host_admission(value, cfg, current_source):
+    helper = load_module(ROOT / "Scripts/Runtime/host191_verified_reuse.py",
+                         "original_host191_reuse_for_preparation_adoption")
+    reader = helper.original_reader()
+    previous = original_json("app-split-evidence/host191-reuse.json", cfg)
+    executed = original_json("app-split-evidence/host-test-evidence.json", cfg)
+    current = reader.current_binding()
+    require(current["sourceCommit"] == current_source["commit"] == os.environ["GITHUB_SHA"]
+            and current["sourceTree"] == current_source["tree"]
+            and current["sourceInputs"] == previous["currentSourceBinding"]["sourceInputs"] ==
+                executed["currentSourceBinding"]["sourceInputs"]
+            and current["inputSHA256"] == previous["currentSourceBinding"]["inputSHA256"] ==
+                executed["currentSourceBinding"]["inputSHA256"]
+            and len(current["sourceInputs"]) == 151
+            and reader.validators() == previous["validatorSources"] == executed["validatorSources"],
+            "All151 original Host inputs or unchanged validators differ")
+    actual_runtime = reader.runtime()
+    require(actual_runtime == previous["runtime"] == executed["runtime"],
+            "Actual Node/Python/macOS/architecture/Xcode runtime differs; no test fallback")
+    require(previous["status"] == "REUSED_VERIFIED_PASS"
+            and previous["currentSourceBinding"]["sourceCommit"] == cfg["origin"]["sourceCommit"]
+            and previous["currentSourceBinding"]["sourceTree"] == cfg["origin"]["sourceTree"]
+            and previous["currentSourceBinding"]["runID"] == cfg["origin"]["runID"]
+            and previous["currentSourceBinding"]["runAttempt"] == cfg["origin"]["runAttempt"]
+            and previous["origin"] == helper.ORIGIN and previous["originalOverallStatus"] == "FAIL"
+            and previous["originalHostStatus"] == "EXECUTED_PASS"
+            and previous["executedCurrentHostTests"] is False
+            and previous["historicalEvidenceRewritten"] is False
+            and previous["automaticTestFallback"] is False
+            and previous["results"] == executed["results"],
+            "Original Host execution and 5fa's explicit reuse scopes differ")
+    for key, name, count in helper.LOGS:
+        pin = helper.PINS["app-split-evidence/" + name]
+        raw = checked(original_path("app-split-evidence/host191-original-46291525373/app-split-evidence/" + name), pin)
+        require(reader.summary(raw.decode(), count) == executed["results"][key],
+                "Original Host case order or counts differ")
+    archive = ROOT / "build/runtime-host/RuntimeHostResources.zip"
+    shipping = ROOT / "AI_HLY/RuntimeHostResources.zip"
+    checked(archive, cfg["originalMemberPins"]["runtime-host/RuntimeHostResources.zip"])
+    checked(shipping, cfg["originalMemberPins"]["runtime-host/RuntimeHostResources.zip"])
+    metadata_path = ROOT / "build/runtime-host/host-metadata.json"
+    metadata = json.loads(checked(metadata_path, cfg["originalMemberPins"]["runtime-host/host-metadata.json"]))
+    require(metadata["tests"] == metadata["jitlessArchiveSmoke"] == "passed"
+            and metadata["hostTests"] == metadata["jitlessArchiveSmokeStatus"] == "REUSED_VERIFIED_PASS"
+            and metadata["executedCurrentJitlessSmoke"] is False
+            and metadata["hostExecutionOrigin"] == helper.ORIGIN
+            and metadata["archiveSha256"] == previous["packedArchive"]["sha256"],
+            "Original current Host metadata lost its honest execution origin")
+    policy = helper.archive_policy()
+    source = ROOT / reader.HOST
+    fingerprint = policy.input_hash(source, json.dumps(actual_runtime["node"]))
+    require(fingerprint == metadata["sourceInputsHash"] == previous["sourceInputsHash"],
+            "Current full original Host/SDK fingerprint changed")
+    errors = policy.validate_archive(archive, source, check_sources=True)
+    require(not errors, "Original complete archive/source validator refused reuse: " + repr(errors))
+    with zipfile.ZipFile(archive) as packed:
+        manifest_bytes = packed.read("MiniAppSDK/miniapp-sdk.json")
+        held = previous["repacking"]["sdkContractObservation"]["files"]["current"]
+        require({"bytes": len(manifest_bytes), "sha256": hashlib.sha256(manifest_bytes).hexdigest()} ==
+                {key: held[key] for key in ("bytes", "sha256")},
+                "Current Host is not the whole original 5fa SDK object")
+        manifest = json.loads(manifest_bytes)
+        for name in value["generatedEffectiveInputs"]["preparedDocumentationPaths"]:
+            expected = cfg["generatedSourceOutputs"][name]
+            body = checked(ROOT / name, expected)
+            require(body == packed.read("MiniAppSDK/" + name),
+                    "Current documentation differs from genuine prepared Host bytes")
+    inventory = json.loads((ROOT / "docs/miniapp-sdk/source-inventory.json").read_text())
+    require(inventory["sourceCommit"] == cfg["origin"]["sourceCommit"],
+            "Retained original audit must keep its genuine 5fa source attribution")
+    return {"status": "REUSED_VERIFIED_PASS", "origin": previous["origin"],
+            "preparationOrigin": cfg["origin"], "originalOverallStatus": "FAIL",
+            "reuseReceipt": ref(original_path("app-split-evidence/host191-reuse.json")),
+            "currentSourceCommit": current["sourceCommit"], "currentSourceTree": current["sourceTree"],
+            "currentRunID": os.environ["GITHUB_RUN_ID"],
+            "currentRunAttempt": os.environ["GITHUB_RUN_ATTEMPT"],
+            "currentSourceBinding": current, "runtime": actual_runtime,
+            "sourceInputSHA256": current["inputSHA256"],
+            "currentArchive": ref(archive), "sourceInputsHash": fingerprint,
+            "counts": {key: item["counts"] for key, item in executed["results"].items()},
+            "executedCurrentHostTests": False, "historicalEvidenceRewritten": False,
+            "packedArchiveValidation": "EXECUTED_PASS", "packedJitless": "REUSED_VERIFIED_PASS",
+            "sameSDKPolicy": "The exact 5fa archive and whole raw SDK object are unchanged; its original comparison/relocation proof is retained, never reapplied to invented paths."}
+
+
+def host_refresh_policy(value):
+    """Only the source-only direct48 child may replace its stale Host fingerprint."""
+    cfg = value["preparationEvidenceReuse"]
+    refresh = cfg["hostRefresh"]
+    require(refresh["schema"] == "hanlin-original-host-sdk-refresh-v1"
+            and refresh["source"] == {
+                "commit": "48a0f040c6fa9c63c6c81946dee8586da55b3339",
+                "tree": "61b2df3697b4445570d6b6a6b5222be0d71e257f",
+                "parent": "19a2914573ae281f2cb41510abd78e4543d63734"}
+            and refresh["originalFailure"]["runID"] == "46432367634"
+            and refresh["originalFailure"]["runAttempt"] == "2"
+            and refresh["originalFailure"]["jobID"] == 141926850489
+            and refresh["originalFailure"]["status"] == "FAIL"
+            and refresh["originalFailure"]["message"] ==
+                "Hanlin native artifacts: Node Host support differs from pinned source: MiniApp SDK differs from current host source inputs\n"
+            and refresh["counts"] == {"host": 191, "lifecycle": 7, "relocatedCLI": 1}
+            and refresh["hostMaximumSeconds"] == 3600
+            and refresh["regeneratedArchiveTargets"] == ["HanlinNodeHostSupport"]
+            and refresh["nativeInputSHA256"] == value["nativeInputs"]
+            and len(refresh["nativeInputSHA256"]) == 16,
+            "Only the exact failed48 source and original fresh Host contract are admissible")
+    expected = {
+        "Scripts/Runtime/prepare-runtime-host-sdk-mini-composition.sh",
+        "Scripts/Runtime/host_test_proof_sdk_mini.py",
+        "Scripts/Runtime/runtime_host_archive.py",
+        "Scripts/MiniApps/stage-sdk.mjs",
+        "Scripts/Audit/audit-miniapp-sdk.mjs",
+        "Scripts/Audit/audit_miniapp_reachability.py",
+        "Scripts/SDK/native_artifacts.py",
+    }
+    require(set(refresh["originalProducers"]) == expected,
+            "Every exact original SDK/Host/export validator source is required")
+    for name, pin in refresh["originalProducers"].items():
+        require(value["fixedSources"][name] == {key: pin[key] for key in ("bytes", "sha256")},
+                "Original producer must also be a fixed physical input: " + name)
+        raw = checked(ROOT / name, pin, 1024**2)
+        require(hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == pin["gitBlob"],
+                "Original producer Git identity differs: " + name)
+    return refresh
+
+
+def join_host_refresh_preparation_source(current, historical, value, head):
+    refresh = host_refresh_policy(value)
+    previous = current["hostRefreshPredecessor"]
+    require({key: previous[key] for key in ("commit", "tree", "parent")} == refresh["source"]
+            and "hostRefreshPredecessor" not in previous,
+            "The literal failed48 predecessor must remain a separate whole source object")
+    join_shared_assistant_preparation_source(previous, historical, value, previous["commit"])
+    require(set(current) == set(previous) | {"hostRefreshPredecessor"}
+            and current["commit"] == head and current["commit"] != previous["commit"]
+            and re.fullmatch(r"[0-9a-f]{40}", current["tree"])
+            and current["parent"] == previous["commit"],
+            "The fresh Host route must be the explicit direct child of48")
+    for key in set(previous) - {"commit", "tree", "parent"}:
+        require(current[key] == previous[key], "A prior source lineage field changed: " + key)
+
+
+def fresh_host_admission(value, cfg, current_source, *, write):
+    """Admit actual original199 execution and SDK bytes; never rewrite old Host evidence."""
+    refresh = host_refresh_policy(value)
+    evidence = physical(Path(os.environ["SPLIT_EVIDENCE"]))
+    reader = load_module(ROOT / "Scripts/Runtime/host_test_proof_sdk_mini.py",
+                         "original_current_host191_refresh")
+    command_path = evidence / "composition-restore-current-original-host191.command.json"
+    command = json.loads(checked(command_path, ref(command_path)))
+    require(command["argv"] == ["bash", "Scripts/Runtime/prepare-runtime-host-sdk-mini-composition.sh"]
+            and command["timeoutSeconds"] == 3600 and command["exitCode"] == 0
+            and command["closed"] is True and command["signals"] == []
+            and command["descendantClosure"]["closed"] is True
+            and command["descendantClosure"]["failures"] == [],
+            "The fresh original Host command needs actual direct and witnessed descendant closure")
+    checked(evidence / "composition-restore-current-original-host191.log", command["original"])
+    metadata_path = ROOT / "build/runtime-host/host-metadata.json"
+    metadata = json.loads(checked(metadata_path, ref(metadata_path, 1024**2), 1024**2))
+    executed_path = evidence / "host-test-evidence.json"
+    executed = json.loads(checked(executed_path, ref(executed_path, 4 * 1024**2), 4 * 1024**2))
+    verification = reader.verify_metadata(metadata_path)
+    binding = reader.current_binding()
+    require(verification["status"] == "EXECUTED_PASS"
+            and executed["status"] == metadata["hostTests"] == "EXECUTED_PASS"
+            and executed["executedCurrentHostTests"] is True
+            and executed["cohort"] == "sdk-mini-191-v1"
+            and binding == executed["currentSourceBinding"]
+            and binding["sourceCommit"] == current_source["commit"] == os.environ["GITHUB_SHA"]
+            and binding["sourceTree"] == current_source["tree"]
+            and binding["runID"] == os.environ["GITHUB_RUN_ID"]
+            and binding["runAttempt"] == os.environ["GITHUB_RUN_ATTEMPT"]
+            and len(binding["sourceInputs"]) == 151,
+            "Genuine current original Host151 input and199 test provenance is required")
+    for name, count in refresh["counts"].items():
+        require(executed["results"][name]["counts"]["tests"] == count,
+                "An original fresh Host cohort count changed")
+    archive = ROOT / "build/runtime-host/RuntimeHostResources.zip"
+    shipping = ROOT / "AI_HLY/RuntimeHostResources.zip"
+    archive_ref, shipping_ref = ref(archive), ref(shipping)
+    require(archive_ref["sha256"] == shipping_ref["sha256"] == metadata["archiveSha256"]
+            and archive_ref["bytes"] == shipping_ref["bytes"]
+            and archive_ref["sha256"] != cfg["originalMemberPins"]["runtime-host/RuntimeHostResources.zip"]["sha256"],
+            "Current generated shipping/build Host archives must join and differ from the stale original")
+    policy = load_module(ROOT / "Scripts/Runtime/runtime_host_archive.py", "original_host_refresh_archive_policy")
+    source = ROOT / reader.HOST
+    actual_runtime = reader.runtime()
+    require(actual_runtime == executed["runtime"], "Current Host runtime changed after its original tests")
+    fingerprint = policy.input_hash(source, json.dumps(actual_runtime["node"]))
+    require(fingerprint == metadata["sourceInputsHash"]
+            and not policy.validate_archive(archive, source, check_sources=True),
+            "Unchanged original current Host/source/archive validator refused the generated archive")
+    with zipfile.ZipFile(archive) as packed:
+        names = packed.namelist()
+        require(len(names) == len(set(names)), "Current Host archive has duplicate members")
+        body = packed.read("MiniAppSDK/miniapp-sdk.json")
+        require(len(body) <= 16 * 1024**2, "Current whole SDK manifest exceeds its original bound")
+        sdk = json.loads(body)
+        previous_name = "app-split-evidence/host191-sdk-comparison/current.miniapp-sdk.original.json"
+        old_sdk = original_json(previous_name, cfg)
+        old_inputs = {row["path"]: row["sha256"] for row in old_sdk["sourceInputs"]}
+        new_inputs = {row["path"]: row["sha256"] for row in sdk["sourceInputs"]}
+        require(len(old_inputs) == len(old_sdk["sourceInputs"]) ==
+                len(new_inputs) == len(sdk["sourceInputs"]) == 404 and set(old_inputs) == set(new_inputs),
+                "The original complete404 SDK input membership must remain exact")
+        encoded = json.dumps(sdk["sourceInputs"], ensure_ascii=False, separators=(",", ":")).encode()
+        require(hashlib.sha256(encoded).hexdigest() == sdk["inputSHA256"],
+                "The actual original stage-sdk fingerprint differs from its complete input list")
+        documents = value["generatedEffectiveInputs"]["preparedDocumentationPaths"]
+        require(len(documents) == len(set(documents)) == 4 and set(documents) == {
+            "docs/miniapp-sdk/source-inventory.json", "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+            "docs/miniapp-sdk/extension-reachability.json", "docs/miniapp-sdk/extension-reachability.md"},
+            "Only the original four generated documentation outputs may change")
+        generated = {}
+        for name in documents:
+            raw = checked(ROOT / name, ref(ROOT / name, 8 * 1024**2), 8 * 1024**2)
+            require(raw == packed.read("MiniAppSDK/" + name)
+                    and hashlib.sha256(raw).hexdigest() == new_inputs[name],
+                    "Actual generated SDK documentation does not join the physical source: " + name)
+            generated[name] = {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(),
+                "gitBlob": hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest(),
+                "mode": "100755" if (ROOT / name).stat().st_mode & 0o111 else "100644"}
+            require(generated[name]["mode"] == cfg["generatedSourceOutputs"][name]["mode"],
+                    "Original generated documentation mode changed")
+        changes = {row["path"]: row for row in shared_assistant_correction(cfg)["rows"]}
+        for name, delta in changes.items():
+            require(old_inputs[name] == delta["before"]["sha256"]
+                    and new_inputs[name] == delta["after"]["sha256"],
+                    "SDK source inventory must contain only the exact whole validator relocation")
+        for name in set(old_inputs) - set(documents) - set(changes):
+            require(new_inputs[name] == old_inputs[name], "An unrelated SDK input changed: " + name)
+        inventory = json.loads((ROOT / "docs/miniapp-sdk/source-inventory.json").read_text())
+        require(inventory["sourceCommit"] == current_source["commit"],
+                "Genuine audit output must retain its actual current source identity")
+    held_sdk = evidence / "host-refresh/miniapp-sdk.original.json"
+    if write:
+        create(held_sdk, body)
+    checked(held_sdk, {"bytes": len(body), "sha256": hashlib.sha256(body).hexdigest()}, 16 * 1024**2)
+    return {"status": "EXECUTED_PASS", "origin": {
+        "repository": os.environ["GITHUB_REPOSITORY"], "sourceCommit": current_source["commit"],
+        "sourceTree": current_source["tree"], "runID": os.environ["GITHUB_RUN_ID"],
+        "runAttempt": os.environ["GITHUB_RUN_ATTEMPT"]},
+        "preparationOrigin": cfg["origin"], "historicalHostOrigin": {
+            key: value["hostEvidenceReuse"][key] for key in
+            ("runID", "runAttempt", "jobID", "sourceCommit", "sourceTree", "artifactID", "artifactSHA256")},
+        "currentSourceCommit": current_source["commit"], "currentSourceBinding": binding,
+        "runtime": actual_runtime, "counts": verification["counts"],
+        "executedCurrentHostTests": True, "currentArchive": archive_ref,
+        "sourceInputsHash": fingerprint, "packedArchiveValidation": "EXECUTED_PASS",
+        "packedJitless": "EXECUTED_PASS", "originalCommand": ref(command_path),
+        "originalLog": ref(evidence / "composition-restore-current-original-host191.log"),
+        "originalEvidence": ref(executed_path, 4 * 1024**2),
+        "originalMetadata": ref(metadata_path, 1024**2), "originalSDKManifest": ref(held_sdk, 16 * 1024**2),
+        "originalSDKBefore": ref(original_path(previous_name), 16 * 1024**2),
+        "sdkInputCount": 404, "changedSDKInputPaths": sorted(name for name in old_inputs if old_inputs[name] != new_inputs[name]),
+        "preparedDocumentOutputs": generated, "historicalEvidenceRewritten": False,
+        "nativeFrameworkCompilation": False, "currentAppABIOrDeviceAcceptance": "NOT_RUN"}
+
+
+def verify(*, write):
+    value, cfg = configuration()
+    initial, prepared, old_host, foreground, publication = verify_originals(value, cfg)
+    evidence = physical(Path(os.environ["SPLIT_EVIDENCE"]))
+    context_path = evidence / "composition-preparation-reuse-context.json"
+    context = json.loads(context_path.read_text())
+    require(context["schemaVersion"] == 1 and context["startedUnix"] ==
+            float(os.environ["COMPOSITION_ROUTE_STARTED_UNIX"]),
+            "Current adoption context is from another owner clock")
+    join_companion_preparation_source(context["source"], prepared["prepared"]["source"], value, os.environ["GITHUB_SHA"])
+    lineage = lineage_regression_admission(value, write=False)
+    require(context["lineageRegression"] == lineage,
+            "The accepted lineage method's current source/runtime admission changed")
+    four = four_regression_admission(value, write=False)
+    require(context["fourRegressionReuse"] == four,
+            "The four original method passes changed their current source/runtime admission")
+    current_after = json.loads(checked(Path(context["sourceAfter"]["path"]), context["sourceAfter"]))
+    previous_after = original_json("app-split-evidence/composition-after-whole-source.json", cfg)
+    refreshed = "hostRefresh" in cfg
+    host = (fresh_host_admission(value, cfg, context["source"], write=write) if refreshed
+            else host_admission(value, cfg, context["source"]))
+    generated_documents = host["preparedDocumentOutputs"] if refreshed else None
+    if refreshed:
+        require(context["currentPreparedDocuments"] == generated_documents,
+                "Current census documents differ from the actual generated packed SDK")
+    census = compare_census(current_after, previous_after, cfg, generated_documents=generated_documents)
+    outputs = {**cfg["generatedSourceOutputs"], **(generated_documents or {})}
+    for name, pin in outputs.items():
+        checked(ROOT / name, pin)
+        require(("100755" if (ROOT / name).stat().st_mode & 0o111 else "100644") == pin["mode"],
+                "Restored generated source mode differs")
+    checked(Path(context["swiftVersion"]["path"]), context["swiftVersion"])
+    proof = {"schemaVersion": 1, "status": ("VERIFIED_CURRENT_HOST_REFRESH_AND_NATIVE_REUSE" if refreshed else STATUS), "origin": cfg["origin"],
+             "currentSource": context["source"], "currentRunID": os.environ["GITHUB_RUN_ID"],
+             "currentRunAttempt": os.environ["GITHUB_RUN_ATTEMPT"],
+             "sourceCensus": census, "host": host,
+             "foreground": foreground_admission(foreground, cfg, Path(context["swiftVersion"]["path"]),
+                                                   context["systemCompilerObservation"]),
+             "lineageRegression": lineage, "fourRegressionReuse": four,
+             "originalPreparation": ref(original_path("app-split-evidence/composition-prepare.receipt.json")),
+             "originalLifetimeFailure": ref(original_path("app-split-evidence/composition-lifetime.receipt.json")),
+             "originalPackageGeneration": ref(original_path("app-split-evidence/composition-current-package-generation.json")),
+             "originalNativePublication": ref(original_path("app-split-evidence/composition-current-native-publication.json")),
+             "originalScopeQualification": cfg["qualification"],
+             "currentContext": ref(context_path), "automaticTestFallback": False,
+             "completedAcceptanceReplayed": refreshed, "currentAppOrDeviceAcceptance": "NOT_RUN"}
+    if refreshed:
+        proof["currentHostSDKInputsChanged"] = True
+        proof["unrelatedAcceptedSuitesReplayed"] = False
+        proof["currentHostRefresh"] = context["currentHostRefresh"]
+    path = evidence / "composition-preparation-reuse-admission.json"
+    if write:
+        dump(path, proof)
+    else:
+        held = json.loads(checked(path, ref(path)))
+        require(held == proof, "Current whole preparation adoption proof changed")
+    return proof
+
+
+
+def paired_export_origin(binding_path):
+    """Authenticate actual paired build originals without a standalone-receipt adapter."""
+    value, cfg = configuration()
+    evidence = physical(ROOT / "build/app-split-evidence")
+    expected_binding = evidence / "composition-companion-export-binding.json"
+    require(physical(binding_path) == expected_binding, "Unexpected paired export binding path")
+    binding_ref = ref(expected_binding, 4 * 1024**2)
+    binding = json.loads(checked(expected_binding, binding_ref, 4 * 1024**2))
+    source = binding["source"]
+    require(binding["schemaVersion"] == 1 and binding["originKind"] == "paired-product"
+            and binding["runID"] == os.environ["GITHUB_RUN_ID"]
+            and binding["runAttempt"] == os.environ["GITHUB_RUN_ATTEMPT"]
+            and source["commit"] == os.environ["GITHUB_SHA"]
+            and source["parent"] == (cfg["hostRefresh"]["source"]["commit"] if "hostRefresh" in cfg
+                                      else cfg["sharedAssistantSourceCorrection"]["source"]["commit"])
+            and source["failedLifetimeTree"] == cfg["origin"]["sourceTree"]
+            and source["sourceBaseCommit"] == value["sourceBaseCommit"]
+            and source["sourceBaseTree"] == value["sourceBaseTree"],
+            "Actual paired export source/run lineage differs")
+    join_companion_preparation_source(source, cfg["source"], value, os.environ["GITHUB_SHA"])
+    snapshots = []
+    for key, name in (("sourceBefore", "composition-before-paired-whole-source.json"),
+                      ("sourceAfter", "composition-after-paired-whole-source.json")):
+        pin = binding[key]
+        require(physical(pin["path"]) == evidence / name, "Unexpected paired source snapshot")
+        snapshot = json.loads(checked(pin["path"], pin, 4 * 1024**2))
+        require(snapshot["head"] == source["commit"]
+                and snapshot["sourceBaseCommit"] == source["sourceBaseCommit"]
+                and snapshot["sourceBaseTree"] == source["sourceBaseTree"]
+                and snapshot["count"] == len(snapshot["rows"])
+                and snapshot["resolvedXcodeLock"] == binding["resolvedLock"],
+                "Paired source snapshot identity differs")
+        snapshots.append(snapshot)
+    before, after = snapshots
+    require(set(before["rows"]) == set(after["rows"])
+            and before["generatedOverrides"] == after["generatedOverrides"]
+            and before["generatedInputIdentities"] == after["generatedInputIdentities"],
+            "Compiled source membership or generated-source provenance changed")
+    for name, row in before["rows"].items():
+        require({key: row[key] for key in IDENTITY_KEYS} ==
+                {key: after["rows"][name][key] for key in IDENTITY_KEYS},
+                "A compiled source input changed during paired execution: " + name)
+    sdk_paths = sorted(row["path"] for row in value["sharedSourceRows"])
+    require(len(sdk_paths) == len(set(sdk_paths)) == 1025, "Complete SDK input set is required")
+    original = value["companionExport"]["consumerSDKOriginal"]
+    raw = original["body"].encode("utf-8")
+    require(len(raw) == original["bytes"] == 181326
+            and hashlib.sha256(raw).hexdigest() == original["sha256"] ==
+                "8bfa9f1bb98b3611a7f3ea74568e216c9e6a6c6c22c7fb53e54d6fdbdb82f42b"
+            and hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() ==
+                original["gitBlob"] == "39a3f7a0cd314a45e3e85d617052da751cee4d3d",
+            "Whole original actually imported SDK record differs")
+    imported = json.loads(raw)
+    require(imported["revision"] == "2aeabcff4035ae1c2b2171a884e977faea7005c5"
+            and imported["files"] == 1025
+            and imported["markerSHA256"] ==
+                "e37fdae17371773f0238f4e4bcd6975ad49b9e8410c5c265a07674cd2dc9bb90"
+            and sorted(imported["fileSHA256"]) == sdk_paths,
+            "Complete imported SDK membership or original marker differs")
+    repository_join = fixture_source_selection(value)
+    fixture = {**cfg["fixtureStartupCorrection"]["fixture"],
+               "after": cfg["fixtureFamilyCorrection"]["fixture"]["after"]}
+    require(imported["fileSHA256"][fixture["path"]] == fixture["before"]["sha256"],
+            "The actual imported SDK test is not the preserved whole beforeimage")
+    sdk_rows = {name: {key: before["rows"][name][key] for key in IDENTITY_KEYS}
+                for name in sdk_paths}
+    differences = [name for name in sdk_paths
+                   if sdk_rows[name]["sha256"] != imported["fileSHA256"][name]]
+    platform_lock = "Packages/HanlinPlatform/Package.resolved"
+    require(fixture["path"] in differences
+            and set(differences).issubset({platform_lock, fixture["path"]})
+            and sdk_rows[fixture["path"]] == {**fixture["after"], "mode": fixture["mode"]},
+            "Compiled SDK inputs differ beyond the exact test and genuine focused lock")
+    focused_path = evidence / "composition-lifetime.receipt.json"
+    focused_ref = ref(focused_path, 4 * 1024**2)
+    focused = json.loads(checked(focused_path, focused_ref, 4 * 1024**2))
+    require(focused["status"] == "REUSED_VERIFIED_UNMODIFIED_FIVE_PASS"
+            and focused["lifetime"]["status"] == focused["status"]
+            and focused["lifetime"]["origin"] == value["unmodifiedFiveReuse"]["origin"]
+            and focused["lifetime"]["testsExecutedHere"] == 0
+            and focused["lifetime"]["focusedResolverExecutedHere"] is False
+            and focused["allKnownGroupsClosed"] is True
+            and focused["lifetime"]["source"] == source,
+            "Current admission of the actual unmodified focused result is missing")
+    lock_pin = focused["lifetime"]["packageLockAfter"]
+    require(sdk_rows[platform_lock]["sha256"] == lock_pin["sha256"]
+            and sdk_rows[platform_lock]["bytes"] == lock_pin["bytes"],
+            "Compiled Platform lock does not match the genuine focused resolver")
+    lock = json.loads(checked(lock_pin["path"], lock_pin, 1024**2))
+    require(len(lock["pins"]) == len(value["lifetimePackage"]["resolvedPins"]) == 6
+            and {row["identity"]: row for row in lock["pins"]} ==
+                {row["identity"]: row for row in value["lifetimePackage"]["resolvedPins"]},
+            "Compiled SDK dependency closure changed")
+    for name, row in sdk_rows.items():
+        require(whole(ROOT / name, 8 * 1024**2) ==
+                {key: row[key] for key in ("bytes", "sha256")},
+                "A compiled SDK input changed before export: " + name)
+    paired = evidence / "paired-product"
+    require(physical(os.environ["SPLIT_EVIDENCE"]) == paired,
+            "Paired export must retain the original paired evidence directory")
+    receipt_path = paired / "acceptance.json"
+    receipt_ref = ref(receipt_path, 4 * 1024**2)
+    receipt = json.loads(checked(receipt_path, receipt_ref, 4 * 1024**2))
+    require(receipt["sha"] == source["commit"]
+            and receipt["test_scope"] == "cross_product"
+            and receipt["mini_build"] == "EXECUTED_PASS"
+            and receipt["build_commands"]["mini_build"] == {
+                "log": "mini-build.log",
+                "command_id": receipt["build_commands"]["mini_build"]["command_id"],
+                "status": "completed", "completion_recorded": True,
+                "exit": 0, "observed_returncode": 0},
+            "The actual original MiniApps build did not complete successfully")
+    owner_pin = binding["pairedOwnerCommand"]
+    require(physical(owner_pin["path"]) ==
+            evidence / "composition-paired-original-current-cross-product3.command.json",
+            "Unexpected paired owner command")
+    owned = json.loads(checked(owner_pin["path"], owner_pin, 1024**2))
+    require(owned["closed"] is True and owned["signals"] == []
+            and owned["argv"] == ["python3", "Scripts/ProductSplit/run_paired_acceptance.py"]
+            and owned.get("exitCode") in (0, 1),
+            "The original paired process group is not positively closed")
+    if owned["exitCode"] == 0:
+        require(receipt["status"] == "EXECUTED_PASS" and receipt["ui"] == "EXECUTED_PASS"
+                and receipt["summary"]["passedTests"] == 3
+                and receipt["summary"].get("failedTests", 0) == 0
+                and receipt["summary"].get("skippedTests", 0) == 0,
+                "A successful paired owner needs its exact three actual passes")
+    else:
+        require(receipt["status"] != "EXECUTED_PASS",
+                "A failed paired command cannot acquire aggregate success")
+    commands_path = paired / "commands.jsonl"
+    commands_ref = ref(commands_path, 4 * 1024**2)
+    commands = [json.loads(line) for line in
+                checked(commands_path, commands_ref, 4 * 1024**2).decode().splitlines()]
+    build = [row for row in commands if row.get("log") == "mini-build.log"]
+    require(len(build) == 1 and build[0]["exit"] == 0, "Original MiniApps build command is ambiguous")
+    build = build[0]
+    expected = ["xcodebuild", "-project", "AI_HLY.xcodeproj",
+        "-destination", "platform=iOS Simulator,id=" + receipt["simulator"],
+        "-parallel-testing-enabled", "NO", "-derivedDataPath", os.environ["SPLIT_DERIVED_DATA"],
+        "-clonedSourcePackagesDirPath", str(ROOT / "build/SourcePackages"),
+        "-skipPackagePluginValidation", "-skipMacroValidation",
+        "CODE_SIGNING_ALLOWED=YES", "CODE_SIGNING_REQUIRED=YES", "CODE_SIGN_IDENTITY=-",
+        "-scheme", "HanlinMiniApps", "build",
+        "-resultBundlePath", str(paired / "MiniBuild.xcresult")]
+    require(build["argv"] == expected, "Original paired MiniApps compiler argv changed")
+    build_log = paired / "mini-build.log"
+    build_ref = ref(build_log)
+    require(build["sha256"] == build_ref["sha256"], "Original successful build log changed")
+    events_path = paired / "command-events.jsonl"
+    events_ref = ref(events_path, 16 * 1024**2)
+    events = [json.loads(line) for line in
+              checked(events_path, events_ref, 16 * 1024**2).decode().splitlines()]
+    terminal = [row for row in events if row.get("log") == "mini-build.log"
+                and row.get("completion_recorded") is True]
+    require(len(terminal) == 1 and terminal[0]["command_id"] ==
+                receipt["build_commands"]["mini_build"]["command_id"]
+            and terminal[0]["argv"] == expected and terminal[0]["status"] == "completed"
+            and terminal[0]["exit"] == terminal[0]["observed_returncode"] == 0,
+            "The actual compiler terminal event is missing or inconsistent")
+    runtimes = [row for row in commands if row.get("log") == "runtimes.json"]
+    require(len(runtimes) == 1 and runtimes[0]["exit"] == 0
+            and runtimes[0]["argv"] == ["xcrun", "simctl", "list", "runtimes", "-j"],
+            "Actual simulator runtime observation is missing")
+    runtimes_path = paired / "runtimes.json"
+    runtimes_ref = ref(runtimes_path, 4 * 1024**2)
+    require(runtimes_ref["sha256"] == runtimes[0]["sha256"], "Runtime observation changed")
+    selected = [row for row in json.loads(checked(runtimes_path, runtimes_ref, 4 * 1024**2))["runtimes"]
+                if row["identifier"] == receipt["runtime"]]
+    require(len(selected) == 1 and "arm64" in selected[0]["supportedArchitectures"]
+            and selected[0]["version"] == receipt["simulator_runtime_selection"]["runtime_version"],
+            "The actual selected runtime does not support the emitted native architecture")
+    identity = {"commit": source["commit"], "tree": source["tree"],
+        "originKind": "paired-product", "physicalScope": before["physicalScope"],
+        "tracked_file_sha256": {name: row["sha256"] for name, row in before["rows"].items()},
+        "sourceBefore": binding["sourceBefore"], "sourceAfter": binding["sourceAfter"],
+        "generatedOverrides": before["generatedOverrides"],
+        "generatedInputIdentities": before["generatedInputIdentities"],
+        "resolvedXcodeLock": binding["resolvedLock"],
+        "completeSDK": {"files": 1025, "rows": sdk_rows,
+            "logicalBytes": sum(row["bytes"] for row in sdk_rows.values()),
+            "consumerOriginal": {key: original[key] for key in ("repository", "gitBlob", "bytes", "sha256")},
+            "consumerRevision": imported["revision"], "consumerMarkerSHA256": imported["markerSHA256"],
+            "differencePaths": differences,
+            "onlyPermittedDifferences": sorted([platform_lock, fixture["path"]]),
+            "repositorySourceComparison": repository_join,
+            "testFixtureDifference": {"path": fixture["path"], "before": fixture["before"],
+                                      "after": fixture["after"], "mode": fixture["mode"]},
+            "physicalRowsEqualToImported": 1025 - len(differences),
+            "physicalRowsDifferentFromImported": len(differences),
+            "full1025EqualityClaimed": False,
+            "genuineFocusedLock": lock_pin, "focusedReceipt": focused_ref,
+            "focusedAcceptanceOrigin": focused["lifetime"]["origin"],
+            "originalFocusedResolvedLock": focused["lifetime"]["acceptedOriginalResolvedLock"],
+            "focusedTestsExecutedHere": 0, "focusedResolverExecutedHere": False,
+            "productionAndResourceDifferences": []}}
+    return {"identity": identity, "sourceCommit": source["commit"], "buildLog": build_ref,
+        "sdk": selected[0]["version"], "runtime": runtimes_ref,
+        "origin": {"kind": "paired-product", "standaloneNativeReceiptSynthesized": False,
+            "binding": binding_ref, "pairedReceipt": receipt_ref,
+            "pairedOwnerCommand": owner_pin, "commands": commands_ref, "commandEvents": events_ref,
+            "miniBuild": build, "miniBuildTerminal": terminal[0],
+            "pairedAggregateStatus": receipt["status"], "pairedUIStatus": receipt["ui"],
+            "pairedSummary": receipt.get("summary"), "sourceBefore": binding["sourceBefore"],
+            "sourceAfter": binding["sourceAfter"]}}
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("action", choices=("observe-system-tool", "admit", "verify"))
+    args = parser.parse_args()
+    if args.action == "observe-system-tool":
+        configuration()
+        observation = system_compiler_identity(observe=True)
+        reference = dump(physical(Path(os.environ["SPLIT_EVIDENCE"])) /
+            "composition-system-compiler-observation.json", observation)
+        print(json.dumps({"systemCompilerObservation": reference}, sort_keys=True), flush=True)
+    else:
+        proof = verify(write=args.action == "admit")
+        print(json.dumps(proof["host"], sort_keys=True), flush=True)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/qualify_originals.py", line 59, in <module>
+    source = proof_source.read_text()
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/ae335eba85e3/companion_host_refresh1/originals/Scripts/Runtime/host_test_proof_sdk_mini.py'

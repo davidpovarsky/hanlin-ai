@@ -1,0 +1,976 @@
+{
+  "source": "26 complete primary workflow bodies, exact original byte and Git identities",
+  "defaultHead": "a4d818989129f5a0670ce8163e93f4db7f033bed",
+  "workflows": [
+    {
+      "path": ".github/workflows/build-expo-native-search-miniapp.yml",
+      "sha": "2dce378d6f1b516b2da7f6b2ebba9a77151d3a95",
+      "on": {
+        "workflow_dispatch": ""
+      },
+      "default": false,
+      "base": true
+    },
+    {
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "sha": "f881e304b4793872d9f73e085f60e16ccbb0e014",
+      "on": {
+        "workflow_dispatch": {
+          "inputs": {
+            "composer_validation_only": {
+              "description": "Verify the actual Morph shell and coordinator source closure in an isolated iOS simulator package",
+              "required": "false",
+              "default": "false",
+              "type": "boolean"
+            },
+            "composer_expected_sha": {
+              "description": "Exact commit SHA expected by isolated Composer validation",
+              "required": "false",
+              "default": "",
+              "type": "string"
+            },
+            "nativescript_metadata_validation_only": {
+              "description": "Compare pinned NativeScript metadata parser modes against the selected SDK without app or engine builds",
+              "required": "false",
+              "default": "false",
+              "type": "boolean"
+            },
+            "runtime_job_foundation_only": {
+              "description": "Only verify original Runtime job ownership and background-task SDK sources; no app/native engine build or upload",
+              "required": "false",
+              "default": "false",
+              "type": "boolean"
+            },
+            "markdown_renderer_validation_only": {
+              "description": "Compile the exact app-pinned Markdown fork and execute ten renderer, citation and retained host-link cases without building the app or runtimes",
+              "required": "false",
+              "default": "false",
+              "type": "boolean"
+            },
+            "code_fence_webkit_validation_only": {
+              "description": "Execute the production local Mermaid and Diff renderer in iOS WebKit without building the app or runtimes",
+              "required": "false",
+              "default": "false",
+              "type": "boolean"
+            },
+            "diagnostics_capture_validation_only": {
+              "description": "Execute production encrypted-capture, redaction and ZIP tests in an isolated iOS package, without app or runtime build",
+              "required": "false",
+              "default": "false",
+              "type": "boolean"
+            },
+            "scripting_package_test_filter": {
+              "description": "Explicit affected Swift package suite regex; invokes the existing isolated validation workflow",
+              "required": "false",
+              "default": "",
+              "type": "string"
+            },
+            "testflight_upload": {
+              "description": "Build, sign, validate, and upload ChavrusaChat to TestFlight",
+              "required": "true",
+              "default": "false",
+              "type": "boolean"
+            },
+            "testflight_existing_build_number": {
+              "description": "Existing uploaded build to distribute without rebuilding (requires testflight_upload)",
+              "required": "false",
+              "default": "",
+              "type": "string"
+            },
+            "testflight_audience_source_build": {
+              "description": "Previously installed build whose existing internal groups should receive the uploaded build",
+              "required": "false",
+              "default": "",
+              "type": "string"
+            },
+            "runtime_bundle_only": {
+              "description": "Validate and publish the pinned RuntimeCore bundle without building the app",
+              "required": "true",
+              "default": "false",
+              "type": "boolean"
+            },
+            "runtime_bundle_artifact_run_id": {
+              "description": "Existing same-repository artifact run for Runtime validation or native_result_inspection",
+              "required": "false",
+              "default": "",
+              "type": "string"
+            },
+            "runtime_publish_release": {
+              "description": "Publish the verified RuntimeCore release after its build and smoke tests",
+              "required": "true",
+              "default": "true",
+              "type": "boolean"
+            },
+            "runtime_reuse_artifacts_run_id": {
+              "description": "Reuse completed RuntimeCore input artifacts from an earlier run",
+              "required": "false",
+              "default": "",
+              "type": "string"
+            },
+            "phase1_validation_only": {
+              "description": "Validate the Phase 0 baseline and Phase 1 contracts without building the app",
+              "required": "true",
+              "default": "false",
+              "type": "boolean"
+            },
+            "fast_validation_only": {
+              "description": "Run incremental Debug simulator tests and a basic launch without Release IPA or runtime acceptance",
+              "required": "true",
+              "default": "false",
+              "type": "boolean"
+            },
+            "nativescript_poc_only": {
+              "description": "Run only the post-install NativeScript simulator POC",
+              "required": "true",
+              "default": "false",
+              "type": "boolean"
+            },
+            "force_clean_build": {
+              "description": "Discard compiler build state and perform a clean diagnostic rebuild",
+              "required": "true",
+              "default": "false",
+              "type": "boolean"
+            },
+            "measure_warm_rebuild": {
+              "description": "Run one same-run no-op rebuild to measure Xcode incremental reuse",
+              "required": "true",
+              "default": "false",
+              "type": "boolean"
+            },
+            "simulator_e2e_only": {
+              "description": "Skip device IPA build and run only the simulator build and E2E test suite (fast XCTest iteration)",
+              "required": "true",
+              "default": "false",
+              "type": "boolean"
+            },
+            "full_validation": {
+              "description": "Explicit operator request to execute the complete validation suite across all components (NEVER enabled automatically)",
+              "required": "false",
+              "default": "false",
+              "type": "boolean"
+            },
+            "compare_base_sha": {
+              "description": "Explicit base commit SHA to compare changed files against (optional, derived automatically if omitted)",
+              "required": "false",
+              "default": "",
+              "type": "string"
+            },
+            "target_validation_group": {
+              "description": "Targeted group; testflight_device_upload with testflight_upload=true archives and uploads without simulator tests",
+              "required": "false",
+              "default": "",
+              "type": "string"
+            },
+            "exact_test_selector": {
+              "description": "Comma-separated exact XCTest methods or suites, including mixed unit and UI selectors",
+              "required": "false",
+              "default": "",
+              "type": "string"
+            }
+          }
+        },
+        "push": {
+          "branches": [
+            "main"
+          ]
+        }
+      },
+      "default": false,
+      "base": true
+    },
+    {
+      "path": ".github/workflows/build-runtime-bundle.yml",
+      "sha": "649d0512656591f09fa37feb62385729984ce44d",
+      "on": {
+        "workflow_dispatch": {
+          "inputs": {
+            "publish_release": {
+              "description": "Publish or reuse the immutable verified RuntimeCore release",
+              "type": "boolean",
+              "required": "true",
+              "default": "true"
+            },
+            "force_rebuild": {
+              "description": "Rebuild even when the exact immutable runtime release already exists",
+              "type": "boolean",
+              "required": "true",
+              "default": "false"
+            },
+            "reuse_artifacts_run_id": {
+              "description": "Verify and reuse completed native components; rebuild the current Host",
+              "type": "string",
+              "required": "false",
+              "default": ""
+            }
+          }
+        },
+        "workflow_call": {
+          "inputs": {
+            "publish_release": {
+              "type": "boolean",
+              "required": "true"
+            },
+            "force_rebuild": {
+              "type": "boolean",
+              "required": "true"
+            },
+            "reuse_artifacts_run_id": {
+              "type": "string",
+              "required": "false",
+              "default": ""
+            }
+          }
+        }
+      },
+      "default": false,
+      "base": true
+    },
+    {
+      "path": ".github/workflows/check-runtime-dependency-updates.yml",
+      "sha": "42f2233a198c34a2ca97864598ac7bc2ccebe5a3",
+      "on": {
+        "workflow_call": {
+          "inputs": {
+            "dispatch_token": {
+              "type": "string",
+              "default": ""
+            },
+            "package_name": {
+              "type": "string",
+              "default": ""
+            },
+            "operation": {
+              "type": "string",
+              "required": "true"
+            },
+            "candidate_pr": {
+              "type": "string",
+              "required": "true"
+            },
+            "runtime_baseline_run_id": {
+              "type": "string",
+              "default": "42926628418",
+              "required": "false"
+            }
+          }
+        },
+        "schedule": [
+          {
+            "cron": "23 4 * * 2"
+          }
+        ],
+        "workflow_dispatch": {
+          "inputs": {
+            "dispatch_token": {
+              "description": "Caller correlation recorded in the actual run identity",
+              "type": "string",
+              "default": ""
+            },
+            "package_name": {
+              "description": "Optional single original dependency for scoped Renovate acceptance",
+              "type": "string",
+              "default": ""
+            },
+            "operation": {
+              "description": "Scoped upstream operation; no merge or distribution",
+              "type": "choice",
+              "options": [
+                "audit",
+                "renovate",
+                "candidate",
+                "failure-demo",
+                "swiftpm-candidate",
+                "swiftpm-pin-only",
+                "native-candidate"
+              ],
+              "default": "audit"
+            },
+            "candidate_pr": {
+              "description": "Same-repository isolated Host update PR (candidate/failure-demo)",
+              "type": "string",
+              "default": ""
+            },
+            "runtime_baseline_run_id": {
+              "description": "Existing verified RuntimeCore artifact origin for unchanged native inputs",
+              "type": "string",
+              "default": "42926628418"
+            }
+          }
+        }
+      },
+      "default": false,
+      "base": true
+    },
+    {
+      "path": ".github/workflows/live-activity-bridge.yml",
+      "sha": "0cc79f4feec92e1826817736de6a7ad0de882a26",
+      "on": {
+        "workflow_run": {
+          "workflows": [
+            "Build iOS 26 Unsigned IPA",
+            "Build isolated NativeScript test pack",
+            "Prepare SideStore IPA",
+            "Validate Expo Runtime Spike"
+          ],
+          "types": [
+            "in_progress",
+            "completed"
+          ]
+        }
+      },
+      "default": true,
+      "base": true
+    },
+    {
+      "path": ".github/workflows/lorvex-apple-account-preflight.yml",
+      "sha": "f688f17a3a9c5d5d0d6fa37c888c33d76de3504c",
+      "on": {
+        "workflow_dispatch": ""
+      },
+      "default": true,
+      "base": true
+    },
+    {
+      "path": ".github/workflows/lorvex-apple-provision-profiles.yml",
+      "sha": "0efb8aaa105e9a65d5cb118aeb3922af5ab4fed2",
+      "on": {
+        "workflow_dispatch": ""
+      },
+      "default": true,
+      "base": true
+    },
+    {
+      "path": ".github/workflows/lorvex-apple-register-identifiers.yml",
+      "sha": "938f756d1d9d65f773c2838030b26cdd336aed61",
+      "on": {
+        "workflow_dispatch": ""
+      },
+      "default": true,
+      "base": true
+    },
+    {
+      "path": ".github/workflows/lorvex-beta-internal.yml",
+      "sha": "4c27b11999f83260323ddeb37670a9bd6cedf9e7",
+      "on": {
+        "workflow_dispatch": {
+          "inputs": {
+            "mode": {
+              "type": "choice",
+              "options": [
+                "prepare",
+                "notify"
+              ],
+              "required": "true",
+              "default": "prepare"
+            }
+          }
+        }
+      },
+      "default": true,
+      "base": true
+    },
+    {
+      "path": ".github/workflows/lorvex-secure-secret-transfer.yml",
+      "sha": "40310d94aa2cf0f5ea5474eb5e423cd4cc4728a7",
+      "on": {
+        "workflow_dispatch": ""
+      },
+      "default": true,
+      "base": true
+    },
+    {
+      "path": ".github/workflows/lorvex-signed-testflight.yml",
+      "sha": "c7952a1316a51ea664c96503f5ea4c0f6fe9344c",
+      "on": {
+        "workflow_dispatch": {
+          "inputs": {
+            "source_ref": {
+              "description": "Lorvex source ref or commit to sign",
+              "required": "true",
+              "default": "feat/hanlin-ipad-ipa-20261122",
+              "type": "string"
+            },
+            "build_number": {
+              "description": "Expected CFBundleVersion in all distributable bundles",
+              "required": "true",
+              "default": "171",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "default": true,
+      "base": true
+    },
+    {
+      "path": ".github/workflows/lorvex-tester-account-probe.yml",
+      "sha": "7bfd42334e1f15789bb1c725913eb5c0e59abb9c",
+      "on": {
+        "workflow_dispatch": ""
+      },
+      "default": true,
+      "base": true
+    },
+    {
+      "path": ".github/workflows/publish-sdk-native-artifacts.yml",
+      "sha": "240d6f485ba53550614e60bcf6d2a6e358866051",
+      "on": {
+        "workflow_dispatch": {
+          "inputs": {
+            "prepared_run_id": {
+              "description": "Successful original Apple preparation/acceptance run; no runtime rebuild",
+              "required": "true",
+              "type": "string"
+            },
+            "artifact_name": {
+              "description": "Artifact containing native-artifacts.json and exporter ZIPs",
+              "required": "true",
+              "default": "hanlin-sdk-native-prepared",
+              "type": "string"
+            }
+          }
+        },
+        "workflow_call": {
+          "inputs": {
+            "prepared_run_id": {
+              "required": "true",
+              "type": "string"
+            },
+            "artifact_name": {
+              "required": "false",
+              "default": "hanlin-sdk-native-prepared",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "default": false,
+      "base": true
+    },
+    {
+      "path": ".github/workflows/testflight.yml",
+      "sha": "a863844639a0af9c490162067dd3f0c4e8d97372",
+      "on": {
+        "workflow_call": {
+          "inputs": {
+            "upload_to_testflight": {
+              "required": "true",
+              "type": "boolean"
+            },
+            "skip_simulator_tests": {
+              "required": "false",
+              "default": "false",
+              "type": "boolean"
+            },
+            "existing_build_number": {
+              "required": "false",
+              "default": "",
+              "type": "string"
+            },
+            "audience_source_build": {
+              "required": "false",
+              "default": "",
+              "type": "string"
+            },
+            "runtime_bundle_artifact_run_id": {
+              "required": "false",
+              "default": "",
+              "type": "string"
+            }
+          }
+        },
+        "workflow_dispatch": {
+          "inputs": {
+            "upload_to_testflight": {
+              "description": "Validate and upload the exported IPA to App Store Connect",
+              "required": "true",
+              "type": "boolean",
+              "default": "true"
+            },
+            "skip_simulator_tests": {
+              "description": "Direct TestFlight device preview without simulator UI tests (explicit opt-in)",
+              "required": "false",
+              "type": "boolean",
+              "default": "false"
+            },
+            "existing_build_number": {
+              "description": "Distribute an existing uploaded build without rebuilding",
+              "required": "false",
+              "default": "",
+              "type": "string"
+            },
+            "audience_source_build": {
+              "description": "Previous build whose internal groups should receive the uploaded build",
+              "required": "false",
+              "default": "",
+              "type": "string"
+            },
+            "runtime_bundle_artifact_run_id": {
+              "description": "Completed verified Runtime candidate to include without release publication",
+              "required": "false",
+              "default": "",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "default": false,
+      "base": true
+    },
+    {
+      "path": ".github/workflows/upstream-candidate-proof.yml",
+      "sha": "27dc650f55c6c940eb41947031614144ff53097d",
+      "on": {
+        "workflow_run": {
+          "workflows": [
+            "Check RuntimeCore Dependency Updates"
+          ],
+          "types": [
+            "completed"
+          ]
+        },
+        "workflow_dispatch": {
+          "inputs": {
+            "proof_run": {
+              "description": "Original candidate workflow run",
+              "type": "string",
+              "required": "true"
+            },
+            "proof_attempt": {
+              "description": "Exact producer attempt for an automatic handoff",
+              "type": "string",
+              "required": "false",
+              "default": ""
+            }
+          }
+        }
+      },
+      "default": true,
+      "base": true
+    },
+    {
+      "path": ".github/workflows/validate-app-split.yml",
+      "sha": "0d6e029505e4ae046e330ecb40512cc9f1719555",
+      "on": {
+        "workflow_call": {
+          "inputs": {
+            "prepare_miniapps_registration": {
+              "description": "Register the original MiniApps bundle using the existing Apple account and read back declared capabilities",
+              "type": "boolean",
+              "required": "false",
+              "default": "false"
+            },
+            "signed_release_archives": {
+              "description": "Archive original products and export locally using the existing distribution identity",
+              "type": "boolean",
+              "required": "false",
+              "default": "false"
+            },
+            "unsigned_release_archives": {
+              "description": "Create exact unsigned original product archives for export with the existing Mac identity",
+              "type": "boolean",
+              "required": "false",
+              "default": "false"
+            },
+            "signing_preflight_only": {
+              "description": "With signed_release_archives, run bounded original-profile discovery and entitlement signing probes only",
+              "type": "boolean",
+              "required": "false",
+              "default": "false"
+            },
+            "audit_release_resources": {
+              "description": "Read existing Apple signing and registration metadata without signing or publishing",
+              "type": "boolean",
+              "required": "false",
+              "default": "false"
+            },
+            "host_proof_run_id": {
+              "type": "string",
+              "required": "false",
+              "default": ""
+            },
+            "foreground_proof_run_id": {
+              "description": "Completed original native foreground53 proof to validate for paired reuse",
+              "type": "string",
+              "required": "false",
+              "default": ""
+            },
+            "runtime_bundle_artifact_run_id": {
+              "description": "Exact native artifact run, or empty for the lock-pinned immutable RuntimeCore release",
+              "type": "string",
+              "required": "false",
+              "default": ""
+            },
+            "paired_product_acceptance": {
+              "type": "boolean",
+              "required": "false",
+              "default": "false"
+            },
+            "native_test_scope": {
+              "description": "Original standalone storage/UI or actual NativeScript and Expo companion controls",
+              "type": "string",
+              "required": "false",
+              "default": "baseline"
+            },
+            "paired_test_scope": {
+              "description": "Original cross-product, shared ingress, authoring or isolated MiniApp checks",
+              "type": "string",
+              "required": "false",
+              "default": "cross_product"
+            }
+          }
+        },
+        "workflow_dispatch": {
+          "inputs": {
+            "prepare_miniapps_registration": {
+              "description": "Register the original MiniApps bundle using the existing Apple account and read back declared capabilities",
+              "type": "boolean",
+              "required": "false",
+              "default": "false"
+            },
+            "signed_release_archives": {
+              "description": "Archive original products and export locally using the existing distribution identity",
+              "type": "boolean",
+              "required": "false",
+              "default": "false"
+            },
+            "unsigned_release_archives": {
+              "description": "Create exact unsigned original product archives for export with the existing Mac identity",
+              "type": "boolean",
+              "required": "false",
+              "default": "false"
+            },
+            "signing_preflight_only": {
+              "description": "With signed_release_archives, run bounded original-profile discovery and entitlement signing probes only",
+              "type": "boolean",
+              "required": "false",
+              "default": "false"
+            },
+            "audit_release_resources": {
+              "description": "Read existing Apple signing and registration metadata without signing or publishing",
+              "type": "boolean",
+              "required": "false",
+              "default": "false"
+            },
+            "paired_product_acceptance": {
+              "description": "Exercise both original products and their actual App Group on one simulator",
+              "type": "boolean",
+              "required": "false",
+              "default": "false"
+            },
+            "host_proof_run_id": {
+              "description": "Completed original Host proof/archive to validate before reuse",
+              "type": "string",
+              "default": "",
+              "required": "false"
+            },
+            "foreground_proof_run_id": {
+              "description": "Completed original native foreground53 proof to validate for paired reuse",
+              "type": "string",
+              "required": "false",
+              "default": ""
+            },
+            "runtime_bundle_artifact_run_id": {
+              "description": "Exact native artifact run, or empty for the lock-pinned immutable RuntimeCore release",
+              "type": "string",
+              "default": "",
+              "required": "false"
+            },
+            "native_test_scope": {
+              "description": "Original standalone storage/UI or actual NativeScript and Expo companion controls",
+              "type": "choice",
+              "options": [
+                "baseline",
+                "production_runtimes",
+                "notification_os",
+                "production_runtimes_with_origin"
+              ],
+              "required": "false",
+              "default": "baseline"
+            },
+            "paired_test_scope": {
+              "description": "Original cross-product, shared ingress, authoring or isolated MiniApp checks",
+              "type": "choice",
+              "options": [
+                "cross_product",
+                "shared_ingress",
+                "product_and_share",
+                "miniapp_authoring",
+                "miniapp_sdk04",
+                "miniapp_complete",
+                "miniapp_complete_with_extra26",
+                "miniapp_contracts",
+                "miniapp_lifecycle",
+                "miniapp_scriptwidget",
+                "miniapp_shortcuts_os",
+                "miniapp_native_lists_nativescript_os",
+                "miniapp_native_lists_expo_os",
+                "miniapp_widget_recovery_os",
+                "miniapp_widget_state_os",
+                "miniapp_widget_voiceover_os",
+                "miniapp_widget_families_os",
+                "miniapp_widget_layout_os",
+                "miniapp_widget_components_os",
+                "miniapp_widget_appearance_controls_os",
+                "miniapp_shortcut_concurrency_os",
+                "miniapp_shortcut_long_running_os",
+                "miniapp_system_surfaces_os",
+                "miniapp_liveactivity_lifecycle_expo_os",
+                "miniapp_liveactivity_lifecycle_nativescript_os",
+                "miniapp_studio_gallery_os",
+                "miniapp_studio_editor_os",
+                "query_isolation_cross_product",
+                "sdk_mini_composition_cross_product"
+              ],
+              "required": "false",
+              "default": "cross_product"
+            }
+          }
+        }
+      },
+      "default": false,
+      "base": true
+    },
+    {
+      "path": ".github/workflows/validate-chat-code-fences.yml",
+      "sha": "6dfeaa3f224a78c724791e6e24528f765487ba42",
+      "on": {
+        "workflow_call": ""
+      },
+      "default": false,
+      "base": true
+    },
+    {
+      "path": ".github/workflows/validate-chat-diagnostics.yml",
+      "sha": "7a35ed1c49b7bb262b37dabe4b06e98793898e01",
+      "on": {
+        "workflow_call": {
+          "inputs": {
+            "test_suite": {
+              "type": "string",
+              "required": "false",
+              "default": ""
+            }
+          }
+        }
+      },
+      "default": false,
+      "base": true
+    },
+    {
+      "path": ".github/workflows/validate-chat-markdown.yml",
+      "sha": "a048a11e954e1b512eabb70859a8dad9bcd32990",
+      "on": {
+        "workflow_call": ""
+      },
+      "default": false,
+      "base": true
+    },
+    {
+      "path": ".github/workflows/validate-expo-runtime-spike.yml",
+      "sha": "d9774602b7b49fde12db60dd70cfc76ce20bd3bb",
+      "on": {
+        "workflow_dispatch": {
+          "inputs": {
+            "validation_scope": {
+              "description": "Focused widget package verification or the existing app/simulator validation",
+              "type": "choice",
+              "default": "full",
+              "options": [
+                "full",
+                "widget-package",
+                "widget-native-subset"
+              ]
+            },
+            "simulator_suite": {
+              "description": "Restrict a full simulator run after inspecting dependency impact",
+              "type": "choice",
+              "default": "all",
+              "options": [
+                "all",
+                "native-widgets"
+              ]
+            },
+            "package_test_filter": {
+              "description": "Swift test filter for widget-package scope; narrow this only after checking dependency impact",
+              "type": "string",
+              "default": "HanlinDualWidgetEnginesTests|HanlinOriginalScriptWidgetRenderingTests|HanlinScriptExtensionStoreTests|HanlinScriptAnalyzerTests"
+            },
+            "simulator_tests": {
+              "description": "Optional comma-separated exact XCTest paths; requires separately documented unchanged package evidence",
+              "type": "string",
+              "default": ""
+            }
+          }
+        }
+      },
+      "default": false,
+      "base": true
+    },
+    {
+      "path": ".github/workflows/validate-performance-regression.yml",
+      "sha": "39c1f086025777f7145d71d4b9683f57b8c5f9aa",
+      "on": {
+        "workflow_dispatch": {
+          "inputs": {
+            "scope": {
+              "description": "Performance validation scope: all, runtime-unit, ui-e2e, or nativescript-e2e",
+              "required": "true",
+              "default": "all",
+              "type": "choice",
+              "options": [
+                "all",
+                "runtime-unit",
+                "ui-e2e",
+                "nativescript-e2e"
+              ]
+            },
+            "iterations": {
+              "description": "Sample iteration count per benchmark",
+              "required": "false",
+              "default": "5",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "default": false,
+      "base": true
+    },
+    {
+      "path": ".github/workflows/validate-scripting-runtime.yml",
+      "sha": "cdd1819fe94aa9630d5fe17fd4fd981d33fa1312",
+      "on": {
+        "workflow_call": {
+          "inputs": {
+            "runtime_job_foundation_only": {
+              "required": "false",
+              "default": "false",
+              "type": "boolean"
+            },
+            "force_clean_build": {
+              "required": "false",
+              "default": "false",
+              "type": "boolean"
+            },
+            "test_filter": {
+              "required": "true",
+              "type": "string"
+            }
+          }
+        },
+        "workflow_dispatch": {
+          "inputs": {
+            "runtime_job_foundation_only": {
+              "description": "Type-check original job/background/Python bridge sources on iOS SDK and execute isolated Foundation tests, without native engine builds",
+              "required": "false",
+              "default": "false",
+              "type": "boolean"
+            },
+            "force_clean_build": {
+              "description": "Ignore the cached SwiftPM build and compile the runtime from scratch",
+              "required": "true",
+              "default": "false",
+              "type": "boolean"
+            },
+            "test_filter": {
+              "description": "Exact Swift Testing suite/module regex for focused package verification",
+              "required": "true",
+              "default": "HanlinScriptingApplicationRuntimeTests",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "default": false,
+      "base": true
+    },
+    {
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "sha": "60eb796cfef4769f77e49b6cf9975eb5c8342881",
+      "on": {
+        "workflow_dispatch": "",
+        "push": {
+          "branches": [
+            "main"
+          ]
+        }
+      },
+      "default": true,
+      "base": false
+    },
+    {
+      "path": ".github/workflows/check-runtime-dependency-updates.yml",
+      "sha": "04c27ff503fa9b352b8103be6a6b61bbc6f4c2c4",
+      "on": {
+        "schedule": [
+          {
+            "cron": "23 4 * * 2"
+          }
+        ],
+        "workflow_dispatch": {
+          "inputs": {
+            "operation": {
+              "description": "Operation in the original maintained updater",
+              "type": "choice",
+              "options": [
+                "audit",
+                "renovate",
+                "candidate",
+                "failure-demo",
+                "swiftpm-candidate",
+                "swiftpm-pin-only",
+                "native-candidate"
+              ],
+              "default": "audit"
+            },
+            "base_branch": {
+              "description": "Original maintained branch or isolated acceptance base",
+              "type": "choice",
+              "options": [
+                "codex/hanlin-product-completion-20261117",
+                "codex/upstream-acceptance-base-20261119-v3"
+              ],
+              "default": "codex/hanlin-product-completion-20261117"
+            },
+            "candidate_pr": {
+              "description": "Existing same-repository proposal for candidate operations",
+              "type": "string",
+              "default": ""
+            },
+            "package_name": {
+              "description": "Optional scoped Renovate dependency; empty inventories all configured sources",
+              "type": "string",
+              "default": ""
+            },
+            "runtime_baseline_run_id": {
+              "description": "Authenticated unchanged native binary origin",
+              "type": "string",
+              "default": "42926628418"
+            }
+          }
+        }
+      },
+      "default": true,
+      "base": false
+    },
+    {
+      "path": ".github/workflows/h6-original-sdk-generation.yml",
+      "sha": "0669a6807674bbc119a9d1d85e79df5010d03d56",
+      "on": {
+        "workflow_dispatch": ""
+      },
+      "default": true,
+      "base": false
+    },
+    {
+      "path": ".github/workflows/validate-original-agent-adapters.yml",
+      "sha": "a44051ba84d7393b401e5e2f6a7651ac8ff838a6",
+      "on": {
+        "workflow_dispatch": ""
+      },
+      "default": true,
+      "base": false
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "schema": "finite-custody-reader-selector-only-inverse-v1",
+  "before": {
+    "bytes": 8635,
+    "sha256": "3fbfbcd1295c9999d301f503aec680a825266b69cee4aba2e424ecc12762567e",
+    "gitBlob": "798e4c9bfd695180a6c2baf12d3a61eb6f523cc8"
+  },
+  "after": {
+    "bytes": 8633,
+    "sha256": "2a768bf3c89e93e7dfac9a980c1e2082e4d4df70a1ed140aa050393e0f5ddb84",
+    "gitBlob": "8b88402e1f053160cc998b18221b032a7869ea80"
+  },
+  "operations": [
+    {
+      "offsetUTF8": 524,
+      "before": "hanlin-companion-46432367634-attempt2-original.zip",
+      "after": "hanlin-host441-46464161362-attempt2-original.zip"
+    },
+    {
+      "offsetUTF8": 574,
+      "before": "EXPECTED_BYTES = 234571203",
+      "after": "EXPECTED_BYTES = 234618057"
+    },
+    {
+      "offsetUTF8": 617,
+      "before": "0fbf3a0c565adfcf9a00992cb47d8716e1ee9a2fd679746acc44eb9c910a44c4",
+      "after": "c3d74f42f5cd110ffb083b73b5656a8b47c36b6997c869c9eab398a784f6ce8d"
+    },
+    {
+      "offsetUTF8": 6058,
+      "before": "len(raw) == 108264",
+      "after": "len(raw) == 332426"
+    },
+    {
+      "offsetUTF8": 6149,
+      "before": "40c5620789050b63f3ce64cd013fdd2925576912b393a8b962e54a176cd46aa2",
+      "after": "746f0fe736544357fca7930e4a3d46f1fb7cdb8b8e446c87adbce3a3152b8605"
+    },
+    {
+      "offsetUTF8": 7212,
+      "before": "'runID': 46432367634, 'runAttempt': 2, 'jobID': 141926850489, 'artifactID': 15391341694",
+      "after": "'runID': 46464161362, 'runAttempt': 2, 'jobID': 142022329360, 'artifactID': 15402863731"
+    },
+    {
+      "offsetUTF8": 7329,
+      "before": "48a0f040c6fa9c63c6c81946dee8586da55b3339",
+      "after": "441b0cb4ca01e4bbd4db477cb5ca9e68a514f868"
+    }
+  ],
+  "wholeForwardInverse": "PASS",
+  "limitsUnchanged": true,
+  "executed": false
+}

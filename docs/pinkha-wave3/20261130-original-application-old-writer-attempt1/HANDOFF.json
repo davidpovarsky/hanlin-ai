@@ -1,0 +1,31 @@
+{
+  "schema": "original-application-old-writer-terminal-handoff-v1",
+  "status": "WORKFLOW_FAILURE_SELECTED_JOB_CANCELLED_NO_RUNNER",
+  "sourceCommit": "92933d3dca0ee1b495a961ceed9a03d318097897",
+  "runID": 46480782148,
+  "runAttempt": 1,
+  "workflowID": 436012701,
+  "jobID": 142067199449,
+  "labels": [
+    "xcode-27"
+  ],
+  "sourceIndex": {
+    "bytes": 4602,
+    "sha256": "cc3c3ab831cfac97ee5709f381c1de439e93959b39971e35477947b67e2ca7ff",
+    "gitBlob": "23f24144b47eeded97b219391139d22c66c562f2"
+  },
+  "qualification": {
+    "bytes": 4445,
+    "sha256": "6f9a0b6fc731b3ac5ca78b02044ad31fd6a74268814c3cef38dd901c2e968b82",
+    "gitBlob": "dc7fce20cd243c5624381c955ad20f50ede5c019"
+  },
+  "runnerID": 0,
+  "steps": 0,
+  "artifactCount": 0,
+  "providerCause": "UNKNOWN",
+  "acceptance": false,
+  "artifactDownloads": 0,
+  "retryOrDispatch": false,
+  "originalControlRunCustodian": "/root",
+  "evidencePrefix": "docs/pinkha-wave3/20261130-original-application-old-writer-attempt1"
+}

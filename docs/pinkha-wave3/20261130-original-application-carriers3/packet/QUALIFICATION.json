@@ -1,0 +1,53 @@
+{
+  "schema": "hanlin-original-application-carrier-source-qualification-v1",
+  "status": "SOURCE_ONLY_WHOLE_INVERSE_AND_PYTHON_AST_PASS",
+  "sourceRows": 27,
+  "wholeModifiedForwardInverse": 3,
+  "wholeNewRemovalInverses": 24,
+  "originalMigrationCandidateLiteralFollowers": 3,
+  "completeOriginalOwnerAndMonitor": true,
+  "originalNativeAndUnitHelpersUnchanged": true,
+  "sourceTreeMembership": "Primary nontruncated root/Scripts/tests/App/project/docs/.github trees; exact modes and all107 test Swift leaves.",
+  "runtime": "NOT_RUN",
+  "newPureTests": "NOT_RUN",
+  "nativeOrSwiftCompiler": "NOT_RUN",
+  "sourceImports": false,
+  "sourcePreparationPython": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "proofs": {
+    "fullInverse": {
+      "path": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carriers-prepared3/packet/FULL-INVERSE.json",
+      "bytes": 133622,
+      "sha256": "d524219a10ac5aa26123a99092a7670e1fc6215d2cc920c36178b4103d1e1455",
+      "gitBlob": "4b103b755a1b7814d6abb6b626cd639c4e469372",
+      "mode": "100644"
+    },
+    "budget": {
+      "path": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carriers-prepared3/packet/BUDGET.json",
+      "bytes": 2533,
+      "sha256": "e6567134c11c58c9d378cf336075b7e985e8fba86f8c5a5a6a193d4f2e0fb1a8",
+      "gitBlob": "43bb9592e7d31af9ba3e48ff5fc9cc506bde55cc",
+      "mode": "100644"
+    },
+    "execution": {
+      "path": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carriers-prepared3/packet/EXECUTION-PROPOSAL.json",
+      "bytes": 2637,
+      "sha256": "33628c0508c912e7b1c3ececc07dc65b1e921a617c2fa550f0d1edcb3f73e698",
+      "gitBlob": "e4074215b484933022b5d5f64520d139df5fc708",
+      "mode": "100644"
+    },
+    "outputContract": {
+      "path": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carriers-prepared3/packet/OUTPUT-CONTRACT.json",
+      "bytes": 2980,
+      "sha256": "1cd48c2c46cc329f8abdea8aeb73554c3509b6c291eb8cfbb2445a2c8abbcba3",
+      "gitBlob": "95c20e3ed41d6b8966a43955e46512997ac01e53",
+      "mode": "100644"
+    },
+    "newPurePlan": {
+      "path": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carriers-prepared3/packet/NEW-PURE-VALIDATION-PLAN.json",
+      "bytes": 1425,
+      "sha256": "e25a5d7dfd3e266d91cd52ecf76b691d23c895c95370466180ef8155f6193179",
+      "gitBlob": "e317ef0e640c838e322410f19ebb3c394add10f1",
+      "mode": "100644"
+    }
+  }
+}

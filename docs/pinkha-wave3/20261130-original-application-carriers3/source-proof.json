@@ -1,0 +1,720 @@
+{
+  "schema": "hanlin-original-application-carrier-source-proof-v1",
+  "roles": {
+    "old": {
+      "base": {
+        "commit": "4f1be30b4ee52e1d7836eea87464cf082382a4bf",
+        "tree": "f687db1e43d11a1fcdbff7a527b7c4ee0e8f30cf"
+      },
+      "changes": [
+        [
+          "A",
+          ".github/workflows/validate-original-application-models.yml"
+        ],
+        [
+          "M",
+          "AI_HLYTests/HanlinApplicationEmbeddingTests.swift"
+        ],
+        [
+          "A",
+          "Scripts/CI/OriginalApplicationAcceptance/darwin_owned_descendants.py"
+        ],
+        [
+          "A",
+          "Scripts/CI/OriginalApplicationAcceptance/expected-pins.json"
+        ],
+        [
+          "A",
+          "Scripts/CI/OriginalApplicationAcceptance/inputs.json"
+        ],
+        [
+          "A",
+          "Scripts/CI/OriginalApplicationAcceptance/original_application_graph.py"
+        ],
+        [
+          "A",
+          "Scripts/CI/OriginalApplicationAcceptance/original_application_native.py"
+        ],
+        [
+          "A",
+          "Scripts/CI/OriginalApplicationAcceptance/original_application_test_hooks.py"
+        ],
+        [
+          "A",
+          "Scripts/CI/OriginalApplicationAcceptance/original_store_transport.py"
+        ],
+        [
+          "A",
+          "Scripts/CI/OriginalApplicationAcceptance/request.json"
+        ],
+        [
+          "A",
+          "Scripts/CI/OriginalApplicationAcceptance/store_custody.py"
+        ],
+        [
+          "A",
+          "Scripts/CI/run_original_application_models.py"
+        ],
+        [
+          "A",
+          "Scripts/ProductSplit/original_application_owner.py"
+        ],
+        [
+          "M",
+          "docs/native-artifacts.json"
+        ]
+      ],
+      "added": 12,
+      "modified": 2,
+      "originalEmbeddingPrefix": {
+        "bytes": 28108,
+        "sha256": "fb77279d1a58cb3226513d1ea5ec4a0083ad05d5f27d8f0656df781c4495cb38",
+        "gitBlob": "9eb54c83aa0869df733ee95a56293d05a0eb0982",
+        "mode": "100644"
+      },
+      "originalCarrierBeforeIdentityFollower": {
+        "bytes": 50521,
+        "sha256": "8531fce1f66012cf62fa3f4df8f9716e0e9765d7703f963b3eff84d10f14f1cb",
+        "gitBlob": "dadb73a41ccb9cfb4102ce1cf125b641ef2a0902",
+        "mode": "100644"
+      },
+      "appCompilerSourceCount": 532,
+      "testCompilerSourceCount": 107,
+      "exactTestSelectors": [
+        "AI_HLYTests/HanlinOriginalStoreWriterTests/writeOriginal4fSchemaToDisk"
+      ],
+      "rows": [
+        {
+          "role": "old",
+          "path": ".github/workflows/validate-original-application-models.yml",
+          "action": "A",
+          "before": null,
+          "after": {
+            "bytes": 3836,
+            "sha256": "b7ebda81f07a9b2927b096b90220e91cbe60ce00706ee579b68f1bd2681bf551",
+            "gitBlob": "cf787e54353eb7820937e6e980f29dddb243333e",
+            "mode": "100644"
+          },
+          "localAfter": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carriers-prepared3/old/after/.github/workflows/validate-original-application-models.yml"
+        },
+        {
+          "role": "old",
+          "path": "AI_HLYTests/HanlinApplicationEmbeddingTests.swift",
+          "action": "M",
+          "before": {
+            "bytes": 28108,
+            "sha256": "fb77279d1a58cb3226513d1ea5ec4a0083ad05d5f27d8f0656df781c4495cb38",
+            "gitBlob": "9eb54c83aa0869df733ee95a56293d05a0eb0982",
+            "mode": "100644"
+          },
+          "after": {
+            "bytes": 50521,
+            "sha256": "4e1148fd105c2e601664b2ffc3196d2f8076a0dba8a18a9492c0ae5c5563cad1",
+            "gitBlob": "ee0beb28d2443e9bfe6705759f5122b22ee08d27",
+            "mode": "100644"
+          },
+          "localAfter": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carriers-prepared3/old/after/AI_HLYTests/HanlinApplicationEmbeddingTests.swift"
+        },
+        {
+          "role": "old",
+          "path": "Scripts/CI/OriginalApplicationAcceptance/darwin_owned_descendants.py",
+          "action": "A",
+          "before": null,
+          "after": {
+            "bytes": 31012,
+            "sha256": "e8a62df954b35390ae2aa7923280e9d9c8d8667c4e48f7649cb5d89147bcc7e2",
+            "gitBlob": "28abb17f585261d6f3a46c894ed588755e4d0d8f",
+            "mode": "100644"
+          },
+          "localAfter": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carriers-prepared3/old/after/Scripts/CI/OriginalApplicationAcceptance/darwin_owned_descendants.py"
+        },
+        {
+          "role": "old",
+          "path": "Scripts/CI/OriginalApplicationAcceptance/expected-pins.json",
+          "action": "A",
+          "before": null,
+          "after": {
+            "bytes": 10779,
+            "sha256": "ac3f2bb6fe06b2f5da7af383e6dc5e5c45fd536540dea50c619a6f1720612a50",
+            "gitBlob": "fbec8bc9d500d848ea9853a2a9fb75a115a54882",
+            "mode": "100644"
+          },
+          "localAfter": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carriers-prepared3/old/after/Scripts/CI/OriginalApplicationAcceptance/expected-pins.json"
+        },
+        {
+          "role": "old",
+          "path": "Scripts/CI/OriginalApplicationAcceptance/inputs.json",
+          "action": "A",
+          "before": null,
+          "after": {
+            "bytes": 60136,
+            "sha256": "e2cb9b617a8e85549eba7fc40c39c123177bc5bd5697d58ac43382e4aa44d870",
+            "gitBlob": "495c23f78a35b52b643a6919b707353f6c5e44a8",
+            "mode": "100644"
+          },
+          "localAfter": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carriers-prepared3/old/after/Scripts/CI/OriginalApplicationAcceptance/inputs.json"
+        },
+        {
+          "role": "old",
+          "path": "Scripts/CI/OriginalApplicationAcceptance/original_application_graph.py",
+          "action": "A",
+          "before": null,
+          "after": {
+            "bytes": 13230,
+            "sha256": "988a2cf51772f19f04ff9e67d86470d3bb20f83b40b8e068ed3b5ae0a8ce20bb",
+            "gitBlob": "b0448f6f58b8664f52b9c12ec7aa606484695469",
+            "mode": "100644"
+          },
+          "localAfter": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carriers-prepared3/old/after/Scripts/CI/OriginalApplicationAcceptance/original_application_graph.py"
+        },
+        {
+          "role": "old",
+          "path": "Scripts/CI/OriginalApplicationAcceptance/original_application_native.py",
+          "action": "A",
+          "before": null,
+          "after": {
+            "bytes": 3637,
+            "sha256": "7d8beef4499af3301f430ca0d36753b9bfe1f81f2246312716e6448e03b1607a",
+            "gitBlob": "ed5dda76fbf31fc06b2b98c1034179b9ce090c47",
+            "mode": "100644"
+          },
+          "localAfter": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carriers-prepared3/old/after/Scripts/CI/OriginalApplicationAcceptance/original_application_native.py"
+        },
+        {
+          "role": "old",
+          "path": "Scripts/CI/OriginalApplicationAcceptance/original_application_test_hooks.py",
+          "action": "A",
+          "before": null,
+          "after": {
+            "bytes": 21322,
+            "sha256": "f2e53e2df2b14ec97fd0f72bf04ff4946910744b0fb8cf5c4123b25113adac52",
+            "gitBlob": "5bef978d62c037ecbf5d27e855b29e2d3e5c861e",
+            "mode": "100644"
+          },
+          "localAfter": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carriers-prepared3/old/after/Scripts/CI/OriginalApplicationAcceptance/original_application_test_hooks.py"
+        },
+        {
+          "role": "old",
+          "path": "Scripts/CI/OriginalApplicationAcceptance/original_store_transport.py",
+          "action": "A",
+          "before": null,
+          "after": {
+            "bytes": 14095,
+            "sha256": "a441cb9f9934689f3ea0e52e07251d73b23ab4bac4feb9c074ef9e09134cd4fb",
+            "gitBlob": "79cfd2485d6e495c06d466e671a8917f2f6f1a1f",
+            "mode": "100644"
+          },
+          "localAfter": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carriers-prepared3/old/after/Scripts/CI/OriginalApplicationAcceptance/original_store_transport.py"
+        },
+        {
+          "role": "old",
+          "path": "Scripts/CI/OriginalApplicationAcceptance/request.json",
+          "action": "A",
+          "before": null,
+          "after": {
+            "bytes": 505,
+            "sha256": "7977b953b07042f3275762dfc6f699f6d24ebf3264e6bca8f26361bd9f92d158",
+            "gitBlob": "0b4a10ecb380fa34bba3dfc5b3907bd0a50208b8",
+            "mode": "100644"
+          },
+          "localAfter": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carriers-prepared3/old/after/Scripts/CI/OriginalApplicationAcceptance/request.json"
+        },
+        {
+          "role": "old",
+          "path": "Scripts/CI/OriginalApplicationAcceptance/store_custody.py",
+          "action": "A",
+          "before": null,
+          "after": {
+            "bytes": 13618,
+            "sha256": "d8314b8522d6ea04dfcd3b40290279599d344ec2576707ea604674bad5eab2f7",
+            "gitBlob": "7c7bdff8c65b2b4a153437d97844a5bd36ea089b",
+            "mode": "100644"
+          },
+          "localAfter": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carriers-prepared3/old/after/Scripts/CI/OriginalApplicationAcceptance/store_custody.py"
+        },
+        {
+          "role": "old",
+          "path": "Scripts/CI/run_original_application_models.py",
+          "action": "A",
+          "before": null,
+          "after": {
+            "bytes": 48615,
+            "sha256": "a7a6130a6175b83648bf6c78733244fbebca16aa68002aeb5aebcad1905d08b5",
+            "gitBlob": "07812f2e83cb9051c76c02a2e324e4a85dcee979",
+            "mode": "100644"
+          },
+          "localAfter": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carriers-prepared3/old/after/Scripts/CI/run_original_application_models.py"
+        },
+        {
+          "role": "old",
+          "path": "Scripts/ProductSplit/original_application_owner.py",
+          "action": "A",
+          "before": null,
+          "after": {
+            "bytes": 71616,
+            "sha256": "84298faf2ed9e0846c9b035e5e7432b48b8e87f188407cb02fa01e686999d6e9",
+            "gitBlob": "6916e1acc279338482a2366bc2d180cdd5f8d8c1",
+            "mode": "100644"
+          },
+          "localAfter": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carriers-prepared3/old/after/Scripts/ProductSplit/original_application_owner.py"
+        },
+        {
+          "role": "old",
+          "path": "docs/native-artifacts.json",
+          "action": "M",
+          "before": {
+            "bytes": 29920,
+            "sha256": "dbe59f99192406be1260e6d17d087f4d49b0f500e1e78814ce151d8e1693f9dc",
+            "gitBlob": "b5bb775a5f4e075984d46a191850c89e4ac50b9a",
+            "mode": "100644"
+          },
+          "after": {
+            "bytes": 29918,
+            "sha256": "add212d25fd778de3fa12d9293baa1ea2e0505cd61167bb8e7d9755ade9625d7",
+            "gitBlob": "4e35a7eed958b03bbd817208263dbc9f1161eb2d",
+            "mode": "100644"
+          },
+          "localAfter": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carriers-prepared3/old/after/docs/native-artifacts.json"
+        }
+      ]
+    },
+    "current": {
+      "base": {
+        "commit": "9e35545895e5da16fc7f8e961ee6d42cc75e2140",
+        "tree": "72a88a9a39b3d17939a0c264fcfc7cf44fb032bb"
+      },
+      "changes": [
+        [
+          "A",
+          ".github/workflows/validate-original-application-models.yml"
+        ],
+        [
+          "M",
+          "AI_HLYTests/HanlinApplicationEmbeddingTests.swift"
+        ],
+        [
+          "A",
+          "Scripts/CI/OriginalApplicationAcceptance/darwin_owned_descendants.py"
+        ],
+        [
+          "A",
+          "Scripts/CI/OriginalApplicationAcceptance/expected-pins.json"
+        ],
+        [
+          "A",
+          "Scripts/CI/OriginalApplicationAcceptance/inputs.json"
+        ],
+        [
+          "A",
+          "Scripts/CI/OriginalApplicationAcceptance/original_application_graph.py"
+        ],
+        [
+          "A",
+          "Scripts/CI/OriginalApplicationAcceptance/original_application_native.py"
+        ],
+        [
+          "A",
+          "Scripts/CI/OriginalApplicationAcceptance/original_application_test_hooks.py"
+        ],
+        [
+          "A",
+          "Scripts/CI/OriginalApplicationAcceptance/original_store_transport.py"
+        ],
+        [
+          "A",
+          "Scripts/CI/OriginalApplicationAcceptance/request.json"
+        ],
+        [
+          "A",
+          "Scripts/CI/OriginalApplicationAcceptance/store_custody.py"
+        ],
+        [
+          "A",
+          "Scripts/CI/run_original_application_models.py"
+        ],
+        [
+          "A",
+          "Scripts/ProductSplit/original_application_owner.py"
+        ]
+      ],
+      "added": 12,
+      "modified": 1,
+      "originalEmbeddingPrefix": {
+        "bytes": 40941,
+        "sha256": "e2fc77fb38322702063accbba8af6f1272b24a8bc79e504e0d6770b8748b493a",
+        "gitBlob": "9832c1efa073315820aff3ebfdd64f495ffc9b35",
+        "mode": "100644"
+      },
+      "originalCarrierBeforeIdentityFollower": {
+        "bytes": 63944,
+        "sha256": "08d05efe61f061838882a5c8f133a780089b15bfcea951b28668b7d677e93599",
+        "gitBlob": "47abe0ee1fb8575e7af5506f7796c3bfd47dba4a",
+        "mode": "100644"
+      },
+      "appCompilerSourceCount": 533,
+      "testCompilerSourceCount": 107,
+      "exactTestSelectors": [
+        "AI_HLYTests/ProviderModelCatalogTests/originalAgentPresetKeepsWireProviderAndRefusesChangedPersonality",
+        "AI_HLYTests/ProviderModelCatalogTests/originalLocalOutputProjectionKeepsReasoningPrefixAndStopRules",
+        "AI_HLYTests/ProviderModelCatalogTests/localFileGenerationChangeDoesNotMasqueradeAsOriginalModel",
+        "AI_HLYTests/HanlinUnifiedHostServicesE2ETests/nativeScriptActionDeclarationsPreserveRegisteredJavaScriptState",
+        "AI_HLYTests/HanlinH6StoreMigrationTests/migrateOriginalStoreAndPersistStableSelection",
+        "AI_HLYTests/HanlinH6StoreMigrationTests/reopenMigratedStoreInFreshProcess"
+      ],
+      "rows": [
+        {
+          "role": "current",
+          "path": ".github/workflows/validate-original-application-models.yml",
+          "action": "A",
+          "before": null,
+          "after": {
+            "bytes": 3836,
+            "sha256": "b7ebda81f07a9b2927b096b90220e91cbe60ce00706ee579b68f1bd2681bf551",
+            "gitBlob": "cf787e54353eb7820937e6e980f29dddb243333e",
+            "mode": "100644"
+          },
+          "localAfter": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carriers-prepared3/current/after/.github/workflows/validate-original-application-models.yml"
+        },
+        {
+          "role": "current",
+          "path": "AI_HLYTests/HanlinApplicationEmbeddingTests.swift",
+          "action": "M",
+          "before": {
+            "bytes": 40941,
+            "sha256": "e2fc77fb38322702063accbba8af6f1272b24a8bc79e504e0d6770b8748b493a",
+            "gitBlob": "9832c1efa073315820aff3ebfdd64f495ffc9b35",
+            "mode": "100644"
+          },
+          "after": {
+            "bytes": 63944,
+            "sha256": "6171255b5b91dc1a088a08f8cfd04429475d143e1041326e013a6f74023249a2",
+            "gitBlob": "3bc2c0cfef12d09fa86f41a122e8f3d16bd3dbd7",
+            "mode": "100644"
+          },
+          "localAfter": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carriers-prepared3/current/after/AI_HLYTests/HanlinApplicationEmbeddingTests.swift"
+        },
+        {
+          "role": "current",
+          "path": "Scripts/CI/OriginalApplicationAcceptance/darwin_owned_descendants.py",
+          "action": "A",
+          "before": null,
+          "after": {
+            "bytes": 31012,
+            "sha256": "e8a62df954b35390ae2aa7923280e9d9c8d8667c4e48f7649cb5d89147bcc7e2",
+            "gitBlob": "28abb17f585261d6f3a46c894ed588755e4d0d8f",
+            "mode": "100644"
+          },
+          "localAfter": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carriers-prepared3/current/after/Scripts/CI/OriginalApplicationAcceptance/darwin_owned_descendants.py"
+        },
+        {
+          "role": "current",
+          "path": "Scripts/CI/OriginalApplicationAcceptance/expected-pins.json",
+          "action": "A",
+          "before": null,
+          "after": {
+            "bytes": 10779,
+            "sha256": "ac3f2bb6fe06b2f5da7af383e6dc5e5c45fd536540dea50c619a6f1720612a50",
+            "gitBlob": "fbec8bc9d500d848ea9853a2a9fb75a115a54882",
+            "mode": "100644"
+          },
+          "localAfter": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carriers-prepared3/current/after/Scripts/CI/OriginalApplicationAcceptance/expected-pins.json"
+        },
+        {
+          "role": "current",
+          "path": "Scripts/CI/OriginalApplicationAcceptance/inputs.json",
+          "action": "A",
+          "before": null,
+          "after": {
+            "bytes": 60647,
+            "sha256": "adffe961299c36b1d1ea45d0ce9f6530b32f7a2174bae50b5fc224cb3939e29d",
+            "gitBlob": "040b485055202d41f65c81d733600bb359f88eec",
+            "mode": "100644"
+          },
+          "localAfter": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carriers-prepared3/current/after/Scripts/CI/OriginalApplicationAcceptance/inputs.json"
+        },
+        {
+          "role": "current",
+          "path": "Scripts/CI/OriginalApplicationAcceptance/original_application_graph.py",
+          "action": "A",
+          "before": null,
+          "after": {
+            "bytes": 13230,
+            "sha256": "988a2cf51772f19f04ff9e67d86470d3bb20f83b40b8e068ed3b5ae0a8ce20bb",
+            "gitBlob": "b0448f6f58b8664f52b9c12ec7aa606484695469",
+            "mode": "100644"
+          },
+          "localAfter": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carriers-prepared3/current/after/Scripts/CI/OriginalApplicationAcceptance/original_application_graph.py"
+        },
+        {
+          "role": "current",
+          "path": "Scripts/CI/OriginalApplicationAcceptance/original_application_native.py",
+          "action": "A",
+          "before": null,
+          "after": {
+            "bytes": 3637,
+            "sha256": "7d8beef4499af3301f430ca0d36753b9bfe1f81f2246312716e6448e03b1607a",
+            "gitBlob": "ed5dda76fbf31fc06b2b98c1034179b9ce090c47",
+            "mode": "100644"
+          },
+          "localAfter": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carriers-prepared3/current/after/Scripts/CI/OriginalApplicationAcceptance/original_application_native.py"
+        },
+        {
+          "role": "current",
+          "path": "Scripts/CI/OriginalApplicationAcceptance/original_application_test_hooks.py",
+          "action": "A",
+          "before": null,
+          "after": {
+            "bytes": 21322,
+            "sha256": "f2e53e2df2b14ec97fd0f72bf04ff4946910744b0fb8cf5c4123b25113adac52",
+            "gitBlob": "5bef978d62c037ecbf5d27e855b29e2d3e5c861e",
+            "mode": "100644"
+          },
+          "localAfter": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carriers-prepared3/current/after/Scripts/CI/OriginalApplicationAcceptance/original_application_test_hooks.py"
+        },
+        {
+          "role": "current",
+          "path": "Scripts/CI/OriginalApplicationAcceptance/original_store_transport.py",
+          "action": "A",
+          "before": null,
+          "after": {
+            "bytes": 14095,
+            "sha256": "a441cb9f9934689f3ea0e52e07251d73b23ab4bac4feb9c074ef9e09134cd4fb",
+            "gitBlob": "79cfd2485d6e495c06d466e671a8917f2f6f1a1f",
+            "mode": "100644"
+          },
+          "localAfter": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carriers-prepared3/current/after/Scripts/CI/OriginalApplicationAcceptance/original_store_transport.py"
+        },
+        {
+          "role": "current",
+          "path": "Scripts/CI/OriginalApplicationAcceptance/request.json",
+          "action": "A",
+          "before": null,
+          "after": {
+            "bytes": 1042,
+            "sha256": "d8ddf04b0e7f76dfb657949ca3df0d62b5a0041f3dd2663b169373401c7d3e4c",
+            "gitBlob": "8a104dcc0fa72b85f13233d99e7b257448678d6a",
+            "mode": "100644"
+          },
+          "localAfter": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carriers-prepared3/current/after/Scripts/CI/OriginalApplicationAcceptance/request.json"
+        },
+        {
+          "role": "current",
+          "path": "Scripts/CI/OriginalApplicationAcceptance/store_custody.py",
+          "action": "A",
+          "before": null,
+          "after": {
+            "bytes": 13618,
+            "sha256": "d8314b8522d6ea04dfcd3b40290279599d344ec2576707ea604674bad5eab2f7",
+            "gitBlob": "7c7bdff8c65b2b4a153437d97844a5bd36ea089b",
+            "mode": "100644"
+          },
+          "localAfter": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carriers-prepared3/current/after/Scripts/CI/OriginalApplicationAcceptance/store_custody.py"
+        },
+        {
+          "role": "current",
+          "path": "Scripts/CI/run_original_application_models.py",
+          "action": "A",
+          "before": null,
+          "after": {
+            "bytes": 48615,
+            "sha256": "a7a6130a6175b83648bf6c78733244fbebca16aa68002aeb5aebcad1905d08b5",
+            "gitBlob": "07812f2e83cb9051c76c02a2e324e4a85dcee979",
+            "mode": "100644"
+          },
+          "localAfter": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carriers-prepared3/current/after/Scripts/CI/run_original_application_models.py"
+        },
+        {
+          "role": "current",
+          "path": "Scripts/ProductSplit/original_application_owner.py",
+          "action": "A",
+          "before": null,
+          "after": {
+            "bytes": 71616,
+            "sha256": "84298faf2ed9e0846c9b035e5e7432b48b8e87f188407cb02fa01e686999d6e9",
+            "gitBlob": "6916e1acc279338482a2366bc2d180cdd5f8d8c1",
+            "mode": "100644"
+          },
+          "localAfter": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carriers-prepared3/current/after/Scripts/ProductSplit/original_application_owner.py"
+        }
+      ]
+    }
+  },
+  "unchangedOwner": {
+    "bytes": 71616,
+    "sha256": "84298faf2ed9e0846c9b035e5e7432b48b8e87f188407cb02fa01e686999d6e9",
+    "gitBlob": "6916e1acc279338482a2366bc2d180cdd5f8d8c1",
+    "mode": "100644"
+  },
+  "unchangedMonitor": {
+    "bytes": 31012,
+    "sha256": "e8a62df954b35390ae2aa7923280e9d9c8d8667c4e48f7649cb5d89147bcc7e2",
+    "gitBlob": "28abb17f585261d6f3a46c894ed588755e4d0d8f",
+    "mode": "100644"
+  },
+  "actualTests": "NOT_RUN",
+  "actualSwiftParse": "NOT_RUN",
+  "nativeCompiler": "NOT_RUN",
+  "localPythonAST": [
+    {
+      "role": "old",
+      "path": "Scripts/CI/OriginalApplicationAcceptance/darwin_owned_descendants.py",
+      "bytes": 31012,
+      "sha256": "e8a62df954b35390ae2aa7923280e9d9c8d8667c4e48f7649cb5d89147bcc7e2",
+      "gitBlob": "28abb17f585261d6f3a46c894ed588755e4d0d8f",
+      "mode": "100644",
+      "nodes": 4735,
+      "execution": false
+    },
+    {
+      "role": "old",
+      "path": "Scripts/CI/OriginalApplicationAcceptance/original_application_graph.py",
+      "bytes": 13230,
+      "sha256": "988a2cf51772f19f04ff9e67d86470d3bb20f83b40b8e068ed3b5ae0a8ce20bb",
+      "gitBlob": "b0448f6f58b8664f52b9c12ec7aa606484695469",
+      "mode": "100644",
+      "nodes": 2321,
+      "execution": false
+    },
+    {
+      "role": "old",
+      "path": "Scripts/CI/OriginalApplicationAcceptance/original_application_native.py",
+      "bytes": 3637,
+      "sha256": "7d8beef4499af3301f430ca0d36753b9bfe1f81f2246312716e6448e03b1607a",
+      "gitBlob": "ed5dda76fbf31fc06b2b98c1034179b9ce090c47",
+      "mode": "100644",
+      "nodes": 561,
+      "execution": false
+    },
+    {
+      "role": "old",
+      "path": "Scripts/CI/OriginalApplicationAcceptance/original_application_test_hooks.py",
+      "bytes": 21322,
+      "sha256": "f2e53e2df2b14ec97fd0f72bf04ff4946910744b0fb8cf5c4123b25113adac52",
+      "gitBlob": "5bef978d62c037ecbf5d27e855b29e2d3e5c861e",
+      "mode": "100644",
+      "nodes": 3567,
+      "execution": false
+    },
+    {
+      "role": "old",
+      "path": "Scripts/CI/OriginalApplicationAcceptance/original_store_transport.py",
+      "bytes": 14095,
+      "sha256": "a441cb9f9934689f3ea0e52e07251d73b23ab4bac4feb9c074ef9e09134cd4fb",
+      "gitBlob": "79cfd2485d6e495c06d466e671a8917f2f6f1a1f",
+      "mode": "100644",
+      "nodes": 2364,
+      "execution": false
+    },
+    {
+      "role": "old",
+      "path": "Scripts/CI/OriginalApplicationAcceptance/store_custody.py",
+      "bytes": 13618,
+      "sha256": "d8314b8522d6ea04dfcd3b40290279599d344ec2576707ea604674bad5eab2f7",
+      "gitBlob": "7c7bdff8c65b2b4a153437d97844a5bd36ea089b",
+      "mode": "100644",
+      "nodes": 2518,
+      "execution": false
+    },
+    {
+      "role": "old",
+      "path": "Scripts/CI/run_original_application_models.py",
+      "bytes": 48615,
+      "sha256": "a7a6130a6175b83648bf6c78733244fbebca16aa68002aeb5aebcad1905d08b5",
+      "gitBlob": "07812f2e83cb9051c76c02a2e324e4a85dcee979",
+      "mode": "100644",
+      "nodes": 8278,
+      "execution": false
+    },
+    {
+      "role": "old",
+      "path": "Scripts/ProductSplit/original_application_owner.py",
+      "bytes": 71616,
+      "sha256": "84298faf2ed9e0846c9b035e5e7432b48b8e87f188407cb02fa01e686999d6e9",
+      "gitBlob": "6916e1acc279338482a2366bc2d180cdd5f8d8c1",
+      "mode": "100644",
+      "nodes": 10966,
+      "execution": false
+    },
+    {
+      "role": "current",
+      "path": "Scripts/CI/OriginalApplicationAcceptance/darwin_owned_descendants.py",
+      "bytes": 31012,
+      "sha256": "e8a62df954b35390ae2aa7923280e9d9c8d8667c4e48f7649cb5d89147bcc7e2",
+      "gitBlob": "28abb17f585261d6f3a46c894ed588755e4d0d8f",
+      "mode": "100644",
+      "nodes": 4735,
+      "execution": false
+    },
+    {
+      "role": "current",
+      "path": "Scripts/CI/OriginalApplicationAcceptance/original_application_graph.py",
+      "bytes": 13230,
+      "sha256": "988a2cf51772f19f04ff9e67d86470d3bb20f83b40b8e068ed3b5ae0a8ce20bb",
+      "gitBlob": "b0448f6f58b8664f52b9c12ec7aa606484695469",
+      "mode": "100644",
+      "nodes": 2321,
+      "execution": false
+    },
+    {
+      "role": "current",
+      "path": "Scripts/CI/OriginalApplicationAcceptance/original_application_native.py",
+      "bytes": 3637,
+      "sha256": "7d8beef4499af3301f430ca0d36753b9bfe1f81f2246312716e6448e03b1607a",
+      "gitBlob": "ed5dda76fbf31fc06b2b98c1034179b9ce090c47",
+      "mode": "100644",
+      "nodes": 561,
+      "execution": false
+    },
+    {
+      "role": "current",
+      "path": "Scripts/CI/OriginalApplicationAcceptance/original_application_test_hooks.py",
+      "bytes": 21322,
+      "sha256": "f2e53e2df2b14ec97fd0f72bf04ff4946910744b0fb8cf5c4123b25113adac52",
+      "gitBlob": "5bef978d62c037ecbf5d27e855b29e2d3e5c861e",
+      "mode": "100644",
+      "nodes": 3567,
+      "execution": false
+    },
+    {
+      "role": "current",
+      "path": "Scripts/CI/OriginalApplicationAcceptance/original_store_transport.py",
+      "bytes": 14095,
+      "sha256": "a441cb9f9934689f3ea0e52e07251d73b23ab4bac4feb9c074ef9e09134cd4fb",
+      "gitBlob": "79cfd2485d6e495c06d466e671a8917f2f6f1a1f",
+      "mode": "100644",
+      "nodes": 2364,
+      "execution": false
+    },
+    {
+      "role": "current",
+      "path": "Scripts/CI/OriginalApplicationAcceptance/store_custody.py",
+      "bytes": 13618,
+      "sha256": "d8314b8522d6ea04dfcd3b40290279599d344ec2576707ea604674bad5eab2f7",
+      "gitBlob": "7c7bdff8c65b2b4a153437d97844a5bd36ea089b",
+      "mode": "100644",
+      "nodes": 2518,
+      "execution": false
+    },
+    {
+      "role": "current",
+      "path": "Scripts/CI/run_original_application_models.py",
+      "bytes": 48615,
+      "sha256": "a7a6130a6175b83648bf6c78733244fbebca16aa68002aeb5aebcad1905d08b5",
+      "gitBlob": "07812f2e83cb9051c76c02a2e324e4a85dcee979",
+      "mode": "100644",
+      "nodes": 8278,
+      "execution": false
+    },
+    {
+      "role": "current",
+      "path": "Scripts/ProductSplit/original_application_owner.py",
+      "bytes": 71616,
+      "sha256": "84298faf2ed9e0846c9b035e5e7432b48b8e87f188407cb02fa01e686999d6e9",
+      "gitBlob": "6916e1acc279338482a2366bc2d180cdd5f8d8c1",
+      "mode": "100644",
+      "nodes": 10966,
+      "execution": false
+    }
+  ],
+  "sourceImportsExecuted": false
+}

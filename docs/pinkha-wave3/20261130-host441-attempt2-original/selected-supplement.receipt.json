@@ -1,0 +1,103 @@
+{
+  "schema": "host441-same-archive-selected-original-supplement-v1",
+  "status": "PASS_SELECTED_ORIGINAL_CUSTODY",
+  "wholeOriginalIndexSHA256": "f3b732d98abc710100a145b52352244ab4491a536b3e77a416aa58c871d919f5",
+  "retained": [
+    {
+      "path": "runtime-host/host-metadata.json",
+      "bytes": 584,
+      "compressedBytes": 384,
+      "sha256": "4eecb262cfebf0b12a145139ac80b0cc3ee8e9d01daddc9bc2ad25727231bdde",
+      "crc32": 2348721215,
+      "compression": 8,
+      "headerOffset": 234544429,
+      "externalAttr": 2175008800,
+      "directory": false,
+      "wholeCRCAndSHARead": true,
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/originals/runtime-host/host-metadata.json",
+      "gitBlob": "8cca9c181b3f3638b3d4cf2b74bbd3a95b2d74e8"
+    },
+    {
+      "path": "app-split-evidence/host-refresh/native-compiler-identities.original.json",
+      "bytes": 5289,
+      "compressedBytes": 1595,
+      "sha256": "b504bc0c3d990bce0ba737adc4ff7c7a091b459586c9effcedb9c56df54458c1",
+      "crc32": 4088766815,
+      "compression": 8,
+      "headerOffset": 396134,
+      "externalAttr": 2175008800,
+      "directory": false,
+      "wholeCRCAndSHARead": true,
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/originals/app-split-evidence/host-refresh/native-compiler-identities.original.json",
+      "gitBlob": "c00513770da680729079782b3af91f9c095ac5c7"
+    },
+    {
+      "path": "app-split-evidence/host-refresh/native-compiler-originals/ExpoUI.source-build-receipt.json",
+      "bytes": 1333,
+      "compressedBytes": 665,
+      "sha256": "e3c85dacbb839c7996413cabf171a928550aba702071bad84b496d0ab2e2dddb",
+      "crc32": 242967955,
+      "compression": 8,
+      "headerOffset": 446539,
+      "externalAttr": 2175008800,
+      "directory": false,
+      "wholeCRCAndSHARead": true,
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/originals/app-split-evidence/host-refresh/native-compiler-originals/ExpoUI.source-build-receipt.json",
+      "gitBlob": "59cf3030b296927cc5fbcac1e832faec9fa6f096"
+    },
+    {
+      "path": "app-split-evidence/host-refresh/native-compiler-originals/ExpoAsset.source-build-receipt.json",
+      "bytes": 1353,
+      "compressedBytes": 666,
+      "sha256": "3efd8378d5e3a65ceccaeb478ac127cb4c5da1e513981456ee2005402a6dc1ff",
+      "crc32": 2510179314,
+      "compression": 8,
+      "headerOffset": 445734,
+      "externalAttr": 2175008800,
+      "directory": false,
+      "wholeCRCAndSHARead": true,
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/originals/app-split-evidence/host-refresh/native-compiler-originals/ExpoAsset.source-build-receipt.json",
+      "gitBlob": "8cc4301776267578bbedc96c5c36ce3e64a243d8"
+    },
+    {
+      "path": "app-split-evidence/host-refresh/native-nineteen-install.original.json",
+      "bytes": 4497,
+      "compressedBytes": 1548,
+      "sha256": "5f5b204405a0c2fe1948c79ccb947933eac7a049ce8fd61f4fd3e03ce45a5ea9",
+      "crc32": 3705938860,
+      "compression": 8,
+      "headerOffset": 447340,
+      "externalAttr": 2175008800,
+      "directory": false,
+      "wholeCRCAndSHARead": true,
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/originals/app-split-evidence/host-refresh/native-nineteen-install.original.json",
+      "gitBlob": "c6b00db9eeb49bddfe33c9f517f6a2754301eb88"
+    },
+    {
+      "path": "app-split-evidence/prepared-native/native-artifacts.json",
+      "bytes": 29918,
+      "compressedBytes": 5709,
+      "sha256": "add212d25fd778de3fa12d9293baa1ea2e0505cd61167bb8e7d9755ade9625d7",
+      "crc32": 3949093185,
+      "compression": 8,
+      "headerOffset": 157991858,
+      "externalAttr": 2175008800,
+      "directory": false,
+      "wholeCRCAndSHARead": true,
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/originals/app-split-evidence/prepared-native/native-artifacts.json",
+      "gitBlob": "4e35a7eed958b03bbd817208263dbc9f1161eb2d"
+    }
+  ],
+  "retainedBytes": 42974,
+  "combinedRetainedBytes": 2593081,
+  "wholeZIPRehashedAgain": false,
+  "githubDownloads": 0,
+  "networkReads": 0,
+  "children": 0,
+  "tests": 0,
+  "initial": {
+    "freeBytes": 4868943872,
+    "memoryAvailable": 8594083840
+  },
+  "elapsedSeconds": 0.01129292200494092
+}

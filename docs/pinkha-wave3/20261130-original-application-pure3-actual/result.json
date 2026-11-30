@@ -1,0 +1,41 @@
+{
+  "testsRun": 3,
+  "failures": [],
+  "errors": [],
+  "skipped": [],
+  "expectedFailures": 0,
+  "unexpectedSuccesses": 0,
+  "successful": true,
+  "events": [
+    {
+      "event": "started",
+      "id": "test_original_application_admission.OriginalApplicationAdmissionTests.test_compiled_identifier_observation_requires_exact_original_methods",
+      "at": 1796061517.7943273
+    },
+    {
+      "event": "passed",
+      "id": "test_original_application_admission.OriginalApplicationAdmissionTests.test_compiled_identifier_observation_requires_exact_original_methods",
+      "at": 1796061517.796604
+    },
+    {
+      "event": "started",
+      "id": "test_original_application_admission.OriginalApplicationAdmissionTests.test_original_result_leaves_keep_failure_and_scope_distinct",
+      "at": 1796061517.7981038
+    },
+    {
+      "event": "passed",
+      "id": "test_original_application_admission.OriginalApplicationAdmissionTests.test_original_result_leaves_keep_failure_and_scope_distinct",
+      "at": 1796061517.7986317
+    },
+    {
+      "event": "started",
+      "id": "test_original_application_admission.OriginalApplicationAdmissionTests.test_old_store_origin_requires_closed_original_writer_and_unchanged_source",
+      "at": 1796061517.7995484
+    },
+    {
+      "event": "passed",
+      "id": "test_original_application_admission.OriginalApplicationAdmissionTests.test_old_store_origin_requires_closed_original_writer_and_unchanged_source",
+      "at": 1796061517.8001938
+    }
+  ]
+}

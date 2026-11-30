@@ -1,0 +1,205 @@
+{
+  "schema": "root-original-application-old-source-publication-v1",
+  "repo": "davidpovarsky/hanlin-ai",
+  "branch": "codex/chatgpt-wave3-original-application-old-20261130",
+  "parent": "4f1be30b4ee52e1d7836eea87464cf082382a4bf",
+  "baseTree": "f687db1e43d11a1fcdbff7a527b7c4ee0e8f30cf",
+  "sourceQualification": "PASS_SOURCE_ONLY_ORIGINAL_APPLICATION_CARRIERS",
+  "requestActivation": {
+    "path": "Scripts/CI/OriginalApplicationAcceptance/request.json",
+    "beforeGitBlob": "0b4a10ecb380fa34bba3dfc5b3907bd0a50208b8",
+    "afterGitBlob": "9428df536a7efaff38488150d4b1ff2e3c363e0d",
+    "bytes": 504,
+    "sha256": "66cbed02eb26017604a6f423f325853aff6b61600c4f816257ce5806bf1955c9",
+    "onlyJSONChange": "/ready false -> true"
+  },
+  "elements": [
+    {
+      "path": ".github/workflows/validate-original-application-models.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf787e54353eb7820937e6e980f29dddb243333e"
+    },
+    {
+      "path": "AI_HLYTests/HanlinApplicationEmbeddingTests.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ee0beb28d2443e9bfe6705759f5122b22ee08d27"
+    },
+    {
+      "path": "Scripts/CI/OriginalApplicationAcceptance/darwin_owned_descendants.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "28abb17f585261d6f3a46c894ed588755e4d0d8f"
+    },
+    {
+      "path": "Scripts/CI/OriginalApplicationAcceptance/expected-pins.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fbec8bc9d500d848ea9853a2a9fb75a115a54882"
+    },
+    {
+      "path": "Scripts/CI/OriginalApplicationAcceptance/inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "495c23f78a35b52b643a6919b707353f6c5e44a8"
+    },
+    {
+      "path": "Scripts/CI/OriginalApplicationAcceptance/original_application_graph.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b0448f6f58b8664f52b9c12ec7aa606484695469"
+    },
+    {
+      "path": "Scripts/CI/OriginalApplicationAcceptance/original_application_native.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ed5dda76fbf31fc06b2b98c1034179b9ce090c47"
+    },
+    {
+      "path": "Scripts/CI/OriginalApplicationAcceptance/original_application_test_hooks.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5bef978d62c037ecbf5d27e855b29e2d3e5c861e"
+    },
+    {
+      "path": "Scripts/CI/OriginalApplicationAcceptance/original_store_transport.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "79cfd2485d6e495c06d466e671a8917f2f6f1a1f"
+    },
+    {
+      "path": "Scripts/CI/OriginalApplicationAcceptance/request.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9428df536a7efaff38488150d4b1ff2e3c363e0d"
+    },
+    {
+      "path": "Scripts/CI/OriginalApplicationAcceptance/store_custody.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7c7bdff8c65b2b4a153437d97844a5bd36ea089b"
+    },
+    {
+      "path": "Scripts/CI/run_original_application_models.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07812f2e83cb9051c76c02a2e324e4a85dcee979"
+    },
+    {
+      "path": "Scripts/ProductSplit/original_application_owner.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6916e1acc279338482a2366bc2d180cdd5f8d8c1"
+    },
+    {
+      "path": "docs/native-artifacts.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4e35a7eed958b03bbd817208263dbc9f1161eb2d"
+    }
+  ],
+  "inverseElements": [
+    {
+      "path": ".github/workflows/validate-original-application-models.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": null
+    },
+    {
+      "path": "AI_HLYTests/HanlinApplicationEmbeddingTests.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9eb54c83aa0869df733ee95a56293d05a0eb0982"
+    },
+    {
+      "path": "Scripts/CI/OriginalApplicationAcceptance/darwin_owned_descendants.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": null
+    },
+    {
+      "path": "Scripts/CI/OriginalApplicationAcceptance/expected-pins.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": null
+    },
+    {
+      "path": "Scripts/CI/OriginalApplicationAcceptance/inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": null
+    },
+    {
+      "path": "Scripts/CI/OriginalApplicationAcceptance/original_application_graph.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": null
+    },
+    {
+      "path": "Scripts/CI/OriginalApplicationAcceptance/original_application_native.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": null
+    },
+    {
+      "path": "Scripts/CI/OriginalApplicationAcceptance/original_application_test_hooks.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": null
+    },
+    {
+      "path": "Scripts/CI/OriginalApplicationAcceptance/original_store_transport.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": null
+    },
+    {
+      "path": "Scripts/CI/OriginalApplicationAcceptance/request.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": null
+    },
+    {
+      "path": "Scripts/CI/OriginalApplicationAcceptance/store_custody.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": null
+    },
+    {
+      "path": "Scripts/CI/run_original_application_models.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": null
+    },
+    {
+      "path": "Scripts/ProductSplit/original_application_owner.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": null
+    },
+    {
+      "path": "docs/native-artifacts.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b5bb775a5f4e075984d46a191850c89e4ac50b9a"
+    }
+  ],
+  "expectedPaths": {
+    ".github/workflows/validate-original-application-models.yml": "added",
+    "AI_HLYTests/HanlinApplicationEmbeddingTests.swift": "modified",
+    "Scripts/CI/OriginalApplicationAcceptance/darwin_owned_descendants.py": "added",
+    "Scripts/CI/OriginalApplicationAcceptance/expected-pins.json": "added",
+    "Scripts/CI/OriginalApplicationAcceptance/inputs.json": "added",
+    "Scripts/CI/OriginalApplicationAcceptance/original_application_graph.py": "added",
+    "Scripts/CI/OriginalApplicationAcceptance/original_application_native.py": "added",
+    "Scripts/CI/OriginalApplicationAcceptance/original_application_test_hooks.py": "added",
+    "Scripts/CI/OriginalApplicationAcceptance/original_store_transport.py": "added",
+    "Scripts/CI/OriginalApplicationAcceptance/request.json": "added",
+    "Scripts/CI/OriginalApplicationAcceptance/store_custody.py": "added",
+    "Scripts/CI/run_original_application_models.py": "added",
+    "Scripts/ProductSplit/original_application_owner.py": "added",
+    "docs/native-artifacts.json": "modified"
+  },
+  "tests": "Root pure3 newly executed PASS, original product runtime still NOT_RUN"
+}

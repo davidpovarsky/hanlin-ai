@@ -1,0 +1,18 @@
+{
+  "schema": "hanlin-original-application-model-request-v1",
+  "ready": false,
+  "role": "current",
+  "inputsSHA256": "adffe961299c36b1d1ea45d0ce9f6530b32f7a2174bae50b5fc224cb3939e29d",
+  "buildSelectors": [
+    "AI_HLYTests/ProviderModelCatalogTests/originalAgentPresetKeepsWireProviderAndRefusesChangedPersonality",
+    "AI_HLYTests/ProviderModelCatalogTests/originalLocalOutputProjectionKeepsReasoningPrefixAndStopRules",
+    "AI_HLYTests/ProviderModelCatalogTests/localFileGenerationChangeDoesNotMasqueradeAsOriginalModel",
+    "AI_HLYTests/HanlinUnifiedHostServicesE2ETests/nativeScriptActionDeclarationsPreserveRegisteredJavaScriptState",
+    "AI_HLYTests/HanlinH6StoreMigrationTests/migrateOriginalStoreAndPersistStableSelection",
+    "AI_HLYTests/HanlinH6StoreMigrationTests/reopenMigratedStoreInFreshProcess"
+  ],
+  "oldWriter": null,
+  "actualRun": null,
+  "actualProductArtifacts": null,
+  "activation": "Root binds actual old-writer origin for current role, publishes exact carrier and toggles ready only after source review."
+}

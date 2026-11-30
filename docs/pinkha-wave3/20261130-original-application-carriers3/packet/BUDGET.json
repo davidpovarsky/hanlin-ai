@@ -1,0 +1,65 @@
+{
+  "schema": "hanlin-original-application-carrier-budget-v1",
+  "originalOwner": {
+    "gitBlob": "6916e1acc279338482a2366bc2d180cdd5f8d8c1",
+    "unchangedWhole": true
+  },
+  "monitor": {
+    "gitBlob": "28abb17f585261d6f3a46c894ed588755e4d0d8f",
+    "unchangedWhole": true,
+    "retainedIdentities": 2048,
+    "unclosedOrUnresolvedIdentities": 512,
+    "scope": "One new original monitor per one direct owned command. No reset or eviction within any command.",
+    "fullApplicationColdBuildFit": "UNKNOWN; no measured old/current AI_Hanlin cold-build census exists in this packet.",
+    "knownSeparateComparison": "Original19a Mini command retained1917 identities before its compiler failure; this is a different target and does not predict AI_Hanlin fit."
+  },
+  "freshDiskBytes": 35582036122,
+  "liveDiskBytes": 1073741824,
+  "ownedGrowthBytes": 12884901888,
+  "productLogicalBytes": 6442450944,
+  "productArchiveAdditionalHeadersBytes": 67108864,
+  "archiveAllowanceChargedWithinOwnedGrowth": true,
+  "jobSeconds": 12600,
+  "activeSeconds": 12480,
+  "directCommandCap": 80,
+  "directCommands": {
+    "oldFixedExcludingExistingRootSignatures": 38,
+    "currentFixedExcludingExistingRootSignatures": 58,
+    "nativeSignatureCommandsMaximum": 15,
+    "oldMaximum": 53,
+    "currentMaximum": 73,
+    "originalNativeCatalogArity": "15 frameworks +5 support archives;20 genuine downloads in one owner command.",
+    "oldWriterAuthenticationReadsInCurrent": 4,
+    "perDiskPhase": 8,
+    "perApplicationThreeOrNativeOnePhase": 4,
+    "enumerationWithOriginalAdmission": 2,
+    "unprunedArchive": 1,
+    "cleanupShutdownAndTargetedDelete": 2
+  },
+  "commandBoundsSeconds": {
+    "nativeDownloads": 1200,
+    "originalNativeInstall": 1200,
+    "sourceVerification": 600,
+    "nativeSignatureEach": 120,
+    "fullResolver": 1800,
+    "eachWhole41Graph": 1500,
+    "A2UIOriginalGenerator": 360,
+    "fullColdBuildForTesting": 3600,
+    "testEnumeration": 300,
+    "eachOriginalTestCommand": 1200,
+    "unchangedPerMethodAllowance": 300,
+    "productArchive": 120
+  },
+  "clockNote": "The208-minute active clock is shared. Individual phase maxima cannot be added into a larger implicit deadline.",
+  "oldStoreTransport": {
+    "packedBytes": 67108864,
+    "expandedPayloadBytes": 33554432,
+    "manifestBytes": 131072,
+    "memberCount": 256,
+    "singleRoleBytes": 16777216,
+    "originalStoreBytes": 8388608,
+    "originalStoreFileBytes": 4194304,
+    "originalStoreEntries": 128
+  },
+  "actualResourceMeasurementForThisCarrier": null
+}

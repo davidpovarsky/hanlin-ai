@@ -1,0 +1,29 @@
+{
+  "schema": "hanlin-original-application-admission-three-plan-v1",
+  "status": "NOT_RUN_REQUIRES_ROOT_REVIEW",
+  "methods": [
+    "OriginalApplicationAdmissionTests.test_compiled_identifier_observation_requires_exact_original_methods",
+    "OriginalApplicationAdmissionTests.test_original_result_leaves_keep_failure_and_scope_distinct",
+    "OriginalApplicationAdmissionTests.test_old_store_origin_requires_closed_original_writer_and_unchanged_source"
+  ],
+  "harness": {
+    "bytes": 7676,
+    "sha256": "65bf67401544ba1d814da9afc5f211f931a75a19f7d29d5123e885ec9a039d0c",
+    "gitBlob": "05e51ea24159359c090f78dd14f19fc020436f6b",
+    "mode": "100644"
+  },
+  "inputs": {
+    "path": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carriers-prepared3/packet/source-inputs.json",
+    "bytes": 807,
+    "sha256": "6c1db0187e3f214041b98d4615c9a2baffede41f687c5f5e69411131de690a18",
+    "gitBlob": "a19bc0036df954176b4d6df23c199508ec96aea6",
+    "mode": "100644"
+  },
+  "owner": "Existing external pure owner:60s/512MiB/8MiB, audit forbids network/subprocess/fork, ECHILD before/after.",
+  "environmentRole": "APPLICATION_ADMISSION_INPUT",
+  "testCount": 3,
+  "scope": "Only the new compiled-identifier/result/old-origin admission functions are AST-selected from exact source; no production or carrier module import.",
+  "swiftTestsExecuted": 0,
+  "nativeTestsExecuted": 0,
+  "acceptedSuitesReplayed": []
+}

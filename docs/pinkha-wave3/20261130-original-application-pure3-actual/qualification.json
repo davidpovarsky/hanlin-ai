@@ -1,0 +1,161 @@
+{
+  "schema": "hanlin-original-application-pure3-original-custody-v1",
+  "status": "PASS_EXISTING_THREE_NEW_PURE_BOUNDARY_ORIGINALS",
+  "originalExecutionOwner": "/root",
+  "newTestExecutionByThisReader": false,
+  "receipt": {
+    "bytes": 3774,
+    "sha256": "1e1a3af9e6fc03a2ea0c4cd8a6ee22aeb00147bd522a28a7a0f1281c3bb22e16",
+    "gitBlob": "e1f06d999b5addba3f6341e5a36bfb250c6cadde"
+  },
+  "actualMethods": [
+    "test_compiled_identifier_observation_requires_exact_original_methods",
+    "test_original_result_leaves_keep_failure_and_scope_distinct",
+    "test_old_store_origin_requires_closed_original_writer_and_unchanged_source"
+  ],
+  "tests": 3,
+  "passed": 3,
+  "failed": 0,
+  "originalElapsedSeconds": 0.0459179619938368,
+  "originalExitCode": 0,
+  "sourceBeforeAfterWhole": "IDENTICAL",
+  "inputBodies": 4,
+  "positiveNoChildObservations": 2,
+  "networkAttempts": 0,
+  "processAttempts": 0,
+  "originalBounds": {
+    "wallSeconds": 60,
+    "cpuSeconds": 20,
+    "addressSpaceBytes": 536870912,
+    "fileBytes": 8388608,
+    "ownedBytes": 8388608,
+    "maximumOwnedEntries": 512,
+    "freshFreeBytes": 1224736768,
+    "liveFreeBytes": 1207959552,
+    "openFiles": 64,
+    "expectedMethods": 3,
+    "candidateChildren": 0,
+    "networkOperations": 0
+  },
+  "originalPayloads": [
+    {
+      "path": "controller.original.py",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carrier-pure3-actual1/controller.original.py",
+      "mode": "100644",
+      "bytes": 17685,
+      "sha256": "60ef2422347aa641b65ab2080c9ac590c008f6d18fe1474969bfdc2cd7efd577",
+      "gitBlob": "b15bbdbf72098c6c359bd74496487bee1e4fc8ba"
+    },
+    {
+      "path": "original.log",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carrier-pure3-actual1/original.log",
+      "mode": "100644",
+      "bytes": 743,
+      "sha256": "44d0b06ee3f15ad29360ce9e084e642039274c3ebe81934c8d7a8a327b99adae",
+      "gitBlob": "2322c1a2f37303b3214a294bc178a9b69150031d"
+    },
+    {
+      "path": "policy.json",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carrier-pure3-actual1/policy.json",
+      "mode": "100644",
+      "bytes": 315,
+      "sha256": "1e3882248c3fbbbb4ff3bb9fd1792de607f68eacf0b196cca198af13852bea0b",
+      "gitBlob": "688689d070c2a2927f23eb29df185290d063487d"
+    },
+    {
+      "path": "process-exit.json",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carrier-pure3-actual1/process-exit.json",
+      "mode": "100644",
+      "bytes": 108,
+      "sha256": "a3ac4da81f2764774bb5cbb1b65145622cc5159ec98d54644a5c6e93c622f9ee",
+      "gitBlob": "4be7e8e7691bdf6a0e9d427f333db4a63a7b27a0"
+    },
+    {
+      "path": "receipt.json",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carrier-pure3-actual1/receipt.json",
+      "mode": "100644",
+      "bytes": 3774,
+      "sha256": "1e1a3af9e6fc03a2ea0c4cd8a6ee22aeb00147bd522a28a7a0f1281c3bb22e16",
+      "gitBlob": "e1f06d999b5addba3f6341e5a36bfb250c6cadde"
+    },
+    {
+      "path": "result.json",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carrier-pure3-actual1/result.json",
+      "mode": "100644",
+      "bytes": 1498,
+      "sha256": "edc651f99648cecd8cce30d8b54bf8d9ba56492f409babf3ad27ac56a389940a",
+      "gitBlob": "3cb5b65075f4a4ccbca4f8a12d6f948bc83833e4"
+    },
+    {
+      "path": "source/original_application_test_hooks.py",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carrier-pure3-actual1/source/original_application_test_hooks.py",
+      "mode": "100644",
+      "bytes": 21322,
+      "sha256": "f2e53e2df2b14ec97fd0f72bf04ff4946910744b0fb8cf5c4123b25113adac52",
+      "gitBlob": "5bef978d62c037ecbf5d27e855b29e2d3e5c861e"
+    },
+    {
+      "path": "source/original_store_transport.py",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carrier-pure3-actual1/source/original_store_transport.py",
+      "mode": "100644",
+      "bytes": 14095,
+      "sha256": "a441cb9f9934689f3ea0e52e07251d73b23ab4bac4feb9c074ef9e09134cd4fb",
+      "gitBlob": "79cfd2485d6e495c06d466e671a8917f2f6f1a1f"
+    },
+    {
+      "path": "source/source-inputs.json",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carrier-pure3-actual1/source/source-inputs.json",
+      "mode": "100644",
+      "bytes": 807,
+      "sha256": "6c1db0187e3f214041b98d4615c9a2baffede41f687c5f5e69411131de690a18",
+      "gitBlob": "a19bc0036df954176b4d6df23c199508ec96aea6"
+    },
+    {
+      "path": "source/test_original_application_admission.py",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carrier-pure3-actual1/source/test_original_application_admission.py",
+      "mode": "100644",
+      "bytes": 7676,
+      "sha256": "65bf67401544ba1d814da9afc5f211f931a75a19f7d29d5123e885ec9a039d0c",
+      "gitBlob": "05e51ea24159359c090f78dd14f19fc020436f6b"
+    },
+    {
+      "path": "source-after.json",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carrier-pure3-actual1/source-after.json",
+      "mode": "100644",
+      "bytes": 5275,
+      "sha256": "3cde1209886dc097afd0ca5c5d609c009cc04a2524aeaf8fcd4d2e42f1ae380e",
+      "gitBlob": "b5a2629ab202f957eb4442a71fd62165f3313152"
+    },
+    {
+      "path": "source-before.json",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carrier-pure3-actual1/source-before.json",
+      "mode": "100644",
+      "bytes": 5275,
+      "sha256": "3cde1209886dc097afd0ca5c5d609c009cc04a2524aeaf8fcd4d2e42f1ae380e",
+      "gitBlob": "b5a2629ab202f957eb4442a71fd62165f3313152"
+    }
+  ],
+  "rootReviewPayloads": [
+    {
+      "path": "root-review/pure3-source-review.json",
+      "localPath": "/workspace/scratch/ae335eba85e3/root_carrier_review1/pure3-source-review.json",
+      "mode": "100644",
+      "bytes": 4146,
+      "sha256": "ea1a12899df0344f4001f1156398817fe888f87d889fcac74101cf553c9186b2",
+      "gitBlob": "595ba13b5cdb3a6a8752980f9cde292d784376f7"
+    },
+    {
+      "path": "root-review/pure3-actual-review.json",
+      "localPath": "/workspace/scratch/ae335eba85e3/root_carrier_review1/pure3-actual-review.json",
+      "mode": "100644",
+      "bytes": 9897,
+      "sha256": "32fc9f3b3fdf3c25f8009f9b5536804dcf0cc572029945f64085c6c7d8659d1c",
+      "gitBlob": "1f53c161a6904e734568fbe4ec1e29c9d4ec67cf"
+    }
+  ],
+  "originalPayloadCount": 12,
+  "originalPayloadBytes": 78573,
+  "scope": "Compiled-identifier, literal-result, and closed old-writer-origin admission predicates only.",
+  "appSwiftSimulatorMigrationOrProductAcceptance": false,
+  "refsChanged": false
+}

@@ -1,0 +1,44 @@
+{
+  "schema": "hanlin-original-application-model-execution-proposal-v1",
+  "ready": false,
+  "workflowPath": ".github/workflows/validate-original-application-models.yml",
+  "defaultBranchRegistration": "Root must register this manual-only workflow once; neither this packet nor its author dispatches it.",
+  "old": {
+    "requiredParent": "4f1be30b4ee52e1d7836eea87464cf082382a4bf",
+    "sourceChanges": "12 additions and2 exact modifications",
+    "modified": [
+      "AI_HLYTests/HanlinApplicationEmbeddingTests.swift",
+      "docs/native-artifacts.json"
+    ],
+    "catalogChange": "Whole cf22/b5bb beforeimage to unchanged published4e35 current catalog; original native verifier remains unchanged.",
+    "activation": "Root publishes exact direct child and flips only ready=false→true.",
+    "dispatchInput": {
+      "role": "old"
+    }
+  },
+  "current": {
+    "requiredParent": "9e35545895e5da16fc7f8e961ee6d42cc75e2140",
+    "sourceChanges": "12 additions and1 exact test-file modification",
+    "activation": "Root first qualifies real old writer/output, binds its exact origin/artifact/manifest, then publishes current direct child and activates.",
+    "dispatchInput": {
+      "role": "current"
+    },
+    "oldWriter": null
+  },
+  "testSourcePreservation": "All16 old and25 H6 existing embedding methods remain complete prefixes; only the three already-reviewed disk methods are appended, with one exact candidate-source literal follower. App3 and NativeScript1 whole files are unchanged.",
+  "toolchain": "/Applications/Xcode_27.2.app/Contents/Developer; literal Xcode27.2/27B52 and Swift6.4.2 originals; actual matching simulator must be selected by the unchanged original helper.",
+  "officialEnumerationBasis": {
+    "url": "https://developer.apple.com/documentation/xcode-release-notes/xcode-15-release-notes.md",
+    "section": "Testing / New Features",
+    "meaning": "Apple documents enumeration of the same selected suite from an existing xctestrun, including flat identifiers usable by later invocations. This supplies no current identifier or test result; the real future output is required."
+  },
+  "sourceASTOnly": "Local Python AST parse completed; no imports, Swift compiler, tests, simulator, runtime or product observation executed.",
+  "runtimeBlockers": [
+    "Actual old writer products/store/origin absent",
+    "Actual current original App products absent",
+    "Full original41 genuine resolution pending",
+    "Full cold-build2048 retained-process fit unknown",
+    "Exact compiled Swift Testing enumeration/XCResult identity pending",
+    "Actual matching27.2 simulator availability unobserved"
+  ]
+}

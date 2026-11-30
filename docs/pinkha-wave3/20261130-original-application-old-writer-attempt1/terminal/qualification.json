@@ -1,0 +1,102 @@
+{
+  "schema": "original-application-old-writer-no-run-terminal-v1",
+  "status": "WORKFLOW_FAILURE_SELECTED_JOB_CANCELLED_NO_RUNNER",
+  "repository": "davidpovarsky/hanlin-ai",
+  "runID": 46480782148,
+  "runAttempt": 1,
+  "workflowID": 436012701,
+  "workflowPath": ".github/workflows/validate-original-application-models.yml",
+  "sourceCommit": "92933d3dca0ee1b495a961ceed9a03d318097897",
+  "branch": "codex/chatgpt-wave3-original-application-old-20261130",
+  "jobID": 142067199449,
+  "jobName": "Genuine original App products and exact separate acceptance phases",
+  "labels": [
+    "xcode-27"
+  ],
+  "runnerID": 0,
+  "steps": 0,
+  "artifactCount": 0,
+  "createdAt": "2026-11-30T18:07:13Z",
+  "completedAt": "2026-11-30T18:22:24Z",
+  "providerCause": "UNKNOWN; the terminal source metadata does not state a cancellation reason.",
+  "originalCheckRunURL": "https://api.github.com/repos/davidpovarsky/hanlin-ai/check-runs/142067199449",
+  "checkRunOrAnnotationsRead": false,
+  "compilerOrTestStarted": false,
+  "oldStoreProduced": false,
+  "oldSchemaMigrationOrReopenAcceptance": false,
+  "artifactDownloadCount": 0,
+  "jobLogRequested": false,
+  "retryOrDispatchByCustodian": false,
+  "originals": [
+    {
+      "path": "observation1/run.original.json",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/original_application_old_run46480782148/observation1/run.original.json",
+      "mode": "100644",
+      "bytes": 13823,
+      "sha256": "2b373b7b64e3cc82cb8b7af78f64de95b8b618151d9d8aba85a52f09db311a0e",
+      "gitBlob": "ba886ef2458f82fa6b621fa65263ef810052cfc7"
+    },
+    {
+      "path": "observation1/jobs.original.json",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/original_application_old_run46480782148/observation1/jobs.original.json",
+      "mode": "100644",
+      "bytes": 1017,
+      "sha256": "b2faeb7c8931b763850ffbb0da98420a47039f4a3446a42d7aa0ee882dbf5a40",
+      "gitBlob": "49d2e2c823ce6a0191530fe1dc2e5925327b6802"
+    },
+    {
+      "path": "observation2/jobs.original.json",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/original_application_old_run46480782148/observation2/jobs.original.json",
+      "mode": "100644",
+      "bytes": 1017,
+      "sha256": "b2faeb7c8931b763850ffbb0da98420a47039f4a3446a42d7aa0ee882dbf5a40",
+      "gitBlob": "49d2e2c823ce6a0191530fe1dc2e5925327b6802"
+    },
+    {
+      "path": "observation3/jobs.original.json",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/original_application_old_run46480782148/observation3/jobs.original.json",
+      "mode": "100644",
+      "bytes": 1017,
+      "sha256": "b2faeb7c8931b763850ffbb0da98420a47039f4a3446a42d7aa0ee882dbf5a40",
+      "gitBlob": "49d2e2c823ce6a0191530fe1dc2e5925327b6802"
+    },
+    {
+      "path": "observation4/jobs.original.json",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/original_application_old_run46480782148/observation4/jobs.original.json",
+      "mode": "100644",
+      "bytes": 1017,
+      "sha256": "b2faeb7c8931b763850ffbb0da98420a47039f4a3446a42d7aa0ee882dbf5a40",
+      "gitBlob": "49d2e2c823ce6a0191530fe1dc2e5925327b6802"
+    },
+    {
+      "path": "observation5/jobs.original.json",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/original_application_old_run46480782148/observation5/jobs.original.json",
+      "mode": "100644",
+      "bytes": 1035,
+      "sha256": "f190e162796389eb2e0116162d9754f009707cd566198c820fec6c2571d6c25c",
+      "gitBlob": "06506d3dcf3fc8711496a66ea991ff5ef5ea0dda"
+    },
+    {
+      "path": "terminal/run.original.json",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/original_application_old_run46480782148/terminal/run.original.json",
+      "mode": "100644",
+      "bytes": 13831,
+      "sha256": "94ed1d0bbce3ff3dd6d78fe45ec97807440bbbe8aed2ec25252dc7359e7e11f8",
+      "gitBlob": "797afde8a1bc87a7344db530817e69b6662e148c"
+    },
+    {
+      "path": "terminal/artifacts.original.json",
+      "localPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/original_application_old_run46480782148/terminal/artifacts.original.json",
+      "mode": "100644",
+      "bytes": 32,
+      "sha256": "244563f989470892c537c9a4622920af0d228ee4528f7d00c64a06d6cd95856c",
+      "gitBlob": "ccd036f15290ec2e42695f742d9edf63354be932"
+    }
+  ],
+  "rootControlRun": {
+    "runID": 46480757753,
+    "jobID": 142067104225,
+    "custodian": "/root",
+    "separateFromProductExecution": true
+  }
+}

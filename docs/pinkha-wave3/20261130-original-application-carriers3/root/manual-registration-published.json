@@ -1,0 +1,126 @@
+{
+  "base": {
+    "sha": "a4d818989129f5a0670ce8163e93f4db7f033bed",
+    "node_id": "C_kwDOTTRem9oAKGE0ZDgxODk4OTEyOWY1YTA2NzBjZTgxNjNlOTNmNGRiN2YwMzNiZWQ",
+    "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/a4d818989129f5a0670ce8163e93f4db7f033bed",
+    "html_url": "https://github.com/davidpovarsky/hanlin-ai/commit/a4d818989129f5a0670ce8163e93f4db7f033bed",
+    "author": {
+      "name": "davidpovarsky",
+      "email": "davidpovarski1@gmail.com",
+      "date": "2026-11-30T11:46:25Z"
+    },
+    "committer": {
+      "name": "davidpovarsky",
+      "email": "davidpovarski1@gmail.com",
+      "date": "2026-11-30T11:46:25Z"
+    },
+    "tree": {
+      "sha": "b9c2d636eca74a9cbbc0c86239101ec60f6212ef",
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/b9c2d636eca74a9cbbc0c86239101ec60f6212ef"
+    },
+    "message": "ci(hanlin): register manual original AgentSDK adapter acceptance [skip ci]\n\nRegister only validate-original-agent-adapters.yml. The six isolated controls live on codex/chatgpt-wave3-original-agent-adapters-20261130 at372edbb8c0aa1d850b164430085d863acf756531; production and test source remain original d07. No automatic build or release is requested.",
+    "parents": [
+      {
+        "sha": "ee4b6c02b3def44095dc6d9220222135d96fb0b4",
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/ee4b6c02b3def44095dc6d9220222135d96fb0b4",
+        "html_url": "https://github.com/davidpovarsky/hanlin-ai/commit/ee4b6c02b3def44095dc6d9220222135d96fb0b4"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "primary": {
+    "sha": "1900ede53a731848c2984ba8affa5ce2b2035e57",
+    "node_id": "C_kwDOTTRem9oAKDE5MDBlZGU1M2E3MzE4NDhjMjk4NGJhOGFmZmE1Y2UyYjIwMzVlNTc",
+    "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/1900ede53a731848c2984ba8affa5ce2b2035e57",
+    "html_url": "https://github.com/davidpovarsky/hanlin-ai/commit/1900ede53a731848c2984ba8affa5ce2b2035e57",
+    "author": {
+      "name": "davidpovarsky",
+      "email": "davidpovarski1@gmail.com",
+      "date": "2026-11-30T18:05:06Z"
+    },
+    "committer": {
+      "name": "davidpovarsky",
+      "email": "davidpovarski1@gmail.com",
+      "date": "2026-11-30T18:05:06Z"
+    },
+    "tree": {
+      "sha": "3744802928ffc3250ad6957eca6d4652b48044f4",
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/3744802928ffc3250ad6957eca6d4652b48044f4"
+    },
+    "message": "ci(hanlin): register manual original application acceptance [skip ci]\n\nRegister only the reviewed manual workflow. Old original writer controls are published at92933d3dca0ee1b495a961ceed9a03d318097897 on codex/chatgpt-wave3-original-application-old-20261130. The workflow requires an explicitly active role-bound request and retains original source, full41 graph, real products, separate test results and old-store custody.\n\nThis registration does not dispatch a build, change application source, or request distribution.",
+    "parents": [
+      {
+        "sha": "a4d818989129f5a0670ce8163e93f4db7f033bed",
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/a4d818989129f5a0670ce8163e93f4db7f033bed",
+        "html_url": "https://github.com/davidpovarsky/hanlin-ai/commit/a4d818989129f5a0670ce8163e93f4db7f033bed"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "compare": {
+    "repository_full_name": "davidpovarsky/hanlin-ai",
+    "base": "a4d818989129f5a0670ce8163e93f4db7f033bed",
+    "head": "1900ede53a731848c2984ba8affa5ce2b2035e57",
+    "status": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "total_commits": 1,
+    "too_large": null,
+    "base_commit": {
+      "sha": "a4d818989129f5a0670ce8163e93f4db7f033bed",
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/commits/a4d818989129f5a0670ce8163e93f4db7f033bed",
+      "html_url": "https://github.com/davidpovarsky/hanlin-ai/commit/a4d818989129f5a0670ce8163e93f4db7f033bed"
+    },
+    "merge_base_commit": {
+      "sha": "a4d818989129f5a0670ce8163e93f4db7f033bed",
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/commits/a4d818989129f5a0670ce8163e93f4db7f033bed",
+      "html_url": "https://github.com/davidpovarsky/hanlin-ai/commit/a4d818989129f5a0670ce8163e93f4db7f033bed"
+    },
+    "files": [
+      {
+        "filename": ".github/workflows/validate-original-application-models.yml",
+        "status": "added",
+        "additions": 89,
+        "deletions": 0,
+        "changes": 89,
+        "previous_filename": null
+      }
+    ]
+  },
+  "inverseTree": "b9c2d636eca74a9cbbc0c86239101ec60f6212ef",
+  "publication": {
+    "success": true
+  },
+  "refReadback": {
+    "ref": "refs/heads/main",
+    "node_id": "REF_kwDOTTRem69yZWZzL2hlYWRzL21haW4",
+    "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/refs/heads/main",
+    "object": {
+      "sha": "1900ede53a731848c2984ba8affa5ce2b2035e57",
+      "type": "commit",
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/1900ede53a731848c2984ba8affa5ce2b2035e57"
+    }
+  },
+  "triggerReview": {
+    "file": "root_carrier_review1/workflow-trigger-review.json",
+    "wholeBodies": 26,
+    "existingPushBranches": [
+      "main"
+    ],
+    "registrationCommitHasSkipCI": true,
+    "newWorkflowManualOnly": true,
+    "workflowRunConsumersDoNotMatchName": true
+  }
+}

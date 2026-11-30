@@ -1,0 +1,235 @@
+{
+  "schema": "hanlin-completed441-explicit-call-accounting-v1",
+  "original441Allocation": 60,
+  "original441ActualCommandsBeforeExporterFailure": 42,
+  "original441WholeReceipt": {
+    "bytes": 332426,
+    "sha256": "746f0fe736544357fca7930e4a3d46f1fb7cdb8b8e446c87adbce3a3152b8605"
+  },
+  "newExact441ToCurrentChildDiffCalls": 1,
+  "newExact441ToCurrentChildDiffArgv": [
+    "git",
+    "diff",
+    "--no-renames",
+    "--name-status",
+    "441b0cb4ca01e4bbd4db477cb5ca9e68a514f868",
+    "$GITHUB_SHA"
+  ],
+  "removedFreshHostOwnerCalls": 1,
+  "replacementTransportOwnerCalls": 1,
+  "replacementTransportArgv": [
+    "python3",
+    "-B",
+    "Scripts/Runtime/current_preparation_reuse.py",
+    "restore-host441"
+  ],
+  "transportAPIGETs": [
+    "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/runs/46464161362",
+    "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/runs/46464161362/attempts/2/jobs?per_page=100",
+    "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/15402863731",
+    "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/15402863731/zip"
+  ],
+  "maximumTokenFreeStorageRedirectGETs": 1,
+  "maximumActualHTTPRequests": 5,
+  "childCommandsBatchedInsideTransport": 0,
+  "equation": "60 + 1 - 1 + 1 = 61; 61 + 7 + 5 = 73",
+  "restorationMaximum": 61,
+  "lifetimeReuseMaximum": 7,
+  "pairedMaximum": 5,
+  "totalMaximum": 73,
+  "originalPerOwnerCap": 80,
+  "exactAncestryOperands": 38,
+  "checkoutFetchDepth": 18,
+  "originalHost199MaximumSecondsRetainedAsHistory": 3600,
+  "newTransportMaximumSeconds": 600,
+  "globalActiveSeconds": 12480,
+  "jobMinutes": 210,
+  "witnessedCumulativeMaximum": 2048,
+  "witnessedUnclosedMaximum": 512,
+  "censusScope": "One attached DescendantMonitor per original owned command; no in-command reset or record eviction. Transport, genuine Xcode resolve and original paired runner remain separate command lifetimes.",
+  "original441HostCensus": {
+    "retainedOwned": 102,
+    "retainedProvisional": 0,
+    "retainedTotal": 102,
+    "cumulativeLimit": 2048,
+    "unclosedLimit": 512,
+    "unclosedTotal": 0,
+    "events": 221,
+    "traceBytes": 118938,
+    "signals": [],
+    "failures": []
+  },
+  "prior19aPairedCensus": {
+    "retained": 1917,
+    "limit": 2048,
+    "remaining": 131,
+    "status": "Original failed Mini compile; later AI/UI unobserved",
+    "notSummedWithHostOrTransport": true,
+    "futureCapacityCredit": false
+  },
+  "nativeWrapperReadsOwnerCalls": 0,
+  "nativeProducerReceiptReadsOwnerCalls": 0,
+  "originalTrackedCatalogBindingOwnerCalls": 0,
+  "originalActiveDiskMemoryLogAndCleanupControlsChanged": false,
+  "phaseAllocationChangedExplicitly": true,
+  "ownedCeilingRaised": false,
+  "newTestsOrNativeFrameworkBuilds": 0,
+  "currentExecution": "NOT_RUN",
+  "fullPreparationOwnerCallAllocation": [
+    {
+      "name": "fixed system compiler observation and actual Swift version",
+      "ownerCalls": 2
+    },
+    {
+      "name": "exact source generations/deltas/clean status",
+      "ownerCalls": 9,
+      "labels": [
+        "composition-source-identities",
+        "composition-exact-delta",
+        "composition-exact-preparation-child",
+        "composition-exact-system-compiler-child",
+        "composition-exact-family-fixture-child",
+        "composition-exact-companion-child",
+        "composition-exact-host-refresh-child",
+        "composition-exact-completed-host-child",
+        "composition-initial-status"
+      ]
+    },
+    {
+      "name": "complete current source census before restore",
+      "ownerCalls": 1
+    },
+    {
+      "name": "four original5fa run/job/artifact/ZIP reads",
+      "ownerCalls": 4
+    },
+    {
+      "name": "original current target membership",
+      "ownerCalls": 1
+    },
+    {
+      "name": "original native release metadata",
+      "ownerCalls": 1
+    },
+    {
+      "name": "twenty original exact native/support archive reads",
+      "ownerCalls": 20
+    },
+    {
+      "name": "original tracked native Git-tree preservation",
+      "ownerCalls": 1
+    },
+    {
+      "name": "two original selective native/support installers",
+      "ownerCalls": 2
+    },
+    {
+      "name": "four-API-GET completed441 custody phase",
+      "ownerCalls": 1,
+      "apiGETs": 4,
+      "maximumTokenFreeStorageGETs": 1,
+      "childCommands": 0
+    },
+    {
+      "name": "unchanged original export, verify and publish",
+      "ownerCalls": 3
+    },
+    {
+      "name": "unchanged original full current catalog install",
+      "ownerCalls": 1
+    },
+    {
+      "name": "unchanged original native source verification",
+      "ownerCalls": 1
+    },
+    {
+      "name": "ten original signed root checks",
+      "ownerCalls": 10
+    },
+    {
+      "name": "original deterministic widget fixture generation",
+      "ownerCalls": 1
+    },
+    {
+      "name": "complete current source census after restore",
+      "ownerCalls": 1
+    },
+    {
+      "name": "exact effective tracked-source diff",
+      "ownerCalls": 1
+    },
+    {
+      "name": "current original preparation/source/runtime admission",
+      "ownerCalls": 1
+    }
+  ],
+  "unmodifiedOwnerAndResourceConstants": {
+    "originalJobMinutes": 210,
+    "originalActiveSeconds": 12480,
+    "maximumPrepareOwnedCommands": 80,
+    "maximumPairedOwnedCommands": 5,
+    "originalMaximumPerPhaseOwnedCommands": 80,
+    "originalLiveFloorBytes": 1073741824,
+    "originalAdmissionBytes": 31287068826,
+    "hostOriginalMaximumSeconds": 3600,
+    "nativeScriptPreparationMaximumSeconds": 3600,
+    "foregroundOriginalMaximumSeconds": 600,
+    "pairedOriginalMaximumSeconds": 9000,
+    "resolverOriginalMaximumSeconds": 1200,
+    "maxDonorOrCurrentArchiveBytes": 1073741824,
+    "originalLogCapBytes": 134217728,
+    "runtimeGrant": null,
+    "maximumLifetimeOwnedCommands": 7,
+    "currentLifetimeResolveMaximumSeconds": 1200,
+    "currentLifetimeTestMaximumSeconds": 1200,
+    "maximumInputsOwnedCommands": 9,
+    "additionalRuntimeAllowanceBytes": 2147483648,
+    "currentAdmissionBytes": 35582036122,
+    "originalRuntimePreparationMaximumSeconds": 1200,
+    "originalPackageGenerationMaximumSeconds": 1200,
+    "exactRuntimeArtifactBytes": 177638079,
+    "maxRuntimeArchiveMemberBytes": 177484052,
+    "maximumHostReuseOwnedCommands": 15,
+    "additionalHostReuseAllowanceBytes": 2147483648,
+    "hostReuseMaximumSeconds": 3600,
+    "hostReuseSDKStageBytes": 1073741824,
+    "hostReusePackedArchiveBytes": 134217728,
+    "hostReuseRawComparisonMaximumBytes": 67108864,
+    "selectedPhases": [
+      "restore",
+      "lifetime-reuse",
+      "paired"
+    ],
+    "historicalPhaseDeclarationsRetained": [
+      "inputs",
+      "prepare",
+      "host-reuse"
+    ],
+    "currentPreparationZIPBytes": 157454028,
+    "currentPreparationUncompressedBytes": 185180493,
+    "currentCatalogArchiveBytes": 289407168,
+    "restorationUsesOriginalAdmissionAndLiveBounds": true,
+    "originalPairedCallsBeforeCompanionExport": 4,
+    "companionExportMaximumSeconds": 300,
+    "companionArchiveAdmission": {
+      "liveFloorBytes": 1073741824,
+      "ownedAllowance": "2 * actual built-bundle regular-file bytes + 64 MiB",
+      "newArchiveOnly": true,
+      "noCompilerOrAcceptanceReplay": true
+    },
+    "systemCompilerObservationMaximumSeconds": 30,
+    "originalSwiftVersionMaximumSeconds": 30,
+    "newAdmissionRegressionsMaximumSeconds": 120,
+    "newAdmissionRegressionsCurrentExecution": false,
+    "lifetimeReuseAccounting": {
+      "metadataReads": 3,
+      "exactOriginalArtifactDownload": 1,
+      "currentMacOSAndXcodeReads": 2,
+      "completeCurrentSourceCensus": 1,
+      "directCalls": 7,
+      "currentSwiftObservation": "Existing fresh restoration command, not another invocation",
+      "testsExecuted": 0,
+      "focusedResolversExecuted": 0
+    }
+  }
+}

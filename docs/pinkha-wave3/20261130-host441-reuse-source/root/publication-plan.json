@@ -1,0 +1,77 @@
+{
+  "schema": "root-host441-exact-continuation-publication-v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "branch": "codex/chatgpt-wave3-companion-diagnostics-20261130",
+  "parent": {
+    "commit": "441b0cb4ca01e4bbd4db477cb5ca9e68a514f868",
+    "tree": "07ef07fb106c7f17ecdccf4c70ba9c7dcc8c4c51"
+  },
+  "elements": [
+    {
+      "path": "Scripts/ProductSplit/sdk_mini_composition.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "775bbf704235db3e650a2fee31171977086669bd"
+    },
+    {
+      "path": "Scripts/Runtime/current_preparation_reuse.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0d5f7b151afc54f2d9e701c2100542b5813e9fe9"
+    },
+    {
+      "path": ".github/workflows/validate-app-split.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d551091ca6bbe08cef5d9654f6e53b03470d1cd"
+    },
+    {
+      "path": "Scripts/ProductSplit/sdk_mini_composition_inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3d6c09b52d5f54be9e0f3d9af1eb979f6707e957"
+    }
+  ],
+  "inverseElements": [
+    {
+      "path": "Scripts/ProductSplit/sdk_mini_composition.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "64b05137e904c70b52528a0e3ab6f165e3b3b3cd"
+    },
+    {
+      "path": "Scripts/Runtime/current_preparation_reuse.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "39cf3ccc921d6061b9d4308d371eaa02f717c122"
+    },
+    {
+      "path": ".github/workflows/validate-app-split.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "17eda469bab85075d3376c47156c3046e7e1efd8"
+    },
+    {
+      "path": "Scripts/ProductSplit/sdk_mini_composition_inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "177120cfc442fcb1ed9df1103d509d70d3f7e005"
+    }
+  ],
+  "activation": {
+    "before": {
+      "path": "Scripts/ProductSplit/sdk_mini_composition_inputs.json",
+      "mode": "100644",
+      "bytes": 1544006,
+      "sha256": "54f0bf310ff4f11b5969701d82663cc490ae41067914afe4f0f6c8acdfa98f21",
+      "gitBlob": "a633ba4573789a042c4427f28c14d1814580a7e1"
+    },
+    "after": {
+      "bytes": 1544005,
+      "sha256": "87d9edad09a8db48efb9b0c576383d35b0f45428e955e527d5bcae80fd943ebc",
+      "gitBlob": "3d6c09b52d5f54be9e0f3d9af1eb979f6707e957"
+    },
+    "change": "Only top-level /ready false -> true"
+  },
+  "sourceReview": "root_host441_continuation_review1/independent-review.json"
+}

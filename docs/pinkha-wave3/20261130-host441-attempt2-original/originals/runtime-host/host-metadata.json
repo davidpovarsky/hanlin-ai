@@ -1,0 +1,14 @@
+{
+  "nodeVersion": "v24.5.0",
+  "archiveSha256": "a443719925fc6089eb9b81b5d338d3d2cbb07e21b688032b41d7a1eb4a214cf7",
+  "sourceInputsHash": "c17abf1a8be03cf08114429cdd0420014538d0cc5fd73c4b6d6d5fa19f4765e7",
+  "jitlessArchiveSmoke": "passed",
+  "npmInstall": "npm ci --omit=dev --ignore-scripts --workspaces=false --no-audit --no-fund",
+  "tests": "passed",
+  "hostTests": "EXECUTED_PASS",
+  "hostTestEvidence": {
+    "path": "build/app-split-evidence/host-test-evidence.json",
+    "bytes": 52481,
+    "sha256": "ad25349c567cb1ec5259009fb0f8e32957db81a9f81c769cd0b627f5074326b8"
+  }
+}

@@ -1,0 +1,264 @@
+{
+  "schema": "root-completed-host441-continuation-source-review-v1",
+  "status": "PASS_SOURCE_ONLY_FOUR_FILE_CONTINUATION",
+  "parent": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "commit": "441b0cb4ca01e4bbd4db477cb5ca9e68a514f868",
+    "tree": "07ef07fb106c7f17ecdccf4c70ba9c7dcc8c4c51"
+  },
+  "files": [
+    {
+      "path": "Scripts/ProductSplit/sdk_mini_composition.py",
+      "mode": "100644",
+      "localName": "controller.py",
+      "before": {
+        "bytes": 174416,
+        "sha256": "e06d888c578d25ee38bfaf8ced65f0abb3470d924657838ecddfdba91c874eac",
+        "gitBlob": "64b05137e904c70b52528a0e3ab6f165e3b3b3cd"
+      },
+      "after": {
+        "bytes": 182956,
+        "sha256": "8c7d84a4f4c7e58ae2b2d0e4f9773d23553d1e5d916d78f9563eae8e6c7ff69e",
+        "gitBlob": "775bbf704235db3e650a2fee31171977086669bd"
+      },
+      "wholeForward": "PASS",
+      "wholeInverse": "PASS"
+    },
+    {
+      "path": "Scripts/Runtime/current_preparation_reuse.py",
+      "mode": "100644",
+      "localName": "helper.py",
+      "before": {
+        "bytes": 96691,
+        "sha256": "e327d9bd63bc8cc95105b7598a2be00892996f331e7679a14c72b117a92b1caa",
+        "gitBlob": "39cf3ccc921d6061b9d4308d371eaa02f717c122"
+      },
+      "after": {
+        "bytes": 127872,
+        "sha256": "569671d4863852712cbf8ad95a304d95510d105b36cf0b8557d3210c1f958033",
+        "gitBlob": "0d5f7b151afc54f2d9e701c2100542b5813e9fe9"
+      },
+      "wholeForward": "PASS",
+      "wholeInverse": "PASS"
+    },
+    {
+      "path": ".github/workflows/validate-app-split.yml",
+      "mode": "100644",
+      "localName": "workflow.yml",
+      "before": {
+        "bytes": 83512,
+        "sha256": "da973fc36c3a89a9651f1e17e869bf5c5dd30c729a7415157db64ffa473cc30d",
+        "gitBlob": "17eda469bab85075d3376c47156c3046e7e1efd8"
+      },
+      "after": {
+        "bytes": 83741,
+        "sha256": "54324e187d8449d499b3e7dd9da2cca6b4adc2110c0326e194cc67501c87ad09",
+        "gitBlob": "6d551091ca6bbe08cef5d9654f6e53b03470d1cd"
+      },
+      "wholeForward": "PASS",
+      "wholeInverse": "PASS"
+    },
+    {
+      "path": "Scripts/ProductSplit/sdk_mini_composition_inputs.json",
+      "mode": "100644",
+      "localName": "spec.json",
+      "before": {
+        "bytes": 1528804,
+        "sha256": "54e22f4df5e4eb992500c464c07291ed757479b38baa5df0dc348a6936761c86",
+        "gitBlob": "177120cfc442fcb1ed9df1103d509d70d3f7e005"
+      },
+      "after": {
+        "bytes": 1544006,
+        "sha256": "54f0bf310ff4f11b5969701d82663cc490ae41067914afe4f0f6c8acdfa98f21",
+        "gitBlob": "a633ba4573789a042c4427f28c14d1814580a7e1"
+      },
+      "wholeForward": "PASS",
+      "wholeInverse": "PASS"
+    }
+  ],
+  "wholeForwardInverse": true,
+  "sourceSplices": 45,
+  "typedJSONOperations": 20,
+  "payloads": 20,
+  "payloadBytes": 4239504,
+  "declarations": {
+    "controller.py": {
+      "unchanged": [
+        "ProducerOwner",
+        "copy_original_file",
+        "copy_sdk_comparison_originals",
+        "current_inputs",
+        "donor_assets",
+        "file_identity",
+        "fixed_sources",
+        "foreground",
+        "fresh_current_host",
+        "generate_current_fixtures",
+        "lifetime",
+        "lifetime_results",
+        "metadata",
+        "observed_owner",
+        "original_route",
+        "prepare",
+        "prepare_current_runtime",
+        "prepare_donor_assets",
+        "preserve_generated_support",
+        "publish_current_native",
+        "require",
+        "resolve_dependencies",
+        "retain_native_compiler_receipts",
+        "reuse_current_host",
+        "reuse_host_guard_regressions",
+        "reuse_lifetime",
+        "reuse_packaging_regressions",
+        "run_observed",
+        "runtime_input_binding",
+        "scoped_original"
+      ],
+      "changed": [
+        "head_scope",
+        "load_inputs",
+        "main",
+        "paired",
+        "refresh_host_support",
+        "restore_preparation"
+      ],
+      "added": [
+        "retain_original_nativescript_wrapper"
+      ]
+    },
+    "helper.py": {
+      "unchanged": [
+        "checked",
+        "closed",
+        "compare_census",
+        "create",
+        "dump",
+        "exact_merged_swift_version",
+        "extract",
+        "fixture_source_selection",
+        "foreground_admission",
+        "four_regression_admission",
+        "fresh_host_admission",
+        "host_admission",
+        "host_refresh_policy",
+        "join_current_preparation_source",
+        "join_family_preparation_source",
+        "join_fixture_preparation_source",
+        "join_host_refresh_preparation_source",
+        "join_prepared_source",
+        "join_shared_assistant_preparation_source",
+        "lineage_regression_admission",
+        "live",
+        "load_module",
+        "origin_root",
+        "original_json",
+        "original_path",
+        "physical",
+        "ref",
+        "require",
+        "require_system_compiler_metadata",
+        "retained_original",
+        "shared_assistant_correction",
+        "shared_assistant_source_selection",
+        "stable",
+        "system_compiler_identity",
+        "system_compiler_metadata",
+        "verify_originals",
+        "whole"
+      ],
+      "changed": [
+        "configuration",
+        "join_companion_preparation_source",
+        "main",
+        "paired_export_origin",
+        "verify"
+      ],
+      "added": [
+        "completed_host_admission",
+        "completed_host_original",
+        "completed_host_policy",
+        "completed_host_root",
+        "join_completed_host_preparation_source",
+        "restore_completed_host_originals"
+      ]
+    }
+  },
+  "lineageOperands": [
+    "HEAD",
+    "HEAD^{tree}",
+    "HEAD^1",
+    "HEAD^1^{tree}",
+    "HEAD^1^1",
+    "HEAD^1^1^{tree}",
+    "HEAD^1^1^1",
+    "HEAD^1^1^1^{tree}",
+    "HEAD^1^1^1^1",
+    "HEAD^1^1^1^1^{tree}",
+    "HEAD^1^1^1^1^1",
+    "HEAD^1^1^1^1^1^{tree}",
+    "HEAD^1^1^1^1^1^1",
+    "HEAD^1^1^1^1^1^1^{tree}",
+    "HEAD^1^1^1^1^1^1^1",
+    "HEAD^1^1^1^1^1^1^1^{tree}",
+    "HEAD^1^1^1^1^1^1^1^1",
+    "HEAD^1^1^1^1^1^1^1^1^{tree}",
+    "HEAD^1^1^1^1^1^1^1^1^1",
+    "HEAD^1^1^1^1^1^1^1^1^1^{tree}",
+    "HEAD^1^1^1^1^1^1^1^1^1^1",
+    "HEAD^1^1^1^1^1^1^1^1^1^1^{tree}",
+    "HEAD^1^1^1^1^1^1^1^1^1^1^1",
+    "HEAD^1^1^1^1^1^1^1^1^1^1^1^{tree}",
+    "HEAD^1^1^1^1^1^1^1^1^1^1^1^1",
+    "HEAD^1^1^1^1^1^1^1^1^1^1^1^1^{tree}",
+    "HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1",
+    "HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^{tree}",
+    "HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1",
+    "HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1^{tree}",
+    "HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1^1",
+    "HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1^1^{tree}",
+    "HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1^2",
+    "HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1^2^{tree}",
+    "HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1^1^1",
+    "HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1^1^1^{tree}",
+    "HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1^1^1^1",
+    "HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1^1^1^2"
+  ],
+  "fetchDepth": 18,
+  "budget": {
+    "prepare": 61,
+    "reuseFive": 7,
+    "paired": 5,
+    "total": 73,
+    "originalMaximum": 80,
+    "onlyResourceAllocationChange": "One explicit extra direct441 ancestry diff; original disk/memory/deadline/process/log/cleanup controls unchanged."
+  },
+  "originalBinder": {
+    "source": {
+      "bytes": 70154,
+      "sha256": "2f0670a53e752dcc266e2b9cd961a35735f6531330a10a25eaa200ab60e11143",
+      "gitBlob": "1708c7e3116310ce46b2d2f20e66484f51bd19fa"
+    },
+    "name": "bind_regenerated_tracked_inputs",
+    "changed": false,
+    "requiredPostcondition": "All ten expected leaf identities and changed-path set must remain whole; only actual published catalog binding may update."
+  },
+  "semantics": [
+    "Original19 install retained; whole installed NativeScript wrapper and upstream must match the original support ZIP and original checked-in wrapper. No source or wrapper synthesis.",
+    "New transport has four same-repository authenticated API GETs, at most one explicitly token-free storage hop, no redirect following, no child commands and no retries.",
+    "Whole234618057B artifact SHA,449 original members,272477227B expanded inventory and every original selected role must match before reuse.",
+    "Actual441 aggregate/exporter failure remains literal; original successful199 command, positive descendant closure, exact case names/order and packed Jitless are separate evidence.",
+    "Current151 Host source/test/fixture/lock/validator inputs,404 SDK inputs, runtime and whole archive are qualified against the original; generated documentation retains441 attribution.",
+    "No Host199, foreground53, accepted five or other accepted behavioral suites are replayed. Original pending paired product/build/test/export remains real execution.",
+    "Exact4M direct441 source ancestry is required; current Anytype9e pin/catalog and standalone original App source are not changed.",
+    "No original owner/global bound is raised; unknown later paired-build process demand remains an explicit risk. Failure cannot trigger automatic fallback."
+  ],
+  "runtimeExecuted": false,
+  "nativeCompiled": false,
+  "testsExecuted": 0,
+  "remaining": [
+    "Exact ready-only Root activation and source ref publication",
+    "Single original workflow dispatch",
+    "Actual catalog export/install/admission and paired companion production"
+  ]
+}

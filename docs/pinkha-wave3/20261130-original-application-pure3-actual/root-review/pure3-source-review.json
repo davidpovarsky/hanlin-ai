@@ -1,0 +1,87 @@
+{
+  "schema": "root-original-application-pure3-source-review-v1",
+  "status": "PASS_SOURCE_ONLY_READY_FOR_ONE_NEW_BOUNDARY_INVOCATION",
+  "primaryBefore": {
+    "bytes": 19884,
+    "sha256": "14d2f0401064ad0d532aa3996dcb0cfe4bc8298bc59f3c3376136f5160439f50",
+    "gitBlob": "63a64a1b95a2d7026977a328fe12354fc3c1fcc9"
+  },
+  "primaryAfter": {
+    "bytes": 17685,
+    "sha256": "60ef2422347aa641b65ab2080c9ac590c008f6d18fe1474969bfdc2cd7efd577",
+    "gitBlob": "b15bbdbf72098c6c359bd74496487bee1e4fc8ba"
+  },
+  "inverse": {
+    "bytes": 10540,
+    "sha256": "dc16e5771d3e1ebabda50bc5310fa8e7368d8db312c81bb67a26201b2f8218a4",
+    "gitBlob": "f2d9dc6ebb95b66005b25fe5cbe360cd9955e00c"
+  },
+  "sequentialSplices": 18,
+  "wholeForwardAndInverse": true,
+  "unchangedDeclarations": [
+    "require",
+    "identity",
+    "metadata",
+    "original",
+    "write",
+    "owned_snapshot",
+    "budget",
+    "resolve_audit_path",
+    "audit_write",
+    "audit",
+    "Result",
+    "children"
+  ],
+  "policyWhole": true,
+  "policySource": "POLICY = {'wallSeconds':60, 'cpuSeconds':20, 'addressSpaceBytes':512*1024**2,\n          'fileBytes':8*1024**2, 'ownedBytes':8*1024**2, 'maximumOwnedEntries':512,\n          'freshFreeBytes':1024**3+128*1024**2+16*1024**2,\n          'liveFreeBytes':1024**3+128*1024**2, 'openFiles':64,\n          'expectedMethods':3, 'candidateChildren':0, 'networkOperations':0}",
+  "inputFiles": [
+    {
+      "name": "original_application_test_hooks.py",
+      "path": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carriers-prepared3/current/after/Scripts/CI/OriginalApplicationAcceptance/original_application_test_hooks.py",
+      "bytes": 21322,
+      "sha256": "f2e53e2df2b14ec97fd0f72bf04ff4946910744b0fb8cf5c4123b25113adac52",
+      "gitBlob": "5bef978d62c037ecbf5d27e855b29e2d3e5c861e"
+    },
+    {
+      "name": "original_store_transport.py",
+      "path": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carriers-prepared3/current/after/Scripts/CI/OriginalApplicationAcceptance/original_store_transport.py",
+      "bytes": 14095,
+      "sha256": "a441cb9f9934689f3ea0e52e07251d73b23ab4bac4feb9c074ef9e09134cd4fb",
+      "gitBlob": "79cfd2485d6e495c06d466e671a8917f2f6f1a1f"
+    },
+    {
+      "name": "test_original_application_admission.py",
+      "path": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carriers-prepared3/packet/test_original_application_admission.py",
+      "bytes": 7676,
+      "sha256": "65bf67401544ba1d814da9afc5f211f931a75a19f7d29d5123e885ec9a039d0c",
+      "gitBlob": "05e51ea24159359c090f78dd14f19fc020436f6b"
+    },
+    {
+      "name": "source-inputs.json",
+      "path": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carriers-prepared3/packet/source-inputs.json",
+      "bytes": 807,
+      "sha256": "6c1db0187e3f214041b98d4615c9a2baffede41f687c5f5e69411131de690a18",
+      "gitBlob": "a19bc0036df954176b4d6df23c199508ec96aea6"
+    }
+  ],
+  "actualRoot": "/workspace/scratch/ae335eba85e3/sdk_hanlin/adapter_acceptance1/app-carrier-pure3-actual1",
+  "actualRootAbsent": true,
+  "observedFreeBytes": 4757659648,
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "candidateImports": 0,
+  "candidateTestsExecuted": 0,
+  "semanticReview": [
+    "Main changes restrict staging to four exact source inputs and select exactly the three new admissions.",
+    "Original read/write metadata binding, all audited filesystem/process/network restrictions, timer/resource ceilings and final positive ECHILD closure remain byte-whole.",
+    "Harness selects only pure boundary definitions via AST; synthetic old-writer records are explicitly fixtures, not runtime evidence.",
+    "Enumeration rejects missing, duplicate, wrong-suite and extraneous lines; result leaves reject failures/skips/missing/duplicate/extra methods.",
+    "Old-store origin checks require original writer commit, unchanged effective source, positive closure and original result identities."
+  ],
+  "notAccepted": [
+    "Swift",
+    "NativeScript runtime",
+    "original Application runtime",
+    "migration",
+    "final product"
+  ]
+}

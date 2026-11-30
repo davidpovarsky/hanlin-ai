@@ -1,0 +1,45 @@
+{
+  "schema": "hanlin-original-application-pure3-actual-handoff-v1",
+  "status": "PASS_EXISTING_THREE_NEW_PURE_ADMISSIONS",
+  "sourceIndex": {
+    "bytes": 6869,
+    "sha256": "580cd7c4404fadacbfaef1129ff81721a3ab0a3e3d21726aa1f41046eb1a390b",
+    "gitBlob": "70cea2c0388c8715326159ed7b83fea7dff6e4a4"
+  },
+  "qualification": {
+    "bytes": 6801,
+    "sha256": "ca4aed0cf3198052183b761cdba2ae5a65a3092d6ac0ec29181b9587722795d9",
+    "gitBlob": "5aa6476777c17c68889de1d3a339c61ea347a433"
+  },
+  "rawReceipt": {
+    "bytes": 3774,
+    "sha256": "1e1a3af9e6fc03a2ea0c4cd8a6ee22aeb00147bd522a28a7a0f1281c3bb22e16",
+    "gitBlob": "e1f06d999b5addba3f6341e5a36bfb250c6cadde"
+  },
+  "rawLog": {
+    "bytes": 743,
+    "sha256": "44d0b06ee3f15ad29360ce9e084e642039274c3ebe81934c8d7a8a327b99adae",
+    "gitBlob": "2322c1a2f37303b3214a294bc178a9b69150031d"
+  },
+  "controller": "b15bbdbf72098c6c359bd74496487bee1e4fc8ba",
+  "harness": "05e51ea24159359c090f78dd14f19fc020436f6b",
+  "hooks": "5bef978d62c037ecbf5d27e855b29e2d3e5c861e",
+  "transport": "79cfd2485d6e495c06d466e671a8917f2f6f1a1f",
+  "selectedMethods": [
+    "test_compiled_identifier_observation_requires_exact_original_methods",
+    "test_original_result_leaves_keep_failure_and_scope_distinct",
+    "test_old_store_origin_requires_closed_original_writer_and_unchanged_source"
+  ],
+  "originalElapsedSeconds": 0.0459179619938368,
+  "exitCode": 0,
+  "unchangedWholeInputs": 4,
+  "positiveNoChildObservations": 2,
+  "networkAttempts": 0,
+  "processAttempts": 0,
+  "testsRunByCustodian": 0,
+  "scope": "Compiled-identifier, literal-result, and closed old-writer-origin admission predicates only.",
+  "appSwiftSimulatorMigrationOrProductAcceptance": false,
+  "sourceCarrierHandoff": "d26fa123e5c37061f8dba4a4e08a34ea20afef81",
+  "suggestedEvidencePrefix": "docs/pinkha-wave3/20261130-original-application-pure3-actual",
+  "refsAdvanced": false
+}

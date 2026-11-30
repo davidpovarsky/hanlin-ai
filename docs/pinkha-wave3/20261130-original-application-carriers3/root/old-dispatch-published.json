@@ -1,0 +1,190 @@
+{
+  "source": {
+    "ref": "refs/heads/codex/chatgpt-wave3-original-application-old-20261130",
+    "node_id": "REF_kwDOTTRem9oAQHJlZnMvaGVhZHMvY29kZXgvY2hhdGdwdC13YXZlMy1vcmlnaW5hbC1hcHBsaWNhdGlvbi1vbGQtMjAyNjExMzA",
+    "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/refs/heads/codex/chatgpt-wave3-original-application-old-20261130",
+    "object": {
+      "sha": "92933d3dca0ee1b495a961ceed9a03d318097897",
+      "type": "commit",
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/92933d3dca0ee1b495a961ceed9a03d318097897"
+    }
+  },
+  "controlSourceReview": {
+    "schema": "root-original-application-old-single-dispatch-source-review-v1",
+    "before": {
+      "bytes": 9340,
+      "sha256": "d02f1e5d39b6a05f618b1c1b8c8cbfc1ea43a22bd750f73736e0b8280e2e6744",
+      "gitBlob": "69b62fddcfc6cf6d478c968b7c009908fbf476db"
+    },
+    "after": {
+      "bytes": 9347,
+      "sha256": "813b272e63335099e020a5cf0751874d525a14d7de8e3cab768f56dbba4e3fb4",
+      "gitBlob": "6929b3a53a9fc0cee57025e8924fa59bbdf6bc03"
+    },
+    "splices": [
+      {
+        "offset": 6,
+        "beforeUTF8": "Dispatch reviewed Host441 once",
+        "afterUTF8": "Dispatch reviewed original Application writer once"
+      },
+      {
+        "offset": 162,
+        "beforeUTF8": "dispatch-reviewed-host441.yml",
+        "afterUTF8": "dispatch-reviewed-application-old.yml"
+      },
+      {
+        "offset": 272,
+        "beforeUTF8": "pinkha-wave3-reviewed-host441-dispatch",
+        "afterUTF8": "pinkha-wave3-reviewed-application-old-dispatch"
+      },
+      {
+        "offset": 1232,
+        "beforeUTF8": "codex/chatgpt-wave3-companion-diagnostics-20261130",
+        "afterUTF8": "codex/chatgpt-wave3-original-application-old-20261130"
+      },
+      {
+        "offset": 1438,
+        "beforeUTF8": "WORKFLOW_ID = 419196373",
+        "afterUTF8": "WORKFLOW_ID = None"
+      },
+      {
+        "offset": 4154,
+        "beforeUTF8": "require(len(REQUESTS) < 4, \"Four-request bound exhausted\")",
+        "afterUTF8": "require(len(REQUESTS) < 5, \"Five-request bound exhausted\")"
+      },
+      {
+        "offset": 4901,
+        "beforeUTF8": "pinkha-reviewed-host441-dispatch",
+        "afterUTF8": "pinkha-reviewed-application-old-dispatch"
+      },
+      {
+        "offset": 7453,
+        "beforeUTF8": "already exists for Host441",
+        "afterUTF8": "already exists for the original writer"
+      },
+      {
+        "offset": 85,
+        "beforeUTF8": "codex/chatgpt-wave3-dispatch-host441-20261130",
+        "afterUTF8": "codex/chatgpt-wave3-dispatch-application-old-20261130"
+      },
+      {
+        "offset": 1389,
+        "beforeUTF8": "codex/chatgpt-wave3-dispatch-host441-20261130",
+        "afterUTF8": "codex/chatgpt-wave3-dispatch-application-old-20261130"
+      },
+      {
+        "offset": 437,
+        "beforeUTF8": "441b0cb4ca01e4bbd4db477cb5ca9e68a514f868",
+        "afterUTF8": "92933d3dca0ee1b495a961ceed9a03d318097897"
+      },
+      {
+        "offset": 1319,
+        "beforeUTF8": "441b0cb4ca01e4bbd4db477cb5ca9e68a514f868",
+        "afterUTF8": "92933d3dca0ee1b495a961ceed9a03d318097897"
+      },
+      {
+        "offset": 6495,
+        "beforeUTF8": "              capacity(\"fresh\")\n              current_source()",
+        "afterUTF8": "              capacity(\"fresh\")\n              workflow = api(\"GET\", ROOT + \"/actions/workflows/validate-original-application-models.yml\")\n              require(workflow.get(\"path\") == \".github/workflows/validate-original-application-models.yml\"\n                      and workflow.get(\"name\") == \"Original Application catalog, handler state and disk migration\"\n                      and workflow.get(\"state\") == \"active\" and type(workflow.get(\"id\")) is int,\n                      \"Exact newly registered manual workflow is not active\")\n              WORKFLOW_ID = workflow[\"id\"]\n              current_source()"
+      },
+      {
+        "offset": 8110,
+        "beforeUTF8": "              inputs = {\n                  \"prepare_miniapps_registration\": \"false\",\n                  \"signed_release_archives\": \"false\",\n                  \"unsigned_release_archives\": \"false\",\n                  \"signing_preflight_only\": \"false\",\n                  \"audit_release_resources\": \"false\",\n                  \"paired_product_acceptance\": \"true\",\n                  \"host_proof_run_id\": \"\",\n                  \"foreground_proof_run_id\": \"\",\n                  \"runtime_bundle_artifact_run_id\": \"\",\n                  \"native_test_scope\": \"baseline\",\n                  \"paired_test_scope\": \"sdk_mini_composition_cross_product\"\n              }\n",
+        "afterUTF8": "              inputs = {\"role\": \"old\"}\n"
+      }
+    ],
+    "wholeForwardInverse": true,
+    "newReads": "One exact manual-workflow registration GET before original4 request sequence; five total requests, no retries.",
+    "unchangedResources": "Original40s wall12CPU/512MiB addressspace/64files/zero filewrites/256MiB free and available memory, no redirects, oneMiB response.",
+    "sourceCommit": "92933d3dca0ee1b495a961ceed9a03d318097897",
+    "controlParentExact": true,
+    "inputs": {
+      "role": "old"
+    },
+    "originalInputsRemoved": "Only prior Host441 inputs are replaced by exact old writer role; no TestFlight, provisioning or release action.",
+    "validation": "YAML and contained Python AST only; no imports/control/API execution."
+  },
+  "primary": {
+    "sha": "d886957cd7bd495e0b65edde6b0f62ab42aa0ae9",
+    "node_id": "C_kwDOTTRem9oAKGQ4ODY5NTdjZDdiZDQ5NWUwYjY1ZWRkZTZiMGY2MmFiNDJhYTBhZTk",
+    "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/d886957cd7bd495e0b65edde6b0f62ab42aa0ae9",
+    "html_url": "https://github.com/davidpovarsky/hanlin-ai/commit/d886957cd7bd495e0b65edde6b0f62ab42aa0ae9",
+    "author": {
+      "name": "davidpovarsky",
+      "email": "davidpovarski1@gmail.com",
+      "date": "2026-11-30T18:06:46Z"
+    },
+    "committer": {
+      "name": "davidpovarsky",
+      "email": "davidpovarski1@gmail.com",
+      "date": "2026-11-30T18:06:46Z"
+    },
+    "tree": {
+      "sha": "1cae0b97cb7c2504aebe8e32bc5946db0fa3b734",
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/1cae0b97cb7c2504aebe8e32bc5946db0fa3b734"
+    },
+    "message": "ci(hanlin): dispatch the reviewed original legacy writer exactly once\n\nUse the existing bounded control owner, with one extra exact workflow-registration read and the single old role. Require the immutable published source before and immediately before dispatch, reject any existing run, permit only five bounded API requests and no redirects, checkout, compiler, child process or local writes. Original wall, CPU, address space, memory, disk and response limits remain unchanged.",
+    "parents": [
+      {
+        "sha": "92933d3dca0ee1b495a961ceed9a03d318097897",
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/92933d3dca0ee1b495a961ceed9a03d318097897",
+        "html_url": "https://github.com/davidpovarsky/hanlin-ai/commit/92933d3dca0ee1b495a961ceed9a03d318097897"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "compare": {
+    "repository_full_name": "davidpovarsky/hanlin-ai",
+    "base": "92933d3dca0ee1b495a961ceed9a03d318097897",
+    "head": "d886957cd7bd495e0b65edde6b0f62ab42aa0ae9",
+    "status": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "total_commits": 1,
+    "too_large": null,
+    "base_commit": {
+      "sha": "92933d3dca0ee1b495a961ceed9a03d318097897",
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/commits/92933d3dca0ee1b495a961ceed9a03d318097897",
+      "html_url": "https://github.com/davidpovarsky/hanlin-ai/commit/92933d3dca0ee1b495a961ceed9a03d318097897"
+    },
+    "merge_base_commit": {
+      "sha": "92933d3dca0ee1b495a961ceed9a03d318097897",
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/commits/92933d3dca0ee1b495a961ceed9a03d318097897",
+      "html_url": "https://github.com/davidpovarsky/hanlin-ai/commit/92933d3dca0ee1b495a961ceed9a03d318097897"
+    },
+    "files": [
+      {
+        "filename": ".github/workflows/dispatch-reviewed-application-old.yml",
+        "status": "added",
+        "additions": 168,
+        "deletions": 0,
+        "changes": 168,
+        "previous_filename": null
+      }
+    ]
+  },
+  "wholeInverseTree": "86bfa26bb354ab7ae99090ae119b44aeee53b67e",
+  "initial": {
+    "branch": "codex/chatgpt-wave3-dispatch-application-old-20261130"
+  },
+  "pub": {
+    "success": true
+  },
+  "refReadback": {
+    "ref": "refs/heads/codex/chatgpt-wave3-dispatch-application-old-20261130",
+    "node_id": "REF_kwDOTTRem9oAQHJlZnMvaGVhZHMvY29kZXgvY2hhdGdwdC13YXZlMy1kaXNwYXRjaC1hcHBsaWNhdGlvbi1vbGQtMjAyNjExMzA",
+    "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/refs/heads/codex/chatgpt-wave3-dispatch-application-old-20261130",
+    "object": {
+      "sha": "d886957cd7bd495e0b65edde6b0f62ab42aa0ae9",
+      "type": "commit",
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/d886957cd7bd495e0b65edde6b0f62ab42aa0ae9"
+    }
+  },
+  "actualDispatch": "PENDING_ORIGINAL_CONTROL_RUN"
+}

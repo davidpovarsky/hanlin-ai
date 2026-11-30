@@ -1,0 +1,404 @@
+{
+  "plan": {
+    "schema": "root-original-application-old-source-publication-v1",
+    "repo": "davidpovarsky/hanlin-ai",
+    "branch": "codex/chatgpt-wave3-original-application-old-20261130",
+    "parent": "4f1be30b4ee52e1d7836eea87464cf082382a4bf",
+    "baseTree": "f687db1e43d11a1fcdbff7a527b7c4ee0e8f30cf",
+    "sourceQualification": "PASS_SOURCE_ONLY_ORIGINAL_APPLICATION_CARRIERS",
+    "requestActivation": {
+      "path": "Scripts/CI/OriginalApplicationAcceptance/request.json",
+      "beforeGitBlob": "0b4a10ecb380fa34bba3dfc5b3907bd0a50208b8",
+      "afterGitBlob": "9428df536a7efaff38488150d4b1ff2e3c363e0d",
+      "bytes": 504,
+      "sha256": "66cbed02eb26017604a6f423f325853aff6b61600c4f816257ce5806bf1955c9",
+      "onlyJSONChange": "/ready false -> true"
+    },
+    "elements": [
+      {
+        "path": ".github/workflows/validate-original-application-models.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cf787e54353eb7820937e6e980f29dddb243333e"
+      },
+      {
+        "path": "AI_HLYTests/HanlinApplicationEmbeddingTests.swift",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ee0beb28d2443e9bfe6705759f5122b22ee08d27"
+      },
+      {
+        "path": "Scripts/CI/OriginalApplicationAcceptance/darwin_owned_descendants.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "28abb17f585261d6f3a46c894ed588755e4d0d8f"
+      },
+      {
+        "path": "Scripts/CI/OriginalApplicationAcceptance/expected-pins.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fbec8bc9d500d848ea9853a2a9fb75a115a54882"
+      },
+      {
+        "path": "Scripts/CI/OriginalApplicationAcceptance/inputs.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "495c23f78a35b52b643a6919b707353f6c5e44a8"
+      },
+      {
+        "path": "Scripts/CI/OriginalApplicationAcceptance/original_application_graph.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b0448f6f58b8664f52b9c12ec7aa606484695469"
+      },
+      {
+        "path": "Scripts/CI/OriginalApplicationAcceptance/original_application_native.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ed5dda76fbf31fc06b2b98c1034179b9ce090c47"
+      },
+      {
+        "path": "Scripts/CI/OriginalApplicationAcceptance/original_application_test_hooks.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5bef978d62c037ecbf5d27e855b29e2d3e5c861e"
+      },
+      {
+        "path": "Scripts/CI/OriginalApplicationAcceptance/original_store_transport.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "79cfd2485d6e495c06d466e671a8917f2f6f1a1f"
+      },
+      {
+        "path": "Scripts/CI/OriginalApplicationAcceptance/request.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9428df536a7efaff38488150d4b1ff2e3c363e0d"
+      },
+      {
+        "path": "Scripts/CI/OriginalApplicationAcceptance/store_custody.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7c7bdff8c65b2b4a153437d97844a5bd36ea089b"
+      },
+      {
+        "path": "Scripts/CI/run_original_application_models.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "07812f2e83cb9051c76c02a2e324e4a85dcee979"
+      },
+      {
+        "path": "Scripts/ProductSplit/original_application_owner.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6916e1acc279338482a2366bc2d180cdd5f8d8c1"
+      },
+      {
+        "path": "docs/native-artifacts.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4e35a7eed958b03bbd817208263dbc9f1161eb2d"
+      }
+    ],
+    "inverseElements": [
+      {
+        "path": ".github/workflows/validate-original-application-models.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": null
+      },
+      {
+        "path": "AI_HLYTests/HanlinApplicationEmbeddingTests.swift",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9eb54c83aa0869df733ee95a56293d05a0eb0982"
+      },
+      {
+        "path": "Scripts/CI/OriginalApplicationAcceptance/darwin_owned_descendants.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": null
+      },
+      {
+        "path": "Scripts/CI/OriginalApplicationAcceptance/expected-pins.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": null
+      },
+      {
+        "path": "Scripts/CI/OriginalApplicationAcceptance/inputs.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": null
+      },
+      {
+        "path": "Scripts/CI/OriginalApplicationAcceptance/original_application_graph.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": null
+      },
+      {
+        "path": "Scripts/CI/OriginalApplicationAcceptance/original_application_native.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": null
+      },
+      {
+        "path": "Scripts/CI/OriginalApplicationAcceptance/original_application_test_hooks.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": null
+      },
+      {
+        "path": "Scripts/CI/OriginalApplicationAcceptance/original_store_transport.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": null
+      },
+      {
+        "path": "Scripts/CI/OriginalApplicationAcceptance/request.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": null
+      },
+      {
+        "path": "Scripts/CI/OriginalApplicationAcceptance/store_custody.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": null
+      },
+      {
+        "path": "Scripts/CI/run_original_application_models.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": null
+      },
+      {
+        "path": "Scripts/ProductSplit/original_application_owner.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": null
+      },
+      {
+        "path": "docs/native-artifacts.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b5bb775a5f4e075984d46a191850c89e4ac50b9a"
+      }
+    ],
+    "expectedPaths": {
+      ".github/workflows/validate-original-application-models.yml": "added",
+      "AI_HLYTests/HanlinApplicationEmbeddingTests.swift": "modified",
+      "Scripts/CI/OriginalApplicationAcceptance/darwin_owned_descendants.py": "added",
+      "Scripts/CI/OriginalApplicationAcceptance/expected-pins.json": "added",
+      "Scripts/CI/OriginalApplicationAcceptance/inputs.json": "added",
+      "Scripts/CI/OriginalApplicationAcceptance/original_application_graph.py": "added",
+      "Scripts/CI/OriginalApplicationAcceptance/original_application_native.py": "added",
+      "Scripts/CI/OriginalApplicationAcceptance/original_application_test_hooks.py": "added",
+      "Scripts/CI/OriginalApplicationAcceptance/original_store_transport.py": "added",
+      "Scripts/CI/OriginalApplicationAcceptance/request.json": "added",
+      "Scripts/CI/OriginalApplicationAcceptance/store_custody.py": "added",
+      "Scripts/CI/run_original_application_models.py": "added",
+      "Scripts/ProductSplit/original_application_owner.py": "added",
+      "docs/native-artifacts.json": "modified"
+    },
+    "tests": "Root pure3 newly executed PASS, original product runtime still NOT_RUN"
+  },
+  "primaryCandidate": {
+    "sha": "92933d3dca0ee1b495a961ceed9a03d318097897",
+    "node_id": "C_kwDOTTRem9oAKDkyOTMzZDNkY2EwZWUxYjQ5NWE5NjFjZWVkOWEwM2QzMTgwOTc4OTc",
+    "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/92933d3dca0ee1b495a961ceed9a03d318097897",
+    "html_url": "https://github.com/davidpovarsky/hanlin-ai/commit/92933d3dca0ee1b495a961ceed9a03d318097897",
+    "author": {
+      "name": "davidpovarsky",
+      "email": "davidpovarski1@gmail.com",
+      "date": "2026-11-30T18:04:23Z"
+    },
+    "committer": {
+      "name": "davidpovarsky",
+      "email": "davidpovarski1@gmail.com",
+      "date": "2026-11-30T18:04:23Z"
+    },
+    "tree": {
+      "sha": "86bfa26bb354ab7ae99090ae119b44aeee53b67e",
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/86bfa26bb354ab7ae99090ae119b44aeee53b67e"
+    },
+    "message": "ci(hanlin): preserve original application and execute the real legacy store writer [skip ci]\n\nAdd the reviewed original full-App acceptance controls and retain all original production sources and existing test bodies. Append the exact original migration writer to its existing test file; follow only the published current native artifact catalog. Activate only the old-writer request. Current migration and fresh-process reopen remain inactive until the real old store and its original run, job, artifacts, source and process closure are authenticated.\n\nRoot independently verified all 68 source payloads, 27 old/current changes with full inverse, exact source trees, full41 pins and complete 532/533 +107 source membership. Three new pure admission methods passed once; no original application runtime acceptance is claimed by this source commit.",
+    "parents": [
+      {
+        "sha": "4f1be30b4ee52e1d7836eea87464cf082382a4bf",
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/4f1be30b4ee52e1d7836eea87464cf082382a4bf",
+        "html_url": "https://github.com/davidpovarsky/hanlin-ai/commit/4f1be30b4ee52e1d7836eea87464cf082382a4bf"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "compare": {
+    "repository_full_name": "davidpovarsky/hanlin-ai",
+    "base": "4f1be30b4ee52e1d7836eea87464cf082382a4bf",
+    "head": "92933d3dca0ee1b495a961ceed9a03d318097897",
+    "status": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "total_commits": 1,
+    "too_large": null,
+    "base_commit": {
+      "sha": "4f1be30b4ee52e1d7836eea87464cf082382a4bf",
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/commits/4f1be30b4ee52e1d7836eea87464cf082382a4bf",
+      "html_url": "https://github.com/davidpovarsky/hanlin-ai/commit/4f1be30b4ee52e1d7836eea87464cf082382a4bf"
+    },
+    "merge_base_commit": {
+      "sha": "4f1be30b4ee52e1d7836eea87464cf082382a4bf",
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/commits/4f1be30b4ee52e1d7836eea87464cf082382a4bf",
+      "html_url": "https://github.com/davidpovarsky/hanlin-ai/commit/4f1be30b4ee52e1d7836eea87464cf082382a4bf"
+    },
+    "files": [
+      {
+        "filename": ".github/workflows/validate-original-application-models.yml",
+        "status": "added",
+        "additions": 89,
+        "deletions": 0,
+        "changes": 89,
+        "previous_filename": null
+      },
+      {
+        "filename": "AI_HLYTests/HanlinApplicationEmbeddingTests.swift",
+        "status": "modified",
+        "additions": 334,
+        "deletions": 0,
+        "changes": 334,
+        "previous_filename": null
+      },
+      {
+        "filename": "Scripts/CI/OriginalApplicationAcceptance/darwin_owned_descendants.py",
+        "status": "added",
+        "additions": 593,
+        "deletions": 0,
+        "changes": 593,
+        "previous_filename": null
+      },
+      {
+        "filename": "Scripts/CI/OriginalApplicationAcceptance/expected-pins.json",
+        "status": "added",
+        "additions": 364,
+        "deletions": 0,
+        "changes": 364,
+        "previous_filename": null
+      },
+      {
+        "filename": "Scripts/CI/OriginalApplicationAcceptance/inputs.json",
+        "status": "added",
+        "additions": 1075,
+        "deletions": 0,
+        "changes": 1075,
+        "previous_filename": null
+      },
+      {
+        "filename": "Scripts/CI/OriginalApplicationAcceptance/original_application_graph.py",
+        "status": "added",
+        "additions": 224,
+        "deletions": 0,
+        "changes": 224,
+        "previous_filename": null
+      },
+      {
+        "filename": "Scripts/CI/OriginalApplicationAcceptance/original_application_native.py",
+        "status": "added",
+        "additions": 70,
+        "deletions": 0,
+        "changes": 70,
+        "previous_filename": null
+      },
+      {
+        "filename": "Scripts/CI/OriginalApplicationAcceptance/original_application_test_hooks.py",
+        "status": "added",
+        "additions": 357,
+        "deletions": 0,
+        "changes": 357,
+        "previous_filename": null
+      },
+      {
+        "filename": "Scripts/CI/OriginalApplicationAcceptance/original_store_transport.py",
+        "status": "added",
+        "additions": 231,
+        "deletions": 0,
+        "changes": 231,
+        "previous_filename": null
+      },
+      {
+        "filename": "Scripts/CI/OriginalApplicationAcceptance/request.json",
+        "status": "added",
+        "additions": 13,
+        "deletions": 0,
+        "changes": 13,
+        "previous_filename": null
+      },
+      {
+        "filename": "Scripts/CI/OriginalApplicationAcceptance/store_custody.py",
+        "status": "added",
+        "additions": 266,
+        "deletions": 0,
+        "changes": 266,
+        "previous_filename": null
+      },
+      {
+        "filename": "Scripts/CI/run_original_application_models.py",
+        "status": "added",
+        "additions": 770,
+        "deletions": 0,
+        "changes": 770,
+        "previous_filename": null
+      },
+      {
+        "filename": "Scripts/ProductSplit/original_application_owner.py",
+        "status": "added",
+        "additions": 1028,
+        "deletions": 0,
+        "changes": 1028,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/native-artifacts.json",
+        "status": "modified",
+        "additions": 98,
+        "deletions": 98,
+        "changes": 196,
+        "previous_filename": null
+      }
+    ]
+  },
+  "inverse": {
+    "candidateTree": "86bfa26bb354ab7ae99090ae119b44aeee53b67e",
+    "actualInverseTree": "f687db1e43d11a1fcdbff7a527b7c4ee0e8f30cf",
+    "expected": "f687db1e43d11a1fcdbff7a527b7c4ee0e8f30cf",
+    "passed": true
+  },
+  "priorUpdateRefRefusal": {
+    "error": "GitHub API error 422: {\"message\":\"Reference does not exist\",\"documentation_url\":\"https://docs.github.com/rest/git/refs#update-a-reference\",\"status\":\"422\"}",
+    "error_code": "INVALID_ARGUMENT",
+    "error_data": {
+      "message": "Reference does not exist",
+      "documentation_url": "https://docs.github.com/rest/git/refs#update-a-reference",
+      "status": "422"
+    }
+  },
+  "publication": {
+    "branch": "codex/chatgpt-wave3-original-application-old-20261130"
+  },
+  "refReadback": {
+    "ref": "refs/heads/codex/chatgpt-wave3-original-application-old-20261130",
+    "node_id": "REF_kwDOTTRem9oAQHJlZnMvaGVhZHMvY29kZXgvY2hhdGdwdC13YXZlMy1vcmlnaW5hbC1hcHBsaWNhdGlvbi1vbGQtMjAyNjExMzA",
+    "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/refs/heads/codex/chatgpt-wave3-original-application-old-20261130",
+    "object": {
+      "sha": "92933d3dca0ee1b495a961ceed9a03d318097897",
+      "type": "commit",
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/92933d3dca0ee1b495a961ceed9a03d318097897"
+    }
+  }
+}

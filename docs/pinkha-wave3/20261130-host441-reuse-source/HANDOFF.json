@@ -1,0 +1,240 @@
+{
+  "schema": "hanlin-completed441-continuation-handoff-v1",
+  "status": "INACTIVE_COMPLETE_SOURCE_AND_ORIGINAL_CUSTODY",
+  "repository": "davidpovarsky/hanlin-ai",
+  "sourceIndex": {
+    "bytes": 13311,
+    "sha256": "aab3812c1e8073547b6d69b392c58748170628b7ec0302262f15bcb049a1982e",
+    "gitBlob": "e6984330e7f738815d8fa004f6eb6235ff3c42bc"
+  },
+  "fullInverse": {
+    "bytes": 145198,
+    "sha256": "c0f0d9fbeb7f2dd7701eeddf45b4630faf9b302eb260c873782752e10d430d4a",
+    "gitBlob": "1095b53eb35cc6935141113ddd9ada47e53482a4"
+  },
+  "qualification": {
+    "bytes": 12680,
+    "sha256": "a9aaf463fddc4bcd4168add3b0e46c3670a1920b01bbb70d36aff0d37c233c04",
+    "gitBlob": "ccf3d0e2990bb7b4b93d1f805fa2a11da3c1f489"
+  },
+  "budgetProof": {
+    "bytes": 7777,
+    "sha256": "5bb8396f0e86ce7f5a8f1ff3d5fdaf87602696cc3f0d8b6a5fd1d4a03674ddfb",
+    "gitBlob": "ad56c3f9b0e33f7cd55c05c877ea9f3f1100c1cc"
+  },
+  "receiverShape": {
+    "bytes": 2100,
+    "sha256": "20abb00b7adec77660f195abc00476c8afa8a39d88fd579b47dbc65876ebd6f6",
+    "gitBlob": "d69705678000e2a6e3fe28b6c8fb3d65e30e9f79"
+  },
+  "exactParent": {
+    "commit": "441b0cb4ca01e4bbd4db477cb5ca9e68a514f868",
+    "tree": "07ef07fb106c7f17ecdccf4c70ba9c7dcc8c4c51"
+  },
+  "sourceDelta": "4M",
+  "sourceEntries": [
+    {
+      "path": "Scripts/ProductSplit/sdk_mini_composition.py",
+      "mode": "100644",
+      "bytes": 182956,
+      "sha256": "8c7d84a4f4c7e58ae2b2d0e4f9773d23553d1e5d916d78f9563eae8e6c7ff69e",
+      "gitBlob": "775bbf704235db3e650a2fee31171977086669bd"
+    },
+    {
+      "path": "Scripts/Runtime/current_preparation_reuse.py",
+      "mode": "100644",
+      "bytes": 127872,
+      "sha256": "569671d4863852712cbf8ad95a304d95510d105b36cf0b8557d3210c1f958033",
+      "gitBlob": "0d5f7b151afc54f2d9e701c2100542b5813e9fe9"
+    },
+    {
+      "path": ".github/workflows/validate-app-split.yml",
+      "mode": "100644",
+      "bytes": 83741,
+      "sha256": "54324e187d8449d499b3e7dd9da2cca6b4adc2110c0326e194cc67501c87ad09",
+      "gitBlob": "6d551091ca6bbe08cef5d9654f6e53b03470d1cd"
+    },
+    {
+      "path": "Scripts/ProductSplit/sdk_mini_composition_inputs.json",
+      "mode": "100644",
+      "bytes": 1544006,
+      "sha256": "54f0bf310ff4f11b5969701d82663cc490ae41067914afe4f0f6c8acdfa98f21",
+      "gitBlob": "a633ba4573789a042c4427f28c14d1814580a7e1"
+    }
+  ],
+  "ready": false,
+  "prospectiveCommit": null,
+  "actualRunID": null,
+  "mechanicalQualification": {
+    "UTF8Splices": 45,
+    "typedJSONOperations": 20,
+    "wholeForwardInverse": "PASS",
+    "originalWholeDeclarations": {
+      "controller": 30,
+      "helper": 37
+    },
+    "localAST": "PASS_PARSE_ONLY_TWO_FILES",
+    "newPredicateTests": "NOT_RUN"
+  },
+  "lineage": {
+    "directParent": "441b0cb4ca01e4bbd4db477cb5ca9e68a514f868",
+    "operands": 38,
+    "maximumParentDepth": 17,
+    "checkoutFetchDepth": 18,
+    "old441LineagePreserved": true
+  },
+  "newSourceBodies": {
+    "controller": [
+      "retain_original_nativescript_wrapper"
+    ],
+    "helper": [
+      "completed_host_policy",
+      "join_completed_host_preparation_source",
+      "completed_host_root",
+      "completed_host_original",
+      "restore_completed_host_originals",
+      "completed_host_admission"
+    ]
+  },
+  "changedSourceBodies": {
+    "controller": [
+      "head_scope",
+      "load_inputs",
+      "main",
+      "paired",
+      "refresh_host_support",
+      "restore_preparation"
+    ],
+    "helper": [
+      "configuration",
+      "join_companion_preparation_source",
+      "main",
+      "paired_export_origin",
+      "verify"
+    ]
+  },
+  "preparationSequence": [
+    "Original nineteen native/support archives are installed using the unchanged two original installer commands.",
+    "The original wrapper, upstream backup and tool provenance are admitted against the exact support ZIP and checked-in wrapper; no wrapper is synthesized.",
+    "One owned zero-child transport process reauthenticates the literal failed441 attempt2 and complete original artifact with four API GETs and at most one token-free storage GET.",
+    "Restore the exact genuine Host archive, metadata/checksum, and four generated documentation files; original441 source attribution remains literal.",
+    "The unchanged original exporter, archive/source verifier and publisher must genuinely create the current complete catalog; the other nineteen archives must remain byte exact.",
+    "Call unchanged bind_regenerated_tracked_inputs for the actual new catalog, requiring all ten expected leaf identities and the changed-path set unchanged, then perform the original full install and final admission.",
+    "Requalify the original unmodified-five receipt under its existing exact source/pin/runtime closure; run no focused tests.",
+    "Run the existing original paired build/tests and genuine companion exporter, retaining any later UI failure literally."
+  ],
+  "truthfulBudget": {
+    "restore": 61,
+    "lifetimeReuse": 7,
+    "paired": 5,
+    "total": 73,
+    "originalOwnedCeiling": 80,
+    "newDirect441AncestryDiffCalls": 1,
+    "transportOwnerCalls": 1,
+    "transportAPIGETs": 4,
+    "maximumStorageGETs": 1,
+    "transportChildCommands": 0,
+    "currentHostBehavioralTests": 0,
+    "originalActiveSeconds": 12480,
+    "originalJobMinutes": 210,
+    "originalPerCommandCumulativeProcesses": 2048,
+    "originalPerCommandOpenProcesses": 512,
+    "originalDiskMemoryLogCleanupBounds": "UNCHANGED"
+  },
+  "actualHostOrigin": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "runID": "46464161362",
+    "runAttempt": "2",
+    "jobID": 142022329360,
+    "workflowID": 419196373,
+    "sourceCommit": "441b0cb4ca01e4bbd4db477cb5ca9e68a514f868",
+    "sourceTree": "07ef07fb106c7f17ecdccf4c70ba9c7dcc8c4c51",
+    "parent": "48a0f040c6fa9c63c6c81946dee8586da55b3339",
+    "overall": "FAIL",
+    "host": "EXECUTED_PASS",
+    "paired": "NOT_RUN"
+  },
+  "actualHostAcceptance": {
+    "host": 191,
+    "lifecycle": 7,
+    "relocatedCLI": 1,
+    "packedProbe": "EXECUTED_PASS",
+    "originalCommandExit": 0,
+    "originalCommandSeconds": 493.7439007759094,
+    "observedProcessRecords": 102,
+    "allDirectAndWitnessedClosed": true,
+    "signals": [],
+    "overallPreparation": "FAIL",
+    "lastExporterExit": 1,
+    "failure": "Hanlin native artifacts: NativeScript launcher has not received Hanlin's original wrapper\n",
+    "actualFailedLauncherBytes": "NOT_RETAINED",
+    "overwriteConclusion": "SOURCE_SUPPORTED_INFERENCE_ONLY"
+  },
+  "reuseGates": {
+    "hostOriginalInputs": 151,
+    "sdkFingerprintInputs": 404,
+    "hostInputSHA256": "51929eda52d31bce18601044f8311e8247bc1e3623e67b19c8d9f7d2aed2fdbb",
+    "sdkInputSHA256": "0e93d8c8de9a684e9d3e65abf471b48616ece3c1193369a8f40a616d78807363",
+    "completeArchiveBytes": 81951109,
+    "completeArchiveSHA256": "a443719925fc6089eb9b81b5d338d3d2cbb07e21b688032b41d7a1eb4a214cf7",
+    "runtime": "Exact original Node24.5.0/Python3.12.10/macOS27.0.1/Xcode27.2-27B52 tuple required",
+    "automaticFallback": false,
+    "SDK9eSourceOrCatalogChanged": false,
+    "full1025OrAppABIEquivalenceClaimed": false
+  },
+  "sourceGuardCorrection": {
+    "originalFunction": "bind_regenerated_tracked_inputs",
+    "originalFunctionChanged": false,
+    "reason": "TrackedNativeInputs otherwise retains the donor release tag after genuine current export, making its final installed() predicate reject the current catalog.",
+    "scope": "Bind actual published catalog only; preserve all ten leaf expectations and changed paths.",
+    "additionalOwnerCommands": 0
+  },
+  "archiveHardlinkAdmission": "Exactly the original archive and its explicitly created checksum cache hardlink, nlink2 and identical nine-field metadata; generic owned-file single-link policy remains whole.",
+  "actualCustody": {
+    "bytes": 28649,
+    "sha256": "99f9a94b6a8aba32da6c75107c30c2547f292ec01f34f3a57a93ab9183b9e163",
+    "gitBlob": "8cc1f264e54b7ee4483e440d1092488b6d8139c4"
+  },
+  "actualQualification": {
+    "bytes": 13190,
+    "sha256": "80628f219cc46d7e6d105d17e352cef97d915f43e9982b9c2391a4b9ac9da3f8",
+    "gitBlob": "86b8d02e9f1b65ebfb5041b5400b27dbc3ec1f6a"
+  },
+  "wholeOriginalZIP": {
+    "bytes": 234618057,
+    "sha256": "c3d74f42f5cd110ffb083b73b5656a8b47c36b6997c869c9eab398a784f6ce8d",
+    "libraryFileID": "libfile_fde3_f-f0b10abb36ec819197dfbd8a7b8f1f2c_d52b211aea588191a4774fdc87e8f421",
+    "backingFileID": "file_00000000e9bc822f87ce9966ed6c4cb6",
+    "version": 0,
+    "name": "hanlin-host441-46464161362-attempt2-original.zip",
+    "wholeMembers": 449,
+    "expandedBytes": 272477227,
+    "allOuterMembersCRCAndSHA": true
+  },
+  "originalAttempt1": {
+    "runAttempt": 1,
+    "selectedJobID": 142008156740,
+    "runnerID": 0,
+    "steps": 0,
+    "artifacts": 0,
+    "status": "CANCELLED_NO_EXECUTION",
+    "sourceIndex": "9e03891dfce60048cb4fa675848d2cb7f42317e8",
+    "qualification": "a1bd8c875466d8b477a9ab878e4798bb4b4e34fb"
+  },
+  "remainingRisks": [
+    "New transport/admission source has AST and whole-inverse proof, but has not executed.",
+    "The current complete native catalog and companion product do not exist yet.",
+    "Prior19a paired command retained1917 of2048 records before its compiler failure; later AI/UI process demand is unobserved. No bound is enlarged and no successful phase is replayed automatically.",
+    "Expo producer27.2 is known; a current consuming App ABI result is still separately required."
+  ],
+  "rootResponsibilities": [
+    "Independent whole source review",
+    "Exact ready-only activation and direct441 source commit",
+    "Single original workflow dispatch",
+    "Future receiver identity followers after actual source selection"
+  ],
+  "sourceEvidencePrefix": "docs/pinkha-wave3/20261130-host441-completed-reuse",
+  "originalEvidencePrefix": "docs/pinkha-wave3/20261130-host441-attempt2-actual",
+  "refsAdvancedByAgent": false,
+  "dispatchByAgent": false
+}
