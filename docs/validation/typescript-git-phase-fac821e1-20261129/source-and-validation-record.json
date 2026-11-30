@@ -1,0 +1,105 @@
+{
+  "actualControlsTerminalManifestSHA256": "84d89b3627266603dd43f7a9edcada4dd1532c15f7e2323222dd45031f4a0699",
+  "allOtherParentEntriesPreserved": true,
+  "base": "fac821e184ce9808f477b77bfc2f8e9b57c69726",
+  "controls": {
+    "actual16AdditivePass": 16,
+    "actual45OriginalPass": 45,
+    "firstAttempt": "FAILED:54PASS+oneLoaderERROR+calendar7NOT_RUN",
+    "inputClosureCount": 10,
+    "originalTestBodiesOrCapsChanged": false,
+    "passingControlsRepeated": 0,
+    "separateCompletion": "Only seven original calendar methods PASS once"
+  },
+  "limitations": [
+    "Observed 445.130691-second pretest timeout remains unexplained.",
+    "Historical fac workflow CANCELLED and selected TypeScript NOT_RUN remain unchanged.",
+    "Original90 Release failure remains open; proposed route is Debug and cannot close it.",
+    "Prior globalCI796 and prior SDK/Host results retain their actual sources. Fresh original Host/full npm test remains required for the next hosted attempt.",
+    "The Ubuntu OAuth workflow-write rejection remains preserved. Root subsequently verified legitimate new-branch publication through the separate existing ChatGPT GitHub connector, without credential changes or retrying the rejected push. This TS proposal still requires actual local construction and root-owned publication."
+  ],
+  "originalArchives": [
+    {
+      "allMembersContentAndModeReadbackExact": true,
+      "gzipBytes": 208925,
+      "gzipSHA256": "d0d2e5c7eddd3946ac3fde9d88ff90e106a826c671ae7d3c2b87025b8dac388b",
+      "memberCount": 38,
+      "originalManifestSHA256": "f14cf5ed30e5ee138e538bc251743af3e50a26be9aa748b9f59a91f0495e37d0",
+      "originalRoot": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-typescript-git-phase-fac821e1-source-candidate-r1",
+      "tarBytes": 675840,
+      "tarSHA256": "65960ab0235581544fcfcbcc9215196264837d3a4fbfb3d3917c26a71f5230c7"
+    },
+    {
+      "allMembersContentAndModeReadbackExact": true,
+      "gzipBytes": 43135,
+      "gzipSHA256": "eda20f0236f2d5afc5a85dd8db87679e8221529a80754aea128336bc1e29b189",
+      "memberCount": 47,
+      "originalManifestSHA256": "84d89b3627266603dd43f7a9edcada4dd1532c15f7e2323222dd45031f4a0699",
+      "originalRoot": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-typescript-git-phase-controls-terminal-r1",
+      "tarBytes": 266240,
+      "tarSHA256": "b149038f98d631e2a932138542bc8ea2e23ba0cc98b65362b9f4d77245cd8c39"
+    }
+  ],
+  "parentTrackedEntries": 20514,
+  "parentTree": "4cb4f948c3ff715a7af64bec06879671421c7722",
+  "proposedSourceTree": "766c510304cf4c8a5a8075c54d310bc26a8fd18f",
+  "runtimeOriginal570": {
+    "changed": [
+      ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "Scripts/CI/current_unit_xctestrun.py"
+    ],
+    "newControlOutsidePriorRuntimeClosure": "Scripts/CI/Tests/test_current_unit_git_phase_observation.py",
+    "unchangedObjectsAndModes": 568
+  },
+  "schema": 1,
+  "sourceCandidateManifestSHA256": "f14cf5ed30e5ee138e538bc251743af3e50a26be9aa748b9f59a91f0495e37d0",
+  "sourceChanges": [
+    {
+      "after": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "7f7e77be7fcdc9a42974124d7f84f3923c5e188d"
+      },
+      "before": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "14e4c2c0f0f13a3ae50af00f61218d5646ca29b4"
+      },
+      "bytes": 33981,
+      "candidatePath": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-typescript-git-phase-fac821e1-source-candidate-r1/execution-source/Scripts/CI/current_unit_xctestrun.py",
+      "path": "Scripts/CI/current_unit_xctestrun.py",
+      "sha256": "be4af0dadd57b3977c3a382fc42a098fb93dae3d5b96859279367eb498e0e5d3"
+    },
+    {
+      "after": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "7c1c4aa975d3ff0f7eede60497667d5fe4d2317f"
+      },
+      "before": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "f881e304b4793872d9f73e085f60e16ccbb0e014"
+      },
+      "bytes": 220805,
+      "candidatePath": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-typescript-git-phase-fac821e1-source-candidate-r1/execution-source/.github/workflows/build-ios26-unsigned-ipa.yml",
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "sha256": "a9de34461f368d0b231e79a8e13fa804ddfccf52587ea04d6e28f6ed51268b73"
+    },
+    {
+      "after": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "887f9347a1969e028f193436571a8d9dba28f303"
+      },
+      "before": null,
+      "bytes": 20450,
+      "candidatePath": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-typescript-git-phase-fac821e1-source-candidate-r1/execution-source/Scripts/CI/Tests/test_current_unit_git_phase_observation.py",
+      "path": "Scripts/CI/Tests/test_current_unit_git_phase_observation.py",
+      "sha256": "fabef1b97258ea434571f2d8f40280daf7dac3c9f2e387dd0eda4e0a0e4c56a1"
+    }
+  ],
+  "sourceSemantics": "Exact original check_output/argv/cwd/120s/error behavior retained. Additional opt-in scalar phase observation and one exact-dispatch workflow env insertion; no production cause or performance fix is claimed.",
+  "sourceTrackedEntries": 20515,
+  "status": "SOURCE_PREPARED_AND_PORTABLE_CONTROLS_QUALIFIED_NATIVE_NOT_RUN"
+}
