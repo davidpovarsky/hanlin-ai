@@ -68,7 +68,7 @@ public enum HanlinAppleCapabilityCatalog {
     public static let schemaRevision = 1
 
     public static var operations: [HanlinAppleCapabilityDescriptor] {
-        (calendarOperations + notificationOperations + contactOperations + mapOperations + locationOperations + [systemInformation]).sorted { $0.operationID < $1.operationID }
+        (calendarOperations + notificationOperations + contactOperations + mapOperations + locationOperations + weatherOperations + [systemInformation]).sorted { $0.operationID < $1.operationID }
     }
 
     public static func descriptor(for operationID: String) -> HanlinAppleCapabilityDescriptor? {
