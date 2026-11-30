@@ -1,0 +1,139 @@
+{
+  "actualEnvironmentReads": [
+    {
+      "function": "run",
+      "kind": "mandatory admission set membership with no default substitution",
+      "line": 852
+    },
+    {
+      "function": "native_environment",
+      "kind": "actual observed value retained in initial/current/after environment snapshots",
+      "line": 368
+    }
+  ],
+  "actualValueRemainsUnobservedUntilFutureRun": true,
+  "allOriginalChildEnvironmentCopiesUnchanged": true,
+  "jobClockAndUploadStepsReadVariable": false,
+  "laterPublishedSourceMaps": [
+    {
+      "authority": {
+        "bytes": 7103,
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-completion-native-argument-a8d1e90b-publication-plan-r1/file-map.json",
+        "sha256": "964819b2be1af5c6857c2f34bc3c5e8eff6172c436cef6686d5ad5501994a5d5"
+      },
+      "changedSourcePaths": [
+        "Scripts/CI/Tests/test_studio_completion_acceptance.py",
+        "Scripts/ProductSplit/run_studio_completion_acceptance.py"
+      ],
+      "workflowAndMigrationRuntimeUntouched": true
+    },
+    {
+      "authority": {
+        "bytes": 9341,
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-ns-system-identity-cleanup-d27a49ab-publication-plan-r1/file-map.json",
+        "sha256": "aea8ce867675754644aba7a700054251a6a2f52669f5379a387d2a8b01628871"
+      },
+      "changedSourcePaths": [
+        "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+        "Scripts/ProductSplit/observe_liveactivity_lifecycle.py",
+        "Scripts/CI/Tests/test_liveactivity_lifecycle.py"
+      ],
+      "workflowAndMigrationRuntimeUntouched": true
+    }
+  ],
+  "noAssumedRunnerEnvironment": true,
+  "release": {
+    "bytes": 24426,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-genuine-f45-c118-a8d1e90b-source-admission-r1/source/Scripts/ProductSplit/HostedMigration/release.json",
+    "sha256": "ab86332745cfd2af4b88bd068c76b7440482ae712231b7e2a6cbcaa7777300ac"
+  },
+  "releaseBytesRemainExact": true,
+  "releaseDoesNotPinWorkflow": true,
+  "releaseInfrastructureBindings": [
+    {
+      "bytes": 6481,
+      "environmentReferences": [],
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-genuine-f45-c118-a8d1e90b-source-admission-r1/source/Scripts/ProductSplit/HostedMigration/old_build_prefix_adapter.py",
+      "repoPath": "Scripts/ProductSplit/HostedMigration/old_build_prefix_adapter.py",
+      "sha256": "26cfa16adf7e3cb6a723e38034706664baf0b3d350858469e93787879c6445f4"
+    },
+    {
+      "bytes": 3899,
+      "environmentReferences": [],
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-genuine-f45-c118-a8d1e90b-source-admission-r1/source/Scripts/ProductSplit/HostedMigration/old_intent_metadata.py",
+      "repoPath": "Scripts/ProductSplit/HostedMigration/old_intent_metadata.py",
+      "sha256": "83e4811f7199bbb4ed489c363e5dff3b60b07d0b7b1966060174db03094aefe1"
+    },
+    {
+      "bytes": 20821,
+      "environmentReferences": [],
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-genuine-f45-c118-a8d1e90b-source-admission-r1/source/Scripts/ProductSplit/HostedMigration/owned_simulator_cleanup.py",
+      "repoPath": "Scripts/ProductSplit/HostedMigration/owned_simulator_cleanup.py",
+      "sha256": "beb251f7ed308b37b3dda85e912c8e3e21593f717af657de6480a498526ad946"
+    },
+    {
+      "bytes": 4771,
+      "environmentReferences": [],
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-genuine-f45-c118-a8d1e90b-source-admission-r1/source/Scripts/ProductSplit/HostedMigration/product_checkpoint.py",
+      "repoPath": "Scripts/ProductSplit/HostedMigration/product_checkpoint.py",
+      "sha256": "a483883aaa94ffa3fb3936752e3ab086fed0b56563506dcd387bf390df8044d3"
+    },
+    {
+      "bytes": 60303,
+      "environmentReferences": [
+        {
+          "line": 368,
+          "text": "            \"runnerEnvironment\": os.environ[\"HANLIN_MIGRATION_RUNNER_ENVIRONMENT\"],"
+        },
+        {
+          "line": 852,
+          "text": "            and os.environ.get(\"HANLIN_MIGRATION_RUNNER_ENVIRONMENT\") in {\"github-hosted\", \"self-hosted\"},"
+        }
+      ],
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-genuine-f45-c118-a8d1e90b-source-admission-r1/source/Scripts/ProductSplit/HostedMigration/run_hosted_migration.py",
+      "repoPath": "Scripts/ProductSplit/HostedMigration/run_hosted_migration.py",
+      "sha256": "255837b10d767cc15ffc93dbb1e2b1e1610fe5005f5ff1a23268c588eca450d3"
+    }
+  ],
+  "runtime": {
+    "bytes": 60303,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-genuine-f45-c118-a8d1e90b-source-admission-r1/source/Scripts/ProductSplit/HostedMigration/run_hosted_migration.py",
+    "sha256": "255837b10d767cc15ffc93dbb1e2b1e1610fe5005f5ff1a23268c588eca450d3"
+  },
+  "runtimeFunctionSegments": [
+    {
+      "endLine": 1057,
+      "name": "main",
+      "sha256": "34d1bd38c435375736d45dbc5723db63a7e9ff46999ba17002c3ec43d85d3c08",
+      "source": "def main():\n    parser = argparse.ArgumentParser(description=__doc__)\n    parser.add_argument(\"--release\", type=Path, required=True)\n    parser.add_argument(\"--release-sha256\", required=True)\n    parser.add_argument(\"--verify-release-only\", action=\"store_true\")\n    args = parser.parse_args()\n    for number in (signal.SIGINT, signal.SIGTERM):\n        signal.signal(number, request_stop)\n    if args.verify_release_only:\n        verify_release(args.release, args.release_sha256)\n        print(\"ROOT_RELEASE_VERIFIED_NO_NATIVE_COMMAND\")\n        return 0\n    return run(args.release, args.release_sha256)",
+      "startLine": 1045
+    },
+    {
+      "endLine": 841,
+      "name": "verify_release",
+      "sha256": "b0c19d3c7b7a7fe43dbfd4d348b378a3603788a24991f0b1bf35f684b0ecef76",
+      "source": "def verify_release(release_path, release_sha):\n    release_path = Path(release_path).resolve(strict=True)\n    require(release_path == HERE / \"release.json\" and record(release_path)[\"sha256\"] == release_sha,\n            \"Release path/digest differs\")\n    release = json.loads(release_path.read_bytes())\n    require(release[\"status\"] == \"ROOT_APPROVED_ONE_HOSTED_F45_C118_NATIVE_MIGRATION\"\n            and release[\"rootReviewSHA256\"] and re.fullmatch(r\"[0-9a-f]{64}\", release[\"rootReviewSHA256\"]),\n            \"Source proposal has no exact root execution release\")\n    review = release[\"rootReview\"]\n    require(review[\"path\"] == INFRASTRUCTURE_REVIEW_NAME\n            and record(HERE / review[\"path\"]) == {\"bytes\": review[\"bytes\"], \"sha256\": review[\"sha256\"]}\n            and review[\"sha256\"] == release[\"rootReviewSHA256\"],\n            \"The separately supplied root review is absent or changed\")\n    require(release[\"oldSource\"] == OLD and release[\"oldCodeSource\"] == OLD_CODE\n            and release[\"currentSource\"] == CURRENT and release[\"scope\"] == SCOPE,\n            \"The original source/scope changed\")\n    require(release[\"originalBounds\"] == {\n        \"oldOuterSeconds\": 5400, \"oldBuildSeconds\": 2400, \"oldTypecheckSeconds\": 120,\n        \"oldBootSeconds\": 300, \"currentOuterSeconds\": 12600, \"miniBuildSeconds\": 3600,\n        \"a2uiSeconds\": 360, \"aiBuildSeconds\": 1800, \"initialInstallEachSeconds\": 300,\n        \"upgradeInstallSeconds\": 300, \"nativeInvocationSeconds\": 2100,\n        \"observerSeconds\": 2100, \"uiCaseSeconds\": 420,\n        \"oldRequiredFreeBytes\": OLD_REQUIRED, \"currentRequiredFreeBytes\": CURRENT_REQUIRED,\n        \"oldContinuousFloorBytes\": OLD_FLOOR, \"currentContinuousFloorBytes\": CURRENT_FLOOR},\n        \"Original native timing/capacity bounds changed\")\n    require(release[\"newInfrastructureBounds\"][\"ownedSimulatorCleanup\"] == CLEANUP_BOUNDS,\n            \"Separate owned-device cleanup bounds changed\")\n    for name, row in release[\"infrastructureFiles\"].items():\n        require(record(ROOT / name) == row, \"Infrastructure source changed: \" + name)\n    require(git(ROOT, \"rev-parse\", \"HEAD\").decode().strip() == os.environ[\"GITHUB_SHA\"],\n            \"Infrastructure checkout differs from the dispatched revision\")\n    require(all(os.environ.get(name, \"\") == \"\" for name in\n                (\"HOST_PROOF_RUN_ID\", \"FOREGROUND_PROOF_RUN_ID\", \"RUNTIME_CORE_ARTIFACT_RUN_ID\",\n                 \"RUNTIME_CORE_BUNDLE_ARCHIVE\")), \"The fixed migration route admits no alternate proof/artifact override\")\n    return release_path, release",
+      "startLine": 807
+    },
+    {
+      "endLine": 1042,
+      "name": "run",
+      "sha256": "bfd5772ea41a201056652ad0fcad0c2437c6fe3430d5189498cbebb47bab9eec",
+      "source": "def run(release_path, release_sha):\n    global JOB_STARTED\n    require(sys.platform == \"darwin\" and os.getuid() != 0 and sys.version_info >= (3, 11),\n            \"Use the actual non-root hosted Apple Python 3.11+ owner\")\n    require(os.environ.get(\"GITHUB_ACTIONS\") == \"true\"\n            and os.environ.get(\"GITHUB_REPOSITORY\") == \"davidpovarsky/hanlin-ai\"\n            and os.environ.get(\"GITHUB_RUN_ATTEMPT\") == \"1\"\n            and os.environ.get(\"GITHUB_EVENT_NAME\") == \"workflow_dispatch\"\n            and os.environ.get(\"HANLIN_MIGRATION_RUNNER_ENVIRONMENT\") in {\"github-hosted\", \"self-hosted\"},\n            \"Unadmitted hosted invocation/retry or missing actual runner environment\")\n    release_path, release = verify_release(release_path, release_sha)\n    job_clock = json.loads(Path(os.environ[\"HANLIN_MIGRATION_JOB_CLOCK\"]).read_bytes())\n    require(job_clock[\"runID\"] == int(os.environ[\"GITHUB_RUN_ID\"])\n            and job_clock[\"runAttempt\"] == 1 and job_clock[\"headSHA\"] == os.environ[\"GITHUB_SHA\"]\n            and job_clock[\"runnerName\"] == os.environ[\"RUNNER_NAME\"]\n            and job_clock[\"jobName\"] == \"shortcut-migration\", \"Actual hosted job clock differs\")\n    require(job_clock[\"actualJob\"][\"labels\"] == [\"xcode-27\"]\n            and job_clock[\"actualJob\"][\"runner_group_name\"] == release[\"hostedEnvironment\"][\"runnerGroupName\"]\n            and job_clock[\"actualJob\"][\"runner_group_id\"] == release[\"hostedEnvironment\"][\"runnerGroupID\"],\n            \"The fresh job does not use the retained supported runner group and label\")\n    job_started = datetime.datetime.fromisoformat(job_clock[\"startedAt\"].replace(\"Z\", \"+00:00\")).timestamp()\n    require(0 <= time.time() - job_started < HOSTED_JOB_SECONDS, \"Invalid actual job start time\")\n    JOB_STARTED = job_started\n    base = directory(ROOT / \"hosted-migration\")\n    old_root, current_root = directory(base / \"old\"), directory(base / \"current\")\n    old_dd, current_dd = base / \"old-derived-data\", base / \"current-derived-data\"\n    directory(old_dd, absent=True)\n    directory(current_dd, absent=True)\n    evidence = directory(ROOT / \"build/hosted-shortcut-migration\", absent=True)\n    evidence.mkdir()\n    owner = Owner(evidence, job_started)\n    terminal = {\"schema\": 1, \"status\": \"FAILED\", \"nativeAcceptance\": \"NOT_RUN\",\n                \"oldSource\": OLD, \"currentSource\": CURRENT, \"scope\": SCOPE,\n                \"release\": bound_file(release_path), \"runID\": os.environ[\"GITHUB_RUN_ID\"],\n                \"runAttempt\": 1, \"startedUTC\": utc(), \"originalPairedInvocations\": 0}\n    exclusive_json(evidence / \"invocation-intent.json\", terminal)\n    env = dict(os.environ, GIT_OPTIONAL_LOCKS=\"0\", GIT_NO_LAZY_FETCH=\"1\", GIT_TERMINAL_PROMPT=\"0\")\n    try:\n        require(free_bytes(base) >= OLD_REQUIRED + CURRENT_REQUIRED,\n                \"Both retained cold native budgets do not fit before preparation\")\n        terminal[\"environment\"] = native_environment(evidence / \"initial-environment\", release[\"hostedEnvironment\"])\n        before_old = source(old_root, OLD, release[\"oldInputs\"])\n        before_current = source(current_root, CURRENT, release[\"currentInputs\"])\n        require(before_old[\"tree\"] == release[\"oldTree\"]\n                and before_current[\"tree\"] == release[\"currentTree\"], \"Exact application tree changed\")\n        exclusive_json(evidence / \"actual-job-clock.json\", job_clock)\n        no_consumers([old_root, current_root, old_dd, current_dd])\n        require(git(old_root, \"diff\", \"--name-only\", OLD_CODE, OLD).decode().splitlines()\n                == release[\"originalFourDocumentDelta\"], \"Historical product code was relabeled\")\n        prepare(owner, \"old\", old_root, env)\n        require(source(old_root, OLD, release[\"oldInputs\"]) == before_old,\n                \"Old original preparation changed tracked source\")\n        prepared_old = exclusive_json(evidence / \"old-prepared-source-admission.json\", before_old)\n        old_resources, terminal[\"oldPreparedResourcesBefore\"] = prepared_resources(\n            owner, \"old-before-prefix\", old_root)\n        old_binding = {\"source\": OLD, \"productCodeBaseline\": OLD_CODE,\n                       \"originalRunnerSHA256\": release[\"oldInputs\"][\"Scripts/ProductSplit/run_native_acceptance.py\"][\"sha256\"],\n                       \"ownedSimulatorName\": \"HanlinOld-f45-\" + os.environ[\"GITHUB_RUN_ID\"],\n                       \"expectedOldMetadata\": release[\"expectedOldMetadata\"]}\n        binding_path = evidence / \"old-prefix-binding.json\"\n        exclusive_json(binding_path, old_binding)\n        old_dd.mkdir()\n        terminal[\"oldEmptyDerivedData\"] = empty_directory_identity(old_dd)\n        old_evidence = evidence / \"original-old-prefix\"\n        require(free_bytes(base) >= OLD_REQUIRED, \"Original f45 cold admission failed\")\n        prefix_env = dict(env, HANLIN_DIAGNOSTIC_ROOT=str(old_root),\n                          HANLIN_DIAGNOSTIC_BINDING=str(binding_path),\n                          SPLIT_NATIVE_TEST_SCOPE=\"old_five_parameter_build_prefix\",\n                          SPLIT_EVIDENCE=str(old_evidence), SPLIT_DERIVED_DATA=str(old_dd))\n        run_native_with_cleanup(owner, \"original-old-prefix\",\n                  [sys.executable, str(HERE / \"old_build_prefix_adapter.py\")],\n                  old_root, OLD_SECONDS, prefix_env, OLD_FLOOR, old_evidence,\n                  old_binding[\"ownedSimulatorName\"], RUNTIME,\n                  terminal[\"environment\"][\"actualInstalledTools\"][\"xcrun\"],\n                  installed_tool, free_bytes, lambda: STOP)\n        no_consumers([old_root, old_dd, old_evidence])\n        _, terminal[\"oldPreparedResourcesAfterPrefix\"] = prepared_resources(\n            owner, \"old-after-prefix\", old_root, expected=old_resources)\n        pins_old = package_pins(old_root, release[\"packageResolved\"])\n        exclusive_json(evidence / \"old-41-package-pins.json\", pins_old)\n        # Keep current preparation independent, with exact package versions and\n        # byte-verified non-hardlinked cache inputs from the completed producer.\n        (current_root / \"build\").mkdir(exist_ok=True)\n        exclusive_json(evidence / \"current-package-copy.json\", copy_independent_tree(\n            old_root / \"build/SourcePackages\", current_root / \"build/SourcePackages\"))\n        prepare(owner, \"current\", current_root, env, old_root)\n        require(source(current_root, CURRENT, release[\"currentInputs\"]) == before_current,\n                \"Current original preparation changed tracked source\")\n        exclusive_json(evidence / \"current-prepared-source-admission.json\", before_current)\n        current_resources, terminal[\"currentPreparedResourcesBefore\"] = prepared_resources(\n            owner, \"current-before-native\", current_root, historical_current_profile=True)\n        sys.path.insert(0, str(current_root / \"Scripts/ProductSplit\"))\n        contract = importlib.import_module(\"shortcut_migration_contract\")\n        old = old_admission(owner, old_root, current_root, old_dd, old_evidence,\n                            prepared_old, env, contract)\n        terminal[\"oldAdmission\"] = old\n        terminal[\"oldProductRetention\"] = retain_products(owner, \"old\", old_dd, env)\n        current_dd.mkdir()\n        terminal[\"currentEmptyDerivedData\"] = empty_directory_identity(current_dd)\n        before_environment = native_environment(evidence / \"current-environment\", release[\"hostedEnvironment\"])\n        require(before_environment == terminal[\"environment\"], \"Native toolchain/runtime changed between stages\")\n        source(old_root, OLD, release[\"oldInputs\"])\n        source(current_root, CURRENT, release[\"currentInputs\"])\n        pins_current = package_pins(current_root, release[\"packageResolved\"])\n        exclusive_json(evidence / \"current-41-package-pins.json\", pins_current)\n        contract.admit_old(old[\"path\"], old[\"sha256\"], \"nativescript\", current_root)\n        no_consumers([old_root, old_dd, current_root, current_dd])\n        require(free_bytes(base) >= CURRENT_REQUIRED, \"Original c118 cold admission failed\")\n        require(owner.job_remaining() > CURRENT_SECONDS + RETENTION_RESERVE_SECONDS,\n                \"Full original 12600 plus the separately admitted retention margin does not fit this hosted job\")\n        require(empty_directory_identity(current_dd) == terminal[\"currentEmptyDerivedData\"],\n                \"The independently created current DerivedData changed before native invocation\")\n        paired_env = dict(env, SPLIT_EVIDENCE=str(evidence / \"original-current\"),\n                          SPLIT_DERIVED_DATA=str(current_dd), PAIRED_TEST_SCOPE=SCOPE,\n                          PAIRED_SIM_RUNTIME=RUNTIME, SHORTCUT_MIGRATION_OLD_ADMISSION=old[\"path\"],\n                          SHORTCUT_MIGRATION_OLD_ADMISSION_SHA256=old[\"sha256\"])\n        run_native_with_cleanup(owner, \"original-current-paired\",\n                  [sys.executable, str(current_root / \"Scripts/ProductSplit/run_paired_acceptance.py\")],\n                  current_root, CURRENT_SECONDS, paired_env, CURRENT_FLOOR,\n                  evidence / \"original-current/paired-product\",\n                  \"HanlinPaired-\" + os.environ[\"GITHUB_RUN_ID\"], RUNTIME,\n                  terminal[\"environment\"][\"actualInstalledTools\"][\"xcrun\"],\n                  installed_tool, free_bytes, lambda: STOP)\n        path = evidence / \"original-current/paired-product/acceptance.json\"\n        actual = json.loads(path.read_bytes())\n        terminal[\"originalAcceptance\"] = bound_file(path)\n        terminal[\"nativeAcceptance\"] = actual.get(\"status\")\n        require(actual.get(\"status\") == \"EXECUTED_PASS\" and actual.get(\"sha\") == CURRENT\n                and actual.get(\"test_scope\") == SCOPE and actual.get(\"runtime\") == RUNTIME,\n                \"Original migration did not establish an executed pass\")\n        source(old_root, OLD, release[\"oldInputs\"])\n        source(current_root, CURRENT, release[\"currentInputs\"])\n        require(contract.admit_old(old[\"path\"], old[\"sha256\"], \"nativescript\", current_root)[\"sha256\"]\n                == old[\"sha256\"], \"Old product/source changed during real migration\")\n        no_consumers([old_root, old_dd, current_root, current_dd])\n        terminal[\"status\"] = \"EXECUTED_PASS_GENUINE_HOSTED_MIGRATION\"\n    except BaseException as error:\n        terminal[\"error\"] = type(error).__name__ + \": \" + str(error)\n        terminal[\"status\"] = \"FAILED\"\n    finally:\n        # Preserve the actual native failure as primary. Retention is a distinct\n        # infrastructure phase and does not retry any build or test command.\n        terminal[\"actualProcessLaunches\"] = owner.launched\n        terminal[\"ownedDeviceCleanup\"] = owner.device_cleanup\n        terminal[\"originalOldPrefixInvocations\"] = sum(\n            row[\"name\"] == \"original-old-prefix\" for row in owner.launched)\n        terminal[\"originalPairedInvocations\"] = sum(\n            row[\"name\"] == \"original-current-paired\" for row in owner.launched)\n        actual_path = evidence / \"original-current/paired-product/acceptance.json\"\n        try:\n            if actual_path.is_file():\n                terminal[\"originalAcceptance\"] = bound_file(actual_path)\n                actual = json.loads(actual_path.read_bytes())\n                terminal[\"nativeAcceptance\"] = actual.get(\"status\")\n        except BaseException as error:\n            terminal[\"originalAcceptanceReadError\"] = type(error).__name__ + \": \" + str(error)\n            terminal[\"status\"] = \"FAILED\"\n        try:\n            no_consumers([old_root, old_dd, current_root, current_dd])\n            if terminal[\"originalPairedInvocations\"]:\n                terminal[\"environmentAfter\"] = native_environment(\n                    evidence / \"after-environment\", release[\"hostedEnvironment\"])\n                require(terminal[\"environmentAfter\"] == terminal[\"environment\"],\n                        \"The actual installed toolchain/runtime changed during native work\")\n                _, terminal[\"currentPreparedResourcesAfter\"] = prepared_resources(\n                    owner, \"current-after-native\", current_root,\n                    historical_current_profile=True, expected=current_resources)\n                _, terminal[\"oldPreparedResourcesAfterMigration\"] = prepared_resources(\n                    owner, \"old-after-migration\", old_root, expected=old_resources)\n                after_old_pins = package_pins(old_root, release[\"packageResolved\"])\n                after_current_pins = package_pins(current_root, release[\"packageResolved\"])\n                terminal[\"oldPackagePinsAfter\"] = exclusive_json(\n                    evidence / \"old-41-package-pins-after.json\", after_old_pins)\n                terminal[\"currentPackagePinsAfter\"] = exclusive_json(\n                    evidence / \"current-41-package-pins-after.json\", after_current_pins)\n                require(after_old_pins == pins_old,\n                        \"Old package pins changed during current preparation/native work\")\n                require(after_current_pins == pins_current, \"Current package pins changed during native work\")\n        except BaseException as error:\n            terminal[\"postQualificationError\"] = type(error).__name__ + \": \" + str(error)\n            terminal[\"status\"] = \"FAILED\"\n        try:\n            # A failed post-source check must not silently suppress the separate\n            # bounded attempt to retain actual produced binaries for diagnosis.\n            no_consumers([old_root, old_dd, current_root, current_dd])\n            if \"old\" not in owner.retention_attempts:\n                terminal[\"oldProductRetention\"] = retain_products(owner, \"old\", old_dd, env)\n            terminal[\"currentProductRetention\"] = retain_products(owner, \"current\", current_dd, env)\n        except BaseException as error:\n            terminal[\"retentionError\"] = type(error).__name__ + \": \" + str(error)\n            terminal[\"status\"] = \"FAILED\"\n        terminal[\"commands\"] = owner.events\n        terminal[\"completedUTC\"] = utc()\n        terminal[\"freeBytesAfter\"] = free_bytes(base)\n        terminal[\"macNativeFailuresRemainHistorical\"] = True\n        terminal[\"physicalDeviceAcceptance\"] = \"NOT_RUN\"\n        exclusive_json(evidence / \"route-terminal.json\", terminal)\n    print(json.dumps({\"status\": terminal[\"status\"], \"terminal\": bound_file(evidence / \"route-terminal.json\")}, sort_keys=True))\n    return 0 if terminal[\"status\"] == \"EXECUTED_PASS_GENUINE_HOSTED_MIGRATION\" else 1",
+      "startLine": 844
+    },
+    {
+      "endLine": 369,
+      "name": "native_environment",
+      "sha256": "89e76015dd1dbcff88e7e713ed2c51e20a00b755521737286e262c92cb091ec0",
+      "source": "def native_environment(evidence, expected):\n    evidence.mkdir(exist_ok=False)\n    commands = {\"xcode\": [\"xcodebuild\", \"-version\"],\n                \"sdk\": [\"xcrun\", \"--sdk\", \"iphonesimulator\", \"--show-sdk-version\"],\n                \"sdkPath\": [\"xcrun\", \"--sdk\", \"iphonesimulator\", \"--show-sdk-path\"],\n                \"swiftPath\": [\"xcrun\", \"--sdk\", \"iphonesimulator\", \"--find\", \"swiftc\"],\n                \"xcodebuildPath\": [\"xcrun\", \"--find\", \"xcodebuild\"],\n                \"runtimes\": [\"xcrun\", \"simctl\", \"list\", \"runtimes\", \"-j\"],\n                \"deviceTypes\": [\"xcrun\", \"simctl\", \"list\", \"devicetypes\", \"-j\"],\n                \"os\": [\"sw_vers\"], \"node\": [\"node\", \"--version\"]}\n    outputs = {}\n    for name, argv in commands.items():\n        raw = read_command(argv, ROOT)\n        with (evidence / (\"actual-\" + name + \".txt\")).open(\"xb\") as stream:\n            stream.write(raw)\n        outputs[name] = raw.decode().strip()\n    require(outputs[\"xcode\"] == expected[\"xcodeVersion\"],\n            \"Hosted Xcode is outside the separately reviewed infrastructure profile\")\n    require(outputs[\"sdk\"] == expected[\"simulatorSDK\"] and outputs[\"node\"] == \"v24.5.0\",\n            \"Hosted SDK or original Node version changed\")\n    require(platform.machine() == expected[\"architecture\"], \"Hosted architecture changed\")\n    runtime = [row for row in json.loads(outputs[\"runtimes\"])[\"runtimes\"]\n               if row.get(\"identifier\") == RUNTIME and row.get(\"isAvailable\") is True]\n    require(len(runtime) == 1 and runtime[0].get(\"version\") == \"27.2\"\n            and runtime[0].get(\"buildversion\") == expected[\"runtimeBuild\"],\n            \"The original current iOS 27.2 runtime is not available\")\n    require(outputs[\"sdk\"] == runtime[0][\"version\"],\n            \"The unchanged old prefix requires an available SDK-matching runtime\")\n    tools = {\"python\": installed_tool(sys.executable),\n             \"swiftc\": installed_tool(outputs[\"swiftPath\"]),\n             \"xcodebuild\": installed_tool(outputs[\"xcodebuildPath\"]),\n             \"sdkSettings\": installed_tool(Path(outputs[\"sdkPath\"]) / \"SDKSettings.plist\")}\n    for name in (\"git\", \"node\", \"xcrun\"):\n        resolved = shutil.which(name)\n        require(resolved is not None, \"Original installed tool is absent: \" + name)\n        tools[name] = installed_tool(resolved)\n    return {\"xcode\": outputs[\"xcode\"], \"sdk\": outputs[\"sdk\"], \"node\": outputs[\"node\"],\n            \"architecture\": platform.machine(), \"runtime\": runtime[0], \"os\": outputs[\"os\"],\n            \"pythonVersion\": sys.version, \"actualInstalledTools\": tools,\n            \"runnerEnvironment\": os.environ[\"HANLIN_MIGRATION_RUNNER_ENVIRONMENT\"],\n            \"attribution\": \"FRESH_HOSTED_INFRASTRUCTURE_NOT_MAC_27_0_EQUIVALENCE\"}",
+      "startLine": 329
+    }
+  ],
+  "schema": 1,
+  "status": "SOURCE_ONLY_EXACT_ENVIRONMENT_CONSUMER_CLOSURE",
+  "step": "Execute one original genuine old-to-current migration",
+  "stepLocalExpression": "runner.environment",
+  "verifyReleaseOnlyReadsVariable": false,
+  "wholeRuntimeUnmodified": true
+}

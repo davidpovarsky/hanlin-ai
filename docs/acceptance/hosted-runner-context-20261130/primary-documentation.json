@@ -1,0 +1,30 @@
+{
+  "localValidationLimit": "Exact source relocation and context-table support; no hosted workflow parser or native run invoked.",
+  "pageContentHash": "NOT_INVENTED",
+  "pages": [
+    {
+      "findings": [
+        "jobs.<job_id>.env excludes runner context.",
+        "jobs.<job_id>.steps.env permits runner context."
+      ],
+      "rootSourceLocations": "Context availability table; root retrieved lines122 and134.",
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts"
+    },
+    {
+      "findings": [
+        "Default runner variables are available to each executing step.",
+        "RUNNER_ENVIRONMENT is the actual runner environment variable."
+      ],
+      "rootSourceLocations": "Root retrieved lines39-43 and92.",
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/variables"
+    }
+  ],
+  "researchOwner": "/root",
+  "retrievalIntervalUTC": {
+    "begin": "2026-11-30T07:28:42Z",
+    "end": "2026-11-30T07:28:44Z"
+  },
+  "schema": 1,
+  "source": "Parent supplied actual primary-document retrieval and table findings.",
+  "w1RepeatedWebReads": 0
+}

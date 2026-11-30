@@ -1,0 +1,19 @@
+--- a/.github/workflows/validate-app-split.yml
++++ b/.github/workflows/validate-app-split.yml
+@@ -627,7 +627,6 @@
+     timeout-minutes: 360
+     env:
+       GH_TOKEN: ${{ github.token }}
+-      HANLIN_MIGRATION_RUNNER_ENVIRONMENT: ${{ runner.environment }}
+       HOST_PROOF_RUN_ID: ${{ inputs.host_proof_run_id }}
+       FOREGROUND_PROOF_RUN_ID: ${{ inputs.foreground_proof_run_id }}
+       RUNTIME_CORE_ARTIFACT_RUN_ID: ${{ inputs.runtime_bundle_artifact_run_id }}
+@@ -692,6 +691,8 @@
+           node-version: '24.5.0'
+       - name: Execute one original genuine old-to-current migration
+         shell: bash
++        env:
++          HANLIN_MIGRATION_RUNNER_ENVIRONMENT: ${{ runner.environment }}
+         run: |
+           set -euo pipefail
+           python3 Scripts/ProductSplit/HostedMigration/run_hosted_migration.py \

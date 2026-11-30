@@ -1,0 +1,74 @@
+{
+  "POSTAttempts": 1,
+  "acceptedPOSTs": 0,
+  "acceptedReceiptPresent": false,
+  "actualHTTPStatus": 422,
+  "atUTC": "2026-11-30T07:28:14.208622+00:00",
+  "bindingPresent": false,
+  "exactResponseBody": {
+    "documentation_url": "https://docs.github.com/rest/actions/workflows#create-a-workflow-dispatch-event",
+    "message": "Invalid Argument - failed to parse workflow: (Line: 630, Col: 44): Unrecognized named-value: 'runner'. Located at position 1 within expression: runner.environment",
+    "status": "422"
+  },
+  "invalidContext": "jobs.shortcut-migration.env.HANLIN_MIGRATION_RUNNER_ENVIRONMENT uses runner.environment",
+  "nativeResult": "NOT_RUN_NO_ACCEPTED_RUN",
+  "newAPIReadsOrPOSTsHere": 0,
+  "nextAction": "Source-only fix of invalid context placement on exact downstream lineage; separate source publication and reviewed controller required. No new POST authorized by this record.",
+  "oldDAndWNeverReplayed": true,
+  "originalControllerExitCode": 1,
+  "originalDispatcherSourceAndRequestUnchanged": true,
+  "originalPostAttemptHttpStatusRemainsNull": true,
+  "outerInvokerExitCodeNotNativeOrDispatchPASS": true,
+  "pins": [
+    {
+      "bytes": 749,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-genuine-f45-c118-a8d1e90b-dispatch-r1/miniapp_shortcut_migration_nativescript_os-post-r1-receipt.json",
+      "sha256": "111745762258645d20b453eac4814a7833e59007083a06036a10d1566163ae9f"
+    },
+    {
+      "bytes": 315,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-genuine-f45-c118-a8d1e90b-dispatch-r1/miniapp_shortcut_migration_nativescript_os/post-intent.json",
+      "sha256": "2845e1e713074ac4df00dfab5cc8e77ce9bd6ec1cb2527592b0151ad7674e285"
+    },
+    {
+      "bytes": 320,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-genuine-f45-c118-a8d1e90b-dispatch-r1/miniapp_shortcut_migration_nativescript_os/post-attempt.json",
+      "sha256": "a17e5cc7347967af2f997ff986b46aa9b00cfa0c053907dab322f878e785def4"
+    },
+    {
+      "bytes": 1747,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-genuine-f45-c118-a8d1e90b-dispatch-r1/miniapp_shortcut_migration_nativescript_os/dispatch.stdout",
+      "sha256": "0b4a1956e271ab20b3d1b4923471b2c1ea6a61b74ee0a7b4c91f42bc267413c3"
+    },
+    {
+      "bytes": 178,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-genuine-f45-c118-a8d1e90b-dispatch-r1/miniapp_shortcut_migration_nativescript_os/dispatch.stdout.stderr",
+      "sha256": "eca86157441bfb0a2fa6486627bc3511d54f65a785f5fb50d904d99c263d66a5"
+    },
+    {
+      "bytes": 4452,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-genuine-f45-c118-a8d1e90b-dispatch-r1/miniapp_shortcut_migration_nativescript_os/final-admission.json",
+      "sha256": "a41c14f98d20d3bd808d0a385f3009ad637bd0bb9644b67296af503081c5ef38"
+    }
+  ],
+  "primaryDocumentation": [
+    {
+      "finding": "runner is excluded from job env and permitted for step env/run.",
+      "retrievalUTC": "2026-11-30",
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts"
+    },
+    {
+      "finding": "RUNNER_ENVIRONMENT is a default variable of the actual executing runner.",
+      "retrievalUTC": "2026-11-30",
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/variables"
+    }
+  ],
+  "schema": 1,
+  "scope": "miniapp_shortcut_migration_nativescript_os",
+  "source": "a8d1e90b6a7cf788c8a74cc55b04411106951847",
+  "status": "DEFINITE_HTTP422_WORKFLOW_PARSE_REJECTION_AFTER_ONE_POST",
+  "testsRepeated": 0,
+  "timeout": false,
+  "watcherPresent": false,
+  "workflowSHA256": "28e1b462a29bf96ef5f20083fd275a8512524e0f7ee785fc450427a4cd801a47"
+}

@@ -1,0 +1,135 @@
+{
+  "allJobConditionsRunnerSelectionTimeoutsAndStepOrderExact": true,
+  "allOtherJobsExact": true,
+  "allProductAndTestBodiesUnmodified": true,
+  "allRunBlocksByteExact": true,
+  "allSelectorsAndOriginalBudgetsUnmodified": true,
+  "atUTC": "2026-11-30T07:33:12.427520+00:00",
+  "documentationSupport": {
+    "localValidationLimit": "Exact source relocation and context-table support; no hosted workflow parser or native run invoked.",
+    "pageContentHash": "NOT_INVENTED",
+    "pages": [
+      {
+        "findings": [
+          "jobs.<job_id>.env excludes runner context.",
+          "jobs.<job_id>.steps.env permits runner context."
+        ],
+        "rootSourceLocations": "Context availability table; root retrieved lines122 and134.",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts"
+      },
+      {
+        "findings": [
+          "Default runner variables are available to each executing step.",
+          "RUNNER_ENVIRONMENT is the actual runner environment variable."
+        ],
+        "rootSourceLocations": "Root retrieved lines39-43 and92.",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/variables"
+      }
+    ],
+    "researchOwner": "/root",
+    "retrievalIntervalUTC": {
+      "begin": "2026-11-30T07:28:42Z",
+      "end": "2026-11-30T07:28:44Z"
+    },
+    "schema": 1,
+    "source": "Parent supplied actual primary-document retrieval and table findings.",
+    "w1RepeatedWebReads": 0
+  },
+  "freshWorkflowRead": {
+    "bytes": 59707,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w2-genuine-f45-c118-a8d1e90b-dispatch-r1/miniapp_shortcut_migration_nativescript_os/workflow-content-before.json",
+    "sha256": "905cf8c5bdc081e2c21f87d329a22486f46187aa56cf6f22fb3e2dc3af1bb5bf"
+  },
+  "migrationReleaseAndSixInfrastructureInputsUnmodified": true,
+  "newAPIReads": 0,
+  "newCompiler": 0,
+  "newGit": 0,
+  "newGitBlob": "4c9b921025cd70ba77d4208f34840f0efa93d7ec",
+  "newNative": 0,
+  "newPOSTs": 0,
+  "newTests": 0,
+  "newWorkflowSHA256": "5bd61ed8af0606f5f2a49f5fff69ec9b8603e64aa7d7e48f1157a2ad407b4627",
+  "observedPriorAttempt": {
+    "POSTAttempts": 1,
+    "acceptedPOSTs": 0,
+    "actualRawHTTPStatus": 422,
+    "binding": false,
+    "native": "NOT_RUN",
+    "originalPostAttemptHttpStatus": null
+  },
+  "oldGitBlob": "33c97321572b2e8921ad55037022570d94614fb1",
+  "oldWorkflowSHA256": "28e1b462a29bf96ef5f20083fd275a8512524e0f7ee785fc450427a4cd801a47",
+  "parent": "e542a54d665d4fdff3be7f4e78f4fb714dff4af5",
+  "parentPublication": {
+    "bytes": 2159,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-ns-system-identity-cleanup-connected-github-publication-r1/post-publication.json",
+    "sha256": "bf054758af2e165c7526162a224e2acdf3b12e746cbfc6428ab3a6a3c9b5f488"
+  },
+  "parentTree": "f4d1d8e072a0c6b46db568203a2975920178f5c6",
+  "publishedWorkflowBinding": {
+    "authority": "Exact published e542 immutable tree and retained new raw source bytes; local object intake is separately required before activation.",
+    "final": {
+      "gitObject": "33c97321572b2e8921ad55037022570d94614fb1",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "path": ".github/workflows/validate-app-split.yml",
+    "retainedActualBytes": 42477,
+    "retainedActualSHA256": "28e1b462a29bf96ef5f20083fd275a8512524e0f7ee785fc450427a4cd801a47",
+    "scopes": [
+      "original-workflow"
+    ]
+  },
+  "runBlockCount": 24,
+  "runnerContextLocationsAfter": [
+    {
+      "line": 357,
+      "text": "          key: ios-sourcepackages-v3-${{ runner.os }}-${{ steps.split-platform.outputs.arch }}-${{ steps.split-platform.outputs.xcode_build }}-${{ hashFiles('AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved', 'Packages/**/Package.swift', 'Scripts/NativeScript/dependency-lock.json', 'Scripts/Expo/dependency-lock.json', 'RuntimeDependencies.lock.json') }}"
+    },
+    {
+      "line": 359,
+      "text": "            ios-sourcepackages-v3-${{ runner.os }}-${{ steps.split-platform.outputs.arch }}-${{ steps.split-platform.outputs.xcode_build }}-"
+    },
+    {
+      "line": 371,
+      "text": "          key: split-derived-v2-${{ runner.os }}-${{ steps.split-platform.outputs.arch }}-${{ steps.split-platform.outputs.xcode_build }}-${{ steps.split-platform.outputs.sdk }}-${{ hashFiles('AI_HLY.xcodeproj/project.pbxproj', 'AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved', 'Packages/**/Package.swift', 'RuntimeDependencies.lock.json', 'Scripts/NativeScript/dependency-lock.json', 'Scripts/Expo/dependency-lock.json', 'Scripts/CI/xcode_cache_inputs.py') }}-${{ hashFiles('AI_HLY/**/*.swift', 'AI_HLYTests/**/*.swift', 'AI_HLYUITests/**/*.swift', 'HanlinMiniAppsApp/**/*.swift', 'HanlinMiniAppsUITests/**/*.swift', 'HanlinMiniAppsTests/**/*.swift', 'Packages/**/*.swift') }}"
+    },
+    {
+      "line": 373,
+      "text": "            split-derived-v2-${{ runner.os }}-${{ steps.split-platform.outputs.arch }}-${{ steps.split-platform.outputs.xcode_build }}-${{ steps.split-platform.outputs.sdk }}-${{ hashFiles('AI_HLY.xcodeproj/project.pbxproj', 'AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved', 'Packages/**/Package.swift', 'RuntimeDependencies.lock.json', 'Scripts/NativeScript/dependency-lock.json', 'Scripts/Expo/dependency-lock.json', 'Scripts/CI/xcode_cache_inputs.py') }}-"
+    },
+    {
+      "line": 695,
+      "text": "          HANLIN_MIGRATION_RUNNER_ENVIRONMENT: ${{ runner.environment }}"
+    }
+  ],
+  "runnerContextLocationsBefore": [
+    {
+      "line": 357,
+      "text": "          key: ios-sourcepackages-v3-${{ runner.os }}-${{ steps.split-platform.outputs.arch }}-${{ steps.split-platform.outputs.xcode_build }}-${{ hashFiles('AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved', 'Packages/**/Package.swift', 'Scripts/NativeScript/dependency-lock.json', 'Scripts/Expo/dependency-lock.json', 'RuntimeDependencies.lock.json') }}"
+    },
+    {
+      "line": 359,
+      "text": "            ios-sourcepackages-v3-${{ runner.os }}-${{ steps.split-platform.outputs.arch }}-${{ steps.split-platform.outputs.xcode_build }}-"
+    },
+    {
+      "line": 371,
+      "text": "          key: split-derived-v2-${{ runner.os }}-${{ steps.split-platform.outputs.arch }}-${{ steps.split-platform.outputs.xcode_build }}-${{ steps.split-platform.outputs.sdk }}-${{ hashFiles('AI_HLY.xcodeproj/project.pbxproj', 'AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved', 'Packages/**/Package.swift', 'RuntimeDependencies.lock.json', 'Scripts/NativeScript/dependency-lock.json', 'Scripts/Expo/dependency-lock.json', 'Scripts/CI/xcode_cache_inputs.py') }}-${{ hashFiles('AI_HLY/**/*.swift', 'AI_HLYTests/**/*.swift', 'AI_HLYUITests/**/*.swift', 'HanlinMiniAppsApp/**/*.swift', 'HanlinMiniAppsUITests/**/*.swift', 'HanlinMiniAppsTests/**/*.swift', 'Packages/**/*.swift') }}"
+    },
+    {
+      "line": 373,
+      "text": "            split-derived-v2-${{ runner.os }}-${{ steps.split-platform.outputs.arch }}-${{ steps.split-platform.outputs.xcode_build }}-${{ steps.split-platform.outputs.sdk }}-${{ hashFiles('AI_HLY.xcodeproj/project.pbxproj', 'AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved', 'Packages/**/Package.swift', 'RuntimeDependencies.lock.json', 'Scripts/NativeScript/dependency-lock.json', 'Scripts/Expo/dependency-lock.json', 'Scripts/CI/xcode_cache_inputs.py') }}-"
+    },
+    {
+      "line": 630,
+      "text": "      HANLIN_MIGRATION_RUNNER_ENVIRONMENT: ${{ runner.environment }}"
+    }
+  ],
+  "schema": 1,
+  "sourceChangedPaths": [
+    ".github/workflows/validate-app-split.yml"
+  ],
+  "sourceOperations": 2,
+  "status": "HELD_WORKFLOW_ONLY_CONTEXT_CORRECTION",
+  "wholeForwardAndInverse": true
+}

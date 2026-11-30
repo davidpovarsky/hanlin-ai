@@ -1,0 +1,37 @@
+{
+  "after": {
+    "bytes": 42494,
+    "gitBlob": "4c9b921025cd70ba77d4208f34840f0efa93d7ec",
+    "mode": "100644",
+    "sha256": "5bd61ed8af0606f5f2a49f5fff69ec9b8603e64aa7d7e48f1157a2ad407b4627"
+  },
+  "before": {
+    "bytes": 42477,
+    "gitBlob": "33c97321572b2e8921ad55037022570d94614fb1",
+    "mode": "100644",
+    "sha256": "28e1b462a29bf96ef5f20083fd275a8512524e0f7ee785fc450427a4cd801a47"
+  },
+  "operations": [
+    {
+      "after": "",
+      "before": "      HANLIN_MIGRATION_RUNNER_ENVIRONMENT: ${{ runner.environment }}\n",
+      "count": 1,
+      "label": "remove unavailable runner context from job environment"
+    },
+    {
+      "after": "      - name: Execute one original genuine old-to-current migration\n        shell: bash\n        env:\n          HANLIN_MIGRATION_RUNNER_ENVIRONMENT: ${{ runner.environment }}\n",
+      "before": "      - name: Execute one original genuine old-to-current migration\n        shell: bash\n",
+      "count": 1,
+      "label": "bind the identical actual runner context at its sole execution consumer step"
+    }
+  ],
+  "originalRunBlocksExact": true,
+  "repoPath": ".github/workflows/validate-app-split.yml",
+  "reverseRemovalAnchor": {
+    "after": "      GH_TOKEN: ${{ github.token }}\n      HANLIN_MIGRATION_RUNNER_ENVIRONMENT: ${{ runner.environment }}\n      HOST_PROOF_RUN_ID: ",
+    "before": "      GH_TOKEN: ${{ github.token }}\n      HOST_PROOF_RUN_ID: "
+  },
+  "runBlocks": 24,
+  "schema": 1,
+  "wholeForwardAndInverse": true
+}
