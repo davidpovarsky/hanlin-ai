@@ -1,0 +1,72 @@
+{
+  "schema": "hanlin-shared-validator-three-pure-admission-plan-v1",
+  "methods": [
+    "test_exact_two_source_selection_refuses_extra_or_forged_rows",
+    "test_only_exact_failed19a_parent_and_original_chain_are_admitted",
+    "test_whole_physical_census_requires_both_exact_relocations"
+  ],
+  "inputs": [
+    {
+      "path": "helper.py",
+      "frozen": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_shared_validator1/after/helper.py",
+      "bytes": 82262,
+      "sha256": "df2ae62b71e62c0f9258ec8af664f75a247eae89cb5432d921199ae58bee16b4",
+      "gitBlob": "7c7bda8567839277fc553d1101dd69a0470cb6c3"
+    },
+    {
+      "path": "spec.json",
+      "frozen": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_shared_validator1/after/spec.json",
+      "bytes": 1513832,
+      "sha256": "79586e07228ccbc7b858cfa6a7e6f76ac478b525fdc75656ad6ffde0c079125b",
+      "gitBlob": "a0d4f160a9fe9839ef244a16b48ffd4b3f2cf6a6"
+    },
+    {
+      "path": "predecessor-census.json",
+      "frozen": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_run46417764890/originals/app-split-evidence/preparation-original-46312010544/app-split-evidence/composition-after-whole-source.json",
+      "bytes": 1062059,
+      "sha256": "ed5c4bb12de65d62e76ff24b0f1e583cda9f8ff1d42add2db194b02d0fe7911c",
+      "gitBlob": "b594c21f5ff2e51d69b119f10bea58b28773e883"
+    },
+    {
+      "path": "current-census.json",
+      "frozen": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_run46417764890/originals/app-split-evidence/composition-reuse-after-whole-source.json",
+      "bytes": 1065202,
+      "sha256": "f725df0c1318934d1e0d82aa03612780bac7e6cea4d0cd14791283e4ae8e88dc",
+      "gitBlob": "21e5a9b24eaefe1418b4aa588ebb0dd3510bc1cd"
+    },
+    {
+      "path": "restore.receipt.json",
+      "frozen": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_run46417764890/originals/app-split-evidence/composition-restore.receipt.json",
+      "bytes": 299945,
+      "sha256": "62fe50f2a43cc59dc9429e37af6bc50912047c4ad17f30eaed9b82c24ac40470",
+      "gitBlob": "36badf9971bf163feabb4d36e91dbed053281e93"
+    },
+    {
+      "path": "tests/test_shared_validator_admission.py",
+      "frozen": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_shared_validator1/test_shared_validator_admission.py",
+      "bytes": 6385,
+      "sha256": "54238cb2feb723bf195416a6b3f9cee335e78de5d5cea7ae2a17770bc2d5e830",
+      "gitBlob": "7e022af98b8d246782dbc91c8caa67b89ee39068"
+    }
+  ],
+  "scope": "Only three new source/census/lineage boundaries from exact functions and authentic prior vectors; no actual Swift method, native platform, current product or original accepted test execution.",
+  "positiveCases": 3,
+  "refusalSubcases": 12,
+  "inputTotalBytes": 4029685,
+  "originalOwner": {
+    "path": "/workspace/scratch/ae335eba85e3/miniapps_otzaria/receiver-scoped-transport-offline6-control1/run_pure_boundaries.py",
+    "bytes": 17325,
+    "sha256": "eb3d42979d6886bf431d905df86e27e5593550214b2ef2b08d0dba9e5962463e",
+    "gitBlob": "260f93efaed194ff590dd526e2c1e729c7327c99"
+  },
+  "limits": {
+    "wallSeconds": 60,
+    "cpuSeconds": 20,
+    "addressSpaceBytes": 536870912,
+    "ownedBytes": 8388608,
+    "networkOperations": 0,
+    "candidateChildren": 0,
+    "positiveECHILDBeforeAndAfter": true
+  },
+  "runtimeAcceptance": false
+}

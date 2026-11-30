@@ -1,0 +1,606 @@
+--- before/Scripts/ProductSplit/sdk_mini_composition.py
++++ after/Scripts/ProductSplit/sdk_mini_composition.py
+@@ -46,6 +46,12 @@
+ FAILED_FIXTURE_FAMILY_TREE = "de81f1ca3f00653607129fdce34175b1f85f4275"
+ COMPANION_PARENT = "4f1be30b4ee52e1d7836eea87464cf082382a4bf"
+ COMPANION_PARENT_TREE = "f687db1e43d11a1fcdbff7a527b7c4ee0e8f30cf"
++FAILED_COMPANION = "19a2914573ae281f2cb41510abd78e4543d63734"
++FAILED_COMPANION_TREE = "3b9d810aa94619e679911d0cf54eee212a8d1ec5"
++SHARED_ASSISTANT_PATHS = {
++    "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
++    "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppAssistantToolRuntime.swift",
++}
+ LIFETIME_REUSE_HELPER = "Scripts/Runtime/lifetime_unmodified_reuse.py"
+ OBSERVED_OWNER = "Scripts/ProductSplit/query_isolation_route_observed.py"
+ DESCENDANT_MONITOR = "Scripts/ProductSplit/LifetimeDiagnostic/darwin_owned_processes.py"
+@@ -197,6 +203,8 @@
+             and value["failedLifetimeTree"] == FAILED_LIFETIME_TREE
+             and value["companionContinuation"]["source"]["commit"] == COMPANION_PARENT
+             and value["companionContinuation"]["source"]["tree"] == COMPANION_PARENT_TREE
++            and value["preparationEvidenceReuse"]["sharedAssistantSourceCorrection"]["source"] == {
++                "commit": FAILED_COMPANION, "tree": FAILED_COMPANION_TREE, "parent": COMPANION_PARENT}
+             and value["failedFixtureFamilyCommit"] == FAILED_FIXTURE_FAMILY
+             and value["failedFixtureFamilyTree"] == FAILED_FIXTURE_FAMILY_TREE
+             and value["preparationEvidenceReuse"]["fixtureFamilyCorrection"]["source"]["commit"] == FAILED_FIXTURE_FAMILY
+@@ -312,25 +320,29 @@
+ 
+ 
+ def head_scope(original, value, owner):
+-    identities = owner.run(["git", "rev-parse", "HEAD", "HEAD^{tree}", "HEAD^1", "HEAD^1^{tree}",
+-                            "HEAD^1^1", "HEAD^1^1^{tree}",
+-                            "HEAD^1^1^1", "HEAD^1^1^1^{tree}",
+-                            "HEAD^1^1^1^1", "HEAD^1^1^1^1^{tree}",
+-                            "HEAD^1^1^1^1^1", "HEAD^1^1^1^1^1^{tree}",
+-                            "HEAD^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^{tree}",
+-                            "HEAD^1^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^1^{tree}",
+-                            "HEAD^1^1^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^1^1^{tree}",
+-                            "HEAD^1^1^1^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^1^1^1^{tree}",
+-                            "HEAD^1^1^1^1^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^1^1^1^1^{tree}",
+-                            "HEAD^1^1^1^1^1^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^1^1^1^1^1^{tree}",
+-                            "HEAD^1^1^1^1^1^1^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^1^1^1^1^1^1^{tree}",
+-                            "HEAD^1^1^1^1^1^1^1^1^1^1^1^2", "HEAD^1^1^1^1^1^1^1^1^1^1^1^2^{tree}",
+-                            "HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^{tree}",
+-                            "HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^2"],
++    identities = owner.run(["git", "rev-parse", 'HEAD', 'HEAD^{tree}',
++                            'HEAD^1', 'HEAD^1^{tree}',
++                            'HEAD^1^1', 'HEAD^1^1^{tree}',
++                            'HEAD^1^1^1', 'HEAD^1^1^1^{tree}',
++                            'HEAD^1^1^1^1', 'HEAD^1^1^1^1^{tree}',
++                            'HEAD^1^1^1^1^1', 'HEAD^1^1^1^1^1^{tree}',
++                            'HEAD^1^1^1^1^1^1', 'HEAD^1^1^1^1^1^1^{tree}',
++                            'HEAD^1^1^1^1^1^1^1', 'HEAD^1^1^1^1^1^1^1^{tree}',
++                            'HEAD^1^1^1^1^1^1^1^1', 'HEAD^1^1^1^1^1^1^1^1^{tree}',
++                            'HEAD^1^1^1^1^1^1^1^1^1', 'HEAD^1^1^1^1^1^1^1^1^1^{tree}',
++                            'HEAD^1^1^1^1^1^1^1^1^1^1', 'HEAD^1^1^1^1^1^1^1^1^1^1^{tree}',
++                            'HEAD^1^1^1^1^1^1^1^1^1^1^1', 'HEAD^1^1^1^1^1^1^1^1^1^1^1^{tree}',
++                            'HEAD^1^1^1^1^1^1^1^1^1^1^1^1', 'HEAD^1^1^1^1^1^1^1^1^1^1^1^1^{tree}',
++                            'HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1', 'HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^{tree}',
++                            'HEAD^1^1^1^1^1^1^1^1^1^1^1^1^2', 'HEAD^1^1^1^1^1^1^1^1^1^1^1^1^2^{tree}',
++                            'HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1', 'HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1^{tree}',
++                            'HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1^1', 'HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1^2'],
+                            "composition-source-identities", 30).read_text().splitlines()
+-    require(len(identities) == 32, "The current companion child and all fifteen exact ancestor generations are required")
+-    companion_head, identities = identities[:2], identities[2:]
+-    require(companion_head[0] == os.environ["GITHUB_SHA"], "Actual companion source differs")
++    require(len(identities) == 34, "The current validator child and all sixteen exact ancestor generations are required")
++    shared_head, companion_head, identities = identities[:2], identities[2:4], identities[4:]
++    require(shared_head[0] == os.environ["GITHUB_SHA"]
++            and companion_head == [FAILED_COMPANION, FAILED_COMPANION_TREE],
++            "Actual shared-validator source or exact failed19a predecessor differs")
+     current_head, family_parent, identities = identities[:2], identities[2:4], identities[4:]
+     require(current_head == [COMPANION_PARENT, COMPANION_PARENT_TREE]
+             and family_parent == [FAILED_FIXTURE_FAMILY, FAILED_FIXTURE_FAMILY_TREE]
+@@ -348,12 +360,13 @@
+             and identities[22:24] == [value["shippingCommit"], value["shippingTree"]]
+             and identities[24:] == [BASE, SDK],
+             "Exact aa992/63bc/b77/5fa/e77/956/2ae and every original route/source generation required")
+-    raw = owner.run(["git", "diff", "--no-renames", "--name-status", identities[16], companion_head[0]],
++    raw = owner.run(["git", "diff", "--no-renames", "--name-status", identities[16], shared_head[0]],
+                     "composition-exact-delta", 30).read_text().splitlines()
+     expected = {row["status"] + "\t" + row["path"] for row in value["changedPaths"]}
+     require(len(raw) == len(expected) == len(value["changedPaths"]) and set(raw) == expected
+             and {row["path"] for row in value["changedPaths"]} ==
+-                ROUTE_PATHS | ARCHIVE_CORRECTION_PATHS | {WIDGET_SCHEMA, COMPANION_EXPORTER, LIFETIME_FIXTURE, PAIRED_RUNNER},
++                ROUTE_PATHS | ARCHIVE_CORRECTION_PATHS | SHARED_ASSISTANT_PATHS |
++                {WIDGET_SCHEMA, COMPANION_EXPORTER, LIFETIME_FIXTURE, PAIRED_RUNNER},
+             "Only the original finite route/schema and explicit preparation continuation are allowed")
+     child = owner.run(["git", "diff", "--no-renames", "--name-status", FAILED_LIFETIME, FAILED_CURRENT_ADMISSION],
+                       "composition-exact-preparation-child", 30).read_text().splitlines()
+@@ -390,16 +403,14 @@
+                 "M\t" + LIFETIME_FIXTURE},
+             "The direct aa992 child may contain only the exact five reviewed fixture/control modifications")
+     companion_child = owner.run(["git", "diff", "--no-renames", "--name-status",
+-                                 COMPANION_PARENT, companion_head[0]],
++                                 FAILED_COMPANION, shared_head[0]],
+                                 "composition-exact-companion-child", 30).read_text().splitlines()
+-    require(len(companion_child) == 8 and set(companion_child) == {
++    require(len(companion_child) == 6 and set(companion_child) == {
+                 "M\t.github/workflows/validate-app-split.yml",
+                 "M\tScripts/ProductSplit/sdk_mini_composition.py",
+                 "M\tScripts/ProductSplit/sdk_mini_composition_inputs.json",
+-                "M\tScripts/Runtime/current_preparation_reuse.py",
+-                "A\t" + LIFETIME_REUSE_HELPER, "A\t" + OBSERVED_OWNER, "A\t" + DESCENDANT_MONITOR,
+-                "M\t" + PAIRED_RUNNER},
+-            "Only the exact five-control/three-addition companion child is allowed")
++                "M\tScripts/Runtime/current_preparation_reuse.py", *{"M\t" + name for name in SHARED_ASSISTANT_PATHS}},
++            "Only the exact four-control/two-source direct19a correction is allowed")
+     require(not owner.run(["git", "status", "--porcelain", "--untracked-files=normal"],
+                           "composition-initial-status", 30).read_text().strip(),
+             "The composition requires a clean fresh checkout")
+@@ -422,8 +433,10 @@
+                        "parent": identities[0], "fixturePredecessor": fixture_previous}
+     companion_previous = {**family_previous, "commit": current_head[0], "tree": current_head[1],
+                           "parent": family_parent[0], "familyPredecessor": family_previous}
+-    return {**companion_previous, "commit": companion_head[0], "tree": companion_head[1],
+-            "parent": current_head[0], "companionPredecessor": companion_previous}
++    failed_companion = {**companion_previous, "commit": companion_head[0], "tree": companion_head[1],
++                        "parent": current_head[0], "companionPredecessor": companion_previous}
++    return {**failed_companion, "commit": shared_head[0], "tree": shared_head[1],
++            "parent": companion_head[0], "sharedAssistantPredecessor": failed_companion}
+ 
+ 
+ def current_inputs(original, value, owner, evidence):
+--- before/Scripts/Runtime/current_preparation_reuse.py
++++ after/Scripts/Runtime/current_preparation_reuse.py
+@@ -209,6 +209,7 @@
+                 "Scripts/Runtime/Tests/test_current_preparation_reuse.py"
+             and set(correction["testedDefinitions"]) == {"require", "join_prepared_source"},
+             "The exact b77 failure, original compiler and accepted lineage method are required")
++    shared_assistant_source_selection(value)
+     return value, cfg
+ 
+ 
+@@ -345,6 +346,72 @@
+             "Source baseline and shipping identities must be compared as separate fields")
+ 
+ 
++def shared_assistant_correction(cfg):
++    """Only the exact reviewed two-file relocation is a production-source exception."""
++    correction = cfg["sharedAssistantSourceCorrection"]
++    expected_rows = [{'path': 'AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift', 'mode': '100644', 'before': {'bytes': 209116, 'sha256': '5f8d71fabf29931c32388e568d8e37fd18d75b116f3bd32a9b43eba406a0c3e4', 'gitBlob': 'bba88dc040c1bfc3f985d254498613b7022a00c6'}, 'after': {'bytes': 213014, 'sha256': '62b284f1c6d9b84b9b98c18847bd3d05c7e45d7f8ba530bb3d37822dc3aa1721', 'gitBlob': '5717997a9793d9df6932150cc7bfbb668cc54281'}}, {'path': 'AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppAssistantToolRuntime.swift', 'mode': '100644', 'before': {'bytes': 10419, 'sha256': 'cb4a6ecf79ab1e81c03fba9afe10ec30e34728ac48211e82c3b4636087d87fc5', 'gitBlob': 'acd0495840cf9ca31e05328c92cb2b2cb6a9988e'}, 'after': {'bytes': 7319, 'sha256': '7359d507bb7d2f211da8f95a1cc72726f45fa9f595443ce7120d50596ee26334', 'gitBlob': '64533f81f8fb24d4b273eb8860852defb0f20661'}}]
++    require(correction["schema"] == "hanlin-companion-shared-validator-source-correction-v1"
++            and correction["status"] == "EXACT_TWO_SOURCE_VALIDATOR_RELOCATION_ONLY"
++            and correction["source"] == {
++                "commit": "19a2914573ae281f2cb41510abd78e4543d63734",
++                "tree": "3b9d810aa94619e679911d0cf54eee212a8d1ec5",
++                "parent": "4f1be30b4ee52e1d7836eea87464cf082382a4bf"}
++            and correction["rows"] == expected_rows
++            and correction["originalOutsideSourceRows"] == {'count': 842, 'canonicalFormat': 'UTF8_JSON_SORTED_KEYS_COMPACT_NO_NEWLINE', 'bytes': 186145, 'sha256': '2f35f14fe31d5e660264d23115faa3e7413da9cf724d0f4e219486a8b43168b5', 'gitBlob': '624fe123a5b0923738181b8368f68bbb30016255'},
++            "The exact failed19a parent and two whole validator-relocation bodies are required")
++    return correction
++
++
++def shared_assistant_source_selection(value):
++    """Retain all 842 original outside rows, except exactly the two declared bodies."""
++    correction = shared_assistant_correction(value["preparationEvidenceReuse"])
++    selected = value["outsideSourceRows"]
++    require(len(selected) == len({row["path"] for row in selected}) == 842,
++            "Complete original outside-source membership is required")
++    restored = [dict(row) for row in selected]
++    by_path = {row["path"]: row for row in restored}
++    for delta in correction["rows"]:
++        require(delta["path"] in by_path and delta["path"] not in
++                    {row["path"] for row in value["sharedSourceRows"]},
++                "Validator relocation must remain outside the imported 1025 SDK rows")
++        row = by_path[delta["path"]]
++        require(row["mode"] == delta["mode"]
++                and all(row[key] == delta["after"][key] for key in ("bytes", "gitBlob"))
++                and ("sha256" not in row or row["sha256"] == delta["after"]["sha256"]),
++                "A selected validator body differs from its whole reviewed afterimage")
++        for key in ("bytes", "gitBlob", "sha256"):
++            if key in row:
++                row[key] = delta["before"][key]
++    raw = json.dumps(restored, ensure_ascii=False, sort_keys=True,
++                     separators=(",", ":")).encode("utf-8")
++    pin = correction["originalOutsideSourceRows"]
++    require(len(raw) == pin["bytes"] and hashlib.sha256(raw).hexdigest() == pin["sha256"]
++            and hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == pin["gitBlob"],
++            "An outside row, attribution, mode or source changed beyond the exact two-body relocation")
++    return {"status": "EXACT_840_UNCHANGED_OUTSIDE_ROWS_PLUS_TWO_VALIDATOR_RELOCATIONS",
++            "originalOutsideSourceRows": pin, "rows": correction["rows"],
++            "sharedSDKRowsAlteredByThisCorrection": 0}
++
++
++def join_shared_assistant_preparation_source(current, historical, value, head):
++    """Keep failed19a literal while admitting only its exact direct source correction."""
++    shared_assistant_source_selection(value)
++    correction = shared_assistant_correction(value["preparationEvidenceReuse"])
++    base = value["companionContinuation"]["source"]
++    previous = current["sharedAssistantPredecessor"]
++    expected = {**base, **correction["source"], "companionPredecessor": base}
++    require(previous == expected and "sharedAssistantPredecessor" not in previous,
++            "The whole failed19a source record differs")
++    join_companion_preparation_source(previous, historical, value, previous["commit"])
++    require(set(current) == set(previous) | {"sharedAssistantPredecessor"}
++            and current["commit"] == head and current["commit"] != previous["commit"]
++            and re.fullmatch(r"[0-9a-f]{40}", current["tree"])
++            and current["parent"] == previous["commit"],
++            "The validator correction must be the explicit direct child of failed19a")
++    for key in set(previous) - {"commit", "tree", "parent"}:
++        require(current[key] == previous[key], "A shared-validator source baseline changed: " + key)
++
++
+ def compare_census(current, predecessor, cfg):
+     allowed = set(cfg["continuationSourcePaths"])
+     require(len(allowed) == 10 and set(predecessor["rows"]).issubset(current["rows"])
+@@ -376,9 +443,20 @@
+             and {key: current["rows"][diagnostic["path"]][key] for key in IDENTITY_KEYS} ==
+                 {**diagnostic["after"], "mode": diagnostic["mode"]},
+             "Only the exact diagnostic-only paired runner replacement is permitted")
++    source_correction = shared_assistant_correction(cfg)
++    relocated = {row["path"]: row for row in source_correction["rows"]}
++    require(not set(relocated).intersection(allowed | {fixture["path"], diagnostic["path"]}),
++            "Production validator relocation is distinct from all control and fixture exceptions")
++    for name, delta in relocated.items():
++        require(name in predecessor["rows"] and name in current["rows"]
++                and {key: predecessor["rows"][name][key] for key in IDENTITY_KEYS} ==
++                    {**delta["before"], "mode": delta["mode"]}
++                and {key: current["rows"][name][key] for key in IDENTITY_KEYS} ==
++                    {**delta["after"], "mode": delta["mode"]},
++                "The physical shared validator relocation differs: " + name)
+     unchanged = []
+     for name, row in predecessor["rows"].items():
+-        if name not in allowed and name not in (fixture["path"], diagnostic["path"]):
++        if name not in allowed and name not in (fixture["path"], diagnostic["path"]) and name not in relocated:
+             require({key: current["rows"][name][key] for key in IDENTITY_KEYS} ==
+                     {key: row[key] for key in IDENTITY_KEYS},
+                     "A preparation input/output changed: " + name)
+@@ -387,6 +465,7 @@
+         require(current[key] == predecessor[key], "Current complete source census baseline differs")
+     return {"unchangedPaths": unchanged, "reviewedControlPaths": sorted(allowed),
+             "processDiagnosticDifference": diagnostic,
++            "sharedAssistantSourceDifference": source_correction["rows"],
+             "testFixtureDifference": {"path": fixture["path"], "before": fixture["before"],
+                                       "after": fixture["after"], "mode": fixture["mode"]},
+             "predecessorCount": predecessor["count"], "currentCount": current["count"]}
+@@ -507,6 +586,9 @@
+ 
+ def join_companion_preparation_source(current, historical, value, head):
+     """Preserve failed4f and accepted003c as separate sources, not interchangeable heads."""
++    if "sharedAssistantPredecessor" in current:
++        join_shared_assistant_preparation_source(current, historical, value, head)
++        return
+     previous = current["companionPredecessor"]
+     require(previous == value["companionContinuation"]["source"]
+             and previous["commit"] == "4f1be30b4ee52e1d7836eea87464cf082382a4bf"
+@@ -1017,7 +1099,7 @@
+             and binding["runID"] == os.environ["GITHUB_RUN_ID"]
+             and binding["runAttempt"] == os.environ["GITHUB_RUN_ATTEMPT"]
+             and source["commit"] == os.environ["GITHUB_SHA"]
+-            and source["parent"] == value["companionContinuation"]["source"]["commit"]
++            and source["parent"] == cfg["sharedAssistantSourceCorrection"]["source"]["commit"]
+             and source["failedLifetimeTree"] == cfg["origin"]["sourceTree"]
+             and source["sourceBaseCommit"] == value["sourceBaseCommit"]
+             and source["sourceBaseTree"] == value["sourceBaseTree"],
+--- before/Scripts/ProductSplit/sdk_mini_composition_inputs.json
++++ after/Scripts/ProductSplit/sdk_mini_composition_inputs.json
+@@ -1,6 +1,6 @@
+ {
+   "schemaVersion": 2,
+-  "ready": true,
++  "ready": false,
+   "readinessMeaning": "Inactive source proposal: exact original unmodified-five acceptance reuse, genuine current physical preparation and missing paired3/companion export only. Root selects and activates once.",
+   "miniCommit": "1cc4ec3d8035798de15473251f1b867430864efe",
+   "sdkCommit": "b9992972a5d384db299da53a20eb2d52c0608b16",
+@@ -6778,8 +6778,8 @@
+     },
+     {
+       "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppAssistantToolRuntime.swift",
+-      "bytes": 10419,
+-      "gitBlob": "acd0495840cf9ca31e05328c92cb2b2cb6a9988e",
++      "bytes": 7319,
++      "gitBlob": "64533f81f8fb24d4b273eb8860852defb0f20661",
+       "mode": "100644",
+       "sourceDecision": "PRESERVE_SDK_WHOLE_OR_DECLARED_RELOCATION"
+     },
+@@ -6806,11 +6806,11 @@
+     },
+     {
+       "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+-      "bytes": 209116,
+-      "gitBlob": "bba88dc040c1bfc3f985d254498613b7022a00c6",
++      "bytes": 213014,
++      "gitBlob": "5717997a9793d9df6932150cc7bfbb668cc54281",
+       "mode": "100644",
+       "sourceDecision": "PR23_ROOT_SELECTED:PRESERVING_JOIN",
+-      "sha256": "5f8d71fabf29931c32388e568d8e37fd18d75b116f3bd32a9b43eba406a0c3e4"
++      "sha256": "62b284f1c6d9b84b9b98c18847bd3d05c7e45d7f8ba530bb3d37822dc3aa1721"
+     },
+     {
+       "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatformAIIntegration.swift",
+@@ -12167,7 +12167,7 @@
+     }
+   ],
+   "physicalSourceReadScope": "Complete four imported roots plus the prior authenticated changed-shipping/build/test closure, all selected non-doc PR23 differences, both selected package outputs and the six unchanged original Runtime helpers. Other immutable source/evidence paths remain bound by the exact final tree, clean initial Git status and finite final allowed changes.",
+-  "wholeSourceBytes": 59970840,
++  "wholeSourceBytes": 59971638,
+   "fixedSources": {
+     "Scripts/SDK/native_artifacts.py": {
+       "bytes": 51056,
+@@ -12302,8 +12302,8 @@
+       "sha256": "78ff20e5d30d5e25cc31cb206d9fe91af8d8134a0cee6f8159ab0121976d5dae"
+     },
+     "Scripts/Runtime/current_preparation_reuse.py": {
+-      "bytes": 76042,
+-      "sha256": "60c43d0165228b71a93809f0a9d0904a31d5f8951f61ee4336c53c3fbe5902c9"
++      "bytes": 82262,
++      "sha256": "df2ae62b71e62c0f9258ec8af664f75a247eae89cb5432d921199ae58bee16b4"
+     },
+     "Scripts/Runtime/Tests/test_current_preparation_reuse.py": {
+       "bytes": 4572,
+@@ -12419,6 +12419,14 @@
+     {
+       "status": "M",
+       "path": "Scripts/ProductSplit/run_paired_acceptance.py"
++    },
++    {
++      "status": "M",
++      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift"
++    },
++    {
++      "status": "M",
++      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppAssistantToolRuntime.swift"
+     }
+   ],
+   "expectedResolvedPins": [
+@@ -16084,6 +16092,111 @@
+       "globalProcessListingClaimed": false,
+       "unknownPIDSignalOrOwnershipAllowed": false,
+       "priorDarwinDiagnosticAcceptance": "NOT_RUN"
++    },
++    "sharedAssistantSourceCorrection": {
++      "schema": "hanlin-companion-shared-validator-source-correction-v1",
++      "status": "EXACT_TWO_SOURCE_VALIDATOR_RELOCATION_ONLY",
++      "source": {
++        "commit": "19a2914573ae281f2cb41510abd78e4543d63734",
++        "tree": "3b9d810aa94619e679911d0cf54eee212a8d1ec5",
++        "parent": "4f1be30b4ee52e1d7836eea87464cf082382a4bf"
++      },
++      "originalFailure": {
++        "repository": "davidpovarsky/hanlin-ai",
++        "runID": "46417764890",
++        "runAttempt": "1",
++        "jobID": 141844736902,
++        "artifactID": 15379873820,
++        "artifactBytes": 243800365,
++        "artifactSHA256": "5dd789ce145541622e758b3a39259b161952f8fa597686d81e663ee434c55fa0",
++        "overall": "FAIL",
++        "miniBuild": "EXECUTED_FAIL",
++        "aiBuild": "NOT_RUN",
++        "pairedUI": "NOT_RUN",
++        "preparation": "PASS_CURRENT_PREPARATION_REUSE",
++        "focusedFive": "REUSED_VERIFIED_UNMODIFIED_FIVE_PASS",
++        "focusedTestsExecutedHere": 0
++      },
++      "rows": [
++        {
++          "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
++          "mode": "100644",
++          "before": {
++            "bytes": 209116,
++            "sha256": "5f8d71fabf29931c32388e568d8e37fd18d75b116f3bd32a9b43eba406a0c3e4",
++            "gitBlob": "bba88dc040c1bfc3f985d254498613b7022a00c6"
++          },
++          "after": {
++            "bytes": 213014,
++            "sha256": "62b284f1c6d9b84b9b98c18847bd3d05c7e45d7f8ba530bb3d37822dc3aa1721",
++            "gitBlob": "5717997a9793d9df6932150cc7bfbb668cc54281"
++          }
++        },
++        {
++          "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppAssistantToolRuntime.swift",
++          "mode": "100644",
++          "before": {
++            "bytes": 10419,
++            "sha256": "cb4a6ecf79ab1e81c03fba9afe10ec30e34728ac48211e82c3b4636087d87fc5",
++            "gitBlob": "acd0495840cf9ca31e05328c92cb2b2cb6a9988e"
++          },
++          "after": {
++            "bytes": 7319,
++            "sha256": "7359d507bb7d2f211da8f95a1cc72726f45fa9f595443ce7120d50596ee26334",
++            "gitBlob": "64533f81f8fb24d4b273eb8860852defb0f20661"
++          }
++        }
++      ],
++      "originalOutsideSourceRows": {
++        "count": 842,
++        "canonicalFormat": "UTF8_JSON_SORTED_KEYS_COMPACT_NO_NEWLINE",
++        "bytes": 186145,
++        "sha256": "2f35f14fe31d5e660264d23115faa3e7413da9cf724d0f4e219486a8b43168b5",
++        "gitBlob": "624fe123a5b0923738181b8368f68bbb30016255"
++      },
++      "validatorBody": {
++        "bytes": 2725,
++        "sha256": "6597539eb24ca6f17fc28c6b6d48e84c27441d2430ddcd3a27de4dfb8c02b32c",
++        "gitBlob": "338337975c61581989709f7c7cac55be557f9e8a"
++      },
++      "errorDeclaration": {
++        "bytes": 712,
++        "sha256": "b5767ea2d385923f1ce881b88a38cadfe65a4dffb1f6594b6a61c17008e63aa3",
++        "gitBlob": "3c88e0d8c8b1767f9254e9a31e5c463c9c662b68"
++      },
++      "unchangedExecutorMethods": [
++        {
++          "name": "execute",
++          "bytes": 328,
++          "sha256": "29e5f17f94b04172e0363201d614e33cc53b50bc7123697c5a107da837f1d71e",
++          "gitBlob": "c076972123113cb4095510ecdb4d480045b3d499",
++          "wholeUnchanged": true
++        },
++        {
++          "name": "executeAdmitted",
++          "bytes": 1498,
++          "sha256": "0a6a05814ea921e9a76896e44dd75ea83f54fcedda78c9a2eb9c5ae0f07a8f66",
++          "gitBlob": "83982e415db7c2c36c392760bfada8f9b2562b20",
++          "wholeUnchanged": true
++        },
++        {
++          "name": "executeNativeScript",
++          "bytes": 2525,
++          "sha256": "9485016c8a04d3629f69a0bbfd0d10c964a36a8d6206076a9f82f0a7ce6fe9d6",
++          "gitBlob": "1633a1aea7c5dd73d8e49cdeaafd8ca6ce695be9",
++          "wholeUnchanged": true
++        },
++        {
++          "name": "executeExpo",
++          "bytes": 1934,
++          "sha256": "639bf3d119933ae02a165631b225149497b216c728a36d134e35cf663d827294",
++          "gitBlob": "e11740aacb4e06a7b5706fab043896a97faf224c",
++          "wholeUnchanged": true
++        }
++      ],
++      "sourceMeaning": "Exact validator/error relocation into the already shared source file; original AI entry forwards once. No new file, target, dependency, handler, assertion or runtime substitution.",
++      "applicationSDKUnchanged": "9e35545895e5da16fc7f8e961ee6d42cc75e2140",
++      "productionRuntimeAcceptance": "NOT_RUN"
+     }
+   },
+   "companionExport": {
+--- before/.github/workflows/validate-app-split.yml
++++ after/.github/workflows/validate-app-split.yml
+@@ -1082,7 +1082,7 @@
+         run: echo "COMPOSITION_ROUTE_STARTED_UNIX=$(date +%s)" >> "$GITHUB_ENV"
+       - uses: actions/checkout@v7.0.1
+         with:
+-          fetch-depth: 15
++          fetch-depth: 16
+       - uses: actions/setup-node@v7.1.0
+         with:
+           node-version: '24.5.0'
+--- before/AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift
++++ after/AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift
+@@ -23,6 +23,75 @@
+ import UIKit
+ import UserNotifications
+ import WidgetKit
++
++enum HanlinMiniAppAssistantToolError: LocalizedError {
++    case staleSelection
++    case invalidArguments
++    case invalidEntrypoint
++    case nativeScriptBusy
++
++    var errorDescription: String? {
++        switch self {
++        case .staleSelection: return "The selected MiniApp changed or is no longer available. Attach it again."
++        case .invalidArguments: return "The MiniApp action requires an object matching its declared input schema."
++        case .invalidEntrypoint: return "This MiniApp does not contain a prepared, dedicated assistantTool entrypoint."
++        case .nativeScriptBusy: return "Another NativeScript MiniApp is using its runtime. Close it before invoking this action."
++        }
++    }
++}
++
++// Shared source admission is compiled by both shipping products. The AI-only
++// tool selection and execution adapter remains in its original runtime file.
++@MainActor
++enum HanlinMiniAppAssistantToolSource {
++    /// Runtime constructors load package.json's main. Check that main is exactly
++    /// the declared tool source, and that neither the source nor any parent escapes
++    /// through a symlink. A distinct filename beside app/index is not sufficient.
++    static func dedicatedSourceURL(
++        package: HanlinStoredPackageSnapshot,
++        entrypoint: HanlinPackageEntrypointDescriptor,
++        artifactRoot: URL
++    ) throws -> URL {
++        guard entrypoint.kind == .assistantTool, entrypoint.assistantTool != nil,
++              [.hanlinNativeScript, .hanlinExpo].contains(entrypoint.runtimeProfile) else {
++            throw HanlinMiniAppAssistantToolError.invalidEntrypoint
++        }
++        let components = entrypoint.sourcePath.split(separator: "/", omittingEmptySubsequences: false)
++        guard !components.isEmpty,
++              components.allSatisfy({ !$0.isEmpty && $0 != "." && $0 != ".." &&
++                  !$0.contains("\\") && !$0.contains(":") && !$0.contains("\0") }) else {
++            throw HanlinMiniAppAssistantToolError.invalidEntrypoint
++        }
++        var source = artifactRoot.standardizedFileURL
++        let rootValues = try source.resourceValues(forKeys: [.isDirectoryKey, .isSymbolicLinkKey])
++        guard rootValues.isDirectory == true, rootValues.isSymbolicLink != true else {
++            throw HanlinMiniAppAssistantToolError.invalidEntrypoint
++        }
++        for (index, component) in components.enumerated() {
++            source.append(path: String(component))
++            let values = try source.resourceValues(forKeys: [.isDirectoryKey, .isRegularFileKey, .isSymbolicLinkKey])
++            guard values.isSymbolicLink != true,
++                  (index == components.count - 1 ? values.isRegularFile == true : values.isDirectory == true) else {
++                throw HanlinMiniAppAssistantToolError.invalidEntrypoint
++            }
++        }
++        let root = source.deletingLastPathComponent()
++        guard !package.entrypoints.contains(where: {
++            $0.kind == .app && artifactRoot.appending(path: $0.sourcePath).standardizedFileURL
++                .deletingLastPathComponent() == root
++        }) else { throw HanlinMiniAppAssistantToolError.invalidEntrypoint }
++        let metadataURL = root.appending(path: "package.json")
++        let metadataValues = try metadataURL.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey])
++        guard metadataValues.isRegularFile == true, metadataValues.isSymbolicLink != true,
++              let metadata = try JSONSerialization.jsonObject(with: Data(contentsOf: metadataURL)) as? [String: Any],
++              metadata["main"] as? String == source.lastPathComponent,
++              metadata["hanlinRuntime"] as? String == entrypoint.runtimeProfile.rawValue,
++              entrypoint.runtimeProfile != .hanlinNativeScript || source.lastPathComponent == "bundle.mjs" else {
++            throw HanlinMiniAppAssistantToolError.invalidEntrypoint
++        }
++        return source
++    }
++}
+ 
+ /// Application-owned services; the runtime carries no model/credential store.
+ /// Permission checks remain in the existing SDK and broker admission paths.
+@@ -2852,7 +2921,7 @@
+         await HanlinHostCapabilityAuthority.shared.usePackageGrantStore(store)
+         let artifactRoot = try await store.activeArtifactURL(for: binding.installedPackageID)
+         let package = try await currentPreparedAssistantPackage(binding, program: program)
+-        let entrypointURL = try HanlinMiniAppAssistantToolRuntime.dedicatedSourceURL(
++        let entrypointURL = try HanlinMiniAppAssistantToolSource.dedicatedSourceURL(
+             package: package, entrypoint: binding.entrypoint, artifactRoot: artifactRoot)
+         let container = try await HanlinMiniAppHost.shared.dataStore.container(for: package.appID)
+         let current = try await currentPreparedAssistantPackage(binding, program: program)
+--- before/AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppAssistantToolRuntime.swift
++++ after/AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppAssistantToolRuntime.swift
+@@ -7,21 +7,6 @@
+ import HanlinScriptContracts
+ import HanlinScriptStore
+ 
+-enum HanlinMiniAppAssistantToolError: LocalizedError {
+-    case staleSelection
+-    case invalidArguments
+-    case invalidEntrypoint
+-    case nativeScriptBusy
+-
+-    var errorDescription: String? {
+-        switch self {
+-        case .staleSelection: return "The selected MiniApp changed or is no longer available. Attach it again."
+-        case .invalidArguments: return "The MiniApp action requires an object matching its declared input schema."
+-        case .invalidEntrypoint: return "This MiniApp does not contain a prepared, dedicated assistantTool entrypoint."
+-        case .nativeScriptBusy: return "Another NativeScript MiniApp is using its runtime. Close it before invoking this action."
+-        }
+-    }
+-}
+ 
+ /// Executes only a declared assistantTool bundle, only after actual tool dispatch.
+ /// The original NativeScript and Expo engines remain the execution authorities.
+@@ -74,44 +59,8 @@
+         entrypoint: HanlinPackageEntrypointDescriptor,
+         artifactRoot: URL
+     ) throws -> URL {
+-        guard entrypoint.kind == .assistantTool, entrypoint.assistantTool != nil,
+-              [.hanlinNativeScript, .hanlinExpo].contains(entrypoint.runtimeProfile) else {
+-            throw HanlinMiniAppAssistantToolError.invalidEntrypoint
+-        }
+-        let components = entrypoint.sourcePath.split(separator: "/", omittingEmptySubsequences: false)
+-        guard !components.isEmpty,
+-              components.allSatisfy({ !$0.isEmpty && $0 != "." && $0 != ".." &&
+-                  !$0.contains("\\") && !$0.contains(":") && !$0.contains("\0") }) else {
+-            throw HanlinMiniAppAssistantToolError.invalidEntrypoint
+-        }
+-        var source = artifactRoot.standardizedFileURL
+-        let rootValues = try source.resourceValues(forKeys: [.isDirectoryKey, .isSymbolicLinkKey])
+-        guard rootValues.isDirectory == true, rootValues.isSymbolicLink != true else {
+-            throw HanlinMiniAppAssistantToolError.invalidEntrypoint
+-        }
+-        for (index, component) in components.enumerated() {
+-            source.append(path: String(component))
+-            let values = try source.resourceValues(forKeys: [.isDirectoryKey, .isRegularFileKey, .isSymbolicLinkKey])
+-            guard values.isSymbolicLink != true,
+-                  (index == components.count - 1 ? values.isRegularFile == true : values.isDirectory == true) else {
+-                throw HanlinMiniAppAssistantToolError.invalidEntrypoint
+-            }
+-        }
+-        let root = source.deletingLastPathComponent()
+-        guard !package.entrypoints.contains(where: {
+-            $0.kind == .app && artifactRoot.appending(path: $0.sourcePath).standardizedFileURL
+-                .deletingLastPathComponent() == root
+-        }) else { throw HanlinMiniAppAssistantToolError.invalidEntrypoint }
+-        let metadataURL = root.appending(path: "package.json")
+-        let metadataValues = try metadataURL.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey])
+-        guard metadataValues.isRegularFile == true, metadataValues.isSymbolicLink != true,
+-              let metadata = try JSONSerialization.jsonObject(with: Data(contentsOf: metadataURL)) as? [String: Any],
+-              metadata["main"] as? String == source.lastPathComponent,
+-              metadata["hanlinRuntime"] as? String == entrypoint.runtimeProfile.rawValue,
+-              entrypoint.runtimeProfile != .hanlinNativeScript || source.lastPathComponent == "bundle.mjs" else {
+-            throw HanlinMiniAppAssistantToolError.invalidEntrypoint
+-        }
+-        return source
++        try HanlinMiniAppAssistantToolSource.dedicatedSourceURL(
++            package: package, entrypoint: entrypoint, artifactRoot: artifactRoot)
+     }
+ 
+     private static func executeNativeScript(

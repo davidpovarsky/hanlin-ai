@@ -1,0 +1,102 @@
+{
+  "schema": "hanlin-companion-shared-validator-new-admission-qualification-v1",
+  "status": "PASS_THREE_NEW_PURE_BOUNDARIES_ONLY",
+  "inputPlan": {
+    "path": "validation-plan.json",
+    "bytes": 3324,
+    "sha256": "fce540d2fae4ccff34905ff5c896858430ad24183d23dc7938d1892577eed7c2",
+    "gitBlob": "0e9cc2e475aa32bc9096d6664c0dcf6be51517cf"
+  },
+  "controller": {
+    "path": "run_pure_boundaries.py",
+    "bytes": 17984,
+    "sha256": "c5e87135d53939cc682f0ed7027ac6486c2d32a1fae150866fef908e795b9a32",
+    "gitBlob": "36642f14cba45422d9d9373032695fc8ea64003a"
+  },
+  "ownerInverse": {
+    "path": "pure-owner-full-inverse.json",
+    "bytes": 9711,
+    "sha256": "eff96953ba64688d48b735dd10de05f2874e7cb277d73f86474d9450a77c7bef",
+    "gitBlob": "00b334a14937a9333a864c2f3d817e3bd7f8aad9"
+  },
+  "tests": {
+    "path": "test_shared_validator_admission.py",
+    "bytes": 6385,
+    "sha256": "54238cb2feb723bf195416a6b3f9cee335e78de5d5cea7ae2a17770bc2d5e830",
+    "gitBlob": "7e022af98b8d246782dbc91c8caa67b89ee39068"
+  },
+  "originals": [
+    {
+      "path": "pure-admission-actual1/receipt.json",
+      "bytes": 3706,
+      "sha256": "0ffeec59a4129c1c6e09504d66de1fc80ee7966c080a7841b559d0e404603b04",
+      "gitBlob": "9a63939ccb14aa15ed6d3c5bb390581983cac320"
+    },
+    {
+      "path": "pure-admission-actual1/result.json",
+      "bytes": 1380,
+      "sha256": "c23e8ddb739c1e83a4562d565007e17a4a8956fa145c4fbd64d891c7676d363d",
+      "gitBlob": "197ef66c700384ab4dc3fe668176a8aee8495019"
+    },
+    {
+      "path": "pure-admission-actual1/original.log",
+      "bytes": 666,
+      "sha256": "3a70a40dbf542f22f77d9419c6891cc67501b1cdaee59404724b676984baabb6",
+      "gitBlob": "5bcc21a0efeafcaa29a98e9497a7e021518d8824"
+    },
+    {
+      "path": "pure-admission-actual1/process-exit.json",
+      "bytes": 108,
+      "sha256": "d9aed757c294fe13971901b73c675a4c0f6cd7037ff888e577f7d7a5324072c9",
+      "gitBlob": "8c97923ba77c8753cb159be0df9113d329997adc"
+    },
+    {
+      "path": "pure-admission-actual1/source-before.json",
+      "bytes": 7649,
+      "sha256": "5aef0eb1050ac3fe645e583c917f8bcbf4d2cea8ef97b3c7b1d22d9a46c32849",
+      "gitBlob": "21b45a9ec9408a256e8a0b18a90416e4ccf8bdf7"
+    },
+    {
+      "path": "pure-admission-actual1/source-after.json",
+      "bytes": 7649,
+      "sha256": "5aef0eb1050ac3fe645e583c917f8bcbf4d2cea8ef97b3c7b1d22d9a46c32849",
+      "gitBlob": "21b45a9ec9408a256e8a0b18a90416e4ccf8bdf7"
+    },
+    {
+      "path": "pure-admission-actual1/policy.json",
+      "bytes": 315,
+      "sha256": "1e3882248c3fbbbb4ff3bb9fd1792de607f68eacf0b196cca198af13852bea0b",
+      "gitBlob": "688689d070c2a2927f23eb29df185290d063487d"
+    }
+  ],
+  "exactNewMethods": [
+    "test_exact_two_source_selection_refuses_extra_or_forged_rows",
+    "test_only_exact_failed19a_parent_and_original_chain_are_admitted",
+    "test_whole_physical_census_requires_both_exact_relocations"
+  ],
+  "testsRun": 3,
+  "refusalSubcases": 12,
+  "elapsedSeconds": 0.5322373380040517,
+  "originalLogSeconds": 0.443,
+  "sourceAndStagedMetadataUnchanged": true,
+  "positiveECHILDBeforeAndAfter": true,
+  "processAttempts": 0,
+  "networkAttempts": 0,
+  "ownedAllocationBytes": 4108288,
+  "limits": {
+    "wallSeconds": 60,
+    "cpuSeconds": 20,
+    "addressSpaceBytes": 536870912,
+    "fileBytes": 8388608,
+    "ownedBytes": 8388608,
+    "maximumOwnedEntries": 512,
+    "freshFreeBytes": 1224736768,
+    "liveFreeBytes": 1207959552,
+    "openFiles": 64,
+    "expectedMethods": 3,
+    "candidateChildren": 0,
+    "networkOperations": 0
+  },
+  "swiftOrApplicationAcceptance": false,
+  "acceptedHistoricalMethodsReplayed": 0
+}

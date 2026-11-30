@@ -1,0 +1,361 @@
+{
+  "schema": "hanlin-cross-app-shared-validator-relocation-follower-v1",
+  "status": "PASS_SOURCE_SCOPE_PENDING_EXACT_CHILD_PUBLICATION_AND_PRODUCTS",
+  "ready": false,
+  "repository": "davidpovarsky/hanlin-ai",
+  "applicationSDK": {
+    "commit": "9e35545895e5da16fc7f8e961ee6d42cc75e2140",
+    "tree": "72a88a9a39b3d17939a0c264fcfc7cf44fb032bb",
+    "changedByThisProposal": false
+  },
+  "companion": {
+    "commit": null,
+    "tree": null,
+    "requiredSoleParent": "19a2914573ae281f2cb41510abd78e4543d63734",
+    "requiredParentTree": "3b9d810aa94619e679911d0cf54eee212a8d1ec5",
+    "baseProductSourceCommit": "4f1be30b4ee52e1d7836eea87464cf082382a4bf",
+    "exactPublicationScope": [
+      {
+        "path": "Scripts/ProductSplit/sdk_mini_composition.py",
+        "mode": "100644",
+        "before": {
+          "bytes": 153911,
+          "sha256": "a6abe65d6e2a65c61deb998aa090a0e8558ae064d891d3180a7e836e118c0183",
+          "gitBlob": "eadeaec40d2cb23f772896ed3cae910ddda4cb34"
+        },
+        "after": {
+          "bytes": 154869,
+          "sha256": "8c7087269db64afe129e023f25b1b1d341fc93416a6261b1687ddb1d178c027d",
+          "gitBlob": "6e51ef13ae2f6222976fab2fee08fed3b4841f66"
+        }
+      },
+      {
+        "path": "Scripts/Runtime/current_preparation_reuse.py",
+        "mode": "100644",
+        "before": {
+          "bytes": 76042,
+          "sha256": "60c43d0165228b71a93809f0a9d0904a31d5f8951f61ee4336c53c3fbe5902c9",
+          "gitBlob": "80614bbe5ec2f03caef946360f2ce96468f5b8dc"
+        },
+        "after": {
+          "bytes": 82262,
+          "sha256": "df2ae62b71e62c0f9258ec8af664f75a247eae89cb5432d921199ae58bee16b4",
+          "gitBlob": "7c7bda8567839277fc553d1101dd69a0470cb6c3"
+        }
+      },
+      {
+        "path": "Scripts/ProductSplit/sdk_mini_composition_inputs.json",
+        "mode": "100644",
+        "before": {
+          "bytes": 1509228,
+          "sha256": "afa230da11b2d66ac1ca27a720ff7eba01146a2c7e8225ef3c9e479213c5997e",
+          "gitBlob": "9d8e1c56f712136cb626d5de8293782f52eb106f"
+        },
+        "after": {
+          "bytes": 1513832,
+          "sha256": "79586e07228ccbc7b858cfa6a7e6f76ac478b525fdc75656ad6ffde0c079125b",
+          "gitBlob": "a0d4f160a9fe9839ef244a16b48ffd4b3f2cf6a6"
+        }
+      },
+      {
+        "path": ".github/workflows/validate-app-split.yml",
+        "mode": "100644",
+        "before": {
+          "bytes": 83420,
+          "sha256": "016a11e1b88d39315d25444067ff2894e5b85d778a8f5fa5cbe338d297cc00ed",
+          "gitBlob": "d7b47ad86279a36ba68fcb0a97492f44c49b9ddd"
+        },
+        "after": {
+          "bytes": 83420,
+          "sha256": "01d33b1d396ab2e493636ca3e5af71aa697d9fd66f609b0c9f99e9fdfab70135",
+          "gitBlob": "11b86828256baec856d35ddaf2c436bdc890980c"
+        }
+      },
+      {
+        "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+        "mode": "100644",
+        "before": {
+          "bytes": 209116,
+          "sha256": "5f8d71fabf29931c32388e568d8e37fd18d75b116f3bd32a9b43eba406a0c3e4",
+          "gitBlob": "bba88dc040c1bfc3f985d254498613b7022a00c6"
+        },
+        "after": {
+          "bytes": 213014,
+          "sha256": "62b284f1c6d9b84b9b98c18847bd3d05c7e45d7f8ba530bb3d37822dc3aa1721",
+          "gitBlob": "5717997a9793d9df6932150cc7bfbb668cc54281"
+        }
+      },
+      {
+        "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppAssistantToolRuntime.swift",
+        "mode": "100644",
+        "before": {
+          "bytes": 10419,
+          "sha256": "cb4a6ecf79ab1e81c03fba9afe10ec30e34728ac48211e82c3b4636087d87fc5",
+          "gitBlob": "acd0495840cf9ca31e05328c92cb2b2cb6a9988e"
+        },
+        "after": {
+          "bytes": 7319,
+          "sha256": "7359d507bb7d2f211da8f95a1cc72726f45fa9f595443ce7120d50596ee26334",
+          "gitBlob": "64533f81f8fb24d4b273eb8860852defb0f20661"
+        }
+      }
+    ],
+    "noGenericDescendantAdmission": true
+  },
+  "originalCompatibility": {
+    "gitBlob": "664373089cd693ddd1cdb871544235b565c55d57",
+    "bytes": 62855,
+    "sha256": "e01b115d9df21ef7f91d60635fbcb7ad455ec1bf65c7a15b268564a9b9e8ebd1"
+  },
+  "originalPacketIndex": {
+    "gitBlob": "5965b1e3148e70f877f26a70d73fc31257640bd5",
+    "bytes": 16825,
+    "sha256": "259e23c7481dec6607e884d9463aa0d61722c5cbc4fbedf7857f3ec85bd6c20b"
+  },
+  "declaredMembership": {
+    "gitBlob": "d99d8b0ca43a77e68db1cff338bfc774883c1fbd",
+    "bytes": 7913,
+    "sha256": "ad38a587643d23d8db64a2d6675946ee11097d1fab25de2ea4770a4993f2b13c"
+  },
+  "exactPriorFollowers": {
+    "SDKInstaller": "77e9e45e7e0b09559f9ba3ff3a02806325086e8e",
+    "companionDiagnostic": "899449bff40ea54336d6f1251d7524c5c7af52b5",
+    "SDKNativeBatch": "f1d9d64a5e88d1ca553f03bf5b3b576881913157"
+  },
+  "approvedSpecification": {
+    "path": "after/spec.json",
+    "bytes": 1513832,
+    "sha256": "79586e07228ccbc7b858cfa6a7e6f76ac478b525fdc75656ad6ffde0c079125b",
+    "gitBlob": "a0d4f160a9fe9839ef244a16b48ffd4b3f2cf6a6"
+  },
+  "activeSpecification": null,
+  "onlyFutureActivationDifference": {
+    "path": "/ready",
+    "before": false,
+    "after": true
+  },
+  "sharedAssistantSourceDifference": [
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "mode": "100644",
+      "before": {
+        "bytes": 209116,
+        "sha256": "5f8d71fabf29931c32388e568d8e37fd18d75b116f3bd32a9b43eba406a0c3e4",
+        "gitBlob": "bba88dc040c1bfc3f985d254498613b7022a00c6"
+      },
+      "after": {
+        "bytes": 213014,
+        "sha256": "62b284f1c6d9b84b9b98c18847bd3d05c7e45d7f8ba530bb3d37822dc3aa1721",
+        "gitBlob": "5717997a9793d9df6932150cc7bfbb668cc54281"
+      }
+    },
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppAssistantToolRuntime.swift",
+      "mode": "100644",
+      "before": {
+        "bytes": 10419,
+        "sha256": "cb4a6ecf79ab1e81c03fba9afe10ec30e34728ac48211e82c3b4636087d87fc5",
+        "gitBlob": "acd0495840cf9ca31e05328c92cb2b2cb6a9988e"
+      },
+      "after": {
+        "bytes": 7319,
+        "sha256": "7359d507bb7d2f211da8f95a1cc72726f45fa9f595443ce7120d50596ee26334",
+        "gitBlob": "64533f81f8fb24d4b273eb8860852defb0f20661"
+      }
+    }
+  ],
+  "receiverJoinReplacement": {
+    "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+    "before": {
+      "application": {
+        "bytes": 209116,
+        "sha256": "5f8d71fabf29931c32388e568d8e37fd18d75b116f3bd32a9b43eba406a0c3e4",
+        "gitBlob": "bba88dc040c1bfc3f985d254498613b7022a00c6",
+        "mode": "100644"
+      },
+      "companion": {
+        "bytes": 209116,
+        "sha256": "5f8d71fabf29931c32388e568d8e37fd18d75b116f3bd32a9b43eba406a0c3e4",
+        "gitBlob": "bba88dc040c1bfc3f985d254498613b7022a00c6",
+        "mode": "100644"
+      },
+      "applicationInstalledRelativePath": "Dependencies/Hanlin/AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "applicationTrackedSourceKey": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "companionSourceKey": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "companionEvidence": "PAIRED_SOURCE_BEFORE_AFTER_ROW",
+      "relation": "WHOLE_IDENTICAL_SOURCE",
+      "applicationPhysicalMode": 420,
+      "companionCompilerCustodyClaimed": "REQUIRES_ACTUAL_PAIRED_SNAPSHOT"
+    },
+    "after": {
+      "application": {
+        "bytes": 209116,
+        "sha256": "5f8d71fabf29931c32388e568d8e37fd18d75b116f3bd32a9b43eba406a0c3e4",
+        "gitBlob": "bba88dc040c1bfc3f985d254498613b7022a00c6",
+        "mode": "100644"
+      },
+      "companion": {
+        "bytes": 213014,
+        "sha256": "62b284f1c6d9b84b9b98c18847bd3d05c7e45d7f8ba530bb3d37822dc3aa1721",
+        "gitBlob": "5717997a9793d9df6932150cc7bfbb668cc54281",
+        "mode": "100644"
+      },
+      "applicationInstalledRelativePath": "Dependencies/Hanlin/AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "applicationTrackedSourceKey": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "companionSourceKey": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "companionEvidence": "PAIRED_SOURCE_BEFORE_AFTER_ROW",
+      "relation": "EXACT_ORIGINAL_VALIDATOR_RELOCATED_IN_COMPANION_SHARED_SOURCE",
+      "applicationPhysicalMode": 420,
+      "companionCompilerCustodyClaimed": "REQUIRES_ACTUAL_PAIRED_SNAPSHOT"
+    }
+  },
+  "additionalCompanionProductionWitness": {
+    "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppAssistantToolRuntime.swift",
+    "before": {
+      "bytes": 10419,
+      "sha256": "cb4a6ecf79ab1e81c03fba9afe10ec30e34728ac48211e82c3b4636087d87fc5",
+      "gitBlob": "acd0495840cf9ca31e05328c92cb2b2cb6a9988e"
+    },
+    "after": {
+      "bytes": 7319,
+      "sha256": "7359d507bb7d2f211da8f95a1cc72726f45fa9f595443ce7120d50596ee26334",
+      "gitBlob": "64533f81f8fb24d4b273eb8860852defb0f20661"
+    },
+    "mode": "100644",
+    "companionEvidence": "PAIRED_SOURCE_BEFORE_AFTER_ROW",
+    "miniTargetMembership": "NOT_A_MINI_SOURCE_MEMBER",
+    "AIHostMeaning": "Existing AI target entry forwards once to the exact original validator now in its shared source; four executor bodies remain whole.",
+    "applicationOriginal": {
+      "bytes": 10419,
+      "sha256": "cb4a6ecf79ab1e81c03fba9afe10ec30e34728ac48211e82c3b4636087d87fc5",
+      "gitBlob": "acd0495840cf9ca31e05328c92cb2b2cb6a9988e"
+    },
+    "applicationSourceMutation": false
+  },
+  "declaredMiniClosureReplacement": {
+    "before": {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "mode": "100644",
+      "gitBlob": "bba88dc040c1bfc3f985d254498613b7022a00c6",
+      "bytes": 209116,
+      "comparison": "UNCHANGED_COMPLETE_PRIMARY_COMPARE"
+    },
+    "after": {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "mode": "100644",
+      "gitBlob": "5717997a9793d9df6932150cc7bfbb668cc54281",
+      "bytes": 213014,
+      "comparison": "EXACT_SHARED_VALIDATOR_RELOCATION_SUCCESSOR"
+    }
+  },
+  "sourceBehaviorProof": {
+    "originalValidator": {
+      "bytes": 2725,
+      "sha256": "6597539eb24ca6f17fc28c6b6d48e84c27441d2430ddcd3a27de4dfb8c02b32c",
+      "gitBlob": "338337975c61581989709f7c7cac55be557f9e8a"
+    },
+    "originalError": {
+      "bytes": 712,
+      "sha256": "b5767ea2d385923f1ce881b88a38cadfe65a4dffb1f6594b6a61c17008e63aa3",
+      "gitBlob": "3c88e0d8c8b1767f9254e9a31e5c463c9c662b68"
+    },
+    "unchangedExecutors": [
+      {
+        "name": "execute",
+        "bytes": 328,
+        "sha256": "29e5f17f94b04172e0363201d614e33cc53b50bc7123697c5a107da837f1d71e",
+        "gitBlob": "c076972123113cb4095510ecdb4d480045b3d499",
+        "wholeUnchanged": true
+      },
+      {
+        "name": "executeAdmitted",
+        "bytes": 1498,
+        "sha256": "0a6a05814ea921e9a76896e44dd75ea83f54fcedda78c9a2eb9c5ae0f07a8f66",
+        "gitBlob": "83982e415db7c2c36c392760bfada8f9b2562b20",
+        "wholeUnchanged": true
+      },
+      {
+        "name": "executeNativeScript",
+        "bytes": 2525,
+        "sha256": "9485016c8a04d3629f69a0bbfd0d10c964a36a8d6206076a9f82f0a7ce6fe9d6",
+        "gitBlob": "1633a1aea7c5dd73d8e49cdeaafd8ca6ce695be9",
+        "wholeUnchanged": true
+      },
+      {
+        "name": "executeExpo",
+        "bytes": 1934,
+        "sha256": "639bf3d119933ae02a165631b225149497b216c728a36d134e35cf663d827294",
+        "gitBlob": "e11740aacb4e06a7b5706fab043896a97faf224c",
+        "wholeUnchanged": true
+      }
+    ],
+    "wholeExtractionInverse": "dc1ead80c6e260d1e8325e904d56484c3e4a9c7a",
+    "sourceProof": "e7d11e10637cdac120bbb2cc53f514a1bf1f3d5a",
+    "independentPeer": "3bb2a5fcbe527b41d2d728761325f08a99fcd31e"
+  },
+  "preserved": {
+    "original51Payloads": true,
+    "originalDeclaredMiniRows": 2201,
+    "unchangedDeclaredMiniRows": 2200,
+    "receiverRows": 18,
+    "unchangedReceiverRows": 17,
+    "all18ApplicationRowsUnchanged": true,
+    "pairedPhysicalRows": 16,
+    "companionPrimaryOnlyRows": 2,
+    "sharedSDKRowsUnchanged": 1025,
+    "nativeInputsUnchanged": 16,
+    "HostSelectorsUnchanged": 69,
+    "unmodifiedFivePlatformRowsUnchanged": 384,
+    "unmodifiedFivePinsUnchanged": 6,
+    "companionRemotePinsUnchanged": 41,
+    "originalApplicationCandidatePinsUnchanged": 78,
+    "manifestOrResourceChanges": 0,
+    "allOriginalPairedMethodsAndDeadlinesUnchanged": true,
+    "processCumulativeLimit": 2048,
+    "processUnclosedLimit": 512
+  },
+  "allowedScopes": [
+    "MINIAPPS_BRIDGE_SCHEMA_V1",
+    "MINIAPP_AUTHORING_TRANSFER_ORIGINAL",
+    "UNCHANGED_NATIVESCRIPT_AND_SCRIPTWIDGET_INTERFACES",
+    "ORIGINAL_REMOTE_COMPACT_AGENT_CONFIGURATION"
+  ],
+  "disallowedClaims": [
+    "FULL_1025_SOURCE_EQUALITY",
+    "IDENTICAL_COMPILED_SDK_OR_ABI",
+    "APPLICATION_LOCAL_LLM_EXECUTION",
+    "APPLICATION_AGENT_PRESET_OR_AGENTSESSION_BEHAVIOR",
+    "GENUINE_APPLICATION_DEPENDENCY_RESOLUTION",
+    "COMPANION_BUILD_OR_CROSS_APP_RUNTIME_ACCEPTANCE"
+  ],
+  "physicalAdmission": "Require exact final commit/tree and one-Boolean active specification. Preserve the original18 Application/16 paired+2 primary-only roles; replace only the companion Platform row as declared and require both production rows in actual paired before/after snapshots and sourceCensus.sharedAssistantSourceDifference. Require the unchanged diagnostic difference and actual original-five reuse. Never treat source equivalence as a product or runtime pass.",
+  "literalPredecessorFailure": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "runID": "46417764890",
+    "runAttempt": "1",
+    "jobID": 141844736902,
+    "artifactID": 15379873820,
+    "artifactBytes": 243800365,
+    "artifactSHA256": "5dd789ce145541622e758b3a39259b161952f8fa597686d81e663ee434c55fa0",
+    "overall": "FAIL",
+    "miniBuild": "EXECUTED_FAIL",
+    "aiBuild": "NOT_RUN",
+    "pairedUI": "NOT_RUN",
+    "preparation": "PASS_CURRENT_PREPARATION_REUSE",
+    "focusedFive": "REUSED_VERIFIED_UNMODIFIED_FIVE_PASS",
+    "focusedTestsExecutedHere": 0
+  },
+  "pureAdmissionChecks": {
+    "path": "validation-qualification.json",
+    "bytes": 3626,
+    "sha256": "1a47cea8b5b3d87427582c3d585a7d862847727c762882abe0d48ef7124f92af",
+    "gitBlob": "12ca968469437f6807d0896b1852d0cf80f4a414"
+  },
+  "runtime": {
+    "newCompanionCompile": null,
+    "newCompanionProduct": null,
+    "newPairedUI": null,
+    "applicationProduct": null,
+    "handlerMethod": null
+  }
+}

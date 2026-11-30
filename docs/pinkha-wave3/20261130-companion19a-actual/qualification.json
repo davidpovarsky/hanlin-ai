@@ -1,0 +1,771 @@
+{
+  "schema": "hanlin-companion-19a-original-outcome-qualification-v1",
+  "status": "QUALIFIED_ORIGINAL_FAIL_NO_COMPANION_PRODUCT",
+  "source": {
+    "commit": "19a2914573ae281f2cb41510abd78e4543d63734",
+    "companionPredecessor": {
+      "commit": "4f1be30b4ee52e1d7836eea87464cf082382a4bf",
+      "currentLifetimeCommit": "025bb01c6fc83bb62616999e59525dc0285600ab",
+      "currentLifetimeTree": "ddc740836d521f146904c625d6fb13c484cacbe6",
+      "failedLifetimeTree": "5a61e90a0f796bdf689f38d9bc2aaa117ab899fd",
+      "failedPreparationCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+      "failedPreparationTree": "a9a6dcd11a25e09175d1b3592abbf0b46eee50d0",
+      "failedRegressionCommit": "956f499481e97c292242e9ecd103ef8d239985ed",
+      "failedRegressionTree": "e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69",
+      "failedSDKAdmissionCommit": "e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815",
+      "failedSDKAdmissionTree": "48cfcd2cdde3ffae06b6197e08e22c85b626c589",
+      "familyPredecessor": {
+        "commit": "aa992d9685af97c45ab15891eed3f6ea3d17293a",
+        "currentLifetimeCommit": "025bb01c6fc83bb62616999e59525dc0285600ab",
+        "currentLifetimeTree": "ddc740836d521f146904c625d6fb13c484cacbe6",
+        "failedLifetimeTree": "5a61e90a0f796bdf689f38d9bc2aaa117ab899fd",
+        "failedPreparationCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+        "failedPreparationTree": "a9a6dcd11a25e09175d1b3592abbf0b46eee50d0",
+        "failedRegressionCommit": "956f499481e97c292242e9ecd103ef8d239985ed",
+        "failedRegressionTree": "e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69",
+        "failedSDKAdmissionCommit": "e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815",
+        "failedSDKAdmissionTree": "48cfcd2cdde3ffae06b6197e08e22c85b626c589",
+        "fixturePredecessor": {
+          "commit": "63bc8aa918cae7bf3ec0b6d2e6a868564afe39e5",
+          "currentLifetimeCommit": "025bb01c6fc83bb62616999e59525dc0285600ab",
+          "currentLifetimeTree": "ddc740836d521f146904c625d6fb13c484cacbe6",
+          "failedLifetimeTree": "5a61e90a0f796bdf689f38d9bc2aaa117ab899fd",
+          "failedPreparationCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+          "failedPreparationTree": "a9a6dcd11a25e09175d1b3592abbf0b46eee50d0",
+          "failedRegressionCommit": "956f499481e97c292242e9ecd103ef8d239985ed",
+          "failedRegressionTree": "e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69",
+          "failedSDKAdmissionCommit": "e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815",
+          "failedSDKAdmissionTree": "48cfcd2cdde3ffae06b6197e08e22c85b626c589",
+          "parent": "b77a1aad9e32be4449095cd1cdda1be586db2792",
+          "pr23Commit": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+          "pr23Tree": "52fe4d00ff7dec5fe538d79630a72828eaf97053",
+          "preparationPredecessor": {
+            "commit": "b77a1aad9e32be4449095cd1cdda1be586db2792",
+            "currentLifetimeCommit": "025bb01c6fc83bb62616999e59525dc0285600ab",
+            "currentLifetimeTree": "ddc740836d521f146904c625d6fb13c484cacbe6",
+            "failedLifetimeTree": "5a61e90a0f796bdf689f38d9bc2aaa117ab899fd",
+            "failedPreparationCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+            "failedPreparationTree": "a9a6dcd11a25e09175d1b3592abbf0b46eee50d0",
+            "failedRegressionCommit": "956f499481e97c292242e9ecd103ef8d239985ed",
+            "failedRegressionTree": "e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69",
+            "failedSDKAdmissionCommit": "e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815",
+            "failedSDKAdmissionTree": "48cfcd2cdde3ffae06b6197e08e22c85b626c589",
+            "parent": "5fa883b7437fb05fbea843b26322c1a37872fa89",
+            "pr23Commit": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+            "pr23Tree": "52fe4d00ff7dec5fe538d79630a72828eaf97053",
+            "previousRouteCommit": "012f11647d6a3d67cbeefdfc0f40a2d9357a0407",
+            "previousRouteTree": "412c4f2f17f23b0d1a2e943d916f83c622129311",
+            "schemaRouteCommit": "927d3f77c7844a2d0ab822ca9607d927c59bda23",
+            "schemaRouteTree": "83cae3d07bcabbeccd8849fa560fde8a4223e95b",
+            "shippingCommit": "0bc7c8add68c3ba2781672f881ddea74f3738416",
+            "shippingParents": [
+              "1cc4ec3d8035798de15473251f1b867430864efe",
+              "b9992972a5d384db299da53a20eb2d52c0608b16"
+            ],
+            "shippingTree": "f079283567bae65834a9dd4a23c0dab99b7511bb",
+            "sourceBaseCommit": "e1d649ead2b081b8051b547822c79fa0d7acc770",
+            "sourceBaseParents": [
+              "025bb01c6fc83bb62616999e59525dc0285600ab",
+              "c1f3941f96b20a465b43a5e24b9ac75be2506e6e"
+            ],
+            "sourceBaseTree": "746ec347c93030f95ed43920cb274d03f1343e28",
+            "tree": "4f32a07302df67c486b2316678a04569c8da615a"
+          },
+          "previousRouteCommit": "012f11647d6a3d67cbeefdfc0f40a2d9357a0407",
+          "previousRouteTree": "412c4f2f17f23b0d1a2e943d916f83c622129311",
+          "schemaRouteCommit": "927d3f77c7844a2d0ab822ca9607d927c59bda23",
+          "schemaRouteTree": "83cae3d07bcabbeccd8849fa560fde8a4223e95b",
+          "shippingCommit": "0bc7c8add68c3ba2781672f881ddea74f3738416",
+          "shippingParents": [
+            "1cc4ec3d8035798de15473251f1b867430864efe",
+            "b9992972a5d384db299da53a20eb2d52c0608b16"
+          ],
+          "shippingTree": "f079283567bae65834a9dd4a23c0dab99b7511bb",
+          "sourceBaseCommit": "e1d649ead2b081b8051b547822c79fa0d7acc770",
+          "sourceBaseParents": [
+            "025bb01c6fc83bb62616999e59525dc0285600ab",
+            "c1f3941f96b20a465b43a5e24b9ac75be2506e6e"
+          ],
+          "sourceBaseTree": "746ec347c93030f95ed43920cb274d03f1343e28",
+          "tree": "b75653d21286bcaa4c854927894b1fc69945f0c7"
+        },
+        "parent": "63bc8aa918cae7bf3ec0b6d2e6a868564afe39e5",
+        "pr23Commit": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+        "pr23Tree": "52fe4d00ff7dec5fe538d79630a72828eaf97053",
+        "preparationPredecessor": {
+          "commit": "b77a1aad9e32be4449095cd1cdda1be586db2792",
+          "currentLifetimeCommit": "025bb01c6fc83bb62616999e59525dc0285600ab",
+          "currentLifetimeTree": "ddc740836d521f146904c625d6fb13c484cacbe6",
+          "failedLifetimeTree": "5a61e90a0f796bdf689f38d9bc2aaa117ab899fd",
+          "failedPreparationCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+          "failedPreparationTree": "a9a6dcd11a25e09175d1b3592abbf0b46eee50d0",
+          "failedRegressionCommit": "956f499481e97c292242e9ecd103ef8d239985ed",
+          "failedRegressionTree": "e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69",
+          "failedSDKAdmissionCommit": "e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815",
+          "failedSDKAdmissionTree": "48cfcd2cdde3ffae06b6197e08e22c85b626c589",
+          "parent": "5fa883b7437fb05fbea843b26322c1a37872fa89",
+          "pr23Commit": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+          "pr23Tree": "52fe4d00ff7dec5fe538d79630a72828eaf97053",
+          "previousRouteCommit": "012f11647d6a3d67cbeefdfc0f40a2d9357a0407",
+          "previousRouteTree": "412c4f2f17f23b0d1a2e943d916f83c622129311",
+          "schemaRouteCommit": "927d3f77c7844a2d0ab822ca9607d927c59bda23",
+          "schemaRouteTree": "83cae3d07bcabbeccd8849fa560fde8a4223e95b",
+          "shippingCommit": "0bc7c8add68c3ba2781672f881ddea74f3738416",
+          "shippingParents": [
+            "1cc4ec3d8035798de15473251f1b867430864efe",
+            "b9992972a5d384db299da53a20eb2d52c0608b16"
+          ],
+          "shippingTree": "f079283567bae65834a9dd4a23c0dab99b7511bb",
+          "sourceBaseCommit": "e1d649ead2b081b8051b547822c79fa0d7acc770",
+          "sourceBaseParents": [
+            "025bb01c6fc83bb62616999e59525dc0285600ab",
+            "c1f3941f96b20a465b43a5e24b9ac75be2506e6e"
+          ],
+          "sourceBaseTree": "746ec347c93030f95ed43920cb274d03f1343e28",
+          "tree": "4f32a07302df67c486b2316678a04569c8da615a"
+        },
+        "previousRouteCommit": "012f11647d6a3d67cbeefdfc0f40a2d9357a0407",
+        "previousRouteTree": "412c4f2f17f23b0d1a2e943d916f83c622129311",
+        "schemaRouteCommit": "927d3f77c7844a2d0ab822ca9607d927c59bda23",
+        "schemaRouteTree": "83cae3d07bcabbeccd8849fa560fde8a4223e95b",
+        "shippingCommit": "0bc7c8add68c3ba2781672f881ddea74f3738416",
+        "shippingParents": [
+          "1cc4ec3d8035798de15473251f1b867430864efe",
+          "b9992972a5d384db299da53a20eb2d52c0608b16"
+        ],
+        "shippingTree": "f079283567bae65834a9dd4a23c0dab99b7511bb",
+        "sourceBaseCommit": "e1d649ead2b081b8051b547822c79fa0d7acc770",
+        "sourceBaseParents": [
+          "025bb01c6fc83bb62616999e59525dc0285600ab",
+          "c1f3941f96b20a465b43a5e24b9ac75be2506e6e"
+        ],
+        "sourceBaseTree": "746ec347c93030f95ed43920cb274d03f1343e28",
+        "tree": "de81f1ca3f00653607129fdce34175b1f85f4275"
+      },
+      "fixturePredecessor": {
+        "commit": "63bc8aa918cae7bf3ec0b6d2e6a868564afe39e5",
+        "currentLifetimeCommit": "025bb01c6fc83bb62616999e59525dc0285600ab",
+        "currentLifetimeTree": "ddc740836d521f146904c625d6fb13c484cacbe6",
+        "failedLifetimeTree": "5a61e90a0f796bdf689f38d9bc2aaa117ab899fd",
+        "failedPreparationCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+        "failedPreparationTree": "a9a6dcd11a25e09175d1b3592abbf0b46eee50d0",
+        "failedRegressionCommit": "956f499481e97c292242e9ecd103ef8d239985ed",
+        "failedRegressionTree": "e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69",
+        "failedSDKAdmissionCommit": "e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815",
+        "failedSDKAdmissionTree": "48cfcd2cdde3ffae06b6197e08e22c85b626c589",
+        "parent": "b77a1aad9e32be4449095cd1cdda1be586db2792",
+        "pr23Commit": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+        "pr23Tree": "52fe4d00ff7dec5fe538d79630a72828eaf97053",
+        "preparationPredecessor": {
+          "commit": "b77a1aad9e32be4449095cd1cdda1be586db2792",
+          "currentLifetimeCommit": "025bb01c6fc83bb62616999e59525dc0285600ab",
+          "currentLifetimeTree": "ddc740836d521f146904c625d6fb13c484cacbe6",
+          "failedLifetimeTree": "5a61e90a0f796bdf689f38d9bc2aaa117ab899fd",
+          "failedPreparationCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+          "failedPreparationTree": "a9a6dcd11a25e09175d1b3592abbf0b46eee50d0",
+          "failedRegressionCommit": "956f499481e97c292242e9ecd103ef8d239985ed",
+          "failedRegressionTree": "e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69",
+          "failedSDKAdmissionCommit": "e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815",
+          "failedSDKAdmissionTree": "48cfcd2cdde3ffae06b6197e08e22c85b626c589",
+          "parent": "5fa883b7437fb05fbea843b26322c1a37872fa89",
+          "pr23Commit": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+          "pr23Tree": "52fe4d00ff7dec5fe538d79630a72828eaf97053",
+          "previousRouteCommit": "012f11647d6a3d67cbeefdfc0f40a2d9357a0407",
+          "previousRouteTree": "412c4f2f17f23b0d1a2e943d916f83c622129311",
+          "schemaRouteCommit": "927d3f77c7844a2d0ab822ca9607d927c59bda23",
+          "schemaRouteTree": "83cae3d07bcabbeccd8849fa560fde8a4223e95b",
+          "shippingCommit": "0bc7c8add68c3ba2781672f881ddea74f3738416",
+          "shippingParents": [
+            "1cc4ec3d8035798de15473251f1b867430864efe",
+            "b9992972a5d384db299da53a20eb2d52c0608b16"
+          ],
+          "shippingTree": "f079283567bae65834a9dd4a23c0dab99b7511bb",
+          "sourceBaseCommit": "e1d649ead2b081b8051b547822c79fa0d7acc770",
+          "sourceBaseParents": [
+            "025bb01c6fc83bb62616999e59525dc0285600ab",
+            "c1f3941f96b20a465b43a5e24b9ac75be2506e6e"
+          ],
+          "sourceBaseTree": "746ec347c93030f95ed43920cb274d03f1343e28",
+          "tree": "4f32a07302df67c486b2316678a04569c8da615a"
+        },
+        "previousRouteCommit": "012f11647d6a3d67cbeefdfc0f40a2d9357a0407",
+        "previousRouteTree": "412c4f2f17f23b0d1a2e943d916f83c622129311",
+        "schemaRouteCommit": "927d3f77c7844a2d0ab822ca9607d927c59bda23",
+        "schemaRouteTree": "83cae3d07bcabbeccd8849fa560fde8a4223e95b",
+        "shippingCommit": "0bc7c8add68c3ba2781672f881ddea74f3738416",
+        "shippingParents": [
+          "1cc4ec3d8035798de15473251f1b867430864efe",
+          "b9992972a5d384db299da53a20eb2d52c0608b16"
+        ],
+        "shippingTree": "f079283567bae65834a9dd4a23c0dab99b7511bb",
+        "sourceBaseCommit": "e1d649ead2b081b8051b547822c79fa0d7acc770",
+        "sourceBaseParents": [
+          "025bb01c6fc83bb62616999e59525dc0285600ab",
+          "c1f3941f96b20a465b43a5e24b9ac75be2506e6e"
+        ],
+        "sourceBaseTree": "746ec347c93030f95ed43920cb274d03f1343e28",
+        "tree": "b75653d21286bcaa4c854927894b1fc69945f0c7"
+      },
+      "parent": "aa992d9685af97c45ab15891eed3f6ea3d17293a",
+      "pr23Commit": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+      "pr23Tree": "52fe4d00ff7dec5fe538d79630a72828eaf97053",
+      "preparationPredecessor": {
+        "commit": "b77a1aad9e32be4449095cd1cdda1be586db2792",
+        "currentLifetimeCommit": "025bb01c6fc83bb62616999e59525dc0285600ab",
+        "currentLifetimeTree": "ddc740836d521f146904c625d6fb13c484cacbe6",
+        "failedLifetimeTree": "5a61e90a0f796bdf689f38d9bc2aaa117ab899fd",
+        "failedPreparationCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+        "failedPreparationTree": "a9a6dcd11a25e09175d1b3592abbf0b46eee50d0",
+        "failedRegressionCommit": "956f499481e97c292242e9ecd103ef8d239985ed",
+        "failedRegressionTree": "e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69",
+        "failedSDKAdmissionCommit": "e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815",
+        "failedSDKAdmissionTree": "48cfcd2cdde3ffae06b6197e08e22c85b626c589",
+        "parent": "5fa883b7437fb05fbea843b26322c1a37872fa89",
+        "pr23Commit": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+        "pr23Tree": "52fe4d00ff7dec5fe538d79630a72828eaf97053",
+        "previousRouteCommit": "012f11647d6a3d67cbeefdfc0f40a2d9357a0407",
+        "previousRouteTree": "412c4f2f17f23b0d1a2e943d916f83c622129311",
+        "schemaRouteCommit": "927d3f77c7844a2d0ab822ca9607d927c59bda23",
+        "schemaRouteTree": "83cae3d07bcabbeccd8849fa560fde8a4223e95b",
+        "shippingCommit": "0bc7c8add68c3ba2781672f881ddea74f3738416",
+        "shippingParents": [
+          "1cc4ec3d8035798de15473251f1b867430864efe",
+          "b9992972a5d384db299da53a20eb2d52c0608b16"
+        ],
+        "shippingTree": "f079283567bae65834a9dd4a23c0dab99b7511bb",
+        "sourceBaseCommit": "e1d649ead2b081b8051b547822c79fa0d7acc770",
+        "sourceBaseParents": [
+          "025bb01c6fc83bb62616999e59525dc0285600ab",
+          "c1f3941f96b20a465b43a5e24b9ac75be2506e6e"
+        ],
+        "sourceBaseTree": "746ec347c93030f95ed43920cb274d03f1343e28",
+        "tree": "4f32a07302df67c486b2316678a04569c8da615a"
+      },
+      "previousRouteCommit": "012f11647d6a3d67cbeefdfc0f40a2d9357a0407",
+      "previousRouteTree": "412c4f2f17f23b0d1a2e943d916f83c622129311",
+      "schemaRouteCommit": "927d3f77c7844a2d0ab822ca9607d927c59bda23",
+      "schemaRouteTree": "83cae3d07bcabbeccd8849fa560fde8a4223e95b",
+      "shippingCommit": "0bc7c8add68c3ba2781672f881ddea74f3738416",
+      "shippingParents": [
+        "1cc4ec3d8035798de15473251f1b867430864efe",
+        "b9992972a5d384db299da53a20eb2d52c0608b16"
+      ],
+      "shippingTree": "f079283567bae65834a9dd4a23c0dab99b7511bb",
+      "sourceBaseCommit": "e1d649ead2b081b8051b547822c79fa0d7acc770",
+      "sourceBaseParents": [
+        "025bb01c6fc83bb62616999e59525dc0285600ab",
+        "c1f3941f96b20a465b43a5e24b9ac75be2506e6e"
+      ],
+      "sourceBaseTree": "746ec347c93030f95ed43920cb274d03f1343e28",
+      "tree": "f687db1e43d11a1fcdbff7a527b7c4ee0e8f30cf"
+    },
+    "currentLifetimeCommit": "025bb01c6fc83bb62616999e59525dc0285600ab",
+    "currentLifetimeTree": "ddc740836d521f146904c625d6fb13c484cacbe6",
+    "failedLifetimeTree": "5a61e90a0f796bdf689f38d9bc2aaa117ab899fd",
+    "failedPreparationCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+    "failedPreparationTree": "a9a6dcd11a25e09175d1b3592abbf0b46eee50d0",
+    "failedRegressionCommit": "956f499481e97c292242e9ecd103ef8d239985ed",
+    "failedRegressionTree": "e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69",
+    "failedSDKAdmissionCommit": "e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815",
+    "failedSDKAdmissionTree": "48cfcd2cdde3ffae06b6197e08e22c85b626c589",
+    "familyPredecessor": {
+      "commit": "aa992d9685af97c45ab15891eed3f6ea3d17293a",
+      "currentLifetimeCommit": "025bb01c6fc83bb62616999e59525dc0285600ab",
+      "currentLifetimeTree": "ddc740836d521f146904c625d6fb13c484cacbe6",
+      "failedLifetimeTree": "5a61e90a0f796bdf689f38d9bc2aaa117ab899fd",
+      "failedPreparationCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+      "failedPreparationTree": "a9a6dcd11a25e09175d1b3592abbf0b46eee50d0",
+      "failedRegressionCommit": "956f499481e97c292242e9ecd103ef8d239985ed",
+      "failedRegressionTree": "e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69",
+      "failedSDKAdmissionCommit": "e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815",
+      "failedSDKAdmissionTree": "48cfcd2cdde3ffae06b6197e08e22c85b626c589",
+      "fixturePredecessor": {
+        "commit": "63bc8aa918cae7bf3ec0b6d2e6a868564afe39e5",
+        "currentLifetimeCommit": "025bb01c6fc83bb62616999e59525dc0285600ab",
+        "currentLifetimeTree": "ddc740836d521f146904c625d6fb13c484cacbe6",
+        "failedLifetimeTree": "5a61e90a0f796bdf689f38d9bc2aaa117ab899fd",
+        "failedPreparationCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+        "failedPreparationTree": "a9a6dcd11a25e09175d1b3592abbf0b46eee50d0",
+        "failedRegressionCommit": "956f499481e97c292242e9ecd103ef8d239985ed",
+        "failedRegressionTree": "e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69",
+        "failedSDKAdmissionCommit": "e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815",
+        "failedSDKAdmissionTree": "48cfcd2cdde3ffae06b6197e08e22c85b626c589",
+        "parent": "b77a1aad9e32be4449095cd1cdda1be586db2792",
+        "pr23Commit": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+        "pr23Tree": "52fe4d00ff7dec5fe538d79630a72828eaf97053",
+        "preparationPredecessor": {
+          "commit": "b77a1aad9e32be4449095cd1cdda1be586db2792",
+          "currentLifetimeCommit": "025bb01c6fc83bb62616999e59525dc0285600ab",
+          "currentLifetimeTree": "ddc740836d521f146904c625d6fb13c484cacbe6",
+          "failedLifetimeTree": "5a61e90a0f796bdf689f38d9bc2aaa117ab899fd",
+          "failedPreparationCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+          "failedPreparationTree": "a9a6dcd11a25e09175d1b3592abbf0b46eee50d0",
+          "failedRegressionCommit": "956f499481e97c292242e9ecd103ef8d239985ed",
+          "failedRegressionTree": "e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69",
+          "failedSDKAdmissionCommit": "e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815",
+          "failedSDKAdmissionTree": "48cfcd2cdde3ffae06b6197e08e22c85b626c589",
+          "parent": "5fa883b7437fb05fbea843b26322c1a37872fa89",
+          "pr23Commit": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+          "pr23Tree": "52fe4d00ff7dec5fe538d79630a72828eaf97053",
+          "previousRouteCommit": "012f11647d6a3d67cbeefdfc0f40a2d9357a0407",
+          "previousRouteTree": "412c4f2f17f23b0d1a2e943d916f83c622129311",
+          "schemaRouteCommit": "927d3f77c7844a2d0ab822ca9607d927c59bda23",
+          "schemaRouteTree": "83cae3d07bcabbeccd8849fa560fde8a4223e95b",
+          "shippingCommit": "0bc7c8add68c3ba2781672f881ddea74f3738416",
+          "shippingParents": [
+            "1cc4ec3d8035798de15473251f1b867430864efe",
+            "b9992972a5d384db299da53a20eb2d52c0608b16"
+          ],
+          "shippingTree": "f079283567bae65834a9dd4a23c0dab99b7511bb",
+          "sourceBaseCommit": "e1d649ead2b081b8051b547822c79fa0d7acc770",
+          "sourceBaseParents": [
+            "025bb01c6fc83bb62616999e59525dc0285600ab",
+            "c1f3941f96b20a465b43a5e24b9ac75be2506e6e"
+          ],
+          "sourceBaseTree": "746ec347c93030f95ed43920cb274d03f1343e28",
+          "tree": "4f32a07302df67c486b2316678a04569c8da615a"
+        },
+        "previousRouteCommit": "012f11647d6a3d67cbeefdfc0f40a2d9357a0407",
+        "previousRouteTree": "412c4f2f17f23b0d1a2e943d916f83c622129311",
+        "schemaRouteCommit": "927d3f77c7844a2d0ab822ca9607d927c59bda23",
+        "schemaRouteTree": "83cae3d07bcabbeccd8849fa560fde8a4223e95b",
+        "shippingCommit": "0bc7c8add68c3ba2781672f881ddea74f3738416",
+        "shippingParents": [
+          "1cc4ec3d8035798de15473251f1b867430864efe",
+          "b9992972a5d384db299da53a20eb2d52c0608b16"
+        ],
+        "shippingTree": "f079283567bae65834a9dd4a23c0dab99b7511bb",
+        "sourceBaseCommit": "e1d649ead2b081b8051b547822c79fa0d7acc770",
+        "sourceBaseParents": [
+          "025bb01c6fc83bb62616999e59525dc0285600ab",
+          "c1f3941f96b20a465b43a5e24b9ac75be2506e6e"
+        ],
+        "sourceBaseTree": "746ec347c93030f95ed43920cb274d03f1343e28",
+        "tree": "b75653d21286bcaa4c854927894b1fc69945f0c7"
+      },
+      "parent": "63bc8aa918cae7bf3ec0b6d2e6a868564afe39e5",
+      "pr23Commit": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+      "pr23Tree": "52fe4d00ff7dec5fe538d79630a72828eaf97053",
+      "preparationPredecessor": {
+        "commit": "b77a1aad9e32be4449095cd1cdda1be586db2792",
+        "currentLifetimeCommit": "025bb01c6fc83bb62616999e59525dc0285600ab",
+        "currentLifetimeTree": "ddc740836d521f146904c625d6fb13c484cacbe6",
+        "failedLifetimeTree": "5a61e90a0f796bdf689f38d9bc2aaa117ab899fd",
+        "failedPreparationCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+        "failedPreparationTree": "a9a6dcd11a25e09175d1b3592abbf0b46eee50d0",
+        "failedRegressionCommit": "956f499481e97c292242e9ecd103ef8d239985ed",
+        "failedRegressionTree": "e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69",
+        "failedSDKAdmissionCommit": "e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815",
+        "failedSDKAdmissionTree": "48cfcd2cdde3ffae06b6197e08e22c85b626c589",
+        "parent": "5fa883b7437fb05fbea843b26322c1a37872fa89",
+        "pr23Commit": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+        "pr23Tree": "52fe4d00ff7dec5fe538d79630a72828eaf97053",
+        "previousRouteCommit": "012f11647d6a3d67cbeefdfc0f40a2d9357a0407",
+        "previousRouteTree": "412c4f2f17f23b0d1a2e943d916f83c622129311",
+        "schemaRouteCommit": "927d3f77c7844a2d0ab822ca9607d927c59bda23",
+        "schemaRouteTree": "83cae3d07bcabbeccd8849fa560fde8a4223e95b",
+        "shippingCommit": "0bc7c8add68c3ba2781672f881ddea74f3738416",
+        "shippingParents": [
+          "1cc4ec3d8035798de15473251f1b867430864efe",
+          "b9992972a5d384db299da53a20eb2d52c0608b16"
+        ],
+        "shippingTree": "f079283567bae65834a9dd4a23c0dab99b7511bb",
+        "sourceBaseCommit": "e1d649ead2b081b8051b547822c79fa0d7acc770",
+        "sourceBaseParents": [
+          "025bb01c6fc83bb62616999e59525dc0285600ab",
+          "c1f3941f96b20a465b43a5e24b9ac75be2506e6e"
+        ],
+        "sourceBaseTree": "746ec347c93030f95ed43920cb274d03f1343e28",
+        "tree": "4f32a07302df67c486b2316678a04569c8da615a"
+      },
+      "previousRouteCommit": "012f11647d6a3d67cbeefdfc0f40a2d9357a0407",
+      "previousRouteTree": "412c4f2f17f23b0d1a2e943d916f83c622129311",
+      "schemaRouteCommit": "927d3f77c7844a2d0ab822ca9607d927c59bda23",
+      "schemaRouteTree": "83cae3d07bcabbeccd8849fa560fde8a4223e95b",
+      "shippingCommit": "0bc7c8add68c3ba2781672f881ddea74f3738416",
+      "shippingParents": [
+        "1cc4ec3d8035798de15473251f1b867430864efe",
+        "b9992972a5d384db299da53a20eb2d52c0608b16"
+      ],
+      "shippingTree": "f079283567bae65834a9dd4a23c0dab99b7511bb",
+      "sourceBaseCommit": "e1d649ead2b081b8051b547822c79fa0d7acc770",
+      "sourceBaseParents": [
+        "025bb01c6fc83bb62616999e59525dc0285600ab",
+        "c1f3941f96b20a465b43a5e24b9ac75be2506e6e"
+      ],
+      "sourceBaseTree": "746ec347c93030f95ed43920cb274d03f1343e28",
+      "tree": "de81f1ca3f00653607129fdce34175b1f85f4275"
+    },
+    "fixturePredecessor": {
+      "commit": "63bc8aa918cae7bf3ec0b6d2e6a868564afe39e5",
+      "currentLifetimeCommit": "025bb01c6fc83bb62616999e59525dc0285600ab",
+      "currentLifetimeTree": "ddc740836d521f146904c625d6fb13c484cacbe6",
+      "failedLifetimeTree": "5a61e90a0f796bdf689f38d9bc2aaa117ab899fd",
+      "failedPreparationCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+      "failedPreparationTree": "a9a6dcd11a25e09175d1b3592abbf0b46eee50d0",
+      "failedRegressionCommit": "956f499481e97c292242e9ecd103ef8d239985ed",
+      "failedRegressionTree": "e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69",
+      "failedSDKAdmissionCommit": "e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815",
+      "failedSDKAdmissionTree": "48cfcd2cdde3ffae06b6197e08e22c85b626c589",
+      "parent": "b77a1aad9e32be4449095cd1cdda1be586db2792",
+      "pr23Commit": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+      "pr23Tree": "52fe4d00ff7dec5fe538d79630a72828eaf97053",
+      "preparationPredecessor": {
+        "commit": "b77a1aad9e32be4449095cd1cdda1be586db2792",
+        "currentLifetimeCommit": "025bb01c6fc83bb62616999e59525dc0285600ab",
+        "currentLifetimeTree": "ddc740836d521f146904c625d6fb13c484cacbe6",
+        "failedLifetimeTree": "5a61e90a0f796bdf689f38d9bc2aaa117ab899fd",
+        "failedPreparationCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+        "failedPreparationTree": "a9a6dcd11a25e09175d1b3592abbf0b46eee50d0",
+        "failedRegressionCommit": "956f499481e97c292242e9ecd103ef8d239985ed",
+        "failedRegressionTree": "e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69",
+        "failedSDKAdmissionCommit": "e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815",
+        "failedSDKAdmissionTree": "48cfcd2cdde3ffae06b6197e08e22c85b626c589",
+        "parent": "5fa883b7437fb05fbea843b26322c1a37872fa89",
+        "pr23Commit": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+        "pr23Tree": "52fe4d00ff7dec5fe538d79630a72828eaf97053",
+        "previousRouteCommit": "012f11647d6a3d67cbeefdfc0f40a2d9357a0407",
+        "previousRouteTree": "412c4f2f17f23b0d1a2e943d916f83c622129311",
+        "schemaRouteCommit": "927d3f77c7844a2d0ab822ca9607d927c59bda23",
+        "schemaRouteTree": "83cae3d07bcabbeccd8849fa560fde8a4223e95b",
+        "shippingCommit": "0bc7c8add68c3ba2781672f881ddea74f3738416",
+        "shippingParents": [
+          "1cc4ec3d8035798de15473251f1b867430864efe",
+          "b9992972a5d384db299da53a20eb2d52c0608b16"
+        ],
+        "shippingTree": "f079283567bae65834a9dd4a23c0dab99b7511bb",
+        "sourceBaseCommit": "e1d649ead2b081b8051b547822c79fa0d7acc770",
+        "sourceBaseParents": [
+          "025bb01c6fc83bb62616999e59525dc0285600ab",
+          "c1f3941f96b20a465b43a5e24b9ac75be2506e6e"
+        ],
+        "sourceBaseTree": "746ec347c93030f95ed43920cb274d03f1343e28",
+        "tree": "4f32a07302df67c486b2316678a04569c8da615a"
+      },
+      "previousRouteCommit": "012f11647d6a3d67cbeefdfc0f40a2d9357a0407",
+      "previousRouteTree": "412c4f2f17f23b0d1a2e943d916f83c622129311",
+      "schemaRouteCommit": "927d3f77c7844a2d0ab822ca9607d927c59bda23",
+      "schemaRouteTree": "83cae3d07bcabbeccd8849fa560fde8a4223e95b",
+      "shippingCommit": "0bc7c8add68c3ba2781672f881ddea74f3738416",
+      "shippingParents": [
+        "1cc4ec3d8035798de15473251f1b867430864efe",
+        "b9992972a5d384db299da53a20eb2d52c0608b16"
+      ],
+      "shippingTree": "f079283567bae65834a9dd4a23c0dab99b7511bb",
+      "sourceBaseCommit": "e1d649ead2b081b8051b547822c79fa0d7acc770",
+      "sourceBaseParents": [
+        "025bb01c6fc83bb62616999e59525dc0285600ab",
+        "c1f3941f96b20a465b43a5e24b9ac75be2506e6e"
+      ],
+      "sourceBaseTree": "746ec347c93030f95ed43920cb274d03f1343e28",
+      "tree": "b75653d21286bcaa4c854927894b1fc69945f0c7"
+    },
+    "parent": "4f1be30b4ee52e1d7836eea87464cf082382a4bf",
+    "pr23Commit": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+    "pr23Tree": "52fe4d00ff7dec5fe538d79630a72828eaf97053",
+    "preparationPredecessor": {
+      "commit": "b77a1aad9e32be4449095cd1cdda1be586db2792",
+      "currentLifetimeCommit": "025bb01c6fc83bb62616999e59525dc0285600ab",
+      "currentLifetimeTree": "ddc740836d521f146904c625d6fb13c484cacbe6",
+      "failedLifetimeTree": "5a61e90a0f796bdf689f38d9bc2aaa117ab899fd",
+      "failedPreparationCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+      "failedPreparationTree": "a9a6dcd11a25e09175d1b3592abbf0b46eee50d0",
+      "failedRegressionCommit": "956f499481e97c292242e9ecd103ef8d239985ed",
+      "failedRegressionTree": "e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69",
+      "failedSDKAdmissionCommit": "e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815",
+      "failedSDKAdmissionTree": "48cfcd2cdde3ffae06b6197e08e22c85b626c589",
+      "parent": "5fa883b7437fb05fbea843b26322c1a37872fa89",
+      "pr23Commit": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+      "pr23Tree": "52fe4d00ff7dec5fe538d79630a72828eaf97053",
+      "previousRouteCommit": "012f11647d6a3d67cbeefdfc0f40a2d9357a0407",
+      "previousRouteTree": "412c4f2f17f23b0d1a2e943d916f83c622129311",
+      "schemaRouteCommit": "927d3f77c7844a2d0ab822ca9607d927c59bda23",
+      "schemaRouteTree": "83cae3d07bcabbeccd8849fa560fde8a4223e95b",
+      "shippingCommit": "0bc7c8add68c3ba2781672f881ddea74f3738416",
+      "shippingParents": [
+        "1cc4ec3d8035798de15473251f1b867430864efe",
+        "b9992972a5d384db299da53a20eb2d52c0608b16"
+      ],
+      "shippingTree": "f079283567bae65834a9dd4a23c0dab99b7511bb",
+      "sourceBaseCommit": "e1d649ead2b081b8051b547822c79fa0d7acc770",
+      "sourceBaseParents": [
+        "025bb01c6fc83bb62616999e59525dc0285600ab",
+        "c1f3941f96b20a465b43a5e24b9ac75be2506e6e"
+      ],
+      "sourceBaseTree": "746ec347c93030f95ed43920cb274d03f1343e28",
+      "tree": "4f32a07302df67c486b2316678a04569c8da615a"
+    },
+    "previousRouteCommit": "012f11647d6a3d67cbeefdfc0f40a2d9357a0407",
+    "previousRouteTree": "412c4f2f17f23b0d1a2e943d916f83c622129311",
+    "schemaRouteCommit": "927d3f77c7844a2d0ab822ca9607d927c59bda23",
+    "schemaRouteTree": "83cae3d07bcabbeccd8849fa560fde8a4223e95b",
+    "shippingCommit": "0bc7c8add68c3ba2781672f881ddea74f3738416",
+    "shippingParents": [
+      "1cc4ec3d8035798de15473251f1b867430864efe",
+      "b9992972a5d384db299da53a20eb2d52c0608b16"
+    ],
+    "shippingTree": "f079283567bae65834a9dd4a23c0dab99b7511bb",
+    "sourceBaseCommit": "e1d649ead2b081b8051b547822c79fa0d7acc770",
+    "sourceBaseParents": [
+      "025bb01c6fc83bb62616999e59525dc0285600ab",
+      "c1f3941f96b20a465b43a5e24b9ac75be2506e6e"
+    ],
+    "sourceBaseTree": "746ec347c93030f95ed43920cb274d03f1343e28",
+    "tree": "3b9d810aa94619e679911d0cf54eee212a8d1ec5"
+  },
+  "run": {
+    "runID": 46417764890,
+    "jobID": 141844736902,
+    "workflowID": 419196373,
+    "artifactID": 15379873820,
+    "aggregate": "FAIL"
+  },
+  "archive": {
+    "bytes": 243800365,
+    "sha256": "5dd789ce145541622e758b3a39259b161952f8fa597686d81e663ee434c55fa0",
+    "libraryFileID": "libfile_fde3_f-eb1461aa0d3481918e1e7587cec6bb19_d52b211aea588191a4774fdc87e8f421",
+    "fileID": "file_00000000d2988212b096bfba4095ca7e",
+    "version": 0,
+    "completeCRCAndSHAReadMembers": 633,
+    "expandedBytes": 326536876
+  },
+  "intakeHistory": {
+    "initial": {
+      "status": "FAILED_ORIGINAL_64MIB_RETENTION_BOUND",
+      "exitCode": 1,
+      "readerGitBlob": "d7c4b86c73649c5495b068c919d63d8fc8bcd82e"
+    },
+    "streamContinuation": {
+      "readerGitBlob": "bd8ee148077237f9e0611a3a5a370ad8821ac307",
+      "status": "PASS_COMPLETE_ZIP_STREAM_VERIFICATION_AND_RETAINED_ORIGINAL_JOIN",
+      "elapsedSeconds": 1.5616122920037014,
+      "retainedBytes": 67105998,
+      "retainedOriginalFiles": 479,
+      "capBytes": 67108864,
+      "newExtractedOriginalBytes": 0,
+      "tests": 0,
+      "children": 0,
+      "networkReads": 0
+    }
+  },
+  "phases": [
+    {
+      "phase": "restore",
+      "status": "PASS_CURRENT_PREPARATION_REUSE",
+      "failure": null,
+      "directOwnerCalls": 55,
+      "knownGroupsClosed": true,
+      "witnessedDescendants": [],
+      "successfulDirectCommands": 55,
+      "failedDirectCommands": 0
+    },
+    {
+      "phase": "lifetime-reuse",
+      "status": "REUSED_VERIFIED_UNMODIFIED_FIVE_PASS",
+      "failure": null,
+      "directOwnerCalls": 7,
+      "knownGroupsClosed": true,
+      "witnessedDescendants": [],
+      "successfulDirectCommands": 7,
+      "failedDirectCommands": 0
+    },
+    {
+      "phase": "paired",
+      "status": "FAIL",
+      "failure": {
+        "message": "Original command failed: original-current-cross-product3",
+        "type": "ValueError"
+      },
+      "directOwnerCalls": 4,
+      "knownGroupsClosed": true,
+      "witnessedDescendants": [
+        {
+          "argv": [
+            "xcodebuild",
+            "-resolvePackageDependencies",
+            "-project",
+            "AI_HLY.xcodeproj",
+            "-scheme",
+            "HanlinMiniApps",
+            "-clonedSourcePackagesDirPath",
+            "/Users/runner/work/hanlin-ai/hanlin-ai/build/SourcePackages"
+          ],
+          "seconds": 277.80573892593384,
+          "exitCode": 0,
+          "ownedHistories": 783,
+          "provisionalHistories": 11,
+          "groups": 513,
+          "accounting": {
+            "closedPIDsReprobedForAccounting": false,
+            "closedRecordsEvicted": false,
+            "cumulativeLimit": 2048,
+            "retainedOwned": 783,
+            "retainedProvisional": 11,
+            "retainedTotal": 794,
+            "unclosedLimit": 512,
+            "unclosedOwned": 0,
+            "unclosedTotal": 0,
+            "unresolvedProvisional": 0
+          },
+          "events": 2087,
+          "traceBytes": 1113606,
+          "allObservedClosed": true,
+          "signals": [],
+          "unobservedProcessClaim": false
+        },
+        {
+          "argv": [
+            "python3",
+            "Scripts/ProductSplit/run_paired_acceptance.py"
+          ],
+          "seconds": 1830.343603849411,
+          "exitCode": 1,
+          "ownedHistories": 1904,
+          "provisionalHistories": 13,
+          "groups": 1632,
+          "accounting": {
+            "closedPIDsReprobedForAccounting": false,
+            "closedRecordsEvicted": false,
+            "cumulativeLimit": 2048,
+            "retainedOwned": 1904,
+            "retainedProvisional": 13,
+            "retainedTotal": 1917,
+            "unclosedLimit": 512,
+            "unclosedOwned": 0,
+            "unclosedTotal": 0,
+            "unresolvedProvisional": 0
+          },
+          "events": 4011,
+          "traceBytes": 2906676,
+          "allObservedClosed": true,
+          "signals": [],
+          "unobservedProcessClaim": false
+        }
+      ],
+      "successfulDirectCommands": 3,
+      "failedDirectCommands": 1
+    }
+  ],
+  "firstCompilerFailure": {
+    "originalLine": "/Users/runner/work/hanlin-ai/hanlin-ai/AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift:2855:33: error: cannot find 'HanlinMiniAppAssistantToolRuntime' in scope",
+    "uniqueSwiftCompilerDiagnostics": 1,
+    "miniBuildExit": 65,
+    "originalBuildCommand": {
+      "log": "mini-build.log",
+      "command_id": "618304953a2e49c48613a0c5878eff5e",
+      "status": "completed",
+      "completion_recorded": true,
+      "exit": 65,
+      "observed_returncode": 65
+    },
+    "originalPairedDurationSeconds": 1823.7875719070435
+  },
+  "sourceBeforeAfter": {
+    "rows": 1882,
+    "allWholeIdentitiesEqual": true,
+    "generatedOverrides": 40,
+    "generatedInputIdentitiesEqual": true,
+    "actualResolvedLock": {
+      "bytes": 10750,
+      "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/composition-lock.after.original.json",
+      "sha256": "35ab8ccf32ff8255ce4dc29a6c67e109aaf5fe00e724314d8a56102bc4e43338"
+    }
+  },
+  "acceptedScope": {
+    "currentPhysicalPreparation": "PASS_CURRENT_PREPARATION_REUSE",
+    "Host191AndForeground53": "ORIGINAL_EVIDENCE_REUSE_WITH_CURRENT_ADMISSION_ONLY",
+    "unmodifiedFive": {
+      "jobID": 141752172744,
+      "repository": "davidpovarsky/hanlin-ai",
+      "runAttempt": "1",
+      "runID": "46390710577",
+      "sourceCommit": "003c212adb384a3211ad338496f73df00cd4de2f",
+      "sourceParent": "4f1be30b4ee52e1d7836eea87464cf082382a4bf",
+      "sourceParentTree": "f687db1e43d11a1fcdbff7a527b7c4ee0e8f30cf",
+      "sourceTree": "fcf54080599fff226fe0523a1688064f94505205",
+      "status": "PASS_UNMODIFIED_FIVE_METHODS"
+    },
+    "fiveExecutedHere": 0,
+    "MiniBuild": "EXECUTED_FAIL",
+    "AI_BUILD": "NOT_RUN",
+    "PAIRED_UI3": "NOT_RUN",
+    "HANLIN_NATIVE_SCRIPT_HANDLER_METHOD": "NOT_RUN",
+    "CURRENT_COMPANION_EXPORT": "ABSENT"
+  },
+  "noExport": {
+    "namedCompanionZipOrProducerManifestMembers": [],
+    "partialBuildOutputAcceptance": false
+  },
+  "sourceCorrection": {
+    "handoffGitBlob": "c9668b5c2efd6ed03c2abc3066b0c20d0940c9e0",
+    "independentPeerGitBlob": "3bb2a5fcbe527b41d2d728761325f08a99fcd31e",
+    "sourceOnly": true,
+    "compileOrRuntime": "NOT_RUN"
+  },
+  "originals": [
+    {
+      "member": "app-split-evidence/composition-restore.receipt.json",
+      "bytes": 299945,
+      "sha256": "62fe50f2a43cc59dc9429e37af6bc50912047c4ad17f30eaed9b82c24ac40470",
+      "gitBlob": "36badf9971bf163feabb4d36e91dbed053281e93",
+      "crc32": 64351033,
+      "role": "WHOLE_ORIGINAL_MEMBER_OF_DURABLE_AUTHENTICATED_ZIP"
+    },
+    {
+      "member": "app-split-evidence/composition-lifetime.receipt.json",
+      "bytes": 162593,
+      "sha256": "167a2535df9bb530c6d8fc01a98ececc56b33b49a60e20a0a8ca9bfe8d87a13b",
+      "gitBlob": "5a1b703d8d89a980b0f1f0fcca80398d1cc54eed",
+      "crc32": 348768152,
+      "role": "WHOLE_ORIGINAL_MEMBER_OF_DURABLE_AUTHENTICATED_ZIP"
+    },
+    {
+      "member": "app-split-evidence/composition-paired.receipt.json",
+      "bytes": 7125282,
+      "sha256": "6936cd41bb1b8400dc637e6651794513a4e37e374f16dda04a2f1c159b008f7d",
+      "gitBlob": "fb15cf58f6d52e2b2e1b2cb3f6c10d3478d1042f",
+      "crc32": 3431390689,
+      "role": "WHOLE_ORIGINAL_MEMBER_OF_DURABLE_AUTHENTICATED_ZIP"
+    },
+    {
+      "member": "app-split-evidence/paired-product/acceptance.json",
+      "bytes": 2353,
+      "sha256": "a76b4db3110d69c31cff9d7b9d5ce729568f7784c28cb1f515b76b64ea749446",
+      "gitBlob": "1f523745a3efbbc4995382fb381f356e8b1b0cd1",
+      "crc32": 3890655989,
+      "role": "WHOLE_ORIGINAL_MEMBER_OF_DURABLE_AUTHENTICATED_ZIP"
+    },
+    {
+      "member": "app-split-evidence/composition-before-paired-whole-source.json",
+      "bytes": 1065977,
+      "sha256": "f02adf89a959712b1398e427b60e676783a1348afe92b3f5884962bb4b7b50a9",
+      "gitBlob": "5daa785256f3de73b82952450c8a84e7080ea088",
+      "crc32": 3557987085,
+      "role": "WHOLE_ORIGINAL_MEMBER_OF_DURABLE_AUTHENTICATED_ZIP"
+    },
+    {
+      "member": "app-split-evidence/composition-after-paired-whole-source.json",
+      "bytes": 1065977,
+      "sha256": "f02adf89a959712b1398e427b60e676783a1348afe92b3f5884962bb4b7b50a9",
+      "gitBlob": "5daa785256f3de73b82952450c8a84e7080ea088",
+      "crc32": 3557987085,
+      "role": "WHOLE_ORIGINAL_MEMBER_OF_DURABLE_AUTHENTICATED_ZIP"
+    },
+    {
+      "member": "app-split-evidence/host-sdk-producer.json",
+      "bytes": 41596,
+      "sha256": "0f912ba7b3b144c02d71e35fca591552a484413b913676e7bcd47a53a28b6c3e",
+      "gitBlob": "7cc6ac1c422d28e8998683625641a29ff9e4deb5",
+      "crc32": 1723421945,
+      "role": "WHOLE_ORIGINAL_MEMBER_OF_DURABLE_AUTHENTICATED_ZIP"
+    },
+    {
+      "member": "app-split-evidence/paired-product/mini-build.log",
+      "bytes": 12290342,
+      "sha256": "817a7f99093ef397a6b2312ee791ffed05ab561e2bb0cbe889003b1056ace084",
+      "gitBlob": "0abc25f7f3cb166bc2007f72825724f3476375b8",
+      "crc32": 3773251256,
+      "role": "WHOLE_ORIGINAL_MEMBER_OF_DURABLE_AUTHENTICATED_ZIP"
+    }
+  ]
+}

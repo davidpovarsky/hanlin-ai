@@ -1,0 +1,59 @@
+{
+  "status": "BUILD_FAILED",
+  "ui": "NOT_RUN",
+  "build": "EXECUTED_FAIL",
+  "mini_build": "EXECUTED_FAIL",
+  "ai_build": "NOT_RUN",
+  "physical_device": "NOT_RUN",
+  "provisioned_distribution": "NOT_RUN",
+  "scope": "Two shipping targets, actual App Group, original Host request/return/cancel, original ScriptUI import and private-data transfer/rollback",
+  "model_boundary": "Existing opt-in simulator HTTP acceptance provider; all Host, permission, OS transitions, storage and result handling are real.",
+  "started_at": 1796041752.416893,
+  "test_scope": "cross_product",
+  "selected_tests": [
+    "AI_HLYUITests/HanlinPairedProductUITests"
+  ],
+  "sha": "19a2914573ae281f2cb41510abd78e4543d63734",
+  "simulator_runtime_selection": {
+    "build_sdk_version": "27.2",
+    "requested_runtime": null,
+    "selected_runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-2",
+    "runtime_version": "27.2"
+  },
+  "simulator": "5EDCC9F8-B4B1-462F-9444-8F8EE6478429",
+  "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-2",
+  "device": "iPhone 18 Pro",
+  "in_process_diagnostics": [
+    {
+      "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/paired-product/before-boot-process-diagnostic.json",
+      "bytes": 2371,
+      "sha256": "89f38f6650ba17f7c531ecf87c7c06fa611e32a4f8ec66470ebb3b1cee983f33",
+      "schema": "hanlin-paired-in-process-diagnostic-v1",
+      "scope": "paired-runner-self-only; host load; self and waited-child resource accounting"
+    },
+    {
+      "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/paired-product/failure-process-diagnostic.json",
+      "bytes": 2371,
+      "sha256": "0b60327760cb460c3492a0fe69ade08e96d8fb50802022974f8e798711ecee6e",
+      "schema": "hanlin-paired-in-process-diagnostic-v1",
+      "scope": "paired-runner-self-only; host load; self and waited-child resource accounting"
+    }
+  ],
+  "app_intents_metadata": {},
+  "error": "xcodebuild exit 65; inspect mini-build.log",
+  "diagnostic_errors": [],
+  "build_commands": {
+    "mini_build": {
+      "log": "mini-build.log",
+      "command_id": "618304953a2e49c48613a0c5878eff5e",
+      "status": "completed",
+      "completion_recorded": true,
+      "exit": 65,
+      "observed_returncode": 65
+    }
+  },
+  "result_bundles": [
+    "MiniBuild.xcresult"
+  ],
+  "duration_seconds": 1823.7875719070435
+}

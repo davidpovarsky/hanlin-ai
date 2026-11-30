@@ -1,0 +1,85 @@
+{
+  "schema": "hanlin-companion-shared-validator-complete-handoff-v1",
+  "status": "READY_FOR_ROOT_SOURCE_REVIEW_INACTIVE",
+  "repository": "davidpovarsky/hanlin-ai",
+  "base": {
+    "commit": "19a2914573ae281f2cb41510abd78e4543d63734",
+    "tree": "3b9d810aa94619e679911d0cf54eee212a8d1ec5",
+    "parent": "4f1be30b4ee52e1d7836eea87464cf082382a4bf"
+  },
+  "index": {
+    "path": "SOURCE-INDEX.json",
+    "bytes": 9004,
+    "sha256": "241b849401884eaed3a70ecf3b98ea02b5994f4a640e5f9dbbd6da8623de91dd",
+    "gitBlob": "7a2d03ec6dd220b22f20641538d9d6c75d501c5b"
+  },
+  "wholeInverse": {
+    "path": "whole-source-inverse.json",
+    "bytes": 41859,
+    "sha256": "f62e3c891ef0b13585223ac1ac62e0ed478fc577a75c2c989caa6d2ef4604e26",
+    "gitBlob": "1929757c0d4026f3c4ef2f53e75bd088511d21e7"
+  },
+  "sourceProof": {
+    "path": "source-proof.json",
+    "bytes": 5240,
+    "sha256": "c72a7ede440eaffcda76240fcc6bd390588dc3c02c146f6b0287cd62406a7ca4",
+    "gitBlob": "fd63333695f791ce2184862d503d06a81e9f4cac"
+  },
+  "actualValidation": {
+    "path": "validation-qualification.json",
+    "bytes": 3626,
+    "sha256": "1a47cea8b5b3d87427582c3d585a7d862847727c762882abe0d48ef7124f92af",
+    "gitBlob": "12ca968469437f6807d0896b1852d0cf80f4a414"
+  },
+  "compatibility": {
+    "path": "compatibility-follower.json",
+    "bytes": 14440,
+    "sha256": "e5383565967d4d7378407a2467004922cd64451df48062b2c49abf7090ad1b7f",
+    "gitBlob": "1f71e25b7e4fa5a9dbfefa56179de1b87b917c74"
+  },
+  "executionPlan": {
+    "path": "execution-plan.json",
+    "bytes": 10212,
+    "sha256": "c06dda51301e1bd0533b69c49fd23b18463044592d31cb7a3ce67adc20563162",
+    "gitBlob": "fbd23c9649434b7e06038ca8db7ce7cfeaa97de9"
+  },
+  "changes": "Two exact Swift validator/error relocation bodies; four source-admission/checkout followers; no target, dependency, package, resource, test or execution-limit change.",
+  "sourceInverse": {
+    "UTF8Splices": 20,
+    "typedJSONOperations": 11,
+    "wholeForwardAndReverse": true
+  },
+  "controllerDefinitionsChanged": [
+    "load_inputs",
+    "head_scope"
+  ],
+  "helperDefinitionsChanged": [
+    "configuration",
+    "compare_census",
+    "join_companion_preparation_source",
+    "paired_export_origin"
+  ],
+  "newPureHelperDefinitions": [
+    "shared_assistant_correction",
+    "shared_assistant_source_selection",
+    "join_shared_assistant_preparation_source"
+  ],
+  "actualPureScope": {
+    "methods": 3,
+    "refusalSubcases": 12,
+    "positiveECHILDBeforeAfter": true,
+    "durationSeconds": 0.5322373380040517,
+    "priorTestsReplayed": 0,
+    "productAcceptance": false
+  },
+  "acceptedSourceReuse": "1025 imported rows,384 Platform rows/six pins,151 Host inputs,foreground sources,41 companion pins,original owner/monitor/paired runner remain exact. Actual current physical/toolchain admissions still required.",
+  "oldFailure": {
+    "handoff": "dd784ddc1fdae76ecdc7ca4d2ab13bb0abf0a04d",
+    "qualification": "5c68f3cd52a5d6a38bc98421e0cf73964a6c67eb",
+    "wholeMemberInventory": "495fddeae0a305e935f6704a94324fea5030f7dc"
+  },
+  "earlySwiftOnlyPacketPreserved": "c9668b5c2efd6ed03c2abc3066b0c20d0940c9e0",
+  "pendingBinding": "Root actual child commit/tree and active ready-only spec; then finite receiver compatibility publication. No generic descendant admission.",
+  "publicationAndDispatchOwner": "Root",
+  "productReferences": null
+}

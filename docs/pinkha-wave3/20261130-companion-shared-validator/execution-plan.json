@@ -1,0 +1,263 @@
+{
+  "schema": "hanlin-companion-shared-validator-execution-plan-v1",
+  "ready": false,
+  "base": {
+    "commit": "19a2914573ae281f2cb41510abd78e4543d63734",
+    "tree": "3b9d810aa94619e679911d0cf54eee212a8d1ec5",
+    "parent": "4f1be30b4ee52e1d7836eea87464cf082382a4bf"
+  },
+  "sourcePaths": [
+    {
+      "path": "Scripts/ProductSplit/sdk_mini_composition.py",
+      "mode": "100644",
+      "before": {
+        "bytes": 153911,
+        "sha256": "a6abe65d6e2a65c61deb998aa090a0e8558ae064d891d3180a7e836e118c0183",
+        "gitBlob": "eadeaec40d2cb23f772896ed3cae910ddda4cb34"
+      },
+      "after": {
+        "bytes": 154869,
+        "sha256": "8c7087269db64afe129e023f25b1b1d341fc93416a6261b1687ddb1d178c027d",
+        "gitBlob": "6e51ef13ae2f6222976fab2fee08fed3b4841f66"
+      }
+    },
+    {
+      "path": "Scripts/Runtime/current_preparation_reuse.py",
+      "mode": "100644",
+      "before": {
+        "bytes": 76042,
+        "sha256": "60c43d0165228b71a93809f0a9d0904a31d5f8951f61ee4336c53c3fbe5902c9",
+        "gitBlob": "80614bbe5ec2f03caef946360f2ce96468f5b8dc"
+      },
+      "after": {
+        "bytes": 82262,
+        "sha256": "df2ae62b71e62c0f9258ec8af664f75a247eae89cb5432d921199ae58bee16b4",
+        "gitBlob": "7c7bda8567839277fc553d1101dd69a0470cb6c3"
+      }
+    },
+    {
+      "path": "Scripts/ProductSplit/sdk_mini_composition_inputs.json",
+      "mode": "100644",
+      "before": {
+        "bytes": 1509228,
+        "sha256": "afa230da11b2d66ac1ca27a720ff7eba01146a2c7e8225ef3c9e479213c5997e",
+        "gitBlob": "9d8e1c56f712136cb626d5de8293782f52eb106f"
+      },
+      "after": {
+        "bytes": 1513832,
+        "sha256": "79586e07228ccbc7b858cfa6a7e6f76ac478b525fdc75656ad6ffde0c079125b",
+        "gitBlob": "a0d4f160a9fe9839ef244a16b48ffd4b3f2cf6a6"
+      }
+    },
+    {
+      "path": ".github/workflows/validate-app-split.yml",
+      "mode": "100644",
+      "before": {
+        "bytes": 83420,
+        "sha256": "016a11e1b88d39315d25444067ff2894e5b85d778a8f5fa5cbe338d297cc00ed",
+        "gitBlob": "d7b47ad86279a36ba68fcb0a97492f44c49b9ddd"
+      },
+      "after": {
+        "bytes": 83420,
+        "sha256": "01d33b1d396ab2e493636ca3e5af71aa697d9fd66f609b0c9f99e9fdfab70135",
+        "gitBlob": "11b86828256baec856d35ddaf2c436bdc890980c"
+      }
+    },
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "mode": "100644",
+      "before": {
+        "bytes": 209116,
+        "sha256": "5f8d71fabf29931c32388e568d8e37fd18d75b116f3bd32a9b43eba406a0c3e4",
+        "gitBlob": "bba88dc040c1bfc3f985d254498613b7022a00c6"
+      },
+      "after": {
+        "bytes": 213014,
+        "sha256": "62b284f1c6d9b84b9b98c18847bd3d05c7e45d7f8ba530bb3d37822dc3aa1721",
+        "gitBlob": "5717997a9793d9df6932150cc7bfbb668cc54281"
+      }
+    },
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppAssistantToolRuntime.swift",
+      "mode": "100644",
+      "before": {
+        "bytes": 10419,
+        "sha256": "cb4a6ecf79ab1e81c03fba9afe10ec30e34728ac48211e82c3b4636087d87fc5",
+        "gitBlob": "acd0495840cf9ca31e05328c92cb2b2cb6a9988e"
+      },
+      "after": {
+        "bytes": 7319,
+        "sha256": "7359d507bb7d2f211da8f95a1cc72726f45fa9f595443ce7120d50596ee26334",
+        "gitBlob": "64533f81f8fb24d4b273eb8860852defb0f20661"
+      }
+    }
+  ],
+  "workflow": ".github/workflows/validate-app-split.yml",
+  "registeredWorkflowID": 419196373,
+  "selectedJob": "sdk-mini-composition",
+  "phases": [
+    "restore",
+    "lifetime-reuse",
+    "paired"
+  ],
+  "sourceScope": "Direct19a six modifications: exact shared validator/error relocation plus four admission/checkout controls. SDK9e, all manifests, packages, resources and tests remain unchanged.",
+  "originalLimits": {
+    "originalJobMinutes": 210,
+    "originalActiveSeconds": 12480,
+    "maximumPrepareOwnedCommands": 80,
+    "maximumPairedOwnedCommands": 5,
+    "originalMaximumPerPhaseOwnedCommands": 80,
+    "originalLiveFloorBytes": 1073741824,
+    "originalAdmissionBytes": 31287068826,
+    "hostOriginalMaximumSeconds": 3600,
+    "nativeScriptPreparationMaximumSeconds": 3600,
+    "foregroundOriginalMaximumSeconds": 600,
+    "pairedOriginalMaximumSeconds": 9000,
+    "resolverOriginalMaximumSeconds": 1200,
+    "maxDonorOrCurrentArchiveBytes": 1073741824,
+    "originalLogCapBytes": 134217728,
+    "runtimeGrant": null,
+    "maximumLifetimeOwnedCommands": 7,
+    "totalDirectOwnerRunCalls": 72,
+    "currentLifetimeResolveMaximumSeconds": 1200,
+    "currentLifetimeTestMaximumSeconds": 1200,
+    "maximumInputsOwnedCommands": 9,
+    "additionalRuntimeAllowanceBytes": 2147483648,
+    "currentAdmissionBytes": 35582036122,
+    "originalRuntimePreparationMaximumSeconds": 1200,
+    "originalPackageGenerationMaximumSeconds": 1200,
+    "exactRuntimeArtifactBytes": 177638079,
+    "maxRuntimeArchiveMemberBytes": 177484052,
+    "maximumHostReuseOwnedCommands": 15,
+    "additionalHostReuseAllowanceBytes": 2147483648,
+    "hostReuseMaximumSeconds": 3600,
+    "hostReuseSDKStageBytes": 1073741824,
+    "hostReusePackedArchiveBytes": 134217728,
+    "hostReuseRawComparisonMaximumBytes": 67108864,
+    "maximumRestorationOwnedCommands": 60,
+    "selectedPhases": [
+      "restore",
+      "lifetime-reuse",
+      "paired"
+    ],
+    "historicalPhaseDeclarationsRetained": [
+      "inputs",
+      "prepare",
+      "host-reuse"
+    ],
+    "currentPreparationZIPBytes": 157454028,
+    "currentPreparationUncompressedBytes": 185180493,
+    "currentCatalogArchiveBytes": 289407168,
+    "restorationUsesOriginalAdmissionAndLiveBounds": true,
+    "originalPairedCallsBeforeCompanionExport": 4,
+    "companionExportMaximumSeconds": 300,
+    "companionArchiveAdmission": {
+      "liveFloorBytes": 1073741824,
+      "ownedAllowance": "2 * actual built-bundle regular-file bytes + 64 MiB",
+      "newArchiveOnly": true,
+      "noCompilerOrAcceptanceReplay": true
+    },
+    "systemCompilerObservationMaximumSeconds": 30,
+    "originalSwiftVersionMaximumSeconds": 30,
+    "newAdmissionRegressionsMaximumSeconds": 120,
+    "physicalRestorationAccounting": {
+      "originalActualB77Commands": 52,
+      "originalActualSignedRoots": 10,
+      "catalogMaximumSignedRoots": 15,
+      "newFixedSystemObservationCalls": 1,
+      "newExactParentDiffCalls": 1,
+      "oldOneMethodExecutionReplacedByNewFourMethodCommand": true,
+      "expectedCallsIfSameTenSignedRoots": 54,
+      "maximumCalls": 59,
+      "originalPerOwnerCallCap": 80,
+      "behavioralReuseDoesNotAssertInstalledFiles": true,
+      "fixtureContinuation": {
+        "original63bcActualCommands": 54,
+        "extraExactFixtureChildDiffCalls": 1,
+        "originalFourTestCommandReplayed": false,
+        "removedFourTestExecutionCalls": 1,
+        "expectedCallsIfSameTenSignedRoots": 54,
+        "maximumCalls": 59
+      },
+      "familyContinuation": {
+        "originalAa992ActualCommands": 54,
+        "addedOwnedCalls": 0,
+        "existingImmediateChildDiffRetargetedTo": "aa992d9685af97c45ab15891eed3f6ea3d17293a",
+        "exactAncestryOperands": 30,
+        "expectedCallsIfSameTenSignedRoots": 54,
+        "maximumCalls": 59,
+        "lifetimeCommands": 4,
+        "allFiveRetestRequired": true
+      },
+      "companionContinuation": {
+        "prior4fMaximum": 59,
+        "newExactDirectChildDiffCalls": 1,
+        "currentMaximum": 60,
+        "sameTenSignedRootsExpectedCalls": 55,
+        "exactAncestryOperands": 32,
+        "checkoutFetchDepth": 15,
+        "acceptedTestsReplayed": false,
+        "actualInstalledFilesNotInherited": true
+      }
+    },
+    "newAdmissionRegressionsCurrentExecution": false,
+    "lifetimeReuseAccounting": {
+      "metadataReads": 3,
+      "exactOriginalArtifactDownload": 1,
+      "currentMacOSAndXcodeReads": 2,
+      "completeCurrentSourceCensus": 1,
+      "directCalls": 7,
+      "currentSwiftObservation": "Existing fresh restoration command, not another invocation",
+      "testsExecuted": 0,
+      "focusedResolversExecuted": 0
+    }
+  },
+  "perPhaseDirectCalls": {
+    "restore": 60,
+    "lifetime-reuse": 7,
+    "paired": 5
+  },
+  "perOwnerCallCap": 80,
+  "maximumAncestorDepth": 15,
+  "selectedCheckoutDepth": 16,
+  "requiredFreshPhysicalWork": "Install and qualify real preparation outputs and run the genuine complete Xcode resolve on the current runner; prior installed files are not inherited from receipts.",
+  "acceptedBehavioralReuse": {
+    "Host191": "Existing exact151-input/runtime/native-artifact gate",
+    "foreground53": "Existing exact source/compiler/raw-result gate",
+    "unmodifiedFive": {
+      "run": "46390710577",
+      "source": "003c212adb384a3211ad338496f73df00cd4de2f",
+      "sourceRows": 384,
+      "pins": 6,
+      "testsExecutedHere": 0
+    },
+    "previousPureMethods": "No replay; exact original exercised definitions remain preserved"
+  },
+  "requiredNewWork": [
+    "Original HanlinMiniApps build",
+    "Original AI_Hanlin build",
+    "Original three paired UI methods",
+    "Export actual built MiniApps once with literal later UI failure retained if applicable"
+  ],
+  "pairedSelectors": [
+    "testCompanionReturnsActualPrivateValueToOriginalChat",
+    "testCompanionCancellationReturnsWithoutChangingPrivateState",
+    "testOriginalPackageAndSavedStateTransferThenRollback"
+  ],
+  "separateNativeHandlerAcceptance": {
+    "method": "nativeScriptActionDeclarationsPreserveRegisteredJavaScriptState",
+    "sourcePath": "AI_HLYTests/NativeScriptRuntimeWireTests.swift",
+    "sourceBlob": "ab113355ec8b87b34bc07216806b08f005dc1c36",
+    "includedInPaired3": false,
+    "status": "NOT_RUN_CURRENT; separate full AI_Hanlin/AI_HLYTests carrier requested"
+  },
+  "processBudgetRisk": {
+    "actualFailed19aPairedHistories": 1917,
+    "unchangedCumulativeCap": 2048,
+    "originalAIBuildAndUIHadNotRun": true,
+    "remainingCount": "NOT_OBSERVED",
+    "policy": "Do not enlarge/reset bounds. If this becomes the actual failure, retain the genuine Mini build and determine exact stage/product reuse under original positive closure and source gates."
+  },
+  "activation": "Root whole source/inverse review, exact direct19a publication, ready false to true only, one Root dispatch; no automatic retry.",
+  "productReferences": null
+}

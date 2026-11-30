@@ -1,0 +1,110 @@
+{
+  "schema": "root-custody-git-object-location-clarification-v1",
+  "status": "PRESERVE_LITERAL_REJECTION_AND_AUTHENTICATED_ZIP_ONLY_ROLES",
+  "failedObjectOnlyTreeRequest": {
+    "error": {
+      "error": "GitHub API error 422: {\"message\":\"tree.sha fb15cf58f6d52e2b2e1b2cb3f6c10d3478d1042f is not a valid blob\",\"documentation_url\":\"https://docs.github.com/rest/git/trees#create-a-tree\",\"status\":\"422\"}",
+      "error_code": "INVALID_ARGUMENT",
+      "error_data": {
+        "message": "tree.sha fb15cf58f6d52e2b2e1b2cb3f6c10d3478d1042f is not a valid blob",
+        "documentation_url": "https://docs.github.com/rest/git/trees#create-a-tree",
+        "status": "422"
+      }
+    },
+    "refMutated": false,
+    "sourceCommitMutated": false
+  },
+  "qualifiedRoles": [
+    {
+      "member": "app-split-evidence/composition-restore.receipt.json",
+      "bytes": 299945,
+      "sha256": "62fe50f2a43cc59dc9429e37af6bc50912047c4ad17f30eaed9b82c24ac40470",
+      "gitBlob": "36badf9971bf163feabb4d36e91dbed053281e93",
+      "crc32": 64351033,
+      "role": "WHOLE_ORIGINAL_MEMBER_OF_DURABLE_AUTHENTICATED_ZIP",
+      "gitIdentityMeaning": "PUBLISHED_WHOLE_GIT_BLOB_READ_BACK",
+      "durableOriginalZIPMember": true
+    },
+    {
+      "member": "app-split-evidence/composition-lifetime.receipt.json",
+      "bytes": 162593,
+      "sha256": "167a2535df9bb530c6d8fc01a98ececc56b33b49a60e20a0a8ca9bfe8d87a13b",
+      "gitBlob": "5a1b703d8d89a980b0f1f0fcca80398d1cc54eed",
+      "crc32": 348768152,
+      "role": "WHOLE_ORIGINAL_MEMBER_OF_DURABLE_AUTHENTICATED_ZIP",
+      "gitIdentityMeaning": "PUBLISHED_WHOLE_GIT_BLOB_READ_BACK",
+      "durableOriginalZIPMember": true
+    },
+    {
+      "member": "app-split-evidence/composition-paired.receipt.json",
+      "bytes": 7125282,
+      "sha256": "6936cd41bb1b8400dc637e6651794513a4e37e374f16dda04a2f1c159b008f7d",
+      "gitBlob": "fb15cf58f6d52e2b2e1b2cb3f6c10d3478d1042f",
+      "crc32": 3431390689,
+      "role": "WHOLE_ORIGINAL_MEMBER_OF_DURABLE_AUTHENTICATED_ZIP",
+      "gitIdentityMeaning": "COMPUTED_CONTENT_IDENTITY_ONLY_NOT_A_PUBLISHED_GIT_OBJECT",
+      "durableOriginalZIPMember": true
+    },
+    {
+      "member": "app-split-evidence/paired-product/acceptance.json",
+      "bytes": 2353,
+      "sha256": "a76b4db3110d69c31cff9d7b9d5ce729568f7784c28cb1f515b76b64ea749446",
+      "gitBlob": "1f523745a3efbbc4995382fb381f356e8b1b0cd1",
+      "crc32": 3890655989,
+      "role": "WHOLE_ORIGINAL_MEMBER_OF_DURABLE_AUTHENTICATED_ZIP",
+      "gitIdentityMeaning": "PUBLISHED_WHOLE_GIT_BLOB_READ_BACK",
+      "durableOriginalZIPMember": true
+    },
+    {
+      "member": "app-split-evidence/composition-before-paired-whole-source.json",
+      "bytes": 1065977,
+      "sha256": "f02adf89a959712b1398e427b60e676783a1348afe92b3f5884962bb4b7b50a9",
+      "gitBlob": "5daa785256f3de73b82952450c8a84e7080ea088",
+      "crc32": 3557987085,
+      "role": "WHOLE_ORIGINAL_MEMBER_OF_DURABLE_AUTHENTICATED_ZIP",
+      "gitIdentityMeaning": "COMPUTED_CONTENT_IDENTITY_ONLY_NOT_A_PUBLISHED_GIT_OBJECT",
+      "durableOriginalZIPMember": true
+    },
+    {
+      "member": "app-split-evidence/composition-after-paired-whole-source.json",
+      "bytes": 1065977,
+      "sha256": "f02adf89a959712b1398e427b60e676783a1348afe92b3f5884962bb4b7b50a9",
+      "gitBlob": "5daa785256f3de73b82952450c8a84e7080ea088",
+      "crc32": 3557987085,
+      "role": "WHOLE_ORIGINAL_MEMBER_OF_DURABLE_AUTHENTICATED_ZIP",
+      "gitIdentityMeaning": "COMPUTED_CONTENT_IDENTITY_ONLY_NOT_A_PUBLISHED_GIT_OBJECT",
+      "durableOriginalZIPMember": true
+    },
+    {
+      "member": "app-split-evidence/host-sdk-producer.json",
+      "bytes": 41596,
+      "sha256": "0f912ba7b3b144c02d71e35fca591552a484413b913676e7bcd47a53a28b6c3e",
+      "gitBlob": "7cc6ac1c422d28e8998683625641a29ff9e4deb5",
+      "crc32": 1723421945,
+      "role": "WHOLE_ORIGINAL_MEMBER_OF_DURABLE_AUTHENTICATED_ZIP",
+      "gitIdentityMeaning": "COMPUTED_CONTENT_IDENTITY_ONLY_NOT_A_PUBLISHED_GIT_OBJECT",
+      "durableOriginalZIPMember": true
+    },
+    {
+      "member": "app-split-evidence/paired-product/mini-build.log",
+      "bytes": 12290342,
+      "sha256": "817a7f99093ef397a6b2312ee791ffed05ab561e2bb0cbe889003b1056ace084",
+      "gitBlob": "0abc25f7f3cb166bc2007f72825724f3476375b8",
+      "crc32": 3773251256,
+      "role": "WHOLE_ORIGINAL_MEMBER_OF_DURABLE_AUTHENTICATED_ZIP",
+      "gitIdentityMeaning": "COMPUTED_CONTENT_IDENTITY_ONLY_NOT_A_PUBLISHED_GIT_OBJECT",
+      "durableOriginalZIPMember": true
+    }
+  ],
+  "wholeZIP": {
+    "bytes": 243800365,
+    "sha256": "5dd789ce145541622e758b3a39259b161952f8fa597686d81e663ee434c55fa0",
+    "libraryFileID": "libfile_fde3_f-eb1461aa0d3481918e1e7587cec6bb19_d52b211aea588191a4774fdc87e8f421",
+    "fileID": "file_00000000d2988212b096bfba4095ca7e",
+    "version": 0,
+    "completeCRCAndSHAReadMembers": 633,
+    "expandedBytes": 326536876
+  },
+  "correction": "The source index preserves whole-byte identities for all original members. Normal Git paths are authored only for the three actually published raw originals. The other five remain complete in the authenticated durable ZIP and original local custody; no download or extraction replay.",
+  "rootFurtherArtifactDownloads": 0
+}

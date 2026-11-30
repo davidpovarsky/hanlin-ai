@@ -1,0 +1,156 @@
+{
+  "schema": "hanlin-mini-shared-validator-extraction-source-proof-v1",
+  "status": "PASS_SOURCE_ONLY",
+  "companionSource": "19a2914573ae281f2cb41510abd78e4543d63734",
+  "applicationComparisonOnly": {
+    "source": "9e35545895e5da16fc7f8e961ee6d42cc75e2140",
+    "sameTwoPrimaryBeforeimages": true,
+    "sourceMutationProposed": false,
+    "targetMembership": "AI_Hanlin includes both current files; no Application missing-definition defect established"
+  },
+  "sourceRows": [
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "mode": "100644",
+      "before": {
+        "bytes": 209116,
+        "sha256": "5f8d71fabf29931c32388e568d8e37fd18d75b116f3bd32a9b43eba406a0c3e4",
+        "gitBlob": "bba88dc040c1bfc3f985d254498613b7022a00c6"
+      },
+      "after": {
+        "bytes": 213014,
+        "sha256": "62b284f1c6d9b84b9b98c18847bd3d05c7e45d7f8ba530bb3d37822dc3aa1721",
+        "gitBlob": "5717997a9793d9df6932150cc7bfbb668cc54281"
+      },
+      "actual19aPhysicalSource": {
+        "bytes": 209116,
+        "gitBlob": "bba88dc040c1bfc3f985d254498613b7022a00c6",
+        "metadata": {
+          "ctime_ns": 1796041279645859291,
+          "dev": 16777231,
+          "gid": 20,
+          "ino": 2070426,
+          "mode": 33188,
+          "mtime_ns": 1796041279645859291,
+          "nlink": 1,
+          "size": 209116,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "5f8d71fabf29931c32388e568d8e37fd18d75b116f3bd32a9b43eba406a0c3e4"
+      }
+    },
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppAssistantToolRuntime.swift",
+      "mode": "100644",
+      "before": {
+        "bytes": 10419,
+        "sha256": "cb4a6ecf79ab1e81c03fba9afe10ec30e34728ac48211e82c3b4636087d87fc5",
+        "gitBlob": "acd0495840cf9ca31e05328c92cb2b2cb6a9988e"
+      },
+      "after": {
+        "bytes": 7319,
+        "sha256": "7359d507bb7d2f211da8f95a1cc72726f45fa9f595443ce7120d50596ee26334",
+        "gitBlob": "64533f81f8fb24d4b273eb8860852defb0f20661"
+      },
+      "actual19aPhysicalSource": {
+        "bytes": 10419,
+        "gitBlob": "acd0495840cf9ca31e05328c92cb2b2cb6a9988e",
+        "metadata": {
+          "ctime_ns": 1796041279644408249,
+          "dev": 16777231,
+          "gid": 20,
+          "ino": 2070416,
+          "mode": 33188,
+          "mtime_ns": 1796041279644408249,
+          "nlink": 1,
+          "size": 10419,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "cb4a6ecf79ab1e81c03fba9afe10ec30e34728ac48211e82c3b4636087d87fc5"
+      }
+    }
+  ],
+  "validatorBody": {
+    "bytes": 2725,
+    "sha256": "6597539eb24ca6f17fc28c6b6d48e84c27441d2430ddcd3a27de4dfb8c02b32c",
+    "gitBlob": "338337975c61581989709f7c7cac55be557f9e8a"
+  },
+  "errorDeclaration": {
+    "bytes": 712,
+    "sha256": "b5767ea2d385923f1ce881b88a38cadfe65a4dffb1f6594b6a61c17008e63aa3",
+    "gitBlob": "3c88e0d8c8b1767f9254e9a31e5c463c9c662b68"
+  },
+  "originalExecutorMethods": [
+    {
+      "name": "execute",
+      "bytes": 328,
+      "sha256": "29e5f17f94b04172e0363201d614e33cc53b50bc7123697c5a107da837f1d71e",
+      "gitBlob": "c076972123113cb4095510ecdb4d480045b3d499",
+      "wholeUnchanged": true
+    },
+    {
+      "name": "executeAdmitted",
+      "bytes": 1498,
+      "sha256": "0a6a05814ea921e9a76896e44dd75ea83f54fcedda78c9a2eb9c5ae0f07a8f66",
+      "gitBlob": "83982e415db7c2c36c392760bfada8f9b2562b20",
+      "wholeUnchanged": true
+    },
+    {
+      "name": "executeNativeScript",
+      "bytes": 2525,
+      "sha256": "9485016c8a04d3629f69a0bbfd0d10c964a36a8d6206076a9f82f0a7ce6fe9d6",
+      "gitBlob": "1633a1aea7c5dd73d8e49cdeaafd8ca6ce695be9",
+      "wholeUnchanged": true
+    },
+    {
+      "name": "executeExpo",
+      "bytes": 1934,
+      "sha256": "639bf3d119933ae02a165631b225149497b216c728a36d134e35cf663d827294",
+      "gitBlob": "e11740aacb4e06a7b5706fab043896a97faf224c",
+      "wholeUnchanged": true
+    }
+  ],
+  "newSharedHelper": "HanlinMiniAppAssistantToolSource.dedicatedSourceURL",
+  "preservedAIEntry": "HanlinMiniAppAssistantToolRuntime.dedicatedSourceURL",
+  "sourceBehavior": "Exact validator/error relocation; AI public/internal entry forwards once; native/expo session, action registration, cancellation and storage execution bodies are unchanged.",
+  "miniSourceMembership": {
+    "path": "docs/product-split/target-membership.json",
+    "gitBlob": "1b0ca515ee9aaeba7ea437b12afc756a57dc17f1",
+    "platformPresent": true,
+    "aiRuntimeNotInSharedSources": true,
+    "newFileOrTargetOrProduct": false
+  },
+  "reuseEligibility": {
+    "host151": {
+      "changedSourceOverlap": [],
+      "observed151SourceBinding": {
+        "bytes": 25390,
+        "sha256": "51929eda52d31bce18601044f8311e8247bc1e3623e67b19c8d9f7d2aed2fdbb",
+        "gitBlob": "fe77365e7ba2da113d929cf80e1f48cac8002c24"
+      },
+      "currentRuntimeJoinStillRequired": true
+    },
+    "foreground53": {
+      "changedSourceOverlap": [],
+      "originalSourceInputsCount": 13,
+      "toolchainJoinStillRequired": true
+    },
+    "unmodifiedFive": {
+      "changed384PlatformRows": [],
+      "reason": "Both changed paths are outside Packages/HanlinPlatform; exact six pins and actual runtime join remain required."
+    }
+  },
+  "pairedSelectors": [
+    "testCompanionReturnsActualPrivateValueToOriginalChat",
+    "testCompanionCancellationReturnsWithoutChangingPrivateState",
+    "testOriginalPackageAndSavedStateTransferThenRollback"
+  ],
+  "pairedTestsChanged": false,
+  "extraHandlerScopeIncludedByPaired3": false,
+  "nativeCompile": "NOT_RUN",
+  "newRuntimeAcceptance": "NOT_RUN",
+  "applicationRuntimeClaim": false,
+  "refChanges": false
+}

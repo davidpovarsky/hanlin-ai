@@ -1,0 +1,81 @@
+{
+  "schema": "hanlin-companion-19a-original-outcome-handoff-v1",
+  "status": "QUALIFIED_ORIGINAL_FAIL_NO_COMPANION_PRODUCT",
+  "index": {
+    "path": "SOURCE-INDEX.json",
+    "bytes": 5627,
+    "sha256": "d1c63b1b1fccb93bcda36dc5a57ff2f36f832526ff18be8807c59eeecf25581b",
+    "gitBlob": "22db3cb152cd2a51108fe56051f86d300dfa1f33"
+  },
+  "qualification": {
+    "path": "qualification.json",
+    "bytes": 39870,
+    "sha256": "d2c20441093e18e76bea1beea9b1835463f8dd13eaae7dec6ab319bba777f947",
+    "gitBlob": "5c68f3cd52a5d6a38bc98421e0cf73964a6c67eb"
+  },
+  "archive": {
+    "bytes": 243800365,
+    "sha256": "5dd789ce145541622e758b3a39259b161952f8fa597686d81e663ee434c55fa0",
+    "libraryFileID": "libfile_fde3_f-eb1461aa0d3481918e1e7587cec6bb19_d52b211aea588191a4774fdc87e8f421",
+    "fileID": "file_00000000d2988212b096bfba4095ca7e",
+    "version": 0,
+    "completeCRCAndSHAReadMembers": 633,
+    "expandedBytes": 326536876
+  },
+  "firstFailure": {
+    "originalLine": "/Users/runner/work/hanlin-ai/hanlin-ai/AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift:2855:33: error: cannot find 'HanlinMiniAppAssistantToolRuntime' in scope",
+    "uniqueSwiftCompilerDiagnostics": 1,
+    "miniBuildExit": 65,
+    "originalBuildCommand": {
+      "log": "mini-build.log",
+      "command_id": "618304953a2e49c48613a0c5878eff5e",
+      "status": "completed",
+      "completion_recorded": true,
+      "exit": 65,
+      "observed_returncode": 65
+    },
+    "originalPairedDurationSeconds": 1823.7875719070435
+  },
+  "scope": {
+    "currentPhysicalPreparation": "PASS_CURRENT_PREPARATION_REUSE",
+    "Host191AndForeground53": "ORIGINAL_EVIDENCE_REUSE_WITH_CURRENT_ADMISSION_ONLY",
+    "unmodifiedFive": {
+      "jobID": 141752172744,
+      "repository": "davidpovarsky/hanlin-ai",
+      "runAttempt": "1",
+      "runID": "46390710577",
+      "sourceCommit": "003c212adb384a3211ad338496f73df00cd4de2f",
+      "sourceParent": "4f1be30b4ee52e1d7836eea87464cf082382a4bf",
+      "sourceParentTree": "f687db1e43d11a1fcdbff7a527b7c4ee0e8f30cf",
+      "sourceTree": "fcf54080599fff226fe0523a1688064f94505205",
+      "status": "PASS_UNMODIFIED_FIVE_METHODS"
+    },
+    "fiveExecutedHere": 0,
+    "MiniBuild": "EXECUTED_FAIL",
+    "AI_BUILD": "NOT_RUN",
+    "PAIRED_UI3": "NOT_RUN",
+    "HANLIN_NATIVE_SCRIPT_HANDLER_METHOD": "NOT_RUN",
+    "CURRENT_COMPANION_EXPORT": "ABSENT"
+  },
+  "resourceHistory": {
+    "initial": {
+      "status": "FAILED_ORIGINAL_64MIB_RETENTION_BOUND",
+      "exitCode": 1,
+      "readerGitBlob": "d7c4b86c73649c5495b068c919d63d8fc8bcd82e"
+    },
+    "streamContinuation": {
+      "readerGitBlob": "bd8ee148077237f9e0611a3a5a370ad8821ac307",
+      "status": "PASS_COMPLETE_ZIP_STREAM_VERIFICATION_AND_RETAINED_ORIGINAL_JOIN",
+      "elapsedSeconds": 1.5616122920037014,
+      "retainedBytes": 67105998,
+      "retainedOriginalFiles": 479,
+      "capBytes": 67108864,
+      "newExtractedOriginalBytes": 0,
+      "tests": 0,
+      "children": 0,
+      "networkReads": 0
+    }
+  },
+  "nextWork": "Exact source-only shared validator extraction plus direct19a admission. Root owns review, publication and any single future dispatch.",
+  "noAutomaticRetry": true
+}

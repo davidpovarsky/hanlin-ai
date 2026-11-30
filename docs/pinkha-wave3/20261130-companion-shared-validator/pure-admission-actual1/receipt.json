@@ -1,0 +1,115 @@
+{
+  "schema": "hanlin-shared-validator-offline-three-actual-v1",
+  "status": "PASS_THREE_NEW_PURE_SHARED_VALIDATOR_BOUNDARIES_ONLY",
+  "startedAt": 1796046073.8098643,
+  "pid": 2,
+  "ppid": 1,
+  "policy": {
+    "wallSeconds": 60,
+    "cpuSeconds": 20,
+    "addressSpaceBytes": 536870912,
+    "fileBytes": 8388608,
+    "ownedBytes": 8388608,
+    "maximumOwnedEntries": 512,
+    "freshFreeBytes": 1224736768,
+    "liveFreeBytes": 1207959552,
+    "openFiles": 64,
+    "expectedMethods": 3,
+    "candidateChildren": 0,
+    "networkOperations": 0
+  },
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "pythonExecutable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+  "selectedMethods": [
+    "test_exact_two_source_selection_refuses_extra_or_forged_rows",
+    "test_only_exact_failed19a_parent_and_original_chain_are_admitted",
+    "test_whole_physical_census_requires_both_exact_relocations"
+  ],
+  "productAcceptance": false,
+  "swiftTests": 0,
+  "simulatorTests": 0,
+  "remoteCalls": 0,
+  "fixtureScope": "Three new pure whole-source/lineage/census refusal boundaries only; authentic historical vectors, no network, Darwin, Swift methods or product acceptance.",
+  "controllerOriginal": {
+    "path": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_shared_validator1/run_pure_boundaries.py",
+    "bytes": 17984,
+    "sha256": "c5e87135d53939cc682f0ed7027ac6486c2d32a1fae150866fef908e795b9a32",
+    "gitBlob": "36642f14cba45422d9d9373032695fc8ea64003a",
+    "metadata": {
+      "st_dev": 65040,
+      "st_ino": 393343,
+      "st_mode": 33188,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_nlink": 1,
+      "st_size": 17984,
+      "st_mtime_ns": 1796046022070048914,
+      "st_ctime_ns": 1796046022070048914
+    }
+  },
+  "validationPlan": {
+    "path": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_shared_validator1/validation-plan.json",
+    "bytes": 3324,
+    "sha256": "fce540d2fae4ccff34905ff5c896858430ad24183d23dc7938d1892577eed7c2",
+    "gitBlob": "0e9cc2e475aa32bc9096d6664c0dcf6be51517cf",
+    "metadata": {
+      "st_dev": 65040,
+      "st_ino": 393341,
+      "st_mode": 33188,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_nlink": 1,
+      "st_size": 3324,
+      "st_mtime_ns": 1796046022032374041,
+      "st_ctime_ns": 1796046022032374041
+    }
+  },
+  "freeBefore": 7965503488,
+  "childrenBefore": [],
+  "result": {
+    "path": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_shared_validator1/pure-admission-actual1/result.json",
+    "bytes": 1380,
+    "sha256": "c23e8ddb739c1e83a4562d565007e17a4a8956fa145c4fbd64d891c7676d363d",
+    "gitBlob": "197ef66c700384ab4dc3fe668176a8aee8495019"
+  },
+  "sourceUnchanged": true,
+  "childrenAfter": [],
+  "owned": {
+    "allocatedBytes": 4108288,
+    "entries": 15
+  },
+  "fixtureDirectoriesRemaining": [],
+  "audit": {
+    "denied": [],
+    "writeChecks": 4,
+    "processAttempts": 0,
+    "networkAttempts": 0
+  },
+  "childObservations": [
+    {
+      "pid": 2,
+      "at": 1796046073.810289,
+      "interface": "waitid(P_ALL,0,WEXITED|WSTOPPED|WCONTINUED|WNOHANG|WNOWAIT)",
+      "reapingRequested": false,
+      "status": "NO_CHILDREN_ECHILD",
+      "errno": 10
+    },
+    {
+      "pid": 2,
+      "at": 1796046074.3410156,
+      "interface": "waitid(P_ALL,0,WEXITED|WSTOPPED|WCONTINUED|WNOHANG|WNOWAIT)",
+      "reapingRequested": false,
+      "status": "NO_CHILDREN_ECHILD",
+      "errno": 10
+    }
+  ],
+  "durationSeconds": 0.5322373380040517,
+  "freeAfter": 7961391104,
+  "rusage": {
+    "userCPUSeconds": 0.48194299999999995,
+    "systemCPUSeconds": 0.10878199999999999,
+    "maximumRSSKiB": 30444
+  },
+  "exitCode": 0,
+  "finishedAt": 1796046074.3421395
+}

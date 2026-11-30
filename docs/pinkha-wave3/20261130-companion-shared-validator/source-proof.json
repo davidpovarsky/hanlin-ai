@@ -1,0 +1,184 @@
+{
+  "schema": "hanlin-companion-shared-validator-controls-proof-v1",
+  "status": "PASS_SOURCE_ONLY",
+  "base": {
+    "commit": "19a2914573ae281f2cb41510abd78e4543d63734",
+    "tree": "3b9d810aa94619e679911d0cf54eee212a8d1ec5",
+    "parent": "4f1be30b4ee52e1d7836eea87464cf082382a4bf"
+  },
+  "swiftSourceProof": {
+    "bytes": 5661,
+    "sha256": "a9b76330a13d64d229f1e96617b47202585b2c7ea8b7c1ced9c67f7f23c20673",
+    "gitBlob": "e7d11e10637cdac120bbb2cc53f514a1bf1f3d5a"
+  },
+  "sequentialSplices": 20,
+  "typedJSONOperations": 11,
+  "actualLocalAST": [
+    {
+      "path": "Scripts/ProductSplit/sdk_mini_composition.py",
+      "bytes": 154869,
+      "sha256": "8c7087269db64afe129e023f25b1b1d341fc93416a6261b1687ddb1d178c027d",
+      "gitBlob": "6e51ef13ae2f6222976fab2fee08fed3b4841f66",
+      "nodes": 23867
+    },
+    {
+      "path": "Scripts/Runtime/current_preparation_reuse.py",
+      "bytes": 82262,
+      "sha256": "df2ae62b71e62c0f9258ec8af664f75a247eae89cb5432d921199ae58bee16b4",
+      "gitBlob": "7c7bda8567839277fc553d1101dd69a0470cb6c3",
+      "nodes": 13518
+    }
+  ],
+  "definitions": {
+    "controller.py": {
+      "unchanged": [
+        "require",
+        "original_route",
+        "metadata",
+        "file_identity",
+        "fixed_sources",
+        "current_inputs",
+        "runtime_input_binding",
+        "prepare_current_runtime",
+        "donor_assets",
+        "preserve_generated_support",
+        "scoped_original",
+        "ProducerOwner",
+        "copy_original_file",
+        "prepare_donor_assets",
+        "fresh_current_host",
+        "reuse_packaging_regressions",
+        "reuse_host_guard_regressions",
+        "copy_sdk_comparison_originals",
+        "reuse_current_host",
+        "foreground",
+        "publish_current_native",
+        "generate_current_fixtures",
+        "prepare",
+        "restore_preparation",
+        "lifetime_results",
+        "lifetime",
+        "observed_owner",
+        "run_observed",
+        "reuse_lifetime",
+        "resolve_dependencies",
+        "paired",
+        "main"
+      ],
+      "changed": [
+        "load_inputs",
+        "head_scope"
+      ],
+      "added": [],
+      "removed": []
+    },
+    "helper.py": {
+      "unchanged": [
+        "require",
+        "live",
+        "physical",
+        "stable",
+        "whole",
+        "system_compiler_metadata",
+        "require_system_compiler_metadata",
+        "system_compiler_identity",
+        "exact_merged_swift_version",
+        "checked",
+        "ref",
+        "create",
+        "dump",
+        "origin_root",
+        "original_path",
+        "original_json",
+        "extract",
+        "closed",
+        "join_prepared_source",
+        "join_current_preparation_source",
+        "fixture_source_selection",
+        "join_fixture_preparation_source",
+        "join_family_preparation_source",
+        "four_regression_admission",
+        "retained_original",
+        "lineage_regression_admission",
+        "verify_originals",
+        "foreground_admission",
+        "load_module",
+        "host_admission",
+        "verify",
+        "main"
+      ],
+      "changed": [
+        "configuration",
+        "compare_census",
+        "join_companion_preparation_source",
+        "paired_export_origin"
+      ],
+      "added": [
+        "shared_assistant_correction",
+        "shared_assistant_source_selection",
+        "join_shared_assistant_preparation_source"
+      ],
+      "removed": []
+    }
+  },
+  "ancestorOperands": [
+    "HEAD",
+    "HEAD^{tree}",
+    "HEAD^1",
+    "HEAD^1^{tree}",
+    "HEAD^1^1",
+    "HEAD^1^1^{tree}",
+    "HEAD^1^1^1",
+    "HEAD^1^1^1^{tree}",
+    "HEAD^1^1^1^1",
+    "HEAD^1^1^1^1^{tree}",
+    "HEAD^1^1^1^1^1",
+    "HEAD^1^1^1^1^1^{tree}",
+    "HEAD^1^1^1^1^1^1",
+    "HEAD^1^1^1^1^1^1^{tree}",
+    "HEAD^1^1^1^1^1^1^1",
+    "HEAD^1^1^1^1^1^1^1^{tree}",
+    "HEAD^1^1^1^1^1^1^1^1",
+    "HEAD^1^1^1^1^1^1^1^1^{tree}",
+    "HEAD^1^1^1^1^1^1^1^1^1",
+    "HEAD^1^1^1^1^1^1^1^1^1^{tree}",
+    "HEAD^1^1^1^1^1^1^1^1^1^1",
+    "HEAD^1^1^1^1^1^1^1^1^1^1^{tree}",
+    "HEAD^1^1^1^1^1^1^1^1^1^1^1",
+    "HEAD^1^1^1^1^1^1^1^1^1^1^1^{tree}",
+    "HEAD^1^1^1^1^1^1^1^1^1^1^1^1",
+    "HEAD^1^1^1^1^1^1^1^1^1^1^1^1^{tree}",
+    "HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1",
+    "HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^{tree}",
+    "HEAD^1^1^1^1^1^1^1^1^1^1^1^1^2",
+    "HEAD^1^1^1^1^1^1^1^1^1^1^1^1^2^{tree}",
+    "HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1",
+    "HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1^{tree}",
+    "HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1^1",
+    "HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1^2"
+  ],
+  "maximumAncestorDepth": 15,
+  "selectedFetchDepth": 16,
+  "allOriginalLimitsUnchanged": true,
+  "sharedSDKRowsUnchanged": 1025,
+  "outsideRows": {
+    "total": 842,
+    "exactOldAfterUndo": {
+      "bytes": 186145,
+      "sha256": "2f35f14fe31d5e660264d23115faa3e7413da9cf724d0f4e219486a8b43168b5",
+      "gitBlob": "624fe123a5b0923738181b8368f68bbb30016255"
+    },
+    "unchanged": 840,
+    "relocated": 2
+  },
+  "acceptedBehavioralTestsReplayed": false,
+  "newSwiftCompile": "NOT_RUN",
+  "newTests": "NOT_RUN",
+  "unchangedConsumers": [
+    "lifetime_unmodified_reuse.py",
+    "run_paired_acceptance.py",
+    "export_cross_app_simulator.py",
+    "query_isolation_route_observed.py",
+    "darwin_owned_processes.py"
+  ]
+}

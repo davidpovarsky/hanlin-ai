@@ -1,0 +1,24 @@
+{
+  "schema": "root-single-spec-activation-inverse-v1",
+  "path": "Scripts/ProductSplit/sdk_mini_composition_inputs.json",
+  "before": {
+    "bytes": 1513832,
+    "sha256": "79586e07228ccbc7b858cfa6a7e6f76ac478b525fdc75656ad6ffde0c079125b",
+    "gitBlob": "a0d4f160a9fe9839ef244a16b48ffd4b3f2cf6a6"
+  },
+  "after": {
+    "bytes": 1513831,
+    "sha256": "e7801b1eb1494ded3350e3f8c6bce899eccf2479efb17a0d067eed0ae663dc67",
+    "gitBlob": "f3cd30e1b824f2e66e5a8b4dfab4d1b27f5bf30c"
+  },
+  "operations": [
+    {
+      "path": [
+        "ready"
+      ],
+      "before": false,
+      "after": true
+    }
+  ],
+  "allOtherBytesIdentical": true
+}

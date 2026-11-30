@@ -1,0 +1,41 @@
+{
+  "testsRun": 3,
+  "failures": [],
+  "errors": [],
+  "skipped": [],
+  "expectedFailures": 0,
+  "unexpectedSuccesses": 0,
+  "successful": true,
+  "events": [
+    {
+      "event": "started",
+      "id": "test_shared_validator_admission.SharedValidatorAdmission.test_exact_two_source_selection_refuses_extra_or_forged_rows",
+      "at": 1796046073.984415
+    },
+    {
+      "event": "passed",
+      "id": "test_shared_validator_admission.SharedValidatorAdmission.test_exact_two_source_selection_refuses_extra_or_forged_rows",
+      "at": 1796046074.112523
+    },
+    {
+      "event": "started",
+      "id": "test_shared_validator_admission.SharedValidatorAdmission.test_only_exact_failed19a_parent_and_original_chain_are_admitted",
+      "at": 1796046074.1141148
+    },
+    {
+      "event": "passed",
+      "id": "test_shared_validator_admission.SharedValidatorAdmission.test_only_exact_failed19a_parent_and_original_chain_are_admitted",
+      "at": 1796046074.128313
+    },
+    {
+      "event": "started",
+      "id": "test_shared_validator_admission.SharedValidatorAdmission.test_whole_physical_census_requires_both_exact_relocations",
+      "at": 1796046074.1301003
+    },
+    {
+      "event": "passed",
+      "id": "test_shared_validator_admission.SharedValidatorAdmission.test_whole_physical_census_requires_both_exact_relocations",
+      "at": 1796046074.3118806
+    }
+  ]
+}

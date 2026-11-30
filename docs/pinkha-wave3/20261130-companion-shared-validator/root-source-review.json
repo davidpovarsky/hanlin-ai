@@ -1,0 +1,122 @@
+{
+  "schema": "root-companion-shared-validator-source-review-v1",
+  "status": "PASS_SOURCE_REVIEW_AND_THREE_NEW_PURE_CHECKS_RUNTIME_PENDING",
+  "repository": "davidpovarsky/hanlin-ai",
+  "published": {
+    "commit": "48a0f040c6fa9c63c6c81946dee8586da55b3339",
+    "tree": "61b2df3697b4445570d6b6a6b5222be0d71e257f",
+    "soleParent": "19a2914573ae281f2cb41510abd78e4543d63734",
+    "exactModifiedPaths": 6
+  },
+  "sourceReview": {
+    "wholeBeforeAfterBodies": 12,
+    "wholeUTF8Splices": [
+      {
+        "path": "Scripts/ProductSplit/sdk_mini_composition.py",
+        "operations": 9,
+        "wholeForward": true,
+        "wholeInverse": true
+      },
+      {
+        "path": "Scripts/Runtime/current_preparation_reuse.py",
+        "operations": 6,
+        "wholeForward": true,
+        "wholeInverse": true
+      },
+      {
+        "path": ".github/workflows/validate-app-split.yml",
+        "operations": 1,
+        "wholeForward": true,
+        "wholeInverse": true
+      },
+      {
+        "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+        "operations": 2,
+        "wholeForward": true,
+        "wholeInverse": true
+      },
+      {
+        "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppAssistantToolRuntime.swift",
+        "operations": 2,
+        "wholeForward": true,
+        "wholeInverse": true
+      }
+    ],
+    "wholeTypedJSON": {
+      "path": "Scripts/ProductSplit/sdk_mini_composition_inputs.json",
+      "operations": 11,
+      "wholeForward": true,
+      "wholeInverse": true,
+      "shared1025Unchanged": true,
+      "maxSourceCount": 842
+    },
+    "activationBooleanChanges": 1,
+    "sourceCensus": "Only two exact production body relocations,840 other outside rows and1025 sharedSDK rows unchanged; actual current physicalcensus still required.",
+    "semantics": "Original validator and error type relocated verbatim to already-shared source; AI runtime dedicatedSourceURL forwards once; executor bodies unchanged; Mini target gains no AI-only dependency.",
+    "wholeTreeInverse": "3b9d810aa94619e679911d0cf54eee212a8d1ec5",
+    "primaryCompare": "EXACT_6M_AHEAD1_BEHIND0",
+    "refMutation": "EXPECTED_PARENT_NONFORCE_WITH_PRIMARY_READBACK"
+  },
+  "newPureChecks": {
+    "testsRun": 3,
+    "refusalSubcases": 12,
+    "failures": 0,
+    "skips": 0,
+    "ownerSeconds": 0.5322373380040517,
+    "sourceBeforeAfterWholeEqual": true,
+    "positiveECHILD": true,
+    "processAttempts": 0,
+    "networkAttempts": 0,
+    "receipt": "9a63939ccb14aa15ed6d3c5bb390581983cac320",
+    "originalLog": "5bcc21a0efeafcaa29a98e9497a7e021518d8824",
+    "qualification": "12ca968469437f6807d0896b1852d0cf80f4a414"
+  },
+  "applicationSDK": {
+    "commit": "9e35545895e5da16fc7f8e961ee6d42cc75e2140",
+    "modified": false,
+    "reason": "The genuine selected13 AI target compiles both original definition/reference; Mini-only source membership caused19a failure."
+  },
+  "original19a": {
+    "aggregate": "FAIL",
+    "MiniBuild": "EXECUTED_FAIL",
+    "AIBuild": "NOT_RUN",
+    "pairedUI": "NOT_RUN",
+    "companionExport": "ABSENT",
+    "originalsCustodian": "sdk_hanlin",
+    "rootRedownloads": 0,
+    "sourceBeforeAfterRows": 1882,
+    "actualMiniError": "cannot find 'HanlinMiniAppAssistantToolRuntime' in scope",
+    "exactOriginalZIP": {
+      "bytes": 243800365,
+      "sha256": "5dd789ce145541622e758b3a39259b161952f8fa597686d81e663ee434c55fa0",
+      "libraryFileID": "libfile_fde3_f-eb1461aa0d3481918e1e7587cec6bb19_d52b211aea588191a4774fdc87e8f421",
+      "fileID": "file_00000000d2988212b096bfba4095ca7e",
+      "version": 0,
+      "completeCRCAndSHAReadMembers": 633,
+      "expandedBytes": 326536876
+    }
+  },
+  "dispatch": {
+    "runID": "46432367634",
+    "workflowID": 419196373,
+    "createdAt": "2026-11-30T13:49:42Z",
+    "singlePOSTJob": "job_db26debfee2b",
+    "attempts": 1,
+    "elapsedSeconds": 1.5440689427778125,
+    "ownedGroupAbsent": true,
+    "signals": 0
+  },
+  "preserved": {
+    "focusedFiveReexecuted": false,
+    "pairedThreeMethodsUnchanged": true,
+    "currentInstallationRequired": true,
+    "originalPreparationRequired": true,
+    "monitor2048Cumulative512Unclosed": true,
+    "deadline12480Seconds": true,
+    "perPhaseDirectOwnerCap80": true,
+    "noGenericSourceWaiver": true
+  },
+  "runtimeAcceptance": false,
+  "releaseArchive": false,
+  "testFlight": false
+}

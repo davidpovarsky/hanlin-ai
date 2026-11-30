@@ -1,0 +1,238 @@
+{
+  "schema": "hanlin-companion-shared-validator-source-index-v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "ready": false,
+  "publicationBase": "19a2914573ae281f2cb41510abd78e4543d63734",
+  "publicationBaseTree": "3b9d810aa94619e679911d0cf54eee212a8d1ec5",
+  "entries": [
+    {
+      "path": "Scripts/ProductSplit/sdk_mini_composition.py",
+      "mode": "100644",
+      "before": {
+        "bytes": 153911,
+        "sha256": "a6abe65d6e2a65c61deb998aa090a0e8558ae064d891d3180a7e836e118c0183",
+        "gitBlob": "eadeaec40d2cb23f772896ed3cae910ddda4cb34"
+      },
+      "after": {
+        "bytes": 154869,
+        "sha256": "8c7087269db64afe129e023f25b1b1d341fc93416a6261b1687ddb1d178c027d",
+        "gitBlob": "6e51ef13ae2f6222976fab2fee08fed3b4841f66"
+      }
+    },
+    {
+      "path": "Scripts/Runtime/current_preparation_reuse.py",
+      "mode": "100644",
+      "before": {
+        "bytes": 76042,
+        "sha256": "60c43d0165228b71a93809f0a9d0904a31d5f8951f61ee4336c53c3fbe5902c9",
+        "gitBlob": "80614bbe5ec2f03caef946360f2ce96468f5b8dc"
+      },
+      "after": {
+        "bytes": 82262,
+        "sha256": "df2ae62b71e62c0f9258ec8af664f75a247eae89cb5432d921199ae58bee16b4",
+        "gitBlob": "7c7bda8567839277fc553d1101dd69a0470cb6c3"
+      }
+    },
+    {
+      "path": "Scripts/ProductSplit/sdk_mini_composition_inputs.json",
+      "mode": "100644",
+      "before": {
+        "bytes": 1509228,
+        "sha256": "afa230da11b2d66ac1ca27a720ff7eba01146a2c7e8225ef3c9e479213c5997e",
+        "gitBlob": "9d8e1c56f712136cb626d5de8293782f52eb106f"
+      },
+      "after": {
+        "bytes": 1513832,
+        "sha256": "79586e07228ccbc7b858cfa6a7e6f76ac478b525fdc75656ad6ffde0c079125b",
+        "gitBlob": "a0d4f160a9fe9839ef244a16b48ffd4b3f2cf6a6"
+      }
+    },
+    {
+      "path": ".github/workflows/validate-app-split.yml",
+      "mode": "100644",
+      "before": {
+        "bytes": 83420,
+        "sha256": "016a11e1b88d39315d25444067ff2894e5b85d778a8f5fa5cbe338d297cc00ed",
+        "gitBlob": "d7b47ad86279a36ba68fcb0a97492f44c49b9ddd"
+      },
+      "after": {
+        "bytes": 83420,
+        "sha256": "01d33b1d396ab2e493636ca3e5af71aa697d9fd66f609b0c9f99e9fdfab70135",
+        "gitBlob": "11b86828256baec856d35ddaf2c436bdc890980c"
+      }
+    },
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "mode": "100644",
+      "before": {
+        "bytes": 209116,
+        "sha256": "5f8d71fabf29931c32388e568d8e37fd18d75b116f3bd32a9b43eba406a0c3e4",
+        "gitBlob": "bba88dc040c1bfc3f985d254498613b7022a00c6"
+      },
+      "after": {
+        "bytes": 213014,
+        "sha256": "62b284f1c6d9b84b9b98c18847bd3d05c7e45d7f8ba530bb3d37822dc3aa1721",
+        "gitBlob": "5717997a9793d9df6932150cc7bfbb668cc54281"
+      }
+    },
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppAssistantToolRuntime.swift",
+      "mode": "100644",
+      "before": {
+        "bytes": 10419,
+        "sha256": "cb4a6ecf79ab1e81c03fba9afe10ec30e34728ac48211e82c3b4636087d87fc5",
+        "gitBlob": "acd0495840cf9ca31e05328c92cb2b2cb6a9988e"
+      },
+      "after": {
+        "bytes": 7319,
+        "sha256": "7359d507bb7d2f211da8f95a1cc72726f45fa9f595443ce7120d50596ee26334",
+        "gitBlob": "64533f81f8fb24d4b273eb8860852defb0f20661"
+      }
+    }
+  ],
+  "sourceFileMapping": {
+    "Scripts/ProductSplit/sdk_mini_composition.py": "after/controller.py",
+    "Scripts/Runtime/current_preparation_reuse.py": "after/helper.py",
+    "Scripts/ProductSplit/sdk_mini_composition_inputs.json": "after/spec.json",
+    ".github/workflows/validate-app-split.yml": "after/workflow.yml",
+    "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift": "after/HanlinScriptingPlatform.swift",
+    "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppAssistantToolRuntime.swift": "after/HanlinMiniAppAssistantToolRuntime.swift"
+  },
+  "wholeInverse": {
+    "path": "whole-source-inverse.json",
+    "bytes": 41859,
+    "sha256": "f62e3c891ef0b13585223ac1ac62e0ed478fc577a75c2c989caa6d2ef4604e26",
+    "gitBlob": "1929757c0d4026f3c4ef2f53e75bd088511d21e7"
+  },
+  "sourceProof": {
+    "path": "source-proof.json",
+    "bytes": 5240,
+    "sha256": "c72a7ede440eaffcda76240fcc6bd390588dc3c02c146f6b0287cd62406a7ca4",
+    "gitBlob": "fd63333695f791ce2184862d503d06a81e9f4cac"
+  },
+  "compatibility": {
+    "path": "compatibility-follower.json",
+    "bytes": 14440,
+    "sha256": "e5383565967d4d7378407a2467004922cd64451df48062b2c49abf7090ad1b7f",
+    "gitBlob": "1f71e25b7e4fa5a9dbfefa56179de1b87b917c74"
+  },
+  "executionPlan": {
+    "path": "execution-plan.json",
+    "bytes": 10212,
+    "sha256": "c06dda51301e1bd0533b69c49fd23b18463044592d31cb7a3ce67adc20563162",
+    "gitBlob": "fbd23c9649434b7e06038ca8db7ce7cfeaa97de9"
+  },
+  "actualValidation": {
+    "path": "validation-qualification.json",
+    "bytes": 3626,
+    "sha256": "1a47cea8b5b3d87427582c3d585a7d862847727c762882abe0d48ef7124f92af",
+    "gitBlob": "12ca968469437f6807d0896b1852d0cf80f4a414"
+  },
+  "evidence": [
+    {
+      "path": "derive.py",
+      "bytes": 24411,
+      "sha256": "a199241c767361169bb870977390dfe90ac8799d8e6f5ee668c57720f97a91a2",
+      "gitBlob": "6e578507da09409761f67a4d4a17be7e2d6ae55c"
+    },
+    {
+      "path": "seal.py",
+      "bytes": 16549,
+      "sha256": "f2355f01f8274ffb947c0e6f9c90199c374e11d7e8d34c2cfa3475b857c2f26a",
+      "gitBlob": "c628e93f52e0877d86aa3c6be6920ff8c8681541"
+    },
+    {
+      "path": "source.diff",
+      "bytes": 35983,
+      "sha256": "7f0ca8bcb60f5fa441d3370337ad091179d930d1c94ac24562540d676584cbca",
+      "gitBlob": "7b981c217af5710b3dd5d1932c18614b36f90972"
+    },
+    {
+      "path": "test_shared_validator_admission.py",
+      "bytes": 6385,
+      "sha256": "54238cb2feb723bf195416a6b3f9cee335e78de5d5cea7ae2a17770bc2d5e830",
+      "gitBlob": "7e022af98b8d246782dbc91c8caa67b89ee39068"
+    },
+    {
+      "path": "validation-plan.json",
+      "bytes": 3324,
+      "sha256": "fce540d2fae4ccff34905ff5c896858430ad24183d23dc7938d1892577eed7c2",
+      "gitBlob": "0e9cc2e475aa32bc9096d6664c0dcf6be51517cf"
+    },
+    {
+      "path": "run_pure_boundaries.py",
+      "bytes": 17984,
+      "sha256": "c5e87135d53939cc682f0ed7027ac6486c2d32a1fae150866fef908e795b9a32",
+      "gitBlob": "36642f14cba45422d9d9373032695fc8ea64003a"
+    },
+    {
+      "path": "pure-owner.before.py",
+      "bytes": 17325,
+      "sha256": "eb3d42979d6886bf431d905df86e27e5593550214b2ef2b08d0dba9e5962463e",
+      "gitBlob": "260f93efaed194ff590dd526e2c1e729c7327c99"
+    },
+    {
+      "path": "pure-owner-full-inverse.json",
+      "bytes": 9711,
+      "sha256": "eff96953ba64688d48b735dd10de05f2874e7cb277d73f86474d9450a77c7bef",
+      "gitBlob": "00b334a14937a9333a864c2f3d817e3bd7f8aad9"
+    },
+    {
+      "path": "derive_pure_owner.py",
+      "bytes": 8267,
+      "sha256": "d56e754cfe69da85344dfcd6bb88687a6f1773049cfbdea94f4a57ee1063c082",
+      "gitBlob": "4512d8241d50ef89c881937c831c3b99ea6f43e4"
+    },
+    {
+      "path": "pure-admission-actual1/receipt.json",
+      "bytes": 3706,
+      "sha256": "0ffeec59a4129c1c6e09504d66de1fc80ee7966c080a7841b559d0e404603b04",
+      "gitBlob": "9a63939ccb14aa15ed6d3c5bb390581983cac320"
+    },
+    {
+      "path": "pure-admission-actual1/result.json",
+      "bytes": 1380,
+      "sha256": "c23e8ddb739c1e83a4562d565007e17a4a8956fa145c4fbd64d891c7676d363d",
+      "gitBlob": "197ef66c700384ab4dc3fe668176a8aee8495019"
+    },
+    {
+      "path": "pure-admission-actual1/original.log",
+      "bytes": 666,
+      "sha256": "3a70a40dbf542f22f77d9419c6891cc67501b1cdaee59404724b676984baabb6",
+      "gitBlob": "5bcc21a0efeafcaa29a98e9497a7e021518d8824"
+    },
+    {
+      "path": "pure-admission-actual1/process-exit.json",
+      "bytes": 108,
+      "sha256": "d9aed757c294fe13971901b73c675a4c0f6cd7037ff888e577f7d7a5324072c9",
+      "gitBlob": "8c97923ba77c8753cb159be0df9113d329997adc"
+    },
+    {
+      "path": "pure-admission-actual1/source-before.json",
+      "bytes": 7649,
+      "sha256": "5aef0eb1050ac3fe645e583c917f8bcbf4d2cea8ef97b3c7b1d22d9a46c32849",
+      "gitBlob": "21b45a9ec9408a256e8a0b18a90416e4ccf8bdf7"
+    },
+    {
+      "path": "pure-admission-actual1/source-after.json",
+      "bytes": 7649,
+      "sha256": "5aef0eb1050ac3fe645e583c917f8bcbf4d2cea8ef97b3c7b1d22d9a46c32849",
+      "gitBlob": "21b45a9ec9408a256e8a0b18a90416e4ccf8bdf7"
+    },
+    {
+      "path": "pure-admission-actual1/policy.json",
+      "bytes": 315,
+      "sha256": "1e3882248c3fbbbb4ff3bb9fd1792de607f68eacf0b196cca198af13852bea0b",
+      "gitBlob": "688689d070c2a2927f23eb29df185290d063487d"
+    }
+  ],
+  "originalFailure": {
+    "handoff": "dd784ddc1fdae76ecdc7ca4d2ab13bb0abf0a04d",
+    "qualification": "5c68f3cd52a5d6a38bc98421e0cf73964a6c67eb",
+    "wholeMemberInventory": "495fddeae0a305e935f6704a94324fea5030f7dc"
+  },
+  "independentSwiftExtractionReview": "3bb2a5fcbe527b41d2d728761325f08a99fcd31e",
+  "nativeCompile": "NOT_RUN",
+  "newPairedAcceptance": "NOT_RUN",
+  "applicationSDKUnchanged": true
+}

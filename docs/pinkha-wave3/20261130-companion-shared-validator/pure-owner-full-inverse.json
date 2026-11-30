@@ -1,0 +1,164 @@
+{
+  "schema": "hanlin-shared-validator-pure-owner-exact-inverse-v1",
+  "before": {
+    "bytes": 17325,
+    "sha256": "eb3d42979d6886bf431d905df86e27e5593550214b2ef2b08d0dba9e5962463e",
+    "gitBlob": "260f93efaed194ff590dd526e2c1e729c7327c99"
+  },
+  "after": {
+    "bytes": 17984,
+    "sha256": "c5e87135d53939cc682f0ed7027ac6486c2d32a1fae150866fef908e795b9a32",
+    "gitBlob": "36642f14cba45422d9d9373032695fc8ea64003a"
+  },
+  "operations": [
+    {
+      "byteOffset": 385,
+      "before": "ROOT = Path('/workspace/scratch/ae335eba85e3/miniapps_otzaria/receiver-scoped-transport-offline6-actual1')",
+      "after": "ROOT = Path('/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_shared_validator1/pure-admission-actual1')"
+    },
+    {
+      "byteOffset": 494,
+      "before": "FROZEN = {'hosted_context.py': '/workspace/scratch/ae335eba85e3/miniapps_otzaria/receiver-scoped-transport-prepared1/originals/hosted_context.py', 'hosted_inputs.py': '/workspace/scratch/ae335eba85e3/miniapps_otzaria/receiver-scoped-transport-prepared1/after/Tools/PinkhaHostedMiniApps/hosted_inputs.py', 'tests/test_scoped_artifact_capability.py': '/workspace/scratch/ae335eba85e3/miniapps_otzaria/receiver-scoped-transport-prepared1/after/Tools/PinkhaHostedMiniApps/tests/test_scoped_artifact_capability.py'}",
+      "after": "FROZEN = {'helper.py': '/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_shared_validator1/after/helper.py', 'spec.json': '/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_shared_validator1/after/spec.json', 'predecessor-census.json': '/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_run46417764890/originals/app-split-evidence/preparation-original-46312010544/app-split-evidence/composition-after-whole-source.json', 'current-census.json': '/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_run46417764890/originals/app-split-evidence/composition-reuse-after-whole-source.json', 'restore.receipt.json': '/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_run46417764890/originals/app-split-evidence/composition-restore.receipt.json', 'tests/test_shared_validator_admission.py': '/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_shared_validator1/test_shared_validator_admission.py'}"
+    },
+    {
+      "byteOffset": 1400,
+      "before": "PLAN = Path('/workspace/scratch/ae335eba85e3/miniapps_otzaria/receiver-scoped-transport-prepared1/validation-plan.json')",
+      "after": "PLAN = Path('/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_shared_validator1/validation-plan.json')"
+    },
+    {
+      "byteOffset": 1507,
+      "before": "PLAN_PIN = {'bytes': 2439, 'sha256': '39e2af11a0efbe710206785538ddaaf10c107c59cefa7614cda6660505904081', 'gitBlob': '6413b148798db1ca2d5a913b55107746c3f88c91'}",
+      "after": "PLAN_PIN = {'bytes': 3324, 'sha256': 'fce540d2fae4ccff34905ff5c896858430ad24183d23dc7938d1892577eed7c2', 'gitBlob': '0e9cc2e475aa32bc9096d6664c0dcf6be51517cf'}"
+    },
+    {
+      "byteOffset": 1667,
+      "before": "PINS = {'hosted_context.py': {'bytes': 16632, 'sha256': '93068fb2e2fac5cc4556908c5e96e8210278c5c1113c85c814b791d74dfcaa98', 'gitBlob': '8ab7123ccfa98f54357dfbe012b9bc427d8ac2bc'}, 'hosted_inputs.py': {'bytes': 51517, 'sha256': 'c86e45c353e35ade0d6b028b24c416df64e7497a15ec327b2e07e7ae1789dc0d', 'gitBlob': '69c2ced09128b1dac2af5d34e787adcf529e71cc'}, 'tests/test_scoped_artifact_capability.py': {'bytes': 8563, 'sha256': 'dffad351228b162c25f5aab1f08f159b2aaac6ed70ca571e7ef419261922b78d', 'gitBlob': '5d39131c6c2e660d7afec205f9f8310a9cd67e98'}}",
+      "after": "PINS = {'helper.py': {'bytes': 82262, 'sha256': 'df2ae62b71e62c0f9258ec8af664f75a247eae89cb5432d921199ae58bee16b4', 'gitBlob': '7c7bda8567839277fc553d1101dd69a0470cb6c3'}, 'spec.json': {'bytes': 1513832, 'sha256': '79586e07228ccbc7b858cfa6a7e6f76ac478b525fdc75656ad6ffde0c079125b', 'gitBlob': 'a0d4f160a9fe9839ef244a16b48ffd4b3f2cf6a6'}, 'predecessor-census.json': {'bytes': 1062059, 'sha256': 'ed5c4bb12de65d62e76ff24b0f1e583cda9f8ff1d42add2db194b02d0fe7911c', 'gitBlob': 'b594c21f5ff2e51d69b119f10bea58b28773e883'}, 'current-census.json': {'bytes': 1065202, 'sha256': 'f725df0c1318934d1e0d82aa03612780bac7e6cea4d0cd14791283e4ae8e88dc', 'gitBlob': '21e5a9b24eaefe1418b4aa588ebb0dd3510bc1cd'}, 'restore.receipt.json': {'bytes': 299945, 'sha256': '62fe50f2a43cc59dc9429e37af6bc50912047c4ad17f30eaed9b82c24ac40470', 'gitBlob': '36badf9971bf163feabb4d36e91dbed053281e93'}, 'tests/test_shared_validator_admission.py': {'bytes': 6385, 'sha256': '54238cb2feb723bf195416a6b3f9cee335e78de5d5cea7ae2a17770bc2d5e830', 'gitBlob': '7e022af98b8d246782dbc91c8caa67b89ee39068'}}"
+    },
+    {
+      "byteOffset": 2731,
+      "before": "METHODS = ['testExactPrivateFileCapabilityKeepsOriginAcceptanceSeparate', 'testWriteContainerOrDifferentHostCapabilitiesAreRefused', 'testExpiryMustCoverTheWholeOriginalInputAndReserveWindow', 'testCapabilityCannotReplaceTheOriginalArtifactSourceBinding', 'testPrivateFailureDoesNotExposeTheURLOrUseARepositoryTokenFallback', 'testOriginalActionsRouteStillRequiresItsOwnQualifiedAuthority']",
+      "after": "METHODS = ['test_exact_two_source_selection_refuses_extra_or_forged_rows', 'test_only_exact_failed19a_parent_and_original_chain_are_admitted', 'test_whole_physical_census_requires_both_exact_relocations']"
+    },
+    {
+      "byteOffset": 2936,
+      "before": "POLICY = {'wallSeconds':30, 'cpuSeconds':20, 'addressSpaceBytes':256*1024**2,\n          'fileBytes':8*1024**2, 'ownedBytes':16*1024**2, 'maximumOwnedEntries':512,\n          'freshFreeBytes':1024**3+128*1024**2+16*1024**2,\n          'liveFreeBytes':1024**3+128*1024**2, 'openFiles':64,\n          'expectedMethods':6, 'candidateChildren':0, 'networkOperations':0}",
+      "after": "POLICY = {'wallSeconds': 60, 'cpuSeconds': 20, 'addressSpaceBytes': 536870912, 'fileBytes': 8388608, 'ownedBytes': 8388608, 'maximumOwnedEntries': 512, 'freshFreeBytes': 1224736768, 'liveFreeBytes': 1207959552, 'openFiles': 64, 'expectedMethods': 3, 'candidateChildren': 0, 'networkOperations': 0}"
+    },
+    {
+      "byteOffset": 23,
+      "before": "\"\"\"One local, same-process invocation of six newly authored scoped transport boundaries.\"\"\"",
+      "after": "\"\"\"One local, same-process invocation of three new shared-validator admission boundaries.\"\"\""
+    },
+    {
+      "byteOffset": 9558,
+      "before": "'schema':'pinkha-scoped-transport-offline-six-actual-v1'",
+      "after": "'schema':'hanlin-shared-validator-offline-three-actual-v1'"
+    },
+    {
+      "byteOffset": 9923,
+      "before": "'fixtureScope':'Six new pure capability/expiry/origin/refusal fixtures only; no real secrets, downloads, Darwin, original journeys or product acceptance.'",
+      "after": "'fixtureScope':'Three new pure whole-source/lineage/census refusal boundaries only; authentic historical vectors, no network, Darwin, Swift methods or product acceptance.'"
+    },
+    {
+      "byteOffset": 10621,
+      "before": "selected_plan['methods']==METHODS and len(METHODS)==6",
+      "after": "selected_plan['methods']==METHODS and len(METHODS)==3"
+    },
+    {
+      "byteOffset": 10692,
+      "before": "'Exact sealed six-method validation plan'",
+      "after": "'Exact sealed three-method validation plan'"
+    },
+    {
+      "byteOffset": 12100,
+      "before": "os.environ['PINKHA_TRANSPORT_SOURCE_ROOT']",
+      "after": "os.environ['HANLIN_SHARED_VALIDATOR_SOURCE_ROOT']"
+    },
+    {
+      "byteOffset": 12371,
+      "before": "test_path=ROOT/'source/tests/test_scoped_artifact_capability.py'",
+      "after": "test_path=ROOT/'source/tests/test_shared_validator_admission.py'"
+    },
+    {
+      "byteOffset": 12579,
+      "before": "n.name=='ScopedArtifactCapabilityBoundaries'",
+      "after": "n.name=='SharedValidatorAdmission'"
+    },
+    {
+      "byteOffset": 12828,
+      "before": "'Exact six-method source membership'",
+      "after": "'Exact three-method source membership'"
+    },
+    {
+      "byteOffset": 12920,
+      "before": "'test_scoped_artifact_capability',test_path",
+      "after": "'test_shared_validator_admission',test_path"
+    },
+    {
+      "byteOffset": 13113,
+      "before": "module.ScopedArtifactCapabilityBoundaries(name)",
+      "after": "module.SharedValidatorAdmission(name)"
+    },
+    {
+      "byteOffset": 13996,
+      "before": "'test_scoped_artifact_capability.ScopedArtifactCapabilityBoundaries.'+n",
+      "after": "'test_shared_validator_admission.SharedValidatorAdmission.'+n"
+    },
+    {
+      "byteOffset": 14092,
+      "before": "actual.testsRun==6 and actual.wasSuccessful()",
+      "after": "actual.testsRun==3 and actual.wasSuccessful()"
+    },
+    {
+      "byteOffset": 14244,
+      "before": "'All six actual new boundaries must pass'",
+      "after": "'All three actual new boundaries must pass'"
+    },
+    {
+      "byteOffset": 14454,
+      "before": "'Exact six complete terminal events'",
+      "after": "'Exact three complete terminal events'"
+    },
+    {
+      "byteOffset": 14680,
+      "before": "'PASS_SIX_NEW_PURE_SCOPED_TRANSPORT_BOUNDARIES_ONLY'",
+      "after": "'PASS_THREE_NEW_PURE_SHARED_VALIDATOR_BOUNDARIES_ONLY'"
+    }
+  ],
+  "unchangedDeclarations": [
+    "require",
+    "identity",
+    "metadata",
+    "original",
+    "write",
+    "owned_snapshot",
+    "budget",
+    "resolve_audit_path",
+    "audit_write",
+    "audit",
+    "Result",
+    "children"
+  ],
+  "onlyChangedDeclaration": "main (exact test plan/input/class/result labels only)",
+  "authorizedPolicyChanges": {
+    "wallSeconds": [
+      30,
+      60
+    ],
+    "addressSpaceBytes": [
+      268435456,
+      536870912
+    ],
+    "ownedBytes": [
+      16777216,
+      8388608
+    ],
+    "expectedMethods": [
+      6,
+      3
+    ]
+  },
+  "tests": "NOT_RUN"
+}

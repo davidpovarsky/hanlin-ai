@@ -1,0 +1,65 @@
+{
+  "schema": "hanlin-companion-reader-exact-run-follower-v1",
+  "before": {
+    "bytes": 8161,
+    "sha256": "75b2c26d0fa664f796f173d71ef4fd7c03ba87954c7c9d2bbc25e0aa6442fe3a",
+    "gitBlob": "32c1e42ba88c7c23677de27b430d1773370a9f5f"
+  },
+  "after": {
+    "bytes": 8276,
+    "sha256": "4e0ca645cce23ab3b620cab47b108ba4687a3a247506bf34d9a4f79c87fc07a9",
+    "gitBlob": "d7c4b86c73649c5495b068c919d63d8fc8bcd82e"
+  },
+  "operations": [
+    {
+      "offset": 541,
+      "before": "46410584428",
+      "after": "46417764890"
+    },
+    {
+      "offset": 7013,
+      "before": "46410584428",
+      "after": "46417764890"
+    },
+    {
+      "offset": 584,
+      "before": "237507021",
+      "after": "243800365"
+    },
+    {
+      "offset": 610,
+      "before": "e1331d01cf546be954b54269c3c3cf6c797cf3a5b31774a21187900f90c7886c",
+      "after": "5dd789ce145541622e758b3a39259b161952f8fa597686d81e663ee434c55fa0"
+    },
+    {
+      "offset": 7035,
+      "before": "141820160082",
+      "after": "141844736902"
+    },
+    {
+      "offset": 7063,
+      "before": "15375805257",
+      "after": "15379873820"
+    },
+    {
+      "offset": 7104,
+      "before": "39a9301028d07a2fcc5f9d9d496d482501e985c3",
+      "after": "19a2914573ae281f2cb41510abd78e4543d63734"
+    },
+    {
+      "offset": 3976,
+      "before": "require(len(causal) == 1 and causal[0].file_size == 1727715, 'Exact causal receipt absent')",
+      "after": "require(len(causal) == 1 and 0 < causal[0].file_size <= 16 * 1024**2, 'Unique bounded original causal receipt absent')"
+    },
+    {
+      "offset": 5931,
+      "before": "                        require(sha.hexdigest() == '2a6e0908b67e9a4181ab7a2e5b65a8346a2d5638ee95d1c1f4161327e2fcc991',\n                                'Original logged causal receipt hash differs')",
+      "after": "                        # This new run's inner receipt digest was not supplied separately.\n                        # Its whole CRC/SHA is retained under the authenticated complete ZIP.\n                        # Join a later original job-log digest separately; never borrow the old one."
+    }
+  ],
+  "fullForwardAndReverse": "PASS",
+  "unchangedResourceLimits": true,
+  "newInnerReceiptSHA": "OBSERVED_FROM_AUTHENTICATED_WHOLE_ZIP_NOT_PRIOR_RUN",
+  "runtime": "NOT_RUN",
+  "sourceASTNodes": 1549
+}

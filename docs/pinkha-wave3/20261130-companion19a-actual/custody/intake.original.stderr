@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_run46417764890/read_originals.py", line 99, in <module>
+    require(total + e.file_size <= RETAIN_CAP, 'Selected originals exceed 64MiB retention')
+  File "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_run46417764890/read_originals.py", line 29, in require
+    raise RuntimeError(message)
+RuntimeError: Selected originals exceed 64MiB retention
