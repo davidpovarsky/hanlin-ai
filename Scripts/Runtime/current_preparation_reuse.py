@@ -353,9 +353,18 @@ def compare_census(current, predecessor, cfg):
                  "Scripts/Runtime/Tests/test_current_preparation_reuse.py",
                  "Scripts/Runtime/Tests/test_system_compiler_admission.py"},
             "Complete physical source membership differs beyond the three reviewed control additions")
+    fixture = cfg["fixtureStartupCorrection"]["fixture"]
+    require(fixture["path"] not in allowed
+            and fixture["path"] in predecessor["rows"] and fixture["path"] in current["rows"],
+            "The test fixture is a distinct source change, not a control-path exception")
+    require({key: predecessor["rows"][fixture["path"]][key] for key in IDENTITY_KEYS} ==
+                {**fixture["before"], "mode": fixture["mode"]}
+            and {key: current["rows"][fixture["path"]][key] for key in IDENTITY_KEYS} ==
+                {**fixture["after"], "mode": fixture["mode"]},
+            "Only the exact whole no-DNS fixture replacement is permitted")
     unchanged = []
     for name, row in predecessor["rows"].items():
-        if name not in allowed:
+        if name not in allowed and name != fixture["path"]:
             require({key: current["rows"][name][key] for key in IDENTITY_KEYS} ==
                     {key: row[key] for key in IDENTITY_KEYS},
                     "A preparation input/output changed: " + name)
@@ -363,6 +372,8 @@ def compare_census(current, predecessor, cfg):
     for key in ("sourceBaseCommit", "sourceBaseTree", "shippingCommit", "shippingTree"):
         require(current[key] == predecessor[key], "Current complete source census baseline differs")
     return {"unchangedPaths": unchanged, "reviewedControlPaths": sorted(allowed),
+            "testFixtureDifference": {"path": fixture["path"], "before": fixture["before"],
+                                      "after": fixture["after"], "mode": fixture["mode"]},
             "predecessorCount": predecessor["count"], "currentCount": current["count"]}
 
 
@@ -384,6 +395,187 @@ def join_current_preparation_source(current, historical, value, head):
             "Current preparation must be the explicit direct child of b77")
     for key in set(previous) - {"commit", "tree", "parent"}:
         require(current[key] == previous[key], "A current preparation baseline changed: " + key)
+
+
+def fixture_source_selection(value):
+    """Admit one exact test fixture; preserve the other 1,024 repository rows."""
+    cfg = value["preparationEvidenceReuse"]["fixtureStartupCorrection"]
+    fixture = cfg["fixture"]
+    require(fixture["path"] ==
+                "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinScriptWidgetExecutionLifetimeTests.swift"
+            and fixture["mode"] == "100644"
+            and fixture["before"] == {"bytes": 21405,
+                "sha256": "a0ca823c19d3a748e7b49b6ab4970f3a00857e061897aba4d0a2332c5d58096b",
+                "gitBlob": "452f09f4218ca93ac9ae171ff63a94fb7506f56b"}
+            and fixture["after"] == {"bytes": 21658,
+                "sha256": "3b7ed67db03e0bb94feeacef0a2e0cee7f54916ea16f7236495ca14c8f279954",
+                "gitBlob": "e9f4db13c30d165bd6d7dfe37e7ff4594586d9ff"},
+            "Only the reviewed no-DNS loopback fixture successor is allowed")
+    rows = value["sharedSourceRows"]
+    names = [row["path"] for row in rows]
+    require(len(rows) == len(set(names)) == cfg["originalSharedRows"]["count"] == 1025,
+            "The complete original shared SDK membership is required")
+    index = names.index(fixture["path"])
+    before = fixture["beforeSelection"]
+    require(before["path"] == fixture["path"] and before["mode"] == fixture["mode"]
+            and {key: before[key] for key in ("bytes", "sha256", "gitBlob")} == fixture["before"]
+            and rows[index] == {**before, **fixture["after"]},
+            "The selected test row differs beyond its exact whole source replacement")
+    restored = list(rows)
+    restored[index] = before
+    canonical = json.dumps(restored, sort_keys=True, separators=(",", ":"),
+                           ensure_ascii=False).encode("utf-8")
+    pin = cfg["originalSharedRows"]
+    require(pin["specGitBlob"] == "f5c7d01ff731c11a5fa86a2a9718b5a0ca17dc16"
+            and len(canonical) == pin["bytes"] == 202593
+            and hashlib.sha256(canonical).hexdigest() == pin["sha256"] ==
+                "a07a78ed148cf1261d2d2883e30858ccd95761fd7fd40a38683e5ee75001982c",
+            "A second shared SDK row or original source attribution changed")
+    return {"files": 1025, "unchangedRepositoryRows": 1024,
+        "changedRepositoryRows": 1, "changedPath": fixture["path"],
+        "before": {**fixture["before"], "mode": fixture["mode"]},
+        "after": {**fixture["after"], "mode": fixture["mode"]},
+        "originalSharedRows": pin, "productionAndResourceDifferences": [],
+        "full1025EqualityClaimed": False}
+
+
+def join_fixture_preparation_source(current, historical, value, head):
+    """Keep 63bc, b77 and 5fa as distinct immutable generations."""
+    cfg = value["preparationEvidenceReuse"]["fixtureStartupCorrection"]
+    previous = current["fixturePredecessor"]
+    require(previous == cfg["source"]
+            and previous["commit"] == value["failedFixtureStartupCommit"] ==
+                "63bc8aa918cae7bf3ec0b6d2e6a868564afe39e5"
+            and previous["tree"] == value["failedFixtureStartupTree"] ==
+                "b75653d21286bcaa4c854927894b1fc69945f0c7",
+            "The exact failed 63bc fixture predecessor is required")
+    join_current_preparation_source(previous, historical, value, previous["commit"])
+    require(set(current) == set(previous) | {"fixturePredecessor"}
+            and current["commit"] == head and current["commit"] != previous["commit"]
+            and re.fullmatch(r"[0-9a-f]{40}", current["tree"])
+            and current["parent"] == previous["commit"],
+            "Current preparation must be the explicit direct child of 63bc")
+    for key in set(previous) - {"commit", "tree", "parent"}:
+        require(current[key] == previous[key], "A fixture continuation baseline changed: " + key)
+    fixture_source_selection(value)
+
+
+def four_regression_admission(value, *, write):
+    """Reuse only four actual method passes; retain the later five-method FAIL."""
+    cfg = value["preparationEvidenceReuse"]["fixtureStartupCorrection"]
+    require(cfg["origin"] == {"repository": "davidpovarsky/hanlin-ai",
+                "runID": "46334890203", "runAttempt": "1", "jobID": 141572830875,
+                "sourceCommit": "63bc8aa918cae7bf3ec0b6d2e6a868564afe39e5",
+                "sourceTree": "b75653d21286bcaa4c854927894b1fc69945f0c7",
+                "immediateParent": "b77a1aad9e32be4449095cd1cdda1be586db2792",
+                "overall": "FAIL", "restore": "PASS_CURRENT_PREPARATION_REUSE",
+                "lifetime": "FAIL", "paired": "NOT_RUN"}
+            and cfg["status"] ==
+                "EXACT_63BC_FAILURE_AND_FOUR_METHOD_PASS_BOUND_CURRENT_FIVE_PENDING",
+            "The original 63bc outcomes must remain distinct")
+    originals = cfg["originals"]
+    require(set(originals) == {"restoreReceipt", "lifetimeReceipt", "lifetimeLog", "regressionLog"},
+            "The four whole 63bc original evidence roles are required")
+    bodies = {key: retained_original(pin) for key, pin in originals.items()}
+    restored = json.loads(bodies["restoreReceipt"])
+    closed(restored, "PASS_CURRENT_PREPARATION_REUSE", 54)
+    require(restored["phase"] == "restore" and restored["totalDirectOwnerCalls"] == 54
+            and restored["maximumDirectOwnerCalls"] == 59
+            and restored["prepared"]["source"] == cfg["source"],
+            "The actual closed 54-command restoration source differs")
+    prior_failure = json.loads(bodies["lifetimeReceipt"])
+    require(prior_failure["phase"] == "lifetime" and prior_failure["status"] == "FAIL"
+            and prior_failure["failure"] == {"type": "ValueError",
+                "message": "Original command failed: original-current-lifetime-five"}
+            and prior_failure["allKnownGroupsClosed"] is True
+            and prior_failure["directOwnerCalls"] == prior_failure["totalDirectOwnerCalls"] ==
+                len(prior_failure["commands"]) == 3
+            and [row["exitCode"] for row in prior_failure["commands"]] == [0, 0, 1]
+            and all(row["closed"] is True and row["signals"] == []
+                    for row in prior_failure["commands"])
+            and prior_failure["commands"][2]["argv"] == [
+                "swift", "test", "--package-path", "Packages/HanlinPlatform",
+                "--filter", value["lifetimePackage"]["filter"]]
+            and {key: prior_failure["commands"][2]["original"][key]
+                 for key in ("bytes", "sha256")} ==
+                {key: originals["lifetimeLog"][key] for key in ("bytes", "sha256")},
+            "The later original failed lifetime command must remain literal")
+    failure_log = bodies["lifetimeLog"].decode("utf-8")
+    require(failure_log.splitlines().count(
+                "✘ Test run with 5 tests in 1 suite failed after 25.165 seconds with 5 issues.") == 1
+            and all(failure_log.splitlines().count("◇ Test " + name + "() started.") == 1
+                    for name in value["lifetimePackage"]["methods"])
+            and not any("✔ Test " + name + "() passed" in failure_log
+                        for name in value["lifetimePackage"]["methods"]),
+            "No original fixture failure may be counted as a lifetime pass")
+    selected = cfg["regressions"]
+    require(selected["methods"] ==
+                value["preparationEvidenceReuse"]["systemCompilerCorrection"]["newRegressions"]["methods"]
+            and len(selected["methods"]) == selected["tests"] == 4,
+            "Only the original four compiler-admission methods may be reused")
+    selectors = ["Scripts.Runtime.Tests.test_system_compiler_admission.SystemCompilerAdmissionTests." + name
+                 for name in selected["methods"]]
+    command = restored["commands"][13]
+    require(command["argv"] == ["python3", "-B", "-m", "unittest", "-v", *selectors]
+            and command["timeoutSeconds"] == selected["timeoutSeconds"] == 120
+            and {key: command["original"][key] for key in ("bytes", "sha256")} ==
+                {key: originals["regressionLog"][key] for key in ("bytes", "sha256")}
+            and restored["prepared"]["newAdmissionRegressionLog"] == command["original"],
+            "Original four-method stdout does not join its exact closed command")
+    log = bodies["regressionLog"].decode("utf-8")
+    expected = [name + " (" + selector + ") ... ok"
+                for name, selector in zip(selected["methods"], selectors)]
+    require([line for line in log.splitlines() if line.endswith(" ... ok")] == expected
+            and len(re.findall(r"(?m)^Ran 4 tests in [0-9.]+s$", log)) == 1
+            and log.splitlines().count("OK") == 1
+            and not any(token in log for token in ("skipped", "FAILED", "ERROR")),
+            "The exact original four unique passing methods are required")
+    for role in ("source", "importedFixture"):
+        checked(ROOT / selected[role]["path"], selected[role], 64 * 1024)
+    source = (ROOT / "Scripts/Runtime/current_preparation_reuse.py").read_text()
+    require(source[:source.index("def require(")].encode("utf-8") ==
+                retained_original(selected["importsAndConstants"]),
+            "The original test imports or helper constants changed")
+    for name, pin in selected["testedDefinitions"].items():
+        start = source.index("def " + name + "(")
+        end = source.index("\n\ndef ", start + 1)
+        body = source[start:end].encode("utf-8")
+        require({"bytes": len(body), "sha256": hashlib.sha256(body).hexdigest()} == pin,
+                "An exercised original four-test definition changed: " + name)
+    require(set(selected["testedDefinitions"]) == {
+                "require", "stable", "live", "system_compiler_metadata",
+                "require_system_compiler_metadata", "system_compiler_identity",
+                "exact_merged_swift_version", "join_prepared_source", "join_current_preparation_source"},
+            "The complete original exercised helper boundary is required")
+    runtime = selected["python"]
+    require(runtime == value["preparationEvidenceReuse"]["systemCompilerCorrection"]["python"],
+            "Original four-method runtime and admitted lineage runtime differ")
+    executable = Path(sys.executable).resolve(strict=True)
+    require(sys.version == runtime["version"]
+            and executable == Path(runtime["executable"]["path"]).resolve(strict=True)
+            and whole(executable, 1024**2, system_tool=True) ==
+                {key: runtime["executable"][key] for key in ("bytes", "sha256")},
+            "The current four-method Python runtime differs from its accepted original")
+    directory = physical(Path(os.environ["SPLIT_EVIDENCE"])) / "preparation-original-46334890203"
+    names = {"restoreReceipt": "composition-restore.receipt.original.json",
+        "lifetimeReceipt": "composition-lifetime.receipt.original.json",
+        "lifetimeLog": "lifetime-five.original.log", "regressionLog": "four-regressions.original.log"}
+    references = {}
+    for key, body in bodies.items():
+        path = directory / names[key]
+        if write:
+            create(path, body)
+        checked(path, originals[key], 2 * 1024**2)
+        references[key] = ref(path, 2 * 1024**2)
+    return {"status": "REUSED_VERIFIED_FOUR_METHOD_PASS", "origin": cfg["origin"],
+        "originalAggregateStatus": "FAIL", "originalRestoreStatus": restored["status"],
+        "originalLifetimeStatus": "FAIL", "originalLifetimePasses": 0,
+        "count": 4, "selectors": selectors, "originals": references,
+        "testedDefinitions": selected["testedDefinitions"], "python": runtime,
+        "currentTestSource": ref(ROOT / selected["source"]["path"]),
+        "importedFixture": ref(ROOT / selected["importedFixture"]["path"]),
+        "repositorySDKComparison": fixture_source_selection(value),
+        "executedCurrentFourRegressions": False, "automaticTestFallback": False}
 
 
 def retained_original(pin):
@@ -711,10 +903,13 @@ def verify(*, write):
     require(context["schemaVersion"] == 1 and context["startedUnix"] ==
             float(os.environ["COMPOSITION_ROUTE_STARTED_UNIX"]),
             "Current adoption context is from another owner clock")
-    join_current_preparation_source(context["source"], prepared["prepared"]["source"], value, os.environ["GITHUB_SHA"])
+    join_fixture_preparation_source(context["source"], prepared["prepared"]["source"], value, os.environ["GITHUB_SHA"])
     lineage = lineage_regression_admission(value, write=False)
     require(context["lineageRegression"] == lineage,
             "The accepted lineage method's current source/runtime admission changed")
+    four = four_regression_admission(value, write=False)
+    require(context["fourRegressionReuse"] == four,
+            "The four original method passes changed their current source/runtime admission")
     current_after = json.loads(checked(Path(context["sourceAfter"]["path"]), context["sourceAfter"]))
     previous_after = original_json("app-split-evidence/composition-after-whole-source.json", cfg)
     census = compare_census(current_after, previous_after, cfg)
@@ -729,7 +924,7 @@ def verify(*, write):
              "sourceCensus": census, "host": host_admission(value, cfg, context["source"]),
              "foreground": foreground_admission(foreground, cfg, Path(context["swiftVersion"]["path"]),
                                                    context["systemCompilerObservation"]),
-             "lineageRegression": lineage,
+             "lineageRegression": lineage, "fourRegressionReuse": four,
              "originalPreparation": ref(original_path("app-split-evidence/composition-prepare.receipt.json")),
              "originalLifetimeFailure": ref(original_path("app-split-evidence/composition-lifetime.receipt.json")),
              "originalPackageGeneration": ref(original_path("app-split-evidence/composition-current-package-generation.json")),
@@ -760,12 +955,12 @@ def paired_export_origin(binding_path):
             and binding["runID"] == os.environ["GITHUB_RUN_ID"]
             and binding["runAttempt"] == os.environ["GITHUB_RUN_ATTEMPT"]
             and source["commit"] == os.environ["GITHUB_SHA"]
-            and source["parent"] == value["failedCurrentAdmissionCommit"]
+            and source["parent"] == value["failedFixtureStartupCommit"]
             and source["failedLifetimeTree"] == cfg["origin"]["sourceTree"]
             and source["sourceBaseCommit"] == value["sourceBaseCommit"]
             and source["sourceBaseTree"] == value["sourceBaseTree"],
             "Actual paired export source/run lineage differs")
-    join_current_preparation_source(source, cfg["source"], value, os.environ["GITHUB_SHA"])
+    join_fixture_preparation_source(source, cfg["source"], value, os.environ["GITHUB_SHA"])
     snapshots = []
     for key, name in (("sourceBefore", "composition-before-paired-whole-source.json"),
                       ("sourceAfter", "composition-after-paired-whole-source.json")):
@@ -805,13 +1000,19 @@ def paired_export_origin(binding_path):
                 "e37fdae17371773f0238f4e4bcd6975ad49b9e8410c5c265a07674cd2dc9bb90"
             and sorted(imported["fileSHA256"]) == sdk_paths,
             "Complete imported SDK membership or original marker differs")
+    repository_join = fixture_source_selection(value)
+    fixture = cfg["fixtureStartupCorrection"]["fixture"]
+    require(imported["fileSHA256"][fixture["path"]] == fixture["before"]["sha256"],
+            "The actual imported SDK test is not the preserved whole beforeimage")
     sdk_rows = {name: {key: before["rows"][name][key] for key in IDENTITY_KEYS}
                 for name in sdk_paths}
     differences = [name for name in sdk_paths
                    if sdk_rows[name]["sha256"] != imported["fileSHA256"][name]]
     platform_lock = "Packages/HanlinPlatform/Package.resolved"
-    require(set(differences).issubset({platform_lock}),
-            "A compiled SDK source/resource differs from the actual imported consumer")
+    require(fixture["path"] in differences
+            and set(differences).issubset({platform_lock, fixture["path"]})
+            and sdk_rows[fixture["path"]] == {**fixture["after"], "mode": fixture["mode"]},
+            "Compiled SDK inputs differ beyond the exact test and genuine focused lock")
     focused_path = evidence / "composition-lifetime.receipt.json"
     focused_ref = ref(focused_path, 4 * 1024**2)
     focused = json.loads(checked(focused_path, focused_ref, 4 * 1024**2))
@@ -918,7 +1119,14 @@ def paired_export_origin(binding_path):
             "logicalBytes": sum(row["bytes"] for row in sdk_rows.values()),
             "consumerOriginal": {key: original[key] for key in ("repository", "gitBlob", "bytes", "sha256")},
             "consumerRevision": imported["revision"], "consumerMarkerSHA256": imported["markerSHA256"],
-            "differencePaths": differences, "onlyPermittedDifference": platform_lock,
+            "differencePaths": differences,
+            "onlyPermittedDifferences": sorted([platform_lock, fixture["path"]]),
+            "repositorySourceComparison": repository_join,
+            "testFixtureDifference": {"path": fixture["path"], "before": fixture["before"],
+                                      "after": fixture["after"], "mode": fixture["mode"]},
+            "physicalRowsEqualToImported": 1025 - len(differences),
+            "physicalRowsDifferentFromImported": len(differences),
+            "full1025EqualityClaimed": False,
             "genuineFocusedLock": lock_pin, "focusedReceipt": focused_ref,
             "productionAndResourceDifferences": []}}
     return {"identity": identity, "sourceCommit": source["commit"], "buildLog": build_ref,

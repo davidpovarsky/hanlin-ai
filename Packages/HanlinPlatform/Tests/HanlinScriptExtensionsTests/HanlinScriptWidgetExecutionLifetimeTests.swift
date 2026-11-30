@@ -36,9 +36,13 @@ private final class ScriptWidgetTransportTestServer: @unchecked Sendable {
             import faulthandler, sys
             print('Lifetime HTTP python-entered', flush=True)
             faulthandler.dump_traceback_later(4, file=sys.stderr)
-            import http.server, pathlib, socket, sys, time, urllib.parse
+            import http.server, pathlib, socket, socketserver, sys, time, urllib.parse
             print('Lifetime HTTP imports-ready', flush=True)
             root = pathlib.Path(sys.argv[1])
+            class LoopbackHTTPServer(http.server.ThreadingHTTPServer):
+                def server_bind(self):
+                    socketserver.TCPServer.server_bind(self)
+                    self.server_name, self.server_port = self.server_address[:2]
             class Handler(http.server.BaseHTTPRequestHandler):
                 protocol_version = 'HTTP/1.1'
                 def log_message(self, *args): pass
@@ -87,7 +91,7 @@ private final class ScriptWidgetTransportTestServer: @unchecked Sendable {
                     except (BrokenPipeError, ConnectionResetError):
                         (root / ('cancelled-' + name)).touch()
             print('Lifetime HTTP listener-bind-started', flush=True)
-            server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+            server = LoopbackHTTPServer(('127.0.0.1', 0), Handler)
             print('Lifetime HTTP listener-bound', flush=True)
             (root / 'port').write_text(str(server.server_port))
             faulthandler.cancel_dump_traceback_later()
