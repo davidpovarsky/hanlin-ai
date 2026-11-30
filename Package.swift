@@ -62,7 +62,7 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/a2ui-project/a2ui", revision: "3ed9601862ecc78027e20ac80ad8b1b98a5d9079"),
         .package(url: "https://github.com/CoreOffice/CoreXLSX", revision: "1391f3832ea2eeee5186ea8abb81ea49ed0609cc"),
-        .package(url: "https://github.com/davidpovarsky/hanlin-streaming-markdown", revision: "5cbb4b6c950051f98f02a0b0ae56756f5174a9b8"),
+        .package(url: "https://github.com/davidpovarsky/hanlin-streaming-markdown", revision: "b34cbbffcb58a422f13292d93aa1414817882c37"),
         .package(url: "https://github.com/NativeScript/ios-spm.git", exact: "9.1.1"),
         .package(url: "https://github.com/colinc86/LaTeXSwiftUI", revision: "c45e0fd45f64923c49c5904a9f9626bc8939f05f"),
         .package(url: "https://github.com/eastriverlee/LLM.swift/", revision: "4b2517839f24498bea0695bae8967b359b9a35c4"),
