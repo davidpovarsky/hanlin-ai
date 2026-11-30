@@ -7,21 +7,6 @@ import HanlinPlatformContracts
 import HanlinScriptContracts
 import HanlinScriptStore
 
-enum HanlinMiniAppAssistantToolError: LocalizedError {
-    case staleSelection
-    case invalidArguments
-    case invalidEntrypoint
-    case nativeScriptBusy
-
-    var errorDescription: String? {
-        switch self {
-        case .staleSelection: return "The selected MiniApp changed or is no longer available. Attach it again."
-        case .invalidArguments: return "The MiniApp action requires an object matching its declared input schema."
-        case .invalidEntrypoint: return "This MiniApp does not contain a prepared, dedicated assistantTool entrypoint."
-        case .nativeScriptBusy: return "Another NativeScript MiniApp is using its runtime. Close it before invoking this action."
-        }
-    }
-}
 
 /// Executes only a declared assistantTool bundle, only after actual tool dispatch.
 /// The original NativeScript and Expo engines remain the execution authorities.
@@ -74,44 +59,8 @@ enum HanlinMiniAppAssistantToolRuntime {
         entrypoint: HanlinPackageEntrypointDescriptor,
         artifactRoot: URL
     ) throws -> URL {
-        guard entrypoint.kind == .assistantTool, entrypoint.assistantTool != nil,
-              [.hanlinNativeScript, .hanlinExpo].contains(entrypoint.runtimeProfile) else {
-            throw HanlinMiniAppAssistantToolError.invalidEntrypoint
-        }
-        let components = entrypoint.sourcePath.split(separator: "/", omittingEmptySubsequences: false)
-        guard !components.isEmpty,
-              components.allSatisfy({ !$0.isEmpty && $0 != "." && $0 != ".." &&
-                  !$0.contains("\\") && !$0.contains(":") && !$0.contains("\0") }) else {
-            throw HanlinMiniAppAssistantToolError.invalidEntrypoint
-        }
-        var source = artifactRoot.standardizedFileURL
-        let rootValues = try source.resourceValues(forKeys: [.isDirectoryKey, .isSymbolicLinkKey])
-        guard rootValues.isDirectory == true, rootValues.isSymbolicLink != true else {
-            throw HanlinMiniAppAssistantToolError.invalidEntrypoint
-        }
-        for (index, component) in components.enumerated() {
-            source.append(path: String(component))
-            let values = try source.resourceValues(forKeys: [.isDirectoryKey, .isRegularFileKey, .isSymbolicLinkKey])
-            guard values.isSymbolicLink != true,
-                  (index == components.count - 1 ? values.isRegularFile == true : values.isDirectory == true) else {
-                throw HanlinMiniAppAssistantToolError.invalidEntrypoint
-            }
-        }
-        let root = source.deletingLastPathComponent()
-        guard !package.entrypoints.contains(where: {
-            $0.kind == .app && artifactRoot.appending(path: $0.sourcePath).standardizedFileURL
-                .deletingLastPathComponent() == root
-        }) else { throw HanlinMiniAppAssistantToolError.invalidEntrypoint }
-        let metadataURL = root.appending(path: "package.json")
-        let metadataValues = try metadataURL.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey])
-        guard metadataValues.isRegularFile == true, metadataValues.isSymbolicLink != true,
-              let metadata = try JSONSerialization.jsonObject(with: Data(contentsOf: metadataURL)) as? [String: Any],
-              metadata["main"] as? String == source.lastPathComponent,
-              metadata["hanlinRuntime"] as? String == entrypoint.runtimeProfile.rawValue,
-              entrypoint.runtimeProfile != .hanlinNativeScript || source.lastPathComponent == "bundle.mjs" else {
-            throw HanlinMiniAppAssistantToolError.invalidEntrypoint
-        }
-        return source
+        try HanlinMiniAppAssistantToolSource.dedicatedSourceURL(
+            package: package, entrypoint: entrypoint, artifactRoot: artifactRoot)
     }
 
     private static func executeNativeScript(

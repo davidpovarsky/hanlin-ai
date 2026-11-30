@@ -209,6 +209,7 @@ def configuration():
                 "Scripts/Runtime/Tests/test_current_preparation_reuse.py"
             and set(correction["testedDefinitions"]) == {"require", "join_prepared_source"},
             "The exact b77 failure, original compiler and accepted lineage method are required")
+    shared_assistant_source_selection(value)
     return value, cfg
 
 
@@ -345,6 +346,72 @@ def join_prepared_source(current, historical, value, head):
             "Source baseline and shipping identities must be compared as separate fields")
 
 
+def shared_assistant_correction(cfg):
+    """Only the exact reviewed two-file relocation is a production-source exception."""
+    correction = cfg["sharedAssistantSourceCorrection"]
+    expected_rows = [{'path': 'AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift', 'mode': '100644', 'before': {'bytes': 209116, 'sha256': '5f8d71fabf29931c32388e568d8e37fd18d75b116f3bd32a9b43eba406a0c3e4', 'gitBlob': 'bba88dc040c1bfc3f985d254498613b7022a00c6'}, 'after': {'bytes': 213014, 'sha256': '62b284f1c6d9b84b9b98c18847bd3d05c7e45d7f8ba530bb3d37822dc3aa1721', 'gitBlob': '5717997a9793d9df6932150cc7bfbb668cc54281'}}, {'path': 'AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppAssistantToolRuntime.swift', 'mode': '100644', 'before': {'bytes': 10419, 'sha256': 'cb4a6ecf79ab1e81c03fba9afe10ec30e34728ac48211e82c3b4636087d87fc5', 'gitBlob': 'acd0495840cf9ca31e05328c92cb2b2cb6a9988e'}, 'after': {'bytes': 7319, 'sha256': '7359d507bb7d2f211da8f95a1cc72726f45fa9f595443ce7120d50596ee26334', 'gitBlob': '64533f81f8fb24d4b273eb8860852defb0f20661'}}]
+    require(correction["schema"] == "hanlin-companion-shared-validator-source-correction-v1"
+            and correction["status"] == "EXACT_TWO_SOURCE_VALIDATOR_RELOCATION_ONLY"
+            and correction["source"] == {
+                "commit": "19a2914573ae281f2cb41510abd78e4543d63734",
+                "tree": "3b9d810aa94619e679911d0cf54eee212a8d1ec5",
+                "parent": "4f1be30b4ee52e1d7836eea87464cf082382a4bf"}
+            and correction["rows"] == expected_rows
+            and correction["originalOutsideSourceRows"] == {'count': 842, 'canonicalFormat': 'UTF8_JSON_SORTED_KEYS_COMPACT_NO_NEWLINE', 'bytes': 186145, 'sha256': '2f35f14fe31d5e660264d23115faa3e7413da9cf724d0f4e219486a8b43168b5', 'gitBlob': '624fe123a5b0923738181b8368f68bbb30016255'},
+            "The exact failed19a parent and two whole validator-relocation bodies are required")
+    return correction
+
+
+def shared_assistant_source_selection(value):
+    """Retain all 842 original outside rows, except exactly the two declared bodies."""
+    correction = shared_assistant_correction(value["preparationEvidenceReuse"])
+    selected = value["outsideSourceRows"]
+    require(len(selected) == len({row["path"] for row in selected}) == 842,
+            "Complete original outside-source membership is required")
+    restored = [dict(row) for row in selected]
+    by_path = {row["path"]: row for row in restored}
+    for delta in correction["rows"]:
+        require(delta["path"] in by_path and delta["path"] not in
+                    {row["path"] for row in value["sharedSourceRows"]},
+                "Validator relocation must remain outside the imported 1025 SDK rows")
+        row = by_path[delta["path"]]
+        require(row["mode"] == delta["mode"]
+                and all(row[key] == delta["after"][key] for key in ("bytes", "gitBlob"))
+                and ("sha256" not in row or row["sha256"] == delta["after"]["sha256"]),
+                "A selected validator body differs from its whole reviewed afterimage")
+        for key in ("bytes", "gitBlob", "sha256"):
+            if key in row:
+                row[key] = delta["before"][key]
+    raw = json.dumps(restored, ensure_ascii=False, sort_keys=True,
+                     separators=(",", ":")).encode("utf-8")
+    pin = correction["originalOutsideSourceRows"]
+    require(len(raw) == pin["bytes"] and hashlib.sha256(raw).hexdigest() == pin["sha256"]
+            and hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == pin["gitBlob"],
+            "An outside row, attribution, mode or source changed beyond the exact two-body relocation")
+    return {"status": "EXACT_840_UNCHANGED_OUTSIDE_ROWS_PLUS_TWO_VALIDATOR_RELOCATIONS",
+            "originalOutsideSourceRows": pin, "rows": correction["rows"],
+            "sharedSDKRowsAlteredByThisCorrection": 0}
+
+
+def join_shared_assistant_preparation_source(current, historical, value, head):
+    """Keep failed19a literal while admitting only its exact direct source correction."""
+    shared_assistant_source_selection(value)
+    correction = shared_assistant_correction(value["preparationEvidenceReuse"])
+    base = value["companionContinuation"]["source"]
+    previous = current["sharedAssistantPredecessor"]
+    expected = {**base, **correction["source"], "companionPredecessor": base}
+    require(previous == expected and "sharedAssistantPredecessor" not in previous,
+            "The whole failed19a source record differs")
+    join_companion_preparation_source(previous, historical, value, previous["commit"])
+    require(set(current) == set(previous) | {"sharedAssistantPredecessor"}
+            and current["commit"] == head and current["commit"] != previous["commit"]
+            and re.fullmatch(r"[0-9a-f]{40}", current["tree"])
+            and current["parent"] == previous["commit"],
+            "The validator correction must be the explicit direct child of failed19a")
+    for key in set(previous) - {"commit", "tree", "parent"}:
+        require(current[key] == previous[key], "A shared-validator source baseline changed: " + key)
+
+
 def compare_census(current, predecessor, cfg):
     allowed = set(cfg["continuationSourcePaths"])
     require(len(allowed) == 10 and set(predecessor["rows"]).issubset(current["rows"])
@@ -376,9 +443,20 @@ def compare_census(current, predecessor, cfg):
             and {key: current["rows"][diagnostic["path"]][key] for key in IDENTITY_KEYS} ==
                 {**diagnostic["after"], "mode": diagnostic["mode"]},
             "Only the exact diagnostic-only paired runner replacement is permitted")
+    source_correction = shared_assistant_correction(cfg)
+    relocated = {row["path"]: row for row in source_correction["rows"]}
+    require(not set(relocated).intersection(allowed | {fixture["path"], diagnostic["path"]}),
+            "Production validator relocation is distinct from all control and fixture exceptions")
+    for name, delta in relocated.items():
+        require(name in predecessor["rows"] and name in current["rows"]
+                and {key: predecessor["rows"][name][key] for key in IDENTITY_KEYS} ==
+                    {**delta["before"], "mode": delta["mode"]}
+                and {key: current["rows"][name][key] for key in IDENTITY_KEYS} ==
+                    {**delta["after"], "mode": delta["mode"]},
+                "The physical shared validator relocation differs: " + name)
     unchanged = []
     for name, row in predecessor["rows"].items():
-        if name not in allowed and name not in (fixture["path"], diagnostic["path"]):
+        if name not in allowed and name not in (fixture["path"], diagnostic["path"]) and name not in relocated:
             require({key: current["rows"][name][key] for key in IDENTITY_KEYS} ==
                     {key: row[key] for key in IDENTITY_KEYS},
                     "A preparation input/output changed: " + name)
@@ -387,6 +465,7 @@ def compare_census(current, predecessor, cfg):
         require(current[key] == predecessor[key], "Current complete source census baseline differs")
     return {"unchangedPaths": unchanged, "reviewedControlPaths": sorted(allowed),
             "processDiagnosticDifference": diagnostic,
+            "sharedAssistantSourceDifference": source_correction["rows"],
             "testFixtureDifference": {"path": fixture["path"], "before": fixture["before"],
                                       "after": fixture["after"], "mode": fixture["mode"]},
             "predecessorCount": predecessor["count"], "currentCount": current["count"]}
@@ -507,6 +586,9 @@ def join_family_preparation_source(current, historical, value, head):
 
 def join_companion_preparation_source(current, historical, value, head):
     """Preserve failed4f and accepted003c as separate sources, not interchangeable heads."""
+    if "sharedAssistantPredecessor" in current:
+        join_shared_assistant_preparation_source(current, historical, value, head)
+        return
     previous = current["companionPredecessor"]
     require(previous == value["companionContinuation"]["source"]
             and previous["commit"] == "4f1be30b4ee52e1d7836eea87464cf082382a4bf"
@@ -1017,7 +1099,7 @@ def paired_export_origin(binding_path):
             and binding["runID"] == os.environ["GITHUB_RUN_ID"]
             and binding["runAttempt"] == os.environ["GITHUB_RUN_ATTEMPT"]
             and source["commit"] == os.environ["GITHUB_SHA"]
-            and source["parent"] == value["companionContinuation"]["source"]["commit"]
+            and source["parent"] == cfg["sharedAssistantSourceCorrection"]["source"]["commit"]
             and source["failedLifetimeTree"] == cfg["origin"]["sourceTree"]
             and source["sourceBaseCommit"] == value["sourceBaseCommit"]
             and source["sourceBaseTree"] == value["sourceBaseTree"],

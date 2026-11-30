@@ -46,6 +46,12 @@ FAILED_FIXTURE_FAMILY = "aa992d9685af97c45ab15891eed3f6ea3d17293a"
 FAILED_FIXTURE_FAMILY_TREE = "de81f1ca3f00653607129fdce34175b1f85f4275"
 COMPANION_PARENT = "4f1be30b4ee52e1d7836eea87464cf082382a4bf"
 COMPANION_PARENT_TREE = "f687db1e43d11a1fcdbff7a527b7c4ee0e8f30cf"
+FAILED_COMPANION = "19a2914573ae281f2cb41510abd78e4543d63734"
+FAILED_COMPANION_TREE = "3b9d810aa94619e679911d0cf54eee212a8d1ec5"
+SHARED_ASSISTANT_PATHS = {
+    "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+    "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppAssistantToolRuntime.swift",
+}
 LIFETIME_REUSE_HELPER = "Scripts/Runtime/lifetime_unmodified_reuse.py"
 OBSERVED_OWNER = "Scripts/ProductSplit/query_isolation_route_observed.py"
 DESCENDANT_MONITOR = "Scripts/ProductSplit/LifetimeDiagnostic/darwin_owned_processes.py"
@@ -197,6 +203,8 @@ def load_inputs(original):
             and value["failedLifetimeTree"] == FAILED_LIFETIME_TREE
             and value["companionContinuation"]["source"]["commit"] == COMPANION_PARENT
             and value["companionContinuation"]["source"]["tree"] == COMPANION_PARENT_TREE
+            and value["preparationEvidenceReuse"]["sharedAssistantSourceCorrection"]["source"] == {
+                "commit": FAILED_COMPANION, "tree": FAILED_COMPANION_TREE, "parent": COMPANION_PARENT}
             and value["failedFixtureFamilyCommit"] == FAILED_FIXTURE_FAMILY
             and value["failedFixtureFamilyTree"] == FAILED_FIXTURE_FAMILY_TREE
             and value["preparationEvidenceReuse"]["fixtureFamilyCorrection"]["source"]["commit"] == FAILED_FIXTURE_FAMILY
@@ -312,25 +320,29 @@ def fixed_sources(original, value, owner, label, prepared_outputs=None, resolved
 
 
 def head_scope(original, value, owner):
-    identities = owner.run(["git", "rev-parse", "HEAD", "HEAD^{tree}", "HEAD^1", "HEAD^1^{tree}",
-                            "HEAD^1^1", "HEAD^1^1^{tree}",
-                            "HEAD^1^1^1", "HEAD^1^1^1^{tree}",
-                            "HEAD^1^1^1^1", "HEAD^1^1^1^1^{tree}",
-                            "HEAD^1^1^1^1^1", "HEAD^1^1^1^1^1^{tree}",
-                            "HEAD^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^{tree}",
-                            "HEAD^1^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^1^{tree}",
-                            "HEAD^1^1^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^1^1^{tree}",
-                            "HEAD^1^1^1^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^1^1^1^{tree}",
-                            "HEAD^1^1^1^1^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^1^1^1^1^{tree}",
-                            "HEAD^1^1^1^1^1^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^1^1^1^1^1^{tree}",
-                            "HEAD^1^1^1^1^1^1^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^1^1^1^1^1^1^{tree}",
-                            "HEAD^1^1^1^1^1^1^1^1^1^1^1^2", "HEAD^1^1^1^1^1^1^1^1^1^1^1^2^{tree}",
-                            "HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^{tree}",
-                            "HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^2"],
+    identities = owner.run(["git", "rev-parse", 'HEAD', 'HEAD^{tree}',
+                            'HEAD^1', 'HEAD^1^{tree}',
+                            'HEAD^1^1', 'HEAD^1^1^{tree}',
+                            'HEAD^1^1^1', 'HEAD^1^1^1^{tree}',
+                            'HEAD^1^1^1^1', 'HEAD^1^1^1^1^{tree}',
+                            'HEAD^1^1^1^1^1', 'HEAD^1^1^1^1^1^{tree}',
+                            'HEAD^1^1^1^1^1^1', 'HEAD^1^1^1^1^1^1^{tree}',
+                            'HEAD^1^1^1^1^1^1^1', 'HEAD^1^1^1^1^1^1^1^{tree}',
+                            'HEAD^1^1^1^1^1^1^1^1', 'HEAD^1^1^1^1^1^1^1^1^{tree}',
+                            'HEAD^1^1^1^1^1^1^1^1^1', 'HEAD^1^1^1^1^1^1^1^1^1^{tree}',
+                            'HEAD^1^1^1^1^1^1^1^1^1^1', 'HEAD^1^1^1^1^1^1^1^1^1^1^{tree}',
+                            'HEAD^1^1^1^1^1^1^1^1^1^1^1', 'HEAD^1^1^1^1^1^1^1^1^1^1^1^{tree}',
+                            'HEAD^1^1^1^1^1^1^1^1^1^1^1^1', 'HEAD^1^1^1^1^1^1^1^1^1^1^1^1^{tree}',
+                            'HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1', 'HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^{tree}',
+                            'HEAD^1^1^1^1^1^1^1^1^1^1^1^1^2', 'HEAD^1^1^1^1^1^1^1^1^1^1^1^1^2^{tree}',
+                            'HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1', 'HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1^{tree}',
+                            'HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1^1', 'HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1^2'],
                            "composition-source-identities", 30).read_text().splitlines()
-    require(len(identities) == 32, "The current companion child and all fifteen exact ancestor generations are required")
-    companion_head, identities = identities[:2], identities[2:]
-    require(companion_head[0] == os.environ["GITHUB_SHA"], "Actual companion source differs")
+    require(len(identities) == 34, "The current validator child and all sixteen exact ancestor generations are required")
+    shared_head, companion_head, identities = identities[:2], identities[2:4], identities[4:]
+    require(shared_head[0] == os.environ["GITHUB_SHA"]
+            and companion_head == [FAILED_COMPANION, FAILED_COMPANION_TREE],
+            "Actual shared-validator source or exact failed19a predecessor differs")
     current_head, family_parent, identities = identities[:2], identities[2:4], identities[4:]
     require(current_head == [COMPANION_PARENT, COMPANION_PARENT_TREE]
             and family_parent == [FAILED_FIXTURE_FAMILY, FAILED_FIXTURE_FAMILY_TREE]
@@ -348,12 +360,13 @@ def head_scope(original, value, owner):
             and identities[22:24] == [value["shippingCommit"], value["shippingTree"]]
             and identities[24:] == [BASE, SDK],
             "Exact aa992/63bc/b77/5fa/e77/956/2ae and every original route/source generation required")
-    raw = owner.run(["git", "diff", "--no-renames", "--name-status", identities[16], companion_head[0]],
+    raw = owner.run(["git", "diff", "--no-renames", "--name-status", identities[16], shared_head[0]],
                     "composition-exact-delta", 30).read_text().splitlines()
     expected = {row["status"] + "\t" + row["path"] for row in value["changedPaths"]}
     require(len(raw) == len(expected) == len(value["changedPaths"]) and set(raw) == expected
             and {row["path"] for row in value["changedPaths"]} ==
-                ROUTE_PATHS | ARCHIVE_CORRECTION_PATHS | {WIDGET_SCHEMA, COMPANION_EXPORTER, LIFETIME_FIXTURE, PAIRED_RUNNER},
+                ROUTE_PATHS | ARCHIVE_CORRECTION_PATHS | SHARED_ASSISTANT_PATHS |
+                {WIDGET_SCHEMA, COMPANION_EXPORTER, LIFETIME_FIXTURE, PAIRED_RUNNER},
             "Only the original finite route/schema and explicit preparation continuation are allowed")
     child = owner.run(["git", "diff", "--no-renames", "--name-status", FAILED_LIFETIME, FAILED_CURRENT_ADMISSION],
                       "composition-exact-preparation-child", 30).read_text().splitlines()
@@ -390,16 +403,14 @@ def head_scope(original, value, owner):
                 "M\t" + LIFETIME_FIXTURE},
             "The direct aa992 child may contain only the exact five reviewed fixture/control modifications")
     companion_child = owner.run(["git", "diff", "--no-renames", "--name-status",
-                                 COMPANION_PARENT, companion_head[0]],
+                                 FAILED_COMPANION, shared_head[0]],
                                 "composition-exact-companion-child", 30).read_text().splitlines()
-    require(len(companion_child) == 8 and set(companion_child) == {
+    require(len(companion_child) == 6 and set(companion_child) == {
                 "M\t.github/workflows/validate-app-split.yml",
                 "M\tScripts/ProductSplit/sdk_mini_composition.py",
                 "M\tScripts/ProductSplit/sdk_mini_composition_inputs.json",
-                "M\tScripts/Runtime/current_preparation_reuse.py",
-                "A\t" + LIFETIME_REUSE_HELPER, "A\t" + OBSERVED_OWNER, "A\t" + DESCENDANT_MONITOR,
-                "M\t" + PAIRED_RUNNER},
-            "Only the exact five-control/three-addition companion child is allowed")
+                "M\tScripts/Runtime/current_preparation_reuse.py", *{"M\t" + name for name in SHARED_ASSISTANT_PATHS}},
+            "Only the exact four-control/two-source direct19a correction is allowed")
     require(not owner.run(["git", "status", "--porcelain", "--untracked-files=normal"],
                           "composition-initial-status", 30).read_text().strip(),
             "The composition requires a clean fresh checkout")
@@ -422,8 +433,10 @@ def head_scope(original, value, owner):
                        "parent": identities[0], "fixturePredecessor": fixture_previous}
     companion_previous = {**family_previous, "commit": current_head[0], "tree": current_head[1],
                           "parent": family_parent[0], "familyPredecessor": family_previous}
-    return {**companion_previous, "commit": companion_head[0], "tree": companion_head[1],
-            "parent": current_head[0], "companionPredecessor": companion_previous}
+    failed_companion = {**companion_previous, "commit": companion_head[0], "tree": companion_head[1],
+                        "parent": current_head[0], "companionPredecessor": companion_previous}
+    return {**failed_companion, "commit": shared_head[0], "tree": shared_head[1],
+            "parent": companion_head[0], "sharedAssistantPredecessor": failed_companion}
 
 
 def current_inputs(original, value, owner, evidence):

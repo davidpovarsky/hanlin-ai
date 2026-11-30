@@ -6778,8 +6778,8 @@
     },
     {
       "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppAssistantToolRuntime.swift",
-      "bytes": 10419,
-      "gitBlob": "acd0495840cf9ca31e05328c92cb2b2cb6a9988e",
+      "bytes": 7319,
+      "gitBlob": "64533f81f8fb24d4b273eb8860852defb0f20661",
       "mode": "100644",
       "sourceDecision": "PRESERVE_SDK_WHOLE_OR_DECLARED_RELOCATION"
     },
@@ -6806,11 +6806,11 @@
     },
     {
       "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
-      "bytes": 209116,
-      "gitBlob": "bba88dc040c1bfc3f985d254498613b7022a00c6",
+      "bytes": 213014,
+      "gitBlob": "5717997a9793d9df6932150cc7bfbb668cc54281",
       "mode": "100644",
       "sourceDecision": "PR23_ROOT_SELECTED:PRESERVING_JOIN",
-      "sha256": "5f8d71fabf29931c32388e568d8e37fd18d75b116f3bd32a9b43eba406a0c3e4"
+      "sha256": "62b284f1c6d9b84b9b98c18847bd3d05c7e45d7f8ba530bb3d37822dc3aa1721"
     },
     {
       "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatformAIIntegration.swift",
@@ -12167,7 +12167,7 @@
     }
   ],
   "physicalSourceReadScope": "Complete four imported roots plus the prior authenticated changed-shipping/build/test closure, all selected non-doc PR23 differences, both selected package outputs and the six unchanged original Runtime helpers. Other immutable source/evidence paths remain bound by the exact final tree, clean initial Git status and finite final allowed changes.",
-  "wholeSourceBytes": 59970840,
+  "wholeSourceBytes": 59971638,
   "fixedSources": {
     "Scripts/SDK/native_artifacts.py": {
       "bytes": 51056,
@@ -12302,8 +12302,8 @@
       "sha256": "78ff20e5d30d5e25cc31cb206d9fe91af8d8134a0cee6f8159ab0121976d5dae"
     },
     "Scripts/Runtime/current_preparation_reuse.py": {
-      "bytes": 76042,
-      "sha256": "60c43d0165228b71a93809f0a9d0904a31d5f8951f61ee4336c53c3fbe5902c9"
+      "bytes": 82262,
+      "sha256": "df2ae62b71e62c0f9258ec8af664f75a247eae89cb5432d921199ae58bee16b4"
     },
     "Scripts/Runtime/Tests/test_current_preparation_reuse.py": {
       "bytes": 4572,
@@ -12419,6 +12419,14 @@
     {
       "status": "M",
       "path": "Scripts/ProductSplit/run_paired_acceptance.py"
+    },
+    {
+      "status": "M",
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift"
+    },
+    {
+      "status": "M",
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppAssistantToolRuntime.swift"
     }
   ],
   "expectedResolvedPins": [
@@ -16084,6 +16092,111 @@
       "globalProcessListingClaimed": false,
       "unknownPIDSignalOrOwnershipAllowed": false,
       "priorDarwinDiagnosticAcceptance": "NOT_RUN"
+    },
+    "sharedAssistantSourceCorrection": {
+      "schema": "hanlin-companion-shared-validator-source-correction-v1",
+      "status": "EXACT_TWO_SOURCE_VALIDATOR_RELOCATION_ONLY",
+      "source": {
+        "commit": "19a2914573ae281f2cb41510abd78e4543d63734",
+        "tree": "3b9d810aa94619e679911d0cf54eee212a8d1ec5",
+        "parent": "4f1be30b4ee52e1d7836eea87464cf082382a4bf"
+      },
+      "originalFailure": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "runID": "46417764890",
+        "runAttempt": "1",
+        "jobID": 141844736902,
+        "artifactID": 15379873820,
+        "artifactBytes": 243800365,
+        "artifactSHA256": "5dd789ce145541622e758b3a39259b161952f8fa597686d81e663ee434c55fa0",
+        "overall": "FAIL",
+        "miniBuild": "EXECUTED_FAIL",
+        "aiBuild": "NOT_RUN",
+        "pairedUI": "NOT_RUN",
+        "preparation": "PASS_CURRENT_PREPARATION_REUSE",
+        "focusedFive": "REUSED_VERIFIED_UNMODIFIED_FIVE_PASS",
+        "focusedTestsExecutedHere": 0
+      },
+      "rows": [
+        {
+          "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+          "mode": "100644",
+          "before": {
+            "bytes": 209116,
+            "sha256": "5f8d71fabf29931c32388e568d8e37fd18d75b116f3bd32a9b43eba406a0c3e4",
+            "gitBlob": "bba88dc040c1bfc3f985d254498613b7022a00c6"
+          },
+          "after": {
+            "bytes": 213014,
+            "sha256": "62b284f1c6d9b84b9b98c18847bd3d05c7e45d7f8ba530bb3d37822dc3aa1721",
+            "gitBlob": "5717997a9793d9df6932150cc7bfbb668cc54281"
+          }
+        },
+        {
+          "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppAssistantToolRuntime.swift",
+          "mode": "100644",
+          "before": {
+            "bytes": 10419,
+            "sha256": "cb4a6ecf79ab1e81c03fba9afe10ec30e34728ac48211e82c3b4636087d87fc5",
+            "gitBlob": "acd0495840cf9ca31e05328c92cb2b2cb6a9988e"
+          },
+          "after": {
+            "bytes": 7319,
+            "sha256": "7359d507bb7d2f211da8f95a1cc72726f45fa9f595443ce7120d50596ee26334",
+            "gitBlob": "64533f81f8fb24d4b273eb8860852defb0f20661"
+          }
+        }
+      ],
+      "originalOutsideSourceRows": {
+        "count": 842,
+        "canonicalFormat": "UTF8_JSON_SORTED_KEYS_COMPACT_NO_NEWLINE",
+        "bytes": 186145,
+        "sha256": "2f35f14fe31d5e660264d23115faa3e7413da9cf724d0f4e219486a8b43168b5",
+        "gitBlob": "624fe123a5b0923738181b8368f68bbb30016255"
+      },
+      "validatorBody": {
+        "bytes": 2725,
+        "sha256": "6597539eb24ca6f17fc28c6b6d48e84c27441d2430ddcd3a27de4dfb8c02b32c",
+        "gitBlob": "338337975c61581989709f7c7cac55be557f9e8a"
+      },
+      "errorDeclaration": {
+        "bytes": 712,
+        "sha256": "b5767ea2d385923f1ce881b88a38cadfe65a4dffb1f6594b6a61c17008e63aa3",
+        "gitBlob": "3c88e0d8c8b1767f9254e9a31e5c463c9c662b68"
+      },
+      "unchangedExecutorMethods": [
+        {
+          "name": "execute",
+          "bytes": 328,
+          "sha256": "29e5f17f94b04172e0363201d614e33cc53b50bc7123697c5a107da837f1d71e",
+          "gitBlob": "c076972123113cb4095510ecdb4d480045b3d499",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "executeAdmitted",
+          "bytes": 1498,
+          "sha256": "0a6a05814ea921e9a76896e44dd75ea83f54fcedda78c9a2eb9c5ae0f07a8f66",
+          "gitBlob": "83982e415db7c2c36c392760bfada8f9b2562b20",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "executeNativeScript",
+          "bytes": 2525,
+          "sha256": "9485016c8a04d3629f69a0bbfd0d10c964a36a8d6206076a9f82f0a7ce6fe9d6",
+          "gitBlob": "1633a1aea7c5dd73d8e49cdeaafd8ca6ce695be9",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "executeExpo",
+          "bytes": 1934,
+          "sha256": "639bf3d119933ae02a165631b225149497b216c728a36d134e35cf663d827294",
+          "gitBlob": "e11740aacb4e06a7b5706fab043896a97faf224c",
+          "wholeUnchanged": true
+        }
+      ],
+      "sourceMeaning": "Exact validator/error relocation into the already shared source file; original AI entry forwards once. No new file, target, dependency, handler, assertion or runtime substitution.",
+      "applicationSDKUnchanged": "9e35545895e5da16fc7f8e961ee6d42cc75e2140",
+      "productionRuntimeAcceptance": "NOT_RUN"
     }
   },
   "companionExport": {
