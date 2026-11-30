@@ -693,6 +693,7 @@ jobs:
         shell: bash
         env:
           HANLIN_MIGRATION_RUNNER_ENVIRONMENT: ${{ runner.environment }}
+          DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
         run: |
           set -euo pipefail
           python3 Scripts/ProductSplit/HostedMigration/run_hosted_migration.py \
