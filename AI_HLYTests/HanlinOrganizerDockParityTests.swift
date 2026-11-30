@@ -928,7 +928,8 @@ struct PendingFirstTurnTests {
         let createdChatID = UUID()
         let model = AllModels(name: "gpt-4o-mini", displayName: "GPT-4o Mini", position: 0, company: "OPENAI")
 
-        let returnedID = bridge.beginHomeFirstTurn(availableModels: [model]) {
+        let returnedID = bridge.beginHomeFirstTurn(availableModels: [model]) { selectedModelID in
+            #expect(selectedModelID == model.id)
             ChatRecords(id: createdChatID, name: "New Chat", type: "chat", lastEdited: Date())
         }
         #expect(returnedID == createdChatID)
@@ -1112,7 +1113,8 @@ struct PendingFirstTurnTests {
         let createdChatID = UUID()
         let model = AllModels(name: "gpt-4o-mini", displayName: "GPT-4o Mini", position: 0, company: "OPENAI")
 
-        _ = bridge.beginHomeFirstTurn(availableModels: [model]) {
+        _ = bridge.beginHomeFirstTurn(availableModels: [model]) { selectedModelID in
+            #expect(selectedModelID == model.id)
             ChatRecords(id: createdChatID, name: "New Chat", type: "chat", lastEdited: Date())
         }
         #expect(bridge.pendingFirstTurn?.isPendingHandoff == true)
@@ -1134,7 +1136,8 @@ struct PendingFirstTurnTests {
         let createdChatID = UUID()
         let model = AllModels(name: "gpt-4o-mini", displayName: "GPT-4o Mini", position: 0, company: "OPENAI")
 
-        let returnedID = bridge.beginHomeFirstTurn(availableModels: [model]) {
+        let returnedID = bridge.beginHomeFirstTurn(availableModels: [model]) { selectedModelID in
+            #expect(selectedModelID == model.id)
             ChatRecords(id: createdChatID, name: "New Chat", type: "chat", lastEdited: Date())
         }
         #expect(returnedID == createdChatID)
@@ -1211,7 +1214,8 @@ struct PendingFirstTurnTests {
         bridge.homeSelectedModelIndex = 5 // Out of bounds
         let model = AllModels(name: "gpt-4o-mini", displayName: "GPT-4o Mini", position: 0, company: "OPENAI")
 
-        let returnedID = bridge.beginHomeFirstTurn(availableModels: [model]) {
+        let returnedID = bridge.beginHomeFirstTurn(availableModels: [model]) { selectedModelID in
+            #expect(selectedModelID == model.id)
             ChatRecords(id: UUID(), name: "New Chat", type: "chat", lastEdited: Date())
         }
         #expect(returnedID == nil)

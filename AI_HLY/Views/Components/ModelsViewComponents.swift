@@ -1,5 +1,6 @@
 import HanlinLocalization
 import HanlinChatCore
+import HanlinHostContracts
 //
 //  ModelsViewComponents.swift
 //  AI_HLY
@@ -741,7 +742,29 @@ struct AddAgentView: View {
     @State private var inputExpanded: Bool = false
     @State private var autoFilling: Bool = false
     @State private var autoFilled: Bool = false
-    
+
+    @State private var agentConfiguration = HanlinAgentProfile(
+        name: "", model: .init(provider: "", modelID: ""))
+
+    private var agentProfileBinding: Binding<HanlinAgentProfile> {
+        Binding(get: {
+            var result = agentConfiguration
+            result.name = displayName
+            result.icon = icon
+            result.instructions = characterDesign
+            if let selectedModel {
+                result.model = .init(provider: selectedModel.company ?? "", modelID: selectedModel.name ?? "")
+            }
+            return result
+        }, set: { updated in
+            agentConfiguration = updated
+            displayName = updated.name
+            icon = updated.icon
+            characterDesign = updated.instructions
+            selectedModel = baseModel.first { $0.company == updated.model.provider && $0.name == updated.model.modelID }
+        })
+    }
+
     let availableIcons = getIconList()
     
     var filteredBaseModel: [AllModels] {
@@ -803,9 +826,7 @@ struct AddAgentView: View {
                             isFeedBack.toggle()
                             Task {
                                 if autoFilled {
-                                    if !original.isEmpty {
-                                        characterDesign = original
-                                    }
+                                    characterDesign = original
                                     autoFilled = false
                                 } else {
                                     autoFilled = false
@@ -817,7 +838,8 @@ struct AddAgentView: View {
                                         characterDesign = autoFillWords
                                         autoFilled = true
                                     } catch {
-                                        characterDesign = error.localizedDescription // 捕获错误信息
+                                        alertMessage = error.localizedDescription
+                                        showAlert = true
                                     }
                                     autoFilling = false // 优化结束
                                 }
@@ -910,6 +932,15 @@ struct AddAgentView: View {
                     }
                 }
                 
+                Section {
+                    NavigationLink {
+                        HanlinAgentConfigurationView(profile: agentProfileBinding)
+                    } label: {
+                        Label(HanlinAgentEditorText.string("Agent configuration"), systemImage: "slider.horizontal.3")
+                    }
+                    .accessibilityIdentifier("hanlin-agent-configuration")
+                }
+
                 // 默认隐藏设置
                 Section(header: Text(String(localized: "显示设置", bundle: HanlinLocalization.bundle))) {
                     Toggle(String(localized: "默认隐藏智能体", bundle: HanlinLocalization.bundle), isOn: $isHidden)
@@ -959,79 +990,29 @@ struct AddAgentView: View {
     }
     
     private func saveModel() {
-        // 检查是否选择了基座模型
         guard let base = selectedModel else {
-            alertMessage = isChinese ? "请选择基座模型！" : "Please select a base model!"
+            alertMessage = HanlinAgentEditorText.string("Choose a base model.")
             showAlert = true
             return
         }
-        
-        // 清除用户输入前后空格
-        let trimmedDisplayName = displayName.trimmingCharacters(in: .whitespacesAndNewlines)
-        let trimmedCharacterDesign = characterDesign.trimmingCharacters(in: .whitespacesAndNewlines)
-        let finalIcon = icon.trimmingCharacters(in: .whitespacesAndNewlines)
-        
-        // 必填项校验
-        guard !trimmedDisplayName.isEmpty else {
-            alertMessage = isChinese ? "请填写智能体显示名称！" : "Please enter the agent display name!"
-            showAlert = true
-            return
-        }
-        
-        guard !trimmedCharacterDesign.isEmpty else {
-            alertMessage = isChinese ? "请填写智能体设定！" : "Please enter the agent character design!"
-            showAlert = true
-            return
-        }
-        
-        if allModels.contains(where: { ($0.displayName ?? "").lowercased() == trimmedDisplayName.lowercased() }) {
-            alertMessage = isChinese ? "该智能体名称已存在！" : "This agent name already exists!"
-            showAlert = true
-            return
-        }
-        
-        // 构造新模型的名称
-        let newName = (base.name ?? "BaseModel") + "_agent_\(UUID())"
-        
-        // 创建新智能体
-        let newModel = AllModels(
-            name: newName,
-            displayName: trimmedDisplayName,
-            identity: "agent",
-            position: nextPosition,
-            company: base.company,
-            price: base.price,
-            isHidden: isHidden,
-            supportsSearch: base.supportsSearch,
-            supportsTextGen: base.supportsTextGen,
-            supportsMultimodal: base.supportsMultimodal,
-            supportsReasoning: base.supportsReasoning,
-            supportReasoningChange: base.supportReasoningChange,
-            supportsImageGen: base.supportsImageGen,
-            supportsVoiceGen: base.supportsVoiceGen,
-            supportsToolUse: base.supportsToolUse,
-            systemProvision: false
-        )
-        
-        newModel.icon = finalIcon
-        newModel.characterDesign = trimmedCharacterDesign
-        
-        modelContext.insert(newModel)
-        
+        var profile = agentProfileBinding.wrappedValue
+        profile.name = profile.name.trimmingCharacters(in: .whitespacesAndNewlines)
+        profile.instructions = profile.instructions.trimmingCharacters(in: .whitespacesAndNewlines)
+        profile.icon = profile.icon.trimmingCharacters(in: .whitespacesAndNewlines)
+        var inserted: AllModels?
         do {
+            let row = try HanlinAgentEditorPersistence.makeRow(
+                profile: profile, base: base, position: nextPosition, hidden: isHidden,
+                cachePolicyJSON: HanlinModelPromptCachePreferences.encode(base.promptCachePolicy))
+            modelContext.insert(row)
+            inserted = row
             try modelContext.save()
+            isPresented = false
         } catch {
-            alertMessage = isChinese ? "保存失败: \(error.localizedDescription)" : "Failed to save: \(error.localizedDescription)"
+            if let inserted { modelContext.delete(inserted) }
+            alertMessage = error.localizedDescription
             showAlert = true
-            return
         }
-        
-        isPresented = false
-    }
-
-    // 系统语言判断
-    private var isChinese: Bool {
-        Locale.current.language.languageCode?.identifier == "zh"
     }
 }
 
@@ -1098,6 +1079,27 @@ struct EditModelSheetView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
 
+    @State private var editedAgentProfile: HanlinAgentProfile?
+
+    private func agentProfileBinding(_ initial: HanlinAgentProfile) -> Binding<HanlinAgentProfile> {
+        Binding(get: {
+            var result = editedAgentProfile ?? initial
+            result.name = editedDisplayName
+            result.summary = editedBriefDescription
+            result.instructions = editedCharacterDesign
+            if let selectedBaseModel {
+                result.model = .init(provider: selectedBaseModel.company ?? "", modelID: selectedBaseModel.name ?? "")
+            }
+            return result
+        }, set: { updated in
+            editedAgentProfile = updated
+            editedDisplayName = updated.name
+            editedBriefDescription = updated.summary
+            editedCharacterDesign = updated.instructions
+            selectedBaseModel = baseModels.first { $0.company == updated.model.provider && $0.name == updated.model.modelID }
+        })
+    }
+
     // 模型信息
     @State private var editedDisplayName: String
     @State private var editedBriefDescription: String
@@ -1146,6 +1148,7 @@ struct EditModelSheetView: View {
 
     init(model: AllModels) {
         self.model = model
+        _editedAgentProfile = State(initialValue: model.agentProfile)
         _editedDisplayName = State(initialValue: HanlinModelDisplayName.clean(model.displayName ?? ""))
         _editedBriefDescription = State(initialValue: model.briefDescription ?? "")
         _editedCharacterDesign = State(initialValue: model.characterDesign ?? "")
@@ -1162,16 +1165,7 @@ struct EditModelSheetView: View {
             Form {
                 // 名称编辑
                 Section(header: Text(model.identity == "agent" ? String(localized: "编辑智能体名称", bundle: HanlinLocalization.bundle) : String(localized: "编辑模型名称", bundle: HanlinLocalization.bundle))) {
-                    if model.systemProvision == true && model.identity == "agent" {
-                        VStack(alignment: .leading, spacing: 6) {
-                            Text(editedDisplayName)
-                            Text(String(localized: "⚠️ 默认智能体不可重命名", bundle: HanlinLocalization.bundle))
-                                .font(HanlinTypography.caption)
-                                .foregroundColor(.hanlinHLBluefont)
-                        }
-                    } else {
-                        TextField(model.identity == "agent" ? String(localized: "智能体名称", bundle: HanlinLocalization.bundle) : String(localized: "模型名称", bundle: HanlinLocalization.bundle), text: $editedDisplayName)
-                    }
+                    TextField(model.identity == "agent" ? String(localized: "智能体名称", bundle: HanlinLocalization.bundle) : String(localized: "模型名称", bundle: HanlinLocalization.bundle), text: $editedDisplayName)
                 }
 
                 // 功能支持开关（模型专用）
@@ -1192,19 +1186,14 @@ struct EditModelSheetView: View {
                 }
 
                 // 智能体人物概述
-                if model.identity == "agent", model.systemProvision == true {
+                if model.identity == "agent" {
                     Section(header: Text(String(localized: "编辑智能体描述", bundle: HanlinLocalization.bundle))) {
-                        VStack(alignment: .leading, spacing: 6) {
-                            Text(editedBriefDescription)
-                            Text(String(localized: "⚠️ 默认智能体不可更改描述", bundle: HanlinLocalization.bundle))
-                                .font(HanlinTypography.caption)
-                                .foregroundColor(.hanlinHLBluefont)
-                        }
+                        TextField(HanlinAgentEditorText.string("Summary"), text: $editedBriefDescription, axis: .vertical)
                     }
                 }
 
                 // 智能体人物设定
-                if model.identity == "agent", model.systemProvision == false {
+                if model.identity == "agent" {
                     Section(header: Text(String(localized: "编辑智能体设定", bundle: HanlinLocalization.bundle))) {
                         TextEditor(text: $editedCharacterDesign)
                             .frame(height: 150)
@@ -1213,7 +1202,7 @@ struct EditModelSheetView: View {
                 }
                 
                 // 智能体可选基座模型
-                if model.identity == "agent", model.systemProvision == false {
+                if model.identity == "agent" {
                     Section(header: Text(String(localized: "编辑基础模型", bundle: HanlinLocalization.bundle))) {
                         Picker(String(localized: "选择基础模型", bundle: HanlinLocalization.bundle), selection: $selectedBaseModel) {
                             ForEach(filteredBaseModels, id: \.id) { model in
@@ -1228,11 +1217,23 @@ struct EditModelSheetView: View {
                     }
                 }
                 
+                if let profile = editedAgentProfile {
+                    Section {
+                        NavigationLink {
+                            HanlinAgentConfigurationView(profile: agentProfileBinding(profile), existingModel: model)
+                        } label: {
+                            Label(HanlinAgentEditorText.string("Agent configuration"), systemImage: "slider.horizontal.3")
+                        }
+                        .accessibilityIdentifier("hanlin-agent-configuration")
+                    }
+                }
+
                 // 复制智能体
-                if model.identity == "agent", model.systemProvision == true {
+                if model.identity == "agent" {
                     Section(header: Text(String(localized: "复制智能体", bundle: HanlinLocalization.bundle))) {
                         Text(String(localized: "通过选择新的基础模型复制该智能体", bundle: HanlinLocalization.bundle))
                         Picker(String(localized: "选择基础模型", bundle: HanlinLocalization.bundle), selection: $selectedCopyBaseModel) {
+                            Text(HanlinAgentEditorText.string("Do not create a copy")).tag(nil as AllModels?)
                             ForEach(filteredBaseModels, id: \.id) { model in
                                 Text(model.presentationName)
                                     .tag(model as AllModels?)
@@ -1284,6 +1285,25 @@ struct EditModelSheetView: View {
                             showSaveError = true
                             return
                         }
+                        if model.identity == "agent" {
+                            do {
+                                guard let profile = editedAgentProfile else {
+                                    _ = try model.agentProfileSnapshot()
+                                    throw HanlinAgentProfileError.invalid(HanlinAgentEditorText.string("Could not load agent profile."))
+                                }
+                                try HanlinAgentEditorPersistence.save(
+                                    profile: agentProfileBinding(profile).wrappedValue, row: model,
+                                    base: selectedBaseModel, copyBase: selectedCopyBaseModel,
+                                    copyPosition: nextPosition, cacheMutation: cacheMutation,
+                                    cachePolicyJSON: validatedModelCachePolicyJSON,
+                                    copyCachePolicyJSON: validatedCopyCachePolicyJSON, context: modelContext)
+                                dismiss()
+                            } catch {
+                                saveErrorMessage = error.localizedDescription
+                                showSaveError = true
+                            }
+                            return
+                        }
                         if case .replace = cacheMutation {
                             model.promptCachePolicyJSON = validatedModelCachePolicyJSON
                         }
@@ -1295,50 +1315,6 @@ struct EditModelSheetView: View {
                             model.supportReasoningChange = editedSupportsReasoningChange
                             model.supportsToolUse = editedSupportsToolUse
                             model.supportsImageGen = editedSupportsImageGen
-                        }
-                        if model.identity == "agent" {
-                            model.characterDesign = editedCharacterDesign
-                            if let selected = selectedBaseModel {
-                                let uuid = UUID().uuidString
-                                model.name = (selected.name ?? "BaseModel") + "_agent_\(uuid)"
-                                model.company = selected.company
-                                model.price = selected.price
-                                model.supportsSearch = selected.supportsSearch
-                                model.supportsTextGen = selected.supportsTextGen
-                                model.supportsMultimodal = selected.supportsMultimodal
-                                model.supportsReasoning = selected.supportsReasoning
-                                model.supportReasoningChange = selected.supportReasoningChange
-                                model.supportsToolUse = selected.supportsToolUse
-                                model.supportsImageGen = selected.supportsImageGen
-                                model.supportsVoiceGen = selected.supportsVoiceGen
-                            }
-                            if let selected = selectedCopyBaseModel {
-                                let uuid = UUID().uuidString
-                                // 创建新智能体
-                                let newModel = AllModels(
-                                    name: (selected.name ?? "BaseModel") + "_agent_\(uuid)",
-                                    displayName: model.displayName,
-                                    identity: "agent",
-                                    position: nextPosition,
-                                    company: model.company,
-                                    price: model.price,
-                                    isHidden: model.isHidden,
-                                    supportsSearch: model.supportsSearch,
-                                    supportsTextGen: model.supportsTextGen,
-                                    supportsMultimodal: model.supportsMultimodal,
-                                    supportsReasoning: model.supportsReasoning,
-                                    supportReasoningChange: model.supportReasoningChange,
-                                    supportsImageGen: model.supportsImageGen,
-                                    supportsVoiceGen: model.supportsVoiceGen,
-                                    supportsToolUse: model.supportsToolUse,
-                                    systemProvision: false
-                                )
-                                newModel.icon = model.icon
-                                newModel.characterDesign = model.characterDesign
-                                newModel.promptCachePolicyJSON = validatedCopyCachePolicyJSON
-                                
-                                modelContext.insert(newModel)
-                            }
                         }
                         do {
                             try modelContext.save()
@@ -1364,16 +1340,16 @@ struct EditModelSheetView: View {
             .onAppear {
                 // 延迟初始化 selectedBaseModel
                 if model.identity == "agent", selectedBaseModel == nil {
-                    let baseName = restoreBaseModelName(from: model.name ?? "")
-                    selectedBaseModel = baseModels.first(where: { $0.name == baseName })
-                    selectedCopyBaseModel = baseModels.first(where: { $0.name == baseName })
+                    if let profile = editedAgentProfile {
+                        selectedBaseModel = baseModels.first { $0.name == profile.model.modelID && $0.company == profile.model.provider }
+                    }
                 }
             }
         }
     }
     
     private var isEditableCacheAgent: Bool {
-        model.identity?.lowercased() == "agent" && model.systemProvision == false
+        model.identity?.lowercased() == "agent"
     }
 
     private var cacheSettingsModel: AllModels {
@@ -1512,7 +1488,7 @@ struct EditModelSheetView: View {
                 isFeedBack.toggle()
                 Task {
                     if autoFilled {
-                        if !original.isEmpty { editedCharacterDesign = original }
+                        editedCharacterDesign = original
                         autoFilled = false
                     } else {
                         autoFilling = true
@@ -1523,7 +1499,8 @@ struct EditModelSheetView: View {
                             editedCharacterDesign = prompt
                             autoFilled = true
                         } catch {
-                            editedCharacterDesign = error.localizedDescription
+                            saveErrorMessage = error.localizedDescription
+                            showSaveError = true
                         }
                         autoFilling = false
                     }

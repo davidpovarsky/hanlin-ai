@@ -32,7 +32,7 @@ struct HanlinCompactChatWorkspace: View {
     let forceRefresh: Bool
 
     let onOpenSafariGuide: () -> Void
-    let onCreateAuthorizedNewChat: () -> ChatRecords?
+    let onCreateAuthorizedNewChat: (UUID?) -> ChatRecords?
     let onTogglePin: (ChatRecords) -> Void
     let onEditRecord: (ChatRecords) -> Void
     let onDeleteRecord: (ChatRecords) -> Void
@@ -265,7 +265,7 @@ struct HanlinCompactChatWorkspace: View {
                     }
                     ToolbarItem(placement: .navigationBarTrailing) {
                         Button {
-                            if let created = onCreateAuthorizedNewChat(),
+                            if let created = onCreateAuthorizedNewChat(nil),
                                let id = created.id {
                                 path.append(.chat(id))
                             }
@@ -327,7 +327,7 @@ struct HanlinCompactChatWorkspace: View {
                 path = [.chat(id)]
             },
             onAddNewChat: {
-                if let created = onCreateAuthorizedNewChat(),
+                if let created = onCreateAuthorizedNewChat(nil),
                    let id = created.id {
                     showsHistory = false
                     path = [.chat(id)]
@@ -349,12 +349,28 @@ struct HanlinCompactChatWorkspace: View {
         )
     }
 
+    private func sendHomeDraft() {
+        if let targetID = sessionBridge.beginHomeFirstTurn(
+            availableModels: allModels,
+            createAuthorizedChat: { onCreateAuthorizedNewChat($0) }) {
+            path.append(.chat(targetID))
+        }
+    }
+
     // MARK: - Compact Home Screen (ContentView.swift lines 413-513)
 
     private func compactHomeScreen(availableHeight: CGFloat) -> some View {
         ScrollView(.vertical, showsIndicators: false) {
             VStack(alignment: .leading, spacing: 18) {
-                welcomeHeroSection
+                if allModels.indices.contains(sessionBridge.homeSelectedModelIndex),
+                   let profile = allModels[sessionBridge.homeSelectedModelIndex].agentProfile {
+                    HanlinAgentHomeView(profile: profile,
+                        onDraft: { sessionBridge.homeMessage = $0; isCompactComposerInputActive = true },
+                        onSend: { sessionBridge.homeMessage = $0; sendHomeDraft() })
+                        .id(profile.id)
+                } else {
+                    welcomeHeroSection
+                }
 
                 Spacer(minLength: 16)
 
@@ -436,11 +452,8 @@ struct HanlinCompactChatWorkspace: View {
             onSendUser: {
                 if let activeID = activeChatID {
                     _ = sessionBridge.performSendUser(expectedSessionID: activeID)
-                } else if let targetID = sessionBridge.beginHomeFirstTurn(
-                    availableModels: allModels,
-                    createAuthorizedChat: onCreateAuthorizedNewChat
-                ) {
-                    path.append(.chat(targetID))
+                } else {
+                    sendHomeDraft()
                 }
             },
             onSendObserve: {

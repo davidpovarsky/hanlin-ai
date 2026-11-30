@@ -163,7 +163,7 @@ struct ListView: View {
                     loadHistoryMessages: loadHistoryMessages,
                     forceRefresh: forceRefresh,
                     onOpenSafariGuide: { showSafariGuide = true },
-                    onCreateAuthorizedNewChat: { createAuthorizedNewChatRecord() },
+                    onCreateAuthorizedNewChat: { createAuthorizedNewChatRecord(modelID: $0) },
                     onTogglePin: { record in togglePin(record) },
                     onEditRecord: { record in beginEditingRecord(record) },
                     onDeleteRecord: { record in deleteChat(record) },
@@ -704,9 +704,9 @@ struct ListView: View {
     }
 
     @discardableResult
-    private func createAuthorizedNewChatRecord() -> ChatRecords? {
+    private func createAuthorizedNewChatRecord(modelID: UUID? = nil) -> ChatRecords? {
         do {
-            return try HanlinConversationCreation.create(in: modelContext)
+            return try HanlinConversationCreation.create(in: modelContext, modelID: modelID)
         } catch HanlinApplicationError.noChatModelReady {
             validationAlertMessage = String(localized: "No chat model is ready. Enable a provider or make an on-device model available in Settings.", bundle: HanlinLocalization.bundle)
             validationSettingType = .apiKeys

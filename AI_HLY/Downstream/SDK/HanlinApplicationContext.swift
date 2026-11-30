@@ -41,9 +41,9 @@ public final class HanlinApplicationContext {
     /// Creates an empty conversation using the shared localized title and
     /// the original model readiness/selection policy.
     @discardableResult
-    public func createConversation(title: String? = nil) throws -> UUID {
+    public func createConversation(title: String? = nil, modelID: UUID? = nil) throws -> UUID {
         dataManager.preloadDataIfNeeded()
-        let record = try HanlinConversationCreation.create(in: modelContainer.mainContext, title: title)
+        let record = try HanlinConversationCreation.create(in: modelContainer.mainContext, title: title, modelID: modelID)
         guard let id = record.id else { throw HanlinApplicationError.invalidConversation }
         return id
     }
@@ -96,17 +96,19 @@ public struct HanlinConversationSummary: Identifiable, Hashable, Sendable {
 enum HanlinConversationCreation {
     static var defaultTitle: String { String(localized: "New chat", bundle: HanlinLocalization.bundle) }
 
-    static func create(in context: ModelContext, title: String? = nil) throws -> ChatRecords {
+    static func create(in context: ModelContext, title: String? = nil, modelID: UUID? = nil) throws -> ChatRecords {
         let models = try context.fetch(FetchDescriptor<AllModels>(
             sortBy: [SortDescriptor(\AllModels.position, order: .forward)]))
         let providers = try context.fetch(FetchDescriptor<APIKeys>())
         guard let selectedIndex = HanlinDefaultChatPolicy.creationModelIndex(
-            in: models, providers: providers) else { throw HanlinApplicationError.noChatModelReady }
+            in: models, providers: providers, selectedModelID: modelID) else { throw HanlinApplicationError.noChatModelReady }
         let suppliedTitle = title?.trimmingCharacters(in: .whitespacesAndNewlines)
         let hasCustomTitle = !(suppliedTitle?.isEmpty ?? true)
         let record = ChatRecords(name: hasCustomTitle ? suppliedTitle : defaultTitle,
             type: "chat", lastEdited: Date(), useModel: selectedIndex)
         record.metadataWasManuallyEdited = hasCustomTitle
+        try HanlinAgentPresentation.applyToNewConversation(record,
+            profile: models[selectedIndex].agentProfileSnapshot(), context: context)
         context.insert(record)
         do { try context.save() }
         catch {

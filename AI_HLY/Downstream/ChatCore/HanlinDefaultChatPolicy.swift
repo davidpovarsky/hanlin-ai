@@ -32,7 +32,23 @@ enum HanlinDefaultChatPolicy {
     /// Resolve only a NEW conversation's initial selection. Existing useModel
     /// indices and explicit Composer selections are never rewritten by this policy.
     static func creationModelIndex(in models: [AllModels], providers: [APIKeys],
-                                   nativeAvailable: Bool, downloadedLocalModels: Set<String>) -> Int? {
+                                   nativeAvailable: Bool, downloadedLocalModels: Set<String>,
+                                   selectedModelID: UUID? = nil) -> Int? {
+        if let selectedModelID {
+            guard let index = models.firstIndex(where: { $0.id == selectedModelID }),
+                  !models[index].isHidden, models[index].supportsTextGen else { return nil }
+            let model = models[index]
+            if HanlinAppleModelCatalogAdapter.isNative(model) { return nativeAvailable ? index : nil }
+            let company = model.company?.uppercased()
+            if company == "LOCAL" {
+                let enabled = providers.contains { $0.company?.uppercased() == "LOCAL" && !$0.isHidden }
+                let baseName = (model.name ?? "").components(separatedBy: "_agent_").first ?? ""
+                return enabled && downloadedLocalModels.contains(baseName) ? index : nil
+            }
+            let ready = providers.contains { $0.company?.uppercased() == company && !$0.isHidden
+                && !($0.resolvedKey ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+            return ready ? index : nil
+        }
         let remoteConfigured = providers.contains {
             $0.company?.uppercased() != "LOCAL" && $0.company?.uppercased() != "APPLE"
                 && !$0.isHidden && !($0.resolvedKey ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
@@ -53,14 +69,18 @@ enum HanlinDefaultChatPolicy {
     }
 
     @MainActor
-    static func creationModelIndex(in models: [AllModels], providers: [APIKeys]) -> Int? {
+    static func creationModelIndex(in models: [AllModels], providers: [APIKeys],
+                                   selectedModelID: UUID? = nil) -> Int? {
         let downloaded = Set(models.compactMap { model -> String? in
             guard model.company?.uppercased() == "LOCAL", !model.isHidden,
-                  let name = model.name, getLocalModelPath(for: name) != nil else { return nil }
+                  let rawName = model.name else { return nil }
+            let name = rawName.components(separatedBy: "_agent_").first ?? rawName
+            guard getLocalModelPath(for: name) != nil else { return nil }
             return name
         })
         return creationModelIndex(in: models, providers: providers,
-            nativeAvailable: HanlinAppleModelCatalogAdapter.isAvailable, downloadedLocalModels: downloaded)
+            nativeAvailable: HanlinAppleModelCatalogAdapter.isAvailable, downloadedLocalModels: downloaded,
+            selectedModelID: selectedModelID)
     }
 
     static let temperature = HanlinChatGenerationDefaults.temperature

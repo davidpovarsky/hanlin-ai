@@ -1091,6 +1091,16 @@ struct ChatView: View {
                         Spacer()
                     }
 
+                    if !loadHistoryMessages, chatTemps.isEmpty,
+                       chatRecord.messages?.isEmpty ?? true,
+                       modelTemp.indices.contains(selectedModelIndex),
+                       let profile = modelTemp[selectedModelIndex].agentProfile {
+                        HanlinAgentHomeView(profile: profile, conversationID: effectiveChatSessionID,
+                            onDraft: { message = $0; isInputActive = true },
+                            onSend: { message = $0; handleMessageSending(ifObservingMode: false) })
+                            .id(profile.id)
+                    }
+
                     // 聊天记录
                     ForEach(chatTemps) { msg in
                         createChatBubble(for: msg)

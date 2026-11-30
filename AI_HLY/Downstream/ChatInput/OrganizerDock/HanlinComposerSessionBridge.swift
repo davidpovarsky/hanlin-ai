@@ -421,7 +421,7 @@ final class HanlinActiveComposerSessionBridge {
     @discardableResult
     func beginHomeFirstTurn(
         availableModels: [AllModels],
-        createAuthorizedChat: () -> ChatRecords?
+        createAuthorizedChat: (UUID) -> ChatRecords?
     ) -> UUID? {
         // 1. Refuse duplicate tap / keyboard Return if a submission is already in flight
         if let existing = pendingFirstTurn, existing.isPendingHandoff {
@@ -472,14 +472,15 @@ final class HanlinActiveComposerSessionBridge {
         submission.capabilityAttachments = homeDraft.capabilitySnapshot
 
         // 3. Invoke canonical new-chat creator once; if it fails, preserve Home draft and attachments
-        guard let createdRecord = createAuthorizedChat(),
+        guard let createdRecord = createAuthorizedChat(availableModels[validModelIndex].id),
               let targetID = createdRecord.id else {
             submission.status = .failed(reason: "New chat creation prerequisite check failed.")
             pendingFirstTurn = submission
             return nil
         }
 
-        createdRecord.useModel = validModelIndex
+        // The canonical creator resolved the selected stable model ID against
+        // its own ordered collection; never overwrite that index from this view.
         submission.status = .awaitingEndpoint(targetChatID: targetID)
         pendingFirstTurn = submission
 
