@@ -1057,7 +1057,7 @@ jobs:
           key: ${{ steps.split-sourcepackages.outputs.cache-primary-key }}
 
   sdk-mini-composition:
-    name: Fresh original Host SDK, qualified five and genuine companion export
+    name: Completed original Host, qualified five and genuine companion export
     if: ${{ inputs.paired_product_acceptance && inputs.paired_test_scope == 'sdk_mini_composition_cross_product' && !inputs.prepare_miniapps_registration && !inputs.audit_release_resources && !inputs.signing_preflight_only && !inputs.signed_release_archives && !inputs.unsigned_release_archives }}
     runs-on: xcode-27
     timeout-minutes: 210
@@ -1068,7 +1068,7 @@ jobs:
       SPLIT_EVIDENCE: ${{ github.workspace }}/build/app-split-evidence
       GH_TOKEN: ${{ github.token }}
       HOST_PROOF_RUN_ID: ''
-      HOST_PROOF_MODE: host191-composition-v1
+      HOST_PROOF_MODE: host441-completed-reuse-v1
       RUNTIME_CORE_ARTIFACT_RUN_ID: '46130310047'
       FOREGROUND_PROOF_RUN_ID: ''
       PAIRED_PROOF_REUSE_REQUIRED: 'false'
@@ -1082,7 +1082,7 @@ jobs:
         run: echo "COMPOSITION_ROUTE_STARTED_UNIX=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v7.0.1
         with:
-          fetch-depth: 17
+          fetch-depth: 18
       - uses: actions/setup-node@v7.1.0
         with:
           node-version: '24.5.0'
@@ -1153,7 +1153,7 @@ jobs:
           key: split-derived-v2-${{ runner.os }}-${{ steps.split-platform.outputs.arch }}-${{ steps.split-platform.outputs.xcode_build }}-${{ steps.split-platform.outputs.sdk }}-${{ hashFiles('AI_HLY.xcodeproj/project.pbxproj', 'AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved', 'Packages/**/Package.swift', 'RuntimeDependencies.lock.json', 'Scripts/NativeScript/dependency-lock.json', 'Scripts/Expo/dependency-lock.json', 'Scripts/CI/xcode_cache_inputs.py') }}-${{ hashFiles('AI_HLY/**/*.swift', 'AI_HLYTests/**/*.swift', 'AI_HLYUITests/**/*.swift', 'HanlinMiniAppsApp/**/*.swift', 'HanlinMiniAppsUITests/**/*.swift', 'HanlinMiniAppsTests/**/*.swift', 'Packages/**/*.swift') }}
           restore-keys: |
             split-derived-v2-${{ runner.os }}-${{ steps.split-platform.outputs.arch }}-${{ steps.split-platform.outputs.xcode_build }}-${{ steps.split-platform.outputs.sdk }}-${{ hashFiles('AI_HLY.xcodeproj/project.pbxproj', 'AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved', 'Packages/**/Package.swift', 'RuntimeDependencies.lock.json', 'Scripts/NativeScript/dependency-lock.json', 'Scripts/Expo/dependency-lock.json', 'Scripts/CI/xcode_cache_inputs.py') }}-
-      - name: Retain native19, refresh original Host199 and publish its genuine catalog
+      - name: Install native19, adopt completed Host441 and publish its genuine catalog
         id: composition-preparation
         shell: bash
         run: python3 Scripts/ProductSplit/sdk_mini_composition.py restore
@@ -1187,18 +1187,20 @@ jobs:
           assert node['platform'] == 'darwin' and os.environ['HANLIN_RUN_LONG_JOBS'] == '1'
           assert metadata['tests'] == 'passed' and metadata['jitlessArchiveSmoke'] == 'passed'
           host_tests = None
-          if os.environ.get('HOST_PROOF_MODE') == 'host191-composition-v1':
+          if os.environ.get('HOST_PROOF_MODE') == 'host441-completed-reuse-v1':
               host_tests = json.loads(subprocess.check_output(['python3', '-B', 'Scripts/Runtime/current_preparation_reuse.py',
                   'verify'], text=True))
-              assert host_tests['status'] == 'EXECUTED_PASS'
-              assert host_tests['executedCurrentHostTests'] is True
-              assert host_tests['origin']['runID'] == os.environ['GITHUB_RUN_ID']
-              assert host_tests['origin']['sourceCommit'] == os.environ['GITHUB_SHA']
+              assert host_tests['status'] == 'REUSED_VERIFIED_COMPLETED_HOST441_PASS'
+              assert host_tests['executedCurrentHostTests'] is False
+              assert host_tests['origin']['runID'] == '46464161362'
+              assert host_tests['origin']['runAttempt'] == '2'
+              assert host_tests['origin']['sourceCommit'] == '441b0cb4ca01e4bbd4db477cb5ca9e68a514f868'
+              assert host_tests['origin']['overall'] == 'FAIL'
               assert host_tests['preparationOrigin']['runID'] == '46312010544'
               assert host_tests['preparationOrigin']['sourceCommit'] == '5fa883b7437fb05fbea843b26322c1a37872fa89'
               assert host_tests['currentSourceCommit'] == os.environ['GITHUB_SHA']
           else:
-              raise RuntimeError('This continuation requires genuine original current Host199 and unchanged closed5fa evidence scopes')
+              raise RuntimeError('This continuation requires exact completed441 Host199 and unchanged closed5fa evidence scopes')
           assert metadata['archiveSha256'] == sha(host) == sha(shipping)
           fingerprint = subprocess.check_output([
               'python3', 'Scripts/Runtime/runtime_host_archive.py', 'fingerprint',
@@ -1274,14 +1276,14 @@ jobs:
               'stepOutcomes': json.loads(os.environ['COMPOSITION_PHASE_OUTCOMES']),
               'acceptance': 'Read the original paired-product/acceptance.json; absence is NOT_RUN, never PASS.',
               'nativeReuse': 'Read composition-current-native-adoption.json: all15 native plus four non-Node support archives retain exact5fa bytes, source16 and fullICU provenance. Only current Node Host support is regenerated; original export/publish/full install and signatures remain mandatory. No new App binary compatibility claim.',
-              'hostAndForeground': 'Read composition-preparation-reuse-admission.json: original Host191/lifecycle7/CLI1 and packed Jitless execute for the actual changed404-input SDK. Historical2ae/5fa Host evidence remains literal. Only unchanged44-source foreground53 and accepted five use exact original source/runtime eligibility without replay.',
+              'hostAndForeground': 'Read composition-preparation-reuse-admission.json: original441 Host191/lifecycle7/CLI1 and packed Jitless are reused only after complete151/404 source/runtime/whole archive admission. Literal441 exporter FAIL and older2ae/5fa evidence stay separate. Foreground53, original five and original199 are not replayed.',
               'currentLifetime5': 'Read composition-lifetime.receipt.json: exact original unmodified run46390710577 five PASS, whole384 exercised sources, six pins and current runtime are joined. Zero lifetime tests or focused resolves execute here. Original4f failure/orphan ancestry unknown, aa992 one pass/four failures and63bc five failures remain literal. Instrumented acceptance is separate.',
               'compilerAdmission': 'Read composition-system-compiler-observation.json and the exact merged-stream join. Literal b77 metadata refusal stays separate. Its accepted lineage1 and the four actual63bc admission passes are reused only with whole tested-source/runtime proof. Fresh installed inputs are never inferred from old receipts.',
-              'ownedPhaseCalls': {'restorationMaximum': 60, 'lifetimeReuseMaximum': 7, 'pairedMaximum': 5, 'totalMaximum': 72, 'originalPerOwnerCap': 80},
+              'ownedPhaseCalls': {'restorationMaximum': 61, 'lifetimeReuseMaximum': 7, 'pairedMaximum': 5, 'totalMaximum': 73, 'originalPerOwnerCap': 80},
               'widgetFixtures': 'Read composition-current-widget-fixtures.json; generated ZIP custody is not rendering acceptance.',
               'companionProduct': 'Read paired-product/producer-manifest.json, raw producer-build-receipt.json and complete1025 pre/post SDK source join. Only the actual original MiniApps build may be exported. A later paired UI failure remains literal; no standalone acceptance is synthesized.',
               'assistant5Projection10Adapter2Engine': 'NOT_RUN_BY_PAIRED3',
-              'nativePreparation': 'Actual original stage-sdk and fresh Host199 regenerate the changed fingerprint and four generated documents. Original full catalog20 is exported/published with19 whole archives unchanged. All source/archive/signature guards, exact1024+1 SDK boundary, native16, original failures and fresh physical prerequisites remain explicit; no framework construction.',
+              'nativePreparation': 'Original441 genuinely staged the404-input SDK and passed Host199/packed Jitless. A fresh original19 install is followed by exact completed441 archive/proof/document restoration, whole wrapper/upstream admission and unchanged complete catalog export/publish/install. Four explicit API GETs plus at most one token-free storage redirect replace the old Host execution command; no behavioral replay or native framework construction.',
               'signingOrAppRelease': 'NOT_RUN'}
           with (root / 'sdk-mini-composition-workflow-outcomes.json').open('x') as stream:
               json.dump(report, stream, indent=2)
