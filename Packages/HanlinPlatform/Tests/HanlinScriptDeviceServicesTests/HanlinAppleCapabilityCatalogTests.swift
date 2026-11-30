@@ -128,4 +128,18 @@ struct HanlinAppleCapabilityCatalogTests {
         }
     }
 
+    @Test
+    func sharedResponseDefinitionsGenerateNamedTypesAndTypedMaps() throws {
+        let record = try #require(HanlinAppleCapabilityCatalog.descriptor(for: "weather.current"))
+        let schema = try #require(try JSONSerialization.jsonObject(with: Data(record.responseSchemaJSON.utf8)) as? [String: Any])
+        let definitions = try #require(schema["$defs"] as? [String: Any])
+        #expect(definitions["HanlinAppleWeatherCurrent"] != nil)
+        #expect(definitions["HanlinAppleWeatherDay"] == nil)
+        let types = try HanlinAppleCapabilityCatalog.typeScriptDeclarations()
+        #expect(types.contains("export type HanlinAppleWeatherCurrent ="))
+        #expect(types.contains("Record<string, HanlinAppleWeatherMetadata>"))
+        #expect(types.contains("Record<string, number>"))
+        #expect(!types.contains(": any"))
+    }
+
 }
