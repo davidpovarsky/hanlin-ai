@@ -454,3 +454,337 @@ struct HanlinApplicationEmbeddingTests {
     }
 
 }
+
+// Test-only H6 disk migration probe. AppDataManager remains the original full schema.
+// These declarations are appended to the existing app-hosted test source in two
+// separate source carriers. They are not a replacement model or migration schema.
+import CryptoKit
+
+private enum H6DiskProbeError: Error { case refused(String) }
+
+private struct H6DiskRequest: Codable {
+    let formatVersion: Int
+    let phase: String
+    let runID: UUID
+    let oldProductionCommit: String
+    let candidateProductionCommit: String
+    let carrierCommit: String
+    let previousObservationSHA256: String?
+}
+
+private struct H6DiskObservation: Codable {
+    let formatVersion: Int
+    let status: String
+    let request: H6DiskRequest
+    let productionOrigin: String
+    let processID: Int32
+    let processNonce: UUID
+    let schemaNames: [String]
+    let snapshot: [String: [[String: String]]]
+    let selectedModelIDs: [String: String?]
+    let resolvedModelIDs: [String: String?]
+}
+
+@MainActor
+private enum H6DiskProbe {
+    static let oldCommit = "4f1be30b4ee52e1d7836eea87464cf082382a4bf"
+    static let candidateCommit = "9e35545895e5da16fc7f8e961ee6d42cc75e2140"
+    static let provider = "H6_ORIGINAL_DISK_FIXTURE"
+    static let firstID = UUID(uuidString: "61B4D466-96B0-439E-A59A-7B85D16E1781")!
+    static let secondID = UUID(uuidString: "9884F953-39F0-4415-87D1-AB0C23CF5C12")!
+    static let names = ["legacy-first", "legacy-second", "legacy-none", "legacy-nil",
+                        "legacy-out-of-range", "legacy-nil-id"]
+    static let expectedSchemaNames = ["APIKeys", "AllModels", "ChatMessages", "ChatRecords",
+        "ChatSavedExcerpt", "KnowledgeChunk", "KnowledgeRecords", "MemoryArchive", "PromptRepo",
+        "SearchKeys", "ToolKeys", "TranslationDic", "UserInfo"].map { "AI_Hanlin." + $0 }.sorted()
+
+    static func demand(_ condition: Bool, _ message: String) throws {
+        guard condition else { throw H6DiskProbeError.refused(message) }
+    }
+
+    static func json<T: Encodable>(_ value: T) throws -> Data {
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys]
+        encoder.dateEncodingStrategy = .millisecondsSince1970
+        return try encoder.encode(value)
+    }
+
+    static func value<T: Encodable>(_ value: T) throws -> String {
+        String(decoding: try json(value), as: UTF8.self)
+    }
+
+    static func digest(_ data: Data) -> String {
+        SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+    }
+
+    static func readRegular(_ url: URL, maximum: Int) throws -> Data {
+        let values = try url.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey, .fileSizeKey])
+        try demand(values.isRegularFile == true && values.isSymbolicLink != true,
+                   "Fixture input is not a regular file")
+        try demand((values.fileSize ?? -1) >= 0 && (values.fileSize ?? Int.max) <= maximum,
+                   "Fixture input exceeds its declared bound")
+        let data = try Data(contentsOf: url)
+        try demand(data.count == values.fileSize, "Fixture input changed during read")
+        return data
+    }
+
+    static func base() throws -> URL {
+        let documents = try FileManager.default.url(for: .documentDirectory,
+            in: .userDomainMask, appropriateFor: nil, create: false).resolvingSymlinksInPath()
+        let root = documents.appendingPathComponent("H6OriginalModelMigration", isDirectory: true)
+        let metadata = try root.resourceValues(forKeys: [.isDirectoryKey, .isSymbolicLinkKey])
+        try demand(metadata.isDirectory == true && metadata.isSymbolicLink != true,
+                   "The original owner must stage the isolated request directory")
+        try demand(root.resolvingSymlinksInPath() == root, "Fixture directory redirects outside Documents")
+        return root
+    }
+
+    static func request(_ phase: String) throws -> (H6DiskRequest, URL) {
+        let root = try base()
+        let request = try JSONDecoder().decode(H6DiskRequest.self,
+            from: readRegular(root.appendingPathComponent("request-" + phase + ".json"), maximum: 8192))
+        try demand(request.formatVersion == 1 && request.phase == phase,
+                   "This process was not selected for the exact requested phase")
+        try demand(request.oldProductionCommit == oldCommit &&
+                   request.candidateProductionCommit == candidateCommit,
+                   "The request has different production origins")
+        try demand(request.carrierCommit.count == 40 &&
+                   request.carrierCommit.allSatisfy { "0123456789abcdef".contains($0) },
+                   "A real source carrier commit is required")
+        let runMarker = try readRegular(root.appendingPathComponent("run-id.txt"), maximum: 64)
+        try demand(String(decoding: runMarker, as: UTF8.self) == request.runID.uuidString + "\n",
+                   "The phase belongs to another isolated migration run")
+        let directory = root.appendingPathComponent(phase, isDirectory: true)
+            .appendingPathComponent(request.runID.uuidString, isDirectory: true)
+        return (request, directory)
+    }
+
+    static func container(_ request: H6DiskRequest, directory: URL) throws -> ModelContainer {
+        try demand(AppDataManager.modelTypes.map { String(reflecting: $0) }.sorted() == expectedSchemaNames,
+                   "The original full thirteen-model module schema changed")
+        let metadata = try directory.resourceValues(forKeys: [.isDirectoryKey, .isSymbolicLinkKey])
+        try demand(metadata.isDirectory == true && metadata.isSymbolicLink != true,
+                   "Fixture directory is not owned regular storage")
+        try demand(directory.resolvingSymlinksInPath() == directory, "Fixture directory is redirected")
+        let configuration = HanlinApplicationConfiguration(
+            appIdentifier: "hanlin.h6.disk-migration." + request.runID.uuidString,
+            accountIdentifier: "owned-source-fixture", workspaceIdentifier: "original-schema",
+            storage: .file(directory.appendingPathComponent("Chat.store")))
+        let container = try configuration.makeModelContainer()
+        container.mainContext.autosaveEnabled = false
+        return container
+    }
+
+    static func records(_ context: ModelContext) throws -> [ChatRecords] {
+        let records = try context.fetch(FetchDescriptor<ChatRecords>())
+        try demand(records.count == names.count && records.compactMap(\.name).sorted() == names.sorted(),
+                   "The actual conversation set differs")
+        return records.sorted { ($0.name ?? "") < ($1.name ?? "") }
+    }
+
+    static func snapshot(_ context: ModelContext) throws -> [String: [[String: String]]] {
+        let providers = try context.fetch(FetchDescriptor<APIKeys>())
+        let models = try context.fetch(FetchDescriptor<AllModels>()).sorted { $0.id.uuidString < $1.id.uuidString }
+        let messages = try context.fetch(FetchDescriptor<ChatMessages>()).sorted { $0.id.uuidString < $1.id.uuidString }
+        try demand(providers.count == 1 && providers[0].company == provider && providers[0].key == "",
+                   "Fixture provider/empty credential changed")
+        try demand(models.map(\.id).sorted { $0.uuidString < $1.uuidString } ==
+                   [firstID, secondID].sorted { $0.uuidString < $1.uuidString }, "Fixture models changed")
+        try demand(messages.count == 12, "An original message or relationship was lost")
+        let providerRows = try providers.map { p in
+            try ["name": value(p.name), "company": value(p.company), "key": value(p.key),
+                 "requestURL": value(p.requestURL), "isHidden": value(p.isHidden), "help": value(p.help),
+                 "apiType": value(p.apiType.rawValue), "from": value(p.from.rawValue),
+                 "timestamp": value(p.timestamp), "autoProbeCapabilities": value(p.autoProbeCapabilities)]
+        }
+        let modelRows = try models.map { m in
+            try ["id": value(m.id), "name": value(m.name), "displayName": value(m.displayName),
+                 "identity": value(m.identity), "position": value(m.position), "company": value(m.company),
+                 "price": value(m.price), "isHidden": value(m.isHidden), "supportsSearch": value(m.supportsSearch),
+                 "supportsTextGen": value(m.supportsTextGen), "supportsMultimodal": value(m.supportsMultimodal),
+                 "supportsReasoning": value(m.supportsReasoning), "supportReasoningChange": value(m.supportReasoningChange),
+                 "supportsImageGen": value(m.supportsImageGen), "supportsVoiceGen": value(m.supportsVoiceGen),
+                 "supportsToolUse": value(m.supportsToolUse), "systemProvision": value(m.systemProvision),
+                 "icon": value(m.icon), "briefDescription": value(m.briefDescription),
+                 "characterDesign": value(m.characterDesign), "relatedKnowledge": value(m.relatedKnowledge),
+                 "catalogMetadataJSON": value(m.catalogMetadataJSON), "promptCachePolicyJSON": value(m.promptCachePolicyJSON)]
+        }
+        let allRecords = try records(context)
+        try demand(allRecords.allSatisfy { ($0.messages ?? []).count == 2 },
+                   "An original conversation-to-message relationship was lost")
+        let relatedIDs = allRecords.flatMap { ($0.messages ?? []).map(\.id) }
+        try demand(Set(relatedIDs) == Set(messages.map(\.id)) && relatedIDs.count == messages.count &&
+                   messages.allSatisfy { message in
+                       allRecords.contains { record in
+                           message.record?.persistentModelID == record.persistentModelID &&
+                           (record.messages ?? []).contains { $0.id == message.id }
+                       }
+                   }, "The original inverse relationships no longer agree")
+        let recordRows = try allRecords.map { r in
+            try ["id": value(r.id), "name": value(r.name), "type": value(r.type),
+                 "infoDescription": value(r.infoDescription), "lastEdited": value(r.lastEdited),
+                 "isPinned": value(r.isPinned), "metadataWasManuallyEdited": value(r.metadataWasManuallyEdited),
+                 "icon": value(r.icon), "color": value(r.color), "input": value(r.input),
+                 "useModel": value(r.useModel), "temperature": value(r.temperature), "topP": value(r.topP),
+                 "maxTokens": value(r.maxTokens), "maxMessagesNum": value(r.maxMessagesNum),
+                 "systemMessage": value(r.systemMessage), "useSystemMessage": value(r.useSystemMessage),
+                 "canvas": value(r.canvas), "agentSDKRecordData": value(r.agentSDKRecordData),
+                 "capabilityDraftData": value(r.capabilityDraftData),
+                 "presentationAssignmentData": value(r.presentationAssignmentData),
+                 "messageIDs": value((r.messages ?? []).map { $0.id.uuidString }.sorted())]
+        }
+        let messageRows = try messages.map { m in
+            try ["id": value(m.id), "role": value(m.role), "text": value(m.text),
+                 "translatedText": value(m.translatedText), "images": value(m.images), "images_text": value(m.images_text),
+                 "reasoning": value(m.reasoning), "reasoningTime": value(m.reasoningTime),
+                 "reasoningExpanded": value(m.reasoningExpanded), "toolContent": value(m.toolContent),
+                 "toolName": value(m.toolName), "toolContentExpanded": value(m.toolContentExpanded),
+                 "documents": value(m.documents), "document_text": value(m.document_text),
+                 "resources": value(m.resources), "searchEngine": value(m.searchEngine),
+                 "promptUse": value(m.promptUse), "locationsInfo": value(m.locationsInfo),
+                 "routeInfoData": value(m.routeInfoData), "mailMessageData": value(m.mailMessageData),
+                 "events": value(m.events), "htmlContent": value(m.htmlContent), "healthData": value(m.healthData),
+                 "codeBlockData": value(m.codeBlockData), "knowledgeCard": value(m.knowledgeCard),
+                 "nativeUIBlocksJSON": value(m.nativeUIBlocksJSON), "agentRunJSON": value(m.agentRunJSON),
+                 "audioData": value(m.audioData), "audioExpanded": value(m.audioExpanded),
+                 "showCanvas": value(m.showCanvas), "modelName": value(m.modelName),
+                 "modelDisplayName": value(m.modelDisplayName), "groupID": value(m.groupID),
+                 "timestamp": value(m.timestamp), "recordID": value(m.record?.id), "recordName": value(m.record?.name),
+                 "capabilityAttachmentsData": value(m.capabilityAttachmentsData),
+                 "presentationSnapshotData": value(m.presentationSnapshotData), "modelFinishReason": value(m.modelFinishReason)]
+        }
+        let emptyCounts = [
+            "ChatSavedExcerpt": try context.fetchCount(FetchDescriptor<ChatSavedExcerpt>()),
+            "SearchKeys": try context.fetchCount(FetchDescriptor<SearchKeys>()),
+            "UserInfo": try context.fetchCount(FetchDescriptor<UserInfo>()),
+            "PromptRepo": try context.fetchCount(FetchDescriptor<PromptRepo>()),
+            "KnowledgeRecords": try context.fetchCount(FetchDescriptor<KnowledgeRecords>()),
+            "KnowledgeChunk": try context.fetchCount(FetchDescriptor<KnowledgeChunk>()),
+            "MemoryArchive": try context.fetchCount(FetchDescriptor<MemoryArchive>()),
+            "TranslationDic": try context.fetchCount(FetchDescriptor<TranslationDic>()),
+            "ToolKeys": try context.fetchCount(FetchDescriptor<ToolKeys>())]
+        try demand(emptyCounts.values.allSatisfy { $0 == 0 }, "An unrelated schema entity changed")
+        return ["providers": providerRows, "models": modelRows, "records": recordRows, "messages": messageRows,
+                "emptyEntities": emptyCounts.keys.sorted().map { ["name": $0, "count": String(emptyCounts[$0]!)] }]
+    }
+
+    static func previous(_ request: H6DiskRequest, directory: URL, name: String,
+                         phase: String, origin: String) throws -> H6DiskObservation {
+        let data = try readRegular(directory.appendingPathComponent(name), maximum: 524288)
+        try demand(digest(data) == request.previousObservationSHA256, "Previous observation bytes are not bound")
+        let observation = try JSONDecoder().decode(H6DiskObservation.self, from: data)
+        try demand(observation.formatVersion == 1 && observation.status == "OBSERVATION_REQUIRES_XCRESULT_AND_CLOSURE" &&
+                   observation.request.runID == request.runID && observation.request.phase == phase &&
+                   observation.productionOrigin == origin && observation.schemaNames == expectedSchemaNames,
+                   "Previous observation has a different phase/source/schema")
+        return observation
+    }
+
+    static func write(_ request: H6DiskRequest, directory: URL, name: String, origin: String,
+                      context: ModelContext, selected: [String: String?], resolved: [String: String?]) throws {
+        let observation = H6DiskObservation(formatVersion: 1,
+            status: "OBSERVATION_REQUIRES_XCRESULT_AND_CLOSURE", request: request, productionOrigin: origin,
+            processID: ProcessInfo.processInfo.processIdentifier, processNonce: UUID(),
+            schemaNames: AppDataManager.modelTypes.map { String(reflecting: $0) }.sorted(),
+            snapshot: try snapshot(context), selectedModelIDs: selected, resolvedModelIDs: resolved)
+        let data = try json(observation)
+        try demand(data.count <= 524288, "Observation exceeds the declared bound")
+        try data.write(to: directory.appendingPathComponent(name), options: .withoutOverwriting)
+    }
+}
+
+@MainActor
+@Suite("H6 original 4f disk writer", .serialized)
+struct HanlinOriginalStoreWriterTests {
+    @Test
+    func writeOriginal4fSchemaToDisk() throws {
+        let (request, directory) = try H6DiskProbe.request("old-writer")
+        try H6DiskProbe.demand(request.previousObservationSHA256 == nil,
+                               "The original writer cannot reuse another fixture")
+        try H6DiskProbe.demand(!FileManager.default.fileExists(atPath: directory.path),
+                               "The original writer requires a fresh owned run directory")
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: false)
+        let container = try H6DiskProbe.container(request, directory: directory)
+        let context = container.mainContext
+        try H6DiskProbe.demand(try context.fetchCount(FetchDescriptor<ChatRecords>()) == 0 &&
+                               context.fetchCount(FetchDescriptor<AllModels>()) == 0 &&
+                               context.fetchCount(FetchDescriptor<APIKeys>()) == 0 &&
+                               context.fetchCount(FetchDescriptor<ChatMessages>()) == 0,
+                               "The old schema store was not newly created")
+        let date = Date(timeIntervalSince1970: 1_700_000_000)
+        context.insert(APIKeys(name: "Original disk fixture", company: H6DiskProbe.provider, key: "",
+            requestURL: "https://example.invalid/v1/chat/completions", isHidden: false,
+            help: "Local test fixture only", apiType: .anthropic, from: .custom,
+            timestamp: date, autoProbeCapabilities: false))
+        let first = AllModels(id: H6DiskProbe.firstID, name: "disk-first", displayName: "First מודל",
+            position: 0, company: H6DiskProbe.provider, supportsToolUse: true, systemProvision: false)
+        let second = AllModels(id: H6DiskProbe.secondID, name: "disk-second", displayName: "Second מודל",
+            position: 1, company: H6DiskProbe.provider, supportsSearch: true, systemProvision: false)
+        first.catalogMetadataJSON = "{\"fixture\":\"old-first\"}"
+        second.promptCachePolicyJSON = nil
+        context.insert(first)
+        context.insert(second)
+        let legacyIndices: [Int?] = [0, 1, -1, nil, 99, 0]
+        let recordIDs = [
+            "A26EE19D-871C-4823-AB8B-0DC728301101", "A26EE19D-871C-4823-AB8B-0DC728301102",
+            "A26EE19D-871C-4823-AB8B-0DC728301103", "A26EE19D-871C-4823-AB8B-0DC728301104",
+            "A26EE19D-871C-4823-AB8B-0DC728301105", "A26EE19D-871C-4823-AB8B-0DC728301106"]
+        for index in H6DiskProbe.names.indices {
+            var canvas = CanvasData()
+            canvas.title = "Legacy canvas \(index)"
+            canvas.content = "Original English / עברית \(index)"
+            canvas.type = "text"
+            canvas.saved = index.isMultiple(of: 2)
+            canvas.id = UUID(uuidString: recordIDs[index])
+            canvas.history = ["first", "שני"]
+            canvas.index = 1
+            let record = ChatRecords(id: index == 5 ? nil : UUID(uuidString: recordIDs[index]),
+                name: H6DiskProbe.names[index], type: "chat", description: "Original description \(index)",
+                lastEdited: date.addingTimeInterval(Double(index)), isPinned: index.isMultiple(of: 2),
+                icon: "bubble.left.circle", color: "hlBlue", input: "Unsent draft טיוטה \(index)",
+                useModel: legacyIndices[index], temperature: 0.25, topP: 0.8, maxTokens: 321,
+                maxMessagesNum: 17, systemMessage: "Keep the original \(index)",
+                useSystemMessage: true, canvas: canvas, messages: [])
+            record.metadataWasManuallyEdited = true
+            record.capabilityDraftData = Data("{\"fixture\":\"draft-\(index)\"}".utf8)
+            record.presentationAssignmentData = Data("{\"fixture\":\"presentation-\(index)\"}".utf8)
+            record.agentSDKRecordData = Data("{\"fixture\":\"agent-\(index)\"}".utf8)
+            context.insert(record)
+            for ordinal in 0..<2 {
+                let message = ChatMessages(role: ordinal == 0 ? "user" : "assistant",
+                    text: "Original message \(index)/\(ordinal) טקסט",
+                    translatedText: "Translated \(index)/\(ordinal)",
+                    reasoning: ordinal == 1 ? "Reasoning preserved" : nil,
+                    toolContent: ordinal == 1 ? "{\"result\":1}" : nil,
+                    toolName: ordinal == 1 ? "fixture.local" : nil,
+                    documents: ["file:///fixture/\(index)-\(ordinal).txt"],
+                    resources: [.init(icon: "doc", title: "Resource", link: "https://example.invalid/fixture")],
+                    promptUse: [.init(name: "Original", content: "Original prompt")],
+                    nativeUIBlocksJSON: "[]", modelName: "disk-first", modelDisplayName: "First מודל",
+                    groupID: UUID(uuidString: recordIDs[index])!,
+                    timestamp: date.addingTimeInterval(Double(100 + index * 2 + ordinal)), record: record)
+                // Set these actual stored fields explicitly: the old initializer
+                // does not assign every optional argument to its backing field.
+                message.document_text = "Document bytes as text \(index)/\(ordinal)"
+                message.images_text = "Image description \(index)/\(ordinal)"
+                message.capabilityAttachmentsData = Data("[]".utf8)
+                message.presentationSnapshotData = Data("{\"fixture\":true}".utf8)
+                message.modelFinishReason = ordinal == 1 ? "stop" : nil
+                context.insert(message)
+            }
+        }
+        try context.save()
+        try H6DiskProbe.demand(!context.hasChanges, "The original writer did not commit all rows")
+        let stored = try H6DiskProbe.records(context)
+        for index in H6DiskProbe.names.indices {
+            let record = try #require(stored.first { $0.name == H6DiskProbe.names[index] })
+            try H6DiskProbe.demand(record.useModel == legacyIndices[index] &&
+                                   (index == 5 ? record.id == nil : record.id == UUID(uuidString: recordIDs[index])),
+                                   "The original writer did not persist the exact legacy identity case")
+        }
+        try H6DiskProbe.demand(FileManager.default.fileExists(atPath: directory.appendingPathComponent("Chat.store").path),
+                               "The original API did not create a real disk store")
+        try H6DiskProbe.write(request, directory: directory, name: "old-observation.json",
+            origin: H6DiskProbe.oldCommit, context: context, selected: [:], resolved: [:])
+    }
+}

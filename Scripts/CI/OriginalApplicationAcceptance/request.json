@@ -1,0 +1,13 @@
+{
+  "schema": "hanlin-original-application-model-request-v1",
+  "ready": true,
+  "role": "old",
+  "inputsSHA256": "e2cb9b617a8e85549eba7fc40c39c123177bc5bd5697d58ac43382e4aa44d870",
+  "buildSelectors": [
+    "AI_HLYTests/HanlinOriginalStoreWriterTests/writeOriginal4fSchemaToDisk"
+  ],
+  "oldWriter": null,
+  "actualRun": null,
+  "actualProductArtifacts": null,
+  "activation": "Root binds actual old-writer origin for current role, publishes exact carrier and toggles ready only after source review."
+}
