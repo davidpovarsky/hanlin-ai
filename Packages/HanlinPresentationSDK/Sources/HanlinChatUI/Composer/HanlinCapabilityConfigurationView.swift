@@ -101,7 +101,8 @@ public struct HanlinCapabilityConfigurationView<CustomPanel: View>: View {
                     .font(.subheadline).foregroundStyle(.secondary)
             }
             ForEach(issues) { issue in
-                Label(issue.message, systemImage: "exclamationmark.circle")
+                Label(String(localized: String.LocalizationValue(issue.message), table: "ComposerNativeTools", bundle: HanlinLocalization.bundle),
+                      systemImage: "exclamationmark.circle")
                     .font(.caption).foregroundStyle(.red)
             }
             Button(action: onDone) {
@@ -172,6 +173,15 @@ private struct HanlinCapabilityFieldView: View {
             case .number:
                 HanlinCapabilityNumberField(title: field.title, value: numericValue,
                                             accessibilityID: "hanlin-capability-input-\(field.key)")
+            case .duration:
+                HanlinCapabilityNumberField(title: field.title, value: numericValue,
+                                            accessibilityID: "hanlin-capability-input-\(field.key)")
+                Text("hanlin.composer.temporal.seconds", tableName: "ComposerNativeTools", bundle: HanlinLocalization.bundle)
+                    .font(.caption).foregroundStyle(.secondary)
+            case .date, .time, .dateTime:
+                HanlinCapabilityTemporalField(field: field, value: numericValue)
+            case .dateRange:
+                HanlinCapabilityDateRangeField(field: field, value: numericValue)
             case .choice:
                 Picker(field.title, selection: stringValue) {
                     Text("hanlin.composer.capabilities.noSelection", bundle: HanlinLocalization.bundle).tag("")

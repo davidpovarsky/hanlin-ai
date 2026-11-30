@@ -182,7 +182,7 @@ export async function auditManifestContracts({source}) {
   }, {fields: []});
   addRecord(rows, r.composerConfiguration, 'HanlinComposerField', 'entrypoints[].assistantTool.configuration.panels[].fields[].', {
     key: 'Stable structured configuration key, separate from model arguments.',
-    title: 'Field display title.', kind: 'text, toggle, number, choice, multiChoice, catalog, or location.',
+    title: 'Field display title.', kind: 'text, toggle, number, choice, multiChoice, catalog, location, date, time, dateTime, dateRange, or duration.',
     required: 'Whether a value is required before sending.', defaultValue: 'Optional valid JSON default copied into each new attachment.',
     options: 'Unique selection/catalog option IDs; nested options supported.',
     minimum: 'Numeric minimum, or minimum radiusMeters for location.',

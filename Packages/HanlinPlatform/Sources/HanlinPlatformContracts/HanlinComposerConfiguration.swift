@@ -161,6 +161,7 @@ public struct HanlinComposerOption: Codable, Hashable, Sendable, Identifiable {
 public struct HanlinComposerField: Codable, Hashable, Sendable, Identifiable {
     public enum Kind: String, Codable, CaseIterable, Hashable, Sendable {
         case text, toggle, number, choice, multiChoice, catalog, location
+        case date, time, dateTime, dateRange, duration
     }
 
     public var key: String
@@ -207,8 +208,9 @@ public struct HanlinComposerField: Codable, Hashable, Sendable, Identifiable {
                 ? [issue("A value is required.")] : []
         case .toggle:
             guard case .bool = value else { return [issue("Choose on or off.")] }
-        case .number:
+        case .number, .duration:
             guard let number = Self.number(value), number.isFinite else { return [issue("Enter a finite number.")] }
+            if kind == .duration && number < 0 { return [issue("Enter a nonnegative duration in seconds.")] }
             if let minimum, number < minimum { return [issue("The value is below the allowed minimum.")] }
             if let maximum, number > maximum { return [issue("The value is above the allowed maximum.")] }
         case .choice:
@@ -225,6 +227,22 @@ public struct HanlinComposerField: Codable, Hashable, Sendable, Identifiable {
                 guard case let .string(id) = selection, available.contains(id), seen.insert(id).inserted else {
                     return [issue("The selection contains an unavailable or duplicate option.")]
                 }
+            }
+        case .date:
+            guard case let .string(raw) = value, HanlinComposerTemporalValue.isValidDate(raw) else {
+                return [issue("Choose a valid calendar date.")]
+            }
+        case .time:
+            guard case let .string(raw) = value, HanlinComposerTemporalValue.isValidTime(raw) else {
+                return [issue("Choose a valid clock time.")]
+            }
+        case .dateTime:
+            guard case let .string(raw) = value, HanlinComposerTemporalValue.dateTime(raw) != nil else {
+                return [issue("Choose a date and time with a time zone.")]
+            }
+        case .dateRange:
+            guard HanlinComposerTemporalValue.dateRange(value) != nil else {
+                return [issue("Choose a complete date range whose end does not precede its start.")]
             }
         case .location:
             guard case let .object(location) = value,

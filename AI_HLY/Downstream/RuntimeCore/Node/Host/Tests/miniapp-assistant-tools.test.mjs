@@ -209,3 +209,72 @@ test('public and canonical JSON schemas share the exact assistant configuration 
   assert.equal(published.$defs.actionIdentifier.maxLength, 255);
   assert.equal(new RegExp(canonical.$defs.identifier.pattern).test('searchText'), false, 'General identifiers remain lowercase');
 });
+
+test('native temporal composer defaults survive both engine declarations without timezone normalization', () => {
+  const fields = [
+    {key: 'day', title: 'Day', kind: 'date', defaultValue: '2028-02-29'},
+    {key: 'time', title: 'Time', kind: 'time', defaultValue: '23:59:59'},
+    {key: 'at', title: 'At', kind: 'dateTime', defaultValue: '2026-12-01T10:00:00+02:00'},
+    {key: 'range', title: 'Range', kind: 'dateRange',
+      defaultValue: {start: '2026-12-01T10:00:00+02:00', end: '2026-12-01T09:00:00Z'}},
+    {key: 'delay', title: 'Delay', kind: 'duration', defaultValue: 0.125}
+  ];
+  for (const engine of ['expo', 'nativescript']) {
+    const script = manifest(engine);
+    script.entrypoints[0].assistantTool.configuration.panels[0].fields = structuredClone(fields);
+    const before = JSON.stringify(script);
+    assert.deepEqual(validateAssistantToolManifest(script, engine), []);
+    assert.equal(JSON.stringify(script), before, 'validation does not change civil dates or offsets');
+  }
+});
+
+test('temporal inputs reject invalid dates, hidden suffixes, missing zones and reversed ranges', () => {
+  const invalid = [
+    ['date', '2026-02-29'], ['date', '1500-02-29'], ['date', '1900-02-29'], ['date', '2026-04-31'], ['date', '0000-01-01'],
+    ['date', '2026-1-01'], ['date', '2026-01-01\n'],
+    ['time', '24:00:00'], ['time', '12:60:00'], ['time', '12:00:60'], ['time', '12:00:00\n'],
+    ['dateTime', '2026-12-01T08:00:00'], ['dateTime', '2026-02-30T08:00:00Z'],
+    ['dateTime', '2026-12-01T08:00:00+24:00'], ['dateTime', '2026-12-01T08:00:00Z\n'],
+    ['dateRange', {start: '2026-12-01T09:00:00Z', end: '2026-12-01T10:00:00+02:00'}],
+    ['dateRange', {start: '2026-12-01T08:00:00Z'}],
+    ['dateRange', {start: '2026-12-01T08:00:00.123456789Z', end: '2026-12-01T08:00:00.123456788Z'}],
+    ['dateRange', {start: '2026-12-01T08:00:00Z', end: '2026-12-01T09:00:00Z', unexpected: true}],
+    ['duration', -0.1], ['duration', Infinity], ['duration', true], ['duration', '60']
+  ];
+  for (const [kind, defaultValue] of invalid) {
+    const config = {panels: [{id: 'schedule', title: 'Schedule', fields: [
+      {key: 'value', title: 'Value', kind, defaultValue}
+    ]}]};
+    assert.ok(validateComposerConfiguration(config).length, JSON.stringify([kind, defaultValue]));
+  }
+});
+
+test('duration preserves caller bounds without a product maximum', () => {
+  const config = {panels: [{id: 'schedule', title: 'Schedule', fields: [
+    {key: 'duration', title: 'Duration', kind: 'duration', defaultValue: 1e9}
+  ]}]};
+  assert.deepEqual(validateComposerConfiguration(config), []);
+  const field = config.panels[0].fields[0];
+  field.minimum = 5;
+  field.maximum = 10;
+  for (const value of [4, 11]) {
+    field.defaultValue = value;
+    assert.ok(validateComposerConfiguration(config).length);
+  }
+  field.defaultValue = 7.5;
+  assert.deepEqual(validateComposerConfiguration(config), []);
+});
+
+test('Swift, authoring types and both published schemas expose the same temporal kinds', async () => {
+  const repository = process.env.HANLIN_MINIAPP_REPOSITORY_ROOT
+    ? pathToFileURL(path.resolve(process.env.HANLIN_MINIAPP_REPOSITORY_ROOT) + path.sep)
+    : new URL('../../../../../../', import.meta.url);
+  const schema = JSON.parse(await readFile(new URL('Scripts/MiniApps/assistant-tools.schema.json', repository), 'utf8'));
+  const swift = await readFile(new URL('Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinComposerConfiguration.swift', repository), 'utf8');
+  const types = await readFile(new URL('Scripts/MiniApps/assistant-tools.d.ts', repository), 'utf8');
+  for (const kind of ['date', 'time', 'dateTime', 'dateRange', 'duration']) {
+    assert.ok(schema.$defs.composerField.properties.kind.enum.includes(kind), kind);
+    assert.match(types, new RegExp("'" + kind + "'"));
+    assert.match(swift, new RegExp("\\b" + kind + "\\b"));
+  }
+});

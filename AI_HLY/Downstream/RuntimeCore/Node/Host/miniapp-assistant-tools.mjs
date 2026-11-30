@@ -5,10 +5,43 @@ const nonempty = value => typeof value === 'string' && value.trim().length > 0;
 const safePath = value => nonempty(value) && !value.includes('\\') && !value.includes(':') && !value.includes('\0')
   && value.split('/').every(part => part && part !== '.' && part !== '..');
 const diagnostic = (message, file = 'script.json') => ({code: 'MINIAPP_ASSISTANT_TOOL_INVALID', category: 'error', message, file});
-const kinds = new Set(['text', 'toggle', 'number', 'choice', 'multiChoice', 'catalog', 'location']);
+const kinds = new Set(['text', 'toggle', 'number', 'choice', 'multiChoice', 'catalog', 'location', 'date', 'time', 'dateTime', 'dateRange', 'duration']);
 
 function flattenOptions(options) {
   return options.flatMap(option => [option, ...(Array.isArray(option.children) ? flattenOptions(option.children) : [])]);
+}
+
+
+function validCivilDate(value) {
+  const match = typeof value === 'string' && /^([0-9]{4})-([0-9]{2})-([0-9]{2})(?![\s\S])/.exec(value);
+  if (!match) return false;
+  const [, rawYear, rawMonth, rawDay] = match;
+  const year = Number(rawYear), month = Number(rawMonth), day = Number(rawDay);
+  const leap = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+  const days = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  return year >= 1 && month >= 1 && month <= 12 && day >= 1 && day <= days[month - 1];
+}
+
+function validClockTime(value) {
+  const match = typeof value === 'string' && /^([0-9]{2}):([0-9]{2}):([0-9]{2})(?![\s\S])/.exec(value);
+  return Boolean(match && Number(match[1]) < 24 && Number(match[2]) < 60 && Number(match[3]) < 60);
+}
+
+function timestamp(value) {
+  if (typeof value !== 'string'
+      || !/^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,9})?(?:Z|[+-][0-9]{2}:[0-9]{2})(?![\s\S])/.test(value)
+      || !validCivilDate(value.slice(0, 10)) || !validClockTime(value.slice(11, 19))) return null;
+  if (!value.endsWith('Z')) {
+    const [hour, minute] = value.slice(-5).split(':').map(Number);
+    if (hour >= 24 || minute >= 60) return null;
+  }
+  // Date.parse truncates sub-millisecond fractions. Compare ranges using
+  // the declared nanoseconds, retaining the Date parser for the zoned second.
+  const zone = value.endsWith('Z') ? 'Z' : value.slice(-6);
+  const seconds = Date.parse(value.slice(0, 19) + zone);
+  if (!Number.isFinite(seconds)) return null;
+  const fraction = /^\.([0-9]+)/.exec(value.slice(19))?.[1] ?? '';
+  return BigInt(seconds) * 1_000_000n + BigInt(fraction.padEnd(9, '0'));
 }
 
 function validateValue(field, value) {
@@ -19,6 +52,18 @@ function validateValue(field, value) {
     case 'number': return typeof value !== 'number' || !Number.isFinite(value)
       || field.minimum !== undefined && value < field.minimum || field.maximum !== undefined && value > field.maximum
       ? 'A finite number within the declared bounds is required.' : null;
+    case 'duration': return typeof value !== 'number' || !Number.isFinite(value) || value < 0
+      || field.minimum !== undefined && value < field.minimum || field.maximum !== undefined && value > field.maximum
+      ? 'A nonnegative duration within the declared bounds is required.' : null;
+    case 'date': return validCivilDate(value) ? null : 'Choose a valid calendar date.';
+    case 'time': return validClockTime(value) ? null : 'Choose a valid clock time.';
+    case 'dateTime': return timestamp(value) !== null ? null : 'Choose a date and time with a time zone.';
+    case 'dateRange': {
+      if (!object(value) || Object.keys(value).length !== 2
+          || !Object.hasOwn(value, 'start') || !Object.hasOwn(value, 'end')) return 'Choose a complete date range.';
+      const start = timestamp(value.start), end = timestamp(value.end);
+      return start === null || end === null || end < start ? 'The end must not precede the start.' : null;
+    }
     case 'choice': return !flattenOptions(field.options ?? []).some(option => option.id === value)
       ? 'Choose an available option.' : null;
     case 'multiChoice':

@@ -10,11 +10,14 @@ export interface HanlinComposerOption {
 export interface HanlinComposerField {
   key: string;
   title: string;
-  kind: 'text' | 'toggle' | 'number' | 'choice' | 'multiChoice' | 'catalog' | 'location';
+  kind: 'text' | 'toggle' | 'number' | 'choice' | 'multiChoice' | 'catalog' | 'location'
+    | 'date' | 'time' | 'dateTime' | 'dateRange' | 'duration';
   required?: boolean;
+  /** date: YYYY-MM-DD; time: HH:mm:ss; dateTime: RFC3339 with zone;
+   * dateRange: {start, end} timestamps; duration: nonnegative seconds. */
   defaultValue?: HanlinComposerJSON;
   options?: HanlinComposerOption[];
-  /** Numeric bounds. For location, these bound radiusMeters. */
+  /** Numeric bounds. For location, these bound radiusMeters; for duration, seconds. */
   minimum?: number;
   maximum?: number;
   placeholder?: string;
