@@ -59,10 +59,10 @@ final class OpenUIBridgeModel: OpenUICommitParticipant {
     let commitID = UUID()
     var commitPart: OpenUICommitPart?
     var hostActionCount = 0
-    var isReady = false
+    var isReady = false { didSet { commitScope?.refresh() } }
     var tree: PresentationValue?
     var height: CGFloat = 1
-    var error: String?
+    var error: String? { didSet { commitScope?.refresh() } }
     var nativeInput = OpenUINativeInputState()
     @ObservationIgnored weak var webView: WKWebView?
     @ObservationIgnored private var commandTail: Task<Void, Never>?
@@ -76,10 +76,16 @@ final class OpenUIBridgeModel: OpenUICommitParticipant {
 
     var hasPendingInput: Bool { nativeInput.latestEditSequence > nativeInput.acknowledgedEditSequence || error != nil }
     var commitGeneration: Int { nativeInput.generation }
+    var isReadyForCommit: Bool { isReady && webView != nil }
+    var commitReadinessError: String? { error }
     func discardPendingInput() { beginGeneration() }
 
     func attach(_ scope: OpenUICommitScope?, part: MessageRichPart) {
-        commitPart = .init(identity: part.identity, partID: part.id)
+        let nextPart = OpenUICommitPart(identity: part.identity, partID: part.id)
+        if let commitPart, commitPart != nextPart {
+            commitScope?.invalidatePendingReadiness(OpenUICommitError.replaced)
+        }
+        commitPart = nextPart
         guard commitScope !== scope else { return }
         commitScope?.detach(self)
         commitScope = scope
@@ -92,7 +98,8 @@ final class OpenUIBridgeModel: OpenUICommitParticipant {
         nativeInput.value(for: field, fallback: fallback)
     }
 
-    func beginGeneration() {
+    func beginGeneration(initialMount: Bool = false) {
+        if !initialMount { commitScope?.invalidatePendingReadiness(OpenUICommitError.replaced) }
         failCommits(OpenUICommitError.replaced)
         nativeInput.beginGeneration()
         tree = nil
@@ -108,6 +115,12 @@ final class OpenUIBridgeModel: OpenUICommitParticipant {
         isReady = false
         commitScope?.detach(self)
         commitScope = nil
+    }
+
+    func loadingFailed(_ failure: any Error) {
+        isReady = false
+        error = failure.localizedDescription
+        failCommits(failure)
     }
 
     func field(_ id: String, value: PresentationValue) {
@@ -145,8 +158,9 @@ final class OpenUIBridgeModel: OpenUICommitParticipant {
         }
     }
 
-    func commitPendingInput() async throws {
-        guard isReady, webView != nil else { throw OpenUICommitError.notReady }
+    func commitPendingInput(until deadline: ContinuousClock.Instant) async throws {
+        guard isReadyForCommit else { throw OpenUICommitError.notReady }
+        guard ContinuousClock().now < deadline else { throw OpenUICommitError.timedOut }
         guard hostActionCount == 0 else { throw OpenUICommitError.actionInProgress }
         let generation = nativeInput.generation
         let sequence = nativeInput.latestEditSequence
@@ -155,7 +169,7 @@ final class OpenUIBridgeModel: OpenUICommitParticipant {
             try Task.checkCancellation()
             try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, any Error>) in
                 let timeout = Task { @MainActor [weak self] in
-                    do { try await Task.sleep(for: .seconds(15)) }
+                    do { try await ContinuousClock().sleep(until: deadline) }
                     catch { return }
                     self?.finishCommit(id, .failure(OpenUICommitError.timedOut))
                 }
@@ -257,11 +271,12 @@ private struct OpenUIWebRuntime {
         func update(_ view: WKWebView) {
             guard ready else { return }
             if sourcePart != parent.part || sourceState != ObjectIdentifier(parent.state) {
+                let initialMount = sourcePart == nil && sourceState == nil
                 sourcePart = parent.part
                 sourceState = ObjectIdentifier(parent.state)
                 lastInput = nil
                 updateSequence = 0
-                parent.runtime.beginGeneration()
+                parent.runtime.beginGeneration(initialMount: initialMount)
             }
             var input: [String: PresentationValue] = [
                 "program": .string(parent.program), "complete": .bool(parent.part.isComplete),
@@ -289,8 +304,11 @@ private struct OpenUIWebRuntime {
             do {
                 switch kind {
                 case "ready":
-                    ready = true; parent.runtime.isReady = true
+                    ready = true
                     if let view = parent.runtime.webView { update(view) }
+                    // Queue the first original program/generation before a
+                    // waiting Save may freeze its frontier and enqueue an ACK.
+                    parent.runtime.isReady = true
                 case "height":
                     if let height = body["height"] as? Double, height.isFinite, height > 0,
                        abs(parent.runtime.height - height) > 0.5 { parent.runtime.height = height }
@@ -369,6 +387,21 @@ private struct OpenUIWebRuntime {
                 }
                 replyHandler(NSNull(), nil)
             } catch { replyHandler(nil, error.localizedDescription) }
+        }
+
+        func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: any Error) {
+            guard !invalidated else { return }
+            parent.runtime.loadingFailed(error)
+        }
+
+        func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: any Error) {
+            guard !invalidated else { return }
+            parent.runtime.loadingFailed(error)
+        }
+
+        func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+            guard !invalidated else { return }
+            parent.runtime.loadingFailed(OpenUICommitError.closed)
         }
 
         func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction,

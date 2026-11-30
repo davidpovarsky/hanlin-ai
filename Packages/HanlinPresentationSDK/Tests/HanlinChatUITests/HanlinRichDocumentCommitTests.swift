@@ -29,9 +29,14 @@ struct HanlinRichDocumentCommitTests {
         var hasPendingInput = true
         var hostActionCount = 0
         var committed = false
+        var isReadyForCommit = true
+        var commitReadinessError: String?
+        var receivedDeadline: ContinuousClock.Instant?
         let operation: @MainActor () async throws -> Void
         init(_ operation: @escaping @MainActor () async throws -> Void) { self.operation = operation }
-        func commitPendingInput() async throws {
+        func commitPendingInput(until deadline: ContinuousClock.Instant) async throws {
+            guard isReadyForCommit else { throw OpenUICommitError.notReady }
+            receivedDeadline = deadline
             try await operation()
             hasPendingInput = false; committed = true
         }
@@ -155,4 +160,213 @@ struct HanlinRichDocumentCommitTests {
         #expect(!controller.hasPendingChanges)
         try await controller.commitPendingChanges()
     }
+
+    @MainActor private final class Started {
+        private var hasStarted = false
+        private var observers: [CheckedContinuation<Void, Never>] = []
+        func signal() {
+            hasStarted = true
+            for observer in observers { observer.resume() }
+            observers.removeAll()
+        }
+        func wait() async {
+            if hasStarted { return }
+            await withCheckedContinuation { observers.append($0) }
+        }
+    }
+
+    @Test func firstMountWaitsForExpectedPartRegistrationBeforeSaving() async throws {
+        let controller = HanlinRichDocumentController(), started = Started()
+        let document = try HanlinRichDocumentAuthoring.appending(.action,
+            input: .init(action: .init(id: "complete", title: "Complete task")),
+            to: makeSession().document)
+        let session = HanlinRichDocumentSession(document: document)
+        controller.attach(session)
+        let part = try #require(document.parts.first { if case .openUI = $0.payload { true } else { false } })
+        let participant = Participant { session.state.set(.string("Mounted action"), for: "$ready") }
+        participant.commitPart = .init(identity: part.identity, partID: part.id)
+        var completed = false
+        let save = Task { @MainActor in
+            started.signal()
+            defer { completed = true }
+            try await controller.commitPendingChanges()
+        }
+        await started.wait()
+        #expect(controller.isCommitting)
+        #expect(!completed)
+        #expect(!participant.committed)
+        controller.inputScope.attach(participant)
+        try await save.value
+        #expect(participant.committed)
+        #expect(session.document.snapshot.values["$ready"] == .string("Mounted action"))
+    }
+
+    @Test func firstMountWaitsForOriginalBridgeReadinessBeforeSaving() async throws {
+        let controller = HanlinRichDocumentController(), started = Started()
+        let participant = Participant {}
+        participant.isReadyForCommit = false
+        controller.inputScope.attach(participant)
+        var completed = false
+        let save = Task { @MainActor in
+            started.signal()
+            defer { completed = true }
+            try await controller.commitPendingChanges()
+        }
+        await started.wait()
+        #expect(controller.isCommitting)
+        #expect(!completed)
+        #expect(!participant.committed)
+        participant.isReadyForCommit = true
+        controller.inputScope.refresh()
+        try await save.value
+        #expect(participant.committed)
+        #expect(!controller.hasPendingChanges)
+    }
+
+
+    @Test func cancellationClosureReplacementAndLoadErrorsRejectAnUnreadySave() async throws {
+        for reason in ["cancel", "closed", "replaced", "load"] {
+            let controller = HanlinRichDocumentController(), session = try makeSession(), started = Started()
+            controller.attach(session)
+            let participant = Participant { Issue.record("An unready or invalidated interpreter must not commit") }
+            participant.isReadyForCommit = false
+            participant.commitPart = .init(identity: session.document.identity, partID: "pending-part")
+            controller.inputScope.attach(participant)
+            let save = Task { @MainActor in
+                started.signal()
+                try await controller.commitPendingChanges()
+            }
+            await started.wait()
+            switch reason {
+            case "cancel": save.cancel()
+            case "closed": controller.inputScope.detach(participant)
+            case "replaced": try controller.replaceDocument(session.document)
+            default:
+                participant.commitReadinessError = "Original offline resource could not load"
+                controller.inputScope.refresh()
+            }
+            var rejected = false
+            do { try await save.value }
+            catch is CancellationError { rejected = reason == "cancel" }
+            catch OpenUICommitError.closed { rejected = reason == "closed" }
+            catch OpenUICommitError.replaced { rejected = reason == "replaced" }
+            catch OpenUICommitError.invalidState(let message) {
+                rejected = reason == "load" && message == "Original offline resource could not load"
+            }
+            #expect(rejected)
+            #expect(!participant.committed)
+            #expect(!controller.isCommitting)
+            // Late notifications after cancellation/failure cannot resume the
+            // original continuation again or manufacture a successful Save.
+            participant.isReadyForCommit = true
+            controller.inputScope.refresh()
+        }
+    }
+
+    @Test func sourceReplacementBeforeInitialReadinessCannotSaveTheOldDocument() async throws {
+        let controller = HanlinRichDocumentController(), started = Started()
+        let session = try makeSession()
+        controller.attach(session)
+        let participant = Participant { Issue.record("The replaced initial document must not commit") }
+        participant.commitGeneration = 0
+        participant.isReadyForCommit = false
+        controller.inputScope.attach(participant)
+        let save = Task { @MainActor in
+            started.signal()
+            try await controller.commitPendingChanges()
+        }
+        await started.wait()
+        var remote = session.document
+        remote.source = "A newer authoritative document"
+        remote.plainText = remote.source
+        // This is the decoded external receive path, not explicit replaceDocument.
+        session.receive(try HanlinRichDocument.decodeJSON(remote.encodedJSON()))
+        participant.commitGeneration = 1
+        participant.isReadyForCommit = true
+        controller.inputScope.refresh()
+        var rejected = false
+        do { try await save.value } catch OpenUICommitError.replaced { rejected = true }
+        #expect(rejected)
+        #expect(session.document.source == "A newer authoritative document")
+        #expect(!participant.committed)
+    }
+
+    @Test func readinessAndEveryInterpreterAcknowledgementShareOneDeadline() async throws {
+        let scope = OpenUICommitScope(), started = Started()
+        let first = Participant {}, second = Participant {}
+        first.commitGeneration = 0
+        first.isReadyForCommit = false
+        scope.attach(first); scope.attach(second)
+        let deadline = ContinuousClock().now.advanced(by: .seconds(15))
+        let save = Task { @MainActor in
+            started.signal()
+            try await scope.commitPendingChanges(until: deadline)
+        }
+        await started.wait()
+        #expect(scope.isCommitting)
+        first.commitGeneration = 1
+        first.isReadyForCommit = true
+        scope.refresh()
+        try await save.value
+        #expect(first.receivedDeadline == deadline)
+        #expect(second.receivedDeadline == deadline)
+        #expect(first.committed && second.committed)
+    }
+
+    @Test func expiredReadinessNeverEntersTheInterpreter() async throws {
+        let scope = OpenUICommitScope()
+        let participant = Participant { Issue.record("The original deadline has already expired") }
+        participant.isReadyForCommit = false
+        scope.attach(participant)
+        var rejected = false
+        do { try await scope.commitPendingChanges(until: ContinuousClock().now) }
+        catch OpenUICommitError.timedOut { rejected = true }
+        #expect(rejected)
+        #expect(!participant.committed)
+        #expect(!scope.isCommitting)
+    }
+
+
+    @Test func readinessSuccessCannotHideDetachmentBeforeTheSaveResumes() async throws {
+        for reattach in [false, true] {
+            let scope = OpenUICommitScope(), started = Started()
+            let participant = Participant { Issue.record("The readiness snapshot was invalidated before resumption") }
+            participant.hasPendingInput = false
+            participant.isReadyForCommit = false
+            scope.attach(participant)
+            let save = Task { @MainActor in
+                started.signal()
+                try await scope.commitPendingChanges()
+            }
+            await started.wait()
+            // These events occur in one actor turn. The waiting caller cannot
+            // run between readiness success and the following unmount/remount.
+            participant.isReadyForCommit = true
+            scope.refresh()
+            scope.detach(participant)
+            if reattach { scope.attach(participant) }
+            var rejected = false
+            do { try await save.value } catch OpenUICommitError.replaced { rejected = true }
+            #expect(rejected)
+            #expect(!participant.committed)
+        }
+    }
+
+    @Test func readinessDeadlineRejectsLateMountAndAllowsANewExplicitSave() async throws {
+        let scope = OpenUICommitScope()
+        let participant = Participant {}
+        participant.isReadyForCommit = false
+        scope.attach(participant)
+        var rejected = false
+        do { try await scope.commitPendingChanges(until: ContinuousClock().now.advanced(by: .milliseconds(100))) }
+        catch OpenUICommitError.timedOut { rejected = true }
+        #expect(rejected)
+        #expect(!participant.committed)
+        #expect(!scope.isCommitting)
+        participant.isReadyForCommit = true
+        scope.refresh()
+        try await scope.commitPendingChanges()
+        #expect(participant.committed)
+    }
+
 }

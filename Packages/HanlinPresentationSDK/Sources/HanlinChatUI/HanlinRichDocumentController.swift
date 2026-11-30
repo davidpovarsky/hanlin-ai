@@ -34,7 +34,7 @@ public final class HanlinRichDocumentController {
             || sessions.values.contains { $0.session?.error != nil }
     }
 
-    /// Waits until the original interpreters have delivered their current input
+    /// Waits for a first mount and until the original interpreters deliver their current input
     /// snapshots and every synchronous `onChange` callback has completed. Hosts
     /// then read the latest binding and await their existing persistence queue.
     ///
@@ -45,6 +45,7 @@ public final class HanlinRichDocumentController {
         guard !isCommitting else { throw OpenUICommitError.alreadyCommitting }
         guard detachedDocumentErrors.isEmpty else { throw OpenUICommitError.closed }
         guard !inputScope.hasHostActions else { throw OpenUICommitError.actionInProgress }
+        let deadline = ContinuousClock().now.advanced(by: .seconds(15))
         isCommitting = true
         defer { isCommitting = false }
         // Commit marked text before taking the input frontier. These are the
@@ -64,13 +65,15 @@ public final class HanlinRichDocumentController {
                 return .init(identity: part.identity, partID: part.id)
             }
         })
-        guard expectedParts.isSubset(of: inputScope.registeredParts) else { throw OpenUICommitError.notReady }
-        try await inputScope.commitPendingChanges()
+        try await inputScope.commitPendingChanges(expectedParts: expectedParts, until: deadline) { [weak self] in
+            guard let self else { throw OpenUICommitError.closed }
+            guard revision == replacementRevision,
+                  current.count == sessions.values.compactMap(\.session).count,
+                  sessionRevisions.allSatisfy({ id, value in sessions[id]?.session?.replacementRevision == value })
+            else { throw OpenUICommitError.replaced }
+            try validate(current)
+        }
         try Task.checkCancellation()
-        guard revision == replacementRevision,
-              current.count == sessions.values.compactMap(\.session).count,
-              sessionRevisions.allSatisfy({ id, value in sessions[id]?.session?.replacementRevision == value })
-        else { throw OpenUICommitError.replaced }
         try validate(current)
     }
 
@@ -93,11 +96,13 @@ public final class HanlinRichDocumentController {
         if sessions[session.id]?.session === session { return }
         sessions[session.id] = Entry(session)
         replacementRevision &+= 1
+        inputScope.refresh()
     }
 
     func detach(_ session: HanlinRichDocumentSession) {
         if let error = session.error { detachedDocumentErrors[session.document.identity] = error }
         if sessions.removeValue(forKey: session.id) != nil { replacementRevision &+= 1 }
+        inputScope.invalidatePendingReadiness(OpenUICommitError.closed)
     }
 
     private func validate(_ sessions: [HanlinRichDocumentSession]) throws {
