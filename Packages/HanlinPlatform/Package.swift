@@ -50,6 +50,10 @@ let package = Package(
             name: "HanlinScriptDeviceServices",
             targets: ["HanlinScriptDeviceServices"]
         ),
+        .executable(
+            name: "HanlinAppleCatalogExporter",
+            targets: ["HanlinAppleCatalogExporter"]
+        ),
         .library(
             name: "HanlinScriptExtensions",
             targets: ["HanlinScriptExtensions"]
@@ -195,6 +199,10 @@ let package = Package(
         ),
         .testTarget(
             name: "HanlinScriptDeviceServicesTests",
+            dependencies: ["HanlinScriptDeviceServices"]
+        ),
+        .executableTarget(
+            name: "HanlinAppleCatalogExporter",
             dependencies: ["HanlinScriptDeviceServices"]
         ),
         .target(
