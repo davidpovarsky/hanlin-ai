@@ -372,7 +372,7 @@ public struct HanlinCalendarOperationRequest: Decodable, Sendable {
         guard entityType.map({ ["event", "reminder", "both"].contains($0) }) ?? true,
               access.map({ ["full", "write_only"].contains($0) }) ?? true,
               span.map({ ["this_event", "future_events"].contains($0) }) ?? true,
-              limit.map({ (1...2_000).contains($0) }) ?? true,
+              limit.map({ $0 > 0 }) ?? true,
               offset.map({ $0 >= 0 }) ?? true else {
             throw HanlinCalendarRequestError.invalidField("entity_type, access, span, or limit")
         }

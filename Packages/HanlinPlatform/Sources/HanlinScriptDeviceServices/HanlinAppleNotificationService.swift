@@ -12,12 +12,20 @@ public actor HanlinAppleNotificationService {
     }
 
     public func schedule(_ notification: HanlinScriptLocalNotification) async throws {
-        guard !notification.id.isEmpty, !notification.title.isEmpty else {
+        try Task.checkCancellation()
+        guard !notification.id.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+              !notification.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+              notification.badge.map({ $0 >= 0 }) ?? true,
+              notification.interruptionLevel.map({ ["passive", "active", "timeSensitive"].contains($0) }) ?? true else {
             throw HanlinAppleDeviceServiceError.invalidRequest("notification")
+        }
+        if case let .timeInterval(seconds, repeats) = notification.trigger {
+            try HanlinAppleNotificationTrigger(kind: .timeInterval, seconds: seconds, repeats: repeats).validate()
         }
         guard try await requestAuthorization() else {
             throw HanlinAppleDeviceServiceError.denied(.notifications)
         }
+        try Task.checkCancellation()
         let content = UNMutableNotificationContent()
         content.title = notification.title
         content.subtitle = notification.subtitle
@@ -54,6 +62,102 @@ public actor HanlinAppleNotificationService {
         let requests = await center.pendingNotificationRequests()
         center.removePendingNotificationRequests(
             withIdentifiers: requests.lazy.map(\.identifier).filter { $0.hasPrefix(identifierPrefix) }
+        )
+    }
+
+
+    /// A read-only observation; discovery never requests notification permission.
+    public func authorizationStatus() async -> HanlinAppleNotificationAuthorization {
+        let settings = await center.notificationSettings()
+        let status: String
+        switch settings.authorizationStatus {
+        case .notDetermined: status = "notDetermined"
+        case .denied: status = "denied"
+        case .authorized: status = "authorized"
+        case .provisional: status = "provisional"
+        case .ephemeral: status = "ephemeral"
+        @unknown default: status = "unknown"
+        }
+        return .init(
+            authorizationStatus: status,
+            alertSetting: Self.setting(settings.alertSetting),
+            badgeSetting: Self.setting(settings.badgeSetting),
+            soundSetting: Self.setting(settings.soundSetting),
+            notificationCenterSetting: Self.setting(settings.notificationCenterSetting),
+            lockScreenSetting: Self.setting(settings.lockScreenSetting),
+            timeSensitiveSetting: Self.setting(settings.timeSensitiveSetting)
+        )
+    }
+
+    public func pending() async -> [HanlinAppleNotificationSnapshot] {
+        let requests = await center.pendingNotificationRequests()
+        return requests.map { Self.snapshot($0) }.sorted { $0.id < $1.id }
+    }
+
+    public func delivered() async -> [HanlinAppleNotificationSnapshot] {
+        let notifications = await center.deliveredNotifications()
+        return notifications.map { Self.snapshot($0.request, deliveredDate: $0.date) }
+            .sorted { ($0.deliveredDate ?? .distantPast) > ($1.deliveredDate ?? .distantPast) }
+    }
+
+    public func removeDelivered(ids: [String]) {
+        center.removeDeliveredNotifications(withIdentifiers: ids)
+    }
+
+    private nonisolated static func setting(_ value: UNNotificationSetting) -> String {
+        switch value {
+        case .notSupported: "notSupported"
+        case .disabled: "disabled"
+        case .enabled: "enabled"
+        @unknown default: "unknown"
+        }
+    }
+
+    private nonisolated static func snapshot(
+        _ request: UNNotificationRequest, deliveredDate: Date? = nil
+    ) -> HanlinAppleNotificationSnapshot {
+        let trigger: HanlinAppleNotificationTrigger?
+        let triggerType: String
+        let nextDate: Date?
+        if let interval = request.trigger as? UNTimeIntervalNotificationTrigger {
+            trigger = .init(kind: .timeInterval, seconds: interval.timeInterval, repeats: interval.repeats)
+            triggerType = "timeInterval"
+            nextDate = interval.nextTriggerDate()
+        } else if let calendar = request.trigger as? UNCalendarNotificationTrigger {
+            let components = calendar.dateComponents
+            let values: [String: Int?] = [
+                "era": components.era, "year": components.year,
+                "yearForWeekOfYear": components.yearForWeekOfYear, "quarter": components.quarter,
+                "month": components.month, "weekOfMonth": components.weekOfMonth,
+                "weekOfYear": components.weekOfYear, "weekday": components.weekday,
+                "weekdayOrdinal": components.weekdayOrdinal, "day": components.day,
+                "hour": components.hour, "minute": components.minute, "second": components.second,
+                "nanosecond": components.nanosecond
+            ]
+            trigger = .init(kind: .calendar, repeats: calendar.repeats,
+                            components: values.compactMapValues { $0 },
+                            timeZoneIdentifier: components.timeZone?.identifier)
+            triggerType = "calendar"
+            nextDate = calendar.nextTriggerDate()
+        } else if request.trigger == nil {
+            trigger = .init()
+            triggerType = "immediate"
+            nextDate = nil
+        } else {
+            // Other native producers may use location/push triggers. Preserve that
+            // distinction rather than misreporting them as an immediate schedule.
+            trigger = nil
+            triggerType = request.trigger is UNLocationNotificationTrigger ? "location" : "other"
+            nextDate = nil
+        }
+        return .init(
+            id: request.identifier, title: request.content.title,
+            subtitle: request.content.subtitle, body: request.content.body,
+            badge: request.content.badge?.intValue,
+            categoryIdentifier: request.content.categoryIdentifier,
+            threadIdentifier: request.content.threadIdentifier,
+            trigger: trigger, triggerType: triggerType,
+            nextTriggerDate: nextDate, deliveredDate: deliveredDate
         )
     }
 
