@@ -162,6 +162,173 @@ def current_xcode_identity(repository):
     }
 
 
+class _GitContextPhaseObservation:
+    """Best-effort Python phase facts; never a replacement process runner."""
+
+    def __init__(self, arguments, repository):
+        self.arguments = arguments
+        self.repository = repository
+        self.callback = self._profile
+        self.codes = {}
+        self.owner_identity = None
+        self.active = False
+        self.install_attempted = False
+        self.status = "not_started"
+        self.restore_status = "not_installed"
+        self.callbacks_processed = 0
+        self.inactive_callback_observed = False
+        self.phase_events_seen = 0
+        self.prefix = []
+        self.tail = []
+        self.begin = self._clock()
+        self.end = None
+
+    @staticmethod
+    def _clock():
+        try:
+            value = time.monotonic_ns()
+            return str(value) if type(value) is int and 0 <= value < (1 << 64) else None
+        except Exception:
+            return None
+
+    def start(self):
+        try:
+            if sys.getprofile() is not None:
+                self.status = "unavailable_existing_profile"
+                return
+            code_type = type(_GitContextPhaseObservation._profile.__code__)
+            for name in ("__init__", "communicate", "kill", "wait", "__exit__"):
+                code = getattr(getattr(subprocess.Popen, name), "__code__", None)
+                if type(code) is not code_type or code in self.codes:
+                    self.status = "unavailable_method_code"
+                    self.codes.clear()
+                    return
+                self.codes[code] = name
+            self.status = "collecting"
+            self.active = True
+            self.install_attempted = True
+            sys.setprofile(self.callback)
+            if sys.getprofile() is not self.callback:
+                self.active = False
+                self.status = "unavailable_install_readback"
+        except Exception:
+            self.active = False
+            self.status = "unavailable_setup"
+
+    def _remove_own_profile(self):
+        # Never replace a previously installed or independently changed hook.
+        self.active = False
+        if not self.install_attempted:
+            return
+        try:
+            current = sys.getprofile()
+            if current is self.callback:
+                sys.setprofile(None)
+                self.restore_status = ("restored_none" if sys.getprofile() is None
+                                       else "removal_readback_changed")
+            elif current is None:
+                self.restore_status = "already_none"
+            else:
+                self.restore_status = "foreign_profile_preserved"
+        except Exception:
+            # The callback remains a no-op if removal is refused. We must not
+            # claim the hook was removed or mask the original command failure.
+            self.restore_status = "removal_failed"
+
+    def _profile(self, frame, event, arg):
+        if not self.active:
+            self.inactive_callback_observed = True
+            return
+        try:
+            self.callbacks_processed += 1
+            if self.callbacks_processed >= 8192:
+                self.status = "callback_budget_exhausted"
+                self._remove_own_profile()
+                return
+            if event not in ("call", "return"):
+                return
+            method = self.codes.get(frame.f_code)
+            if method is None:
+                return
+            local = frame.f_locals
+            process = local.get("self")
+            if method == "__init__" and event == "call":
+                if local.get("args") is not self.arguments or local.get("cwd") is not self.repository:
+                    return
+                identity = id(process)
+                if self.owner_identity is not None and self.owner_identity != identity:
+                    self.status = "unavailable_multiple_matching_instances"
+                    self._remove_own_profile()
+                    return
+                self.owner_identity = identity
+            if self.owner_identity is None or id(process) != self.owner_identity:
+                return
+            attributes = object.__getattribute__(process, "__dict__")
+            pid = attributes.get("pid")
+            returncode = attributes.get("returncode")
+            self.phase_events_seen += 1
+            phase = {"__init__": "constructor", "__exit__": "context_exit"}.get(method, method)
+            row = {
+                "sequence": self.phase_events_seen,
+                "phase": phase + ("_call" if event == "call" else "_return_or_unwind"),
+                "monotonic_nanoseconds": self._clock(),
+                "observed_pid": pid if type(pid) is int and 0 < pid < (1 << 63) else None,
+                "observed_returncode": (returncode if type(returncode) is int
+                                        and -(1 << 63) < returncode < (1 << 63) else None),
+            }
+            if len(self.prefix) < 8:
+                self.prefix.append(row)
+            else:
+                self.tail.append(row)
+                if len(self.tail) > 8:
+                    del self.tail[0]
+        except Exception:
+            self.status = "unavailable_callback"
+            self._remove_own_profile()
+
+    def finish(self):
+        try:
+            self._remove_own_profile()
+        finally:
+            self.end = self._clock()
+            if self.status == "collecting":
+                self.status = "observed"
+
+    def emit_timeout(self):
+        # This is called only after the original timeout records. No child
+        # payload, argv/env, frame, executable inference or live PID query.
+        try:
+            rows = self.prefix + self.tail
+            record = {
+                "event": "current_unit_git_context_phase_observation",
+                "status": self.status,
+                "wrapper_begin_monotonic_nanoseconds": self.begin,
+                "wrapper_end_monotonic_nanoseconds": self.end,
+                "callbacks_processed": self.callbacks_processed,
+                "callback_limit": 8192,
+                "inactive_callback_observed": self.inactive_callback_observed,
+                "phase_events_seen": self.phase_events_seen,
+                "phase_rows": rows,
+                "phase_row_limit": 16,
+                "dropped_phase_rows": max(0, self.phase_events_seen - len(rows)),
+                "restore_status": self.restore_status,
+                "actual_child_executable": None,
+                "record_limit_bytes": 8192,
+            }
+            line = json.dumps(record, sort_keys=True, separators=(",", ":"))
+            size = len(line.encode("utf-8")) + 1
+            if size > 8192:
+                line = json.dumps({
+                    "event": "current_unit_git_context_phase_observation",
+                    "status": "omitted_record_byte_limit",
+                    "observed_record_bytes": size,
+                    "record_limit_bytes": 8192,
+                }, sort_keys=True, separators=(",", ":"))
+            print(line, file=sys.stderr)
+        except Exception:
+            pass
+
+
 def build_context(repository, products, log, configuration, selectors):
     repository = Path(repository).resolve(strict=True)
     products = Path(products).resolve()
@@ -185,6 +352,19 @@ def build_context(repository, products, log, configuration, selectors):
             started_wall_ns = time.time_ns()
         except Exception:
             pass
+        phase_observer = None
+        phase_requested = False
+        try:
+            phase_requested = (
+                os.environ.get("HANLIN_GIT_CONTEXT_PHASE_OBSERVATION") == "1"
+                and configuration == "Debug"
+                and selectors == ("AI_HLYTests/RuntimeAutonomyV3Tests/"
+                                  "stoppingTypeScriptCancelsItsActualWorkerAndPreservesTheReceipt()"))
+            if phase_requested:
+                phase_observer = _GitContextPhaseObservation(arguments, repository)
+                phase_observer.start()
+        except Exception:
+            pass
         try:
             value = subprocess.check_output(
                 arguments, cwd=repository, timeout=GIT_CONTEXT_TIMEOUT_SECONDS)
@@ -198,6 +378,11 @@ def build_context(repository, products, log, configuration, selectors):
             status = "FAIL"
             raise
         finally:
+            try:
+                if phase_observer is not None:
+                    phase_observer.finish()
+            except Exception:
+                pass
             print(json.dumps({
                 "event": "current_unit_git_context",
                 "command": arguments,
@@ -274,6 +459,18 @@ def build_context(repository, products, log, configuration, selectors):
                 except Exception:
                     # No diagnostic failure may replace the original timeout.
                     pass
+                if phase_requested:
+                    try:
+                        if phase_observer is not None:
+                            phase_observer.emit_timeout()
+                        else:
+                            print(json.dumps({
+                                "event": "current_unit_git_context_phase_observation",
+                                "status": "unavailable_setup",
+                                "record_limit_bytes": 8192,
+                            }, sort_keys=True, separators=(",", ":")), file=sys.stderr)
+                    except Exception:
+                        pass
 
     head = command(["git", "rev-parse", "HEAD"]).decode().strip()
     source_variable = ("HANLIN_LOCAL_SOURCE_SHA" if identity["run_provider"] == "local-mac"

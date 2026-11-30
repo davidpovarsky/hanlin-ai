@@ -2828,6 +2828,8 @@ jobs:
         run: python3 Scripts/CI/stage_live_provider_acceptance.py stage
 
       - name: Run simulator test suite
+        env:
+          HANLIN_GIT_CONTEXT_PHASE_OBSERVATION: ${{ github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'exact_test_selector' && inputs.exact_test_selector == 'AI_HLYTests/RuntimeAutonomyV3Tests/stoppingTypeScriptCancelsItsActualWorkerAndPreservesTheReceipt()' && '1' || '' }}
         run: |
           set -euxo pipefail
           SIMULATOR_UDID="$(cat "$LOG_DIR/simulator-udid.txt")"
