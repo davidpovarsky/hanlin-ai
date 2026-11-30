@@ -113,7 +113,7 @@ on:
       paired_test_scope:
         description: Original cross-product, shared ingress, authoring or isolated MiniApp checks
         type: choice
-        options: [cross_product, shared_ingress, product_and_share, miniapp_authoring, miniapp_sdk04, miniapp_complete, miniapp_complete_with_extra26, miniapp_contracts, miniapp_lifecycle, miniapp_scriptwidget, miniapp_shortcuts_os, miniapp_native_lists_nativescript_os, miniapp_native_lists_expo_os, miniapp_widget_recovery_os, miniapp_widget_state_os, miniapp_widget_voiceover_os, miniapp_widget_families_os, miniapp_widget_layout_os, miniapp_widget_components_os, miniapp_widget_appearance_controls_os, miniapp_shortcut_concurrency_os, miniapp_shortcut_long_running_os, miniapp_system_surfaces_os, miniapp_liveactivity_lifecycle_expo_os, miniapp_liveactivity_lifecycle_nativescript_os, miniapp_studio_gallery_os, miniapp_studio_editor_os, query_isolation_cross_product, sdk_mini_composition_cross_product]
+        options: [cross_product, shared_ingress, product_and_share, miniapp_authoring, miniapp_sdk04, miniapp_complete, miniapp_complete_with_extra26, miniapp_contracts, miniapp_lifecycle, miniapp_scriptwidget, miniapp_shortcuts_os, miniapp_native_lists_nativescript_os, miniapp_native_lists_expo_os, miniapp_widget_recovery_os, miniapp_widget_state_os, miniapp_widget_voiceover_os, miniapp_widget_families_os, miniapp_widget_layout_os, miniapp_widget_components_os, miniapp_widget_appearance_controls_os, miniapp_shortcut_concurrency_os, miniapp_shortcut_long_running_os, miniapp_system_surfaces_os, miniapp_liveactivity_lifecycle_expo_os, miniapp_liveactivity_lifecycle_nativescript_os, miniapp_studio_gallery_os, miniapp_studio_editor_os, query_isolation_cross_product, sdk_mini_composition_cross_product, scriptwidget_lifetime_diagnostic]
         required: false
         default: cross_product
 
@@ -121,7 +121,7 @@ concurrency:
   # Separate acceptance scopes use distinct job checkouts and owned simulators.
   # A paired run must not cancel standalone storage/UI evidence still being collected.
   group: standalone-miniapps-${{ github.ref }}-${{ inputs.prepare_miniapps_registration && 'registration' || inputs.audit_release_resources && 'release-audit' || inputs.signing_preflight_only && 'signing-preflight' || inputs.signed_release_archives && 'signed-archives' || inputs.unsigned_release_archives && format('unsigned-{0}', inputs.paired_test_scope || 'standalone') || inputs.paired_product_acceptance && format('paired-{0}', inputs.paired_test_scope || 'cross_product') || format('standalone-{0}', inputs.native_test_scope || 'baseline') }}
-  cancel-in-progress: ${{ !inputs.prepare_miniapps_registration && inputs.paired_test_scope != 'query_isolation_cross_product' && inputs.paired_test_scope != 'sdk_mini_composition_cross_product' }}
+  cancel-in-progress: ${{ !inputs.prepare_miniapps_registration && inputs.paired_test_scope != 'query_isolation_cross_product' && inputs.paired_test_scope != 'sdk_mini_composition_cross_product' && inputs.paired_test_scope != 'scriptwidget_lifetime_diagnostic' }}
 
 permissions:
   actions: read
@@ -221,7 +221,7 @@ jobs:
     secrets: inherit
 
   miniapps:
-    if: ${{ !inputs.audit_release_resources && !inputs.prepare_miniapps_registration && inputs.paired_test_scope != 'query_isolation_cross_product' && inputs.paired_test_scope != 'sdk_mini_composition_cross_product' && !(inputs.paired_product_acceptance && (inputs.paired_test_scope == 'miniapp_contracts' || inputs.paired_test_scope == 'miniapp_lifecycle' || inputs.paired_test_scope == 'miniapp_scriptwidget')) }}
+    if: ${{ !inputs.audit_release_resources && !inputs.prepare_miniapps_registration && inputs.paired_test_scope != 'query_isolation_cross_product' && inputs.paired_test_scope != 'sdk_mini_composition_cross_product' && inputs.paired_test_scope != 'scriptwidget_lifetime_diagnostic' && !(inputs.paired_product_acceptance && (inputs.paired_test_scope == 'miniapp_contracts' || inputs.paired_test_scope == 'miniapp_lifecycle' || inputs.paired_test_scope == 'miniapp_scriptwidget')) }}
     runs-on: xcode-27
     # Paired: observed ~23 min prep + 60/30 min builds + 20/35 min tests + 6 min generator;
     # the remaining 36 min cover simulator setup, metadata and evidence/cache uploads.
@@ -1319,3 +1319,52 @@ jobs:
         with:
           path: build/SourcePackages
           key: ${{ steps.split-sourcepackages.outputs.cache-primary-key }}
+
+  scriptwidget-lifetime-diagnostic:
+    name: Diagnose the original five ScriptWidget lifetime methods
+    if: ${{ inputs.paired_product_acceptance && inputs.paired_test_scope == 'scriptwidget_lifetime_diagnostic' && !inputs.prepare_miniapps_registration && !inputs.audit_release_resources && !inputs.signing_preflight_only && !inputs.signed_release_archives && !inputs.unsigned_release_archives }}
+    runs-on: xcode-27
+    timeout-minutes: 210
+    permissions:
+      actions: read
+      contents: read
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Start the unchanged finite job clock
+        shell: bash
+        run: echo "COMPOSITION_ROUTE_STARTED_UNIX=$(date +%s)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 3
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12.10'
+      - name: Observe the five original methods and their owned test runner
+        id: diagnostic
+        shell: bash
+        run: python3 Scripts/ProductSplit/scriptwidget_lifetime_diagnostic.py
+      - name: Preserve complete diagnostic originals
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: scriptwidget-lifetime-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/scriptwidget-lifetime-diagnostic
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Preserve genuinely produced instrumented compiler inputs
+        if: ${{ always() && steps.diagnostic.outputs.compiled_inputs == 'true' }}
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: scriptwidget-lifetime-compiled-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            Packages/HanlinPlatform/.build/arm64-apple-macosx/debug
+            Packages/HanlinPlatform/.build/workspace-state.json
+            build/scriptwidget-lifetime-diagnostic/compiled-inputs.original.json
+            build/scriptwidget-lifetime-diagnostic/source-before-test.original.json
+            build/scriptwidget-lifetime-diagnostic/Package.resolved.after-resolve.original
+          include-hidden-files: true
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14
