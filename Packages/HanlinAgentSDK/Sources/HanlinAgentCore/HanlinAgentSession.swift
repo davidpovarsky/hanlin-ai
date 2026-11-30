@@ -44,7 +44,7 @@ public final class HanlinAgentSession {
     public var onProviderToolApproval: (@MainActor @Sendable (HanlinAgentToolApproval) async -> Bool)?
     public var onSessionInvalidated: (@MainActor @Sendable (HanlinHostSession) -> Void)?
     private let host: any HanlinHostIntegration
-    private let engine: HanlinAISDKAgentEngine
+    private var engine: HanlinAISDKAgentEngine
     private let store: any HanlinConversationStore
     private let capabilities: (any HanlinHostCapabilitySource)?
     private let interactions: (any HanlinHostInteractionSource)?
@@ -84,6 +84,19 @@ public final class HanlinAgentSession {
         // like step capabilities. Keep inference for existing SDK clients.
         self.interactions = interactions ?? (host as? any HanlinHostInteractionSource)
         self.dispatcher = HanlinHostDispatcher(host: host)
+    }
+
+    /// Selects the original shared engine for a later turn without replacing this
+    /// Session, dispatcher, store, interaction origins or native host authority.
+    /// The previous producer and cancellation owner must already have drained.
+    /// The next original stream still obtains fresh host/context admission.
+    public func selectModelEngineForNextRun(_ replacement: HanlinAISDKAgentEngine) throws {
+        try Task.checkCancellation()
+        guard !invalidated else { throw HanlinHostError.staleContext }
+        guard !isRunning, producerTask == nil, toolExecutions.isEmpty else {
+            throw HanlinHostError.duplicateInvocation
+        }
+        engine = replacement
     }
 
     public func stream(messages: [HanlinAISDKMessage], systemPrompt: String? = nil,

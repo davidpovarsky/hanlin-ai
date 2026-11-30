@@ -24,3 +24,71 @@ struct ProviderModelCatalogTests {
         #expect(!metadata.isFresh)
     }
 }
+
+import HanlinHostContracts
+import SwiftData
+
+extension ProviderModelCatalogTests {
+    @Test @MainActor
+    func originalHostModelAdmissionRefusesAChangedDurableProvider() throws {
+        let configuration = ModelConfiguration(isStoredInMemoryOnly: true,
+            groupContainer: .none, cloudKitDatabase: .none)
+        let container = try ModelContainer(for: AllModels.self, APIKeys.self,
+                                           configurations: configuration)
+        let context = container.mainContext
+        let provider = APIKeys(name: "Fixture", company: "HOST_CATALOG_FIXTURE",
+            key: "literal-test-only-credential", requestURL: "https://catalog.invalid/v1",
+            isHidden: false, apiType: .openAI, from: .custom)
+        let model = AllModels(name: "test-model", displayName: "Test model", position: 0,
+                              company: "HOST_CATALOG_FIXTURE", supportsToolUse: true)
+        context.insert(provider); context.insert(model); try context.save()
+        let admission = try HanlinApplicationHostModelAdmission(context: context, id: model.id,
+                                                                requireCurrentHost: {})
+        try admission.requireCurrent()
+        let original = try admission.configuration()
+        #expect(original.baseModelID == "test-model")
+        let externalWriter = ModelContext(container)
+        externalWriter.autosaveEnabled = false
+        let externalProvider = try #require(externalWriter.fetch(FetchDescriptor<APIKeys>()).first)
+        externalProvider.requestURL = "https://changed.invalid/v1"
+        try externalWriter.save()
+        #expect(throws: HanlinHostError.staleContext) { try admission.requireCurrent() }
+        // This is the real original SwiftData/provider-generation boundary.
+        // No real credential, transport, process runtime or host document is supplied.
+        withExtendedLifetime((container, externalWriter, context)) {}
+    }
+
+    @Test @MainActor
+    func originalHostModelAdmissionNeverRelabelsRevokedHostOrChangedModel() throws {
+        let configuration = ModelConfiguration(isStoredInMemoryOnly: true,
+            groupContainer: .none, cloudKitDatabase: .none)
+        let container = try ModelContainer(for: AllModels.self, APIKeys.self,
+                                           configurations: configuration)
+        let context = container.mainContext
+        let provider = APIKeys(name: "Fixture", company: "HOST_SCOPE_FIXTURE",
+            key: "literal-test-only-credential", requestURL: "https://scope.invalid/v1",
+            isHidden: false, apiType: .openAI, from: .custom)
+        let model = AllModels(name: "stable-model", displayName: "Stable model", position: 0,
+                              company: "HOST_SCOPE_FIXTURE")
+        context.insert(provider); context.insert(model); try context.save()
+        @MainActor final class HostLease {
+            var isCurrent = true
+            func requireCurrent() throws {
+                guard isCurrent else { throw HanlinHostError.staleContext }
+            }
+        }
+        let lease = HostLease()
+        let admission = try HanlinApplicationHostModelAdmission(context: context, id: model.id,
+            requireCurrentHost: { try lease.requireCurrent() })
+        try admission.requireCurrent()
+        lease.isCurrent = false
+        #expect(throws: HanlinHostError.staleContext) { try admission.requireCurrent() }
+        let next = try HanlinApplicationHostModelAdmission(context: context, id: model.id,
+                                                           requireCurrentHost: {})
+        model.name = "different-wire-model"
+        try context.save()
+        #expect(throws: HanlinHostError.staleContext) { try next.requireCurrent() }
+        withExtendedLifetime((container, context)) {}
+    }
+}
+

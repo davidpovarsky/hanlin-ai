@@ -1770,3 +1770,94 @@ extension AgentSessionTests {
         #expect(await host.executions == 1)
     }
 }
+
+extension AgentSessionTests {
+    @Test(.timeLimit(.minutes(1))) @MainActor
+    func modelSelectionPreservesTheOriginalSessionDispatcherAndTranscript() async throws {
+        let namespace = try HanlinConversationNamespace(app: "model-selection", account: "account-a", workspace: "w", space: "s")
+        let context = HanlinHostContext(namespace: namespace, sceneID: UUID(), generation: UUID())
+        let identity = HanlinHostSession(conversationID: UUID(), context: context)
+        let host = SyntheticFixtureHost(context: context), store = HanlinInMemoryConversationStore()
+        func engine(_ answer: String) -> HanlinAISDKAgentEngine {
+            let configuration = HanlinChatModelConfiguration(modelID: answer, endpoint: URL(filePath: "/fixture"), apiKey: "")
+            return HanlinAISDKAgentEngine(configuration: configuration, model: .v3(StructuredScriptModel(parts: [
+                .textStart(id: answer, providerMetadata: nil),
+                .textDelta(id: answer, delta: answer, providerMetadata: nil),
+                .textEnd(id: answer, providerMetadata: nil)
+            ])))
+        }
+        let session = HanlinAgentSession(identity: identity, host: host, engine: engine("first"), store: store)
+        let dispatcher = session.dispatcher
+        let first = try await session.stream(messages: [.init(role: .user, text: "First model")],
+            modelReference: .init(provider: "fixture", modelID: "first"))
+        for try await event in first { #expect(event.session == identity) }
+        let before = try #require(await store.load(identity.conversationID, namespace: namespace))
+        try session.selectModelEngineForNextRun(engine("second"))
+        #expect(session.identity == identity)
+        #expect(session.dispatcher === dispatcher)
+        let second = try await session.stream(messages: [.init(role: .user, text: "Second model")],
+            modelReference: .init(provider: "fixture", modelID: "second"))
+        var output = ""
+        for try await event in second {
+            #expect(event.session == identity)
+            if case .textDelta(let value) = event.event { output += value }
+        }
+        let after = try #require(await store.load(identity.conversationID, namespace: namespace))
+        #expect(output == "second")
+        #expect(after.entries.count > before.entries.count)
+        let originalEncoder = JSONEncoder(); originalEncoder.outputFormatting = [.sortedKeys]
+        let originalPrefix = Array(after.entries.prefix(before.entries.count))
+        let prefixBytes = try originalEncoder.encode(originalPrefix)
+        let beforeBytes = try originalEncoder.encode(before.entries)
+        #expect(prefixBytes == beforeBytes)
+        #expect(after.model?.modelID == "second")
+        #expect(await host.executions == 0)
+        try await session.invalidateAndDrain()
+    }
+
+    @Test(.timeLimit(.minutes(1))) @MainActor
+    func modelSelectionRefusesAnOriginalProducerUntilItHasDrained() async throws {
+        let namespace = try HanlinConversationNamespace(app: "model-selection-live", account: "a", workspace: "w", space: "s")
+        let context = HanlinHostContext(namespace: namespace, sceneID: UUID(), generation: UUID())
+        let identity = HanlinHostSession(conversationID: UUID(), context: context)
+        let host = SyntheticFixtureHost(context: context), source = ControlledTextSource()
+        let configuration = HanlinChatModelConfiguration(modelID: "held", endpoint: URL(filePath: "/fixture"), apiKey: "")
+        let runningEngine = HanlinAISDKAgentEngine(configuration: configuration, model: .v3(ControlledTextModel(source: source)))
+        let replacement = HanlinAISDKAgentEngine(configuration: configuration, model: .v3(StructuredScriptModel(parts: [])))
+        let session = HanlinAgentSession(identity: identity, host: host, engine: runningEngine, store: HanlinInMemoryConversationStore())
+        let stream = try await session.stream(messages: [.init(role: .user, text: "Hold")],
+            modelReference: .init(provider: "fixture", modelID: "held"))
+        let consumer = Task { @MainActor in for try await _ in stream {} }
+        defer { consumer.cancel(); Task { await source.finish() } }
+        await source.waitUntilInstalled()
+        #expect(throws: HanlinHostError.duplicateInvocation) {
+            try session.selectModelEngineForNextRun(replacement)
+        }
+        await source.finish()
+        try await consumer.value
+        #expect(!session.isRunning)
+        try session.selectModelEngineForNextRun(replacement)
+        #expect(session.identity == identity)
+        try await session.invalidateAndDrain()
+    }
+
+    @Test(.timeLimit(.minutes(1))) @MainActor
+    func modelSelectionCannotReviveARevokedAccountSession() async throws {
+        let namespace = try HanlinConversationNamespace(app: "model-selection-revoked", account: "old-account", workspace: "w", space: "s")
+        let context = HanlinHostContext(namespace: namespace, sceneID: UUID(), generation: UUID())
+        let identity = HanlinHostSession(conversationID: UUID(), context: context)
+        let host = SyntheticFixtureHost(context: context), store = HanlinInMemoryConversationStore()
+        let configuration = HanlinChatModelConfiguration(modelID: "fixture", endpoint: URL(filePath: "/fixture"), apiKey: "")
+        let engine = HanlinAISDKAgentEngine(configuration: configuration, model: .v3(StructuredScriptModel(parts: [])))
+        let session = HanlinAgentSession(identity: identity, host: host, engine: engine, store: store)
+        try await session.invalidateAndDrain()
+        #expect(throws: HanlinHostError.staleContext) {
+            try session.selectModelEngineForNextRun(engine)
+        }
+        #expect(session.identity.context.namespace == namespace)
+        let record = try await store.load(identity.conversationID, namespace: namespace)
+        #expect(record == nil)
+        #expect(await host.executions == 0)
+    }
+}
+
