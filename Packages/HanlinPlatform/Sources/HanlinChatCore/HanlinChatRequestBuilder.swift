@@ -55,6 +55,9 @@ public struct HanlinChatRequestBuilder: Sendable {
         tools: [[String: Any]]? = nil,
         cacheScope: HanlinPromptCacheScope? = nil
     ) throws -> URLRequest {
+        if HanlinAISDKProviderFactory.descriptor(for: configuration).kind == .localLLM {
+            throw HanlinAISDKError.nativeProviderInjectionRequired
+        }
         switch (configuration.apiType ?? "OpenAI").lowercased() {
         case "anthropic":
             return try buildAnthropicRequest(
@@ -451,7 +454,7 @@ public struct HanlinChatRequestBuilder: Sendable {
         case .google:
             guard let reference = providers["google"]?["cachedContent"] else { return [:] }
             return ["cachedContent": reference]
-        case .openAICompatible, .appleOnDevice:
+        case .openAICompatible, .appleOnDevice, .localLLM:
             return [:]
         }
     }

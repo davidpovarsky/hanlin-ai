@@ -12,6 +12,8 @@ public struct HanlinApplicationHostModel {
     public let model: HanlinApplicationModel
     public let reference: HanlinModelReference
     public let engine: HanlinAISDKAgentEngine
+    /// Original preset instructions; nil for an ordinary model.
+    public let systemPrompt: String?
 }
 
 public extension HanlinApplicationContext {
@@ -31,7 +33,14 @@ public extension HanlinApplicationContext {
         let model = admission.originalModel
         let configuration = try admission.configuration()
         let engine: HanlinAISDKAgentEngine
-        if admission.isNative {
+        if admission.isLocal {
+            let backend = HanlinApplicationLocalTextBackend(modelURL: configuration.endpoint,
+                supportsReasoning: configuration.supportsReasoning, requireCurrent: { [admission] in
+                    try admission.requireCurrent()
+                })
+            engine = try HanlinLocalTextProvider.makeEngine(configuration: configuration, backend: backend,
+                requireCurrent: { [admission] in try admission.requireCurrent() })
+        } else if admission.isNative {
             engine = try HanlinAppleOnDeviceProvider.makeEngine(configuration: configuration)
         } else {
             let requestAdmission: HanlinChatRequestAdmission = { [admission] _ in
@@ -47,7 +56,7 @@ public extension HanlinApplicationContext {
         return .init(model: model,
             reference: .init(provider: HanlinAISDKProviderFactory.descriptor(for: configuration).kind.rawValue,
                              modelID: configuration.baseModelID),
-            engine: engine)
+            engine: engine, systemPrompt: try admission.personalityPrompt())
     }
 }
 
@@ -62,6 +71,7 @@ final class HanlinApplicationHostModelAdmission {
         let company: Data?
         let identity: Data?
         let displayName: Data?
+        let characterDesign: Data?
         let capabilities: HanlinApplicationModelCapabilities
         let promptCachePolicy: HanlinPromptCachePolicy?
         init(_ row: AllModels) {
@@ -70,6 +80,7 @@ final class HanlinApplicationHostModelAdmission {
             company = row.company.map { Data($0.utf8) }
             identity = row.identity.map { Data($0.utf8) }
             displayName = row.displayName.map { Data($0.utf8) }
+            characterDesign = row.characterDesign.map { Data($0.utf8) }
             capabilities = .init(row); promptCachePolicy = row.promptCachePolicy
         }
     }
@@ -97,6 +108,8 @@ final class HanlinApplicationHostModelAdmission {
     private let credential: String?
     let originalModel: HanlinApplicationModel
     let isNative: Bool
+    let isLocal: Bool
+    private let localFile: HanlinLocalModelFileIdentity?
 
     init(context: ModelContext, id: UUID,
          requireCurrentHost: @escaping @MainActor @Sendable () throws -> Void) throws {
@@ -104,23 +117,30 @@ final class HanlinApplicationHostModelAdmission {
         let access = HanlinApplicationModelAccess(context: context)
         let row = try access.model(id)
         try access.requireSelectable(row)
-        // The existing Session consumes a real shared model engine. The separate
-        // application-local LLM and agent-preset owners are not impersonated.
-        guard row.supportsTextGen, row.identity == nil || row.identity == "model",
-              row.company?.uppercased() != "LOCAL" else {
+        // These are the original model and agent-preset catalog identities.
+        // Local inference receives no host tools and has no remote fallback.
+        guard row.supportsTextGen,
+              row.identity == nil || row.identity == "model" || row.identity == "agent" else {
             throw HanlinHostError.unsupportedProviderCapability
         }
         originalModel = .init(row)
         capturedModel = .init(row)
         isNative = HanlinAppleModelCatalogAdapter.isNative(row)
+        isLocal = row.company?.uppercased() == "LOCAL"
         if isNative {
-            capturedProvider = nil; credential = nil
+            capturedProvider = nil; credential = nil; localFile = nil
         } else {
             let provider = try access.provider(row.company ?? "")
-            guard !provider.isHidden,
-                  let value = try HanlinAppProviderCredentials.shared.resolve(provider),
-                  !value.isEmpty else { throw HanlinHostError.denied }
-            capturedProvider = .init(provider); credential = value
+            guard !provider.isHidden else { throw HanlinHostError.denied }
+            capturedProvider = .init(provider)
+            if isLocal {
+                credential = nil
+                localFile = try Self.localModelFile(row)
+            } else {
+                guard let value = try HanlinAppProviderCredentials.shared.resolve(provider),
+                      !value.isEmpty else { throw HanlinHostError.denied }
+                credential = value; localFile = nil
+            }
         }
     }
 
@@ -143,11 +163,19 @@ final class HanlinApplicationHostModelAdmission {
         guard !row.isDeleted, row.supportsTextGen, ModelState(row) == capturedModel else {
             throw HanlinHostError.staleContext
         }
-        if let capturedProvider, let credential {
+        if let capturedProvider {
             let provider = try access.provider(row.company ?? "")
-            guard !provider.isDeleted, !provider.isHidden, ProviderState(provider) == capturedProvider,
-                  try HanlinAppProviderCredentials.shared.matches(credential, for: provider) else {
+            guard !provider.isDeleted, !provider.isHidden, ProviderState(provider) == capturedProvider else {
                 throw HanlinHostError.staleContext
+            }
+            if isLocal {
+                guard let localFile, try Self.localModelFile(row) == localFile else {
+                    throw HanlinHostError.staleContext
+                }
+            } else {
+                guard let credential, try HanlinAppProviderCredentials.shared.matches(credential, for: provider) else {
+                    throw HanlinHostError.staleContext
+                }
             }
         } else {
             guard isNative, HanlinAppleModelCatalogAdapter.isNative(row),
@@ -155,10 +183,37 @@ final class HanlinApplicationHostModelAdmission {
         }
     }
 
+    private static func localModelFile(_ row: AllModels) throws -> HanlinLocalModelFileIdentity {
+        let base = restoreBaseModelName(from: row.name ?? "")
+        guard !base.isEmpty, !base.contains("/"), !base.contains("\\"),
+              let path = getLocalModelPath(for: base) else {
+            throw HanlinApplicationModelConfigurationError.modelUnavailable(row.id)
+        }
+        return try .init(url: URL(fileURLWithPath: path))
+    }
+
+    func personalityPrompt(language: String = Locale.preferredLanguages.first ?? "zh-Hans") throws -> String? {
+        try requireCurrent()
+        let row = try HanlinApplicationModelAccess(context: context).model(id)
+        guard row.identity == "agent" else { return nil }
+        return HanlinModelPersonality.section(modelDisplayName: row.displayName ?? "Unknown",
+            identity: row.identity, characterDesign: row.characterDesign, language: language)
+    }
+
     func configuration() throws -> HanlinChatModelConfiguration {
         try requireCurrent()
         let access = HanlinApplicationModelAccess(context: context)
         let row = try access.model(id)
+        if isLocal {
+            guard let localFile else { throw HanlinHostError.staleContext }
+            return .init(modelID: row.name ?? "", baseModelID: restoreBaseModelName(from: row.name ?? ""),
+                displayName: row.displayName, company: row.company, apiType: "local-llm",
+                endpoint: localFile.url, apiKey: "",
+                temperature: HanlinDefaultChatPolicy.temperature, topP: HanlinDefaultChatPolicy.topP,
+                maxTokens: HanlinDefaultChatPolicy.maxTokens,
+                supportsReasoning: row.supportsReasoning, supportsToolUse: false,
+                supportsTextGen: row.supportsTextGen)
+        }
         if isNative {
             return try HanlinAppleModelCatalogAdapter.configuration(for: row,
                 temperature: HanlinDefaultChatPolicy.temperature, topP: HanlinDefaultChatPolicy.topP,
@@ -181,3 +236,29 @@ final class HanlinApplicationHostModelAdmission {
     }
 }
 
+
+
+/// A current file-generation check, not a GGUF content/ABI acceptance receipt.
+/// The real local driver still opens the original installed model itself.
+struct HanlinLocalModelFileIdentity: Equatable {
+    let url: URL
+    private let pathBytes: Data
+    private let device: UInt64
+    private let inode: UInt64
+    private let size: UInt64
+    private let modified: Date
+    private let created: Date
+
+    init(url: URL) throws {
+        let values = try FileManager.default.attributesOfItem(atPath: url.path)
+        guard values[.type] as? FileAttributeType == .typeRegular,
+              let device = values[.systemNumber] as? NSNumber,
+              let inode = values[.systemFileNumber] as? NSNumber,
+              let size = values[.size] as? NSNumber, size.uint64Value > 0,
+              let modified = values[.modificationDate] as? Date,
+              let created = values[.creationDate] as? Date else { throw HanlinHostError.staleContext }
+        self.url = url; pathBytes = Data(url.path.utf8)
+        self.device = device.uint64Value; self.inode = inode.uint64Value
+        self.size = size.uint64Value; self.modified = modified; self.created = created
+    }
+}

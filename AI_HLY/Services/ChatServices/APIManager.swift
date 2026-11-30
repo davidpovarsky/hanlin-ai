@@ -1362,43 +1362,11 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         let currentLanguage = Locale.preferredLanguages.first ?? "zh-Hans"
         let isZh = currentLanguage.hasPrefix("zh")
         
-        // 模块 1：个性设定（模型设定）
-        var personalitySection = ""
-        if modelInfo.identity != "model" {
-            let character = modelInfo.characterDesign?.trimmingCharacters(in: .whitespacesAndNewlines)
-            let hasCharacter = character != nil && !(character!.isEmpty)
-            
-            if isZh {
-                personalitySection = hasCharacter
-                ? """
-                # 个性设定
-                你是【\(modelDisplayName)】。
-                你的设定是：
-                \(character!)
-                请记住你的设定，在回复时始终遵循这个设定。
-                """
-                : """
-                # 个性设定
-                你是【\(modelDisplayName)】。
-                请在回复中始终保持你的角色风格与一致性。
-                """
-            } else {
-                personalitySection = hasCharacter
-                ? """
-                # Personality
-                You are [\(modelDisplayName)].
-                Your configuration is:
-                \(character!)
-                Please remember this configuration and always follow it when replying.
-                """
-                : """
-                # Personality
-                You are [\(modelDisplayName)].
-                Please maintain consistency in your tone and role during replies.
-                """
-            }
-        }
-        
+        // Original preset formatting is also used by the shared host adapter.
+        let personalitySection = HanlinModelPersonality.section(
+            modelDisplayName: modelDisplayName, identity: modelInfo.identity,
+            characterDesign: modelInfo.characterDesign, language: currentLanguage)
+
         // 模块 2：用户信息（用户昵称、自我介绍、要求）
         var userInfoSection = ""
         if let info = try? context.fetch(FetchDescriptor<UserInfo>()).first {
@@ -1744,62 +1712,21 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                     // 输出状态：等待模型响应
                     continuation.yield(StreamData(operationalState: isChinese ? "等待模型响应" : "Waiting for model response"))
                     
-                    // 定义累积输出的变量，用于检测停止标记（例如 chatML 模板中的 "<|im_end|>"）
-                    var accumulatedOutput = ""
-                    let reasoningFlag = "</think>"
-                    var isReasoning = modelInfo.supportsReasoning
-                    var prefixStripped = false
-                    var buffer = ""
-                    // 调用流式接口逐 token 返回结果
+                    var projection = HanlinLocalOutputProjection(supportsReasoning: modelInfo.supportsReasoning)
                     await LocalLLMStreamingAdapter.consume(driver: driver, prompt: currentInput) { delta in
-                            
-                            if self.isCancelled {
-                                driver.stop()
-                                continuation.finish()
-                                self.isCancelled = false
-                                return false
-                            }
-                            
-                            accumulatedOutput += delta
-                            
-                            if isReasoning {
-                                continuation.yield(StreamData(reasoning: delta))
-                                if accumulatedOutput.contains(reasoningFlag) {
-                                    isReasoning = false
-                                    let afterClose = accumulatedOutput.components(separatedBy: "</think>").last ?? ""
-                                    continuation.yield(StreamData(content: afterClose))
-                                }
-                            } else {
-                                if !prefixStripped {
-                                    let deltaContent = delta.trimmingCharacters(in: .whitespacesAndNewlines)
-                                    if buffer.isEmpty && !deltaContent.contains("<") && !deltaContent.isEmpty {
-                                        prefixStripped = true
-                                        continuation.yield(StreamData(content: delta))
-                                    } else {
-                                        buffer += deltaContent
-                                        if buffer.contains("/>") {
-                                            prefixStripped = true
-                                            buffer = ""
-                                        }
-                                    }
-                                } else {
-                                    continuation.yield(StreamData(content: delta))
-                                }
-                            }
-                            
-                            // 检测累积输出中是否出现停止标记
-                            if accumulatedOutput.contains("im_end") {
-                                // 检测到停止标记后调用停止方法，让底层模型尽快结束生成
-                                driver.stop()
-                                return false
-                            }
-                            if accumulatedOutput.contains("im_start") {
-                                // 检测到停止标记后调用停止方法，让底层模型尽快结束生成
-                                driver.stop()
-                                return false
-                            }
-                            return true
+                        if self.isCancelled {
+                            driver.stop()
+                            continuation.finish()
+                            self.isCancelled = false
+                            return false
+                        }
+                        let keepGoing = projection.consume(delta,
+                            onText: { continuation.yield(StreamData(content: $0)) },
+                            onReasoning: { continuation.yield(StreamData(reasoning: $0)) })
+                        if !keepGoing { driver.stop() }
+                        return keepGoing
                     }
+                    let accumulatedOutput = projection.accumulatedOutput
 
                     if let recorder = self.agentDiagnosticsRecorder, let diagnosticsRoundID {
                         await recorder.recordStreamEvent(

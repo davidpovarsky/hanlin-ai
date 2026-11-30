@@ -155,7 +155,9 @@ public final class HanlinAgentSession {
             }
             try await persist(model: modelReference)
             try requireActive(run: run)
-            let definitions = try makeDefinitions(catalog: catalog, run: run, model: modelReference)
+            let localTextOnly = await engine.providerDescriptor.kind == .localLLM
+            try await requireCurrent(run: run)
+            let definitions = localTextOnly ? [] : try makeDefinitions(catalog: catalog, run: run, model: modelReference)
             let source = try await engine.stream(messages: messages, baseSystemPrompt: systemPrompt, tools: definitions,
                 maxSteps: maxSteps,
                 dynamicTools: { [weak self] in
@@ -171,7 +173,7 @@ public final class HanlinAgentSession {
                            Set(prior.tools.map(\.route.alias)) == Set(refreshed.tools.map(\.route.alias)),
                            prior.revision != refreshed.revision { throw HanlinHostError.staleContext }
                         self.currentCatalog = refreshed
-                        return try self.makeDefinitions(catalog: refreshed, run: run, model: modelReference)
+                        return localTextOnly ? [] : try self.makeDefinitions(catalog: refreshed, run: run, model: modelReference)
                     } catch {
                         if self.activeRun == run { self.preparationError = (error as? HanlinHostError) ?? .denied }
                         return []
@@ -211,9 +213,9 @@ public final class HanlinAgentSession {
                         let known = Set(scopedCatalog.tools.map(\.route.alias))
                         let aliases = prepared?.activeAliases ?? scopedCatalog.tools.map(\.route.alias)
                         guard Set(aliases).isSubset(of: known) else { throw HanlinHostError.unknownTool }
-                        return .init(activeToolAliases: aliases, loadedSkillIDs: prepared?.skillIDs ?? [],
+                        return .init(activeToolAliases: localTextOnly ? [] : aliases, loadedSkillIDs: prepared?.skillIDs ?? [],
                                      loadedSkillInstructions: prepared?.instructions ?? [],
-                                     visibleSchemaBytes: try scopedCatalog.tools.filter { aliases.contains($0.route.alias) }
+                                     visibleSchemaBytes: try scopedCatalog.tools.filter { !localTextOnly && aliases.contains($0.route.alias) }
                                         .reduce(0) { try $0 + $1.descriptor.inputSchema.canonicalJSONData().count })
                     } catch {
                         if self.activeRun == run { self.preparationError = (error as? HanlinHostError) ?? .denied }

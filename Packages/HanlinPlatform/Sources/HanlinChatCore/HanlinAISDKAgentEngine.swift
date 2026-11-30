@@ -12,6 +12,7 @@ public actor HanlinAISDKAgentEngine {
     private let telemetry: TelemetrySettings?
     private let resolvedProvider: HanlinAISDKResolvedProvider
     private let resolvesProviderFromConfiguration: Bool
+    private let providerDrain: (@Sendable () async -> Void)?
 
     private final class StreamStopper: @unchecked Sendable {
         private let lock = NSLock()
@@ -66,6 +67,7 @@ public actor HanlinAISDKAgentEngine {
         self.configuration = configuration
         self.telemetry = telemetry
         self.resolvesProviderFromConfiguration = true
+        self.providerDrain = nil
         self.resolvedProvider = try HanlinAISDKProviderFactory.resolve(
             configuration: configuration,
             fetch: fetch ?? HanlinAISDKProviderFactory.makeFetch(sessionConfiguration: .ephemeral)
@@ -78,11 +80,13 @@ public actor HanlinAISDKAgentEngine {
         model: LanguageModel,
         descriptor: HanlinAISDKProviderDescriptor? = nil,
         providerOptions: ProviderOptions? = nil,
+        providerDrain: (@Sendable () async -> Void)? = nil,
         telemetry: TelemetrySettings? = nil
     ) {
         self.configuration = configuration
         self.telemetry = telemetry
         self.resolvesProviderFromConfiguration = false
+        self.providerDrain = providerDrain
         self.resolvedProvider = HanlinAISDKResolvedProvider(
             model: model,
             descriptor: descriptor ?? HanlinAISDKProviderFactory.descriptor(for: configuration),
@@ -206,7 +210,7 @@ public actor HanlinAISDKAgentEngine {
         }
         // Native unsupported content must fail before SwiftAISDK prompt conversion can download
         // an image URL. This guard never selects a cloud provider or includes private payloads.
-        if resolvedProvider.descriptor.kind == .appleOnDevice {
+        if resolvedProvider.descriptor.kind == .appleOnDevice || resolvedProvider.descriptor.kind == .localLLM {
             guard messages.allSatisfy({ message in
                 message.parts.allSatisfy { part in if case .text = part { return true }; return false }
             }) else { throw HanlinAISDKError.nativeUnsupportedContent }
@@ -253,7 +257,7 @@ public actor HanlinAISDKAgentEngine {
             let stopper = StreamStopper()
             let cancellation = HanlinChatTransportCancellation()
             let streamSettings: CallSettings = {
-                guard resolvedProvider.descriptor.kind == .appleOnDevice else { return settings }
+                guard resolvedProvider.descriptor.kind == .appleOnDevice || resolvedProvider.descriptor.kind == .localLLM else { return settings }
                 var nativeSettings = settings
                 // Producer stop() waits for a pending provider to finish. Give the native
                 // bridge this stream's existing stop state so it can cancel that request.
@@ -261,6 +265,7 @@ public actor HanlinAISDKAgentEngine {
                 return nativeSettings
             }()
             let task = HanlinChatTransportCancellation.$current.withValue(cancellation) { Task {
+                await { () async -> Void in
                 do {
                     continuation.yield(.runStarted)
                     if let structuredResponse {
@@ -602,6 +607,11 @@ public actor HanlinAISDKAgentEngine {
                 } catch {
                     continuation.finish(throwing: error)
                 }
+                }()
+                // A native callback stream may end before its producer has returned.
+                // Keep the original RunControl task alive through that real drain.
+                // Remote providers leave this nil and retain their original lifecycle.
+                await providerDrain?()
             } }
             let stop: @Sendable () -> Void = {
                 task.cancel()
