@@ -1,0 +1,77 @@
+{
+  "actualFocused32": {
+    "additiveWaitMethods": 16,
+    "commandSeconds": 0.2193613601848483,
+    "exitCode": 0,
+    "methodCount": 32,
+    "originalPhaseMethods": 16,
+    "receiptSHA256": "6b95e04b156983a4293121cab867003660c004e9aef8321a5ec2c3444be561a7",
+    "sourceInputsUnchanged": true,
+    "unittestSeconds": 0.041
+  },
+  "actualNewProofCommit": null,
+  "actualNewSourceCommit": null,
+  "all61OriginalControlBodiesUnchanged": true,
+  "archives": {
+    "actual-control-proof.tar.gz": {
+      "bytes": 97931,
+      "members": 50,
+      "sha256": "f1806d9d54a20e2ba600f36224e27bb30c5bfc1b4aba8027346efddd73d22f52"
+    },
+    "candidate-source-proof.tar.gz": {
+      "bytes": 217143,
+      "members": 74,
+      "sha256": "385d73c057e71e9d34994e68fe3617bc1c726f63b685a787a07e2355116f1b55"
+    }
+  },
+  "freshPreparationRequired": "Original canonical Host/full npm including fiveTS controls once, original Debug300 and all source/planner/job constraints. Original Release90 is separate and unresolved.",
+  "historicalControls": "Prior first61 execution remains54PASS plus loaderERROR and seven NOT_RUN, followed by distinct original7PASS. The other45 historical methods were not repeated here; no new61/77/global run is claimed.",
+  "limits": [
+    "Only exact own instance/code/caller/selector scalar facts are observed; no _fileobj2output mapping-identity claim.",
+    "Legacy/helper frame availability stays explicit; missing output/readiness is unavailable, not invented zero.",
+    "Only the last readiness/output-list sample is recorded; it is not cumulative progress.",
+    "CPU values are aggregate process/children scope, not attribution to the observed Git PID.",
+    "Original callback8192, phase16 rows/8192 bytes, and wait2048-byte record limits remain.",
+    "Profiling has nonzero overhead; an inactive installed hook after removal failure may still receive callbacks, and the limitation remains explicit.",
+    "No original Git semantics, deadline, selected native method, oracle, workflow command, or capture scope is relaxed."
+  ],
+  "nativeOrCompilerRunForThisPlan": 0,
+  "original17OtherDefinitionsExact": true,
+  "originalRuntimeSourceWholeInverseOperations": 6,
+  "originalWorkflowUnchanged": {
+    "bytes": 220805,
+    "gitObject": "7c1c4aa975d3ff0f7eede60497667d5fe4d2317f",
+    "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+    "sha256": "a9de34461f368d0b231e79a8e13fa804ddfccf52587ea04d6e28f6ed51268b73"
+  },
+  "parentCommit": "7ed839020b9f16c58133312fa2adaaad1f9e6ef8",
+  "parentTree": "ed022ff494af76964aa992997dbb1e28280714e7",
+  "predictedSourceTree": "e5189b3acba70ae1ea85be5ad08a3a6d394fc5b7",
+  "priorNativeFailure": {
+    "failure": "Original pretest admit Git diff120 timeout; actual Python phase wrapper136.405708666s, communicate133.985729625s, observed wait returncode-9. OS cause remains unknown.",
+    "runID": 46333895866,
+    "selectedMethodOutcome": "NOT_RUN",
+    "source": "7ed839020b9f16c58133312fa2adaaad1f9e6ef8",
+    "terminalManifestSHA256": "fad9d303c52c5a07260ee1856141ab4816d90f0d8db192e03106f48fa820632e"
+  },
+  "rootTerminalReview": "Required before publication; no root actual-result review is invented.",
+  "schema": 1,
+  "sourceChange": "Observe own Python communicate/selector wait scalar facts inside the existing opt-in diagnostic; preserve original check_output/argv/cwd/120s timeout and outcome.",
+  "sourceFiles": [
+    {
+      "bytes": 44102,
+      "gitObject": "ffc7c91966ae2cb72dcf6fdfc5b8a5b1c3b68fa5",
+      "mode": "100644",
+      "path": "Scripts/CI/current_unit_xctestrun.py",
+      "sha256": "fa1871c303c8def2517c3bb7b0ab048247521a2ee6195f8ca9e345b76b56b561"
+    },
+    {
+      "bytes": 23138,
+      "gitObject": "3f04bd7a751d6bab582914076cb2a4a3f0ea7fe2",
+      "mode": "100644",
+      "path": "Scripts/CI/Tests/test_current_unit_git_wait_observation.py",
+      "sha256": "79c0d90c6f642e8853c38645a8ab0b26a58ae6a6a8bc9e3ffdd706397aad378c"
+    }
+  ],
+  "status": "SOURCE_AND_ACTUAL_CONTROLS_BOUND_PUBLICATION_HELD"
+}
