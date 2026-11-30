@@ -33,6 +33,7 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
     private var exchange: URL?
     private var runDirectory: URL?
     private var record: [String: Any] = [:]
+    private var studioFailureCaptureRunIDs = Set<String>()
 
 
     // Additive system-control inventory. Passing this observation does not credit
@@ -1817,7 +1818,19 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
                 .allElementsBoundByIndex.filter {
                     $0.exists && $0.frame.width > 0 && $0.frame.height > 0 && screen.contains($0.frame)
                 }
-            try require(homes.count == 1, "The actual Home Screen icon container is missing or ambiguous.")
+            do {
+                try require(homes.count == 1, "The actual Home Screen icon container is missing or ambiguous.")
+            } catch {
+                if record["surface"] as? String == "studioEditor" &&
+                    record["scenario"] as? String == "conflict" {
+                    studioCaptureFailure(springboard, "home-container", details: [
+                        "originalFilteredHomeContainerCount": homes.count, "originalAttempt": attempt,
+                        "originalScreenFrame": [Double(screen.minX), Double(screen.minY),
+                                                Double(screen.width), Double(screen.height)]
+                    ])
+                }
+                throw error
+            }
             let pages = widgetFamilyVisible(homes[0].descendants(matching: .pageIndicator).matching(
                 NSPredicate(format: "identifier == %@", "Page control")))
             try require(pages.count == 1, "The current Home Screen page indicator is not uniquely visible.")
@@ -1829,9 +1842,13 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
             let count = try XCTUnwrap(Int(fields[3]), "The Home Screen page count is invalid.")
             try require(page > 0 && count > 0 && page <= count,
                         "The current surface is outside the actual Home Screen pages.")
+            // Placed widgets also appear as Icons under the app's label.
             let icons = widgetFamilyVisible(homes[0].descendants(matching: .icon).matching(
                 NSPredicate(format: "label == %@", "Hanlin MiniApps")))
-                .filter { $0.frame.maxY < screen.maxY - 140 }
+                .filter {
+                    $0.frame.maxY < screen.maxY - 140 &&
+                        (($0.value as? String)?.hasPrefix("Widget") != true)
+                }
             try require(icons.count <= 1, "Multiple MiniApps icons are visible on the same Home Screen page.")
             if let icon = icons.first { return icon }
             if page == 1 { reachedFirstPage = true }
@@ -4069,11 +4086,21 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         capture(mini, "studio-editor-phase-" + phase)
         try checkpoint(phase)
         let filename = phase == "gallery-ready" ? "identity.json" : phase == "reopened" ? "completion.json" : "editor-" + phase + ".json"
-        let value = try response(filename, timeout: timeout)
-        try require(value["runID"] as? String == record["runID"] as? String &&
-                    value["status"] as? String == (phase == "reopened" ? "EXECUTED_PASS" : "READY"),
-                    "The read-only Studio observer did not admit the exact UI phase " + phase + ".")
-        return value
+        do {
+            let value = try response(filename, timeout: timeout)
+            try require(value["runID"] as? String == record["runID"] as? String &&
+                        value["status"] as? String == (phase == "reopened" ? "EXECUTED_PASS" : "READY"),
+                        "The read-only Studio observer did not admit the exact UI phase " + phase + ".")
+            return value
+        } catch {
+            if phase == "gallery-ready" && record["engine"] as? String == "expo" {
+                studioCaptureFailure(mini, "expo-identity", details: [
+                    "responseFilename": filename, "requestedTimeoutSeconds": timeout,
+                    "responseReadOrValidationFailed": true
+                ])
+            }
+            throw error
+        }
     }
 
     private func studioOpenLocalLibrary(in container: XCUIElement) throws {
@@ -4333,6 +4360,93 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         return value
     }
 
+    private func studioCaptureFailure(_ application: XCUIApplication, _ kind: String,
+                                      details: [String: Any]) {
+        guard record["surface"] as? String == "studioEditor",
+              ["files-control", "expo-identity", "home-container"].contains(kind),
+              let runID = record["runID"] as? String,
+              let parsedRunID = UUID(uuidString: runID),
+              parsedRunID.uuidString.lowercased() == runID,
+              let directory = runDirectory, directory.lastPathComponent == runID,
+              studioFailureCaptureRunIDs.count < 5,
+              !studioFailureCaptureRunIDs.contains(runID) else { return }
+        studioFailureCaptureRunIDs.insert(runID)
+        let failureObservedAt = timestamp()
+        let failureObservedUptime = ProcessInfo.processInfo.systemUptime
+        let remainingAtFailure = deadline.timeIntervalSinceNow
+        let label = "studio-editor-failure-" + kind
+        guard let directoryValues = try? directory.resourceValues(
+                  forKeys: [.isDirectoryKey, .isSymbolicLinkKey]),
+              directoryValues.isDirectory == true, directoryValues.isSymbolicLink == false else { return }
+        let names = [label + ".json", label + "-capture.json",
+                     label + "-accessibility.txt", label + ".png"]
+        guard names.allSatisfy({
+            !FileManager.default.fileExists(atPath: directory.appendingPathComponent($0).path)
+        }) else { return }
+        var observation: [String: Any] = [
+            "schema": 1, "runID": runID, "kind": kind,
+            "surface": "studioEditor",
+            "scenario": String((record["scenario"] as? String ?? "unavailable").prefix(32)),
+            "engine": String((record["engine"] as? String ?? "unavailable").prefix(16)),
+            "phase": String((record["phase"] as? String ?? "unavailable").prefix(64)),
+            "afterOriginalError": true, "failureObservedAt": failureObservedAt,
+            "failureObservedUptime": failureObservedUptime,
+            "originalDeadlineRemainingSeconds": remainingAtFailure,
+            "details": details
+        ]
+        if kind == "expo-identity" {
+            var files: [[String: Any]] = []
+            for filename in ["identity.json", "identity.json.observer-tmp"] {
+                let file = directory.appendingPathComponent(filename)
+                let exists = FileManager.default.fileExists(atPath: file.path)
+                var item: [String: Any] = ["name": filename, "existsAfterError": exists]
+                if exists, let attributes = try? FileManager.default.attributesOfItem(atPath: file.path) {
+                    item["attributesAvailable"] = true
+                    if let type = attributes[.type] as? FileAttributeType { item["type"] = type.rawValue }
+                    if let bytes = attributes[.size] as? NSNumber { item["bytes"] = bytes }
+                    if let modified = attributes[.modificationDate] as? Date,
+                       modified.timeIntervalSince1970.isFinite {
+                        item["modificationTime"] = modified.timeIntervalSince1970
+                    }
+                } else {
+                    item["attributesAvailable"] = false
+                }
+                files.append(item)
+            }
+            observation["responseFilesAfterError"] = files
+            observation["fileTimingLimit"] = "Subsequent metadata observations; not an atomic deadline snapshot."
+        }
+        if let data = try? JSONSerialization.data(withJSONObject: observation, options: [.sortedKeys]),
+           data.count <= 2048 {
+            try? data.write(to: directory.appendingPathComponent(label + ".json"), options: .withoutOverwriting)
+        } else {
+            let omitted: [String: Any] = [
+                "schema": 1, "runID": runID, "kind": kind, "afterOriginalError": true,
+                "failureObservedAt": failureObservedAt, "diagnosticDetailsOmitted": true
+            ]
+            if let data = try? JSONSerialization.data(withJSONObject: omitted, options: [.sortedKeys]),
+               data.count <= 2048 {
+                try? data.write(to: directory.appendingPathComponent(label + ".json"), options: .withoutOverwriting)
+            }
+        }
+        let captureStartedUptime = ProcessInfo.processInfo.systemUptime
+        let captureAttempted = Date() < deadline
+        if captureAttempted { capture(application, label) }
+        let completion: [String: Any] = [
+            "schema": 1, "runID": runID, "kind": kind, "afterOriginalError": true,
+            "captureAttempted": captureAttempted, "captureReturned": captureAttempted,
+            "captureSkipReason": captureAttempted ? "none" : "original_deadline_expired",
+            "captureElapsedSeconds": ProcessInfo.processInfo.systemUptime - captureStartedUptime,
+            "finishedAt": timestamp(),
+            "originalDeadlineRemainingSeconds": deadline.timeIntervalSinceNow,
+            "artifactWriteSuccess": "NOT_ESTABLISHED_BY_THIS_RECORD"
+        ]
+        if let data = try? JSONSerialization.data(withJSONObject: completion, options: [.sortedKeys]),
+           data.count <= 1024 {
+            try? data.write(to: directory.appendingPathComponent(label + "-capture.json"), options: .withoutOverwriting)
+        }
+    }
+
     private func studioVisibleFilesControl(_ labels: [String], in application: XCUIApplication,
                                            buttons: Bool = false) -> XCUIElement? {
         let state = application.state
@@ -4370,11 +4484,23 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
     private func studioTapFilesControl(_ labels: [String], in application: XCUIApplication,
                                        buttons: Bool = false, _ message: String) throws {
         var control: XCUIElement?
-        try require(wait(12) {
-            control = studioVisibleFilesControl(labels, in: application, buttons: buttons)
-            return control != nil
-        }, message)
-        try XCTUnwrap(control).tap()
+        do {
+            try require(wait(12) {
+                control = studioVisibleFilesControl(labels, in: application, buttons: buttons)
+                return control != nil
+            }, message)
+            try XCTUnwrap(control).tap()
+        } catch {
+            if record["surface"] as? String == "studioEditor" &&
+                record["scenario"] as? String == "import" {
+                studioCaptureFailure(application, "files-control", details: [
+                    "requestedLabels": labels.prefix(2).map { String($0.prefix(160)) },
+                    "buttonsQuery": buttons, "selectedControlWasNonNil": control != nil,
+                    "originalWaitSeconds": 12
+                ])
+            }
+            throw error
+        }
     }
 
     private func studioLocalFilesProvider(_ message: String) throws -> XCUIApplication {
