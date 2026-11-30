@@ -47,6 +47,7 @@ public final class HanlinAgentDelegationCoordinator {
     public let parentProfile: HanlinAgentProfile
     public var onEvent: (@MainActor @Sendable (HanlinAgentDelegationEvent) -> Void)?
     private let factory: SessionFactory
+    @MainActor private final class DeadlineState { var expired = false }
     private var tasks: [UUID: Task<HanlinAgentDelegationResult, Never>] = [:]
     private var sessions: [UUID: HanlinAgentSession] = [:]
     private var reservedIDs = Set<UUID>()
@@ -99,6 +100,12 @@ public final class HanlinAgentDelegationCoordinator {
             throw HanlinHostError.invalidArguments
         }
         for request in requests { try validate(request) }
+        var visited = Set<UUID>()
+        while visited.count < requests.count {
+            let ready = requests.filter { !visited.contains($0.id) && Set($0.dependencies).isSubset(of: visited) }
+            guard !ready.isEmpty else { throw HanlinAgentProfileError.invalid("The agent team contains a dependency cycle.") }
+            visited.formUnion(ready.map(\.id))
+        }
         var pending = Dictionary(uniqueKeysWithValues: requests.map { ($0.id, $0) })
         var finished: [UUID: HanlinAgentDelegationResult] = [:]
         while !pending.isEmpty {
@@ -167,6 +174,7 @@ public final class HanlinAgentDelegationCoordinator {
         var text = ""
         var parts: [HanlinChatStructuredPart] = []
         var usage: HanlinChatTokenUsage?
+        let deadline = DeadlineState()
         do {
             try Task.checkCancellation()
             let child = try await factory(request)
@@ -184,31 +192,44 @@ public final class HanlinAgentDelegationCoordinator {
             runID = child.currentRunID
             onEvent?(.started(delegationID: request.id, parentRunID: parentRunID,
                 profile: request.profile, role: request.role, session: child.identity))
-            let start = ContinuousClock.now
+            let timeoutTask: Task<Void, Never>? = request.profile.runtime.timeoutSeconds.map { seconds in
+                Task { @MainActor in
+                    do {
+                        try await Task.sleep(for: .seconds(seconds))
+                        try Task.checkCancellation()
+                        deadline.expired = true
+                        await child.invalidate()
+                    } catch { /* A completed child cancels only its own deadline. */ }
+                }
+            }
+            defer { timeoutTask?.cancel() }
             var sawFinish = false
             for try await event in stream {
                 try Task.checkCancellation()
-                if let timeout = request.profile.runtime.timeoutSeconds,
-                   ContinuousClock.now - start > .seconds(timeout) { throw HanlinHostError.deadlineExceeded }
+                if deadline.expired { throw HanlinHostError.deadlineExceeded }
                 runID = event.runID
                 switch event.event {
                 case .textDelta(let value): text += value
                 case .structuredPart(let part): parts.append(part)
                 case .finished(_, let value): usage = value; sawFinish = true
-                case .cancelled: throw CancellationError()
+                case .cancelled:
+                    if deadline.expired { throw HanlinHostError.deadlineExceeded }
+                    throw CancellationError()
                 default: break
                 }
                 onEvent?(.progress(delegationID: request.id, parentRunID: parentRunID, event: event))
             }
+            if deadline.expired { throw HanlinHostError.deadlineExceeded }
             guard sawFinish else { throw HanlinHostError.invalidRecord }
             return .init(delegationID: request.id, profile: request.profile, session: child.identity, runID: runID,
                 outcome: .completed, text: text, structuredParts: parts, usage: usage, error: nil)
         } catch {
             if let session { await session.invalidate() }
-            let cancelled = error is CancellationError || error as? HanlinHostError == .cancelled || Task.isCancelled
+            let failure: Error = deadline.expired ? HanlinHostError.deadlineExceeded : error
+            let cancelled = !deadline.expired && (error is CancellationError || error as? HanlinHostError == .cancelled || Task.isCancelled)
             return .init(delegationID: request.id, profile: request.profile, session: session?.identity, runID: runID,
                 outcome: cancelled ? .cancelled : .failed, text: text, structuredParts: parts, usage: usage,
-                error: cancelled ? nil : error.localizedDescription)
+                error: cancelled ? nil : failure.localizedDescription)
         }
     }
 
