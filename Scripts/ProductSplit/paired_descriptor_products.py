@@ -722,7 +722,8 @@ class Routes:
         self.environment = environment_identity(dict(os.environ))
         self.output = self.evidence / "original54-descriptor-closure"
         self.output.mkdir(mode=0o750, exist_ok=False)
-        self.output_identity = stable_identity(self.output.lstat())[:6]
+        self.output_identity = stable_identity(self.output.lstat())
+        self.output_children = {}
         guard = self.guard()
         self.sources = self.check_sources(guard)
         self.schemes = {family: scheme_source(self.root, scheme, guard) for family, scheme in SCHEMES.items()}
@@ -742,38 +743,109 @@ class Routes:
     def guard(self):
         return Guard(self.remaining, self.limits)
 
+    def output_state(self, parent, children, own_transition=False):
+        """Bind every namespace change to one exclusive, verified owned write."""
+        guard = self.guard()
+        before = stable_identity(os.fstat(parent))
+        expected = self.output_identity
+        # The directory's native fields remain exact between writes. During an
+        # owned create, its immutable identity stays exact and only the complete
+        # expected child namespace can authorize recording its new native fields.
+        require((before[:5] == expected[:5] if own_transition else before == expected),
+                "owned evidence directory changed: " + encoded({
+                    "expected": expected, "observed": before,
+                    "duringOwnedTransition": own_transition}).decode().strip())
+        names = []
+        with os.scandir(parent) as entries:
+            for entry in entries:
+                guard.check()
+                names.append(entry.name)
+                require(len(names) <= len(children), "foreign evidence child")
+        require(set(names) == set(children), "owned evidence child set changed")
+        for name in sorted(children):
+            guard.check()
+            row = os.stat(name, dir_fd=parent, follow_symlinks=False)
+            require(stat.S_ISREG(row.st_mode) and row.st_nlink == 1
+                    and stable_identity(row) == children[name], "owned evidence child changed: " + name)
+        require(stable_identity(os.fstat(parent)) == before
+                and stable_identity(self.output.lstat()) == before,
+                "owned evidence directory changed during observation")
+        guard.check()
+        return before
+
     def write(self, name, value):
-        require(Path(name).name == name and name not in self.records, "evidence path already consumed")
+        transition_name = name + ".directory-transition.json"
+        require(Path(name).name == name and name not in self.records
+                and name not in self.output_children and transition_name not in self.output_children,
+                "evidence path already consumed")
         self.guard().check()
         raw = encoded(value)
         require(len(raw) <= self.limits["evidenceBytes"], "encoded evidence limit")
         data = gzip.compress(raw, mtime=0) if name.endswith(".gz") else raw
-        require(self.written + len(data) <= self.limits["evidenceBytes"], "total evidence limit")
-        # This adds only storage for bounded evidence; owning route floors still apply.
+        # Transition evidence consumes the same original total evidence allowance.
+        require(self.written + len(data) + 8192 <= self.limits["evidenceBytes"], "total evidence limit")
         require(shutil.disk_usage(self.output).free >= self.limits["evidenceBytes"] - self.written,
                 "insufficient incremental evidence capacity")
         parent = open_directory(self.output)
         try:
-            require(stable_identity(os.fstat(parent))[:6] == self.output_identity,
-                    "owned evidence directory changed")
+            before = self.output_state(parent, self.output_children)
+            children = dict(self.output_children)
             fd = os.open(name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o644, dir_fd=parent)
             try:
-                with os.fdopen(fd, "wb") as stream:
+                with os.fdopen(fd, "wb", closefd=False) as stream:
                     stream.write(data)
                     stream.flush()
                     os.fsync(stream.fileno())
-                os.fsync(parent)
+                children[name] = stable_identity(os.fstat(fd))
             finally:
+                os.close(fd)
                 self.written += len(data)
+            check, child = read_file(self.output / name, self.guard(), self.limits["evidenceBytes"])
+            require(check == data and child["identity"] == children[name], "evidence readback differs")
+            self.output_state(parent, children, own_transition=True)
+
+            # Reserve the second, fixed-name owned child before recording the
+            # directory state. Writing its contents then changes no child names.
+            fd = os.open(transition_name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
+                         0o644, dir_fd=parent)
+            transition = b""
+            try:
+                children[transition_name] = stable_identity(os.fstat(fd))
+                after = self.output_state(parent, children, own_transition=True)
+                transition = encoded({"schema": 1, "directory": str(self.output),
+                    "beforeIdentity": before, "afterIdentity": after,
+                    "immutableFields": ["dev", "inode", "fullMode", "uid", "gid"],
+                    "previousChildren": sorted(self.output_children),
+                    "addedChildren": [name, transition_name], "expectedChildren": sorted(children),
+                    "output": child, "observedLinkCountDelta": after[5] - before[5],
+                    "qualification": "Exact owned child additions and native observations; no fixed filesystem link-count rule or historical cause is inferred."})
+                require(len(transition) <= 8192
+                        and self.written + len(transition) <= self.limits["evidenceBytes"],
+                        "directory transition evidence limit")
+                with os.fdopen(fd, "wb", closefd=False) as stream:
+                    stream.write(transition)
+                    stream.flush()
+                    os.fsync(stream.fileno())
+                children[transition_name] = stable_identity(os.fstat(fd))
+            finally:
+                os.close(fd)
+                self.written += len(transition)
+            os.fsync(parent)
+            check, transition_row = read_file(self.output / transition_name, self.guard(), 8192)
+            require(check == transition and transition_row["identity"] == children[transition_name],
+                    "directory transition readback differs")
+            require(self.output_state(parent, children, own_transition=True) == after,
+                    "owned evidence directory changed after exclusive creates")
+            # Only the fully verified transition can become the next exact baseline.
+            self.output_identity, self.output_children = after, children
         except BaseException:
             self.blocked = True
             raise
         finally:
             os.close(parent)
-        check, _ = read_file(self.output / name, self.guard(), self.limits["evidenceBytes"])
-        require(check == data, "evidence readback differs")
         row = {"path": str(self.output / name), "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(),
-               "rawBytes": len(raw), "rawSHA256": hashlib.sha256(raw).hexdigest()}
+               "rawBytes": len(raw), "rawSHA256": hashlib.sha256(raw).hexdigest(),
+               "directoryTransition": {key: transition_row[key] for key in ("path", "bytes", "sha256")}}
         self.records[name] = row
         return row
 
