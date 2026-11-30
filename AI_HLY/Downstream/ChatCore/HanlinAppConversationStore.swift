@@ -8,6 +8,9 @@ import SwiftData
 final class HanlinAppConversationStore: HanlinConversationStore {
     let namespace: HanlinConversationNamespace
     let conversationID: UUID
+    private let ownerConversationID: UUID
+    private let childStorageGeneration: UUID?
+    var isChild: Bool { conversationID != ownerConversationID }
     // A Session can finish its durable receipt after the scene/test owner exits.
     // Keep the original storage owner alive for exactly this adapter's lifetime;
     // retaining a main ModelContext alone is not a storage-lifetime contract.
@@ -18,17 +21,22 @@ final class HanlinAppConversationStore: HanlinConversationStore {
     private var transientRecord: HanlinConversationRecord?
 
     init(context: ModelContext, conversation: ChatRecords, namespace: HanlinConversationNamespace,
-         conversationID: UUID, temporary: Bool) {
+         conversationID: UUID, temporary: Bool, childConversationID: UUID? = nil) {
         self.storageOwner = context.container
         self.context = context; self.conversation = conversation; self.namespace = namespace
-        self.conversationID = conversationID; self.temporary = temporary
+        self.ownerConversationID = conversationID
+        self.conversationID = childConversationID ?? conversationID
+        self.childStorageGeneration = conversation.agentChildStorageGeneration
+        self.temporary = temporary
     }
 
     func requireOriginalConversation() throws -> ChatRecords {
-        guard let conversation else { throw HanlinHostError.staleContext }
+        guard let conversation, !isChild || conversation.agentChildStorageGeneration == childStorageGeneration else {
+            throw HanlinHostError.staleContext
+        }
         return try withExtendedLifetime(storageOwner) {
             try Self.requireOriginalConversation(context: context, conversation: conversation,
-                conversationID: conversationID, temporary: temporary)
+                conversationID: ownerConversationID, temporary: temporary)
         }
     }
 
@@ -65,6 +73,7 @@ final class HanlinAppConversationStore: HanlinConversationStore {
         let row = try requireOriginalConversation()
         let record: HanlinConversationRecord?
         if temporary { record = transientRecord }
+        else if isChild { record = try childRecords(in: row)[id] }
         else if let bytes = row.agentSDKRecordData {
             guard bytes.count <= 4 * 1_048_576 else { throw HanlinHostError.storageLimitExceeded }
             record = try JSONDecoder().decode(HanlinConversationRecord.self, from: bytes)
@@ -87,26 +96,55 @@ final class HanlinAppConversationStore: HanlinConversationStore {
         let bytes = try JSONEncoder().encode(record)
         guard bytes.count <= 4 * 1_048_576 else { throw HanlinHostError.storageLimitExceeded }
         if temporary { transientRecord = record; return }
-        let original = row.agentSDKRecordData
-        row.agentSDKRecordData = bytes
-        do { try context.save() }
-        catch { row.agentSDKRecordData = original; throw error }
+        if isChild {
+            var children = try childRecords(in: row)
+            children[conversationID] = record
+            let original = row.agentChildSDKRecordsData
+            row.agentChildSDKRecordsData = try JSONEncoder().encode(children)
+            do { try context.save() }
+            catch { row.agentChildSDKRecordsData = original; throw error }
+        } else {
+            let original = row.agentSDKRecordData
+            row.agentSDKRecordData = bytes
+            do { try context.save() }
+            catch { row.agentSDKRecordData = original; throw error }
+        }
     }
 
     func delete(_ id: UUID, namespace: HanlinConversationNamespace, replacing revision: UInt64) async throws {
         guard try readOriginalRecord(id, namespace: namespace)?.revision == revision else { throw HanlinHostError.storeConflict }
         let row = try requireOriginalConversation()
         if temporary { transientRecord = nil; return }
-        let original = row.agentSDKRecordData
-        row.agentSDKRecordData = nil
-        do { try context.save() }
-        catch { row.agentSDKRecordData = original; throw error }
+        if isChild {
+            var children = try childRecords(in: row)
+            children.removeValue(forKey: conversationID)
+            let original = row.agentChildSDKRecordsData
+            row.agentChildSDKRecordsData = try JSONEncoder().encode(children)
+            do { try context.save() }
+            catch { row.agentChildSDKRecordsData = original; throw error }
+        } else {
+            let original = row.agentSDKRecordData
+            row.agentSDKRecordData = nil
+            do { try context.save() }
+            catch { row.agentSDKRecordData = original; throw error }
+        }
     }
+    private func childRecords(in row: ChatRecords) throws -> [UUID: HanlinConversationRecord] {
+        guard let bytes = row.agentChildSDKRecordsData else { return [:] }
+        let records = try JSONDecoder().decode([UUID: HanlinConversationRecord].self, from: bytes)
+        for (id, record) in records {
+            try record.validate()
+            guard id == record.conversationID, record.namespace == namespace else { throw HanlinHostError.invalidRecord }
+        }
+        return records
+    }
+
     /// Clears the original visible history and canonical history in the same save.
     /// An empty canonical revision remains as the CAS barrier, including revision zero when
     /// a producer has not yet made its first save. Resetting to nil would admit that old create.
     /// This is logical conversation-history deletion, not physical-store or account erasure.
     func clearHistory(replacementText: String) throws -> ChatMessages {
+        guard !isChild else { throw HanlinHostError.denied }
         let row = try requireOriginalConversation()
         let old = try readOriginalRecord(conversationID, namespace: namespace)
         guard old?.revision != UInt64.max else { throw HanlinHostError.storageLimitExceeded }
@@ -122,6 +160,8 @@ final class HanlinAppConversationStore: HanlinConversationStore {
             row.messages = [replacement]
             row.infoDescription = replacementText
             transientRecord = cleared
+            row.agentChildSDKRecordsData = nil
+            row.agentChildStorageGeneration = UUID()
             return replacement
         }
 
@@ -136,6 +176,8 @@ final class HanlinAppConversationStore: HanlinConversationStore {
             row.messages = [replacement]
             row.infoDescription = replacementText
             if !temporary { row.agentSDKRecordData = bytes }
+            row.agentChildSDKRecordsData = nil
+            row.agentChildStorageGeneration = UUID()
             try context.save()
             if temporary { transientRecord = cleared }
             return replacement
@@ -203,7 +245,8 @@ final class HanlinAppConversationStore: HanlinConversationStore {
                 sequence: next + UInt64(offset), payload: payload)
         }
         try await save(.init(namespace: namespace, conversationID: conversationID, revision: old.revision + 1,
-            model: old.model, draft: old.draft, entries: entries), replacing: old.revision)
+            model: old.model, draft: old.draft, entries: entries,
+            agentProfileSnapshots: old.agentProfileSnapshots, agentRunLineage: old.agentRunLineage), replacing: old.revision)
     }
 
 }

@@ -48,6 +48,9 @@ final class HanlinAppAgentSessionOwner {
     @ObservationIgnored private var restoreInlineCallbacks: (@MainActor () -> Void)?
     @ObservationIgnored var onApprovalEvent: ((UUID?, AgentToolApproval) -> Void)?
     @ObservationIgnored var onAgentEvent: ((HanlinAgentEvent) -> Void)?
+    @ObservationIgnored var onDelegationEvent: ((HanlinAgentDelegationEvent) -> Void)?
+    @ObservationIgnored private var childSessions: [UUID: HanlinAgentSession] = [:]
+    @ObservationIgnored private var childCoordinators: [UUID: HanlinAgentDelegationCoordinator] = [:]
 
     var pendingApprovalRowID: UUID? {
         consent.pending == nil ? nil : inlineToolRowID ?? activeReference?.messageID
@@ -400,6 +403,7 @@ final class HanlinAppAgentSessionOwner {
         let userOperation = RuntimeUserOperation.current
         try Task.checkCancellation()
         guard !starting, activeUIRunID == nil else { throw HanlinHostError.duplicateInvocation }
+        guard childSessions.values.allSatisfy({ !$0.isRunning }) else { throw HanlinHostError.unresolvedWrite }
         starting = true
         defer { starting = false; startingGeneration = nil }
         let admissionGeneration = revocationGeneration
@@ -549,7 +553,8 @@ final class HanlinAppAgentSessionOwner {
                     && $0.reference.messageID == interaction.origin.messageID }) else { throw HanlinHostError.staleContext }
                 return try await session.continueInteraction(interaction, messages: messages,
                     modelReference: .init(provider: descriptor.kind.rawValue, modelID: descriptor.modelID),
-                    systemPrompt: effectiveSystemPrompt, structuredResponse: native, presentationReference: referenceData, transport: transport)
+                    systemPrompt: effectiveSystemPrompt, structuredResponse: native, presentationReference: referenceData, transport: transport,
+                    agentProfile: toolAdapter?.session.agentProfile)
             }
             return try await session.stream(messages: messages, systemPrompt: effectiveSystemPrompt,
                 modelReference: .init(provider: descriptor.kind.rawValue, modelID: descriptor.modelID),
@@ -560,6 +565,101 @@ final class HanlinAppAgentSessionOwner {
             activeUserOperation = nil
             throw error
         }
+    }
+
+
+    /// Resolves the already admitted parent; a child never borrows the mutable parent engine.
+    func delegationParent(uiRunID: UUID) throws -> HanlinAgentSession {
+        guard activeUIRunID == uiRunID, let session,
+              contextGeneration == session.identity.context.generation,
+              session.currentRunID != nil else { throw HanlinHostError.staleContext }
+        return session
+    }
+
+    private func requireDelegationParent(_ parent: HanlinAgentSession, request: Request,
+                                         modelContext: ModelContext, access: DataAccess) throws {
+        try requireDataAccess(access, request: request, modelContext: modelContext)
+        guard activeUIRunID == request.uiRunID, contextGeneration != nil,
+              parent.currentRunID != nil,
+              (session === parent || childSessions[parent.identity.id] === parent),
+              parent.identity.context.namespace == access.namespace else { throw HanlinHostError.staleContext }
+    }
+
+    func delegationCoordinator(parent: HanlinAgentSession, profile: HanlinAgentProfile,
+                               authorizedToolAgentIDs: Set<UUID>,
+                               request: Request, modelContext: ModelContext, access: DataAccess,
+                               factory: @escaping HanlinAgentDelegationCoordinator.SessionFactory) throws -> HanlinAgentDelegationCoordinator {
+        try requireDelegationParent(parent, request: request, modelContext: modelContext, access: access)
+        guard let runID = parent.currentRunID else { throw HanlinHostError.staleContext }
+        if let existing = childCoordinators[runID] {
+            guard existing.parent == parent.identity, existing.parentProfile == profile else { throw HanlinHostError.staleContext }
+            return existing
+        }
+        let value = HanlinAgentDelegationCoordinator(parent: parent.identity, parentRunID: runID,
+            parentProfile: profile, authorizedToolAgentIDs: authorizedToolAgentIDs, factory: factory)
+        value.onEvent = { [weak self] event in self?.onDelegationEvent?(event) }
+        childCoordinators[runID] = value
+        return value
+    }
+
+    func makeDelegatedSession(parent: HanlinAgentSession, request: Request, modelContext: ModelContext,
+                              access: DataAccess, engine: HanlinAISDKAgentEngine,
+                              adapter: HanlinAISDKToolAdapter?) async throws -> HanlinAgentSession {
+        try requireDelegationParent(parent, request: request, modelContext: modelContext, access: access)
+        let generation = contextGeneration
+        let identity = HanlinHostSession(conversationID: UUID(),
+            context: .init(namespace: access.namespace, sceneID: request.sceneID, generation: UUID(),
+                           objectReference: parent.identity.context.objectReference))
+        let childStore = HanlinAppConversationStore(context: modelContext, conversation: request.conversation,
+            namespace: access.namespace, conversationID: request.conversationID, temporary: request.temporary,
+            childConversationID: identity.conversationID)
+        let childHost = HanlinAppHostIntegration(identity: identity, store: childStore, isCurrent: { [weak self, weak parent] in
+            guard let self, let parent, self.contextGeneration == generation,
+                  self.activeUIRunID == request.uiRunID else { return false }
+            return (try? self.requireDelegationParent(parent, request: request, modelContext: modelContext, access: access)) != nil
+        })
+        childHost.toolAdapter = adapter
+        childHost.confirmInvocation = { [weak self] invocation, scope in
+            guard let self, self.contextGeneration == generation else { return false }
+            return await self.consent.request(invocation, approvalScope: scope)
+        }
+        let original = HanlinApplicationHostServices(host: childHost, capabilities: childHost, interactions: childHost)
+        let configuration = HanlinApplicationContextRegistry.configuration(for: modelContext.container)
+        let services = try await configuration.hostServices?(identity, original) ?? original
+        try requireDelegationParent(parent, request: request, modelContext: modelContext, access: access)
+        let child = HanlinAgentSession(identity: identity, host: services.host, engine: engine, store: childStore,
+            capabilities: services.capabilities, interactions: services.interactions)
+        childSessions[identity.id] = child
+        child.onProviderToolApproval = { [weak self] approval in
+            guard let self, self.contextGeneration == generation, self.childSessions[identity.id]?.identity == identity else { return false }
+            return await self.consent.request(approval)
+        }
+        child.onHostProgress = { value in services.onHostProgress?(value) }
+        child.onHostResult = { value in services.onHostResult?(value) }
+        child.onRunCompletion = { value in services.onRunCompletion?(value) }
+        child.onSessionInvalidated = { [weak self] value in
+            services.onSessionInvalidated?(value)
+            guard let self else { return }
+            let descendants = self.childCoordinators.values.filter { $0.parent == value }
+            for coordinator in descendants { Task { @MainActor in await coordinator.cancelAll() } }
+        }
+        // Existing opaque attachment authorization is delegated by the original owner.
+        // No global lookup or synthetic handle can cross into another conversation.
+        adapter?.sdkAttachmentResolver = { [weak self] handle in
+            guard let self else { throw HanlinHostError.staleContext }
+            try self.requireDataAccess(access, request: request, modelContext: modelContext)
+            guard self.contextGeneration == generation, self.activeUIRunID == request.uiRunID else {
+                throw HanlinHostError.staleContext
+            }
+            let bytes = try await AuthorizedAttachmentRegistry.shared.resolve(handle: handle,
+                chatID: request.conversationID.uuidString, requestID: request.uiRunID.uuidString)
+            try self.requireDataAccess(access, request: request, modelContext: modelContext)
+            guard self.contextGeneration == generation, self.activeUIRunID == request.uiRunID else {
+                throw HanlinHostError.staleContext
+            }
+            return bytes
+        }
+        return child
     }
 
     func receive(_ event: HanlinAgentEvent, uiRunID: UUID) throws {
@@ -598,6 +698,9 @@ final class HanlinAppAgentSessionOwner {
         guard activeUIRunID == uiRunID, let completion, completion.session == session?.identity else { throw HanlinHostError.staleContext }
         guard case .completed = completion.outcome else { throw HanlinHostError.cancelled }
         presentation?.producerStreamDrained(runID: completion.runID)
+        // Completed child sessions are durable in the original row; release only idle owners.
+        childSessions = childSessions.filter { $0.value.isRunning }
+        childCoordinators = childCoordinators.filter { !$0.value.runningDelegationIDs.isEmpty }
         activeUIRunID = nil; activeReference = nil
         activeUserOperation = nil
     }
@@ -617,7 +720,8 @@ final class HanlinAppAgentSessionOwner {
                 namespace: namespace, conversationID: conversationID, temporary: temporary)
         }
         let retiringSession = session
-        let ownsRetiringWriter = store === originalStore && retiringSession?.isRunning == true
+        let retiringChildren = Array(childSessions.values)
+        let ownsRetiringWriter = store === originalStore && (retiringSession?.isRunning == true || retiringChildren.contains(where: \.isRunning))
             && retiringSession?.identity.conversationID == conversationID
             && retiringSession?.identity.context.namespace == namespace
         cancel()
@@ -635,9 +739,10 @@ final class HanlinAppAgentSessionOwner {
             pendingInvalidation = Task { @MainActor [weak self] in
                 do { try await originalInvalidation.value }
                 catch {
-                    guard error as? HanlinHostError == .storeConflict,
+                    guard error as? HanlinHostError == .storeConflict || error as? HanlinHostError == .staleContext,
                           let self, self.store === originalStore, self.session == nil,
                           retiringSession.identity == retiredIdentity, !retiringSession.isRunning,
+                          retiringChildren.allSatisfy({ !$0.isRunning }),
                           originalStore.belongsTo(context: modelContext, conversation: conversation, temporary: temporary)
                     else { throw error }
                     guard try originalStore.canonicalHistorySnapshot() == cleared,
@@ -700,13 +805,21 @@ final class HanlinAppAgentSessionOwner {
     }
 
     private func enqueueInvalidation(_ originalSession: HanlinAgentSession?) {
-        guard let originalSession else { return }
+        let children = Array(childSessions.values)
+        let coordinators = Array(childCoordinators.values)
+        childSessions.removeAll(); childCoordinators.removeAll()
+        guard originalSession != nil || !children.isEmpty else { return }
         let previous = pendingInvalidation
         pendingInvalidation = Task { @MainActor in
             let previousResult = await previous?.result
             var failure: Error?
-            do { try await originalSession.invalidateAndDrain() }
-            catch { failure = error }
+            for coordinator in coordinators { await coordinator.cancelAll() }
+            for child in children {
+                do { try await child.invalidateAndDrain() }
+                catch { if failure == nil { failure = error } }
+            }
+            do { try await originalSession?.invalidateAndDrain() }
+            catch { if failure == nil { failure = error } }
             // An earlier failure must not skip cleanup of this actual Session.
             try previousResult?.get()
             if let failure { throw failure }

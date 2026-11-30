@@ -11,7 +11,7 @@ extension AssistantCapabilitySession {
                                    capabilityCatalog: [HanlinComposerCapabilityDescriptor]? = nil) async throws {
         try await prepareAgentProfile(using: prepared, catalog: catalog, store: store, capabilityCatalog: capabilityCatalog)
         guard !capabilityAttachments.isEmpty else { return }
-        try HanlinComposerCapabilities.validate(capabilityAttachments, catalog: capabilityCatalog)
+        try HanlinComposerCapabilities.validate(capabilityAttachments, catalog: capabilityCatalog ?? prepared.capabilityCatalog)
         var aliasesByAttachment: [UUID: [String]] = [:]
         for attachment in capabilityAttachments {
             if attachment.reference.kind == .skill {
@@ -32,33 +32,7 @@ extension AssistantCapabilitySession {
                 aliasesByAttachment[attachment.id] = hints
                 continue
             }
-            let names = HanlinComposerCapabilities.explicitNativeNames(in: [attachment])
-            let miniAppNames: Set<String>
-            if attachment.reference.kind == .miniApp && attachment.reference.capabilityID != "assistantTools",
-               let descriptor = HanlinMiniAppAssistantToolExports.descriptors()
-                    .first(where: { $0.reference == attachment.reference }) {
-                miniAppNames = Set(descriptor.actions.filter {
-                    attachment.actionID == nil || attachment.actionID == $0.id
-                }.map { HanlinMiniAppAssistantToolExports.toolName(
-                    installedPackageID: attachment.reference.sourceID,
-                    entrypointID: attachment.reference.capabilityID, actionID: $0.id) })
-            } else { miniAppNames = [] }
-            let aliases = prepared.authority.backendRoutes.compactMap { entry -> String? in
-                switch entry.backend {
-                case .native(_, let name):
-                    return names.contains(name) || miniAppNames.contains(name) ? entry.route.alias : nil
-                case .mcp(let serverID, let name):
-                    guard attachment.reference.kind == .mcp,
-                          serverID.uuidString.lowercased() == attachment.reference.sourceID.lowercased(),
-                          attachment.reference.capabilityID == "*" || attachment.reference.capabilityID == name else { return nil }
-                    return entry.route.alias
-                case .legacy(let name):
-                    return attachment.reference.kind == .tool
-                        && attachment.reference.sourceID == LegacyToolCanonicalAdapter.providerInstanceIDString
-                        && attachment.reference.capabilityID == name ? entry.route.alias : nil
-                default: return nil
-                }
-            }.sorted()
+            let aliases = resolvedAliases(for: attachment, using: prepared)
             guard !aliases.isEmpty else { throw HanlinComposerCapabilityError.unavailable(attachment.title) }
             aliasesByAttachment[attachment.id] = aliases
         }

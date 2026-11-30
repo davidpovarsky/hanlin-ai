@@ -2,6 +2,7 @@ import Foundation
 import CryptoKit
 import HanlinPlatformContracts
 import HanlinHostContracts
+import HanlinAgentCore
 
 /// Request-scoped capability session tracking dynamically exposed tools,
 /// loaded skills, and large tool result storage for a single assistant turn/run.
@@ -16,6 +17,11 @@ public final class AssistantCapabilitySession {
     public let capabilityAttachments: [HanlinCapabilityAttachment]
     public let resultStore: ToolResultStore
     public let agentProfile: HanlinAgentProfile?
+    /// Immutable projection of existing agent rows used by this request's tools.
+    let availableAgentProfiles: [HanlinAgentProfile]
+    let agentAncestorIDs: [UUID]
+    var boundToolScope: AssistantToolRequestScope?
+    var delegateAgents: (@MainActor ([HanlinAgentDelegationRequest]) async throws -> [HanlinAgentDelegationResult])?
     var profileAllowedToolAliases: Set<String>?
     var profileDirectToolAliases: Set<String> = []
     var profileComposerConfigurations: [String: HanlinJSONValue] = [:]
@@ -45,13 +51,17 @@ public final class AssistantCapabilitySession {
         resultStore: ToolResultStore? = nil,
         initialExposedAliases: Set<String> = [],
         capabilityAttachments: [HanlinCapabilityAttachment] = [],
-        agentProfile: HanlinAgentProfile? = nil
+        agentProfile: HanlinAgentProfile? = nil,
+        availableAgentProfiles: [HanlinAgentProfile] = [],
+        agentAncestorIDs: [UUID] = []
     ) {
         self.id = id
         self.chatID = chatID
         self.isTemporaryChat = isTemporaryChat
         self.capabilityAttachments = capabilityAttachments
         self.agentProfile = agentProfile
+        self.availableAgentProfiles = availableAgentProfiles
+        self.agentAncestorIDs = agentAncestorIDs
         let base = isTemporaryChat ? FileManager.default.temporaryDirectory
             : FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first ?? FileManager.default.temporaryDirectory
         let storageKey: String

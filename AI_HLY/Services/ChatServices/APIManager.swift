@@ -2525,14 +2525,19 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
            !modelInfo.agentCapabilities.supportsNativeToolCalling || !ifToolUse {
             throw HanlinComposerCapabilityError.toolsUnsupported
         }
+        let availableAgentProfiles = try capabilitySession?.availableAgentProfiles
+            ?? HanlinAgentAssistantToolExports.profiles(in: context)
         let session = capabilitySession ?? AssistantCapabilitySession(
             chatID: stableChatID,
             isTemporaryChat: assistantToolScope.isTemporaryChat,
             capabilityAttachments: assistantToolScope.capabilityAttachments,
-            agentProfile: frozenProfile
+            agentProfile: frozenProfile,
+            availableAgentProfiles: availableAgentProfiles
         )
         let agentToolScope = try HanlinComposerCapabilities.scope(assistantToolScope,
-            attachments: session.catalogAttachments)
+            attachments: session.catalogAttachments, catalog: HanlinComposerCapabilities.catalog()
+                + HanlinAgentAssistantToolExports.descriptors(profiles: availableAgentProfiles))
+        session.boundToolScope = agentToolScope
         guard session.capabilityAttachments == assistantToolScope.capabilityAttachments else {
             throw HanlinHostError.staleContext
         }
@@ -2783,7 +2788,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                                     context: context,
                                     continuation: continuation
                                 )
-                            }
+                            }, agentProfiles: session.availableAgentProfiles
                         )
 
                         if (AgentRuntimeUIAcceptanceProvider.isEnabled && !AgentRuntimeUIAcceptanceProvider.isSkillsEnabled) ||
@@ -4013,6 +4018,141 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         return parts
     }
 
+
+    private func performAgentDelegations(_ requests: [HanlinAgentDelegationRequest],
+                                         parent: HanlinAgentSession,
+                                         capabilitySession: AssistantCapabilitySession) async throws -> [HanlinAgentDelegationResult] {
+        let access = try requireDataAccess()
+        guard let original = agentSDKRequest, let dataModel else { throw HanlinHostError.staleContext }
+        let parentProfile = capabilitySession.agentProfile ?? HanlinAgentProfile(id: capabilitySession.id,
+            name: "Assistant", model: dataModel)
+        let authorizedToolAgents = Set(capabilitySession.availableAgentProfiles.filter { profile in
+            profile.toolExports.contains { action in
+                action.exposure != .disabled && capabilitySession.permitsToolAlias(
+                    HanlinAgentAssistantToolExports.toolName(profileID: profile.id, actionID: action.id))
+            }
+        }.map(\.id))
+        let coordinator = try agentSessionOwner.delegationCoordinator(parent: parent, profile: parentProfile,
+            authorizedToolAgentIDs: authorizedToolAgents, request: original, modelContext: context, access: access,
+            factory: { [weak self, weak parent, weak capabilitySession] request in
+                guard let self, let parent, let capabilitySession else { throw HanlinHostError.staleContext }
+                return try await self.makeDelegatedAgentSession(request, parent: parent,
+                    parentProfile: parentProfile, parentCapabilities: capabilitySession)
+            })
+        let bound = requests.map { request in
+            let configuration = parentProfile.children.first { $0.agentID == request.profile.id }
+            let instructions = configuration?.instructions ?? ""
+            return HanlinAgentDelegationRequest(id: request.id, profile: request.profile,
+                task: instructions.isEmpty ? request.task : instructions + "\n\n" + request.task,
+                role: request.role.isEmpty ? (configuration?.role ?? "") : request.role,
+                context: request.context, dependencies: request.dependencies,
+                ancestorAgentIDs: capabilitySession.agentAncestorIDs)
+        }
+        return try await coordinator.runTeam(bound)
+    }
+
+    private func makeDelegatedAgentSession(_ delegation: HanlinAgentDelegationRequest,
+                                           parent: HanlinAgentSession, parentProfile: HanlinAgentProfile,
+                                           parentCapabilities: AssistantCapabilitySession) async throws -> HanlinAgentSession {
+        let access = try requireDataAccess()
+        guard let original = agentSDKRequest else { throw HanlinHostError.staleContext }
+        let profile = delegation.profile
+        try profile.validate()
+        if let saved = parentCapabilities.availableAgentProfiles.first(where: { $0.id == profile.id }) {
+            guard saved == profile else { throw HanlinHostError.denied }
+            try HanlinAgentAssistantToolExports.requireCurrent(saved, context: context)
+        } else if parentProfile.children.contains(where: { $0.agentID == profile.id }) {
+            throw HanlinAgentProfileError.invalid("The configured child is no longer available.")
+        }
+        let matches = try context.fetch(FetchDescriptor<AllModels>()).filter {
+            $0.identity == "model" && $0.company == profile.model.provider
+                && restoreBaseModelName(from: $0.name ?? "") == profile.model.modelID
+        }
+        guard matches.count == 1, let model = matches.first, !model.isDeleted else {
+            throw HanlinAgentProfileError.invalid("The child's configured base model is unavailable or ambiguous.")
+        }
+        let manager = APIManager(context: context, chatEngineFactory: chatEngineFactory,
+            agentSessionOwner: agentSessionOwner, providerCredentials: providerCredentials)
+        // Reuse the immutable, still-current lease; creating another lease would revoke the parent.
+        try agentSessionOwner.requireDataAccess(access, request: original, modelContext: context)
+        manager.agentSDKRequest = original; manager.dataAccess = access; manager.dataModel = profile.model
+        let native = HanlinAppleModelCatalogAdapter.isNative(model)
+        let supportsTools = model.agentCapabilities.supportsNativeToolCalling && !native
+        if !supportsTools, profile.defaultToolExposure == .direct || profile.tools.contains(where: { $0.exposure == .direct }) {
+            throw HanlinComposerCapabilityError.toolsUnsupported
+        }
+
+        let configuration: HanlinChatModelConfiguration
+        let engine: HanlinAISDKAgentEngine
+        if native {
+            configuration = try HanlinAppleModelCatalogAdapter.configuration(for: model,
+                temperature: profile.runtime.temperature ?? HanlinChatGenerationDefaults.temperature)
+            engine = try HanlinAppleOnDeviceProvider.makeEngine(configuration: configuration)
+        } else {
+            let credential = try manager.credential(for: profile.model, namespace: access.namespace)
+            guard let provider = manager.getAPIConfiguration(for: profile.model.provider),
+                  let address = provider.requestURL, let endpoint = URL(string: address) else {
+                throw HanlinHostError.denied
+            }
+            let admission = try manager.makeProviderRequestAdmission(model: profile.model,
+                configuration: provider, credential: credential)
+            configuration = .init(modelID: profile.model.modelID, baseModelID: profile.model.modelID,
+                displayName: profile.name, company: profile.model.provider, apiType: provider.apiType.rawValue,
+                endpoint: endpoint, apiKey: credential,
+                temperature: profile.runtime.temperature ?? HanlinChatGenerationDefaults.temperature,
+                reasoningEffort: profile.runtime.reasoningEffort,
+                supportsToolUse: supportsTools, promptCachePolicy: model.promptCachePolicy)
+            let transport = manager.chatEngineFactory()
+            let fetch = await transport.makeAISDKFetch(requestAdmission: admission)
+            _ = try manager.requireDataAccess(expected: access)
+            engine = try HanlinAISDKAgentEngine(configuration: configuration, fetch: fetch)
+        }
+
+        let capabilities = AssistantCapabilitySession(id: delegation.id,
+            chatID: delegation.id.uuidString, isTemporaryChat: original.temporary, agentProfile: profile,
+            availableAgentProfiles: parentCapabilities.availableAgentProfiles,
+            agentAncestorIDs: parentCapabilities.agentAncestorIDs + [parentProfile.id])
+        let adapter: HanlinAISDKToolAdapter?
+        if supportsTools {
+            let catalog = HanlinComposerCapabilities.catalog()
+                + HanlinAgentAssistantToolExports.descriptors(profiles: capabilities.availableAgentProfiles)
+            let scope = try HanlinComposerCapabilities.scope(.init(chatID: original.conversationID,
+                mcpServerIDs: [], mcpGloballyEnabled: MCPRuntimeProvider.shared.configuration.isEnabled,
+                isTemporaryChat: original.temporary), attachments: capabilities.catalogAttachments, catalog: catalog)
+            capabilities.boundToolScope = scope
+            let legacy = LegacyToolCanonicalAdapter.sources(
+                memoryEnabled: manager.isMemoryEnabled() && profile.memoryScope != .off,
+                mapEnabled: manager.isMapEnabled(), calendarEnabled: manager.isCalendarEnabled(),
+                searchEnabled: manager.isSearchEnabled(), knowledgeEnabled: manager.isKnowledgeEnabled(),
+                codeEnabled: manager.isCodeEnabled(), healthEnabled: manager.isHealthEnabled(),
+                weatherEnabled: manager.isWeatherEnabled(), canvasEnabled: manager.isCanvasEnabled())
+            let prepared = try await AssistantToolBridge.prepare(scope: scope, legacySources: legacy,
+                legacyExecutor: { [manager] name, json, context in
+                    do { _ = try manager.requireDataAccess(expected: access) }
+                    catch { return .init(modelText: error.localizedDescription, outcome: .rejectedByAvailability) }
+                    return await manager.executeLegacyTool(name: name, argumentsJSON: json,
+                        context: context, continuation: nil)
+                }, agentProfiles: capabilities.availableAgentProfiles)
+            try await capabilities.prepareExplicitSelections(using: prepared)
+            adapter = HanlinAISDKToolAdapter(session: capabilities, preparedTools: prepared, modelContext: context,
+                currentLanguage: Locale.current.identifier,
+                progressSummaryRequired: model.agentCapabilities.supportsProgressSummaryField,
+                supportsReportProgress: model.agentCapabilities.supportsReportProgressTool,
+                callbacks: .init(), reportProgressController: ReportProgressController())
+        } else { adapter = nil }
+        let child = try await agentSessionOwner.makeDelegatedSession(parent: parent, request: original,
+            modelContext: context, access: access, engine: engine, adapter: adapter)
+        let previousCompletion = child.onRunCompletion
+        child.onRunCompletion = { [manager] completion in
+            withExtendedLifetime(manager) { previousCompletion?(completion) }
+        }
+        capabilities.delegateAgents = { [manager, weak child, weak capabilities] requests in
+            guard let child, let capabilities else { throw HanlinHostError.staleContext }
+            return try await manager.performAgentDelegations(requests, parent: child, capabilitySession: capabilities)
+        }
+        return child
+    }
+
     private func processSDKAgentEngine(
         runID: UUID,
         formattedMessages: [[String: Any]],
@@ -4085,6 +4225,11 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
 
         guard let originalRequest = agentSDKRequest, originalRequest.uiRunID == runID else {
             throw HanlinAISDKError.invalidConversation("The original response row and conversation must be bound before starting the SDK session.")
+        }
+        session.delegateAgents = { [weak self, weak session] requests in
+            guard let self, let session else { throw HanlinHostError.staleContext }
+            let parent = try self.agentSessionOwner.delegationParent(uiRunID: runID)
+            return try await self.performAgentDelegations(requests, parent: parent, capabilitySession: session)
         }
         let sessionConfiguration = agentSessionOwner.configurationForPresentation(chatConfig)
         let turnTransport: HanlinAISDKTurnTransport?

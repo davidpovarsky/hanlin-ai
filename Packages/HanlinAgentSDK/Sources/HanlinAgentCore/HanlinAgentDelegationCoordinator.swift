@@ -47,6 +47,7 @@ public final class HanlinAgentDelegationCoordinator {
     public let parentProfile: HanlinAgentProfile
     public var onEvent: (@MainActor @Sendable (HanlinAgentDelegationEvent) -> Void)?
     private let factory: SessionFactory
+    private let authorizedToolAgentIDs: Set<UUID>
     @MainActor private final class DeadlineState { var expired = false }
     private var tasks: [UUID: Task<HanlinAgentDelegationResult, Never>] = [:]
     private var sessions: [UUID: HanlinAgentSession] = [:]
@@ -55,8 +56,9 @@ public final class HanlinAgentDelegationCoordinator {
     public private(set) var results: [UUID: HanlinAgentDelegationResult] = [:]
 
     public init(parent: HanlinHostSession, parentRunID: UUID, parentProfile: HanlinAgentProfile,
-                factory: @escaping SessionFactory) {
+                authorizedToolAgentIDs: Set<UUID> = [], factory: @escaping SessionFactory) {
         self.parent = parent; self.parentRunID = parentRunID; self.parentProfile = parentProfile; self.factory = factory
+        self.authorizedToolAgentIDs = authorizedToolAgentIDs
     }
 
     public var runningDelegationIDs: Set<UUID> { Set(tasks.keys) }
@@ -145,12 +147,15 @@ public final class HanlinAgentDelegationCoordinator {
             throw HanlinAgentProfileError.invalid("Delegation needs a task and cannot contain an agent cycle.")
         }
         let configured = parentProfile.children.first { $0.agentID == request.profile.id }
-        guard configured != nil || parentProfile.runtime.allowsDynamicChildren else {
+        guard configured != nil || authorizedToolAgentIDs.contains(request.profile.id) || parentProfile.runtime.allowsDynamicChildren else {
             throw HanlinAgentProfileError.invalid("This child is not configured and dynamic children are disabled.")
         }
         if let revision = configured?.revision, revision != request.profile.revision {
             throw HanlinAgentProfileError.missingRevision(revision)
         }
+        // A host-resolved saved child has its own user-authored permissions. A dynamically
+        // generated profile cannot expand its parent's tool or free-API authority.
+        if configured != nil || authorizedToolAgentIDs.contains(request.profile.id) { return }
         guard parentProfile.freeAPIAccess || !request.profile.freeAPIAccess else { throw HanlinHostError.denied }
         if let operations = parentProfile.appleOperationIDs, request.profile.freeAPIAccess {
             guard let childOperations = request.profile.appleOperationIDs,

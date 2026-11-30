@@ -29,7 +29,7 @@ extension AssistantCapabilitySession {
         guard let agentProfile else { return }
         try agentProfile.validate()
         let enabled = agentProfile.tools.filter { $0.exposure != .disabled }.map(\.attachment)
-        try HanlinComposerCapabilities.validate(enabled, catalog: capabilityCatalog)
+        try HanlinComposerCapabilities.validate(enabled, catalog: capabilityCatalog ?? prepared.capabilityCatalog)
         var policies = Dictionary(uniqueKeysWithValues: prepared.authority.schemasByAlias.keys.map {
             ($0, agentProfile.defaultToolExposure)
         })

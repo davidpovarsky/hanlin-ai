@@ -163,11 +163,14 @@ final class HanlinAISDKToolAdapter {
 
     func refreshPreparedTools() async {
         let chatUUID = session.chatID.flatMap(UUID.init(uuidString:))
-        let originalScope = await MCPRuntimeProvider.shared.requestScope(
-            chatID: chatUUID,
-            temporary: session.isTemporaryChat
-        )
-        guard let scope = try? HanlinComposerCapabilities.scope(originalScope, attachments: session.catalogAttachments) else { return }
+        let originalScope: AssistantToolRequestScope
+        if let bound = session.boundToolScope { originalScope = bound }
+        else {
+            originalScope = await MCPRuntimeProvider.shared.requestScope(
+                chatID: chatUUID, temporary: session.isTemporaryChat)
+        }
+        guard let scope = try? HanlinComposerCapabilities.scope(originalScope, attachments: session.catalogAttachments,
+            catalog: preparedTools.capabilityCatalog) else { return }
         if let refreshed = try? await preparedTools.refreshingMCPTools(scope: scope) {
             self.preparedTools = refreshed
             session.syncMCPTools(activeMCPAliases: refreshed.mcpAliases)

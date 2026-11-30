@@ -48,6 +48,10 @@ class ChatRecords {
     var canvas: CanvasData? = nil     // 画布信息
     /// Canonical SDK metadata/parts in this existing conversation row. Nil preserves legacy rows.
     var agentSDKRecordData: Data? = nil
+    /// Independent child transcripts share this original row without becoming user conversations.
+    var agentChildSDKRecordsData: Data? = nil
+    /// Clearing history revokes even children that have not made their first CAS write.
+    var agentChildStorageGeneration: UUID? = nil
     @Relationship(deleteRule: .cascade)
     var messages: [ChatMessages]?
     

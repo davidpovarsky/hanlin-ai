@@ -171,8 +171,26 @@ public struct HanlinAgentProfile: Codable, Hashable, Sendable, Identifiable {
             throw HanlinAgentProfileError.invalid("Configured execution limits must be positive and finite.")
         }
         guard Set(toolExports.map(\.id)).count == toolExports.count,
-              toolExports.allSatisfy({ !$0.id.isEmpty && !$0.title.isEmpty }) else {
+              toolExports.allSatisfy({
+                  !$0.id.isEmpty && $0.id == $0.id.trimmingCharacters(in: .whitespacesAndNewlines)
+                    && $0.id.rangeOfCharacter(from: .controlCharacters) == nil
+                    && !$0.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+              }) else {
             throw HanlinAgentProfileError.invalid("Exported agent actions need unique IDs and titles.")
+        }
+        for action in toolExports {
+            guard case .object = action.inputSchema else {
+                throw HanlinAgentProfileError.invalid("An exported action requires an input JSON Schema object.")
+            }
+            if let output = action.outputSchema { try Self.validateSchemaRoot(output) }
+        }
+        if let schema = runtime.responseSchema { try Self.validateSchemaRoot(schema) }
+    }
+
+    private static func validateSchemaRoot(_ schema: HanlinJSONValue) throws {
+        switch schema {
+        case .object, .bool: break
+        default: throw HanlinAgentProfileError.invalid("A JSON Schema must be an object or a boolean schema.")
         }
     }
 

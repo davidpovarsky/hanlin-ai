@@ -29,6 +29,8 @@ final class HanlinAppHostIntegration: HanlinHostIntegration, HanlinHostAgentProf
     private var catalogCache: CatalogCache?
     private var executions: [HanlinToolInvocationID: Task<HanlinAISDKToolExecutionOutput, Error>] = [:]
 
+    var permitsSplit: Bool { !store.isChild }
+
     init(identity: HanlinHostSession, store: HanlinAppConversationStore,
          isCurrent: @escaping @MainActor @Sendable () -> Bool) {
         self.identity = identity; self.store = store; self.isCurrent = isCurrent
@@ -103,7 +105,11 @@ final class HanlinAppHostIntegration: HanlinHostIntegration, HanlinHostAgentProf
 
     func prepareAgentProfile(_ profile: HanlinAgentProfile, session: HanlinHostSession) async throws -> HanlinAgentToolScope {
         _ = try await context(for: session)
-        guard let toolAdapter, toolAdapter.session.agentProfile == profile else { throw HanlinHostError.staleContext }
+        guard let toolAdapter else {
+            let available = try await catalog(for: identity.context)
+            return try HanlinAgentToolScope(profile: profile, catalog: available)
+        }
+        guard toolAdapter.session.agentProfile == profile else { throw HanlinHostError.staleContext }
         try await toolAdapter.session.prepareExplicitSelections(using: toolAdapter.preparedTools,
             catalog: toolAdapter.catalog, store: toolAdapter.skillStore)
         let current = try await catalog(for: session.context)

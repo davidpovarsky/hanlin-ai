@@ -89,7 +89,7 @@ public final class HanlinAgentSession {
         try agentProfile?.validate()
         return try await HanlinAgentProfileContext.$current.withValue(agentProfile) {
             try await startStream(messages: messages, systemPrompt: systemPrompt, modelReference: modelReference,
-                                  maxSteps: maxSteps, interactionOrigin: nil, structuredResponse: structuredResponse,
+                                  maxSteps: maxSteps ?? agentProfile?.runtime.maxSteps, interactionOrigin: nil, structuredResponse: structuredResponse,
                                   presentationReference: presentationReference, transport: transport, lineage: lineage)
         }
     }
@@ -174,6 +174,7 @@ public final class HanlinAgentSession {
                     }
                 },
                 structuredResponse: structuredResponse,
+                responseSchema: try HanlinAgentProfileContext.current?.runtime.responseSchema?.canonicalJSONData(),
                 requestApproval: { [weak self] request in
                     guard let self else { throw HanlinHostError.cancelled }
                     try await self.requireCurrent(run: run)
@@ -448,7 +449,8 @@ public final class HanlinAgentSession {
                                     systemPrompt: String? = nil,
                                     structuredResponse: HanlinNativeStructuredResponse? = nil,
                                     presentationReference: String? = nil,
-                                    transport: HanlinAISDKTurnTransport? = nil) async throws -> AsyncThrowingStream<HanlinAgentEvent, Error> {
+                                    transport: HanlinAISDKTurnTransport? = nil,
+                                    agentProfile: HanlinAgentProfile? = nil) async throws -> AsyncThrowingStream<HanlinAgentEvent, Error> {
         guard let source = interactions else { throw HanlinHostError.unsupportedProviderCapability }
         guard interactionRequests.insert(request.requestID).inserted else { throw HanlinHostError.duplicateInvocation }
         try await requireInteraction(request.origin)
@@ -457,9 +459,13 @@ public final class HanlinAgentSession {
         let prepared = try await source.prepareInteraction(request)
         try await requireInteraction(request.origin)
         guard !prepared.userMessage.isEmpty, prepared.userMessage.utf8.count <= 1_048_576 else { throw HanlinHostError.invalidArguments }
-        return try await startStream(messages: messages + [.init(role: .user, text: prepared.userMessage)], systemPrompt: systemPrompt,
-            modelReference: modelReference, maxSteps: maxSteps, interactionOrigin: request.origin,
-            structuredResponse: structuredResponse, presentationReference: presentationReference, transport: transport)
+        let profile = agentProfile ?? profileSnapshots[request.origin.runID]
+        try profile?.validate()
+        return try await HanlinAgentProfileContext.$current.withValue(profile) {
+            try await startStream(messages: messages + [.init(role: .user, text: prepared.userMessage)], systemPrompt: systemPrompt,
+                modelReference: modelReference, maxSteps: maxSteps ?? profile?.runtime.maxSteps, interactionOrigin: request.origin,
+                structuredResponse: structuredResponse, presentationReference: presentationReference, transport: transport)
+        }
     }
 
     /// Associates one bounded opaque host reference with an ACTUAL pending call before an

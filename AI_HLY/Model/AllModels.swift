@@ -9,6 +9,7 @@ import HanlinLocalization
 import Foundation
 import HanlinChatCore
 import HanlinHostContracts
+import HanlinAgentCore
 import SwiftData
 
 @Model
@@ -164,7 +165,7 @@ extension AllModels {
 
     func setAgentProfile(_ profile: HanlinAgentProfile) throws {
         guard identity == "agent", profile.id == id else { throw HanlinAgentProfileError.identityMismatch }
-        try profile.validate()
+        try HanlinAgentProfileExecutionValidation.validate(profile)
         let current = agentProfileJSON == nil && modelContext == nil ? nil : try agentProfileSnapshot()
         if let current, profile.revision != current.revision { throw HanlinAgentProfileError.revisionConflict }
         var updated = profile

@@ -4,7 +4,11 @@ import HanlinHostContracts
 import HanlinPlatformContracts
 
 extension HanlinAppHostIntegration {
-    var supportsSplit: Bool { toolAdapter != nil && identity.context.namespace.workspace == "swiftdata" }
+    var supportsSplit: Bool {
+        guard permitsSplit, let toolAdapter, identity.context.namespace.workspace == "swiftdata" else { return false }
+        return toolAdapter.session.agentProfile?.exposure(for: .init(kind: .tool, sourceID: "hanlin.host",
+            capabilityID: Self.splitAlias)) != .disabled
+    }
     static let splitAlias = "open_mini_app"
     static let splitSchema = Data(#"{"type":"object","properties":{"target":{"type":"string","enum":["hanlin.demo.swift-parity"]},"action":{"type":"string","enum":["share.value"]},"payload":{}},"required":["target","action","payload"],"additionalProperties":false}"#.utf8)
 

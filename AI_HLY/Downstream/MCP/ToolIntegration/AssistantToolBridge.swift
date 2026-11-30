@@ -230,15 +230,21 @@ enum AssistantToolBridge {
     let authority: HanlinCanonicalToolAuthority
     let executors: Executors
     let legacySources: [HanlinCanonicalToolAuthority.LegacySource]
+    let agentProfiles: [HanlinAgentProfile]
+    var capabilityCatalog: [HanlinComposerCapabilityDescriptor] {
+      HanlinComposerCapabilities.catalog() + HanlinAgentAssistantToolExports.descriptors(profiles: agentProfiles)
+    }
 
     init(
       authority: HanlinCanonicalToolAuthority,
       executors: Executors = .live,
-      legacySources: [HanlinCanonicalToolAuthority.LegacySource] = []
+      legacySources: [HanlinCanonicalToolAuthority.LegacySource] = [],
+      agentProfiles: [HanlinAgentProfile] = []
     ) {
       self.authority = authority
       self.executors = executors
       self.legacySources = legacySources
+      self.agentProfiles = agentProfiles
     }
 
     var mcpAliases: [String] {
@@ -249,10 +255,11 @@ enum AssistantToolBridge {
       scope: AssistantToolRequestScope,
       scriptingRegistry: HanlinScriptingProviderRegistry = .shared
     ) async throws -> PreparedTools {
-      try HanlinComposerCapabilities.validate(scope.capabilityAttachments)
+      try HanlinComposerCapabilities.validate(scope.capabilityAttachments, catalog: capabilityCatalog)
       var nativeSources = try NativeToolBridge.canonicalSourcesForRequest(
         explicitToolNames: HanlinComposerCapabilities.explicitNativeNames(in: scope.capabilityAttachments))
       nativeSources += AssistantToolBridge.miniAppSources(HanlinMiniAppAssistantToolExports.tools(attachments: scope.capabilityAttachments))
+      nativeSources += AssistantToolBridge.miniAppSources(try HanlinAgentAssistantToolExports.tools(profiles: agentProfiles))
       let mcpTools = await MCPToolBridge.resolveDescriptors(scope: scope)
       let scriptSources = try HanlinScriptCanonicalAdapter.project(
         await scriptingRegistry.snapshots()
@@ -265,7 +272,7 @@ enum AssistantToolBridge {
           legacySources: legacySources
         ),
         executors: executors,
-        legacySources: legacySources
+        legacySources: legacySources, agentProfiles: agentProfiles
       )
     }
 
@@ -452,16 +459,19 @@ enum AssistantToolBridge {
     scope: AssistantToolRequestScope,
     legacySources: [HanlinCanonicalToolAuthority.LegacySource] = [],
     legacyExecutor: (@MainActor (String, String, NativeToolExecutionContext) async -> NativeToolResult)? = nil,
-    scriptingRegistry: HanlinScriptingProviderRegistry = .shared
+    scriptingRegistry: HanlinScriptingProviderRegistry = .shared,
+    agentProfiles: [HanlinAgentProfile] = []
   ) async throws -> PreparedTools {
     do {
-      try HanlinComposerCapabilities.validate(scope.capabilityAttachments)
+      try HanlinComposerCapabilities.validate(scope.capabilityAttachments,
+        catalog: HanlinComposerCapabilities.catalog() + HanlinAgentAssistantToolExports.descriptors(profiles: agentProfiles))
       let explicitNames = HanlinComposerCapabilities.explicitNativeNames(in: scope.capabilityAttachments)
       var selectedLegacySources = legacySources
       let existingLegacyIDs = Set(legacySources.map { $0.descriptor.logicalID })
       selectedLegacySources += HanlinComposerCapabilities.explicitLegacySources(in: scope.capabilityAttachments)
         .filter { !existingLegacyIDs.contains($0.descriptor.logicalID) }
       let miniAppTools = HanlinMiniAppAssistantToolExports.tools(attachments: scope.capabilityAttachments)
+        + (try HanlinAgentAssistantToolExports.tools(profiles: agentProfiles))
       var nativeSources = try NativeToolBridge.canonicalSourcesForRequest(explicitToolNames: explicitNames)
       nativeSources += miniAppSources(miniAppTools)
       let mcpTools = await MCPToolBridge.resolveDescriptors(scope: scope)
@@ -482,7 +492,7 @@ enum AssistantToolBridge {
           legacySources: selectedLegacySources
         ),
         executors: executors,
-        legacySources: selectedLegacySources
+        legacySources: selectedLegacySources, agentProfiles: agentProfiles
       )
     } catch {
       NativeToolTraceLogger.shared.log(
