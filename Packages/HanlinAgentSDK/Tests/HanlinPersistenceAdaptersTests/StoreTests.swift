@@ -17,7 +17,7 @@ import Testing
         // Keep the established checkpoint fixture location. StoreSystemPathTests also
         // exercises new and existing stores through Darwin system aliases.
         let fixtureRoot = ProcessInfo.processInfo.environment["RUNNER_TEMP"].map { URL(filePath: $0) }
-            ?? FileManager.default.homeDirectoryForCurrentUser
+            ?? URL(fileURLWithPath: NSHomeDirectory(), isDirectory: true)
         let directory = fixtureRoot
             .appending(path: "HanlinStoreTest-" + UUID().uuidString)
         #if os(macOS)
