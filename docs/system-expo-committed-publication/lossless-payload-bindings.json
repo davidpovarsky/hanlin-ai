@@ -1,0 +1,58 @@
+[
+  {
+    "path": "source.patch.gz",
+    "rawBytes": 8787,
+    "rawSHA256": "daf489fb7fcbf330c31708bbfb9d3872803c0f5a393b3c64298eb6dddeaac6f3",
+    "gzipBytes": 2066,
+    "gzipSHA256": "632a2d841173dec6dfc497bb278463021455a329326950bb3de1c8ecd2de10e8",
+    "losslessRoundtripVerified": true
+  },
+  {
+    "path": "portable-stdout.log.gz",
+    "rawBytes": 0,
+    "rawSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gzipBytes": 20,
+    "gzipSHA256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+    "losslessRoundtripVerified": true
+  },
+  {
+    "path": "portable-stderr.log.gz",
+    "rawBytes": 7533,
+    "rawSHA256": "3ffb369d71fec0e77c7f22eef2b9a8a5849fd67d4c603015bf46bdac19655db6",
+    "gzipBytes": 1303,
+    "gzipSHA256": "0a7927bc613d0f191e1f49994d5134f073856f61a8598f37be9ca677e6bc964e",
+    "losslessRoundtripVerified": true
+  },
+  {
+    "path": "portable-identities.json.gz",
+    "rawBytes": 29320,
+    "rawSHA256": "65686619160de3a5c8b9da86581f8fe5e8b9c87afc26a2c19fe63a0dc15e25d0",
+    "gzipBytes": 1925,
+    "gzipSHA256": "d38ad2d0f9ed59e79f120ddeb3f88473af4768cbd67c88fdd015b057b76a0b63",
+    "losslessRoundtripVerified": true
+  },
+  {
+    "path": "portable-inputs-before.json.gz",
+    "rawBytes": 23715,
+    "rawSHA256": "ca6c77ae05c6027569db34bebc80d51703dea0427e501a29fc953716926814d4",
+    "gzipBytes": 5512,
+    "gzipSHA256": "eec65aedc70ce6af1f9852f2670527e5ab67ef81d72d3146adedaceb0fa265ec",
+    "losslessRoundtripVerified": true
+  },
+  {
+    "path": "portable-inputs-after.json.gz",
+    "rawBytes": 23715,
+    "rawSHA256": "ca6c77ae05c6027569db34bebc80d51703dea0427e501a29fc953716926814d4",
+    "gzipBytes": 5512,
+    "gzipSHA256": "eec65aedc70ce6af1f9852f2670527e5ab67ef81d72d3146adedaceb0fa265ec",
+    "losslessRoundtripVerified": true
+  },
+  {
+    "path": "portable-controller.py.gz",
+    "rawBytes": 7705,
+    "rawSHA256": "26e83b3c7e23d231d01aa9cf1bdf2657b594fbf92740f0beb456b803cf412b59",
+    "gzipBytes": 3189,
+    "gzipSHA256": "0ea301fd90b0cb8d9fbed172f66bce105b369f022738827693bd3df84c239b1b",
+    "losslessRoundtripVerified": true
+  }
+]

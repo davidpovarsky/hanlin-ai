@@ -1,0 +1,52 @@
+{
+  "status": "CURRENT_ORIGINAL_CONSUMER_PASS_FRESH_HOST188",
+  "source": "6b5a334522e4229919667ad505edf2f537334fdf",
+  "receiptSHA256": "f2b8100cd7c02a6f582f217ec8193f2c276fabfba8dce4fbaa0c4f108ff2a312",
+  "sourceHasOnlyOriginalGeneratedDocumentDelta": true,
+  "currentSDKInputSHA256": "ed2b67c24aaab14bb6d43fe61d6f7243c595de6ccde39c093632aa93b6e599ff",
+  "preparedSDKManifestSHA256": "8aa3ac1e713f82bc99c0f81c91adbc9846f840261102c7c3cfb81ee8de2a8fed",
+  "sdkManifestFiles": 25706,
+  "sdkSourceInputs": 396,
+  "rawHostSummary": {
+    "tests": 188,
+    "suites": 0,
+    "pass": 188,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "actualPassRows": 188,
+  "hostArchive": {
+    "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/AI_HLY/RuntimeHostResources.zip",
+    "canonicalPath": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/runtime-host/RuntimeHostResources.zip",
+    "bytes": 81905771,
+    "sha256": "4b5a9ae1adfc2ebd3924e11f37021c84cad657c2b3b02bb162063a8231bc57b1"
+  },
+  "wholeHostPayloadFiles": 28810,
+  "wholeHostExpandedBytes": 357229441,
+  "wholeHostPayloadIndexRawSHA256": "f4f78e8a3ba92c87d0d630e7648ce8040b47c2fd149ce4a4314bec1551385345",
+  "wholeHostPayloadIndexSHA256": "6a337049c70edf0b7044188e27374689b3e6ef261386ae30515ed6db0382f5ca",
+  "originalArchive": {
+    "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/retained-runtime-bundles/full-icu-495347df/hanlin-runtime-c314b28a5a15c7c48fa9ad492e29e4fef3c8b4e235e6b7cd52703f458c86af95.zip",
+    "sha256": "74140310a4d93cddadff96cc4798b5539479a1830c3efd6d85ac7b7ad720ac8c",
+    "bytes": 177484052,
+    "producerRun": 46130310047,
+    "producerSource": "d4d1b5e14e9f418e33878539b4e64642896dd3b2"
+  },
+  "preparedNode": {
+    "Vendor/NodeMobile/NodeMobile.xcframework/ios-arm64/NodeMobile.framework/NodeMobile": {
+      "bytes": 99526400,
+      "sha256": "ef6d5474b4cabeb359a1a3167a2eadc2218601ea0615e5f77856c28b784a0235"
+    },
+    "Vendor/NodeMobile/NodeMobile.xcframework/ios-arm64-simulator/NodeMobile.framework/NodeMobile": {
+      "bytes": 99995904,
+      "sha256": "353324c68fe2dc42053477277fdc4cc48147a381b8b507f041e64f1201b293f0"
+    }
+  },
+  "nativeAppBuilds": 0,
+  "simulatorTests": 0,
+  "oldF45Unchanged": true,
+  "freeAfterPreparation": 12102647808,
+  "finishedAt": "2026-11-28T15:54:43.077504+00:00"
+}

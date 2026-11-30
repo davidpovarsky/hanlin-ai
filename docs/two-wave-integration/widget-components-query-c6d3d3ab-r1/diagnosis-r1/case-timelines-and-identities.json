@@ -1,0 +1,868 @@
+{
+  "layout": {
+    "runID": 46171815868,
+    "sourceSHA": "cb31dc2ad8c08569e32a1e8267974031763b5ef8",
+    "test": "HanlinEntrypointSystemSurfaceUITests/testMiniAppsMediumWidgetNativeControlsStayVisibleAcrossStateAndRotation()",
+    "device": {
+      "architecture": "arm64",
+      "deviceId": "D132576E-2758-4280-A9D7-C93B4EE89C6B",
+      "deviceName": "HanlinPaired-46171815868",
+      "modelName": "iPad mini (A20 Pro)",
+      "osBuildNumber": "24B8117",
+      "osVersion": "27.2",
+      "platform": "iOS Simulator"
+    },
+    "summary": {
+      "devicesAndConfigurations": [
+        {
+          "device": {
+            "architecture": "arm64",
+            "deviceId": "D132576E-2758-4280-A9D7-C93B4EE89C6B",
+            "deviceName": "HanlinPaired-46171815868",
+            "modelName": "iPad mini (A20 Pro)",
+            "osBuildNumber": "24B8117",
+            "osVersion": "27.2",
+            "platform": "iOS Simulator"
+          },
+          "expectedFailures": 0,
+          "failedTests": 1,
+          "passedTests": 0,
+          "skippedTests": 0,
+          "testPlanConfiguration": {
+            "configurationId": "1",
+            "configurationName": "Test Scheme Action"
+          }
+        }
+      ],
+      "environmentDescription": "AI_HLY \u00b7 Built with macOS 27.0.1",
+      "expectedFailures": 0,
+      "failedTests": 1,
+      "finishTime": 1795897155.3,
+      "passedTests": 0,
+      "result": "Failed",
+      "runtimeWarnings": [],
+      "skippedTests": 0,
+      "startTime": 1795896464.831,
+      "statistics": [],
+      "testFailures": [
+        {
+          "failureText": "Test exceeded execution time allowance of 7 minutes",
+          "targetName": "AI_HLYUITests",
+          "testIdentifier": 1,
+          "testIdentifierString": "HanlinEntrypointSystemSurfaceUITests/testMiniAppsMediumWidgetNativeControlsStayVisibleAcrossStateAndRotation()",
+          "testIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests/testMiniAppsMediumWidgetNativeControlsStayVisibleAcrossStateAndRotation",
+          "testName": "testMiniAppsMediumWidgetNativeControlsStayVisibleAcrossStateAndRotation()"
+        }
+      ],
+      "title": "Test - AI_HLY",
+      "topInsights": [],
+      "totalTestCount": 1
+    },
+    "summaryAuthority": {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-cb31-layout-components-terminal-r1/selected-core-r1/layout/artifact-selected-members/paired-product/test-summary.json",
+      "bytes": 1589,
+      "sha256": "5ff921a8f63eaff829c8876c690c03df05a022c3afe1e8a497971ef2317eff5d"
+    },
+    "startLines": [
+      121
+    ],
+    "allowanceLines": [
+      2089
+    ],
+    "rawLog": {
+      "case": "layout",
+      "runID": 46171815868,
+      "artifactID": 15279970546,
+      "member": "app-split-evidence/paired-product/paired-tests.log",
+      "retained": {
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-cb31-layout-components-terminal-r1/selected-core-r1/layout/artifact-selected-members/paired-product/paired-tests.log.gz",
+        "bytes": 24441,
+        "sha256": "938ef91efdad23b9bb8fa21214e49fed3018325fbf3ae4363ac226b5ac52e73e"
+      },
+      "rawBytes": 443303,
+      "rawSHA256": "f3b68e2a179f855cec0676d8ae2b8e3f6282313cf68f68e45a349a3a97e0e67a",
+      "crc32": "9b0d0370",
+      "crcVerified": true
+    },
+    "selectedNativeEvents": [
+      {
+        "line": 138,
+        "text": "    t =     4.88s Added attachment named 'widget-family-orientation-preparation'"
+      },
+      {
+        "line": 152,
+        "text": "    t =    44.47s Tap \"hanlin-apps-add\" Button"
+      },
+      {
+        "line": 162,
+        "text": "    t =    50.22s Tap \"hanlin-import-script-package\" Button"
+      },
+      {
+        "line": 179,
+        "text": "    t =    56.37s Tap \"Hanlin-Expo-Widget-Interactive-Matrix\" Button"
+      },
+      {
+        "line": 192,
+        "text": "    t =    72.29s Added attachment named 'widget-import-preview-accessibility'"
+      },
+      {
+        "line": 193,
+        "text": "    t =    72.70s Added attachment named 'widget-import-preview'"
+      },
+      {
+        "line": 202,
+        "text": "    t =    81.49s Tap \"hanlin-package-install\" Button"
+      },
+      {
+        "line": 216,
+        "text": "    t =    90.55s Tap \"hanlin-package-import-done\" Button"
+      },
+      {
+        "line": 230,
+        "text": "    t =    98.23s Tap \"hanlin-package-card-Interactive Widget Matrix\" Button"
+      },
+      {
+        "line": 253,
+        "text": "    t =   110.54s Tap \"hanlin-widget-instance-name\" TextField"
+      },
+      {
+        "line": 274,
+        "text": "    t =   163.85s Tap \"hanlin-widget-create-instance\" Button"
+      },
+      {
+        "line": 286,
+        "text": "    t =   170.90s Added attachment named 'widget-layout-instance-created-accessibility'"
+      },
+      {
+        "line": 287,
+        "text": "    t =   171.27s Added attachment named 'widget-layout-instance-created'"
+      },
+      {
+        "line": 324,
+        "text": "    t =   186.17s Added attachment named 'widget-family-before-placement-accessibility'"
+      },
+      {
+        "line": 325,
+        "text": "    t =   186.55s Added attachment named 'widget-family-before-placement'"
+      },
+      {
+        "line": 349,
+        "text": "    t =   188.78s Press \"Home screen icons\" Other[0.50, 0.60] for 1.2 seconds"
+      },
+      {
+        "line": 385,
+        "text": "    t =   194.70s Tap \"Edit\" Button"
+      },
+      {
+        "line": 396,
+        "text": "    t =   199.94s Tap \"Add Widget\" Button"
+      },
+      {
+        "line": 405,
+        "text": "    t =   203.92s Tap \"Search Widgets\" SearchField"
+      },
+      {
+        "line": 423,
+        "text": "    t =   209.97s Tap \"Hanlin MiniApps\" Cell"
+      },
+      {
+        "line": 491,
+        "text": "    t =   237.84s Added attachment named 'widget-family-gallery-0-accessibility'"
+      },
+      {
+        "line": 492,
+        "text": "    t =   238.37s Added attachment named 'widget-family-gallery-0'"
+      },
+      {
+        "line": 561,
+        "text": "    t =   257.10s Added attachment named 'widget-family-gallery-1-accessibility'"
+      },
+      {
+        "line": 562,
+        "text": "    t =   257.53s Added attachment named 'widget-family-gallery-1'"
+      },
+      {
+        "line": 606,
+        "text": "    t =   290.20s Tap \" Add Widget\" Button"
+      },
+      {
+        "line": 616,
+        "text": "    t =   294.01s Tap \"Done\" Button"
+      },
+      {
+        "line": 639,
+        "text": "    t =   298.68s Added attachment named 'widget-layout-new-placeholder-accessibility'"
+      },
+      {
+        "line": 640,
+        "text": "    t =   299.05s Added attachment named 'widget-layout-new-placeholder'"
+      },
+      {
+        "line": 641,
+        "text": "    t =   299.07s Press \"Choose a widget instance\" StaticText for 1.5 seconds"
+      },
+      {
+        "line": 653,
+        "text": "    t =   302.77s Tap \"com.apple.springboardhome.application-shortcut-item.configure-widget\" Button"
+      },
+      {
+        "line": 922,
+        "text": "    t =   325.25s Tap \"Choose\" Button"
+      },
+      {
+        "line": 1004,
+        "text": "    t =   330.92s Tap \"Interactive Widget Matrix \u00b7 expo \u00b7 Layout-systemMedium-0940bc0a-145f-4af8-b22d-64c69ce1e888\" StaticText"
+      },
+      {
+        "line": 2089,
+        "text": "Test Case '-[AI_HLYUITests.HanlinEntrypointSystemSurfaceUITests testMiniAppsMediumWidgetNativeControlsStayVisibleAcrossStateAndRotation]' exceeded execution time allowance of 7 minutes. The test may have hung; check Xcode's test report for additional diagnostics. If the test requires additional time, use -[XCTestCase executionTimeAllowance] or one of xcodebuild's command-line overrides."
+      },
+      {
+        "line": 3943,
+        "text": "    t =   531.35s Press Other at {{138.5, 125.5}, {199.0, 99.2}} for 1.5 seconds"
+      },
+      {
+        "line": 3962,
+        "text": "    t =   534.48s Tap \"com.apple.springboardhome.application-shortcut-item.configure-widget\" Button"
+      },
+      {
+        "line": 4040,
+        "text": "    t =   541.67s Added attachment named 'widget-layout-configuration-0-accessibility'"
+      },
+      {
+        "line": 4041,
+        "text": "    t =   542.14s Added attachment named 'widget-layout-configuration-0'"
+      },
+      {
+        "line": 4056,
+        "text": "    t =   543.92s Added attachment named 'widget-layout-final-mini-accessibility'"
+      },
+      {
+        "line": 4057,
+        "text": "    t =   544.26s Added attachment named 'widget-layout-final-mini'"
+      },
+      {
+        "line": 4060,
+        "text": "    t =   545.88s Added attachment named 'widget-layout-final-system-accessibility'"
+      },
+      {
+        "line": 4061,
+        "text": "    t =   546.26s Added attachment named 'widget-layout-final-system'"
+      },
+      {
+        "line": 4062,
+        "text": "/Users/runner/work/hanlin-ai/hanlin-ai/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift:1014: error: -[AI_HLYUITests.HanlinEntrypointSystemSurfaceUITests testMiniAppsMediumWidgetNativeControlsStayVisibleAcrossStateAndRotation] : failed: caught error: \"A second or stale Matrix could alias this actual layout; require one visible marker.\""
+      }
+    ],
+    "observer": {
+      "status": "OBSERVER_FINISHED",
+      "scope": "Read-only coordination, not an OS acceptance result",
+      "runs": {
+        "0940bc0a-145f-4af8-b22d-64c69ce1e888": {
+          "completionWritten": false
+        }
+      },
+      "lastObservationError": null
+    },
+    "identityAuthority": {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-cb31-layout-components-terminal-r1/selected-core-r1/layout/artifact-selected-members/paired-product/shortcut-observer/0940bc0a-145f-4af8-b22d-64c69ce1e888/identity.json",
+      "bytes": 22037,
+      "sha256": "ec878f4d9d0cb32efd19806366108052df8dd857b72de4f2ea3c16e44b3c30f7"
+    },
+    "identityStatus": "READY",
+    "attemptID": "aab55c95-8081-4987-9131-8bed3236040d",
+    "requestID": "0940bc0a-145f-4af8-b22d-64c69ce1e888",
+    "nativeIdentity": {
+      "entrypointID": "widget",
+      "generation": 1,
+      "installedPackageID": "install-script-a64b7b1719beafce04a1c25d",
+      "packageID": "script-a64b7b1719beafce04a1c25d",
+      "variantID": "0384c59b-9d85-4653-9e14-1f6a0128beea"
+    },
+    "nativeInstanceDisplayName": "Layout-systemMedium-0940bc0a-145f-4af8-b22d-64c69ce1e888",
+    "expectedPickerName": "Interactive Widget Matrix \u00b7 expo \u00b7 Layout-systemMedium-0940bc0a-145f-4af8-b22d-64c69ce1e888",
+    "exactNameTap": [
+      {
+        "line": 1004,
+        "text": "    t =   330.92s Tap \"Interactive Widget Matrix \u00b7 expo \u00b7 Layout-systemMedium-0940bc0a-145f-4af8-b22d-64c69ce1e888\" StaticText"
+      }
+    ],
+    "inputAuthority": {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-cb31-layout-components-terminal-r1/selected-core-r1/layout/artifact-selected-members/paired-product/widget-layout-inputs.json",
+      "bytes": 4534,
+      "sha256": "79e651f50abaef3b29b87bf498cf0c09c2a0f5f29d54522e6514d0475ea7e807"
+    },
+    "sourceFileRow": {
+      "bytes": 340421,
+      "sha256": "2240aa2d736462ea66afa41c8e0b6ffb2d42875b096affd6743d4201ded94d8b"
+    },
+    "preparedOverlay": {
+      "authority": {
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-cb31-layout-components-terminal-r1/selected-core-r1/layout/artifact-selected-members/prepared-native/upstream-inputs.patch",
+        "bytes": 248091,
+        "sha256": "6deb83d10e54540552c500da85b2d937c5dc20c3fe75ca357d5e1a391065f1d3"
+      },
+      "changedPaths": [
+        "Fixtures/ExpoNativeAPIProbe/package.json",
+        "Fixtures/ExpoSwiftUIProbe/package.json",
+        "Fixtures/ExpoWidgetsProbe/package.json",
+        "Generated/SwiftUIBridge/HanlinGeneratedViews.swift",
+        "Generated/SwiftUIBridge/bridge-manifest.ts",
+        "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/Generated/HanlinGeneratedViews.swift",
+        "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoHostVersions.swift",
+        "Packages/HanlinExpoUI/package.json",
+        "Packages/HanlinExpoUI/src/generated/bridge-manifest.ts",
+        "Packages/HanlinExpoWidgetSubset/Sources/HanlinExpoWidgetSubset/ExpoUI/Modifiers/ViewModifierRegistry.swift",
+        "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinMiniAppHostVersions.swift",
+        "Scripts/Expo/dependency-lock.json",
+        "Scripts/Expo/package-lock.json",
+        "Scripts/Expo/package.json",
+        "Scripts/ExpoNativeAPI/dependency-lock.json",
+        "Scripts/MiniApps/scriptwidget/upstream/provenance.json",
+        "Scripts/MiniApps/upstream-resolution.json",
+        "Scripts/NativeScript/package-lock.json",
+        "Tools/SwiftUIBridge/configuration.json",
+        "docs/widget-engines/UPSTREAM_SOURCE_MANIFEST.json"
+      ],
+      "uiChanged": false
+    },
+    "sourceLimit": "Reported Git plus explicit source-file input row and observed tracked overlay; no separately retained compiled whole-UI source-file hash or whole artifact digest."
+  },
+  "components": {
+    "runID": 46171909807,
+    "sourceSHA": "cb31dc2ad8c08569e32a1e8267974031763b5ef8",
+    "test": "HanlinEntrypointSystemSurfaceUITests/testMiniAppsLargeWidgetComponentsTrackActualNativeState()",
+    "device": {
+      "architecture": "arm64",
+      "deviceId": "2A47F1DD-CE0D-4F3A-B025-D3B99EE8BFF1",
+      "deviceName": "HanlinPaired-46171909807",
+      "modelName": "iPad mini (A20 Pro)",
+      "osBuildNumber": "24B8117",
+      "osVersion": "27.2",
+      "platform": "iOS Simulator"
+    },
+    "summary": {
+      "devicesAndConfigurations": [
+        {
+          "device": {
+            "architecture": "arm64",
+            "deviceId": "2A47F1DD-CE0D-4F3A-B025-D3B99EE8BFF1",
+            "deviceName": "HanlinPaired-46171909807",
+            "modelName": "iPad mini (A20 Pro)",
+            "osBuildNumber": "24B8117",
+            "osVersion": "27.2",
+            "platform": "iOS Simulator"
+          },
+          "expectedFailures": 0,
+          "failedTests": 1,
+          "passedTests": 0,
+          "skippedTests": 0,
+          "testPlanConfiguration": {
+            "configurationId": "1",
+            "configurationName": "Test Scheme Action"
+          }
+        }
+      ],
+      "environmentDescription": "AI_HLY \u00b7 Built with macOS 27.0.1",
+      "expectedFailures": 0,
+      "failedTests": 1,
+      "finishTime": 1795897459.24,
+      "passedTests": 0,
+      "result": "Failed",
+      "runtimeWarnings": [],
+      "skippedTests": 0,
+      "startTime": 1795896923.437,
+      "statistics": [],
+      "testFailures": [
+        {
+          "failureText": "Test exceeded execution time allowance of 7 minutes",
+          "targetName": "AI_HLYUITests",
+          "testIdentifier": 1,
+          "testIdentifierString": "HanlinEntrypointSystemSurfaceUITests/testMiniAppsLargeWidgetComponentsTrackActualNativeState()",
+          "testIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests/testMiniAppsLargeWidgetComponentsTrackActualNativeState",
+          "testName": "testMiniAppsLargeWidgetComponentsTrackActualNativeState()"
+        }
+      ],
+      "title": "Test - AI_HLY",
+      "topInsights": [],
+      "totalTestCount": 1
+    },
+    "summaryAuthority": {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-cb31-layout-components-terminal-r1/selected-core-r1/components/artifact-selected-members/paired-product/test-summary.json",
+      "bytes": 1542,
+      "sha256": "42a56792eca44704a58460a0fb9c22cddbd137c993e0ba6b1aa34bdf9ffa684e"
+    },
+    "startLines": [
+      120
+    ],
+    "allowanceLines": [
+      4768
+    ],
+    "rawLog": {
+      "case": "components",
+      "runID": 46171909807,
+      "artifactID": 15279896829,
+      "member": "app-split-evidence/paired-product/paired-tests.log",
+      "retained": {
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-cb31-layout-components-terminal-r1/selected-core-r1/components/artifact-selected-members/paired-product/paired-tests.log.gz",
+        "bytes": 32495,
+        "sha256": "59af3e3e86fc663cf4acc3e635e6a9f83977727d5584e338bccda5685ea97eb5"
+      },
+      "rawBytes": 668835,
+      "rawSHA256": "debb39e613110025892728ee142d004d6b71a959d4d812a964055af0b3c93f19",
+      "crc32": "077b46bd",
+      "crcVerified": true
+    },
+    "selectedNativeEvents": [
+      {
+        "line": 134,
+        "text": "    t =     3.79s Added attachment named 'widget-family-orientation-preparation'"
+      },
+      {
+        "line": 146,
+        "text": "    t =    39.49s Tap \"hanlin-apps-add\" Button"
+      },
+      {
+        "line": 158,
+        "text": "    t =    54.36s Tap \"hanlin-import-script-package\" Button"
+      },
+      {
+        "line": 176,
+        "text": "    t =    61.49s Tap \"Hanlin-Expo-Widget-Components\" Button"
+      },
+      {
+        "line": 189,
+        "text": "    t =    67.91s Added attachment named 'widget-components-import-preview-accessibility'"
+      },
+      {
+        "line": 190,
+        "text": "    t =    68.25s Added attachment named 'widget-components-import-preview'"
+      },
+      {
+        "line": 197,
+        "text": "    t =    72.69s Tap \"hanlin-package-install\" Button"
+      },
+      {
+        "line": 211,
+        "text": "    t =    77.47s Tap \"hanlin-package-import-done\" Button"
+      },
+      {
+        "line": 225,
+        "text": "    t =    82.61s Tap \"hanlin-package-card-Widget Components Pilot\" Button"
+      },
+      {
+        "line": 247,
+        "text": "    t =    95.02s Tap \"hanlin-widget-instance-name\" TextField"
+      },
+      {
+        "line": 268,
+        "text": "    t =   131.07s Tap \"hanlin-widget-create-instance\" Button"
+      },
+      {
+        "line": 280,
+        "text": "    t =   138.03s Added attachment named 'widget-components-instance-created-accessibility'"
+      },
+      {
+        "line": 281,
+        "text": "    t =   138.50s Added attachment named 'widget-components-instance-created'"
+      },
+      {
+        "line": 317,
+        "text": "    t =   150.16s Added attachment named 'widget-components-before-placement-accessibility'"
+      },
+      {
+        "line": 318,
+        "text": "    t =   150.54s Added attachment named 'widget-components-before-placement'"
+      },
+      {
+        "line": 348,
+        "text": "    t =   153.88s Added attachment named 'widget-family-before-placement-accessibility'"
+      },
+      {
+        "line": 349,
+        "text": "    t =   154.25s Added attachment named 'widget-family-before-placement'"
+      },
+      {
+        "line": 373,
+        "text": "    t =   156.13s Press \"Home screen icons\" Other[0.50, 0.60] for 1.2 seconds"
+      },
+      {
+        "line": 409,
+        "text": "    t =   162.22s Tap \"Edit\" Button"
+      },
+      {
+        "line": 420,
+        "text": "    t =   167.39s Tap \"Add Widget\" Button"
+      },
+      {
+        "line": 429,
+        "text": "    t =   171.60s Tap \"Search Widgets\" SearchField"
+      },
+      {
+        "line": 447,
+        "text": "    t =   176.62s Tap \"Hanlin MiniApps\" Cell"
+      },
+      {
+        "line": 515,
+        "text": "    t =   184.25s Added attachment named 'widget-family-gallery-0-accessibility'"
+      },
+      {
+        "line": 516,
+        "text": "    t =   184.60s Added attachment named 'widget-family-gallery-0'"
+      },
+      {
+        "line": 585,
+        "text": "    t =   202.34s Added attachment named 'widget-family-gallery-1-accessibility'"
+      },
+      {
+        "line": 586,
+        "text": "    t =   202.67s Added attachment named 'widget-family-gallery-1'"
+      },
+      {
+        "line": 655,
+        "text": "    t =   212.82s Added attachment named 'widget-family-gallery-2-accessibility'"
+      },
+      {
+        "line": 656,
+        "text": "    t =   213.12s Added attachment named 'widget-family-gallery-2'"
+      },
+      {
+        "line": 700,
+        "text": "    t =   222.57s Tap \" Add Widget\" Button"
+      },
+      {
+        "line": 710,
+        "text": "    t =   226.16s Tap \"Done\" Button"
+      },
+      {
+        "line": 733,
+        "text": "    t =   230.61s Added attachment named 'widget-components-new-placeholder-accessibility'"
+      },
+      {
+        "line": 735,
+        "text": "    t =   231.01s Added attachment named 'widget-components-new-placeholder'"
+      },
+      {
+        "line": 736,
+        "text": "    t =   231.03s Press \"Choose a widget instance\" StaticText for 1.5 seconds"
+      },
+      {
+        "line": 749,
+        "text": "    t =   234.70s Tap \"com.apple.springboardhome.application-shortcut-item.configure-widget\" Button"
+      },
+      {
+        "line": 993,
+        "text": "    t =   251.22s Tap \"Choose\" Button"
+      },
+      {
+        "line": 1072,
+        "text": "    t =   256.51s Tap \"Widget Components Pilot \u00b7 expo \u00b7 Components-systemLarge-b81289bb-b0f3-42d9-9ff7-8d485bcd86e4\" StaticText"
+      },
+      {
+        "line": 2717,
+        "text": "    t =   327.88s Press Other at {{108.0, 108.5}, {260.0, 260.0}} for 1.5 seconds"
+      },
+      {
+        "line": 2736,
+        "text": "    t =   330.37s Tap \"com.apple.springboardhome.application-shortcut-item.configure-widget\" Button"
+      },
+      {
+        "line": 2814,
+        "text": "    t =   336.60s Added attachment named 'widget-components-configuration-0-accessibility'"
+      },
+      {
+        "line": 2815,
+        "text": "    t =   336.88s Added attachment named 'widget-components-configuration-0'"
+      },
+      {
+        "line": 4768,
+        "text": "Test Case '-[AI_HLYUITests.HanlinEntrypointSystemSurfaceUITests testMiniAppsLargeWidgetComponentsTrackActualNativeState]' exceeded execution time allowance of 7 minutes. The test may have hung; check Xcode's test report for additional diagnostics. If the test requires additional time, use -[XCTestCase executionTimeAllowance] or one of xcodebuild's command-line overrides."
+      }
+    ],
+    "observer": {
+      "status": "OBSERVER_FINISHED",
+      "scope": "Read-only coordination, not an OS acceptance result",
+      "runs": {
+        "b81289bb-b0f3-42d9-9ff7-8d485bcd86e4": {
+          "completionWritten": false
+        }
+      },
+      "lastObservationError": null
+    },
+    "identityAuthority": {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-cb31-layout-components-terminal-r1/selected-core-r1/components/artifact-selected-members/paired-product/shortcut-observer/b81289bb-b0f3-42d9-9ff7-8d485bcd86e4/identity.json",
+      "bytes": 21263,
+      "sha256": "19eb45da8d68c6d70372d0e796475849ff7405b5998d203ab953cb4ca2643d79"
+    },
+    "identityStatus": "READY",
+    "attemptID": "ad06c652-370b-43ba-b92d-088de4767d8b",
+    "requestID": "b81289bb-b0f3-42d9-9ff7-8d485bcd86e4",
+    "nativeIdentity": {
+      "entrypointID": "widget",
+      "generation": 1,
+      "installedPackageID": "install-script-b0f4934f6f656516e85d34c6",
+      "packageID": "script-b0f4934f6f656516e85d34c6",
+      "variantID": "238025ce-5985-44a9-8de8-c90b2706b309"
+    },
+    "nativeInstanceDisplayName": "Components-systemLarge-b81289bb-b0f3-42d9-9ff7-8d485bcd86e4",
+    "expectedPickerName": "Widget Components Pilot \u00b7 expo \u00b7 Components-systemLarge-b81289bb-b0f3-42d9-9ff7-8d485bcd86e4",
+    "exactNameTap": [
+      {
+        "line": 1072,
+        "text": "    t =   256.51s Tap \"Widget Components Pilot \u00b7 expo \u00b7 Components-systemLarge-b81289bb-b0f3-42d9-9ff7-8d485bcd86e4\" StaticText"
+      }
+    ],
+    "inputAuthority": {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-cb31-layout-components-terminal-r1/selected-core-r1/components/artifact-selected-members/paired-product/widget-components-inputs.json",
+      "bytes": 9490,
+      "sha256": "37353b55ef0cc43b4105a763ff137b3bcaff8be9e3d442d501e7bb4a1eb379ec"
+    },
+    "sourceFileRow": {
+      "bytes": 340421,
+      "sha256": "2240aa2d736462ea66afa41c8e0b6ffb2d42875b096affd6743d4201ded94d8b"
+    },
+    "preparedOverlay": {
+      "authority": {
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-cb31-layout-components-terminal-r1/selected-core-r1/components/artifact-selected-members/prepared-native/upstream-inputs.patch",
+        "bytes": 248091,
+        "sha256": "6deb83d10e54540552c500da85b2d937c5dc20c3fe75ca357d5e1a391065f1d3"
+      },
+      "changedPaths": [
+        "Fixtures/ExpoNativeAPIProbe/package.json",
+        "Fixtures/ExpoSwiftUIProbe/package.json",
+        "Fixtures/ExpoWidgetsProbe/package.json",
+        "Generated/SwiftUIBridge/HanlinGeneratedViews.swift",
+        "Generated/SwiftUIBridge/bridge-manifest.ts",
+        "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/Generated/HanlinGeneratedViews.swift",
+        "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoHostVersions.swift",
+        "Packages/HanlinExpoUI/package.json",
+        "Packages/HanlinExpoUI/src/generated/bridge-manifest.ts",
+        "Packages/HanlinExpoWidgetSubset/Sources/HanlinExpoWidgetSubset/ExpoUI/Modifiers/ViewModifierRegistry.swift",
+        "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinMiniAppHostVersions.swift",
+        "Scripts/Expo/dependency-lock.json",
+        "Scripts/Expo/package-lock.json",
+        "Scripts/Expo/package.json",
+        "Scripts/ExpoNativeAPI/dependency-lock.json",
+        "Scripts/MiniApps/scriptwidget/upstream/provenance.json",
+        "Scripts/MiniApps/upstream-resolution.json",
+        "Scripts/NativeScript/package-lock.json",
+        "Tools/SwiftUIBridge/configuration.json",
+        "docs/widget-engines/UPSTREAM_SOURCE_MANIFEST.json"
+      ],
+      "uiChanged": false
+    },
+    "sourceLimit": "Reported Git plus explicit source-file input row and observed tracked overlay; no separately retained compiled whole-UI source-file hash or whole artifact digest.",
+    "exactOwnConfigurationAXName": [
+      {
+        "line": 49,
+        "text": "                                                  Button, 0x119b91f40, {{210.0, 373.0}, {146.5, 20.5}}, label: 'Widget Components Pilot \u00b7 expo \u00b7 Components-systemLarge-b81289bb-b0f3-42d9-9ff7-8d485bcd86e4'"
+      }
+    ],
+    "configurationAXOwnerHeader": "Attributes: Application, 0x1199db480, pid: 65088, label: ' '",
+    "configurationAXExcerpt": {
+      "originalLines": [
+        33,
+        53
+      ],
+      "authority": {
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-cb31-layout-components-terminal-r1/selected-own-media-r1/components/artifact-selected-members/paired-product/paired-attachments/07714075-54BF-4837-B414-E9E105E4C77C.txt",
+        "bytes": 22946,
+        "sha256": "bb089dc04d799aa48f80cf07bdc04099e5456fb4f6622e362cdf43c9021a56ba"
+      }
+    },
+    "ownStack": {
+      "authority": {
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-cb31-layout-components-terminal-r1/selected-own-media-r1/components/artifact-selected-members/paired-product/paired-attachments/94EA9FA1-6B0B-4AF3-8B19-0705962DB7A2.txt",
+        "bytes": 9609453,
+        "sha256": "3cdabdb267110e1f4e76e6b3fa9afb05a8ca751310fef3cf3c9391e9e38effe5"
+      },
+      "header": [
+        "Date/Time:        2026-11-28 20:22:48.150 +0000",
+        "End time:         2026-11-28 20:22:53.149 +0000",
+        "OS Version:       macOS 27.0.1 (Build 26A434)",
+        "Architecture:     arm64e",
+        "Report Version:   73",
+        "Incident Identifier: 90621950-0298-489D-AE7B-8DA8884556D2",
+        "",
+        "Data Source:      Stackshots",
+        "Shared Cache:     C284A291-B68B-3D0D-A1A0-3F866F87EFDC slid base address 0x19628c000 (System Primary)",
+        "Shared Cache:     7898DD48-6D8C-339E-BCD3-1FE6FBA0B485 slid base address 0x198674000 (DriverKit)",
+        "Shared Cache:     C284A291-B68B-3D0D-A1A0-3F866F87EFDC slid base address 0x18d348000",
+        "Shared Cache:     C284A291-B68B-3D0D-A1A0-3F866F87EFDC slid base address 0x190ae4000",
+        "Reason:           Requested by testmanagerd [33964] - XCTest Diagnostics",
+        "",
+        "Command:          AI_HLYUITests-Runner",
+        "Path:             /Users/runner/Library/Developer/CoreSimulator/Devices/2A47F1DD-CE0D-4F3A-B025-D3B99EE8BFF1/data/Containers/Bundle/Application/0538393D-1573-45FE-A2B9-87609D34FEBC/AI_HLYUITests-Runner.app/AI_HLYUITests-Runner",
+        "Identifier:       com.itorah.chavrusachat.uitests.xctrunner",
+        "Version:          1.0 (1)",
+        "Is First Party:   No",
+        "Beta Identifier:  F3EFC284-2EF5-5076-AB03-3AC8BE510D65",
+        "Architecture:     arm64",
+        "Parent:           launchd_sim [65084]",
+        "Responsible:      launchd_sim [65084]",
+        "PID:              33977",
+        "Time Since Fork:  440s",
+        "",
+        "Duration:         5.00s",
+        "Steps:            312 (10ms sampling interval)",
+        "",
+        "Hardware model:   VirtualMac2,1"
+      ],
+      "sourceFrames": [
+        {
+          "line": 157,
+          "text": "                                                                                                                                                    312  @objc HanlinEntrypointSystemSurfaceUITests.testMiniAppsLargeWidgetComponentsTrackActualNativeState() + 144 (<compiler-generated> in AI_HLYUITests + 754760) [0x1094d4448] 1-312"
+        },
+        {
+          "line": 158,
+          "text": "                                                                                                                                                      312  HanlinEntrypointSystemSurfaceUITests.testMiniAppsLargeWidgetComponentsTrackActualNativeState() + 10680 (HanlinEntrypointSystemSurfaceUITests.swift:626,37 in AI_HLYUITests + 683732) [0x1094c2ed4] 1-312"
+        },
+        {
+          "line": 159,
+          "text": "                                                                                                                                                        312  HanlinEntrypointSystemSurfaceUITests.captureWidgetComponents(index:count:requestedAt:requestedUptime:configuration:) + 124 (HanlinEntrypointSystemSurfaceUITests.swift:767,23 in AI_HLYUITests + 734868) [0x1094cf694] 1-312"
+        },
+        {
+          "line": 160,
+          "text": "                                                                                                                                                          312  HanlinEntrypointSystemSurfaceUITests.widgetComponentsObservation(count:) + 104 (HanlinEntrypointSystemSurfaceUITests.swift:727,29 in AI_HLYUITests + 736604) [0x1094cfd5c] 1-312"
+        },
+        {
+          "line": 161,
+          "text": "                                                                                                                                                            312  HanlinEntrypointSystemSurfaceUITests.widgetComponentPlacement(count:) + 2024 (HanlinEntrypointSystemSurfaceUITests.swift:699,37 in AI_HLYUITests + 743964) [0x1094d1a1c] 1-312"
+        },
+        {
+          "line": 163,
+          "text": "                                                                                                                                                                312  partial apply for closure #2 in HanlinEntrypointSystemSurfaceUITests.widgetComponentPlacement(count:) + 36 (<compiler-generated> in AI_HLYUITests + 1066168) [0x1095204b8] 1-312"
+        },
+        {
+          "line": 164,
+          "text": "                                                                                                                                                                  46   closure #2 in HanlinEntrypointSystemSurfaceUITests.widgetComponentPlacement(count:) + 1224 (HanlinEntrypointSystemSurfaceUITests.swift:701,50 in AI_HLYUITests + 758008) [0x1094d50f8] 1-46"
+        },
+        {
+          "line": 480,
+          "text": "                                                                                                                                                                  46   closure #2 in HanlinEntrypointSystemSurfaceUITests.widgetComponentPlacement(count:) + 1436 (HanlinEntrypointSystemSurfaceUITests.swift:702,17 in AI_HLYUITests + 758220) [0x1094d51cc] 47-92"
+        },
+        {
+          "line": 846,
+          "text": "                                                                                                                                                                  28   closure #2 in HanlinEntrypointSystemSurfaceUITests.widgetComponentPlacement(count:) + 1496 (HanlinEntrypointSystemSurfaceUITests.swift:702,17 in AI_HLYUITests + 758280) [0x1094d5208] 93-120"
+        },
+        {
+          "line": 1088,
+          "text": "                                                                                                                                                                  38   closure #2 in HanlinEntrypointSystemSurfaceUITests.widgetComponentPlacement(count:) + 1708 (HanlinEntrypointSystemSurfaceUITests.swift:702,52 in AI_HLYUITests + 758492) [0x1094d52dc] 121-158"
+        },
+        {
+          "line": 1352,
+          "text": "                                                                                                                                                                  44   closure #2 in HanlinEntrypointSystemSurfaceUITests.widgetComponentPlacement(count:) + 1768 (HanlinEntrypointSystemSurfaceUITests.swift:702,52 in AI_HLYUITests + 758552) [0x1094d5318] 159-202"
+        },
+        {
+          "line": 1587,
+          "text": "                                                                                                                                                                  50   closure #2 in HanlinEntrypointSystemSurfaceUITests.widgetComponentPlacement(count:) + 2040 (HanlinEntrypointSystemSurfaceUITests.swift:703,17 in AI_HLYUITests + 758824) [0x1094d5428] 203-252"
+        },
+        {
+          "line": 1736,
+          "text": "                                                                                                                                                                  35   closure #2 in HanlinEntrypointSystemSurfaceUITests.widgetComponentPlacement(count:) + 2292 (HanlinEntrypointSystemSurfaceUITests.swift:703,69 in AI_HLYUITests + 759076) [0x1094d5524] 253-287"
+        },
+        {
+          "line": 1838,
+          "text": "                                                                                                                                                                  10   closure #2 in HanlinEntrypointSystemSurfaceUITests.widgetComponentPlacement(count:) + 1496 (HanlinEntrypointSystemSurfaceUITests.swift:702,17 in AI_HLYUITests + 758280) [0x1094d5208] 288-297"
+        },
+        {
+          "line": 1926,
+          "text": "                                                                                                                                                                  15   closure #2 in HanlinEntrypointSystemSurfaceUITests.widgetComponentPlacement(count:) + 1708 (HanlinEntrypointSystemSurfaceUITests.swift:702,52 in AI_HLYUITests + 758492) [0x1094d52dc] 298-312"
+        }
+      ],
+      "excerpts": [
+        {
+          "path": "diagnosis-r1/stack-excerpts/L00001-L00035.txt",
+          "originalLines": [
+            1,
+            35
+          ],
+          "bytes": 1545,
+          "sha256": "a4f683249c5e91ba3bcb1216810bfd4ed4c15db7162a3acc5b30b2d64851764f"
+        },
+        {
+          "path": "diagnosis-r1/stack-excerpts/L00155-L00175.txt",
+          "originalLines": [
+            155,
+            175
+          ],
+          "bytes": 6067,
+          "sha256": "ae65f7f3d4a3e0db52baa8b4d1e4dfeb338d9d2d62c99e469f2fefe8ff409e44"
+        },
+        {
+          "path": "diagnosis-r1/stack-excerpts/L00478-L00491.txt",
+          "originalLines": [
+            478,
+            491
+          ],
+          "bytes": 3222,
+          "sha256": "4afcfef9b1b0fb24b691b0108504c096d88aa6e46a83172435eb2b0d32eaf452"
+        },
+        {
+          "path": "diagnosis-r1/stack-excerpts/L00844-L00857.txt",
+          "originalLines": [
+            844,
+            857
+          ],
+          "bytes": 3460,
+          "sha256": "28f0972e05e8f0e33a4065005fa865eeea5391931c20d3109ab2c99089d9beef"
+        },
+        {
+          "path": "diagnosis-r1/stack-excerpts/L01086-L01099.txt",
+          "originalLines": [
+            1086,
+            1099
+          ],
+          "bytes": 3451,
+          "sha256": "313174fb1741b80f24c6d24274cb9dfb5f0d745532f582dfcb79954d8a22bd90"
+        },
+        {
+          "path": "diagnosis-r1/stack-excerpts/L01350-L01363.txt",
+          "originalLines": [
+            1350,
+            1363
+          ],
+          "bytes": 3251,
+          "sha256": "f192a38883d2e6dcd10e82f1d3b1fe2b013c438e3d28171812b0e8e16e30028e"
+        },
+        {
+          "path": "diagnosis-r1/stack-excerpts/L01585-L01598.txt",
+          "originalLines": [
+            1585,
+            1598
+          ],
+          "bytes": 3479,
+          "sha256": "3abb33892080c045b5b9371415465f93b0bd7b0b3e299a8d8943dd4da33181b7"
+        },
+        {
+          "path": "diagnosis-r1/stack-excerpts/L01734-L01747.txt",
+          "originalLines": [
+            1734,
+            1747
+          ],
+          "bytes": 3974,
+          "sha256": "ccac0e0ef5b5f2f7dae2dca579a47922472dbc5fd377ed371cdbfaf2c732fea6"
+        },
+        {
+          "path": "diagnosis-r1/stack-excerpts/L01836-L01849.txt",
+          "originalLines": [
+            1836,
+            1849
+          ],
+          "bytes": 3718,
+          "sha256": "f2adfc1adec5c7fd73e053e83a342d9ab7c7ca00499b7fed6af8d2c13392aac1"
+        },
+        {
+          "path": "diagnosis-r1/stack-excerpts/L01924-L01937.txt",
+          "originalLines": [
+            1924,
+            1937
+          ],
+          "bytes": 3431,
+          "sha256": "480a3521fd466e679dc9957b49c95cddb0d6456b0af2c9c85367debd6bb963a1"
+        }
+      ],
+      "interpretation": "Post-allowance diagnostic samples the still-running observation0 placement filter; not a pre-deadline profiler or cleanup stack."
+    }
+  }
+}

@@ -1,0 +1,496 @@
+{
+  "base": "eb2f783d003708084021b3522e7093c7d4882c3e",
+  "sourceReviewSHA256": "2fa925932418cb6b12752e99e8e99ff22b3c04a5313f5bbbaf0220588d129336",
+  "members": [
+    {
+      "path": "README.md",
+      "bytes": 1436,
+      "sha256": "4049e8ebec6b84cbd707ee8bfb14bfc44e7faa65c42ef4b5df0a31093debff5f"
+    },
+    {
+      "path": "appearance/MANIFEST.json.gz",
+      "bytes": 1850,
+      "sha256": "ad06d918409fcbb245f2e9b976c6a4694f91244676a6bfa122c05c1873462389"
+    },
+    {
+      "path": "appearance/README.md.gz",
+      "bytes": 1309,
+      "sha256": "78dca65c71cfb85fc94e1cb73230c0323991d87a116032fe48dfa8a4fe8f9297"
+    },
+    {
+      "path": "appearance/authored-image-contract.json.gz",
+      "bytes": 491,
+      "sha256": "e8fa49c589fa105b53fd33eadd46f7408d0dfd603c4922093b6c0fc4766a9e0d"
+    },
+    {
+      "path": "appearance/authored-image-validation.json.gz",
+      "bytes": 262,
+      "sha256": "93da918f7a825b1adf3660d3d2fd3b6c580cb1d029a5a1f2b901aefa2e874cf9"
+    },
+    {
+      "path": "appearance/candidate/Fixtures/WidgetAppearance/assets/appearance-reference.png.gz",
+      "bytes": 175,
+      "sha256": "5c36749be52b49d9524f8702a5dfb348c0af445eb2e60a3bf5930a0ab451dc06"
+    },
+    {
+      "path": "appearance/candidate/Fixtures/WidgetAppearance/expo/script.json.gz",
+      "bytes": 228,
+      "sha256": "34d9a91336482ed3910f09558e597266eed5553fc5f9f5a4a5a9d973d3e0ceb7"
+    },
+    {
+      "path": "appearance/candidate/Fixtures/WidgetAppearance/expo/widget.jsx.gz",
+      "bytes": 957,
+      "sha256": "aec2c439b7725f8a5fe8b43fde91c207eaa8dfc4ef7dde18421339309520e7d4"
+    },
+    {
+      "path": "appearance/candidate/Fixtures/WidgetAppearance/scriptwidget/script.json.gz",
+      "bytes": 241,
+      "sha256": "b67b2813cd461cb021f3c2e51493818b4808a858d661b121f5a5ac3424cfba99"
+    },
+    {
+      "path": "appearance/candidate/Fixtures/WidgetAppearance/scriptwidget/widget.jsx.gz",
+      "bytes": 595,
+      "sha256": "5e8343e87247c99376e896f92f82066376d7c5f696ff7167e00cdb361c50011c"
+    },
+    {
+      "path": "appearance/candidate/Scripts/CI/Tests/test_affected_validation.py.gz",
+      "bytes": 13344,
+      "sha256": "436cacc4d50cd10f250136954b582f785a181ad8b7c4820ac7293dcd1ee03543"
+    },
+    {
+      "path": "appearance/candidate/Scripts/CI/affected-validation-map.json.gz",
+      "bytes": 11886,
+      "sha256": "a0c8157755d053a32b848978f287a9cfeff477cfdbbb4dfefc8abf3c6a982d3e"
+    },
+    {
+      "path": "appearance/current-source-authorities.json.gz",
+      "bytes": 3588,
+      "sha256": "c72ef6504f44dcf68ad67d056b53c48fc7ad983ee405454c0e949d983e70bb34"
+    },
+    {
+      "path": "appearance/current-source-excerpts.json.gz",
+      "bytes": 13344,
+      "sha256": "f18cdb277e997bee58bdcdb699d5dfcc78a0b4e72bf3f98b65952ebd06f47a7c"
+    },
+    {
+      "path": "appearance/materialization-and-authoring.json.gz",
+      "bytes": 2332,
+      "sha256": "545fe884d7be9df8e5ef0cc268b414656429a56bcb5e1837fe9c196ff46bbc4e"
+    },
+    {
+      "path": "appearance/planner-addition.py.txt.gz",
+      "bytes": 529,
+      "sha256": "654c61406bde5dee9af077550edec8e3d93e43b28381d3e7e8065e9b89db6d21"
+    },
+    {
+      "path": "appearance/preparation-recipe.mjs.gz",
+      "bytes": 734,
+      "sha256": "cc6f46671ac1d8c641eae998b483015e4d58e880d2b8a5bf9c3ea3e35c4604c8"
+    },
+    {
+      "path": "appearance/prior-scope-references.json.gz",
+      "bytes": 472,
+      "sha256": "fabddebf9b062b8065fd8cd69126799037f670ed3514670ab2d419b4fa91b99c"
+    },
+    {
+      "path": "appearance/public-api/historical-58.0.29/build/swift-ui/modifiers/background.d.ts.gz",
+      "bytes": 790,
+      "sha256": "928230bb95d672dbdc0ebae9778a200f350e695488bc2c51dc1ed1441d7353cb"
+    },
+    {
+      "path": "appearance/public-api/historical-58.0.29/build/swift-ui/modifiers/background.js.gz",
+      "bytes": 192,
+      "sha256": "4460c46a882c30506111af2ab6645d8ace2b581b7dd40054e1ac401fb0783176"
+    },
+    {
+      "path": "appearance/public-api/historical-58.0.29/build/swift-ui/modifiers/shapeStyle.js.gz",
+      "bytes": 353,
+      "sha256": "e29d23e6756951a672ba3a65b5301f4321e824a467437b85ce324bd991b06b56"
+    },
+    {
+      "path": "appearance/public-api/scriptwidget/components.d.ts.gz",
+      "bytes": 1309,
+      "sha256": "8c0c321f4b58a47ac8146e47d534a2a768708f25a1da8cb829a288498df7348b"
+    },
+    {
+      "path": "appearance/public-api/scriptwidget/host-globals.d.ts.gz",
+      "bytes": 900,
+      "sha256": "46096caee91a7d4f6f5ed9303c03b72a8e3ae7d78368e16cf9372321dffa0f80"
+    },
+    {
+      "path": "appearance/public-api/scriptwidget/original-api.d.ts.gz",
+      "bytes": 3630,
+      "sha256": "f7baffb8833281e2907b907ab830c955803e9125f72dc322b50f791d05933020"
+    },
+    {
+      "path": "appearance/public-api-bindings.json.gz",
+      "bytes": 4435,
+      "sha256": "c10cfc132da739478c5e67c9fd2f6273367b68f8d2662b18c93d7beee7c8667c"
+    },
+    {
+      "path": "appearance/source-impact-and-preservation.json.gz",
+      "bytes": 2521,
+      "sha256": "b1c8288b8e0f85c3342946d90378e538aa5762964058edf8aafc9dd0f43e39f4"
+    },
+    {
+      "path": "appearance/source-proposal.json.gz",
+      "bytes": 1968,
+      "sha256": "ac0532585de094e90b57280a543e65766c249f0ff6643a3c34b54d938f380797"
+    },
+    {
+      "path": "appearance/source.patch.gz",
+      "bytes": 2923,
+      "sha256": "257a81c81465ec188c9fd865773172c4f8f7bdc8421091fbd21fb4b964599192"
+    },
+    {
+      "path": "appearance/validation.json.gz",
+      "bytes": 1211,
+      "sha256": "1ed25ea41510cd0b396d1077fdcda03e91c75166d51919afe64edd0862393237"
+    },
+    {
+      "path": "contacts/MANIFEST.json.gz",
+      "bytes": 778,
+      "sha256": "758c51e8352d9c45a546414b2ec3ac5276cd8833b52ed6c22fbe9ffe09433042"
+    },
+    {
+      "path": "contacts/README.md.gz",
+      "bytes": 659,
+      "sha256": "b922c7ed8b401182b757a48be8b7cb37a962efffe855271129999b085e4bd975"
+    },
+    {
+      "path": "contacts/actual-interruption-evidence.json.gz",
+      "bytes": 5590,
+      "sha256": "1889dc48bff7e91b7d1b2e9203d410696f92823d7f8e9bec596a62f8a87994fd"
+    },
+    {
+      "path": "contacts/api-authority.json.gz",
+      "bytes": 355,
+      "sha256": "dea35c8f6e9c48d8890251a2bc7e2e6a9d2347a1234fa46d3c1165f74c2d4a0e"
+    },
+    {
+      "path": "contacts/callgraph-and-contract.json.gz",
+      "bytes": 810,
+      "sha256": "0edc1a8b9655b7cfea758f99fe31f3b68785e293a434276f3b5d607cd44feb04"
+    },
+    {
+      "path": "contacts/candidate/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift.gz",
+      "bytes": 62969,
+      "sha256": "0a8542c6e15fc2b2acd60b9a1601a84268327f36f04ece356bbecc24cc2a672f"
+    },
+    {
+      "path": "contacts/method-preservation.json.gz",
+      "bytes": 25850,
+      "sha256": "86885d7a7ca309afa2f068655e1ab1bc6f57864a86c40cc29771d94e63b3acf1"
+    },
+    {
+      "path": "contacts/new-helper.swift.gz",
+      "bytes": 619,
+      "sha256": "5faf81d47082ec54a95ddab591a50462415c245f3ab2c18743fe0dd0c7c5cf82"
+    },
+    {
+      "path": "contacts/original/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift.gz",
+      "bytes": 62585,
+      "sha256": "f10c0c96da65fe4a3ba71d5a28b9f57df7f51bf51672ad60096a6bfbb6326ddb"
+    },
+    {
+      "path": "contacts/qualification.json.gz",
+      "bytes": 955,
+      "sha256": "8b234e69a134d94fad17b668194ffc6b1847ed6b5df7383a1160ad37d877c2ad"
+    },
+    {
+      "path": "contacts/source.patch.gz",
+      "bytes": 1396,
+      "sha256": "1d452bd173bcfd8c1e0d135ddf1f34f18406898cb19383b1225b7ed6e242b86f"
+    },
+    {
+      "path": "contacts-tap-trigger-qualification.json",
+      "bytes": 10118,
+      "sha256": "5c63c513441c13267ca3915801666e6e28403278bd87e3ac338387275aea9d48"
+    },
+    {
+      "path": "entity/MANIFEST.json.gz",
+      "bytes": 635,
+      "sha256": "d60f6fb1ee38385a8e44c6783c8d74991734998dd7f3b2ec6b6117e91aa25de3"
+    },
+    {
+      "path": "entity/README.md.gz",
+      "bytes": 570,
+      "sha256": "353d6a9ecc70e7ac09da7252c9d07c1cb8fe921c71c0ccadd439e7d1cd3e17c1"
+    },
+    {
+      "path": "entity/authority-references.json.gz",
+      "bytes": 706,
+      "sha256": "cba11e19b11825e251dbf369ec00387e57d02cd0adff9db89f6ec2cb55438361"
+    },
+    {
+      "path": "entity/candidate/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift.gz",
+      "bytes": 62715,
+      "sha256": "8ba2bcae9206ca181f53961135d0303c0b8263592c13b4b625c38d2e222d26bf"
+    },
+    {
+      "path": "entity/method-preservation.json.gz",
+      "bytes": 25819,
+      "sha256": "35d807eb8b17494c66c185cc7adf79c07b40347dde3a81768d8692c5350524a4"
+    },
+    {
+      "path": "entity/new-helper.swift.gz",
+      "bytes": 433,
+      "sha256": "eaa02001af59dafdd2ee29819bc2e2434d61a4662170d1c1321557c58e7c7c38"
+    },
+    {
+      "path": "entity/original/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift.gz",
+      "bytes": 62585,
+      "sha256": "f10c0c96da65fe4a3ba71d5a28b9f57df7f51bf51672ad60096a6bfbb6326ddb"
+    },
+    {
+      "path": "entity/qualification.json.gz",
+      "bytes": 1065,
+      "sha256": "f3ae84b2e7d1ac4ae71b644c16227c5a47cf3e3f65f7d1d4479907a124cebe46"
+    },
+    {
+      "path": "entity/source.patch.gz",
+      "bytes": 1236,
+      "sha256": "727db1f62ba1ae3e11bcd82be38b1f5f97433d9746a3f9c8c25d33499478104e"
+    },
+    {
+      "path": "retention-map.json",
+      "bytes": 37221,
+      "sha256": "4f1a3f8ed878a8180ecb5271ee100f2a923cbb08e408a9ec232f152f5ba84e96"
+    },
+    {
+      "path": "root-receipt.json",
+      "bytes": 15723,
+      "sha256": "2fa925932418cb6b12752e99e8e99ff22b3c04a5313f5bbbaf0220588d129336"
+    },
+    {
+      "path": "root-ui-composed.patch.gz",
+      "bytes": 2246,
+      "sha256": "55061c13e26483dad62975459f1faf4d37bf7d404fe4c191ddf615ca80d40f72"
+    },
+    {
+      "path": "root-ui-composition-edits.json",
+      "bytes": 4743,
+      "sha256": "e436c9cfd98a3f01a0da0c751d21b5c281af5551bce50f0b688bd1515af199fb"
+    },
+    {
+      "path": "state/MANIFEST.json.gz",
+      "bytes": 1304,
+      "sha256": "41a901c2d7cc424a7f0ffd25d9369e7c2a36bfd57d875a0cd0238653c2b0571a"
+    },
+    {
+      "path": "state/README.md.gz",
+      "bytes": 963,
+      "sha256": "3d3514deb214f3df1feb0f7f2ef9e534d8f60b2fdb7d483f260a715de7b90dc0"
+    },
+    {
+      "path": "state/admission.json.gz",
+      "bytes": 3018,
+      "sha256": "3249fd53a265803db796d105245d6d6836bb3e9075e0fefaa3ab0532fcbf710f"
+    },
+    {
+      "path": "state/approved-proposal/content-and-action-preservation.json.gz",
+      "bytes": 1590,
+      "sha256": "e2e51eb753d5a975d881ead86b40553bc429e3c2ab7fe17a08ad78c7814e7b15"
+    },
+    {
+      "path": "state/approved-proposal/whole-file-inverse.json.gz",
+      "bytes": 1373,
+      "sha256": "9df61ed5c1394a50960ce094178805ded5c0fa5975eb94287ebd9026821ac1e2"
+    },
+    {
+      "path": "state/archive-and-manifest-qualification.json.gz",
+      "bytes": 792,
+      "sha256": "251d66737d909c6c1837eaa70db11c32e4f334db6ab3dde706c43802d603d19d"
+    },
+    {
+      "path": "state/candidate/AI_HLYTests/Fixtures/WidgetEngineFixtures.bundle/Hanlin-Expo-Widget-Interactive-Matrix.hanlinExpo.gz",
+      "bytes": 2104,
+      "sha256": "555fc128988cb2e55193fcaf988ef4d76b3af1b646a3743bfcaa8cffc0aaff8b"
+    },
+    {
+      "path": "state/candidate/AI_HLYUITests/Fixtures/Hanlin-Expo-Widget-Interactive-Matrix.hanlinExpo.gz",
+      "bytes": 2104,
+      "sha256": "555fc128988cb2e55193fcaf988ef4d76b3af1b646a3743bfcaa8cffc0aaff8b"
+    },
+    {
+      "path": "state/candidate/Fixtures/Widgets/Hanlin-Expo-Widget-Interactive-Matrix.hanlinExpo.gz",
+      "bytes": 2104,
+      "sha256": "555fc128988cb2e55193fcaf988ef4d76b3af1b646a3743bfcaa8cffc0aaff8b"
+    },
+    {
+      "path": "state/candidate/Fixtures/Widgets/SHA256.json.gz",
+      "bytes": 1776,
+      "sha256": "4b04251452da8115768ed1da53bd079465e90dac969543b6ba884d78d2370f46"
+    },
+    {
+      "path": "state/candidate/Scripts/Widgets/samples.mjs.gz",
+      "bytes": 3944,
+      "sha256": "41347762e84a7ead09b92186f9e595c6fb149a0a3cdfc00c6fd4773a46a8da12"
+    },
+    {
+      "path": "state/materialization-initial-result.json.gz",
+      "bytes": 220,
+      "sha256": "0bec7d91b4ecbc564efb41e99b45b913ed7618ef8759f5f35cf1d3cad1abeb28"
+    },
+    {
+      "path": "state/materialization-initial.py.gz",
+      "bytes": 2024,
+      "sha256": "ae1a15d55b6b18626c5c7cd8cbaf7a009215d124e6f1d1d37a50a38c0d1b31a6"
+    },
+    {
+      "path": "state/producer-launch.json.gz",
+      "bytes": 255,
+      "sha256": "0af4caa684853b16d06ffae84d9b49222a9d1b6d9239bd61f69df564f91f5b71"
+    },
+    {
+      "path": "state/producer-receipt.json.gz",
+      "bytes": 1818,
+      "sha256": "60e447931a89f08eeaba952ad17424dba4c65c024c984896d81e0e3bbd3690c1"
+    },
+    {
+      "path": "state/producer.stderr.log.gz",
+      "bytes": 20,
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
+    },
+    {
+      "path": "state/producer.stdout.log.gz",
+      "bytes": 333,
+      "sha256": "d43e524473be26d703696ad729ec3999a88018a3aae82460e95c036f68b6710d"
+    },
+    {
+      "path": "state/source-impact-and-preservation.json.gz",
+      "bytes": 2555,
+      "sha256": "b6205c145f24071844cd0f89fb71ec8f361fa717fe1275e5c76b089baaf56213"
+    },
+    {
+      "path": "state/source.patch.gz",
+      "bytes": 5248,
+      "sha256": "bf7d664746b135b2daffb1cc0abaf8b5977961db1b0dc111301caa5638232ea8"
+    },
+    {
+      "path": "state/validation.json.gz",
+      "bytes": 1652,
+      "sha256": "a13e2d4b1e205eae7c2d46db6651ada47590c72dbf9d4d91b75a21ae25275027"
+    },
+    {
+      "path": "voice/MANIFEST.json.gz",
+      "bytes": 741,
+      "sha256": "77273158e5aa3f36187e0090f0fdc9ae483bcc761b4db3e54dda0af8503fa3bc"
+    },
+    {
+      "path": "voice/candidate/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift.gz",
+      "bytes": 62533,
+      "sha256": "87a567a71fe70a7e798c25468f61922f60e4a372b41baecb140d348c2eeff70a"
+    },
+    {
+      "path": "voice/changed-function.before.swift.gz",
+      "bytes": 1081,
+      "sha256": "e9e46f8a4c63404bc8317710da6e235480270523d2f01bc0e39d5d02237781ea"
+    },
+    {
+      "path": "voice/changed-function.candidate.swift.gz",
+      "bytes": 1023,
+      "sha256": "e0643a15f03a2ab34aacc79e1d698b734af44af17e0482c42567f60ca3a79d79"
+    },
+    {
+      "path": "voice/original/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift.gz",
+      "bytes": 62585,
+      "sha256": "f10c0c96da65fe4a3ba71d5a28b9f57df7f51bf51672ad60096a6bfbb6326ddb"
+    },
+    {
+      "path": "voice/original-helper.swift.gz",
+      "bytes": 1351,
+      "sha256": "1fb76040e7cbd36d55a7893ff7b79ff114f19d5f8550c5fcde84a78d99733d01"
+    },
+    {
+      "path": "voice/source-and-evidence-binding.json.gz",
+      "bytes": 815,
+      "sha256": "c3016a3203cc7d75bcd25756dc5928004017b1abacc4132de6e5876fb772abb8"
+    },
+    {
+      "path": "voice/source-qualification.json.gz",
+      "bytes": 13448,
+      "sha256": "6e5c59840dc6927d4d934f916917f1edfec6c46259792fe12a57bdf2591b0bcd"
+    },
+    {
+      "path": "voice/source.patch.gz",
+      "bytes": 521,
+      "sha256": "8a0309dadbb952fc7e2fe5fea944effb51b11e9ab61857b90ade9d3593a429b8"
+    },
+    {
+      "path": "writer/MANIFEST.json.gz",
+      "bytes": 1043,
+      "sha256": "9c17be40392a9e92c59420e9552fb2ec40a49a446331cd81678bc8a32b1de3eb"
+    },
+    {
+      "path": "writer/README.md.gz",
+      "bytes": 900,
+      "sha256": "4b945e73275823038a2b9f83e9cf986a9db236c4a2c9e27c148399ad3b7bee0e"
+    },
+    {
+      "path": "writer/candidate/Scripts/CI/Tests/test_widget_state_observer.py.gz",
+      "bytes": 6015,
+      "sha256": "a896936e95c0fbf0aa81441d0c892cf152518422015e48c12bb6c7e133a6fd4a"
+    },
+    {
+      "path": "writer/candidate/Scripts/ProductSplit/observe_shortcut_surfaces.py.gz",
+      "bytes": 16560,
+      "sha256": "416c2483b8646dfa60a821f85823735136e7ad83b3e3ce7e2ef2144adbea5bcd"
+    },
+    {
+      "path": "writer/failure-reference.json.gz",
+      "bytes": 461,
+      "sha256": "a23f80c3f3ad7f9117e0ba0c5929ecfa096e6244ad8aac23682a7002f8c18f0e"
+    },
+    {
+      "path": "writer/guard-after.txt.gz",
+      "bytes": 270,
+      "sha256": "044f7d5483b87a60ac21d566f440fb22d4ae5b4bda74ed2f6f9fceaabe7eb8c2"
+    },
+    {
+      "path": "writer/guard-before.txt.gz",
+      "bytes": 148,
+      "sha256": "8fddc92b5e9d25d8c7c2860c3fbfeace7b4970e100639325988b93ee8081d7f8"
+    },
+    {
+      "path": "writer/new-controls.py.gz",
+      "bytes": 1475,
+      "sha256": "a9a3573c25637b787e232327167db6efadf827a2f3e958b1f196f59dc894162e"
+    },
+    {
+      "path": "writer/preserved-tests.json.gz",
+      "bytes": 868,
+      "sha256": "9165ded8a4f247ca120fe07e6f99b43149fd0b9625b23b45df90b0b0722f583a"
+    },
+    {
+      "path": "writer/response-contract.json.gz",
+      "bytes": 1007,
+      "sha256": "6a2505854cbd8f29a9dfc452792105b660942a715ff83d9f97133378eef9336c"
+    },
+    {
+      "path": "writer/scaffold.json.gz",
+      "bytes": 579,
+      "sha256": "4d103f4e645310d98747240a18cb82d93a97284363b5b49f7f60531d4ede474a"
+    },
+    {
+      "path": "writer/source.patch.gz",
+      "bytes": 1908,
+      "sha256": "4f787cd39db929521e95e345aaf108387471939c74f0ff06f0d0880d01d1bb79"
+    },
+    {
+      "path": "writer/static-input-impact.json.gz",
+      "bytes": 557,
+      "sha256": "62886f162e92df8f9504b30c2aa3616a200bdd4067f402f02d60a8b48832ac54"
+    },
+    {
+      "path": "writer/validation.json.gz",
+      "bytes": 769,
+      "sha256": "cd26d8c6c8e03faf4728ec83cc4f9fe9f0eb55edfec7a511b1e62b7f5a5c6cb1"
+    }
+  ],
+  "payloadCount": 97,
+  "payloadBytes": 674241,
+  "originalMainDiscovery": "PENDING_ON_EXACT_CHILD",
+  "expectedDiscoveryCount": 795,
+  "native": "NOT_RUN_FOR_THIS_CHILD"
+}

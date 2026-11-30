@@ -1,0 +1,90 @@
+{
+  "at": "2026-11-28T15:08:57.530131+00:00",
+  "finishedAt": "2026-11-28T15:08:57.795718+00:00",
+  "argv": [
+    "python3",
+    "-m",
+    "unittest",
+    "test_share_translation_surface_observer.ShareTranslationObserverTests.test_canonical_partial_system_routes_use_current_serialized_catalog",
+    "test_widget_action_surface_observer.OriginalWidgetActivityEvidenceControls.test_canonical_default_and_partial_widget_use_only_serialized_fields",
+    "-v"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-system-canonical-observers-55c2eb34/Scripts/ProductSplit/Tests",
+  "exitCode": 1,
+  "seconds": 0.2655917461961508,
+  "boundSeconds": 45,
+  "sourceBefore": [
+    {
+      "path": "Scripts/ProductSplit/observe_share_translation_surfaces.py",
+      "bytes": 38874,
+      "sha256": "f59353b1906429e323d9315edaa472c2f10582650f6244844d31a2f042ef4901"
+    },
+    {
+      "path": "Scripts/ProductSplit/observe_widget_action_surfaces.py",
+      "bytes": 28425,
+      "sha256": "3cb0d827bd1d29518f01c6e3ccf96aaf8ac077e01bf19c4ef6a60b53e20ba4a9"
+    },
+    {
+      "path": "Scripts/ProductSplit/Tests/test_share_translation_surface_observer.py",
+      "bytes": 34930,
+      "sha256": "d1a12611a7d192da27c62890b1b26825cf5e8a084b3593ffebbcadd65666c518"
+    },
+    {
+      "path": "Scripts/ProductSplit/Tests/test_widget_action_surface_observer.py",
+      "bytes": 25471,
+      "sha256": "e30b35266a0c3667ed0076bf68b4e2e0a8def27ea2b4c75a994899bf805e1090"
+    },
+    {
+      "path": "Fixtures/HostActionSurfaces/expo/script.json",
+      "bytes": 1726,
+      "sha256": "68a345460b4af4cec4e2fecaa5a602b665ef5561f28d1edbb5ab9176f31a8fe7"
+    },
+    {
+      "path": "Fixtures/HostActionSurfaces/nativescript/script.json",
+      "bytes": 1856,
+      "sha256": "1169067328625b7475d527b0e2e8f454e0b31bc474157b182377d9aad15de07f"
+    }
+  ],
+  "sourceAfter": [
+    {
+      "path": "Scripts/ProductSplit/observe_share_translation_surfaces.py",
+      "bytes": 38874,
+      "sha256": "f59353b1906429e323d9315edaa472c2f10582650f6244844d31a2f042ef4901"
+    },
+    {
+      "path": "Scripts/ProductSplit/observe_widget_action_surfaces.py",
+      "bytes": 28425,
+      "sha256": "3cb0d827bd1d29518f01c6e3ccf96aaf8ac077e01bf19c4ef6a60b53e20ba4a9"
+    },
+    {
+      "path": "Scripts/ProductSplit/Tests/test_share_translation_surface_observer.py",
+      "bytes": 34930,
+      "sha256": "d1a12611a7d192da27c62890b1b26825cf5e8a084b3593ffebbcadd65666c518"
+    },
+    {
+      "path": "Scripts/ProductSplit/Tests/test_widget_action_surface_observer.py",
+      "bytes": 25471,
+      "sha256": "e30b35266a0c3667ed0076bf68b4e2e0a8def27ea2b4c75a994899bf805e1090"
+    },
+    {
+      "path": "Fixtures/HostActionSurfaces/expo/script.json",
+      "bytes": 1726,
+      "sha256": "68a345460b4af4cec4e2fecaa5a602b665ef5561f28d1edbb5ab9176f31a8fe7"
+    },
+    {
+      "path": "Fixtures/HostActionSurfaces/nativescript/script.json",
+      "bytes": 1856,
+      "sha256": "1169067328625b7475d527b0e2e8f454e0b31bc474157b182377d9aad15de07f"
+    }
+  ],
+  "allInputsUnchanged": true,
+  "nativeExecution": false,
+  "stdout.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr.log": {
+    "bytes": 13698,
+    "sha256": "5013f28bb72efc806563f25e1cf54ed35a0ec9bc1646bf5ce13cca64ee61e21d"
+  }
+}

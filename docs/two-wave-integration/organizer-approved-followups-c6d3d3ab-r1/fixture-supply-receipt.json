@@ -1,0 +1,76 @@
+{
+  "status": "SOURCE_ONLY_FIXTURE_SUPPLY_CANDIDATE",
+  "source": "4d65907322b243bb96263a554ab0f19443224f38",
+  "changedPaths": [
+    {
+      "path": "Scripts/CI/original-source-fixtures.xcfilelist",
+      "beforeBytes": 1964,
+      "beforeSHA256": "9e86e0a86ac80ef640af50991022b78f75e94027eb05f7e82b55eae864b2e2b5",
+      "afterBytes": 2170,
+      "afterSHA256": "a40b916f6860159b4ea04e6e18b6c6843388beb8f191e3a386118cf965c0461a"
+    },
+    {
+      "path": "Scripts/CI/affected-validation-map.json",
+      "beforeBytes": 82839,
+      "beforeSHA256": "b809e517b3d38244dbbca517e3c9fe17253fc26e7b4443e37676c0df9a3cc3ad",
+      "afterBytes": 83045,
+      "afterSHA256": "fd0da42cc3a6bb2dc3634ea204c59c1b2de5af415d9ec7087156ea915b4c6431"
+    },
+    {
+      "path": "Scripts/CI/Tests/test_original_source_fixtures.py",
+      "beforeBytes": 9869,
+      "beforeSHA256": "11b4eb48d1d6f30f3dcc0fe832a9b1e91289bc1e8e354df5c2997d88971f95c6",
+      "afterBytes": 10431,
+      "afterSHA256": "941fc9046e3b0f7bdfd8a7585b52a06d8ce2cfa288fe3f8a9077384e157f1f3c"
+    },
+    {
+      "path": "Scripts/CI/Tests/test_affected_validation.py",
+      "beforeBytes": 96521,
+      "beforeSHA256": "6e369ebd5b6525166be448962f39807b91702865213295f17ae54ae2dc2925d9",
+      "afterBytes": 96735,
+      "afterSHA256": "c1e8a5226230fe985ca33557e9ce8f4dd24afb2c14adc3b67bee9b8f024efd59"
+    },
+    {
+      "path": "AI_HLY.xcodeproj/project.pbxproj",
+      "beforeBytes": 272874,
+      "beforeSHA256": "16d57d2ba64e9b39b3a7fdf2536a823d6f59055d2222517a8dab49f73560fcc9",
+      "afterBytes": 273246,
+      "afterSHA256": "d1545319d516eadd1898c53590c7412d3335097ba65c81354efaa478bfc2e1d8"
+    }
+  ],
+  "originalInputsRetained": 24,
+  "additiveInputs": [
+    "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_TRANSITION_b8fbe35c.json",
+    "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_TRANSITION_8afb193e.json"
+  ],
+  "declaredInputs": 26,
+  "bundleFilesIncludingManifest": 27,
+  "canonicalGeneratorSHA256": "12c2fbd6d91788680404656b639e1475596eee7254dac7551431306fb46ba378",
+  "canonicalProducerUnchanged": true,
+  "generatorInvocation": "wire_original_source_fixtures(originalProjectText)",
+  "projectInverse": "Remove exactly the two additive original-source fixture output paths",
+  "onlyOriginalFixturePhaseChanged": true,
+  "testMethods": {
+    "Scripts/CI/Tests/test_original_source_fixtures.py": {
+      "count": 10,
+      "changedExistingMethods": [
+        "test_declared_inputs_cover_the_original_contract_and_final12",
+        "test_rebuild_copies_changed_source_without_regenerating_the_expectation",
+        "test_sandbox_outputs_cover_the_actual_copied_tree_with_sandboxing_enabled"
+      ],
+      "addedMethods": [],
+      "removedMethods": []
+    },
+    "Scripts/CI/Tests/test_affected_validation.py": {
+      "count": 115,
+      "changedExistingMethods": [
+        "test_original_source_amendment_routes_to_the_native_preservation_guard"
+      ],
+      "addedMethods": [],
+      "removedMethods": []
+    }
+  },
+  "patchSHA256": "0f92a241bf35f638b2ca767bdf0100e4b391bff3112f162dea50c6d9419f105f",
+  "testsRun": 0,
+  "nativeCommands": 0
+}

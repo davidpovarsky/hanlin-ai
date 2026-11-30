@@ -1,0 +1,161 @@
+{
+  "sourceCommit": "b8ca51582211850a9887995ed318f3e000608c92",
+  "base": "076873c7273ba0cbeee4769e72ba8a4d3356ec9c",
+  "sourceReviewSHA256": "6c2771d59adf94547b59b9c1dacdd6fece4404db4558386a9d645391ad435a89",
+  "members": [
+    {
+      "path": "README.md",
+      "bytes": 1578,
+      "sha256": "0e4ad5606d84579b75202a607ce5da7047199505dc45e74e50571e8d34616fce"
+    },
+    {
+      "path": "icu/dependency-output-inverse.json",
+      "bytes": 504,
+      "sha256": "3a1caf1f888de75a8ebef54182e664ff54278791d96e7e4473fc35003f9615a4"
+    },
+    {
+      "path": "icu/discovery-correction.json",
+      "bytes": 6026,
+      "sha256": "cabcbde986ab130809c124f601311486cac05e319b21754d75cf9d411435e7d4"
+    },
+    {
+      "path": "icu/generated-manifest-execution.json",
+      "bytes": 2911,
+      "sha256": "9b1c2ea7101ab24993a2938177b6b69959e80f7ca0480db77ce9248ff8e7876a"
+    },
+    {
+      "path": "icu/original-five-controls-receipt.json",
+      "bytes": 874,
+      "sha256": "02798bf28a2edd0d5bc5c278893785b1d46367adc074279904149b95017c1bc1"
+    },
+    {
+      "path": "icu/original-five-controls.stderr.log.gz",
+      "bytes": 313,
+      "sha256": "4e2a5911f6bb67ca667c7281581921a0cb7eca083fe3c8a3ca50b446471b72da",
+      "rawBytes": 1105,
+      "rawSHA256": "67f5b79e048c96e3a36e79ff0427c9ebcc985ac8f75efec16a4da6c86366f287"
+    },
+    {
+      "path": "icu/pinned-fixture-bindings.json",
+      "bytes": 3081,
+      "sha256": "c7b205c5b47fb4630d774720f24ebe762afe429287c796ad93b4575ebde916df"
+    },
+    {
+      "path": "icu/producer-terminal-root-verification.json",
+      "bytes": 4769,
+      "sha256": "34704d1bea57bbc1eef8bbc23f9e5cd54101be877f840a3fdb69f59197d90771"
+    },
+    {
+      "path": "icu/sdk-host-consumption.json",
+      "bytes": 6664,
+      "sha256": "ebc05f58c4e68b623b3850268ac45c920d4674df290956c1dce229a13a35d96a"
+    },
+    {
+      "path": "icu/source-projection.json",
+      "bytes": 7326,
+      "sha256": "0cc0d5baa6a4f701db4f4feafff2f3f6bb9b6a3afc3ba4c7b6ddefc4039eda33"
+    },
+    {
+      "path": "icu/source.patch.gz",
+      "bytes": 60721,
+      "sha256": "4918a2bccfdae1151369be603daed8664c3813a7a2b916aab65c53acc0e9d50d",
+      "rawBytes": 90389,
+      "rawSHA256": "db9acb9f2b1c2333fb4bd33df54bb2c743cc8766133950cb981ba19a6779b7f9"
+    },
+    {
+      "path": "notification/external-evidence-readback.json",
+      "bytes": 10140,
+      "sha256": "52e3274f8046a2816531de7c53cebfd26cdb26c1c11ff5af2a1c0197554642bf"
+    },
+    {
+      "path": "notification/historical-schema-authority.json",
+      "bytes": 4777,
+      "sha256": "410e57aec59109cf02ae355edcc4c823e4cd44d2a38498b25e878670e40a9906"
+    },
+    {
+      "path": "notification/original-failure-binding.json",
+      "bytes": 6100,
+      "sha256": "bb65ed0d4c17d5348fad57e5f50dc894d1dbf45d3020b4228d273ddded739f0b"
+    },
+    {
+      "path": "notification/source-validation.json",
+      "bytes": 2631,
+      "sha256": "d6049165eb43aa4a52026158777e95e0462f62a11219c0c71bb07f440f56cbcd"
+    },
+    {
+      "path": "notification/source.patch.gz",
+      "bytes": 4804,
+      "sha256": "0139ed35aaf6e6c0ddbada27864ac0be4e1ebc7b8412f855caa1924031e549f6",
+      "rawBytes": 19841,
+      "rawSHA256": "eb63871145d5a6be9ffca561a11b7ca25bacbd114a3b5660816b9caf1e1d95da"
+    },
+    {
+      "path": "packet-icuDiscovery-manifest.json",
+      "bytes": 1711,
+      "sha256": "ad99b3ba18e66174cfa6f437a61a8d6a4bb24e304b9210c48229f8ce6122fd9c"
+    },
+    {
+      "path": "packet-icuR1-manifest.json",
+      "bytes": 6118,
+      "sha256": "4028ed94751cca52a79da046013f96420a5836744a15076d7567de86bc41dc14"
+    },
+    {
+      "path": "packet-icuR2-manifest.json",
+      "bytes": 4846,
+      "sha256": "72626bc02d013460199a969e00d8e81d8097ce9e6aa4d2d695f9abec86550109"
+    },
+    {
+      "path": "packet-notification-manifest.json",
+      "bytes": 2589,
+      "sha256": "acc04ec84224c0da44192d3fd4d0db062f04bf3b500261e5b4cf7fe9a194a6e1"
+    },
+    {
+      "path": "packet-system-manifest.json",
+      "bytes": 4928,
+      "sha256": "7931fa0894e7e64eeae06eb3b8f4adf52a3ecc8b5c8b8caefa8d0253e8c6cf4b"
+    },
+    {
+      "path": "review.json",
+      "bytes": 20399,
+      "sha256": "6c2771d59adf94547b59b9c1dacdd6fece4404db4558386a9d645391ad435a89"
+    },
+    {
+      "path": "system/original-red-receipt.json",
+      "bytes": 3313,
+      "sha256": "0da60060ec7cf7a0a28bfacdb68c2b452971f52c0409de24b3c7bbdeb2ea3a98"
+    },
+    {
+      "path": "system/original-red-reconciliation.json",
+      "bytes": 550,
+      "sha256": "83dbb1ecb98d0663147b66046172dea9087fbb7a23ccf6ceda679e930313d12a"
+    },
+    {
+      "path": "system/reader-preservation.json",
+      "bytes": 1200,
+      "sha256": "ca7acc9d833f8b781acd96175bfd20e27d5f24ce57f50890408a9084efc037dc"
+    },
+    {
+      "path": "system/source-qualification.json",
+      "bytes": 2455,
+      "sha256": "2bfaf18a87309ad870102b3ea3003e5efa9eb4522b2eef3e0a005ef29e5d27ec"
+    },
+    {
+      "path": "system/source.patch.gz",
+      "bytes": 4440,
+      "sha256": "5613be7c8571ba5852ed4dc6d14582eaf7c499aea6c9705516ab792f7debf1c9",
+      "rawBytes": 20621,
+      "rawSHA256": "02ec0ac32cbcaf8660d99d567821c4b622d384117ac39a97b90a98d47518d5de"
+    },
+    {
+      "path": "system/test-preservation.json",
+      "bytes": 7075,
+      "sha256": "c7277451f3ac146963d55458cf67ed990e2ff2c2736f35849863fba7f76a4a5e"
+    }
+  ],
+  "payloadCount": 28,
+  "payloadBytes": 182843,
+  "originalMainDiscovery": "PENDING_ONE_EXECUTION_EXPECTED795",
+  "separateOriginalICUControls": 5,
+  "native": "CURRENT_APPLICATION_NOT_RUN",
+  "proofEncoding": "Exact source patches and original control stderr retained as deterministic gzip."
+}

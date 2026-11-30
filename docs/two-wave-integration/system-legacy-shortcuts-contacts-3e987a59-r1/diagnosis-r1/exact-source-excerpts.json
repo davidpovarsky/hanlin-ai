@@ -1,0 +1,355 @@
+{
+  "helpers": [
+    {
+      "commit": "6b5a334522e4229919667ad505edf2f537334fdf",
+      "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+      "fileSha256": "8a7ee5200bd83c5d2a6d2355be46ee5d460aa7c57aa58f7567135b1e08dffac7",
+      "functions": [
+        {
+          "name": "createSystemShortcut",
+          "lineStart": 2096,
+          "lineEnd": 2130,
+          "sha256": "f2641bc4f19385c4a734f970525f70d1bd10a12e465bc8afdd495a5cf28f94c9",
+          "source": "    private func createSystemShortcut(_ message: String) throws {\n        // Onboarding and the observed expanded sidebar share the original\n        // creation allowance; no navigation tap substitutes for actual creation.\n        var continuedWhatsNew = false\n        var hidSidebar = false\n        var create = shortcuts.buttons[\"Create Shortcut\"].firstMatch\n        try require(wait(12) {\n            let whatsNew = self.shortcuts.staticTexts[\"What’s New in Shortcuts\"].firstMatch\n            if whatsNew.exists {\n                let next = self.shortcuts.buttons[\"Continue\"].firstMatch\n                guard !continuedWhatsNew && whatsNew.isHittable &&\n                        next.exists && next.isEnabled && next.isHittable else { return false }\n                continuedWhatsNew = true\n                next.tap()\n                return false\n            }\n            create = self.firstButton(self.shortcuts, [\"Create Shortcut\", \"Add\", \"New Shortcut\"])\n            if create.exists && create.isEnabled && create.isHittable { return true }\n\n            let newShortcut = self.shortcuts.buttons[\"New Shortcut\"].firstMatch\n            guard !hidSidebar && newShortcut.exists && newShortcut.isEnabled &&\n                    !newShortcut.isHittable else { return false }\n            let sidebarBars = self.shortcuts.navigationBars\n                .containing(.button, identifier: \"sidebar.button.edit\").allElementsBoundByIndex\n                .filter { $0.buttons[\"sidebar.button.newfolder\"].firstMatch.exists }\n            guard sidebarBars.count == 1 else { return false }\n            let hideButtons = sidebarBars[0].buttons.matching(identifier: \"Hide Sidebar\")\n                .allElementsBoundByIndex.filter { $0.exists && $0.isEnabled && $0.isHittable }\n            guard hideButtons.count == 1 else { return false }\n            hidSidebar = true\n            hideButtons[0].tap()\n            return false\n        }, message)\n        create.tap()\n    }\n"
+        },
+        {
+          "name": "findShortcutActionSearch",
+          "lineStart": 2167,
+          "lineEnd": 2211,
+          "sha256": "a0ffde586eeba4eadac926606ade97b1fe23abdc500121ee9286616263478a84",
+          "source": "    private func findShortcutActionSearch(\n        _ message: String, navigateFromNewShortcut: Bool = true\n    ) throws -> XCUIElement {\n        // The original search allowance includes only observed navigation.\n        // All Shortcuts' generic Search is never an action-gallery candidate.\n        var enteredEditor = false\n        var openedActions = false\n        var search = shortcuts.searchFields[\"Search Actions\"].firstMatch\n        try require(wait(12) {\n            let fields = self.shortcutActionSearchFields()\n            if fields.count == 1 {\n                search = fields[0]\n                return true\n            }\n            guard fields.isEmpty && navigateFromNewShortcut else { return false }\n            if !enteredEditor {\n                let newName = \"New Shortcut(?: [1-9][0-9]*)?\"\n                let editors = self.shortcuts.navigationBars.matching(NSPredicate(\n                    format: \"identifier MATCHES %@ OR label MATCHES %@\", newName, newName\n                )).buttons.matching(identifier: \"Editor\").allElementsBoundByIndex\n                    .filter { $0.exists && $0.isEnabled && $0.isHittable }\n                guard editors.count <= 1 else { return false }\n                if let editor = editors.first {\n                    enteredEditor = true\n                    editor.tap()\n                    return false\n                }\n            }\n            if !openedActions {\n                for label in [\"Add Action\", \"Search Actions\"] {\n                    let buttons = self.shortcuts.buttons.matching(identifier: label)\n                        .allElementsBoundByIndex.filter { $0.exists && $0.isEnabled && $0.isHittable }\n                    guard buttons.count <= 1 else { return false }\n                    if let button = buttons.first {\n                        openedActions = true\n                        button.tap()\n                        return false\n                    }\n                }\n            }\n            return false\n        }, message)\n        search.tap()\n        return search\n    }\n"
+        },
+        {
+          "name": "tapRunMiniAppAction",
+          "absent": true
+        },
+        {
+          "name": "tap",
+          "lineStart": 2625,
+          "lineEnd": 2628,
+          "sha256": "717f3f2f071171c9b383c5bdaa41c59b0409506077ac4fa1dcf7dbf8fa3a0368",
+          "source": "    private func tap(_ element: XCUIElement, _ message: String) throws {\n        try require(wait(12) { element.exists && element.isEnabled && element.isHittable }, message)\n        element.tap()\n    }\n"
+        },
+        {
+          "name": "fillShortcutParameter",
+          "lineStart": 2535,
+          "lineEnd": 2548,
+          "sha256": "45225d625547fa052a2fa698806fc6391e593c381bf103d5f1b437dc0a2f8a35",
+          "source": "    private func fillShortcutParameter(_ title: String, value: String) throws {\n        var field = shortcuts.textFields[title].firstMatch\n        if !field.exists {\n            if shortcuts.buttons[\"Show More\"].firstMatch.exists { shortcuts.buttons[\"Show More\"].firstMatch.tap() }\n            try tap(shortcuts.buttons[title].firstMatch, \"Edit the real Shortcut parameter \" + title)\n            field = shortcuts.textFields.firstMatch\n        }\n        try tap(field, \"Type the actual installed identity into \" + title)\n        if let previous = field.value as? String, !previous.isEmpty && previous != title {\n            field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: previous.count))\n        }\n        field.typeText(value)\n        if shortcuts.buttons[\"Done\"].firstMatch.exists { shortcuts.buttons[\"Done\"].firstMatch.tap() }\n    }\n"
+        }
+      ],
+      "namedDeclarations": [
+        {
+          "line": 38,
+          "text": "    func testExpoShortcutInvokesAllFiveRuntimes() throws { try observe(.expo, .shortcuts) }"
+        },
+        {
+          "line": 39,
+          "text": "    func testNativeScriptShortcutInvokesAllFiveRuntimes() throws { try observe(.nativescript, .shortcuts) }"
+        },
+        {
+          "line": 2096,
+          "text": "    private func createSystemShortcut(_ message: String) throws {"
+        },
+        {
+          "line": 2132,
+          "text": "    private func shortcutActionSearchFields() -> [XCUIElement] {"
+        },
+        {
+          "line": 2167,
+          "text": "    private func findShortcutActionSearch("
+        },
+        {
+          "line": 2213,
+          "text": "    private func runShortcut(_ engine: Engine, identity: [String: Any]) throws {"
+        },
+        {
+          "line": 2242,
+          "text": "    private func runMiniAppShortcut(_ engine: Engine, identity: [String: Any], canPresentUI: Bool) throws {"
+        },
+        {
+          "line": 2310,
+          "text": "    private func shortcutModeSwitch() throws -> XCUIElement {"
+        },
+        {
+          "line": 2324,
+          "text": "    private func addShortcutAction(_ title: String) throws {"
+        },
+        {
+          "line": 2339,
+          "text": "    private func renameShortcut(_ name: String) throws {"
+        },
+        {
+          "line": 2352,
+          "text": "    private func shortcutCompletion(canPresentUI: Bool) throws -> [String: Any] {"
+        },
+        {
+          "line": 2408,
+          "text": "    private func verifyChainedShortcutResult(_ engine: Engine, completion: [String: Any]) throws {"
+        },
+        {
+          "line": 2535,
+          "text": "    private func fillShortcutParameter(_ title: String, value: String) throws {"
+        },
+        {
+          "line": 2663,
+          "text": "    func testNativeScriptOwnerSurvivesThreeOverlappingBackgroundShortcutsInReverseOrder() throws {"
+        },
+        {
+          "line": 2667,
+          "text": "    func testNativeScriptOwnerSurvivesCancellingOneOfThreeOverlappingBackgroundShortcuts() throws {"
+        },
+        {
+          "line": 2671,
+          "text": "    private func observeShortcutConcurrency(cancelOne: Bool) throws {"
+        },
+        {
+          "line": 2864,
+          "text": "    private func configureConcurrencyShortcut(_ spec: [String: Any], identity: [String: Any]) throws {"
+        },
+        {
+          "line": 3899,
+          "text": "    private func observeLongRunningShortcut(_ engine: Engine, cancel: Bool) throws {"
+        },
+        {
+          "line": 4109,
+          "text": "    private func reopenLongRunningShortcut(_ name: String) throws {"
+        },
+        {
+          "line": 4257,
+          "text": "    private func nativeListShortcut(_ kind: NativeListKind, engine: Engine = .nativescript) throws {"
+        },
+        {
+          "line": 4411,
+          "text": "    private func createNativeListShortcut(_ kind: NativeListKind, identity: [String: Any]) throws {"
+        },
+        {
+          "line": 4584,
+          "text": "    private func savedShortcutMigration(_ engine: Engine) throws {"
+        },
+        {
+          "line": 4698,
+          "text": "    private func createMigrationJSONShortcut(identity: [String: Any], values: [Any], name: String) throws {"
+        },
+        {
+          "line": 4732,
+          "text": "    private func reopenMigrationShortcut(_ name: String) throws -> [String: Any] {"
+        }
+      ]
+    },
+    {
+      "commit": "3e987a59a92a129de24f94b9873966749629d59a",
+      "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+      "fileSha256": "736b62f9f5c9017556dedd368fa488181295d8e2855d425c05de64c8c6301c13",
+      "functions": [
+        {
+          "name": "createSystemShortcut",
+          "lineStart": 2437,
+          "lineEnd": 2471,
+          "sha256": "f2641bc4f19385c4a734f970525f70d1bd10a12e465bc8afdd495a5cf28f94c9",
+          "source": "    private func createSystemShortcut(_ message: String) throws {\n        // Onboarding and the observed expanded sidebar share the original\n        // creation allowance; no navigation tap substitutes for actual creation.\n        var continuedWhatsNew = false\n        var hidSidebar = false\n        var create = shortcuts.buttons[\"Create Shortcut\"].firstMatch\n        try require(wait(12) {\n            let whatsNew = self.shortcuts.staticTexts[\"What’s New in Shortcuts\"].firstMatch\n            if whatsNew.exists {\n                let next = self.shortcuts.buttons[\"Continue\"].firstMatch\n                guard !continuedWhatsNew && whatsNew.isHittable &&\n                        next.exists && next.isEnabled && next.isHittable else { return false }\n                continuedWhatsNew = true\n                next.tap()\n                return false\n            }\n            create = self.firstButton(self.shortcuts, [\"Create Shortcut\", \"Add\", \"New Shortcut\"])\n            if create.exists && create.isEnabled && create.isHittable { return true }\n\n            let newShortcut = self.shortcuts.buttons[\"New Shortcut\"].firstMatch\n            guard !hidSidebar && newShortcut.exists && newShortcut.isEnabled &&\n                    !newShortcut.isHittable else { return false }\n            let sidebarBars = self.shortcuts.navigationBars\n                .containing(.button, identifier: \"sidebar.button.edit\").allElementsBoundByIndex\n                .filter { $0.buttons[\"sidebar.button.newfolder\"].firstMatch.exists }\n            guard sidebarBars.count == 1 else { return false }\n            let hideButtons = sidebarBars[0].buttons.matching(identifier: \"Hide Sidebar\")\n                .allElementsBoundByIndex.filter { $0.exists && $0.isEnabled && $0.isHittable }\n            guard hideButtons.count == 1 else { return false }\n            hidSidebar = true\n            hideButtons[0].tap()\n            return false\n        }, message)\n        create.tap()\n    }\n"
+        },
+        {
+          "name": "findShortcutActionSearch",
+          "lineStart": 2508,
+          "lineEnd": 2552,
+          "sha256": "a0ffde586eeba4eadac926606ade97b1fe23abdc500121ee9286616263478a84",
+          "source": "    private func findShortcutActionSearch(\n        _ message: String, navigateFromNewShortcut: Bool = true\n    ) throws -> XCUIElement {\n        // The original search allowance includes only observed navigation.\n        // All Shortcuts' generic Search is never an action-gallery candidate.\n        var enteredEditor = false\n        var openedActions = false\n        var search = shortcuts.searchFields[\"Search Actions\"].firstMatch\n        try require(wait(12) {\n            let fields = self.shortcutActionSearchFields()\n            if fields.count == 1 {\n                search = fields[0]\n                return true\n            }\n            guard fields.isEmpty && navigateFromNewShortcut else { return false }\n            if !enteredEditor {\n                let newName = \"New Shortcut(?: [1-9][0-9]*)?\"\n                let editors = self.shortcuts.navigationBars.matching(NSPredicate(\n                    format: \"identifier MATCHES %@ OR label MATCHES %@\", newName, newName\n                )).buttons.matching(identifier: \"Editor\").allElementsBoundByIndex\n                    .filter { $0.exists && $0.isEnabled && $0.isHittable }\n                guard editors.count <= 1 else { return false }\n                if let editor = editors.first {\n                    enteredEditor = true\n                    editor.tap()\n                    return false\n                }\n            }\n            if !openedActions {\n                for label in [\"Add Action\", \"Search Actions\"] {\n                    let buttons = self.shortcuts.buttons.matching(identifier: label)\n                        .allElementsBoundByIndex.filter { $0.exists && $0.isEnabled && $0.isHittable }\n                    guard buttons.count <= 1 else { return false }\n                    if let button = buttons.first {\n                        openedActions = true\n                        button.tap()\n                        return false\n                    }\n                }\n            }\n            return false\n        }, message)\n        search.tap()\n        return search\n    }\n"
+        },
+        {
+          "name": "tapRunMiniAppAction",
+          "lineStart": 2668,
+          "lineEnd": 2712,
+          "sha256": "ec227adec19eca6c55197d38b6601080909d2d61d01a077e5a4af8620c435ca9",
+          "source": "    private func tapRunMiniAppAction(_ message: String) throws {\n        // The original Shortcuts search can request Contacts for typing suggestions.\n        // Handle only that observed interruption while adding the existing action.\n        let monitor = addUIInterruptionMonitor(\n            withDescription: \"Deny the observed Shortcuts Contacts suggestion request\"\n        ) { alert in\n            guard alert.elementType == .alert,\n                  alert.identifier == \"kTCCServiceAddressBook-staged-alert\" else { return false }\n            let title = alert.staticTexts.matching(NSPredicate(\n                format: \"label == %@\", \"Allow \\u{201C}Shortcuts\\u{201D} to access your contacts?\"))\n            let body = alert.staticTexts.matching(NSPredicate(\n                format: \"label == %@\",\n                \"Shortcuts needs access to your contacts to provide suggestions while you type.\"))\n            let denyIdentifier = \"kTCCServiceAddressBook-deny-button\"\n            let denyLabel = \"Don\\u{2019}t Allow\"\n            let deny = alert.buttons.matching(NSPredicate(\n                format: \"identifier == %@ AND label == %@\", denyIdentifier, denyLabel))\n            guard title.count == 1, body.count == 1 else { return false }\n            let button: XCUIElement\n            let denyCount = deny.count\n            if denyCount == 1 {\n                button = deny.element(boundBy: 0)\n            } else if denyCount == 2 {\n                // The observed alert exposes one deny control as a same-frame\n                // parent/child Button pair. Distinct buttons remain ambiguous.\n                let children = deny.children(matching: .button)\n                guard children.count == 1 else { return false }\n                let child = children.element(boundBy: 0)\n                guard child.identifier == denyIdentifier, child.label == denyLabel,\n                      child.children(matching: .button).count == 0 else { return false }\n                let frame = child.frame\n                let candidates = deny.allElementsBoundByIndex\n                guard candidates.count == 2,\n                      candidates.allSatisfy({ $0.frame == frame }) else { return false }\n                button = child\n            } else {\n                return false\n            }\n            guard button.isEnabled && button.isHittable else { return false }\n            button.tap()\n            return true\n        }\n        defer { removeUIInterruptionMonitor(monitor) }\n        try tap(shortcuts.staticTexts[\"Run MiniApp Action\"].firstMatch, message)\n    }\n"
+        },
+        {
+          "name": "tap",
+          "lineStart": 3032,
+          "lineEnd": 3035,
+          "sha256": "717f3f2f071171c9b383c5bdaa41c59b0409506077ac4fa1dcf7dbf8fa3a0368",
+          "source": "    private func tap(_ element: XCUIElement, _ message: String) throws {\n        try require(wait(12) { element.exists && element.isEnabled && element.isHittable }, message)\n        element.tap()\n    }\n"
+        },
+        {
+          "name": "fillShortcutParameter",
+          "lineStart": 2942,
+          "lineEnd": 2955,
+          "sha256": "45225d625547fa052a2fa698806fc6391e593c381bf103d5f1b437dc0a2f8a35",
+          "source": "    private func fillShortcutParameter(_ title: String, value: String) throws {\n        var field = shortcuts.textFields[title].firstMatch\n        if !field.exists {\n            if shortcuts.buttons[\"Show More\"].firstMatch.exists { shortcuts.buttons[\"Show More\"].firstMatch.tap() }\n            try tap(shortcuts.buttons[title].firstMatch, \"Edit the real Shortcut parameter \" + title)\n            field = shortcuts.textFields.firstMatch\n        }\n        try tap(field, \"Type the actual installed identity into \" + title)\n        if let previous = field.value as? String, !previous.isEmpty && previous != title {\n            field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: previous.count))\n        }\n        field.typeText(value)\n        if shortcuts.buttons[\"Done\"].firstMatch.exists { shortcuts.buttons[\"Done\"].firstMatch.tap() }\n    }\n"
+        }
+      ],
+      "namedDeclarations": [
+        {
+          "line": 369,
+          "text": "    func testExpoShortcutInvokesAllFiveRuntimes() throws { try observe(.expo, .shortcuts) }"
+        },
+        {
+          "line": 370,
+          "text": "    func testNativeScriptShortcutInvokesAllFiveRuntimes() throws { try observe(.nativescript, .shortcuts) }"
+        },
+        {
+          "line": 2437,
+          "text": "    private func createSystemShortcut(_ message: String) throws {"
+        },
+        {
+          "line": 2473,
+          "text": "    private func shortcutActionSearchFields() -> [XCUIElement] {"
+        },
+        {
+          "line": 2508,
+          "text": "    private func findShortcutActionSearch("
+        },
+        {
+          "line": 2554,
+          "text": "    private func runShortcut(_ engine: Engine, identity: [String: Any]) throws {"
+        },
+        {
+          "line": 2583,
+          "text": "    private func tapShortcutActionEntity(_ identity: [String: Any], _ message: String) throws {"
+        },
+        {
+          "line": 2601,
+          "text": "    private func runMiniAppShortcut(_ engine: Engine, identity: [String: Any], canPresentUI: Bool) throws {"
+        },
+        {
+          "line": 2714,
+          "text": "    private func shortcutModeSwitch() throws -> XCUIElement {"
+        },
+        {
+          "line": 2728,
+          "text": "    private func addShortcutAction(_ title: String) throws {"
+        },
+        {
+          "line": 2743,
+          "text": "    private func renameShortcut(_ name: String) throws {"
+        },
+        {
+          "line": 2756,
+          "text": "    private func shortcutCompletion(canPresentUI: Bool) throws -> [String: Any] {"
+        },
+        {
+          "line": 2812,
+          "text": "    private func verifyChainedShortcutResult(_ engine: Engine, completion: [String: Any]) throws {"
+        },
+        {
+          "line": 2942,
+          "text": "    private func fillShortcutParameter(_ title: String, value: String) throws {"
+        },
+        {
+          "line": 3070,
+          "text": "    func testNativeScriptOwnerSurvivesThreeOverlappingBackgroundShortcutsInReverseOrder() throws {"
+        },
+        {
+          "line": 3074,
+          "text": "    func testNativeScriptOwnerSurvivesCancellingOneOfThreeOverlappingBackgroundShortcuts() throws {"
+        },
+        {
+          "line": 3078,
+          "text": "    private func observeShortcutConcurrency(cancelOne: Bool) throws {"
+        },
+        {
+          "line": 3271,
+          "text": "    private func configureConcurrencyShortcut(_ spec: [String: Any], identity: [String: Any]) throws {"
+        },
+        {
+          "line": 4303,
+          "text": "    private func observeLongRunningShortcut(_ engine: Engine, cancel: Bool) throws {"
+        },
+        {
+          "line": 4513,
+          "text": "    private func reopenLongRunningShortcut(_ name: String) throws {"
+        },
+        {
+          "line": 4661,
+          "text": "    private func nativeListShortcut(_ kind: NativeListKind, engine: Engine = .nativescript) throws {"
+        },
+        {
+          "line": 4815,
+          "text": "    private func createNativeListShortcut(_ kind: NativeListKind, identity: [String: Any]) throws {"
+        },
+        {
+          "line": 4988,
+          "text": "    private func savedShortcutMigration(_ engine: Engine) throws {"
+        },
+        {
+          "line": 5102,
+          "text": "    private func createMigrationJSONShortcut(identity: [String: Any], values: [Any], name: String) throws {"
+        },
+        {
+          "line": 5136,
+          "text": "    private func reopenMigrationShortcut(_ name: String) throws -> [String: Any] {"
+        }
+      ]
+    }
+  ],
+  "runShortcut": [
+    {
+      "commit": "6b5a334522e4229919667ad505edf2f537334fdf",
+      "wholeFileSHA256": "8a7ee5200bd83c5d2a6d2355be46ee5d460aa7c57aa58f7567135b1e08dffac7",
+      "function": "runShortcut",
+      "source": "    private func runShortcut(_ engine: Engine, identity: [String: Any]) throws {\n        try requireSystemApp(\"shortcuts\", identity: identity)\n        shortcuts.launch()\n        capture(shortcuts, \"shortcuts-start\")\n        try createSystemShortcut(\"Create one actual system Shortcut.\")\n        let search = try findShortcutActionSearch(\"Search the real Shortcuts action gallery.\")\n        search.typeText(\"Hanlin MiniApps\")\n        let app = shortcuts.staticTexts[\"Hanlin MiniApps\"].firstMatch\n        try require(app.waitForExistence(timeout: bounded(15)),\n                    \"PRODUCT FAILED: our containing app is absent from the functioning Shortcuts gallery.\")\n        try tap(app, \"Open the app's actual indexed actions.\")\n        try tap(shortcuts.staticTexts[\"Run Script Action\"].firstMatch,\n                \"PRODUCT FAILED: the original discoverable Run Script Action is absent.\")\n        let parameters = [\n            (\"Installed Package\", try string(identity, \"installedPackageID\")),\n            (\"Package\", try string(identity, \"packageID\")),\n            (\"Generation\", String(try XCTUnwrap(identity[\"generation\"] as? Int))),\n            (\"Entrypoint\", \"surface-intent\"), (\"Action\", \"surface.run\"),\n            (\"Parameters\", try jsonString([\"surface\": \"shortcuts\", \"challenge\": try string(record, \"challenge\")]))\n        ]\n        for (title, value) in parameters { try fillShortcutParameter(title, value: value) }\n        capture(shortcuts, \"shortcut-configured\")\n        try checkpoint(\"before-system-action\")\n        try tap(firstButton(shortcuts, [\"Run Shortcut\", \"Run\"]), \"Run through the actual Shortcuts application.\")\n    }\n",
+      "sha256": "6ec09d7b841b7b7fbfa03b341e1035a9a6efd1e0fbb57fd4a3fa0359b556cb82"
+    },
+    {
+      "commit": "3e987a59a92a129de24f94b9873966749629d59a",
+      "wholeFileSHA256": "736b62f9f5c9017556dedd368fa488181295d8e2855d425c05de64c8c6301c13",
+      "function": "runShortcut",
+      "source": "    private func runShortcut(_ engine: Engine, identity: [String: Any]) throws {\n        try requireSystemApp(\"shortcuts\", identity: identity)\n        shortcuts.launch()\n        capture(shortcuts, \"shortcuts-start\")\n        try createSystemShortcut(\"Create one actual system Shortcut.\")\n        let search = try findShortcutActionSearch(\"Search the real Shortcuts action gallery.\")\n        search.typeText(\"Hanlin MiniApps\")\n        let app = shortcuts.staticTexts[\"Hanlin MiniApps\"].firstMatch\n        try require(app.waitForExistence(timeout: bounded(15)),\n                    \"PRODUCT FAILED: our containing app is absent from the functioning Shortcuts gallery.\")\n        try tap(app, \"Open the app's actual indexed actions.\")\n        try tap(shortcuts.staticTexts[\"Run Script Action\"].firstMatch,\n                \"PRODUCT FAILED: the original discoverable Run Script Action is absent.\")\n        let parameters = [\n            (\"Installed Package\", try string(identity, \"installedPackageID\")),\n            (\"Package\", try string(identity, \"packageID\")),\n            (\"Generation\", String(try XCTUnwrap(identity[\"generation\"] as? Int))),\n            (\"Entrypoint\", \"surface-intent\"), (\"Action\", \"surface.run\"),\n            (\"Parameters\", try jsonString([\"surface\": \"shortcuts\", \"challenge\": try string(record, \"challenge\")]))\n        ]\n        for (title, value) in parameters { try fillShortcutParameter(title, value: value) }\n        capture(shortcuts, \"shortcut-configured\")\n        try checkpoint(\"before-system-action\")\n        try tap(firstButton(shortcuts, [\"Run Shortcut\", \"Run\"]), \"Run through the actual Shortcuts application.\")\n    }\n",
+      "sha256": "6ec09d7b841b7b7fbfa03b341e1035a9a6efd1e0fbb57fd4a3fa0359b556cb82"
+    }
+  ],
+  "intentsAndPackageRegistration": [
+    {
+      "commit": "3e987a59a92a129de24f94b9873966749629d59a",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptAppIntentBridge.swift",
+      "sha256": "3d7607cc245162f60963e9c718e3638744c8bfb01602b5a997069d28d688ada4",
+      "bytes": 2993,
+      "spans": [
+        {
+          "start": 1,
+          "end": 85,
+          "source": "import AppIntents\nimport Foundation\nimport HanlinPlatformContracts\n\npublic struct HanlinInvokeScriptActionIntent: AppIntent {\n    public static let title: LocalizedStringResource = \"Run Script Action\"\n    public static let description = IntentDescription(\"Runs an action supplied by an installed Script package.\")\n    public static var supportedModes: IntentModes { .foreground(.immediate) }\n#if os(iOS)\n    public static var allowedExecutionTargets: IntentExecutionTargets { .main }\n#endif\n\n    @Parameter(title: \"Installed Package\")\n    public var installedPackageID: String\n\n    @Parameter(title: \"Package\")\n    public var packageID: String\n\n    @Parameter(title: \"Generation\")\n    public var generation: Int\n\n    @Parameter(title: \"Entrypoint\")\n    public var entrypointID: String\n\n    @Parameter(title: \"Action\")\n    public var actionName: String\n\n    @Parameter(title: \"Parameters\")\n    public var parametersJSON: String\n\n    public init() {\n        installedPackageID = \"\"\n        packageID = \"\"\n        generation = 0\n        entrypointID = \"\"\n        actionName = \"\"\n        parametersJSON = \"{}\"\n    }\n\n    public init(\n        identity: HanlinScriptExtensionIdentity,\n        actionName: String,\n        parametersJSON: String\n    ) {\n        installedPackageID = identity.installedPackageID.rawValue\n        packageID = identity.packageID.rawValue\n        generation = Int(clamping: identity.generation)\n        entrypointID = identity.entrypointID\n        self.actionName = actionName\n        self.parametersJSON = parametersJSON\n    }\n\n    public func perform() async throws -> some IntentResult & ReturnsValue<String> & ShowsSnippetIntent {\n        guard generation >= 0 else { throw HanlinScriptAppIntentBridgeError.invalidParameters }\n        let parameters = try Self.decodeParameters(parametersJSON)\n        let identity = HanlinScriptExtensionIdentity(\n            installedPackageID: try .init(validating: installedPackageID),\n            packageID: try .init(validating: packageID),\n            generation: UInt64(generation),\n            entrypointID: entrypointID\n        )\n        let command = HanlinScriptResumeCommand(invocation: .init(\n            identity: identity,\n            entityID: actionName,\n            parameters: parameters,\n            continueInForeground: true\n        ))\n        let store = try HanlinScriptExtensionStore()\n        try store.enqueue(command)\n        await HanlinWidgetHostActionContinuation.resume(storeRoot: store.root)\n        return .result(value: command.id.uuidString, snippetIntent: HanlinInvocationSnippetIntent(invocationID: command.id))\n    }\n\n    static func decodeParameters(_ json: String) throws -> HanlinValue {\n        try HanlinShortcutValueCodec.decode(json, as: .json)\n    }\n\n}\n\nprivate enum HanlinScriptAppIntentBridgeError: Error {\n    case invalidParameters\n}\n\n/// Metadata entry point for the existing shared action and widget intents.\npublic struct HanlinScriptExtensionIntentsPackage: AppIntentsPackage {}\n"
+        }
+      ]
+    },
+    {
+      "commit": "3e987a59a92a129de24f94b9873966749629d59a",
+      "path": "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinScriptingAppIntents.swift",
+      "sha256": "01cc756189febdb6287eeb73c7c4349b8e211da95e49c4e23b42f6271a024cba",
+      "bytes": 4301,
+      "spans": [
+        {
+          "start": 1,
+          "end": 102,
+          "source": "import HanlinExtensionContracts\nimport HanlinLocalization\nimport AppIntents\nimport HanlinPlatformContracts\nimport HanlinScriptExtensions\n\npublic struct HanlinScriptActionEntity: AppEntity {\n    public init(id: String, displayName: String, subtitle: String? = nil,\n                identity: HanlinScriptExtensionIdentity) {\n        self.id = id; self.displayName = displayName\n        self.subtitle = subtitle; self.identity = identity\n    }\n\n    public static let typeDisplayRepresentation = TypeDisplayRepresentation(name: LocalizedStringResource(\"Script Action\", table: \"HanlinAppIntents\"))\n    public static let defaultQuery = HanlinScriptActionEntityQuery()\n\n    public let id: String\n    public let displayName: String\n    public let subtitle: String?\n    public let identity: HanlinScriptExtensionIdentity\n\n    public var displayRepresentation: DisplayRepresentation {\n        if let subtitle {\n            DisplayRepresentation(title: \"\\(displayName)\", subtitle: \"\\(subtitle)\")\n        } else {\n            DisplayRepresentation(title: \"\\(displayName)\")\n        }\n    }\n}\n\npublic struct HanlinScriptActionEntityQuery: EntityQuery {\n    public init() {}\n\n    public func entities(for identifiers: [String]) async throws -> [HanlinScriptActionEntity] {\n        let all = try records()\n        return all.filter { entity in\n            // Exact fully-qualified scoped ID match (packageID::entrypointID::actionID)\n            if identifiers.contains(entity.id) {\n                return true\n            }\n            // Strict migration fallback: only allow short-ID match if exactly ONE entity across the entire store matches\n            let shortID = entity.id.components(separatedBy: \"::\").last ?? \"\"\n            if identifiers.contains(shortID) {\n                let shortMatches = all.filter { ($0.id.components(separatedBy: \"::\").last ?? \"\") == shortID }\n                return shortMatches.count == 1\n            }\n            return false\n        }\n    }\n\n    public func suggestedEntities() async throws -> [HanlinScriptActionEntity] {\n        try records()\n    }\n\n    private func records() throws -> [HanlinScriptActionEntity] {\n        try HanlinScriptExtensionStore().load()?.intentEntities.map {\n            let scopedID = \"\\($0.identity.packageID.rawValue)::\\($0.identity.entrypointID)::\\($0.id)\"\n            return .init(\n                id: scopedID,\n                displayName: $0.displayName,\n                subtitle: $0.subtitle ?? $0.identity.packageID.rawValue,\n                identity: $0.identity\n            )\n        } ?? []\n    }\n}\n\npublic struct HanlinRunScriptActionIntent: AppIntent {\n    public init(action: HanlinScriptActionEntity, input: String = \"\") {\n        self.action = action; self.input = input\n    }\n\n    public init() {}\n\n    public static let title = LocalizedStringResource(\"Run Script Action\", table: \"HanlinAppIntents\")\n    public static let description = IntentDescription(LocalizedStringResource(\"Runs an action from an installed Hanlin Script package.\", table: \"HanlinAppIntents\"))\n    public static let openAppWhenRun = true\n\n    @Parameter(title: LocalizedStringResource(\"Action\", table: \"HanlinAppIntents\"))\n    public var action: HanlinScriptActionEntity\n\n    @Parameter(title: LocalizedStringResource(\"Input\", table: \"HanlinAppIntents\"), default: \"\")\n    public var input: String\n\n    public static var parameterSummary: some ParameterSummary {\n        Summary(\"Run \\(\\.$action) with \\(\\.$input)\")\n    }\n\n    public func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog & ShowsSnippetIntent {\n        let rawActionID = action.id.components(separatedBy: \"::\").last ?? action.id\n        let invocation = HanlinScriptIntentInvocation(\n            identity: action.identity,\n            entityID: rawActionID,\n            parameters: .string(input),\n            continueInForeground: true\n        )\n        let command = HanlinScriptResumeCommand(invocation: invocation)\n        try HanlinScriptExtensionStore().enqueue(command)\n        return .result(value: command.id.uuidString, dialog: IntentDialog(LocalizedStringResource(\"Continuing in Hanlin\", bundle: .atURL(HanlinLocalization.bundle.bundleURL))),\n                       snippetIntent: HanlinInvocationSnippetIntent(invocationID: command.id))\n    }\n}\n"
+        }
+      ]
+    },
+    {
+      "commit": "3e987a59a92a129de24f94b9873966749629d59a",
+      "path": "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinWidgetIntentsPackage.swift",
+      "sha256": "ea2ba57ce79d12ab516782df569229a774309c8f5a6bafd95afbc3622d118169",
+      "bytes": 388,
+      "spans": [
+        {
+          "start": 1,
+          "end": 10,
+          "source": "import AppIntents\nimport HanlinScriptExtensions\n\n/// Register this package from every app/extension that hosts these original\n/// entity queries and intents, including foreground script handoffs.\npublic struct HanlinWidgetIntentsPackage: AppIntentsPackage {\n    public static var includedPackages: [any AppIntentsPackage.Type] {\n        [HanlinScriptExtensionIntentsPackage.self]\n    }\n}\n"
+        }
+      ]
+    },
+    {
+      "commit": "3e987a59a92a129de24f94b9873966749629d59a",
+      "path": "HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
+      "sha256": "4d34e6a1a7f50373ccfba3890c547d2df9ab66bb5172deb26afd3fdffa075585",
+      "bytes": 13148,
+      "spans": [
+        {
+          "start": 265,
+          "end": 276,
+          "source": "                        }\n                    }\n                }\n    }\n}\n\n/// Index the original shared actions in the foreground app that executes them.\nstruct HanlinMiniAppsIntents: AppIntentsPackage {\n    static var includedPackages: [any AppIntentsPackage.Type] {\n        [HanlinWidgetIntentsPackage.self, HanlinNativePresentationIntentsPackage.self, HanlinExpoWidgetsIntentsPackage.self, HanlinCameraCaptureIntentsPackage.self]\n    }\n}\n"
+        }
+      ]
+    }
+  ]
+}

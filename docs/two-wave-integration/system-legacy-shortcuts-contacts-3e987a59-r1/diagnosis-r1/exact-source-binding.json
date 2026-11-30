@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "originalRun": 46163683449,
+  "testedGitBase": "6b5a334522e4229919667ad505edf2f537334fdf",
+  "reviewBase": "3e987a59a92a129de24f94b9873966749629d59a",
+  "gitAuthorities": [
+    {
+      "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+      "readings": [
+        {
+          "commit": "6b5a334522e4229919667ad505edf2f537334fdf",
+          "bytes": 338858,
+          "sha256": "8a7ee5200bd83c5d2a6d2355be46ee5d460aa7c57aa58f7567135b1e08dffac7",
+          "gitTreeRow": "100644 blob 4658863b2b785d08fede855561b872d6e5b8fa42\tAI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift"
+        },
+        {
+          "commit": "3e987a59a92a129de24f94b9873966749629d59a",
+          "bytes": 363167,
+          "sha256": "736b62f9f5c9017556dedd368fa488181295d8e2855d425c05de64c8c6301c13",
+          "gitTreeRow": "100644 blob 450de7410be6a286a2aa8d92f657fd2c50866690\tAI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift"
+        }
+      ],
+      "sameBytes": false
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptAppIntentBridge.swift",
+      "readings": [
+        {
+          "commit": "6b5a334522e4229919667ad505edf2f537334fdf",
+          "bytes": 2993,
+          "sha256": "3d7607cc245162f60963e9c718e3638744c8bfb01602b5a997069d28d688ada4",
+          "gitTreeRow": "100644 blob c792a3c74802c8b6c7c0e15ecd87744f3f03f32c\tPackages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptAppIntentBridge.swift"
+        },
+        {
+          "commit": "3e987a59a92a129de24f94b9873966749629d59a",
+          "bytes": 2993,
+          "sha256": "3d7607cc245162f60963e9c718e3638744c8bfb01602b5a997069d28d688ada4",
+          "gitTreeRow": "100644 blob c792a3c74802c8b6c7c0e15ecd87744f3f03f32c\tPackages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptAppIntentBridge.swift"
+        }
+      ],
+      "sameBytes": true
+    },
+    {
+      "path": "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinScriptingAppIntents.swift",
+      "readings": [
+        {
+          "commit": "6b5a334522e4229919667ad505edf2f537334fdf",
+          "bytes": 4301,
+          "sha256": "01cc756189febdb6287eeb73c7c4349b8e211da95e49c4e23b42f6271a024cba",
+          "gitTreeRow": "100644 blob 15efd4f895c0aa21caf2b57d0f4a1e043c83dadb\tPackages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinScriptingAppIntents.swift"
+        },
+        {
+          "commit": "3e987a59a92a129de24f94b9873966749629d59a",
+          "bytes": 4301,
+          "sha256": "01cc756189febdb6287eeb73c7c4349b8e211da95e49c4e23b42f6271a024cba",
+          "gitTreeRow": "100644 blob 15efd4f895c0aa21caf2b57d0f4a1e043c83dadb\tPackages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinScriptingAppIntents.swift"
+        }
+      ],
+      "sameBytes": true
+    },
+    {
+      "path": "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinWidgetIntentsPackage.swift",
+      "readings": [
+        {
+          "commit": "6b5a334522e4229919667ad505edf2f537334fdf",
+          "bytes": 388,
+          "sha256": "ea2ba57ce79d12ab516782df569229a774309c8f5a6bafd95afbc3622d118169",
+          "gitTreeRow": "100644 blob eb9ad5d1624bb00435772598aac5d745c4b7d1cf\tPackages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinWidgetIntentsPackage.swift"
+        },
+        {
+          "commit": "3e987a59a92a129de24f94b9873966749629d59a",
+          "bytes": 388,
+          "sha256": "ea2ba57ce79d12ab516782df569229a774309c8f5a6bafd95afbc3622d118169",
+          "gitTreeRow": "100644 blob eb9ad5d1624bb00435772598aac5d745c4b7d1cf\tPackages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinWidgetIntentsPackage.swift"
+        }
+      ],
+      "sameBytes": true
+    },
+    {
+      "path": "HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
+      "readings": [
+        {
+          "commit": "6b5a334522e4229919667ad505edf2f537334fdf",
+          "bytes": 13148,
+          "sha256": "4d34e6a1a7f50373ccfba3890c547d2df9ab66bb5172deb26afd3fdffa075585",
+          "gitTreeRow": "100644 blob 6794037a24c7eaf977dc18624794164213d781f1\tHanlinMiniAppsApp/HanlinMiniAppsApp.swift"
+        },
+        {
+          "commit": "3e987a59a92a129de24f94b9873966749629d59a",
+          "bytes": 13148,
+          "sha256": "4d34e6a1a7f50373ccfba3890c547d2df9ab66bb5172deb26afd3fdffa075585",
+          "gitTreeRow": "100644 blob 6794037a24c7eaf977dc18624794164213d781f1\tHanlinMiniAppsApp/HanlinMiniAppsApp.swift"
+        }
+      ],
+      "sameBytes": true
+    }
+  ],
+  "trackedOverlayPaths": [
+    "Fixtures/ExpoNativeAPIProbe/package.json",
+    "Fixtures/ExpoSwiftUIProbe/package.json",
+    "Fixtures/ExpoWidgetsProbe/package.json",
+    "Generated/SwiftUIBridge/HanlinGeneratedViews.swift",
+    "Generated/SwiftUIBridge/bridge-manifest.ts",
+    "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/Generated/HanlinGeneratedViews.swift",
+    "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoHostVersions.swift",
+    "Packages/HanlinExpoUI/package.json",
+    "Packages/HanlinExpoUI/src/generated/bridge-manifest.ts",
+    "Packages/HanlinExpoWidgetSubset/Sources/HanlinExpoWidgetSubset/ExpoUI/Modifiers/ViewModifierRegistry.swift",
+    "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinMiniAppHostVersions.swift",
+    "Scripts/Expo/dependency-lock.json",
+    "Scripts/Expo/package-lock.json",
+    "Scripts/Expo/package.json",
+    "Scripts/ExpoNativeAPI/dependency-lock.json",
+    "Scripts/MiniApps/scriptwidget/upstream/provenance.json",
+    "Scripts/MiniApps/upstream-resolution.json",
+    "Scripts/NativeScript/package-lock.json",
+    "Tools/SwiftUIBridge/configuration.json",
+    "docs/widget-engines/UPSTREAM_SOURCE_MANIFEST.json"
+  ],
+  "relevantPathsNotInTrackedOverlay": true,
+  "originalSourceQualification": {
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-system-surfaces-6b5a3345-terminal-r1/normalized-terminal-r1/source-qualification.json",
+    "bytes": 114186,
+    "sha256": "b24968db8247c024effa4d8844477a8313e66ee980fafc9946e2b7d9b2cdf250"
+  },
+  "compiledUIFileHashSeparatelyRetained": false,
+  "limitations": [
+    "Actual source is original6b plus retained preparation; relevant Git paths are absent from its tracked overlay.",
+    "No new actual emitted intent metadata readback, complete SDK qualification or native behavior is claimed."
+  ]
+}

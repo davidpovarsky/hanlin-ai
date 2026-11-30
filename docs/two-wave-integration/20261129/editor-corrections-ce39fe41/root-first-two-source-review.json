@@ -1,0 +1,70 @@
+{
+  "SDKHostReuse": "Changed paths absent from retained396/99/141/external13/reachability126 closures; final-source reuse requires actual final impact review.",
+  "affectedNativeSelectors": [
+    "testStudioImportsActualFilesSourceAndReopensIndependentEdit",
+    "testExpoSystemShareInvokesAllFiveRuntimes",
+    "testNativeScriptSystemShareInvokesAllFiveRuntimes",
+    "testStudioOriginalTypeScriptHelpPreferencesAndLiveLogExport"
+  ],
+  "at": "2026-11-29T03:09:48.617419+00:00",
+  "base": "ce39fe41fb88078111b76bf3e68660efb8dae2c3",
+  "candidateManifest": {
+    "bytes": 3029,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/editor-corrections-ce39fe41-r1/candidate-r1/MANIFEST.json",
+    "sha256": "8898d92a5dd8ee330405089858f7cbe481233133b4d45b352f0970c06149a986"
+  },
+  "newCompilerCommands": 0,
+  "newNativeCommands": 0,
+  "newTestCommands": 0,
+  "next": "Retain isolated source while separate rename/window proposals are reviewed; freeze combined exact source before fresh app/unit/UI validation. Current original failures remain.",
+  "patch": {
+    "bytes": 10578,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/editor-corrections-ce39fe41-r1/candidate-r1/source.patch",
+    "sha256": "318310cc3084c279c38ed0fa23c1d5c3e86698181111b29de1e3e9940ab32bc6"
+  },
+  "payloadsRehashed": 15,
+  "preservation": {
+    "bytes": 18087,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/editor-corrections-ce39fe41-r1/candidate-r1/source-preservation-r3.json",
+    "sha256": "8c18a5e13a7c882730cccd99b33f0279635a2c810a8851a1bde3c4ada3582ca8"
+  },
+  "review": {
+    "completionDisplay": "Filters original returned entries by original identifier-prefix calculation at actual UTF16 caret; preserves entry order, metadata, raw inspection and insertion behavior. Existing version gate and UI geometry remain.",
+    "filesActivation": "Selects only the unique enabled/hittable thumbnail contained by the original uniquely named File View cell; original provider, folder and result guards remain.",
+    "newUnitDefinitions": 2,
+    "newUnitSemanticInvocationsNotRun": 9,
+    "originalAssertionWaitDeadlineLedgerLinesUnchanged": 670,
+    "originalUIBodiesUnchanged": 52,
+    "originalUIOtherFunctionsUnchanged": 168,
+    "testsNotRerunByReview": true
+  },
+  "reviewer": "/root",
+  "scopeEvidence": {
+    "bytes": 7051,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/editor-corrections-ce39fe41-r1/candidate-r1/scope-evidence-impact.json",
+    "sha256": "f0fe29a32b5bec747e057c8db57570d16ab2382949fd12245f139f28c433cd31"
+  },
+  "status": "SOURCE_REVIEW_ACCEPTED_FIRST_TWO_EDITOR_FIXES_NATIVE_UNVERIFIED",
+  "wholeInverses": [
+    {
+      "originalGitExact": true,
+      "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+      "wholeInverseExact": true
+    },
+    {
+      "originalGitExact": true,
+      "path": "HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift",
+      "wholeInverseExact": true
+    },
+    {
+      "originalGitExact": true,
+      "path": "HanlinMiniAppsApp/MiniAppsStudioProject.swift",
+      "wholeInverseExact": true
+    },
+    {
+      "originalGitExact": true,
+      "path": "HanlinMiniAppsTests/MiniAppsStudioProjectTests.swift",
+      "wholeInverseExact": true
+    }
+  ]
+}

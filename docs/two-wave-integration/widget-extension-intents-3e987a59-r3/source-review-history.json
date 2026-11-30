@@ -1,0 +1,54 @@
+{
+  "r1": {
+    "patch": {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/widget-extension-intents-3e987a59-r1/candidate-r1/source.patch",
+      "bytes": 17342,
+      "sha256": "b75bb6bcb5aac98d04af2a70b91ea742cb0bc50d7e19050ff0f286b0e01adc78"
+    },
+    "productionRecipe": {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/widget-extension-intents-3e987a59-r1/candidate-r1/production-recipe.json",
+      "bytes": 7532,
+      "sha256": "de513da5b09d779a47ebb0d08d2f5d444f7fcce40fe3fdde440ebc0a2c71d649"
+    },
+    "status": "Unexecuted source; superseded by explicit disabled fallbacks and modern metadata."
+  },
+  "r2": {
+    "delta": {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/widget-extension-intents-3e987a59-r1/candidate-r2/r2-delta.patch",
+      "bytes": 3604,
+      "sha256": "fcb0a98529cb61d19e805fc446b3daa35de90a5e9848d82ccb5c16f5cd50eda7"
+    },
+    "source": {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/widget-extension-intents-3e987a59-r1/candidate-r2/source.patch",
+      "bytes": 18021,
+      "sha256": "3b02876f8aaed25fdf6ba081fe4f8d50f8da3ae6a534b055287f261b6a9bad46"
+    },
+    "status": "Unexecuted source; exact R3 changes onlytwo new mode declarations."
+  },
+  "r3": {
+    "delta": {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/widget-extension-intents-3e987a59-r1/candidate-r3/r3-delta.patch",
+      "bytes": 1078,
+      "sha256": "de0256a546e130ef07232f5ed6f7d210674db0d018c0c4b8b1ac3372ba85688c"
+    },
+    "source": {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/widget-extension-intents-3e987a59-r1/candidate-r3/source.patch",
+      "bytes": 18063,
+      "sha256": "52a1c32e3d1c5792d6473f2fed283ab178b8e7d2c945fa3609855d5814525427"
+    },
+    "status": "Root source approved; compiler/native NOT_RUN."
+  },
+  "initialMechanicalStops": [
+    {
+      "scope": "Local Python bootstrap quoting error before any new directory/worktree existed; explicit readback confirmed no mutation."
+    },
+    {
+      "scope": "Read-only evidence recipe used missing Matrix archive basename; correct Interactive-Matrix path recovered from actual Git tree. Original test/compile/native phases were not repeated.",
+      "receipt": {
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/cb31-expo-lists-recovery-diagnosis-w2-r1/readback-preparation-stop.json",
+        "bytes": 2081,
+        "sha256": "63c4ad35d0c0756303e0d495a32c607ffc9d6ff69c19cb465f7db1315c27c567"
+      }
+    }
+  ]
+}

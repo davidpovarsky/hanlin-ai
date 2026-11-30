@@ -1,0 +1,309 @@
+{
+  "starts": 4,
+  "failedTerminals": 4,
+  "passed": 0,
+  "skipped": 0,
+  "cases": [
+    {
+      "method": "testExpoRunMiniAppActionSavedBackgroundReturnsTypedResult",
+      "rawFirstLine": 122,
+      "rawLastLine": 587,
+      "terminal": "Test Case '-[AI_HLYUITests.HanlinEntrypointSystemSurfaceUITests testExpoRunMiniAppActionSavedBackgroundReturnsTypedResult]' failed (156.400 seconds).",
+      "error": {
+        "line": 585,
+        "text": "/Users/runner/work/hanlin-ai/hanlin-ai/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift:1960: error: -[AI_HLYUITests.HanlinEntrypointSystemSurfaceUITests testExpoRunMiniAppActionSavedBackgroundReturnsTypedResult] : failed: caught error: \"PRODUCT FAILED: the current installed fixture action is absent from the entity picker.\""
+      },
+      "seconds": 156.4,
+      "retainedSpan": {
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-cb31-shortcuts-terminal-r1/normalized-terminal-r1/cases/testExpoRunMiniAppActionSavedBackgroundReturnsTypedResult.log",
+        "bytes": 38141,
+        "sha256": "4407f78d52c3366469736982ec919ea8dc75709633e831be085764e7c408b549"
+      },
+      "ownAttachments": [
+        {
+          "testIdentifier": "HanlinEntrypointSystemSurfaceUITests/testExpoRunMiniAppActionSavedBackgroundReturnsTypedResult()",
+          "configurationName": "Test Scheme Action",
+          "deviceId": "20E37732-661D-4034-997B-06D6FC9010FE",
+          "deviceName": "HanlinPaired-46170845078",
+          "exportedFileName": "85B94BAA-F67D-4EC7-9677-285666BC288C.png",
+          "isAssociatedWithFailure": false,
+          "suggestedHumanReadableName": "final-system_0_B5337F2F-B51A-4266-9689-7DEDA846492B.png",
+          "timestamp": 1795889238.688,
+          "member": "app-split-evidence/paired-product/paired-attachments/85B94BAA-F67D-4EC7-9677-285666BC288C.png"
+        },
+        {
+          "testIdentifier": "HanlinEntrypointSystemSurfaceUITests/testExpoRunMiniAppActionSavedBackgroundReturnsTypedResult()",
+          "configurationName": "Test Scheme Action",
+          "deviceId": "20E37732-661D-4034-997B-06D6FC9010FE",
+          "deviceName": "HanlinPaired-46170845078",
+          "exportedFileName": "792C759B-5266-46D3-A4BC-E632A73945C4.txt",
+          "isAssociatedWithFailure": false,
+          "suggestedHumanReadableName": "final-system-accessibility_0_69516801-8350-46F0-A5B3-9D1BDDAE11BE.txt",
+          "timestamp": 1795889238.505,
+          "member": "app-split-evidence/paired-product/paired-attachments/792C759B-5266-46D3-A4BC-E632A73945C4.txt"
+        },
+        {
+          "testIdentifier": "HanlinEntrypointSystemSurfaceUITests/testExpoRunMiniAppActionSavedBackgroundReturnsTypedResult()",
+          "configurationName": "Test Scheme Action",
+          "deviceId": "20E37732-661D-4034-997B-06D6FC9010FE",
+          "deviceName": "HanlinPaired-46170845078",
+          "exportedFileName": "BB1EDE24-1ECF-4A14-8FD7-AF6A1AD42031.txt",
+          "isAssociatedWithFailure": false,
+          "suggestedHumanReadableName": "miniapp-shortcuts-start-accessibility_0_220DE97E-FECA-4F1A-A6EB-55385D153B16.txt",
+          "timestamp": 1795889201.69,
+          "member": "app-split-evidence/paired-product/paired-attachments/BB1EDE24-1ECF-4A14-8FD7-AF6A1AD42031.txt"
+        },
+        {
+          "testIdentifier": "HanlinEntrypointSystemSurfaceUITests/testExpoRunMiniAppActionSavedBackgroundReturnsTypedResult()",
+          "configurationName": "Test Scheme Action",
+          "deviceId": "20E37732-661D-4034-997B-06D6FC9010FE",
+          "deviceName": "HanlinPaired-46170845078",
+          "exportedFileName": "8EE8A5CC-EFD1-439C-AD60-E74B79254F05",
+          "isAssociatedWithFailure": false,
+          "suggestedHumanReadableName": "UI Snapshot 2026-11-28 at 06.07.02 PM",
+          "timestamp": 1795889222.711,
+          "member": "app-split-evidence/paired-product/paired-attachments/8EE8A5CC-EFD1-439C-AD60-E74B79254F05"
+        },
+        {
+          "testIdentifier": "HanlinEntrypointSystemSurfaceUITests/testExpoRunMiniAppActionSavedBackgroundReturnsTypedResult()",
+          "configurationName": "Test Scheme Action",
+          "deviceId": "20E37732-661D-4034-997B-06D6FC9010FE",
+          "deviceName": "HanlinPaired-46170845078",
+          "exportedFileName": "E53F5CC9-54C6-4CFA-80A7-A892D3882585",
+          "isAssociatedWithFailure": false,
+          "suggestedHumanReadableName": "UI Snapshot 2026-11-28 at 06.07.05 PM",
+          "timestamp": 1795889225.398,
+          "member": "app-split-evidence/paired-product/paired-attachments/E53F5CC9-54C6-4CFA-80A7-A892D3882585"
+        }
+      ]
+    },
+    {
+      "method": "testExpoRunMiniAppActionSavedForegroundReturnsTypedResult",
+      "rawFirstLine": 588,
+      "rawLastLine": 828,
+      "terminal": "Test Case '-[AI_HLYUITests.HanlinEntrypointSystemSurfaceUITests testExpoRunMiniAppActionSavedForegroundReturnsTypedResult]' failed (61.065 seconds).",
+      "error": {
+        "line": 826,
+        "text": "/Users/runner/work/hanlin-ai/hanlin-ai/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift:1960: error: -[AI_HLYUITests.HanlinEntrypointSystemSurfaceUITests testExpoRunMiniAppActionSavedForegroundReturnsTypedResult] : failed: caught error: \"PRODUCT FAILED: the current installed fixture action is absent from the entity picker.\""
+      },
+      "seconds": 61.065,
+      "retainedSpan": {
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-cb31-shortcuts-terminal-r1/normalized-terminal-r1/cases/testExpoRunMiniAppActionSavedForegroundReturnsTypedResult.log",
+        "bytes": 21397,
+        "sha256": "768f744a6df901233745de5e11db6627343b7c73f2475dde6c97ace0c858e354"
+      },
+      "ownAttachments": [
+        {
+          "testIdentifier": "HanlinEntrypointSystemSurfaceUITests/testExpoRunMiniAppActionSavedForegroundReturnsTypedResult()",
+          "configurationName": "Test Scheme Action",
+          "deviceId": "20E37732-661D-4034-997B-06D6FC9010FE",
+          "deviceName": "HanlinPaired-46170845078",
+          "exportedFileName": "D1BF1D62-F081-459C-ADFD-9B86EB7E4023.png",
+          "isAssociatedWithFailure": false,
+          "suggestedHumanReadableName": "final-system_0_3F971CAF-2762-4036-94C2-169386E43EC0.png",
+          "timestamp": 1795889300.606,
+          "member": "app-split-evidence/paired-product/paired-attachments/D1BF1D62-F081-459C-ADFD-9B86EB7E4023.png"
+        },
+        {
+          "testIdentifier": "HanlinEntrypointSystemSurfaceUITests/testExpoRunMiniAppActionSavedForegroundReturnsTypedResult()",
+          "configurationName": "Test Scheme Action",
+          "deviceId": "20E37732-661D-4034-997B-06D6FC9010FE",
+          "deviceName": "HanlinPaired-46170845078",
+          "exportedFileName": "8773D44C-3324-4803-806A-52198FE0A8A0.txt",
+          "isAssociatedWithFailure": false,
+          "suggestedHumanReadableName": "final-system-accessibility_0_26363F79-1829-4C83-901A-5F662CBE54EE.txt",
+          "timestamp": 1795889300.433,
+          "member": "app-split-evidence/paired-product/paired-attachments/8773D44C-3324-4803-806A-52198FE0A8A0.txt"
+        },
+        {
+          "testIdentifier": "HanlinEntrypointSystemSurfaceUITests/testExpoRunMiniAppActionSavedForegroundReturnsTypedResult()",
+          "configurationName": "Test Scheme Action",
+          "deviceId": "20E37732-661D-4034-997B-06D6FC9010FE",
+          "deviceName": "HanlinPaired-46170845078",
+          "exportedFileName": "933410AF-05AF-4A84-801F-93232E46CA64.txt",
+          "isAssociatedWithFailure": false,
+          "suggestedHumanReadableName": "miniapp-shortcuts-start-accessibility_0_E78CB54D-6A5B-44C7-8F83-3BD3667F1248.txt",
+          "timestamp": 1795889272.593,
+          "member": "app-split-evidence/paired-product/paired-attachments/933410AF-05AF-4A84-801F-93232E46CA64.txt"
+        },
+        {
+          "testIdentifier": "HanlinEntrypointSystemSurfaceUITests/testExpoRunMiniAppActionSavedForegroundReturnsTypedResult()",
+          "configurationName": "Test Scheme Action",
+          "deviceId": "20E37732-661D-4034-997B-06D6FC9010FE",
+          "deviceName": "HanlinPaired-46170845078",
+          "exportedFileName": "CDDFF179-A5AD-4EB0-9A7C-28C4B66B5E43",
+          "isAssociatedWithFailure": false,
+          "suggestedHumanReadableName": "UI Snapshot 2026-11-28 at 06.08.05 PM",
+          "timestamp": 1795889285.021,
+          "member": "app-split-evidence/paired-product/paired-attachments/CDDFF179-A5AD-4EB0-9A7C-28C4B66B5E43"
+        },
+        {
+          "testIdentifier": "HanlinEntrypointSystemSurfaceUITests/testExpoRunMiniAppActionSavedForegroundReturnsTypedResult()",
+          "configurationName": "Test Scheme Action",
+          "deviceId": "20E37732-661D-4034-997B-06D6FC9010FE",
+          "deviceName": "HanlinPaired-46170845078",
+          "exportedFileName": "4BDBFD04-0713-459E-AAC8-3D561DB274BB",
+          "isAssociatedWithFailure": false,
+          "suggestedHumanReadableName": "UI Snapshot 2026-11-28 at 06.08.07 PM",
+          "timestamp": 1795889287.264,
+          "member": "app-split-evidence/paired-product/paired-attachments/4BDBFD04-0713-459E-AAC8-3D561DB274BB"
+        }
+      ]
+    },
+    {
+      "method": "testNativeScriptRunMiniAppActionSavedBackgroundReturnsTypedResult",
+      "rawFirstLine": 829,
+      "rawLastLine": 1195,
+      "terminal": "Test Case '-[AI_HLYUITests.HanlinEntrypointSystemSurfaceUITests testNativeScriptRunMiniAppActionSavedBackgroundReturnsTypedResult]' failed (97.949 seconds).",
+      "error": {
+        "line": 1193,
+        "text": "/Users/runner/work/hanlin-ai/hanlin-ai/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift:1960: error: -[AI_HLYUITests.HanlinEntrypointSystemSurfaceUITests testNativeScriptRunMiniAppActionSavedBackgroundReturnsTypedResult] : failed: caught error: \"PRODUCT FAILED: the current installed fixture action is absent from the entity picker.\""
+      },
+      "seconds": 97.949,
+      "retainedSpan": {
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-cb31-shortcuts-terminal-r1/normalized-terminal-r1/cases/testNativeScriptRunMiniAppActionSavedBackgroundReturnsTypedResult.log",
+        "bytes": 31323,
+        "sha256": "9e750df68eedbfd3c047f5d0811cc80a36120b67b7849d2e4dc9bdab5f59a50e"
+      },
+      "ownAttachments": [
+        {
+          "testIdentifier": "HanlinEntrypointSystemSurfaceUITests/testNativeScriptRunMiniAppActionSavedBackgroundReturnsTypedResult()",
+          "configurationName": "Test Scheme Action",
+          "deviceId": "20E37732-661D-4034-997B-06D6FC9010FE",
+          "deviceName": "HanlinPaired-46170845078",
+          "exportedFileName": "65DC3B7E-120A-4038-A6C3-2DDC13F5917D.png",
+          "isAssociatedWithFailure": false,
+          "suggestedHumanReadableName": "final-system_0_F4E8F08F-0CA0-491A-9036-3D6B9F1EE32F.png",
+          "timestamp": 1795889398.503,
+          "member": "app-split-evidence/paired-product/paired-attachments/65DC3B7E-120A-4038-A6C3-2DDC13F5917D.png"
+        },
+        {
+          "testIdentifier": "HanlinEntrypointSystemSurfaceUITests/testNativeScriptRunMiniAppActionSavedBackgroundReturnsTypedResult()",
+          "configurationName": "Test Scheme Action",
+          "deviceId": "20E37732-661D-4034-997B-06D6FC9010FE",
+          "deviceName": "HanlinPaired-46170845078",
+          "exportedFileName": "FC4E8530-7209-4B9A-9CAE-458C33233EC7.txt",
+          "isAssociatedWithFailure": false,
+          "suggestedHumanReadableName": "final-system-accessibility_0_6B13AF1A-7CC2-4368-8956-509168807C8B.txt",
+          "timestamp": 1795889398.335,
+          "member": "app-split-evidence/paired-product/paired-attachments/FC4E8530-7209-4B9A-9CAE-458C33233EC7.txt"
+        },
+        {
+          "testIdentifier": "HanlinEntrypointSystemSurfaceUITests/testNativeScriptRunMiniAppActionSavedBackgroundReturnsTypedResult()",
+          "configurationName": "Test Scheme Action",
+          "deviceId": "20E37732-661D-4034-997B-06D6FC9010FE",
+          "deviceName": "HanlinPaired-46170845078",
+          "exportedFileName": "98F16782-BACE-4F83-AB1D-50987E7BF2C2.txt",
+          "isAssociatedWithFailure": false,
+          "suggestedHumanReadableName": "miniapp-shortcuts-start-accessibility_0_BAFF9D35-0E51-4547-A021-C0BAB312DF5F.txt",
+          "timestamp": 1795889370.889,
+          "member": "app-split-evidence/paired-product/paired-attachments/98F16782-BACE-4F83-AB1D-50987E7BF2C2.txt"
+        },
+        {
+          "testIdentifier": "HanlinEntrypointSystemSurfaceUITests/testNativeScriptRunMiniAppActionSavedBackgroundReturnsTypedResult()",
+          "configurationName": "Test Scheme Action",
+          "deviceId": "20E37732-661D-4034-997B-06D6FC9010FE",
+          "deviceName": "HanlinPaired-46170845078",
+          "exportedFileName": "C7DE39FC-D468-4C9B-B8C4-0C4D170467E4",
+          "isAssociatedWithFailure": false,
+          "suggestedHumanReadableName": "UI Snapshot 2026-11-28 at 06.09.42 PM",
+          "timestamp": 1795889382.867,
+          "member": "app-split-evidence/paired-product/paired-attachments/C7DE39FC-D468-4C9B-B8C4-0C4D170467E4"
+        },
+        {
+          "testIdentifier": "HanlinEntrypointSystemSurfaceUITests/testNativeScriptRunMiniAppActionSavedBackgroundReturnsTypedResult()",
+          "configurationName": "Test Scheme Action",
+          "deviceId": "20E37732-661D-4034-997B-06D6FC9010FE",
+          "deviceName": "HanlinPaired-46170845078",
+          "exportedFileName": "6104A67F-288E-4521-A988-AB5794ABC1D5",
+          "isAssociatedWithFailure": false,
+          "suggestedHumanReadableName": "UI Snapshot 2026-11-28 at 06.09.45 PM",
+          "timestamp": 1795889385.377,
+          "member": "app-split-evidence/paired-product/paired-attachments/6104A67F-288E-4521-A988-AB5794ABC1D5"
+        }
+      ]
+    },
+    {
+      "method": "testNativeScriptRunMiniAppActionSavedForegroundReturnsTypedResult",
+      "rawFirstLine": 1196,
+      "rawLastLine": 1439,
+      "terminal": "Test Case '-[AI_HLYUITests.HanlinEntrypointSystemSurfaceUITests testNativeScriptRunMiniAppActionSavedForegroundReturnsTypedResult]' failed (56.093 seconds).",
+      "error": {
+        "line": 1437,
+        "text": "/Users/runner/work/hanlin-ai/hanlin-ai/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift:1960: error: -[AI_HLYUITests.HanlinEntrypointSystemSurfaceUITests testNativeScriptRunMiniAppActionSavedForegroundReturnsTypedResult] : failed: caught error: \"Choose the actual typed JSON input mode.\""
+      },
+      "seconds": 56.093,
+      "retainedSpan": {
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-cb31-shortcuts-terminal-r1/normalized-terminal-r1/cases/testNativeScriptRunMiniAppActionSavedForegroundReturnsTypedResult.log",
+        "bytes": 16559,
+        "sha256": "d296712bcce8c22de319d52fc232416846ebcc657c70eeaf4252fc4e69875b44"
+      },
+      "ownAttachments": [
+        {
+          "testIdentifier": "HanlinEntrypointSystemSurfaceUITests/testNativeScriptRunMiniAppActionSavedForegroundReturnsTypedResult()",
+          "configurationName": "Test Scheme Action",
+          "deviceId": "20E37732-661D-4034-997B-06D6FC9010FE",
+          "deviceName": "HanlinPaired-46170845078",
+          "exportedFileName": "9B8BD43F-20F9-44D9-9BBE-53F9A275F386.png",
+          "isAssociatedWithFailure": false,
+          "suggestedHumanReadableName": "final-system_0_DE5FD48A-4EFC-4E01-92F1-6C42D774A77D.png",
+          "timestamp": 1795889454.657,
+          "member": "app-split-evidence/paired-product/paired-attachments/9B8BD43F-20F9-44D9-9BBE-53F9A275F386.png"
+        },
+        {
+          "testIdentifier": "HanlinEntrypointSystemSurfaceUITests/testNativeScriptRunMiniAppActionSavedForegroundReturnsTypedResult()",
+          "configurationName": "Test Scheme Action",
+          "deviceId": "20E37732-661D-4034-997B-06D6FC9010FE",
+          "deviceName": "HanlinPaired-46170845078",
+          "exportedFileName": "901F3D1C-83B6-4780-B746-BA9CE8AEC04E.txt",
+          "isAssociatedWithFailure": false,
+          "suggestedHumanReadableName": "final-system-accessibility_0_98A7F2CB-FDFB-4B6B-A551-C7D45712C9B3.txt",
+          "timestamp": 1795889454.478,
+          "member": "app-split-evidence/paired-product/paired-attachments/901F3D1C-83B6-4780-B746-BA9CE8AEC04E.txt"
+        },
+        {
+          "testIdentifier": "HanlinEntrypointSystemSurfaceUITests/testNativeScriptRunMiniAppActionSavedForegroundReturnsTypedResult()",
+          "configurationName": "Test Scheme Action",
+          "deviceId": "20E37732-661D-4034-997B-06D6FC9010FE",
+          "deviceName": "HanlinPaired-46170845078",
+          "exportedFileName": "023E203C-BB82-4612-856B-44E124B4922C.txt",
+          "isAssociatedWithFailure": false,
+          "suggestedHumanReadableName": "miniapp-shortcuts-start-accessibility_0_AE51884D-06F0-4334-B578-87664B8D5870.txt",
+          "timestamp": 1795889425.044,
+          "member": "app-split-evidence/paired-product/paired-attachments/023E203C-BB82-4612-856B-44E124B4922C.txt"
+        },
+        {
+          "testIdentifier": "HanlinEntrypointSystemSurfaceUITests/testNativeScriptRunMiniAppActionSavedForegroundReturnsTypedResult()",
+          "configurationName": "Test Scheme Action",
+          "deviceId": "20E37732-661D-4034-997B-06D6FC9010FE",
+          "deviceName": "HanlinPaired-46170845078",
+          "exportedFileName": "7D88C4F7-E6C9-4CDC-807A-9E823E205DAC",
+          "isAssociatedWithFailure": false,
+          "suggestedHumanReadableName": "UI Snapshot 2026-11-28 at 06.10.39 PM",
+          "timestamp": 1795889439.223,
+          "member": "app-split-evidence/paired-product/paired-attachments/7D88C4F7-E6C9-4CDC-807A-9E823E205DAC"
+        },
+        {
+          "testIdentifier": "HanlinEntrypointSystemSurfaceUITests/testNativeScriptRunMiniAppActionSavedForegroundReturnsTypedResult()",
+          "configurationName": "Test Scheme Action",
+          "deviceId": "20E37732-661D-4034-997B-06D6FC9010FE",
+          "deviceName": "HanlinPaired-46170845078",
+          "exportedFileName": "07CE0E21-CFA8-4C36-B8E4-88FB937E0551",
+          "isAssociatedWithFailure": false,
+          "suggestedHumanReadableName": "UI Snapshot 2026-11-28 at 06.10.41 PM",
+          "timestamp": 1795889441.201,
+          "member": "app-split-evidence/paired-product/paired-attachments/07CE0E21-CFA8-4C36-B8E4-88FB937E0551"
+        }
+      ]
+    }
+  ],
+  "device": {
+    "architecture": "arm64",
+    "deviceId": "20E37732-661D-4034-997B-06D6FC9010FE",
+    "deviceName": "HanlinPaired-46170845078",
+    "modelName": "iPad mini (A20 Pro)",
+    "osBuildNumber": "24B8117",
+    "osVersion": "27.2",
+    "platform": "iOS Simulator"
+  }
+}

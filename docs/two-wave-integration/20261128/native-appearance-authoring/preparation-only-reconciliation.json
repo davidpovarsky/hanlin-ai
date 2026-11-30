@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-28T17:54:04.231745+00:00",
+  "preparationOnlyStops": [
+    {
+      "file": "preparation-stop.json",
+      "sha256": "558a9fe88ee5344d4e7d0aa5dc5994782153023adb14dec47de8dd1ca36bd660",
+      "reason": "Manifest member field reader corrected from actual packet schema; nine source bytes were retained."
+    },
+    {
+      "file": "continuation-stop.json",
+      "sha256": "c5c6a987eafcafd03f763e0cc825b64a4109c1c7cd8fc45e939f01e7e6f2b4ab",
+      "reason": "Existing broad *config.json ignore also matches new explicit source tsconfig. Two equivalent native fixture configs are already tracked. Force-add only this reviewed75-byte source file; no ignore rules changed."
+    }
+  ],
+  "repositoryIgnoreAuthority": ".gitignore:115:*config.json\tFixtures/WidgetAppearance/nativescript/tsconfig.json\n",
+  "testsOrNative": 0,
+  "sourceBytesChangedByContinuation": 0
+}

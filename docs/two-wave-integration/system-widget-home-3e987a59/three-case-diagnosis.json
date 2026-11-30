@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "agent": "/root/w2_source_resume",
+  "status": "SOURCE_BOUND_DIAGNOSIS_WITH_ONE_TEST_HELPER_REPAIR_CANDIDATE",
+  "run": 46163683449,
+  "testedSource": "6b5a334522e4229919667ad505edf2f537334fdf",
+  "comparisonSource": "3e987a59a92a129de24f94b9873966749629d59a",
+  "originalScope": {
+    "systemMethods": 10,
+    "starts": 10,
+    "passes": 0,
+    "failures": 10,
+    "skips": 0,
+    "ownedSubsetMethods": [
+      "testExpoLiveActivityInvokesAllFiveRuntimes",
+      "testNativeScriptLiveActivityInvokesAllFiveRuntimes",
+      "testNativeScriptPlacedWidgetInvokesAllFiveRuntimes"
+    ],
+    "ownedSubsetPasses": 0,
+    "ownSimulator": "75D686EF-E563-4EF6-B6B8-B83CAAA3B7AE",
+    "bothBuilds": "PASS",
+    "wholeArtifactDigestVerified": false
+  },
+  "cases": [
+    {
+      "method": "testExpoLiveActivityInvokesAllFiveRuntimes",
+      "status": "ORIGINAL_240S_HARD_TIMEOUT",
+      "sequenceSeconds": {
+        "archiveTap": 88.64,
+        "previewCapture": 202.93,
+        "installTap": 205.78,
+        "openInstalledTap": 216.17,
+        "prepareTap": 222.64,
+        "startLiveActivityTap": 232.57,
+        "activityStartPNG": 235.62,
+        "originalDeadline": 240,
+        "finalCaptureStart": 242.24,
+        "tearDown": 248.77
+      },
+      "observed": "Actual UI and retained private start response contain activity ID0E0AF027-53A1-49EF-A43C-1D61CC7898A4. The case timed out before it reached a system surface/action.",
+      "observerQualification": "The final activity.json is READY and was written by the original dedicated phase-response writer. It contains no response-write timestamp. Its existence does not prove availability before the UI deadline or establish observer lag.",
+      "preStartGap": "Actual repeated install/error/diagnostics existence queries occupy89.71–201.34s before preview; retained evidence does not isolate importer/compiler work from AX/host scheduling delay.",
+      "spindump": "Own runner31494 sampled17:32:04.643–09.642, after the deadline; selected main-thread sample is defer/capture/debugDescription. It does not diagnose the earlier import interval.",
+      "repair": "No ActivityKit/runtime/timeout or import change proposed from this evidence."
+    },
+    {
+      "method": "testNativeScriptLiveActivityInvokesAllFiveRuntimes",
+      "status": "FAILED_REAL_SYSTEM_ACTION_NOT_OBSERVED",
+      "durationSeconds": 155.395,
+      "sequenceSeconds": {
+        "startLiveActivityTap": 118.88,
+        "home": 125.77,
+        "pullDown": 130.06,
+        "systemPNG": 136.91,
+        "actionWaitStart": 136.92,
+        "actionWaitEnd": 152.04
+      },
+      "actualID": "915AC112-61FA-4608-BF18-B565057F2AEE",
+      "observed": "READY phase response has a distinct actual private start ID. Its own system AX/PNG exposes only the earlier Expo card/action and no NS action. No action tap or completion exists.",
+      "sourceQualification": "Both activity configurations are registered in the unchanged shipping MiniApps WidgetBundle. Fixture End Live Activity buttons exist, but the original System observe defer captures evidence only and does not end activities. This explains why a previous activity can remain, not why the NS action was absent.",
+      "repair": "No hidden-card, renderer, ActivityKit or extra-wait repair is proven. Preserve actual source/ID/budget evidence; a future original native observation must establish the NS rendered card/action or a concrete error/selection control before a further change."
+    },
+    {
+      "method": "testNativeScriptPlacedWidgetInvokesAllFiveRuntimes",
+      "status": "FAILED_WRONG_HOME_ICON_CONTEXT",
+      "durationSeconds": 72.485,
+      "sequenceSeconds": {
+        "home": 47.03,
+        "longPress": 50.13,
+        "menuAX": 54.26,
+        "menuPNG": 54.79,
+        "editWaitStart": 54.8,
+        "editLastQuery": 67.04
+      },
+      "observed": "Same AX exposes the true Home icon at{{434,272},{109,99.5}} and Dock icon at{{512.5,1072.5},{60.5,60.5}}. The screenshot/menu shows the Dock context, not Home edit. The original broad firstMatch can select it.",
+      "minimalRepair": "Only replace that broad icon selection with existing widgetHomeScreenIcon() plus existing XCTest unwrap style. Retain original reveal,1.2s press,12s menu tap, all gallery/entity/action logic and240s case."
+    }
+  ],
+  "notProven": [
+    "Current native pass",
+    "Expo importer cause",
+    "Response availability before Expo deadline",
+    "NS activity hidden behind the visible Expo card",
+    "A native runtime/ActivityKit defect",
+    "Independent physical-device acceptance"
+  ],
+  "newExecutions": {
+    "native": 0,
+    "tests": 0,
+    "compiler": 0,
+    "artifactDownloads": 0
+  },
+  "nextBoundary": "Root reviews the frozen one-file candidate; original native acceptance remains required and unclaimed."
+}

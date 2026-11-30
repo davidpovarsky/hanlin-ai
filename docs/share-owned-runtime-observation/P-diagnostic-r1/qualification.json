@@ -1,0 +1,99 @@
+{
+  "status": "FROZEN_SOURCE_ONLY_NO_EXECUTION",
+  "base": "4d65907322b243bb96263a554ab0f19443224f38",
+  "sourcePath": "AI_HLYTests/NativeScriptShareDeliveryTests.swift",
+  "original": {
+    "bytes": 12246,
+    "sha256": "50f7cfb15e8c7fde04b26840ca0aa6687c6bc34b53ff6a9565f53718db463519",
+    "gitBlob": "ece0099dac770de4cb307ca00a091e0500348fa8"
+  },
+  "candidate": {
+    "bytes": 15905,
+    "sha256": "4bc4971edd359e462edc8c7a3675422d7cc94c3e545094053f603d73ea4c0fdf"
+  },
+  "patchSHA256": "5be717dcae5ae5de82be0fdc5461349458ee0c4ea20f15a4d2ddb917ccbc48db",
+  "wholeFileInverse": true,
+  "gitApplyForwardReverse": [
+    {
+      "argv": [
+        "git",
+        "apply",
+        "--check",
+        "source.patch"
+      ],
+      "exit": 0,
+      "stdoutBytes": 0,
+      "stderrBytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "apply",
+        "source.patch"
+      ],
+      "exit": 0,
+      "stdoutBytes": 0,
+      "stderrBytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "apply",
+        "--reverse",
+        "--check",
+        "source.patch"
+      ],
+      "exit": 0,
+      "stdoutBytes": 0,
+      "stderrBytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "apply",
+        "--reverse",
+        "source.patch"
+      ],
+      "exit": 0,
+      "stdoutBytes": 0,
+      "stderrBytes": 0
+    }
+  ],
+  "originalTestMethods": [
+    "actualOwnedShareDispatchWaitsForTheVMAndPreservesResultsAcrossTwoSessions"
+  ],
+  "candidateTestMethods": [
+    "actualOwnedShareDispatchWaitsForTheVMAndPreservesResultsAcrossTwoSessions"
+  ],
+  "originalAssertionSourceLines": 18,
+  "allAssertionSourceLinesOrderedExact": true,
+  "originalTimingSourceLines": [
+    "                    try await Task.sleep(for: .milliseconds(100))",
+    "                let deadline = ContinuousClock.now + .seconds(120)",
+    "                        try #require(ContinuousClock.now < deadline, \"Actual Share action did not produce a terminal receipt\")",
+    "                        try await Task.sleep(for: .milliseconds(25))"
+  ],
+  "allTimingSourceLinesOrderedExact": true,
+  "allFiveRuntimeArrayAndExecuteReplyLinesPreserved": true,
+  "originalErrorReplyExactlyOnce": true,
+  "exactMutationRegions": [
+    "test-owned-key-lifetime",
+    "fixture-entry-and-callback-phase",
+    "runtime-and-reply-phase-with-original-reply",
+    "strict-phase-readback",
+    "existing-wait-diagnostic-phase",
+    "reset-before-original-batch",
+    "failure-only-already-read-receipt"
+  ],
+  "productionSourceChanges": 0,
+  "nativeCommands": 0,
+  "testsRun": 0,
+  "limitations": [
+    "Original whole test method is explicitly amended with observational fixture writes; it is not claimed byte-identical.",
+    "The preference is a last-observed scalar, not event history, invocation ownership, or an atomic runtime snapshot.",
+    "registration-call-returned is not proof the adapter accepted a handler.",
+    "before-reply precedes serialization and reply completion.",
+    "Only already-read failed receipt scalars and exact allowlisted phase values are logged; no user text, payload, source, runtime output, or error descriptions.",
+    "No causal fix or native acceptance is claimed."
+  ]
+}

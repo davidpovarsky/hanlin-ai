@@ -1,0 +1,44 @@
+{
+  "reviewer": "/root/w2_source_resume",
+  "independent": false,
+  "files": [
+    {
+      "scope": "On My iPad",
+      "change": "Call existing studioTapFilesControl with exactly one original label.",
+      "existingSelection": "For this location only, existing helper searches enabled/hittable exact-label/identifier cells before static texts.",
+      "limit": "This path retains the existing helper's first live location match; it does not newly claim uniqueness."
+    },
+    {
+      "scope": "Hanlin MiniApps and identity.shareInputFolder",
+      "change": "Call unchanged existing folder helper using original exact app display name and per-run staged folder string.",
+      "existingSelection": "Exactly one live File View collection and exactly one live cell matching its exact identifier, Container identifier or exact child text; missing/ambiguous folders return nil and fail the original wait."
+    }
+  ],
+  "translation": {
+    "entry": "UIKit public UIApplication.openDefaultApplicationsSettingsURLString passed to public XCUIApplication.open(_:).",
+    "importAdded": "UIKit",
+    "foregroundAdmission": "Original first12-second navigation allowance now requires actual Settings foreground; original message retained.",
+    "panelAdmission": "Original second12-second navigation allowance now requires the existing exact Default Apps navigation bar to exist and be hittable; ambiguous query does not select an arbitrary firstMatch.",
+    "capture": "Two direct Settings AX/PNG captures bind entry and actual chooser admission, including failure after waits.",
+    "unchangedTail": "Original Translation row, five swipes, actual capability observation, provider absence assertion, real provider selection, Safari/source/Translate/action, checkpoint and all subsequent assertions remain byte-exact.",
+    "noBypass": [
+      "No region/preferences writes",
+      "No private URL literals",
+      "No app installation/entitlement changes",
+      "No provider selection shortcut",
+      "No conditional skip/new unsupported fallback"
+    ]
+  },
+  "timeBudget": {
+    "share": "Three existing studioTapFilesControl waits each use the unchanged12-second wait and whole-case bound.",
+    "translation": "Two explicit12-second waits replace two original tap waits of12 seconds each; original240-second System case allowance and every later bound remain exact.",
+    "openSemantics": "Installed public header declares synchronous XCUIApplication URL launch with failure reported as a test failure; original launch was also synchronous. No new timeout override."
+  },
+  "actualFailedEvidence": "../diagnosis-r1/MANIFEST.json",
+  "remainingPositiveAssumptions": [
+    "Current Files row/cell hierarchy exposes the existing supported exact queries.",
+    "The public Settings URL reaches the existing English Default Apps navigation bar on the admitted Simulator.",
+    "The original system Translation capability/provider flow may still report its original product/capability failure."
+  ],
+  "nativeStatus": "NOT_RUN"
+}

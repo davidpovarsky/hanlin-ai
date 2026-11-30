@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "at": "2026-11-28T18:50:48.864800+00:00",
+  "owner": "/root/w2_source_resume",
+  "base": "e80fec2df24c7f6b034bd3cb5fe9e4773130aa0f",
+  "sourceCommit": "5ffca1f9174a13e098cfdaaaf3e7ab807a9ede3b",
+  "sourceTree": "eb861d3f0cd4092ee01efa0f1da5590e5419f46c",
+  "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+  "committedSourceBytes": 362045,
+  "committedSourceSHA256": "8377fa4251dfe6e7e86bd1e63c0e5bf70cd5bb680944197aa1127e6f813b440c",
+  "candidatePacketManifestSHA256": "efac6fd6c88ea105c2df7446f2c059aa3a0f651b03c8a799a6231aac798fe439",
+  "rootReviewSHA256": "b46abd3f133cfa9dd648d7ac70dd5b80f7d1792008e2f0f74f0a562d142497d1",
+  "exactOnlyOneSourcePath": true,
+  "explicitGitIdentity": {
+    "name": "ChatGPT",
+    "email": "noreply@openai.com"
+  },
+  "sourceStatus": "",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "e80fec2df24c7f6b034bd3cb5fe9e4773130aa0f\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--porcelain=v1"
+      ],
+      "exit": 0,
+      "stdout": " M AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "add",
+        "--",
+        "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "--name-only"
+      ],
+      "exit": 0,
+      "stdout": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=ChatGPT",
+        "-c",
+        "user.email=noreply@openai.com",
+        "commit",
+        "-m",
+        "test(miniapps): use owned Files rows and public Default Apps entry"
+      ],
+      "exit": 0,
+      "stdout": "[codex/hanlin-system-share-translation-e80fec2d-20261128 5ffca1f91] test(miniapps): use owned Files rows and public Default Apps entry\n 1 file changed, 13 insertions(+), 9 deletions(-)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "5ffca1f9174a13e098cfdaaaf3e7ab807a9ede3b\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD^"
+      ],
+      "exit": 0,
+      "stdout": "e80fec2df24c7f6b034bd3cb5fe9e4773130aa0f\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff-tree",
+        "--no-commit-id",
+        "--name-only",
+        "-r",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check",
+        "HEAD^",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--porcelain=v1"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD^{tree}"
+      ],
+      "exit": 0,
+      "stdout": "eb861d3f0cd4092ee01efa0f1da5590e5419f46c\n",
+      "stderr": ""
+    }
+  ],
+  "nativeOrCompilerExecuted": false
+}

@@ -1,0 +1,407 @@
+{
+  "at": "2026-11-28T15:25:03.625757+00:00",
+  "status": "REVIEWED20_DISJOINT_SOURCE_PATHS_ORIGINAL_CI_PENDING",
+  "base": "076873c7273ba0cbeee4769e72ba8a4d3356ec9c",
+  "packets": [
+    {
+      "packet": "icuR1",
+      "manifest": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/full-icu-consumer-successor-076873c7-r1/manifest.json",
+      "sha256": "4028ed94751cca52a79da046013f96420a5836744a15076d7567de86bc41dc14",
+      "payloads": 30,
+      "bytes": 526855
+    },
+    {
+      "packet": "icuR2",
+      "manifest": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/full-icu-consumer-successor-076873c7-r2/manifest.json",
+      "sha256": "72626bc02d013460199a969e00d8e81d8097ce9e6aa4d2d695f9abec86550109",
+      "payloads": 23,
+      "bytes": 208703
+    },
+    {
+      "packet": "notification",
+      "manifest": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/notification-descriptor-selection-076873c7/candidate-r1/manifest.json",
+      "sha256": "acc04ec84224c0da44192d3fd4d0db062f04bf3b500261e5b4cf7fe9a194a6e1",
+      "payloads": 11,
+      "bytes": 198782
+    },
+    {
+      "packet": "system",
+      "manifest": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/system-surface-canonical-observers-55c2eb34/candidate-r1/MANIFEST.json",
+      "sha256": "7931fa0894e7e64eeae06eb3b8f4adf52a3ecc8b5c8b8caefa8d0253e8c6cf4b",
+      "payloads": 27,
+      "bytes": 362907
+    },
+    {
+      "packet": "icuDiscovery",
+      "manifest": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/full-icu-consumer-successor-076873c7-discovery-addendum-r1/manifest.json",
+      "sha256": "ad99b3ba18e66174cfa6f437a61a8d6a4bb24e304b9210c48229f8ce6122fd9c",
+      "payloads": 10,
+      "bytes": 31414
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Resources/RuntimeManifest.json",
+      "bytes": 3763,
+      "sha256": "4960195c2901c1d2acfb8d7604fdaa5382b88aae9cfe9e95e6fa990d30ca2b63",
+      "packet": "icuR2",
+      "payload": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/full-icu-consumer-successor-076873c7-r2/source/AI_HLY/Downstream/RuntimeCore/Resources/RuntimeManifest.json",
+      "preimageSHA256": "bb6db1a327039e1beaffd8d11fa870a8ae6d545f2500cfd592bc6416f5fbc89d"
+    },
+    {
+      "path": "RuntimeDependencies.lock.json",
+      "bytes": 7967,
+      "sha256": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d",
+      "packet": "icuR2",
+      "payload": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/full-icu-consumer-successor-076873c7-r2/source/RuntimeDependencies.lock.json",
+      "preimageSHA256": "6cdbc18a474febbfc912b35ecbf5b0b55438a6a3e6daf2c33a43792cd04bd50a"
+    },
+    {
+      "path": "Scripts/CI/Tests/test_notification_os_scope.py",
+      "bytes": 54908,
+      "sha256": "03fb17cfc2bb3e2cc76b4cfd36f3e06b443010c0aced46d139b78824ff278428",
+      "packet": "notification",
+      "payload": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/notification-descriptor-selection-076873c7/candidate-r1/source/Scripts/CI/Tests/test_notification_os_scope.py",
+      "preimageSHA256": "2b00160304759b6cd41f326f32b6f380b978963a1bb4a1885fe46850d0d33dff"
+    },
+    {
+      "path": "Scripts/ProductSplit/Tests/test_share_translation_surface_observer.py",
+      "bytes": 34930,
+      "sha256": "d1a12611a7d192da27c62890b1b26825cf5e8a084b3593ffebbcadd65666c518",
+      "packet": "system",
+      "payload": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/system-surface-canonical-observers-55c2eb34/candidate-r1/source/Scripts/ProductSplit/Tests/test_share_translation_surface_observer.py",
+      "preimageSHA256": "bfe2d444901c3caeb4f7fe40859358252340b505fcdc8c16f24bda74eed25207"
+    },
+    {
+      "path": "Scripts/ProductSplit/Tests/test_widget_action_surface_observer.py",
+      "bytes": 25471,
+      "sha256": "e30b35266a0c3667ed0076bf68b4e2e0a8def27ea2b4c75a994899bf805e1090",
+      "packet": "system",
+      "payload": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/system-surface-canonical-observers-55c2eb34/candidate-r1/source/Scripts/ProductSplit/Tests/test_widget_action_surface_observer.py",
+      "preimageSHA256": "e740b14315777d527665223e8619b2061c545a7e600e3a6ca7789f870d3024b7"
+    },
+    {
+      "path": "Scripts/ProductSplit/observe_share_translation_surfaces.py",
+      "bytes": 38887,
+      "sha256": "2e0f924d57cf0204758ad458f01b1208d86ade00a7883375f1f9e375bbfc4e9d",
+      "packet": "system",
+      "payload": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/system-surface-canonical-observers-55c2eb34/candidate-r1/source/Scripts/ProductSplit/observe_share_translation_surfaces.py",
+      "preimageSHA256": "f59353b1906429e323d9315edaa472c2f10582650f6244844d31a2f042ef4901"
+    },
+    {
+      "path": "Scripts/ProductSplit/observe_widget_action_surfaces.py",
+      "bytes": 28626,
+      "sha256": "4c56b55ae4105c9fedf26318d05d4daf851c49f8ea71b622658fe82ead16ee64",
+      "packet": "system",
+      "payload": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/system-surface-canonical-observers-55c2eb34/candidate-r1/source/Scripts/ProductSplit/observe_widget_action_surfaces.py",
+      "preimageSHA256": "3cb0d827bd1d29518f01c6e3ccf96aaf8ac077e01bf19c4ef6a60b53e20ba4a9"
+    },
+    {
+      "path": "Scripts/ProductSplit/run_native_acceptance.py",
+      "bytes": 83816,
+      "sha256": "ebb283c661e18a78e0b220d4dd690e03619e3d90fe88f999e6ea123d2b3d58de",
+      "packet": "notification",
+      "payload": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/notification-descriptor-selection-076873c7/candidate-r1/source/Scripts/ProductSplit/run_native_acceptance.py",
+      "preimageSHA256": "da9546c9e60cfa17e1ea3689916ee632cf0fe92bac49e8365b30d8b397da82ba"
+    },
+    {
+      "path": "Scripts/Runtime/Tests/NodeIntl/LICENSE.gz",
+      "bytes": 23439,
+      "sha256": "73bff5ca352cbe18fda3d26fca2a97333ef42e08aeb1b0cad5318ed22bcd727e",
+      "packet": "icuR2",
+      "payload": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/full-icu-consumer-successor-076873c7-r2/source/Scripts/Runtime/Tests/NodeIntl/LICENSE.gz",
+      "preimageSHA256": null
+    },
+    {
+      "path": "Scripts/Runtime/Tests/NodeIntl/SOURCE.json",
+      "bytes": 3507,
+      "sha256": "5821317d8174f69169e1e38886017e57ec0e1860ec88c74676ce3040fa3ec0c5",
+      "packet": "icuR2",
+      "payload": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/full-icu-consumer-successor-076873c7-r2/source/Scripts/Runtime/Tests/NodeIntl/SOURCE.json",
+      "preimageSHA256": null
+    },
+    {
+      "path": "Scripts/Runtime/Tests/NodeIntl/tools__icu__icu-generic.gyp.gz",
+      "bytes": 3526,
+      "sha256": "b302aee81529c8b991a9f19defbe1aea79ed93e4261ad885337983048aaa83ea",
+      "packet": "icuR2",
+      "payload": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/full-icu-consumer-successor-076873c7-r2/source/Scripts/Runtime/Tests/NodeIntl/tools__icu__icu-generic.gyp.gz",
+      "preimageSHA256": null
+    },
+    {
+      "path": "Scripts/Runtime/Tests/NodeIntl/tools__ios-framework__NodeMobile.xcodeproj__project.pbxproj.gz",
+      "bytes": 4262,
+      "sha256": "ccfca0d6a5e455a419bd14ff3b0f4d639361a8aed75bf238f0b8140b3ce75899",
+      "packet": "icuR2",
+      "payload": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/full-icu-consumer-successor-076873c7-r2/source/Scripts/Runtime/Tests/NodeIntl/tools__ios-framework__NodeMobile.xcodeproj__project.pbxproj.gz",
+      "preimageSHA256": null
+    },
+    {
+      "path": "Scripts/Runtime/Tests/NodeIntl/tools__ios_framework_prepare.sh.gz",
+      "bytes": 1686,
+      "sha256": "663dc6bf29fa5349bfe8df145aa49d0e8290f24ff7faef1008989c6fd1deb0d0",
+      "packet": "icuR2",
+      "payload": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/full-icu-consumer-successor-076873c7-r2/source/Scripts/Runtime/Tests/NodeIntl/tools__ios_framework_prepare.sh.gz",
+      "preimageSHA256": null
+    },
+    {
+      "path": "Scripts/Runtime/Tests/NodeIntl/tools__v8_gypfiles__features.gypi.gz",
+      "bytes": 5814,
+      "sha256": "0227def2b83b759150ad999ba39ef9a656ed8c619ccade440b269fb94339ece4",
+      "packet": "icuR2",
+      "payload": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/full-icu-consumer-successor-076873c7-r2/source/Scripts/Runtime/Tests/NodeIntl/tools__v8_gypfiles__features.gypi.gz",
+      "preimageSHA256": null
+    },
+    {
+      "path": "Scripts/Runtime/Tests/NodeIntl/tools__v8_gypfiles__v8.gyp.gz",
+      "bytes": 10351,
+      "sha256": "ed72f36d624be9e12d97d1974d0e2aaea8aa0e250e7877d56e71290f649fc135",
+      "packet": "icuR2",
+      "payload": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/full-icu-consumer-successor-076873c7-r2/source/Scripts/Runtime/Tests/NodeIntl/tools__v8_gypfiles__v8.gyp.gz",
+      "preimageSHA256": null
+    },
+    {
+      "path": "Scripts/Runtime/Tests/node-mobile-smoke.mjs",
+      "bytes": 3903,
+      "sha256": "cd5157190d8cecd4442efc4e86bb2c8cf3a1654686ad8170b7a61a4d31f3460d",
+      "packet": "icuR2",
+      "payload": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/full-icu-consumer-successor-076873c7-r2/source/Scripts/Runtime/Tests/node-mobile-smoke.mjs",
+      "preimageSHA256": "7349b19d4325b6d50ca994f6ab3b520e8956ca5c89e8b3006057666abfb5c67e"
+    },
+    {
+      "path": "Scripts/Runtime/Tests/test_node_intl_configuration.py",
+      "bytes": 8048,
+      "sha256": "ffcef39cb6168e558c717050fd0419ecb03ed12d3a1c0ebef5002ed515f57015",
+      "packet": "icuR2",
+      "payload": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/full-icu-consumer-successor-076873c7-r2/source/Scripts/Runtime/Tests/test_node_intl_configuration.py",
+      "preimageSHA256": null
+    },
+    {
+      "path": "Scripts/Runtime/assemble-runtime-bundle.sh",
+      "bytes": 10990,
+      "sha256": "54eba6b1e0fd230d61d79c578c3650e02cdf5128104576c00778edcf793b7264",
+      "packet": "icuR2",
+      "payload": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/full-icu-consumer-successor-076873c7-r2/source/Scripts/Runtime/assemble-runtime-bundle.sh",
+      "preimageSHA256": "152854dc62eff5cc44d7c1489e93d66ab87e11f804a385ea7d7af7e0480d520a"
+    },
+    {
+      "path": "Scripts/Runtime/build-node-slice.sh",
+      "bytes": 6025,
+      "sha256": "0786657691133f1b32d91526652c62f8ee46450a46173b35b81ff16467df01f8",
+      "packet": "icuR2",
+      "payload": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/full-icu-consumer-successor-076873c7-r2/source/Scripts/Runtime/build-node-slice.sh",
+      "preimageSHA256": "b73e78f6cd3331ea10c11515034507574a66c913366d5d2135444153d024d80a"
+    },
+    {
+      "path": "Scripts/Runtime/configure-node-wasm.py",
+      "bytes": 8019,
+      "sha256": "232d1ef2a954cd3ff8f2120dc08491ab9f8f9cd1420952f6a1fb003b5ecabe31",
+      "packet": "icuR2",
+      "payload": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/full-icu-consumer-successor-076873c7-r2/source/Scripts/Runtime/configure-node-wasm.py",
+      "preimageSHA256": "d574019c1173030be7dabeb735667f272179882598c91f717a0d3d2a2c8e02b4"
+    }
+  ],
+  "sourcePathCount": 20,
+  "patches": [
+    {
+      "packet": "icu",
+      "rawBytes": 90389,
+      "rawSHA256": "db9acb9f2b1c2333fb4bd33df54bb2c743cc8766133950cb981ba19a6779b7f9",
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-icu-system-notification-076-review-r2/icu.patch",
+      "forwardIndexCheck": 0,
+      "reverseCandidateCheck": 0
+    },
+    {
+      "packet": "notification",
+      "rawBytes": 19841,
+      "rawSHA256": "eb63871145d5a6be9ffca561a11b7ca25bacbd114a3b5660816b9caf1e1d95da",
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-icu-system-notification-076-review-r2/notification.patch",
+      "forwardIndexCheck": 0,
+      "reverseCandidateCheck": 0
+    },
+    {
+      "packet": "system",
+      "rawBytes": 20621,
+      "rawSHA256": "02ec0ac32cbcaf8660d99d567821c4b622d384117ac39a97b90a98d47518d5de",
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-icu-system-notification-076-review-r2/system.patch",
+      "forwardIndexCheck": 0,
+      "reverseCandidateCheck": 0
+    }
+  ],
+  "all13ICUPreimagesEqualOriginalProducerBase": true,
+  "all12NonLockICUSourcesEqualActualProducer": true,
+  "sevenLockOutputWholeInverse": true,
+  "fiveTrackedManifestOutputWholeInverse": true,
+  "originalGeneratorExecutedByReviewer": false,
+  "nativeIdentityRecomputed": "495347df9c4c53f47032f24e0d85b54854b06b3e4ae2f384dd79b247e6e02799",
+  "nativeInputs": [
+    {
+      "path": "Scripts/Runtime/Patches/v8-drumbrake-5c595adf.json",
+      "bytes": 173249,
+      "sha256": "6259c5048010fb8438779ada0b979d5c84343b67a00fdcc96557fffa8063f682"
+    },
+    {
+      "path": "Scripts/Runtime/Patches/v8-drumbrake-5c595adf.patch",
+      "bytes": 77824,
+      "sha256": "3bea99eca79efe83176abdd8dd31755023e25afbd061f65b864eb6d74be28ef2"
+    },
+    {
+      "path": "Scripts/Runtime/Patches/v8-drumbrake-hardening-2026.json",
+      "bytes": 25224,
+      "sha256": "4278e0bc6687a0e2119594d82b80fb054af4eaea2ad38d981ed0c22842f0a1a4"
+    },
+    {
+      "path": "Scripts/Runtime/Patches/v8-interpreter-3489a0a7.patch",
+      "bytes": 11039,
+      "sha256": "b177713f6ddbb5b0037cc919b2dd7d9e59132cdcdc185f2cda492300147374c5"
+    },
+    {
+      "path": "Scripts/Runtime/Patches/v8-interpreter-e0c5b3bc.patch",
+      "bytes": 34582,
+      "sha256": "72021acc24aef277200fccdd6d204ab0aaedbecbc767273abdc261aa078dd847"
+    },
+    {
+      "path": "Scripts/Runtime/Patches/v8-std-hash-65ce14d8.json",
+      "bytes": 1759,
+      "sha256": "d9cf8808f543f998d4f1a1c69047b67af41eec284be948826b82441e1a50fab6"
+    },
+    {
+      "path": "Scripts/Runtime/Patches/v8-trusted-instance-cae0a28d.patch",
+      "bytes": 8336,
+      "sha256": "015e9b2e11c0534b63d294e0ca718ec4f2c774a61355c5adc6db0ceff91e1b2f"
+    },
+    {
+      "path": "Scripts/Runtime/apply-node-source-patches.py",
+      "bytes": 4012,
+      "sha256": "d88e27661fa8f912cc519f5577674e53c03c19610e53c4ef8bf591ebfd0b609d"
+    },
+    {
+      "path": "Scripts/Runtime/build-node-slice.sh",
+      "bytes": 6025,
+      "sha256": "0786657691133f1b32d91526652c62f8ee46450a46173b35b81ff16467df01f8"
+    },
+    {
+      "path": "Scripts/Runtime/configure-node-wasm.py",
+      "bytes": 8019,
+      "sha256": "232d1ef2a954cd3ff8f2120dc08491ab9f8f9cd1420952f6a1fb003b5ecabe31"
+    },
+    {
+      "path": "Scripts/Runtime/prepare-node-source.sh",
+      "bytes": 2401,
+      "sha256": "55303bb1e182ed773bbf31454c4105cd7966f0cd804e38fb68399ca323e7226b"
+    },
+    {
+      "path": "Scripts/Runtime/prepare-python-runtime.sh",
+      "bytes": 2831,
+      "sha256": "c760fda369278168442eb2825950730f7618550d11836e4bdc4bbd7ae397ed2b"
+    }
+  ],
+  "SDK396GitAndHost99ProducerEquality": true,
+  "actualPreparedSDK393PlusThreeGeneratedDocsBoundaryPreserved": true,
+  "changedSDKAndHostInputs": [],
+  "original51PortableTestMethodsUnchanged": [
+    {
+      "path": "Scripts/CI/Tests/test_notification_os_scope.py",
+      "oldMethods": 25,
+      "newMethods": 7,
+      "oldBytesAndASTExact": true
+    },
+    {
+      "path": "Scripts/ProductSplit/Tests/test_share_translation_surface_observer.py",
+      "oldMethods": 15,
+      "newMethods": 3,
+      "oldBytesAndASTExact": true
+    },
+    {
+      "path": "Scripts/ProductSplit/Tests/test_widget_action_surface_observer.py",
+      "oldMethods": 11,
+      "newMethods": 3,
+      "oldBytesAndASTExact": true
+    }
+  ],
+  "newMainDiscoveryMethods": [
+    {
+      "path": "Scripts/CI/Tests/test_notification_os_scope.py",
+      "name": "NotificationScopeTests.test_two_schemes_select_the_exact_product_closure_despite_misleading_filenames"
+    },
+    {
+      "path": "Scripts/CI/Tests/test_notification_os_scope.py",
+      "name": "NotificationScopeTests.test_two_valid_intended_descriptors_are_ambiguous_even_with_different_names"
+    },
+    {
+      "path": "Scripts/CI/Tests/test_notification_os_scope.py",
+      "name": "NotificationScopeTests.test_invalid_intended_candidate_cannot_fall_back_to_another_valid_descriptor"
+    },
+    {
+      "path": "Scripts/CI/Tests/test_notification_os_scope.py",
+      "name": "NotificationScopeTests.test_unrelated_only_or_unsafe_unrelated_descriptor_never_yields_an_admission"
+    },
+    {
+      "path": "Scripts/CI/Tests/test_notification_os_scope.py",
+      "name": "NotificationScopeTests.test_mutation_of_previously_unrelated_descriptor_invalidates_before_native_launch"
+    },
+    {
+      "path": "Scripts/CI/Tests/test_notification_os_scope.py",
+      "name": "NotificationScopeTests.test_changed_build_and_test_cannot_agree_on_another_scheme_project_or_derived_root"
+    },
+    {
+      "path": "Scripts/CI/Tests/test_notification_os_scope.py",
+      "name": "NotificationScopeTests.test_candidate_diagnostic_failure_preserves_the_original_admission_error"
+    },
+    {
+      "path": "Scripts/ProductSplit/Tests/test_share_translation_surface_observer.py",
+      "name": "ShareTranslationObserverTests.test_canonical_partial_system_routes_use_current_serialized_catalog"
+    },
+    {
+      "path": "Scripts/ProductSplit/Tests/test_share_translation_surface_observer.py",
+      "name": "ShareTranslationObserverTests.test_supported_system_routes_preserve_the_same_executable_contract"
+    },
+    {
+      "path": "Scripts/ProductSplit/Tests/test_share_translation_surface_observer.py",
+      "name": "ShareTranslationObserverTests.test_partial_system_routes_cannot_bypass_identity_or_execution_guards"
+    },
+    {
+      "path": "Scripts/ProductSplit/Tests/test_widget_action_surface_observer.py",
+      "name": "OriginalWidgetActivityEvidenceControls.test_canonical_default_and_partial_widget_use_only_serialized_fields"
+    },
+    {
+      "path": "Scripts/ProductSplit/Tests/test_widget_action_surface_observer.py",
+      "name": "OriginalWidgetActivityEvidenceControls.test_default_widget_and_template_titles_cannot_be_substituted"
+    },
+    {
+      "path": "Scripts/ProductSplit/Tests/test_widget_action_surface_observer.py",
+      "name": "OriginalWidgetActivityEvidenceControls.test_partial_widget_cannot_bypass_enabled_generation_kind_engine_or_context"
+    }
+  ],
+  "expectedOriginalMainDiscovery": 795,
+  "separateOriginalFiveICUControlsReused": {
+    "receiptSHA256": "02798bf28a2edd0d5bc5c278893785b1d46367adc074279904149b95017c1bc1",
+    "methods": [
+      "test_describe_does_not_write_and_partly_prepared_input_is_idempotent",
+      "test_existing_wasm_outputs_and_all_other_framework_settings_remain_exact",
+      "test_pinned_icu_target_archives_are_enabled_copied_and_linked_for_original_slices",
+      "test_symlink_escape_is_rejected_before_any_source_write",
+      "test_tampered_originals_are_rejected_before_any_source_write"
+    ],
+    "newExecutions": 0,
+    "notIncludedIn795": true
+  },
+  "notification17RawMembersCRCAndHashVerified": true,
+  "externalEvidenceCount": 13,
+  "originalUISelectorsAndBudgetsUnchanged": true,
+  "workflowChanged": false,
+  "testsExecutedByReviewer": 0,
+  "nativeExecuted": false,
+  "sourceStillClean": true,
+  "limitations": [
+    "Source review does not close native outcomes.",
+    "Malformed unrelated descriptors reject admission; no unknown historical descriptor validity is inferred.",
+    "System fixes bind canonical owner serialization, not a proven sole cause of all original native failures.",
+    "Runtime consumer source does not qualify an old application product."
+  ],
+  "priorReviewerStop": {
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-icu-system-notification-076-review-r1/review-stop.json",
+    "sha256": "55d223d1c347df050a68124069475435827de96065860066b00cdc5e98b58ab3",
+    "correction": "The reviewer initially expected the scalar verified to be globally unique, but it occurs in two valid output fields. Restore the seven named JSON paths and prove whole-file byte equality instead; no source or test changed."
+  }
+}

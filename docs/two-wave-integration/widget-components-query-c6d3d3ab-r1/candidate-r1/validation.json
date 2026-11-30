@@ -1,0 +1,47 @@
+{
+  "recordedAt": "2026-11-28T21:33:03.517626+00:00",
+  "owner": "/root/w2_source_resume",
+  "status": "SOURCE_ONLY_FROZEN_CANDIDATE",
+  "base": "c6d3d3ab2747b7b4b1323a4e2e03d81117ee8d71",
+  "baseTree": "24bc7378fd819a0ffbc9f284ffc182e1808c48a1",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-widget-components-query-c6d3d3ab-20261128",
+  "branch": "codex/hanlin-widget-components-query-c6d3d3ab-20261128",
+  "sparsePath": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-widget-components-query-c6d3d3ab-20261128/info/sparse-checkout",
+  "sourcePath": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+  "baseBlob": "034be4623dd8b007a900142147f0ae8c3dc067a9",
+  "before": {
+    "bytes": 365253,
+    "sha256": "56249308b733b0d01b055acd90fa3e74cc8f79f665bb70b725ee4fe92b71126b"
+  },
+  "candidate": {
+    "bytes": 365719,
+    "sha256": "451bd15eaf3b40ee8e55a3fd59855c8eaff9a1ecde40bcf4a37ddfce822c91fc"
+  },
+  "patch": {
+    "bytes": 3540,
+    "sha256": "857c68e160250c9c61ed55768cc7bbd70f444477fc14bef737087150aa5dafe9"
+  },
+  "originalHelperSHA256": "6f81ca1c07d07608d47cbbecd39e85982a44398965b5b3abafe1cffc1f9c397b",
+  "candidateHelperSHA256": "3a25eb635e14d8d93551f839d2ce7e120191354dc76210c23c127cd12244d04a",
+  "wholeFileInverseExact": true,
+  "changedPaths": [
+    "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift"
+  ],
+  "suiteMemberFunctionCount": 219,
+  "suiteMemberFunctionParserScope": "four-space UI class member function declarations; complete inverse independently preserves all other bytes",
+  "changedOriginalFunctions": [
+    "widgetComponentPlacement"
+  ],
+  "originalTestBodies": 52,
+  "originalTestBodiesByteExact": true,
+  "otherMemberFunctionBodiesByteExact": 218,
+  "allExistingHelperStringLiteralsExact": true,
+  "originalWaitAllowanceSleepPressTokenSequenceExact": true,
+  "timeTokenCount": 136,
+  "candidateOrderAndAllCandidatesEvaluated": "The same original query and <=32 limit feed compactMap in the original order; no early return across candidates or early break was introduced.",
+  "geometryBoundary": "Cache CGRect values only within one helper invocation. Original live XCUIElements are returned; no cross-call/action/rotation cache or atomic AX snapshot claim.",
+  "nativeTests": 0,
+  "compilerInvocations": 0,
+  "mainCIInvocations": 0,
+  "sourceCommit": "NOT_YET_SEALED"
+}

@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "sourceCommit": "e8812f7f2f927d8528eaed7123eb85c7da0ce797",
+  "candidateBase": "e80fec2df24c7f6b034bd3cb5fe9e4773130aa0f",
+  "payloads": [
+    {
+      "path": "README.md",
+      "bytes": 2698,
+      "sha256": "a1b5692fc0c2632c975ebfa4ba3b58e900c94b76bfd8e591c86df3ac0259eac4"
+    },
+    {
+      "path": "actual-case-boundary.json",
+      "bytes": 4143,
+      "sha256": "2cc69b1b5c004cec1d9382a82a126a495a6c8c623eb96fae28652f63ebb95cb6"
+    },
+    {
+      "path": "independent-root-review.json",
+      "bytes": 1943,
+      "sha256": "58cb2575bc27af8e180040d944d799b70fd5e89bea1b4578bb598209420a11ae"
+    },
+    {
+      "path": "lossless-payload-bindings.json",
+      "bytes": 2124,
+      "sha256": "a072a80239a209f9371991ce54f06a46c41cc04a8619c3d9f05175d307be092c"
+    },
+    {
+      "path": "portable-controller.py.gz",
+      "bytes": 3189,
+      "sha256": "0ea301fd90b0cb8d9fbed172f66bce105b369f022738827693bd3df84c239b1b"
+    },
+    {
+      "path": "portable-identities.json.gz",
+      "bytes": 1925,
+      "sha256": "d38ad2d0f9ed59e79f120ddeb3f88473af4768cbd67c88fdd015b057b76a0b63"
+    },
+    {
+      "path": "portable-inputs-after.json.gz",
+      "bytes": 5512,
+      "sha256": "eec65aedc70ce6af1f9852f2670527e5ab67ef81d72d3146adedaceb0fa265ec"
+    },
+    {
+      "path": "portable-inputs-before.json.gz",
+      "bytes": 5512,
+      "sha256": "eec65aedc70ce6af1f9852f2670527e5ab67ef81d72d3146adedaceb0fa265ec"
+    },
+    {
+      "path": "portable-receipt.json",
+      "bytes": 1885,
+      "sha256": "e747ccfd7a634cbe0a956c986bd35eb22d13c472834d072af3c741265c119e75"
+    },
+    {
+      "path": "portable-stderr.log.gz",
+      "bytes": 1303,
+      "sha256": "0a7927bc613d0f191e1f49994d5134f073856f61a8598f37be9ca677e6bc964e"
+    },
+    {
+      "path": "portable-stdout.log.gz",
+      "bytes": 20,
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
+    },
+    {
+      "path": "source-authorities.json",
+      "bytes": 8466,
+      "sha256": "4ac584409fd5fe106783f4a31e954e668dc386f67a09cf6e8e80a2507db99c25"
+    },
+    {
+      "path": "source-freeze-qualification.json",
+      "bytes": 3184,
+      "sha256": "e047c6f6c325047095d5fa789f2445938d9fa6dc0af56b55b2889de09ef2c3f4"
+    },
+    {
+      "path": "source-input-intersection.json",
+      "bytes": 1491,
+      "sha256": "0139ac75dfa0e5c75e91ac74326ea371259d2f86bddad18a2d0ffb37e27bd77b"
+    },
+    {
+      "path": "source.patch.gz",
+      "bytes": 2066,
+      "sha256": "632a2d841173dec6dfc497bb278463021455a329326950bb3de1c8ecd2de10e8"
+    }
+  ],
+  "payloadCount": 15,
+  "payloadBytes": 45461,
+  "portableResult": "34/34 PASS, original32 retained, one invocation",
+  "nativeResult": "NOT_RUN"
+}

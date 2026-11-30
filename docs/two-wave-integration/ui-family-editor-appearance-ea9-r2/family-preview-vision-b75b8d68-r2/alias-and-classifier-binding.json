@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "familyNamesSource": "        let familyNames = [\"Small\", \"Medium\", \"Large\", \"Extra Large\", \"Extra Large Portrait\",\n                           \"Circular\", \"Rectangular\", \"Inline\"]\n",
+  "originalAXSelectedSource": "            let nativePreviewCount = rows.filter {\n                ($0[\"label\"] as? String ?? \"\").trimmingCharacters(in: .whitespacesAndNewlines).lowercased() ==\n                    \"hanlin miniapps, hanlin script\" &&\n                ($0[\"value\"] as? String ?? \"\").trimmingCharacters(in: .whitespacesAndNewlines).lowercased() ==\n                    \"widget, \" + sizeLabel.lowercased()\n            }.count\n            let selected = normalized.contains(\"hanlin script\") && nativePreviewCount <= 1 &&\n                (normalized.contains(where: { $0 == sizeLabel.lowercased() || $0 == sizeLabel.lowercased() + \" widget\" }) ||\n                 nativePreviewCount == 1)\n",
+  "sourceExact": true,
+  "originalGallerySHA256": "9aa046947f3e75039a8ab027b8b870bd44a2641fd7d9b541f2d92d16da32b98e",
+  "classifierSHA256": "473f2f2d21549afdb56aec49271c1f5324a340826b8ae86bf19b779fdc79900e",
+  "classifierR1R2Exact": true,
+  "existingAliasRule": "Exact trimmed lowercase family name or that name + Widget; the original native AX Widget, family value remains in the original AX path only."
+}

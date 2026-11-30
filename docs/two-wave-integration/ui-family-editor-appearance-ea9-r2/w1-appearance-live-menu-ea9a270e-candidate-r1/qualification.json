@@ -1,0 +1,56 @@
+{
+  "attempt": 1,
+  "base": "ea9a270e83114916486052be9ec7a290ceb92f05",
+  "beforeSHA256": "3b88d9158f913ed5a494b2962b45afe517d2b7521cd8a0fc5a3ea2456a8691da",
+  "candidateSHA256": "d67a1a95f16ea6a229353f38123827cf502e82dff31d5141106bae7a025ab4d0",
+  "changedHelpers": [
+    "appearanceObserve",
+    "appearanceTapObservedControl",
+    "capture (return existing captured tree only)"
+  ],
+  "changes": [
+    "capture returns the exact tree it already attaches and writes; all original capture actions remain unchanged and unrelated callers ignore the result.",
+    "appearanceObserve derives the positive PID from those already-captured bytes using the original header parser. It records an explicit capture interval and does not relabel that PID as a later observation.",
+    "The complete original raw capture and full node inventory remain.",
+    "Navigation binds one actual current Button with the exact intent label in one current owning Window, with finite visible geometry and original uniqueness/enabled/hittability/selection checks.",
+    "A fresh original studioObservedPID call still rechecks foreground owner and deadline before the unchanged tap.",
+    "The live control snapshot is explicitly scoped to its query root; its separate window/binding record does not invent an application ancestry path."
+  ],
+  "evidence": {
+    "normalizedManifest": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-editor-appearance-3e987a59-terminal-r1/normalized-core-media-r1/MANIFEST.json",
+    "normalizedManifestSHA256": "6d30cf6fed3834fbc6675278f25555a7cbbfe4fa4c5c368bbfe4c0f1798cdd23",
+    "sixOriginalMediaRehashed": true
+  },
+  "execution": {
+    "CLI": 0,
+    "POST": 0,
+    "native": 0,
+    "rootWrites": 0,
+    "tests": 0
+  },
+  "limits": [
+    "Source-only; actual menu persistence and native positive outcome remain unproved.",
+    "No appearance value, wallpaper or slider acceptance is claimed.",
+    "The old inventory and the live binding are distinct observations."
+  ],
+  "observedBoundary": {
+    "cause": "UNKNOWN; no intervening test gesture is logged. No stale-parser or OS timeout cause is asserted.",
+    "editMenu": "Original own PNG and AX expose one Customize Button at roughly33seconds.",
+    "failurePNG": "Ordinary Home with menu and keyboard gone; actual UI state changed.",
+    "laterInventory": "Original later snapshot at roughly45seconds contains zero Customize candidates."
+  },
+  "original52BodiesExact": true,
+  "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+  "preserved": [
+    "All52 test bodies/selectors/whole-case budgets",
+    "Original raw AX/PNG and complete bounded inventories",
+    "Original readable Customize baseline and restored-state comparisons",
+    "Original PID/foreground/deadline checks",
+    "Exactly one navigation tap; no menu reopen, added wait, coordinate or absent-control fallback"
+  ],
+  "runID": 46181590697,
+  "runSource": "3e987a59a92a129de24f94b9873966749629d59a",
+  "schema": 1,
+  "status": "FROZEN_SOURCE_CANDIDATE_NATIVE_NOT_RUN",
+  "wholeFileInverseExact": true
+}

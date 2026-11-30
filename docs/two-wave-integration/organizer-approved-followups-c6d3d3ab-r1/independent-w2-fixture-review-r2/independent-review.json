@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-28T21:46:44.020376+00:00",
+  "reviewer": "/root/w2_source_resume",
+  "status": "APPROVED_SOURCE_AND_FIXTURE_SUPPLY",
+  "scope": "Independent review of the five-path fixture-supply expansion and its composition with the unchanged three-path Organizer amendment proposal. Candidate and staged source were read only.",
+  "priorLogicReview": {
+    "path": "/workspace/scratch/d49eec8920ef/organizer-approved-followups-r1/independent-w2-review-r1/independent-review.json",
+    "bytes": 6122,
+    "sha256": "480b35b2c369e35e2362960396af3b937bec4130f66a945aa0af90a6c54a706e"
+  },
+  "mechanicalReview": {
+    "path": "/workspace/scratch/d49eec8920ef/organizer-approved-followups-r1/independent-w2-fixture-review-r2/mechanical-verification.json",
+    "bytes": 6411,
+    "sha256": "18dcd46b71a91f29dc99b1e9236efc9b650952636eac05f8345f049f83da91bf"
+  },
+  "fixtureSupplyReceipt": {
+    "path": "/workspace/scratch/d49eec8920ef/organizer-approved-followups-r1/fixture-supply-receipt.json",
+    "bytes": 3158,
+    "sha256": "5cef19db76072929f27da460e8268afd15d1b149d459274080861046f5844b0d"
+  },
+  "fixtureSupplyPatch": {
+    "path": "/workspace/scratch/d49eec8920ef/organizer-approved-followups-r1/fixture-supply.patch",
+    "bytes": 5961,
+    "sha256": "0f92a241bf35f638b2ca767bdf0100e4b391bff3112f162dea50c6d9419f105f"
+  },
+  "completeSourcePatch": {
+    "path": "/workspace/scratch/d49eec8920ef/organizer-approved-followups-r1/complete-source.patch",
+    "bytes": 20285,
+    "sha256": "907b4f5c14bafa21ca03b4a7d9c11faa06851cff4399504174643c05778eced1"
+  },
+  "candidatePaths": [
+    {
+      "path": "/workspace/scratch/d49eec8920ef/organizer-approved-followups-r1/candidate/AI_HLY.xcodeproj/project.pbxproj",
+      "bytes": 273246,
+      "sha256": "d1545319d516eadd1898c53590c7412d3335097ba65c81354efaa478bfc2e1d8"
+    },
+    {
+      "path": "/workspace/scratch/d49eec8920ef/organizer-approved-followups-r1/candidate/AI_HLYTests/HanlinOrganizerDockParityTests.swift",
+      "bytes": 110735,
+      "sha256": "a6f92485c8a196cea7fd6d2f65bc2f127d9f6603a2b2a4cc84a9a757cc0d056e"
+    },
+    {
+      "path": "/workspace/scratch/d49eec8920ef/organizer-approved-followups-r1/candidate/Scripts/CI/Tests/test_affected_validation.py",
+      "bytes": 96735,
+      "sha256": "c1e8a5226230fe985ca33557e9ce8f4dd24afb2c14adc3b67bee9b8f024efd59"
+    },
+    {
+      "path": "/workspace/scratch/d49eec8920ef/organizer-approved-followups-r1/candidate/Scripts/CI/Tests/test_original_source_fixtures.py",
+      "bytes": 10431,
+      "sha256": "941fc9046e3b0f7bdfd8a7585b52a06d8ce2cfa288fe3f8a9077384e157f1f3c"
+    },
+    {
+      "path": "/workspace/scratch/d49eec8920ef/organizer-approved-followups-r1/candidate/Scripts/CI/affected-validation-map.json",
+      "bytes": 83045,
+      "sha256": "fd0da42cc3a6bb2dc3634ea204c59c1b2de5af415d9ec7087156ea915b4c6431"
+    },
+    {
+      "path": "/workspace/scratch/d49eec8920ef/organizer-approved-followups-r1/candidate/Scripts/CI/original-source-fixtures.xcfilelist",
+      "bytes": 2170,
+      "sha256": "a40b916f6860159b4ea04e6e18b6c6843388beb8f191e3a386118cf965c0461a"
+    },
+    {
+      "path": "/workspace/scratch/d49eec8920ef/organizer-approved-followups-r1/candidate/docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_TRANSITION_8afb193e.json",
+      "bytes": 1856,
+      "sha256": "3091c78bfc4f6868a4bdb59d9e7846dc759e86398d4f9e64da116f2506ddd7c6"
+    },
+    {
+      "path": "/workspace/scratch/d49eec8920ef/organizer-approved-followups-r1/candidate/docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_TRANSITION_b8fbe35c.json",
+      "bytes": 1576,
+      "sha256": "b47472c935494d4ffb756fed153f4ce14a7de27264ba50a6c4066bba1be53c3a"
+    }
+  ],
+  "independentlyReadAuthorities": [
+    {
+      "path": "/workspace/scratch/d49eec8920ef/organizer-approved-followups-r1/original/AI_HLYTests/OriginalSourceFixtures.swift",
+      "bytes": 953,
+      "sha256": "d70f5707544cd5314caf19bd0db3c947e72268cf13903e44894375aa25d11929"
+    },
+    {
+      "path": "/workspace/scratch/d49eec8920ef/organizer-approved-followups-r1/original/Scripts/CI/prepare_original_source_fixtures.py",
+      "bytes": 3828,
+      "sha256": "9e052e05c003854a440e24c49004a223a06d319bc356fd2e322dbfdfd8ce3dc2"
+    },
+    {
+      "path": "/workspace/scratch/d49eec8920ef/organizer-approved-followups-r1/original/Scripts/SDK/update_project.py",
+      "bytes": 37103,
+      "sha256": "12c2fbd6d91788680404656b639e1475596eee7254dac7551431306fb46ba378"
+    },
+    {
+      "path": "/workspace/scratch/d49eec8920ef/organizer-approved-followups-r1/original/Scripts/CI/Tests/test_original_source_fixtures.py",
+      "bytes": 9869,
+      "sha256": "11b4eb48d1d6f30f3dcc0fe832a9b1e91289bc1e8e354df5c2997d88971f95c6"
+    },
+    {
+      "path": "/workspace/scratch/d49eec8920ef/organizer-approved-followups-r1/original/Scripts/CI/Tests/test_affected_validation.py",
+      "bytes": 96521,
+      "sha256": "6e369ebd5b6525166be448962f39807b91702865213295f17ae54ae2dc2925d9"
+    }
+  ],
+  "findings": [
+    {
+      "topic": "Fixture delivery gap closed",
+      "result": "PASS_SOURCE",
+      "detail": "Both new JSON documents are explicit inputs to the unchanged current-byte source fixture producer. The canonical AI_HLYTests phase declares the two corresponding exact file outputs in the same owned bundle directories. The unchanged Swift loader requires that bundle and its manifest. Source availability is now routed through the actual existing test-bundle supply path; this is a source qualification, not an observed Xcode packaging result."
+    },
+    {
+      "topic": "Canonical producer and project boundary",
+      "result": "PASS_SOURCE",
+      "detail": "The producer, original_source_fixture_outputs and wire_original_source_fixtures were read. The candidate retains the exact canonical implementation and dependency bytes. The recorded preparer invokes only the canonical wiring function. Independently removing the two added output lines restores the whole original PBX file; no target, phase owner, shell command, sandbox setting, input path, or other project field changes. The reviewer did not rerun the generator."
+    },
+    {
+      "topic": "Finite inventory and affected route",
+      "result": "PASS_SOURCE",
+      "detail": "All 24 original fixture inputs remain in their original order, with exactly two additive paths and no duplicates. The unchanged producer therefore defines 26 copied files plus its manifest, or 27 bundle files. Only the existing hanlin_organizer_dock_parity_unit_tests patterns gain the two literal document paths; its original app_unit_tests gate and every other map entry remain exact."
+    },
+    {
+      "topic": "Original tests and negatives",
+      "result": "PASS_SOURCE_REVIEW_NOT_EXECUTED",
+      "detail": "All 125 original Python test method identities remain. Three existing fixture tests extend their finite expected inventory, verbatim copied-document checks and exact sandbox tree count; one existing affected-routing test extends its path tuple. All other method ASTs and module AST outside those four bodies remain exact. Original symlink, traversal, duplicate input, missing source, overlap, manifest, owner and sandbox controls are preserved. No new method or reduced assertion is introduced."
+    },
+    {
+      "topic": "Amendment contract preserved",
+      "result": "PASS_SOURCE",
+      "detail": "The previously reviewed Swift candidate and both literal amendment documents are byte-identical to the first review. Its whole-file inverse, 61 Test annotations, 370 original expect/require lines, original 467 validator and unchanged 9.1/9.2 checks remain covered by that immutable review. The fixture expansion changes only supply, routing and associated existing controls."
+    },
+    {
+      "topic": "Canonical readback and staged composition",
+      "result": "PASS_READ_ONLY",
+      "detail": "Fresh read-only Git object hashes confirm all supplied originals and loader/producer/generator authorities are equal at P and c6d. The immutable V2 and 467 document hashes match their pinned values. Actual APIManager blobs at 467, b8 parent/commit, 8a parent/commit, P and c6d independently match the exact literal transition chain. All eight files in the root-owned isolated Organizer staging worktree match the local reviewed candidate byte-for-byte. Root remains responsible for its final commit and approval-receipt/patch provenance seal."
+    }
+  ],
+  "sourceFixtureGapFromR1": "CLOSED_BY_REVIEWED_EXPLICIT_SUPPLY",
+  "canonicalProvenanceFromR1": "Actual preimages, original contract digests, APIManager blob chain and staged candidate now independently checked. Root retains final authority and source-patch/approval receipt seal.",
+  "noDefectFound": true,
+  "interpretation": "This explicitly amends the preservation contract for already-approved APIManager transitions. It does not rewrite the retained original failing result or establish native behavior acceptance.",
+  "remainingExecution": "Original root-owned portable/native gates and actual bundled fixture delivery remain to be executed on the integrated source. No PASS is inferred from this review.",
+  "execution": {
+    "staticSourceVerification": 1,
+    "readOnlyGitObjectQueries": 2,
+    "candidatePrepareOrGeneratorRuns": 0,
+    "compiler": 0,
+    "tests": 0,
+    "native": 0,
+    "candidateOrProductionEdits": 0,
+    "publication": 0
+  },
+  "inputRehashAtSeal": "All eight reviewed candidate source files still match the mechanical review; the first review remains unchanged."
+}

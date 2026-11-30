@@ -1,0 +1,137 @@
+{
+  "identityResponse": {
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-cb31-expo-lists-recovery-terminal-r1/selected-core-r1/recovery/artifact-selected-members/paired-product/shortcut-observer/46f55e7e-4102-447b-ae68-84984cbb34ba/identity.json",
+    "bytes": 2228,
+    "sha256": "7cd40d0d4f059073cac21687a668aec735f52e792b27bf87f96fc63436117f16"
+  },
+  "baselineResponse": {
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-cb31-expo-lists-recovery-terminal-r1/selected-core-r1/recovery/artifact-selected-members/paired-product/shortcut-observer/46f55e7e-4102-447b-ae68-84984cbb34ba/widget-baseline.json",
+    "bytes": 124683,
+    "sha256": "20defcc759f0ec952d64a0ee89a08cc5bc6937988e317030e8374ba495d95656"
+  },
+  "failureResponse": {
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-cb31-expo-lists-recovery-terminal-r1/selected-core-r1/recovery/artifact-selected-members/paired-product/shortcut-observer/46f55e7e-4102-447b-ae68-84984cbb34ba/widget-failure.json",
+    "bytes": 127865,
+    "sha256": "1da36a2859536712a58ea2a6aa6c21567697e5f0efa79e2ee9cedefa8a00a14a"
+  },
+  "identity": {
+    "entrypointID": "widget",
+    "generation": 1,
+    "installedPackageID": "install-script-a64b7b1719beafce04a1c25d",
+    "packageID": "script-a64b7b1719beafce04a1c25d",
+    "variantID": "240f227f-a3e8-4a02-a583-24ff19fa0470"
+  },
+  "source": {
+    "archiveSHA256": "4de512066bfeddf6d6d42724b95d00427cf7a89749cbcaa4c509eab0126bae47",
+    "sourceSHA256": "65418a76007e5166da0c3ab6b12aaa2f3602ba0894f6b2b42b98404beaf7dfed",
+    "metadata": {
+      "abiVersion": 1,
+      "sourceFormat": "jsx",
+      "families": [
+        "systemSmall",
+        "systemMedium",
+        "systemLarge",
+        "systemExtraLarge",
+        "systemExtraLargePortrait",
+        "accessoryCircular",
+        "accessoryRectangular",
+        "accessoryInline"
+      ],
+      "actions": [
+        {
+          "id": "enabled",
+          "kind": "expoCallback"
+        },
+        {
+          "id": "increment",
+          "kind": "expoCallback"
+        },
+        {
+          "id": "refresh",
+          "kind": "reload"
+        },
+        {
+          "id": "failRefresh",
+          "kind": "expoCallback"
+        },
+        {
+          "id": "recover",
+          "kind": "expoCallback"
+        }
+      ]
+    },
+    "entry": "widget.jsx"
+  },
+  "program": {
+    "recordedSHA256": "30abd5f05f278d7217a7bc3ed367c1ede6a433e87424d8bbfeea1a851e0a085a",
+    "recordedBytes": 10022,
+    "engine": "expo",
+    "sourceSHA256": "65418a76007e5166da0c3ab6b12aaa2f3602ba0894f6b2b42b98404beaf7dfed",
+    "compilerSHA256": "5073907ce8e9ceea2405274312324a7ac6e8ca5e21908b181bf40b935853d4c8",
+    "actions": [
+      {
+        "id": "enabled",
+        "kind": "expoCallback"
+      },
+      {
+        "id": "increment",
+        "kind": "expoCallback"
+      },
+      {
+        "id": "refresh",
+        "kind": "reload"
+      },
+      {
+        "id": "failRefresh",
+        "kind": "expoCallback"
+      },
+      {
+        "id": "recover",
+        "kind": "expoCallback"
+      }
+    ]
+  },
+  "baselineRevision": 0,
+  "failureRevision": 1,
+  "failureValues": {
+    "count": 1,
+    "fail": true,
+    "retryAfter": 1795893219293
+  },
+  "committedNonceCount": 1,
+  "lastGoodCacheRecordUnchanged": true,
+  "lastGoodArtifactObservationUnchanged": true,
+  "recordedRenderSHA256": "e8f77e4c77fe7cf3c42808de294035518bc2beeec2d917d929b45ccb3fa75b87",
+  "event": {
+    "timestamp": "2026-11-28 19:12:12.866983+0000",
+    "processID": 40042,
+    "processImagePath": "/Users/runner/Library/Developer/CoreSimulator/Devices/C67AE55D-CC2C-4B04-94FF-B4A23507E97D/data/Containers/Bundle/Application/7F1E5ADC-3C93-4606-8FFC-6EFF9B059B9F/HanlinMiniApps.app/PlugIns/HanlinMiniAppsWidgets.appex/HanlinMiniAppsWidgets",
+    "eventMessage": "widget_render_retained v=1 engine=expo identitySHA256=f140cdbbb8bbc1d4ed63af06e60aef137bd579ce2446d80020b8141fb119f86e generation=1 family=systemMedium programSHA256=30abd5f05f278d7217a7bc3ed367c1ede6a433e87424d8bbfeea1a851e0a085a stateRevision=1 renderSHA256=e8f77e4c77fe7cf3c42808de294035518bc2beeec2d917d929b45ccb3fa75b87 pid=40042",
+    "subsystem": "com.hanlin.ai",
+    "category": "WidgetRender"
+  },
+  "finalMiniAppsAX": {
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-cb31-expo-lists-recovery-terminal-r1/selected-own-media-r1/recovery/artifact-selected-members/paired-product/paired-attachments/3C8B6F8D-2B84-419C-8CE5-38FB138A08AE.txt",
+    "bytes": 29,
+    "sha256": "74b4d832a7a3a7a49244e49d38cb4a1682d79a18ac1acbd2b3a7a2fbd6a2003a",
+    "text": "Observed application state: 2"
+  },
+  "limits": [
+    "Program/cache paths and hashes were recorded by the original observer. W2 rehashed the complete retained response bytes, not the unavailable original app-container files.",
+    "The render-retention event is from the Widget extension; it does not identify the process that executed the callback.",
+    "The compound assertion did not separately log each predicate at failure; final AX/PNG corroborate layout visibility. Raw application state 2 remains numerically unclassified."
+  ],
+  "GitFixtureBinding": {
+    "commit": "cb31dc2ad8c08569e32a1e8267974031763b5ef8",
+    "path": "Fixtures/Widgets/Hanlin-Expo-Widget-Interactive-Matrix.hanlinExpo",
+    "archiveBytes": 2190,
+    "archiveSHA256": "5dd1659856b8a2ac61c7cdcf13d87ce9e2a0c5f2ad17e9414f8244ec302f35dc",
+    "entry": "widget.jsx",
+    "entryBytes": 4661,
+    "entrySHA256": "65418a76007e5166da0c3ab6b12aaa2f3602ba0894f6b2b42b98404beaf7dfed",
+    "actualHostedArchiveSHA256": "4de512066bfeddf6d6d42724b95d00427cf7a89749cbcaa4c509eab0126bae47",
+    "wholeArchiveEqual": false,
+    "entryEqualToRecordedHostedSource": true,
+    "reason": "The actual preparation resolves runtime pins. Source entry equality does not establish whole-archive equality."
+  }
+}

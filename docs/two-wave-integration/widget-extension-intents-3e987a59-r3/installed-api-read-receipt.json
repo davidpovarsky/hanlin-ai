@@ -1,0 +1,87 @@
+{
+  "status": "READ_ONLY_SELECTED_LOCAL_PUBLIC_SDK_DECLARATIONS",
+  "atUTC": "2026-11-28T20:17:29.474692+00:00",
+  "sdkPath": "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk",
+  "sourcePath": "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk/System/Library/Frameworks/AppIntents.framework/Modules/AppIntents.swiftmodule/arm64-apple-ios-simulator.swiftinterface",
+  "moduleFiles": [
+    "arm64-apple-ios-simulator.swiftdoc",
+    "arm64-apple-ios-simulator.swiftinterface",
+    "x86_64-apple-ios-simulator.swiftdoc",
+    "x86_64-apple-ios-simulator.swiftinterface"
+  ],
+  "sourceBytes": 1250975,
+  "sourceSHA256": "21e7c17d0a1629940444f303bb6ea8c77f88a4fd9c7f0a5009851f44e412205f",
+  "matchCount": 22,
+  "excerpts": [
+    {
+      "startLine": 3104,
+      "endLine": 3131,
+      "text": "  @available(visionOS, deprecated: 26.0, message: \"Please provide 'supportedModes' instead\")\n  static var openAppWhenRun: Swift::Bool { get }\n  @available(anyAppleOS 26.0, *)\n  static var supportedModes: AppIntents::IntentModes { get }\n  static var authenticationPolicy: AppIntents::IntentAuthenticationPolicy { get }\n  @available(macOS 14.0, iOS 17.0, watchOS 10.0, tvOS 17.0, *)\n  static var isDiscoverable: Swift::Bool { get }\n  @available(anyAppleOS 27.0, *)\n  static var allowedExecutionTargets: AppIntents::IntentExecutionTargets { get }\n  associatedtype SummaryContent : AppIntents::ParameterSummary\n  static var parameterSummary: Self.SummaryContent { get }\n  static var description: AppIntents::IntentDescription? { get }\n  func perform() async throws -> Self.PerformResult\n  init()\n}\n@available(macOS 13.0, iOS 16.0, watchOS 9.0, tvOS 16.0, *)\nextension AppIntents::AppIntent {\n  @available(anyAppleOS 27.0, *)\n  public typealias ExecutionTargets = AppIntents::IntentExecutionTargets\n  public typealias Parameter = AppIntents::IntentParameter\n  public typealias When = AppIntents::ParameterSummaryWhenCondition\n  public typealias Switch<Value, CaseCondition> = AppIntents::ParameterSummarySwitchCondition<Self, Value, CaseCondition> where Value : AppIntents::_IntentValue, CaseCondition : AppIntents::_ParameterSummarySwitchCase\n  public typealias Case = AppIntents::ParameterSummaryCaseCondition\n  public typealias DefaultCase = AppIntents::ParameterSummaryDefaultCaseCondition\n  public typealias Summary = AppIntents::IntentParameterSummary<Self>\n}\n@available(macOS 13.0, iOS 16.0, watchOS 9.0, tvOS 16.0, *)\nextension AppIntents::AppIntent {\n"
+    },
+    {
+      "startLine": 3144,
+      "endLine": 3161,
+      "text": "  public static var parameterSummary: some AppIntents::ParameterSummary {\n    get\n  }\n  @available(macOS 14.0, iOS 17.0, watchOS 10.0, tvOS 17.0, *)\n  public static var isDiscoverable: Swift::Bool {\n    get\n  }\n  @available(anyAppleOS 27.0, *)\n  public static var allowedExecutionTargets: AppIntents::IntentExecutionTargets {\n    get\n  }\n  @discardableResult\n  public func donate() async throws -> AppIntents::IntentDonationIdentifier\n  @discardableResult\n  public func donate() -> AppIntents::IntentDonationIdentifier\n  @discardableResult\n  public func donate(result: some IntentResult) async throws -> AppIntents::IntentDonationIdentifier\n  @discardableResult\n"
+    },
+    {
+      "startLine": 3563,
+      "endLine": 3604,
+      "text": "  public typealias StringLiteralType = Swift::String\n  @available(macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, *)\n  public typealias UnicodeScalarLiteralType = Swift::String\n}\n@available(macOS 15.0, iOS 18.0, watchOS 11.0, tvOS 18.0, visionOS 2.0, *)\nextension AppIntents::IntentDescription : Swift::Sendable {\n}\n@available(anyAppleOS 27.0, *)\npublic struct IntentExecutionTargets : Swift::OptionSet, Swift::Sendable, Swift::Hashable, Swift::Equatable {\n  public var rawValue: Swift::Int\n  public init(rawValue: Swift::Int)\n  public static var `default`: AppIntents::IntentExecutionTargets {\n    get\n  }\n  public static var main: AppIntents::IntentExecutionTargets {\n    get\n  }\n  public static var appIntentsExtension: AppIntents::IntentExecutionTargets {\n    get\n  }\n  public static var widgetKitExtension: AppIntents::IntentExecutionTargets {\n    get\n  }\n  public init(arrayLiteral elements: AppIntents::IntentExecutionTargets...)\n  public static func == (lhs: AppIntents::IntentExecutionTargets, rhs: AppIntents::IntentExecutionTargets) -> Swift::Bool\n  public func hash(into hasher: inout Swift::Hasher)\n  public mutating func formUnion(_ other: AppIntents::IntentExecutionTargets)\n  public mutating func formIntersection(_ other: AppIntents::IntentExecutionTargets)\n  public mutating func formSymmetricDifference(_ other: AppIntents::IntentExecutionTargets)\n  @available(anyAppleOS 27.0, *)\n  public typealias ArrayLiteralElement = AppIntents::IntentExecutionTargets\n  @available(anyAppleOS 27.0, *)\n  public typealias Element = AppIntents::IntentExecutionTargets\n  @available(anyAppleOS 27.0, *)\n  public typealias RawValue = Swift::Int\n}\n@available(iOS 27.0, macOS 27.0, visionOS 27.0, tvOS 27.0, watchOS 27.0, *)\npublic struct IntentResponseStream<Value> {\n}\n@available(anyAppleOS 27.0, *)\npublic protocol LongRunningIntent : AppIntents::ProgressReportingIntent {\n}\n"
+    },
+    {
+      "startLine": 4196,
+      "endLine": 4229,
+      "text": "  public static func buildExpression(_ expression: AppIntents::EntityQuerySortableByProperty<Entity>) -> AppIntents::EntityQuerySortableByProperty<Entity>\n  public static func buildBlock(_ components: AppIntents::EntityQuerySortableByProperty<Entity>...) -> [AppIntents::EntityQuerySortableByProperty<Entity>]\n}\n@available(macOS 13.0, iOS 16.0, watchOS 9.0, tvOS 16.0, *)\npublic protocol EntityQuery : AppIntents::DynamicOptionsProvider, AppIntents::PersistentlyIdentifiable, Swift::Sendable {\n  associatedtype Entity : AppIntents::AppEntity = Self.Result.Result.ValueType where Self.Entity == Self.Result.Result\n  associatedtype Result = [Self.Entity]\n  @available(anyAppleOS 27.0, *)\n  typealias ExecutionTargets = AppIntents::IntentExecutionTargets\n  @available(anyAppleOS 27.0, *)\n  static var allowedExecutionTargets: AppIntents::IntentExecutionTargets { get }\n  init()\n  func entities(for identifiers: [Self.Entity.ID]) async throws -> [Self.Entity]\n  func suggestedEntities() async throws -> Self.Result\n  @available(anyAppleOS 27.0, *)\n  func displayRepresentations(for identifiers: [Self.Entity.ID]) async throws -> [Self.Entity.ID : AppIntents::DisplayRepresentation]\n}\n@available(macOS 13.0, iOS 16.0, watchOS 9.0, tvOS 16.0, *)\nextension AppIntents::EntityQuery {\n  public func suggestedEntities() async throws -> Self.Result\n  public func results() async throws -> Self.Result\n}\n@available(anyAppleOS 27.0, *)\nextension AppIntents::EntityQuery {\n  public static var allowedExecutionTargets: AppIntents::IntentExecutionTargets {\n    get\n  }\n}\n@available(anyAppleOS 27.0, *)\nextension AppIntents::EntityQuery {\n  public func displayRepresentations(for identifiers: [Self.Entity.ID]) async throws -> [Self.Entity.ID : AppIntents::DisplayRepresentation]\n}\n@available(macOS 13.0, iOS 16.0, watchOS 9.0, tvOS 16.0, *)\npublic protocol EntityStringQuery : AppIntents::EntityQuery {\n"
+    },
+    {
+      "startLine": 4399,
+      "endLine": 4430,
+      "text": "  public func needsDisambiguationError(among itemsToDisambiguate: [Value.ValueType], dialog: AppIntents::IntentDialog? = nil) -> AppIntents::AppIntentError\n}\n@available(anyAppleOS 26.0, *)\n@_alwaysEmitConformanceMetadata public protocol IntentValueQuery : AppIntents::PersistentlyIdentifiable, AppIntents::_SupportsAppDependencies, Swift::Sendable {\n  associatedtype Input : AppIntents::_IntentValue\n  associatedtype ResultValue = Self.Result.Result.ValueType where Self.ResultValue == Self.Result.Result\n  associatedtype Result : AppIntents::ResultsCollection = [Self.ResultValue]\n  @available(anyAppleOS 27.0, *)\n  typealias ExecutionTargets = AppIntents::IntentExecutionTargets\n  @available(anyAppleOS 27.0, *)\n  static var allowedExecutionTargets: AppIntents::IntentExecutionTargets { get }\n  init()\n  func values(for input: Self.Input) async throws -> Self.Result\n}\n@available(anyAppleOS 27.0, *)\nextension AppIntents::IntentValueQuery {\n  public static var allowedExecutionTargets: AppIntents::IntentExecutionTargets {\n    get\n  }\n}\n@available(anyAppleOS 27.0, *)\nextension AppIntents::IntentValueQuery where Self : AppIntents::EntityQuery {\n  public static var allowedExecutionTargets: AppIntents::IntentExecutionTargets {\n    get\n  }\n}\n@available(macOS 13.0, iOS 16.0, watchOS 9.0, tvOS 16.0, *)\npublic struct IntentPrediction<Intent, T> : AppIntents::IntentPredictionConfiguration where Intent : AppIntents::AppIntent {\n  public init(displayRepresentation: @escaping () -> AppIntents::DisplayRepresentation) where T == ()\n}\n@available(macOS 13.0, iOS 16.0, watchOS 9.0, tvOS 16.0, *)\n@_functionBuilder public enum IntentPredictionsBuilder<Intent> where Intent : AppIntents::AppIntent {\n"
+    }
+  ],
+  "toolchain": [
+    {
+      "argv": [
+        "/usr/bin/xcodebuild",
+        "-version"
+      ],
+      "exitCode": 0,
+      "stdout": "Xcode 27.0\nBuild version 27A266a\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "--show-sdk-path"
+      ],
+      "exitCode": 0,
+      "stdout": "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "--show-sdk-version"
+      ],
+      "exitCode": 0,
+      "stdout": "27.0\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "swift",
+        "--version"
+      ],
+      "exitCode": 0,
+      "stdout": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+      "stderr": "swift-driver version: 1.168.6 "
+    }
+  ],
+  "compilerOrNativeProbeInvocations": 0,
+  "scope": "Local Xcode27.0/SDK27.0 public arm64 Simulator interface only; no hosted27.2 or compiler>=6.4 branch claim."
+}

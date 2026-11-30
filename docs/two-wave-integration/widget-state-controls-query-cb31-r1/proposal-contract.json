@@ -1,0 +1,35 @@
+{
+  "sourcePath": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+  "function": "widgetStateControls",
+  "productionMutation": false,
+  "algorithm": [
+    "Retain original global count uniqueness/hittability25-second wait and exact Any-containing-count candidate query.",
+    "Read and retain each candidate CGRect once within this invocation; retain the original positive width/height criterion.",
+    "Sort only local CGRect areas, using original enumeration index for equal-area order.",
+    "Validate candidates by increasing area with the unchanged four descendant cardinalities, three hittability checks and three frame-containment checks.",
+    "After the first qualifying area is found, evaluate all remaining candidates of that equal area; larger containers cannot change the minimum or equal-area ambiguity result, so skip them.",
+    "Retain original nonempty-choice and equal-area physical-frame ambiguity assertions; return the original live XCUIElement controls."
+  ],
+  "equivalence": "For the captured candidate bounds and the same live control eligibility predicates, this computes exactly the minimum-area eligible set used by the old validate-all-then-sort implementation. Only remote observations unnecessary to that result are omitted. Bounds are local to one call, never reused across actions/configuration/rotation. Live AX changes remain a native qualification risk; this proposal does not claim an atomic AX snapshot.",
+  "preserved": [
+    "All52 current test bodies",
+    "All callers and original messages",
+    "All first/second named-instance and geometry assertions",
+    "All real taps, state/nonce proof and VoiceOver service assertions",
+    "Original25/15/12/420-second bounds",
+    "Original fixture/archive/renderer/runtime bytes",
+    "No source or case skip and no forced coordinate action"
+  ],
+  "pending": [
+    "Root equivalence/source review",
+    "Any source mutation or commit",
+    "Original current whole UI Apple compile if integrated",
+    "Actual original native State/VoiceOver acceptance"
+  ],
+  "executionCounts": {
+    "tests": 0,
+    "native": 0,
+    "compiler": 0,
+    "artifactFetch": 0
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "status": "SOURCE_CANDIDATE_NOT_COMPILED_OR_EXECUTED",
+  "base": "b75b8d68a7d218c1ebb1117f64a0c474abc1d161",
+  "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+  "originalBytes": 365719,
+  "originalSHA256": "451bd15eaf3b40ee8e55a3fd59855c8eaff9a1ecde40bcf4a37ddfce822c91fc",
+  "candidateBytes": 375482,
+  "candidateSHA256": "0594a0fcdafc9a3bd548aae0f9f3a9cf386738984f117af5aa783473003f3bf4",
+  "patchSHA256": "501e956a9bd7ede1e05ab44c18f850dae1cefdac6c25adc8beadd8cd75ae1bc6",
+  "wholeFileInverse": true,
+  "originalFunctionCount": 219,
+  "candidateFunctionCount": 221,
+  "preservedOriginalTestMethods": 52,
+  "preservedOtherOriginalFunctions": 166,
+  "preservedOriginalAssertionAndBoundLinesInGallery": 9,
+  "additionalCallerAndFinalDeadlineGuards": [
+    "                    try require(Date() < end && Date() < deadline, \"The bounded actual gallery traversal did not offer this named family.\")",
+    "                    try require(Date() < end && Date() < deadline, \"The bounded actual gallery traversal did not offer this named family.\")"
+  ],
+  "newHelperCount": 2,
+  "previousCandidateSHA256": "d24cb0dc8a4c062e6c32770fae8194b012aa2a50667dd47cd5aac6b7dc7a08a3",
+  "incrementalPatchSHA256": "89320e1813e011a0ce7b80c08ee31862f539441df0416dbb973c800a4ace2212",
+  "diagnosisManifestSHA256": "eeb92d620630c0d4c4c566de320662326f57b22f4e1a41f4d63832faf334039f",
+  "preparationNote": "R1 is retained separately. R2 binds actual attributes and exact named-preview uniqueness before/after recognition and rejects any returned observation after the original deadline before another swipe.",
+  "pending": [
+    "Independent source review",
+    "Root-admitted offline own-image recognition",
+    "Final Apple whole-file compilation",
+    "Original native Families acceptance"
+  ]
+}

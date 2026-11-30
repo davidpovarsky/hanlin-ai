@@ -1,0 +1,9 @@
+{
+  "priorStopPath": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-current-consumer-docs-integration-6b5a-r1/stop.json",
+  "priorStopSHA256": "ade0231c24c0799d39bbe655e150fa806218b37a7a426999d486fb4d59190817",
+  "cause": "Original patch context blank lines trigger Git added-text trailing-whitespace diagnostics when retained verbatim as a new proof file.",
+  "resolution": "Lossless gzip of the unchanged exact patch, with both raw and stored identities in retention-map. No source/output/ignore rule or original evidence was altered.",
+  "originalPatchSHA256": "3d7b50e2c240b5fd0dc333b61e716ee6e867b0d6961915d239abca7de2016d97",
+  "nativeCommands": 0,
+  "CIExecutionsBeforeCorrection": 0
+}

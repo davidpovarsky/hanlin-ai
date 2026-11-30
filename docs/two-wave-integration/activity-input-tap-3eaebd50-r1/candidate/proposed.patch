@@ -1,0 +1,45 @@
+--- a/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift
++++ b/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift
+@@ -5363,6 +5363,8 @@
+             try reveal(fields.element, in: mini, message: "The fresh lifecycle field is not visible.")
+             try tap(fields.element, "Enter this case's fresh UUID.")
+             fields.element.typeText(runID)
++            try require(fields.element.value as? String == runID,
++                        "The actual lifecycle text field did not retain this case's exact fresh UUID.")
+             let first = try activityLifecycleOperation("prepare", ordinal: 1, phase: "activity-lifecycle-prepared")
+             record["attemptID"] = try string(first, "attemptID")
+             record["sourceSHA"] = try string(first, "sourceSHA")
+--- a/Fixtures/LiveActivityLifecycle/expo/App.tsx
++++ b/Fixtures/LiveActivityLifecycle/expo/App.tsx
+@@ -83,7 +83,7 @@
+ };
+ 
+ export default function App() {
+-  const [challenge, setChallenge] = useState('');
++  const challenge = useRef('');
+   const [busy, setBusy] = useState(false);
+   const [message, setMessage] = useState('Enter a fresh case UUID; no activity has been started.');
+   const [snapshot, setSnapshot] = useState<Journal | null>(null);
+@@ -143,7 +143,7 @@
+   const prepare = async (observation: Observation) => {
+     if (journal.current || factory.current || instances.current.A || instances.current.B)
+       throw new Error('This foreground fixture already owns a run. Do not replace its activity IDs.');
+-    const runUUID = checkedUUID(challenge);
++    const runUUID = checkedUUID(challenge.current);
+     const prior = await invoke(observation, 'host.readFile(state)', () => hostServices.readFile(filename, 'state'),
+       value => ({exists: value !== null}));
+     if (prior !== null) throw new Error('Existing private journal: use a fresh installation/session; this pilot does not claim restoration.');
+@@ -207,11 +207,11 @@
+     record.endRequestReturned = true;
+     // Keep both ID and object. Only a later actual List/system capture can show absence.
+   };
+-  return <ScrollView contentContainerStyle={{padding: 20, gap: 12}}>
++  return <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{padding: 20, gap: 12}}>
+     <Text accessibilityRole="header">Original Expo Live Activity lifecycle</Text>
+     <Text>Actual installed owner/generation and rendered regions must be observed outside this fixture.</Text>
+     <TextInput testID="activity-lifecycle-challenge" accessibilityLabel="Fresh case UUID"
+-      value={challenge} onChangeText={setChallenge} editable={!busy && snapshot === null}
++      defaultValue="" onChangeText={value => { challenge.current = value; }} editable={!busy && snapshot === null}
+       autoCapitalize="none" autoCorrect={false}/>
+     <Button title="Prepare challenge" testID="activity-lifecycle-prepare" disabled={busy}
+       onPress={() => void perform('prepare', prepare)}/>

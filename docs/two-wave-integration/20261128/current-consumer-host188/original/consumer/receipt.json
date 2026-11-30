@@ -1,0 +1,188 @@
+{
+  "status": "ORIGINAL_CURRENT_CONSUMER_SDK_AND_ICU_RESOURCES_PREPARED",
+  "source": "6b5a334522e4229919667ad505edf2f537334fdf",
+  "oldSource": "f45d6edcf20ab18f31fb7b25e33358754e3602d0",
+  "startedAt": "2026-11-28T15:48:37.895927+00:00",
+  "phases": [
+    {
+      "name": "original-current-runtime-core",
+      "command": [
+        "/bin/bash",
+        "Scripts/Runtime/prepare-runtime-core.sh"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source",
+      "startedAt": "2026-11-28T15:48:38.435473+00:00",
+      "log": "/Users/m1/builds/hanlin-two-wave-root-20261126/handoff/current-consumer-6b5a-original-r1/original-current-runtime-core.log",
+      "pid": 88674,
+      "lastObservation": {
+        "at": "2026-11-28T15:54:38.696081+00:00",
+        "freeBytes": 11726917632,
+        "logBytes": 62825
+      },
+      "exitCode": 0,
+      "finishedAt": "2026-11-28T15:54:40.997638+00:00",
+      "logSHA256": "208f88718c5ef5f12b492fd213cb6ba7c2924f82b69823261641d76bf2a259fd"
+    },
+    {
+      "name": "actual-node-fingerprint",
+      "command": [
+        "/Users/m1/builds/hanlin-two-wave-root-20261126/tool-bin/node",
+        "-p",
+        "JSON.stringify({versions:process.versions,platform:process.platform,arch:process.arch})"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source",
+      "startedAt": "2026-11-28T15:54:40.998403+00:00",
+      "log": "/Users/m1/builds/hanlin-two-wave-root-20261126/handoff/current-consumer-6b5a-original-r1/actual-node-fingerprint.log",
+      "pid": 89831,
+      "exitCode": 0,
+      "finishedAt": "2026-11-28T15:54:41.047482+00:00",
+      "logSHA256": "5d9368cd4b939d652aab8afbd31375396f6312d3f7b6b30c4843c40aab2f32fe"
+    },
+    {
+      "name": "original-current-host-reuse-validation",
+      "command": [
+        "/Users/m1/builds/hanlin-two-wave-root-20261126/tool-bin/python3",
+        "Scripts/Runtime/runtime_host_archive.py",
+        "reuse",
+        "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/runtime-host",
+        "--source-root",
+        "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/AI_HLY/Downstream/RuntimeCore/Node/Host",
+        "--node-fingerprint",
+        "{\"versions\":{\"node\":\"24.5.0\",\"acorn\":\"8.15.0\",\"ada\":\"3.2.6\",\"amaro\":\"1.1.1\",\"ares\":\"1.34.5\",\"brotli\":\"1.1.0\",\"cjs_module_lexer\":\"2.1.0\",\"cldr\":\"47.0\",\"icu\":\"77.1\",\"llhttp\":\"9.3.0\",\"modules\":\"137\",\"napi\":\"10\",\"nbytes\":\"0.1.1\",\"ncrypto\":\"0.0.1\",\"nghttp2\":\"1.66.0\",\"openssl\":\"3.5.1\",\"simdjson\":\"3.13.0\",\"simdutf\":\"6.4.0\",\"sqlite\":\"3.50.3\",\"tz\":\"2025b\",\"undici\":\"7.12.0\",\"unicode\":\"16.0\",\"uv\":\"1.51.0\",\"uvwasi\":\"0.0.21\",\"v8\":\"13.6.233.10-node.21\",\"zlib\":\"1.3.1-470d3a2\",\"zstd\":\"1.5.7\"},\"platform\":\"darwin\",\"arch\":\"arm64\"}"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source",
+      "startedAt": "2026-11-28T15:54:41.121883+00:00",
+      "log": "/Users/m1/builds/hanlin-two-wave-root-20261126/handoff/current-consumer-6b5a-original-r1/original-current-host-reuse-validation.log",
+      "pid": 89832,
+      "exitCode": 0,
+      "finishedAt": "2026-11-28T15:54:42.285576+00:00",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "original-current-sdk-fingerprint",
+      "command": [
+        "/Users/m1/builds/hanlin-two-wave-root-20261126/tool-bin/node",
+        "Scripts/MiniApps/stage-sdk.mjs",
+        "--fingerprint",
+        "--repository",
+        "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source",
+      "startedAt": "2026-11-28T15:54:42.286881+00:00",
+      "log": "/Users/m1/builds/hanlin-two-wave-root-20261126/handoff/current-consumer-6b5a-original-r1/original-current-sdk-fingerprint.log",
+      "pid": 89836,
+      "exitCode": 0,
+      "finishedAt": "2026-11-28T15:54:42.417253+00:00",
+      "logSHA256": "eeb84ec35de3a72b5abaa85b2667ea772176bd59c40d9184308b48d31857e015"
+    }
+  ],
+  "route": "Original prepare-runtime-core.sh local exact-archive consumer; original nested Host/SDK preparation if its own equality guard requires it",
+  "outerPreparationEnvelopeSeconds": 12600,
+  "envelopeAuthority": ".github/workflows/validate-app-split.yml original paired210-minute outer job; no app build included or claimed in this preparation",
+  "continuousOriginalFloorBytes": 750000000,
+  "nativeAppBuilds": 0,
+  "simulatorTests": 0,
+  "oldBefore": {
+    "head": "f45d6edcf20ab18f31fb7b25e33358754e3602d0",
+    "status": "",
+    "indexSHA256": "a2188d6d5e885cfbb02ea38632d92deae7bc7cc42eb4899dcb135a0fdefd5af3",
+    "rootInode": 55606922,
+    "productsInode": 80295652,
+    "appInode": 80304738,
+    "oldHostSHA256": "d765a15c041b68b728f4578af98d5587767e985d2dd2d5afc7943c2fdfce06dc",
+    "oldAppHostSHA256": "d765a15c041b68b728f4578af98d5587767e985d2dd2d5afc7943c2fdfce06dc"
+  },
+  "dependencyCloneReceiptSHA256": "105bf9b1c6ac2cb3fdbd7475ad947768efebdfb0a259d989ac1f83bc60ae4f67",
+  "archive": {
+    "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/retained-runtime-bundles/full-icu-495347df/hanlin-runtime-c314b28a5a15c7c48fa9ad492e29e4fef3c8b4e235e6b7cd52703f458c86af95.zip",
+    "sha256": "74140310a4d93cddadff96cc4798b5539479a1830c3efd6d85ac7b7ad720ac8c",
+    "bytes": 177484052,
+    "producerRun": 46130310047,
+    "producerSource": "d4d1b5e14e9f418e33878539b4e64642896dd3b2"
+  },
+  "scriptAuthorities": {
+    "Scripts/Runtime/prepare-runtime-core.sh": "1ff99fabcbf8f40d515f3f1b944299286c1094a19520f9892a97f99cf8b64540",
+    "Scripts/Runtime/prepare-runtime-host.sh": "af0fda26d53a6b72b495a73e104835af176dccfc39cda2d5bcfffa3f7a04cbd6",
+    "Scripts/Runtime/runtime_host_archive.py": "c446a8bcd0bebb30193eab35e6588662d9c989c4e656be020259a94428c0c8c6",
+    "Scripts/MiniApps/stage-sdk.mjs": "60b6b9496330d4605f60f56587170b06c7eced31a6b3d79ef04aa8faa548022c",
+    "RuntimeDependencies.lock.json": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d"
+  },
+  "documentsBefore": {
+    "docs/miniapp-sdk/source-inventory.json": "db25361d245bcd18ee210d16a0f7d98b7d9543e65ce106048d883a33cd792892",
+    "docs/miniapp-sdk/MANIFEST_REFERENCE.md": "6fa3eac86cc64a5ff30c0200164d11cad546a720b0f7696b3f8cc82a3bf21180",
+    "docs/miniapp-sdk/extension-reachability.json": "33842cbcb18ade78f5615bb19faaa03c00d1db5e59fc97c4eb9c8fb3306e60ca",
+    "docs/miniapp-sdk/extension-reachability.md": "891d458b2082b7c0265f58d0c2011119246c6ca8e7fa86ac965f9b62f72e6a28"
+  },
+  "capacity": {
+    "runtimeExpandedBytes": 410242006,
+    "runtimeArchiveBytes": 177484052,
+    "hostArchiveBytes": 81920417,
+    "basis": "Two full native-payload expansions/copies plus original Host preparation historical2.5GB estimate and original750MB phase reserve; no native app admission implied",
+    "requiredAtAdmissionBytes": 4247968064,
+    "freeAtAdmission": 12410785792
+  },
+  "hostMetadata": {
+    "nodeVersion": "v24.5.0",
+    "archiveSha256": "4b5a9ae1adfc2ebd3924e11f37021c84cad657c2b3b02bb162063a8231bc57b1",
+    "sourceInputsHash": "6b69e6b957568beb7ed78386d49576baea6bdf3ba53e3af19554a4190a35e052",
+    "jitlessArchiveSmoke": "passed",
+    "npmInstall": "npm ci --omit=dev --ignore-scripts --workspaces=false --no-audit --no-fund",
+    "tests": "passed"
+  },
+  "host": {
+    "path": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/AI_HLY/RuntimeHostResources.zip",
+    "canonicalPath": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source/build/runtime-host/RuntimeHostResources.zip",
+    "bytes": 81905771,
+    "sha256": "4b5a9ae1adfc2ebd3924e11f37021c84cad657c2b3b02bb162063a8231bc57b1"
+  },
+  "sdk": {
+    "manifestPath": "/Users/m1/builds/hanlin-two-wave-root-20261126/handoff/current-consumer-6b5a-original-r1/actual-miniapp-sdk.json",
+    "manifestSHA256": "8aa3ac1e713f82bc99c0f81c91adbc9846f840261102c7c3cfb81ee8de2a8fed",
+    "inputSHA256": "ed2b67c24aaab14bb6d43fe61d6f7243c595de6ccde39c093632aa93b6e599ff",
+    "sourceInputs": 396,
+    "files": 25706
+  },
+  "preparedNode": {
+    "Vendor/NodeMobile/NodeMobile.xcframework/ios-arm64/NodeMobile.framework/NodeMobile": {
+      "bytes": 99526400,
+      "sha256": "ef6d5474b4cabeb359a1a3167a2eadc2218601ea0615e5f77856c28b784a0235"
+    },
+    "Vendor/NodeMobile/NodeMobile.xcframework/ios-arm64-simulator/NodeMobile.framework/NodeMobile": {
+      "bytes": 99995904,
+      "sha256": "353324c68fe2dc42053477277fdc4cc48147a381b8b507f041e64f1201b293f0"
+    }
+  },
+  "consumerRuntimeManifestSHA256": "4960195c2901c1d2acfb8d7604fdaa5382b88aae9cfe9e95e6fa990d30ca2b63",
+  "generatedDocumentDelta": [
+    {
+      "path": "docs/miniapp-sdk/extension-reachability.json",
+      "beforeSHA256": "33842cbcb18ade78f5615bb19faaa03c00d1db5e59fc97c4eb9c8fb3306e60ca",
+      "afterSHA256": "509d8619a81f18a9159df127ee2d19c25c4869e88f4d3b7b85767791232ce571",
+      "bytes": 213462
+    },
+    {
+      "path": "docs/miniapp-sdk/extension-reachability.md",
+      "beforeSHA256": "891d458b2082b7c0265f58d0c2011119246c6ca8e7fa86ac965f9b62f72e6a28",
+      "afterSHA256": "059bbabc5b6bb27d7c304c0f561488ea191606503cc6a91d07df197717b0c1e7",
+      "bytes": 37885
+    },
+    {
+      "path": "docs/miniapp-sdk/source-inventory.json",
+      "beforeSHA256": "db25361d245bcd18ee210d16a0f7d98b7d9543e65ce106048d883a33cd792892",
+      "afterSHA256": "4774bece7cf3b64a8668b64058a7d577bde8c12e110dbbab8d66e53440cf808f",
+      "bytes": 569739
+    }
+  ],
+  "oldAfter": {
+    "head": "f45d6edcf20ab18f31fb7b25e33358754e3602d0",
+    "status": "",
+    "indexSHA256": "a2188d6d5e885cfbb02ea38632d92deae7bc7cc42eb4899dcb135a0fdefd5af3",
+    "rootInode": 55606922,
+    "productsInode": 80295652,
+    "appInode": 80304738,
+    "oldHostSHA256": "d765a15c041b68b728f4578af98d5587767e985d2dd2d5afc7943c2fdfce06dc",
+    "oldAppHostSHA256": "d765a15c041b68b728f4578af98d5587767e985d2dd2d5afc7943c2fdfce06dc"
+  },
+  "finishedAt": "2026-11-28T15:54:43.077504+00:00",
+  "freeAfter": 12102647808
+}

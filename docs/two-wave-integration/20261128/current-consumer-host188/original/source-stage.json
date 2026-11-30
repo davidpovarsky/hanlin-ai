@@ -1,0 +1,205 @@
+{
+  "atUTC": "2026-11-28T15:36:33.819950+00:00",
+  "status": "EXACT_CURRENT_SOURCE_STAGED_OLD_F45_UNCHANGED",
+  "source": "6b5a334522e4229919667ad505edf2f537334fdf",
+  "tree": "8d95ccbbe94c6c6e988e1e8e29bff396ccd877fe",
+  "oldSource": "f45d6edcf20ab18f31fb7b25e33358754e3602d0",
+  "currentRoot": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source",
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-two-wave-root-20261126/source",
+      "capSeconds": 120,
+      "elapsedSeconds": 0.011408874997869134,
+      "exitCode": 0,
+      "stdout": "f45d6edcf20ab18f31fb7b25e33358754e3602d0\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=no"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-two-wave-root-20261126/source",
+      "capSeconds": 120,
+      "elapsedSeconds": 0.1294047079863958,
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "cat-file",
+        "-t",
+        "9ee23af8c3556502ba6da8ba7fccd05a8c35adb1"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-two-wave-root-20261126/source",
+      "capSeconds": 120,
+      "elapsedSeconds": 0.014660665998235345,
+      "exitCode": 0,
+      "stdout": "commit\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "clone",
+        "--shared",
+        "--no-checkout",
+        "/Users/m1/builds/hanlin-two-wave-root-20261126/source",
+        "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-two-wave-root-20261126",
+      "capSeconds": 300,
+      "elapsedSeconds": 0.11555308301467448,
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "Cloning into '/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source'...\ndone.\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "bundle",
+        "verify",
+        "/Users/m1/builds/hanlin-two-wave-root-20261126/handoff/current-migration-6b5a-source-intake-r1/source.bundle"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source",
+      "capSeconds": 120,
+      "elapsedSeconds": 0.3294890829711221,
+      "exitCode": 0,
+      "stdout": "The bundle contains this ref:\n6b5a334522e4229919667ad505edf2f537334fdf refs/heads/codex/hanlin-two-wave-integration-20261126\nThe bundle requires this ref:\n9ee23af8c3556502ba6da8ba7fccd05a8c35adb1 \nThe bundle uses this hash algorithm: sha1\n",
+      "stderr": "/Users/m1/builds/hanlin-two-wave-root-20261126/handoff/current-migration-6b5a-source-intake-r1/source.bundle is okay\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "bundle",
+        "unbundle",
+        "/Users/m1/builds/hanlin-two-wave-root-20261126/handoff/current-migration-6b5a-source-intake-r1/source.bundle"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source",
+      "capSeconds": 120,
+      "elapsedSeconds": 0.16141216701362282,
+      "exitCode": 0,
+      "stdout": "6b5a334522e4229919667ad505edf2f537334fdf refs/heads/codex/hanlin-two-wave-integration-20261126\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "checkout",
+        "--detach",
+        "6b5a334522e4229919667ad505edf2f537334fdf"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source",
+      "capSeconds": 300,
+      "elapsedSeconds": 3.8931398330023512,
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "HEAD is now at 6b5a3345 docs(miniapps): retain ICU consumer and system admission evidence\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source",
+      "capSeconds": 120,
+      "elapsedSeconds": 0.011977374961134046,
+      "exitCode": 0,
+      "stdout": "6b5a334522e4229919667ad505edf2f537334fdf\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "HEAD^{tree}"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source",
+      "capSeconds": 120,
+      "elapsedSeconds": 0.011117749963887036,
+      "exitCode": 0,
+      "stdout": "8d95ccbbe94c6c6e988e1e8e29bff396ccd877fe\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=no"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source",
+      "capSeconds": 120,
+      "elapsedSeconds": 0.26689979201182723,
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-two-wave-root-20261126/source",
+      "capSeconds": 120,
+      "elapsedSeconds": 0.0115813750308007,
+      "exitCode": 0,
+      "stdout": "f45d6edcf20ab18f31fb7b25e33358754e3602d0\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=no"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-two-wave-root-20261126/source",
+      "capSeconds": 120,
+      "elapsedSeconds": 0.07558529102243483,
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "nativeExecuted": false,
+  "freeBefore": 13550034944,
+  "oldBefore": {
+    "head": "f45d6edcf20ab18f31fb7b25e33358754e3602d0",
+    "status": "",
+    "inodes": {
+      "/Users/m1/builds/hanlin-two-wave-root-20261126/source": 55606922,
+      "/Users/m1/caches/DerivedData/hanlin-two-wave-root-20261126": 57121981,
+      "/Users/m1/caches/DerivedData/hanlin-two-wave-root-20261126/Build/Products": 80295652
+    },
+    "gitIndexSHA256": "a2188d6d5e885cfbb02ea38632d92deae7bc7cc42eb4899dcb135a0fdefd5af3"
+  },
+  "oldAfter": {
+    "head": "f45d6edcf20ab18f31fb7b25e33358754e3602d0",
+    "status": "",
+    "inodes": {
+      "/Users/m1/builds/hanlin-two-wave-root-20261126/source": 55606922,
+      "/Users/m1/caches/DerivedData/hanlin-two-wave-root-20261126": 57121981,
+      "/Users/m1/caches/DerivedData/hanlin-two-wave-root-20261126/Build/Products": 80295652
+    },
+    "gitIndexSHA256": "a2188d6d5e885cfbb02ea38632d92deae7bc7cc42eb4899dcb135a0fdefd5af3"
+  },
+  "sourceObjectSharing": {
+    "mode": "git clone --shared; old object store read-only",
+    "alternates": "/Users/m1/builds/hanlin-two-wave-root-20261126/source/.git/objects\n",
+    "oldRootPreserved": true
+  },
+  "freeAfter": 12834537472,
+  "finishedAtUTC": "2026-11-28T15:36:38.858011+00:00"
+}

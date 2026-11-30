@@ -1,0 +1,45 @@
+{
+  "status": "PROPOSAL_ONLY_NOT_IMPLEMENTED",
+  "base": "b75b8d68a7d218c1ebb1117f64a0c474abc1d161",
+  "nativeOrCompilerExecution": false,
+  "sourcePaths": [
+    {
+      "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+      "beforeSHA256": "451bd15eaf3b40ee8e55a3fd59855c8eaff9a1ecde40bcf4a37ddfce822c91fc",
+      "proposedSHA256": "3b88d9158f913ed5a494b2962b45afe517d2b7521cd8a0fc5a3ea2456a8691da",
+      "wholeByteInverse": true
+    },
+    {
+      "path": "Fixtures/LiveActivityLifecycle/expo/App.tsx",
+      "beforeSHA256": "a6f1bd6e9255262fea6f2c9b7d0dedd477969750efc44beba3c4db96d4acd74e",
+      "proposedSHA256": "f7fa985e93b4cd10c5c1911518028228c36c01b32cf2c598bd7587af3a42ea47",
+      "wholeByteInverse": true
+    }
+  ],
+  "original52MethodsByteExact": true,
+  "changedUIHelpers": [
+    "observeLiveActivityLifecycle"
+  ],
+  "originalWaitAndTimeDeclarationsEqual": true,
+  "actualEvidence": {
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-cb31-concurrency-activities-terminal-r1/own-media-source-r1/receipt.json",
+    "bytes": 1671,
+    "sha256": "815188c2411f7c56a4af3c3248951316b5a9a06ccc1d7618f2c1a0e2664f5c17"
+  },
+  "currentSDKAuthority": {
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/sdk13-3e987a59-pass-r1/actual-miniapp-sdk.json.gz",
+    "bytes": 1341406,
+    "sha256": "fa406056e9046ff638e23ce99a3812d93b921c3b66ec05a2a41163ac5ca26e14"
+  },
+  "sourceMeaning": {
+    "ScrollView": "Retained RN0.88.1 source explicitly defaults to never and routes first focused-input tap to keyboard dismissal rather than the child. handled allows a child that handles its tap to receive it.",
+    "TextInput": "Retained source uses asynchronous native/JS synchronization and writes props.value back. Using defaultValue plus the latest original onChangeText callback retains a native-owned input without that controlled echo. This is a constrained design response, not a proven diagnosis of all lost characters.",
+    "newGate": "Exact actual native field value must equal the original fresh case UUID before the one unchanged Prepare call. No replacement input, retry, synthetic state or inferred successful operation."
+  },
+  "nativeCausalityLimits": [
+    "Retained current3e SDK JS contract is not a claim that these exact JS bytes were read from cb31 loaded process memory",
+    "Prepared cb31 own PNG has invalid5-hex-digit first UUID group and initial message/null journal after logged tap; no event-history capture proves why every character was lost",
+    "NS import failure remains separate and is not repaired by this Expo fixture proposal",
+    "All original actual API/journal/ownership/assertion results remain required"
+  ]
+}

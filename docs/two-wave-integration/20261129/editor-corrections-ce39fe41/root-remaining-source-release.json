@@ -1,0 +1,57 @@
+{
+  "at": "2026-11-29T03:18:41.790468+00:00",
+  "exactHelperPatch": {
+    "bytes": 3237,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/editor-corrections-ce39fe41-r1/remaining-helper-proposals-r1/source.patch",
+    "sha256": "541c4c854a0737685d0d6d548912c95062f3177542845416bfbce848702933cb"
+  },
+  "firstReview": {
+    "bytes": 3355,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-editor-prefix-files-source-review-r1/receipt.json",
+    "sha256": "dd57feefaa04183638e900e1b82177368236ff79fb10c8ee96311030adad99ed"
+  },
+  "newCompilerCommands": 0,
+  "newNativeCommands": 0,
+  "newTestCommands": 0,
+  "newUnitDefinitions": 2,
+  "newUnitInvocations": 9,
+  "newUnitSuite": "HanlinMiniAppsTests/MiniAppsStudioCompletionTests",
+  "originalExtra26Preserved": "Six original suite selectors and22 definitions/26 invocations unchanged; new suite separately selected",
+  "originalUnitFileRemainsExactPrefix": true,
+  "payloadsRehashed": 15,
+  "primaryAPIVerification": {
+    "observedDeclaration": "@MainActor func typeKey(_ key: String, modifierFlags flags: XCUIElement.KeyModifierFlags)",
+    "url": "https://developer.apple.com/documentation/xcuiautomation/xcuielement/typekey(_:modifierflags:)-9ubn.md",
+    "verification": "Root opened current Apple primary Markdown; existing repository use is independently retained. Compile and runtime action still required."
+  },
+  "proposalGuardLedger": {
+    "bytes": 10089,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/editor-corrections-ce39fe41-r1/remaining-helper-proposals-r1/proposal.json",
+    "sha256": "30df11e1d891f76a1d0cbd0af7bfd460a0bdf80b5298caf9928f678b2eda4644"
+  },
+  "release": {
+    "allowedEdit": "Apply exactly the two proposal edits to R2 UI; three other R2 paths exact. Freeze final combined source/guard ledger and commit on isolated owned branch with scoped proof.",
+    "base": "ce39fe41fb88078111b76bf3e68660efb8dae2c3",
+    "canonicalIntegrationOwner": "/root",
+    "noRemoteRefMutationByWorker": true,
+    "owner": "/root/w2_source_resume",
+    "validationNext": "Root integrates exact reviewed candidate and assigns original CI, actual current-app/unit/UI validation once. No compiler-only or source-only pass credit.",
+    "worktree": "/mnt/development/projects/worktrees/hanlin-editor-corrections-ce39-20261129"
+  },
+  "remainingProposal": {
+    "bytes": 1034,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/editor-corrections-ce39fe41-r1/remaining-helper-proposals-r1/MANIFEST.json",
+    "sha256": "a00e970469f6a655539bab8e1e23c6bff27f608db5c689cf47a2a30cb6f13ffe"
+  },
+  "renameReview": "Explicit native input strategy substitution only in nonempty observed suffix branch. Originalwait12/fieldexistsenabledhittable, unchanged-value, originaldeadline, singledelete, empty-before-replacement and exact replacement remain. Other source editing branch unchanged.",
+  "reviewer": "/root",
+  "scope": "Source changes only; not native test acceptance",
+  "status": "APPROVED_EXACT_REMAINING_EDITOR_SOURCE_EDITS_AND_ISOLATED_COMMIT",
+  "testSuiteR2": {
+    "bytes": 2009,
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/editor-corrections-ce39fe41-r1/candidate-r2/MANIFEST.json",
+    "sha256": "8d5f67e8b926c4dcf80b04d27b7aae5553125ed60372664314eb02578c9c049f"
+  },
+  "wholeHelperInverseExact": true,
+  "windowReview": "Strengthens the original wait30 to require the unique actionable catalog window with no editor; preserves originalroots-count check, all later truewindow/tiling/conflict oracles and originalcase/commandcaps."
+}

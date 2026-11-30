@@ -1,0 +1,82 @@
+{
+  "verifiedExistingFiles": [
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-long-running-ce39fe41-terminal-r1/normalized-terminal-r1/MANIFEST.json",
+      "bytes": 3679,
+      "sha256": "6f537a2f50f7f43e152fda680afe3200848cd3fdef0759076515cdbabf16a939"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-long-running-ce39fe41-terminal-r1/normalized-terminal-r1/reconciliation.json",
+      "bytes": 2577,
+      "sha256": "5d22f199e8b47324c363f226b90089f31c813e5daeb8bc81a9db64fb02333185"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-long-running-ce39fe41-terminal-r1/normalized-terminal-r1/actual-native-case-outcomes.json",
+      "bytes": 22540,
+      "sha256": "75bab45c959aa9499fc0120d0e0c593c871e18badbc3267992912a537357f918"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-native-lists-ce39fe41-boolean-ax-handoff-r1/MANIFEST.json",
+      "bytes": 684,
+      "sha256": "c93d0368b772b98234e83895fc1e5eacbc3686eaa7731570d1c4ed229f264f77"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-native-lists-ce39fe41-boolean-ax-handoff-r1/verified-own-case-bindings.json",
+      "bytes": 6211,
+      "sha256": "e74ebce70f9c1a5047496cd33d412d6b7c402d4ac10ae8ca8f3e9b135ec172dd"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-lists-ce39-owned-expand-review-r1/receipt.json",
+      "bytes": 2712,
+      "sha256": "ac7096cb0171f2e2ab8c37abfd6197390f6618bf8e34b289f3e70d4c101ee2cc"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-shortcuts-ce39fe41-terminal-r1/normalized-terminal-r1/MANIFEST.json",
+      "bytes": 1732,
+      "sha256": "38cdfbe078f10d4afba47006abd582d070854f5f1481298a25375b1ccaf70f94"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-shortcuts-ce39fe41-terminal-r1/normalized-terminal-r1/reconciliation.json",
+      "bytes": 3792,
+      "sha256": "b9363c5c5356302be2d1b1bc3fedc6641af24938265e8ac9813431e42d1f6955"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-shortcuts-ce39fe41-terminal-r1/own-media-verified-handoff-r1/MANIFEST.json",
+      "bytes": 835,
+      "sha256": "3bb6ba662eb969eae479ad6588582e58956309fb49b19ce6e0bb5efa337a66f1"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/editor093-sdk-host-reuse-qualification-r1/qualification.json",
+      "bytes": 4415,
+      "sha256": "5e999552e4ee70f3d918a78ce8d54c9ba55af4481fe6fe02e0d34af02c8726c6"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/shortcuts-show-more-observation-093c5e34-r1/candidate-r1/MANIFEST.json",
+      "bytes": 2622,
+      "sha256": "67c9a9af53f31f4a6c29f9f95cf7b9956ec17dd3e71b35f47dd1fbd75b356522"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-native-lists-ce39fe41-boolean-ax-handoff-r1/external-authorities.json",
+      "bytes": 8796,
+      "sha256": "00bd90987517220a1c8a2b5b91b8869d13c00407739baa47521ed146d775183d"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-native-lists-ce39fe41-boolean-ax-handoff-r1/observed-own-shortcuts-rows.json",
+      "bytes": 8883,
+      "sha256": "cf6cc8889e981ae9d7402e79f9924786fdcf58f0b13da2bea86d70e9142cb6c1"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-native-lists-ce39fe41-boolean-ax-handoff-r1/receipt.json",
+      "bytes": 1185,
+      "sha256": "0eb8b74fdb65597737bfd48c7b4e6de0592fbbea75a73261fd35749148d04780"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-native-lists-ce39fe41-boolean-ax-handoff-r1/verified-own-case-bindings.json",
+      "bytes": 6211,
+      "sha256": "e74ebce70f9c1a5047496cd33d412d6b7c402d4ac10ae8ca8f3e9b135ec172dd"
+    }
+  ],
+  "listsManifestPayloadsVerified": 4,
+  "ownRawAXFilesVerified": 4,
+  "preparationNote": "An earlier read-only Lists handoff reader assumed members and stopped with KeyError. The actual immutable manifest uses payloads; these four payloads were verified with that schema. No evidence or source was changed by that read."
+}

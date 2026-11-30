@@ -1,0 +1,513 @@
+{
+  "run": 46163683449,
+  "attempt": 1,
+  "testedSource": "6b5a334522e4229919667ad505edf2f537334fdf",
+  "rawLog": {
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-system-surfaces-6b5a3345-terminal-r1/selected-core-r1/system/artifact-selected-members/paired-product/paired-tests.log.gz",
+    "bytes": 17357,
+    "sha256": "7460078b8bc1151b73dc16c6a78722b9275f3d6885b70d7e8ab389c33467cdfc",
+    "member": "app-split-evidence/paired-product/paired-tests.log",
+    "encoding": "lossless gzip of complete CRC-verified original artifact member",
+    "rawBytes": 164195,
+    "rawSHA256": "32604c401be2e8b98f74b73a40824c6301b6969ac4817764ace6ceb1707b6021",
+    "crc32": "6fa29cd0",
+    "centralDirectoryRow": {
+      "name": "app-split-evidence/paired-product/paired-tests.log",
+      "flags": 8,
+      "compression": 8,
+      "crc32": 1872927952,
+      "compressedBytes": 17860,
+      "bytes": 164195,
+      "localHeaderOffset": 300915846
+    },
+    "originalSelectedReceiptRow": {
+      "member": "app-split-evidence/paired-product/paired-tests.log",
+      "rawBytes": 164195,
+      "rawSHA256": "32604c401be2e8b98f74b73a40824c6301b6969ac4817764ace6ceb1707b6021",
+      "crc32": "6fa29cd0",
+      "crcVerified": true,
+      "compressedSHA256": "c57826ef59adea5886f5f62e9d849b716bfc08f127b5a22c7e5f3891f2a31755",
+      "retainedPath": "artifact-selected-members/paired-product/paired-tests.log.gz",
+      "retainedBytes": 17357,
+      "retainedSHA256": "7460078b8bc1151b73dc16c6a78722b9275f3d6885b70d7e8ab389c33467cdfc",
+      "encoding": "lossless gzip of complete CRC-verified original artifact member"
+    },
+    "compressedBinding": {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-system-surfaces-6b5a3345-terminal-r1/selected-core-r1/system/artifact-selected-members/paired-product/paired-tests.log.compressed.bin",
+      "bytes": 17860,
+      "sha256": "c57826ef59adea5886f5f62e9d849b716bfc08f127b5a22c7e5f3891f2a31755"
+    }
+  },
+  "device": [
+    {
+      "device": {
+        "architecture": "arm64",
+        "deviceId": "75D686EF-E563-4EF6-B6B8-B83CAAA3B7AE",
+        "deviceName": "HanlinPaired-46163683449",
+        "modelName": "iPad mini (A20 Pro)",
+        "osBuildNumber": "24B8117",
+        "osVersion": "27.2",
+        "platform": "iOS Simulator"
+      },
+      "expectedFailures": 0,
+      "failedTests": 10,
+      "passedTests": 0,
+      "skippedTests": 0,
+      "testPlanConfiguration": {
+        "configurationId": "1",
+        "configurationName": "Test Scheme Action"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "method": "testExpoSystemShareInvokesAllFiveRuntimes",
+      "selector": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests/testExpoSystemShareInvokesAllFiveRuntimes",
+      "xcresult": {
+        "children": [
+          {
+            "name": "failed: caught error: \"Open the exact staged input folder.\"",
+            "nodeType": "Failure Message",
+            "sourceLocation": {
+              "filePath": "/Users/runner/work/hanlin-ai/hanlin-ai/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+              "lineNumber": 1966
+            }
+          }
+        ],
+        "duration": "1m 28s",
+        "durationInSeconds": 88.44833302497864,
+        "name": "testExpoSystemShareInvokesAllFiveRuntimes()",
+        "nodeIdentifier": "HanlinEntrypointSystemSurfaceUITests/testExpoSystemShareInvokesAllFiveRuntimes()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests/testExpoSystemShareInvokesAllFiveRuntimes",
+        "nodeType": "Test Case",
+        "result": "Failed"
+      },
+      "startLine": 687,
+      "endLine": 851,
+      "failures": [
+        {
+          "line": 849,
+          "text": "/Users/runner/work/hanlin-ai/hanlin-ai/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift:1966: error: -[AI_HLYUITests.HanlinEntrypointSystemSurfaceUITests testExpoSystemShareInvokesAllFiveRuntimes] : failed: caught error: \"Open the exact staged input folder.\""
+        }
+      ],
+      "terminal": {
+        "line": 851,
+        "text": "Test Case '-[AI_HLYUITests.HanlinEntrypointSystemSurfaceUITests testExpoSystemShareInvokesAllFiveRuntimes]' failed (88.448 seconds)."
+      },
+      "rawCaseBytes": 13520,
+      "rawCaseSHA256": "0cbc9743fae3e74e6e4d5a0f9861ed183aa82d40b1802a7b6ba7a11b7979884a",
+      "retainedLosslessCase": "cases/testExpoSystemShareInvokesAllFiveRuntimes.log.gz",
+      "ownMedia": [
+        {
+          "attachment": {
+            "configurationName": "Test Scheme Action",
+            "deviceId": "75D686EF-E563-4EF6-B6B8-B83CAAA3B7AE",
+            "deviceName": "HanlinPaired-46163683449",
+            "exportedFileName": "3CE4BBFB-E426-451E-88AC-29EA3605E654.png",
+            "isAssociatedWithFailure": false,
+            "suggestedHumanReadableName": "final-system_0_2E3C9431-4C2A-41FE-9FF0-C1DB2364EBBE.png",
+            "timestamp": 1795887481.855
+          },
+          "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-system-surfaces-6b5a3345-terminal-r1/selected-evidence-r1/system/artifact-selected-members/paired-product/paired-attachments/3CE4BBFB-E426-451E-88AC-29EA3605E654.png",
+          "bytes": 126318,
+          "sha256": "f617c4aba4ef6db269cc8f5de5a45951fb070633fc42636458b7b143c7d1a6e6",
+          "crc32": "da09a423",
+          "centralDirectoryRow": {
+            "name": "app-split-evidence/paired-product/paired-attachments/3CE4BBFB-E426-451E-88AC-29EA3605E654.png",
+            "flags": 8,
+            "compression": 8,
+            "crc32": 3658064931,
+            "compressedBytes": 77621,
+            "bytes": 126318,
+            "localHeaderOffset": 218653297
+          },
+          "selectedReceipt": {
+            "member": "app-split-evidence/paired-product/paired-attachments/3CE4BBFB-E426-451E-88AC-29EA3605E654.png",
+            "rawBytes": 126318,
+            "rawSHA256": "f617c4aba4ef6db269cc8f5de5a45951fb070633fc42636458b7b143c7d1a6e6",
+            "crc32": "da09a423",
+            "crcVerified": true,
+            "compressedSHA256": "df20e9efaf511e6685378a66cc10bbd7e9cfd358cabc6bce46cd679a8c7f196a",
+            "retainedPath": "artifact-selected-members/paired-product/paired-attachments/3CE4BBFB-E426-451E-88AC-29EA3605E654.png",
+            "retainedBytes": 126318,
+            "retainedSHA256": "f617c4aba4ef6db269cc8f5de5a45951fb070633fc42636458b7b143c7d1a6e6",
+            "encoding": "original unmodified member bytes"
+          }
+        },
+        {
+          "attachment": {
+            "configurationName": "Test Scheme Action",
+            "deviceId": "75D686EF-E563-4EF6-B6B8-B83CAAA3B7AE",
+            "deviceName": "HanlinPaired-46163683449",
+            "exportedFileName": "B31397E2-9931-4AD9-8B97-9069AB54CB59.txt",
+            "isAssociatedWithFailure": false,
+            "suggestedHumanReadableName": "final-system-accessibility_0_43EF1BEC-CB2D-494C-9A13-FBB4FD8DC6C6.txt",
+            "timestamp": 1795887481.631
+          },
+          "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-system-surfaces-6b5a3345-terminal-r1/selected-evidence-r1/system/artifact-selected-members/paired-product/paired-attachments/B31397E2-9931-4AD9-8B97-9069AB54CB59.txt",
+          "bytes": 7864,
+          "sha256": "c9576aa8bfa62546618dbf2eeaea012ae23cf2b905afa8a8575966181b414c60",
+          "crc32": "a3fbb96b",
+          "centralDirectoryRow": {
+            "name": "app-split-evidence/paired-product/paired-attachments/B31397E2-9931-4AD9-8B97-9069AB54CB59.txt",
+            "flags": 8,
+            "compression": 8,
+            "crc32": 2751183211,
+            "compressedBytes": 1235,
+            "bytes": 7864,
+            "localHeaderOffset": 263775356
+          },
+          "selectedReceipt": {
+            "member": "app-split-evidence/paired-product/paired-attachments/B31397E2-9931-4AD9-8B97-9069AB54CB59.txt",
+            "rawBytes": 7864,
+            "rawSHA256": "c9576aa8bfa62546618dbf2eeaea012ae23cf2b905afa8a8575966181b414c60",
+            "crc32": "a3fbb96b",
+            "crcVerified": true,
+            "compressedSHA256": "38081cbcb892166768f13e45e2de6bcf43961c1aafca984b36de6a09208250e0",
+            "retainedPath": "artifact-selected-members/paired-product/paired-attachments/B31397E2-9931-4AD9-8B97-9069AB54CB59.txt",
+            "retainedBytes": 7864,
+            "retainedSHA256": "c9576aa8bfa62546618dbf2eeaea012ae23cf2b905afa8a8575966181b414c60",
+            "encoding": "original unmodified member bytes"
+          }
+        }
+      ]
+    },
+    {
+      "method": "testExpoSystemTranslationInvokesAllFiveRuntimes",
+      "selector": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests/testExpoSystemTranslationInvokesAllFiveRuntimes",
+      "xcresult": {
+        "children": [
+          {
+            "name": "failed: caught error: \"Inspect the real default-app chooser.\"",
+            "nodeType": "Failure Message",
+            "sourceLocation": {
+              "filePath": "/Users/runner/work/hanlin-ai/hanlin-ai/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+              "lineNumber": 1966
+            }
+          }
+        ],
+        "duration": "1m 32s",
+        "durationInSeconds": 92.62155294418335,
+        "name": "testExpoSystemTranslationInvokesAllFiveRuntimes()",
+        "nodeIdentifier": "HanlinEntrypointSystemSurfaceUITests/testExpoSystemTranslationInvokesAllFiveRuntimes()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests/testExpoSystemTranslationInvokesAllFiveRuntimes",
+        "nodeType": "Test Case",
+        "result": "Failed"
+      },
+      "startLine": 852,
+      "endLine": 987,
+      "failures": [
+        {
+          "line": 985,
+          "text": "/Users/runner/work/hanlin-ai/hanlin-ai/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift:1966: error: -[AI_HLYUITests.HanlinEntrypointSystemSurfaceUITests testExpoSystemTranslationInvokesAllFiveRuntimes] : failed: caught error: \"Inspect the real default-app chooser.\""
+        }
+      ],
+      "terminal": {
+        "line": 987,
+        "text": "Test Case '-[AI_HLYUITests.HanlinEntrypointSystemSurfaceUITests testExpoSystemTranslationInvokesAllFiveRuntimes]' failed (92.622 seconds)."
+      },
+      "rawCaseBytes": 9751,
+      "rawCaseSHA256": "0116c21a49bcde6eff6b0335fec59f0e73574bd862badf7e1f6aa3bb46a082cb",
+      "retainedLosslessCase": "cases/testExpoSystemTranslationInvokesAllFiveRuntimes.log.gz",
+      "ownMedia": [
+        {
+          "attachment": {
+            "configurationName": "Test Scheme Action",
+            "deviceId": "75D686EF-E563-4EF6-B6B8-B83CAAA3B7AE",
+            "deviceName": "HanlinPaired-46163683449",
+            "exportedFileName": "069F1A77-18E6-49E9-A6FC-D8EA3039A933.png",
+            "isAssociatedWithFailure": false,
+            "suggestedHumanReadableName": "final-system_0_EC92C470-0549-44C7-BD08-71FB499C23E5.png",
+            "timestamp": 1795887575.731
+          },
+          "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-system-surfaces-6b5a3345-terminal-r1/selected-evidence-r1/system/artifact-selected-members/paired-product/paired-attachments/069F1A77-18E6-49E9-A6FC-D8EA3039A933.png",
+          "bytes": 304727,
+          "sha256": "79eeceb69cfa30940cf3f4c4cf78bfe6e115817c29649f843fb2635d1cbb671a",
+          "crc32": "c90e4e9d",
+          "centralDirectoryRow": {
+            "name": "app-split-evidence/paired-product/paired-attachments/069F1A77-18E6-49E9-A6FC-D8EA3039A933.png",
+            "flags": 8,
+            "compression": 8,
+            "crc32": 3373158045,
+            "compressedBytes": 271654,
+            "bytes": 304727,
+            "localHeaderOffset": 154241279
+          },
+          "selectedReceipt": {
+            "member": "app-split-evidence/paired-product/paired-attachments/069F1A77-18E6-49E9-A6FC-D8EA3039A933.png",
+            "rawBytes": 304727,
+            "rawSHA256": "79eeceb69cfa30940cf3f4c4cf78bfe6e115817c29649f843fb2635d1cbb671a",
+            "crc32": "c90e4e9d",
+            "crcVerified": true,
+            "compressedSHA256": "c3dbda4712bc7e6f1f10bf054c50685066ec9a782522630160cdc49bfad9f6c9",
+            "retainedPath": "artifact-selected-members/paired-product/paired-attachments/069F1A77-18E6-49E9-A6FC-D8EA3039A933.png",
+            "retainedBytes": 304727,
+            "retainedSHA256": "79eeceb69cfa30940cf3f4c4cf78bfe6e115817c29649f843fb2635d1cbb671a",
+            "encoding": "original unmodified member bytes"
+          }
+        },
+        {
+          "attachment": {
+            "configurationName": "Test Scheme Action",
+            "deviceId": "75D686EF-E563-4EF6-B6B8-B83CAAA3B7AE",
+            "deviceName": "HanlinPaired-46163683449",
+            "exportedFileName": "4557D77B-FA6D-408F-853D-7D1B63545B0C.txt",
+            "isAssociatedWithFailure": false,
+            "suggestedHumanReadableName": "final-system-accessibility_0_0F49A210-C8E3-46DE-AB4D-18FE08BD18AF.txt",
+            "timestamp": 1795887575.469
+          },
+          "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-system-surfaces-6b5a3345-terminal-r1/selected-evidence-r1/system/artifact-selected-members/paired-product/paired-attachments/4557D77B-FA6D-408F-853D-7D1B63545B0C.txt",
+          "bytes": 8935,
+          "sha256": "84288604bd01eaac76f60a611af2e3911172b0be9b31108d364c3789e21dad12",
+          "crc32": "4bb1a1a3",
+          "centralDirectoryRow": {
+            "name": "app-split-evidence/paired-product/paired-attachments/4557D77B-FA6D-408F-853D-7D1B63545B0C.txt",
+            "flags": 8,
+            "compression": 8,
+            "crc32": 1269932451,
+            "compressedBytes": 1312,
+            "bytes": 8935,
+            "localHeaderOffset": 219007720
+          },
+          "selectedReceipt": {
+            "member": "app-split-evidence/paired-product/paired-attachments/4557D77B-FA6D-408F-853D-7D1B63545B0C.txt",
+            "rawBytes": 8935,
+            "rawSHA256": "84288604bd01eaac76f60a611af2e3911172b0be9b31108d364c3789e21dad12",
+            "crc32": "4bb1a1a3",
+            "crcVerified": true,
+            "compressedSHA256": "2c710b2f68e7608451f1774d668e64f519eb2d00a115f97b43f813e3eb3a2a5b",
+            "retainedPath": "artifact-selected-members/paired-product/paired-attachments/4557D77B-FA6D-408F-853D-7D1B63545B0C.txt",
+            "retainedBytes": 8935,
+            "retainedSHA256": "84288604bd01eaac76f60a611af2e3911172b0be9b31108d364c3789e21dad12",
+            "encoding": "original unmodified member bytes"
+          }
+        }
+      ]
+    },
+    {
+      "method": "testNativeScriptSystemShareInvokesAllFiveRuntimes",
+      "selector": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests/testNativeScriptSystemShareInvokesAllFiveRuntimes",
+      "xcresult": {
+        "children": [
+          {
+            "name": "failed: caught error: \"Use the actual Files local storage browser.\"",
+            "nodeType": "Failure Message",
+            "sourceLocation": {
+              "filePath": "/Users/runner/work/hanlin-ai/hanlin-ai/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+              "lineNumber": 1966
+            }
+          }
+        ],
+        "duration": "1m 18s",
+        "durationInSeconds": 78.19915497303009,
+        "name": "testNativeScriptSystemShareInvokesAllFiveRuntimes()",
+        "nodeIdentifier": "HanlinEntrypointSystemSurfaceUITests/testNativeScriptSystemShareInvokesAllFiveRuntimes()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests/testNativeScriptSystemShareInvokesAllFiveRuntimes",
+        "nodeType": "Test Case",
+        "result": "Failed"
+      },
+      "startLine": 1773,
+      "endLine": 1952,
+      "failures": [
+        {
+          "line": 1950,
+          "text": "/Users/runner/work/hanlin-ai/hanlin-ai/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift:1966: error: -[AI_HLYUITests.HanlinEntrypointSystemSurfaceUITests testNativeScriptSystemShareInvokesAllFiveRuntimes] : failed: caught error: \"Use the actual Files local storage browser.\""
+        }
+      ],
+      "terminal": {
+        "line": 1952,
+        "text": "Test Case '-[AI_HLYUITests.HanlinEntrypointSystemSurfaceUITests testNativeScriptSystemShareInvokesAllFiveRuntimes]' failed (78.199 seconds)."
+      },
+      "rawCaseBytes": 11680,
+      "rawCaseSHA256": "2b47a0c21a0f3b339f00ac2a75d2b359d294559a5bffa5c04ef532aad7727a7b",
+      "retainedLosslessCase": "cases/testNativeScriptSystemShareInvokesAllFiveRuntimes.log.gz",
+      "ownMedia": [
+        {
+          "attachment": {
+            "configurationName": "Test Scheme Action",
+            "deviceId": "75D686EF-E563-4EF6-B6B8-B83CAAA3B7AE",
+            "deviceName": "HanlinPaired-46163683449",
+            "exportedFileName": "AD136741-04C3-471A-B7A4-021B58FF8A9C.png",
+            "isAssociatedWithFailure": false,
+            "suggestedHumanReadableName": "final-system_0_28B516CF-5E05-4ECA-8D6C-E895B118974E.png",
+            "timestamp": 1795888000.183
+          },
+          "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-system-surfaces-6b5a3345-terminal-r1/selected-evidence-r1/system/artifact-selected-members/paired-product/paired-attachments/AD136741-04C3-471A-B7A4-021B58FF8A9C.png",
+          "bytes": 285372,
+          "sha256": "65b00934746e365d766d92bf8da6ec4fef2350e971bebee4f14dfdd7f303de6a",
+          "crc32": "001b5b58",
+          "centralDirectoryRow": {
+            "name": "app-split-evidence/paired-product/paired-attachments/AD136741-04C3-471A-B7A4-021B58FF8A9C.png",
+            "flags": 8,
+            "compression": 8,
+            "crc32": 1792856,
+            "compressedBytes": 257799,
+            "bytes": 285372,
+            "localHeaderOffset": 251160697
+          },
+          "selectedReceipt": {
+            "member": "app-split-evidence/paired-product/paired-attachments/AD136741-04C3-471A-B7A4-021B58FF8A9C.png",
+            "rawBytes": 285372,
+            "rawSHA256": "65b00934746e365d766d92bf8da6ec4fef2350e971bebee4f14dfdd7f303de6a",
+            "crc32": "001b5b58",
+            "crcVerified": true,
+            "compressedSHA256": "11a3c362994d75111a01b7d6983e8c5b63aa51cd0318afdb6f87683760fac54d",
+            "retainedPath": "artifact-selected-members/paired-product/paired-attachments/AD136741-04C3-471A-B7A4-021B58FF8A9C.png",
+            "retainedBytes": 285372,
+            "retainedSHA256": "65b00934746e365d766d92bf8da6ec4fef2350e971bebee4f14dfdd7f303de6a",
+            "encoding": "original unmodified member bytes"
+          }
+        },
+        {
+          "attachment": {
+            "configurationName": "Test Scheme Action",
+            "deviceId": "75D686EF-E563-4EF6-B6B8-B83CAAA3B7AE",
+            "deviceName": "HanlinPaired-46163683449",
+            "exportedFileName": "218D67ED-FA5A-443B-9653-EA656FE74B43.txt",
+            "isAssociatedWithFailure": false,
+            "suggestedHumanReadableName": "final-system-accessibility_0_88EB57F9-E27E-42A3-AF6B-2D23EC47F9FC.txt",
+            "timestamp": 1795887999.968
+          },
+          "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-system-surfaces-6b5a3345-terminal-r1/selected-evidence-r1/system/artifact-selected-members/paired-product/paired-attachments/218D67ED-FA5A-443B-9653-EA656FE74B43.txt",
+          "bytes": 8033,
+          "sha256": "a102655f8377fbaf276eae8959ff0aa51712139972477f00641bb3d9ff695f99",
+          "crc32": "8bec4698",
+          "centralDirectoryRow": {
+            "name": "app-split-evidence/paired-product/paired-attachments/218D67ED-FA5A-443B-9653-EA656FE74B43.txt",
+            "flags": 8,
+            "compression": 8,
+            "crc32": 2347517592,
+            "compressedBytes": 1233,
+            "bytes": 8033,
+            "localHeaderOffset": 201279120
+          },
+          "selectedReceipt": {
+            "member": "app-split-evidence/paired-product/paired-attachments/218D67ED-FA5A-443B-9653-EA656FE74B43.txt",
+            "rawBytes": 8033,
+            "rawSHA256": "a102655f8377fbaf276eae8959ff0aa51712139972477f00641bb3d9ff695f99",
+            "crc32": "8bec4698",
+            "crcVerified": true,
+            "compressedSHA256": "becb83311bbae8fb335d47bba3f47378e272c62527abc61db2bb167decfe478e",
+            "retainedPath": "artifact-selected-members/paired-product/paired-attachments/218D67ED-FA5A-443B-9653-EA656FE74B43.txt",
+            "retainedBytes": 8033,
+            "retainedSHA256": "a102655f8377fbaf276eae8959ff0aa51712139972477f00641bb3d9ff695f99",
+            "encoding": "original unmodified member bytes"
+          }
+        }
+      ]
+    },
+    {
+      "method": "testNativeScriptSystemTranslationInvokesAllFiveRuntimes",
+      "selector": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests/testNativeScriptSystemTranslationInvokesAllFiveRuntimes",
+      "xcresult": {
+        "children": [
+          {
+            "name": "failed: caught error: \"Inspect the real default-app chooser.\"",
+            "nodeType": "Failure Message",
+            "sourceLocation": {
+              "filePath": "/Users/runner/work/hanlin-ai/hanlin-ai/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+              "lineNumber": 1966
+            }
+          }
+        ],
+        "duration": "1m 38s",
+        "durationInSeconds": 98.98345303535461,
+        "name": "testNativeScriptSystemTranslationInvokesAllFiveRuntimes()",
+        "nodeIdentifier": "HanlinEntrypointSystemSurfaceUITests/testNativeScriptSystemTranslationInvokesAllFiveRuntimes()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests/testNativeScriptSystemTranslationInvokesAllFiveRuntimes",
+        "nodeType": "Test Case",
+        "result": "Failed"
+      },
+      "startLine": 1953,
+      "endLine": 2077,
+      "failures": [
+        {
+          "line": 2075,
+          "text": "/Users/runner/work/hanlin-ai/hanlin-ai/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift:1966: error: -[AI_HLYUITests.HanlinEntrypointSystemSurfaceUITests testNativeScriptSystemTranslationInvokesAllFiveRuntimes] : failed: caught error: \"Inspect the real default-app chooser.\""
+        }
+      ],
+      "terminal": {
+        "line": 2077,
+        "text": "Test Case '-[AI_HLYUITests.HanlinEntrypointSystemSurfaceUITests testNativeScriptSystemTranslationInvokesAllFiveRuntimes]' failed (98.983 seconds)."
+      },
+      "rawCaseBytes": 8979,
+      "rawCaseSHA256": "45c70509b397b19cec389a0b1d14ba875ef87230e2ff0672513a7c117f1effd4",
+      "retainedLosslessCase": "cases/testNativeScriptSystemTranslationInvokesAllFiveRuntimes.log.gz",
+      "ownMedia": [
+        {
+          "attachment": {
+            "configurationName": "Test Scheme Action",
+            "deviceId": "75D686EF-E563-4EF6-B6B8-B83CAAA3B7AE",
+            "deviceName": "HanlinPaired-46163683449",
+            "exportedFileName": "1122E68A-1A06-40EE-85B1-EE97BFE1B2BC.png",
+            "isAssociatedWithFailure": false,
+            "suggestedHumanReadableName": "final-system_0_8AAC84E5-3AFE-48FF-BF76-3CC576954076.png",
+            "timestamp": 1795888099.167
+          },
+          "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-system-surfaces-6b5a3345-terminal-r1/selected-evidence-r1/system/artifact-selected-members/paired-product/paired-attachments/1122E68A-1A06-40EE-85B1-EE97BFE1B2BC.png",
+          "bytes": 303966,
+          "sha256": "ea47088c07373951bbeefd0cea9a3a3e745f7cf6a773ff6152f07095f696892d",
+          "crc32": "a6c01649",
+          "centralDirectoryRow": {
+            "name": "app-split-evidence/paired-product/paired-attachments/1122E68A-1A06-40EE-85B1-EE97BFE1B2BC.png",
+            "flags": 8,
+            "compression": 8,
+            "crc32": 2797606473,
+            "compressedBytes": 271637,
+            "bytes": 303966,
+            "localHeaderOffset": 159080192
+          },
+          "selectedReceipt": {
+            "member": "app-split-evidence/paired-product/paired-attachments/1122E68A-1A06-40EE-85B1-EE97BFE1B2BC.png",
+            "rawBytes": 303966,
+            "rawSHA256": "ea47088c07373951bbeefd0cea9a3a3e745f7cf6a773ff6152f07095f696892d",
+            "crc32": "a6c01649",
+            "crcVerified": true,
+            "compressedSHA256": "a79ad45729ba20f406a4c8d162a223a860e60619d968b7a8dfcee5697f1aa836",
+            "retainedPath": "artifact-selected-members/paired-product/paired-attachments/1122E68A-1A06-40EE-85B1-EE97BFE1B2BC.png",
+            "retainedBytes": 303966,
+            "retainedSHA256": "ea47088c07373951bbeefd0cea9a3a3e745f7cf6a773ff6152f07095f696892d",
+            "encoding": "original unmodified member bytes"
+          }
+        },
+        {
+          "attachment": {
+            "configurationName": "Test Scheme Action",
+            "deviceId": "75D686EF-E563-4EF6-B6B8-B83CAAA3B7AE",
+            "deviceName": "HanlinPaired-46163683449",
+            "exportedFileName": "364797B5-AC79-45FF-A5DC-DF9A95C7FDB1.txt",
+            "isAssociatedWithFailure": false,
+            "suggestedHumanReadableName": "final-system-accessibility_0_0BD40E7E-877B-4F8E-A043-BED0666A202E.txt",
+            "timestamp": 1795888098.858
+          },
+          "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-system-surfaces-6b5a3345-terminal-r1/selected-evidence-r1/system/artifact-selected-members/paired-product/paired-attachments/364797B5-AC79-45FF-A5DC-DF9A95C7FDB1.txt",
+          "bytes": 8935,
+          "sha256": "5c359732cda5e0629b134e4b36e9a4c532a24cfc37c78d1d9d6282ab8916bebd",
+          "crc32": "6794997e",
+          "centralDirectoryRow": {
+            "name": "app-split-evidence/paired-product/paired-attachments/364797B5-AC79-45FF-A5DC-DF9A95C7FDB1.txt",
+            "flags": 8,
+            "compression": 8,
+            "crc32": 1737791870,
+            "compressedBytes": 1329,
+            "bytes": 8935,
+            "localHeaderOffset": 201352454
+          },
+          "selectedReceipt": {
+            "member": "app-split-evidence/paired-product/paired-attachments/364797B5-AC79-45FF-A5DC-DF9A95C7FDB1.txt",
+            "rawBytes": 8935,
+            "rawSHA256": "5c359732cda5e0629b134e4b36e9a4c532a24cfc37c78d1d9d6282ab8916bebd",
+            "crc32": "6794997e",
+            "crcVerified": true,
+            "compressedSHA256": "43855eaf6f8508a91d91b1ac8ae5f2a1621f0b916d6833c020f0e91cea5a37f8",
+            "retainedPath": "artifact-selected-members/paired-product/paired-attachments/364797B5-AC79-45FF-A5DC-DF9A95C7FDB1.txt",
+            "retainedBytes": 8935,
+            "retainedSHA256": "5c359732cda5e0629b134e4b36e9a4c532a24cfc37c78d1d9d6282ab8916bebd",
+            "encoding": "original unmodified member bytes"
+          }
+        }
+      ]
+    }
+  ],
+  "verification": "All8 original media bytes and four exact full-log slices were independently read and hash/CRC matched; no artifact download or native replay."
+}

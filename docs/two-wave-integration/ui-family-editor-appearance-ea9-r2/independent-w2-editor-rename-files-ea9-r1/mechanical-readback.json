@@ -1,0 +1,82 @@
+{
+  "manifestPointers": [
+    {
+      "artifactID": 15283072019,
+      "bytes": 99636,
+      "crc32": "56cd5582",
+      "intake": "selected-core-r1",
+      "member": "app-split-evidence/paired-product/paired-attachments/manifest.json",
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-editor-appearance-3e987a59-terminal-r1/selected-core-r1/editor/artifact-selected-members/paired-product/paired-attachments/manifest.json",
+      "rawBytes": 99636,
+      "rawSHA256": "e8409f840e4b11294ddb6c9fa39c0f9a71ae5c5d41f0e578d108d0385cefb3f0",
+      "run": 46181383200,
+      "scope": "editor",
+      "sha256": "e8409f840e4b11294ddb6c9fa39c0f9a71ae5c5d41f0e578d108d0385cefb3f0"
+    },
+    {
+      "artifactID": 15282926317,
+      "bytes": 10398,
+      "crc32": "4d9d5e10",
+      "intake": "selected-core-r1",
+      "member": "app-split-evidence/paired-product/paired-attachments/manifest.json",
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-editor-appearance-3e987a59-terminal-r1/selected-core-r1/appearance/artifact-selected-members/paired-product/paired-attachments/manifest.json",
+      "rawBytes": 10398,
+      "rawSHA256": "020a53ac3cc88e638b0f83d2f4a7cdd09de6f011a47ac42a862af6c70d00fa43",
+      "run": 46181590697,
+      "scope": "appearance",
+      "sha256": "020a53ac3cc88e638b0f83d2f4a7cdd09de6f011a47ac42a862af6c70d00fa43"
+    }
+  ],
+  "mechanical": {
+    "candidateSHA256": "478428f23c93bca520d4ff28e4248eeed1cd5ca78fd16d4c18804c3852edaf90",
+    "changed": [
+      "studioReplaceText",
+      "studioVisibleFilesControl"
+    ],
+    "filesWait12SectionExact": true,
+    "forwardExact": true,
+    "functionSections": 219,
+    "hunks": 2,
+    "newSelectionCoreEqualsOriginalNativeSelectionCore": true,
+    "normalEditorTailExact": true,
+    "originalRunTwoHelperSectionsEqualCurrent": {
+      "studioReplaceText": true,
+      "studioVisibleFilesControl": true
+    },
+    "preservedOtherHelperSections": 165,
+    "reverseExact": true,
+    "tapAndWaitExact": true,
+    "testSections": 52,
+    "threeFolderArrayChangesOnly": true,
+    "wholeTwoHelperSubstitutionInverse": true
+  },
+  "methodProofShape": {
+    "keys": null,
+    "type": "list"
+  },
+  "sourceRows": [
+    {
+      "bytes": 365889,
+      "commit": "ea9a270e83114916486052be9ec7a290ceb92f05",
+      "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+      "sha256": "3b88d9158f913ed5a494b2962b45afe517d2b7521cd8a0fc5a3ea2456a8691da"
+    },
+    {
+      "bytes": 363167,
+      "commit": "3e987a59a92a129de24f94b9873966749629d59a",
+      "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+      "sha256": "736b62f9f5c9017556dedd368fa488181295d8e2855d425c05de64c8c6301c13"
+    },
+    {
+      "bytes": 34641,
+      "commit": "ea9a270e83114916486052be9ec7a290ceb92f05",
+      "path": "HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift",
+      "sameAtOriginal3e": true,
+      "sha256": "28058e1a2b8189a16e6a517d20e64db7ff76c9aebc6ddc120cde16963baa8c4c"
+    }
+  ],
+  "verifiedOriginalShape": {
+    "keys": null,
+    "type": "list"
+  }
+}

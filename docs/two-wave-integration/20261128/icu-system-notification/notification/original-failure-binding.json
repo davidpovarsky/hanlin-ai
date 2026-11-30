@@ -1,0 +1,166 @@
+{
+  "runID": 46137788131,
+  "jobID": 140956884109,
+  "artifactID": 15266952103,
+  "source": "fc5ce1bacffbf8b3cd206b83debfac406c0044ed",
+  "status": "INFRA_ERROR",
+  "build": {
+    "argv": [
+      "xcodebuild",
+      "-project",
+      "AI_HLY.xcodeproj",
+      "-scheme",
+      "HanlinMiniApps",
+      "-destination",
+      "platform=iOS Simulator,id=DFFE3CEE-92A8-4BE2-8315-D05975DA3F60,arch=arm64",
+      "-parallel-testing-enabled",
+      "NO",
+      "-derivedDataPath",
+      "/Users/runner/work/hanlin-ai/hanlin-ai/build/AppSplitDerivedData",
+      "-clonedSourcePackagesDirPath",
+      "/Users/runner/work/hanlin-ai/hanlin-ai/build/SourcePackages",
+      "-skipPackagePluginValidation",
+      "-skipMacroValidation",
+      "CODE_SIGNING_ALLOWED=YES",
+      "CODE_SIGNING_REQUIRED=YES",
+      "CODE_SIGN_IDENTITY=-",
+      "build-for-testing",
+      "-resultBundlePath",
+      "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/Build.xcresult"
+    ],
+    "exit": 0,
+    "seconds": 1038.4302405839999,
+    "log": "build.log",
+    "sha256": "2026e6882714846367a9353d40609b518a5dfbb291a7735fb5658e5514ceea03"
+  },
+  "ui": "NOT_RUN",
+  "testWithoutBuildingCommands": 0,
+  "error": "Notification OS admission: the original build descriptor is missing or ambiguous",
+  "descriptorCandidates": {
+    "schema": 1,
+    "recordedAt": 1795875417.426062,
+    "status": "ORIGINAL_DESCRIPTOR_COUNT_REJECTED",
+    "derivedData": "/Users/runner/work/hanlin-ai/hanlin-ai/build/AppSplitDerivedData",
+    "derivedDataArgument": "/Users/runner/work/hanlin-ai/hanlin-ai/build/AppSplitDerivedData",
+    "products": "/Users/runner/work/hanlin-ai/hanlin-ai/build/AppSplitDerivedData/Build/Products",
+    "candidateCount": 2,
+    "candidateRows": [
+      {
+        "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/AppSplitDerivedData/Build/Products/AI_HLY_iphonesimulator27.2-arm64.xctestrun",
+        "type": "regular",
+        "mode": 33188,
+        "device": 16777227,
+        "inode": 2204508,
+        "bytes": 11038,
+        "mtimeNs": 1795866427906198999
+      },
+      {
+        "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/AppSplitDerivedData/Build/Products/HanlinMiniApps_iphonesimulator27.2-arm64.xctestrun",
+        "type": "regular",
+        "mode": 33188,
+        "device": 16777227,
+        "inode": 2745881,
+        "bytes": 18528,
+        "mtimeNs": 1795875327153044833
+      }
+    ],
+    "omittedCandidateRows": 0,
+    "expectedProductPaths": [
+      {
+        "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/AppSplitDerivedData/Build/Products",
+        "type": "directory",
+        "mode": 16877,
+        "device": 16777227,
+        "inode": 2172948,
+        "bytes": 224,
+        "mtimeNs": 1795875327153436208
+      },
+      {
+        "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/AppSplitDerivedData/Build/Products/Debug-iphonesimulator",
+        "type": "directory",
+        "mode": 16877,
+        "device": 16777227,
+        "inode": 2172966,
+        "bytes": 11008,
+        "mtimeNs": 1795875240138810999
+      },
+      {
+        "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/AppSplitDerivedData/Build/Products/Debug-iphonesimulator/HanlinMiniApps.app",
+        "type": "directory",
+        "mode": 16877,
+        "device": 16777227,
+        "inode": 2173255,
+        "bytes": 1760,
+        "mtimeNs": 1795875314439674874
+      },
+      {
+        "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/AppSplitDerivedData/Build/Products/Debug-iphonesimulator/HanlinMiniAppsUITests-Runner.app",
+        "type": "directory",
+        "mode": 16877,
+        "device": 16777227,
+        "inode": 2202960,
+        "bytes": 224,
+        "mtimeNs": 1795875323630356208
+      },
+      {
+        "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/AppSplitDerivedData/Build/Products/Debug-iphonesimulator/HanlinMiniAppsUITests-Runner.app/PlugIns",
+        "type": "directory",
+        "mode": 16877,
+        "device": 16777227,
+        "inode": 2202964,
+        "bytes": 96,
+        "mtimeNs": 1795857669157351081
+      },
+      {
+        "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/AppSplitDerivedData/Build/Products/Debug-iphonesimulator/HanlinMiniAppsUITests-Runner.app/PlugIns/HanlinMiniAppsUITests.xctest",
+        "type": "directory",
+        "mode": 16877,
+        "device": 16777227,
+        "inode": 2202965,
+        "bytes": 160,
+        "mtimeNs": 1795875323559997749
+      }
+    ],
+    "buildReceiptFiles": [
+      "acceptance.json",
+      "commands.jsonl"
+    ],
+    "boundary": "Metadata only; no descriptor content or native execution."
+  },
+  "candidateBytesUnavailable": true,
+  "inventoryMembers": 118,
+  "rawDescriptorMembers": 0,
+  "indexSHA256": "9b88242c461db1ecc3b362763b3870995c20247effdd06042b6afa35c74a48d6",
+  "originalJobStdout": {
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-session-state-notification-terminal-r1/notification-original-job.stdout.log",
+    "bytes": 5190803,
+    "sha256": "54177384dd46b0f815804ff8fc66550cd770cab83140048b2196c97bca4f15fa",
+    "excerpts": [
+      {
+        "line": 13178,
+        "text": "2026-11-28T13:43:35.6009940Z ** BUILD SUCCEEDED **"
+      },
+      {
+        "line": 23698,
+        "text": "2026-11-28T13:45:57.7510330Z ** BUILD SUCCEEDED **"
+      },
+      {
+        "line": 28051,
+        "text": "2026-11-28T13:46:18.3339160Z ** BUILD SUCCEEDED **"
+      },
+      {
+        "line": 32462,
+        "text": "2026-11-28T13:46:31.2389340Z ** BUILD SUCCEEDED **"
+      },
+      {
+        "line": 33488,
+        "text": "2026-11-28T14:17:21.6947850Z Notification OS admission: the original build descriptor is missing or ambiguous"
+      }
+    ]
+  },
+  "neededForFailedRunDescriptorAdmission": [
+    "Both raw original candidate xctestrun byte streams with hashes",
+    "Their actual parsed enabled target, scheme and product path closure bound to the same built products"
+  ],
+  "causeLimit": "Actual total-count guard failure before parsing. No candidate validity, stale-cache origin or native notification result is inferred."
+}

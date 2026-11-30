@@ -1,0 +1,101 @@
+[
+  {
+    "engine": "expo",
+    "response": {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-system-surfaces-6b5a3345-terminal-r1/selected-evidence-r1/system/artifact-selected-members/paired-product/shortcut-observer/d2e61f8d-28f5-4456-94ed-7deb6c3b1abe/activity.json",
+      "bytes": 24260,
+      "sha256": "1208d2a33f52baf52a90e2a01648cc7d773a99fdb017923eaefd7b68df4d10c6"
+    },
+    "runID": "d2e61f8d-28f5-4456-94ed-7deb6c3b1abe",
+    "status": "READY",
+    "schema": 1,
+    "fields": [
+      "activityID",
+      "actualPrivateStartResult",
+      "publication",
+      "runID",
+      "schema",
+      "scope",
+      "status"
+    ],
+    "activityID": "0E0AF027-53A1-49EF-A43C-1D61CC7898A4",
+    "configurationTitle": null,
+    "entityTitle": null,
+    "scope": "ID persisted only after the original Host start returns. Actual visible ActivityKit rendering/tap remains the original XCTest's responsibility; no OS availability is inferred.",
+    "containsResponseWriteTimestamp": false,
+    "actualPrivateStartResult": {
+      "bytes": 178,
+      "sha256": "58ee42bccb47723ddd6b3f23d23efca97e8a32e07a2c29c65f5187248e477cde"
+    },
+    "privateValue": {
+      "activityID": "0E0AF027-53A1-49EF-A43C-1D61CC7898A4",
+      "appID": "hanlin.surface.expo",
+      "challenge": "mx0ota7y-obij0o2x12n-2rx1rvxg1dt",
+      "counter": 0,
+      "lastResult": null,
+      "schemaVersion": 1
+    }
+  },
+  {
+    "engine": "nativescript",
+    "response": {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-system-surfaces-6b5a3345-terminal-r1/selected-evidence-r1/system/artifact-selected-members/paired-product/shortcut-observer/5eb2d9dd-bd71-4f38-8439-b270ed5862a7/activity.json",
+      "bytes": 37888,
+      "sha256": "fc5f8a68680c8179e60b8efe4d16296a660fce1b070b1ac905ffa82b2c04606a"
+    },
+    "runID": "5eb2d9dd-bd71-4f38-8439-b270ed5862a7",
+    "status": "READY",
+    "schema": 1,
+    "fields": [
+      "activityID",
+      "actualPrivateStartResult",
+      "publication",
+      "runID",
+      "schema",
+      "scope",
+      "status"
+    ],
+    "activityID": "915AC112-61FA-4608-BF18-B565057F2AEE",
+    "configurationTitle": null,
+    "entityTitle": null,
+    "scope": "ID persisted only after the original Host start returns. Actual visible ActivityKit rendering/tap remains the original XCTest's responsibility; no OS availability is inferred.",
+    "containsResponseWriteTimestamp": false,
+    "actualPrivateStartResult": {
+      "bytes": 186,
+      "sha256": "d60eced7ba5ddcde90217b6027e877f9d68de28dfcf612f8a7bb83f25eeba536"
+    },
+    "privateValue": {
+      "activityID": "915AC112-61FA-4608-BF18-B565057F2AEE",
+      "appID": "hanlin.surface.nativescript",
+      "challenge": "mx0p5uek-tdxdk3mnkje-mcolmuoy2sb",
+      "counter": 0,
+      "lastResult": null,
+      "schemaVersion": 1
+    }
+  },
+  {
+    "engine": "nativescript",
+    "response": {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-system-surfaces-6b5a3345-terminal-r1/selected-evidence-r1/system/artifact-selected-members/paired-product/shortcut-observer/a01e7ead-1ec6-4213-9581-9d988c11c488/widget.json",
+      "bytes": 37108,
+      "sha256": "ac1f5efa12af801e54cc19965a989a86a2cf78e7373fe72576b8bf7bfa2f00e2"
+    },
+    "runID": "a01e7ead-1ec6-4213-9581-9d988c11c488",
+    "status": "READY",
+    "schema": 1,
+    "fields": [
+      "configurationTitle",
+      "entityTitle",
+      "publication",
+      "runID",
+      "schema",
+      "scope",
+      "status"
+    ],
+    "activityID": null,
+    "configurationTitle": "Hanlin Script",
+    "entityTitle": "Surface NativeScript",
+    "scope": "Current native publication only; the original UI must still place and tap it.",
+    "containsResponseWriteTimestamp": false
+  }
+]

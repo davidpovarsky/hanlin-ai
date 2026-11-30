@@ -1,0 +1,495 @@
+{
+  "cases": [
+    {
+      "case": "expo-lists",
+      "runID": 46171287336,
+      "source": "cb31dc2ad8c08569e32a1e8267974031763b5ef8",
+      "counts": {
+        "starts": 4,
+        "terminals": 4,
+        "passes": 0,
+        "failures": 4,
+        "skips": 0
+      },
+      "testNodes": [
+        {
+          "children": [
+            {
+              "name": "failed: caught error: \"Open the indexed standalone app.\"",
+              "nodeType": "Failure Message",
+              "sourceLocation": {
+                "filePath": "/Users/runner/work/hanlin-ai/hanlin-ai/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+                "lineNumber": 4402
+              }
+            }
+          ],
+          "duration": "3m 38s",
+          "durationInSeconds": 218.92727899551392,
+          "name": "testExpoSavedBooleanListReopensThenClearsToEmpty()",
+          "nodeIdentifier": "HanlinEntrypointSystemSurfaceUITests/testExpoSavedBooleanListReopensThenClearsToEmpty()",
+          "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests/testExpoSavedBooleanListReopensThenClearsToEmpty",
+          "nodeType": "Test Case",
+          "result": "Failed"
+        },
+        {
+          "children": [
+            {
+              "name": "failed: caught error: \"Choose the shipping native array mode.\"",
+              "nodeType": "Failure Message",
+              "sourceLocation": {
+                "filePath": "/Users/runner/work/hanlin-ai/hanlin-ai/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+                "lineNumber": 4402
+              }
+            }
+          ],
+          "duration": "2m 21s",
+          "durationInSeconds": 141.18878996372223,
+          "name": "testExpoSavedIntegerListReopensThenClearsToEmpty()",
+          "nodeIdentifier": "HanlinEntrypointSystemSurfaceUITests/testExpoSavedIntegerListReopensThenClearsToEmpty()",
+          "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests/testExpoSavedIntegerListReopensThenClearsToEmpty",
+          "nodeType": "Test Case",
+          "result": "Failed"
+        },
+        {
+          "children": [
+            {
+              "name": "failed: caught error: \"Choose the shipping native array mode.\"",
+              "nodeType": "Failure Message",
+              "sourceLocation": {
+                "filePath": "/Users/runner/work/hanlin-ai/hanlin-ai/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+                "lineNumber": 4402
+              }
+            }
+          ],
+          "duration": "1m 32s",
+          "durationInSeconds": 92.82952404022217,
+          "name": "testExpoSavedNumberListReopensThenClearsToEmpty()",
+          "nodeIdentifier": "HanlinEntrypointSystemSurfaceUITests/testExpoSavedNumberListReopensThenClearsToEmpty()",
+          "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests/testExpoSavedNumberListReopensThenClearsToEmpty",
+          "nodeType": "Test Case",
+          "result": "Failed"
+        },
+        {
+          "children": [
+            {
+              "name": "failed: caught error: \"Choose the shipping native array mode.\"",
+              "nodeType": "Failure Message",
+              "sourceLocation": {
+                "filePath": "/Users/runner/work/hanlin-ai/hanlin-ai/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+                "lineNumber": 4402
+              }
+            }
+          ],
+          "duration": "1m 31s",
+          "durationInSeconds": 91.85047900676727,
+          "name": "testExpoSavedTextListReopensThenClearsToEmpty()",
+          "nodeIdentifier": "HanlinEntrypointSystemSurfaceUITests/testExpoSavedTextListReopensThenClearsToEmpty()",
+          "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests/testExpoSavedTextListReopensThenClearsToEmpty",
+          "nodeType": "Test Case",
+          "result": "Failed"
+        }
+      ],
+      "commandPhases": [
+        {
+          "line": 12,
+          "argv": [
+            "xcodebuild",
+            "-project",
+            "AI_HLY.xcodeproj",
+            "-destination",
+            "platform=iOS Simulator,id=19090EFF-3279-4933-98E5-92160955D3F4",
+            "-parallel-testing-enabled",
+            "NO",
+            "-derivedDataPath",
+            "/Users/runner/work/hanlin-ai/hanlin-ai/build/AppSplitDerivedData",
+            "-clonedSourcePackagesDirPath",
+            "/Users/runner/work/hanlin-ai/hanlin-ai/build/SourcePackages",
+            "-skipPackagePluginValidation",
+            "-skipMacroValidation",
+            "CODE_SIGNING_ALLOWED=YES",
+            "CODE_SIGNING_REQUIRED=YES",
+            "CODE_SIGN_IDENTITY=-",
+            "-scheme",
+            "HanlinMiniApps",
+            "build",
+            "-resultBundlePath",
+            "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/paired-product/MiniBuild.xcresult"
+          ],
+          "exit": 0,
+          "seconds": 1015.2910912079999,
+          "log": "mini-build.log",
+          "rawSHA256": "cbe46d0379cfc33559215105514892f2356e20864b5410bd77284075ab3e0c9b"
+        },
+        {
+          "line": 14,
+          "argv": [
+            "xcodebuild",
+            "-project",
+            "AI_HLY.xcodeproj",
+            "-destination",
+            "platform=iOS Simulator,id=19090EFF-3279-4933-98E5-92160955D3F4",
+            "-parallel-testing-enabled",
+            "NO",
+            "-derivedDataPath",
+            "/Users/runner/work/hanlin-ai/hanlin-ai/build/AppSplitDerivedData",
+            "-clonedSourcePackagesDirPath",
+            "/Users/runner/work/hanlin-ai/hanlin-ai/build/SourcePackages",
+            "-skipPackagePluginValidation",
+            "-skipMacroValidation",
+            "CODE_SIGNING_ALLOWED=YES",
+            "CODE_SIGNING_REQUIRED=YES",
+            "CODE_SIGN_IDENTITY=-",
+            "-scheme",
+            "AI_HLY",
+            "build-for-testing",
+            "-resultBundlePath",
+            "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/paired-product/AIBuild.xcresult"
+          ],
+          "exit": 0,
+          "seconds": 1355.0316199170002,
+          "log": "ai-build.log",
+          "rawSHA256": "c569db2a74040e6ab46cab884413954280b33af7170de96f752a39de8a3e9343"
+        },
+        {
+          "line": 28,
+          "argv": [
+            "node",
+            "Scripts/MiniApps/miniapp.mjs",
+            "validate",
+            "--sdk",
+            "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/paired-product/shortcut-native-list-fixture/original-shipping-sdk/MiniAppSDK",
+            "--project",
+            "/Users/runner/work/hanlin-ai/hanlin-ai/Fixtures/ShortcutNativeLists/expo",
+            "--report",
+            "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/paired-product/shortcut-native-list-fixture/validate.json"
+          ],
+          "exit": 0,
+          "seconds": 6.913601166999797,
+          "log": "native-list-validate.log",
+          "rawSHA256": "0c537dae35935427a0baebd79ba3b3b39482f3572fb85e12c1cac7ea4d36a85a"
+        },
+        {
+          "line": 29,
+          "argv": [
+            "node",
+            "Scripts/MiniApps/miniapp.mjs",
+            "build",
+            "--sdk",
+            "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/paired-product/shortcut-native-list-fixture/original-shipping-sdk/MiniAppSDK",
+            "--project",
+            "/Users/runner/work/hanlin-ai/hanlin-ai/Fixtures/ShortcutNativeLists/expo",
+            "--archive",
+            "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/paired-product/shortcut-native-list-fixture/NativeListsExpo.hanlinExpo",
+            "--report",
+            "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/paired-product/shortcut-native-list-fixture/build.json"
+          ],
+          "exit": 0,
+          "seconds": 45.771015250000346,
+          "log": "native-list-build.log",
+          "rawSHA256": "6a48a63005a859b97e743b4fa3e59be436492b3218331454a3ef3ab3298bcafc"
+        },
+        {
+          "line": 30,
+          "argv": [
+            "xcodebuild",
+            "-project",
+            "AI_HLY.xcodeproj",
+            "-destination",
+            "platform=iOS Simulator,id=19090EFF-3279-4933-98E5-92160955D3F4",
+            "-parallel-testing-enabled",
+            "NO",
+            "-derivedDataPath",
+            "/Users/runner/work/hanlin-ai/hanlin-ai/build/AppSplitDerivedData",
+            "-clonedSourcePackagesDirPath",
+            "/Users/runner/work/hanlin-ai/hanlin-ai/build/SourcePackages",
+            "-skipPackagePluginValidation",
+            "-skipMacroValidation",
+            "CODE_SIGNING_ALLOWED=YES",
+            "CODE_SIGNING_REQUIRED=YES",
+            "CODE_SIGN_IDENTITY=-",
+            "-collect-test-diagnostics",
+            "never",
+            "-scheme",
+            "AI_HLY",
+            "test-without-building",
+            "-resultBundlePath",
+            "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/paired-product/Paired.xcresult",
+            "-test-timeouts-enabled",
+            "YES",
+            "-maximum-test-execution-time-allowance",
+            "600",
+            "-only-testing:AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests/testExpoSavedTextListReopensThenClearsToEmpty",
+            "-only-testing:AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests/testExpoSavedIntegerListReopensThenClearsToEmpty",
+            "-only-testing:AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests/testExpoSavedNumberListReopensThenClearsToEmpty",
+            "-only-testing:AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests/testExpoSavedBooleanListReopensThenClearsToEmpty"
+          ],
+          "exit": 65,
+          "seconds": 753.309191333,
+          "log": "paired-tests.log",
+          "rawSHA256": "e10aec981715c0e9b02d5823fc233b13ad17cb84d7732155f648344dd9269448"
+        }
+      ],
+      "build": "EXECUTED_PASS",
+      "miniBuild": "EXECUTED_PASS",
+      "aiBuild": "EXECUTED_PASS",
+      "ui": "TEST_FAILED",
+      "originalLogSHA256": "e10aec981715c0e9b02d5823fc233b13ad17cb84d7732155f648344dd9269448",
+      "trackedOverlayPaths": [
+        "Fixtures/ExpoNativeAPIProbe/package.json",
+        "Fixtures/ExpoSwiftUIProbe/package.json",
+        "Fixtures/ExpoWidgetsProbe/package.json",
+        "Generated/SwiftUIBridge/HanlinGeneratedViews.swift",
+        "Generated/SwiftUIBridge/bridge-manifest.ts",
+        "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/Generated/HanlinGeneratedViews.swift",
+        "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoHostVersions.swift",
+        "Packages/HanlinExpoUI/package.json",
+        "Packages/HanlinExpoUI/src/generated/bridge-manifest.ts",
+        "Packages/HanlinExpoWidgetSubset/Sources/HanlinExpoWidgetSubset/ExpoUI/Modifiers/ViewModifierRegistry.swift",
+        "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinMiniAppHostVersions.swift",
+        "Scripts/Expo/dependency-lock.json",
+        "Scripts/Expo/package-lock.json",
+        "Scripts/Expo/package.json",
+        "Scripts/ExpoNativeAPI/dependency-lock.json",
+        "Scripts/MiniApps/scriptwidget/upstream/provenance.json",
+        "Scripts/MiniApps/upstream-resolution.json",
+        "Scripts/NativeScript/package-lock.json",
+        "Tools/SwiftUIBridge/configuration.json",
+        "docs/widget-engines/UPSTREAM_SOURCE_MANIFEST.json"
+      ],
+      "sourceLimit": "Exact source marker plus retained tracked resolver/preparation patch and native artifact manifest. No separate compiled UI-file hash retained; no equation of clean Git with entire prepared tree."
+    },
+    {
+      "case": "recovery",
+      "runID": 46171451829,
+      "source": "cb31dc2ad8c08569e32a1e8267974031763b5ef8",
+      "counts": {
+        "starts": 1,
+        "terminals": 1,
+        "passes": 0,
+        "failures": 1,
+        "skips": 0
+      },
+      "testNodes": [
+        {
+          "children": [
+            {
+              "name": "failed: caught error: \"The last-good layout and Recover control must remain visible without opening MiniApps.\"",
+              "nodeType": "Failure Message",
+              "sourceLocation": {
+                "filePath": "/Users/runner/work/hanlin-ai/hanlin-ai/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+                "lineNumber": 157
+              }
+            }
+          ],
+          "duration": "4m 43s",
+          "durationInSeconds": 283.9076609611511,
+          "name": "testMiniAppsPlacedWidgetRetainsLastGoodAfterRealFailureAndRecovers()",
+          "nodeIdentifier": "HanlinEntrypointSystemSurfaceUITests/testMiniAppsPlacedWidgetRetainsLastGoodAfterRealFailureAndRecovers()",
+          "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests/testMiniAppsPlacedWidgetRetainsLastGoodAfterRealFailureAndRecovers",
+          "nodeType": "Test Case",
+          "result": "Failed"
+        }
+      ],
+      "commandPhases": [
+        {
+          "line": 12,
+          "argv": [
+            "xcodebuild",
+            "-project",
+            "AI_HLY.xcodeproj",
+            "-destination",
+            "platform=iOS Simulator,id=C67AE55D-CC2C-4B04-94FF-B4A23507E97D",
+            "-parallel-testing-enabled",
+            "NO",
+            "-derivedDataPath",
+            "/Users/runner/work/hanlin-ai/hanlin-ai/build/AppSplitDerivedData",
+            "-clonedSourcePackagesDirPath",
+            "/Users/runner/work/hanlin-ai/hanlin-ai/build/SourcePackages",
+            "-skipPackagePluginValidation",
+            "-skipMacroValidation",
+            "CODE_SIGNING_ALLOWED=YES",
+            "CODE_SIGNING_REQUIRED=YES",
+            "CODE_SIGN_IDENTITY=-",
+            "-scheme",
+            "HanlinMiniApps",
+            "build",
+            "-resultBundlePath",
+            "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/paired-product/MiniBuild.xcresult"
+          ],
+          "exit": 0,
+          "seconds": 960.1944132079998,
+          "log": "mini-build.log",
+          "rawSHA256": "861145c686bedc72a1a68af2a325c67853d769fa1b6f35510c4c80438192a296"
+        },
+        {
+          "line": 14,
+          "argv": [
+            "xcodebuild",
+            "-project",
+            "AI_HLY.xcodeproj",
+            "-destination",
+            "platform=iOS Simulator,id=C67AE55D-CC2C-4B04-94FF-B4A23507E97D",
+            "-parallel-testing-enabled",
+            "NO",
+            "-derivedDataPath",
+            "/Users/runner/work/hanlin-ai/hanlin-ai/build/AppSplitDerivedData",
+            "-clonedSourcePackagesDirPath",
+            "/Users/runner/work/hanlin-ai/hanlin-ai/build/SourcePackages",
+            "-skipPackagePluginValidation",
+            "-skipMacroValidation",
+            "CODE_SIGNING_ALLOWED=YES",
+            "CODE_SIGNING_REQUIRED=YES",
+            "CODE_SIGN_IDENTITY=-",
+            "-scheme",
+            "AI_HLY",
+            "build-for-testing",
+            "-resultBundlePath",
+            "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/paired-product/AIBuild.xcresult"
+          ],
+          "exit": 0,
+          "seconds": 562.8018604170002,
+          "log": "ai-build.log",
+          "rawSHA256": "f9957fbf06d569339cf307ff5cd6c7bb0389e735d4e11f202bb7dae2a4b5a0f9"
+        },
+        {
+          "line": 28,
+          "argv": [
+            "xcodebuild",
+            "-project",
+            "AI_HLY.xcodeproj",
+            "-destination",
+            "platform=iOS Simulator,id=C67AE55D-CC2C-4B04-94FF-B4A23507E97D",
+            "-parallel-testing-enabled",
+            "NO",
+            "-derivedDataPath",
+            "/Users/runner/work/hanlin-ai/hanlin-ai/build/AppSplitDerivedData",
+            "-clonedSourcePackagesDirPath",
+            "/Users/runner/work/hanlin-ai/hanlin-ai/build/SourcePackages",
+            "-skipPackagePluginValidation",
+            "-skipMacroValidation",
+            "CODE_SIGNING_ALLOWED=YES",
+            "CODE_SIGNING_REQUIRED=YES",
+            "CODE_SIGN_IDENTITY=-",
+            "-collect-test-diagnostics",
+            "never",
+            "-scheme",
+            "AI_HLY",
+            "test-without-building",
+            "-resultBundlePath",
+            "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/paired-product/Paired.xcresult",
+            "-test-timeouts-enabled",
+            "YES",
+            "-maximum-test-execution-time-allowance",
+            "600",
+            "-only-testing:AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests/testMiniAppsPlacedWidgetRetainsLastGoodAfterRealFailureAndRecovers"
+          ],
+          "exit": 65,
+          "seconds": 401.01967379100006,
+          "log": "paired-tests.log",
+          "rawSHA256": "7e29786e5ffcfc693382146a541ab6af5a6e2e90ea1e2b623efbd920c1f325ef"
+        }
+      ],
+      "build": "EXECUTED_PASS",
+      "miniBuild": "EXECUTED_PASS",
+      "aiBuild": "EXECUTED_PASS",
+      "ui": "TEST_FAILED",
+      "originalLogSHA256": "7e29786e5ffcfc693382146a541ab6af5a6e2e90ea1e2b623efbd920c1f325ef",
+      "trackedOverlayPaths": [
+        "Fixtures/ExpoNativeAPIProbe/package.json",
+        "Fixtures/ExpoSwiftUIProbe/package.json",
+        "Fixtures/ExpoWidgetsProbe/package.json",
+        "Generated/SwiftUIBridge/HanlinGeneratedViews.swift",
+        "Generated/SwiftUIBridge/bridge-manifest.ts",
+        "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/Generated/HanlinGeneratedViews.swift",
+        "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoHostVersions.swift",
+        "Packages/HanlinExpoUI/package.json",
+        "Packages/HanlinExpoUI/src/generated/bridge-manifest.ts",
+        "Packages/HanlinExpoWidgetSubset/Sources/HanlinExpoWidgetSubset/ExpoUI/Modifiers/ViewModifierRegistry.swift",
+        "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinMiniAppHostVersions.swift",
+        "Scripts/Expo/dependency-lock.json",
+        "Scripts/Expo/package-lock.json",
+        "Scripts/Expo/package.json",
+        "Scripts/ExpoNativeAPI/dependency-lock.json",
+        "Scripts/MiniApps/scriptwidget/upstream/provenance.json",
+        "Scripts/MiniApps/upstream-resolution.json",
+        "Scripts/NativeScript/package-lock.json",
+        "Tools/SwiftUIBridge/configuration.json",
+        "docs/widget-engines/UPSTREAM_SOURCE_MANIFEST.json"
+      ],
+      "sourceLimit": "Exact source marker plus retained tracked resolver/preparation patch and native artifact manifest. No separate compiled UI-file hash retained; no equation of clean Git with entire prepared tree."
+    }
+  ],
+  "spans": [
+    {
+      "case": "expo-lists",
+      "method": "testExpoSavedBooleanListReopensThenClearsToEmpty",
+      "firstLine": 121,
+      "lastLine": 422,
+      "originalLogSHA256": "e10aec981715c0e9b02d5823fc233b13ad17cb84d7732155f648344dd9269448",
+      "spanRawBytes": 21825,
+      "spanRawSHA256": "f43ee61c2c3714a702646b2d1afa31312737867ae2cacae53b19071f3f70d576",
+      "retained": {
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/cb31-expo-lists-recovery-diagnosis-w2-r1/case-spans/testExpoSavedBooleanListReopensThenClearsToEmpty.log.gz",
+        "bytes": 3157,
+        "sha256": "e3fd68ad066a9c4c5d35e128bf95499131597457143e71473ef25a9aa315071b"
+      }
+    },
+    {
+      "case": "expo-lists",
+      "method": "testExpoSavedIntegerListReopensThenClearsToEmpty",
+      "firstLine": 423,
+      "lastLine": 654,
+      "originalLogSHA256": "e10aec981715c0e9b02d5823fc233b13ad17cb84d7732155f648344dd9269448",
+      "spanRawBytes": 16499,
+      "spanRawSHA256": "36746118a1ba7a93ec380a438301dbcf8aa58a09a42db7963e00fe17cc1e6e81",
+      "retained": {
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/cb31-expo-lists-recovery-diagnosis-w2-r1/case-spans/testExpoSavedIntegerListReopensThenClearsToEmpty.log.gz",
+        "bytes": 2732,
+        "sha256": "f15449c22a96bdf2d0cbc7d50a9159eafb13885a429ad02ac9f6a6c074e026e3"
+      }
+    },
+    {
+      "case": "expo-lists",
+      "method": "testExpoSavedNumberListReopensThenClearsToEmpty",
+      "firstLine": 655,
+      "lastLine": 856,
+      "originalLogSHA256": "e10aec981715c0e9b02d5823fc233b13ad17cb84d7732155f648344dd9269448",
+      "spanRawBytes": 13731,
+      "spanRawSHA256": "4cb3f790fa219fec10412279234c10f7e881e3a57a1b47c9719f3948bd9161c3",
+      "retained": {
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/cb31-expo-lists-recovery-diagnosis-w2-r1/case-spans/testExpoSavedNumberListReopensThenClearsToEmpty.log.gz",
+        "bytes": 2186,
+        "sha256": "8626919e486e45664f9a6eb28354f85bf3125b1c0f21e8cf952511cbf296272a"
+      }
+    },
+    {
+      "case": "expo-lists",
+      "method": "testExpoSavedTextListReopensThenClearsToEmpty",
+      "firstLine": 857,
+      "lastLine": 1051,
+      "originalLogSHA256": "e10aec981715c0e9b02d5823fc233b13ad17cb84d7732155f648344dd9269448",
+      "spanRawBytes": 13326,
+      "spanRawSHA256": "8c9abd5b676f028b1745eeac1cf9d92dc5be4ccb394765a31f98e91e6ef3dccd",
+      "retained": {
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/cb31-expo-lists-recovery-diagnosis-w2-r1/case-spans/testExpoSavedTextListReopensThenClearsToEmpty.log.gz",
+        "bytes": 2169,
+        "sha256": "7b243f331065f531b84d27be6f2f45d6bf078e52586465d5a1502eaf58135f2e"
+      }
+    },
+    {
+      "case": "recovery",
+      "method": "testMiniAppsPlacedWidgetRetainsLastGoodAfterRealFailureAndRecovers",
+      "firstLine": 66,
+      "lastLine": 757,
+      "originalLogSHA256": "7e29786e5ffcfc693382146a541ab6af5a6e2e90ea1e2b623efbd920c1f325ef",
+      "spanRawBytes": 63159,
+      "spanRawSHA256": "70859c2372c183ee2fc5af2cb78f5baf33ab99119e4ae47deff17ca42c65f6a6",
+      "retained": {
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/cb31-expo-lists-recovery-diagnosis-w2-r1/case-spans/testMiniAppsPlacedWidgetRetainsLastGoodAfterRealFailureAndRecovers.log.gz",
+        "bytes": 6875,
+        "sha256": "6e7c929f26ce5746fb217a4925091e06857351a4ee7edaab3341e7934e160976"
+      }
+    }
+  ],
+  "newExecution": false
+}

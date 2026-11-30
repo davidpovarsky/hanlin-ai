@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "status": "MECHANICAL_SOURCE_QUALIFICATION_NOT_COMPILATION_OR_TEST",
+  "baseCurrent": "ea9a270e83114916486052be9ec7a290ceb92f05",
+  "currentSHA256": "3b88d9158f913ed5a494b2962b45afe517d2b7521cd8a0fc5a3ea2456a8691da",
+  "currentBytes": 365889,
+  "candidateCompositionSHA256": "dd2573912ecb82a9a5e802321afa7046d152f89a3513b9a85c08b2e7b77dc411",
+  "candidateCompositionBytes": 375652,
+  "wholeCurrentInverse": true,
+  "baseCurrentChangedFunctions": [
+    "observeLiveActivityLifecycle"
+  ],
+  "preservedCurrentTests": 52,
+  "preservedOtherCurrentFunctions": 166,
+  "newHelpers": 2,
+  "checks": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-family-preview-vision-b75b8d68-20261128",
+        "diff",
+        "--check"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "warning: unable to access '/root/.config/git/attributes': Permission denied\nwarning: unable to access '/root/.config/git/attributes': Permission denied\nwarning: unable to access '/root/.config/git/attributes': Permission denied\nwarning: unable to access '/root/.config/git/attributes': Permission denied\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-family-preview-vision-b75b8d68-20261128",
+        "apply",
+        "--check",
+        "--reverse",
+        "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/family-preview-vision-b75b8d68-r2/source.patch"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "warning: unable to access '/root/.config/git/attributes': Permission denied\nwarning: unable to access '/root/.config/git/attributes': Permission denied\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-family-preview-vision-b75b8d68-20261128",
+        "apply",
+        "--check",
+        "--reverse",
+        "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/family-preview-vision-b75b8d68-r2/r1-to-r2.patch"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "warning: unable to access '/root/.config/git/attributes': Permission denied\nwarning: unable to access '/root/.config/git/attributes': Permission denied\n"
+    }
+  ],
+  "worktreeStatus": " M AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift\n",
+  "classifierSHA256": "473f2f2d21549afdb56aec49271c1f5324a340826b8ae86bf19b779fdc79900e",
+  "noNativeOrOCR": true
+}

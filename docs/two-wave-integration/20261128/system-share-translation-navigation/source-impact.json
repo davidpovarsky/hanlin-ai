@@ -1,0 +1,167 @@
+{
+  "changedPaths": [
+    "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift"
+  ],
+  "SDK": {
+    "authority": {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/current-consumer-6b5a-terminal-r1/consumer/actual-miniapp-sdk.json",
+      "bytes": 5267911,
+      "sha256": "8aa3ac1e713f82bc99c0f81c91adbc9846f840261102c7c3cfb81ee8de2a8fed"
+    },
+    "count": 396,
+    "intersection": []
+  },
+  "Host": {
+    "authority": {
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/post-icu-bundle-closure-main04e33c45-readonly-r1/git-input-and-tree-qualification.json",
+      "bytes": 282274,
+      "sha256": "6500ffeb0d0368072ab2d060b4cde26cf3531c5882857a344839ea0514024879"
+    },
+    "count": 99,
+    "intersection": []
+  },
+  "scopeOfImpactProof": "Exact changed-path intersection against these recorded direct input maps only; no new SDK/Host acceptance or blanket reuse claim.",
+  "runner": {
+    "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+    "sha256": "d13dd6305374a9bfa585d5eaabdbee6ab48c64a4dee708d1b233a83b70dded95",
+    "workingBytesEqualBase": true,
+    "unchanged": true
+  },
+  "project": {
+    "path": "AI_HLY.xcodeproj/project.pbxproj",
+    "sha256": "16d57d2ba64e9b39b3a7fdf2536a823d6f59055d2222517a8dab49f73560fcc9",
+    "unchanged": true,
+    "deploymentAndSwiftLines": [
+      {
+        "line": 4150,
+        "text": "\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = 27.0;"
+      },
+      {
+        "line": 4156,
+        "text": "\t\t\t\tSWIFT_VERSION = 6.0;"
+      },
+      {
+        "line": 4169,
+        "text": "\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = 27.0;"
+      },
+      {
+        "line": 4175,
+        "text": "\t\t\t\tSWIFT_VERSION = 6.0;"
+      },
+      {
+        "line": 4192,
+        "text": "\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = 27.0;"
+      },
+      {
+        "line": 4203,
+        "text": "\t\t\t\tSWIFT_VERSION = 6.0;"
+      },
+      {
+        "line": 4220,
+        "text": "\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = 27.0;"
+      },
+      {
+        "line": 4231,
+        "text": "\t\t\t\tSWIFT_VERSION = 6.0;"
+      },
+      {
+        "line": 4292,
+        "text": "\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = 27.0;"
+      },
+      {
+        "line": 4355,
+        "text": "\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = 27.0;"
+      },
+      {
+        "line": 4417,
+        "text": "\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = 27.0;"
+      },
+      {
+        "line": 4465,
+        "text": "\t\t\t\tSWIFT_VERSION = 6.0;"
+      },
+      {
+        "line": 4480,
+        "text": "\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = 27.0;"
+      },
+      {
+        "line": 4488,
+        "text": "\t\t\t\tSWIFT_VERSION = 6.0;"
+      },
+      {
+        "line": 4504,
+        "text": "\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = 27.0;"
+      },
+      {
+        "line": 4513,
+        "text": "\t\t\t\tSWIFT_VERSION = 6.0;"
+      },
+      {
+        "line": 4528,
+        "text": "\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = 27.0;"
+      },
+      {
+        "line": 4536,
+        "text": "\t\t\t\tSWIFT_VERSION = 6.0;"
+      },
+      {
+        "line": 4552,
+        "text": "\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = 27.0;"
+      },
+      {
+        "line": 4561,
+        "text": "\t\t\t\tSWIFT_VERSION = 6.0;"
+      },
+      {
+        "line": 4576,
+        "text": "\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = 27.0;"
+      },
+      {
+        "line": 4584,
+        "text": "\t\t\t\tSWIFT_VERSION = 6.0;"
+      },
+      {
+        "line": 4600,
+        "text": "\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = 27.0;"
+      },
+      {
+        "line": 4609,
+        "text": "\t\t\t\tSWIFT_VERSION = 6.0;"
+      },
+      {
+        "line": 4626,
+        "text": "\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = 27.0;"
+      },
+      {
+        "line": 4639,
+        "text": "\t\t\t\tSWIFT_VERSION = 6.0;"
+      },
+      {
+        "line": 4657,
+        "text": "\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = 27.0;"
+      },
+      {
+        "line": 4671,
+        "text": "\t\t\t\tSWIFT_VERSION = 6.0;"
+      },
+      {
+        "line": 4726,
+        "text": "\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = 27.0;"
+      },
+      {
+        "line": 4775,
+        "text": "\t\t\t\tSWIFT_VERSION = 6.0;"
+      }
+    ]
+  },
+  "tests": {
+    "newMethods": 0,
+    "originalTestMethodCount": 52,
+    "originalTestMethodBodiesExact": true,
+    "portableControlsExecuted": 0,
+    "nativeTestsExecuted": 0,
+    "newCompilerExecuted": 0
+  },
+  "requiredNativeScope": "Original System10 still mandatory; behavior change targets its two Share and two Translation cases. No reduced route or original-selector change.",
+  "sharedCompilationScope": "The one shared UI source file is compiled by existing AI_HLYUITests routes. Its exact new bytes require a separately coordinated Apple whole-file qualification; prior e80 compile is not reused as a compile of this candidate."
+}

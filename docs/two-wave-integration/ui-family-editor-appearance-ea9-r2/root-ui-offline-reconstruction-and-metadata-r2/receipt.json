@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "status": "ROOT_APPROVED_EXACT_SOURCE_RECONSTRUCTION_AND_METADATA_R2",
+  "baseActualMacGit": "3eaebd50ba5cb52976c96c4313910c40e8fcaa89",
+  "baseActualGitBlob": "51587326baf4d835ce4a10a387825f5b1a1d470f",
+  "rawSourceSHA256": "451bd15eaf3b40ee8e55a3fd59855c8eaff9a1ecde40bcf4a37ddfce822c91fc",
+  "history": [
+    {
+      "change": "activity",
+      "patchSHA256": "c24a302501abf6e06938726b86d95cc045f4d0877be5ce0987ce8e6f2db5aa69",
+      "resultBytes": 365889,
+      "resultSHA256": "3b88d9158f913ed5a494b2962b45afe517d2b7521cd8a0fc5a3ea2456a8691da"
+    },
+    {
+      "change": "ocr",
+      "patchSHA256": "501e956a9bd7ede1e05ab44c18f850dae1cefdac6c25adc8beadd8cd75ae1bc6",
+      "resultBytes": 375652,
+      "resultSHA256": "dd2573912ecb82a9a5e802321afa7046d152f89a3513b9a85c08b2e7b77dc411"
+    },
+    {
+      "change": "editor",
+      "patchSHA256": "63f37fac2f5356e1cc48f3d51da8dc75abec4dea8a45ac46a5b6fe394a89c77b",
+      "resultBytes": 376613,
+      "resultSHA256": "56eb9ea627f45cae191b5f81b4cec915f5bf46be7968135bf290f14deceb313b"
+    },
+    {
+      "change": "appearance",
+      "patchSHA256": "cbd05731c9685d4330514f50eb94aceafa52a68e91b06070696dc5101ae656d8",
+      "resultBytes": 381134,
+      "resultSHA256": "300778f279b674d613a7e95f055969a7065ebbce5f649f494d741aeab5590a57"
+    },
+    {
+      "change": "metadata",
+      "patchSHA256": "f03dde212f799ae331109e6f06acf75ab24fc38e5330127c093cc5a25f7fec08",
+      "resultBytes": 381308,
+      "resultSHA256": "f59afcdcd8c3034647a9a26e7742507c0f2e0e00d76dc263eff8d34eaf89c7b3"
+    }
+  ],
+  "matchedExactOracleEa9AndReviewedR1": true,
+  "original52TestBodiesExact": true,
+  "unchangedOriginalFunctions": 213,
+  "changedOriginalFunctions": [
+    "appearanceObserve",
+    "appearanceTapObservedControl",
+    "openWidgetFamilyGallery",
+    "capture",
+    "studioReplaceText",
+    "studioVisibleFilesControl"
+  ],
+  "wholeInverseToActualDExact": true,
+  "metadataDeltaOnly": "Two capture interval fields added to nativeObservations summary; later observedAt unchanged.",
+  "compiledSourceSHA256": null,
+  "finalSourceSHA256": "f59afcdcd8c3034647a9a26e7742507c0f2e0e00d76dc263eff8d34eaf89c7b3",
+  "finalSourceBytes": 381308,
+  "gitIntegration": "Pending Oracle recovery; exact previous composition is already staged on ea9, R2 is not yet in its index.",
+  "execution": {
+    "compiler": 0,
+    "native": 0,
+    "OCR": 0
+  },
+  "atUTC": "2026-11-28T23:12:25.263062+00:00"
+}

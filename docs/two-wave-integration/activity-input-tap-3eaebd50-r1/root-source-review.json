@@ -1,0 +1,34 @@
+{
+  "status": "ROOT_REVIEWED_BOUNDED_ACTIVITY_FIXTURE_AND_UI_SETUP",
+  "base": "3eaebd50ba5cb52976c96c4313910c40e8fcaa89",
+  "candidateManifestSHA256": "1db9d24e78b2b0e8ee33c5cb66870f432871e89de4a77dca57452e73b92d2248",
+  "verifiedPayloads": 12,
+  "onlyPaths": [
+    "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+    "Fixtures/LiveActivityLifecycle/expo/App.tsx"
+  ],
+  "wholeUIInverse": true,
+  "wholeFixtureFourRegionInverse": true,
+  "currentGitInputsMatch": true,
+  "originalUUIDValidatorAndAllOperationsRetained": true,
+  "original52TestBodiesAndOriginalTimingUnchangedByInverse": true,
+  "addedGuard": "one actual native field value equals the original fresh UUID before the single unchanged Prepare",
+  "keyboardPolicyEvidence": "Retained current RN ScrollView default never consumes first focused-input outside tap; handled permits actual child handler",
+  "textInputChangeQualification": "Removes controlled JS-to-native echo; not proof of historical lost-character causality",
+  "nativeCalls": 0,
+  "newWaitOrRetry": false,
+  "actualCIOrCompilerRun": false,
+  "sourceRows": [
+    {
+      "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+      "beforeSHA256": "451bd15eaf3b40ee8e55a3fd59855c8eaff9a1ecde40bcf4a37ddfce822c91fc",
+      "afterSHA256": "3b88d9158f913ed5a494b2962b45afe517d2b7521cd8a0fc5a3ea2456a8691da"
+    },
+    {
+      "path": "Fixtures/LiveActivityLifecycle/expo/App.tsx",
+      "beforeSHA256": "a6f1bd6e9255262fea6f2c9b7d0dedd477969750efc44beba3c4db96d4acd74e",
+      "afterSHA256": "f7fa985e93b4cd10c5c1911518028228c36c01b32cf2c598bd7587af3a42ea47"
+    }
+  ],
+  "atUTC": "2026-11-28T22:25:13.818367+00:00"
+}

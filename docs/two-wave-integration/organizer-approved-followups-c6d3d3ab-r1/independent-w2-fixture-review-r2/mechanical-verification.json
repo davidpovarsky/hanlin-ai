@@ -1,0 +1,147 @@
+{
+  "recordedAt": "2026-11-28T21:45:42.774518+00:00",
+  "kind": "Independent static source/hash/patch verification; no test, producer, or generator execution",
+  "sourceRows": [
+    {
+      "path": "Scripts/CI/original-source-fixtures.xcfilelist",
+      "beforeBytes": 1964,
+      "beforeSHA256": "9e86e0a86ac80ef640af50991022b78f75e94027eb05f7e82b55eae864b2e2b5",
+      "afterBytes": 2170,
+      "afterSHA256": "a40b916f6860159b4ea04e6e18b6c6843388beb8f191e3a386118cf965c0461a",
+      "forwardExact": true,
+      "wholeFileInverseExact": true
+    },
+    {
+      "path": "Scripts/CI/affected-validation-map.json",
+      "beforeBytes": 82839,
+      "beforeSHA256": "b809e517b3d38244dbbca517e3c9fe17253fc26e7b4443e37676c0df9a3cc3ad",
+      "afterBytes": 83045,
+      "afterSHA256": "fd0da42cc3a6bb2dc3634ea204c59c1b2de5af415d9ec7087156ea915b4c6431",
+      "forwardExact": true,
+      "wholeFileInverseExact": true
+    },
+    {
+      "path": "Scripts/CI/Tests/test_original_source_fixtures.py",
+      "beforeBytes": 9869,
+      "beforeSHA256": "11b4eb48d1d6f30f3dcc0fe832a9b1e91289bc1e8e354df5c2997d88971f95c6",
+      "afterBytes": 10431,
+      "afterSHA256": "941fc9046e3b0f7bdfd8a7585b52a06d8ce2cfa288fe3f8a9077384e157f1f3c",
+      "forwardExact": true,
+      "wholeFileInverseExact": true
+    },
+    {
+      "path": "Scripts/CI/Tests/test_affected_validation.py",
+      "beforeBytes": 96521,
+      "beforeSHA256": "6e369ebd5b6525166be448962f39807b91702865213295f17ae54ae2dc2925d9",
+      "afterBytes": 96735,
+      "afterSHA256": "c1e8a5226230fe985ca33557e9ce8f4dd24afb2c14adc3b67bee9b8f024efd59",
+      "forwardExact": true,
+      "wholeFileInverseExact": true
+    },
+    {
+      "path": "AI_HLY.xcodeproj/project.pbxproj",
+      "beforeBytes": 272874,
+      "beforeSHA256": "16d57d2ba64e9b39b3a7fdf2536a823d6f59055d2222517a8dab49f73560fcc9",
+      "afterBytes": 273246,
+      "afterSHA256": "d1545319d516eadd1898c53590c7412d3335097ba65c81354efaa478bfc2e1d8",
+      "forwardExact": true,
+      "wholeFileInverseExact": true
+    }
+  ],
+  "priorThreeCandidateFilesUnchanged": {
+    "AI_HLYTests/HanlinOrganizerDockParityTests.swift": "a6f92485c8a196cea7fd6d2f65bc2f127d9f6603a2b2a4cc84a9a757cc0d056e",
+    "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_TRANSITION_b8fbe35c.json": "b47472c935494d4ffb756fed153f4ce14a7de27264ba50a6c4066bba1be53c3a",
+    "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_TRANSITION_8afb193e.json": "3091c78bfc4f6868a4bdb59d9e7846dc759e86398d4f9e64da116f2506ddd7c6"
+  },
+  "candidatePathCount": 8,
+  "wholeFivePathForwardAndInverseExact": true,
+  "fixtureInputsBeforeAfter": [
+    24,
+    26
+  ],
+  "bundleFileCountFromUnchangedProducer": [
+    25,
+    27
+  ],
+  "allOriginalInputsInOriginalOrder": true,
+  "onlyTwoPBXOutputLinesAdded": true,
+  "onlyTwoExactOrganizerPatternsAdded": true,
+  "pythonMethods": [
+    {
+      "path": "Scripts/CI/Tests/test_original_source_fixtures.py",
+      "originalMethods": 10,
+      "candidateMethods": 10,
+      "changedExistingMethods": [
+        "test_declared_inputs_cover_the_original_contract_and_final12",
+        "test_rebuild_copies_changed_source_without_regenerating_the_expectation",
+        "test_sandbox_outputs_cover_the_actual_copied_tree_with_sandboxing_enabled"
+      ],
+      "wholeModuleASTInverseExact": true,
+      "unchangedMethods": 7
+    },
+    {
+      "path": "Scripts/CI/Tests/test_affected_validation.py",
+      "originalMethods": 115,
+      "candidateMethods": 115,
+      "changedExistingMethods": [
+        "test_original_source_amendment_routes_to_the_native_preservation_guard"
+      ],
+      "wholeModuleASTInverseExact": true,
+      "unchangedMethods": 114
+    }
+  ],
+  "all125PythonMethodIdentitiesPreserved": true,
+  "actualGitOriginalsAtPAndC6dEqual": true,
+  "actualStagedEightFilesEqualLocalCandidate": true,
+  "actualApprovedAPIManagerBlobChainMatchesLiteralTuples": true,
+  "canonicalProducerGeneratorAndDependenciesUnchanged": true,
+  "candidateInputs": [
+    {
+      "path": "/workspace/scratch/d49eec8920ef/organizer-approved-followups-r1/candidate/AI_HLY.xcodeproj/project.pbxproj",
+      "bytes": 273246,
+      "sha256": "d1545319d516eadd1898c53590c7412d3335097ba65c81354efaa478bfc2e1d8"
+    },
+    {
+      "path": "/workspace/scratch/d49eec8920ef/organizer-approved-followups-r1/candidate/AI_HLYTests/HanlinOrganizerDockParityTests.swift",
+      "bytes": 110735,
+      "sha256": "a6f92485c8a196cea7fd6d2f65bc2f127d9f6603a2b2a4cc84a9a757cc0d056e"
+    },
+    {
+      "path": "/workspace/scratch/d49eec8920ef/organizer-approved-followups-r1/candidate/Scripts/CI/Tests/test_affected_validation.py",
+      "bytes": 96735,
+      "sha256": "c1e8a5226230fe985ca33557e9ce8f4dd24afb2c14adc3b67bee9b8f024efd59"
+    },
+    {
+      "path": "/workspace/scratch/d49eec8920ef/organizer-approved-followups-r1/candidate/Scripts/CI/Tests/test_original_source_fixtures.py",
+      "bytes": 10431,
+      "sha256": "941fc9046e3b0f7bdfd8a7585b52a06d8ce2cfa288fe3f8a9077384e157f1f3c"
+    },
+    {
+      "path": "/workspace/scratch/d49eec8920ef/organizer-approved-followups-r1/candidate/Scripts/CI/affected-validation-map.json",
+      "bytes": 83045,
+      "sha256": "fd0da42cc3a6bb2dc3634ea204c59c1b2de5af415d9ec7087156ea915b4c6431"
+    },
+    {
+      "path": "/workspace/scratch/d49eec8920ef/organizer-approved-followups-r1/candidate/Scripts/CI/original-source-fixtures.xcfilelist",
+      "bytes": 2170,
+      "sha256": "a40b916f6860159b4ea04e6e18b6c6843388beb8f191e3a386118cf965c0461a"
+    },
+    {
+      "path": "/workspace/scratch/d49eec8920ef/organizer-approved-followups-r1/candidate/docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_TRANSITION_8afb193e.json",
+      "bytes": 1856,
+      "sha256": "3091c78bfc4f6868a4bdb59d9e7846dc759e86398d4f9e64da116f2506ddd7c6"
+    },
+    {
+      "path": "/workspace/scratch/d49eec8920ef/organizer-approved-followups-r1/candidate/docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_TRANSITION_b8fbe35c.json",
+      "bytes": 1576,
+      "sha256": "b47472c935494d4ffb756fed153f4ce14a7de27264ba50a6c4066bba1be53c3a"
+    }
+  ],
+  "patch": {
+    "path": "/workspace/scratch/d49eec8920ef/organizer-approved-followups-r1/fixture-supply.patch",
+    "bytes": 5961,
+    "sha256": "0f92a241bf35f638b2ca767bdf0100e4b391bff3112f162dea50c6d9419f105f"
+  },
+  "compilerTestsNativeGeneratorInvocations": 0,
+  "sourceEdits": 0
+}

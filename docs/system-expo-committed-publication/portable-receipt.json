@@ -1,0 +1,47 @@
+{
+  "result": "PASS",
+  "sourceBase": "e80fec2df24c7f6b034bd3cb5fe9e4773130aa0f",
+  "command": [
+    "runuser",
+    "-u",
+    "chatgpt-agent",
+    "--",
+    "python3",
+    "-m",
+    "unittest",
+    "test_share_translation_surface_observer",
+    "test_widget_action_surface_observer",
+    "-v"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-system-expo-publication-20261128/Scripts/ProductSplit/Tests",
+  "startedAt": "2026-11-28T19:24:45.357136+00:00",
+  "finishedAt": "2026-11-28T19:24:47.607792+00:00",
+  "seconds": 0.8450552960857749,
+  "exitCode": 0,
+  "controllerImposedTestTimeout": null,
+  "environmentOverride": null,
+  "invocations": 1,
+  "inputCount": 94,
+  "inputsUnchangedAcrossExecution": true,
+  "original32IdentitiesRetained": true,
+  "actualMethods": 34,
+  "passed": 34,
+  "headAfter": "e80fec2df24c7f6b034bd3cb5fe9e4773130aa0f",
+  "statusAfter": " M Scripts/ProductSplit/Tests/test_widget_action_surface_observer.py\n M Scripts/ProductSplit/observe_widget_action_surfaces.py\n",
+  "stdout": {
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-system-expo-committed-publication-e80fec2d/portable-r1/stdout.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-system-expo-committed-publication-e80fec2d/portable-r1/stderr.log",
+    "bytes": 7533,
+    "sha256": "3ffb369d71fec0e77c7f22eef2b9a8a5849fd67d4c603015bf46bdac19655db6"
+  },
+  "reconciliation": {
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-system-expo-committed-publication-e80fec2d/portable-r1/identity-reconciliation.json",
+    "bytes": 29320,
+    "sha256": "65686619160de3a5c8b9da86581f8fe5e8b9c87afc26a2c19fe63a0dc15e25d0"
+  },
+  "nativeRuns": 0
+}

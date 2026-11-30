@@ -1,0 +1,209 @@
+{
+  "schema": 1,
+  "status": "PROPOSED_NOT_AUTHORIZED_FOR_EXECUTION",
+  "owner": "/root/mac_build_resume",
+  "run": 46181239089,
+  "case": "testMiniAppsExtraLargeWidgetRetainsFamilyAndInstanceAcrossRotation",
+  "sourceOnlyCandidate": "family-preview-vision-b75b8d68-r2",
+  "candidateSHA256": "0594a0fcdafc9a3bd548aae0f9f3a9cf386738984f117af5aa783473003f3bf4",
+  "classifier": "Exact widgetFamilyImageTextObservation method bytes extracted from frozen candidate; include within a private @MainActor @main wrapper without changing that method body.",
+  "inputs": [
+    {
+      "captureIndex": 0,
+      "image": {
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-families-3e987a59-terminal-r1/selected-own-media-r1/families/artifact-selected-members/paired-product/paired-attachments/2FE6303E-1103-4685-882A-7DD0CF0F3286.png",
+        "sha256": "c248def73db54cfdf8d8ff5ed4ff5a7d66fc08315f05de1435bc81121fa11bd0",
+        "bytes": 1238731,
+        "pixels": [
+          1512,
+          2316
+        ],
+        "timestamp": 1795901028.207
+      },
+      "accessibility": {
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-families-3e987a59-terminal-r1/selected-own-media-r1/families/artifact-selected-members/paired-product/paired-attachments/B324C69D-4149-4C3D-9555-BD03A145E384.txt",
+        "sha256": "6be0d2535ae00dcf2ba3208b2d242e849ea4aaf0a4428110c5d47a8c9b2714df",
+        "bytes": 20403,
+        "timestamp": 1795901027.939,
+        "ownPID": 59840,
+        "actualPreviewRow": {
+          "line": 209,
+          "text": "                                          Button, 0x111993200, {{410.5, 555.0}, {120.0, 120.0}}, label: 'Hanlin MiniApps, Hanlin Script', value: Widget, Small"
+        },
+        "actualWindowRow": "    Window, 0x1116c4dc0, {{0.0, 0.0}, {756.0, 1158.0}}"
+      },
+      "nativeWindowPoints": [
+        0,
+        0,
+        756,
+        1158
+      ],
+      "previewPoints": [
+        410.5,
+        555,
+        120,
+        120
+      ],
+      "losslessCropPixels": [
+        821,
+        1110,
+        240,
+        240
+      ],
+      "derivedImageLimit": "A future crop is derived from this retained whole-screen PNG using the nearby own AX frame. It is not a retained original XCUIElement screenshot and cannot prove live screenshot/identity/timing behavior."
+    },
+    {
+      "captureIndex": 3,
+      "image": {
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-families-3e987a59-terminal-r1/selected-own-media-r1/families/artifact-selected-members/paired-product/paired-attachments/B2B38AA3-210E-492C-AD23-FE2EB1CFB50A.png",
+        "sha256": "730aac78e9861d447312b0be09f7d8d6bab0b33f7ce384ddd806b6355cf4ed54",
+        "bytes": 1244659,
+        "pixels": [
+          1512,
+          2316
+        ],
+        "timestamp": 1795901046.754
+      },
+      "accessibility": {
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-families-3e987a59-terminal-r1/selected-own-media-r1/families/artifact-selected-members/paired-product/paired-attachments/C0BE02AE-5208-4ED9-8259-FDB0F6FD3F76.txt",
+        "sha256": "80c635d6ffeddaa911a654df1a69a457dfe2cd69f79e292a09c304074fa79712",
+        "bytes": 26156,
+        "timestamp": 1795901046.53,
+        "ownPID": 59840,
+        "actualPreviewRow": {
+          "line": 276,
+          "text": "                                          Button, 0x1130ba800, {{238.0, 503.1}, {465.0, 223.9}}, label: 'Hanlin MiniApps, Hanlin Script', value: Widget"
+        },
+        "actualWindowRow": "    Window, 0x111ddb340, {{0.0, 0.0}, {756.0, 1158.0}}"
+      },
+      "nativeWindowPoints": [
+        0,
+        0,
+        756,
+        1158
+      ],
+      "previewPoints": [
+        238,
+        503.1,
+        465,
+        223.9
+      ],
+      "losslessCropPixels": [
+        476,
+        1006,
+        930,
+        448
+      ],
+      "derivedImageLimit": "A future crop is derived from this retained whole-screen PNG using the nearby own AX frame. It is not a retained original XCUIElement screenshot and cannot prove live screenshot/identity/timing behavior."
+    },
+    {
+      "captureIndex": 6,
+      "image": {
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-families-3e987a59-terminal-r1/selected-own-media-r1/families/artifact-selected-members/paired-product/paired-attachments/9DFE34C7-BA93-4890-A9C6-EC4A9452EA0A.png",
+        "sha256": "89cd7c5864e3e56d0d4940cc51b74cb342cbe9f4f9a2d898580b22c9dc00a77e",
+        "bytes": 1313689,
+        "pixels": [
+          1512,
+          2316
+        ],
+        "timestamp": 1795901058.707
+      },
+      "accessibility": {
+        "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-families-3e987a59-terminal-r1/selected-own-media-r1/families/artifact-selected-members/paired-product/paired-attachments/2A5A827D-01F6-491D-A193-8693839868F8.txt",
+        "sha256": "475c6b837ef4063a534b050ca874bbf18b2ba3d943cacdd826b8c023285bcb26",
+        "bytes": 26154,
+        "timestamp": 1795901058.467,
+        "ownPID": 59840,
+        "actualPreviewRow": {
+          "line": 276,
+          "text": "                                          Button, 0x1130bb340, {{353.5, 498.0}, {234.0, 234.0}}, label: 'Hanlin MiniApps, Expo MiniApp', value: Widget, Large"
+        },
+        "actualWindowRow": "    Window, 0x1133f03c0, {{0.0, 0.0}, {756.0, 1158.0}}"
+      },
+      "nativeWindowPoints": [
+        0,
+        0,
+        756,
+        1158
+      ],
+      "previewPoints": [
+        353.5,
+        498,
+        234,
+        234
+      ],
+      "losslessCropPixels": [
+        707,
+        996,
+        468,
+        468
+      ],
+      "derivedImageLimit": "A future crop is derived from this retained whole-screen PNG using the nearby own AX frame. It is not a retained original XCUIElement screenshot and cannot prove live screenshot/identity/timing behavior."
+    }
+  ],
+  "requestProfile": {
+    "revision": 3,
+    "recognitionLevel": "accurate",
+    "recognitionLanguages": [
+      "en-US"
+    ],
+    "automaticallyDetectsLanguage": false,
+    "usesLanguageCorrection": false,
+    "customWords": [],
+    "topCandidates": 1,
+    "minimumConfidence": 0.9,
+    "maximumPNGBytes": 16777216,
+    "maximumObservations": 128,
+    "maximumTextCharacters": 1024
+  },
+  "familyNames": [
+    "Small",
+    "Medium",
+    "Large",
+    "Extra Large",
+    "Extra Large Portrait",
+    "Circular",
+    "Rectangular",
+    "Inline"
+  ],
+  "invocations": [
+    {
+      "id": "actual-xl-name",
+      "cropIndex": 3,
+      "requested": "Extra Large",
+      "expected": true
+    },
+    {
+      "id": "actual-xl-is-not-large",
+      "cropIndex": 3,
+      "requested": "Large",
+      "expected": false
+    },
+    {
+      "id": "actual-small-generic-image",
+      "cropIndex": 0,
+      "requested": "Extra Large",
+      "expected": false
+    },
+    {
+      "id": "actual-expo-kind-image",
+      "cropIndex": 6,
+      "requested": "Extra Large",
+      "expected": false
+    }
+  ],
+  "scope": [
+    "Three existing own PNGs and their three AX files only; no new Simulator or artifact acquisition.",
+    "Verify exact source hashes/size, PNG dimensions, actual own window+preview frame rows, finite crop bounds and original timestamps before deriving three crop files.",
+    "Derive unscaled/unpainted lossless crops; retain original PNG bytes/hash and derived crop bytes/hash plus exact pixel coordinates. Inspect the positive crop to confirm that its visible text is from the retained real preview; do not fabricate or edit pixels.",
+    "One original installed-toolchain command compiles the small driver; exactly four calls of the unchanged classifier as one offline process, with raw rows/errors/confidence and actual elapsed times retained. No repeated successful command.",
+    "Proposed separate outer caps:120s driver compilation and60s one offline process, owned process-group termination and source/input before/after hashes. Mac must freeze actual argv/toolchain/controller and Root must approve these new diagnostic bounds before execution.",
+    "Expected outputs are explicit proof questions, not predeclared actual results. Preserve any failure without changing threshold/aliases/images or retrying automatically."
+  ],
+  "limits": [
+    "Not authorized to execute by this proposal; root must approve the exact source/controller/admission.",
+    "This cannot prove future live element screenshot equivalence, provider uniqueness, absence of descendants, deadline behavior, Add Widget interaction, placement, rendering, rotation or native Families acceptance.",
+    "The page0 AX already has an explicit family and page6 has another widget kind; the UI fallback should not run for either. Their crops are negative recognition inputs only.",
+    "No production change, app build, whole52 typecheck, source-stage mutation, Mac SDK producer or Simulator action is proposed."
+  ]
+}

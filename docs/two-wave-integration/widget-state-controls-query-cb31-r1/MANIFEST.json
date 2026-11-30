@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "sourceCommit": "8d479571b9b37b8b71b200b87ec19ae3b07a30a6",
+  "sourceBase": "4d65907322b243bb96263a554ab0f19443224f38",
+  "payloadCount": 24,
+  "payloadBytes": 149269,
+  "payloads": [
+    {
+      "path": "README.md",
+      "bytes": 2336,
+      "sha256": "5902380b29f508c7be1efd0da674eab51a78a0e59b3b7f341ca55a6d5820e804"
+    },
+    {
+      "path": "case-timelines.json",
+      "bytes": 8880,
+      "sha256": "df1fa82a0939acadccd4334f08fc7b9d9a75c58bbcca260cbb4cb6c10e307cde"
+    },
+    {
+      "path": "excerpt-bindings.json",
+      "bytes": 4772,
+      "sha256": "55034d0f1b08315d50117710e189f16a2bcefe2d6b7e23b7626265e41530d72d"
+    },
+    {
+      "path": "excerpts/state-01.log",
+      "bytes": 1216,
+      "sha256": "3a5a986851fb59acffcb482b80e4616350db428ae1b7fc4d54d1d0ae205d9d63"
+    },
+    {
+      "path": "excerpts/state-02.log",
+      "bytes": 2091,
+      "sha256": "85131891f5d1aefbda6a4f08f0faf7dfe3710c0c8e50e82c9d0eee5cff4a8ed4"
+    },
+    {
+      "path": "excerpts/state-03.log",
+      "bytes": 1211,
+      "sha256": "cb48e7974cbf12fe42de4334b1f00dd08b1dd2d51cc3d06cfbb32a27e8ba94b3"
+    },
+    {
+      "path": "excerpts/state-04.log",
+      "bytes": 3839,
+      "sha256": "90b4ea7c20a41911ac4e95a9fec60ce34a3db91b9bd02db902e1f69fa5e4ffef"
+    },
+    {
+      "path": "excerpts/state-configured-ax.txt",
+      "bytes": 5543,
+      "sha256": "e5a47fc7a98eeb3eef5fbbada5bf851ac8f014039ad4afa67efbeb0ec3813601"
+    },
+    {
+      "path": "excerpts/state-own-runner-stack.txt",
+      "bytes": 21835,
+      "sha256": "a6db26c3da41951683b008f1fd094a81c2a3a65c768f4f3cdd5b23ef941c9738"
+    },
+    {
+      "path": "excerpts/voiceover-01.log",
+      "bytes": 1216,
+      "sha256": "0c0cce8b20be95158e4114f0c2cee4329021dfe5d15767d0d1be96662e2af375"
+    },
+    {
+      "path": "excerpts/voiceover-02.log",
+      "bytes": 2091,
+      "sha256": "1edc44058051d00a79c17e50845db4c651ac5227dbff1e540fcc63db92132fae"
+    },
+    {
+      "path": "excerpts/voiceover-03.log",
+      "bytes": 1034,
+      "sha256": "7f53531f39d3d600f6444854913177e839cfff96d30bb2cace1b1fddb7d67b3d"
+    },
+    {
+      "path": "excerpts/voiceover-04.log",
+      "bytes": 4349,
+      "sha256": "b87672cba25b5e26b08e82c090a44b0d9208ca18e7137576079c6a2d14f9f354"
+    },
+    {
+      "path": "excerpts/voiceover-configured-ax.txt",
+      "bytes": 5543,
+      "sha256": "62b20910f208e04437ecbecbd661da9e3ba580331679e6883179a826f08f396b"
+    },
+    {
+      "path": "excerpts/voiceover-own-runner-stack.txt",
+      "bytes": 3896,
+      "sha256": "7fffc6159b37fda6ba495b57139f0f9ba767693e6d74d19aeb5f1da77b6cd139"
+    },
+    {
+      "path": "original-proposal-manifest.json",
+      "bytes": 4402,
+      "sha256": "9a8e2996e11d7d9310bf6576becdac70a7f4a890b28f2951c8684ee304a80e52"
+    },
+    {
+      "path": "own-media-observations.json",
+      "bytes": 8904,
+      "sha256": "c0b7005ae7ab38d7951d108a2d4687c04de2bb17a36489ee3263c50dd9040ec9"
+    },
+    {
+      "path": "proposal-contract.json",
+      "bytes": 2163,
+      "sha256": "4257a60ebee734e3ee72041f56ce239bb85ab28f16f6a5efe9f3aff2944bb1c0"
+    },
+    {
+      "path": "retained-member-verification.json",
+      "bytes": 47195,
+      "sha256": "370c11141a6d1f4128c01bb9dde785423d7642507057f4a6026584c6308abf40"
+    },
+    {
+      "path": "root-source-review.json",
+      "bytes": 1609,
+      "sha256": "e9ca11e113ce3fe50b8ac147d299b6033e68d0e1f6d1c905524a14fc4245e02c"
+    },
+    {
+      "path": "source-and-proposal-binding.json",
+      "bytes": 6459,
+      "sha256": "edd8bac2d7e147e6eff01549a30381d2d88d50d87aa16cc5669d7a2d26ea6440"
+    },
+    {
+      "path": "source-preparation-qualification.json",
+      "bytes": 6329,
+      "sha256": "218f2def63b053c1f6a2d8e1b6b90d241f59697317f0dac6724c3f857ec44efd"
+    },
+    {
+      "path": "source-seal.json",
+      "bytes": 1108,
+      "sha256": "665e9e636782fb7cff798a9dcd005480e6e520a2ff53d7300c71fa46b095c71e"
+    },
+    {
+      "path": "source.patch.gz",
+      "bytes": 1248,
+      "sha256": "969cf63fb03f371d92ac071c5106ec6a12c2d554e1566a82ecda12160011618c"
+    }
+  ],
+  "testsCompilerNative": "NOT_RUN",
+  "originalNativeOutcomes": "State FAIL; VoiceOver FAIL, both cb31, immutable"
+}

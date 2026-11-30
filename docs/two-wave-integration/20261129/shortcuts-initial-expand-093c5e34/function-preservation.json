@@ -1,0 +1,1566 @@
+{
+  "scope": "All four-space class function definitions; nested local functions are not separately counted. Whole-file inverse is authoritative.",
+  "originalClassFunctions": 221,
+  "candidateClassFunctions": 222,
+  "originalTestMethods": 52,
+  "unchangedOriginalFunctions": 218,
+  "unchangedOriginalTests": 52,
+  "unchangedOtherOriginalFunctions": 166,
+  "changedOriginalHelpers": [
+    "runMiniAppShortcut",
+    "configureConcurrencyShortcut",
+    "createNativeListShortcut"
+  ],
+  "newHelpers": [
+    "expandInitialShortcutParameters"
+  ],
+  "rows": [
+    {
+      "name": "testMiniAppsSystemAppearanceControlsExposeRestorableNativeBaseline",
+      "originalSHA256": "f9875271035a6bb84aeca2eb8ee76c1ea2de54a48ddd58723f5d6fe74b190338",
+      "candidateSHA256": "f9875271035a6bb84aeca2eb8ee76c1ea2de54a48ddd58723f5d6fe74b190338",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "appearanceObserve",
+      "originalSHA256": "ce9383bbc54fc1bdb8ff4de7f0f1e821b314e5e4f8b844e28f568e78efce857a",
+      "candidateSHA256": "ce9383bbc54fc1bdb8ff4de7f0f1e821b314e5e4f8b844e28f568e78efce857a",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "appearanceNodeJSON",
+      "originalSHA256": "76316ed1f3ee6a69d700848b920a13751952098c79970ef2fefe25784be31345",
+      "candidateSHA256": "76316ed1f3ee6a69d700848b920a13751952098c79970ef2fefe25784be31345",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "appearanceTapObservedControl",
+      "originalSHA256": "e8d39b26a7eb4a21f940562c4af6fafc043c6ef0ca0834b1ddc862a199568da9",
+      "candidateSHA256": "e8d39b26a7eb4a21f940562c4af6fafc043c6ef0ca0834b1ddc862a199568da9",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "appearanceReadableFields",
+      "originalSHA256": "c60725c9aaf09704de2fd2cc4d714ff354810683a99d9b7796c514e370f4ed85",
+      "candidateSHA256": "c60725c9aaf09704de2fd2cc4d714ff354810683a99d9b7796c514e370f4ed85",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "appearanceHomeControls",
+      "originalSHA256": "5865a2010745b8122b30104f73c3d1118a143e60004d3b1daf37119994ea4f87",
+      "candidateSHA256": "5865a2010745b8122b30104f73c3d1118a143e60004d3b1daf37119994ea4f87",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "appearanceRestoreHome",
+      "originalSHA256": "96714fdad26f10f3fc286f9549f52e3ae8df1190edf348c2efa8d05ed6e1124d",
+      "candidateSHA256": "96714fdad26f10f3fc286f9549f52e3ae8df1190edf348c2efa8d05ed6e1124d",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "testExpoPlacedWidgetInvokesAllFiveRuntimes",
+      "originalSHA256": "a339280b3adf81a7e8ddf9488bc8e4a4742780ce1e969d9543f5f6ce7b3704e7",
+      "candidateSHA256": "a339280b3adf81a7e8ddf9488bc8e4a4742780ce1e969d9543f5f6ce7b3704e7",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "testNativeScriptPlacedWidgetInvokesAllFiveRuntimes",
+      "originalSHA256": "f4543c25185b8c1ff3e6880d3f16f7824261867b17f3220285fc3fc3fba73419",
+      "candidateSHA256": "f4543c25185b8c1ff3e6880d3f16f7824261867b17f3220285fc3fc3fba73419",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "testExpoLiveActivityInvokesAllFiveRuntimes",
+      "originalSHA256": "56917a318c72c1d42bfc8e72129c38c8d0f1ce5817c1a2cbcf396cd6443ebc19",
+      "candidateSHA256": "56917a318c72c1d42bfc8e72129c38c8d0f1ce5817c1a2cbcf396cd6443ebc19",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "testNativeScriptLiveActivityInvokesAllFiveRuntimes",
+      "originalSHA256": "21fe9a429a32d06ffa4b52ebfd17995c4d8b93d9e69c07cb8d725c65eeba983c",
+      "candidateSHA256": "21fe9a429a32d06ffa4b52ebfd17995c4d8b93d9e69c07cb8d725c65eeba983c",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "testExpoShortcutInvokesAllFiveRuntimes",
+      "originalSHA256": "62b0dbb0973f5be3753db6442bde96103c2e9adb6257f450151c921c51483ee0",
+      "candidateSHA256": "62b0dbb0973f5be3753db6442bde96103c2e9adb6257f450151c921c51483ee0",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "testNativeScriptShortcutInvokesAllFiveRuntimes",
+      "originalSHA256": "c0c8edfde73e324a03c280649e591c84146e8b435c2d139771a6febbfb344edd",
+      "candidateSHA256": "c0c8edfde73e324a03c280649e591c84146e8b435c2d139771a6febbfb344edd",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "testExpoSystemShareInvokesAllFiveRuntimes",
+      "originalSHA256": "c171fa3e08db692c366ac04a6f1c0fd3572ead2a592ed23e6974eeb3225fc44f",
+      "candidateSHA256": "c171fa3e08db692c366ac04a6f1c0fd3572ead2a592ed23e6974eeb3225fc44f",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "testNativeScriptSystemShareInvokesAllFiveRuntimes",
+      "originalSHA256": "7b1cabe97334b330e355e93cee90d96eb7e510612a9c101905f492e782ed4a4b",
+      "candidateSHA256": "7b1cabe97334b330e355e93cee90d96eb7e510612a9c101905f492e782ed4a4b",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "testExpoSystemTranslationInvokesAllFiveRuntimes",
+      "originalSHA256": "f54186b5d29334c7fa6ec6ab27ec11809d47e04965b541dd1756e207db78edf6",
+      "candidateSHA256": "f54186b5d29334c7fa6ec6ab27ec11809d47e04965b541dd1756e207db78edf6",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "testNativeScriptSystemTranslationInvokesAllFiveRuntimes",
+      "originalSHA256": "da554aa0e83cf41d4802f97e39ba177aca3da3c4f087a53041c447f34e2dd96e",
+      "candidateSHA256": "da554aa0e83cf41d4802f97e39ba177aca3da3c4f087a53041c447f34e2dd96e",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "testExpoRunMiniAppActionSavedBackgroundReturnsTypedResult",
+      "originalSHA256": "8c37973631f1b592a10d0fb7cedc44c004cf693275ebce0dfca734cc196b93eb",
+      "candidateSHA256": "8c37973631f1b592a10d0fb7cedc44c004cf693275ebce0dfca734cc196b93eb",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "testNativeScriptRunMiniAppActionSavedBackgroundReturnsTypedResult",
+      "originalSHA256": "0b7b72bc06e0e38a17b93666220cbe3664b54f248804e8ec22ffffa675147ed3",
+      "candidateSHA256": "0b7b72bc06e0e38a17b93666220cbe3664b54f248804e8ec22ffffa675147ed3",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "testExpoRunMiniAppActionSavedForegroundReturnsTypedResult",
+      "originalSHA256": "0a92b592c0239fb99d6c81b35e804187c371b4c14890343c676f5a82c7604ec0",
+      "candidateSHA256": "0a92b592c0239fb99d6c81b35e804187c371b4c14890343c676f5a82c7604ec0",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "testNativeScriptRunMiniAppActionSavedForegroundReturnsTypedResult",
+      "originalSHA256": "8a0e1a4e05909cd7c4156de8095f0b945cc17e86608749787d452996c0d7e55e",
+      "candidateSHA256": "8a0e1a4e05909cd7c4156de8095f0b945cc17e86608749787d452996c0d7e55e",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "testMiniAppsPlacedWidgetRetainsLastGoodAfterRealFailureAndRecovers",
+      "originalSHA256": "f96d19bb7acd4763fadc2b13ee08072c7bd91611c28d07d851a89057e1fd408c",
+      "candidateSHA256": "f96d19bb7acd4763fadc2b13ee08072c7bd91611c28d07d851a89057e1fd408c",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "testMiniAppsPlacedWidgetToggleKeepsIndependentInstanceState",
+      "originalSHA256": "e0031002885a42dd7b9a4facf5f4898ddd0f9ec774987fa05ac33447ea665e8b",
+      "candidateSHA256": "e0031002885a42dd7b9a4facf5f4898ddd0f9ec774987fa05ac33447ea665e8b",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "testMiniAppsPlacedWidgetToggleVoiceOverAnnouncesAndSetsBothValues",
+      "originalSHA256": "4e707cc1f7d2cbb0dd9a3b0ba0b8759d846db8ad8eb9f02ada13bc5eb71df11f",
+      "candidateSHA256": "4e707cc1f7d2cbb0dd9a3b0ba0b8759d846db8ad8eb9f02ada13bc5eb71df11f",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "retainWidgetVoiceOverJSON",
+      "originalSHA256": "4269b3ccbbd34bc3084ff01c1bc6478f8e836f28f0564bb5ff16cdc6bd3f53e3",
+      "candidateSHA256": "4269b3ccbbd34bc3084ff01c1bc6478f8e836f28f0564bb5ff16cdc6bd3f53e3",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "setWidgetVoiceOver",
+      "originalSHA256": "92cf889eedfc0062a8496f9e90ab7cf964aa1bf43ca0c63cef104ba7b0e9f4f9",
+      "candidateSHA256": "92cf889eedfc0062a8496f9e90ab7cf964aa1bf43ca0c63cef104ba7b0e9f4f9",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "restoreWidgetVoiceOver",
+      "originalSHA256": "042be783b346378f05b359f28f03d3d9e2ba3b8a6f43d1bf3a70e7210f62ada0",
+      "candidateSHA256": "042be783b346378f05b359f28f03d3d9e2ba3b8a6f43d1bf3a70e7210f62ada0",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "widgetVoiceOverSpokenValue",
+      "originalSHA256": "f2fc821f24503b97c83af29e5d2cbe01abe91b3dc8295415f3522dfc191849b1",
+      "candidateSHA256": "f2fc821f24503b97c83af29e5d2cbe01abe91b3dc8295415f3522dfc191849b1",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "uniqueWidgetVoiceOverControls",
+      "originalSHA256": "3111f8aa36473ba30dccbb7cf2369f8341cdc2c3860e0ae1a0fb92abbfafae7f",
+      "candidateSHA256": "3111f8aa36473ba30dccbb7cf2369f8341cdc2c3860e0ae1a0fb92abbfafae7f",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "widgetVoiceOverSpeech",
+      "originalSHA256": "af692ec7607ff8fcc93d19772dfbd6eeba281df884ba7515a9b969bde3d6361a",
+      "candidateSHA256": "af692ec7607ff8fcc93d19772dfbd6eeba281df884ba7515a9b969bde3d6361a",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "performWidgetVoiceOverToggle",
+      "originalSHA256": "c6eb1ac213562fb2bcec02f0ca83d6d87f2f250817c0b7652529e201cd7ecccd",
+      "candidateSHA256": "c6eb1ac213562fb2bcec02f0ca83d6d87f2f250817c0b7652529e201cd7ecccd",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "testMiniAppsLargeWidgetComponentsTrackActualNativeState",
+      "originalSHA256": "df0933463913763b97aee37843a84b56a3c14b9bace39aca663820a6c53b45a7",
+      "candidateSHA256": "df0933463913763b97aee37843a84b56a3c14b9bace39aca663820a6c53b45a7",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "widgetComponentQuery",
+      "originalSHA256": "38416284c814a1270da284bf7cea305b7d5a35146bbb7ab865d6178f384c615d",
+      "candidateSHA256": "38416284c814a1270da284bf7cea305b7d5a35146bbb7ab865d6178f384c615d",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "widgetComponentPlacement",
+      "originalSHA256": "3a25eb635e14d8d93551f839d2ce7e120191354dc76210c23c127cd12244d04a",
+      "candidateSHA256": "3a25eb635e14d8d93551f839d2ce7e120191354dc76210c23c127cd12244d04a",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "widgetComponentAttributes",
+      "originalSHA256": "0db1e3bb01e527a91f4b26879af331d39ea8c59a724aaaea7b9c0d099ec1deb3",
+      "candidateSHA256": "0db1e3bb01e527a91f4b26879af331d39ea8c59a724aaaea7b9c0d099ec1deb3",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "widgetComponentsObservation",
+      "originalSHA256": "0ea53883e5a331fc83abfebca07740cceb487d28f8a03190be9771976d404530",
+      "candidateSHA256": "0ea53883e5a331fc83abfebca07740cceb487d28f8a03190be9771976d404530",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "confirmWidgetComponents",
+      "originalSHA256": "508699ba8b504849d4a2ad9822afd93250ab810d024835f2b9d6f87d3e9d084b",
+      "candidateSHA256": "508699ba8b504849d4a2ad9822afd93250ab810d024835f2b9d6f87d3e9d084b",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "captureWidgetComponents",
+      "originalSHA256": "d3d9efc2b7774770660b77964ceebc62231ecb6e7134271b7dd8f6205cffec21",
+      "candidateSHA256": "d3d9efc2b7774770660b77964ceebc62231ecb6e7134271b7dd8f6205cffec21",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "removeWidgetComponents",
+      "originalSHA256": "bc897322f2e93d978111f85d387a699b90e8e020a75bcb2660cdf65badf0131d",
+      "candidateSHA256": "bc897322f2e93d978111f85d387a699b90e8e020a75bcb2660cdf65badf0131d",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "importWidgetComponentsAndCreateInstance",
+      "originalSHA256": "b13c060975ce10bba5d801406f7128db29e4cf5e3065e77e4b01775ab921c364",
+      "candidateSHA256": "b13c060975ce10bba5d801406f7128db29e4cf5e3065e77e4b01775ab921c364",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "testMiniAppsMediumWidgetNativeControlsStayVisibleAcrossStateAndRotation",
+      "originalSHA256": "4de04d045cdd59041cd77c96b0ac58dda59bd00d08cbc95b3542cad8405153dd",
+      "candidateSHA256": "4de04d045cdd59041cd77c96b0ac58dda59bd00d08cbc95b3542cad8405153dd",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "widgetLayoutElements",
+      "originalSHA256": "7a3f5f38d131c70748e01b84c4d7ef4ddbecc36e24e839a511536b9da39532a6",
+      "candidateSHA256": "7a3f5f38d131c70748e01b84c4d7ef4ddbecc36e24e839a511536b9da39532a6",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "widgetLayoutControl",
+      "originalSHA256": "37733289422e5c3212fbd9c19e15d23166e33ae87c196d31819194c4138420d4",
+      "candidateSHA256": "37733289422e5c3212fbd9c19e15d23166e33ae87c196d31819194c4138420d4",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "widgetLayoutObservation",
+      "originalSHA256": "d3ae62ac6f21ae618782f6e13d17cd3f2eb1ec294bc6cf0ee0af38c6e95bc7ed",
+      "candidateSHA256": "d3ae62ac6f21ae618782f6e13d17cd3f2eb1ec294bc6cf0ee0af38c6e95bc7ed",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "confirmWidgetLayout",
+      "originalSHA256": "98e5260af7d56d68a17364fc9446c1f9a92db9a45b14de36417ca069d025f0e5",
+      "candidateSHA256": "98e5260af7d56d68a17364fc9446c1f9a92db9a45b14de36417ca069d025f0e5",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "captureWidgetLayout",
+      "originalSHA256": "765d1cca6fde1c08867a3635ea8ee7c456d18ca7b87e1de1c3f5b7bf503a18a8",
+      "candidateSHA256": "765d1cca6fde1c08867a3635ea8ee7c456d18ca7b87e1de1c3f5b7bf503a18a8",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "removeWidgetLayout",
+      "originalSHA256": "274b663043325974cbf4bfdc1d5d4e30e9268b2d011f1bc9b971720df3d10b90",
+      "candidateSHA256": "274b663043325974cbf4bfdc1d5d4e30e9268b2d011f1bc9b971720df3d10b90",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "testMiniAppsSmallWidgetRetainsFamilyAndInstanceAcrossRotation",
+      "originalSHA256": "38e40077370f6ae5bdd9c82d3a451b652bafb7e027b3414e80a7b3543d0b96c6",
+      "candidateSHA256": "38e40077370f6ae5bdd9c82d3a451b652bafb7e027b3414e80a7b3543d0b96c6",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "testMiniAppsMediumWidgetRetainsFamilyAndInstanceAcrossRotation",
+      "originalSHA256": "920d48acdd2bedbef2a0a4ff93d33b8a23851e4eb36b13983af5f3c9f889d95b",
+      "candidateSHA256": "920d48acdd2bedbef2a0a4ff93d33b8a23851e4eb36b13983af5f3c9f889d95b",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "testMiniAppsLargeWidgetRetainsFamilyAndInstanceAcrossRotation",
+      "originalSHA256": "1014d6f709d621a2c50fa2849bfc896929020ae5486e83f9bccef53824c777b0",
+      "candidateSHA256": "1014d6f709d621a2c50fa2849bfc896929020ae5486e83f9bccef53824c777b0",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "testMiniAppsExtraLargeWidgetRetainsFamilyAndInstanceAcrossRotation",
+      "originalSHA256": "aea9ef7b03459985c2627d9c6f23159850daf9278112be92708dd05d88303c09",
+      "candidateSHA256": "aea9ef7b03459985c2627d9c6f23159850daf9278112be92708dd05d88303c09",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "observeWidgetFamily",
+      "originalSHA256": "896a691582177a22996bd8c328a99e52e6c58e54ba216cb81d3e60de2d524931",
+      "candidateSHA256": "896a691582177a22996bd8c328a99e52e6c58e54ba216cb81d3e60de2d524931",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "prepareWidgetFamilyInitialOrientation",
+      "originalSHA256": "67d1e572c4d1a636e618b76bc429f3546228596a013ebacd30b8dcd1ba21de99",
+      "candidateSHA256": "67d1e572c4d1a636e618b76bc429f3546228596a013ebacd30b8dcd1ba21de99",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "widgetFamilyOrientationName",
+      "originalSHA256": "db5454ade12f6b24ec1586278abb049f5b4fdb708528ca0fbdca216e0af45f7b",
+      "candidateSHA256": "db5454ade12f6b24ec1586278abb049f5b4fdb708528ca0fbdca216e0af45f7b",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "widgetFamilyScreenMatches",
+      "originalSHA256": "c7434859a0a6a05671f4675baa6c5de6ab3d85553b4e65c0dd8d71bfccd0c250",
+      "candidateSHA256": "c7434859a0a6a05671f4675baa6c5de6ab3d85553b4e65c0dd8d71bfccd0c250",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "setWidgetFamilyOrientation",
+      "originalSHA256": "6526fe9cf9e3e738a62e2a239ed88ad2d709f180e220b09dd31cebb06d86cd1c",
+      "candidateSHA256": "6526fe9cf9e3e738a62e2a239ed88ad2d709f180e220b09dd31cebb06d86cd1c",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "widgetFamilyVisible",
+      "originalSHA256": "272107e09662da14b5b50bf754d67bf14dc4b586e9d5d9d7764762cc00610863",
+      "candidateSHA256": "272107e09662da14b5b50bf754d67bf14dc4b586e9d5d9d7764762cc00610863",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "widgetFamilyUnique",
+      "originalSHA256": "56d468693cce67a01bef1660cb08bed208f19d1c4f10879dfe24c8559f4ef6cd",
+      "candidateSHA256": "56d468693cce67a01bef1660cb08bed208f19d1c4f10879dfe24c8559f4ef6cd",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "widgetFamilyMarkerCount",
+      "originalSHA256": "4e1ce4497e88ad1f92cd59843efc332bcb91e07acae644f0613284e4bd9d4658",
+      "candidateSHA256": "4e1ce4497e88ad1f92cd59843efc332bcb91e07acae644f0613284e4bd9d4658",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "widgetFamilyContainer",
+      "originalSHA256": "894afd9ba7a98c260be7dd38f4192f6239ce6300a3525cb782f86b7866ba4591",
+      "candidateSHA256": "894afd9ba7a98c260be7dd38f4192f6239ce6300a3525cb782f86b7866ba4591",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "confirmWidgetFamily",
+      "originalSHA256": "c9435df7afaf77b8d827c37fa7def8ee65c3738415d26f5fb12ba05c704eae84",
+      "candidateSHA256": "c9435df7afaf77b8d827c37fa7def8ee65c3738415d26f5fb12ba05c704eae84",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "widgetFamilyObservation",
+      "originalSHA256": "886070e51c74eea649c03f5681a4c76552c11ac028f11396f7a07bcaa8cc98f9",
+      "candidateSHA256": "886070e51c74eea649c03f5681a4c76552c11ac028f11396f7a07bcaa8cc98f9",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "widgetHomeScreenIcon",
+      "originalSHA256": "c67e98014e09d13d72ca00edccd4e8539d4f07fb632d56a81945784442204eb0",
+      "candidateSHA256": "c67e98014e09d13d72ca00edccd4e8539d4f07fb632d56a81945784442204eb0",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "enterWidgetFamilyHomeScreenEditMode",
+      "originalSHA256": "7c74081ecfc95eb709c65904fc8fba6bf7dd3d937a0f8ded835baf876eddd494",
+      "candidateSHA256": "7c74081ecfc95eb709c65904fc8fba6bf7dd3d937a0f8ded835baf876eddd494",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "openWidgetFamilyGallery",
+      "originalSHA256": "0e05adc9c5524034e366287aebd2196551118c6890066cbc81e354fda8b18e71",
+      "candidateSHA256": "0e05adc9c5524034e366287aebd2196551118c6890066cbc81e354fda8b18e71",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "widgetFamilyImageTextObservation",
+      "originalSHA256": "473f2f2d21549afdb56aec49271c1f5324a340826b8ae86bf19b779fdc79900e",
+      "candidateSHA256": "473f2f2d21549afdb56aec49271c1f5324a340826b8ae86bf19b779fdc79900e",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "widgetFamilyPreviewTextObservation",
+      "originalSHA256": "2f954f78a3531757ea0ae02312c9f5a13acd261bd454fcbec87475eb750d1517",
+      "candidateSHA256": "2f954f78a3531757ea0ae02312c9f5a13acd261bd454fcbec87475eb750d1517",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "removeWidgetFamily",
+      "originalSHA256": "32ddd81bcd90097a827f988d074f1476ce4319a08e7d2c71f56e8a03f7fe3978",
+      "candidateSHA256": "32ddd81bcd90097a827f988d074f1476ce4319a08e7d2c71f56e8a03f7fe3978",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "widgetFamilyRestoration",
+      "originalSHA256": "535faf0d56bc41efa7609a0c17a936f463e0da6e0423fb74e2d09c86ef8918b3",
+      "candidateSHA256": "535faf0d56bc41efa7609a0c17a936f463e0da6e0423fb74e2d09c86ef8918b3",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "createSecondWidgetStateInstance",
+      "originalSHA256": "455261b30011c32fde697f053e511ac8301a46690e55f6e2f3b158572f74604a",
+      "candidateSHA256": "455261b30011c32fde697f053e511ac8301a46690e55f6e2f3b158572f74604a",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "widgetStateControls",
+      "originalSHA256": "00b4c8e1baa024e86932048a98a495cf5db710aa026c0a389f2082ba3d94138d",
+      "candidateSHA256": "00b4c8e1baa024e86932048a98a495cf5db710aa026c0a389f2082ba3d94138d",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "widgetStateFrame",
+      "originalSHA256": "918dffcf0807fbefe74aa6010dd296025fba39f9c6e5a0e7ea5eb3b1b044ab33",
+      "candidateSHA256": "918dffcf0807fbefe74aa6010dd296025fba39f9c6e5a0e7ea5eb3b1b044ab33",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "widgetStateObservations",
+      "originalSHA256": "b7c833758d5c38dc2fcf4c45ad897bcca36c7441e1e89aa764eb5bebe36de164",
+      "candidateSHA256": "b7c833758d5c38dc2fcf4c45ad897bcca36c7441e1e89aa764eb5bebe36de164",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "confirmWidgetStateConfiguration",
+      "originalSHA256": "b05589735605c575637aeb2dad66ccbb3a5789dcf5c83ec727cf56b642b45f99",
+      "candidateSHA256": "b05589735605c575637aeb2dad66ccbb3a5789dcf5c83ec727cf56b642b45f99",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "performWidgetStateAction",
+      "originalSHA256": "a5e29eebe1aba72cd4d8ea0d5df4c95b422fb6c416a71de1ddead0a0d6f55422",
+      "candidateSHA256": "a5e29eebe1aba72cd4d8ea0d5df4c95b422fb6c416a71de1ddead0a0d6f55422",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "widgetStateTimestamp",
+      "originalSHA256": "a61280df377fa679791167a6fc4ee63e9ae55c2f41f9bac8df60eee4129551bd",
+      "candidateSHA256": "a61280df377fa679791167a6fc4ee63e9ae55c2f41f9bac8df60eee4129551bd",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "importMatrixWidgetAndCreateInstance",
+      "originalSHA256": "a771bb16ec3522c480866aab273857384f6c05d74c699466c4d0ed426e818d47",
+      "candidateSHA256": "a771bb16ec3522c480866aab273857384f6c05d74c699466c4d0ed426e818d47",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "tapWidgetInstanceChooseButton",
+      "originalSHA256": "50cb7ac03791e5e1c6a268f801a29c0f4710a3cdd693ec57a59429c1034cbeae",
+      "candidateSHA256": "50cb7ac03791e5e1c6a268f801a29c0f4710a3cdd693ec57a59429c1034cbeae",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "placeMatrixWidget",
+      "originalSHA256": "4eb6d9cfc53eb3db196908d40323b0e6e88442c8e228e404ef57b5ed0f5a0c37",
+      "candidateSHA256": "4eb6d9cfc53eb3db196908d40323b0e6e88442c8e228e404ef57b5ed0f5a0c37",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "observe",
+      "originalSHA256": "c01bbe74bcd802478441c63e7c037a0da9aabaffcc8f19d04348c99138fad00e",
+      "candidateSHA256": "c01bbe74bcd802478441c63e7c037a0da9aabaffcc8f19d04348c99138fad00e",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "stateFields",
+      "originalSHA256": "2158be44e41ce9cf677bba2b260b54d5deddbe432f418a26ad311ae919870d90",
+      "candidateSHA256": "2158be44e41ce9cf677bba2b260b54d5deddbe432f418a26ad311ae919870d90",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "openInstalledFixture",
+      "originalSHA256": "73d283a6e9ae49b99378096924b28b655a334aef2fcfb4f466fe77473fa6d08f",
+      "candidateSHA256": "73d283a6e9ae49b99378096924b28b655a334aef2fcfb4f466fe77473fa6d08f",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "runPlacedWidget",
+      "originalSHA256": "c1b2f176daa1fe67ab7123713a7d4f92b96f29e5fa0e27677672414cf9d2d067",
+      "candidateSHA256": "c1b2f176daa1fe67ab7123713a7d4f92b96f29e5fa0e27677672414cf9d2d067",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "runLiveActivity",
+      "originalSHA256": "a31c89034a6fbce9a75a99615c8f9b68dca9508cb2626687dae477fe21b5afcc",
+      "candidateSHA256": "a31c89034a6fbce9a75a99615c8f9b68dca9508cb2626687dae477fe21b5afcc",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "createSystemShortcut",
+      "originalSHA256": "f2641bc4f19385c4a734f970525f70d1bd10a12e465bc8afdd495a5cf28f94c9",
+      "candidateSHA256": "f2641bc4f19385c4a734f970525f70d1bd10a12e465bc8afdd495a5cf28f94c9",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "shortcutActionSearchFields",
+      "originalSHA256": "a6322290f28dd61598624706a83f5e0cbef791fc4ed3a15f315247be082a503e",
+      "candidateSHA256": "a6322290f28dd61598624706a83f5e0cbef791fc4ed3a15f315247be082a503e",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "findShortcutActionSearch",
+      "originalSHA256": "a0ffde586eeba4eadac926606ade97b1fe23abdc500121ee9286616263478a84",
+      "candidateSHA256": "a0ffde586eeba4eadac926606ade97b1fe23abdc500121ee9286616263478a84",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "runShortcut",
+      "originalSHA256": "92d25f16f5a22821176a7b8043819930d4dd876227d310a3bd66479c5f8a2798",
+      "candidateSHA256": "92d25f16f5a22821176a7b8043819930d4dd876227d310a3bd66479c5f8a2798",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "tapShortcutActionEntity",
+      "originalSHA256": "4089c8862739492ffbbcc9080ef14432743fa5e443343a121190479dceabf618",
+      "candidateSHA256": "4089c8862739492ffbbcc9080ef14432743fa5e443343a121190479dceabf618",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "runMiniAppShortcut",
+      "originalSHA256": "0a5281c169bb5eb4dd6257a2ba4b0dad91a9a6dea3f944094c2bda26075577cd",
+      "candidateSHA256": "c38099e63262b8cd2cb8201f16eb0bed845c0c90d272f92a8c5488bbff573213",
+      "changed": true,
+      "isOriginalTest": false
+    },
+    {
+      "name": "tapRunMiniAppAction",
+      "originalSHA256": "274f2c2e4f99f94bb503abb1c917fd9383821a0c760c4fe803f30f0d8f31f8d0",
+      "candidateSHA256": "274f2c2e4f99f94bb503abb1c917fd9383821a0c760c4fe803f30f0d8f31f8d0",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "denyObservedShortcutsContactsSuggestion",
+      "originalSHA256": "db6c1bed1eb69980fa9dac388a6db8796a224bc689720b3e54fcfc2fee4f89fa",
+      "candidateSHA256": "db6c1bed1eb69980fa9dac388a6db8796a224bc689720b3e54fcfc2fee4f89fa",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "tapRunScriptAction",
+      "originalSHA256": "928a5bcaa4eaa01b96d2a31b3d384b25fe67e846f16d25845488d72f34f48fdc",
+      "candidateSHA256": "928a5bcaa4eaa01b96d2a31b3d384b25fe67e846f16d25845488d72f34f48fdc",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "shortcutModeSwitch",
+      "originalSHA256": "550998b20302598456cf4f972e8114f86854a0eed0d1746d37b22f11be6a9b78",
+      "candidateSHA256": "550998b20302598456cf4f972e8114f86854a0eed0d1746d37b22f11be6a9b78",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "observedSwitchValue",
+      "originalSHA256": "0bdd28008f5a2e5c0f8484350d0c422da8804ce7f64543d2d13827f1b6b9170a",
+      "candidateSHA256": "0bdd28008f5a2e5c0f8484350d0c422da8804ce7f64543d2d13827f1b6b9170a",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "addShortcutAction",
+      "originalSHA256": "df8046a44e9ff6cdbabc40ef4b6292ac3f704fa68572f638732ebed2725b610b",
+      "candidateSHA256": "df8046a44e9ff6cdbabc40ef4b6292ac3f704fa68572f638732ebed2725b610b",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "renameShortcut",
+      "originalSHA256": "d7b110cde6eae4c87617a26c84ef036590b3baf82b76b44165143483b7624208",
+      "candidateSHA256": "d7b110cde6eae4c87617a26c84ef036590b3baf82b76b44165143483b7624208",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "shortcutCompletion",
+      "originalSHA256": "a6b00b89a23b76bdd9838dffc2312c2810b42a64f45fdfca8f5d0fd0e7005216",
+      "candidateSHA256": "a6b00b89a23b76bdd9838dffc2312c2810b42a64f45fdfca8f5d0fd0e7005216",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "equalTypedJSON",
+      "originalSHA256": "5a91bdb3c2e81ad690e95e15e907a7e707b0b1f88302ed5246f1a3fe41f4dc62",
+      "candidateSHA256": "5a91bdb3c2e81ad690e95e15e907a7e707b0b1f88302ed5246f1a3fe41f4dc62",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "verifyChainedShortcutResult",
+      "originalSHA256": "9e0eaa32f22e347ac957d97fabc35cbd4071496d428ab3cfe931cf8fd0995503",
+      "candidateSHA256": "9e0eaa32f22e347ac957d97fabc35cbd4071496d428ab3cfe931cf8fd0995503",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "runShare",
+      "originalSHA256": "f95d022a6ab014bf355d4d9534b3d39ad2b302e9251b55d412f955b14824cfd8",
+      "candidateSHA256": "f95d022a6ab014bf355d4d9534b3d39ad2b302e9251b55d412f955b14824cfd8",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "runTranslation",
+      "originalSHA256": "5ee84eaf55024c92b72ac47698676901b29d2c43e5aa79f1477a52f22e0f72ec",
+      "candidateSHA256": "5ee84eaf55024c92b72ac47698676901b29d2c43e5aa79f1477a52f22e0f72ec",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "fillShortcutParameter",
+      "originalSHA256": "45225d625547fa052a2fa698806fc6391e593c381bf103d5f1b437dc0a2f8a35",
+      "candidateSHA256": "45225d625547fa052a2fa698806fc6391e593c381bf103d5f1b437dc0a2f8a35",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "requireSystemApp",
+      "originalSHA256": "5bf58358fd60b13ce6b06c8b6ff5000ba9bd553f4a1f5e6291a7976e929f4c4d",
+      "candidateSHA256": "5bf58358fd60b13ce6b06c8b6ff5000ba9bd553f4a1f5e6291a7976e929f4c4d",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "block",
+      "originalSHA256": "83920bd48f90898166677a5da7051b6656f5dbabcefc6b2ffc4699a87e481515",
+      "candidateSHA256": "83920bd48f90898166677a5da7051b6656f5dbabcefc6b2ffc4699a87e481515",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "response",
+      "originalSHA256": "ca660f14493b5c7c7d46840a0b1ecc2d31d777aa556a96b3b685e8c215c82068",
+      "candidateSHA256": "ca660f14493b5c7c7d46840a0b1ecc2d31d777aa556a96b3b685e8c215c82068",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "checkpoint",
+      "originalSHA256": "5399aa1acba9fde634775dd9fd317f298ae8606e7aa7328e6442d052c475d0e2",
+      "candidateSHA256": "5399aa1acba9fde634775dd9fd317f298ae8606e7aa7328e6442d052c475d0e2",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "writeJSON",
+      "originalSHA256": "7b455bd2272a26f7b7bb38576cf9528d0a6615afd77792962c19e53214573737",
+      "candidateSHA256": "7b455bd2272a26f7b7bb38576cf9528d0a6615afd77792962c19e53214573737",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "capture",
+      "originalSHA256": "a22ed92c7e77c9246302b2f9380ed30a86e2a856f9902f17b7b3bdccbc1082e5",
+      "candidateSHA256": "a22ed92c7e77c9246302b2f9380ed30a86e2a856f9902f17b7b3bdccbc1082e5",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "firstButton",
+      "originalSHA256": "77ef7e3b0acb6a85e031d8bfe2e3579732885d125ed6a6f806694d6b7b8db70a",
+      "candidateSHA256": "77ef7e3b0acb6a85e031d8bfe2e3579732885d125ed6a6f806694d6b7b8db70a",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "reveal",
+      "originalSHA256": "01770f397a1b67e034d13fb7e12c4abda5d53394706c54642b976b67896ffa97",
+      "candidateSHA256": "01770f397a1b67e034d13fb7e12c4abda5d53394706c54642b976b67896ffa97",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "tap",
+      "originalSHA256": "717f3f2f071171c9b383c5bdaa41c59b0409506077ac4fa1dcf7dbf8fa3a0368",
+      "candidateSHA256": "717f3f2f071171c9b383c5bdaa41c59b0409506077ac4fa1dcf7dbf8fa3a0368",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "wait",
+      "originalSHA256": "513b2aaa65dbe0e114c7717904d0bed023bae1e9c47d53a988dd40c5ed9cf26a",
+      "candidateSHA256": "513b2aaa65dbe0e114c7717904d0bed023bae1e9c47d53a988dd40c5ed9cf26a",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "bounded",
+      "originalSHA256": "9b145e81643c66b7f85694f45aaea2c8dfee884779eeaade749eb69be4132a33",
+      "candidateSHA256": "9b145e81643c66b7f85694f45aaea2c8dfee884779eeaade749eb69be4132a33",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "require",
+      "originalSHA256": "f6d5f10b741361d53ababac7479d1c607326430d31f8d1c2bf4c63538ca5e53e",
+      "candidateSHA256": "f6d5f10b741361d53ababac7479d1c607326430d31f8d1c2bf4c63538ca5e53e",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "string",
+      "originalSHA256": "f25a860383f6ed4f639edbf3ab4d007d7eea2ea693b59b3540a2114d24a866b2",
+      "candidateSHA256": "f25a860383f6ed4f639edbf3ab4d007d7eea2ea693b59b3540a2114d24a866b2",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "jsonString",
+      "originalSHA256": "9f1d0df2ff878438b385933b8b85bb0a98c71d7fc9c5ee34d92e389c0c1fae66",
+      "candidateSHA256": "9f1d0df2ff878438b385933b8b85bb0a98c71d7fc9c5ee34d92e389c0c1fae66",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "timestamp",
+      "originalSHA256": "43ac32822e08492e17cbffb4c9a520d3407a85e5e6439b56b99a745b5e5f096b",
+      "candidateSHA256": "43ac32822e08492e17cbffb4c9a520d3407a85e5e6439b56b99a745b5e5f096b",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "testNativeScriptOwnerSurvivesThreeOverlappingBackgroundShortcutsInReverseOrder",
+      "originalSHA256": "cf4c5eda4c5d5d8cb2ebc343694aee8b2f671e9b5eb273fdb142b4f38ecf78e1",
+      "candidateSHA256": "cf4c5eda4c5d5d8cb2ebc343694aee8b2f671e9b5eb273fdb142b4f38ecf78e1",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "testNativeScriptOwnerSurvivesCancellingOneOfThreeOverlappingBackgroundShortcuts",
+      "originalSHA256": "852cf3dcfc3802ab9e912e19eb699a61a0de10df435f5e328ea696fb0e9b220a",
+      "candidateSHA256": "852cf3dcfc3802ab9e912e19eb699a61a0de10df435f5e328ea696fb0e9b220a",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "observeShortcutConcurrency",
+      "originalSHA256": "dfd738fefb08cd82ff495ce3366a319c11df29612cc789fb956d70311f0f0e68",
+      "candidateSHA256": "dfd738fefb08cd82ff495ce3366a319c11df29612cc789fb956d70311f0f0e68",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "configureConcurrencyShortcut",
+      "originalSHA256": "5666534e210683ed35a7c6001dd042fa48a22b983a12d12e38df3dab471ecc50",
+      "candidateSHA256": "0acbce8d6e24aec84421ee388da12e3447b8b0a45029da72a4926e1f6b683688",
+      "changed": true,
+      "isOriginalTest": false
+    },
+    {
+      "name": "concurrencyResponse",
+      "originalSHA256": "d3b4ffe571b4d9e0a7d28c925684a21d1e2c7dc60a29377ab5ffdef2a2c83620",
+      "candidateSHA256": "d3b4ffe571b4d9e0a7d28c925684a21d1e2c7dc60a29377ab5ffdef2a2c83620",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "observedConcurrencyPID",
+      "originalSHA256": "a6bbc544c08ad7fa1b234c91fbcb216a3a81fa07365aad0ecbff02c9da3706ad",
+      "candidateSHA256": "a6bbc544c08ad7fa1b234c91fbcb216a3a81fa07365aad0ecbff02c9da3706ad",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "concurrencyTimestamp",
+      "originalSHA256": "6ec1baadb10296186d9906dd2044b7d6a9b7737f1ba66a850917b2428ccf9ed7",
+      "candidateSHA256": "6ec1baadb10296186d9906dd2044b7d6a9b7737f1ba66a850917b2428ccf9ed7",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "testStudioExpoHelloWorldCopiesEditsBuildsInstallsAndRuns",
+      "originalSHA256": "f7104b90a733a3b9723a34b4088213fa1bf4085561ab1f33f1c2218a2cd1f8c6",
+      "candidateSHA256": "f7104b90a733a3b9723a34b4088213fa1bf4085561ab1f33f1c2218a2cd1f8c6",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "testStudioDepartureBudgetCopiesEditsBuildsInstallsAndRuns",
+      "originalSHA256": "a29e21877b36d8eded11fd2956a7778cc7f064c9abab66217ceac7df712c7bf7",
+      "candidateSHA256": "a29e21877b36d8eded11fd2956a7778cc7f064c9abab66217ceac7df712c7bf7",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "testStudioNativeScriptHelloWorldCopiesEditsBuildsInstallsAndRuns",
+      "originalSHA256": "8a8aed58c3d54d705df94cc5e5dbbcd038498109db8416738354dd5b7ed2b5db",
+      "candidateSHA256": "8a8aed58c3d54d705df94cc5e5dbbcd038498109db8416738354dd5b7ed2b5db",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "testStudioTableShareCopiesEditsBuildsInstallsAndRuns",
+      "originalSHA256": "418cbc11a471520730e55603f94ac3308a11184540bfceecf8fa7858949911aa",
+      "candidateSHA256": "418cbc11a471520730e55603f94ac3308a11184540bfceecf8fa7858949911aa",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "testStudioNativeImageDrawingCopiesEditsBuildsInstallsAndRuns",
+      "originalSHA256": "fc9327ff6de59bf2e8dfab177ba8e297d32f4f40b9c738fd58d4b7b18b31592d",
+      "candidateSHA256": "fc9327ff6de59bf2e8dfab177ba8e297d32f4f40b9c738fd58d4b7b18b31592d",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "observeStudioGallery",
+      "originalSHA256": "e5566df3fe666ccf97b4d147d85fe16678766e3fdb03e78e72b5eb8865f73f7d",
+      "candidateSHA256": "e5566df3fe666ccf97b4d147d85fe16678766e3fdb03e78e72b5eb8865f73f7d",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "openStudioGallery",
+      "originalSHA256": "b4e6359776f64b5b6d2d40d2c6744659647218c8a8752a112ffcc1307c5dba5d",
+      "candidateSHA256": "b4e6359776f64b5b6d2d40d2c6744659647218c8a8752a112ffcc1307c5dba5d",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "copyStudioExample",
+      "originalSHA256": "1554201b76f5a931532fbc27f2b311d1f6d56e6aa623f17067c2420d24466b13",
+      "candidateSHA256": "1554201b76f5a931532fbc27f2b311d1f6d56e6aa623f17067c2420d24466b13",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "selectStudioFile",
+      "originalSHA256": "24e4ccfdc29ddba1ee00e5d8965a8d0281827a3963093dc702737b7f8f35bb5c",
+      "candidateSHA256": "24e4ccfdc29ddba1ee00e5d8965a8d0281827a3963093dc702737b7f8f35bb5c",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "replaceStudioEditorText",
+      "originalSHA256": "5d1871ec51237e0d62b5f9a37f9c9f175a2706985564dcbe98c533e95c2be041",
+      "candidateSHA256": "5d1871ec51237e0d62b5f9a37f9c9f175a2706985564dcbe98c533e95c2be041",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "studioRuntimeText",
+      "originalSHA256": "222451516c3020e02f371f05f29d2c541824c7475ca2c18987e814b041c6a78f",
+      "candidateSHA256": "222451516c3020e02f371f05f29d2c541824c7475ca2c18987e814b041c6a78f",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "revealStudioRuntime",
+      "originalSHA256": "419ed97aae0f584f2d7461c23d80e7b203f0d596e45a12e23b646fb769ba12b9",
+      "candidateSHA256": "419ed97aae0f584f2d7461c23d80e7b203f0d596e45a12e23b646fb769ba12b9",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "observeStudioRuntime",
+      "originalSHA256": "52eb287c2cfe42dd5ad1f6d56ea56103569c25ad598024f491a03a6d8e38bd93",
+      "candidateSHA256": "52eb287c2cfe42dd5ad1f6d56ea56103569c25ad598024f491a03a6d8e38bd93",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "testStudioExpoCreatesMovesStylesAndReopensSource",
+      "originalSHA256": "ef91721d4b6fb6fd41140625bbdfd76619382cae5c17a08fb1e75a49a48a4ca9",
+      "candidateSHA256": "ef91721d4b6fb6fd41140625bbdfd76619382cae5c17a08fb1e75a49a48a4ca9",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "testStudioNativeScriptCreatesMovesStylesAndReopensSource",
+      "originalSHA256": "3d35491690630c15bfb6bb77df27c50e386b5e5a8c9bf5bac8574bea8728ca16",
+      "candidateSHA256": "3d35491690630c15bfb6bb77df27c50e386b5e5a8c9bf5bac8574bea8728ca16",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "testStudioOriginalTypeScriptHelpPreferencesAndLiveLogExport",
+      "originalSHA256": "ab5f1184cb61967e836acf763659b85f69ca6c04d817b19a54b4e06970d9eff5",
+      "candidateSHA256": "ab5f1184cb61967e836acf763659b85f69ca6c04d817b19a54b4e06970d9eff5",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "testStudioImportsActualFilesSourceAndReopensIndependentEdit",
+      "originalSHA256": "59a1a242f63fb2a0a57c14300f31d6936c737646ff67774b5677289deeb08632",
+      "candidateSHA256": "59a1a242f63fb2a0a57c14300f31d6936c737646ff67774b5677289deeb08632",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "testStudioTwoRealWindowsConflictReloadAndRecoverSeparateCopy",
+      "originalSHA256": "b9e5dbbf35d92468efc0d59606d33fba0ae9cbe36108bfde6c9e0e16d03f2032",
+      "candidateSHA256": "b9e5dbbf35d92468efc0d59606d33fba0ae9cbe36108bfde6c9e0e16d03f2032",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "observeStudioEditor",
+      "originalSHA256": "f1f637e195ba3bb7d83505c6b44ef30a988b2d87d42cb694d04c90c2211e4892",
+      "candidateSHA256": "f1f637e195ba3bb7d83505c6b44ef30a988b2d87d42cb694d04c90c2211e4892",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "studioEditorCheckpoint",
+      "originalSHA256": "872870855812964fd3b40e2d4d324c73ca393d52c65db19fa3330111b01fc0c0",
+      "candidateSHA256": "872870855812964fd3b40e2d4d324c73ca393d52c65db19fa3330111b01fc0c0",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "studioOpenLocalLibrary",
+      "originalSHA256": "b25ab1409d05322e40fcbd76e889a15f5a15ea4b0794bb02d6417eee03c8ebcd",
+      "candidateSHA256": "b25ab1409d05322e40fcbd76e889a15f5a15ea4b0794bb02d6417eee03c8ebcd",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "studioOpenProject",
+      "originalSHA256": "2404c0a881535d416a4bda8d912dabc1f02f4b62b59c2aa62fef3002fde41bcf",
+      "candidateSHA256": "2404c0a881535d416a4bda8d912dabc1f02f4b62b59c2aa62fef3002fde41bcf",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "studioOptions",
+      "originalSHA256": "b87715ae243a2e353358eecdf55c5198301a766f5335360afeb871e2662f5916",
+      "candidateSHA256": "b87715ae243a2e353358eecdf55c5198301a766f5335360afeb871e2662f5916",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "studioSave",
+      "originalSHA256": "005fb1f59b8a37b94b22f93331a8085381a9d602cda41dea01da952f25dbaad8",
+      "candidateSHA256": "005fb1f59b8a37b94b22f93331a8085381a9d602cda41dea01da952f25dbaad8",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "studioReplaceText",
+      "originalSHA256": "95045b04c27994a587479cc083d3beff00d97ff75f432e04a8134926057f3cd3",
+      "candidateSHA256": "95045b04c27994a587479cc083d3beff00d97ff75f432e04a8134926057f3cd3",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "studioPathAlert",
+      "originalSHA256": "7b709949c7e4e2bdd0471199bf5b2abffd811be2b6d789c09ea5fb24df178875",
+      "candidateSHA256": "7b709949c7e4e2bdd0471199bf5b2abffd811be2b6d789c09ea5fb24df178875",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "studioNewSource",
+      "originalSHA256": "a3622093576fcec95e43b2980d8a0dcbfbadb3cba2f92ac0b7475d856bda6527",
+      "candidateSHA256": "a3622093576fcec95e43b2980d8a0dcbfbadb3cba2f92ac0b7475d856bda6527",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "studioSource",
+      "originalSHA256": "f75376b580a7932b45a46ef0fd06062cb3eebe34add1a0d0969709c7685ab0b1",
+      "candidateSHA256": "f75376b580a7932b45a46ef0fd06062cb3eebe34add1a0d0969709c7685ab0b1",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "studioFilesCase",
+      "originalSHA256": "58ee897ad46568b7b813fbd224ba4723771d17ba90e1d408b6373f3c4a4138e4",
+      "candidateSHA256": "58ee897ad46568b7b813fbd224ba4723771d17ba90e1d408b6373f3c4a4138e4",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "studioProjectContext",
+      "originalSHA256": "0672b0fe4d6d2e3d97292f8a6a21b3f3610d9ffe953e9f5b88f8aa335e20d842",
+      "candidateSHA256": "0672b0fe4d6d2e3d97292f8a6a21b3f3610d9ffe953e9f5b88f8aa335e20d842",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "studioRestartAndOpen",
+      "originalSHA256": "b5bc4dd9528c74075641b8529452e58dcf0db6360e741283e6cd10cac6a7fdea",
+      "candidateSHA256": "b5bc4dd9528c74075641b8529452e58dcf0db6360e741283e6cd10cac6a7fdea",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "studioAssistanceCase",
+      "originalSHA256": "5a3089d3f2da6b436f199135ae540035db04c5007f12974c13ad3d0e0c77ff90",
+      "candidateSHA256": "5a3089d3f2da6b436f199135ae540035db04c5007f12974c13ad3d0e0c77ff90",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "studioObservedPID",
+      "originalSHA256": "2a0f010c9629704d83021c1d6dde64ad97761e0ed2b3c7b41401d3bd97b28afd",
+      "candidateSHA256": "2a0f010c9629704d83021c1d6dde64ad97761e0ed2b3c7b41401d3bd97b28afd",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "studioVisibleFilesControl",
+      "originalSHA256": "bae7ee0dd135cf403f85a49d5adf8b10859919e23b4fbfb4e09c8b2e535ee24c",
+      "candidateSHA256": "bae7ee0dd135cf403f85a49d5adf8b10859919e23b4fbfb4e09c8b2e535ee24c",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "studioTapFilesControl",
+      "originalSHA256": "b5fc487e036003d34d0cf41bbf3efe07fc0d154097b4a94da71290ecad1ea809",
+      "candidateSHA256": "b5fc487e036003d34d0cf41bbf3efe07fc0d154097b4a94da71290ecad1ea809",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "studioLocalFilesProvider",
+      "originalSHA256": "fb73394c4c1ac8aa6cbb6a78827f7db59ac91fc67f44aee3448fb19a4effaf9d",
+      "candidateSHA256": "fb73394c4c1ac8aa6cbb6a78827f7db59ac91fc67f44aee3448fb19a4effaf9d",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "studioImportFolder",
+      "originalSHA256": "c0b08e7415d78c0639f8f3a6b0a9004e84e3e071aa5be1821069f38b9dbda0df",
+      "candidateSHA256": "c0b08e7415d78c0639f8f3a6b0a9004e84e3e071aa5be1821069f38b9dbda0df",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "studioExportLog",
+      "originalSHA256": "1c2dc61804a91a33d9544736146ef98c8999b02986b7fecb785e3a3f0085ec03",
+      "candidateSHA256": "1c2dc61804a91a33d9544736146ef98c8999b02986b7fecb785e3a3f0085ec03",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "studioEnableWindowedApps",
+      "originalSHA256": "2b0a113ebfe8497112755bc0552af192a3e3c4c2da7f68bb79f63575bf6ac84d",
+      "candidateSHA256": "2b0a113ebfe8497112755bc0552af192a3e3c4c2da7f68bb79f63575bf6ac84d",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "studioEditorWindows",
+      "originalSHA256": "7d3929868e246a0c6f5fc43bb4ce42a01151deaf2dec8e892b33fb1badfffd6f",
+      "candidateSHA256": "7d3929868e246a0c6f5fc43bb4ce42a01151deaf2dec8e892b33fb1badfffd6f",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "studioOpenSecondWindow",
+      "originalSHA256": "4d7e028d5ae6fcfb0e01e7df8b622b0eb73625ff3def95c468af88dc392e247a",
+      "candidateSHA256": "4d7e028d5ae6fcfb0e01e7df8b622b0eb73625ff3def95c468af88dc392e247a",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "studioTile",
+      "originalSHA256": "a4f3addc4f5965971c3f1b1e1bfea3a8e19c1113ade542a6463d07e982c3c59d",
+      "candidateSHA256": "a4f3addc4f5965971c3f1b1e1bfea3a8e19c1113ade542a6463d07e982c3c59d",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "studioSelectFile",
+      "originalSHA256": "978b1b58c896918568318c8494a6ac6ba76615a1c1b566ce7e397f4997856d06",
+      "candidateSHA256": "978b1b58c896918568318c8494a6ac6ba76615a1c1b566ce7e397f4997856d06",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "studioWindow",
+      "originalSHA256": "7e2da3bf1d4c69756421b9b350e16f929b1b007d0f20e277817faf66e091e348",
+      "candidateSHA256": "7e2da3bf1d4c69756421b9b350e16f929b1b007d0f20e277817faf66e091e348",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "studioRecordWindows",
+      "originalSHA256": "f978321944b6572ed551196c29ffc7744f99c16b8e0a4ad4c6a9eeb07e95ee5a",
+      "candidateSHA256": "f978321944b6572ed551196c29ffc7744f99c16b8e0a4ad4c6a9eeb07e95ee5a",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "studioDismissConflictAlert",
+      "originalSHA256": "087b8fdd0f48b9caaf461f6b7a74554f5447f5be12bec4d323f97fbe93b4cdde",
+      "candidateSHA256": "087b8fdd0f48b9caaf461f6b7a74554f5447f5be12bec4d323f97fbe93b4cdde",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "studioConflictCase",
+      "originalSHA256": "f49073434a4a93a112486d2dbd54f559e11f44b8d4d10e396ddfdbcb38dfe256",
+      "candidateSHA256": "f49073434a4a93a112486d2dbd54f559e11f44b8d4d10e396ddfdbcb38dfe256",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "testExpoSavedLongRunningBackgroundActionReturnsAfterThreeHundredSeconds",
+      "originalSHA256": "29fde13f0097594b6b59498e8103fa14bc6a3afea36ee5154dae88071f94a026",
+      "candidateSHA256": "29fde13f0097594b6b59498e8103fa14bc6a3afea36ee5154dae88071f94a026",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "testNativeScriptSavedLongRunningBackgroundActionReturnsAfterThreeHundredSeconds",
+      "originalSHA256": "e65b6423ec82460271dce4cdd2a17e735980d625967e1726f97ce7950ee498db",
+      "candidateSHA256": "e65b6423ec82460271dce4cdd2a17e735980d625967e1726f97ce7950ee498db",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "testExpoSavedLongRunningBackgroundActionCancelsAfterThreeHundredSeconds",
+      "originalSHA256": "289eee597b3a0e2e85f78a332437e887e20ba299683623ee8224f75397442720",
+      "candidateSHA256": "289eee597b3a0e2e85f78a332437e887e20ba299683623ee8224f75397442720",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "testNativeScriptSavedLongRunningBackgroundActionCancelsAfterThreeHundredSeconds",
+      "originalSHA256": "ff952d668bae9aaa804e2853e7f005c771ab6c0e59a778a540c8873f878d0b84",
+      "candidateSHA256": "ff952d668bae9aaa804e2853e7f005c771ab6c0e59a778a540c8873f878d0b84",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "observeLongRunningShortcut",
+      "originalSHA256": "738075a054f4cd8a46ca02f9068bcf952fd124308aef5d8b86f278de4b30a00e",
+      "candidateSHA256": "738075a054f4cd8a46ca02f9068bcf952fd124308aef5d8b86f278de4b30a00e",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "openLongRunningFixture",
+      "originalSHA256": "b166326775dfaddc5f6cd32f66170d602d94d4acf1aa0992bddfcc57b8c603f1",
+      "candidateSHA256": "b166326775dfaddc5f6cd32f66170d602d94d4acf1aa0992bddfcc57b8c603f1",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "reopenLongRunningShortcut",
+      "originalSHA256": "75ec0fdcabc9de21fde2a48297a238d9cd24ea7dace9c76709a8bdcfa1b8c27f",
+      "candidateSHA256": "75ec0fdcabc9de21fde2a48297a238d9cd24ea7dace9c76709a8bdcfa1b8c27f",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "longRunningSystemProgress",
+      "originalSHA256": "343b3e0860fd71360a7187125e1e99dcf592ce1f6f544a94e62deada33fd5014",
+      "candidateSHA256": "343b3e0860fd71360a7187125e1e99dcf592ce1f6f544a94e62deada33fd5014",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "longRunningResponse",
+      "originalSHA256": "eca4ee957c344fbed897cf03855a460f21774fd4c0284cf343ab2bf93384a44b",
+      "candidateSHA256": "eca4ee957c344fbed897cf03855a460f21774fd4c0284cf343ab2bf93384a44b",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "longRunningChainedResult",
+      "originalSHA256": "e7ac3c7d23df5a27cf37d08e1452b35e373505744d2658e492874cebc04d033f",
+      "candidateSHA256": "e7ac3c7d23df5a27cf37d08e1452b35e373505744d2658e492874cebc04d033f",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "testNativeScriptSavedTextListReopensThenClearsToEmpty",
+      "originalSHA256": "83dec1b7b9404eebfec665b9bc5d8acf3af6453bac65640b7f971efe3d03ae90",
+      "candidateSHA256": "83dec1b7b9404eebfec665b9bc5d8acf3af6453bac65640b7f971efe3d03ae90",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "testNativeScriptSavedIntegerListReopensThenClearsToEmpty",
+      "originalSHA256": "5482966a2cc271d2651ac0ede5060eceae391eeb32d0b3d5bc94accb2cfc7cb0",
+      "candidateSHA256": "5482966a2cc271d2651ac0ede5060eceae391eeb32d0b3d5bc94accb2cfc7cb0",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "testNativeScriptSavedNumberListReopensThenClearsToEmpty",
+      "originalSHA256": "7676f94890a3167ec9388aa4ff4687d4f55e3c90a553a2aa39de6b21fdb8737f",
+      "candidateSHA256": "7676f94890a3167ec9388aa4ff4687d4f55e3c90a553a2aa39de6b21fdb8737f",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "testNativeScriptSavedBooleanListReopensThenClearsToEmpty",
+      "originalSHA256": "1a3c2a8590e21c834e3cbb4387ec5cc8208a363f2f3eb042b804155b896230f9",
+      "candidateSHA256": "1a3c2a8590e21c834e3cbb4387ec5cc8208a363f2f3eb042b804155b896230f9",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "testExpoSavedTextListReopensThenClearsToEmpty",
+      "originalSHA256": "c1af792a54b0202b5626e9366a4ad317c36c3e8a091cccbd60ab2792491a41f9",
+      "candidateSHA256": "c1af792a54b0202b5626e9366a4ad317c36c3e8a091cccbd60ab2792491a41f9",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "testExpoSavedIntegerListReopensThenClearsToEmpty",
+      "originalSHA256": "bdc163fca476101a9cc40d2350e8db11b47cb2bfa8ce8b224ec94faf5ab0689b",
+      "candidateSHA256": "bdc163fca476101a9cc40d2350e8db11b47cb2bfa8ce8b224ec94faf5ab0689b",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "testExpoSavedNumberListReopensThenClearsToEmpty",
+      "originalSHA256": "3e7d1ac748b6be16b6055c4abb408c2f52cfc407d4a5868630c4c67e2973a59a",
+      "candidateSHA256": "3e7d1ac748b6be16b6055c4abb408c2f52cfc407d4a5868630c4c67e2973a59a",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "testExpoSavedBooleanListReopensThenClearsToEmpty",
+      "originalSHA256": "f4fcb8151762428a876f2b8b883dc9be571a5e18cba01a634e4ec2870b5409ba",
+      "candidateSHA256": "f4fcb8151762428a876f2b8b883dc9be571a5e18cba01a634e4ec2870b5409ba",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "nativeListShortcut",
+      "originalSHA256": "7efc6f6cc1dc91d39b6b1356eebb7df73aad333bdb7f5dc7aebf7a66d6daefa7",
+      "candidateSHA256": "7efc6f6cc1dc91d39b6b1356eebb7df73aad333bdb7f5dc7aebf7a66d6daefa7",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "openNativeListFixture",
+      "originalSHA256": "0739053d2af5be8f973f40aac586333d0aea25b94fa560d8576b2690dd558681",
+      "candidateSHA256": "0739053d2af5be8f973f40aac586333d0aea25b94fa560d8576b2690dd558681",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "createNativeListShortcut",
+      "originalSHA256": "0599e45476bd63072af68fdca994644e70ba01f6d0ad83e95b92b52f034cc92d",
+      "candidateSHA256": "06fd5c15bd6323ef08368539d5afb995dc57f11061ec01380723200f2b1b855f",
+      "changed": true,
+      "isOriginalTest": false
+    },
+    {
+      "name": "nativeListEditor",
+      "originalSHA256": "0305d6322d461f086ab563fbd89674b7e725747f838e72cd52c94e758b03e7ce",
+      "candidateSHA256": "0305d6322d461f086ab563fbd89674b7e725747f838e72cd52c94e758b03e7ce",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "nativeListControls",
+      "originalSHA256": "9dbc04931479568777ea781919bb743cba600bb1738ee38b44f7472b9623a97d",
+      "candidateSHA256": "9dbc04931479568777ea781919bb743cba600bb1738ee38b44f7472b9623a97d",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "appendNativeListValues",
+      "originalSHA256": "9ecbc2d51e051e53c225fd4978924cd8a45812bae9c427c32a6f600869030135",
+      "candidateSHA256": "9ecbc2d51e051e53c225fd4978924cd8a45812bae9c427c32a6f600869030135",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "readNativeListRows",
+      "originalSHA256": "b8cebd65524f403af099caac6756a5a4026cc3f9672058d11511ab190dfb28d9",
+      "candidateSHA256": "b8cebd65524f403af099caac6756a5a4026cc3f9672058d11511ab190dfb28d9",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "clearNativeListRows",
+      "originalSHA256": "a532edec6bef5afd55f16524ddee960651013859ba5e003d5d84af5d16d31ddd",
+      "candidateSHA256": "a532edec6bef5afd55f16524ddee960651013859ba5e003d5d84af5d16d31ddd",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "closeNativeListEditor",
+      "originalSHA256": "8cfb905ba99eb775da8ba8b31fcc77e438063b2dfb7e1dc1e9806ee7b39a2baa",
+      "candidateSHA256": "8cfb905ba99eb775da8ba8b31fcc77e438063b2dfb7e1dc1e9806ee7b39a2baa",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "nativeListCompletion",
+      "originalSHA256": "25b6dfe73d8e310ed7943a38a8be7c0896bb6fad7019c485e5beba121be6ab87",
+      "candidateSHA256": "25b6dfe73d8e310ed7943a38a8be7c0896bb6fad7019c485e5beba121be6ab87",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "nativeListJSONEqual",
+      "originalSHA256": "154fff0e3170f57125719d7d401c83ec19e427ccc474ee1e3cd33907b3acd97a",
+      "candidateSHA256": "154fff0e3170f57125719d7d401c83ec19e427ccc474ee1e3cd33907b3acd97a",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "readNativeListShownResult",
+      "originalSHA256": "f6633ec428d5215785a8b21489e343c1265d58db89a3ee44c8d43a5f3131c534",
+      "candidateSHA256": "f6633ec428d5215785a8b21489e343c1265d58db89a3ee44c8d43a5f3131c534",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "testNativeScriptSavedJSONListSurvivesFiveToNineParameterAppUpgrade",
+      "originalSHA256": "cf60c7a88d622ea9999d5ec1d75be3cbf34e61a96f27863feb6dddd767f9285b",
+      "candidateSHA256": "cf60c7a88d622ea9999d5ec1d75be3cbf34e61a96f27863feb6dddd767f9285b",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "testExpoSavedJSONListSurvivesFiveToNineParameterAppUpgrade",
+      "originalSHA256": "3f0f3203b5d82ac93bdbcaa6148bd6c54c310a60ebe7bd4e4b3d7567858cbf8d",
+      "candidateSHA256": "3f0f3203b5d82ac93bdbcaa6148bd6c54c310a60ebe7bd4e4b3d7567858cbf8d",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "savedShortcutMigration",
+      "originalSHA256": "53aaeedcf3213a3eeb42cbd81530e6ec43801bce2c767e9b7c55bb2517cbdf5e",
+      "candidateSHA256": "53aaeedcf3213a3eeb42cbd81530e6ec43801bce2c767e9b7c55bb2517cbdf5e",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "createMigrationJSONShortcut",
+      "originalSHA256": "d59841b4c8089c738c199a2d42fb502fd09d144540f8353e6542fdaefaaadc77",
+      "candidateSHA256": "d59841b4c8089c738c199a2d42fb502fd09d144540f8353e6542fdaefaaadc77",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "migrationElementObservation",
+      "originalSHA256": "99dcdc2c668e7ce790c12dfe3ea5884521c23442782e38181a0357ae19eebffa",
+      "candidateSHA256": "99dcdc2c668e7ce790c12dfe3ea5884521c23442782e38181a0357ae19eebffa",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "reopenMigrationShortcut",
+      "originalSHA256": "d4bbf9c02fcede4021870593eaac03951ec8bac9a3cf4a730aabdc8ba7cba495",
+      "candidateSHA256": "d4bbf9c02fcede4021870593eaac03951ec8bac9a3cf4a730aabdc8ba7cba495",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "migrationNamedEditorElement",
+      "originalSHA256": "9fc5b81e66de74dd64e25239b870f130b955f4ce6786322da86d649217768252",
+      "candidateSHA256": "9fc5b81e66de74dd64e25239b870f130b955f4ce6786322da86d649217768252",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "readMigrationEditor",
+      "originalSHA256": "7e263cba75a1fb1b3c5271124dc4e53378310759c2e52e587c54c01b0a9cc29f",
+      "candidateSHA256": "7e263cba75a1fb1b3c5271124dc4e53378310759c2e52e587c54c01b0a9cc29f",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "testExpoLiveActivityLifecycleKeepsTwoActualIDsAndSystemViewsIndependent",
+      "originalSHA256": "154e83cc0ba2b75be0e9483d1b6127f0831e30e74adfe3919a14b0375d29d528",
+      "candidateSHA256": "154e83cc0ba2b75be0e9483d1b6127f0831e30e74adfe3919a14b0375d29d528",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "testNativeScriptLiveActivityLifecycleKeepsTwoActualIDsAndSystemViewsIndependent",
+      "originalSHA256": "2f753b5dca63e17c37836cbd8398590f360f55b4c24f8f51d3d00835939b5331",
+      "candidateSHA256": "2f753b5dca63e17c37836cbd8398590f360f55b4c24f8f51d3d00835939b5331",
+      "changed": false,
+      "isOriginalTest": true
+    },
+    {
+      "name": "observeLiveActivityLifecycle",
+      "originalSHA256": "7fd3ee7b5e7cde676f44f760868c3eadc033bb84350d43853b3cff02be3cb5e3",
+      "candidateSHA256": "7fd3ee7b5e7cde676f44f760868c3eadc033bb84350d43853b3cff02be3cb5e3",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "openLiveActivityLifecycleFixture",
+      "originalSHA256": "4b6bf2f34c7a9fdfc28c7e72ecf2eee42f0ef48e3af787dec6982f288aac9555",
+      "candidateSHA256": "4b6bf2f34c7a9fdfc28c7e72ecf2eee42f0ef48e3af787dec6982f288aac9555",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "activityLifecycleOperation",
+      "originalSHA256": "21948d778103bdbe7ec96e8bcf571dc1dc4ab4179781d774bf2942ef03ef707e",
+      "candidateSHA256": "21948d778103bdbe7ec96e8bcf571dc1dc4ab4179781d774bf2942ef03ef707e",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "activityLifecycleID",
+      "originalSHA256": "1c6f5631f77de8e3e05eed44f205f121e2a4feeca0b5a4bda2cc4067928bc073",
+      "candidateSHA256": "1c6f5631f77de8e3e05eed44f205f121e2a4feeca0b5a4bda2cc4067928bc073",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "activityLifecycleListUntilSettled",
+      "originalSHA256": "16e0b124abbdffd9e3bd4d41ada707346741335511f97ef254729e83c64c5b90",
+      "candidateSHA256": "16e0b124abbdffd9e3bd4d41ada707346741335511f97ef254729e83c64c5b90",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "activityLifecycleMarker",
+      "originalSHA256": "4be55bbf37c17c4e8685d2cec24afbb0a0a34586b285756ba93f1156fc15a7c5",
+      "candidateSHA256": "4be55bbf37c17c4e8685d2cec24afbb0a0a34586b285756ba93f1156fc15a7c5",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "activityLifecycleVisible",
+      "originalSHA256": "92c040c4a7894ee8c93bc19e776376edbcd24ceac99dda4aad2948a1b06d0f7e",
+      "candidateSHA256": "92c040c4a7894ee8c93bc19e776376edbcd24ceac99dda4aad2948a1b06d0f7e",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "activityLifecycleRegion",
+      "originalSHA256": "064f5860c7ea1dd5f9a6eec4e06a903d3a284ed6f0afe24ff9cdc4851903de9e",
+      "candidateSHA256": "064f5860c7ea1dd5f9a6eec4e06a903d3a284ed6f0afe24ff9cdc4851903de9e",
+      "changed": false,
+      "isOriginalTest": false
+    },
+    {
+      "name": "activityLifecycleSystemCapture",
+      "originalSHA256": "967f91aa76d04f62b5a6ddb3a03490e95c4bcce4b4fdf0360178092df544baee",
+      "candidateSHA256": "967f91aa76d04f62b5a6ddb3a03490e95c4bcce4b4fdf0360178092df544baee",
+      "changed": false,
+      "isOriginalTest": false
+    }
+  ]
+}

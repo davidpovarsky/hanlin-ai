@@ -1,0 +1,85 @@
+{
+  "status": "ORIGINAL_REACHABILITY_WRITER_AND_CHECK_PASS_SOURCE_DIFF_AWAITS_SEAL",
+  "base": "2b2495d56854956ce924a49cdd831bc11194611c",
+  "sourceWriterSHA256": "f322ad633f53ef50e5cd97f6812c0dbd9573f989df6e3f470ce8a8a055ade57b",
+  "commands": [
+    {
+      "label": "write",
+      "argv": [
+        "runuser",
+        "-u",
+        "chatgpt-agent",
+        "--",
+        "python3",
+        "Scripts/Audit/audit_miniapp_reachability.py"
+      ],
+      "cwd": "/mnt/development/projects/worktrees/hanlin-ci-1aef1ec1-20261128",
+      "startedAt": "2026-11-28T19:01:10.295896+00:00",
+      "seconds": 6.443180455826223,
+      "exit": 0,
+      "stdoutSHA256": "350a2abae49d9ad37ae1d680257ddfdf271665e8a370fdc5372b5f189ad80b79",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "controllerImposedTimeout": null
+    },
+    {
+      "label": "check",
+      "argv": [
+        "runuser",
+        "-u",
+        "chatgpt-agent",
+        "--",
+        "python3",
+        "Scripts/Audit/audit_miniapp_reachability.py",
+        "--check"
+      ],
+      "cwd": "/mnt/development/projects/worktrees/hanlin-ci-1aef1ec1-20261128",
+      "startedAt": "2026-11-28T19:01:16.740086+00:00",
+      "seconds": 5.162701508030295,
+      "exit": 0,
+      "stdoutSHA256": "231e3ea5da8cd01dfdc112d6cb7466ce2b2e6f38070dd193d6bbea0e17f7f39b",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "controllerImposedTimeout": null
+    }
+  ],
+  "changedPaths": [
+    "docs/miniapp-sdk/extension-reachability.json",
+    "docs/miniapp-sdk/extension-reachability.md"
+  ],
+  "files": [
+    {
+      "path": "docs/miniapp-sdk/extension-reachability.json",
+      "beforeSHA256": "509d8619a81f18a9159df127ee2d19c25c4869e88f4d3b7b85767791232ce571",
+      "afterSHA256": "4a38f385efe7110ab6e186369a830baad50c0e62c6b42d270a52bccba7e65ef7",
+      "beforeBytes": 213462,
+      "afterBytes": 213462
+    },
+    {
+      "path": "docs/miniapp-sdk/extension-reachability.md",
+      "beforeSHA256": "059bbabc5b6bb27d7c304c0f561488ea191606503cc6a91d07df197717b0c1e7",
+      "afterSHA256": "b290172feeba56711d635ebbc9341b989a75555f99028eba9299bdf007fc5d5b",
+      "beforeBytes": 37885,
+      "afterBytes": 37885
+    }
+  ],
+  "jsonDelta": [
+    {
+      "path": "/sourceCommit",
+      "before": "6b5a334522e4229919667ad505edf2f537334fdf",
+      "after": "2b2495d56854956ce924a49cdd831bc11194611c"
+    },
+    {
+      "path": "/sourceRefs/scriptWidgetActivityRenderer/line",
+      "before": 340,
+      "after": 386
+    },
+    {
+      "path": "/sourceRefs/scriptWidgetActivityRenderer/sha256",
+      "before": "facb857818b43586c678573f296c2770725f4efcbf4f6f663a11817dd70eecdc",
+      "after": "c598c2ea812576d57197478708db91e050be3fe15a4ba35137eabc712c47b350"
+    }
+  ],
+  "diffSHA256": "a065dd375ae5385e94ebb83c89ec763c910d6773c3360b6c1ccf9f1cda1767da",
+  "testsRun": 0,
+  "SDKOrHostStaging": 0,
+  "native": 0
+}

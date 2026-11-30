@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "retainedFirstSparseStopSHA256": "8900cd212d5909fbd8744ee24e199f2bbe9e18ccf30f5bf770d69bcda2ab7e84",
+  "secondStop": {
+    "hubRequestID": "hreq_a4375f33ad7447e6",
+    "kind": "MISSING_GIT_AUTHOR_IDENTITY",
+    "effect": "UI staged; commit did not occur.",
+    "resolution": "Read actual existing last3 author/committer identities; use same ChatGPT Agent <chatgpt-agent@local> per command, no global configuration."
+  },
+  "outage": {
+    "oracleAgentOffline": true,
+    "existingTailscaleAndPublicPinnedSSHTimedOut": true,
+    "sourceAfterRecovery": "Exact ea9 HEAD and sole staged UI300778 preserved.",
+    "recoveryReadHubCommand": "script_job_e7cbe41708fc4399bffd42c95a34b78d",
+    "noGitMutationDuringOutage": true
+  },
+  "metadataR2": "Explicit captured PID intervals added to nativeObservations summary; existing observedAt unchanged."
+}

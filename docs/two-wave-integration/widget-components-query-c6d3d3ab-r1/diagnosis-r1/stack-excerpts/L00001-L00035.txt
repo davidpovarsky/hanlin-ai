@@ -1,0 +1,35 @@
+Date/Time:        2026-11-28 20:22:48.150 +0000
+End time:         2026-11-28 20:22:53.149 +0000
+OS Version:       macOS 27.0.1 (Build 26A434)
+Architecture:     arm64e
+Report Version:   73
+Incident Identifier: 90621950-0298-489D-AE7B-8DA8884556D2
+
+Data Source:      Stackshots
+Shared Cache:     C284A291-B68B-3D0D-A1A0-3F866F87EFDC slid base address 0x19628c000 (System Primary)
+Shared Cache:     7898DD48-6D8C-339E-BCD3-1FE6FBA0B485 slid base address 0x198674000 (DriverKit)
+Shared Cache:     C284A291-B68B-3D0D-A1A0-3F866F87EFDC slid base address 0x18d348000
+Shared Cache:     C284A291-B68B-3D0D-A1A0-3F866F87EFDC slid base address 0x190ae4000
+Reason:           Requested by testmanagerd [33964] - XCTest Diagnostics
+
+Command:          AI_HLYUITests-Runner
+Path:             /Users/runner/Library/Developer/CoreSimulator/Devices/2A47F1DD-CE0D-4F3A-B025-D3B99EE8BFF1/data/Containers/Bundle/Application/0538393D-1573-45FE-A2B9-87609D34FEBC/AI_HLYUITests-Runner.app/AI_HLYUITests-Runner
+Identifier:       com.itorah.chavrusachat.uitests.xctrunner
+Version:          1.0 (1)
+Is First Party:   No
+Beta Identifier:  F3EFC284-2EF5-5076-AB03-3AC8BE510D65
+Architecture:     arm64
+Parent:           launchd_sim [65084]
+Responsible:      launchd_sim [65084]
+PID:              33977
+Time Since Fork:  440s
+
+Duration:         5.00s
+Steps:            312 (10ms sampling interval)
+
+Hardware model:   VirtualMac2,1
+Active cpus:      3
+Memory size:      7 GB
+HW page size:     16384
+VM page size:     16384
+Shared cache residency: 8.05% (540.75 MB / 6717.50 MB)

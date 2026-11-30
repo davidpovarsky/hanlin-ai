@@ -1,0 +1,33 @@
+{
+  "retrievedUTCDate": "2026-11-28",
+  "sources": [
+    {
+      "url": "https://developer.apple.com/documentation/UIKit/UIApplication/openDefaultApplicationsSettingsURLString",
+      "toolSource": "turn976220209search2",
+      "claim": "UIKit exposes the public String constant for default-app settings; Swift type declaration is nonisolated."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/updates/defaultapps?changes=_5",
+      "toolSource": "turn976220209search5",
+      "claim": "Apple explicitly describes this constant as opening the global Default Apps settings panel."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/xcuiautomation/xcuiapplication/open%28_%3A%29",
+      "toolSource": "turn976220209search7",
+      "claim": "XCUIApplication supports opening a URL in the application."
+    }
+  ],
+  "installedAuthority": {
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/public-default-app-settings-headers-r1/receipt.json",
+    "bytes": 5235,
+    "sha256": "0472ff44f0d1d89c7cf2b9adfa627fca0066ef1c4448fe96e7f17845bc937b95"
+  },
+  "installedAvailability": {
+    "constant": "iOS18.3",
+    "XCUIApplicationOpen": "iOS16.4",
+    "readSDK": "local Xcode27.0/iOSSimulator27.0",
+    "currentTarget": "iOS/iPadOS27.0",
+    "UIKitImportRequired": true
+  },
+  "scope": "Official semantics plus actual installed public header declarations; no new compilation or positive Settings navigation claim."
+}

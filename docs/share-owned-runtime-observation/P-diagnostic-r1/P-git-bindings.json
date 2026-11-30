@@ -1,0 +1,144 @@
+{
+  "allSameAsReviewed6b": true,
+  "checkout": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source",
+  "head": "4d65907322b243bb96263a554ab0f19443224f38",
+  "operation": "read-only actual P Git objects; no native/build/test/source mutation",
+  "rows": [
+    {
+      "blob": "2182b4d68b0149d140328fd7c3de03672768aff1",
+      "expected6bBlob": "2182b4d68b0149d140328fd7c3de03672768aff1",
+      "mode": "100644",
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "sameAsReviewed6b": true,
+      "sha256": "dadde747dfad34c4ac8efdd8199253624376146956204babe52d90701404b950",
+      "size": 187710
+    },
+    {
+      "blob": "4b0b182fb90acc7edda5a901f1d90487b84d2917",
+      "expected6bBlob": "4b0b182fb90acc7edda5a901f1d90487b84d2917",
+      "mode": "100644",
+      "path": "AI_HLY/Downstream/HostServices/Adapters/NativeScriptHostServicesAdapter.swift",
+      "sameAsReviewed6b": true,
+      "sha256": "7bfcf804f4795147ebe1c308bcff4b82fc92a926cfdddeb7a9d237c4577e1617",
+      "size": 26261
+    },
+    {
+      "blob": "4015c941094b1e94e25dd97e92a6d6324fc92c7b",
+      "expected6bBlob": "4015c941094b1e94e25dd97e92a6d6324fc92c7b",
+      "mode": "100644",
+      "path": "AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeBroker.swift",
+      "sameAsReviewed6b": true,
+      "sha256": "5f24ed0174ff4378b28ea8f32b14de8b99dc73cf348b00008e101fdfd670631b",
+      "size": 7912
+    },
+    {
+      "blob": "5c6246846baa20c4880d8467d7667106981d57c4",
+      "expected6bBlob": "5c6246846baa20c4880d8467d7667106981d57c4",
+      "mode": "100644",
+      "path": "AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeWireProtocol.swift",
+      "sameAsReviewed6b": true,
+      "sha256": "38ea9cf373f082c93701f58fa801bde577ed4d278134970e524877a2862bb515",
+      "size": 1555
+    },
+    {
+      "blob": "45a2ed81868b2611f7bdc9758009051cc0e1be0b",
+      "expected6bBlob": "45a2ed81868b2611f7bdc9758009051cc0e1be0b",
+      "mode": "100644",
+      "path": "AI_HLY/Downstream/HostServices/Capabilities/HanlinHostCapabilityAuthority.swift",
+      "sameAsReviewed6b": true,
+      "sha256": "6f372d9093da79833936db07e72b33a806f5ab43a59338c938f4424ec9ce70bf",
+      "size": 3782
+    },
+    {
+      "blob": "017b286e39546bbc4846bc07d817421f4293b490",
+      "expected6bBlob": "017b286e39546bbc4846bc07d817421f4293b490",
+      "mode": "100644",
+      "path": "AI_HLY/Downstream/HostServices/Capabilities/HanlinHostCapabilityMetadata.swift",
+      "sameAsReviewed6b": true,
+      "sha256": "6fa6b17b7c87ad31d37507c4137d25db4eb5c8ad7c3e450c85eb6d102111ed05",
+      "size": 5304
+    },
+    {
+      "blob": "33bf9e6bde4a9234c6d272e4352c2f7fd4f703cd",
+      "expected6bBlob": "33bf9e6bde4a9234c6d272e4352c2f7fd4f703cd",
+      "mode": "100644",
+      "path": "AI_HLY/Downstream/HostServices/Core/HanlinHostCallContext.swift",
+      "sameAsReviewed6b": true,
+      "sha256": "a221b4c516c1e3f717eeaca8b5dc8e3fb52a66294b161d12ae893902fdb20766",
+      "size": 5411
+    },
+    {
+      "blob": "21de4127eb60a183f5becbeef0f9e5a9db1bc057",
+      "expected6bBlob": "21de4127eb60a183f5becbeef0f9e5a9db1bc057",
+      "mode": "100644",
+      "path": "AI_HLY/Downstream/HostServices/Core/HanlinHostServicesBroker.swift",
+      "sameAsReviewed6b": true,
+      "sha256": "9cb0b9b8d21ec1207815320f373143a9b62880aa31be8f8977ebfd6f67c3f60a",
+      "size": 4576
+    },
+    {
+      "blob": "ece0099dac770de4cb307ca00a091e0500348fa8",
+      "expected6bBlob": "ece0099dac770de4cb307ca00a091e0500348fa8",
+      "mode": "100644",
+      "path": "AI_HLYTests/NativeScriptShareDeliveryTests.swift",
+      "sameAsReviewed6b": true,
+      "sha256": "50f7cfb15e8c7fde04b26840ca0aa6687c6bc34b53ff6a9565f53718db463519",
+      "size": 12246
+    },
+    {
+      "blob": "ab113355ec8b87b34bc07216806b08f005dc1c36",
+      "expected6bBlob": "ab113355ec8b87b34bc07216806b08f005dc1c36",
+      "mode": "100644",
+      "path": "AI_HLYTests/NativeScriptRuntimeWireTests.swift",
+      "sameAsReviewed6b": true,
+      "sha256": "c184923313576d396bbf3ee44759a42905145990011352383ca9935f134597db",
+      "size": 23501
+    },
+    {
+      "blob": "b14dd15437a8ed95e43df82bdec5a98f95a9f62b",
+      "expected6bBlob": "b14dd15437a8ed95e43df82bdec5a98f95a9f62b",
+      "mode": "100644",
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/HanlinNativeScriptSession.swift",
+      "sameAsReviewed6b": true,
+      "sha256": "669bf8cd0d83fd17e8c9b6a07fdb4723d8c506ba1f6c5c8466d7796c24681c76",
+      "size": 12281
+    },
+    {
+      "blob": "258b0aec5e0e792e76e5e90d1a405b0544dbfe5b",
+      "expected6bBlob": "258b0aec5e0e792e76e5e90d1a405b0544dbfe5b",
+      "mode": "100644",
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/HanlinNativeScriptCoreSupport.mm",
+      "sameAsReviewed6b": true,
+      "sha256": "84ccdc1560eb3798f4d0af5475b53992ed5e56456c4eb3151d9ea43ba12b9199",
+      "size": 20414
+    },
+    {
+      "blob": "7bbc804da241fe31d6e860eaedd064a192b97e49",
+      "expected6bBlob": "7bbc804da241fe31d6e860eaedd064a192b97e49",
+      "mode": "100644",
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/HanlinNativeServicesBridge.m",
+      "sameAsReviewed6b": true,
+      "sha256": "28909ea2c10145989c4605613f0ac6cc0185a5b34397bab70f8253291a004b3d",
+      "size": 35889
+    },
+    {
+      "blob": "efebef77bdc180a9506e28b99862ec5ba7641ca1",
+      "expected6bBlob": "efebef77bdc180a9506e28b99862ec5ba7641ca1",
+      "mode": "100644",
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs",
+      "sameAsReviewed6b": true,
+      "sha256": "39d17a945bfa173a7610b8a316e0552e232c4599018ef0813f651a5c8acecda8",
+      "size": 6621
+    },
+    {
+      "blob": "cbc40071262fe0eaf9c7bffde6afff8594e08d0d",
+      "expected6bBlob": "cbc40071262fe0eaf9c7bffde6afff8594e08d0d",
+      "mode": "100644",
+      "path": "Scripts/NativeScript/dependency-lock.json",
+      "sameAsReviewed6b": true,
+      "sha256": "8499976a4ea0a069ed654b09b597d8fabede4bbbfb62227451a68707b851e8e5",
+      "size": 1274
+    }
+  ],
+  "timestamp": "2026-11-28T21:19:01.085077+00:00"
+}

@@ -1,0 +1,137 @@
+{
+  "failedSource": "cb31dc2ad8c08569e32a1e8267974031763b5ef8",
+  "failedGitUI": {
+    "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+    "bytes": 340421,
+    "sha256": "2240aa2d736462ea66afa41c8e0b6ffb2d42875b096affd6743d4201ded94d8b"
+  },
+  "proposalBase": "4d65907322b243bb96263a554ab0f19443224f38",
+  "currentUI": {
+    "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+    "bytes": 364443,
+    "sha256": "86b9ec4b32766e691e3d43bc9e97234790efcbdf3f17fd4ca7db1f9da967706a"
+  },
+  "proposedUIBytes": 365253,
+  "proposedUISHA256": "56249308b733b0d01b055acd90fa3e74cc8f79f665bb70b725ee4fe92b71126b",
+  "appliedToAnyWorktree": false,
+  "changedFunction": "widgetStateControls",
+  "allOtherFunctionBodiesPreserved": 218,
+  "allExistingTestBodiesPreserved": 52,
+  "testNames": [
+    "testMiniAppsSystemAppearanceControlsExposeRestorableNativeBaseline",
+    "testExpoPlacedWidgetInvokesAllFiveRuntimes",
+    "testNativeScriptPlacedWidgetInvokesAllFiveRuntimes",
+    "testExpoLiveActivityInvokesAllFiveRuntimes",
+    "testNativeScriptLiveActivityInvokesAllFiveRuntimes",
+    "testExpoShortcutInvokesAllFiveRuntimes",
+    "testNativeScriptShortcutInvokesAllFiveRuntimes",
+    "testExpoSystemShareInvokesAllFiveRuntimes",
+    "testNativeScriptSystemShareInvokesAllFiveRuntimes",
+    "testExpoSystemTranslationInvokesAllFiveRuntimes",
+    "testNativeScriptSystemTranslationInvokesAllFiveRuntimes",
+    "testExpoRunMiniAppActionSavedBackgroundReturnsTypedResult",
+    "testNativeScriptRunMiniAppActionSavedBackgroundReturnsTypedResult",
+    "testExpoRunMiniAppActionSavedForegroundReturnsTypedResult",
+    "testNativeScriptRunMiniAppActionSavedForegroundReturnsTypedResult",
+    "testMiniAppsPlacedWidgetRetainsLastGoodAfterRealFailureAndRecovers",
+    "testMiniAppsPlacedWidgetToggleKeepsIndependentInstanceState",
+    "testMiniAppsPlacedWidgetToggleVoiceOverAnnouncesAndSetsBothValues",
+    "testMiniAppsLargeWidgetComponentsTrackActualNativeState",
+    "testMiniAppsMediumWidgetNativeControlsStayVisibleAcrossStateAndRotation",
+    "testMiniAppsSmallWidgetRetainsFamilyAndInstanceAcrossRotation",
+    "testMiniAppsMediumWidgetRetainsFamilyAndInstanceAcrossRotation",
+    "testMiniAppsLargeWidgetRetainsFamilyAndInstanceAcrossRotation",
+    "testMiniAppsExtraLargeWidgetRetainsFamilyAndInstanceAcrossRotation",
+    "testNativeScriptOwnerSurvivesThreeOverlappingBackgroundShortcutsInReverseOrder",
+    "testNativeScriptOwnerSurvivesCancellingOneOfThreeOverlappingBackgroundShortcuts",
+    "testStudioExpoHelloWorldCopiesEditsBuildsInstallsAndRuns",
+    "testStudioDepartureBudgetCopiesEditsBuildsInstallsAndRuns",
+    "testStudioNativeScriptHelloWorldCopiesEditsBuildsInstallsAndRuns",
+    "testStudioTableShareCopiesEditsBuildsInstallsAndRuns",
+    "testStudioNativeImageDrawingCopiesEditsBuildsInstallsAndRuns",
+    "testStudioExpoCreatesMovesStylesAndReopensSource",
+    "testStudioNativeScriptCreatesMovesStylesAndReopensSource",
+    "testStudioOriginalTypeScriptHelpPreferencesAndLiveLogExport",
+    "testStudioImportsActualFilesSourceAndReopensIndependentEdit",
+    "testStudioTwoRealWindowsConflictReloadAndRecoverSeparateCopy",
+    "testExpoSavedLongRunningBackgroundActionReturnsAfterThreeHundredSeconds",
+    "testNativeScriptSavedLongRunningBackgroundActionReturnsAfterThreeHundredSeconds",
+    "testExpoSavedLongRunningBackgroundActionCancelsAfterThreeHundredSeconds",
+    "testNativeScriptSavedLongRunningBackgroundActionCancelsAfterThreeHundredSeconds",
+    "testNativeScriptSavedTextListReopensThenClearsToEmpty",
+    "testNativeScriptSavedIntegerListReopensThenClearsToEmpty",
+    "testNativeScriptSavedNumberListReopensThenClearsToEmpty",
+    "testNativeScriptSavedBooleanListReopensThenClearsToEmpty",
+    "testExpoSavedTextListReopensThenClearsToEmpty",
+    "testExpoSavedIntegerListReopensThenClearsToEmpty",
+    "testExpoSavedNumberListReopensThenClearsToEmpty",
+    "testExpoSavedBooleanListReopensThenClearsToEmpty",
+    "testNativeScriptSavedJSONListSurvivesFiveToNineParameterAppUpgrade",
+    "testExpoSavedJSONListSurvivesFiveToNineParameterAppUpgrade",
+    "testExpoLiveActivityLifecycleKeepsTwoActualIDsAndSystemViewsIndependent",
+    "testNativeScriptLiveActivityLifecycleKeepsTwoActualIDsAndSystemViewsIndependent"
+  ],
+  "wholeFileInverseExact": true,
+  "originalRelatedFunctions": [
+    {
+      "name": "testMiniAppsPlacedWidgetToggleKeepsIndependentInstanceState",
+      "sha256": "d4a6ed38ebf1d0397c4825feeb530fc188f08a983ab486b2f52cf4c2e37d6dcb",
+      "unchangedFailedToCurrent": true
+    },
+    {
+      "name": "testMiniAppsPlacedWidgetToggleVoiceOverAnnouncesAndSetsBothValues",
+      "sha256": "edff89adb6d91d5abd49f61dda2f378443e612890402c3e6f652fedc5527fcb3",
+      "unchangedFailedToCurrent": true
+    },
+    {
+      "name": "widgetStateControls",
+      "sha256": "7513aea3bc1b82bea94e202bb86e60bb69d0306502188b056f3084009af13a08",
+      "unchangedFailedToCurrent": true
+    },
+    {
+      "name": "widgetStateObservations",
+      "sha256": "ce8c392e0a6a4f1c6514fce4da671cf123e406e1539228fb2060920313677e95",
+      "unchangedFailedToCurrent": true
+    },
+    {
+      "name": "confirmWidgetStateConfiguration",
+      "sha256": "ec2908138ddaa08b2314f48bec403aefd7ce089fb321de953eca511853f5dc78",
+      "unchangedFailedToCurrent": true
+    },
+    {
+      "name": "performWidgetStateAction",
+      "sha256": "1a16c20d28441dd5463c1e5ac46c13f2b7133e5db171cf6ac89d9039e8d96ebb",
+      "unchangedFailedToCurrent": true
+    },
+    {
+      "name": "performWidgetVoiceOverToggle",
+      "sha256": "62e3886d9207fe93761809d58430a8a72b066f50112b3c7adef4b82d0d348938",
+      "unchangedFailedToCurrent": true
+    },
+    {
+      "name": "placeMatrixWidget",
+      "sha256": "f5bddfc678cc88b5e3a3e0acde0cad3553f061558a889225a37e560665a8ed06",
+      "unchangedFailedToCurrent": true
+    },
+    {
+      "name": "wait",
+      "sha256": "19ee60761534cd0a5bc5e6834962bd702e645356c67802c4fb5e17e3d7a94c05",
+      "unchangedFailedToCurrent": true
+    },
+    {
+      "name": "bounded",
+      "sha256": "227450924341f88d3dc464322396a1b1c3dd4fe575a9dbace681eac88fc84f82",
+      "unchangedFailedToCurrent": true
+    }
+  ],
+  "originalWaitsAndCases": {
+    "countWaitSeconds": 25,
+    "stateCaseSeconds": 420,
+    "voiceOverCaseSeconds": 420,
+    "configurationNameWaitSeconds": 15,
+    "tapWaitSeconds": 12
+  },
+  "runtimeFixtureObserverChanges": false,
+  "newTestsOrExecution": false,
+  "sourceMutationCount": 0
+}

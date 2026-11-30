@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-28T21:15:31.976151+00:00",
+  "reviewer": "/root/w2_source_resume",
+  "status": "APPROVED_SOURCE_LOGIC_PENDING_INTEGRATION_BINDINGS",
+  "scope": "Independent read-only review of the exact unsealed scratch proposal. No candidate or production source was edited. Only review artifacts were authored.",
+  "candidateTestSHA256": "a6f92485c8a196cea7fd6d2f65bc2f127d9f6603a2b2a4cc84a9a757cc0d056e",
+  "originalTestSHA256": "d090962be655a754cda61d861a1cf86989191f2befe206e6ccc2520c9ba9a8de",
+  "patchSHA256": "44bd10dc817d29081e283b013e2deca3f6e8e6d43952225527446324bf028d35",
+  "mechanicalReceipt": {
+    "path": "/workspace/scratch/d49eec8920ef/organizer-approved-followups-r1/independent-w2-review-r1/mechanical-verification.json",
+    "sha256": "37bda5eb537cefe19c42172e14150157432f26d798446e65f70724aaa79102f9"
+  },
+  "functionCountQualification": "The mechanical parser counts four-space suite-member function declarations:64 original/65 candidate. The independent whole-file forward/inverse checks additionally cover nested declarations and all other original text.",
+  "reviewFindings": [
+    {
+      "topic": "Authority and chain",
+      "result": "PASS_SOURCE",
+      "detail": "The unchanged V2 checksum/schema/19-file/7-owner/3-delegation checks run first, followed by the unchanged467 validator. Two literal authorities then apply in order. Each new application requires the sole APIManager path, the exact pinned current preimage and transition.from, the exact approved target, and the entire raw amendment digest. Reordering, repeating or skipping a required transition cannot silently accept another APIManager expectation."
+    },
+    {
+      "topic": "Prior-document metadata",
+      "result": "PASS_SOURCE",
+      "detail": "The Decodable schema does not add previousAmendment fields, but both complete JSON documents are pinned by literal SHA256. Their actual previous path/hash fields were independently compared: b8 points to the existing467 digest;8a points to the actual new b8 document digest. Altering ignored metadata is still rejected by the final whole-document digest."
+    },
+    {
+      "topic": "Expected values",
+      "result": "PASS_SOURCE",
+      "detail": "Source commit/patch/preimage/target values are literal in the Swift table and the two JSON documents. The runtime does not derive expected values from current APIManager bytes. prepare.py derives only the authored document digests from those explicit documents; it was read but not executed by this reviewer."
+    },
+    {
+      "topic": "Original guard preservation",
+      "result": "PASS_SOURCE",
+      "detail": "Independent strict application and reversal of the three-hunk unified patch recover the exact original and candidate whole files. All61 original Test annotations, all370 original expect/require source lines, the complete467 validator, and the original9.3 negative prefix remain.9.1/9.2 and their ChatandFile/V3.3/19-file checks are byte-exact.62 of64 original suite-member functions are byte-exact; only preservationContract and9.3 are extended."
+    },
+    {
+      "topic": "Added negatives",
+      "result": "PASS_SOURCE_REVIEW_NOT_EXECUTED",
+      "detail": "Each literal authority is first accepted against its correct prior contract, then the existing9.3 method checks wrong authority, preimage, path, approved target, extra entry, byte mutation, skipped chain and repeated application. Non-API file bytes/hashes, file count, owners and delegations are compared with the preceding contract. These are meaningful contract negatives; no new test method or production path is added."
+    },
+    {
+      "topic": "Swift compatibility",
+      "result": "NO_SOURCE_BLOCKER_FOUND",
+      "detail": "The containing suite is MainActor-isolated and serialized; the new immutable private static authority table is accessed only from its existing isolated methods. Nested File memberwise initialization, tuple loop/where syntax, throwing guards, Data/JSONDecoder/SHA256 APIs and synchronous throws expectation closures follow the existing file patterns. No compiler or test was run, so this is source review, not compilation evidence."
+    }
+  ],
+  "requiredIntegrationQualifications": [
+    {
+      "id": "SOURCE_FIXTURE_SUPPLY",
+      "status": "OPEN_AUTHORITY_NOT_IN_SCRATCH",
+      "detail": "preservationContract now reads two new document paths through OriginalSourceFixtures.root(). Before native admission, confirm their delivery through the current exact source-fixture list/project generator and affected-validation ownership, or bind an existing dynamic-inclusion authority. The earlier467 amendment used that delivery boundary. This scratch packet contains neither its current implementation nor a proof that both new documents reach the bundled test root; source existence in candidate/docs alone is insufficient."
+    },
+    {
+      "id": "CANONICAL_PROVENANCE",
+      "status": "PENDING_CANONICAL_ACCESS",
+      "detail": "This reviewer independently checked exact agreement between the supplied source table, JSON documents and root-provided literal chain. The original V2/467 raw documents, actual Git APIManager pre/post blobs/patches, approval receipts and current c6d equality are not present in this scratch packet and were not independently fetched. Root reports they were read before the outage; canonical byte comparison and seal remain mandatory."
+    }
+  ],
+  "interpretation": "An explicit revised preservation contract for previously approved APIManager changes. It does not retroactively turn the retained original hash failure into PASS or establish native behavior.",
+  "execution": {
+    "staticSourceVerification": 1,
+    "candidatePrepareScriptRuns": 0,
+    "compiler": 0,
+    "tests": 0,
+    "native": 0,
+    "serviceRestarts": 0,
+    "candidateSourceEdits": 0,
+    "productionEdits": 0,
+    "publication": 0
+  },
+  "inputRehashBeforeReviewSeal": "All8 supplied scratch inputs rehashed unchanged after review.",
+  "componentsScope": "The separate Components helper scratch proposal and its pending full-file/Oracle binding are unchanged."
+}

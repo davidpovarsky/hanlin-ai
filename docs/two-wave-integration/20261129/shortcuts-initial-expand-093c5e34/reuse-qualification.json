@@ -1,0 +1,115 @@
+{
+  "status": "SDK_HOST_SOURCE_REUSE_ELIGIBLE_PORTABLE_CI_PENDING",
+  "atUTC": "2026-11-29T04:46:34.617540+00:00",
+  "source": "015b4e9fe1ece8bcae747838c58a47e42dc8a589",
+  "tree": "2856d1d7e3fd6244e743045235deb41e410279e7",
+  "base": "093c5e34d007878f2e629a9343158bf75dd2c425",
+  "changedSourcePaths": [
+    "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift"
+  ],
+  "priorSourceQualification": {
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/editor093-sdk-host-reuse-qualification-r1/qualification.json",
+    "sha256": "5e999552e4ee70f3d918a78ce8d54c9ba55af4481fe6fe02e0d34af02c8726c6"
+  },
+  "finitePriorGitRowsRevalidated": 596,
+  "changedAmongPriorRows": [
+    "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift"
+  ],
+  "groups": [
+    {
+      "group": "SDK396",
+      "membershipCount": 396,
+      "uniquePathCount": 396,
+      "changedDTo093": [],
+      "allBytesModesGitBlobsEqual": true,
+      "changed093To015b": []
+    },
+    {
+      "group": "Host99",
+      "membershipCount": 99,
+      "uniquePathCount": 99,
+      "changedDTo093": [],
+      "allBytesModesGitBlobsEqual": true,
+      "changed093To015b": []
+    },
+    {
+      "group": "Host141",
+      "membershipCount": 141,
+      "uniquePathCount": 141,
+      "changedDTo093": [],
+      "allBytesModesGitBlobsEqual": true,
+      "changed093To015b": []
+    },
+    {
+      "group": "Host_external13",
+      "membershipCount": 13,
+      "uniquePathCount": 13,
+      "changedDTo093": [],
+      "allBytesModesGitBlobsEqual": true,
+      "changed093To015b": []
+    },
+    {
+      "group": "Host_nativeAPI41",
+      "membershipCount": 41,
+      "uniquePathCount": 41,
+      "changedDTo093": [],
+      "allBytesModesGitBlobsEqual": true,
+      "changed093To015b": []
+    },
+    {
+      "group": "Host_schema3",
+      "membershipCount": 3,
+      "uniquePathCount": 3,
+      "changedDTo093": [],
+      "allBytesModesGitBlobsEqual": true,
+      "changed093To015b": []
+    },
+    {
+      "group": "Reachability126Memberships",
+      "membershipCount": 126,
+      "uniquePathCount": 91,
+      "changedDTo093": [],
+      "allBytesModesGitBlobsEqual": true,
+      "changed093To015b": []
+    }
+  ],
+  "originalElevenProducerInputsEqual": true,
+  "sevenCompilerInputs": {
+    "changed": 1,
+    "unchanged": 6,
+    "changedPath": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+    "UIHasNoSDKHostMembership": true
+  },
+  "actualSDKExecutionSource": "3eaebd50ba5cb52976c96c4313910c40e8fcaa89",
+  "actualSDKManifestSHA256": "fd8a678b132b5cf77196f48b4b35d579de49d48d6e43fc9a006793f7b09da7f0",
+  "actualSDKInputFingerprint": "ccb2c83045ec6fa70d6d701b88034e2e23443aa790bfa0569d791b35ec45ac4e",
+  "actualHostExecutionSource": "6b5a334522e4229919667ad505edf2f537334fdf",
+  "portableCI": {
+    "status": "FRESH_ORIGINAL_CI_PENDING_FINAL_INTEGRATED_SOURCE",
+    "actualPriorExecutionSource": "093c5e34d007878f2e629a9343158bf75dd2c425",
+    "actualPriorReceiptSHA256": "1e5d803d89fe6c05aa9f6169bb207483e3fe34fbe0a15d446a110e83cb40b65d",
+    "actualPriorQualificationSHA256": "0835788645ce87ff6f96995af73daea72eb942f72fae45a9905d503ac192c54a",
+    "actualPriorTestCount": 796,
+    "actualPriorPass": 794,
+    "actualPriorSkips": [
+      "test_staged_artifacts_have_valid_plists_only_ios_slices_and_no_broken_links (test_expo_xcframework_preparation.TestExpoXCFrameworkPreparation.test_staged_artifacts_have_valid_plists_only_ios_slices_and_no_broken_links) ... skipped 'Artifacts directory is not staged'",
+      "test_real_flit_backend_download_build_install_and_import (hanlin_python_packaging_acceptance.PythonPackagingTests.test_real_flit_backend_download_build_install_and_import) ... skipped 'explicit real PyPI/backend integration'"
+    ],
+    "original65ModuleBytesEqual": true,
+    "sourceIdentityPreserved": true,
+    "fullDynamicConsumerClosureProven": false,
+    "newRun": false
+  },
+  "limits": [
+    "SDK13 remains the actual accepted D execution; Host188 remains the actual6b execution under the original packed/runtime/compiler conditions.",
+    "No new archive, runtime/compiler result, UI or app acceptance is minted.",
+    "Actual093 portable CI pass is preserved with its own source; no new source CI pass is claimed.",
+    "Whole52 Apple typecheck and affected native case acceptance for the new UI remain pending.",
+    "A later canonical-doc/producer/product change requires re-binding."
+  ],
+  "testsExecuted": 0,
+  "compilerExecuted": 0,
+  "nativeExecuted": 0,
+  "SDKExecuted": 0,
+  "HostExecuted": 0
+}

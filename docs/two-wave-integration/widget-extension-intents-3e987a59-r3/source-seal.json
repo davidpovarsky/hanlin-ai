@@ -1,0 +1,56 @@
+{
+  "sourceCommit": "201709948df3bd5957226ed81a4bacdca4adb24f",
+  "sourceTree": "62baa6f474743d77731ad9964dd53e36fc22010f",
+  "parent": "3e987a59a92a129de24f94b9873966749629d59a",
+  "branch": "codex/hanlin-widget-extension-intents-3e987a59-20261128",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-widget-extension-intents-3e987a59-20261128",
+  "clean": true,
+  "rows": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGenericWidgetActionIntent.swift",
+      "blob": "ae4c530e7feef046db20b1492de38397960a6759",
+      "bytes": 6726,
+      "sha256": "c3185b8015f5e1e2d464334b4c512b93b3d9989111626a2035f0ee2f742ad5df"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagButton.swift",
+      "blob": "030f8f198653e986a4dfb4ab5f913cea7cc8d0bf",
+      "bytes": 4099,
+      "sha256": "10232dbffaca843c9ea2c4c013aa888c9b1d58044c1e167e7daf906b77486c8c"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagToggle.swift",
+      "blob": "2f9c2fc03ebb998b62d52eff62be44611c00c659",
+      "bytes": 3194,
+      "sha256": "74087e81c5fd3c5cac536c945410b668c72112a58f05e37708524200aea456b8"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift",
+      "blob": "00e7b616aa353ec4934e75a389a82da5c9671c28",
+      "bytes": 107438,
+      "sha256": "c2c75d5b5cda2e7c6d0485d343977dd2122f9c3cbaf54f0f886f64d753d44169"
+    },
+    {
+      "path": "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinScriptingWidgets.swift",
+      "blob": "fa3ea3903c1650dbef0ea278bf9bbea4c2b5dfa4",
+      "bytes": 22742,
+      "sha256": "8473cbefd386ff4c1eb719256bd12656174269c643a622f25aa8be3c19dd0e71"
+    }
+  ],
+  "rootReview": {
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/root-widget-extension-intents-r3-source-review-r2/receipt.json",
+    "sha256": "f3ab1153760095e0bc0ad80a5d031fd9a0e6a5b5b299c9e8238cb36fdf49732d"
+  },
+  "bundle": {
+    "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/widget-extension-intents-3e987a59-r1/seal-r1/widget-extension-intents-source.bundle",
+    "bytes": 4536,
+    "sha256": "1bed134b7569055125098565f2fcfc6b97a70b29e02f5588749f503d45ac6a49",
+    "listHeads": "201709948df3bd5957226ed81a4bacdca4adb24f HEAD\n",
+    "verifyExit": 0,
+    "verifyStdout": "The bundle contains this ref:\n201709948df3bd5957226ed81a4bacdca4adb24f HEAD\nThe bundle requires this ref:\n3e987a59a92a129de24f94b9873966749629d59a \nThe bundle uses this hash algorithm: sha1\n",
+    "verifyStderr": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/widget-extension-intents-3e987a59-r1/seal-r1/widget-extension-intents-source.bundle is okay\n"
+  },
+  "newTestsExecuted": 0,
+  "compilerExecuted": false,
+  "nativeExecuted": false
+}

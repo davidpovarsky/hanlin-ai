@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "scope": "Private source/evidence handoff; no compiler/native/test outcome",
+  "members": [
+    {
+      "path": "actual-response-projections.json",
+      "bytes": 3813,
+      "sha256": "a9c36f6c22fad810218862b923175b0e3d907c3eeb1b10494a6b3c7c6612fd36"
+    },
+    {
+      "path": "case-log-bindings.json",
+      "bytes": 3307,
+      "sha256": "f324577016ff19c48be52cc45f9bc501cc46c18369e741599511093a1163286c"
+    },
+    {
+      "path": "diagnosis.json",
+      "bytes": 4823,
+      "sha256": "22fb8e22a3d5ef108de7f83b9f2b6be84521849cb0819e8e75eb0b501c3be36a"
+    },
+    {
+      "path": "exact-source-excerpts.json",
+      "bytes": 49173,
+      "sha256": "f48c6434acf01c8531ea2e8c73a32351a56292bed0d06f74591fe40113044687"
+    },
+    {
+      "path": "expo-spindump-bounded-excerpts.json",
+      "bytes": 6860,
+      "sha256": "270c8e0c14379b04058e09c0e1f3eb3a536fe9ff49939538770969978572886b"
+    },
+    {
+      "path": "own-case-media-observations.json",
+      "bytes": 3194,
+      "sha256": "2a8daee6e2327d8ccf237d42498e40584a66e8cfaabcbacc43f3fcf6819d4e05"
+    },
+    {
+      "path": "raw-evidence-verification.json",
+      "bytes": 70868,
+      "sha256": "da36eaafb9bd41a61f019b07a233558139e30e03bee53c643243a4cab921e297"
+    },
+    {
+      "path": "source-binding.json",
+      "bytes": 13972,
+      "sha256": "b1ac716e0e5bd2142a75b093dad4e526be744ecac98e349de5ea343897e44e55"
+    },
+    {
+      "path": "testExpoLiveActivityInvokesAllFiveRuntimes.log.gz",
+      "bytes": 4486,
+      "sha256": "7316fcd7fa3bea4a7984c0d12f1bae5844edbbc53d44e23168d56b0120d39433"
+    },
+    {
+      "path": "testNativeScriptLiveActivityInvokesAllFiveRuntimes.log.gz",
+      "bytes": 2941,
+      "sha256": "c5c4c5d8b0e8e0fddf12c41b1333fd2d8a7274254d4223d3ae87d0f1fb09eb19"
+    },
+    {
+      "path": "testNativeScriptPlacedWidgetInvokesAllFiveRuntimes.log.gz",
+      "bytes": 2016,
+      "sha256": "55529234c38bcb3ed5cbfcfbdc8de8d757a9e5b85f5ff8e102478551462967b2"
+    }
+  ],
+  "payloadCount": 11,
+  "payloadBytes": 165453
+}

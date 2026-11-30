@@ -1,0 +1,50 @@
+{
+  "base": "3e987a59a92a129de24f94b9873966749629d59a",
+  "source": "201709948df3bd5957226ed81a4bacdca4adb24f",
+  "allFiveForwardObjectsExact": true,
+  "allFiveInverseObjectsExact": true,
+  "originalGenericPrefixBytes": 3590,
+  "originalExpectations": 212,
+  "originalRequires": 75,
+  "newMethodDefinitions": 2,
+  "parameterizedAdditions": 0,
+  "allOriginalUIAndTestsUntouched": true,
+  "sourceRows": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGenericWidgetActionIntent.swift",
+      "baseSHA256": "77c001374367273d9088ca1987805c0051c07f0cfeabdd6b0b8b967c9b655fac",
+      "sourceSHA256": "c3185b8015f5e1e2d464334b4c512b93b3d9989111626a2035f0ee2f742ad5df",
+      "bytes": 6726,
+      "gitBlob": "ae4c530e7feef046db20b1492de38397960a6759"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagButton.swift",
+      "baseSHA256": "56cebddb8dd3177b2671b41812a7860bc45ce2d28d49edab3560bfb99d9f0dbf",
+      "sourceSHA256": "10232dbffaca843c9ea2c4c013aa888c9b1d58044c1e167e7daf906b77486c8c",
+      "bytes": 4099,
+      "gitBlob": "030f8f198653e986a4dfb4ab5f913cea7cc8d0bf"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagToggle.swift",
+      "baseSHA256": "3917c9cc44009b788c8ecbfe7096e3b49e9483d9fb8ad1b61778e2cc45f29027",
+      "sourceSHA256": "74087e81c5fd3c5cac536c945410b668c72112a58f05e37708524200aea456b8",
+      "bytes": 3194,
+      "gitBlob": "2f9c2fc03ebb998b62d52eff62be44611c00c659"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift",
+      "baseSHA256": "433703973e69d764686c6761ad1851c40d76f5e53afa4561d1720d873a5a1ae4",
+      "sourceSHA256": "c2c75d5b5cda2e7c6d0485d343977dd2122f9c3cbaf54f0f886f64d753d44169",
+      "bytes": 107438,
+      "gitBlob": "00e7b616aa353ec4934e75a389a82da5c9671c28"
+    },
+    {
+      "path": "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinScriptingWidgets.swift",
+      "baseSHA256": "c598c2ea812576d57197478708db91e050be3fe15a4ba35137eabc712c47b350",
+      "sourceSHA256": "8473cbefd386ff4c1eb719256bd12656174269c643a622f25aa8be3c19dd0e71",
+      "bytes": 22742,
+      "gitBlob": "fa3ea3903c1650dbef0ea278bf9bbea4c2b5dfa4"
+    }
+  ],
+  "scope": "Mechanical source reconstruction, not Swift compilation or test execution"
+}

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "scope": "R2 separate focused completion suite; R1 product and Files unchanged",
+  "base": "ce39fe41fb88078111b76bf3e68660efb8dae2c3",
+  "r1Manifest": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/editor-corrections-ce39fe41-r1/candidate-r1/MANIFEST.json",
+  "r1ManifestSHA256": "8898d92a5dd8ee330405089858f7cbe481233133b4d45b352f0970c06149a986",
+  "files": [
+    {
+      "path": "candidate/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+      "bytes": 381756,
+      "sha256": "90a3ca6536af5e0f8695dd92cd8fbb39e394d4d974625ae138fc7a77e134a63c"
+    },
+    {
+      "path": "candidate/HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift",
+      "bytes": 34892,
+      "sha256": "41dd829994aacef44a1e74ac2610fd09697fb94ce659c48fb418cdfd41170bb1"
+    },
+    {
+      "path": "candidate/HanlinMiniAppsApp/MiniAppsStudioProject.swift",
+      "bytes": 11716,
+      "sha256": "6fb3aef901db5fcb7aa69b58dca00c8f6aba464b06990e25c4eec304e4a70b5b"
+    },
+    {
+      "path": "candidate/HanlinMiniAppsTests/MiniAppsStudioProjectTests.swift",
+      "bytes": 8912,
+      "sha256": "7f0fa5b6a37cc5752e0d9231a6db97dcaa9f88df9b0b2c3e3206a889f53da0f7"
+    },
+    {
+      "path": "original-extra26-extractor-and-route.txt",
+      "bytes": 2347,
+      "sha256": "d21936ce9a5e3e4554e667b0bc05387c2f1ad9caaa98e51f0d51c3cbd65f8e84"
+    },
+    {
+      "path": "original-extra26-inventory.json",
+      "bytes": 60562,
+      "sha256": "f6ab65b8a897238f52cecefa2cdfe43f38bf359bbd82bbf0251fc7a7f34d3f5e"
+    },
+    {
+      "path": "r1-to-r2-test-suite.patch",
+      "bytes": 953,
+      "sha256": "65098bb8ee2733874598e27289cc03f6d3f3c6d9fc2190e64465a291108f8bc4"
+    },
+    {
+      "path": "source.patch",
+      "bytes": 10575,
+      "sha256": "e7baab86e856e21e1eb19698422763cc722d3e90a29080e24489baa4f730eeb1"
+    },
+    {
+      "path": "suite-isolation.json",
+      "bytes": 2755,
+      "sha256": "0664a7bd2c79192d81b9aaba89f925a90e2766856820a31b30c2a960467518f7"
+    }
+  ]
+}

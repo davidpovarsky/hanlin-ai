@@ -1,0 +1,68 @@
+{
+  "status": "ORIGINAL_AUDIT_CHECK_WRITE_CHECK_PASSED",
+  "source": "b75b8d68a7d218c1ebb1117f64a0c474abc1d161",
+  "headAfter": "b75b8d68a7d218c1ebb1117f64a0c474abc1d161",
+  "phases": [
+    {
+      "name": "original-js-audit-check",
+      "command": [
+        "runuser",
+        "-u",
+        "chatgpt-agent",
+        "--",
+        "node",
+        "Scripts/Audit/audit-miniapp-sdk.mjs",
+        "--check"
+      ],
+      "exitCode": 0,
+      "seconds": 2.546798024326563,
+      "imposedTimeout": null
+    },
+    {
+      "name": "original-reachability-write",
+      "command": [
+        "runuser",
+        "-u",
+        "chatgpt-agent",
+        "--",
+        "python3",
+        "Scripts/Audit/audit_miniapp_reachability.py"
+      ],
+      "exitCode": 0,
+      "seconds": 14.620635372586548,
+      "imposedTimeout": null
+    },
+    {
+      "name": "original-reachability-check",
+      "command": [
+        "runuser",
+        "-u",
+        "chatgpt-agent",
+        "--",
+        "python3",
+        "Scripts/Audit/audit_miniapp_reachability.py",
+        "--check"
+      ],
+      "exitCode": 0,
+      "seconds": 13.355192027054727,
+      "imposedTimeout": null
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/miniapp-sdk/extension-reachability.json",
+      "bytes": 213499,
+      "sha256": "68654f566d8aa74ca20da400ffa7d58253353eb540973bd07341b001ae35ddbd"
+    },
+    {
+      "path": "docs/miniapp-sdk/extension-reachability.md",
+      "bytes": 37885,
+      "sha256": "5953a15271c5d2affac783fce625904c16343782c74bb9be5eaac73bf594a9f5"
+    }
+  ],
+  "javascriptWriterInvoked": false,
+  "reachabilityWriterInvocations": 1,
+  "nativeCommands": 0,
+  "unittestInvocations": 0,
+  "atUTC": "2026-11-28T22:17:46.574585+00:00"
+}

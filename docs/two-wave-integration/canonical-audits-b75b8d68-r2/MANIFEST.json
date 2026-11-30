@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "members": [
+    {
+      "path": "r1-environment-preparation-stop/active-phase.json",
+      "bytes": 203,
+      "sha256": "4f302452dc64738d2f9e8e9a1116fd1d0f935593b13f390011caa2dc01fcf9a4"
+    },
+    {
+      "path": "r1-environment-preparation-stop/controller-failure.json",
+      "bytes": 916,
+      "sha256": "416e0e33ceebd1ba2917fa5bf6c0fbda555035ef7728229adee84a632a5f0c39"
+    },
+    {
+      "path": "r1-environment-preparation-stop/controller.py",
+      "bytes": 2855,
+      "sha256": "ff84475edada52685e8c71263b21c73cbf785c0ac7d96c9b2b3b68173385c746"
+    },
+    {
+      "path": "r1-environment-preparation-stop/controller.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "r1-environment-preparation-stop/controller.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "r1-environment-preparation-stop/exit.json",
+      "bytes": 69,
+      "sha256": "e8dc8064e2265badd81f76b1b8ce7035f5f481886d051678880e900b73c5ec96"
+    },
+    {
+      "path": "r1-environment-preparation-stop/launch.json",
+      "bytes": 348,
+      "sha256": "fa77a50b5de02307a7e69a5be0a7a007c9ce446391ba0904439b9b998c8dd802"
+    },
+    {
+      "path": "r1-environment-preparation-stop/original-js-audit-check.stderr.log",
+      "bytes": 896,
+      "sha256": "6eb74ed7b3aa9281ff762e45a967b0b757458e06dd4057f3a96e59529647e0ee"
+    },
+    {
+      "path": "r1-environment-preparation-stop/original-js-audit-check.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "r1-environment-preparation-stop/phases.json",
+      "bytes": 295,
+      "sha256": "3b25a0c020f2e161baa7d69cb522216a9613839c0a63ed4a2f46137a0554861b"
+    },
+    {
+      "path": "r1-environment-preparation-stop/start.json",
+      "bytes": 194,
+      "sha256": "bb45f74e04e5bde3cc71782f6bbb33e8c7535985cf6dcec788a950ca7eab5c5e"
+    },
+    {
+      "path": "r2-original-audits/active-phase.json",
+      "bytes": 218,
+      "sha256": "a80f96f225ec67423dabb4a0fcc66f514def73c76bd26d983b14a9976ea2c9c3"
+    },
+    {
+      "path": "r2-original-audits/admission.json",
+      "bytes": 2067,
+      "sha256": "6b79a1a18d8eabaed15bec5f2c33cda6502ca32c699b3dc694df7a41997fc9d9"
+    },
+    {
+      "path": "r2-original-audits/canonical-docs.diff",
+      "bytes": 34153,
+      "sha256": "ec6b1c12bbc8ea0637449e15daac0fb8b3ede42855443b22707d9a2e1542adfa"
+    },
+    {
+      "path": "r2-original-audits/controller.py",
+      "bytes": 2942,
+      "sha256": "0970b831c4d8c18f5df5d16770f5fff5b069a9dd62114a32c9680e9ed426b064"
+    },
+    {
+      "path": "r2-original-audits/controller.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "r2-original-audits/controller.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "r2-original-audits/exit.json",
+      "bytes": 69,
+      "sha256": "ea210f01cb3b0449ab47d79cf0a1c248560f946c0a028471c88dd163f781c81e"
+    },
+    {
+      "path": "r2-original-audits/launch.json",
+      "bytes": 158,
+      "sha256": "8a73c596d699120ffa4bd6a230100d0d20f482ff9271abc8e7103396adb01f65"
+    },
+    {
+      "path": "r2-original-audits/original-js-audit-check.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "r2-original-audits/original-js-audit-check.stdout.log",
+      "bytes": 77,
+      "sha256": "6d938ed7d69471fb67d14ac1b2beae53a4383c809514a5f10888d2b14cfb1b06"
+    },
+    {
+      "path": "r2-original-audits/original-reachability-check.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "r2-original-audits/original-reachability-check.stdout.log",
+      "bytes": 73,
+      "sha256": "231e3ea5da8cd01dfdc112d6cb7466ce2b2e6f38070dd193d6bbea0e17f7f39b"
+    },
+    {
+      "path": "r2-original-audits/original-reachability-write.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "r2-original-audits/original-reachability-write.stdout.log",
+      "bytes": 146,
+      "sha256": "350a2abae49d9ad37ae1d680257ddfdf271665e8a370fdc5372b5f189ad80b79"
+    },
+    {
+      "path": "r2-original-audits/phases.json",
+      "bytes": 891,
+      "sha256": "0249702a914e4439c6568986eb8e3742b94bdc19564585d621e712129ef232ff"
+    },
+    {
+      "path": "r2-original-audits/receipt.json",
+      "bytes": 1717,
+      "sha256": "0f74801f724e0cf22246a9dcbc1198a969022cf3e3814a1c8b13c357a6ec7c3d"
+    },
+    {
+      "path": "r2-original-audits/root-source-review.json",
+      "bytes": 38640,
+      "sha256": "c3bc7ad19972c46cc8d22d10dc9dad8104f7adafba941c27be84cb3e3b711db4"
+    },
+    {
+      "path": "r2-original-audits/start.json",
+      "bytes": 194,
+      "sha256": "a7a2b03a7a348daee0e91f1ddee7a3d0851ecf35621f3e1d7468eb481301406f"
+    },
+    {
+      "path": "source-integration.json",
+      "bytes": 820,
+      "sha256": "8ac94479d069be2e3988db3691ac778c3830e731b4cb545380491965fee7b399"
+    }
+  ],
+  "payloadCount": 30,
+  "payloadBytes": 87941
+}

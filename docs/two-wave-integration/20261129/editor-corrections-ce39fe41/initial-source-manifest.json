@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "scope": "Editor prefix and owned Files-thumbnail source-only candidate R1",
+  "base": "ce39fe41fb88078111b76bf3e68660efb8dae2c3",
+  "sourcePatch": "source.patch",
+  "sourcePatchSHA256": "318310cc3084c279c38ed0fa23c1d5c3e86698181111b29de1e3e9940ab32bc6",
+  "files": [
+    {
+      "path": "candidate/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+      "bytes": 381756,
+      "sha256": "90a3ca6536af5e0f8695dd92cd8fbb39e394d4d974625ae138fc7a77e134a63c"
+    },
+    {
+      "path": "candidate/HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift",
+      "bytes": 34892,
+      "sha256": "41dd829994aacef44a1e74ac2610fd09697fb94ce659c48fb418cdfd41170bb1"
+    },
+    {
+      "path": "candidate/HanlinMiniAppsApp/MiniAppsStudioProject.swift",
+      "bytes": 11716,
+      "sha256": "6fb3aef901db5fcb7aa69b58dca00c8f6aba464b06990e25c4eec304e4a70b5b"
+    },
+    {
+      "path": "candidate/HanlinMiniAppsTests/MiniAppsStudioProjectTests.swift",
+      "bytes": 8816,
+      "sha256": "3f76f1a7fca27e5e5c154a7c11332520162bcb7160dfecf500d70e1ccb404386"
+    },
+    {
+      "path": "exact-edits.json",
+      "bytes": 9055,
+      "sha256": "737b78638440a1807cc279a40582e30fc725cd596b4f677b7beee8a5a3d5beec"
+    },
+    {
+      "path": "original/AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+      "bytes": 381308,
+      "sha256": "f59afcdcd8c3034647a9a26e7742507c0f2e0e00d76dc263eff8d34eaf89c7b3"
+    },
+    {
+      "path": "original/HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift",
+      "bytes": 34641,
+      "sha256": "28058e1a2b8189a16e6a517d20e64db7ff76c9aebc6ddc120cde16963baa8c4c"
+    },
+    {
+      "path": "original/HanlinMiniAppsApp/MiniAppsStudioProject.swift",
+      "bytes": 11164,
+      "sha256": "849851553729e4bbcedd623441a5e75c5320d76bdf0a0f48130c9bfe6ff20df1"
+    },
+    {
+      "path": "original/HanlinMiniAppsTests/MiniAppsStudioProjectTests.swift",
+      "bytes": 6047,
+      "sha256": "8516fd58d9f408bd9f270fbed163c158bf9b2c305f0ec342be8bf24066925ca3"
+    },
+    {
+      "path": "preparation.json",
+      "bytes": 1570,
+      "sha256": "bbe106e7f38cbf9c8416e725d54184cd7662615d968547202f3c77349fad2b62"
+    },
+    {
+      "path": "scope-evidence-impact.json",
+      "bytes": 7051,
+      "sha256": "f0fe29a32b5bec747e057c8db57570d16ab2382949fd12245f139f28c433cd31"
+    },
+    {
+      "path": "source-preservation-r2.json",
+      "bytes": 18119,
+      "sha256": "10d1d7e47e7238acedf38f7a0efdce4980924e172184501429bf531360814df6"
+    },
+    {
+      "path": "source-preservation-r3.json",
+      "bytes": 18087,
+      "sha256": "8c18a5e13a7c882730cccd99b33f0279635a2c810a8851a1bde3c4ada3582ca8"
+    },
+    {
+      "path": "source-preservation.json",
+      "bytes": 17332,
+      "sha256": "d2edebb8ecc924cfef66e4f4d57b8debe16f5bcb1bdb5de7c4d9f3d0d1ce0eca"
+    },
+    {
+      "path": "source.patch",
+      "bytes": 10578,
+      "sha256": "318310cc3084c279c38ed0fa23c1d5c3e86698181111b29de1e3e9940ab32bc6"
+    }
+  ],
+  "tests": "NOT_RUN",
+  "compile": "NOT_RUN",
+  "native": "NOT_RUN"
+}
