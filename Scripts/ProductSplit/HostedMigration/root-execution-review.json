@@ -1,0 +1,170 @@
+{
+  "applicationSources": {
+    "current": "c118fe44b112b1dcaeca0457b86902fab1200a6e",
+    "old": "f45d6edcf20ab18f31fb7b25e33358754e3602d0",
+    "oldCode": "445e2cb514012110cd865bdd33a3dbb8e6b8143d"
+  },
+  "atUTC": "2026-11-30T03:10:23.307905+00:00",
+  "candidateManifestSHA256": "c2d4aa7b36e9c59bf6b51754c4da57b04a0b50c65098ebd7e8ff4fefd555b5e8",
+  "executionAuthorization": "The user authorizes completing both waves. This permits only the first exact published and bound attempt of this genuine old-to-current route, after final publication/source/runner guards. No automatic retry.",
+  "hostedEnvironment": {
+    "architecture": "arm64",
+    "runnerEnvironmentPolicy": "Capture the fresh official context; no prior isolation claim.",
+    "runnerEnvironmentPriorObservation": null,
+    "runnerGroupID": 0,
+    "runnerGroupName": "GitHub Actions",
+    "runtimeBuild": "24B8117",
+    "simulatorSDK": "27.2",
+    "xcodeVersion": "Xcode 27.2\nBuild version 27B52"
+  },
+  "infrastructureFiles": {
+    "Scripts/ProductSplit/HostedMigration/old_build_prefix_adapter.py": {
+      "bytes": 6481,
+      "sha256": "26cfa16adf7e3cb6a723e38034706664baf0b3d350858469e93787879c6445f4"
+    },
+    "Scripts/ProductSplit/HostedMigration/old_intent_metadata.py": {
+      "bytes": 3899,
+      "sha256": "83e4811f7199bbb4ed489c363e5dff3b60b07d0b7b1966060174db03094aefe1"
+    },
+    "Scripts/ProductSplit/HostedMigration/owned_simulator_cleanup.py": {
+      "bytes": 20821,
+      "sha256": "beb251f7ed308b37b3dda85e912c8e3e21593f717af657de6480a498526ad946"
+    },
+    "Scripts/ProductSplit/HostedMigration/prepared-resource-membership.json.gz": {
+      "bytes": 147160,
+      "sha256": "9c71e8386f65a0220cf33f85807ac6e905cf7db9b4289532620739fc862c3afb"
+    },
+    "Scripts/ProductSplit/HostedMigration/product_checkpoint.py": {
+      "bytes": 4771,
+      "sha256": "a483883aaa94ffa3fb3936752e3ab086fed0b56563506dcd387bf390df8044d3"
+    },
+    "Scripts/ProductSplit/HostedMigration/run_hosted_migration.py": {
+      "bytes": 60303,
+      "sha256": "255837b10d767cc15ffc93dbb1e2b1e1610fe5005f5ff1a23268c588eca450d3"
+    }
+  },
+  "infrastructureParent": "5350520b017167666d149e6f32ee9dfdf4781f28",
+  "limits": [
+    "No native/platform/migration acceptance is claimed by this source review or mocked controls.",
+    "Atime-only behavior is deterministic injected source validation, not observed hosted failure cause.",
+    "Prior Mac missing scan inputs and failed/canceled native attempts remain unaltered."
+  ],
+  "new12Controls": {
+    "actualInvocations": 1,
+    "errors": 0,
+    "failures": 0,
+    "ownerTerminalSHA256": "54a6ba1a0ba50845dcd2f772e1741ca30d9100f202219248cc73b1e5ceab6ffc",
+    "qualificationSHA256": "20147941f7d76d9d3f87067f875f2380879f5a044ea93b1865c5ae2b5db893ea",
+    "rawSHA256": "66b64aebfa31e5b9efd4a92efe87c1164ddfadb203750a074e707775478efea8",
+    "receiptSHA256": "b020583b6e5d82060e75f3b77bd0a7d4600956d2b059a4298eab1297168cbf9f",
+    "skips": 0,
+    "source42PayloadsUnchanged": true,
+    "tests": 12
+  },
+  "newInfrastructureBounds": {
+    "combinedInitialFreeBytes": 29318938496,
+    "eachProductContainerSeconds": 600,
+    "eachResourceInventorySeconds": 900,
+    "fixtureExtractionSeconds": 300,
+    "jobSeconds": 21600,
+    "metadataToolSeconds": 1800,
+    "ownedSimulatorCleanup": {
+      "action": "SHUTDOWN_EXACT_PROVEN_UDID_ONLY_NO_DELETE_OR_ERASE",
+      "cleanupOnlyFreeBytes": 67108864,
+      "cleanupTotalSeconds": 180,
+      "eachCommandOutputBytes": 1048576,
+      "eachCommandSeconds": 30,
+      "ownedStopGraceSeconds": [
+        5,
+        5
+      ],
+      "ownershipSnapshotSeconds": 45,
+      "phaseProofBytes": 8388608,
+      "sourceJournalBytes": 4194304,
+      "terminalReserveBytes": 262144
+    },
+    "ownedStopGraceSeconds": [
+      5,
+      5
+    ],
+    "preparedCopySeconds": 900,
+    "producerFileCopySeconds": 300,
+    "readOnlySourceCallSeconds": 30,
+    "retentionReserveSeconds": 3600,
+    "runtimeHostProducerSeconds": 3600,
+    "uploadReserveSeconds": 600
+  },
+  "original29Controls": {
+    "actualRawSHA256": "1bbb80c4ef58b8f4434960c51f9788e109ebb29375fc6bc15481fff963fe593a",
+    "actualReceiptSHA256": "c14e739e9573e3d539c3bb9673904a0ad49859532aa1cb3543289c29ae95aa16",
+    "qualificationSHA256": "b3d068fe72aaca22764a42973c4553881b538f1a08a60573421ea8ac81ce042d",
+    "rerun": false,
+    "unchangedExercisedClosureOnly": true
+  },
+  "originalBounds": {
+    "a2uiSeconds": 360,
+    "aiBuildSeconds": 1800,
+    "currentContinuousFloorBytes": 1073741824,
+    "currentOuterSeconds": 12600,
+    "currentRequiredFreeBytes": 15987791872,
+    "initialInstallEachSeconds": 300,
+    "miniBuildSeconds": 3600,
+    "nativeInvocationSeconds": 2100,
+    "observerSeconds": 2100,
+    "oldBootSeconds": 300,
+    "oldBuildSeconds": 2400,
+    "oldContinuousFloorBytes": 750000000,
+    "oldOuterSeconds": 5400,
+    "oldRequiredFreeBytes": 13331146624,
+    "oldTypecheckSeconds": 120,
+    "uiCaseSeconds": 420,
+    "upgradeInstallSeconds": 300
+  },
+  "publicationAndExecutionGuards": [
+    "Activated release and exact root-review bytes must match published source tree.",
+    "Fresh actual GitHub job/runner/source/attempt1 binding and all original source/resource/native preflight gates remain mandatory.",
+    "No alternate proof/artifact override; historical/current app checkouts use their own fixed full SHAs.",
+    "One native owner; original timers/floors and owned UUID cleanup preserved.",
+    "All actual results, including infrastructure stops, remain retained; a workflow conclusion does not replace native evidence."
+  ],
+  "schema": 1,
+  "scope": "miniapp_shortcut_migration_nativescript_os",
+  "sourceMembership": {
+    "actualFreshHostedProducerBytesRequired": true,
+    "currentInputPins": 45,
+    "oldInputPins": 29,
+    "preparedLinks": 2,
+    "preparedPaths": 20780
+  },
+  "sourceReview": {
+    "onlyChangedControllerFunction": "empty_directory_identity",
+    "other31DeclarationsAndHelperUnchanged": true,
+    "peerReviewSHA256": "f185b1e8193074f9a73f25d975172919014336c8b524ca0c88d6a9025d219cee",
+    "rootFullR2ControllerAndCleanupRead": true,
+    "rootR3WholeInverseToActualR2": true,
+    "stableFields": [
+      "st_dev",
+      "st_ino",
+      "st_mode",
+      "st_uid",
+      "st_gid",
+      "st_size",
+      "st_nlink",
+      "st_mtime_ns",
+      "st_ctime_ns"
+    ]
+  },
+  "status": "ROOT_REVIEWED_FIRST_GENUINE_F45_C118_HOSTED_MIGRATION",
+  "workflowComposition": {
+    "actualCompletionParentBlob": "c7940a0a9b753a8632af92f758046a191fd24a48",
+    "actualCompletionWorkflowSHA256": "08244c481ba275be94d1cbd7e58e1c2a1d339cdf218c5c08c905975f7a0485e4",
+    "allCompletion9RouteStatementsPreserved": true,
+    "changes": [
+      "Append migration scope choice",
+      "Exclude only migration scope from shared miniapps job",
+      "Append exact dedicated migration job; only activate its release-SHA literal"
+    ],
+    "fullInverseToPublishedCompletionWorkflow": true,
+    "originalDedicatedJobSHA256": "73b040a50675c844bc9ed55721125f814fb004e9cce110f8ee4bc7a182e90f54"
+  }
+}

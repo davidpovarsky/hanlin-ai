@@ -1,0 +1,722 @@
+{
+  "activationBoundary": "Exact root-reviewed first attempt only after publication and fresh original source/runner/ownership/capacity gates; no automatic retry.",
+  "currentInputs": {
+    "AI_HLY.xcodeproj/project.pbxproj": {
+      "bytes": 273246,
+      "sha256": "d1545319d516eadd1898c53590c7412d3335097ba65c81354efaa478bfc2e1d8"
+    },
+    "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved": {
+      "bytes": 10518,
+      "sha256": "56d19a4b8c677831fb91e1f8155a68e411b42fd4807ad618d6f169569e1bb5a4"
+    },
+    "AI_HLY.xcodeproj/xcshareddata/xcschemes/HanlinMiniApps.xcscheme": {
+      "bytes": 3843,
+      "sha256": "45badd3c80274ccba347b3a511b3a1f889b6a0e9e2adfa53198870cc79eaaad7"
+    },
+    "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift": {
+      "bytes": 383571,
+      "sha256": "c47f611f3a81881b735767258e4d0f8692930b126bf55f0072b9b746d03c351a"
+    },
+    "Fixtures/ShortcutNativeLists/nativescript/hanlin.authoring.json": {
+      "bytes": 126,
+      "sha256": "5c45d2ab2cfce588d3758665eff52a9511613b2070a9946be001e32f87d517d9"
+    },
+    "Fixtures/ShortcutNativeLists/nativescript/index.ts": {
+      "bytes": 1616,
+      "sha256": "eac6a0cf6be0d3a956438a3d856784537b98df4ec5f4a89006bc313a5d743e85"
+    },
+    "Fixtures/ShortcutNativeLists/nativescript/package.json": {
+      "bytes": 288,
+      "sha256": "daade868d8345954dd06b629b6ab9912e7241adce7f46669e6ecbf1f8d676041"
+    },
+    "Fixtures/ShortcutNativeLists/nativescript/proof.ts": {
+      "bytes": 737,
+      "sha256": "1c3cf09fe914c496d10cd01f6eabe989bc683f7a6194a80ae1b699c554515210"
+    },
+    "Fixtures/ShortcutNativeLists/nativescript/script.json": {
+      "bytes": 877,
+      "sha256": "9b61a8b3503d72f2536c579cdea9625c1c9180f66e4cb88d66207c15343f7f08"
+    },
+    "Fixtures/ShortcutNativeLists/nativescript/tsconfig.json": {
+      "bytes": 54,
+      "sha256": "32212ba114edcbc3f0f923db351e65c228b1c0bc4f2a2339a1bd2eaa90e24e75"
+    },
+    "HanlinMiniAppsApp/HanlinMiniApps.entitlements": {
+      "bytes": 1250,
+      "sha256": "3b41191835437afb791dd7d9bfc9287e2051c059ef8c2c368377e8063f31292e"
+    },
+    "HanlinMiniAppsApp/MiniAppsShortcutIntent.swift": {
+      "bytes": 16315,
+      "sha256": "88eaefa67a733beb153d2c0d3310de2e23ae85c80bf854f22b161c0b9e49ebeb"
+    },
+    "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinShortcutValueCodec.swift": {
+      "bytes": 2577,
+      "sha256": "633f70697d883b7c2b0e5a70bba016d6341ca55cc25038c2c87ba4edfbf5d605"
+    },
+    "RuntimeDependencies.lock.json": {
+      "bytes": 7967,
+      "sha256": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d"
+    },
+    "Scripts/Audit/audit-miniapp-sdk.mjs": {
+      "bytes": 22009,
+      "sha256": "8c52aa054a2993e0ae93685cc2031eb769c63ca217ee1c709da2a1b499a1b404"
+    },
+    "Scripts/Audit/audit_miniapp_reachability.py": {
+      "bytes": 54073,
+      "sha256": "bfc6409c565a0f06ae65d41d7bb0c2df893e743926c8a12aa374cad73959eb8a"
+    },
+    "Scripts/CI/Tests/test_shortcut_migration.py": {
+      "bytes": 17280,
+      "sha256": "a2918b865e9bdc2210de8b15610dfb9e8af3ad9f9a386bd616ba1d32f588db77"
+    },
+    "Scripts/CI/stage_a2ui_schemas.py": {
+      "bytes": 4080,
+      "sha256": "dbd8d4f9ec21c113ba2dbb23c05959d10d0ded75ce7bfa302221a711d2bae8b1"
+    },
+    "Scripts/Expo/build-probe.mjs": {
+      "bytes": 7556,
+      "sha256": "cdead47d9914543725e0e3160a14a13d91b31b2d584b737f0eb95c1b5539618c"
+    },
+    "Scripts/Expo/dependency-lock.json": {
+      "bytes": 5375,
+      "sha256": "b9e3ad6d863e3e5136ad93924ce4edcb37da87578b113523640110af347eec65"
+    },
+    "Scripts/Expo/package-lock.json": {
+      "bytes": 336324,
+      "sha256": "b20d9bf2ff4850269f72f79ef4e5b1b274ab648226a0597f671fe59ebb5dcfce"
+    },
+    "Scripts/Expo/prepare-ios-dependencies.mjs": {
+      "bytes": 66677,
+      "sha256": "97069b0e1ec619d906f4b6d196e38e6527790c3661f798abcca6258dacf18163"
+    },
+    "Scripts/Expo/prepare-types.mjs": {
+      "bytes": 7336,
+      "sha256": "e32603c7fd4a24f2c5223155185e35bc59ad87455859cf3bf321a23a5e6f878e"
+    },
+    "Scripts/ExpoNativeAPI/build-probes.mjs": {
+      "bytes": 8050,
+      "sha256": "d7f7414d0b5df33ca941c4dc9fe43b08d1e0d693276a597601e2cf66be5ff4eb"
+    },
+    "Scripts/MiniApps/install-tooling.mjs": {
+      "bytes": 10914,
+      "sha256": "6fb5f130d1a381d628ffa5042eff7ce36d48431ed7636a36c28fec20e5b79120"
+    },
+    "Scripts/MiniApps/miniapp.mjs": {
+      "bytes": 4101,
+      "sha256": "1c256c00392c626a54ebee2abe3ededaa792c5bfa6dd9b6c5aceb89be84e5b30"
+    },
+    "Scripts/MiniApps/stage-sdk.mjs": {
+      "bytes": 27535,
+      "sha256": "60b6b9496330d4605f60f56587170b06c7eced31a6b3d79ef04aa8faa548022c"
+    },
+    "Scripts/NativeScript/build-metadata-tool.py": {
+      "bytes": 8098,
+      "sha256": "f4318f38b1c6a9c56ba54edb0d270a6374178fa5a8e024ebfddb9790f7ae3cf5"
+    },
+    "Scripts/NativeScript/build-step-metadata-generator-wrapper.py": {
+      "bytes": 12320,
+      "sha256": "9e45c0aa8d951a6a59afa1eb4dbcad6e524fc1f408d2406d6c8e5a9efcdd7f8c"
+    },
+    "Scripts/NativeScript/dependency-lock.json": {
+      "bytes": 1274,
+      "sha256": "8499976a4ea0a069ed654b09b597d8fabede4bbbfb62227451a68707b851e8e5"
+    },
+    "Scripts/NativeScript/package-lock.json": {
+      "bytes": 111524,
+      "sha256": "fccc5039c760759c5a5751b2056300cd23204f897e5d1ce26408c4a108e4de78"
+    },
+    "Scripts/NativeScript/prepare-ios-dependencies.mjs": {
+      "bytes": 79003,
+      "sha256": "d8b92b178857001d13d32359444a5301b32a1dd7a553341d1f0b7f7fbb27ff75"
+    },
+    "Scripts/ProductSplit/observe_share_translation_surfaces.py": {
+      "bytes": 38887,
+      "sha256": "2e0f924d57cf0204758ad458f01b1208d86ade00a7883375f1f9e375bbfc4e9d"
+    },
+    "Scripts/ProductSplit/observe_shortcut_concurrency.py": {
+      "bytes": 38746,
+      "sha256": "ade0b57d32fc718610017d845cfd27ea8762afffd5fa6827a3653e34397897bd"
+    },
+    "Scripts/ProductSplit/observe_shortcut_long_running.py": {
+      "bytes": 44208,
+      "sha256": "8d4296b354401a2fd79544792066886cab7a05a3c42b441483475c54994424de"
+    },
+    "Scripts/ProductSplit/observe_shortcut_migration.py": {
+      "bytes": 21091,
+      "sha256": "a4530ff78bea59e0794e0184b7f13fa6cf35465f0c0e13390e5cad51fcd66685"
+    },
+    "Scripts/ProductSplit/observe_shortcut_native_lists.py": {
+      "bytes": 33694,
+      "sha256": "97e261005e8f31caa1e555ebcb5235093e872d135f4ce6694d453ee639ee89fe"
+    },
+    "Scripts/ProductSplit/observe_shortcut_surfaces.py": {
+      "bytes": 69559,
+      "sha256": "c2c7433aa3e26608467e8a912b93218de6b7cd378a65d1a4516576661648822c"
+    },
+    "Scripts/ProductSplit/run_paired_acceptance.py": {
+      "bytes": 123158,
+      "sha256": "d13dd6305374a9bfa585d5eaabdbee6ab48c64a4dee708d1b233a83b70dded95"
+    },
+    "Scripts/ProductSplit/shortcut_migration_contract.py": {
+      "bytes": 23282,
+      "sha256": "20c83ee0cb50bf4ecf628e1d346083dea13b7628c7c51c7c451251d7bdcf53d7"
+    },
+    "Scripts/ProductSplit/simulator_entitlements.py": {
+      "bytes": 3658,
+      "sha256": "aa1cfcd4f371dd25a637bc56ab281ef94f8bcdcc2bb415b9125dd0b0aa0b27a8"
+    },
+    "Scripts/ProductSplit/upgrade_shortcut_migration.py": {
+      "bytes": 18993,
+      "sha256": "4e4078b1478ca20176e9e1869053656f8d96a6196ee070436cf6b3ec40de639f"
+    },
+    "Scripts/Runtime/prepare-runtime-core.sh": {
+      "bytes": 8965,
+      "sha256": "1ff99fabcbf8f40d515f3f1b944299286c1094a19520f9892a97f99cf8b64540"
+    },
+    "Scripts/Runtime/prepare-runtime-host.sh": {
+      "bytes": 4998,
+      "sha256": "af0fda26d53a6b72b495a73e104835af176dccfc39cda2d5bcfffa3f7a04cbd6"
+    },
+    "Scripts/Runtime/runtime_host_archive.py": {
+      "bytes": 11341,
+      "sha256": "c446a8bcd0bebb30193eab35e6588662d9c989c4e656be020259a94428c0c8c6"
+    }
+  },
+  "currentSource": "c118fe44b112b1dcaeca0457b86902fab1200a6e",
+  "currentTree": "e5487ebed22e7b5ccde463de33e4fdc84c323b8c",
+  "expectedOldMetadata": {
+    "actionConfiguration": {
+      "actionSummary": {
+        "wrapper": {
+          "otherParameterIdentifiers": [
+            "inputType",
+            "jsonFile",
+            "allowLongRunning"
+          ],
+          "summaryString": {
+            "formatString": "Run ${action} with ${input}",
+            "parameterIdentifiers": [
+              "action",
+              "input"
+            ]
+          }
+        }
+      }
+    },
+    "entity": {
+      "assistantDefinedSchemas": [],
+      "availabilityAnnotations": {
+        "LNPlatformNameWildcard": {
+          "introducedVersion": "*"
+        }
+      },
+      "defaultQueryIdentifier": "HanlinScriptingWidgets.HanlinScriptActionEntityQuery",
+      "displayTypeName": {
+        "alternatives": [],
+        "key": "Script Action",
+        "table": "HanlinAppIntents"
+      },
+      "effectiveBundleIdentifiers": [],
+      "entitySyncMetadata": {
+        "entitySyncType": 0
+      },
+      "fullyQualifiedTypeName": "HanlinScriptingWidgets.HanlinScriptActionEntity",
+      "mangledTypeName": "22HanlinScriptingWidgets0A18ScriptActionEntityV",
+      "mangledTypeNameByBundleIdentifier": {},
+      "properties": [],
+      "requiredCapabilities": [],
+      "systemProtocolMetadata": [],
+      "systemProtocolMetadataV2": [],
+      "transient": false,
+      "typeName": "HanlinScriptActionEntity",
+      "typeSpecificMetadata": [],
+      "visibilityMetadata": {
+        "assistantOnly": false,
+        "isDiscoverable": true
+      }
+    },
+    "enumCases": [
+      {
+        "displayRepresentation": {
+          "title": {
+            "alternatives": [],
+            "key": "Text",
+            "table": "HanlinAppIntents"
+          }
+        },
+        "identifier": "text"
+      },
+      {
+        "displayRepresentation": {
+          "title": {
+            "alternatives": [],
+            "key": "Dictionary or List (JSON)",
+            "table": "HanlinAppIntents"
+          }
+        },
+        "identifier": "json"
+      },
+      {
+        "displayRepresentation": {
+          "title": {
+            "alternatives": [],
+            "key": "JSON File",
+            "table": "HanlinAppIntents"
+          }
+        },
+        "identifier": "jsonFile"
+      }
+    ],
+    "outputType": {
+      "intents": {
+        "wrapper": {
+          "typeIdentifier": 12
+        }
+      }
+    },
+    "parameters": [
+      {
+        "capabilities": 0,
+        "dynamicOptionsSupport": 0,
+        "inputConnectionBehavior": 0,
+        "isInput": false,
+        "isOptional": false,
+        "name": "action",
+        "resolvableInputTypes": [],
+        "title": {
+          "alternatives": [],
+          "key": "Action",
+          "table": "HanlinAppIntents"
+        },
+        "typeSpecificMetadata": [],
+        "valueType": {
+          "entity": {
+            "wrapper": {
+              "typeName": "HanlinScriptActionEntity"
+            }
+          }
+        }
+      },
+      {
+        "capabilities": 1,
+        "dynamicOptionsSupport": 0,
+        "inputConnectionBehavior": 0,
+        "isInput": false,
+        "isOptional": false,
+        "name": "inputType",
+        "resolvableInputTypes": [],
+        "title": {
+          "alternatives": [],
+          "key": "Input Type",
+          "table": "HanlinAppIntents"
+        },
+        "typeSpecificMetadata": [
+          "LNValueTypeSpecificMetadataKeyDefaultValue",
+          {
+            "string": {
+              "wrapper": "text"
+            }
+          }
+        ],
+        "valueType": {
+          "linkEnumeration": {
+            "wrapper": {
+              "identifier": "MiniAppsShortcutInputType"
+            }
+          }
+        }
+      },
+      {
+        "capabilities": 1,
+        "dynamicOptionsSupport": 0,
+        "inputConnectionBehavior": 0,
+        "isInput": false,
+        "isOptional": false,
+        "name": "input",
+        "resolvableInputTypes": [
+          {
+            "kindValue": 0,
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 0
+                }
+              }
+            }
+          },
+          {
+            "kindValue": 0,
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 2
+                }
+              }
+            }
+          },
+          {
+            "kindValue": 0,
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "primitive": {
+                      "wrapper": {
+                        "typeIdentifier": 2
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "title": {
+          "alternatives": [],
+          "key": "Input",
+          "table": "HanlinAppIntents"
+        },
+        "typeSpecificMetadata": [
+          "LNValueTypeSpecificMetadataKeyDefaultValue",
+          {
+            "string": {
+              "wrapper": ""
+            }
+          }
+        ],
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        }
+      },
+      {
+        "capabilities": 0,
+        "dynamicOptionsSupport": 0,
+        "inputConnectionBehavior": 0,
+        "isInput": false,
+        "isOptional": true,
+        "name": "jsonFile",
+        "resolvableInputTypes": [
+          {
+            "kindValue": 0,
+            "valueType": {
+              "intents": {
+                "wrapper": {
+                  "typeIdentifier": 12
+                }
+              }
+            }
+          }
+        ],
+        "title": {
+          "alternatives": [],
+          "key": "JSON File",
+          "table": "HanlinAppIntents"
+        },
+        "typeSpecificMetadata": [
+          "LNValueTypeMetadataKeyFileSupportedTypes",
+          {
+            "array": {
+              "elements": [
+                {
+                  "string": {
+                    "wrapper": "public.json"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "valueType": {
+          "intents": {
+            "wrapper": {
+              "typeIdentifier": 12
+            }
+          }
+        }
+      },
+      {
+        "capabilities": 1,
+        "dynamicOptionsSupport": 0,
+        "inputConnectionBehavior": 0,
+        "isInput": false,
+        "isOptional": false,
+        "name": "allowLongRunning",
+        "resolvableInputTypes": [
+          {
+            "kindValue": 0,
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 1
+                }
+              }
+            }
+          }
+        ],
+        "title": {
+          "alternatives": [],
+          "key": "Allow Long Running",
+          "table": "HanlinAppIntents"
+        },
+        "typeSpecificMetadata": [
+          "LNValueTypeSpecificMetadataKeyDefaultValue",
+          {
+            "int": {
+              "wrapper": 0
+            }
+          }
+        ],
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "expectedOldMetadataAuthority": {
+    "bytes": 26434,
+    "comparisonHelper": {
+      "bytes": 3899,
+      "sha256": "83e4811f7199bbb4ed489c363e5dff3b60b07d0b7b1966060174db03094aefe1"
+    },
+    "comparisonScope": "Accepted original full metadata comparison83e; order-insensitive only for input.resolvableInputTypes",
+    "path": "old-five-prefix-native-controller-f45d6edc-r1/binding.source-review.json",
+    "sha256": "15d1dda212dbb23782ba556fe3db80f958c1283c2f64663c54b498a910f47aae"
+  },
+  "hostedEnvironment": {
+    "architecture": "arm64",
+    "runnerEnvironmentPolicy": "Capture the fresh official context; no prior isolation claim.",
+    "runnerEnvironmentPriorObservation": null,
+    "runnerGroupID": 0,
+    "runnerGroupName": "GitHub Actions",
+    "runtimeBuild": "24B8117",
+    "simulatorSDK": "27.2",
+    "xcodeVersion": "Xcode 27.2\nBuild version 27B52"
+  },
+  "infrastructureFiles": {
+    "Scripts/ProductSplit/HostedMigration/old_build_prefix_adapter.py": {
+      "bytes": 6481,
+      "sha256": "26cfa16adf7e3cb6a723e38034706664baf0b3d350858469e93787879c6445f4"
+    },
+    "Scripts/ProductSplit/HostedMigration/old_intent_metadata.py": {
+      "bytes": 3899,
+      "sha256": "83e4811f7199bbb4ed489c363e5dff3b60b07d0b7b1966060174db03094aefe1"
+    },
+    "Scripts/ProductSplit/HostedMigration/owned_simulator_cleanup.py": {
+      "bytes": 20821,
+      "sha256": "beb251f7ed308b37b3dda85e912c8e3e21593f717af657de6480a498526ad946"
+    },
+    "Scripts/ProductSplit/HostedMigration/prepared-resource-membership.json.gz": {
+      "bytes": 147160,
+      "sha256": "9c71e8386f65a0220cf33f85807ac6e905cf7db9b4289532620739fc862c3afb"
+    },
+    "Scripts/ProductSplit/HostedMigration/product_checkpoint.py": {
+      "bytes": 4771,
+      "sha256": "a483883aaa94ffa3fb3936752e3ab086fed0b56563506dcd387bf390df8044d3"
+    },
+    "Scripts/ProductSplit/HostedMigration/run_hosted_migration.py": {
+      "bytes": 60303,
+      "sha256": "255837b10d767cc15ffc93dbb1e2b1e1610fe5005f5ff1a23268c588eca450d3"
+    }
+  },
+  "newInfrastructureBounds": {
+    "combinedInitialFreeBytes": 29318938496,
+    "eachProductContainerSeconds": 600,
+    "eachResourceInventorySeconds": 900,
+    "fixtureExtractionSeconds": 300,
+    "jobSeconds": 21600,
+    "metadataToolSeconds": 1800,
+    "ownedSimulatorCleanup": {
+      "action": "SHUTDOWN_EXACT_PROVEN_UDID_ONLY_NO_DELETE_OR_ERASE",
+      "cleanupOnlyFreeBytes": 67108864,
+      "cleanupTotalSeconds": 180,
+      "eachCommandOutputBytes": 1048576,
+      "eachCommandSeconds": 30,
+      "ownedStopGraceSeconds": [
+        5,
+        5
+      ],
+      "ownershipSnapshotSeconds": 45,
+      "phaseProofBytes": 8388608,
+      "sourceJournalBytes": 4194304,
+      "terminalReserveBytes": 262144
+    },
+    "ownedStopGraceSeconds": [
+      5,
+      5
+    ],
+    "preparedCopySeconds": 900,
+    "producerFileCopySeconds": 300,
+    "readOnlySourceCallSeconds": 30,
+    "retentionReserveSeconds": 3600,
+    "runtimeHostProducerSeconds": 3600,
+    "uploadReserveSeconds": 600
+  },
+  "oldCodeSource": "445e2cb514012110cd865bdd33a3dbb8e6b8143d",
+  "oldInputs": {
+    "AI_HLY.xcodeproj/project.pbxproj": {
+      "bytes": 272688,
+      "sha256": "5b70df51a40bb8bad27a531cba6e931c19bb68686c4ba7e28b490b133da97808"
+    },
+    "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved": {
+      "bytes": 10518,
+      "sha256": "56d19a4b8c677831fb91e1f8155a68e411b42fd4807ad618d6f169569e1bb5a4"
+    },
+    "AI_HLY.xcodeproj/xcshareddata/xcschemes/HanlinMiniApps.xcscheme": {
+      "bytes": 3843,
+      "sha256": "45badd3c80274ccba347b3a511b3a1f889b6a0e9e2adfa53198870cc79eaaad7"
+    },
+    "HanlinMiniAppsApp/HanlinMiniApps.entitlements": {
+      "bytes": 1250,
+      "sha256": "3b41191835437afb791dd7d9bfc9287e2051c059ef8c2c368377e8063f31292e"
+    },
+    "HanlinMiniAppsApp/MiniAppsShortcutIntent.swift": {
+      "bytes": 13476,
+      "sha256": "b1ed3e326e5fe968671a15900c18cffb3606641674aafa9c47dd36fd49b6b5bd"
+    },
+    "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinShortcutValueCodec.swift": {
+      "bytes": 1443,
+      "sha256": "3c3aee14c37a5835c6cc85a4ebb86271ff63b5fc3f60e1a62158bc5281eb332c"
+    },
+    "RuntimeDependencies.lock.json": {
+      "bytes": 7925,
+      "sha256": "6cdbc18a474febbfc912b35ecbf5b0b55438a6a3e6daf2c33a43792cd04bd50a"
+    },
+    "Scripts/Audit/audit-miniapp-sdk.mjs": {
+      "bytes": 22009,
+      "sha256": "8c52aa054a2993e0ae93685cc2031eb769c63ca217ee1c709da2a1b499a1b404"
+    },
+    "Scripts/Audit/audit_miniapp_reachability.py": {
+      "bytes": 54036,
+      "sha256": "f322ad633f53ef50e5cd97f6812c0dbd9573f989df6e3f470ce8a8a055ade57b"
+    },
+    "Scripts/Expo/build-probe.mjs": {
+      "bytes": 7556,
+      "sha256": "cdead47d9914543725e0e3160a14a13d91b31b2d584b737f0eb95c1b5539618c"
+    },
+    "Scripts/Expo/dependency-lock.json": {
+      "bytes": 5375,
+      "sha256": "b9e3ad6d863e3e5136ad93924ce4edcb37da87578b113523640110af347eec65"
+    },
+    "Scripts/Expo/package-lock.json": {
+      "bytes": 336324,
+      "sha256": "b20d9bf2ff4850269f72f79ef4e5b1b274ab648226a0597f671fe59ebb5dcfce"
+    },
+    "Scripts/Expo/prepare-ios-dependencies.mjs": {
+      "bytes": 66677,
+      "sha256": "97069b0e1ec619d906f4b6d196e38e6527790c3661f798abcca6258dacf18163"
+    },
+    "Scripts/Expo/prepare-types.mjs": {
+      "bytes": 7336,
+      "sha256": "e32603c7fd4a24f2c5223155185e35bc59ad87455859cf3bf321a23a5e6f878e"
+    },
+    "Scripts/ExpoNativeAPI/build-probes.mjs": {
+      "bytes": 8050,
+      "sha256": "d7f7414d0b5df33ca941c4dc9fe43b08d1e0d693276a597601e2cf66be5ff4eb"
+    },
+    "Scripts/MiniApps/install-tooling.mjs": {
+      "bytes": 10914,
+      "sha256": "6fb5f130d1a381d628ffa5042eff7ce36d48431ed7636a36c28fec20e5b79120"
+    },
+    "Scripts/MiniApps/miniapp.mjs": {
+      "bytes": 4101,
+      "sha256": "1c256c00392c626a54ebee2abe3ededaa792c5bfa6dd9b6c5aceb89be84e5b30"
+    },
+    "Scripts/MiniApps/stage-sdk.mjs": {
+      "bytes": 27535,
+      "sha256": "60b6b9496330d4605f60f56587170b06c7eced31a6b3d79ef04aa8faa548022c"
+    },
+    "Scripts/NativeScript/build-metadata-tool.py": {
+      "bytes": 8098,
+      "sha256": "f4318f38b1c6a9c56ba54edb0d270a6374178fa5a8e024ebfddb9790f7ae3cf5"
+    },
+    "Scripts/NativeScript/build-step-metadata-generator-wrapper.py": {
+      "bytes": 12320,
+      "sha256": "9e45c0aa8d951a6a59afa1eb4dbcad6e524fc1f408d2406d6c8e5a9efcdd7f8c"
+    },
+    "Scripts/NativeScript/dependency-lock.json": {
+      "bytes": 1274,
+      "sha256": "8499976a4ea0a069ed654b09b597d8fabede4bbbfb62227451a68707b851e8e5"
+    },
+    "Scripts/NativeScript/package-lock.json": {
+      "bytes": 111524,
+      "sha256": "fccc5039c760759c5a5751b2056300cd23204f897e5d1ce26408c4a108e4de78"
+    },
+    "Scripts/NativeScript/prepare-ios-dependencies.mjs": {
+      "bytes": 79003,
+      "sha256": "d8b92b178857001d13d32359444a5301b32a1dd7a553341d1f0b7f7fbb27ff75"
+    },
+    "Scripts/ProductSplit/run_native_acceptance.py": {
+      "bytes": 64064,
+      "sha256": "ad292cae96fe84b8c7672c21b83d790b97b12d3f73ec344466993e595db8f7b3"
+    },
+    "Scripts/ProductSplit/simulator_entitlements.py": {
+      "bytes": 3658,
+      "sha256": "aa1cfcd4f371dd25a637bc56ab281ef94f8bcdcc2bb415b9125dd0b0aa0b27a8"
+    },
+    "Scripts/ProductSplit/verify_targets.py": {
+      "bytes": 15644,
+      "sha256": "7d98c480a0a9866115527277abd093e897671705a6164e86b5952e00093c1602"
+    },
+    "Scripts/Runtime/prepare-runtime-core.sh": {
+      "bytes": 8965,
+      "sha256": "1ff99fabcbf8f40d515f3f1b944299286c1094a19520f9892a97f99cf8b64540"
+    },
+    "Scripts/Runtime/prepare-runtime-host.sh": {
+      "bytes": 4998,
+      "sha256": "af0fda26d53a6b72b495a73e104835af176dccfc39cda2d5bcfffa3f7a04cbd6"
+    },
+    "Scripts/Runtime/runtime_host_archive.py": {
+      "bytes": 11341,
+      "sha256": "c446a8bcd0bebb30193eab35e6588662d9c989c4e656be020259a94428c0c8c6"
+    }
+  },
+  "oldSource": "f45d6edcf20ab18f31fb7b25e33358754e3602d0",
+  "oldTree": "b16ee63e363f461a1c7a1f243597b14b732341e3",
+  "originalBounds": {
+    "a2uiSeconds": 360,
+    "aiBuildSeconds": 1800,
+    "currentContinuousFloorBytes": 1073741824,
+    "currentOuterSeconds": 12600,
+    "currentRequiredFreeBytes": 15987791872,
+    "initialInstallEachSeconds": 300,
+    "miniBuildSeconds": 3600,
+    "nativeInvocationSeconds": 2100,
+    "observerSeconds": 2100,
+    "oldBootSeconds": 300,
+    "oldBuildSeconds": 2400,
+    "oldContinuousFloorBytes": 750000000,
+    "oldOuterSeconds": 5400,
+    "oldRequiredFreeBytes": 13331146624,
+    "oldTypecheckSeconds": 120,
+    "uiCaseSeconds": 420,
+    "upgradeInstallSeconds": 300
+  },
+  "originalFourDocumentDelta": [
+    "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+    "docs/miniapp-sdk/extension-reachability.json",
+    "docs/miniapp-sdk/extension-reachability.md",
+    "docs/miniapp-sdk/source-inventory.json"
+  ],
+  "packageResolved": {
+    "bytes": 10518,
+    "sha256": "56d19a4b8c677831fb91e1f8155a68e411b42fd4807ad618d6f169569e1bb5a4"
+  },
+  "rootReview": {
+    "bytes": 7034,
+    "path": "root-execution-review.json",
+    "sha256": "3bc9403b95929452462508502584588a83b086e47a1a769acef3728c3ae9bf1e"
+  },
+  "rootReviewSHA256": "3bc9403b95929452462508502584588a83b086e47a1a769acef3728c3ae9bf1e",
+  "schema": 1,
+  "scope": "miniapp_shortcut_migration_nativescript_os",
+  "status": "ROOT_APPROVED_ONE_HOSTED_F45_C118_NATIVE_MIGRATION"
+}
