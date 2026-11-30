@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "ready": true,
-  "readinessMeaning": "Root-reviewable exact aa992 child: only the lifetime fixture selects its genuine compiled systemLarge family; four route controls bind that one test-only change. Original aa992 restoration54 and one-pass/four-fail/seven-issue lifetime result remain literal. All five methods must execute again, followed by the genuine producer/paired3/companion phases. Exactly1024 shared rows stay unchanged; the one fixture and genuine focused lock remain explicit.",
+  "readinessMeaning": "Inactive source proposal: exact original unmodified-five acceptance reuse, genuine current physical preparation and missing paired3/companion export only. Root selects and activates once.",
   "miniCommit": "1cc4ec3d8035798de15473251f1b867430864efe",
   "sdkCommit": "b9992972a5d384db299da53a20eb2d52c0608b16",
   "shippingCommit": "0bc7c8add68c3ba2781672f881ddea74f3738416",
@@ -11620,11 +11620,11 @@
     },
     {
       "path": "Scripts/ProductSplit/run_paired_acceptance.py",
-      "bytes": 123158,
-      "gitBlob": "cc704a7cee2302a15ef3b0b00824dddceec9fdf2",
+      "bytes": 128139,
+      "gitBlob": "cf55338be9916c667c51536e63f0079bff65f730",
       "mode": "100644",
-      "sourceDecision": "PR23_ROOT_SELECTED:TAKE_CANDIDATE_WHOLE",
-      "sha256": "d13dd6305374a9bfa585d5eaabdbee6ab48c64a4dee708d1b233a83b70dded95"
+      "sourceDecision": "ORIGINAL_PAIRED_RUNNER_DIAGNOSTIC_ONLY_SUCCESSOR",
+      "sha256": "e8f80814d5894a9075b4830d0727cdc133fdee9b84cc38e52e3ff8364f72c0c7"
     },
     {
       "path": "Scripts/ProductSplit/run_portable.py",
@@ -12167,7 +12167,7 @@
     }
   ],
   "physicalSourceReadScope": "Complete four imported roots plus the prior authenticated changed-shipping/build/test closure, all selected non-doc PR23 differences, both selected package outputs and the six unchanged original Runtime helpers. Other immutable source/evidence paths remain bound by the exact final tree, clean initial Git status and finite final allowed changes.",
-  "wholeSourceBytes": 59965859,
+  "wholeSourceBytes": 59970840,
   "fixedSources": {
     "Scripts/SDK/native_artifacts.py": {
       "bytes": 51056,
@@ -12190,8 +12190,8 @@
       "sha256": "c446a8bcd0bebb30193eab35e6588662d9c989c4e656be020259a94428c0c8c6"
     },
     "Scripts/ProductSplit/run_paired_acceptance.py": {
-      "bytes": 123158,
-      "sha256": "d13dd6305374a9bfa585d5eaabdbee6ab48c64a4dee708d1b233a83b70dded95"
+      "bytes": 128139,
+      "sha256": "e8f80814d5894a9075b4830d0727cdc133fdee9b84cc38e52e3ff8364f72c0c7"
     },
     "Scripts/ProductSplit/verify_targets.py": {
       "bytes": 15644,
@@ -12302,8 +12302,8 @@
       "sha256": "78ff20e5d30d5e25cc31cb206d9fe91af8d8134a0cee6f8159ab0121976d5dae"
     },
     "Scripts/Runtime/current_preparation_reuse.py": {
-      "bytes": 73198,
-      "sha256": "b03c6279122efe2ea31968dbee4e84f446a0b3c967b10a99f201b3e0f79f2386"
+      "bytes": 76042,
+      "sha256": "60c43d0165228b71a93809f0a9d0904a31d5f8951f61ee4336c53c3fbe5902c9"
     },
     "Scripts/Runtime/Tests/test_current_preparation_reuse.py": {
       "bytes": 4572,
@@ -12316,6 +12316,18 @@
     "Scripts/Runtime/Tests/test_system_compiler_admission.py": {
       "bytes": 7536,
       "sha256": "7c372ebd48d3f175159493c62391f6790fc0b939bcdad5a1604b5295bb8ff48c"
+    },
+    "Scripts/ProductSplit/query_isolation_route_observed.py": {
+      "bytes": 71616,
+      "sha256": "84298faf2ed9e0846c9b035e5e7432b48b8e87f188407cb02fa01e686999d6e9"
+    },
+    "Scripts/ProductSplit/LifetimeDiagnostic/darwin_owned_processes.py": {
+      "bytes": 31012,
+      "sha256": "e8a62df954b35390ae2aa7923280e9d9c8d8667c4e48f7649cb5d89147bcc7e2"
+    },
+    "Scripts/Runtime/lifetime_unmodified_reuse.py": {
+      "bytes": 22859,
+      "sha256": "ee9bf340684fff239faee4802160a9d2363c699b40b5534c519d5ce9ab71ee4d"
     }
   },
   "entitySHA256": "30c9f16a73a7a485ec6dffbb5fc4eaebb62182ba0c84ac09eee8473d64d47028",
@@ -12391,6 +12403,22 @@
     {
       "status": "M",
       "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinScriptWidgetExecutionLifetimeTests.swift"
+    },
+    {
+      "status": "A",
+      "path": "Scripts/ProductSplit/query_isolation_route_observed.py"
+    },
+    {
+      "status": "A",
+      "path": "Scripts/ProductSplit/LifetimeDiagnostic/darwin_owned_processes.py"
+    },
+    {
+      "status": "A",
+      "path": "Scripts/Runtime/lifetime_unmodified_reuse.py"
+    },
+    {
+      "status": "M",
+      "path": "Scripts/ProductSplit/run_paired_acceptance.py"
     }
   ],
   "expectedResolvedPins": [
@@ -13277,8 +13305,8 @@
     "maxDonorOrCurrentArchiveBytes": 1073741824,
     "originalLogCapBytes": 134217728,
     "runtimeGrant": null,
-    "maximumLifetimeOwnedCommands": 4,
-    "totalDirectOwnerRunCalls": 68,
+    "maximumLifetimeOwnedCommands": 7,
+    "totalDirectOwnerRunCalls": 72,
     "currentLifetimeResolveMaximumSeconds": 1200,
     "currentLifetimeTestMaximumSeconds": 1200,
     "maximumInputsOwnedCommands": 9,
@@ -13294,10 +13322,10 @@
     "hostReuseSDKStageBytes": 1073741824,
     "hostReusePackedArchiveBytes": 134217728,
     "hostReuseRawComparisonMaximumBytes": 67108864,
-    "maximumRestorationOwnedCommands": 59,
+    "maximumRestorationOwnedCommands": 60,
     "selectedPhases": [
       "restore",
-      "lifetime",
+      "lifetime-reuse",
       "paired"
     ],
     "historicalPhaseDeclarationsRetained": [
@@ -13348,9 +13376,29 @@
         "maximumCalls": 59,
         "lifetimeCommands": 4,
         "allFiveRetestRequired": true
+      },
+      "companionContinuation": {
+        "prior4fMaximum": 59,
+        "newExactDirectChildDiffCalls": 1,
+        "currentMaximum": 60,
+        "sameTenSignedRootsExpectedCalls": 55,
+        "exactAncestryOperands": 32,
+        "checkoutFetchDepth": 15,
+        "acceptedTestsReplayed": false,
+        "actualInstalledFilesNotInherited": true
       }
     },
-    "newAdmissionRegressionsCurrentExecution": false
+    "newAdmissionRegressionsCurrentExecution": false,
+    "lifetimeReuseAccounting": {
+      "metadataReads": 3,
+      "exactOriginalArtifactDownload": 1,
+      "currentMacOSAndXcodeReads": 2,
+      "completeCurrentSourceCensus": 1,
+      "directCalls": 7,
+      "currentSwiftObservation": "Existing fresh restoration command, not another invocation",
+      "testsExecuted": 0,
+      "focusedResolversExecuted": 0
+    }
   },
   "openTestDisposition": {
     "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinScriptWidgetExecutionLifetimeTests.swift",
@@ -15211,7 +15259,10 @@
       "Scripts/Runtime/current_preparation_reuse.py",
       "Scripts/Runtime/Tests/test_current_preparation_reuse.py",
       "Scripts/ProductSplit/export_cross_app_simulator.py",
-      "Scripts/Runtime/Tests/test_system_compiler_admission.py"
+      "Scripts/Runtime/Tests/test_system_compiler_admission.py",
+      "Scripts/ProductSplit/query_isolation_route_observed.py",
+      "Scripts/ProductSplit/LifetimeDiagnostic/darwin_owned_processes.py",
+      "Scripts/Runtime/lifetime_unmodified_reuse.py"
     ],
     "acceptedScopes": {
       "host191": "Original2ae execution;5fa explicitly verified reuse",
@@ -15985,6 +16036,54 @@
         "acceptedForeground53Replayed": false
       },
       "evidencePolicy": "Whole named originals remain immutable references and historical outcomes, not current-successor acceptance. The changed shared fixture requires all five methods to execute."
+    },
+    "pairedProcessDiagnosticCorrection": {
+      "status": "EXACT_DIAGNOSTIC_SOURCE_BOUND_RUNTIME_PENDING",
+      "originalFailure": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "runID": "46410584428",
+        "runAttempt": "1",
+        "jobID": 141820160082,
+        "sourceCommit": "39a9301028d07a2fcc5f9d9d496d482501e985c3",
+        "sourceTree": "afceb1e338de5d6d79254fe3641c034d5a6a36d5",
+        "overall": "FAIL",
+        "pairedWitnessedClosure": false,
+        "product": null,
+        "qualification": {
+          "bytes": 9172,
+          "sha256": "c0cb12d69604dd2c8441f14795f1e17eaa6dfa7e6892cee752cef06fbbf117d8",
+          "gitBlob": "0427d1c1df4632ea447b909a63457864865fc161"
+        }
+      },
+      "runner": {
+        "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+        "mode": "100644",
+        "before": {
+          "bytes": 123158,
+          "sha256": "d13dd6305374a9bfa585d5eaabdbee6ab48c64a4dee708d1b233a83b70dded95",
+          "gitBlob": "cc704a7cee2302a15ef3b0b00824dddceec9fdf2"
+        },
+        "after": {
+          "bytes": 128139,
+          "sha256": "e8f80814d5894a9075b4830d0727cdc133fdee9b84cc38e52e3ff8364f72c0c7",
+          "gitBlob": "cf55338be9916c667c51536e63f0079bff65f730"
+        }
+      },
+      "monitorUnchanged": {
+        "bytes": 31012,
+        "sha256": "e8a62df954b35390ae2aa7923280e9d9c8d8667c4e48f7649cb5d89147bcc7e2",
+        "gitBlob": "28abb17f585261d6f3a46c894ed588755e4d0d8f",
+        "path": "Scripts/ProductSplit/LifetimeDiagnostic/darwin_owned_processes.py"
+      },
+      "scope": "Replace only two diagnostic ps spawns with actual self-identity/resource/load observations; all acceptance, resource, build, command and cleanup predicates are unchanged.",
+      "newEvidenceSchema": "hanlin-paired-in-process-diagnostic-v1",
+      "newEvidencePaths": [
+        "paired-product/before-boot-process-diagnostic.json",
+        "paired-product/failure-process-diagnostic.json"
+      ],
+      "globalProcessListingClaimed": false,
+      "unknownPIDSignalOrOwnershipAllowed": false,
+      "priorDarwinDiagnosticAcceptance": "NOT_RUN"
     }
   },
   "companionExport": {
@@ -16000,9 +16099,9 @@
     },
     "originalPairedRunner": {
       "path": "Scripts/ProductSplit/run_paired_acceptance.py",
-      "bytes": 123158,
-      "sha256": "d13dd6305374a9bfa585d5eaabdbee6ab48c64a4dee708d1b233a83b70dded95",
-      "gitBlob": "cc704a7cee2302a15ef3b0b00824dddceec9fdf2"
+      "bytes": 128139,
+      "sha256": "e8f80814d5894a9075b4830d0727cdc133fdee9b84cc38e52e3ff8364f72c0c7",
+      "gitBlob": "cf55338be9916c667c51536e63f0079bff65f730"
     },
     "consumerSDKOriginal": {
       "repository": "davidpovarsky/anytype-swift",
@@ -16057,12 +16156,733 @@
         "gitBlob": "e9f4db13c30d165bd6d7dfe37e7ff4594586d9ff"
       },
       "compiledFamily": "systemLarge"
-    }
+    },
+    "focusedAcceptancePolicy": "Reuse actual unmodified5 only after whole384/runtime/six-pin joins; genuine full Xcode resolve remains mandatory, with only the literal ZIPFoundation URL spelling pair. Preserve original receipt/lock/source and current zero-test flags."
   },
   "failedCurrentAdmissionCommit": "b77a1aad9e32be4449095cd1cdda1be586db2792",
   "failedCurrentAdmissionTree": "4f32a07302df67c486b2316678a04569c8da615a",
   "failedFixtureStartupCommit": "63bc8aa918cae7bf3ec0b6d2e6a868564afe39e5",
   "failedFixtureStartupTree": "b75653d21286bcaa4c854927894b1fc69945f0c7",
   "failedFixtureFamilyCommit": "aa992d9685af97c45ab15891eed3f6ea3d17293a",
-  "failedFixtureFamilyTree": "de81f1ca3f00653607129fdce34175b1f85f4275"
+  "failedFixtureFamilyTree": "de81f1ca3f00653607129fdce34175b1f85f4275",
+  "companionContinuation": {
+    "status": "SOURCE_REVIEW_CURRENT_EXECUTION_NOT_RUN",
+    "source": {
+      "commit": "4f1be30b4ee52e1d7836eea87464cf082382a4bf",
+      "currentLifetimeCommit": "025bb01c6fc83bb62616999e59525dc0285600ab",
+      "currentLifetimeTree": "ddc740836d521f146904c625d6fb13c484cacbe6",
+      "failedLifetimeTree": "5a61e90a0f796bdf689f38d9bc2aaa117ab899fd",
+      "failedPreparationCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+      "failedPreparationTree": "a9a6dcd11a25e09175d1b3592abbf0b46eee50d0",
+      "failedRegressionCommit": "956f499481e97c292242e9ecd103ef8d239985ed",
+      "failedRegressionTree": "e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69",
+      "failedSDKAdmissionCommit": "e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815",
+      "failedSDKAdmissionTree": "48cfcd2cdde3ffae06b6197e08e22c85b626c589",
+      "fixturePredecessor": {
+        "commit": "63bc8aa918cae7bf3ec0b6d2e6a868564afe39e5",
+        "currentLifetimeCommit": "025bb01c6fc83bb62616999e59525dc0285600ab",
+        "currentLifetimeTree": "ddc740836d521f146904c625d6fb13c484cacbe6",
+        "failedLifetimeTree": "5a61e90a0f796bdf689f38d9bc2aaa117ab899fd",
+        "failedPreparationCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+        "failedPreparationTree": "a9a6dcd11a25e09175d1b3592abbf0b46eee50d0",
+        "failedRegressionCommit": "956f499481e97c292242e9ecd103ef8d239985ed",
+        "failedRegressionTree": "e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69",
+        "failedSDKAdmissionCommit": "e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815",
+        "failedSDKAdmissionTree": "48cfcd2cdde3ffae06b6197e08e22c85b626c589",
+        "parent": "b77a1aad9e32be4449095cd1cdda1be586db2792",
+        "pr23Commit": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+        "pr23Tree": "52fe4d00ff7dec5fe538d79630a72828eaf97053",
+        "preparationPredecessor": {
+          "commit": "b77a1aad9e32be4449095cd1cdda1be586db2792",
+          "currentLifetimeCommit": "025bb01c6fc83bb62616999e59525dc0285600ab",
+          "currentLifetimeTree": "ddc740836d521f146904c625d6fb13c484cacbe6",
+          "failedLifetimeTree": "5a61e90a0f796bdf689f38d9bc2aaa117ab899fd",
+          "failedPreparationCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+          "failedPreparationTree": "a9a6dcd11a25e09175d1b3592abbf0b46eee50d0",
+          "failedRegressionCommit": "956f499481e97c292242e9ecd103ef8d239985ed",
+          "failedRegressionTree": "e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69",
+          "failedSDKAdmissionCommit": "e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815",
+          "failedSDKAdmissionTree": "48cfcd2cdde3ffae06b6197e08e22c85b626c589",
+          "parent": "5fa883b7437fb05fbea843b26322c1a37872fa89",
+          "pr23Commit": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+          "pr23Tree": "52fe4d00ff7dec5fe538d79630a72828eaf97053",
+          "previousRouteCommit": "012f11647d6a3d67cbeefdfc0f40a2d9357a0407",
+          "previousRouteTree": "412c4f2f17f23b0d1a2e943d916f83c622129311",
+          "schemaRouteCommit": "927d3f77c7844a2d0ab822ca9607d927c59bda23",
+          "schemaRouteTree": "83cae3d07bcabbeccd8849fa560fde8a4223e95b",
+          "shippingCommit": "0bc7c8add68c3ba2781672f881ddea74f3738416",
+          "shippingParents": [
+            "1cc4ec3d8035798de15473251f1b867430864efe",
+            "b9992972a5d384db299da53a20eb2d52c0608b16"
+          ],
+          "shippingTree": "f079283567bae65834a9dd4a23c0dab99b7511bb",
+          "sourceBaseCommit": "e1d649ead2b081b8051b547822c79fa0d7acc770",
+          "sourceBaseParents": [
+            "025bb01c6fc83bb62616999e59525dc0285600ab",
+            "c1f3941f96b20a465b43a5e24b9ac75be2506e6e"
+          ],
+          "sourceBaseTree": "746ec347c93030f95ed43920cb274d03f1343e28",
+          "tree": "4f32a07302df67c486b2316678a04569c8da615a"
+        },
+        "previousRouteCommit": "012f11647d6a3d67cbeefdfc0f40a2d9357a0407",
+        "previousRouteTree": "412c4f2f17f23b0d1a2e943d916f83c622129311",
+        "schemaRouteCommit": "927d3f77c7844a2d0ab822ca9607d927c59bda23",
+        "schemaRouteTree": "83cae3d07bcabbeccd8849fa560fde8a4223e95b",
+        "shippingCommit": "0bc7c8add68c3ba2781672f881ddea74f3738416",
+        "shippingParents": [
+          "1cc4ec3d8035798de15473251f1b867430864efe",
+          "b9992972a5d384db299da53a20eb2d52c0608b16"
+        ],
+        "shippingTree": "f079283567bae65834a9dd4a23c0dab99b7511bb",
+        "sourceBaseCommit": "e1d649ead2b081b8051b547822c79fa0d7acc770",
+        "sourceBaseParents": [
+          "025bb01c6fc83bb62616999e59525dc0285600ab",
+          "c1f3941f96b20a465b43a5e24b9ac75be2506e6e"
+        ],
+        "sourceBaseTree": "746ec347c93030f95ed43920cb274d03f1343e28",
+        "tree": "b75653d21286bcaa4c854927894b1fc69945f0c7"
+      },
+      "parent": "aa992d9685af97c45ab15891eed3f6ea3d17293a",
+      "pr23Commit": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+      "pr23Tree": "52fe4d00ff7dec5fe538d79630a72828eaf97053",
+      "preparationPredecessor": {
+        "commit": "b77a1aad9e32be4449095cd1cdda1be586db2792",
+        "currentLifetimeCommit": "025bb01c6fc83bb62616999e59525dc0285600ab",
+        "currentLifetimeTree": "ddc740836d521f146904c625d6fb13c484cacbe6",
+        "failedLifetimeTree": "5a61e90a0f796bdf689f38d9bc2aaa117ab899fd",
+        "failedPreparationCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+        "failedPreparationTree": "a9a6dcd11a25e09175d1b3592abbf0b46eee50d0",
+        "failedRegressionCommit": "956f499481e97c292242e9ecd103ef8d239985ed",
+        "failedRegressionTree": "e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69",
+        "failedSDKAdmissionCommit": "e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815",
+        "failedSDKAdmissionTree": "48cfcd2cdde3ffae06b6197e08e22c85b626c589",
+        "parent": "5fa883b7437fb05fbea843b26322c1a37872fa89",
+        "pr23Commit": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+        "pr23Tree": "52fe4d00ff7dec5fe538d79630a72828eaf97053",
+        "previousRouteCommit": "012f11647d6a3d67cbeefdfc0f40a2d9357a0407",
+        "previousRouteTree": "412c4f2f17f23b0d1a2e943d916f83c622129311",
+        "schemaRouteCommit": "927d3f77c7844a2d0ab822ca9607d927c59bda23",
+        "schemaRouteTree": "83cae3d07bcabbeccd8849fa560fde8a4223e95b",
+        "shippingCommit": "0bc7c8add68c3ba2781672f881ddea74f3738416",
+        "shippingParents": [
+          "1cc4ec3d8035798de15473251f1b867430864efe",
+          "b9992972a5d384db299da53a20eb2d52c0608b16"
+        ],
+        "shippingTree": "f079283567bae65834a9dd4a23c0dab99b7511bb",
+        "sourceBaseCommit": "e1d649ead2b081b8051b547822c79fa0d7acc770",
+        "sourceBaseParents": [
+          "025bb01c6fc83bb62616999e59525dc0285600ab",
+          "c1f3941f96b20a465b43a5e24b9ac75be2506e6e"
+        ],
+        "sourceBaseTree": "746ec347c93030f95ed43920cb274d03f1343e28",
+        "tree": "4f32a07302df67c486b2316678a04569c8da615a"
+      },
+      "previousRouteCommit": "012f11647d6a3d67cbeefdfc0f40a2d9357a0407",
+      "previousRouteTree": "412c4f2f17f23b0d1a2e943d916f83c622129311",
+      "schemaRouteCommit": "927d3f77c7844a2d0ab822ca9607d927c59bda23",
+      "schemaRouteTree": "83cae3d07bcabbeccd8849fa560fde8a4223e95b",
+      "shippingCommit": "0bc7c8add68c3ba2781672f881ddea74f3738416",
+      "shippingParents": [
+        "1cc4ec3d8035798de15473251f1b867430864efe",
+        "b9992972a5d384db299da53a20eb2d52c0608b16"
+      ],
+      "shippingTree": "f079283567bae65834a9dd4a23c0dab99b7511bb",
+      "sourceBaseCommit": "e1d649ead2b081b8051b547822c79fa0d7acc770",
+      "sourceBaseParents": [
+        "025bb01c6fc83bb62616999e59525dc0285600ab",
+        "c1f3941f96b20a465b43a5e24b9ac75be2506e6e"
+      ],
+      "sourceBaseTree": "746ec347c93030f95ed43920cb274d03f1343e28",
+      "tree": "f687db1e43d11a1fcdbff7a527b7c4ee0e8f30cf",
+      "familyPredecessor": {
+        "commit": "aa992d9685af97c45ab15891eed3f6ea3d17293a",
+        "currentLifetimeCommit": "025bb01c6fc83bb62616999e59525dc0285600ab",
+        "currentLifetimeTree": "ddc740836d521f146904c625d6fb13c484cacbe6",
+        "failedLifetimeTree": "5a61e90a0f796bdf689f38d9bc2aaa117ab899fd",
+        "failedPreparationCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+        "failedPreparationTree": "a9a6dcd11a25e09175d1b3592abbf0b46eee50d0",
+        "failedRegressionCommit": "956f499481e97c292242e9ecd103ef8d239985ed",
+        "failedRegressionTree": "e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69",
+        "failedSDKAdmissionCommit": "e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815",
+        "failedSDKAdmissionTree": "48cfcd2cdde3ffae06b6197e08e22c85b626c589",
+        "fixturePredecessor": {
+          "commit": "63bc8aa918cae7bf3ec0b6d2e6a868564afe39e5",
+          "currentLifetimeCommit": "025bb01c6fc83bb62616999e59525dc0285600ab",
+          "currentLifetimeTree": "ddc740836d521f146904c625d6fb13c484cacbe6",
+          "failedLifetimeTree": "5a61e90a0f796bdf689f38d9bc2aaa117ab899fd",
+          "failedPreparationCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+          "failedPreparationTree": "a9a6dcd11a25e09175d1b3592abbf0b46eee50d0",
+          "failedRegressionCommit": "956f499481e97c292242e9ecd103ef8d239985ed",
+          "failedRegressionTree": "e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69",
+          "failedSDKAdmissionCommit": "e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815",
+          "failedSDKAdmissionTree": "48cfcd2cdde3ffae06b6197e08e22c85b626c589",
+          "parent": "b77a1aad9e32be4449095cd1cdda1be586db2792",
+          "pr23Commit": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+          "pr23Tree": "52fe4d00ff7dec5fe538d79630a72828eaf97053",
+          "preparationPredecessor": {
+            "commit": "b77a1aad9e32be4449095cd1cdda1be586db2792",
+            "currentLifetimeCommit": "025bb01c6fc83bb62616999e59525dc0285600ab",
+            "currentLifetimeTree": "ddc740836d521f146904c625d6fb13c484cacbe6",
+            "failedLifetimeTree": "5a61e90a0f796bdf689f38d9bc2aaa117ab899fd",
+            "failedPreparationCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+            "failedPreparationTree": "a9a6dcd11a25e09175d1b3592abbf0b46eee50d0",
+            "failedRegressionCommit": "956f499481e97c292242e9ecd103ef8d239985ed",
+            "failedRegressionTree": "e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69",
+            "failedSDKAdmissionCommit": "e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815",
+            "failedSDKAdmissionTree": "48cfcd2cdde3ffae06b6197e08e22c85b626c589",
+            "parent": "5fa883b7437fb05fbea843b26322c1a37872fa89",
+            "pr23Commit": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+            "pr23Tree": "52fe4d00ff7dec5fe538d79630a72828eaf97053",
+            "previousRouteCommit": "012f11647d6a3d67cbeefdfc0f40a2d9357a0407",
+            "previousRouteTree": "412c4f2f17f23b0d1a2e943d916f83c622129311",
+            "schemaRouteCommit": "927d3f77c7844a2d0ab822ca9607d927c59bda23",
+            "schemaRouteTree": "83cae3d07bcabbeccd8849fa560fde8a4223e95b",
+            "shippingCommit": "0bc7c8add68c3ba2781672f881ddea74f3738416",
+            "shippingParents": [
+              "1cc4ec3d8035798de15473251f1b867430864efe",
+              "b9992972a5d384db299da53a20eb2d52c0608b16"
+            ],
+            "shippingTree": "f079283567bae65834a9dd4a23c0dab99b7511bb",
+            "sourceBaseCommit": "e1d649ead2b081b8051b547822c79fa0d7acc770",
+            "sourceBaseParents": [
+              "025bb01c6fc83bb62616999e59525dc0285600ab",
+              "c1f3941f96b20a465b43a5e24b9ac75be2506e6e"
+            ],
+            "sourceBaseTree": "746ec347c93030f95ed43920cb274d03f1343e28",
+            "tree": "4f32a07302df67c486b2316678a04569c8da615a"
+          },
+          "previousRouteCommit": "012f11647d6a3d67cbeefdfc0f40a2d9357a0407",
+          "previousRouteTree": "412c4f2f17f23b0d1a2e943d916f83c622129311",
+          "schemaRouteCommit": "927d3f77c7844a2d0ab822ca9607d927c59bda23",
+          "schemaRouteTree": "83cae3d07bcabbeccd8849fa560fde8a4223e95b",
+          "shippingCommit": "0bc7c8add68c3ba2781672f881ddea74f3738416",
+          "shippingParents": [
+            "1cc4ec3d8035798de15473251f1b867430864efe",
+            "b9992972a5d384db299da53a20eb2d52c0608b16"
+          ],
+          "shippingTree": "f079283567bae65834a9dd4a23c0dab99b7511bb",
+          "sourceBaseCommit": "e1d649ead2b081b8051b547822c79fa0d7acc770",
+          "sourceBaseParents": [
+            "025bb01c6fc83bb62616999e59525dc0285600ab",
+            "c1f3941f96b20a465b43a5e24b9ac75be2506e6e"
+          ],
+          "sourceBaseTree": "746ec347c93030f95ed43920cb274d03f1343e28",
+          "tree": "b75653d21286bcaa4c854927894b1fc69945f0c7"
+        },
+        "parent": "63bc8aa918cae7bf3ec0b6d2e6a868564afe39e5",
+        "pr23Commit": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+        "pr23Tree": "52fe4d00ff7dec5fe538d79630a72828eaf97053",
+        "preparationPredecessor": {
+          "commit": "b77a1aad9e32be4449095cd1cdda1be586db2792",
+          "currentLifetimeCommit": "025bb01c6fc83bb62616999e59525dc0285600ab",
+          "currentLifetimeTree": "ddc740836d521f146904c625d6fb13c484cacbe6",
+          "failedLifetimeTree": "5a61e90a0f796bdf689f38d9bc2aaa117ab899fd",
+          "failedPreparationCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+          "failedPreparationTree": "a9a6dcd11a25e09175d1b3592abbf0b46eee50d0",
+          "failedRegressionCommit": "956f499481e97c292242e9ecd103ef8d239985ed",
+          "failedRegressionTree": "e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69",
+          "failedSDKAdmissionCommit": "e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815",
+          "failedSDKAdmissionTree": "48cfcd2cdde3ffae06b6197e08e22c85b626c589",
+          "parent": "5fa883b7437fb05fbea843b26322c1a37872fa89",
+          "pr23Commit": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+          "pr23Tree": "52fe4d00ff7dec5fe538d79630a72828eaf97053",
+          "previousRouteCommit": "012f11647d6a3d67cbeefdfc0f40a2d9357a0407",
+          "previousRouteTree": "412c4f2f17f23b0d1a2e943d916f83c622129311",
+          "schemaRouteCommit": "927d3f77c7844a2d0ab822ca9607d927c59bda23",
+          "schemaRouteTree": "83cae3d07bcabbeccd8849fa560fde8a4223e95b",
+          "shippingCommit": "0bc7c8add68c3ba2781672f881ddea74f3738416",
+          "shippingParents": [
+            "1cc4ec3d8035798de15473251f1b867430864efe",
+            "b9992972a5d384db299da53a20eb2d52c0608b16"
+          ],
+          "shippingTree": "f079283567bae65834a9dd4a23c0dab99b7511bb",
+          "sourceBaseCommit": "e1d649ead2b081b8051b547822c79fa0d7acc770",
+          "sourceBaseParents": [
+            "025bb01c6fc83bb62616999e59525dc0285600ab",
+            "c1f3941f96b20a465b43a5e24b9ac75be2506e6e"
+          ],
+          "sourceBaseTree": "746ec347c93030f95ed43920cb274d03f1343e28",
+          "tree": "4f32a07302df67c486b2316678a04569c8da615a"
+        },
+        "previousRouteCommit": "012f11647d6a3d67cbeefdfc0f40a2d9357a0407",
+        "previousRouteTree": "412c4f2f17f23b0d1a2e943d916f83c622129311",
+        "schemaRouteCommit": "927d3f77c7844a2d0ab822ca9607d927c59bda23",
+        "schemaRouteTree": "83cae3d07bcabbeccd8849fa560fde8a4223e95b",
+        "shippingCommit": "0bc7c8add68c3ba2781672f881ddea74f3738416",
+        "shippingParents": [
+          "1cc4ec3d8035798de15473251f1b867430864efe",
+          "b9992972a5d384db299da53a20eb2d52c0608b16"
+        ],
+        "shippingTree": "f079283567bae65834a9dd4a23c0dab99b7511bb",
+        "sourceBaseCommit": "e1d649ead2b081b8051b547822c79fa0d7acc770",
+        "sourceBaseParents": [
+          "025bb01c6fc83bb62616999e59525dc0285600ab",
+          "c1f3941f96b20a465b43a5e24b9ac75be2506e6e"
+        ],
+        "sourceBaseTree": "746ec347c93030f95ed43920cb274d03f1343e28",
+        "tree": "de81f1ca3f00653607129fdce34175b1f85f4275"
+      }
+    },
+    "sourceDecision": "Exact direct child of4f; 1024 unchanged imported SDK rows plus the same systemLarge test fixture. H6/Application/adapters excluded.",
+    "changedPaths": [
+      {
+        "status": "M",
+        "path": ".github/workflows/validate-app-split.yml"
+      },
+      {
+        "status": "M",
+        "path": "Scripts/ProductSplit/sdk_mini_composition.py"
+      },
+      {
+        "status": "M",
+        "path": "Scripts/ProductSplit/sdk_mini_composition_inputs.json"
+      },
+      {
+        "status": "M",
+        "path": "Scripts/Runtime/current_preparation_reuse.py"
+      },
+      {
+        "status": "A",
+        "path": "Scripts/ProductSplit/query_isolation_route_observed.py"
+      },
+      {
+        "status": "A",
+        "path": "Scripts/ProductSplit/LifetimeDiagnostic/darwin_owned_processes.py"
+      },
+      {
+        "status": "A",
+        "path": "Scripts/Runtime/lifetime_unmodified_reuse.py"
+      },
+      {
+        "status": "M",
+        "path": "Scripts/ProductSplit/run_paired_acceptance.py"
+      }
+    ],
+    "original4fResult": {
+      "runID": "46355513518",
+      "status": "FAIL",
+      "knownDirectGroupsClosed": true,
+      "escapedPID": 12695,
+      "escapedAncestry": "NOT_OBSERVED",
+      "currentCredit": false
+    },
+    "completedBehavioralAcceptanceReplayed": false,
+    "physicalRestorationRequired": true,
+    "observedOwner": {
+      "bytes": 71616,
+      "sha256": "84298faf2ed9e0846c9b035e5e7432b48b8e87f188407cb02fa01e686999d6e9",
+      "gitBlob": "6916e1acc279338482a2366bc2d180cdd5f8d8c1",
+      "path": "Scripts/ProductSplit/query_isolation_route_observed.py"
+    },
+    "witnessedMonitor": {
+      "bytes": 31012,
+      "sha256": "e8a62df954b35390ae2aa7923280e9d9c8d8667c4e48f7649cb5d89147bcc7e2",
+      "gitBlob": "28abb17f585261d6f3a46c894ed588755e4d0d8f",
+      "path": "Scripts/ProductSplit/LifetimeDiagnostic/darwin_owned_processes.py"
+    },
+    "processScope": "Original direct-group lifecycle plus separately witnessed PID/birth/user/executable ancestry for Xcode resolve and original paired child; no global scan or PID-name ownership."
+  },
+  "unmodifiedFiveReuse": {
+    "status": "EXACT_ORIGINAL_EVIDENCE_BOUND",
+    "origin": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "runID": "46390710577",
+      "runAttempt": "1",
+      "jobID": 141752172744,
+      "sourceCommit": "003c212adb384a3211ad338496f73df00cd4de2f",
+      "sourceTree": "fcf54080599fff226fe0523a1688064f94505205",
+      "sourceParent": "4f1be30b4ee52e1d7836eea87464cf082382a4bf",
+      "sourceParentTree": "f687db1e43d11a1fcdbff7a527b7c4ee0e8f30cf",
+      "status": "PASS_UNMODIFIED_FIVE_METHODS"
+    },
+    "artifact": {
+      "id": 15364151203,
+      "name": "scriptwidget-lifetime-unmodified-46390710577-1",
+      "bytes": 293610,
+      "sha256": "f28449ae6b4dff1f201cddc3d6465294c9f42dd674ea7498aa79deb44bc56a9c"
+    },
+    "members": [
+      {
+        "path": "Package.resolved.after-resolve.original",
+        "bytes": 1771,
+        "sha256": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d",
+        "crc32": 3698731214
+      },
+      {
+        "path": "Package.resolved.before.original",
+        "bytes": 1771,
+        "sha256": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d",
+        "crc32": 3698731214
+      },
+      {
+        "path": "checkout-01-origin.original.json",
+        "bytes": 3749,
+        "sha256": "baac9d6b5a9e38e9788b33bc165a1e79c71325527310326dc3bb43453c985496",
+        "crc32": 930581965
+      },
+      {
+        "path": "checkout-02-origin.original.json",
+        "bytes": 3780,
+        "sha256": "974c1e393c5d8947a8f3d19ba3e6a1514637088e72cea8aa204432eea58332ad",
+        "crc32": 3571761078
+      },
+      {
+        "path": "checkout-03-origin.original.json",
+        "bytes": 3907,
+        "sha256": "837b2c9a38b703262ef0d32f3940dd9814b4e072c1b7d29fbead7c46110e18bd",
+        "crc32": 1095793359
+      },
+      {
+        "path": "checkout-04-origin.original.json",
+        "bytes": 3774,
+        "sha256": "b90fa31d52b33bc1d490589caedcb34cf9ce6c65e07ef7b3acb572ee255ea4c4",
+        "crc32": 3471574722
+      },
+      {
+        "path": "checkout-05-origin.original.json",
+        "bytes": 3861,
+        "sha256": "d48ee03612eaa3e46bda799f91f54505e8f7f6bceb432b5ad1554e97435336c7",
+        "crc32": 908098643
+      },
+      {
+        "path": "checkout-06-origin.original.json",
+        "bytes": 3777,
+        "sha256": "c61dcfe74ff8dfab07f4cfa8d05a4835008407c8be5e7155bf375b61abf61805",
+        "crc32": 3685027621
+      },
+      {
+        "path": "compiled-inputs.original.json",
+        "bytes": 60,
+        "sha256": "4279d82d9e6e772c066d5e579b207baf88486e9e55b7aab76f9ff11aad576654",
+        "crc32": 1190080214
+      },
+      {
+        "path": "diagnostic-checkout-01-clean.command.json",
+        "bytes": 850,
+        "sha256": "b9d550691722ad5315d9323a1e29c404897aab1031aa10fcbdf7339278b368d9",
+        "crc32": 1799096793
+      },
+      {
+        "path": "diagnostic-checkout-01-clean.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "crc32": 0
+      },
+      {
+        "path": "diagnostic-checkout-01-revision.command.json",
+        "bytes": 773,
+        "sha256": "8cf4f7f66d41250f3224431d458fe8dbb99827f92c955761b1be6f1db694bb33",
+        "crc32": 1660535810
+      },
+      {
+        "path": "diagnostic-checkout-01-revision.log",
+        "bytes": 41,
+        "sha256": "94098fe59679476facf34875e5540582a31c5685612df691eb2e69f715642ba7",
+        "crc32": 2422200285
+      },
+      {
+        "path": "diagnostic-checkout-02-clean.command.json",
+        "bytes": 853,
+        "sha256": "1c95930f3375b32869fae1a7abb4432cd8eb8319d32f4d0d4dd15ad6408f796c",
+        "crc32": 4228298394
+      },
+      {
+        "path": "diagnostic-checkout-02-clean.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "crc32": 0
+      },
+      {
+        "path": "diagnostic-checkout-02-revision.command.json",
+        "bytes": 775,
+        "sha256": "58e09ec9917e2b770030ca5ba78d9fb4c29b599eae55745182f3c3d65f98e6c0",
+        "crc32": 1292611701
+      },
+      {
+        "path": "diagnostic-checkout-02-revision.log",
+        "bytes": 41,
+        "sha256": "b83937f7c636d6b112be5835b7bed033720c19a4ced445cd5a123092e789adef",
+        "crc32": 4243066500
+      },
+      {
+        "path": "diagnostic-checkout-03-clean.command.json",
+        "bytes": 864,
+        "sha256": "b0aa3d4149450a0eb4e4d26c795d6c565a6e5d0a282c30c5e686f90b20cbb288",
+        "crc32": 4090538002
+      },
+      {
+        "path": "diagnostic-checkout-03-clean.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "crc32": 0
+      },
+      {
+        "path": "diagnostic-checkout-03-revision.command.json",
+        "bytes": 786,
+        "sha256": "e024399fabaf2c74117578477100729e33cf7d8a9328807d5c3d2626d61ea70d",
+        "crc32": 2819432845
+      },
+      {
+        "path": "diagnostic-checkout-03-revision.log",
+        "bytes": 41,
+        "sha256": "ba0bc27ce6aab5fb38ab786d41f4111a5cb35e4997395ce9a78ba96b08582970",
+        "crc32": 2656028318
+      },
+      {
+        "path": "diagnostic-checkout-04-clean.command.json",
+        "bytes": 852,
+        "sha256": "d6b0aa5cfe3eddc3ef9519d46155694601cfd65fe5d47b8673a1fd66a51cfa8c",
+        "crc32": 3074886719
+      },
+      {
+        "path": "diagnostic-checkout-04-clean.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "crc32": 0
+      },
+      {
+        "path": "diagnostic-checkout-04-revision.command.json",
+        "bytes": 775,
+        "sha256": "01edaa91fb830f84b57f9cc671f3d42baceaeb28a36cb272d068dbfb532eca66",
+        "crc32": 2439877356
+      },
+      {
+        "path": "diagnostic-checkout-04-revision.log",
+        "bytes": 41,
+        "sha256": "786842a3aaee62ed5c424ee998390befe9ead041b8dc1d8cd1c7ac63dfbaf8e9",
+        "crc32": 1612942814
+      },
+      {
+        "path": "diagnostic-checkout-05-clean.command.json",
+        "bytes": 860,
+        "sha256": "7afec10da68635b12815633a63066b1054763c1178803b3d496e984ba47b9936",
+        "crc32": 2669378678
+      },
+      {
+        "path": "diagnostic-checkout-05-clean.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "crc32": 0
+      },
+      {
+        "path": "diagnostic-checkout-05-revision.command.json",
+        "bytes": 782,
+        "sha256": "33b0ba086a73f493d190869d92779e7a905fa135ab8db3ce05b8b79de9356893",
+        "crc32": 3904433408
+      },
+      {
+        "path": "diagnostic-checkout-05-revision.log",
+        "bytes": 41,
+        "sha256": "e4d48bdff95b926ec32413e4db790336071d2802027f30fd56fc433c4b1da53d",
+        "crc32": 939738399
+      },
+      {
+        "path": "diagnostic-checkout-06-clean.command.json",
+        "bytes": 852,
+        "sha256": "965de107e0d379b2716470bea8fde7800c0fc475828fce31952f59159c257d40",
+        "crc32": 3484336861
+      },
+      {
+        "path": "diagnostic-checkout-06-clean.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "crc32": 0
+      },
+      {
+        "path": "diagnostic-checkout-06-revision.command.json",
+        "bytes": 775,
+        "sha256": "a49ca25da201e63cd11865c22755e6b15b1c7569866671695aa77f25c6805dff",
+        "crc32": 3883041134
+      },
+      {
+        "path": "diagnostic-checkout-06-revision.log",
+        "bytes": 41,
+        "sha256": "8e8693c70e5a1d5d0852f235224dffb1430483d7737c5b787bda0ebe3748748d",
+        "crc32": 2752289728
+      },
+      {
+        "path": "diagnostic-macos-version.command.json",
+        "bytes": 634,
+        "sha256": "0d1f3ca666d0fc588172caeb9fc7529988c8f189033ce008b351b22155b64e36",
+        "crc32": 2918215358
+      },
+      {
+        "path": "diagnostic-macos-version.log",
+        "bytes": 66,
+        "sha256": "4ef10a0fc370704ea84699cf3851e51488598c5f1ab35cb572eb6b96278a8e5c",
+        "crc32": 2894203878
+      },
+      {
+        "path": "diagnostic-original-current-lifetime-five.command.json",
+        "bytes": 1380467,
+        "sha256": "c2e0ea313b00b5acd90209b4864a0690ad36fd9f07ab0e8ed16dc37f9b7f5227",
+        "crc32": 724405642
+      },
+      {
+        "path": "diagnostic-original-current-lifetime-five.log",
+        "bytes": 36502,
+        "sha256": "29496c71622fc64bb5619fc553e3d63765eba99db61fba7e9ecb091741b4ccc7",
+        "crc32": 1901998433
+      },
+      {
+        "path": "diagnostic-original-six-pin-resolve.command.json",
+        "bytes": 262683,
+        "sha256": "4183004d22896d506618b54feb946ad5335f78e9f939ce9da0abbf6e407d03f6",
+        "crc32": 4066374089
+      },
+      {
+        "path": "diagnostic-original-six-pin-resolve.log",
+        "bytes": 5091,
+        "sha256": "81cceef80369c73122cc7de5a534b4ce8ee7d8611369d4e7bbed23672f08e9ac",
+        "crc32": 1339182737
+      },
+      {
+        "path": "diagnostic-platform-tree-before.command.json",
+        "bytes": 726,
+        "sha256": "62b6458299e9d1ade52ce656d325028fe1faf5cf9134d25d92efea83ce529f7e",
+        "crc32": 623842303
+      },
+      {
+        "path": "diagnostic-platform-tree-before.log",
+        "bytes": 57359,
+        "sha256": "0e57dd4e3ff2ef8bf302941303d09f2e8cec7231e05d93b20abbf049eeb13722",
+        "crc32": 336319815
+      },
+      {
+        "path": "diagnostic-source-lineage.command.json",
+        "bytes": 715,
+        "sha256": "ea4b764470650ac8dd6970ea3a025b76c74497184a720ddcfa8093ccf9c84866",
+        "crc32": 1172116729
+      },
+      {
+        "path": "diagnostic-source-scope.command.json",
+        "bytes": 734,
+        "sha256": "3118c7ed32fded7624ea1e9e8f883263646c9660845780d2584842dac88d5164",
+        "crc32": 355831328
+      },
+      {
+        "path": "diagnostic-source-lineage.log",
+        "bytes": 246,
+        "sha256": "7f152ad89ea815cb08ffc6ca8c7f98fb3561c788d1a11f6b359f8479979b5ee5",
+        "crc32": 2603893577
+      },
+      {
+        "path": "diagnostic-source-scope.log",
+        "bytes": 336,
+        "sha256": "b78c8bf14424ace3ca468502f720f99f24a1f1d59e6ca0fe5ca6a4488356b642",
+        "crc32": 786381441
+      },
+      {
+        "path": "diagnostic-swift-version.command.json",
+        "bytes": 652,
+        "sha256": "8d77681b1f59ca8c9ddf0faec4db26940dd6c760d3ee5db0693262dc03b67467",
+        "crc32": 1785150132
+      },
+      {
+        "path": "diagnostic-xcode-version.command.json",
+        "bytes": 645,
+        "sha256": "a572667a8df0daeeafb3b8e92062bad08a5afabb07ff777ad2ceb239f0b6a8ed",
+        "crc32": 2388948812
+      },
+      {
+        "path": "diagnostic-xcode-version.log",
+        "bytes": 31,
+        "sha256": "67c5b47bcf0e788aecae2f9b3af345813bdf7fe736faefb9666a7f4b2bf27ba7",
+        "crc32": 4283013301
+      },
+      {
+        "path": "receipt.original.json",
+        "bytes": 1883336,
+        "sha256": "d9d6f453e07e54be8a22a1e5421719fce4e450ca1215ea62aba0aca1f090ad60",
+        "crc32": 149151672
+      },
+      {
+        "path": "diagnostic-swift-version.log",
+        "bytes": 128,
+        "sha256": "448e3f9c46706640fe62ea0140ecfccbb330baba2076b2916c0423af9642ee06",
+        "crc32": 925403282
+      },
+      {
+        "path": "resolve-descendants.original.jsonl",
+        "bytes": 176241,
+        "sha256": "94178f646eadec461c6b0cb0badc2b843c1f1cafc4c3b845a4d42ed0a73cae97",
+        "crc32": 1566322053
+      },
+      {
+        "path": "six-checkouts.original.json",
+        "bytes": 8890,
+        "sha256": "8e64fc8548a87174bc6396a6273f9d5372565aaa478dd56c32e9a8fadc40e006",
+        "crc32": 891352872
+      },
+      {
+        "path": "source-before-test.original.json",
+        "bytes": 121284,
+        "sha256": "be2ea4935c4a3ff35e4882848504056cd54e18d0cfe97d8385866ccc64f723bc",
+        "crc32": 1706583923
+      },
+      {
+        "path": "source-after-test.original.json",
+        "bytes": 121284,
+        "sha256": "be2ea4935c4a3ff35e4882848504056cd54e18d0cfe97d8385866ccc64f723bc",
+        "crc32": 1706583923
+      },
+      {
+        "path": "source-before.original.json",
+        "bytes": 121284,
+        "sha256": "be2ea4935c4a3ff35e4882848504056cd54e18d0cfe97d8385866ccc64f723bc",
+        "crc32": 1706583923
+      },
+      {
+        "path": "source-restored.original.json",
+        "bytes": 121284,
+        "sha256": "be2ea4935c4a3ff35e4882848504056cd54e18d0cfe97d8385866ccc64f723bc",
+        "crc32": 1706583923
+      },
+      {
+        "path": "test-descendants.original.jsonl",
+        "bytes": 873307,
+        "sha256": "8df9c5465f1227f9cb55976ea30ef1bcb71d19ffd849333ec89b4fbdde0585db",
+        "crc32": 1339047208
+      }
+    ],
+    "limits": {
+      "members": 57,
+      "expandedBytes": 5210418,
+      "perMemberBytes": 2097152,
+      "metadataBytes": 1048576,
+      "downloadSeconds": 120,
+      "currentToolReadSeconds": 30
+    },
+    "originalHandoff": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "16df50f617983262f1bf9d69b45b55d3ede11b8d"
+    },
+    "originalIndex": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "126737d55471c9a0a0a0a0aade1b3b535da8ab45da"
+    },
+    "rootQualification": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "fa7708011b73d6d92f6a436885f0337a41341a0d"
+    },
+    "currentEligibility": "Whole384 exercised files, actual six-pin lock, raw exact Swift/macOS/Xcode and fixed compiler bytes; original strict5 event parser. No changed source/test/runtime fallback.",
+    "currentTestsExecuted": 0,
+    "currentFocusedResolverExecuted": false,
+    "companionFullResolverRequired": true,
+    "oneLiteralLocationMapping": {
+      "identity": "zipfoundation",
+      "acceptedFocused": "https://github.com/weichsel/ZIPFoundation.git",
+      "actualApprovedCompanion": "https://github.com/weichsel/ZIPFoundation",
+      "state": {
+        "revision": "02b6abe5f6eef7e3cbd5f247c5cc24e246efcfe0",
+        "version": "0.9.19"
+      }
+    },
+    "sourceHelper": {
+      "path": "Scripts/Runtime/lifetime_unmodified_reuse.py",
+      "bytes": 22859,
+      "sha256": "ee9bf340684fff239faee4802160a9d2363c699b40b5534c519d5ce9ab71ee4d",
+      "gitBlob": "361b0f5caf289226248332a438096500d02d33c8"
+    }
+  }
 }

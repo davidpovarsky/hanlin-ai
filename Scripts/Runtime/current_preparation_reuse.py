@@ -347,12 +347,14 @@ def join_prepared_source(current, historical, value, head):
 
 def compare_census(current, predecessor, cfg):
     allowed = set(cfg["continuationSourcePaths"])
-    require(len(allowed) == 7 and set(predecessor["rows"]).issubset(current["rows"])
+    require(len(allowed) == 10 and set(predecessor["rows"]).issubset(current["rows"])
             and set(current["rows"]) - set(predecessor["rows"]) ==
                 {"Scripts/Runtime/current_preparation_reuse.py",
                  "Scripts/Runtime/Tests/test_current_preparation_reuse.py",
-                 "Scripts/Runtime/Tests/test_system_compiler_admission.py"},
-            "Complete physical source membership differs beyond the three reviewed control additions")
+                 "Scripts/Runtime/Tests/test_system_compiler_admission.py",
+                 "Scripts/Runtime/lifetime_unmodified_reuse.py", "Scripts/ProductSplit/query_isolation_route_observed.py",
+                 "Scripts/ProductSplit/LifetimeDiagnostic/darwin_owned_processes.py"},
+            "Complete physical source membership differs beyond the six reviewed control additions")
     fixture = {**cfg["fixtureStartupCorrection"]["fixture"],
                "after": cfg["fixtureFamilyCorrection"]["fixture"]["after"]}
     require(fixture["path"] not in allowed
@@ -363,9 +365,20 @@ def compare_census(current, predecessor, cfg):
             and {key: current["rows"][fixture["path"]][key] for key in IDENTITY_KEYS} ==
                 {**fixture["after"], "mode": fixture["mode"]},
             "Only the exact whole family-corrected fixture replacement is permitted")
+    diagnostic = cfg["pairedProcessDiagnosticCorrection"]["runner"]
+    require(diagnostic["path"] == "Scripts/ProductSplit/run_paired_acceptance.py"
+            and diagnostic["mode"] == "100644" and diagnostic["path"] not in allowed
+            and diagnostic["before"] == {"bytes": 123158,
+                "sha256": "d13dd6305374a9bfa585d5eaabdbee6ab48c64a4dee708d1b233a83b70dded95",
+                "gitBlob": "cc704a7cee2302a15ef3b0b00824dddceec9fdf2"}
+            and {key: predecessor["rows"][diagnostic["path"]][key] for key in IDENTITY_KEYS} ==
+                {**diagnostic["before"], "mode": diagnostic["mode"]}
+            and {key: current["rows"][diagnostic["path"]][key] for key in IDENTITY_KEYS} ==
+                {**diagnostic["after"], "mode": diagnostic["mode"]},
+            "Only the exact diagnostic-only paired runner replacement is permitted")
     unchanged = []
     for name, row in predecessor["rows"].items():
-        if name not in allowed and name != fixture["path"]:
+        if name not in allowed and name not in (fixture["path"], diagnostic["path"]):
             require({key: current["rows"][name][key] for key in IDENTITY_KEYS} ==
                     {key: row[key] for key in IDENTITY_KEYS},
                     "A preparation input/output changed: " + name)
@@ -373,6 +386,7 @@ def compare_census(current, predecessor, cfg):
     for key in ("sourceBaseCommit", "sourceBaseTree", "shippingCommit", "shippingTree"):
         require(current[key] == predecessor[key], "Current complete source census baseline differs")
     return {"unchangedPaths": unchanged, "reviewedControlPaths": sorted(allowed),
+            "processDiagnosticDifference": diagnostic,
             "testFixtureDifference": {"path": fixture["path"], "before": fixture["before"],
                                       "after": fixture["after"], "mode": fixture["mode"]},
             "predecessorCount": predecessor["count"], "currentCount": current["count"]}
@@ -489,6 +503,23 @@ def join_family_preparation_source(current, historical, value, head):
             "Current preparation must be the explicit direct child of aa992")
     for key in set(previous) - {"commit", "tree", "parent"}:
         require(current[key] == previous[key], "A family continuation baseline changed: " + key)
+
+
+def join_companion_preparation_source(current, historical, value, head):
+    """Preserve failed4f and accepted003c as separate sources, not interchangeable heads."""
+    previous = current["companionPredecessor"]
+    require(previous == value["companionContinuation"]["source"]
+            and previous["commit"] == "4f1be30b4ee52e1d7836eea87464cf082382a4bf"
+            and previous["tree"] == "f687db1e43d11a1fcdbff7a527b7c4ee0e8f30cf",
+            "The exact composed4f source predecessor is required")
+    join_family_preparation_source(previous, historical, value, previous["commit"])
+    require(set(current) == set(previous) | {"companionPredecessor"}
+            and current["commit"] == head and current["commit"] != previous["commit"]
+            and re.fullmatch(r"[0-9a-f]{40}", current["tree"])
+            and current["parent"] == previous["commit"],
+            "The companion continuation must be the explicit direct child of4f")
+    for key in set(previous) - {"commit", "tree", "parent"}:
+        require(current[key] == previous[key], "A companion source baseline changed: " + key)
 
 
 def four_regression_admission(value, *, write):
@@ -934,7 +965,7 @@ def verify(*, write):
     require(context["schemaVersion"] == 1 and context["startedUnix"] ==
             float(os.environ["COMPOSITION_ROUTE_STARTED_UNIX"]),
             "Current adoption context is from another owner clock")
-    join_family_preparation_source(context["source"], prepared["prepared"]["source"], value, os.environ["GITHUB_SHA"])
+    join_companion_preparation_source(context["source"], prepared["prepared"]["source"], value, os.environ["GITHUB_SHA"])
     lineage = lineage_regression_admission(value, write=False)
     require(context["lineageRegression"] == lineage,
             "The accepted lineage method's current source/runtime admission changed")
@@ -986,12 +1017,12 @@ def paired_export_origin(binding_path):
             and binding["runID"] == os.environ["GITHUB_RUN_ID"]
             and binding["runAttempt"] == os.environ["GITHUB_RUN_ATTEMPT"]
             and source["commit"] == os.environ["GITHUB_SHA"]
-            and source["parent"] == value["failedFixtureFamilyCommit"]
+            and source["parent"] == value["companionContinuation"]["source"]["commit"]
             and source["failedLifetimeTree"] == cfg["origin"]["sourceTree"]
             and source["sourceBaseCommit"] == value["sourceBaseCommit"]
             and source["sourceBaseTree"] == value["sourceBaseTree"],
             "Actual paired export source/run lineage differs")
-    join_family_preparation_source(source, cfg["source"], value, os.environ["GITHUB_SHA"])
+    join_companion_preparation_source(source, cfg["source"], value, os.environ["GITHUB_SHA"])
     snapshots = []
     for key, name in (("sourceBefore", "composition-before-paired-whole-source.json"),
                       ("sourceAfter", "composition-after-paired-whole-source.json")):
@@ -1048,10 +1079,14 @@ def paired_export_origin(binding_path):
     focused_path = evidence / "composition-lifetime.receipt.json"
     focused_ref = ref(focused_path, 4 * 1024**2)
     focused = json.loads(checked(focused_path, focused_ref, 4 * 1024**2))
-    require(focused["status"] == "PASS_CURRENT_FIVE_LIFETIME_METHODS"
+    require(focused["status"] == "REUSED_VERIFIED_UNMODIFIED_FIVE_PASS"
+            and focused["lifetime"]["status"] == focused["status"]
+            and focused["lifetime"]["origin"] == value["unmodifiedFiveReuse"]["origin"]
+            and focused["lifetime"]["testsExecutedHere"] == 0
+            and focused["lifetime"]["focusedResolverExecutedHere"] is False
             and focused["allKnownGroupsClosed"] is True
             and focused["lifetime"]["source"] == source,
-            "Actual current focused package closure is missing")
+            "Current admission of the actual unmodified focused result is missing")
     lock_pin = focused["lifetime"]["packageLockAfter"]
     require(sdk_rows[platform_lock]["sha256"] == lock_pin["sha256"]
             and sdk_rows[platform_lock]["bytes"] == lock_pin["bytes"],
@@ -1160,6 +1195,9 @@ def paired_export_origin(binding_path):
             "physicalRowsDifferentFromImported": len(differences),
             "full1025EqualityClaimed": False,
             "genuineFocusedLock": lock_pin, "focusedReceipt": focused_ref,
+            "focusedAcceptanceOrigin": focused["lifetime"]["origin"],
+            "originalFocusedResolvedLock": focused["lifetime"]["acceptedOriginalResolvedLock"],
+            "focusedTestsExecutedHere": 0, "focusedResolverExecutedHere": False,
             "productionAndResourceDifferences": []}}
     return {"identity": identity, "sourceCommit": source["commit"], "buildLog": build_ref,
         "sdk": selected[0]["version"], "runtime": runtimes_ref,

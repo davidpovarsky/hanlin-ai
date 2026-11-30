@@ -216,6 +216,86 @@ def select_paired_runtime(runtimes, sdk, requested=None):
     return matches[0]
 
 
+def capture_process_diagnostic(name, timeout=60):
+    """Record actual self/load/resource observations without spawning a ps child.
+
+    This is a labelled diagnostic, not a global process listing or an acceptance
+    predicate. The existing sysctl/vm_stat commands and all admission thresholds
+    remain separate. No PID is adopted or signalled by this observation.
+    """
+    import resource
+    import signal
+    from LifetimeDiagnostic.darwin_owned_processes import DarwinProcessIdentity
+
+    if name not in {"before-boot-process-diagnostic.json", "failure-process-diagnostic.json"}:
+        raise RuntimeError("Unexpected in-process diagnostic path")
+    if timeout not in (30, 60):
+        raise RuntimeError("Unexpected original diagnostic time bound")
+    original_timeout = timeout
+    original_deadline_label = {"before-boot-process-diagnostic.json": "before-boot-processes.txt",
+                               "failure-process-diagnostic.json": "failure-processes.txt"}[name]
+    if EXTRA26_ORIGINAL54_DEADLINE is not None:
+        timeout = EXTRA26_ORIGINAL54_DEADLINE.limit(original_deadline_label, timeout)
+    previous_timer = signal.getitimer(signal.ITIMER_REAL)
+    if previous_timer != (0.0, 0.0):
+        raise RuntimeError("An existing alarm prevents bounded in-process diagnostics")
+    previous_handler = signal.getsignal(signal.SIGALRM)
+
+    def expired(_signum, _frame):
+        raise TimeoutError("In-process diagnostic reached its original time bound")
+
+    signal.signal(signal.SIGALRM, expired)
+    try:
+        signal.setitimer(signal.ITIMER_REAL, float(timeout))
+        started = time.monotonic()
+        reader = DarwinProcessIdentity()
+        before = reader.self_identity
+        fields = ("ru_utime", "ru_stime", "ru_maxrss", "ru_ixrss", "ru_idrss", "ru_isrss",
+                  "ru_minflt", "ru_majflt", "ru_nswap", "ru_inblock", "ru_oublock",
+                  "ru_msgsnd", "ru_msgrcv", "ru_nsignals", "ru_nvcsw", "ru_nivcsw")
+        usage = {}
+        for label, who in (("self", resource.RUSAGE_SELF), ("waitedChildren", resource.RUSAGE_CHILDREN)):
+            current = resource.getrusage(who)
+            usage[label] = {field: getattr(current, field) for field in fields}
+        load_average = list(os.getloadavg())
+        observed_at = time.time()
+        after = reader.snapshot(os.getpid())
+        stable = ("pid", "ppid", "pgid", "uid", "gid", "ruid", "rgid",
+                  "startSeconds", "startMicroseconds", "executable")
+        if after is None or before["executable"] is None or any(before[key] != after[key] for key in stable):
+            raise RuntimeError("Paired process identity changed during its diagnostic observation")
+        elapsed = time.monotonic() - started
+        if elapsed > timeout:
+            raise RuntimeError("In-process diagnostic exceeded its original time bound")
+        value = {"schema": "hanlin-paired-in-process-diagnostic-v1",
+            "scope": "paired-runner-self-only; host load; self and waited-child resource accounting",
+            "observedAtUnix": observed_at, "observationSeconds": elapsed,
+            "originalDiagnosticTimeoutSeconds": original_timeout, "effectiveDiagnosticTimeoutSeconds": timeout,
+            "originalDeadlineLabel": original_deadline_label,
+            "identityBefore": before, "identityAfter": after,
+            "resourceUsage": usage,
+            "resourceUnits": "Python getrusage native fields without conversion; ru_utime/ru_stime are seconds",
+            "hostLoadAverage1m5m15m": load_average,
+            "globalProcessListing": False, "childrenSpawnedByObservation": 0,
+            "processOwnershipOrSignalAuthorityGranted": False, "applicationAcceptanceClaimed": False}
+        raw = (json.dumps(value, indent=2, sort_keys=True, allow_nan=False) + "\n").encode("utf-8")
+        if len(raw) > 64 * 1024:
+            raise RuntimeError("In-process diagnostic exceeds its finite evidence bound")
+        path = EVIDENCE / name
+        parent = EVIDENCE.lstat()
+        if not stat.S_ISDIR(parent.st_mode) or parent.st_uid != os.getuid():
+            raise RuntimeError("In-process diagnostic evidence directory is not owned")
+        descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC, 0o600)
+        with os.fdopen(descriptor, "wb") as stream:
+            if stream.write(raw) != len(raw):
+                raise RuntimeError("In-process diagnostic write was incomplete")
+        return {"path": str(path), "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(),
+                "schema": value["schema"], "scope": value["scope"]}
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0.0)
+        signal.signal(signal.SIGALRM, previous_handler)
+
+
 def command(argv, name, timeout=60, allow_failure=False):
     if EXTRA26_ORIGINAL54_DEADLINE is not None:
         timeout = EXTRA26_ORIGINAL54_DEADLINE.limit(name, timeout)
@@ -1401,7 +1481,8 @@ def main():
         command(["xcrun", "simctl", "help", "get_app_container"], "container-command-help.txt")
         command(["sysctl", "hw.memsize", "hw.ncpu"], "before-boot-host-resources.txt")
         command(["vm_stat"], "before-boot-memory.txt")
-        command(["ps", "-axo", "pid,ppid,%cpu,%mem,state,etime,comm"], "before-boot-processes.txt")
+        state.setdefault("in_process_diagnostics", []).append(
+            capture_process_diagnostic("before-boot-process-diagnostic.json"))
         if RUN_EXTRA26:
             from paired_extra26 import capture_inputs
             extra26_inputs = capture_inputs(ROOT, EVIDENCE, state, command)
@@ -1761,7 +1842,7 @@ def main():
             diagnostics = [
                 (["xcrun", "simctl", "list", "devices", "-j"], "failure-device-state.json"),
                 (["xcrun", "simctl", "listapps", simulator], "failure-installed-apps.plist"),
-                (["ps", "-axo", "pid,ppid,state,etime,comm"], "failure-processes.txt"),
+                (None, "failure-process-diagnostic.json"),
                 (["vm_stat"], "failure-memory.txt"),
                 (["xcrun", "simctl", "io", simulator, "screenshot",
                   str(EVIDENCE / "failure.png")], "screenshot.log"),
@@ -1773,7 +1854,11 @@ def main():
             state["diagnostic_errors"] = []
             for argv, name in diagnostics:
                 try:
-                    command(argv, name, timeout=30)
+                    if argv is None:
+                        state.setdefault("in_process_diagnostics", []).append(
+                            capture_process_diagnostic(name, timeout=30))
+                    else:
+                        command(argv, name, timeout=30)
                 except Exception as capture:
                     state["diagnostic_errors"].append(str(capture))
     finally:
