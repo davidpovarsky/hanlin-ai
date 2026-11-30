@@ -75,6 +75,11 @@ struct HanlinAppleCapabilityCatalogTests {
     }
 
     @Test(arguments: [
+        #"{"id":"x","title":"x","trigger":null}"#,
+        #"{"id":"x","title":"x","trigger":[]}"#,
+        #"{"id":"x","title":"x","trigger":"immediate"}"#,
+        #"{"id":"x","title":"x","trigger":{"kind":"timeInterval","seconds":60,"repeats":null}}"#,
+
         #"{"id":"x","title":"x","trigger":{"kind":"timeInterval","seconds":0}}"#,
         #"{"id":"x","title":"x","trigger":{"kind":"timeInterval","seconds":59,"repeats":true}}"#,
         #"{"id":"x","title":"x","trigger":{"kind":"immediate","repeats":true}}"#,

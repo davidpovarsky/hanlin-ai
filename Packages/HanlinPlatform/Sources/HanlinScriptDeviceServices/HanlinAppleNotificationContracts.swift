@@ -97,9 +97,17 @@ public struct HanlinAppleNotificationScheduleRequest: Sendable {
         guard Set(values.keys).isSubset(of: keys) else {
             throw HanlinAppleDeviceServiceError.invalidRequest("unknown_notification_field")
         }
-        if let trigger = values["trigger"] as? [String: Any],
-           !Set(trigger.keys).isSubset(of: ["kind", "seconds", "repeats", "components", "timeZoneIdentifier"]) {
-            throw HanlinAppleDeviceServiceError.invalidRequest("unknown_notification_trigger_field")
+        // Optional means absent, not null. In particular a malformed trigger
+        // must never silently become an immediate notification.
+        guard !values.values.contains(where: { $0 is NSNull }) else {
+            throw HanlinAppleDeviceServiceError.invalidRequest("null_notification_field")
+        }
+        if let rawTrigger = values["trigger"] {
+            guard let trigger = rawTrigger as? [String: Any],
+                  !trigger.values.contains(where: { $0 is NSNull }),
+                  Set(trigger.keys).isSubset(of: ["kind", "seconds", "repeats", "components", "timeZoneIdentifier"]) else {
+                throw HanlinAppleDeviceServiceError.invalidRequest("invalid_notification_trigger_object")
+            }
         }
         struct Payload: Decodable {
             var id: String
