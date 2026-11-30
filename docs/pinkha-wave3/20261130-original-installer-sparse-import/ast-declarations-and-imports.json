@@ -1,0 +1,139 @@
+{
+  "candidateImported": false,
+  "changedAssignments": [
+    "BOOTSTRAP_PATTERNS"
+  ],
+  "compilerInvocations": 0,
+  "imports": {
+    "extension_inventory.py": [
+      {
+        "kind": "ImportFrom",
+        "line": 6,
+        "module": "dataclasses",
+        "names": [
+          "dataclass"
+        ]
+      }
+    ],
+    "generate_manifest.py": [
+      {
+        "kind": "ImportFrom",
+        "line": 8,
+        "module": "pathlib",
+        "names": [
+          "Path"
+        ]
+      },
+      {
+        "kind": "Import",
+        "line": 9,
+        "module": null,
+        "names": [
+          "argparse",
+          "collections",
+          "concurrent.futures",
+          "hashlib",
+          "json",
+          "os",
+          "subprocess",
+          "sys"
+        ]
+      },
+      {
+        "kind": "ImportFrom",
+        "line": 13,
+        "module": "project_graph",
+        "names": [
+          "parse_project"
+        ]
+      },
+      {
+        "kind": "Import",
+        "line": 252,
+        "module": null,
+        "names": [
+          "re"
+        ]
+      }
+    ],
+    "project_graph.py": [
+      {
+        "kind": "Import",
+        "line": 2,
+        "module": null,
+        "names": [
+          "re"
+        ]
+      },
+      {
+        "kind": "Import",
+        "line": 3,
+        "module": null,
+        "names": [
+          "json"
+        ]
+      },
+      {
+        "kind": "Import",
+        "line": 4,
+        "module": null,
+        "names": [
+          "hashlib"
+        ]
+      },
+      {
+        "kind": "ImportFrom",
+        "line": 5,
+        "module": "pathlib",
+        "names": [
+          "Path"
+        ]
+      },
+      {
+        "kind": "Import",
+        "line": 6,
+        "module": null,
+        "names": [
+          "sys"
+        ]
+      },
+      {
+        "kind": "ImportFrom",
+        "line": 9,
+        "module": "extension_inventory",
+        "names": [
+          "EXTENSIONS",
+          "MINIAPPS_EXTENSIONS",
+          "NEW_EXTENSION_KEYS",
+          "SIGNING_TARGETS"
+        ]
+      }
+    ]
+  },
+  "runtimeInvocations": 0,
+  "status": "PASS_SOURCE_AST_ONLY",
+  "unchangedInstallerDefinitions": [
+    "sha256",
+    "write_json",
+    "run",
+    "git",
+    "read_lock",
+    "destination_path",
+    "default_cache",
+    "generated_hashes",
+    "native_artifact_tools",
+    "verify_owned_changes",
+    "reset_generated",
+    "ignore_checkout",
+    "repository_identity",
+    "has_commit",
+    "sparse_checkout",
+    "selected_source_paths",
+    "source_patterns",
+    "prepare_checkout",
+    "generate_profile",
+    "install",
+    "check",
+    "main"
+  ]
+}

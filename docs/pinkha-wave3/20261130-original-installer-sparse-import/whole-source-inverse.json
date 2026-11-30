@@ -1,0 +1,25 @@
+{
+  "schema": "pinkha-original-installer-sparse-import-full-inverse-v1",
+  "path": "Scripts/SDK/install.py",
+  "basisSDK": "d07c467bd4f7fc18c81ab1a6ac543f3fc1e36830",
+  "before": {
+    "gitBlob": "fc238f8e2f161d3ec75a31012f6de837785edf42",
+    "bytes": 20684,
+    "sha256": "0dbaa3da8ed5b981c5994ce541382d00ab8f0c7b7cf2b9261c0eace85c108b1e"
+  },
+  "after": {
+    "gitBlob": "d5997a4d4476c1374471df4c7659db61db1c95e0",
+    "bytes": 20736,
+    "sha256": "a3d48015fe40ac67c3e375fbfdf0404cd77c83ae17fdb6e01f975d5c868b4463"
+  },
+  "operations": [
+    {
+      "offset": 830,
+      "before": "    \"/Scripts/SDK/\", \"/Scripts/CI/IntegrationValidation/project_graph.py\",\n",
+      "after": "    \"/Scripts/SDK/\", \"/Scripts/CI/IntegrationValidation/project_graph.py\",\n    \"/Scripts/ProductSplit/extension_inventory.py\",\n"
+    }
+  ],
+  "wholeForward": true,
+  "wholeReverse": true,
+  "onlyChange": "One exact anchored selector for the existing project_graph import. No generator/native/installer command logic, generated output, manifest, product selection or lifecycle/resource changes."
+}

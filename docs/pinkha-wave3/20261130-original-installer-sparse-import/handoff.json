@@ -1,0 +1,104 @@
+{
+  "schema": "pinkha-selected13-original-installer-sparse-import-handoff-v1",
+  "status": "SOURCE_ONLY_READY_FOR_ROOT_REVIEW",
+  "repository": "davidpovarsky/hanlin-ai",
+  "sourceIndex": {
+    "gitBlob": "115552ffba1358ebfde1bdd07c1cbe90a88b35fa",
+    "bytes": 12958,
+    "sha256": "e7430b54d8d344ee57cdc60e27d6e5b2c6e442fa1d7e2ac4e7166f5a293eb2bd"
+  },
+  "basisSDK": "d07c467bd4f7fc18c81ab1a6ac543f3fc1e36830",
+  "shippingChange": {
+    "path": "Scripts/SDK/install.py",
+    "before": {
+      "gitBlob": "fc238f8e2f161d3ec75a31012f6de837785edf42",
+      "bytes": 20684,
+      "sha256": "0dbaa3da8ed5b981c5994ce541382d00ab8f0c7b7cf2b9261c0eace85c108b1e"
+    },
+    "after": {
+      "gitBlob": "d5997a4d4476c1374471df4c7659db61db1c95e0",
+      "bytes": 20736,
+      "sha256": "a3d48015fe40ac67c3e375fbfdf0404cd77c83ae17fdb6e01f975d5c868b4463"
+    },
+    "onlyOneAnchoredSelectorAdded": true
+  },
+  "wholeInverse": {
+    "path": "whole-source-inverse.json",
+    "repository": "davidpovarsky/hanlin-ai",
+    "gitBlob": "6feeba047ecf08f1f2c1b836b72ca8af776abd10",
+    "bytes": 1090,
+    "sha256": "af5eac9241dffdce2249151a2d9d73a2468b3227668f2e1bff835d2667d9b612",
+    "mode": "100644",
+    "wholeReadback": true
+  },
+  "sourceClosure": {
+    "path": "generator-import-data-closure.json",
+    "repository": "davidpovarsky/hanlin-ai",
+    "gitBlob": "2ed40a2f970a5a2456f9704843db9214acc01cfd",
+    "bytes": 21563,
+    "sha256": "e869e431afa86b09e7d10be9f709c554c8564e830d6a0bd67641e66198cd7194",
+    "mode": "100644",
+    "wholeReadback": true
+  },
+  "actualFailure": {
+    "runID": 46406240729,
+    "source": "fdead73619633d1837f7c69bbc0f0130fd5650e0",
+    "jobID": 141805209114,
+    "artifactID": 15373390319,
+    "failure": {
+      "path": "actual/failure.original.json",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "dea3d0f7d55b9a4043e025f93b4fac0d3e81f731",
+      "bytes": 24424,
+      "sha256": "5c9078cbbf7b1e5adf07fd2f89b73df93cdb7d7a62b1e708afca325730625f7c",
+      "mode": "100644",
+      "wholeReadback": true
+    },
+    "log": {
+      "path": "actual/install.original.log",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "4ffa8374a39c9af39ca441571126d97a4012b787",
+      "bytes": 2298,
+      "sha256": "2dc4f81a5634ccd35535d4d8451b3650355ae4af0e2f1286350cd15c5f835a20",
+      "mode": "100644",
+      "wholeReadback": true
+    },
+    "result": {
+      "path": "actual/install.result.original.json",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "89d1b405fd73ef665154d57932be202c4baeade1",
+      "bytes": 37255,
+      "sha256": "2973d5a52f0c8e7e2334b09c245bf399f6d23b804d7aea8daee39be07f5c71c7",
+      "mode": "100644",
+      "wholeReadback": true
+    },
+    "descendantClosure": {
+      "path": "actual/install.descendant-closure.original.json",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "270c6d6e604678dc9da0d824c959c773aacc9240",
+      "bytes": 33176,
+      "sha256": "1bdf5f6c7df08a45656c423ba61db6729e06e689475d6ce98cd9740cc4c392fa",
+      "mode": "100644",
+      "wholeReadback": true
+    }
+  },
+  "verification": {
+    "wholeInverse": true,
+    "all22InstallerDefinitionsUnchanged": true,
+    "completeLocalPythonImportClosure": true,
+    "all20ManifestAndApplicationInputsCurrentPrimaryRead": true,
+    "projectAndLockCurrentPrimaryRead": true,
+    "allOriginalDataRowsJoinActualH6Map": true,
+    "generatorLogicAndOutputsUnchanged": true,
+    "originalTwoStageSelectedGenerationPreserved": true
+  },
+  "remaining": {
+    "RootPublishedSDKSuccessor": null,
+    "RootBindingAndDispatch": "Only after exact SDK successor and transparent source-contract/spec/request identity followers.",
+    "selected13Installation": "NOT_ACCEPTED",
+    "genuineResolvedGraph": "NOT_RUN",
+    "fullApplicationCompile": "NOT_RUN",
+    "nativeAndUITests": "NOT_RUN"
+  },
+  "noAdditionalRuntimeOrCompiler": true
+}

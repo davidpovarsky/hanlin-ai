@@ -1,0 +1,1417 @@
+{
+  "schema": "hanlin-companion-whole-inverse-v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "directParent": "4f1be30b4ee52e1d7836eea87464cf082382a4bf",
+  "directParentTree": "f687db1e43d11a1fcdbff7a527b7c4ee0e8f30cf",
+  "modified": 4,
+  "added": 3,
+  "deleted": 0,
+  "sourceSplices": 41,
+  "typedJSONOperations": 18,
+  "entries": [
+    {
+      "path": "Scripts/ProductSplit/sdk_mini_composition.py",
+      "mode": "100644",
+      "kind": "sequential-utf8-byte-splices",
+      "before": {
+        "bytes": 148062,
+        "sha256": "29f5ba695d55594f8af8e36c4b67ae309af3d7f2168e2bfc6ec6ab32ab3b760c",
+        "gitBlob": "345c88dbbe52d5655d9f165c34b5ab458b956b4d"
+      },
+      "after": {
+        "bytes": 153793,
+        "sha256": "5dc7384dc945ef8cb3d2d775c9acf349abe5fb566ba0a55bf82aba2151c76ab9",
+        "gitBlob": "d815e555ed2dab84581fae80c7b5a2c500663f1b"
+      },
+      "operations": [
+        {
+          "byteOffset": 3047,
+          "before": "PHASE_MAX_DIRECT_CALLS = {\"restore\": 59, \"lifetime\": 4, \"paired\": 5}",
+          "after": "PHASE_MAX_DIRECT_CALLS = {\"restore\": 60, \"lifetime-reuse\": 7, \"paired\": 5}"
+        },
+        {
+          "byteOffset": 2087,
+          "before": "LIFETIME_FIXTURE = ",
+          "after": "COMPANION_PARENT = \"4f1be30b4ee52e1d7836eea87464cf082382a4bf\"\nCOMPANION_PARENT_TREE = \"f687db1e43d11a1fcdbff7a527b7c4ee0e8f30cf\"\nLIFETIME_REUSE_HELPER = \"Scripts/Runtime/lifetime_unmodified_reuse.py\"\nOBSERVED_OWNER = \"Scripts/ProductSplit/query_isolation_route_observed.py\"\nDESCENDANT_MONITOR = \"Scripts/ProductSplit/LifetimeDiagnostic/darwin_owned_processes.py\"\nLIFETIME_FIXTURE = "
+        },
+        {
+          "byteOffset": 4471,
+          "before": "    PREPARATION_REUSE_HELPER,\n",
+          "after": "    PREPARATION_REUSE_HELPER,\n    LIFETIME_REUSE_HELPER, OBSERVED_OWNER, DESCENDANT_MONITOR,\n"
+        },
+        {
+          "byteOffset": 10500,
+          "before": "\"Only explicit original Host191/preparation reuse is allowed; lifetime and paired remain current execution\"",
+          "after": "\"Only explicit original Host191/preparation and unmodified-five reuse is allowed; paired requires current execution\""
+        },
+        {
+          "byteOffset": 12146,
+          "before": "            and value[\"failedFixtureFamilyCommit\"] == FAILED_FIXTURE_FAMILY\n",
+          "after": "            and value[\"companionContinuation\"][\"source\"][\"commit\"] == COMPANION_PARENT\n            and value[\"companionContinuation\"][\"source\"][\"tree\"] == COMPANION_PARENT_TREE\n            and value[\"failedFixtureFamilyCommit\"] == FAILED_FIXTURE_FAMILY\n"
+        },
+        {
+          "byteOffset": 20589,
+          "before": "    identities = owner.run([\"git\", \"rev-parse\", \"HEAD\", \"HEAD^{tree}\",\n                            \"HEAD^1\", \"HEAD^1^{tree}\",\n                            \"HEAD^1^1\", \"HEAD^1^1^{tree}\",\n                            \"HEAD^1^1^1\", \"HEAD^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1\", \"HEAD^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1\", \"HEAD^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1^1^1^1^2\", \"HEAD^1^1^1^1^1^1^1^1^1^1^2^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^1^1^1^1^1^1^2\"],\n                           \"composition-source-identities\", 30).read_text().splitlines()\n    require(len(identities) == 30, \"The current child and all fourteen exact ancestor operands are required\")\n",
+          "after": "    identities = owner.run([\"git\", \"rev-parse\", \"HEAD\", \"HEAD^{tree}\", \"HEAD^1\", \"HEAD^1^{tree}\",\n                            \"HEAD^1^1\", \"HEAD^1^1^{tree}\",\n                            \"HEAD^1^1^1\", \"HEAD^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1\", \"HEAD^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1\", \"HEAD^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1^1^1^1^1^2\", \"HEAD^1^1^1^1^1^1^1^1^1^1^1^2^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^2\"],\n                           \"composition-source-identities\", 30).read_text().splitlines()\n    require(len(identities) == 32, \"The current companion child and all fifteen exact ancestor generations are required\")\n    companion_head, identities = identities[:2], identities[2:]\n    require(companion_head[0] == os.environ[\"GITHUB_SHA\"], \"Actual companion source differs\")\n"
+        },
+        {
+          "byteOffset": 22322,
+          "before": "    require(current_head[0] == os.environ[\"GITHUB_SHA\"]\n",
+          "after": "    require(current_head == [COMPANION_PARENT, COMPANION_PARENT_TREE]\n"
+        },
+        {
+          "byteOffset": 23666,
+          "before": "identities[16], current_head[0]],\n",
+          "after": "identities[16], companion_head[0]],\n"
+        },
+        {
+          "byteOffset": 25037,
+          "before": "                    {\"Scripts/Runtime/Tests/test_system_compiler_admission.py\"},\n",
+          "after": "                    {\"Scripts/Runtime/Tests/test_system_compiler_admission.py\",\n                     LIFETIME_REUSE_HELPER, OBSERVED_OWNER, DESCENDANT_MONITOR},\n"
+        },
+        {
+          "byteOffset": 26777,
+          "before": "    require(not owner.run([\"git\", \"status\", \"--porcelain\", \"--untracked-files=normal\"],",
+          "after": "    companion_child = owner.run([\"git\", \"diff\", \"--no-renames\", \"--name-status\",\n                                 COMPANION_PARENT, companion_head[0]],\n                                \"composition-exact-companion-child\", 30).read_text().splitlines()\n    require(len(companion_child) == 7 and set(companion_child) == {\n                \"M\\t.github/workflows/validate-app-split.yml\",\n                \"M\\tScripts/ProductSplit/sdk_mini_composition.py\",\n                \"M\\tScripts/ProductSplit/sdk_mini_composition_inputs.json\",\n                \"M\\tScripts/Runtime/current_preparation_reuse.py\",\n                \"A\\t\" + LIFETIME_REUSE_HELPER, \"A\\t\" + OBSERVED_OWNER, \"A\\t\" + DESCENDANT_MONITOR},\n            \"Only the exact four-control/three-addition companion child is allowed\")\n    require(not owner.run([\"git\", \"status\", \"--porcelain\", \"--untracked-files=normal\"],"
+        },
+        {
+          "byteOffset": 29170,
+          "before": "    return {**family_previous, \"commit\": current_head[0], \"tree\": current_head[1],\n            \"parent\": family_parent[0], \"familyPredecessor\": family_previous}\n",
+          "after": "    companion_previous = {**family_previous, \"commit\": current_head[0], \"tree\": current_head[1],\n                          \"parent\": family_parent[0], \"familyPredecessor\": family_previous}\n    return {**companion_previous, \"commit\": companion_head[0], \"tree\": companion_head[1],\n            \"parent\": current_head[0], \"companionPredecessor\": companion_previous}\n"
+        },
+        {
+          "byteOffset": 116220,
+          "before": "helper.join_family_preparation_source(identity, prior[\"prepared\"][\"source\"], value, os.environ[\"GITHUB_SHA\"])",
+          "after": "helper.join_companion_preparation_source(identity, prior[\"prepared\"][\"source\"], value, os.environ[\"GITHUB_SHA\"])"
+        },
+        {
+          "byteOffset": 137124,
+          "before": "def resolve_dependencies(original, value, owner, evidence):\n",
+          "after": "def observed_owner(original, value, evidence, phase, started):\n    for path in (OBSERVED_OWNER, DESCENDANT_MONITOR, LIFETIME_REUSE_HELPER):\n        expected = value[\"fixedSources\"][path]\n        actual = original.record(ROOT / path)\n        require({key: actual[key] for key in (\"bytes\", \"sha256\")} == expected,\n                \"The exact qualified ownership/reuse source changed: \" + path)\n    selected = original.module(ROOT / OBSERVED_OWNER, \"composition_observed_owner\")\n    require(selected.ROOT == ROOT and selected.ACTIVE_SECONDS == original.ACTIVE_SECONDS\n            and selected.LIVE_FLOOR == original.LIVE_FLOOR and selected.LOG_CAP == original.LOG_CAP,\n            \"Observed owner must preserve the original root, clock, free-space and log bounds\")\n    return selected.Owner(evidence, phase, started)\n\n\ndef run_observed(original, value, owner, evidence, argv, label, seconds):\n    require(label in (\"original-xcode-package-resolution\", \"original-current-cross-product3\")\n            and getattr(owner, \"diagnostic_descendants\", None) is None,\n            \"Only the actual resolver/paired command may attach this one ownership observer\")\n    expected = value[\"fixedSources\"][DESCENDANT_MONITOR]\n    actual = original.record(ROOT / DESCENDANT_MONITOR)\n    require({key: actual[key] for key in (\"bytes\", \"sha256\")} == expected,\n            \"Witnessed ownership source changed\")\n    monitor = original.module(ROOT / DESCENDANT_MONITOR, \"composition_descendants_\" + label.replace(\"-\", \"_\"))\n    owner.diagnostic_descendants = monitor.DescendantMonitor(\n        evidence / (\"composition-paired-\" + label + \".descendants.jsonl\"), live=owner.live)\n    try:\n        return owner.run(argv, label, seconds)\n    finally:\n        owner.diagnostic_descendants = None\n\n\ndef reuse_lifetime(original, value, owner, evidence, prepared):\n    expected = value[\"fixedSources\"][LIFETIME_REUSE_HELPER]\n    actual = original.record(ROOT / LIFETIME_REUSE_HELPER)\n    require({key: actual[key] for key in (\"bytes\", \"sha256\")} == expected,\n            \"Unmodified-five admission source changed\")\n    helper = original.module(ROOT / LIFETIME_REUSE_HELPER, \"composition_unmodified_five\")\n    return helper.adopt(original, value, owner, evidence, prepared, sys.modules[__name__])\n\n\ndef resolve_dependencies(original, value, owner, evidence):\n"
+        },
+        {
+          "byteOffset": 139831,
+          "before": "    owner.run([\"xcodebuild\", \"-resolvePackageDependencies\", \"-project\", \"AI_HLY.xcodeproj\",\n",
+          "after": "    run_observed(original, value, owner, evidence,\n              [\"xcodebuild\", \"-resolvePackageDependencies\", \"-project\", \"AI_HLY.xcodeproj\",\n"
+        },
+        {
+          "byteOffset": 140804,
+          "before": "    return original.put(evidence / \"composition-lock.after.original.json\", raw)\n",
+          "after": "    reuse = original.module(ROOT / LIFETIME_REUSE_HELPER, \"composition_six_pin_join\")\n    original.json_put(evidence / \"composition-lifetime-full-graph-join.json\",\n                      reuse.join_full_dependency_graph(value, raw))\n    return original.put(evidence / \"composition-lock.after.original.json\", raw)\n"
+        },
+        {
+          "byteOffset": 143322,
+          "before": "        owner.run([\"python3\", \"Scripts/ProductSplit/run_paired_acceptance.py\"],\n",
+          "after": "        run_observed(original, value, owner, evidence,\n                     [\"python3\", \"Scripts/ProductSplit/run_paired_acceptance.py\"],\n"
+        },
+        {
+          "byteOffset": 143776,
+          "before": "    if not paired_command.get(\"closed\") or paired_command.get(\"signals\"):\n",
+          "after": "    if (not paired_command.get(\"closed\") or paired_command.get(\"signals\")\n            or paired_command.get(\"descendantClosure\", {}).get(\"closed\") is not True\n            or paired_command.get(\"descendantClosure\", {}).get(\"failures\") != []):\n"
+        },
+        {
+          "byteOffset": 148771,
+          "before": "choices=(\"restore\", \"lifetime\", \"paired\")",
+          "after": "choices=(\"restore\", \"lifetime-reuse\", \"paired\")"
+        },
+        {
+          "byteOffset": 149532,
+          "before": "        value = load_inputs(original)\n",
+          "after": "        value = load_inputs(original)\n        if args.phase == \"paired\":\n            owner = observed_owner(original, value, evidence, \"composition-paired\", started)\n            result[\"commands\"] = owner.rows\n"
+        },
+        {
+          "byteOffset": 150430,
+          "before": "            if args.phase == \"lifetime\":\n                result[\"lifetime\"] = lifetime(original, value, owner, evidence, prior[\"prepared\"])\n                result[\"status\"] = \"PASS_CURRENT_FIVE_LIFETIME_METHODS\"\n",
+          "after": "            if args.phase == \"lifetime-reuse\":\n                result[\"lifetime\"] = reuse_lifetime(original, value, owner, evidence, prior[\"prepared\"])\n                result[\"status\"] = \"REUSED_VERIFIED_UNMODIFIED_FIVE_PASS\"\n"
+        },
+        {
+          "byteOffset": 150833,
+          "before": "require(focused[\"status\"] == \"PASS_CURRENT_FIVE_LIFETIME_METHODS\"\n",
+          "after": "require(focused[\"status\"] == \"REUSED_VERIFIED_UNMODIFIED_FIVE_PASS\"\n                        and focused[\"lifetime\"][\"status\"] == focused[\"status\"]\n                        and focused[\"lifetime\"][\"origin\"] == value[\"unmodifiedFiveReuse\"][\"origin\"]\n                        and focused[\"lifetime\"][\"testsExecutedHere\"] == 0\n                        and focused[\"lifetime\"][\"focusedResolverExecutedHere\"] is False\n"
+        },
+        {
+          "byteOffset": 151810,
+          "before": "                        \"The exact five current methods and closed focused owner are required\")",
+          "after": "                        \"The exact accepted unmodified five methods and closed current admission owner are required\")"
+        },
+        {
+          "byteOffset": 152862,
+          "before": "        result[\"totalDirectOwnerCalls\"] = len(owner.rows)\n",
+          "after": "        result[\"totalDirectOwnerCalls\"] = len(owner.rows)\n        observed = [row[\"descendantClosure\"] for row in owner.rows if \"descendantClosure\" in row]\n        result[\"witnessedDescendantsClosed\"] = (args.phase != \"paired\" or (len(observed) == 2 and\n            all(row[\"closed\"] is True and row[\"failures\"] == [] for row in observed)))\n        result[\"unobservedDescendantClosureClaimed\"] = False\n"
+        },
+        {
+          "byteOffset": 153302,
+          "before": "evidence / (\"composition-\" + args.phase + \".receipt.json\")",
+          "after": "evidence / (\"composition-\" + (\"lifetime\" if args.phase == \"lifetime-reuse\" else args.phase) + \".receipt.json\")"
+        },
+        {
+          "byteOffset": 153598,
+          "before": "if result[\"status\"] == \"FAIL\" or not result[\"allKnownGroupsClosed\"]:",
+          "after": "if (result[\"status\"] == \"FAIL\" or not result[\"allKnownGroupsClosed\"]\n            or not result[\"witnessedDescendantsClosed\"]):"
+        }
+      ],
+      "wholeForward": "PASS",
+      "wholeReverse": "PASS"
+    },
+    {
+      "path": "Scripts/Runtime/current_preparation_reuse.py",
+      "mode": "100644",
+      "kind": "sequential-utf8-byte-splices",
+      "before": {
+        "bytes": 73198,
+        "sha256": "b03c6279122efe2ea31968dbee4e84f446a0b3c967b10a99f201b3e0f79f2386",
+        "gitBlob": "b2dae74212c8e0e6d5970afee166dcf1b920edcb"
+      },
+      "after": {
+        "bytes": 75092,
+        "sha256": "3b406035769274323ef994a91672ce965a52467520150fc2bfe4bfe080167758",
+        "gitBlob": "73a5c66576aa0e9b51a69e708b8c00c830464522"
+      },
+      "operations": [
+        {
+          "byteOffset": 17296,
+          "before": "len(allowed) == 7 and set(predecessor[\"rows\"])",
+          "after": "len(allowed) == 10 and set(predecessor[\"rows\"])"
+        },
+        {
+          "byteOffset": 17578,
+          "before": "                 \"Scripts/Runtime/Tests/test_system_compiler_admission.py\"},\n",
+          "after": "                 \"Scripts/Runtime/Tests/test_system_compiler_admission.py\",\n                 \"Scripts/Runtime/lifetime_unmodified_reuse.py\", \"Scripts/ProductSplit/query_isolation_route_observed.py\",\n                 \"Scripts/ProductSplit/LifetimeDiagnostic/darwin_owned_processes.py\"},\n"
+        },
+        {
+          "byteOffset": 17921,
+          "before": "beyond the three reviewed control additions",
+          "after": "beyond the six reviewed control additions"
+        },
+        {
+          "byteOffset": 26643,
+          "before": "def four_regression_admission(value, *, write):\n",
+          "after": "def join_companion_preparation_source(current, historical, value, head):\n    \"\"\"Preserve failed4f and accepted003c as separate sources, not interchangeable heads.\"\"\"\n    previous = current[\"companionPredecessor\"]\n    require(previous == value[\"companionContinuation\"][\"source\"]\n            and previous[\"commit\"] == \"4f1be30b4ee52e1d7836eea87464cf082382a4bf\"\n            and previous[\"tree\"] == \"f687db1e43d11a1fcdbff7a527b7c4ee0e8f30cf\",\n            \"The exact composed4f source predecessor is required\")\n    join_family_preparation_source(previous, historical, value, previous[\"commit\"])\n    require(set(current) == set(previous) | {\"companionPredecessor\"}\n            and current[\"commit\"] == head and current[\"commit\"] != previous[\"commit\"]\n            and re.fullmatch(r\"[0-9a-f]{40}\", current[\"tree\"])\n            and current[\"parent\"] == previous[\"commit\"],\n            \"The companion continuation must be the explicit direct child of4f\")\n    for key in set(previous) - {\"commit\", \"tree\", \"parent\"}:\n        require(current[key] == previous[key], \"A companion source baseline changed: \" + key)\n\n\ndef four_regression_admission(value, *, write):\n"
+        },
+        {
+          "byteOffset": 57786,
+          "before": "join_family_preparation_source(context[\"source\"], prepared[\"prepared\"][\"source\"], value, os.environ[\"GITHUB_SHA\"])",
+          "after": "join_companion_preparation_source(context[\"source\"], prepared[\"prepared\"][\"source\"], value, os.environ[\"GITHUB_SHA\"])"
+        },
+        {
+          "byteOffset": 61351,
+          "before": "and source[\"parent\"] == value[\"failedFixtureFamilyCommit\"]",
+          "after": "and source[\"parent\"] == value[\"companionContinuation\"][\"source\"][\"commit\"]"
+        },
+        {
+          "byteOffset": 61710,
+          "before": "join_family_preparation_source(source, cfg[\"source\"], value, os.environ[\"GITHUB_SHA\"])",
+          "after": "join_companion_preparation_source(source, cfg[\"source\"], value, os.environ[\"GITHUB_SHA\"])"
+        },
+        {
+          "byteOffset": 65520,
+          "before": "require(focused[\"status\"] == \"PASS_CURRENT_FIVE_LIFETIME_METHODS\"\n",
+          "after": "require(focused[\"status\"] == \"REUSED_VERIFIED_UNMODIFIED_FIVE_PASS\"\n            and focused[\"lifetime\"][\"status\"] == focused[\"status\"]\n            and focused[\"lifetime\"][\"origin\"] == value[\"unmodifiedFiveReuse\"][\"origin\"]\n            and focused[\"lifetime\"][\"testsExecutedHere\"] == 0\n            and focused[\"lifetime\"][\"focusedResolverExecutedHere\"] is False\n"
+        },
+        {
+          "byteOffset": 66006,
+          "before": "\"Actual current focused package closure is missing\"",
+          "after": "\"Current admission of the actual unmodified focused result is missing\""
+        },
+        {
+          "byteOffset": 73292,
+          "before": "            \"genuineFocusedLock\": lock_pin, \"focusedReceipt\": focused_ref,\n",
+          "after": "            \"genuineFocusedLock\": lock_pin, \"focusedReceipt\": focused_ref,\n            \"focusedAcceptanceOrigin\": focused[\"lifetime\"][\"origin\"],\n            \"originalFocusedResolvedLock\": focused[\"lifetime\"][\"acceptedOriginalResolvedLock\"],\n            \"focusedTestsExecutedHere\": 0, \"focusedResolverExecutedHere\": False,\n"
+        }
+      ],
+      "wholeForward": "PASS",
+      "wholeReverse": "PASS"
+    },
+    {
+      "path": ".github/workflows/validate-app-split.yml",
+      "mode": "100644",
+      "kind": "sequential-utf8-byte-splices",
+      "before": {
+        "bytes": 83416,
+        "sha256": "b18409a84de47df13a56598e6a440c9066ebb36b24cb594e5730baf1ba36103d",
+        "gitBlob": "0d6e029505e4ae046e330ecb40512cc9f1719555"
+      },
+      "after": {
+        "bytes": 83420,
+        "sha256": "016a11e1b88d39315d25444067ff2894e5b85d778a8f5fa5cbe338d297cc00ed",
+        "gitBlob": "d7b47ad86279a36ba68fcb0a97492f44c49b9ddd"
+      },
+      "operations": [
+        {
+          "byteOffset": 64622,
+          "before": "name: Closed current preparation, pending lifetime5/paired3 and companion export",
+          "after": "name: Qualified unmodified five, current paired3 and genuine companion export"
+        },
+        {
+          "byteOffset": 65835,
+          "before": "          fetch-depth: 14",
+          "after": "          fetch-depth: 15"
+        },
+        {
+          "byteOffset": 71056,
+          "before": "name: Resolve the exact focused package and retest five methods with the compiled family fixture",
+          "after": "name: Admit the exact completed unmodified five without replay"
+        },
+        {
+          "byteOffset": 71180,
+          "before": "run: python3 Scripts/ProductSplit/sdk_mini_composition.py lifetime",
+          "after": "run: python3 Scripts/ProductSplit/sdk_mini_composition.py lifetime-reuse"
+        },
+        {
+          "byteOffset": 79573,
+          "before": "'currentLifetime5': 'Read composition-lifetime.receipt.json and its complete original Swift log. Original63bc five startup failures and aa992 one pass/four failures/seven issues remain literal. All five methods must execute with the exact systemLarge fixture; the old queued-cancellation pass is not current credit. Accepted earlier17+1 is not replayed.'",
+          "after": "'currentLifetime5': 'Read composition-lifetime.receipt.json: exact original unmodified run46390710577 five PASS, whole384 exercised sources, six pins and current runtime are joined. Zero lifetime tests or focused resolves execute here. Original4f failure/orphan ancestry unknown, aa992 one pass/four failures and63bc five failures remain literal. Instrumented acceptance is separate.'"
+        },
+        {
+          "byteOffset": 80320,
+          "before": "'ownedPhaseCalls': {'restorationMaximum': 59, 'lifetimeMaximum': 4, 'pairedMaximum': 5, 'totalMaximum': 68, 'originalPerOwnerCap': 80}",
+          "after": "'ownedPhaseCalls': {'restorationMaximum': 60, 'lifetimeReuseMaximum': 7, 'pairedMaximum': 5, 'totalMaximum': 72, 'originalPerOwnerCap': 80}"
+        }
+      ],
+      "wholeForward": "PASS",
+      "wholeReverse": "PASS"
+    },
+    {
+      "path": "Scripts/ProductSplit/sdk_mini_composition_inputs.json",
+      "mode": "100644",
+      "kind": "typed-json-operations-preserving-parent-order",
+      "before": {
+        "bytes": 1473280,
+        "sha256": "15b65b5a2394a6f871121c3e5d87b278bc5369e83793eb65fb404e3c2ee71719",
+        "gitBlob": "c12d720103449bb5335e746a6f1a2f8029bd8c03"
+      },
+      "after": {
+        "bytes": 1506899,
+        "sha256": "3657312492b99b116dcda3c596bd3d0f41a328da6b563781eaeec9f54aaf4c78",
+        "gitBlob": "031b435cd6c09070aab8a2d86bc8768795bc4733"
+      },
+      "serialization": "json.dumps(ensure_ascii=False,indent=2) + one LF",
+      "operations": [
+        {
+          "op": "replace",
+          "path": [
+            "ready"
+          ],
+          "before": true,
+          "after": false
+        },
+        {
+          "op": "replace",
+          "path": [
+            "readinessMeaning"
+          ],
+          "before": "Root-reviewable exact aa992 child: only the lifetime fixture selects its genuine compiled systemLarge family; four route controls bind that one test-only change. Original aa992 restoration54 and one-pass/four-fail/seven-issue lifetime result remain literal. All five methods must execute again, followed by the genuine producer/paired3/companion phases. Exactly1024 shared rows stay unchanged; the one fixture and genuine focused lock remain explicit.",
+          "after": "Inactive source proposal: exact original unmodified-five acceptance reuse, genuine current physical preparation and missing paired3/companion export only. Root selects and activates once."
+        },
+        {
+          "op": "replace",
+          "path": [
+            "fixedSources",
+            "Scripts/Runtime/current_preparation_reuse.py",
+            "bytes"
+          ],
+          "before": 73198,
+          "after": 75092
+        },
+        {
+          "op": "replace",
+          "path": [
+            "fixedSources",
+            "Scripts/Runtime/current_preparation_reuse.py",
+            "sha256"
+          ],
+          "before": "b03c6279122efe2ea31968dbee4e84f446a0b3c967b10a99f201b3e0f79f2386",
+          "after": "3b406035769274323ef994a91672ce965a52467520150fc2bfe4bfe080167758"
+        },
+        {
+          "op": "add",
+          "path": [
+            "fixedSources",
+            "Scripts/ProductSplit/query_isolation_route_observed.py"
+          ],
+          "after": {
+            "bytes": 71616,
+            "sha256": "84298faf2ed9e0846c9b035e5e7432b48b8e87f188407cb02fa01e686999d6e9"
+          },
+          "index": 37
+        },
+        {
+          "op": "add",
+          "path": [
+            "fixedSources",
+            "Scripts/ProductSplit/LifetimeDiagnostic/darwin_owned_processes.py"
+          ],
+          "after": {
+            "bytes": 31012,
+            "sha256": "e8a62df954b35390ae2aa7923280e9d9c8d8667c4e48f7649cb5d89147bcc7e2"
+          },
+          "index": 38
+        },
+        {
+          "op": "add",
+          "path": [
+            "fixedSources",
+            "Scripts/Runtime/lifetime_unmodified_reuse.py"
+          ],
+          "after": {
+            "bytes": 22859,
+            "sha256": "ee9bf340684fff239faee4802160a9d2363c699b40b5534c519d5ce9ab71ee4d"
+          },
+          "index": 39
+        },
+        {
+          "op": "replace",
+          "path": [
+            "changedPaths"
+          ],
+          "before": [
+            {
+              "status": "M",
+              "path": ".github/workflows/validate-app-split.yml"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/ProductSplit/sdk_mini_composition.py"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/ProductSplit/sdk_mini_composition_inputs.json"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/prepare-runtime-host-sdk-mini-composition.sh"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/host_test_proof_sdk_mini.py"
+            },
+            {
+              "status": "A",
+              "path": "docs/ci/HOST_TEST_PROOF_SDK_MINI_191.md"
+            },
+            {
+              "status": "M",
+              "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json"
+            },
+            {
+              "status": "M",
+              "path": "Scripts/SDK/native_artifacts.py"
+            },
+            {
+              "status": "M",
+              "path": "Scripts/SDK/tests/test_native_artifacts.py"
+            },
+            {
+              "status": "M",
+              "path": "Scripts/Runtime/prepare-runtime-core.sh"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/host191_verified_reuse.py"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/Tests/test_host191_verified_reuse.py"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/Tests/test_sdk_installation_relocation.py"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/current_preparation_reuse.py"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/Tests/test_current_preparation_reuse.py"
+            },
+            {
+              "status": "M",
+              "path": "Scripts/ProductSplit/export_cross_app_simulator.py"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/Tests/test_system_compiler_admission.py"
+            },
+            {
+              "status": "M",
+              "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinScriptWidgetExecutionLifetimeTests.swift"
+            }
+          ],
+          "after": [
+            {
+              "status": "M",
+              "path": ".github/workflows/validate-app-split.yml"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/ProductSplit/sdk_mini_composition.py"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/ProductSplit/sdk_mini_composition_inputs.json"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/prepare-runtime-host-sdk-mini-composition.sh"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/host_test_proof_sdk_mini.py"
+            },
+            {
+              "status": "A",
+              "path": "docs/ci/HOST_TEST_PROOF_SDK_MINI_191.md"
+            },
+            {
+              "status": "M",
+              "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json"
+            },
+            {
+              "status": "M",
+              "path": "Scripts/SDK/native_artifacts.py"
+            },
+            {
+              "status": "M",
+              "path": "Scripts/SDK/tests/test_native_artifacts.py"
+            },
+            {
+              "status": "M",
+              "path": "Scripts/Runtime/prepare-runtime-core.sh"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/host191_verified_reuse.py"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/Tests/test_host191_verified_reuse.py"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/Tests/test_sdk_installation_relocation.py"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/current_preparation_reuse.py"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/Tests/test_current_preparation_reuse.py"
+            },
+            {
+              "status": "M",
+              "path": "Scripts/ProductSplit/export_cross_app_simulator.py"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/Tests/test_system_compiler_admission.py"
+            },
+            {
+              "status": "M",
+              "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinScriptWidgetExecutionLifetimeTests.swift"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/ProductSplit/query_isolation_route_observed.py"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/ProductSplit/LifetimeDiagnostic/darwin_owned_processes.py"
+            },
+            {
+              "status": "A",
+              "path": "Scripts/Runtime/lifetime_unmodified_reuse.py"
+            }
+          ]
+        },
+        {
+          "op": "replace",
+          "path": [
+            "limits",
+            "maximumLifetimeOwnedCommands"
+          ],
+          "before": 4,
+          "after": 7
+        },
+        {
+          "op": "replace",
+          "path": [
+            "limits",
+            "totalDirectOwnerRunCalls"
+          ],
+          "before": 68,
+          "after": 72
+        },
+        {
+          "op": "replace",
+          "path": [
+            "limits",
+            "maximumRestorationOwnedCommands"
+          ],
+          "before": 59,
+          "after": 60
+        },
+        {
+          "op": "replace",
+          "path": [
+            "limits",
+            "selectedPhases"
+          ],
+          "before": [
+            "restore",
+            "lifetime",
+            "paired"
+          ],
+          "after": [
+            "restore",
+            "lifetime-reuse",
+            "paired"
+          ]
+        },
+        {
+          "op": "add",
+          "path": [
+            "limits",
+            "physicalRestorationAccounting",
+            "companionContinuation"
+          ],
+          "after": {
+            "prior4fMaximum": 59,
+            "newExactDirectChildDiffCalls": 1,
+            "currentMaximum": 60,
+            "sameTenSignedRootsExpectedCalls": 55,
+            "exactAncestryOperands": 32,
+            "checkoutFetchDepth": 15,
+            "acceptedTestsReplayed": false,
+            "actualInstalledFilesNotInherited": true
+          },
+          "index": 12
+        },
+        {
+          "op": "add",
+          "path": [
+            "limits",
+            "lifetimeReuseAccounting"
+          ],
+          "after": {
+            "metadataReads": 3,
+            "exactOriginalArtifactDownload": 1,
+            "currentMacOSAndXcodeReads": 2,
+            "completeCurrentSourceCensus": 1,
+            "directCalls": 7,
+            "currentSwiftObservation": "Existing fresh restoration command, not another invocation",
+            "testsExecuted": 0,
+            "focusedResolversExecuted": 0
+          },
+          "index": 47
+        },
+        {
+          "op": "replace",
+          "path": [
+            "preparationEvidenceReuse",
+            "continuationSourcePaths"
+          ],
+          "before": [
+            ".github/workflows/validate-app-split.yml",
+            "Scripts/ProductSplit/sdk_mini_composition.py",
+            "Scripts/ProductSplit/sdk_mini_composition_inputs.json",
+            "Scripts/Runtime/current_preparation_reuse.py",
+            "Scripts/Runtime/Tests/test_current_preparation_reuse.py",
+            "Scripts/ProductSplit/export_cross_app_simulator.py",
+            "Scripts/Runtime/Tests/test_system_compiler_admission.py"
+          ],
+          "after": [
+            ".github/workflows/validate-app-split.yml",
+            "Scripts/ProductSplit/sdk_mini_composition.py",
+            "Scripts/ProductSplit/sdk_mini_composition_inputs.json",
+            "Scripts/Runtime/current_preparation_reuse.py",
+            "Scripts/Runtime/Tests/test_current_preparation_reuse.py",
+            "Scripts/ProductSplit/export_cross_app_simulator.py",
+            "Scripts/Runtime/Tests/test_system_compiler_admission.py",
+            "Scripts/ProductSplit/query_isolation_route_observed.py",
+            "Scripts/ProductSplit/LifetimeDiagnostic/darwin_owned_processes.py",
+            "Scripts/Runtime/lifetime_unmodified_reuse.py"
+          ]
+        },
+        {
+          "op": "add",
+          "path": [
+            "companionExport",
+            "focusedAcceptancePolicy"
+          ],
+          "after": "Reuse actual unmodified5 only after whole384/runtime/six-pin joins; genuine full Xcode resolve remains mandatory, with only the literal ZIPFoundation URL spelling pair. Preserve original receipt/lock/source and current zero-test flags.",
+          "index": 19
+        },
+        {
+          "op": "add",
+          "path": [
+            "companionContinuation"
+          ],
+          "after": {
+            "status": "SOURCE_REVIEW_CURRENT_EXECUTION_NOT_RUN",
+            "source": {
+              "commit": "4f1be30b4ee52e1d7836eea87464cf082382a4bf",
+              "currentLifetimeCommit": "025bb01c6fc83bb62616999e59525dc0285600ab",
+              "currentLifetimeTree": "ddc740836d521f146904c625d6fb13c484cacbe6",
+              "failedLifetimeTree": "5a61e90a0f796bdf689f38d9bc2aaa117ab899fd",
+              "failedPreparationCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+              "failedPreparationTree": "a9a6dcd11a25e09175d1b3592abbf0b46eee50d0",
+              "failedRegressionCommit": "956f499481e97c292242e9ecd103ef8d239985ed",
+              "failedRegressionTree": "e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69",
+              "failedSDKAdmissionCommit": "e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815",
+              "failedSDKAdmissionTree": "48cfcd2cdde3ffae06b6197e08e22c85b626c589",
+              "fixturePredecessor": {
+                "commit": "63bc8aa918cae7bf3ec0b6d2e6a868564afe39e5",
+                "currentLifetimeCommit": "025bb01c6fc83bb62616999e59525dc0285600ab",
+                "currentLifetimeTree": "ddc740836d521f146904c625d6fb13c484cacbe6",
+                "failedLifetimeTree": "5a61e90a0f796bdf689f38d9bc2aaa117ab899fd",
+                "failedPreparationCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+                "failedPreparationTree": "a9a6dcd11a25e09175d1b3592abbf0b46eee50d0",
+                "failedRegressionCommit": "956f499481e97c292242e9ecd103ef8d239985ed",
+                "failedRegressionTree": "e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69",
+                "failedSDKAdmissionCommit": "e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815",
+                "failedSDKAdmissionTree": "48cfcd2cdde3ffae06b6197e08e22c85b626c589",
+                "parent": "b77a1aad9e32be4449095cd1cdda1be586db2792",
+                "pr23Commit": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+                "pr23Tree": "52fe4d00ff7dec5fe538d79630a72828eaf97053",
+                "preparationPredecessor": {
+                  "commit": "b77a1aad9e32be4449095cd1cdda1be586db2792",
+                  "currentLifetimeCommit": "025bb01c6fc83bb62616999e59525dc0285600ab",
+                  "currentLifetimeTree": "ddc740836d521f146904c625d6fb13c484cacbe6",
+                  "failedLifetimeTree": "5a61e90a0f796bdf689f38d9bc2aaa117ab899fd",
+                  "failedPreparationCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+                  "failedPreparationTree": "a9a6dcd11a25e09175d1b3592abbf0b46eee50d0",
+                  "failedRegressionCommit": "956f499481e97c292242e9ecd103ef8d239985ed",
+                  "failedRegressionTree": "e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69",
+                  "failedSDKAdmissionCommit": "e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815",
+                  "failedSDKAdmissionTree": "48cfcd2cdde3ffae06b6197e08e22c85b626c589",
+                  "parent": "5fa883b7437fb05fbea843b26322c1a37872fa89",
+                  "pr23Commit": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+                  "pr23Tree": "52fe4d00ff7dec5fe538d79630a72828eaf97053",
+                  "previousRouteCommit": "012f11647d6a3d67cbeefdfc0f40a2d9357a0407",
+                  "previousRouteTree": "412c4f2f17f23b0d1a2e943d916f83c622129311",
+                  "schemaRouteCommit": "927d3f77c7844a2d0ab822ca9607d927c59bda23",
+                  "schemaRouteTree": "83cae3d07bcabbeccd8849fa560fde8a4223e95b",
+                  "shippingCommit": "0bc7c8add68c3ba2781672f881ddea74f3738416",
+                  "shippingParents": [
+                    "1cc4ec3d8035798de15473251f1b867430864efe",
+                    "b9992972a5d384db299da53a20eb2d52c0608b16"
+                  ],
+                  "shippingTree": "f079283567bae65834a9dd4a23c0dab99b7511bb",
+                  "sourceBaseCommit": "e1d649ead2b081b8051b547822c79fa0d7acc770",
+                  "sourceBaseParents": [
+                    "025bb01c6fc83bb62616999e59525dc0285600ab",
+                    "c1f3941f96b20a465b43a5e24b9ac75be2506e6e"
+                  ],
+                  "sourceBaseTree": "746ec347c93030f95ed43920cb274d03f1343e28",
+                  "tree": "4f32a07302df67c486b2316678a04569c8da615a"
+                },
+                "previousRouteCommit": "012f11647d6a3d67cbeefdfc0f40a2d9357a0407",
+                "previousRouteTree": "412c4f2f17f23b0d1a2e943d916f83c622129311",
+                "schemaRouteCommit": "927d3f77c7844a2d0ab822ca9607d927c59bda23",
+                "schemaRouteTree": "83cae3d07bcabbeccd8849fa560fde8a4223e95b",
+                "shippingCommit": "0bc7c8add68c3ba2781672f881ddea74f3738416",
+                "shippingParents": [
+                  "1cc4ec3d8035798de15473251f1b867430864efe",
+                  "b9992972a5d384db299da53a20eb2d52c0608b16"
+                ],
+                "shippingTree": "f079283567bae65834a9dd4a23c0dab99b7511bb",
+                "sourceBaseCommit": "e1d649ead2b081b8051b547822c79fa0d7acc770",
+                "sourceBaseParents": [
+                  "025bb01c6fc83bb62616999e59525dc0285600ab",
+                  "c1f3941f96b20a465b43a5e24b9ac75be2506e6e"
+                ],
+                "sourceBaseTree": "746ec347c93030f95ed43920cb274d03f1343e28",
+                "tree": "b75653d21286bcaa4c854927894b1fc69945f0c7"
+              },
+              "parent": "aa992d9685af97c45ab15891eed3f6ea3d17293a",
+              "pr23Commit": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+              "pr23Tree": "52fe4d00ff7dec5fe538d79630a72828eaf97053",
+              "preparationPredecessor": {
+                "commit": "b77a1aad9e32be4449095cd1cdda1be586db2792",
+                "currentLifetimeCommit": "025bb01c6fc83bb62616999e59525dc0285600ab",
+                "currentLifetimeTree": "ddc740836d521f146904c625d6fb13c484cacbe6",
+                "failedLifetimeTree": "5a61e90a0f796bdf689f38d9bc2aaa117ab899fd",
+                "failedPreparationCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+                "failedPreparationTree": "a9a6dcd11a25e09175d1b3592abbf0b46eee50d0",
+                "failedRegressionCommit": "956f499481e97c292242e9ecd103ef8d239985ed",
+                "failedRegressionTree": "e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69",
+                "failedSDKAdmissionCommit": "e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815",
+                "failedSDKAdmissionTree": "48cfcd2cdde3ffae06b6197e08e22c85b626c589",
+                "parent": "5fa883b7437fb05fbea843b26322c1a37872fa89",
+                "pr23Commit": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+                "pr23Tree": "52fe4d00ff7dec5fe538d79630a72828eaf97053",
+                "previousRouteCommit": "012f11647d6a3d67cbeefdfc0f40a2d9357a0407",
+                "previousRouteTree": "412c4f2f17f23b0d1a2e943d916f83c622129311",
+                "schemaRouteCommit": "927d3f77c7844a2d0ab822ca9607d927c59bda23",
+                "schemaRouteTree": "83cae3d07bcabbeccd8849fa560fde8a4223e95b",
+                "shippingCommit": "0bc7c8add68c3ba2781672f881ddea74f3738416",
+                "shippingParents": [
+                  "1cc4ec3d8035798de15473251f1b867430864efe",
+                  "b9992972a5d384db299da53a20eb2d52c0608b16"
+                ],
+                "shippingTree": "f079283567bae65834a9dd4a23c0dab99b7511bb",
+                "sourceBaseCommit": "e1d649ead2b081b8051b547822c79fa0d7acc770",
+                "sourceBaseParents": [
+                  "025bb01c6fc83bb62616999e59525dc0285600ab",
+                  "c1f3941f96b20a465b43a5e24b9ac75be2506e6e"
+                ],
+                "sourceBaseTree": "746ec347c93030f95ed43920cb274d03f1343e28",
+                "tree": "4f32a07302df67c486b2316678a04569c8da615a"
+              },
+              "previousRouteCommit": "012f11647d6a3d67cbeefdfc0f40a2d9357a0407",
+              "previousRouteTree": "412c4f2f17f23b0d1a2e943d916f83c622129311",
+              "schemaRouteCommit": "927d3f77c7844a2d0ab822ca9607d927c59bda23",
+              "schemaRouteTree": "83cae3d07bcabbeccd8849fa560fde8a4223e95b",
+              "shippingCommit": "0bc7c8add68c3ba2781672f881ddea74f3738416",
+              "shippingParents": [
+                "1cc4ec3d8035798de15473251f1b867430864efe",
+                "b9992972a5d384db299da53a20eb2d52c0608b16"
+              ],
+              "shippingTree": "f079283567bae65834a9dd4a23c0dab99b7511bb",
+              "sourceBaseCommit": "e1d649ead2b081b8051b547822c79fa0d7acc770",
+              "sourceBaseParents": [
+                "025bb01c6fc83bb62616999e59525dc0285600ab",
+                "c1f3941f96b20a465b43a5e24b9ac75be2506e6e"
+              ],
+              "sourceBaseTree": "746ec347c93030f95ed43920cb274d03f1343e28",
+              "tree": "f687db1e43d11a1fcdbff7a527b7c4ee0e8f30cf",
+              "familyPredecessor": {
+                "commit": "aa992d9685af97c45ab15891eed3f6ea3d17293a",
+                "currentLifetimeCommit": "025bb01c6fc83bb62616999e59525dc0285600ab",
+                "currentLifetimeTree": "ddc740836d521f146904c625d6fb13c484cacbe6",
+                "failedLifetimeTree": "5a61e90a0f796bdf689f38d9bc2aaa117ab899fd",
+                "failedPreparationCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+                "failedPreparationTree": "a9a6dcd11a25e09175d1b3592abbf0b46eee50d0",
+                "failedRegressionCommit": "956f499481e97c292242e9ecd103ef8d239985ed",
+                "failedRegressionTree": "e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69",
+                "failedSDKAdmissionCommit": "e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815",
+                "failedSDKAdmissionTree": "48cfcd2cdde3ffae06b6197e08e22c85b626c589",
+                "fixturePredecessor": {
+                  "commit": "63bc8aa918cae7bf3ec0b6d2e6a868564afe39e5",
+                  "currentLifetimeCommit": "025bb01c6fc83bb62616999e59525dc0285600ab",
+                  "currentLifetimeTree": "ddc740836d521f146904c625d6fb13c484cacbe6",
+                  "failedLifetimeTree": "5a61e90a0f796bdf689f38d9bc2aaa117ab899fd",
+                  "failedPreparationCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+                  "failedPreparationTree": "a9a6dcd11a25e09175d1b3592abbf0b46eee50d0",
+                  "failedRegressionCommit": "956f499481e97c292242e9ecd103ef8d239985ed",
+                  "failedRegressionTree": "e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69",
+                  "failedSDKAdmissionCommit": "e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815",
+                  "failedSDKAdmissionTree": "48cfcd2cdde3ffae06b6197e08e22c85b626c589",
+                  "parent": "b77a1aad9e32be4449095cd1cdda1be586db2792",
+                  "pr23Commit": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+                  "pr23Tree": "52fe4d00ff7dec5fe538d79630a72828eaf97053",
+                  "preparationPredecessor": {
+                    "commit": "b77a1aad9e32be4449095cd1cdda1be586db2792",
+                    "currentLifetimeCommit": "025bb01c6fc83bb62616999e59525dc0285600ab",
+                    "currentLifetimeTree": "ddc740836d521f146904c625d6fb13c484cacbe6",
+                    "failedLifetimeTree": "5a61e90a0f796bdf689f38d9bc2aaa117ab899fd",
+                    "failedPreparationCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+                    "failedPreparationTree": "a9a6dcd11a25e09175d1b3592abbf0b46eee50d0",
+                    "failedRegressionCommit": "956f499481e97c292242e9ecd103ef8d239985ed",
+                    "failedRegressionTree": "e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69",
+                    "failedSDKAdmissionCommit": "e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815",
+                    "failedSDKAdmissionTree": "48cfcd2cdde3ffae06b6197e08e22c85b626c589",
+                    "parent": "5fa883b7437fb05fbea843b26322c1a37872fa89",
+                    "pr23Commit": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+                    "pr23Tree": "52fe4d00ff7dec5fe538d79630a72828eaf97053",
+                    "previousRouteCommit": "012f11647d6a3d67cbeefdfc0f40a2d9357a0407",
+                    "previousRouteTree": "412c4f2f17f23b0d1a2e943d916f83c622129311",
+                    "schemaRouteCommit": "927d3f77c7844a2d0ab822ca9607d927c59bda23",
+                    "schemaRouteTree": "83cae3d07bcabbeccd8849fa560fde8a4223e95b",
+                    "shippingCommit": "0bc7c8add68c3ba2781672f881ddea74f3738416",
+                    "shippingParents": [
+                      "1cc4ec3d8035798de15473251f1b867430864efe",
+                      "b9992972a5d384db299da53a20eb2d52c0608b16"
+                    ],
+                    "shippingTree": "f079283567bae65834a9dd4a23c0dab99b7511bb",
+                    "sourceBaseCommit": "e1d649ead2b081b8051b547822c79fa0d7acc770",
+                    "sourceBaseParents": [
+                      "025bb01c6fc83bb62616999e59525dc0285600ab",
+                      "c1f3941f96b20a465b43a5e24b9ac75be2506e6e"
+                    ],
+                    "sourceBaseTree": "746ec347c93030f95ed43920cb274d03f1343e28",
+                    "tree": "4f32a07302df67c486b2316678a04569c8da615a"
+                  },
+                  "previousRouteCommit": "012f11647d6a3d67cbeefdfc0f40a2d9357a0407",
+                  "previousRouteTree": "412c4f2f17f23b0d1a2e943d916f83c622129311",
+                  "schemaRouteCommit": "927d3f77c7844a2d0ab822ca9607d927c59bda23",
+                  "schemaRouteTree": "83cae3d07bcabbeccd8849fa560fde8a4223e95b",
+                  "shippingCommit": "0bc7c8add68c3ba2781672f881ddea74f3738416",
+                  "shippingParents": [
+                    "1cc4ec3d8035798de15473251f1b867430864efe",
+                    "b9992972a5d384db299da53a20eb2d52c0608b16"
+                  ],
+                  "shippingTree": "f079283567bae65834a9dd4a23c0dab99b7511bb",
+                  "sourceBaseCommit": "e1d649ead2b081b8051b547822c79fa0d7acc770",
+                  "sourceBaseParents": [
+                    "025bb01c6fc83bb62616999e59525dc0285600ab",
+                    "c1f3941f96b20a465b43a5e24b9ac75be2506e6e"
+                  ],
+                  "sourceBaseTree": "746ec347c93030f95ed43920cb274d03f1343e28",
+                  "tree": "b75653d21286bcaa4c854927894b1fc69945f0c7"
+                },
+                "parent": "63bc8aa918cae7bf3ec0b6d2e6a868564afe39e5",
+                "pr23Commit": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+                "pr23Tree": "52fe4d00ff7dec5fe538d79630a72828eaf97053",
+                "preparationPredecessor": {
+                  "commit": "b77a1aad9e32be4449095cd1cdda1be586db2792",
+                  "currentLifetimeCommit": "025bb01c6fc83bb62616999e59525dc0285600ab",
+                  "currentLifetimeTree": "ddc740836d521f146904c625d6fb13c484cacbe6",
+                  "failedLifetimeTree": "5a61e90a0f796bdf689f38d9bc2aaa117ab899fd",
+                  "failedPreparationCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+                  "failedPreparationTree": "a9a6dcd11a25e09175d1b3592abbf0b46eee50d0",
+                  "failedRegressionCommit": "956f499481e97c292242e9ecd103ef8d239985ed",
+                  "failedRegressionTree": "e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69",
+                  "failedSDKAdmissionCommit": "e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815",
+                  "failedSDKAdmissionTree": "48cfcd2cdde3ffae06b6197e08e22c85b626c589",
+                  "parent": "5fa883b7437fb05fbea843b26322c1a37872fa89",
+                  "pr23Commit": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+                  "pr23Tree": "52fe4d00ff7dec5fe538d79630a72828eaf97053",
+                  "previousRouteCommit": "012f11647d6a3d67cbeefdfc0f40a2d9357a0407",
+                  "previousRouteTree": "412c4f2f17f23b0d1a2e943d916f83c622129311",
+                  "schemaRouteCommit": "927d3f77c7844a2d0ab822ca9607d927c59bda23",
+                  "schemaRouteTree": "83cae3d07bcabbeccd8849fa560fde8a4223e95b",
+                  "shippingCommit": "0bc7c8add68c3ba2781672f881ddea74f3738416",
+                  "shippingParents": [
+                    "1cc4ec3d8035798de15473251f1b867430864efe",
+                    "b9992972a5d384db299da53a20eb2d52c0608b16"
+                  ],
+                  "shippingTree": "f079283567bae65834a9dd4a23c0dab99b7511bb",
+                  "sourceBaseCommit": "e1d649ead2b081b8051b547822c79fa0d7acc770",
+                  "sourceBaseParents": [
+                    "025bb01c6fc83bb62616999e59525dc0285600ab",
+                    "c1f3941f96b20a465b43a5e24b9ac75be2506e6e"
+                  ],
+                  "sourceBaseTree": "746ec347c93030f95ed43920cb274d03f1343e28",
+                  "tree": "4f32a07302df67c486b2316678a04569c8da615a"
+                },
+                "previousRouteCommit": "012f11647d6a3d67cbeefdfc0f40a2d9357a0407",
+                "previousRouteTree": "412c4f2f17f23b0d1a2e943d916f83c622129311",
+                "schemaRouteCommit": "927d3f77c7844a2d0ab822ca9607d927c59bda23",
+                "schemaRouteTree": "83cae3d07bcabbeccd8849fa560fde8a4223e95b",
+                "shippingCommit": "0bc7c8add68c3ba2781672f881ddea74f3738416",
+                "shippingParents": [
+                  "1cc4ec3d8035798de15473251f1b867430864efe",
+                  "b9992972a5d384db299da53a20eb2d52c0608b16"
+                ],
+                "shippingTree": "f079283567bae65834a9dd4a23c0dab99b7511bb",
+                "sourceBaseCommit": "e1d649ead2b081b8051b547822c79fa0d7acc770",
+                "sourceBaseParents": [
+                  "025bb01c6fc83bb62616999e59525dc0285600ab",
+                  "c1f3941f96b20a465b43a5e24b9ac75be2506e6e"
+                ],
+                "sourceBaseTree": "746ec347c93030f95ed43920cb274d03f1343e28",
+                "tree": "de81f1ca3f00653607129fdce34175b1f85f4275"
+              }
+            },
+            "sourceDecision": "Exact direct child of4f; 1024 unchanged imported SDK rows plus the same systemLarge test fixture. H6/Application/adapters excluded.",
+            "changedPaths": [
+              {
+                "status": "M",
+                "path": ".github/workflows/validate-app-split.yml"
+              },
+              {
+                "status": "M",
+                "path": "Scripts/ProductSplit/sdk_mini_composition.py"
+              },
+              {
+                "status": "M",
+                "path": "Scripts/ProductSplit/sdk_mini_composition_inputs.json"
+              },
+              {
+                "status": "M",
+                "path": "Scripts/Runtime/current_preparation_reuse.py"
+              },
+              {
+                "status": "A",
+                "path": "Scripts/ProductSplit/query_isolation_route_observed.py"
+              },
+              {
+                "status": "A",
+                "path": "Scripts/ProductSplit/LifetimeDiagnostic/darwin_owned_processes.py"
+              },
+              {
+                "status": "A",
+                "path": "Scripts/Runtime/lifetime_unmodified_reuse.py"
+              }
+            ],
+            "original4fResult": {
+              "runID": "46355513518",
+              "status": "FAIL",
+              "knownDirectGroupsClosed": true,
+              "escapedPID": 12695,
+              "escapedAncestry": "NOT_OBSERVED",
+              "currentCredit": false
+            },
+            "completedBehavioralAcceptanceReplayed": false,
+            "physicalRestorationRequired": true,
+            "observedOwner": {
+              "bytes": 71616,
+              "sha256": "84298faf2ed9e0846c9b035e5e7432b48b8e87f188407cb02fa01e686999d6e9",
+              "gitBlob": "6916e1acc279338482a2366bc2d180cdd5f8d8c1",
+              "path": "Scripts/ProductSplit/query_isolation_route_observed.py"
+            },
+            "witnessedMonitor": {
+              "bytes": 31012,
+              "sha256": "e8a62df954b35390ae2aa7923280e9d9c8d8667c4e48f7649cb5d89147bcc7e2",
+              "gitBlob": "28abb17f585261d6f3a46c894ed588755e4d0d8f",
+              "path": "Scripts/ProductSplit/LifetimeDiagnostic/darwin_owned_processes.py"
+            },
+            "processScope": "Original direct-group lifecycle plus separately witnessed PID/birth/user/executable ancestry for Xcode resolve and original paired child; no global scan or PID-name ownership."
+          },
+          "index": 66
+        },
+        {
+          "op": "add",
+          "path": [
+            "unmodifiedFiveReuse"
+          ],
+          "after": {
+            "status": "EXACT_ORIGINAL_EVIDENCE_BOUND",
+            "origin": {
+              "repository": "davidpovarsky/hanlin-ai",
+              "runID": "46390710577",
+              "runAttempt": "1",
+              "jobID": 141752172744,
+              "sourceCommit": "003c212adb384a3211ad338496f73df00cd4de2f",
+              "sourceTree": "fcf54080599fff226fe0523a1688064f94505205",
+              "sourceParent": "4f1be30b4ee52e1d7836eea87464cf082382a4bf",
+              "sourceParentTree": "f687db1e43d11a1fcdbff7a527b7c4ee0e8f30cf",
+              "status": "PASS_UNMODIFIED_FIVE_METHODS"
+            },
+            "artifact": {
+              "id": 15364151203,
+              "name": "scriptwidget-lifetime-unmodified-46390710577-1",
+              "bytes": 293610,
+              "sha256": "f28449ae6b4dff1f201cddc3d6465294c9f42dd674ea7498aa79deb44bc56a9c"
+            },
+            "members": [
+              {
+                "path": "Package.resolved.after-resolve.original",
+                "bytes": 1771,
+                "sha256": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d",
+                "crc32": 3698731214
+              },
+              {
+                "path": "Package.resolved.before.original",
+                "bytes": 1771,
+                "sha256": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d",
+                "crc32": 3698731214
+              },
+              {
+                "path": "checkout-01-origin.original.json",
+                "bytes": 3749,
+                "sha256": "baac9d6b5a9e38e9788b33bc165a1e79c71325527310326dc3bb43453c985496",
+                "crc32": 930581965
+              },
+              {
+                "path": "checkout-02-origin.original.json",
+                "bytes": 3780,
+                "sha256": "974c1e393c5d8947a8f3d19ba3e6a1514637088e72cea8aa204432eea58332ad",
+                "crc32": 3571761078
+              },
+              {
+                "path": "checkout-03-origin.original.json",
+                "bytes": 3907,
+                "sha256": "837b2c9a38b703262ef0d32f3940dd9814b4e072c1b7d29fbead7c46110e18bd",
+                "crc32": 1095793359
+              },
+              {
+                "path": "checkout-04-origin.original.json",
+                "bytes": 3774,
+                "sha256": "b90fa31d52b33bc1d490589caedcb34cf9ce6c65e07ef7b3acb572ee255ea4c4",
+                "crc32": 3471574722
+              },
+              {
+                "path": "checkout-05-origin.original.json",
+                "bytes": 3861,
+                "sha256": "d48ee03612eaa3e46bda799f91f54505e8f7f6bceb432b5ad1554e97435336c7",
+                "crc32": 908098643
+              },
+              {
+                "path": "checkout-06-origin.original.json",
+                "bytes": 3777,
+                "sha256": "c61dcfe74ff8dfab07f4cfa8d05a4835008407c8be5e7155bf375b61abf61805",
+                "crc32": 3685027621
+              },
+              {
+                "path": "compiled-inputs.original.json",
+                "bytes": 60,
+                "sha256": "4279d82d9e6e772c066d5e579b207baf88486e9e55b7aab76f9ff11aad576654",
+                "crc32": 1190080214
+              },
+              {
+                "path": "diagnostic-checkout-01-clean.command.json",
+                "bytes": 850,
+                "sha256": "b9d550691722ad5315d9323a1e29c404897aab1031aa10fcbdf7339278b368d9",
+                "crc32": 1799096793
+              },
+              {
+                "path": "diagnostic-checkout-01-clean.log",
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "crc32": 0
+              },
+              {
+                "path": "diagnostic-checkout-01-revision.command.json",
+                "bytes": 773,
+                "sha256": "8cf4f7f66d41250f3224431d458fe8dbb99827f92c955761b1be6f1db694bb33",
+                "crc32": 1660535810
+              },
+              {
+                "path": "diagnostic-checkout-01-revision.log",
+                "bytes": 41,
+                "sha256": "94098fe59679476facf34875e5540582a31c5685612df691eb2e69f715642ba7",
+                "crc32": 2422200285
+              },
+              {
+                "path": "diagnostic-checkout-02-clean.command.json",
+                "bytes": 853,
+                "sha256": "1c95930f3375b32869fae1a7abb4432cd8eb8319d32f4d0d4dd15ad6408f796c",
+                "crc32": 4228298394
+              },
+              {
+                "path": "diagnostic-checkout-02-clean.log",
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "crc32": 0
+              },
+              {
+                "path": "diagnostic-checkout-02-revision.command.json",
+                "bytes": 775,
+                "sha256": "58e09ec9917e2b770030ca5ba78d9fb4c29b599eae55745182f3c3d65f98e6c0",
+                "crc32": 1292611701
+              },
+              {
+                "path": "diagnostic-checkout-02-revision.log",
+                "bytes": 41,
+                "sha256": "b83937f7c636d6b112be5835b7bed033720c19a4ced445cd5a123092e789adef",
+                "crc32": 4243066500
+              },
+              {
+                "path": "diagnostic-checkout-03-clean.command.json",
+                "bytes": 864,
+                "sha256": "b0aa3d4149450a0eb4e4d26c795d6c565a6e5d0a282c30c5e686f90b20cbb288",
+                "crc32": 4090538002
+              },
+              {
+                "path": "diagnostic-checkout-03-clean.log",
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "crc32": 0
+              },
+              {
+                "path": "diagnostic-checkout-03-revision.command.json",
+                "bytes": 786,
+                "sha256": "e024399fabaf2c74117578477100729e33cf7d8a9328807d5c3d2626d61ea70d",
+                "crc32": 2819432845
+              },
+              {
+                "path": "diagnostic-checkout-03-revision.log",
+                "bytes": 41,
+                "sha256": "ba0bc27ce6aab5fb38ab786d41f4111a5cb35e4997395ce9a78ba96b08582970",
+                "crc32": 2656028318
+              },
+              {
+                "path": "diagnostic-checkout-04-clean.command.json",
+                "bytes": 852,
+                "sha256": "d6b0aa5cfe3eddc3ef9519d46155694601cfd65fe5d47b8673a1fd66a51cfa8c",
+                "crc32": 3074886719
+              },
+              {
+                "path": "diagnostic-checkout-04-clean.log",
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "crc32": 0
+              },
+              {
+                "path": "diagnostic-checkout-04-revision.command.json",
+                "bytes": 775,
+                "sha256": "01edaa91fb830f84b57f9cc671f3d42baceaeb28a36cb272d068dbfb532eca66",
+                "crc32": 2439877356
+              },
+              {
+                "path": "diagnostic-checkout-04-revision.log",
+                "bytes": 41,
+                "sha256": "786842a3aaee62ed5c424ee998390befe9ead041b8dc1d8cd1c7ac63dfbaf8e9",
+                "crc32": 1612942814
+              },
+              {
+                "path": "diagnostic-checkout-05-clean.command.json",
+                "bytes": 860,
+                "sha256": "7afec10da68635b12815633a63066b1054763c1178803b3d496e984ba47b9936",
+                "crc32": 2669378678
+              },
+              {
+                "path": "diagnostic-checkout-05-clean.log",
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "crc32": 0
+              },
+              {
+                "path": "diagnostic-checkout-05-revision.command.json",
+                "bytes": 782,
+                "sha256": "33b0ba086a73f493d190869d92779e7a905fa135ab8db3ce05b8b79de9356893",
+                "crc32": 3904433408
+              },
+              {
+                "path": "diagnostic-checkout-05-revision.log",
+                "bytes": 41,
+                "sha256": "e4d48bdff95b926ec32413e4db790336071d2802027f30fd56fc433c4b1da53d",
+                "crc32": 939738399
+              },
+              {
+                "path": "diagnostic-checkout-06-clean.command.json",
+                "bytes": 852,
+                "sha256": "965de107e0d379b2716470bea8fde7800c0fc475828fce31952f59159c257d40",
+                "crc32": 3484336861
+              },
+              {
+                "path": "diagnostic-checkout-06-clean.log",
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "crc32": 0
+              },
+              {
+                "path": "diagnostic-checkout-06-revision.command.json",
+                "bytes": 775,
+                "sha256": "a49ca25da201e63cd11865c22755e6b15b1c7569866671695aa77f25c6805dff",
+                "crc32": 3883041134
+              },
+              {
+                "path": "diagnostic-checkout-06-revision.log",
+                "bytes": 41,
+                "sha256": "8e8693c70e5a1d5d0852f235224dffb1430483d7737c5b787bda0ebe3748748d",
+                "crc32": 2752289728
+              },
+              {
+                "path": "diagnostic-macos-version.command.json",
+                "bytes": 634,
+                "sha256": "0d1f3ca666d0fc588172caeb9fc7529988c8f189033ce008b351b22155b64e36",
+                "crc32": 2918215358
+              },
+              {
+                "path": "diagnostic-macos-version.log",
+                "bytes": 66,
+                "sha256": "4ef10a0fc370704ea84699cf3851e51488598c5f1ab35cb572eb6b96278a8e5c",
+                "crc32": 2894203878
+              },
+              {
+                "path": "diagnostic-original-current-lifetime-five.command.json",
+                "bytes": 1380467,
+                "sha256": "c2e0ea313b00b5acd90209b4864a0690ad36fd9f07ab0e8ed16dc37f9b7f5227",
+                "crc32": 724405642
+              },
+              {
+                "path": "diagnostic-original-current-lifetime-five.log",
+                "bytes": 36502,
+                "sha256": "29496c71622fc64bb5619fc553e3d63765eba99db61fba7e9ecb091741b4ccc7",
+                "crc32": 1901998433
+              },
+              {
+                "path": "diagnostic-original-six-pin-resolve.command.json",
+                "bytes": 262683,
+                "sha256": "4183004d22896d506618b54feb946ad5335f78e9f939ce9da0abbf6e407d03f6",
+                "crc32": 4066374089
+              },
+              {
+                "path": "diagnostic-original-six-pin-resolve.log",
+                "bytes": 5091,
+                "sha256": "81cceef80369c73122cc7de5a534b4ce8ee7d8611369d4e7bbed23672f08e9ac",
+                "crc32": 1339182737
+              },
+              {
+                "path": "diagnostic-platform-tree-before.command.json",
+                "bytes": 726,
+                "sha256": "62b6458299e9d1ade52ce656d325028fe1faf5cf9134d25d92efea83ce529f7e",
+                "crc32": 623842303
+              },
+              {
+                "path": "diagnostic-platform-tree-before.log",
+                "bytes": 57359,
+                "sha256": "0e57dd4e3ff2ef8bf302941303d09f2e8cec7231e05d93b20abbf049eeb13722",
+                "crc32": 336319815
+              },
+              {
+                "path": "diagnostic-source-lineage.command.json",
+                "bytes": 715,
+                "sha256": "ea4b764470650ac8dd6970ea3a025b76c74497184a720ddcfa8093ccf9c84866",
+                "crc32": 1172116729
+              },
+              {
+                "path": "diagnostic-source-scope.command.json",
+                "bytes": 734,
+                "sha256": "3118c7ed32fded7624ea1e9e8f883263646c9660845780d2584842dac88d5164",
+                "crc32": 355831328
+              },
+              {
+                "path": "diagnostic-source-lineage.log",
+                "bytes": 246,
+                "sha256": "7f152ad89ea815cb08ffc6ca8c7f98fb3561c788d1a11f6b359f8479979b5ee5",
+                "crc32": 2603893577
+              },
+              {
+                "path": "diagnostic-source-scope.log",
+                "bytes": 336,
+                "sha256": "b78c8bf14424ace3ca468502f720f99f24a1f1d59e6ca0fe5ca6a4488356b642",
+                "crc32": 786381441
+              },
+              {
+                "path": "diagnostic-swift-version.command.json",
+                "bytes": 652,
+                "sha256": "8d77681b1f59ca8c9ddf0faec4db26940dd6c760d3ee5db0693262dc03b67467",
+                "crc32": 1785150132
+              },
+              {
+                "path": "diagnostic-xcode-version.command.json",
+                "bytes": 645,
+                "sha256": "a572667a8df0daeeafb3b8e92062bad08a5afabb07ff777ad2ceb239f0b6a8ed",
+                "crc32": 2388948812
+              },
+              {
+                "path": "diagnostic-xcode-version.log",
+                "bytes": 31,
+                "sha256": "67c5b47bcf0e788aecae2f9b3af345813bdf7fe736faefb9666a7f4b2bf27ba7",
+                "crc32": 4283013301
+              },
+              {
+                "path": "receipt.original.json",
+                "bytes": 1883336,
+                "sha256": "d9d6f453e07e54be8a22a1e5421719fce4e450ca1215ea62aba0aca1f090ad60",
+                "crc32": 149151672
+              },
+              {
+                "path": "diagnostic-swift-version.log",
+                "bytes": 128,
+                "sha256": "448e3f9c46706640fe62ea0140ecfccbb330baba2076b2916c0423af9642ee06",
+                "crc32": 925403282
+              },
+              {
+                "path": "resolve-descendants.original.jsonl",
+                "bytes": 176241,
+                "sha256": "94178f646eadec461c6b0cb0badc2b843c1f1cafc4c3b845a4d42ed0a73cae97",
+                "crc32": 1566322053
+              },
+              {
+                "path": "six-checkouts.original.json",
+                "bytes": 8890,
+                "sha256": "8e64fc8548a87174bc6396a6273f9d5372565aaa478dd56c32e9a8fadc40e006",
+                "crc32": 891352872
+              },
+              {
+                "path": "source-before-test.original.json",
+                "bytes": 121284,
+                "sha256": "be2ea4935c4a3ff35e4882848504056cd54e18d0cfe97d8385866ccc64f723bc",
+                "crc32": 1706583923
+              },
+              {
+                "path": "source-after-test.original.json",
+                "bytes": 121284,
+                "sha256": "be2ea4935c4a3ff35e4882848504056cd54e18d0cfe97d8385866ccc64f723bc",
+                "crc32": 1706583923
+              },
+              {
+                "path": "source-before.original.json",
+                "bytes": 121284,
+                "sha256": "be2ea4935c4a3ff35e4882848504056cd54e18d0cfe97d8385866ccc64f723bc",
+                "crc32": 1706583923
+              },
+              {
+                "path": "source-restored.original.json",
+                "bytes": 121284,
+                "sha256": "be2ea4935c4a3ff35e4882848504056cd54e18d0cfe97d8385866ccc64f723bc",
+                "crc32": 1706583923
+              },
+              {
+                "path": "test-descendants.original.jsonl",
+                "bytes": 873307,
+                "sha256": "8df9c5465f1227f9cb55976ea30ef1bcb71d19ffd849333ec89b4fbdde0585db",
+                "crc32": 1339047208
+              }
+            ],
+            "limits": {
+              "members": 57,
+              "expandedBytes": 5210418,
+              "perMemberBytes": 2097152,
+              "metadataBytes": 1048576,
+              "downloadSeconds": 120,
+              "currentToolReadSeconds": 30
+            },
+            "originalHandoff": {
+              "repository": "davidpovarsky/hanlin-ai",
+              "gitBlob": "16df50f617983262f1bf9d69b45b55d3ede11b8d"
+            },
+            "originalIndex": {
+              "repository": "davidpovarsky/hanlin-ai",
+              "gitBlob": "126737d55471c9a0a0a0a0aade1b3b535da8ab45da"
+            },
+            "rootQualification": {
+              "repository": "davidpovarsky/hanlin-ai",
+              "gitBlob": "fa7708011b73d6d92f6a436885f0337a41341a0d"
+            },
+            "currentEligibility": "Whole384 exercised files, actual six-pin lock, raw exact Swift/macOS/Xcode and fixed compiler bytes; original strict5 event parser. No changed source/test/runtime fallback.",
+            "currentTestsExecuted": 0,
+            "currentFocusedResolverExecuted": false,
+            "companionFullResolverRequired": true,
+            "oneLiteralLocationMapping": {
+              "identity": "zipfoundation",
+              "acceptedFocused": "https://github.com/weichsel/ZIPFoundation.git",
+              "actualApprovedCompanion": "https://github.com/weichsel/ZIPFoundation",
+              "state": {
+                "revision": "02b6abe5f6eef7e3cbd5f247c5cc24e246efcfe0",
+                "version": "0.9.19"
+              }
+            },
+            "sourceHelper": {
+              "path": "Scripts/Runtime/lifetime_unmodified_reuse.py",
+              "bytes": 22859,
+              "sha256": "ee9bf340684fff239faee4802160a9d2363c699b40b5534c519d5ce9ab71ee4d",
+              "gitBlob": "361b0f5caf289226248332a438096500d02d33c8"
+            }
+          },
+          "index": 67
+        }
+      ],
+      "wholeForward": "PASS",
+      "wholeReverse": "PASS"
+    },
+    {
+      "path": "Scripts/Runtime/lifetime_unmodified_reuse.py",
+      "mode": "100644",
+      "kind": "create-only-whole-file",
+      "beforeAbsent": true,
+      "after": {
+        "bytes": 22859,
+        "sha256": "ee9bf340684fff239faee4802160a9d2363c699b40b5534c519d5ce9ab71ee4d",
+        "gitBlob": "361b0f5caf289226248332a438096500d02d33c8"
+      },
+      "inverse": "Remove only this exact whole afterimage; never overwrite another body."
+    },
+    {
+      "path": "Scripts/ProductSplit/query_isolation_route_observed.py",
+      "mode": "100644",
+      "kind": "create-only-whole-file",
+      "beforeAbsent": true,
+      "after": {
+        "bytes": 71616,
+        "sha256": "84298faf2ed9e0846c9b035e5e7432b48b8e87f188407cb02fa01e686999d6e9",
+        "gitBlob": "6916e1acc279338482a2366bc2d180cdd5f8d8c1"
+      },
+      "inverse": "Remove only this exact whole afterimage; never overwrite another body."
+    },
+    {
+      "path": "Scripts/ProductSplit/LifetimeDiagnostic/darwin_owned_processes.py",
+      "mode": "100644",
+      "kind": "create-only-whole-file",
+      "beforeAbsent": true,
+      "after": {
+        "bytes": 31012,
+        "sha256": "e8a62df954b35390ae2aa7923280e9d9c8d8667c4e48f7649cb5d89147bcc7e2",
+        "gitBlob": "28abb17f585261d6f3a46c894ed588755e4d0d8f"
+      },
+      "inverse": "Remove only this exact whole afterimage; never overwrite another body."
+    }
+  ]
+}

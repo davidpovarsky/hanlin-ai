@@ -1,0 +1,108 @@
+{
+  "schema": "hanlin-cross-app-installer-only-source-follower-v1",
+  "status": "PASS_SOURCE_SCOPED_INSTALLER_ONLY_FOLLOWER",
+  "repository": "davidpovarsky/hanlin-ai",
+  "applicationSDK": {
+    "originalCommit": "d07c467bd4f7fc18c81ab1a6ac543f3fc1e36830",
+    "originalTree": "4236363959c793bb3c3693d1495b5c3aa17c0eeb",
+    "commit": "31e2b2e15ed7498cf9555235290abed8d5cb616f",
+    "tree": "8676e2e6629a29be658ae6a2667eb297e41f8ffc",
+    "parents": [
+      "d07c467bd4f7fc18c81ab1a6ac543f3fc1e36830"
+    ]
+  },
+  "companion": {
+    "commit": "39a9301028d07a2fcc5f9d9d496d482501e985c3",
+    "productSourceCommit": "4f1be30b4ee52e1d7836eea87464cf082382a4bf"
+  },
+  "originalCompatibility": {
+    "gitBlob": "664373089cd693ddd1cdb871544235b565c55d57",
+    "bytes": 62855,
+    "sha256": "e01b115d9df21ef7f91d60635fbcb7ad455ec1bf65c7a15b268564a9b9e8ebd1"
+  },
+  "originalPacketIndex": {
+    "gitBlob": "5965b1e3148e70f877f26a70d73fc31257640bd5",
+    "bytes": 16825,
+    "sha256": "259e23c7481dec6607e884d9463aa0d61722c5cbc4fbedf7857f3ec85bd6c20b"
+  },
+  "declaredMembership": {
+    "gitBlob": "d99d8b0ca43a77e68db1cff338bfc774883c1fbd",
+    "bytes": 7913,
+    "sha256": "ad38a587643d23d8db64a2d6675946ee11097d1fab25de2ea4770a4993f2b13c"
+  },
+  "primaryCompleteCompare": {
+    "gitBlob": "357f4bf7c803081220a06c83c47cd8fbed232268",
+    "bytes": 13276,
+    "sha256": "2cb0ca98767de66073bf222bcf8e3debeda6689c99ed5958eceb97af16c03679"
+  },
+  "changes": [
+    {
+      "path": "Scripts/SDK/install.py",
+      "status": "modified",
+      "mode": "100755",
+      "before": {
+        "gitBlob": "fc238f8e2f161d3ec75a31012f6de837785edf42",
+        "bytes": 20684,
+        "sha256": "0dbaa3da8ed5b981c5994ce541382d00ab8f0c7b7cf2b9261c0eace85c108b1e"
+      },
+      "after": {
+        "gitBlob": "d5997a4d4476c1374471df4c7659db61db1c95e0",
+        "bytes": 20736,
+        "sha256": "a3d48015fe40ac67c3e375fbfdf0404cd77c83ae17fdb6e01f975d5c868b4463"
+      },
+      "classification": "INSTALLER_SPARSE_SOURCE_SELECTOR_ONLY",
+      "selectedExistingSource": "Scripts/ProductSplit/extension_inventory.py",
+      "selectedExistingSourceGit": "c9d999f03373778da87bf19f28df5ca5428f2426",
+      "wholeForwardReverse": "PASS",
+      "splice": {
+        "offsetBytes": 905,
+        "before": "",
+        "after": "    \"/Scripts/ProductSplit/extension_inventory.py\",\n"
+      },
+      "modeAuthority": "Root's complete source/tree inverse and original authenticated map; no mode inferred from filename"
+    }
+  ],
+  "preserved": {
+    "originalCompatibilityPacketFiles": 51,
+    "wholeOriginalProof": true,
+    "wholeOriginalIndex": true,
+    "declaredClosureRows": 2201,
+    "companionTargetDeclarations": 69,
+    "receiverJoinRows": 18,
+    "pairedPhysicalRows": 16,
+    "companionPrimaryOnlyWitnesses": 2,
+    "originalCatalogKeys": 1306,
+    "additionalCatalogKeys": 3,
+    "wholeDirectRemotePins": 8,
+    "wholeCompanionRemotePins": 41,
+    "wholeNativeInputs": 16,
+    "changedCompiledOrRuntimeRows": 0,
+    "changedPublicProtocolRows": 0,
+    "changedManifestRows": 0,
+    "changedSDKTestRows": 0
+  },
+  "allowedScopes": [
+    "MINIAPPS_BRIDGE_SCHEMA_V1",
+    "MINIAPP_AUTHORING_TRANSFER_ORIGINAL",
+    "UNCHANGED_NATIVESCRIPT_AND_SCRIPTWIDGET_INTERFACES",
+    "ORIGINAL_REMOTE_COMPACT_AGENT_CONFIGURATION"
+  ],
+  "disallowedClaims": [
+    "FULL_1025_SOURCE_EQUALITY",
+    "IDENTICAL_COMPILED_SDK_OR_ABI",
+    "APPLICATION_LOCAL_LLM_EXECUTION",
+    "APPLICATION_AGENT_PRESET_OR_AGENTSESSION_BEHAVIOR",
+    "GENUINE_APPLICATION_DEPENDENCY_RESOLUTION",
+    "COMPANION_BUILD_OR_CROSS_APP_RUNTIME_ACCEPTANCE"
+  ],
+  "receiverPolicy": "Use this exact SDK commit and one-path parent proof together with the unchanged original compatibility, row map and d99 declared membership. Require all actual Application installer sourcePaths/physical trackedSourceJoin/inventory rows and all16 companion paired snapshot rows. The two absent companion rows remain primary source only. No generic descendant or byte-equality waiver.",
+  "runtime": {
+    "selected13Installation": null,
+    "applicationResolution": null,
+    "applicationProduct": null,
+    "companionProduct": null,
+    "crossAppAcceptance": null
+  },
+  "sourceChangesHere": 0,
+  "workflowOrRefChangesHere": 0
+}

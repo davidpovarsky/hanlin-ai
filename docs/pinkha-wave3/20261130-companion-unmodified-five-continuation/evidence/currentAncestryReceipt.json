@@ -1,0 +1,23 @@
+{
+  "schema": "local-pure-companion-ancestry-check-v1",
+  "status": "PASS",
+  "argv": [
+    "python3",
+    "-B",
+    "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_continuation1/test_reuse_boundaries.py",
+    "UnmodifiedFiveReuseBoundaries.test_exact_direct_parent_and_nested_historical_generations_remain_required"
+  ],
+  "exitCode": 0,
+  "timeoutSeconds": 30,
+  "elapsedSeconds": 0.317002534866333,
+  "testsSelected": 1,
+  "sourceInputsUnchanged": true,
+  "swiftOrNativeInvocation": false,
+  "networkOrArtifactDownload": false,
+  "darwinProcessClosureClaimed": false,
+  "originalLog": {
+    "path": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_continuation1/pure-validation2/original.log",
+    "bytes": 295,
+    "sha256": "d1e1a5436a378d1a7ea446457627b3e4e10539fb85ab4cbf01ab6c5747dd9256"
+  }
+}

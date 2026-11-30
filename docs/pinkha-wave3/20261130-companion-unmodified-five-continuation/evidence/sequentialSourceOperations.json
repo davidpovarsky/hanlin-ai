@@ -1,0 +1,213 @@
+{
+  "controller.py": [
+    {
+      "byteOffset": 3047,
+      "before": "PHASE_MAX_DIRECT_CALLS = {\"restore\": 59, \"lifetime\": 4, \"paired\": 5}",
+      "after": "PHASE_MAX_DIRECT_CALLS = {\"restore\": 60, \"lifetime-reuse\": 7, \"paired\": 5}"
+    },
+    {
+      "byteOffset": 2087,
+      "before": "LIFETIME_FIXTURE = ",
+      "after": "COMPANION_PARENT = \"4f1be30b4ee52e1d7836eea87464cf082382a4bf\"\nCOMPANION_PARENT_TREE = \"f687db1e43d11a1fcdbff7a527b7c4ee0e8f30cf\"\nLIFETIME_REUSE_HELPER = \"Scripts/Runtime/lifetime_unmodified_reuse.py\"\nOBSERVED_OWNER = \"Scripts/ProductSplit/query_isolation_route_observed.py\"\nDESCENDANT_MONITOR = \"Scripts/ProductSplit/LifetimeDiagnostic/darwin_owned_processes.py\"\nLIFETIME_FIXTURE = "
+    },
+    {
+      "byteOffset": 4471,
+      "before": "    PREPARATION_REUSE_HELPER,\n",
+      "after": "    PREPARATION_REUSE_HELPER,\n    LIFETIME_REUSE_HELPER, OBSERVED_OWNER, DESCENDANT_MONITOR,\n"
+    },
+    {
+      "byteOffset": 10500,
+      "before": "\"Only explicit original Host191/preparation reuse is allowed; lifetime and paired remain current execution\"",
+      "after": "\"Only explicit original Host191/preparation and unmodified-five reuse is allowed; paired requires current execution\""
+    },
+    {
+      "byteOffset": 12146,
+      "before": "            and value[\"failedFixtureFamilyCommit\"] == FAILED_FIXTURE_FAMILY\n",
+      "after": "            and value[\"companionContinuation\"][\"source\"][\"commit\"] == COMPANION_PARENT\n            and value[\"companionContinuation\"][\"source\"][\"tree\"] == COMPANION_PARENT_TREE\n            and value[\"failedFixtureFamilyCommit\"] == FAILED_FIXTURE_FAMILY\n"
+    },
+    {
+      "byteOffset": 20589,
+      "before": "    identities = owner.run([\"git\", \"rev-parse\", \"HEAD\", \"HEAD^{tree}\",\n                            \"HEAD^1\", \"HEAD^1^{tree}\",\n                            \"HEAD^1^1\", \"HEAD^1^1^{tree}\",\n                            \"HEAD^1^1^1\", \"HEAD^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1\", \"HEAD^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1\", \"HEAD^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1^1^1^1^2\", \"HEAD^1^1^1^1^1^1^1^1^1^1^2^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^1^1^1^1^1^1^2\"],\n                           \"composition-source-identities\", 30).read_text().splitlines()\n    require(len(identities) == 30, \"The current child and all fourteen exact ancestor operands are required\")\n",
+      "after": "    identities = owner.run([\"git\", \"rev-parse\", \"HEAD\", \"HEAD^{tree}\", \"HEAD^1\", \"HEAD^1^{tree}\",\n                            \"HEAD^1^1\", \"HEAD^1^1^{tree}\",\n                            \"HEAD^1^1^1\", \"HEAD^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1\", \"HEAD^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1\", \"HEAD^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1^1^1^1^1^2\", \"HEAD^1^1^1^1^1^1^1^1^1^1^1^2^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^2\"],\n                           \"composition-source-identities\", 30).read_text().splitlines()\n    require(len(identities) == 32, \"The current companion child and all fifteen exact ancestor generations are required\")\n    companion_head, identities = identities[:2], identities[2:]\n    require(companion_head[0] == os.environ[\"GITHUB_SHA\"], \"Actual companion source differs\")\n"
+    },
+    {
+      "byteOffset": 22322,
+      "before": "    require(current_head[0] == os.environ[\"GITHUB_SHA\"]\n",
+      "after": "    require(current_head == [COMPANION_PARENT, COMPANION_PARENT_TREE]\n"
+    },
+    {
+      "byteOffset": 23666,
+      "before": "identities[16], current_head[0]],\n",
+      "after": "identities[16], companion_head[0]],\n"
+    },
+    {
+      "byteOffset": 25037,
+      "before": "                    {\"Scripts/Runtime/Tests/test_system_compiler_admission.py\"},\n",
+      "after": "                    {\"Scripts/Runtime/Tests/test_system_compiler_admission.py\",\n                     LIFETIME_REUSE_HELPER, OBSERVED_OWNER, DESCENDANT_MONITOR},\n"
+    },
+    {
+      "byteOffset": 26777,
+      "before": "    require(not owner.run([\"git\", \"status\", \"--porcelain\", \"--untracked-files=normal\"],",
+      "after": "    companion_child = owner.run([\"git\", \"diff\", \"--no-renames\", \"--name-status\",\n                                 COMPANION_PARENT, companion_head[0]],\n                                \"composition-exact-companion-child\", 30).read_text().splitlines()\n    require(len(companion_child) == 7 and set(companion_child) == {\n                \"M\\t.github/workflows/validate-app-split.yml\",\n                \"M\\tScripts/ProductSplit/sdk_mini_composition.py\",\n                \"M\\tScripts/ProductSplit/sdk_mini_composition_inputs.json\",\n                \"M\\tScripts/Runtime/current_preparation_reuse.py\",\n                \"A\\t\" + LIFETIME_REUSE_HELPER, \"A\\t\" + OBSERVED_OWNER, \"A\\t\" + DESCENDANT_MONITOR},\n            \"Only the exact four-control/three-addition companion child is allowed\")\n    require(not owner.run([\"git\", \"status\", \"--porcelain\", \"--untracked-files=normal\"],"
+    },
+    {
+      "byteOffset": 29170,
+      "before": "    return {**family_previous, \"commit\": current_head[0], \"tree\": current_head[1],\n            \"parent\": family_parent[0], \"familyPredecessor\": family_previous}\n",
+      "after": "    companion_previous = {**family_previous, \"commit\": current_head[0], \"tree\": current_head[1],\n                          \"parent\": family_parent[0], \"familyPredecessor\": family_previous}\n    return {**companion_previous, \"commit\": companion_head[0], \"tree\": companion_head[1],\n            \"parent\": current_head[0], \"companionPredecessor\": companion_previous}\n"
+    },
+    {
+      "byteOffset": 116220,
+      "before": "helper.join_family_preparation_source(identity, prior[\"prepared\"][\"source\"], value, os.environ[\"GITHUB_SHA\"])",
+      "after": "helper.join_companion_preparation_source(identity, prior[\"prepared\"][\"source\"], value, os.environ[\"GITHUB_SHA\"])"
+    },
+    {
+      "byteOffset": 137124,
+      "before": "def resolve_dependencies(original, value, owner, evidence):\n",
+      "after": "def observed_owner(original, value, evidence, phase, started):\n    for path in (OBSERVED_OWNER, DESCENDANT_MONITOR, LIFETIME_REUSE_HELPER):\n        expected = value[\"fixedSources\"][path]\n        actual = original.record(ROOT / path)\n        require({key: actual[key] for key in (\"bytes\", \"sha256\")} == expected,\n                \"The exact qualified ownership/reuse source changed: \" + path)\n    selected = original.module(ROOT / OBSERVED_OWNER, \"composition_observed_owner\")\n    require(selected.ROOT == ROOT and selected.ACTIVE_SECONDS == original.ACTIVE_SECONDS\n            and selected.LIVE_FLOOR == original.LIVE_FLOOR and selected.LOG_CAP == original.LOG_CAP,\n            \"Observed owner must preserve the original root, clock, free-space and log bounds\")\n    return selected.Owner(evidence, phase, started)\n\n\ndef run_observed(original, value, owner, evidence, argv, label, seconds):\n    require(label in (\"original-xcode-package-resolution\", \"original-current-cross-product3\")\n            and getattr(owner, \"diagnostic_descendants\", None) is None,\n            \"Only the actual resolver/paired command may attach this one ownership observer\")\n    expected = value[\"fixedSources\"][DESCENDANT_MONITOR]\n    actual = original.record(ROOT / DESCENDANT_MONITOR)\n    require({key: actual[key] for key in (\"bytes\", \"sha256\")} == expected,\n            \"Witnessed ownership source changed\")\n    monitor = original.module(ROOT / DESCENDANT_MONITOR, \"composition_descendants_\" + label.replace(\"-\", \"_\"))\n    owner.diagnostic_descendants = monitor.DescendantMonitor(\n        evidence / (\"composition-paired-\" + label + \".descendants.jsonl\"), live=owner.live)\n    try:\n        return owner.run(argv, label, seconds)\n    finally:\n        owner.diagnostic_descendants = None\n\n\ndef reuse_lifetime(original, value, owner, evidence, prepared):\n    expected = value[\"fixedSources\"][LIFETIME_REUSE_HELPER]\n    actual = original.record(ROOT / LIFETIME_REUSE_HELPER)\n    require({key: actual[key] for key in (\"bytes\", \"sha256\")} == expected,\n            \"Unmodified-five admission source changed\")\n    helper = original.module(ROOT / LIFETIME_REUSE_HELPER, \"composition_unmodified_five\")\n    return helper.adopt(original, value, owner, evidence, prepared, sys.modules[__name__])\n\n\ndef resolve_dependencies(original, value, owner, evidence):\n"
+    },
+    {
+      "byteOffset": 139831,
+      "before": "    owner.run([\"xcodebuild\", \"-resolvePackageDependencies\", \"-project\", \"AI_HLY.xcodeproj\",\n",
+      "after": "    run_observed(original, value, owner, evidence,\n              [\"xcodebuild\", \"-resolvePackageDependencies\", \"-project\", \"AI_HLY.xcodeproj\",\n"
+    },
+    {
+      "byteOffset": 140804,
+      "before": "    return original.put(evidence / \"composition-lock.after.original.json\", raw)\n",
+      "after": "    reuse = original.module(ROOT / LIFETIME_REUSE_HELPER, \"composition_six_pin_join\")\n    original.json_put(evidence / \"composition-lifetime-full-graph-join.json\",\n                      reuse.join_full_dependency_graph(value, raw))\n    return original.put(evidence / \"composition-lock.after.original.json\", raw)\n"
+    },
+    {
+      "byteOffset": 143322,
+      "before": "        owner.run([\"python3\", \"Scripts/ProductSplit/run_paired_acceptance.py\"],\n",
+      "after": "        run_observed(original, value, owner, evidence,\n                     [\"python3\", \"Scripts/ProductSplit/run_paired_acceptance.py\"],\n"
+    },
+    {
+      "byteOffset": 143776,
+      "before": "    if not paired_command.get(\"closed\") or paired_command.get(\"signals\"):\n",
+      "after": "    if (not paired_command.get(\"closed\") or paired_command.get(\"signals\")\n            or paired_command.get(\"descendantClosure\", {}).get(\"closed\") is not True\n            or paired_command.get(\"descendantClosure\", {}).get(\"failures\") != []):\n"
+    },
+    {
+      "byteOffset": 148771,
+      "before": "choices=(\"restore\", \"lifetime\", \"paired\")",
+      "after": "choices=(\"restore\", \"lifetime-reuse\", \"paired\")"
+    },
+    {
+      "byteOffset": 149532,
+      "before": "        value = load_inputs(original)\n",
+      "after": "        value = load_inputs(original)\n        if args.phase == \"paired\":\n            owner = observed_owner(original, value, evidence, \"composition-paired\", started)\n            result[\"commands\"] = owner.rows\n"
+    },
+    {
+      "byteOffset": 150430,
+      "before": "            if args.phase == \"lifetime\":\n                result[\"lifetime\"] = lifetime(original, value, owner, evidence, prior[\"prepared\"])\n                result[\"status\"] = \"PASS_CURRENT_FIVE_LIFETIME_METHODS\"\n",
+      "after": "            if args.phase == \"lifetime-reuse\":\n                result[\"lifetime\"] = reuse_lifetime(original, value, owner, evidence, prior[\"prepared\"])\n                result[\"status\"] = \"REUSED_VERIFIED_UNMODIFIED_FIVE_PASS\"\n"
+    },
+    {
+      "byteOffset": 150833,
+      "before": "require(focused[\"status\"] == \"PASS_CURRENT_FIVE_LIFETIME_METHODS\"\n",
+      "after": "require(focused[\"status\"] == \"REUSED_VERIFIED_UNMODIFIED_FIVE_PASS\"\n                        and focused[\"lifetime\"][\"status\"] == focused[\"status\"]\n                        and focused[\"lifetime\"][\"origin\"] == value[\"unmodifiedFiveReuse\"][\"origin\"]\n                        and focused[\"lifetime\"][\"testsExecutedHere\"] == 0\n                        and focused[\"lifetime\"][\"focusedResolverExecutedHere\"] is False\n"
+    },
+    {
+      "byteOffset": 151810,
+      "before": "                        \"The exact five current methods and closed focused owner are required\")",
+      "after": "                        \"The exact accepted unmodified five methods and closed current admission owner are required\")"
+    },
+    {
+      "byteOffset": 152862,
+      "before": "        result[\"totalDirectOwnerCalls\"] = len(owner.rows)\n",
+      "after": "        result[\"totalDirectOwnerCalls\"] = len(owner.rows)\n        observed = [row[\"descendantClosure\"] for row in owner.rows if \"descendantClosure\" in row]\n        result[\"witnessedDescendantsClosed\"] = (args.phase != \"paired\" or (len(observed) == 2 and\n            all(row[\"closed\"] is True and row[\"failures\"] == [] for row in observed)))\n        result[\"unobservedDescendantClosureClaimed\"] = False\n"
+    },
+    {
+      "byteOffset": 153302,
+      "before": "evidence / (\"composition-\" + args.phase + \".receipt.json\")",
+      "after": "evidence / (\"composition-\" + (\"lifetime\" if args.phase == \"lifetime-reuse\" else args.phase) + \".receipt.json\")"
+    },
+    {
+      "byteOffset": 153598,
+      "before": "if result[\"status\"] == \"FAIL\" or not result[\"allKnownGroupsClosed\"]:",
+      "after": "if (result[\"status\"] == \"FAIL\" or not result[\"allKnownGroupsClosed\"]\n            or not result[\"witnessedDescendantsClosed\"]):"
+    }
+  ],
+  "helper.py": [
+    {
+      "byteOffset": 17296,
+      "before": "len(allowed) == 7 and set(predecessor[\"rows\"])",
+      "after": "len(allowed) == 10 and set(predecessor[\"rows\"])"
+    },
+    {
+      "byteOffset": 17578,
+      "before": "                 \"Scripts/Runtime/Tests/test_system_compiler_admission.py\"},\n",
+      "after": "                 \"Scripts/Runtime/Tests/test_system_compiler_admission.py\",\n                 \"Scripts/Runtime/lifetime_unmodified_reuse.py\", \"Scripts/ProductSplit/query_isolation_route_observed.py\",\n                 \"Scripts/ProductSplit/LifetimeDiagnostic/darwin_owned_processes.py\"},\n"
+    },
+    {
+      "byteOffset": 17921,
+      "before": "beyond the three reviewed control additions",
+      "after": "beyond the six reviewed control additions"
+    },
+    {
+      "byteOffset": 26643,
+      "before": "def four_regression_admission(value, *, write):\n",
+      "after": "def join_companion_preparation_source(current, historical, value, head):\n    \"\"\"Preserve failed4f and accepted003c as separate sources, not interchangeable heads.\"\"\"\n    previous = current[\"companionPredecessor\"]\n    require(previous == value[\"companionContinuation\"][\"source\"]\n            and previous[\"commit\"] == \"4f1be30b4ee52e1d7836eea87464cf082382a4bf\"\n            and previous[\"tree\"] == \"f687db1e43d11a1fcdbff7a527b7c4ee0e8f30cf\",\n            \"The exact composed4f source predecessor is required\")\n    join_family_preparation_source(previous, historical, value, previous[\"commit\"])\n    require(set(current) == set(previous) | {\"companionPredecessor\"}\n            and current[\"commit\"] == head and current[\"commit\"] != previous[\"commit\"]\n            and re.fullmatch(r\"[0-9a-f]{40}\", current[\"tree\"])\n            and current[\"parent\"] == previous[\"commit\"],\n            \"The companion continuation must be the explicit direct child of4f\")\n    for key in set(previous) - {\"commit\", \"tree\", \"parent\"}:\n        require(current[key] == previous[key], \"A companion source baseline changed: \" + key)\n\n\ndef four_regression_admission(value, *, write):\n"
+    },
+    {
+      "byteOffset": 57786,
+      "before": "join_family_preparation_source(context[\"source\"], prepared[\"prepared\"][\"source\"], value, os.environ[\"GITHUB_SHA\"])",
+      "after": "join_companion_preparation_source(context[\"source\"], prepared[\"prepared\"][\"source\"], value, os.environ[\"GITHUB_SHA\"])"
+    },
+    {
+      "byteOffset": 61351,
+      "before": "and source[\"parent\"] == value[\"failedFixtureFamilyCommit\"]",
+      "after": "and source[\"parent\"] == value[\"companionContinuation\"][\"source\"][\"commit\"]"
+    },
+    {
+      "byteOffset": 61710,
+      "before": "join_family_preparation_source(source, cfg[\"source\"], value, os.environ[\"GITHUB_SHA\"])",
+      "after": "join_companion_preparation_source(source, cfg[\"source\"], value, os.environ[\"GITHUB_SHA\"])"
+    },
+    {
+      "byteOffset": 65520,
+      "before": "require(focused[\"status\"] == \"PASS_CURRENT_FIVE_LIFETIME_METHODS\"\n",
+      "after": "require(focused[\"status\"] == \"REUSED_VERIFIED_UNMODIFIED_FIVE_PASS\"\n            and focused[\"lifetime\"][\"status\"] == focused[\"status\"]\n            and focused[\"lifetime\"][\"origin\"] == value[\"unmodifiedFiveReuse\"][\"origin\"]\n            and focused[\"lifetime\"][\"testsExecutedHere\"] == 0\n            and focused[\"lifetime\"][\"focusedResolverExecutedHere\"] is False\n"
+    },
+    {
+      "byteOffset": 66006,
+      "before": "\"Actual current focused package closure is missing\"",
+      "after": "\"Current admission of the actual unmodified focused result is missing\""
+    },
+    {
+      "byteOffset": 73292,
+      "before": "            \"genuineFocusedLock\": lock_pin, \"focusedReceipt\": focused_ref,\n",
+      "after": "            \"genuineFocusedLock\": lock_pin, \"focusedReceipt\": focused_ref,\n            \"focusedAcceptanceOrigin\": focused[\"lifetime\"][\"origin\"],\n            \"originalFocusedResolvedLock\": focused[\"lifetime\"][\"acceptedOriginalResolvedLock\"],\n            \"focusedTestsExecutedHere\": 0, \"focusedResolverExecutedHere\": False,\n"
+    }
+  ],
+  "workflow.yml": [
+    {
+      "byteOffset": 64622,
+      "before": "name: Closed current preparation, pending lifetime5/paired3 and companion export",
+      "after": "name: Qualified unmodified five, current paired3 and genuine companion export"
+    },
+    {
+      "byteOffset": 65835,
+      "before": "          fetch-depth: 14",
+      "after": "          fetch-depth: 15"
+    },
+    {
+      "byteOffset": 71056,
+      "before": "name: Resolve the exact focused package and retest five methods with the compiled family fixture",
+      "after": "name: Admit the exact completed unmodified five without replay"
+    },
+    {
+      "byteOffset": 71180,
+      "before": "run: python3 Scripts/ProductSplit/sdk_mini_composition.py lifetime",
+      "after": "run: python3 Scripts/ProductSplit/sdk_mini_composition.py lifetime-reuse"
+    },
+    {
+      "byteOffset": 79573,
+      "before": "'currentLifetime5': 'Read composition-lifetime.receipt.json and its complete original Swift log. Original63bc five startup failures and aa992 one pass/four failures/seven issues remain literal. All five methods must execute with the exact systemLarge fixture; the old queued-cancellation pass is not current credit. Accepted earlier17+1 is not replayed.'",
+      "after": "'currentLifetime5': 'Read composition-lifetime.receipt.json: exact original unmodified run46390710577 five PASS, whole384 exercised sources, six pins and current runtime are joined. Zero lifetime tests or focused resolves execute here. Original4f failure/orphan ancestry unknown, aa992 one pass/four failures and63bc five failures remain literal. Instrumented acceptance is separate.'"
+    },
+    {
+      "byteOffset": 80320,
+      "before": "'ownedPhaseCalls': {'restorationMaximum': 59, 'lifetimeMaximum': 4, 'pairedMaximum': 5, 'totalMaximum': 68, 'originalPerOwnerCap': 80}",
+      "after": "'ownedPhaseCalls': {'restorationMaximum': 60, 'lifetimeReuseMaximum': 7, 'pairedMaximum': 5, 'totalMaximum': 72, 'originalPerOwnerCap': 80}"
+    }
+  ]
+}

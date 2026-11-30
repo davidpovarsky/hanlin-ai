@@ -1,0 +1,20 @@
+Hanlin SDK installation: Traceback (most recent call last):
+  File "/Users/runner/work/anytype-swift/anytype-swift/Dependencies/Hanlin/Scripts/SDK/generate_manifest.py", line 13, in <module>
+    from project_graph import parse_project
+  File "/Users/runner/work/anytype-swift/anytype-swift/Dependencies/Hanlin/Scripts/CI/IntegrationValidation/project_graph.py", line 9, in <module>
+    from extension_inventory import EXTENSIONS, MINIAPPS_EXTENSIONS, NEW_EXTENSION_KEYS, SIGNING_TARGETS
+ModuleNotFoundError: No module named 'extension_inventory'
+Traceback (most recent call last):
+  File "/Users/runner/work/anytype-swift/anytype-swift/Tools/Hanlin/prepare_sdk.py", line 125, in <module>
+    main()
+  File "/Users/runner/work/anytype-swift/anytype-swift/Tools/Hanlin/prepare_sdk.py", line 111, in main
+    record = materialize_application(ROOT, options.source, options.application_contract,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/runner/work/anytype-swift/anytype-swift/Tools/Hanlin/application_source.py", line 314, in materialize_application
+    invoke_original(installer, root, lock_path, cache, check=False)
+  File "/Users/runner/work/anytype-swift/anytype-swift/Tools/Hanlin/application_source.py", line 225, in invoke_original
+    result = subprocess.run(argv, check=True, stdout=subprocess.PIPE, env=environment)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/Library/Frameworks/Python.framework/Versions/3.12/bin/python3', '/Users/runner/work/_temp/pinkha-application-resolution-46406240729-1/application-tmp/pinkha-original-hanlin-installer-oi206ztf/Scripts/SDK/install.py', '--host-root', '/Users/runner/work/anytype-swift/anytype-swift', '--lock', '/Users/runner/work/_temp/pinkha-application-resolution-46406240729-1/application-tmp/pinkha-original-hanlin-installer-oi206ztf/HanlinSDK.lock.json', '--destination', 'Dependencies/Hanlin', '--cache', '/Users/runner/work/_temp/pinkha-application-resolution-46406240729-1/application-native-cache']' returned non-zero exit status 1.

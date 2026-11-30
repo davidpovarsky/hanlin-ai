@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+    "/Users/runner/work/anytype-swift/anytype-swift/Tools/Hanlin/prepare_sdk.py",
+    "--mode",
+    "application-v1",
+    "--source",
+    "/Users/runner/work/_temp/pinkha-application-resolution-46406240729-1/canonical-hanlin.git",
+    "--application-contract",
+    "/Users/runner/work/anytype-swift/anytype-swift/Tools/Hanlin/application-source.json",
+    "--application-cache",
+    "/Users/runner/work/_temp/pinkha-application-resolution-46406240729-1/application-native-cache"
+  ],
+  "cleanupErrors": [],
+  "commandStatus": "FAIL_COMMAND",
+  "cwd": "/Users/runner/work/anytype-swift/anytype-swift",
+  "exitCode": 1,
+  "finishedAt": 1796036910.1903381,
+  "freeBytesBefore": 45667393536,
+  "logBytes": 2298,
+  "logSHA256": "2dc4f81a5634ccd35535d4d8451b3650355ae4af0e2f1286350cd15c5f835a20",
+  "minimumFreeBytes": 45647253504,
+  "pgid": 3771,
+  "pid": 3771,
+  "startedAt": 1796036906.052398,
+  "status": "EXIT_RECORDED_PENDING_GROUP_OBSERVATION",
+  "termination": [],
+  "timeoutSeconds": 1800,
+  "witnessedDescendantObservationRequested": true
+}

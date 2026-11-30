@@ -1,0 +1,419 @@
+{
+  "schema": "hanlin-cross-app-compatibility-source-index-v1",
+  "status": "PASS_SOURCE_ONLY",
+  "files": [
+    {
+      "path": "candidate-compare.original.json",
+      "bytes": 2369,
+      "sha256": "17558a26f0bb1d17849268122726c199210b748f1c2d01f8770afe1658b36e2e",
+      "gitBlob": "5ae234d55a656af78d857bdc13612f01e4897bd0",
+      "role": "REENCODED_PRIMARY_METADATA",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    {
+      "path": "candidate-spec.original.json",
+      "bytes": 1506898,
+      "sha256": "544578560477934b38c1fa51a24d315486026609c56d615a9b3cab26b214dce1",
+      "gitBlob": "bd26fdc9c3988201287f84cfe6629c3b7e626e49",
+      "role": "PRIMARY_ROOT_ACTIVATED_SPECIFICATION",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    {
+      "path": "compare.original.json",
+      "bytes": 11280,
+      "sha256": "5442727651c50055aac460dea30ed620547361662fb52fe54790bc6654a4b8fb",
+      "gitBlob": "d564402eb30b81215d871d20c63192ac1d067185",
+      "role": "REENCODED_PRIMARY_METADATA",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    {
+      "path": "declared-closure.json",
+      "bytes": 283762,
+      "sha256": "ad6559bbcf5263e36349c73cb9287325470841ab1c1a5b95e20f0c2a411a7ef0",
+      "gitBlob": "b1a200fae11d7d5253642d41eb4d92182d02c633",
+      "role": "SOURCE_ONLY_DERIVATION_OR_REVIEW",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    {
+      "path": "derive_compatibility.py",
+      "bytes": 28169,
+      "sha256": "b88d906f46f373a88ed67d9ad8327df6177e859953c89980ddc77a02045c53c7",
+      "gitBlob": "de17d471768ee23eeeedfb8af88ae57b4c921fd7",
+      "role": "SOURCE_ONLY_DERIVATION_OR_REVIEW",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    {
+      "path": "extension-directories.original.json",
+      "bytes": 7502,
+      "sha256": "3c13be36ece5cca738556128342a9f5af6581c4b72536fbe6d3c8ce1ae016ef2",
+      "gitBlob": "e0b3415277ba92d577dd82eb9c31cd5170cd3ea8",
+      "role": "REENCODED_PRIMARY_METADATA",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    {
+      "path": "extension-files.original.json",
+      "bytes": 29211,
+      "sha256": "26d4f52a15d2b3cd1f8da16e08d06644712a7aaa84f9f3c9403d285b17dd1e09",
+      "gitBlob": "4dec146633e8771ab18c692c31aad238baa95a25",
+      "role": "REENCODED_PRIMARY_METADATA",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    {
+      "path": "inspect_closure.py",
+      "bytes": 6560,
+      "sha256": "1f0ab5ab5e9dd3ce22e6d0d1623794c73c1dd850a661b3bc86025dd69548c9d8",
+      "gitBlob": "8feec38214e4a6bacb442967de360d7635953be8",
+      "role": "SOURCE_ONLY_DERIVATION_OR_REVIEW",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    {
+      "path": "miniapp-files.original.json",
+      "bytes": 13924,
+      "sha256": "4f13bb7ef3d42e0610c756b425561658fd03d5f7c85fdada9de7c222a02e4935",
+      "gitBlob": "7889a4552c6945314fc71138cbb1f813be0775cf",
+      "role": "REENCODED_PRIMARY_METADATA",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    {
+      "path": "packet/compatibility.json",
+      "bytes": 62855,
+      "sha256": "e01b115d9df21ef7f91d60635fbcb7ad455ec1bf65c7a15b268564a9b9e8ebd1",
+      "gitBlob": "664373089cd693ddd1cdb871544235b565c55d57",
+      "role": "SOURCE_ONLY_DERIVATION_OR_REVIEW",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    {
+      "path": "packet/dependency-closure.json",
+      "bytes": 48330,
+      "sha256": "b99eda55c8c7721dc7e5b7a7ab296a32c5db4948442b03fc33a7a07f84dc4949",
+      "gitBlob": "9fb3f02f0aa4b5834a34c6a8411349c29aa9a654",
+      "role": "SOURCE_ONLY_DERIVATION_OR_REVIEW",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    {
+      "path": "packet/derivation-result.json",
+      "bytes": 1054,
+      "sha256": "bc475ce7af809d6237da23c0008fce0a23eb44ff20fb42a2b286edcaf5388de4",
+      "gitBlob": "556ed1aace4eda44a76e2bba57d7f8516c26a158",
+      "role": "SOURCE_ONLY_DERIVATION_OR_REVIEW",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    {
+      "path": "packet/source-closure.json",
+      "bytes": 1166502,
+      "sha256": "1799728f89b56d6d865a59a9751f7e7fc39e5421d293a12f262ff57a8fa183e6",
+      "gitBlob": "5ac3b6ebfe519cbb6b48323f55cbf2ccccb42728",
+      "role": "SOURCE_ONLY_DERIVATION_OR_REVIEW",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    {
+      "path": "root-entries.original.json",
+      "bytes": 54994,
+      "sha256": "c5cf4a910bc40e29960562aeda1ea99fce170193becfbeba68072263f53ea8f3",
+      "gitBlob": "bbcbba48e2ed81e65d7865526383a1e9547e3d35",
+      "role": "REENCODED_PRIMARY_METADATA",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    {
+      "path": "seal_packet.py",
+      "bytes": 3221,
+      "sha256": "6b8c2fbdabacbc292dae0403d038e0d49b5a6d12a1b632f82dc86e524083f323",
+      "gitBlob": "ef9788cf7fdfb30fc9a6788815900f3cd17c4075",
+      "role": "SOURCE_ONLY_DERIVATION_OR_REVIEW",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    {
+      "path": "source/APIKeys.swift",
+      "bytes": 1859,
+      "sha256": "9a43d1c5e4d9f4fb60d8badc3f151a3c68c7ef82cde4a9891e4906b458e5003d",
+      "gitBlob": "b650d23c7968ddca9e0a087fe8ecd9ff425decea",
+      "role": "PRIMARY_ORIGINAL_SOURCE_BODY",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    {
+      "path": "source/HanlinChatEngine.swift",
+      "bytes": 11506,
+      "sha256": "04fb53a01da89b2af0f3b9e4f0773891a7d52daec9e2e3bbb7596c81ac829a93",
+      "gitBlob": "42a59dbd47adbda9c9d41117431c515774c35c69",
+      "role": "PRIMARY_ORIGINAL_SOURCE_BODY",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    {
+      "path": "source/HanlinChatUIComponents.swift",
+      "bytes": 8140,
+      "sha256": "30bfafd2261ebbeced35e00b58cb92f435438e5685444b900d2c9d0c648425a8",
+      "gitBlob": "11ac73b335fa72e300baf0cda8d467df196972b1",
+      "role": "PRIMARY_ORIGINAL_SOURCE_BODY",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    {
+      "path": "source/HanlinCompactAgentContracts.swift",
+      "bytes": 13701,
+      "sha256": "4cf1f7f925216121738b5e7d81795fb742ae5cc9ec8787e2d7a4154577d09b4d",
+      "gitBlob": "6c4a108f503f7163521843eb1f0d49ba8e6eb21b",
+      "role": "PRIMARY_ORIGINAL_SOURCE_BODY",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    {
+      "path": "source/HanlinExtensionHostConfiguration.swift",
+      "bytes": 6237,
+      "sha256": "447e9a0b9671b237ca2a20263c0e134c4ab7b3dbf82e9407171835c8adcba3a5",
+      "gitBlob": "efe85c9129b9cefbe08879334b2250426746cb29",
+      "role": "PRIMARY_ORIGINAL_SOURCE_BODY",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    {
+      "path": "source/HanlinExternalMiniAppSession.swift",
+      "bytes": 19338,
+      "sha256": "3220e2110f2f791fd5c539cdfaa22d4dccd0c18739b453c41969197b0ff8c27d",
+      "gitBlob": "2710ceb98172986f97a7486ce3ad6b712348b8bf",
+      "role": "PRIMARY_ORIGINAL_SOURCE_BODY",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    {
+      "path": "source/HanlinNativeScriptRuntime__Package.swift",
+      "bytes": 1695,
+      "sha256": "88a4926e884e6804246a7d077efed3837271886a9825585b1e561b4ce1576120",
+      "gitBlob": "8c8005bb9c821c4f99e9739755225c8717890629",
+      "role": "PRIMARY_ORIGINAL_SOURCE_BODY",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    {
+      "path": "source/HanlinProductSplit__Package.swift",
+      "bytes": 1161,
+      "sha256": "31234398119e82e9895391040f281e9c9895c2cc73f962c12f1b37489e7f5e3a",
+      "gitBlob": "7370c6ac9985a9d742f3480ba625e1bc357114a1",
+      "role": "PRIMARY_ORIGINAL_SOURCE_BODY",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    {
+      "path": "source/HanlinScriptRuntimeContracts.swift",
+      "bytes": 5004,
+      "sha256": "58e32d6a11c114f229f54a5456541b478fb81d7d8f51e458ddfbdcf0dc3d96f0",
+      "gitBlob": "ffa43fd4f3c6eeaf45bfc8a5f09fd6e91e3cd44f",
+      "role": "PRIMARY_ORIGINAL_SOURCE_BODY",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    {
+      "path": "source/HanlinWidgetHostAction.swift",
+      "bytes": 15045,
+      "sha256": "f8d8ee315d7af478129a32cbd653a21cd76c7a5ba839985d09d469b6bc5664ad",
+      "gitBlob": "41a89b031766e6f24734a771a597db301b183d0e",
+      "role": "PRIMARY_ORIGINAL_SOURCE_BODY",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    {
+      "path": "source/IntegrationValidation__miniapps_provider_sources.json",
+      "bytes": 10795,
+      "sha256": "4853bad7efc467430c3ba9a038eb746ec9a583c4218b0fe5127209b747426f22",
+      "gitBlob": "2fd2aaed8ae27d2fbae7fee419a6ae4519c00925",
+      "role": "PRIMARY_ORIGINAL_SOURCE_BODY",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    {
+      "path": "source/IntegrationValidation__project_graph.py",
+      "bytes": 25273,
+      "sha256": "b55b15a969fb438d32f78db491e65ea51d755019d3f2d563e61e1cffe9f9afbd",
+      "gitBlob": "b55c8ad18015700b6b866657938219c67203ba49",
+      "role": "PRIMARY_ORIGINAL_SOURCE_BODY",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    {
+      "path": "source/MiniAppAuthoringTransfer.swift",
+      "bytes": 8218,
+      "sha256": "813fc2564abbeec081a2b5d656f726a55874d6891cb34f50c08a37d4920d1604",
+      "gitBlob": "e286f889ae500be30ce4fb65443eb8b7348f05c6",
+      "role": "PRIMARY_ORIGINAL_SOURCE_BODY",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    {
+      "path": "source/MiniAppBridgeStore.swift",
+      "bytes": 11436,
+      "sha256": "a50fcd574c1716c62440ec46ed58e4576d0906c3084b9a7a0e1b3ddad97a1048",
+      "gitBlob": "6e53a5dcaec0b46e36ee314cba4e2c152bae6b4d",
+      "role": "PRIMARY_ORIGINAL_SOURCE_BODY",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    {
+      "path": "source/MiniAppContracts.swift",
+      "bytes": 9297,
+      "sha256": "68dd3e2a75baa2cb92b3b8dacf2595ca7d73d1421316c00ac29f5bad18c93f42",
+      "gitBlob": "b9ecd557d14a1248faa1be84d2fe0ac842c1b972",
+      "role": "PRIMARY_ORIGINAL_SOURCE_BODY",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    {
+      "path": "source/MiniAppPreferences.swift",
+      "bytes": 3755,
+      "sha256": "8a359491aac0f7602cd5347395f7c36755e5450b16edea2388818d3aa46357d4",
+      "gitBlob": "3ab044676ea540822e5c9bf648282dc1eca05bc7",
+      "role": "PRIMARY_ORIGINAL_SOURCE_BODY",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    {
+      "path": "source/application-authored78-seed.json",
+      "bytes": 20820,
+      "sha256": "2d6cc976c6a26fe2cb491a95ec5231c82823c4b89dac8fc39eacfb8c2b0d293b",
+      "gitBlob": "8b3d8481536f0267760ed8b3dfe609f0775aefa8",
+      "role": "PRIMARY_ORIGINAL_SOURCE_BODY",
+      "repository": "davidpovarsky/anytype-swift"
+    },
+    {
+      "path": "source/application-constraints.json",
+      "bytes": 80034,
+      "sha256": "c8470374701d59790e2acb450f99debb1c9381a288122f64df8fbc57952f73e7",
+      "gitBlob": "37f4ef544314c6f36f591db55a9615910f3c9e18",
+      "role": "PRIMARY_ORIGINAL_SOURCE_BODY",
+      "repository": "davidpovarsky/anytype-swift"
+    },
+    {
+      "path": "source/application-lifecycle.swift",
+      "bytes": 2961,
+      "sha256": "88d150d07d03afb29b899747a7a99de563abeaec64c3e704df8e79660947819c",
+      "gitBlob": "3828e507ded0270c526d2891c20dfaf4f52f53fa",
+      "role": "PRIMARY_ORIGINAL_SOURCE_BODY",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    {
+      "path": "source/bridge.swift",
+      "bytes": 711,
+      "sha256": "579cdb6febf974d7f463aee0cd6592cdf0cfd5a4c8e53840009ff170e52b6e2e",
+      "gitBlob": "927b2801029268b21f42b663452ee4a9f6f2876b",
+      "role": "PRIMARY_ORIGINAL_SOURCE_BODY",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    {
+      "path": "source/current-native-catalog.json",
+      "bytes": 29918,
+      "sha256": "add212d25fd778de3fa12d9293baa1ea2e0505cd61167bb8e7d9755ade9625d7",
+      "gitBlob": "4e35a7eed958b03bbd817208263dbc9f1161eb2d",
+      "role": "PRIMARY_ORIGINAL_SOURCE_BODY",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    {
+      "path": "source/localization-before.xcstrings",
+      "bytes": 668828,
+      "sha256": "686627a320b89178e846cf95958b83c8bef0d0db8823750ae4ec75a75552a2be",
+      "gitBlob": "669151a8441b906a93a061ec7621ce79a02058fa",
+      "role": "PRIMARY_ORIGINAL_SOURCE_BODY",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    {
+      "path": "source/localization-current.xcstrings",
+      "bytes": 670300,
+      "sha256": "7ea4219649163fdad26a56a76bf320fb21bf0db9f14f6a8c1573f452a6c3d48f",
+      "gitBlob": "404ad9c02d6f2cbf69ab0e3629808afd12b63286",
+      "role": "PRIMARY_ORIGINAL_SOURCE_BODY",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    {
+      "path": "source/mini-app.swift",
+      "bytes": 13148,
+      "sha256": "4d34e6a1a7f50373ccfba3890c547d2df9ab66bb5172deb26afd3fdffa075585",
+      "gitBlob": "6794037a24c7eaf977dc18624794164213d781f1",
+      "role": "PRIMARY_ORIGINAL_SOURCE_BODY",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    {
+      "path": "source/platform.swift",
+      "bytes": 10823,
+      "sha256": "78d7081d0e197c3e99746e5b3e476b41280fc5b32110035fab31a3e949cb4dab",
+      "gitBlob": "2d4e529c825939fbc302539852da52cdf7cbbaf9",
+      "role": "PRIMARY_ORIGINAL_SOURCE_BODY",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    {
+      "path": "source/presentation-before.swift",
+      "bytes": 4224,
+      "sha256": "6d469f9bd391aab3fcf67089d827cec55fdc78713f104bbf8a42038d2d26f0a2",
+      "gitBlob": "4883f05a289198c48cb5b14df426c15f2ce1a897",
+      "role": "PRIMARY_ORIGINAL_SOURCE_BODY",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    {
+      "path": "source/presentation-current.swift",
+      "bytes": 4224,
+      "sha256": "9818af894546664fb020888a94db8a4a64427c1f8232ec7ddc9ab29ebc3a5269",
+      "gitBlob": "5ffbfce138f20bb6e36165bcbd531698dc5d10df",
+      "role": "PRIMARY_ORIGINAL_SOURCE_BODY",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    {
+      "path": "source/product-split__target-membership.json",
+      "bytes": 9579,
+      "sha256": "e874e4ed95fa269ac1fad9c86d6b8ad2b9c47859da00a0f01339f8c254e40420",
+      "gitBlob": "1b0ca515ee9aaeba7ea437b12afc756a57dc17f1",
+      "role": "PRIMARY_ORIGINAL_SOURCE_BODY",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    {
+      "path": "source/project-before.pbxproj",
+      "bytes": 273246,
+      "sha256": "bf962fea4eed5120c12366fb4db4eeb8e5db009f564737f33fa65b5c3255faa5",
+      "gitBlob": "d01e5a5220363fb5b3bcee2fb5086d7b2f9c6a17",
+      "role": "PRIMARY_ORIGINAL_SOURCE_BODY",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    {
+      "path": "source/project-current.pbxproj",
+      "bytes": 273246,
+      "sha256": "ba987645de052511ff4ad04678b5f89daaf34c553e7da6754b2fa8948be30485",
+      "gitBlob": "de6159221fd2e31ee2fc28ebd1a6759ad40bf222",
+      "role": "PRIMARY_ORIGINAL_SOURCE_BODY",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    {
+      "path": "source/root-before.swift",
+      "bytes": 88935,
+      "sha256": "0db1aba291452ea5f2f84b011dc523d251a99800b5cb92f111533cfb49e59b4d",
+      "gitBlob": "d9f0cf0fa707df8c56216e5d18fb9854307c601b",
+      "role": "PRIMARY_ORIGINAL_SOURCE_BODY",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    {
+      "path": "source/root-current.swift",
+      "bytes": 88986,
+      "sha256": "593b442379bd32c1c5efadcb2cfcfdf1d4e7cab889b3c038c1d1a6ecfa80597a",
+      "gitBlob": "52d5d0de543b0f8dac916587d98e8f2f8ee5f819",
+      "role": "PRIMARY_ORIGINAL_SOURCE_BODY",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    {
+      "path": "source/scripting-ai-integration.swift",
+      "bytes": 5000,
+      "sha256": "92072be98621a09b2eeaad6232910baf1b4394c608409d492bb68f9ec4e90908",
+      "gitBlob": "676425d211ef44b56f877390ee03e9c6c282369b",
+      "role": "PRIMARY_ORIGINAL_SOURCE_BODY",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    {
+      "path": "source/scripting-platform.swift",
+      "bytes": 209116,
+      "sha256": "5f8d71fabf29931c32388e568d8e37fd18d75b116f3bd32a9b43eba406a0c3e4",
+      "gitBlob": "bba88dc040c1bfc3f985d254498613b7022a00c6",
+      "role": "PRIMARY_ORIGINAL_SOURCE_BODY",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    {
+      "path": "source/verify_targets.py",
+      "bytes": 15644,
+      "sha256": "7d98c480a0a9866115527277abd093e897671705a6164e86b5952e00093c1602",
+      "gitBlob": "680c81e83af645a3d4bf9fca5504c7dcaf8b149a",
+      "role": "PRIMARY_ORIGINAL_SOURCE_BODY",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    {
+      "path": "source/xcschemes__HanlinMiniApps.xcscheme",
+      "bytes": 3843,
+      "sha256": "45badd3c80274ccba347b3a511b3a1f889b6a0e9e2adfa53198870cc79eaaad7",
+      "gitBlob": "e4941679bbebe2411aed0e716b2d71f923a28d7b",
+      "role": "PRIMARY_ORIGINAL_SOURCE_BODY",
+      "repository": "davidpovarsky/hanlin-ai"
+    }
+  ],
+  "fileCount": 51,
+  "bytes": 5852677,
+  "sourceMutation": false,
+  "runtime": false,
+  "authorityNote": "Primary source bodies retain their existing immutable Git blob identities. Reencoded metadata is identified explicitly; no metadata copy is presented as a compiler receipt."
+}

@@ -1,0 +1,44 @@
+{
+  "schema": "hanlin-cross-app-compatibility-handoff-v1",
+  "status": "PASS_SOURCE_SCOPED_CROSS_APP_COMPATIBILITY",
+  "repository": "davidpovarsky/hanlin-ai",
+  "compatibility": {
+    "path": "packet/compatibility.json",
+    "bytes": 62855,
+    "sha256": "e01b115d9df21ef7f91d60635fbcb7ad455ec1bf65c7a15b268564a9b9e8ebd1",
+    "gitBlob": "664373089cd693ddd1cdb871544235b565c55d57"
+  },
+  "sourceIndex": {
+    "path": "packet/source-index.json",
+    "bytes": 16825,
+    "sha256": "259e23c7481dec6607e884d9463aa0d61722c5cbc4fbedf7857f3ec85bd6c20b",
+    "gitBlob": "5965b1e3148e70f877f26a70d73fc31257640bd5"
+  },
+  "companionCommit": "39a9301028d07a2fcc5f9d9d496d482501e985c3",
+  "companionProductBase": "4f1be30b4ee52e1d7836eea87464cf082382a4bf",
+  "applicationSDK": "d07c467bd4f7fc18c81ab1a6ac543f3fc1e36830",
+  "conclusion": "Retain the exact existing companion production source and current Application SDK as independently built products. Their declared cross-app protocol and original non-local compact configuration are source-compatible; do not claim whole 1025 source or binary ABI equality.",
+  "facts": {
+    "rootProducts": 38,
+    "localTargets": 69,
+    "appAndExtensionTargets": 8,
+    "trackedDeclaredInputs": 2201,
+    "classifiedChangedPaths": 48,
+    "consumedChatCoreChanges": 4,
+    "consumedResourceChanges": 1,
+    "boundaryWholeReads": 13,
+    "receiverWholeHashRows": 18,
+    "nativeInputPins": 16,
+    "companionOriginalRemotePins": 41,
+    "applicationAuthoredPins": 78
+  },
+  "runtimeAcceptance": {
+    "companionProduct": null,
+    "applicationProduct": null,
+    "crossAppBehavior": null
+  },
+  "remaining": "Root reviews and dispatches the original companion build; actual product/signature/source/dependency and paired runtime admission remain mandatory. Application78 is authored input only. Two source-only boundary roles have no invented paired physical row.",
+  "newTestsExecuted": 0,
+  "artifactDownloads": 0,
+  "refsChanged": 0
+}

@@ -1,0 +1,87 @@
+{
+  "schema": "hanlin-companion-continuation-plan-v1",
+  "ready": false,
+  "publication": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "directParent": "4f1be30b4ee52e1d7836eea87464cf082382a4bf",
+    "tree": "f687db1e43d11a1fcdbff7a527b7c4ee0e8f30cf",
+    "modified": 4,
+    "added": 3,
+    "deleted": 0,
+    "executionEvidenceSeparateFromSourceCommit": true,
+    "rootOwnsRefActivationAndDispatch": true
+  },
+  "selector": {
+    "workflowID": 419196373,
+    "workflowPath": ".github/workflows/validate-app-split.yml",
+    "job": "sdk-mini-composition",
+    "inputScope": "sdk_mini_composition_cross_product",
+    "invokeOnlyOnceAfterRootReview": true
+  },
+  "phaseCalls": {
+    "restoreMaximum": 60,
+    "lifetimeReuse": 7,
+    "pairedMaximum": 5,
+    "totalMaximum": 72,
+    "originalPerOwnerCap": 80,
+    "scope": "Only the three composition controller Owner.run command sets; original workflow preflight/cache/Host-producer steps remain whole."
+  },
+  "resourceLimits": {
+    "originalJobMinutes": 210,
+    "originalActiveSeconds": 12480,
+    "originalLiveFloorBytes": 1073741824,
+    "originalAdmissionBytes": 31287068826,
+    "currentAdmissionBytes": 35582036122,
+    "originalLogCapBytes": 134217728,
+    "pairedOriginalMaximumSeconds": 9000,
+    "resolverOriginalMaximumSeconds": 1200,
+    "companionExportMaximumSeconds": 300,
+    "companionArchiveAdmission": {
+      "liveFloorBytes": 1073741824,
+      "ownedAllowance": "2 * actual built-bundle regular-file bytes + 64 MiB",
+      "newArchiveOnly": true,
+      "noCompilerOrAcceptanceReplay": true
+    }
+  },
+  "freshPhysicalPrerequisites": "Reauthenticate genuine5fa publication, whole20 native archives, real installation/signatures/current source/runtime and retained Host. No installed file or compiler product is inherited from a receipt.",
+  "acceptedBehavioralReuse": {
+    "Host191AndForeground53": "Original existing strict source/runtime/archive admission unchanged.",
+    "unmodifiedFive": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "runID": "46390710577",
+      "runAttempt": "1",
+      "jobID": 141752172744,
+      "sourceCommit": "003c212adb384a3211ad338496f73df00cd4de2f",
+      "sourceTree": "fcf54080599fff226fe0523a1688064f94505205",
+      "sourceParent": "4f1be30b4ee52e1d7836eea87464cf082382a4bf",
+      "sourceParentTree": "f687db1e43d11a1fcdbff7a527b7c4ee0e8f30cf",
+      "status": "PASS_UNMODIFIED_FIVE_METHODS"
+    },
+    "completePlatformRows": 384,
+    "exactActualFocusedPins": 6,
+    "currentSwiftMacOSXcode": "Whole original outputs must equal actual current outputs; fixed compiler byte identity and stable current metadata.",
+    "fourFutureReadCalls": "Three same-repository original metadata reads and one exact293610-byte originalZIP read under existing GH identity; no current-authoring intake repeated.",
+    "automaticBehavioralFallback": false,
+    "lifetimeTestsOrFocusedResolversHere": 0
+  },
+  "genuinePendingWork": [
+    "Full original Xcode dependency resolution with exact approved graph and six-pin join.",
+    "Original paired runner builds both standalone products and executes its actual three selected methods.",
+    "Original exporter packages the real successfully-built MiniApps app once, preserving raw paired aggregate/UI result."
+  ],
+  "output": {
+    "actionsArtifact": "app-split-${github.run_id}",
+    "artifactRoots": [
+      "build/app-split-evidence",
+      "build/runtime-host/RuntimeHostResources.zip",
+      "build/runtime-host/host-metadata.json",
+      "build/runtime-host/runtime-host.sha256"
+    ],
+    "companionArchive": "app-split-evidence/paired-product/HanlinMiniApps-simulator.zip",
+    "producerManifest": "app-split-evidence/paired-product/producer-manifest.json",
+    "rawBuildReceipt": "app-split-evidence/paired-product/producer-build-receipt.json"
+  },
+  "SDKBoundary": "packages-v1 imported2ae:1024 unchanged whole rows plus exact7f0/systemLarge fixture; actual focused lock remains separately proven. H6/Application/LocalLLM adapter sources and products are excluded.",
+  "history": "Literal original4fFAIL/orphan ancestry UNKNOWN, aa9921PASS4FAIL,63bc5FAIL, original5fa aggregateFAIL, and separate instrumented diagnosticPASS remain unchanged.",
+  "noNewCredit": "No current companion, paired UI, App/device, Application-v1, LocalLLM/model or release acceptance exists before actual execution."
+}

@@ -1,0 +1,1446 @@
+{
+  "schema": "hanlin-cross-app-source-compatibility-v1",
+  "status": "PASS_SOURCE_SCOPED_CROSS_APP_COMPATIBILITY",
+  "ready": false,
+  "sourceBases": {
+    "companionProductSource": "4f1be30b4ee52e1d7836eea87464cf082382a4bf",
+    "companionControlHandoff": "d70eadf1bc3241ba5c28b19cc508d70627b140bf",
+    "applicationSDK": "d07c467bd4f7fc18c81ab1a6ac543f3fc1e36830",
+    "historicalPackagesV1Import": "2aeabcff4035ae1c2b2171a884e977faea7005c5"
+  },
+  "sourceClosure": {
+    "path": "packet/source-closure.json",
+    "bytes": 1166502,
+    "sha256": "1799728f89b56d6d865a59a9751f7e7fc39e5421d293a12f262ff57a8fa183e6",
+    "gitBlob": "5ac3b6ebfe519cbb6b48323f55cbf2ccccb42728"
+  },
+  "dependencyClosure": {
+    "path": "packet/dependency-closure.json",
+    "bytes": 48330,
+    "sha256": "b99eda55c8c7721dc7e5b7a7ab296a32c5db4948442b03fc33a7a07f84dc4949",
+    "gitBlob": "9fb3f02f0aa4b5834a34c6a8411349c29aa9a654"
+  },
+  "allowedScopes": [
+    "MINIAPPS_BRIDGE_SCHEMA_V1",
+    "MINIAPP_AUTHORING_TRANSFER_ORIGINAL",
+    "UNCHANGED_NATIVESCRIPT_AND_SCRIPTWIDGET_INTERFACES",
+    "ORIGINAL_REMOTE_COMPACT_AGENT_CONFIGURATION"
+  ],
+  "disallowedClaims": [
+    "FULL_1025_SOURCE_EQUALITY",
+    "IDENTICAL_COMPILED_SDK_OR_ABI",
+    "APPLICATION_LOCAL_LLM_EXECUTION",
+    "APPLICATION_AGENT_PRESET_OR_AGENTSESSION_BEHAVIOR",
+    "GENUINE_APPLICATION_DEPENDENCY_RESOLUTION",
+    "COMPANION_BUILD_OR_CROSS_APP_RUNTIME_ACCEPTANCE"
+  ],
+  "wholeSourceChangeClassification": [
+    {
+      "path": "AI_HLY.xcodeproj/project.pbxproj",
+      "primaryChange": {
+        "filename": "AI_HLY.xcodeproj/project.pbxproj",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1,
+        "changes": 2,
+        "previous_filename": null
+      },
+      "disposition": "ONLY_UNCONSUMED_RENDERER_REFERENCE_CHANGED"
+    },
+    {
+      "path": "AI_HLY/ChatView.swift",
+      "primaryChange": {
+        "filename": "AI_HLY/ChatView.swift",
+        "status": "modified",
+        "additions": 372,
+        "deletions": 71,
+        "changes": 443,
+        "previous_filename": null
+      },
+      "disposition": "APP_ONLY_OR_TEST_NOT_IN_ORIGINAL_MINIAPPS_PRODUCT_MEMBERSHIP"
+    },
+    {
+      "path": "AI_HLY/Downstream/AgentActivity/ProviderEventAdapter.swift",
+      "primaryChange": {
+        "filename": "AI_HLY/Downstream/AgentActivity/ProviderEventAdapter.swift",
+        "status": "modified",
+        "additions": 13,
+        "deletions": 6,
+        "changes": 19,
+        "previous_filename": null
+      },
+      "disposition": "APP_ONLY_OR_TEST_NOT_IN_ORIGINAL_MINIAPPS_PRODUCT_MEMBERSHIP"
+    },
+    {
+      "path": "AI_HLY/Downstream/AgentDiagnostics/AgentRuntimeUIAcceptanceProvider.swift",
+      "primaryChange": {
+        "filename": "AI_HLY/Downstream/AgentDiagnostics/AgentRuntimeUIAcceptanceProvider.swift",
+        "status": "modified",
+        "additions": 102,
+        "deletions": 1,
+        "changes": 103,
+        "previous_filename": null
+      },
+      "disposition": "APP_ONLY_OR_TEST_NOT_IN_ORIGINAL_MINIAPPS_PRODUCT_MEMBERSHIP"
+    },
+    {
+      "path": "AI_HLY/Downstream/AgentSkills/HanlinAISDKToolAdapter.swift",
+      "primaryChange": {
+        "filename": "AI_HLY/Downstream/AgentSkills/HanlinAISDKToolAdapter.swift",
+        "status": "modified",
+        "additions": 4,
+        "deletions": 0,
+        "changes": 4,
+        "previous_filename": null
+      },
+      "disposition": "APP_ONLY_OR_TEST_NOT_IN_ORIGINAL_MINIAPPS_PRODUCT_MEMBERSHIP"
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatCore/HanlinSystemPromptSections.swift",
+      "primaryChange": {
+        "filename": "AI_HLY/Downstream/ChatCore/HanlinSystemPromptSections.swift",
+        "status": "modified",
+        "additions": 46,
+        "deletions": 0,
+        "changes": 46,
+        "previous_filename": null
+      },
+      "disposition": "APP_ONLY_OR_TEST_NOT_IN_ORIGINAL_MINIAPPS_PRODUCT_MEMBERSHIP"
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatInput/HanlinModelPickerPopover.swift",
+      "primaryChange": {
+        "filename": "AI_HLY/Downstream/ChatInput/HanlinModelPickerPopover.swift",
+        "status": "modified",
+        "additions": 23,
+        "deletions": 9,
+        "changes": 32,
+        "previous_filename": null
+      },
+      "disposition": "APP_ONLY_OR_TEST_NOT_IN_ORIGINAL_MINIAPPS_PRODUCT_MEMBERSHIP"
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatInput/OrganizerDock/HanlinCompactChatWorkspace.swift",
+      "primaryChange": {
+        "filename": "AI_HLY/Downstream/ChatInput/OrganizerDock/HanlinCompactChatWorkspace.swift",
+        "status": "modified",
+        "additions": 17,
+        "deletions": 31,
+        "changes": 48,
+        "previous_filename": null
+      },
+      "disposition": "APP_ONLY_OR_TEST_NOT_IN_ORIGINAL_MINIAPPS_PRODUCT_MEMBERSHIP"
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatInput/OrganizerDock/HanlinCompactConversationLibrary.swift",
+      "primaryChange": {
+        "filename": "AI_HLY/Downstream/ChatInput/OrganizerDock/HanlinCompactConversationLibrary.swift",
+        "status": "modified",
+        "additions": 0,
+        "deletions": 8,
+        "changes": 8,
+        "previous_filename": null
+      },
+      "disposition": "APP_ONLY_OR_TEST_NOT_IN_ORIGINAL_MINIAPPS_PRODUCT_MEMBERSHIP"
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatInput/OrganizerDock/HanlinComposerSessionBridge.swift",
+      "primaryChange": {
+        "filename": "AI_HLY/Downstream/ChatInput/OrganizerDock/HanlinComposerSessionBridge.swift",
+        "status": "modified",
+        "additions": 7,
+        "deletions": 1,
+        "changes": 8,
+        "previous_filename": null
+      },
+      "disposition": "APP_ONLY_OR_TEST_NOT_IN_ORIGINAL_MINIAPPS_PRODUCT_MEMBERSHIP"
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatInput/OrganizerDock/HanlinSidebarReveal.swift",
+      "primaryChange": {
+        "filename": "AI_HLY/Downstream/ChatInput/OrganizerDock/HanlinSidebarReveal.swift",
+        "status": "modified",
+        "additions": 51,
+        "deletions": 24,
+        "changes": 75,
+        "previous_filename": null
+      },
+      "disposition": "APP_ONLY_OR_TEST_NOT_IN_ORIGINAL_MINIAPPS_PRODUCT_MEMBERSHIP"
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatPresentation/HanlinMessageCitations.swift",
+      "primaryChange": {
+        "filename": "AI_HLY/Downstream/ChatPresentation/HanlinMessageCitations.swift",
+        "status": "modified",
+        "additions": 7,
+        "deletions": 3,
+        "changes": 10,
+        "previous_filename": null
+      },
+      "disposition": "APP_ONLY_OR_TEST_NOT_IN_ORIGINAL_MINIAPPS_PRODUCT_MEMBERSHIP"
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatPresentation/HanlinPersonalLibraryView.swift",
+      "primaryChange": {
+        "filename": "AI_HLY/Downstream/ChatPresentation/HanlinPersonalLibraryView.swift",
+        "status": "modified",
+        "additions": 31,
+        "deletions": 10,
+        "changes": 41,
+        "previous_filename": null
+      },
+      "disposition": "APP_ONLY_OR_TEST_NOT_IN_ORIGINAL_MINIAPPS_PRODUCT_MEMBERSHIP"
+    },
+    {
+      "path": "AI_HLY/Downstream/Compatibility/LocalLLMStreamingAdapter.swift",
+      "primaryChange": {
+        "filename": "AI_HLY/Downstream/Compatibility/LocalLLMStreamingAdapter.swift",
+        "status": "modified",
+        "additions": 132,
+        "deletions": 0,
+        "changes": 132,
+        "previous_filename": null
+      },
+      "disposition": "APP_ONLY_OR_TEST_NOT_IN_ORIGINAL_MINIAPPS_PRODUCT_MEMBERSHIP"
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationComponents.swift",
+      "primaryChange": {
+        "filename": "AI_HLY/Downstream/SDK/HanlinApplicationComponents.swift",
+        "status": "modified",
+        "additions": 67,
+        "deletions": 1,
+        "changes": 68,
+        "previous_filename": null
+      },
+      "disposition": "APP_ONLY_OR_TEST_NOT_IN_ORIGINAL_MINIAPPS_PRODUCT_MEMBERSHIP"
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationContext.swift",
+      "primaryChange": {
+        "filename": "AI_HLY/Downstream/SDK/HanlinApplicationContext.swift",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 0,
+        "changes": 1,
+        "previous_filename": null
+      },
+      "disposition": "APP_ONLY_OR_TEST_NOT_IN_ORIGINAL_MINIAPPS_PRODUCT_MEMBERSHIP"
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationHostModel.swift",
+      "primaryChange": {
+        "filename": "AI_HLY/Downstream/SDK/HanlinApplicationHostModel.swift",
+        "status": "added",
+        "additions": 264,
+        "deletions": 0,
+        "changes": 264,
+        "previous_filename": null
+      },
+      "disposition": "APP_ONLY_OR_TEST_NOT_IN_ORIGINAL_MINIAPPS_PRODUCT_MEMBERSHIP"
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationModelConfiguration.swift",
+      "primaryChange": {
+        "filename": "AI_HLY/Downstream/SDK/HanlinApplicationModelConfiguration.swift",
+        "status": "modified",
+        "additions": 107,
+        "deletions": 1,
+        "changes": 108,
+        "previous_filename": null
+      },
+      "disposition": "APP_ONLY_OR_TEST_NOT_IN_ORIGINAL_MINIAPPS_PRODUCT_MEMBERSHIP"
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinConversationController.swift",
+      "primaryChange": {
+        "filename": "AI_HLY/Downstream/SDK/HanlinConversationController.swift",
+        "status": "modified",
+        "additions": 4,
+        "deletions": 5,
+        "changes": 9,
+        "previous_filename": null
+      },
+      "disposition": "APP_ONLY_OR_TEST_NOT_IN_ORIGINAL_MINIAPPS_PRODUCT_MEMBERSHIP"
+    },
+    {
+      "path": "AI_HLY/ListView.swift",
+      "primaryChange": {
+        "filename": "AI_HLY/ListView.swift",
+        "status": "modified",
+        "additions": 53,
+        "deletions": 33,
+        "changes": 86,
+        "previous_filename": null
+      },
+      "disposition": "APP_ONLY_OR_TEST_NOT_IN_ORIGINAL_MINIAPPS_PRODUCT_MEMBERSHIP"
+    },
+    {
+      "path": "AI_HLY/MainTabView.swift",
+      "primaryChange": {
+        "filename": "AI_HLY/MainTabView.swift",
+        "status": "modified",
+        "additions": 191,
+        "deletions": 31,
+        "changes": 222,
+        "previous_filename": null
+      },
+      "disposition": "APP_ONLY_OR_TEST_NOT_IN_ORIGINAL_MINIAPPS_PRODUCT_MEMBERSHIP"
+    },
+    {
+      "path": "AI_HLY/Model/ChatRecords.swift",
+      "primaryChange": {
+        "filename": "AI_HLY/Model/ChatRecords.swift",
+        "status": "modified",
+        "additions": 3,
+        "deletions": 1,
+        "changes": 4,
+        "previous_filename": null
+      },
+      "disposition": "APP_ONLY_OR_TEST_NOT_IN_ORIGINAL_MINIAPPS_PRODUCT_MEMBERSHIP"
+    },
+    {
+      "path": "AI_HLY/Services/ChatServices/APIManager+LegacyTools.swift",
+      "primaryChange": {
+        "filename": "AI_HLY/Services/ChatServices/APIManager+LegacyTools.swift",
+        "status": "modified",
+        "additions": 8,
+        "deletions": 6,
+        "changes": 14,
+        "previous_filename": null
+      },
+      "disposition": "APP_ONLY_OR_TEST_NOT_IN_ORIGINAL_MINIAPPS_PRODUCT_MEMBERSHIP"
+    },
+    {
+      "path": "AI_HLY/Services/ChatServices/APIManager.swift",
+      "primaryChange": {
+        "filename": "AI_HLY/Services/ChatServices/APIManager.swift",
+        "status": "modified",
+        "additions": 24,
+        "deletions": 91,
+        "changes": 115,
+        "previous_filename": null
+      },
+      "disposition": "APP_ONLY_OR_TEST_NOT_IN_ORIGINAL_MINIAPPS_PRODUCT_MEMBERSHIP"
+    },
+    {
+      "path": "AI_HLY/Views/Components/ChatViewBottom.swift",
+      "primaryChange": {
+        "filename": "AI_HLY/Views/Components/ChatViewBottom.swift",
+        "status": "modified",
+        "additions": 39,
+        "deletions": 22,
+        "changes": 61,
+        "previous_filename": null
+      },
+      "disposition": "APP_ONLY_OR_TEST_NOT_IN_ORIGINAL_MINIAPPS_PRODUCT_MEMBERSHIP"
+    },
+    {
+      "path": "AI_HLY/Views/Components/ChatViewComponents.swift",
+      "primaryChange": {
+        "filename": "AI_HLY/Views/Components/ChatViewComponents.swift",
+        "status": "modified",
+        "additions": 3,
+        "deletions": 3,
+        "changes": 6,
+        "previous_filename": null
+      },
+      "disposition": "APP_ONLY_OR_TEST_NOT_IN_ORIGINAL_MINIAPPS_PRODUCT_MEMBERSHIP"
+    },
+    {
+      "path": "AI_HLYTests/AgentRoundPresentationTests.swift",
+      "primaryChange": {
+        "filename": "AI_HLYTests/AgentRoundPresentationTests.swift",
+        "status": "modified",
+        "additions": 91,
+        "deletions": 0,
+        "changes": 91,
+        "previous_filename": null
+      },
+      "disposition": "APP_ONLY_OR_TEST_NOT_IN_ORIGINAL_MINIAPPS_PRODUCT_MEMBERSHIP"
+    },
+    {
+      "path": "AI_HLYTests/HanlinA2UIProductPerformanceTests.swift",
+      "primaryChange": {
+        "filename": "AI_HLYTests/HanlinA2UIProductPerformanceTests.swift",
+        "status": "modified",
+        "additions": 3,
+        "deletions": 1,
+        "changes": 4,
+        "previous_filename": null
+      },
+      "disposition": "APP_ONLY_OR_TEST_NOT_IN_ORIGINAL_MINIAPPS_PRODUCT_MEMBERSHIP"
+    },
+    {
+      "path": "AI_HLYTests/HanlinApplicationEmbeddingTests.swift",
+      "primaryChange": {
+        "filename": "AI_HLYTests/HanlinApplicationEmbeddingTests.swift",
+        "status": "modified",
+        "additions": 218,
+        "deletions": 0,
+        "changes": 218,
+        "previous_filename": null
+      },
+      "disposition": "APP_ONLY_OR_TEST_NOT_IN_ORIGINAL_MINIAPPS_PRODUCT_MEMBERSHIP"
+    },
+    {
+      "path": "AI_HLYTests/HanlinOrganizerDockParityTests.swift",
+      "primaryChange": {
+        "filename": "AI_HLYTests/HanlinOrganizerDockParityTests.swift",
+        "status": "modified",
+        "additions": 84,
+        "deletions": 0,
+        "changes": 84,
+        "previous_filename": null
+      },
+      "disposition": "APP_ONLY_OR_TEST_NOT_IN_ORIGINAL_MINIAPPS_PRODUCT_MEMBERSHIP"
+    },
+    {
+      "path": "AI_HLYTests/HanlinSidebarGestureTests.swift",
+      "primaryChange": {
+        "filename": "AI_HLYTests/HanlinSidebarGestureTests.swift",
+        "status": "modified",
+        "additions": 29,
+        "deletions": 2,
+        "changes": 31,
+        "previous_filename": null
+      },
+      "disposition": "APP_ONLY_OR_TEST_NOT_IN_ORIGINAL_MINIAPPS_PRODUCT_MEMBERSHIP"
+    },
+    {
+      "path": "AI_HLYTests/ProviderModelCatalogTests.swift",
+      "primaryChange": {
+        "filename": "AI_HLYTests/ProviderModelCatalogTests.swift",
+        "status": "modified",
+        "additions": 144,
+        "deletions": 0,
+        "changes": 144,
+        "previous_filename": null
+      },
+      "disposition": "APP_ONLY_OR_TEST_NOT_IN_ORIGINAL_MINIAPPS_PRODUCT_MEMBERSHIP"
+    },
+    {
+      "path": "AI_HLYUITests/AgentRuntimeConversationUITests.swift",
+      "primaryChange": {
+        "filename": "AI_HLYUITests/AgentRuntimeConversationUITests.swift",
+        "status": "modified",
+        "additions": 473,
+        "deletions": 136,
+        "changes": 609,
+        "previous_filename": null
+      },
+      "disposition": "APP_ONLY_OR_TEST_NOT_IN_ORIGINAL_MINIAPPS_PRODUCT_MEMBERSHIP"
+    },
+    {
+      "path": "AI_HLYUITests/HanlinPost149201NavigationUITests.swift",
+      "primaryChange": {
+        "filename": "AI_HLYUITests/HanlinPost149201NavigationUITests.swift",
+        "status": "added",
+        "additions": 519,
+        "deletions": 0,
+        "changes": 519,
+        "previous_filename": null
+      },
+      "disposition": "APP_ONLY_OR_TEST_NOT_IN_ORIGINAL_MINIAPPS_PRODUCT_MEMBERSHIP"
+    },
+    {
+      "path": "AI_HLYUITests/HanlinSidebarNavigationUITests.swift",
+      "primaryChange": {
+        "filename": "AI_HLYUITests/HanlinSidebarNavigationUITests.swift",
+        "status": "modified",
+        "additions": 16,
+        "deletions": 5,
+        "changes": 21,
+        "previous_filename": null
+      },
+      "disposition": "APP_ONLY_OR_TEST_NOT_IN_ORIGINAL_MINIAPPS_PRODUCT_MEMBERSHIP"
+    },
+    {
+      "path": "Package.swift",
+      "primaryChange": {
+        "filename": "Package.swift",
+        "status": "modified",
+        "additions": 2,
+        "deletions": 2,
+        "changes": 4,
+        "previous_filename": null
+      },
+      "disposition": "ONLY_UNCONSUMED_AI_HANLIN_TARGET_CHANGED"
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinAgentSession.swift",
+      "primaryChange": {
+        "filename": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinAgentSession.swift",
+        "status": "modified",
+        "additions": 20,
+        "deletions": 5,
+        "changes": 25,
+        "previous_filename": null
+      },
+      "disposition": "AGENTCORE_OR_TEST_OUTSIDE_COMPANION_69_TARGET_CLOSURE"
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/Providers/HanlinLocalTextProvider.swift",
+      "primaryChange": {
+        "filename": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/Providers/HanlinLocalTextProvider.swift",
+        "status": "added",
+        "additions": 213,
+        "deletions": 0,
+        "changes": 213,
+        "previous_filename": null
+      },
+      "disposition": "AGENTCORE_OR_TEST_OUTSIDE_COMPANION_69_TARGET_CLOSURE"
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+      "primaryChange": {
+        "filename": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+        "status": "modified",
+        "additions": 91,
+        "deletions": 0,
+        "changes": 91,
+        "previous_filename": null
+      },
+      "disposition": "AGENTCORE_OR_TEST_OUTSIDE_COMPANION_69_TARGET_CLOSURE"
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HanlinLocalTextProviderTests.swift",
+      "primaryChange": {
+        "filename": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HanlinLocalTextProviderTests.swift",
+        "status": "added",
+        "additions": 230,
+        "deletions": 0,
+        "changes": 230,
+        "previous_filename": null
+      },
+      "disposition": "AGENTCORE_OR_TEST_OUTSIDE_COMPANION_69_TARGET_CLOSURE"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKAgentEngine.swift",
+      "primaryChange": {
+        "filename": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKAgentEngine.swift",
+        "status": "modified",
+        "additions": 12,
+        "deletions": 2,
+        "changes": 14,
+        "previous_filename": null
+      },
+      "disposition": "CONSUMED_CHATCORE_SCOPED_REMOTE_BEHAVIOR_REVIEW"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKModels.swift",
+      "primaryChange": {
+        "filename": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKModels.swift",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 0,
+        "changes": 1,
+        "previous_filename": null
+      },
+      "disposition": "CONSUMED_CHATCORE_SCOPED_REMOTE_BEHAVIOR_REVIEW"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKProviderFactory.swift",
+      "primaryChange": {
+        "filename": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKProviderFactory.swift",
+        "status": "modified",
+        "additions": 10,
+        "deletions": 4,
+        "changes": 14,
+        "previous_filename": null
+      },
+      "disposition": "CONSUMED_CHATCORE_SCOPED_REMOTE_BEHAVIOR_REVIEW"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatRequestBuilder.swift",
+      "primaryChange": {
+        "filename": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatRequestBuilder.swift",
+        "status": "modified",
+        "additions": 4,
+        "deletions": 1,
+        "changes": 5,
+        "previous_filename": null
+      },
+      "disposition": "CONSUMED_CHATCORE_SCOPED_REMOTE_BEHAVIOR_REVIEW"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Package.swift",
+      "primaryChange": {
+        "filename": "Packages/HanlinPresentationSDK/Package.swift",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1,
+        "changes": 2,
+        "previous_filename": null
+      },
+      "disposition": "ONLY_UNCONSUMED_CHATUI_RENDERER_PIN_CHANGED"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "primaryChange": {
+        "filename": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+        "status": "modified",
+        "additions": 51,
+        "deletions": 0,
+        "changes": 51,
+        "previous_filename": null
+      },
+      "disposition": "CONSUMED_RESOURCE_ADDITIVE_THREE_KEYS_ONLY"
+    },
+    {
+      "path": "docs/agent-sdk/unified-package-manifest.json",
+      "primaryChange": {
+        "filename": "docs/agent-sdk/unified-package-manifest.json",
+        "status": "modified",
+        "additions": 2,
+        "deletions": 2,
+        "changes": 4,
+        "previous_filename": null
+      },
+      "disposition": "FULL_APPLICATION_GENERATION_METADATA_OUTSIDE_COMPANION_RUNTIME"
+    },
+    {
+      "path": "docs/native-artifacts.json",
+      "primaryChange": {
+        "filename": "docs/native-artifacts.json",
+        "status": "modified",
+        "additions": 98,
+        "deletions": 98,
+        "changes": 196,
+        "previous_filename": null
+      },
+      "disposition": "SAME_GENUINE_PREPARED_CATALOG_ADOPTED_BY_D07"
+    }
+  ],
+  "wireAgreement": {
+    "allWholeDefinitionsExact": true,
+    "wholeReadSources": [
+      {
+        "repositoryPath": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppContracts.swift",
+        "primaryIdentity": {
+          "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppContracts.swift",
+          "mode": "100644",
+          "gitBlob": "b9ecd557d14a1248faa1be84d2fe0ac842c1b972",
+          "bytes": 9297,
+          "comparison": "UNCHANGED_COMPLETE_PRIMARY_COMPARE"
+        },
+        "retainedWhole": {
+          "path": "source/MiniAppContracts.swift",
+          "bytes": 9297,
+          "sha256": "68dd3e2a75baa2cb92b3b8dacf2595ca7d73d1421316c00ac29f5bad18c93f42",
+          "gitBlob": "b9ecd557d14a1248faa1be84d2fe0ac842c1b972"
+        },
+        "sameAtBothCommits": true
+      },
+      {
+        "repositoryPath": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppBridgeStore.swift",
+        "primaryIdentity": {
+          "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppBridgeStore.swift",
+          "mode": "100644",
+          "gitBlob": "6e53a5dcaec0b46e36ee314cba4e2c152bae6b4d",
+          "bytes": 11436,
+          "comparison": "UNCHANGED_COMPLETE_PRIMARY_COMPARE"
+        },
+        "retainedWhole": {
+          "path": "source/MiniAppBridgeStore.swift",
+          "bytes": 11436,
+          "sha256": "a50fcd574c1716c62440ec46ed58e4576d0906c3084b9a7a0e1b3ddad97a1048",
+          "gitBlob": "6e53a5dcaec0b46e36ee314cba4e2c152bae6b4d"
+        },
+        "sameAtBothCommits": true
+      },
+      {
+        "repositoryPath": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppPreferences.swift",
+        "primaryIdentity": {
+          "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppPreferences.swift",
+          "mode": "100644",
+          "gitBlob": "3ab044676ea540822e5c9bf648282dc1eca05bc7",
+          "bytes": 3755,
+          "comparison": "UNCHANGED_COMPLETE_PRIMARY_COMPARE"
+        },
+        "retainedWhole": {
+          "path": "source/MiniAppPreferences.swift",
+          "bytes": 3755,
+          "sha256": "8a359491aac0f7602cd5347395f7c36755e5450b16edea2388818d3aa46357d4",
+          "gitBlob": "3ab044676ea540822e5c9bf648282dc1eca05bc7"
+        },
+        "sameAtBothCommits": true
+      },
+      {
+        "repositoryPath": "Packages/HanlinProductSplit/Sources/HanlinProductSplit/MiniAppAuthoringTransfer.swift",
+        "primaryIdentity": {
+          "path": "Packages/HanlinProductSplit/Sources/HanlinProductSplit/MiniAppAuthoringTransfer.swift",
+          "mode": "100644",
+          "gitBlob": "e286f889ae500be30ce4fb65443eb8b7348f05c6",
+          "bytes": 8218,
+          "comparison": "UNCHANGED_COMPLETE_PRIMARY_COMPARE"
+        },
+        "retainedWhole": {
+          "path": "source/MiniAppAuthoringTransfer.swift",
+          "bytes": 8218,
+          "sha256": "813fc2564abbeec081a2b5d656f726a55874d6891cb34f50c08a37d4920d1604",
+          "gitBlob": "e286f889ae500be30ce4fb65443eb8b7348f05c6"
+        },
+        "sameAtBothCommits": true
+      },
+      {
+        "repositoryPath": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinCompactAgentContracts.swift",
+        "primaryIdentity": {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinCompactAgentContracts.swift",
+          "mode": "100644",
+          "gitBlob": "6c4a108f503f7163521843eb1f0d49ba8e6eb21b",
+          "bytes": 13701,
+          "comparison": "UNCHANGED_COMPLETE_PRIMARY_COMPARE"
+        },
+        "retainedWhole": {
+          "path": "source/HanlinCompactAgentContracts.swift",
+          "bytes": 13701,
+          "sha256": "4cf1f7f925216121738b5e7d81795fb742ae5cc9ec8787e2d7a4154577d09b4d",
+          "gitBlob": "6c4a108f503f7163521843eb1f0d49ba8e6eb21b"
+        },
+        "sameAtBothCommits": true
+      },
+      {
+        "repositoryPath": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+        "primaryIdentity": {
+          "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+          "mode": "100644",
+          "gitBlob": "2710ceb98172986f97a7486ce3ad6b712348b8bf",
+          "bytes": 19338,
+          "comparison": "UNCHANGED_COMPLETE_PRIMARY_COMPARE"
+        },
+        "retainedWhole": {
+          "path": "source/HanlinExternalMiniAppSession.swift",
+          "bytes": 19338,
+          "sha256": "3220e2110f2f791fd5c539cdfaa22d4dccd0c18739b453c41969197b0ff8c27d",
+          "gitBlob": "2710ceb98172986f97a7486ce3ad6b712348b8bf"
+        },
+        "sameAtBothCommits": true
+      },
+      {
+        "repositoryPath": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinScriptRuntimeContracts.swift",
+        "primaryIdentity": {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinScriptRuntimeContracts.swift",
+          "mode": "100644",
+          "gitBlob": "ffa43fd4f3c6eeaf45bfc8a5f09fd6e91e3cd44f",
+          "bytes": 5004,
+          "comparison": "UNCHANGED_COMPLETE_PRIMARY_COMPARE"
+        },
+        "retainedWhole": {
+          "path": "source/HanlinScriptRuntimeContracts.swift",
+          "bytes": 5004,
+          "sha256": "58e32d6a11c114f229f54a5456541b478fb81d7d8f51e458ddfbdcf0dc3d96f0",
+          "gitBlob": "ffa43fd4f3c6eeaf45bfc8a5f09fd6e91e3cd44f"
+        },
+        "sameAtBothCommits": true
+      },
+      {
+        "repositoryPath": "Packages/HanlinPlatform/Sources/HanlinExtensionContracts/HanlinExtensionHostConfiguration.swift",
+        "primaryIdentity": {
+          "path": "Packages/HanlinPlatform/Sources/HanlinExtensionContracts/HanlinExtensionHostConfiguration.swift",
+          "mode": "100644",
+          "gitBlob": "efe85c9129b9cefbe08879334b2250426746cb29",
+          "bytes": 6237,
+          "comparison": "UNCHANGED_COMPLETE_PRIMARY_COMPARE"
+        },
+        "retainedWhole": {
+          "path": "source/HanlinExtensionHostConfiguration.swift",
+          "bytes": 6237,
+          "sha256": "447e9a0b9671b237ca2a20263c0e134c4ab7b3dbf82e9407171835c8adcba3a5",
+          "gitBlob": "efe85c9129b9cefbe08879334b2250426746cb29"
+        },
+        "sameAtBothCommits": true
+      },
+      {
+        "repositoryPath": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatformAIIntegration.swift",
+        "primaryIdentity": {
+          "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatformAIIntegration.swift",
+          "mode": "100644",
+          "gitBlob": "676425d211ef44b56f877390ee03e9c6c282369b",
+          "bytes": 5000
+        },
+        "retainedWhole": {
+          "path": "source/scripting-ai-integration.swift",
+          "bytes": 5000,
+          "sha256": "92072be98621a09b2eeaad6232910baf1b4394c608409d492bb68f9ec4e90908",
+          "gitBlob": "676425d211ef44b56f877390ee03e9c6c282369b"
+        },
+        "sameAtBothCommits": true
+      },
+      {
+        "repositoryPath": "AI_HLY/Downstream/SDK/HanlinApplicationLifecycle.swift",
+        "primaryIdentity": {
+          "path": "AI_HLY/Downstream/SDK/HanlinApplicationLifecycle.swift",
+          "mode": "100644",
+          "gitBlob": "3828e507ded0270c526d2891c20dfaf4f52f53fa",
+          "bytes": 2961
+        },
+        "retainedWhole": {
+          "path": "source/application-lifecycle.swift",
+          "bytes": 2961,
+          "sha256": "88d150d07d03afb29b899747a7a99de563abeaec64c3e704df8e79660947819c",
+          "gitBlob": "3828e507ded0270c526d2891c20dfaf4f52f53fa"
+        },
+        "sameAtBothCommits": true
+      },
+      {
+        "repositoryPath": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+        "primaryIdentity": {
+          "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+          "mode": "100644",
+          "gitBlob": "bba88dc040c1bfc3f985d254498613b7022a00c6",
+          "bytes": 209116,
+          "comparison": "UNCHANGED_COMPLETE_PRIMARY_COMPARE"
+        },
+        "retainedWhole": {
+          "path": "source/scripting-platform.swift",
+          "bytes": 209116,
+          "sha256": "5f8d71fabf29931c32388e568d8e37fd18d75b116f3bd32a9b43eba406a0c3e4",
+          "gitBlob": "bba88dc040c1bfc3f985d254498613b7022a00c6"
+        },
+        "sameAtBothCommits": true
+      },
+      {
+        "repositoryPath": "AI_HLY/Model/APIKeys.swift",
+        "primaryIdentity": {
+          "path": "AI_HLY/Model/APIKeys.swift",
+          "mode": "100644",
+          "gitBlob": "b650d23c7968ddca9e0a087fe8ecd9ff425decea",
+          "bytes": 1859
+        },
+        "retainedWhole": {
+          "path": "source/APIKeys.swift",
+          "bytes": 1859,
+          "sha256": "9a43d1c5e4d9f4fb60d8badc3f151a3c68c7ef82cde4a9891e4906b458e5003d",
+          "gitBlob": "b650d23c7968ddca9e0a087fe8ecd9ff425decea"
+        },
+        "sameAtBothCommits": true
+      },
+      {
+        "repositoryPath": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatEngine.swift",
+        "primaryIdentity": {
+          "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatEngine.swift",
+          "mode": "100644",
+          "gitBlob": "42a59dbd47adbda9c9d41117431c515774c35c69",
+          "bytes": 11506,
+          "comparison": "UNCHANGED_COMPLETE_PRIMARY_COMPARE"
+        },
+        "retainedWhole": {
+          "path": "source/HanlinChatEngine.swift",
+          "bytes": 11506,
+          "sha256": "04fb53a01da89b2af0f3b9e4f0773891a7d52daec9e2e3bbb7596c81ac829a93",
+          "gitBlob": "42a59dbd47adbda9c9d41117431c515774c35c69"
+        },
+        "sameAtBothCommits": true
+      }
+    ],
+    "schema": 1,
+    "storeRelativeDirectory": "MiniAppsBridge/v1",
+    "appGroupIdentifier": "group.com.itorah.shared",
+    "urlScheme": "hanlinminiapps",
+    "providerDescriptorOrAgentSessionInBridgeDTOs": false,
+    "transport": "Codable request/result/catalog/preferences and attachment IDs, not an in-process Swift ABI or shared framework load."
+  },
+  "chatCoreDifferences": {
+    "paths": [
+      "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKAgentEngine.swift",
+      "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKModels.swift",
+      "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKProviderFactory.swift",
+      "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatRequestBuilder.swift"
+    ],
+    "insideCompiledTargetClosure": true,
+    "remoteConfigurationPublisher": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatformAIIntegration.swift",
+    "publisherRejectsLocalProvidersAndModels": true,
+    "emittedAPIDialects": [
+      "OpenAI",
+      "OpenAI-Response",
+      "Gemini",
+      "Anthropic"
+    ],
+    "publisherToolsFlag": false,
+    "noEligibleRemoteModel": "Original shared configuration is cleared.",
+    "consumer": "HanlinCompactAgentClient -> HanlinChatEngine.stream; tools:nil. Responses uses the ordinary configuration-based HanlinAISDKAgentEngine initializer.",
+    "descriptorDelta": "localLLM is added to HanlinAISDKProviderKind and selected only by company LOCAL or apiType local-llm.",
+    "requestDelta": "A localLLM configuration is now refused by the raw network request builder; the original cross-app publisher cannot emit such a configuration.",
+    "engineDelta": "providerDrain is nil in the configuration-based initializer and defaults nil for injected callers; the new native-provider drain and text-only branch are not selected by the original remote compact configuration.",
+    "remoteSemanticsConclusion": "Source review supports the existing remote path, not byte-identical compiled code or new local model support in the companion.",
+    "scopeRefusal": "A caller that directly constructs LOCAL/local-llm compact configuration or exports the new provider descriptor is outside this proof and requires a separate source/runtime decision.",
+    "binaryABINote": "The public provider enum adds a case and the injected engine initializer adds a defaulted argument. Do not mix precompiled HanlinChatCore products or assert binary ABI equivalence. The two apps compile independently and exchange the unchanged Codable bridge/configuration data."
+  },
+  "localizationDifference": {
+    "originalKeys": 1306,
+    "currentKeys": 1309,
+    "originalKeysChanged": 0,
+    "deletedKeys": 0,
+    "addedEntries": {
+      "The selected model is disabled or unavailable.": {
+        "extractionState": "manual",
+        "localizations": {
+          "en": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "The selected model is disabled or unavailable."
+            }
+          },
+          "he": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "המודל שנבחר מושבת או אינו זמין."
+            }
+          }
+        }
+      },
+      "The selected model provider is disabled.": {
+        "extractionState": "manual",
+        "localizations": {
+          "en": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "The selected model provider is disabled."
+            }
+          },
+          "he": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "הספק של המודל שנבחר מושבת."
+            }
+          }
+        }
+      },
+      "The conversation does not belong to this application context.": {
+        "extractionState": "manual",
+        "localizations": {
+          "en": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "The conversation does not belong to this application context."
+            }
+          },
+          "he": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "השיחה אינה שייכת למופע הנוכחי של האפליקציה."
+            }
+          }
+        }
+      }
+    },
+    "meaning": "New Application-model errors are additive; all companion catalog keys retain exact original values."
+  },
+  "applicationAndAgentSource": {
+    "AI_HanlinInCompanionTargets": false,
+    "HanlinAgentCoreInCompanionTargets": false,
+    "meaning": "The full Application host model, AgentSession, local driver and presets are real Application changes but are not linked into this original companion target closure."
+  },
+  "requiredProductAdmission": {
+    "companion": null,
+    "application": null,
+    "pairedRuntime": null,
+    "required": [
+      "Authenticate actual companion source at the selected direct-4f controls-only child and all original pre/post completeSDK rows, exact fixture and genuine Platform lock.",
+      "Authenticate actual Application selected13 installation and its own genuine full graph; authored78 is not resolved evidence.",
+      "Keep original compiler logs, signatures, inventory, architecture, bundle identity, process closure and any later paired UI failure literal.",
+      "Use this proof only for the declared cross-app boundary; do not replace either product source receipt or widen productionAndResourceDifferences for the companion itself."
+    ]
+  },
+  "acceptedEvidenceScope": {
+    "unmodifiedLifetimeFive": "Original 46390710577 at 003c/4f remains applicable to the unchanged companion Platform source; not promoted to all d07 ChatCore/Application behavior.",
+    "replayRequiredByThisSourceComparison": false,
+    "companionBuildRequired": true,
+    "applicationBuildRequired": true
+  },
+  "sourceSuccessorDecision": "No companion production-source successor is required for the declared cross-app scopes. Preserve the existing 4f companion source and current d07 Application source with separate product receipts.",
+  "execution": {
+    "swiftManifestEvaluation": false,
+    "compiler": false,
+    "tests": false,
+    "artifactDownload": false,
+    "refMutation": false
+  },
+  "companionControlCandidate": {
+    "sourceCommit": "39a9301028d07a2fcc5f9d9d496d482501e985c3",
+    "sourceTree": "afceb1e338de5d6d79254fe3641c034d5a6a36d5",
+    "soleParent": "4f1be30b4ee52e1d7836eea87464cf082382a4bf",
+    "primaryCompare": {
+      "path": "candidate-compare.original.json",
+      "bytes": 2369,
+      "sha256": "17558a26f0bb1d17849268122726c199210b748f1c2d01f8770afe1658b36e2e",
+      "gitBlob": "5ae234d55a656af78d857bdc13612f01e4897bd0"
+    },
+    "activeSpecification": {
+      "path": "candidate-spec.original.json",
+      "bytes": 1506898,
+      "sha256": "544578560477934b38c1fa51a24d315486026609c56d615a9b3cab26b214dce1",
+      "gitBlob": "bd26fdc9c3988201287f84cfe6629c3b7e626e49"
+    },
+    "activationDelta": "Exactly one readiness Boolean false to true; all other specification bytes unchanged.",
+    "sourcePaths": [
+      {
+        "path": "Scripts/ProductSplit/sdk_mini_composition.py",
+        "mode": "100644",
+        "change": "M",
+        "identity": {
+          "bytes": 153793,
+          "sha256": "5dc7384dc945ef8cb3d2d775c9acf349abe5fb566ba0a55bf82aba2151c76ab9",
+          "gitBlob": "d815e555ed2dab84581fae80c7b5a2c500663f1b"
+        }
+      },
+      {
+        "path": "Scripts/Runtime/current_preparation_reuse.py",
+        "mode": "100644",
+        "change": "M",
+        "identity": {
+          "bytes": 75092,
+          "sha256": "3b406035769274323ef994a91672ce965a52467520150fc2bfe4bfe080167758",
+          "gitBlob": "73a5c66576aa0e9b51a69e708b8c00c830464522"
+        }
+      },
+      {
+        "path": "Scripts/ProductSplit/sdk_mini_composition_inputs.json",
+        "mode": "100644",
+        "change": "M",
+        "identity": {
+          "bytes": 1506898,
+          "sha256": "544578560477934b38c1fa51a24d315486026609c56d615a9b3cab26b214dce1",
+          "gitBlob": "bd26fdc9c3988201287f84cfe6629c3b7e626e49"
+        }
+      },
+      {
+        "path": ".github/workflows/validate-app-split.yml",
+        "mode": "100644",
+        "change": "M",
+        "identity": {
+          "bytes": 83420,
+          "sha256": "016a11e1b88d39315d25444067ff2894e5b85d778a8f5fa5cbe338d297cc00ed",
+          "gitBlob": "d7b47ad86279a36ba68fcb0a97492f44c49b9ddd"
+        }
+      },
+      {
+        "path": "Scripts/Runtime/lifetime_unmodified_reuse.py",
+        "mode": "100644",
+        "change": "A",
+        "identity": {
+          "bytes": 22859,
+          "sha256": "ee9bf340684fff239faee4802160a9d2363c699b40b5534c519d5ce9ab71ee4d",
+          "gitBlob": "361b0f5caf289226248332a438096500d02d33c8"
+        }
+      },
+      {
+        "path": "Scripts/ProductSplit/query_isolation_route_observed.py",
+        "mode": "100644",
+        "change": "A",
+        "identity": {
+          "bytes": 71616,
+          "sha256": "84298faf2ed9e0846c9b035e5e7432b48b8e87f188407cb02fa01e686999d6e9",
+          "gitBlob": "6916e1acc279338482a2366bc2d180cdd5f8d8c1"
+        }
+      },
+      {
+        "path": "Scripts/ProductSplit/LifetimeDiagnostic/darwin_owned_processes.py",
+        "mode": "100644",
+        "change": "A",
+        "identity": {
+          "bytes": 31012,
+          "sha256": "e8a62df954b35390ae2aa7923280e9d9c8d8667c4e48f7649cb5d89147bcc7e2",
+          "gitBlob": "28abb17f585261d6f3a46c894ed588755e4d0d8f"
+        }
+      }
+    ],
+    "changedProductionPaths": [],
+    "changedTestMethods": [],
+    "runtimeResult": null
+  },
+  "receiverJoin": {
+    "schema": "hanlin-cross-app-source-rows-v1",
+    "rows": {
+      "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppContracts.swift": {
+        "application": {
+          "bytes": 9297,
+          "sha256": "68dd3e2a75baa2cb92b3b8dacf2595ca7d73d1421316c00ac29f5bad18c93f42",
+          "gitBlob": "b9ecd557d14a1248faa1be84d2fe0ac842c1b972",
+          "mode": "100644"
+        },
+        "companion": {
+          "bytes": 9297,
+          "sha256": "68dd3e2a75baa2cb92b3b8dacf2595ca7d73d1421316c00ac29f5bad18c93f42",
+          "gitBlob": "b9ecd557d14a1248faa1be84d2fe0ac842c1b972",
+          "mode": "100644"
+        },
+        "applicationInstalledRelativePath": "Dependencies/Hanlin/Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppContracts.swift",
+        "applicationTrackedSourceKey": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppContracts.swift",
+        "companionSourceKey": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppContracts.swift",
+        "companionEvidence": "PAIRED_SOURCE_BEFORE_AFTER_ROW",
+        "relation": "WHOLE_IDENTICAL_SOURCE",
+        "applicationPhysicalMode": 420,
+        "companionCompilerCustodyClaimed": "REQUIRES_ACTUAL_PAIRED_SNAPSHOT"
+      },
+      "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppBridgeStore.swift": {
+        "application": {
+          "bytes": 11436,
+          "sha256": "a50fcd574c1716c62440ec46ed58e4576d0906c3084b9a7a0e1b3ddad97a1048",
+          "gitBlob": "6e53a5dcaec0b46e36ee314cba4e2c152bae6b4d",
+          "mode": "100644"
+        },
+        "companion": {
+          "bytes": 11436,
+          "sha256": "a50fcd574c1716c62440ec46ed58e4576d0906c3084b9a7a0e1b3ddad97a1048",
+          "gitBlob": "6e53a5dcaec0b46e36ee314cba4e2c152bae6b4d",
+          "mode": "100644"
+        },
+        "applicationInstalledRelativePath": "Dependencies/Hanlin/Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppBridgeStore.swift",
+        "applicationTrackedSourceKey": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppBridgeStore.swift",
+        "companionSourceKey": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppBridgeStore.swift",
+        "companionEvidence": "PAIRED_SOURCE_BEFORE_AFTER_ROW",
+        "relation": "WHOLE_IDENTICAL_SOURCE",
+        "applicationPhysicalMode": 420,
+        "companionCompilerCustodyClaimed": "REQUIRES_ACTUAL_PAIRED_SNAPSHOT"
+      },
+      "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppPreferences.swift": {
+        "application": {
+          "bytes": 3755,
+          "sha256": "8a359491aac0f7602cd5347395f7c36755e5450b16edea2388818d3aa46357d4",
+          "gitBlob": "3ab044676ea540822e5c9bf648282dc1eca05bc7",
+          "mode": "100644"
+        },
+        "companion": {
+          "bytes": 3755,
+          "sha256": "8a359491aac0f7602cd5347395f7c36755e5450b16edea2388818d3aa46357d4",
+          "gitBlob": "3ab044676ea540822e5c9bf648282dc1eca05bc7",
+          "mode": "100644"
+        },
+        "applicationInstalledRelativePath": "Dependencies/Hanlin/Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppPreferences.swift",
+        "applicationTrackedSourceKey": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppPreferences.swift",
+        "companionSourceKey": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppPreferences.swift",
+        "companionEvidence": "PAIRED_SOURCE_BEFORE_AFTER_ROW",
+        "relation": "WHOLE_IDENTICAL_SOURCE",
+        "applicationPhysicalMode": 420,
+        "companionCompilerCustodyClaimed": "REQUIRES_ACTUAL_PAIRED_SNAPSHOT"
+      },
+      "Packages/HanlinProductSplit/Sources/HanlinProductSplit/MiniAppAuthoringTransfer.swift": {
+        "application": {
+          "bytes": 8218,
+          "sha256": "813fc2564abbeec081a2b5d656f726a55874d6891cb34f50c08a37d4920d1604",
+          "gitBlob": "e286f889ae500be30ce4fb65443eb8b7348f05c6",
+          "mode": "100644"
+        },
+        "companion": {
+          "bytes": 8218,
+          "sha256": "813fc2564abbeec081a2b5d656f726a55874d6891cb34f50c08a37d4920d1604",
+          "gitBlob": "e286f889ae500be30ce4fb65443eb8b7348f05c6",
+          "mode": "100644"
+        },
+        "applicationInstalledRelativePath": "Dependencies/Hanlin/Packages/HanlinProductSplit/Sources/HanlinProductSplit/MiniAppAuthoringTransfer.swift",
+        "applicationTrackedSourceKey": "Packages/HanlinProductSplit/Sources/HanlinProductSplit/MiniAppAuthoringTransfer.swift",
+        "companionSourceKey": "Packages/HanlinProductSplit/Sources/HanlinProductSplit/MiniAppAuthoringTransfer.swift",
+        "companionEvidence": "PRIMARY_SOURCE_ONLY_NO_PAIRED_PHYSICAL_ROW",
+        "relation": "WHOLE_IDENTICAL_SOURCE",
+        "applicationPhysicalMode": 420,
+        "companionCompilerCustodyClaimed": false
+      },
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinCompactAgentContracts.swift": {
+        "application": {
+          "bytes": 13701,
+          "sha256": "4cf1f7f925216121738b5e7d81795fb742ae5cc9ec8787e2d7a4154577d09b4d",
+          "gitBlob": "6c4a108f503f7163521843eb1f0d49ba8e6eb21b",
+          "mode": "100644"
+        },
+        "companion": {
+          "bytes": 13701,
+          "sha256": "4cf1f7f925216121738b5e7d81795fb742ae5cc9ec8787e2d7a4154577d09b4d",
+          "gitBlob": "6c4a108f503f7163521843eb1f0d49ba8e6eb21b",
+          "mode": "100644"
+        },
+        "applicationInstalledRelativePath": "Dependencies/Hanlin/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinCompactAgentContracts.swift",
+        "applicationTrackedSourceKey": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinCompactAgentContracts.swift",
+        "companionSourceKey": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinCompactAgentContracts.swift",
+        "companionEvidence": "PAIRED_SOURCE_BEFORE_AFTER_ROW",
+        "relation": "WHOLE_IDENTICAL_SOURCE",
+        "applicationPhysicalMode": 420,
+        "companionCompilerCustodyClaimed": "REQUIRES_ACTUAL_PAIRED_SNAPSHOT"
+      },
+      "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift": {
+        "application": {
+          "bytes": 19338,
+          "sha256": "3220e2110f2f791fd5c539cdfaa22d4dccd0c18739b453c41969197b0ff8c27d",
+          "gitBlob": "2710ceb98172986f97a7486ce3ad6b712348b8bf",
+          "mode": "100644"
+        },
+        "companion": {
+          "bytes": 19338,
+          "sha256": "3220e2110f2f791fd5c539cdfaa22d4dccd0c18739b453c41969197b0ff8c27d",
+          "gitBlob": "2710ceb98172986f97a7486ce3ad6b712348b8bf",
+          "mode": "100644"
+        },
+        "applicationInstalledRelativePath": "Dependencies/Hanlin/AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+        "applicationTrackedSourceKey": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+        "companionSourceKey": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+        "companionEvidence": "PAIRED_SOURCE_BEFORE_AFTER_ROW",
+        "relation": "WHOLE_IDENTICAL_SOURCE",
+        "applicationPhysicalMode": 420,
+        "companionCompilerCustodyClaimed": "REQUIRES_ACTUAL_PAIRED_SNAPSHOT"
+      },
+      "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinScriptRuntimeContracts.swift": {
+        "application": {
+          "bytes": 5004,
+          "sha256": "58e32d6a11c114f229f54a5456541b478fb81d7d8f51e458ddfbdcf0dc3d96f0",
+          "gitBlob": "ffa43fd4f3c6eeaf45bfc8a5f09fd6e91e3cd44f",
+          "mode": "100644"
+        },
+        "companion": {
+          "bytes": 5004,
+          "sha256": "58e32d6a11c114f229f54a5456541b478fb81d7d8f51e458ddfbdcf0dc3d96f0",
+          "gitBlob": "ffa43fd4f3c6eeaf45bfc8a5f09fd6e91e3cd44f",
+          "mode": "100644"
+        },
+        "applicationInstalledRelativePath": "Dependencies/Hanlin/Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinScriptRuntimeContracts.swift",
+        "applicationTrackedSourceKey": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinScriptRuntimeContracts.swift",
+        "companionSourceKey": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinScriptRuntimeContracts.swift",
+        "companionEvidence": "PAIRED_SOURCE_BEFORE_AFTER_ROW",
+        "relation": "WHOLE_IDENTICAL_SOURCE",
+        "applicationPhysicalMode": 420,
+        "companionCompilerCustodyClaimed": "REQUIRES_ACTUAL_PAIRED_SNAPSHOT"
+      },
+      "Packages/HanlinPlatform/Sources/HanlinExtensionContracts/HanlinExtensionHostConfiguration.swift": {
+        "application": {
+          "bytes": 6237,
+          "sha256": "447e9a0b9671b237ca2a20263c0e134c4ab7b3dbf82e9407171835c8adcba3a5",
+          "gitBlob": "efe85c9129b9cefbe08879334b2250426746cb29",
+          "mode": "100644"
+        },
+        "companion": {
+          "bytes": 6237,
+          "sha256": "447e9a0b9671b237ca2a20263c0e134c4ab7b3dbf82e9407171835c8adcba3a5",
+          "gitBlob": "efe85c9129b9cefbe08879334b2250426746cb29",
+          "mode": "100644"
+        },
+        "applicationInstalledRelativePath": "Dependencies/Hanlin/Packages/HanlinPlatform/Sources/HanlinExtensionContracts/HanlinExtensionHostConfiguration.swift",
+        "applicationTrackedSourceKey": "Packages/HanlinPlatform/Sources/HanlinExtensionContracts/HanlinExtensionHostConfiguration.swift",
+        "companionSourceKey": "Packages/HanlinPlatform/Sources/HanlinExtensionContracts/HanlinExtensionHostConfiguration.swift",
+        "companionEvidence": "PAIRED_SOURCE_BEFORE_AFTER_ROW",
+        "relation": "WHOLE_IDENTICAL_SOURCE",
+        "applicationPhysicalMode": 420,
+        "companionCompilerCustodyClaimed": "REQUIRES_ACTUAL_PAIRED_SNAPSHOT"
+      },
+      "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatformAIIntegration.swift": {
+        "application": {
+          "bytes": 5000,
+          "sha256": "92072be98621a09b2eeaad6232910baf1b4394c608409d492bb68f9ec4e90908",
+          "gitBlob": "676425d211ef44b56f877390ee03e9c6c282369b",
+          "mode": "100644"
+        },
+        "companion": {
+          "bytes": 5000,
+          "sha256": "92072be98621a09b2eeaad6232910baf1b4394c608409d492bb68f9ec4e90908",
+          "gitBlob": "676425d211ef44b56f877390ee03e9c6c282369b",
+          "mode": "100644"
+        },
+        "applicationInstalledRelativePath": "Dependencies/Hanlin/AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatformAIIntegration.swift",
+        "applicationTrackedSourceKey": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatformAIIntegration.swift",
+        "companionSourceKey": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatformAIIntegration.swift",
+        "companionEvidence": "PAIRED_SOURCE_BEFORE_AFTER_ROW",
+        "relation": "WHOLE_IDENTICAL_SOURCE",
+        "applicationPhysicalMode": 420,
+        "companionCompilerCustodyClaimed": "REQUIRES_ACTUAL_PAIRED_SNAPSHOT"
+      },
+      "AI_HLY/Downstream/SDK/HanlinApplicationLifecycle.swift": {
+        "application": {
+          "bytes": 2961,
+          "sha256": "88d150d07d03afb29b899747a7a99de563abeaec64c3e704df8e79660947819c",
+          "gitBlob": "3828e507ded0270c526d2891c20dfaf4f52f53fa",
+          "mode": "100644"
+        },
+        "companion": {
+          "bytes": 2961,
+          "sha256": "88d150d07d03afb29b899747a7a99de563abeaec64c3e704df8e79660947819c",
+          "gitBlob": "3828e507ded0270c526d2891c20dfaf4f52f53fa",
+          "mode": "100644"
+        },
+        "applicationInstalledRelativePath": "Dependencies/Hanlin/AI_HLY/Downstream/SDK/HanlinApplicationLifecycle.swift",
+        "applicationTrackedSourceKey": "AI_HLY/Downstream/SDK/HanlinApplicationLifecycle.swift",
+        "companionSourceKey": "AI_HLY/Downstream/SDK/HanlinApplicationLifecycle.swift",
+        "companionEvidence": "PAIRED_SOURCE_BEFORE_AFTER_ROW",
+        "relation": "WHOLE_IDENTICAL_SOURCE",
+        "applicationPhysicalMode": 420,
+        "companionCompilerCustodyClaimed": "REQUIRES_ACTUAL_PAIRED_SNAPSHOT"
+      },
+      "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift": {
+        "application": {
+          "bytes": 209116,
+          "sha256": "5f8d71fabf29931c32388e568d8e37fd18d75b116f3bd32a9b43eba406a0c3e4",
+          "gitBlob": "bba88dc040c1bfc3f985d254498613b7022a00c6",
+          "mode": "100644"
+        },
+        "companion": {
+          "bytes": 209116,
+          "sha256": "5f8d71fabf29931c32388e568d8e37fd18d75b116f3bd32a9b43eba406a0c3e4",
+          "gitBlob": "bba88dc040c1bfc3f985d254498613b7022a00c6",
+          "mode": "100644"
+        },
+        "applicationInstalledRelativePath": "Dependencies/Hanlin/AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+        "applicationTrackedSourceKey": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+        "companionSourceKey": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+        "companionEvidence": "PAIRED_SOURCE_BEFORE_AFTER_ROW",
+        "relation": "WHOLE_IDENTICAL_SOURCE",
+        "applicationPhysicalMode": 420,
+        "companionCompilerCustodyClaimed": "REQUIRES_ACTUAL_PAIRED_SNAPSHOT"
+      },
+      "AI_HLY/Model/APIKeys.swift": {
+        "application": {
+          "bytes": 1859,
+          "sha256": "9a43d1c5e4d9f4fb60d8badc3f151a3c68c7ef82cde4a9891e4906b458e5003d",
+          "gitBlob": "b650d23c7968ddca9e0a087fe8ecd9ff425decea",
+          "mode": "100644"
+        },
+        "companion": {
+          "bytes": 1859,
+          "sha256": "9a43d1c5e4d9f4fb60d8badc3f151a3c68c7ef82cde4a9891e4906b458e5003d",
+          "gitBlob": "b650d23c7968ddca9e0a087fe8ecd9ff425decea",
+          "mode": "100644"
+        },
+        "applicationInstalledRelativePath": "Dependencies/Hanlin/AI_HLY/Model/APIKeys.swift",
+        "applicationTrackedSourceKey": "AI_HLY/Model/APIKeys.swift",
+        "companionSourceKey": "AI_HLY/Model/APIKeys.swift",
+        "companionEvidence": "APPLICATION_ONLY_PUBLISHER_SOURCE",
+        "relation": "WHOLE_IDENTICAL_SOURCE",
+        "applicationPhysicalMode": 420,
+        "companionCompilerCustodyClaimed": false
+      },
+      "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatEngine.swift": {
+        "application": {
+          "bytes": 11506,
+          "sha256": "04fb53a01da89b2af0f3b9e4f0773891a7d52daec9e2e3bbb7596c81ac829a93",
+          "gitBlob": "42a59dbd47adbda9c9d41117431c515774c35c69",
+          "mode": "100644"
+        },
+        "companion": {
+          "bytes": 11506,
+          "sha256": "04fb53a01da89b2af0f3b9e4f0773891a7d52daec9e2e3bbb7596c81ac829a93",
+          "gitBlob": "42a59dbd47adbda9c9d41117431c515774c35c69",
+          "mode": "100644"
+        },
+        "applicationInstalledRelativePath": "Dependencies/Hanlin/Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatEngine.swift",
+        "applicationTrackedSourceKey": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatEngine.swift",
+        "companionSourceKey": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatEngine.swift",
+        "companionEvidence": "PAIRED_SOURCE_BEFORE_AFTER_ROW",
+        "relation": "WHOLE_IDENTICAL_SOURCE",
+        "applicationPhysicalMode": 420,
+        "companionCompilerCustodyClaimed": "REQUIRES_ACTUAL_PAIRED_SNAPSHOT"
+      },
+      "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKAgentEngine.swift": {
+        "application": {
+          "bytes": 48322,
+          "sha256": "7e4823136bf5c829d4c9523c4b3f640777ac3d058787f1401af484f1eec19165",
+          "gitBlob": "77a494b06b30627df7e618de3bc9987112e791c5",
+          "mode": "100644"
+        },
+        "companion": {
+          "bytes": 47666,
+          "sha256": "26b29f02ce571eec9431a424c955b010dd324da0768aa3a2f83637581e629136",
+          "gitBlob": "fe1c500c0ff6c20637f3d04dea38a876866c0a52",
+          "mode": "100644"
+        },
+        "applicationInstalledRelativePath": "Dependencies/Hanlin/Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKAgentEngine.swift",
+        "applicationTrackedSourceKey": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKAgentEngine.swift",
+        "companionSourceKey": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKAgentEngine.swift",
+        "companionEvidence": "PAIRED_SOURCE_BEFORE_AFTER_ROW",
+        "relation": "CONSUMED_CHATCORE_SCOPED_REMOTE_COMPATIBILITY",
+        "applicationPhysicalMode": 420,
+        "companionCompilerCustodyClaimed": "REQUIRES_ACTUAL_PAIRED_SNAPSHOT"
+      },
+      "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKModels.swift": {
+        "application": {
+          "bytes": 9531,
+          "sha256": "ff95c3f0a26a7bfd523a64f8472fabd676021c4ffa02273c89804e229e9a8fc6",
+          "gitBlob": "4db73f1ea52a167a2d044c5a3efc6452a493d869",
+          "mode": "100644"
+        },
+        "companion": {
+          "bytes": 9513,
+          "sha256": "c5c14c6feb0643b286cb23373887c5ec1c8b291f318fc900536718b601105474",
+          "gitBlob": "90a586f6b0a48bedeaff79673640a0a800c06bdb",
+          "mode": "100644"
+        },
+        "applicationInstalledRelativePath": "Dependencies/Hanlin/Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKModels.swift",
+        "applicationTrackedSourceKey": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKModels.swift",
+        "companionSourceKey": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKModels.swift",
+        "companionEvidence": "PAIRED_SOURCE_BEFORE_AFTER_ROW",
+        "relation": "CONSUMED_CHATCORE_SCOPED_REMOTE_COMPATIBILITY",
+        "applicationPhysicalMode": 420,
+        "companionCompilerCustodyClaimed": "REQUIRES_ACTUAL_PAIRED_SNAPSHOT"
+      },
+      "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKProviderFactory.swift": {
+        "application": {
+          "bytes": 20886,
+          "sha256": "8e1363233482a5beaeb869324035ad97aa06915ae3e0f8ce82a286a0e73ac142",
+          "gitBlob": "920cccde9e66496a39e0813486c94c8832988ee1",
+          "mode": "100644"
+        },
+        "companion": {
+          "bytes": 20576,
+          "sha256": "ecc0a654d3666de86aa2a2df29cae15a5f2fbd9ec4ab76b10b148f4e51349d7f",
+          "gitBlob": "394a029b6d470b7cabf59ba7dde4a4df5e788be4",
+          "mode": "100644"
+        },
+        "applicationInstalledRelativePath": "Dependencies/Hanlin/Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKProviderFactory.swift",
+        "applicationTrackedSourceKey": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKProviderFactory.swift",
+        "companionSourceKey": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKProviderFactory.swift",
+        "companionEvidence": "PAIRED_SOURCE_BEFORE_AFTER_ROW",
+        "relation": "CONSUMED_CHATCORE_SCOPED_REMOTE_COMPATIBILITY",
+        "applicationPhysicalMode": 420,
+        "companionCompilerCustodyClaimed": "REQUIRES_ACTUAL_PAIRED_SNAPSHOT"
+      },
+      "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatRequestBuilder.swift": {
+        "application": {
+          "bytes": 22024,
+          "sha256": "3fdb79a52045c9b47f58fcd9989add41a8523aa33f1cbacfba0e9fc7d4e7ec7d",
+          "gitBlob": "e328083ec4100b93d2b74c333bc7402cc598110f",
+          "mode": "100644"
+        },
+        "companion": {
+          "bytes": 21847,
+          "sha256": "3d4dca321ec21c8e374ff2a74305405fbb8b97a044187684c1a1825f7416881a",
+          "gitBlob": "08e051d5d438f2e77467e24f3054f438343b7f33",
+          "mode": "100644"
+        },
+        "applicationInstalledRelativePath": "Dependencies/Hanlin/Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatRequestBuilder.swift",
+        "applicationTrackedSourceKey": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatRequestBuilder.swift",
+        "companionSourceKey": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatRequestBuilder.swift",
+        "companionEvidence": "PAIRED_SOURCE_BEFORE_AFTER_ROW",
+        "relation": "CONSUMED_CHATCORE_SCOPED_REMOTE_COMPATIBILITY",
+        "applicationPhysicalMode": 420,
+        "companionCompilerCustodyClaimed": "REQUIRES_ACTUAL_PAIRED_SNAPSHOT"
+      },
+      "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings": {
+        "application": {
+          "bytes": 670300,
+          "sha256": "7ea4219649163fdad26a56a76bf320fb21bf0db9f14f6a8c1573f452a6c3d48f",
+          "gitBlob": "404ad9c02d6f2cbf69ab0e3629808afd12b63286",
+          "mode": "100644"
+        },
+        "companion": {
+          "bytes": 668828,
+          "sha256": "686627a320b89178e846cf95958b83c8bef0d0db8823750ae4ec75a75552a2be",
+          "gitBlob": "669151a8441b906a93a061ec7621ce79a02058fa",
+          "mode": "100644"
+        },
+        "applicationInstalledRelativePath": "Dependencies/Hanlin/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+        "applicationTrackedSourceKey": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+        "companionSourceKey": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+        "companionEvidence": "PAIRED_SOURCE_BEFORE_AFTER_ROW",
+        "relation": "CONSUMED_CATALOG_ALL_1306_ORIGINAL_KEYS_EXACT_THREE_ADDITIONS",
+        "applicationPhysicalMode": 420,
+        "companionCompilerCustodyClaimed": "REQUIRES_ACTUAL_PAIRED_SNAPSHOT"
+      }
+    },
+    "applicationDestination": "Dependencies/Hanlin",
+    "applicationPhysicalSource": "original installed physicalSource.trackedSourceJoin plus inventory; repository keys are unchanged below Dependencies/Hanlin",
+    "companionPhysicalSource": "literal paired sourceBefore/sourceAfter rows, only for PAIRED_SOURCE_BEFORE_AFTER_ROW",
+    "sourceOnlyRoles": [
+      "APPLICATION_ONLY_PUBLISHER_SOURCE",
+      "PRIMARY_SOURCE_ONLY_NO_PAIRED_PHYSICAL_ROW"
+    ],
+    "modeJoin": "Git mode strings are exact; Application inventory stores the corresponding permission bits (int(mode,8)&0777).",
+    "completeClosureSHA256Policy": "The 2201-row static census binds authentic Git IDs, mode and length. Only the finite whole-read boundary/difference rows above claim SHA256. Actual physical inventory supplies its own whole hashes; unread hashes are not fabricated.",
+    "noAbsentPhysicalRowInference": true
+  }
+}

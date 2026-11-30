@@ -1,0 +1,343 @@
+{
+  "schema": "pinkha-selected13-original-installer-sparse-import-packet-index-v1",
+  "basisSDK": "d07c467bd4f7fc18c81ab1a6ac543f3fc1e36830",
+  "files": [
+    {
+      "path": "after/install.py",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "d5997a4d4476c1374471df4c7659db61db1c95e0",
+      "bytes": 20736,
+      "sha256": "a3d48015fe40ac67c3e375fbfdf0404cd77c83ae17fdb6e01f975d5c868b4463",
+      "mode": "100644",
+      "wholeReadback": true
+    },
+    {
+      "path": "before/install.py",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "fc238f8e2f161d3ec75a31012f6de837785edf42",
+      "bytes": 20684,
+      "sha256": "0dbaa3da8ed5b981c5994ce541382d00ab8f0c7b7cf2b9261c0eace85c108b1e",
+      "mode": "100644",
+      "wholeReadback": true
+    },
+    {
+      "path": "whole-source-inverse.json",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "6feeba047ecf08f1f2c1b836b72ca8af776abd10",
+      "bytes": 1090,
+      "sha256": "af5eac9241dffdce2249151a2d9d73a2468b3227668f2e1bff835d2667d9b612",
+      "mode": "100644",
+      "wholeReadback": true
+    },
+    {
+      "path": "ast-declarations-and-imports.json",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "3b0b152db50a60a2daa525d3dca3546beb682d6c",
+      "bytes": 2588,
+      "sha256": "b3e735449446d4c203944802bdbf3d9f14bec38dde0c398d3bd525c6321aae6f",
+      "mode": "100644",
+      "wholeReadback": true
+    },
+    {
+      "path": "generator-import-data-closure.json",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "2ed40a2f970a5a2456f9704843db9214acc01cfd",
+      "bytes": 21563,
+      "sha256": "e869e431afa86b09e7d10be9f709c554c8564e830d6a0bd67641e66198cd7194",
+      "mode": "100644",
+      "wholeReadback": true
+    },
+    {
+      "path": "originals/generate_manifest.py",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "da1ce8c5a32f6aeeb8d0c30e4e6f9cffb36598dc",
+      "bytes": 18385,
+      "sha256": "6f63564559c7bffd0fab033110b7cf4d760643f6bc544d5ff0de0bbde2b24089",
+      "mode": "100644",
+      "wholeReadback": true
+    },
+    {
+      "path": "originals/project_graph.py",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "b55c8ad18015700b6b866657938219c67203ba49",
+      "bytes": 25273,
+      "sha256": "b55b15a969fb438d32f78db491e65ea51d755019d3f2d563e61e1cffe9f9afbd",
+      "mode": "100644",
+      "wholeReadback": true
+    },
+    {
+      "path": "originals/extension_inventory.py",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "c9d999f03373778da87bf19f28df5ca5428f2426",
+      "bytes": 4263,
+      "sha256": "969011d17099fada7c7010528579ec8b3a256b8c7bb25fcfd609789e800068a8",
+      "mode": "100644",
+      "wholeReadback": true
+    },
+    {
+      "path": "actual/install.original.log",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "4ffa8374a39c9af39ca441571126d97a4012b787",
+      "bytes": 2298,
+      "sha256": "2dc4f81a5634ccd35535d4d8451b3650355ae4af0e2f1286350cd15c5f835a20",
+      "mode": "100644",
+      "wholeReadback": true
+    },
+    {
+      "path": "actual/install.result.original.json",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "89d1b405fd73ef665154d57932be202c4baeade1",
+      "bytes": 37255,
+      "sha256": "2973d5a52f0c8e7e2334b09c245bf399f6d23b804d7aea8daee39be07f5c71c7",
+      "mode": "100644",
+      "wholeReadback": true
+    },
+    {
+      "path": "actual/install.process-exit.original.json",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "c99c84fa4aff89b6107616c5d0d031d8af4f59ad",
+      "bytes": 1129,
+      "sha256": "f053aed3f5ed3738b5173089ebc4252c1ff0446deec3b59b46368416cdca9a1d",
+      "mode": "100644",
+      "wholeReadback": true
+    },
+    {
+      "path": "actual/install.descendant-closure.original.json",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "270c6d6e604678dc9da0d824c959c773aacc9240",
+      "bytes": 33176,
+      "sha256": "1bdf5f6c7df08a45656c423ba61db6729e06e689475d6ce98cd9740cc4c392fa",
+      "mode": "100644",
+      "wholeReadback": true
+    },
+    {
+      "path": "actual/install.descendants.original.jsonl",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "2af284779e0ab914d6144da706bc11ff0fa8308e",
+      "bytes": 24955,
+      "sha256": "3f2ba1955fc6f95fb35c0ad3c2f2a07c2dc9e3a38845dc700cda29c4b1b99330",
+      "mode": "100644",
+      "wholeReadback": true
+    },
+    {
+      "path": "actual/install.started.original.json",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "fa12e0257c7f6731a762477c1a663faa2b5832b5",
+      "bytes": 868,
+      "sha256": "7ae973932535dcb27c70d1e514b32038e291460621a8a31853d4bc0218089c4c",
+      "mode": "100644",
+      "wholeReadback": true
+    },
+    {
+      "path": "actual/failure.original.json",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "dea3d0f7d55b9a4043e025f93b4fac0d3e81f731",
+      "bytes": 24424,
+      "sha256": "5c9078cbbf7b1e5adf07fd2f89b73df93cdb7d7a62b1e708afca325730625f7c",
+      "mode": "100644",
+      "wholeReadback": true
+    },
+    {
+      "path": "original-inputs/Packages/HanlinAgentSDK/Package.swift",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "fcf99a97a6fab9fa5885c44521e950da37467405",
+      "bytes": 3056,
+      "sha256": "16becff5f9e626f171d21f0277684c249c773f3169334fc9a63a37876c44a36e",
+      "mode": "100644",
+      "wholeReadback": true
+    },
+    {
+      "path": "original-inputs/Packages/HanlinAppExtensionsSDK/Package.swift",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "ff5b710bca4d92dc87ac623abeff0a7847e7d4b5",
+      "bytes": 3120,
+      "sha256": "55a32b484dfecced9c96546063ce5f207c186add846fbc47711b2fb93d77cd86",
+      "mode": "100644",
+      "wholeReadback": true
+    },
+    {
+      "path": "original-inputs/Packages/HanlinExpoNativeAPI/Package.swift",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "11b9706348662cef5cb091a1545a6dbb466b54f3",
+      "bytes": 7065,
+      "sha256": "c5fd18fa28a1842be0351053d978cc55b752546dc798c663f0dedabfdbefc28c",
+      "mode": "100644",
+      "wholeReadback": true
+    },
+    {
+      "path": "original-inputs/Packages/HanlinExpoRuntime/Package.swift",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "1c9df26718e8430f70f337569f381da515032f49",
+      "bytes": 10403,
+      "sha256": "b9613156b0b047e2afede71761043e1ccfe661f557fc232abc8bc207cca40490",
+      "mode": "100644",
+      "wholeReadback": true
+    },
+    {
+      "path": "original-inputs/Packages/HanlinExpoWidgetSubset/Package.swift",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "05204c9073a8055af74e591fc1ecfa59f3e822af",
+      "bytes": 381,
+      "sha256": "ed50b8b4f6ee4532ff3ed2af82d7994c7718e958387495280f9a939218323a41",
+      "mode": "100644",
+      "wholeReadback": true
+    },
+    {
+      "path": "original-inputs/Packages/HanlinMiniAppsBridge/Package.swift",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "927b2801029268b21f42b663452ee4a9f6f2876b",
+      "bytes": 711,
+      "sha256": "579cdb6febf974d7f463aee0cd6592cdf0cfd5a4c8e53840009ff170e52b6e2e",
+      "mode": "100644",
+      "wholeReadback": true
+    },
+    {
+      "path": "original-inputs/Packages/HanlinNativeScriptRuntime/Package.swift",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "8c8005bb9c821c4f99e9739755225c8717890629",
+      "bytes": 1695,
+      "sha256": "88a4926e884e6804246a7d077efed3837271886a9825585b1e561b4ce1576120",
+      "mode": "100644",
+      "wholeReadback": true
+    },
+    {
+      "path": "original-inputs/Packages/HanlinParityMiniApp/Package.swift",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "f386bbb65ce30d87148590515b3f089b9b72480c",
+      "bytes": 865,
+      "sha256": "66025f0b1fb7db7db9b8a24426319b651858f3454295780ee807edd335cec90b",
+      "mode": "100644",
+      "wholeReadback": true
+    },
+    {
+      "path": "original-inputs/Packages/HanlinPlatform/Package.swift",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "2d4e529c825939fbc302539852da52cdf7cbbaf9",
+      "bytes": 10823,
+      "sha256": "78d7081d0e197c3e99746e5b3e476b41280fc5b32110035fab31a3e949cb4dab",
+      "mode": "100644",
+      "wholeReadback": true
+    },
+    {
+      "path": "original-inputs/Packages/HanlinPresentationSDK/Package.swift",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "5ffbfce138f20bb6e36165bcbd531698dc5d10df",
+      "bytes": 4224,
+      "sha256": "9818af894546664fb020888a94db8a4a64427c1f8232ec7ddc9ab29ebc3a5269",
+      "mode": "100644",
+      "wholeReadback": true
+    },
+    {
+      "path": "original-inputs/Packages/HanlinProductSplit/Package.swift",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "7370c6ac9985a9d742f3480ba625e1bc357114a1",
+      "bytes": 1161,
+      "sha256": "31234398119e82e9895391040f281e9c9895c2cc73f962c12f1b37489e7f5e3a",
+      "mode": "100644",
+      "wholeReadback": true
+    },
+    {
+      "path": "original-inputs/Packages/HanlinQuickJS/Package.swift",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "6a990d95667d48623345b71c2d264ce134cb565f",
+      "bytes": 624,
+      "sha256": "3b3e64732c71724b027fd28236f635073d02a3c208cbd9060fafaf802a47480e",
+      "mode": "100644",
+      "wholeReadback": true
+    },
+    {
+      "path": "original-inputs/Packages/HanlinSefariaMiniApp/Package.swift",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "a5f480efe99f6391169adc2143d37d15d02ae3ee",
+      "bytes": 794,
+      "sha256": "7ac94c46688313d32e03c2ffa3bb74c1f1dc00fc8b0b8b7322ae1286b918d50c",
+      "mode": "100644",
+      "wholeReadback": true
+    },
+    {
+      "path": "original-inputs/Packages/HanlinSkillFormat/Package.swift",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "3d27a293e5864b3f13cb9b4d21503433a19bf5d7",
+      "bytes": 662,
+      "sha256": "3878f654329884843943a463a901537c45f894b198a4bc9b9b9169410dc66741",
+      "mode": "100644",
+      "wholeReadback": true
+    },
+    {
+      "path": "original-inputs/Packages/HanlinTextStudioMiniApp/Package.swift",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "daea340da811a55e1562077f0da7be130a09b231",
+      "bytes": 812,
+      "sha256": "d2049eb9401b85c9ab1734a369b818f930db964aee7ce7bb7bf865ec21af291d",
+      "mode": "100644",
+      "wholeReadback": true
+    },
+    {
+      "path": "original-inputs/Packages/HanlinWidgetSDK/Package.swift",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "c262121dacf608f03b3d5ba9d7fa88536ecfbacc",
+      "bytes": 1506,
+      "sha256": "ea0aeb0cadad902be8499b6626e29c72d8928069a70fc16ac260f1b02d16a564",
+      "mode": "100644",
+      "wholeReadback": true
+    },
+    {
+      "path": "original-inputs/Packages/HanlinWikipediaMiniApp/Package.swift",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "4fccbd0f6bc6bd8b799f9753eaf9338246c68fe1",
+      "bytes": 806,
+      "sha256": "01b8cc014f8a5e853b644947fd6684df56b65b37feb08ef23f410fb56c902d8e",
+      "mode": "100644",
+      "wholeReadback": true
+    },
+    {
+      "path": "original-inputs/Packages/IOSSystemLite/Package.swift",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "892476c3903394cc69a26d7c2e088cd5757a8125",
+      "bytes": 2350,
+      "sha256": "06c6721c4b59328ba4f78997c9a8b23330357db12d3a619207dc1bac8cb76bab",
+      "mode": "100644",
+      "wholeReadback": true
+    },
+    {
+      "path": "original-inputs/Packages/TorahLibraryKit/Package.swift",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "87c22b244c378b1ad2583875f1e86a9ba7ad2412",
+      "bytes": 654,
+      "sha256": "4423074f870fe146b8914dc275db77aedef4cc1b6c0b856dfad844b65c3a21d6",
+      "mode": "100644",
+      "wholeReadback": true
+    },
+    {
+      "path": "original-inputs/Scripts/SDK/application_products.json",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "87589990def603bac243ae040787d5ec088e4c94",
+      "bytes": 4433,
+      "sha256": "75d508598ad67dbde717c31f88c96a0d53d9429796f4d2c5fe57321f322203ac",
+      "mode": "100644",
+      "wholeReadback": true
+    },
+    {
+      "path": "original-inputs/AI_HLY.xcodeproj/project.pbxproj",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "de6159221fd2e31ee2fc28ebd1a6759ad40bf222",
+      "bytes": 273246,
+      "sha256": "ba987645de052511ff4ad04678b5f89daaf34c553e7da6754b2fa8948be30485",
+      "mode": "100644",
+      "wholeReadback": true
+    },
+    {
+      "path": "original-inputs/AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "d6ba25194dd3bb6b0f07c997f5fa275f467b7dc3",
+      "bytes": 10518,
+      "sha256": "56d19a4b8c677831fb91e1f8155a68e411b42fd4807ad618d6f169569e1bb5a4",
+      "mode": "100644",
+      "wholeReadback": true
+    }
+  ],
+  "filesCount": 37,
+  "totalBytes": 578596,
+  "runtimeInvocations": 0,
+  "sourceOnly": true
+}

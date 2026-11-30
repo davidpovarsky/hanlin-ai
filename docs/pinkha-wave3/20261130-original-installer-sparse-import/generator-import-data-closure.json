@@ -1,0 +1,540 @@
+{
+  "schema": "pinkha-original-selected13-generator-sparse-import-data-closure-v1",
+  "status": "PASS_SOURCE_ONLY_FINITE_IMPORT_AND_DATA_SELECTION",
+  "actualFailure": {
+    "runID": 46406240729,
+    "jobID": 141805209114,
+    "source": "fdead73619633d1837f7c69bbc0f0130fd5650e0",
+    "SDKSource": "d07c467bd4f7fc18c81ab1a6ac543f3fc1e36830",
+    "artifactID": 15373390319,
+    "bytes": 443567040,
+    "sha256": "b36fe0cbc3ff6923b7a74a13f8fbf6c613624ccb48a6f71527cb233ab2b680dd",
+    "literal": "ModuleNotFoundError: No module named 'extension_inventory'",
+    "installerExitCode": 1,
+    "installerElapsedSeconds": 4.137940168380737,
+    "installerLog": {
+      "gitBlob": "4ffa8374a39c9af39ca441571126d97a4012b787",
+      "bytes": 2298,
+      "sha256": "2dc4f81a5634ccd35535d4d8451b3650355ae4af0e2f1286350cd15c5f835a20"
+    },
+    "processClosure": {
+      "ownedRootGroup": 3771,
+      "ownedRootPositiveAbsence": true,
+      "witnessedOwnedProcesses": 17,
+      "provisionalObservations": 1,
+      "allPositiveAbsence": true,
+      "signals": 0
+    },
+    "xcodeResolutionInvocations": 0,
+    "compilerInvocations": 0,
+    "tests": 0
+  },
+  "basisInstaller": {
+    "gitBlob": "fc238f8e2f161d3ec75a31012f6de837785edf42",
+    "bytes": 20684,
+    "sha256": "0dbaa3da8ed5b981c5994ce541382d00ab8f0c7b7cf2b9261c0eace85c108b1e"
+  },
+  "selectedInstaller": {
+    "gitBlob": "d5997a4d4476c1374471df4c7659db61db1c95e0",
+    "bytes": 20736,
+    "sha256": "a3d48015fe40ac67c3e375fbfdf0404cd77c83ae17fdb6e01f975d5c868b4463"
+  },
+  "oneSourceChange": "Add only /Scripts/ProductSplit/extension_inventory.py to original BOOTSTRAP_PATTERNS. All 22 original installer functions are byte-exact; source_patterns retains this same tuple for final source selection.",
+  "localPythonImportClosure": [
+    {
+      "path": "Scripts/SDK/generate_manifest.py",
+      "gitBlob": "da1ce8c5a32f6aeeb8d0c30e4e6f9cffb36598dc",
+      "bytes": 18385,
+      "sha256": "6f63564559c7bffd0fab033110b7cf4d760643f6bc544d5ff0de0bbde2b24089",
+      "admittedBy": "/Scripts/SDK/",
+      "importsLocal": [
+        "Scripts/CI/IntegrationValidation/project_graph.py"
+      ]
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/project_graph.py",
+      "gitBlob": "b55c8ad18015700b6b866657938219c67203ba49",
+      "bytes": 25273,
+      "sha256": "b55b15a969fb438d32f78db491e65ea51d755019d3f2d563e61e1cffe9f9afbd",
+      "admittedBy": "/Scripts/CI/IntegrationValidation/project_graph.py",
+      "importsLocal": [
+        "Scripts/ProductSplit/extension_inventory.py"
+      ]
+    },
+    {
+      "path": "Scripts/ProductSplit/extension_inventory.py",
+      "gitBlob": "c9d999f03373778da87bf19f28df5ca5428f2426",
+      "bytes": 4263,
+      "sha256": "969011d17099fada7c7010528579ec8b3a256b8c7bb25fcfd609789e800068a8",
+      "admittedBy": "/Scripts/ProductSplit/extension_inventory.py",
+      "importsLocal": [],
+      "standardLibraryOnly": [
+        "dataclasses"
+      ],
+      "newlySelectedExistingBody": true
+    }
+  ],
+  "standardLibraryImports": [
+    "argparse",
+    "collections",
+    "concurrent.futures",
+    "hashlib",
+    "json",
+    "os",
+    "subprocess",
+    "sys",
+    "pathlib",
+    "re",
+    "dataclasses"
+  ],
+  "localImportsTransitiveAndClosed": true,
+  "generatorDataInputs": [
+    {
+      "bytes": 273246,
+      "gitBlob": "de6159221fd2e31ee2fc28ebd1a6759ad40bf222",
+      "gitMode": "100644",
+      "relativePath": "AI_HLY.xcodeproj/project.pbxproj",
+      "sha256": "ba987645de052511ff4ad04678b5f89daaf34c553e7da6754b2fa8948be30485",
+      "admittedBy": "/AI_HLY.xcodeproj/project.pbxproj"
+    },
+    {
+      "bytes": 10518,
+      "gitBlob": "d6ba25194dd3bb6b0f07c997f5fa275f467b7dc3",
+      "gitMode": "100644",
+      "relativePath": "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "sha256": "56d19a4b8c677831fb91e1f8155a68e411b42fd4807ad618d6f169569e1bb5a4",
+      "admittedBy": "/AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+    },
+    {
+      "bytes": 3056,
+      "gitBlob": "fcf99a97a6fab9fa5885c44521e950da37467405",
+      "gitMode": "100644",
+      "relativePath": "Packages/HanlinAgentSDK/Package.swift",
+      "sha256": "16becff5f9e626f171d21f0277684c249c773f3169334fc9a63a37876c44a36e",
+      "admittedBy": "/Packages/*/Package.swift"
+    },
+    {
+      "bytes": 3120,
+      "gitBlob": "ff5b710bca4d92dc87ac623abeff0a7847e7d4b5",
+      "gitMode": "100644",
+      "relativePath": "Packages/HanlinAppExtensionsSDK/Package.swift",
+      "sha256": "55a32b484dfecced9c96546063ce5f207c186add846fbc47711b2fb93d77cd86",
+      "admittedBy": "/Packages/*/Package.swift"
+    },
+    {
+      "bytes": 7065,
+      "gitBlob": "11b9706348662cef5cb091a1545a6dbb466b54f3",
+      "gitMode": "100644",
+      "relativePath": "Packages/HanlinExpoNativeAPI/Package.swift",
+      "sha256": "c5fd18fa28a1842be0351053d978cc55b752546dc798c663f0dedabfdbefc28c",
+      "admittedBy": "/Packages/*/Package.swift"
+    },
+    {
+      "bytes": 10403,
+      "gitBlob": "1c9df26718e8430f70f337569f381da515032f49",
+      "gitMode": "100644",
+      "relativePath": "Packages/HanlinExpoRuntime/Package.swift",
+      "sha256": "b9613156b0b047e2afede71761043e1ccfe661f557fc232abc8bc207cca40490",
+      "admittedBy": "/Packages/*/Package.swift"
+    },
+    {
+      "bytes": 381,
+      "gitBlob": "05204c9073a8055af74e591fc1ecfa59f3e822af",
+      "gitMode": "100644",
+      "relativePath": "Packages/HanlinExpoWidgetSubset/Package.swift",
+      "sha256": "ed50b8b4f6ee4532ff3ed2af82d7994c7718e958387495280f9a939218323a41",
+      "admittedBy": "/Packages/*/Package.swift"
+    },
+    {
+      "bytes": 711,
+      "gitBlob": "927b2801029268b21f42b663452ee4a9f6f2876b",
+      "gitMode": "100644",
+      "relativePath": "Packages/HanlinMiniAppsBridge/Package.swift",
+      "sha256": "579cdb6febf974d7f463aee0cd6592cdf0cfd5a4c8e53840009ff170e52b6e2e",
+      "admittedBy": "/Packages/*/Package.swift"
+    },
+    {
+      "bytes": 1695,
+      "gitBlob": "8c8005bb9c821c4f99e9739755225c8717890629",
+      "gitMode": "100644",
+      "relativePath": "Packages/HanlinNativeScriptRuntime/Package.swift",
+      "sha256": "88a4926e884e6804246a7d077efed3837271886a9825585b1e561b4ce1576120",
+      "admittedBy": "/Packages/*/Package.swift"
+    },
+    {
+      "bytes": 865,
+      "gitBlob": "f386bbb65ce30d87148590515b3f089b9b72480c",
+      "gitMode": "100644",
+      "relativePath": "Packages/HanlinParityMiniApp/Package.swift",
+      "sha256": "66025f0b1fb7db7db9b8a24426319b651858f3454295780ee807edd335cec90b",
+      "admittedBy": "/Packages/*/Package.swift"
+    },
+    {
+      "bytes": 10823,
+      "gitBlob": "2d4e529c825939fbc302539852da52cdf7cbbaf9",
+      "gitMode": "100644",
+      "relativePath": "Packages/HanlinPlatform/Package.swift",
+      "sha256": "78d7081d0e197c3e99746e5b3e476b41280fc5b32110035fab31a3e949cb4dab",
+      "admittedBy": "/Packages/*/Package.swift"
+    },
+    {
+      "bytes": 4224,
+      "gitBlob": "5ffbfce138f20bb6e36165bcbd531698dc5d10df",
+      "gitMode": "100644",
+      "relativePath": "Packages/HanlinPresentationSDK/Package.swift",
+      "sha256": "9818af894546664fb020888a94db8a4a64427c1f8232ec7ddc9ab29ebc3a5269",
+      "admittedBy": "/Packages/*/Package.swift"
+    },
+    {
+      "bytes": 1161,
+      "gitBlob": "7370c6ac9985a9d742f3480ba625e1bc357114a1",
+      "gitMode": "100644",
+      "relativePath": "Packages/HanlinProductSplit/Package.swift",
+      "sha256": "31234398119e82e9895391040f281e9c9895c2cc73f962c12f1b37489e7f5e3a",
+      "admittedBy": "/Packages/*/Package.swift"
+    },
+    {
+      "bytes": 624,
+      "gitBlob": "6a990d95667d48623345b71c2d264ce134cb565f",
+      "gitMode": "100644",
+      "relativePath": "Packages/HanlinQuickJS/Package.swift",
+      "sha256": "3b3e64732c71724b027fd28236f635073d02a3c208cbd9060fafaf802a47480e",
+      "admittedBy": "/Packages/*/Package.swift"
+    },
+    {
+      "bytes": 794,
+      "gitBlob": "a5f480efe99f6391169adc2143d37d15d02ae3ee",
+      "gitMode": "100644",
+      "relativePath": "Packages/HanlinSefariaMiniApp/Package.swift",
+      "sha256": "7ac94c46688313d32e03c2ffa3bb74c1f1dc00fc8b0b8b7322ae1286b918d50c",
+      "admittedBy": "/Packages/*/Package.swift"
+    },
+    {
+      "bytes": 662,
+      "gitBlob": "3d27a293e5864b3f13cb9b4d21503433a19bf5d7",
+      "gitMode": "100644",
+      "relativePath": "Packages/HanlinSkillFormat/Package.swift",
+      "sha256": "3878f654329884843943a463a901537c45f894b198a4bc9b9b9169410dc66741",
+      "admittedBy": "/Packages/*/Package.swift"
+    },
+    {
+      "bytes": 812,
+      "gitBlob": "daea340da811a55e1562077f0da7be130a09b231",
+      "gitMode": "100644",
+      "relativePath": "Packages/HanlinTextStudioMiniApp/Package.swift",
+      "sha256": "d2049eb9401b85c9ab1734a369b818f930db964aee7ce7bb7bf865ec21af291d",
+      "admittedBy": "/Packages/*/Package.swift"
+    },
+    {
+      "bytes": 1506,
+      "gitBlob": "c262121dacf608f03b3d5ba9d7fa88536ecfbacc",
+      "gitMode": "100644",
+      "relativePath": "Packages/HanlinWidgetSDK/Package.swift",
+      "sha256": "ea0aeb0cadad902be8499b6626e29c72d8928069a70fc16ac260f1b02d16a564",
+      "admittedBy": "/Packages/*/Package.swift"
+    },
+    {
+      "bytes": 806,
+      "gitBlob": "4fccbd0f6bc6bd8b799f9753eaf9338246c68fe1",
+      "gitMode": "100644",
+      "relativePath": "Packages/HanlinWikipediaMiniApp/Package.swift",
+      "sha256": "01b8cc014f8a5e853b644947fd6684df56b65b37feb08ef23f410fb56c902d8e",
+      "admittedBy": "/Packages/*/Package.swift"
+    },
+    {
+      "bytes": 2350,
+      "gitBlob": "892476c3903394cc69a26d7c2e088cd5757a8125",
+      "gitMode": "100644",
+      "relativePath": "Packages/IOSSystemLite/Package.swift",
+      "sha256": "06c6721c4b59328ba4f78997c9a8b23330357db12d3a619207dc1bac8cb76bab",
+      "admittedBy": "/Packages/*/Package.swift"
+    },
+    {
+      "bytes": 654,
+      "gitBlob": "87c22b244c378b1ad2583875f1e86a9ba7ad2412",
+      "gitMode": "100644",
+      "relativePath": "Packages/TorahLibraryKit/Package.swift",
+      "sha256": "4423074f870fe146b8914dc275db77aedef4cc1b6c0b856dfad844b65c3a21d6",
+      "admittedBy": "/Packages/*/Package.swift"
+    },
+    {
+      "bytes": 4433,
+      "gitBlob": "87589990def603bac243ae040787d5ec088e4c94",
+      "gitMode": "100644",
+      "relativePath": "Scripts/SDK/application_products.json",
+      "sha256": "75d508598ad67dbde717c31f88c96a0d53d9429796f4d2c5fe57321f322203ac",
+      "admittedBy": "/Scripts/SDK/"
+    }
+  ],
+  "actualFull52Reference": {
+    "sourceMap": {
+      "bytes": 2902340,
+      "sha256": "97e081d28aacac917ade163be56dd0492528db69e890f55a72ded6a15b05888e",
+      "gitBlob": "519a31ad00f6fc0b79aef01004f5e023e15510bc",
+      "commit": "2819de8802adb6a658c2f9289fcb2c423bddee6f",
+      "rootTree": "81e9d8f4a0950744a70eb2ff2be2b913a615fc0d"
+    },
+    "receipt": {
+      "gitBlob": "3b075dfbcc184b7323b9022f6d38583fe2c2c415",
+      "bytes": 962464,
+      "sha256": "7f539d049c5736e5862e4e7e3957e50709abec75d484c6283891e93412a94ab6"
+    },
+    "outputs": {
+      "Package": "52d5d0de543b0f8dac916587d98e8f2f8ee5f819",
+      "metadata": "0d526b78a57827fc74997368fb9aa65d34ec239d"
+    }
+  },
+  "manifestReadReview": {
+    "currentSDK": "d07c467bd4f7fc18c81ab1a6ac543f3fc1e36830",
+    "fullPrimaryBodies": [
+      {
+        "path": "Packages/HanlinAgentSDK/Package.swift",
+        "bytes": 3056,
+        "gitBlob": "fcf99a97a6fab9fa5885c44521e950da37467405",
+        "sha256": "16becff5f9e626f171d21f0277684c249c773f3169334fc9a63a37876c44a36e",
+        "sourceMapWholeEqual": true,
+        "ioCandidates": []
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Package.swift",
+        "bytes": 3120,
+        "gitBlob": "ff5b710bca4d92dc87ac623abeff0a7847e7d4b5",
+        "sha256": "55a32b484dfecced9c96546063ce5f207c186add846fbc47711b2fb93d77cd86",
+        "sourceMapWholeEqual": true,
+        "ioCandidates": []
+      },
+      {
+        "path": "Packages/HanlinExpoNativeAPI/Package.swift",
+        "bytes": 7065,
+        "gitBlob": "11b9706348662cef5cb091a1545a6dbb466b54f3",
+        "sha256": "c5fd18fa28a1842be0351053d978cc55b752546dc798c663f0dedabfdbefc28c",
+        "sourceMapWholeEqual": true,
+        "ioCandidates": [
+          {
+            "line": 5,
+            "text": "let packageRoot = Context.packageDirectory"
+          },
+          {
+            "line": 40,
+            "text": "            publicHeadersPath: \"include\","
+          },
+          {
+            "line": 87,
+            "text": "            publicHeadersPath: \"include\","
+          }
+        ]
+      },
+      {
+        "path": "Packages/HanlinExpoRuntime/Package.swift",
+        "bytes": 10403,
+        "gitBlob": "1c9df26718e8430f70f337569f381da515032f49",
+        "sha256": "b9613156b0b047e2afede71761043e1ccfe661f557fc232abc8bc207cca40490",
+        "sourceMapWholeEqual": true,
+        "ioCandidates": [
+          {
+            "line": 5,
+            "text": "let packageRoot = Context.packageDirectory"
+          }
+        ]
+      },
+      {
+        "path": "Packages/HanlinExpoWidgetSubset/Package.swift",
+        "bytes": 381,
+        "gitBlob": "05204c9073a8055af74e591fc1ecfa59f3e822af",
+        "sha256": "ed50b8b4f6ee4532ff3ed2af82d7994c7718e958387495280f9a939218323a41",
+        "sourceMapWholeEqual": true,
+        "ioCandidates": []
+      },
+      {
+        "path": "Packages/HanlinMiniAppsBridge/Package.swift",
+        "bytes": 711,
+        "gitBlob": "927b2801029268b21f42b663452ee4a9f6f2876b",
+        "sha256": "579cdb6febf974d7f463aee0cd6592cdf0cfd5a4c8e53840009ff170e52b6e2e",
+        "sourceMapWholeEqual": true,
+        "ioCandidates": []
+      },
+      {
+        "path": "Packages/HanlinNativeScriptRuntime/Package.swift",
+        "bytes": 1695,
+        "gitBlob": "8c8005bb9c821c4f99e9739755225c8717890629",
+        "sha256": "88a4926e884e6804246a7d077efed3837271886a9825585b1e561b4ce1576120",
+        "sourceMapWholeEqual": true,
+        "ioCandidates": [
+          {
+            "line": 30,
+            "text": "            publicHeadersPath: \"include\","
+          }
+        ]
+      },
+      {
+        "path": "Packages/HanlinParityMiniApp/Package.swift",
+        "bytes": 865,
+        "gitBlob": "f386bbb65ce30d87148590515b3f089b9b72480c",
+        "sha256": "66025f0b1fb7db7db9b8a24426319b651858f3454295780ee807edd335cec90b",
+        "sourceMapWholeEqual": true,
+        "ioCandidates": []
+      },
+      {
+        "path": "Packages/HanlinPlatform/Package.swift",
+        "bytes": 10823,
+        "gitBlob": "2d4e529c825939fbc302539852da52cdf7cbbaf9",
+        "sha256": "78d7081d0e197c3e99746e5b3e476b41280fc5b32110035fab31a3e949cb4dab",
+        "sourceMapWholeEqual": true,
+        "ioCandidates": []
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Package.swift",
+        "bytes": 4224,
+        "gitBlob": "5ffbfce138f20bb6e36165bcbd531698dc5d10df",
+        "sha256": "9818af894546664fb020888a94db8a4a64427c1f8232ec7ddc9ab29ebc3a5269",
+        "sourceMapWholeEqual": true,
+        "ioCandidates": []
+      },
+      {
+        "path": "Packages/HanlinProductSplit/Package.swift",
+        "bytes": 1161,
+        "gitBlob": "7370c6ac9985a9d742f3480ba625e1bc357114a1",
+        "sha256": "31234398119e82e9895391040f281e9c9895c2cc73f962c12f1b37489e7f5e3a",
+        "sourceMapWholeEqual": true,
+        "ioCandidates": []
+      },
+      {
+        "path": "Packages/HanlinQuickJS/Package.swift",
+        "bytes": 624,
+        "gitBlob": "6a990d95667d48623345b71c2d264ce134cb565f",
+        "sha256": "3b3e64732c71724b027fd28236f635073d02a3c208cbd9060fafaf802a47480e",
+        "sourceMapWholeEqual": true,
+        "ioCandidates": [
+          {
+            "line": 18,
+            "text": "            publicHeadersPath: \"include\","
+          }
+        ]
+      },
+      {
+        "path": "Packages/HanlinSefariaMiniApp/Package.swift",
+        "bytes": 794,
+        "gitBlob": "a5f480efe99f6391169adc2143d37d15d02ae3ee",
+        "sha256": "7ac94c46688313d32e03c2ffa3bb74c1f1dc00fc8b0b8b7322ae1286b918d50c",
+        "sourceMapWholeEqual": true,
+        "ioCandidates": []
+      },
+      {
+        "path": "Packages/HanlinSkillFormat/Package.swift",
+        "bytes": 662,
+        "gitBlob": "3d27a293e5864b3f13cb9b4d21503433a19bf5d7",
+        "sha256": "3878f654329884843943a463a901537c45f894b198a4bc9b9b9169410dc66741",
+        "sourceMapWholeEqual": true,
+        "ioCandidates": []
+      },
+      {
+        "path": "Packages/HanlinTextStudioMiniApp/Package.swift",
+        "bytes": 812,
+        "gitBlob": "daea340da811a55e1562077f0da7be130a09b231",
+        "sha256": "d2049eb9401b85c9ab1734a369b818f930db964aee7ce7bb7bf865ec21af291d",
+        "sourceMapWholeEqual": true,
+        "ioCandidates": []
+      },
+      {
+        "path": "Packages/HanlinWidgetSDK/Package.swift",
+        "bytes": 1506,
+        "gitBlob": "c262121dacf608f03b3d5ba9d7fa88536ecfbacc",
+        "sha256": "ea0aeb0cadad902be8499b6626e29c72d8928069a70fc16ac260f1b02d16a564",
+        "sourceMapWholeEqual": true,
+        "ioCandidates": []
+      },
+      {
+        "path": "Packages/HanlinWikipediaMiniApp/Package.swift",
+        "bytes": 806,
+        "gitBlob": "4fccbd0f6bc6bd8b799f9753eaf9338246c68fe1",
+        "sha256": "01b8cc014f8a5e853b644947fd6684df56b65b37feb08ef23f410fb56c902d8e",
+        "sourceMapWholeEqual": true,
+        "ioCandidates": []
+      },
+      {
+        "path": "Packages/IOSSystemLite/Package.swift",
+        "bytes": 2350,
+        "gitBlob": "892476c3903394cc69a26d7c2e088cd5757a8125",
+        "sha256": "06c6721c4b59328ba4f78997c9a8b23330357db12d3a619207dc1bac8cb76bab",
+        "sourceMapWholeEqual": true,
+        "ioCandidates": [
+          {
+            "line": 18,
+            "text": "            publicHeadersPath: \"include\""
+          }
+        ]
+      },
+      {
+        "path": "Packages/TorahLibraryKit/Package.swift",
+        "bytes": 654,
+        "gitBlob": "87c22b244c378b1ad2583875f1e86a9ba7ad2412",
+        "sha256": "4423074f870fe146b8914dc275db77aedef4cc1b6c0b856dfad844b65c3a21d6",
+        "sourceMapWholeEqual": true,
+        "ioCandidates": []
+      },
+      {
+        "path": "Scripts/SDK/application_products.json",
+        "bytes": 4433,
+        "gitBlob": "87589990def603bac243ae040787d5ec088e4c94",
+        "sha256": "75d508598ad67dbde717c31f88c96a0d53d9429796f4d2c5fe57321f322203ac",
+        "sourceMapWholeEqual": true,
+        "ioCandidates": []
+      }
+    ],
+    "all20RawEqualToActualH6Map": true,
+    "packages19": true,
+    "filesystemDependentManifestCodeFound": false,
+    "contextPackageDirectoryPreserved": true
+  },
+  "generationSequence": [
+    {
+      "stage": "original first selected profile",
+      "inputs": "All19 package manifests, original project/lock/application_products; generator/project_graph/extension_inventory import closure. Existing sparse bootstrap intentionally excludes AI_HLY until selected_source_paths is derived.",
+      "outputStatus": "Genuine future generator only; no authored selected output."
+    },
+    {
+      "stage": "original sparse source materialization",
+      "inputs": "selected_source_paths returns AI_HLY for the explicit HanlinApplication target, plus its original selected SDK/native paths; source_patterns uses the same corrected bootstrap tuple.",
+      "outputStatus": "Actual source and resources must be materialized and qualified."
+    },
+    {
+      "stage": "original second selected profile",
+      "inputs": "Original generate_profile runs again after whole AI_HLY materialization; source enumeration/resource globs remain unchanged.",
+      "expectedApplicationSourceCount": 533,
+      "expectationIsDerivedNotAcceptance": true
+    }
+  ],
+  "generatorEnumeration": {
+    "source": "AI_HLY/**/*.swift except basename AI_HLY.swift",
+    "resources": [
+      "AI_HLY/RuntimeHostResources.zip (literal target resource; installed by original native handler)",
+      "AI_HLY/Resource/*.json",
+      "AI_HLY/Downstream/AgentSkills/Analysis/Resources/*",
+      "AI_HLY/Downstream/RuntimeCore/Python/Resources/**/*",
+      "AI_HLY/Downstream/RuntimeCore/Resources/RuntimeManifest.json",
+      "AI_HLY/Downstream/RuntimeCore/Resources/RuntimeLinkDependencyNotices.txt",
+      "AI_HLY/Downstream/AgentDiagnostics/HanlinDiagnosticsBuildProvenance.json"
+    ],
+    "originalMissingOptionalResourcePredicatesPreserved": true,
+    "allAppSourcesMaterializedByOriginalAI_HLYDirectorySelector": true
+  },
+  "generatorUnchanged": true,
+  "generatedOutputsNotModified": true,
+  "nativeCatalogUnchanged": true,
+  "packageManifestsUnchanged": true,
+  "products13Unchanged": true,
+  "resourceAndOwnershipControlsUnchanged": true,
+  "nextBindings": {
+    "SDKRevision": "Root must publish the one-file installer successor and supply its real commit; no invented SHA.",
+    "sourceContract": "Only revision and bootstrap.Scripts/SDK/install.py whole identity must follow.",
+    "resolutionInputs": "sdkSourceCommit, sourceContract and normalGeneration source compatibility identity must follow; original full52 receipt/output remain literal.",
+    "request": "Exact input hash and SDK/source contract followers plus one Root window; Root dispatch only.",
+    "fullApplicationAdmission": "Strict graph remains inactive pending actual selected13/resolution."
+  },
+  "diagnosticRefusalsRetained": [
+    "One initial file lookup mistakenly used IntegrationValidation/extension_inventory.py and returned 404. The module's actual sys.path points to Scripts/ProductSplit; exact positive primary body followed. No source/runtime was changed by lookup."
+  ],
+  "runtimeAcceptance": false,
+  "selected13InstallationAcceptance": false,
+  "actualGraphAcceptance": false
+}

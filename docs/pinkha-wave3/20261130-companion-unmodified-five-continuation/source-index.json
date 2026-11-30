@@ -1,0 +1,209 @@
+{
+  "schema": "hanlin-companion-continuation-source-index-v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "publicationBase": "4f1be30b4ee52e1d7836eea87464cf082382a4bf",
+  "publicationBaseTree": "f687db1e43d11a1fcdbff7a527b7c4ee0e8f30cf",
+  "ready": false,
+  "entries": [
+    {
+      "path": "Scripts/ProductSplit/sdk_mini_composition.py",
+      "mode": "100644",
+      "status": "M",
+      "after": {
+        "bytes": 153793,
+        "sha256": "5dc7384dc945ef8cb3d2d775c9acf349abe5fb566ba0a55bf82aba2151c76ab9",
+        "gitBlob": "d815e555ed2dab84581fae80c7b5a2c500663f1b"
+      },
+      "before": {
+        "bytes": 148062,
+        "sha256": "29f5ba695d55594f8af8e36c4b67ae309af3d7f2168e2bfc6ec6ab32ab3b760c",
+        "gitBlob": "345c88dbbe52d5655d9f165c34b5ab458b956b4d"
+      },
+      "sourceFile": "after/controller.py"
+    },
+    {
+      "path": "Scripts/Runtime/current_preparation_reuse.py",
+      "mode": "100644",
+      "status": "M",
+      "after": {
+        "bytes": 75092,
+        "sha256": "3b406035769274323ef994a91672ce965a52467520150fc2bfe4bfe080167758",
+        "gitBlob": "73a5c66576aa0e9b51a69e708b8c00c830464522"
+      },
+      "before": {
+        "bytes": 73198,
+        "sha256": "b03c6279122efe2ea31968dbee4e84f446a0b3c967b10a99f201b3e0f79f2386",
+        "gitBlob": "b2dae74212c8e0e6d5970afee166dcf1b920edcb"
+      },
+      "sourceFile": "after/helper.py"
+    },
+    {
+      "path": "Scripts/ProductSplit/sdk_mini_composition_inputs.json",
+      "mode": "100644",
+      "status": "M",
+      "after": {
+        "bytes": 1506899,
+        "sha256": "3657312492b99b116dcda3c596bd3d0f41a328da6b563781eaeec9f54aaf4c78",
+        "gitBlob": "031b435cd6c09070aab8a2d86bc8768795bc4733"
+      },
+      "before": {
+        "bytes": 1473280,
+        "sha256": "15b65b5a2394a6f871121c3e5d87b278bc5369e83793eb65fb404e3c2ee71719",
+        "gitBlob": "c12d720103449bb5335e746a6f1a2f8029bd8c03"
+      },
+      "sourceFile": "after/spec.json"
+    },
+    {
+      "path": ".github/workflows/validate-app-split.yml",
+      "mode": "100644",
+      "status": "M",
+      "after": {
+        "bytes": 83420,
+        "sha256": "016a11e1b88d39315d25444067ff2894e5b85d778a8f5fa5cbe338d297cc00ed",
+        "gitBlob": "d7b47ad86279a36ba68fcb0a97492f44c49b9ddd"
+      },
+      "before": {
+        "bytes": 83416,
+        "sha256": "b18409a84de47df13a56598e6a440c9066ebb36b24cb594e5730baf1ba36103d",
+        "gitBlob": "0d6e029505e4ae046e330ecb40512cc9f1719555"
+      },
+      "sourceFile": "after/workflow.yml"
+    },
+    {
+      "path": "Scripts/Runtime/lifetime_unmodified_reuse.py",
+      "mode": "100644",
+      "status": "A",
+      "after": {
+        "bytes": 22859,
+        "sha256": "ee9bf340684fff239faee4802160a9d2363c699b40b5534c519d5ce9ab71ee4d",
+        "gitBlob": "361b0f5caf289226248332a438096500d02d33c8"
+      },
+      "before": null,
+      "sourceFile": "after/lifetime_reuse.py"
+    },
+    {
+      "path": "Scripts/ProductSplit/query_isolation_route_observed.py",
+      "mode": "100644",
+      "status": "A",
+      "after": {
+        "bytes": 71616,
+        "sha256": "84298faf2ed9e0846c9b035e5e7432b48b8e87f188407cb02fa01e686999d6e9",
+        "gitBlob": "6916e1acc279338482a2366bc2d180cdd5f8d8c1"
+      },
+      "before": null,
+      "sourceFile": "after/observed_owner.py"
+    },
+    {
+      "path": "Scripts/ProductSplit/LifetimeDiagnostic/darwin_owned_processes.py",
+      "mode": "100644",
+      "status": "A",
+      "after": {
+        "bytes": 31012,
+        "sha256": "e8a62df954b35390ae2aa7923280e9d9c8d8667c4e48f7649cb5d89147bcc7e2",
+        "gitBlob": "28abb17f585261d6f3a46c894ed588755e4d0d8f"
+      },
+      "before": null,
+      "sourceFile": "after/monitor.py"
+    }
+  ],
+  "evidence": {
+    "wholeInverse": {
+      "file": "whole-source-inverse.json",
+      "bytes": 75789,
+      "sha256": "b12fc2771ca1f88a7059a70037fd01c891a2bf307d9448eb7ee036aead4aa3dd",
+      "gitBlob": "7b3881693fcfb4c417e5ed97665c04990745ed7e"
+    },
+    "sourceQualification": {
+      "file": "source-qualification.json",
+      "bytes": 14777,
+      "sha256": "bfd3b387a7a3ce6f4c3205814371fce43bcad498e1bdf63ccf0eaf7384c03a3d",
+      "gitBlob": "b2b27db4a0e7fe48b1c077ea0075d187500e2cea"
+    },
+    "executionPlan": {
+      "file": "execution-plan.json",
+      "bytes": 4359,
+      "sha256": "d4d5471a43c088d6454654b922329c92396b21377f3a4845fef8647d57b1b6ff",
+      "gitBlob": "b6647c2ba0ffac53753e8778bc0b0bc3d22d9caa"
+    },
+    "focusedSourceDiff": {
+      "file": "source.diff",
+      "bytes": 30279,
+      "sha256": "1ba062169054a2e9266e7c8e2885531be6313fdeccf678f299cd7ab207c2d513",
+      "gitBlob": "241882b15986d6637956de5750ea585488d67163"
+    },
+    "derivation": {
+      "file": "../derive.py",
+      "bytes": 23694,
+      "sha256": "ddc9f0f24d43f37cc61e9ce690c3ad29c3a4c9403756d001c8003c0a642f347b",
+      "gitBlob": "a68798f76656641a309bf2f4bf8e6f173aa3fddb"
+    },
+    "verifier": {
+      "file": "../seal.py",
+      "bytes": 20435,
+      "sha256": "7766b299cfa928cbbc7d134aa4e90f007dd2e222271031310262753f5bb08b85",
+      "gitBlob": "4d7c758d13cecff57930bb367d7115f20c855369"
+    },
+    "pureRegressionSource": {
+      "file": "../test_reuse_boundaries.py",
+      "bytes": 12575,
+      "sha256": "ecb9c2ff5097dc73cfa21202908c61ef61b339521265c75332bbfff503be8545",
+      "gitBlob": "d0af4041eba3b55b2f266a2ad096277eac8e7f3f"
+    },
+    "priorFivePureRegressionSource": {
+      "file": "../draft1-diagnostic/test_reuse_boundaries.py",
+      "bytes": 8262,
+      "sha256": "70b27e26b4d4c8cdc98a929d76b3e1c464623d221a1e8d9a1c9a9c69f40b6f2e",
+      "gitBlob": "4d95ca2d2887f94f492e6c3e80641a4d4c69e1c4"
+    },
+    "priorDraftController": {
+      "file": "../draft1-diagnostic/controller.py",
+      "bytes": 153713,
+      "sha256": "5b5edce521a4ff056bf51693578665181aabe69db4f40cb6a56114ce899f9233",
+      "gitBlob": "4e29eefa714e1c202c7fb7ea8a7e4b2a9150ead9"
+    },
+    "sequentialSourceOperations": {
+      "file": "../source-operations.json",
+      "bytes": 21053,
+      "sha256": "2fce93216ddcc89a6c2ced4283d449fa1743c68c8a530c8622fdb11d6bc19fd4",
+      "gitBlob": "b3737103d83da6413f4ffdd2839c0ed4801fa2bb"
+    },
+    "primarySourceReadbacks": {
+      "file": "../primary-source-readbacks.json",
+      "bytes": 1783,
+      "sha256": "6d724fb2b1903f1ff639107587b83aaddb1428739ccf1e6c1c01ef3209f6915b",
+      "gitBlob": "432faacdcf9a1a4fbfbb29cdfe7d78553bbb2deb"
+    },
+    "originalFivePureLog": {
+      "file": "../pure-validation1/original.log",
+      "bytes": 992,
+      "sha256": "9b6580a77c3d23b1bdc6db7e7e2d2025ce2266381bbba522c92f44774394ab76",
+      "gitBlob": "0f5fe02e60564cdea613f0810712fecd03efebdb"
+    },
+    "currentAncestryPureLog": {
+      "file": "../pure-validation2/original.log",
+      "bytes": 295,
+      "sha256": "d1e1a5436a378d1a7ea446457627b3e4e10539fb85ab4cbf01ab6c5747dd9256",
+      "gitBlob": "08d24dfc6e11ed3cbac357c4fff21f341a5bd34e"
+    },
+    "currentAncestryReceipt": {
+      "file": "../pure-validation2/receipt.json",
+      "bytes": 813,
+      "sha256": "a6f4ae172aa13e5471cd73a6c3a93334dccc8a54b7782cb9f112c2ac568ddc04",
+      "gitBlob": "5be321cf77f6c5805210b579cf2bbbe76c8401f8"
+    },
+    "currentAncestrySourceBefore": {
+      "file": "../pure-validation2/source-before.json",
+      "bytes": 1067,
+      "sha256": "0c9ac17d223a63928f1122428d1e4c09a0fa7722cb1f93aa5bcd30609f114ae2",
+      "gitBlob": "8c5a4d1561a6185d43fd0c787241b2a44409f48f"
+    },
+    "currentAncestrySourceAfter": {
+      "file": "../pure-validation2/source-after.json",
+      "bytes": 1067,
+      "sha256": "0c9ac17d223a63928f1122428d1e4c09a0fa7722cb1f93aa5bcd30609f114ae2",
+      "gitBlob": "8c5a4d1561a6185d43fd0c787241b2a44409f48f"
+    }
+  },
+  "runtime": "NOT_RUN",
+  "currentProductReferences": null
+}

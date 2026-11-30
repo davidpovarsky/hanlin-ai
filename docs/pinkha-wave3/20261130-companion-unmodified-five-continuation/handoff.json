@@ -1,0 +1,71 @@
+{
+  "schema": "hanlin-companion-continuation-handoff-v1",
+  "status": "FROZEN_SOURCE_REVIEW_READY",
+  "repository": "davidpovarsky/hanlin-ai",
+  "baseCommit": "4f1be30b4ee52e1d7836eea87464cf082382a4bf",
+  "baseTree": "f687db1e43d11a1fcdbff7a527b7c4ee0e8f30cf",
+  "changedSourcePaths": 7,
+  "modified": 4,
+  "added": 3,
+  "sourceIndex": {
+    "file": "source-index.json",
+    "bytes": 7732,
+    "sha256": "38ecb7790d8d5e1d6a87e04a8429a95d3286653207d15c7555b2f813fce414fd",
+    "gitBlob": "495a4710fcd67c2928c8d9b789b34e6c2849ce02"
+  },
+  "wholeInverse": {
+    "file": "whole-source-inverse.json",
+    "bytes": 75789,
+    "sha256": "b12fc2771ca1f88a7059a70037fd01c891a2bf307d9448eb7ee036aead4aa3dd",
+    "gitBlob": "7b3881693fcfb4c417e5ed97665c04990745ed7e"
+  },
+  "qualification": {
+    "file": "source-qualification.json",
+    "bytes": 14777,
+    "sha256": "bfd3b387a7a3ce6f4c3205814371fce43bcad498e1bdf63ccf0eaf7384c03a3d",
+    "gitBlob": "b2b27db4a0e7fe48b1c077ea0075d187500e2cea"
+  },
+  "executionPlan": {
+    "file": "execution-plan.json",
+    "bytes": 4359,
+    "sha256": "d4d5471a43c088d6454654b922329c92396b21377f3a4845fef8647d57b1b6ff",
+    "gitBlob": "b6647c2ba0ffac53753e8778bc0b0bc3d22d9caa"
+  },
+  "newSourceAcceptance": "Five pure boundary methods passed once; four unchanged definitions retained, one expanded ancestry case passed separately after the draft-only historical-census correction. No Swift/runtime acceptance rerun.",
+  "genuineUnmodifiedFive": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "runID": "46390710577",
+    "runAttempt": "1",
+    "jobID": 141752172744,
+    "sourceCommit": "003c212adb384a3211ad338496f73df00cd4de2f",
+    "sourceTree": "fcf54080599fff226fe0523a1688064f94505205",
+    "sourceParent": "4f1be30b4ee52e1d7836eea87464cf082382a4bf",
+    "sourceParentTree": "f687db1e43d11a1fcdbff7a527b7c4ee0e8f30cf",
+    "status": "PASS_UNMODIFIED_FIVE_METHODS"
+  },
+  "sourceEvidenceBranch": "cfbcd86b17968078541d5902ab8f717f3b60f9db",
+  "sourceEligibility": "Exact direct4f child and whole384 exercised Platform inputs/sixpins/runtime; no H6 source or application-v1 relabeling.",
+  "consumerSchemaChange": {
+    "focusedStatus": "REUSED_VERIFIED_UNMODIFIED_FIVE_PASS",
+    "completeSDKAdditionalFields": [
+      "focusedAcceptanceOrigin",
+      "originalFocusedResolvedLock",
+      "focusedTestsExecutedHere",
+      "focusedResolverExecutedHere"
+    ],
+    "focusedTestsExecutedHere": 0,
+    "focusedResolverExecutedHere": false,
+    "original1024PlusFixtureAndPhysicalLockChecksPreserved": true
+  },
+  "rootOnly": [
+    "Final source commit/ref and ready activation",
+    "One workflow dispatch and original result custody"
+  ],
+  "notRun": [
+    "Current physical restoration",
+    "Current full Xcode resolver",
+    "Original paired3",
+    "Genuine companion build/export"
+  ],
+  "sourceAndEvidenceFilesDoNotAssertCurrentProducts": true
+}

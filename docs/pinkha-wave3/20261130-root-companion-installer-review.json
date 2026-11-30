@@ -1,0 +1,242 @@
+{
+  "schema": "pinkha-root-companion-and-installer-primary-source-review-v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "evidenceParent": "cfbcd86b17968078541d5902ab8f717f3b60f9db",
+  "operationalSourceNotChangedByEvidenceCommit": true,
+  "companion": {
+    "source": "39a9301028d07a2fcc5f9d9d496d482501e985c3",
+    "tree": "afceb1e338de5d6d79254fe3641c034d5a6a36d5",
+    "parent": "4f1be30b4ee52e1d7836eea87464cf082382a4bf",
+    "exactChanges": "4 modified and 3 added paths; no production-source replacement",
+    "wholeByteInverse": [
+      {
+        "path": "Scripts/ProductSplit/sdk_mini_composition.py",
+        "operations": 25,
+        "forward": true,
+        "reverse": true
+      },
+      {
+        "path": "Scripts/Runtime/current_preparation_reuse.py",
+        "operations": 10,
+        "forward": true,
+        "reverse": true
+      },
+      {
+        "path": ".github/workflows/validate-app-split.yml",
+        "operations": 6,
+        "forward": true,
+        "reverse": true
+      }
+    ],
+    "wholeJSONInverse": {
+      "path": "Scripts/ProductSplit/sdk_mini_composition_inputs.json",
+      "typedOperations": 18,
+      "wholeForward": true,
+      "wholeReverse": true,
+      "exactParentOrderingAndUTF8": true
+    },
+    "wholeJSONRoundtrip": {
+      "before": true,
+      "after": true
+    },
+    "activation": {
+      "onlyRawReplacement": "ready false to true",
+      "activeSpec": "bd26fdc9c3988201287f84cfe6629c3b7e626e49",
+      "proposalSpec": "031b435cd6c09070aab8a2d86bc8768795bc4733",
+      "fullTreeInverse": "f687db1e43d11a1fcdbff7a527b7c4ee0e8f30cf",
+      "primarySevenPathCompareAndRefReadback": true
+    },
+    "originalRunner": "cc704a7cee2302a15ef3b0b00824dddceec9fdf2",
+    "originalExporter": "16ee8dc8dcb6e2c43af6f50068276028bc158783",
+    "executionScope": "Original fresh native/source/host preparation, exact verified unmodified-five provenance, original full41 Xcode resolution, original paired three tests/build and companion export; aggregate failures remain literal",
+    "commandBudget": {
+      "directCommands": 72,
+      "originalCap": 80,
+      "ownerSeconds": 12480,
+      "workflowMinutes": 210
+    },
+    "pureEvidence": "Five original boundary methods PASS; original combined log lacks separate exit/PGID receipt. Current changed ancestry method has original exit0 source-unchanged receipt. These are Python boundary checks, not Swift/runtime acceptance.",
+    "runtimeAcceptance": false,
+    "dispatchAcceptance": false
+  },
+  "compatibility": {
+    "proof": "664373089cd693ddd1cdb871544235b565c55d57",
+    "status": "PASS_SOURCE_SCOPED_CROSS_APP_COMPATIBILITY",
+    "sourceSDK": "d07c467bd4f7fc18c81ab1a6ac543f3fc1e36830",
+    "wholePrimaryPayloads": 51,
+    "wholePrimaryBytes": 5852677,
+    "sourceClosure": {
+      "declaredTargets": 69,
+      "rootProducts": 38,
+      "appAndExtensions": 8,
+      "uniqueTrackedInputs": 2201
+    },
+    "rootJoins": {
+      "whole48PrimaryClassification": true,
+      "unique2201DeclaredRows": true,
+      "unchangedNativeInputCount": 16,
+      "eightPins": [
+        {
+          "id": "a2ui",
+          "revision": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079",
+          "exact": true
+        },
+        {
+          "id": "ios-spm",
+          "revision": "33605a91197dc86bd9f15fecaad6e897223caa8a",
+          "exact": true
+        },
+        {
+          "id": "opentelemetry-swift-core",
+          "revision": "c6fcee77cfc21ba400366f12475217c7b6e1d605",
+          "exact": true
+        },
+        {
+          "id": "swift-ai-sdk",
+          "revision": "abf0921c6e89e6521cc2b510ff11016b45a0ef08",
+          "exact": true
+        },
+        {
+          "id": "swcompression",
+          "revision": "c729f0baa49e91bafef3921fea663db2b75acc46",
+          "exact": true
+        },
+        {
+          "id": "swiftsoup",
+          "revision": "bba848db50462894e7fc0891d018dfecad4ef11e",
+          "exact": true
+        },
+        {
+          "id": "swiftyjson",
+          "revision": "b3dcd7dbd0d488e1a7077cb33b00f2083e382f07",
+          "exact": true
+        },
+        {
+          "id": "zipfoundation",
+          "revision": "02b6abe5f6eef7e3cbd5f247c5cc24e246efcfe0",
+          "exact": true
+        }
+      ],
+      "allOriginal1306CatalogEntriesEqual": true,
+      "addedCatalogEntries": [
+        "The selected model is disabled or unavailable.",
+        "The selected model provider is disabled.",
+        "The conversation does not belong to this application context."
+      ],
+      "whole51PayloadRead": true,
+      "actualProductAcceptance": false
+    },
+    "nativeAndPinJoins": {
+      "sourcePins16Exact": true,
+      "originalCompanionPins41Exact": true,
+      "boundaryRows": 18,
+      "relations": {
+        "WHOLE_IDENTICAL_SOURCE": 13,
+        "CONSUMED_CHATCORE_SCOPED_REMOTE_COMPATIBILITY": 4,
+        "CONSUMED_CATALOG_ALL_1306_ORIGINAL_KEYS_EXACT_THREE_ADDITIONS": 1
+      },
+      "fullApplicationResolutionStillRequired": true
+    },
+    "scopes": [
+      "Bridge schema1",
+      "Original authoring transfer",
+      "Unchanged NativeScript and ScriptWidget source interfaces",
+      "Original remote compact-provider configuration"
+    ],
+    "exclusions": [
+      "No compiled Swift ABI equality",
+      "No full Application graph acceptance",
+      "No local LLM, AgentSession or preset runtime credit",
+      "No whole1025 source equality",
+      "No physical installation inference from declared membership"
+    ],
+    "publicSwiftEnumAndDefaultArgumentChangeExplicit": true,
+    "actualBoundaryRows": {
+      "total": 18,
+      "pairedPhysicalRows": 16,
+      "authoringTransfer": "PRIMARY_SOURCE_ONLY_NO_PAIRED_PHYSICAL_ROW",
+      "apiKeys": "APPLICATION_ONLY_PUBLISHER_SOURCE"
+    },
+    "membership": "d99d8b0ca43a77e68db1cff338bfc774883c1fbd",
+    "actualRuntimeAcceptance": false,
+    "installerOnlySuccessor": {
+      "commit": "31e2b2e15ed7498cf9555235290abed8d5cb616f",
+      "proof": "77e9e45e7e0b09559f9ba3ff3a02806325086e8e",
+      "primaryCompare": "357f4bf7c803081220a06c83c47cd8fbed232268",
+      "wholeRootReadback": true,
+      "rootOwnCompareAndInverseAlsoPassed": true,
+      "original51Unchanged": true
+    }
+  },
+  "installer": {
+    "source": "31e2b2e15ed7498cf9555235290abed8d5cb616f",
+    "tree": "8676e2e6629a29be658ae6a2667eb297e41f8ffc",
+    "parent": "d07c467bd4f7fc18c81ab1a6ac543f3fc1e36830",
+    "path": "Scripts/SDK/install.py",
+    "originalGitMode": "100755",
+    "originalBlob": "fc238f8e2f161d3ec75a31012f6de837785edf42",
+    "afterBlob": "d5997a4d4476c1374471df4c7659db61db1c95e0",
+    "oneInsertion": "/Scripts/ProductSplit/extension_inventory.py",
+    "rootWholeInverse": {
+      "forward": true,
+      "reverse": true,
+      "before": {
+        "gitBlob": "fc238f8e2f161d3ec75a31012f6de837785edf42",
+        "bytes": 20684,
+        "sha256": "0dbaa3da8ed5b981c5994ce541382d00ab8f0c7b7cf2b9261c0eace85c108b1e"
+      },
+      "after": {
+        "gitBlob": "d5997a4d4476c1374471df4c7659db61db1c95e0",
+        "bytes": 20736,
+        "sha256": "a3d48015fe40ac67c3e375fbfdf0404cd77c83ae17fdb6e01f975d5c868b4463"
+      },
+      "operations": 1,
+      "beforeFunctionCount": 22,
+      "afterFunctionCount": 22,
+      "wholeOutsideSingleInsertionEqual": true
+    },
+    "fullTreeInverse": "4236363959c793bb3c3693d1495b5c3aa17c0eeb",
+    "primaryOneModifiedPathOneAddedLine": true,
+    "expectedHeadNonforceUpdateAndRefReadback": true,
+    "wholePrimaryPayloads": 37,
+    "wholePrimaryBytes": 578596,
+    "sourceClosure": "2ed40a2f970a5a2456f9704843db9214acc01cfd",
+    "actualFailure": {
+      "runID": 46406240729,
+      "source": "fdead73619633d1837f7c69bbc0f0130fd5650e0",
+      "status": "FAIL",
+      "literal": "ModuleNotFoundError: No module named 'extension_inventory'",
+      "installerExitCode": 1,
+      "xcodeResolutionInvocations": 0,
+      "compilerInvocations": 0,
+      "tests": 0
+    },
+    "all22FunctionsUnchanged": true,
+    "originalTwoStageGenerationPreserved": true,
+    "generatedManifestNativeCatalogCompiledSourcesUnchanged": true,
+    "notYetInstalledOrResolved": true,
+    "unpublishedObjectDiagnostics": "An initial object-only inverse rejected assumed mode100644; no commit or ref was published from that object. Primary current Scripts tree proved100755; corrected tree round-trips exactly."
+  },
+  "primaryPR22Review": {
+    "prHead": "cf0d26c7cb0df29f0f3e644e125dd6dd6d5172db",
+    "originalSnapshot": "006b0efa7b33b3b86848061e0ebdba0b9ab8d63f",
+    "identicalWholeTree": "122aa35603950127dcede32a9e372b66c1c0e9ad",
+    "originalSnapshotExactAncestorOfD07": true,
+    "publicationMergeItselfIsNotAncestor": true,
+    "scope": "Whole original snapshot is preserved by exact tree identity and original snapshot ancestry. Partial300 commit-file response was not treated as an exhaustive source census."
+  },
+  "actualProductAcceptance": false,
+  "normalEvidencePathsBeforeReview": 125,
+  "crossRepositoryEvidenceCopies": [
+    {
+      "path": "source/application-authored78-seed.json",
+      "gitBlob": "8b3d8481536f0267760ed8b3dfe609f0775aefa8",
+      "sourceRepository": "davidpovarsky/anytype-swift"
+    },
+    {
+      "path": "source/application-constraints.json",
+      "gitBlob": "37f4ef544314c6f36f591db55a9615910f3c9e18",
+      "sourceRepository": "davidpovarsky/anytype-swift"
+    }
+  ]
+}

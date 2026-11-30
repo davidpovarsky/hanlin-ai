@@ -1,0 +1,333 @@
+{
+  "schema": "hanlin-companion-source-qualification-v1",
+  "status": "PASS_SOURCE_AND_PURE_PREDICATES_ONLY",
+  "sourceInverse": {
+    "file": "whole-source-inverse.json",
+    "bytes": 75789,
+    "sha256": "b12fc2771ca1f88a7059a70037fd01c891a2bf307d9448eb7ee036aead4aa3dd",
+    "gitBlob": "7b3881693fcfb4c417e5ed97665c04990745ed7e"
+  },
+  "primarySourceReadbacks": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "rows": [
+      {
+        "name": "controller.py",
+        "gitBlob": "d815e555ed2dab84581fae80c7b5a2c500663f1b",
+        "bytes": 153793,
+        "sha256": "5dc7384dc945ef8cb3d2d775c9acf349abe5fb566ba0a55bf82aba2151c76ab9",
+        "wholePrimaryReadback": true
+      },
+      {
+        "name": "helper.py",
+        "gitBlob": "73a5c66576aa0e9b51a69e708b8c00c830464522",
+        "bytes": 75092,
+        "sha256": "3b406035769274323ef994a91672ce965a52467520150fc2bfe4bfe080167758",
+        "wholePrimaryReadback": true
+      },
+      {
+        "name": "spec.json",
+        "gitBlob": "031b435cd6c09070aab8a2d86bc8768795bc4733",
+        "bytes": 1506899,
+        "sha256": "3657312492b99b116dcda3c596bd3d0f41a328da6b563781eaeec9f54aaf4c78",
+        "wholePrimaryReadback": true
+      },
+      {
+        "name": "workflow.yml",
+        "gitBlob": "d7b47ad86279a36ba68fcb0a97492f44c49b9ddd",
+        "bytes": 83420,
+        "sha256": "016a11e1b88d39315d25444067ff2894e5b85d778a8f5fa5cbe338d297cc00ed",
+        "wholePrimaryReadback": true
+      },
+      {
+        "name": "lifetime_reuse.py",
+        "gitBlob": "361b0f5caf289226248332a438096500d02d33c8",
+        "bytes": 22859,
+        "sha256": "ee9bf340684fff239faee4802160a9d2363c699b40b5534c519d5ce9ab71ee4d",
+        "wholePrimaryReadback": true
+      },
+      {
+        "name": "observed_owner.py",
+        "gitBlob": "6916e1acc279338482a2366bc2d180cdd5f8d8c1",
+        "bytes": 71616,
+        "sha256": "84298faf2ed9e0846c9b035e5e7432b48b8e87f188407cb02fa01e686999d6e9",
+        "wholePrimaryReadback": true
+      },
+      {
+        "name": "monitor.py",
+        "gitBlob": "28abb17f585261d6f3a46c894ed588755e4d0d8f",
+        "bytes": 31012,
+        "sha256": "e8a62df954b35390ae2aa7923280e9d9c8d8667c4e48f7649cb5d89147bcc7e2",
+        "wholePrimaryReadback": true
+      }
+    ]
+  },
+  "sourceModes": {
+    "value": "100644",
+    "modifiedFourAuthority": "Root primary4f commit/tree and exact-four-row object-only identical-tree reconstruction; no ref change.",
+    "addedOwnerMonitorAuthority": "Exact003c published sources, whole primary readbacks; new helper intentionally100644."
+  },
+  "wholeDefinitions": {
+    "controller.py": {
+      "retainedWhole": [
+        "ProducerOwner",
+        "copy_original_file",
+        "copy_sdk_comparison_originals",
+        "current_inputs",
+        "donor_assets",
+        "file_identity",
+        "fixed_sources",
+        "foreground",
+        "fresh_current_host",
+        "generate_current_fixtures",
+        "lifetime",
+        "lifetime_results",
+        "metadata",
+        "original_route",
+        "prepare",
+        "prepare_current_runtime",
+        "prepare_donor_assets",
+        "preserve_generated_support",
+        "publish_current_native",
+        "require",
+        "reuse_current_host",
+        "reuse_host_guard_regressions",
+        "reuse_packaging_regressions",
+        "runtime_input_binding",
+        "scoped_original"
+      ],
+      "changed": [
+        "head_scope",
+        "load_inputs",
+        "main",
+        "paired",
+        "resolve_dependencies",
+        "restore_preparation"
+      ],
+      "added": [
+        "observed_owner",
+        "reuse_lifetime",
+        "run_observed"
+      ],
+      "retainedDefinitionSHA256": {
+        "ProducerOwner": "15100c49a70e34e4cf930227c11c98f26fe7e6647e4fdd440a86b8774c9bf6ed",
+        "copy_original_file": "eb27e19a0a5f4137431b9ce65cd6fd14166448c9354e46004e9887a67fe3461e",
+        "copy_sdk_comparison_originals": "545f609dab63bcfd11cccc0da589451613ab7db12d2f0a8907557a77991c4fe3",
+        "current_inputs": "6ea50d14a35a9406f773dec78bb5fb59874524040b02b7a25bd9605afff97802",
+        "donor_assets": "35dc925ab324222bda1c45d0eb98b6e6641b866dbe21ae0417d978d5591ae909",
+        "file_identity": "4a27c56e967eb3d3c31c5d5fcb9ca9592575ceebc417f713d12343adc8d5fdb0",
+        "fixed_sources": "66ac108e9bb89a125379e72bd48ec1363ffa8fc4ebaa5850ba81864fcaf21e8f",
+        "foreground": "a4c51f8fec56c485e9ce17b96032ebeb127135dd1ade952af241ded81b1fc0ad",
+        "fresh_current_host": "ee0ea87e281fadd1082b4389e537d0014d46561d6de2dadccecee4c5e412f12e",
+        "generate_current_fixtures": "65a82d5548b175a46dc79d84fc5609d5d661b599fc0ba4a7fd04732ff31a957e",
+        "lifetime": "4162454a51ecafbdea754a226174ea130e7c2da65a0d3d0c88e89e0b1ed155d8",
+        "lifetime_results": "02d30a4c700f9edcde46b822cf37542e903d81c825a5b11995217d94f7e1ed06",
+        "metadata": "02329c936a78ffa399321a8dfb6529263fa05b0289ba7dd367f7ab82cff8d286",
+        "original_route": "b42aa41193b83cb1e0710c40affc7998e346a7e31c4d702b48dd629df33c56ef",
+        "prepare": "d29bbaf4479708dd5188799689c1ff77dda1ab95a15bd039f304575a0784a240",
+        "prepare_current_runtime": "00c82921d125b26be020d3f89fcd662d1bcfe22e8ae4ed37ba22f8d2e6697e60",
+        "prepare_donor_assets": "ff6bcbb0c60cc33178c4956578c331956845ad8b959303eaf7fb59e4cb7076e7",
+        "preserve_generated_support": "747d71e328c85233e7083cc20d5c06141ae8c764c55e3bbb7224ff0a47211bfe",
+        "publish_current_native": "8fc339521414efb7c5d081e0a836528ee8677184ee423767084d142ee9867cbb",
+        "require": "fba5518dbbe127c5d736b6a2ef99ebbb28b24be84759bc3ce649d93a6815e637",
+        "reuse_current_host": "9277e78f3c37b5923e48acab43accab8841918cd7ad51cb96879f1e3258ede48",
+        "reuse_host_guard_regressions": "284350e4d9b08dbffe631c24661c55092d1ed0113052accd6c6e7652f30023a9",
+        "reuse_packaging_regressions": "812ec1934af50957117c6c719378a6dd13802babd32146413773603097fd61b1",
+        "runtime_input_binding": "8004511c797bcd8683eb1dbcef230a2a18333fd7d688ec41384c74792306b7cd",
+        "scoped_original": "99f14b9fb69b2c5a3d2083bf9c67fd52d5a1d9143a3517417ea1768c79a392dd"
+      }
+    },
+    "helper.py": {
+      "retainedWhole": [
+        "checked",
+        "closed",
+        "configuration",
+        "create",
+        "dump",
+        "exact_merged_swift_version",
+        "extract",
+        "fixture_source_selection",
+        "foreground_admission",
+        "four_regression_admission",
+        "host_admission",
+        "join_current_preparation_source",
+        "join_family_preparation_source",
+        "join_fixture_preparation_source",
+        "join_prepared_source",
+        "lineage_regression_admission",
+        "live",
+        "load_module",
+        "main",
+        "origin_root",
+        "original_json",
+        "original_path",
+        "physical",
+        "ref",
+        "require",
+        "require_system_compiler_metadata",
+        "retained_original",
+        "stable",
+        "system_compiler_identity",
+        "system_compiler_metadata",
+        "verify_originals",
+        "whole"
+      ],
+      "changed": [
+        "compare_census",
+        "paired_export_origin",
+        "verify"
+      ],
+      "added": [
+        "join_companion_preparation_source"
+      ],
+      "retainedDefinitionSHA256": {
+        "checked": "21a5b2d66bd49514eed39c706e4102a4c1f99d8546ad20212fc09934b0dc766b",
+        "closed": "f048dcfaabe931aac1039ca9ed94979038415de46f0129aff05cb991e1cecf30",
+        "configuration": "3eec25f7be23e2c86da0d9ace8fcef3a12a8e6268f79052cf2a87ff639657937",
+        "create": "79d69708fe5f72131fe4b9bfe90a823c05c99063bbee145754b245177ea6b916",
+        "dump": "2b37dcbca7ca4f3b75647c1bc0f9ff0d458ba31f0543203c7b19c1d5815bc866",
+        "exact_merged_swift_version": "2f967b7c6c36aec8fc7e203a17c06c7d3ae3a4410b821f639e3640c867840367",
+        "extract": "5935dba03e9263f909f66a7f138da54b9b9773dc41145871ce97d46fe1d2103e",
+        "fixture_source_selection": "3979063e271049b9a020ad95ee460d82b2290bdc41d824f8f05c53171c321006",
+        "foreground_admission": "cf08d05647d55b66dae4f44ae41aa3105396b2da01981d9635c588b2e21dc816",
+        "four_regression_admission": "8ffcf3610471ccd43cb10146b48d70a62a3fd613674b278d3d4b06b977469886",
+        "host_admission": "6ef603c143e7cb3799bc2ebdcb17e2a11dac3ae5777aaec5f21928590381a54d",
+        "join_current_preparation_source": "537b5ad32d0a7fa863c3f8832d8b1d68d57c9e8dfb0b70eba5e1cdea7a484375",
+        "join_family_preparation_source": "b63104a72b679ff3f8e90287e494a17685bafe45423dfa091ff0d386957fbcd3",
+        "join_fixture_preparation_source": "29309260464e1f47a58c4a8bdb37b58c59fcafe914724b93f3d5410b9da3c12f",
+        "join_prepared_source": "141f1cb21c0e38a7d3fce59c6b30e01dd4ab9b0406a5c8f63aaa58184a3d8279",
+        "lineage_regression_admission": "f0a611213398950b654467de5209e9e87139814f3534f806239abd8e15ade685",
+        "live": "e5b3a41fdc4ec2f247f8c83c01eb62cbb230a99d8e10e91e7079901785273e52",
+        "load_module": "cfda1788d1be1e4f719253837093a859d42f250c0ef8f22c3c9476b38ca82771",
+        "main": "160e4af1a4e8d7fa6c889f2bbe728d7b3b9795face3b70a5c30357af528e897a",
+        "origin_root": "788feec8d3c85f4962dc0a6cf91cac3fb33eb4ac0fb7eff56d5672387f0fc576",
+        "original_json": "98fb7dc23a381b42875d26434dc52d802517dd201c28a34b132476c4628d860d",
+        "original_path": "f9c831f03e009b1ec70413dd99b61f5f73f407d1e59032b670b9765e747bef09",
+        "physical": "8327c609dccc7d9c5e7f191dbdea5e94cb0ae2d90b308a476884ad49096219c4",
+        "ref": "a689162adcbf4dc59af5bce79b7fb8e1a716f385a97ad8ee645df90b707f24f1",
+        "require": "fba5518dbbe127c5d736b6a2ef99ebbb28b24be84759bc3ce649d93a6815e637",
+        "require_system_compiler_metadata": "88666babdb98b7ff90997dc77d699fcc360ad391325a0cccabf536b5af70b48f",
+        "retained_original": "d2b0ee60cd55469bb6732199e5dc78a420936452b0b53164896c73504a412b88",
+        "stable": "2264ade0a844fe80a09cf08ef8d7a75bc029b976206609f0b26c5f6aa2de4c9c",
+        "system_compiler_identity": "2654dabc2c531db8db40df4ed4d5efa683e1379ee19d3145b620e80e54db0a6b",
+        "system_compiler_metadata": "705e32418b842db43b787e5bd4ef41b30a31f3e470dbb95fc1fa81f231845b49",
+        "verify_originals": "d41d7edbab646066210f9012a8eff81f50932fd7b37ab2cd9ce7a6e195d7e803",
+        "whole": "0cfaa6c086a0d4157ec759940edce55aaee498a85119cd5b2c4993caa08c67d2"
+      }
+    }
+  },
+  "workflow": {
+    "unmodifiedBlocks": [
+      "miniapp-contracts",
+      "miniapp-lifecycle",
+      "miniapp-scriptwidget",
+      "miniapps",
+      "query-isolation",
+      "register-original-product",
+      "release-resource-audit",
+      "workflow_call",
+      "workflow_dispatch"
+    ],
+    "onlyChangedJob": "sdk-mini-composition",
+    "exactAncestryOperands": 32,
+    "maximumParentDepth": 14,
+    "checkoutDepth": 15
+  },
+  "unchanged": {
+    "sharedRows": 1025,
+    "outsideRows": 842,
+    "platformExercisedRows": 384,
+    "fixture": {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinScriptWidgetExecutionLifetimeTests.swift",
+      "mode": "100644",
+      "before": {
+        "bytes": 12993,
+        "sha256": "b8a58a5caafd2b8483cf55dd03f3f52cf50348373a853b7c032c620fb7d9b0a1",
+        "gitBlob": "01e3536981d83e709eda989526c5e39a3216d2dd"
+      },
+      "after": {
+        "bytes": 21870,
+        "sha256": "8a88b472aabaf0b7f29a024733f632a0a58497d2c4c6f82c44bea6ef0eb5037c",
+        "gitBlob": "7f0dfe0752bd86acb5286c75bcfd3df2cb2e2b06"
+      },
+      "previousSelected": {
+        "bytes": 21658,
+        "sha256": "3b7ed67db03e0bb94feeacef0a2e0cee7f54916ea16f7236495ca14c8f279954",
+        "gitBlob": "e9f4db13c30d165bd6d7dfe37e7ff4594586d9ff"
+      }
+    },
+    "lifetimeDeclarations": true,
+    "originalPairedRunner": {
+      "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+      "bytes": 123158,
+      "sha256": "d13dd6305374a9bfa585d5eaabdbee6ab48c64a4dee708d1b233a83b70dded95",
+      "gitBlob": "cc704a7cee2302a15ef3b0b00824dddceec9fdf2"
+    },
+    "originalExporter": {
+      "path": "Scripts/ProductSplit/export_cross_app_simulator.py",
+      "bytes": 10241,
+      "sha256": "d91b9ebc4aa273b7965d619c8f9245b837af3a49c821a89585698145e8835558",
+      "gitBlob": "16ee8dc8dcb6e2c43af6f50068276028bc158783",
+      "originalGitBlob": "49ae1abc04238d2e47448f1357fa49f748ed7fa6"
+    },
+    "originalOwner": {
+      "bytes": 70154,
+      "sha256": "2f0670a53e752dcc266e2b9cd961a35735f6531330a10a25eaa200ab60e11143",
+      "gitBlob": "1708c7e3116310ce46b2d2f20e66484f51bd19fa"
+    },
+    "resourceFloorsDeadlinesAndPerOwnerCap": true
+  },
+  "actualPureValidation": {
+    "originalFive": {
+      "log": {
+        "bytes": 992,
+        "sha256": "9b6580a77c3d23b1bdc6db7e7e2d2025ce2266381bbba522c92f44774394ab76",
+        "gitBlob": "0f5fe02e60564cdea613f0810712fecd03efebdb"
+      },
+      "tests": 5,
+      "elapsedFromOriginalLogSeconds": 0.419,
+      "separateExitOrPGIDReceiptRetained": false,
+      "currentUnchangedCases": [
+        "test_all_exercised_sources_reject_body_and_membership_drift",
+        "test_full_graph_keeps_exact_revisions_and_only_literal_url_pair",
+        "test_original_result_overlay_and_ownership_cannot_be_promoted",
+        "test_runtime_join_requires_whole_original_outputs_and_stable_tool"
+      ]
+    },
+    "oneChangedAncestryCase": {
+      "schema": "local-pure-companion-ancestry-check-v1",
+      "status": "PASS",
+      "argv": [
+        "python3",
+        "-B",
+        "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_continuation1/test_reuse_boundaries.py",
+        "UnmodifiedFiveReuseBoundaries.test_exact_direct_parent_and_nested_historical_generations_remain_required"
+      ],
+      "exitCode": 0,
+      "timeoutSeconds": 30,
+      "elapsedSeconds": 0.317002534866333,
+      "testsSelected": 1,
+      "sourceInputsUnchanged": true,
+      "swiftOrNativeInvocation": false,
+      "networkOrArtifactDownload": false,
+      "darwinProcessClosureClaimed": false,
+      "originalLog": {
+        "path": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_continuation1/pure-validation2/original.log",
+        "bytes": 295,
+        "sha256": "d1e1a5436a378d1a7ea446457627b3e4e10539fb85ab4cbf01ab6c5747dd9256"
+      }
+    },
+    "AST": {
+      "controller.py": 23772,
+      "helper.py": 12491,
+      "lifetime_reuse.py": 4035,
+      "observed_owner.py": 10966,
+      "monitor.py": 4735
+    },
+    "scope": "Linux pure admission functions against already-retained genuine originals; no Swift, native, Darwin process or product execution.",
+    "draftCorrection": "Original six-path historical comparison accidentally included three new controls; exact new-control exclusion and actual head_scope refusal case corrected before source publication."
+  },
+  "runtime": "NOT_RUN",
+  "companionProduct": "NOT_BUILT",
+  "paired3": "NOT_RUN",
+  "workflowDispatch": false
+}

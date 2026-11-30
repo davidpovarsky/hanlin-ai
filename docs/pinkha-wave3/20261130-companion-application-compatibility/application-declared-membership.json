@@ -1,0 +1,151 @@
+{
+  "schema": "hanlin-selected13-declared-compatibility-membership-v1",
+  "status": "PASS_STATIC_DECLARED_MEMBERSHIP_ONLY",
+  "compatibility": {
+    "bytes": 62855,
+    "sha256": "e01b115d9df21ef7f91d60635fbcb7ad455ec1bf65c7a15b268564a9b9e8ebd1",
+    "gitBlob": "664373089cd693ddd1cdb871544235b565c55d57"
+  },
+  "sdkCommit": "d07c467bd4f7fc18c81ab1a6ac543f3fc1e36830",
+  "fullGeneratedManifest": {
+    "bytes": 88986,
+    "sha256": "593b442379bd32c1c5efadcb2cfcfdf1d4e7cab889b3c038c1d1a6ecfa80597a",
+    "gitBlob": "52d5d0de543b0f8dac916587d98e8f2f8ee5f819"
+  },
+  "applicationSourceContract": {
+    "bytes": 4654,
+    "sha256": "ec23b9c96d03cc180f231bd4675a7f4ce54671ddffe34d5748edaf36bce3fb67",
+    "gitBlob": "5f3cbbc05652c761cc0fbda01b2b8e189aa21c59"
+  },
+  "products": [
+    "HanlinAgentActivityCore",
+    "HanlinAgentActivityUI",
+    "HanlinAgentCore",
+    "HanlinApplication",
+    "HanlinChatCore",
+    "HanlinChatUI",
+    "HanlinHostContracts",
+    "HanlinMiniAppsBridge",
+    "HanlinMiniAppsPicker",
+    "HanlinPersistenceAdapters",
+    "HanlinPlatformContracts",
+    "HanlinPresentationKit",
+    "HanlinScriptUI"
+  ],
+  "declaredTargetCount": 82,
+  "conditionPolicy": "Conservative declared dependency closure; no Swift manifest evaluation or platform-condition claim.",
+  "rows": {
+    "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppContracts.swift": {
+      "declaredTarget": "HanlinMiniAppsBridge",
+      "declaredSourcePath": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge",
+      "requiredActualEvidence": "SELECTED_INSTALLER_SOURCE_PATH_AND_TRACKED_SOURCE_JOIN_AND_PHYSICAL_INVENTORY",
+      "actualInstalled": null
+    },
+    "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppBridgeStore.swift": {
+      "declaredTarget": "HanlinMiniAppsBridge",
+      "declaredSourcePath": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge",
+      "requiredActualEvidence": "SELECTED_INSTALLER_SOURCE_PATH_AND_TRACKED_SOURCE_JOIN_AND_PHYSICAL_INVENTORY",
+      "actualInstalled": null
+    },
+    "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppPreferences.swift": {
+      "declaredTarget": "HanlinMiniAppsBridge",
+      "declaredSourcePath": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge",
+      "requiredActualEvidence": "SELECTED_INSTALLER_SOURCE_PATH_AND_TRACKED_SOURCE_JOIN_AND_PHYSICAL_INVENTORY",
+      "actualInstalled": null
+    },
+    "Packages/HanlinProductSplit/Sources/HanlinProductSplit/MiniAppAuthoringTransfer.swift": {
+      "declaredTarget": "HanlinProductSplit",
+      "declaredSourcePath": "Packages/HanlinProductSplit/Sources/HanlinProductSplit",
+      "requiredActualEvidence": "SELECTED_INSTALLER_SOURCE_PATH_AND_TRACKED_SOURCE_JOIN_AND_PHYSICAL_INVENTORY",
+      "actualInstalled": null
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinCompactAgentContracts.swift": {
+      "declaredTarget": "HanlinScriptExtensions",
+      "declaredSourcePath": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions",
+      "requiredActualEvidence": "SELECTED_INSTALLER_SOURCE_PATH_AND_TRACKED_SOURCE_JOIN_AND_PHYSICAL_INVENTORY",
+      "actualInstalled": null
+    },
+    "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift": {
+      "declaredTarget": "AI_Hanlin",
+      "declaredSourcePath": "AI_HLY",
+      "requiredActualEvidence": "SELECTED_INSTALLER_SOURCE_PATH_AND_TRACKED_SOURCE_JOIN_AND_PHYSICAL_INVENTORY",
+      "actualInstalled": null
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinScriptRuntimeContracts.swift": {
+      "declaredTarget": "HanlinScriptContracts",
+      "declaredSourcePath": "Packages/HanlinPlatform/Sources/HanlinScriptContracts",
+      "requiredActualEvidence": "SELECTED_INSTALLER_SOURCE_PATH_AND_TRACKED_SOURCE_JOIN_AND_PHYSICAL_INVENTORY",
+      "actualInstalled": null
+    },
+    "Packages/HanlinPlatform/Sources/HanlinExtensionContracts/HanlinExtensionHostConfiguration.swift": {
+      "declaredTarget": "HanlinExtensionContracts",
+      "declaredSourcePath": "Packages/HanlinPlatform/Sources/HanlinExtensionContracts",
+      "requiredActualEvidence": "SELECTED_INSTALLER_SOURCE_PATH_AND_TRACKED_SOURCE_JOIN_AND_PHYSICAL_INVENTORY",
+      "actualInstalled": null
+    },
+    "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatformAIIntegration.swift": {
+      "declaredTarget": "AI_Hanlin",
+      "declaredSourcePath": "AI_HLY",
+      "requiredActualEvidence": "SELECTED_INSTALLER_SOURCE_PATH_AND_TRACKED_SOURCE_JOIN_AND_PHYSICAL_INVENTORY",
+      "actualInstalled": null
+    },
+    "AI_HLY/Downstream/SDK/HanlinApplicationLifecycle.swift": {
+      "declaredTarget": "AI_Hanlin",
+      "declaredSourcePath": "AI_HLY",
+      "requiredActualEvidence": "SELECTED_INSTALLER_SOURCE_PATH_AND_TRACKED_SOURCE_JOIN_AND_PHYSICAL_INVENTORY",
+      "actualInstalled": null
+    },
+    "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift": {
+      "declaredTarget": "AI_Hanlin",
+      "declaredSourcePath": "AI_HLY",
+      "requiredActualEvidence": "SELECTED_INSTALLER_SOURCE_PATH_AND_TRACKED_SOURCE_JOIN_AND_PHYSICAL_INVENTORY",
+      "actualInstalled": null
+    },
+    "AI_HLY/Model/APIKeys.swift": {
+      "declaredTarget": "AI_Hanlin",
+      "declaredSourcePath": "AI_HLY",
+      "requiredActualEvidence": "SELECTED_INSTALLER_SOURCE_PATH_AND_TRACKED_SOURCE_JOIN_AND_PHYSICAL_INVENTORY",
+      "actualInstalled": null
+    },
+    "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatEngine.swift": {
+      "declaredTarget": "HanlinChatCore",
+      "declaredSourcePath": "Packages/HanlinPlatform/Sources/HanlinChatCore",
+      "requiredActualEvidence": "SELECTED_INSTALLER_SOURCE_PATH_AND_TRACKED_SOURCE_JOIN_AND_PHYSICAL_INVENTORY",
+      "actualInstalled": null
+    },
+    "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKAgentEngine.swift": {
+      "declaredTarget": "HanlinChatCore",
+      "declaredSourcePath": "Packages/HanlinPlatform/Sources/HanlinChatCore",
+      "requiredActualEvidence": "SELECTED_INSTALLER_SOURCE_PATH_AND_TRACKED_SOURCE_JOIN_AND_PHYSICAL_INVENTORY",
+      "actualInstalled": null
+    },
+    "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKModels.swift": {
+      "declaredTarget": "HanlinChatCore",
+      "declaredSourcePath": "Packages/HanlinPlatform/Sources/HanlinChatCore",
+      "requiredActualEvidence": "SELECTED_INSTALLER_SOURCE_PATH_AND_TRACKED_SOURCE_JOIN_AND_PHYSICAL_INVENTORY",
+      "actualInstalled": null
+    },
+    "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKProviderFactory.swift": {
+      "declaredTarget": "HanlinChatCore",
+      "declaredSourcePath": "Packages/HanlinPlatform/Sources/HanlinChatCore",
+      "requiredActualEvidence": "SELECTED_INSTALLER_SOURCE_PATH_AND_TRACKED_SOURCE_JOIN_AND_PHYSICAL_INVENTORY",
+      "actualInstalled": null
+    },
+    "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatRequestBuilder.swift": {
+      "declaredTarget": "HanlinChatCore",
+      "declaredSourcePath": "Packages/HanlinPlatform/Sources/HanlinChatCore",
+      "requiredActualEvidence": "SELECTED_INSTALLER_SOURCE_PATH_AND_TRACKED_SOURCE_JOIN_AND_PHYSICAL_INVENTORY",
+      "actualInstalled": null
+    },
+    "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings": {
+      "declaredTarget": "HanlinLocalization",
+      "declaredSourcePath": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization",
+      "requiredActualEvidence": "SELECTED_INSTALLER_SOURCE_PATH_AND_TRACKED_SOURCE_JOIN_AND_PHYSICAL_INVENTORY",
+      "actualInstalled": null
+    }
+  },
+  "actualInstallation": null,
+  "actualCompilation": null,
+  "noPhysicalMembershipInference": true,
+  "scope": "All 18 named Application rows belong to explicitly selected target source paths. Actual installer membership and whole physical rows remain mandatory. Companion source-only roles are unchanged."
+}
