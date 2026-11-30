@@ -5604,7 +5604,9 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
                                     "Cleanup must still belong to this exact foreground challenge.")
                         let button = mini.buttons.matching(identifier: "activity-lifecycle-end-" + slot.lowercased())
                         try require(button.count == 1, "Cleanup must have one actual own-slot End control.")
-                        try reveal(button.element, in: mini, message: "The actual own-slot cleanup control is not visible.")
+                        let viewports = mini.scrollViews.containing(.button, identifier: "activity-lifecycle-end-" + slot.lowercased())
+                        try require(viewports.count == 1, "The exact own-slot cleanup control must belong to one actual scroll view.")
+                        try revealActivityLifecycleCleanup(button.element, in: viewports.element)
                         endRequested.insert(slot) // Never retry an uncertain actual end.
                         try tap(button.element, "End only this case's observed actual activity.")
                         cleanup.append(["slot": slot, "activityID": ownedIDs[slot]!,
@@ -5768,12 +5770,126 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         capture(mini, "activity-lifecycle-installed")
     }
 
+    private func revealActivityLifecycleCleanup(_ control: XCUIElement, in viewport: XCUIElement) throws {
+        for _ in 0..<6 {
+            let targetExists = control.exists
+            if targetExists && control.isHittable { break }
+            var targetIsWhollyAboveViewport = false
+            var boundedVerticalOffset: CGFloat?
+            if targetExists {
+                let targetFrame = control.frame
+                let viewportFrame = viewport.frame
+                let targetIsFinite = [targetFrame.minX, targetFrame.minY,
+                    targetFrame.maxX, targetFrame.maxY,
+                    targetFrame.width, targetFrame.height].allSatisfy { $0.isFinite }
+                let viewportIsFinite = [viewportFrame.minX, viewportFrame.minY,
+                    viewportFrame.maxX, viewportFrame.maxY,
+                    viewportFrame.width, viewportFrame.height].allSatisfy { $0.isFinite }
+                let framesAreUsable = targetIsFinite && viewportIsFinite &&
+                    targetFrame.width > 0 && targetFrame.height > 0 &&
+                    viewportFrame.width > 0 && viewportFrame.height > 0
+                targetIsWhollyAboveViewport = framesAreUsable &&
+                    targetFrame.maxY <= viewportFrame.minY
+                if framesAreUsable {
+                    let targetOffset = targetFrame.midY - viewportFrame.midY
+                    let maximumOffset = viewportFrame.height / 2
+                    if targetOffset.isFinite && maximumOffset.isFinite &&
+                        maximumOffset > 0 && targetOffset != 0 {
+                        boundedVerticalOffset = min(max(targetOffset, -maximumOffset), maximumOffset)
+                    }
+                }
+            }
+            if let offset = boundedVerticalOffset {
+                let center = viewport.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+                let start = center.withOffset(CGVector(dx: 0, dy: offset / 2))
+                let end = center.withOffset(CGVector(dx: 0, dy: -offset / 2))
+                start.press(forDuration: 0.1, thenDragTo: end)
+            } else if targetIsWhollyAboveViewport {
+                viewport.swipeDown()
+            } else {
+                viewport.swipeUp()
+            }
+        }
+        try require(control.exists && control.isHittable, "The actual own-slot cleanup control is not visible.")
+    }
+
     private func activityLifecycleOperation(_ operation: String, ordinal: Int,
         phase: String = "activity-lifecycle-operation") throws -> [String: Any] {
         mini.activate()
         let query = mini.buttons.matching(identifier: "activity-lifecycle-" + operation)
         try require(wait(12) { query.count == 1 }, "The exact original lifecycle control is absent or ambiguous.")
-        try reveal(query.element, in: mini, message: "The actual lifecycle control is not visible.")
+        let viewports = mini.scrollViews.containing(.button, identifier: "activity-lifecycle-" + operation)
+        try require(viewports.count == 1, "The exact original lifecycle control must belong to one actual scroll view.")
+        do {
+            let control = query.element
+            let viewport = viewports.element
+            for _ in 0..<6 {
+                let targetExists = control.exists
+                if targetExists && control.isHittable { break }
+                var targetIsWhollyAboveViewport = false
+                var boundedVerticalOffset: CGFloat?
+                if targetExists {
+                    let targetFrame = control.frame
+                    let viewportFrame = viewport.frame
+                    let targetIsFinite = [targetFrame.minX, targetFrame.minY,
+                        targetFrame.maxX, targetFrame.maxY,
+                        targetFrame.width, targetFrame.height].allSatisfy { $0.isFinite }
+                    let viewportIsFinite = [viewportFrame.minX, viewportFrame.minY,
+                        viewportFrame.maxX, viewportFrame.maxY,
+                        viewportFrame.width, viewportFrame.height].allSatisfy { $0.isFinite }
+                    let framesAreUsable = targetIsFinite && viewportIsFinite &&
+                        targetFrame.width > 0 && targetFrame.height > 0 &&
+                        viewportFrame.width > 0 && viewportFrame.height > 0
+                    targetIsWhollyAboveViewport = framesAreUsable &&
+                        targetFrame.maxY <= viewportFrame.minY
+                    if framesAreUsable {
+                        let targetOffset = targetFrame.midY - viewportFrame.midY
+                        let maximumOffset = viewportFrame.height / 2
+                        if targetOffset.isFinite && maximumOffset.isFinite &&
+                            maximumOffset > 0 && targetOffset != 0 {
+                            boundedVerticalOffset = min(max(targetOffset, -maximumOffset), maximumOffset)
+                        }
+                    }
+                }
+                if let offset = boundedVerticalOffset {
+                    let center = viewport.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+                    let start = center.withOffset(CGVector(dx: 0, dy: offset / 2))
+                    let end = center.withOffset(CGVector(dx: 0, dy: -offset / 2))
+                    start.press(forDuration: 0.1, thenDragTo: end)
+                } else if targetIsWhollyAboveViewport {
+                    viewport.swipeDown()
+                } else {
+                    viewport.swipeUp()
+                }
+            }
+            try require(control.exists && control.isHittable, "The actual lifecycle control is not visible.")
+        } catch {
+            let requested = Date()
+            let label = "activity-lifecycle-visibility-failure-" + String(ordinal)
+            var observation: [String: Any] = [
+                "operation": operation,
+                "ordinal": ordinal,
+                "targetIdentifier": "activity-lifecycle-" + operation,
+                "attachmentLabel": label,
+                "captureRequestedAt": widgetStateTimestamp(),
+                "captureRequestedUptime": ProcessInfo.processInfo.systemUptime,
+                "remainingOriginalCaseSecondsAtRequest": max(0, deadline.timeIntervalSince(requested))
+            ]
+            if requested < deadline {
+                observation["status"] = "CAPTURE_REQUESTED"
+                record["lifecycleVisibilityFailure"] = observation
+                let text = capture(mini, label)
+                observation["status"] = "CAPTURE_CALL_RETURNED"
+                observation["captureReturnedAt"] = widgetStateTimestamp()
+                observation["captureReturnedUptime"] = ProcessInfo.processInfo.systemUptime
+                observation["captureReturnedBeforeOriginalDeadline"] = Date() < deadline
+                observation["textReturned"] = text != nil
+            } else {
+                observation["status"] = "SKIPPED_ORIGINAL_CASE_DEADLINE"
+            }
+            record["lifecycleVisibilityFailure"] = observation
+            throw error
+        }
         let began = widgetStateTimestamp()
         let beganUptime = ProcessInfo.processInfo.systemUptime
         try tap(query.element, "Invoke only the original authored " + operation + " control.")

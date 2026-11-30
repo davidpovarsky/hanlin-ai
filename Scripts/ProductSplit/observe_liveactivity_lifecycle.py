@@ -561,10 +561,32 @@ def presentation(row, request, index, after):
     return copy.deepcopy(row)
 
 
+def retained_system_application_pid(ax):
+    """Bind an application AX capture to the exact SpringBoard query and PID."""
+    message = "The actual AX attachment is not the system application"
+    require(isinstance(ax, str), message)
+    lines = ax.splitlines()
+    header = re.fullmatch(r"Attributes: Application, 0x[0-9A-Fa-f]+, pid: ([1-9][0-9]*), label: .*",
+                          lines[0] if lines else "")
+    paths = [i for i, line in enumerate(lines) if line == "Path to element:"]
+    queries = [i for i, line in enumerate(lines) if line == "Query chain:"]
+    require(header is not None and len(paths) == len(queries) == 1
+            and paths[0] + 2 == queries[0], message)
+    root = re.fullmatch(r"→Application, 0x[0-9A-Fa-f]+, pid: ([1-9][0-9]*), label: .*",
+                        lines[paths[0] + 1].strip())
+    query = [line.strip() for line in lines[queries[0] + 1:]]
+    require(len(query) == 4 and query[0] == "→Find: Application 'com.apple.springboard'"
+            and query[1] == "Output: {" and query[3] == "}", message)
+    output = re.fullmatch(r"Application, 0x[0-9A-Fa-f]+, pid: ([1-9][0-9]*), label: .*", query[2])
+    require(root is not None and output is not None
+            and header.group(1) == root.group(1) == output.group(1), message)
+    return int(header.group(1))
+
+
 def retain_presentation(directory, target, row, request):
     retained = widget.retain_ui_artifacts(directory, target, row["attachmentLabel"])
     ax = (target / (row["attachmentLabel"] + "-accessibility.txt")).read_text()
-    require("Application" in ax and "SpringBoard" in ax, "The actual AX attachment is not the system application")
+    retained_system_application_pid(ax)
     for text in row["elements"]:
         require(text in ax, "A claimed real region is missing from the retained actual AX tree")
     for slot in row["forbiddenSlots"]:
@@ -605,6 +627,14 @@ def observe_case(args, request, directory, evidence, seen):
                 "The actual presentation index is invalid")
     case = seen.get(run_id)
     if case is not None:
+        if phase == "activity-lifecycle-prepared":
+            require(equal(identity, case["identity"]) and str(directory) == case["directory"]
+                    and equal(request, case["preparedRequest"])
+                    and equal(case["operations"], [request["operation"]])
+                    and equal(case["actions"], ["prepare"])
+                    and equal(case["presentations"], []) and case["finished"] is False,
+                    "The initial admitted preparation request changed or was replayed after progress")
+            return
         require(equal(identity, case["identity"]) and str(directory) == case["directory"]
                 and request.get("attemptID") == case["inputs"]["value"]["attemptID"]
                 and request.get("sourceSHA") == case["inputs"]["value"]["sourceSHA"],
@@ -638,6 +668,7 @@ def observe_case(args, request, directory, evidence, seen):
         target.mkdir(exist_ok=False)
         artifacts = widget.retain_ui_artifacts(directory, target, "activity-lifecycle-prepared")
         case = {"kind": "liveActivityLifecycle", "identity": identity, "directory": str(directory),
+                "preparedRequest": copy.deepcopy(request),
                 "inputs": inputs, "roots": roots, "package": package, "process": process,
                 "owner": owner, "journal": journal, "journalDocument": document,
                 "operations": [copy.deepcopy(request["operation"])], "actions": ["prepare"],
