@@ -162,6 +162,208 @@ def current_xcode_identity(repository):
     }
 
 
+class _GitContextWaitObservation:
+    """Scalar facts about the original communicate call; never a process runner."""
+
+    DIFF = ["git", "diff", "--binary", "--no-ext-diff", "--no-textconv", "HEAD", "--", "."]
+
+    def __init__(self):
+        self.status = "unavailable_method_code"
+        self.comm_code = None
+        self.io_code = None
+        self.select_code = None
+        self.selector_identity = None
+        self.pending = None
+        self.select_calls = 0
+        self.select_returns = 0
+        self.select_unwinds_or_unknown = 0
+        self.first_start = None
+        self.last_end = None
+        self.first_timeout = None
+        self.last_timeout = None
+        self.last_ready_count = None
+        self.last_stdout_chunks = None
+        self.select_total_ns = 0
+        self.count_saturated = False
+        self.resource = None
+        self.cpu_before = None
+        self.cpu_after = None
+        self.cpu_status = "unavailable"
+        try:
+            code_type = type(_GitContextWaitObservation.observe.__code__)
+            comm = getattr(getattr(subprocess.Popen, "_communicate", None), "__code__", None)
+            selector = getattr(subprocess, "_PopenSelector", None)
+            select_code = getattr(getattr(selector, "select", None), "__code__", None)
+            io_code = getattr(getattr(subprocess, "_communicate_io_posix", None), "__code__", None)
+            if type(comm) is not code_type or type(select_code) is not code_type:
+                return
+            if io_code is not None and type(io_code) is not code_type:
+                return
+            codes = [comm, select_code] + ([io_code] if io_code is not None else [])
+            if len(set(codes)) != len(codes):
+                return
+            self.comm_code, self.select_code, self.io_code = comm, select_code, io_code
+            self.status = "ready"
+            try:
+                import resource
+                self.resource = resource
+                self.cpu_before = self._cpu()
+                self.cpu_status = "before_observed"
+            except Exception:
+                self.resource = None
+                self.cpu_status = "unavailable_setup"
+        except Exception:
+            self.status = "unavailable_setup"
+
+    @staticmethod
+    def _ns():
+        value = time.monotonic_ns()
+        return value if type(value) is int and 0 <= value < (1 << 64) else None
+
+    @staticmethod
+    def _number(value):
+        if type(value) not in (int, float) or not -1e100 < value < 1e100:
+            return None
+        return format(value, ".17g")
+
+    def _cpu(self):
+        # Aggregate waited children, never a per-PID rusage claim.
+        result = {}
+        for label, who in (("self", self.resource.RUSAGE_SELF),
+                           ("waited_children", self.resource.RUSAGE_CHILDREN)):
+            usage = self.resource.getrusage(who)
+            user, system = self._number(usage.ru_utime), self._number(usage.ru_stime)
+            if user is None or system is None or usage.ru_utime < 0 or usage.ru_stime < 0:
+                raise ValueError("unavailable CPU scalar")
+            result[label] = {"user_seconds": user, "system_seconds": system}
+        return result
+
+    def _owned_caller(self, frame, owner_identity):
+        caller = frame.f_back
+        if caller is None:
+            return None
+        if caller.f_code is self.io_code:
+            caller = caller.f_back
+        if caller is None or caller.f_code is not self.comm_code:
+            return None
+        local = caller.f_locals
+        process = local.get("self")
+        if id(process) != owner_identity:
+            return None
+        return caller
+
+    def observe(self, frame, event, arg, owner_identity):
+        if self.status not in ("ready", "observed") or owner_identity is None:
+            return
+        if frame.f_code is not self.select_code or event not in ("call", "return"):
+            return
+        try:
+            comm = self._owned_caller(frame, owner_identity)
+            if comm is None:
+                return
+            immediate = frame.f_back.f_locals
+            local = frame.f_locals
+            selector = local.get("self")
+            if immediate.get("selector") is not selector:
+                return
+            identity = id(selector)
+            if self.selector_identity is not None and identity != self.selector_identity:
+                self.status = "unavailable_multiple_selectors"
+                return
+            self.selector_identity = identity
+            self.status = "observed"
+            if event == "call":
+                if self.pending is not None:
+                    self.status = "unavailable_nested_select"
+                    return
+                self.select_calls = min(8192, self.select_calls + 1)
+                self.count_saturated |= self.select_calls == 8192
+                now = self._ns()
+                value = local.get("timeout")
+                timeout = (None if "timeout" not in local else
+                           "none" if value is None else self._number(value))
+                self.pending = now
+                if self.first_start is None:
+                    self.first_start, self.first_timeout = now, timeout
+                self.last_timeout = timeout
+            else:
+                now = self._ns()
+                if self.pending is None:
+                    self.status = "unavailable_unpaired_return"
+                    return
+                self.last_end = now
+                if now is not None and now >= self.pending:
+                    total = self.select_total_ns + now - self.pending
+                    self.select_total_ns = min((1 << 64) - 1, total)
+                    self.count_saturated |= total >= (1 << 64)
+                else:
+                    self.status = "unavailable_clock"
+                self.pending = None
+                if type(arg) is list:
+                    self.select_returns = min(8192, self.select_returns + 1)
+                    self.last_ready_count = min((1 << 31) - 1, len(arg))
+                    self.count_saturated |= len(arg) >= (1 << 31)
+                else:
+                    self.select_unwinds_or_unknown = min(8192, self.select_unwinds_or_unknown + 1)
+                    self.last_ready_count = None
+                stdout = comm.f_locals.get("stdout")
+                self.last_stdout_chunks = (min((1 << 31) - 1, len(stdout))
+                                           if type(stdout) is list else None)
+        except Exception:
+            self.status = "unavailable_callback"
+        # No frame, selector, output buffer or process object is retained.
+
+    def finish(self):
+        try:
+            if self.resource is not None:
+                self.cpu_after = self._cpu()
+                self.cpu_status = "before_after_observed"
+                if any(float(self.cpu_after[scope][field]) < float(self.cpu_before[scope][field])
+                       for scope in ("self", "waited_children")
+                       for field in ("user_seconds", "system_seconds")):
+                    self.cpu_status = "unavailable_nonmonotonic_delta"
+        except Exception:
+            self.cpu_status = "unavailable_finish"
+
+    def emit_timeout(self, parent_status, callbacks_processed):
+        try:
+            record = {
+                "event": "current_unit_git_context_wait_observation",
+                "status": self.status,
+                "parent_phase_status": parent_status,
+                "shared_callback_limit": 8192,
+                "shared_callbacks_processed": callbacks_processed,
+                "select_calls": self.select_calls,
+                "select_list_returns": self.select_returns,
+                "select_unwinds_or_unknown": self.select_unwinds_or_unknown,
+                "first_start_monotonic_ns": str(self.first_start) if self.first_start is not None else None,
+                "last_end_monotonic_ns": str(self.last_end) if self.last_end is not None else None,
+                "observed_select_total_ns": str(self.select_total_ns),
+                "pending_select_at_finish": self.pending is not None,
+                "first_requested_timeout_seconds": self.first_timeout,
+                "last_requested_timeout_seconds": self.last_timeout,
+                "last_ready_count": self.last_ready_count,
+                "last_stdout_chunk_count": self.last_stdout_chunks,
+                "count_saturated": self.count_saturated,
+                "cpu_status": self.cpu_status,
+                "cpu_before": self.cpu_before,
+                "cpu_after": self.cpu_after,
+                "cpu_scope": "self_and_all_terminated_waited_children_not_pid_specific",
+                "record_limit_bytes": 2048,
+            }
+            line = json.dumps(record, sort_keys=True, separators=(",", ":"))
+            size = len(line.encode("utf-8")) + 1
+            if size > 2048:
+                line = json.dumps({"event": "current_unit_git_context_wait_observation",
+                                   "status": "omitted_record_byte_limit",
+                                   "observed_record_bytes": size,
+                                   "record_limit_bytes": 2048},
+                                  sort_keys=True, separators=(",", ":"))
+            print(line, file=sys.stderr)
+        except Exception:
+            pass
+
+
 class _GitContextPhaseObservation:
     """Best-effort Python phase facts; never a replacement process runner."""
 
@@ -182,6 +384,7 @@ class _GitContextPhaseObservation:
         self.tail = []
         self.begin = self._clock()
         self.end = None
+        self.wait_observer = None
 
     @staticmethod
     def _clock():
@@ -204,6 +407,12 @@ class _GitContextPhaseObservation:
                     self.codes.clear()
                     return
                 self.codes[code] = name
+            if (type(self.arguments) is list
+                    and self.arguments == _GitContextWaitObservation.DIFF):
+                try:
+                    self.wait_observer = _GitContextWaitObservation()
+                except Exception:
+                    pass
             self.status = "collecting"
             self.active = True
             self.install_attempted = True
@@ -247,6 +456,8 @@ class _GitContextPhaseObservation:
                 return
             if event not in ("call", "return"):
                 return
+            if self.wait_observer is not None:
+                self.wait_observer.observe(frame, event, arg, self.owner_identity)
             method = self.codes.get(frame.f_code)
             if method is None:
                 return
@@ -293,6 +504,11 @@ class _GitContextPhaseObservation:
             self.end = self._clock()
             if self.status == "collecting":
                 self.status = "observed"
+            try:
+                if self.wait_observer is not None:
+                    self.wait_observer.finish()
+            except Exception:
+                pass
 
     def emit_timeout(self):
         # This is called only after the original timeout records. No child
@@ -325,6 +541,11 @@ class _GitContextPhaseObservation:
                     "record_limit_bytes": 8192,
                 }, sort_keys=True, separators=(",", ":"))
             print(line, file=sys.stderr)
+        except Exception:
+            pass
+        try:
+            if self.wait_observer is not None:
+                self.wait_observer.emit_timeout(self.status, self.callbacks_processed)
         except Exception:
             pass
 
