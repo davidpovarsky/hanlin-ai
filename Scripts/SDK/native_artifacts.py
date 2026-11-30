@@ -167,6 +167,56 @@ def source_commit(root: Path) -> str:
     return subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
 
 
+def prefetch_pinned_blobs(root: Path, entries: list[tuple[str, bytes]]) -> None:
+    """Fetch only the exact missing source blobs in one canonical promisor batch."""
+    object_ids = list(dict.fromkeys(oid for _, oid in entries))
+    if not object_ids:
+        return
+    if len(object_ids) > 100000 or any(not re.fullmatch(rb"[0-9a-f]{40}", oid) for oid in object_ids):
+        raise ValueError("Pinned native source object inventory is invalid or exceeds 100000 blobs")
+    query = b"".join(oid + b"\n" for oid in object_ids)
+
+    def missing_objects() -> list[bytes]:
+        raw = subprocess.check_output(
+            ["git", "--no-lazy-fetch", "-C", str(root), "cat-file",
+             "--batch-check=%(objectname) %(objecttype)"], input=query)
+        rows = raw.splitlines()
+        if len(rows) != len(object_ids):
+            raise ValueError("Pinned native source object availability inventory differs")
+        missing = []
+        for oid, row in zip(object_ids, rows):
+            if row == oid + b" missing":
+                missing.append(oid)
+            elif row != oid + b" blob":
+                raise ValueError("Pinned native source object is not the exact expected blob")
+        return missing
+
+    missing = missing_objects()
+    if not missing:
+        return
+    remote = subprocess.check_output(
+        ["git", "-C", str(root), "remote", "get-url", "origin"], text=True).strip()
+    promisor = subprocess.check_output(
+        ["git", "-C", str(root), "config", "--bool", "--get", "remote.origin.promisor"],
+        text=True).strip()
+    blob_filter = subprocess.check_output(
+        ["git", "-C", str(root), "config", "--get", "remote.origin.partialclonefilter"],
+        text=True).strip()
+    if (remote != f"https://github.com/{REPOSITORY}.git"
+            or promisor != "true" or blob_filter != "blob:none"):
+        raise ValueError("Missing native source blobs require the canonical blob-filtered promisor origin")
+    # This is Git's own promisor fetch form, with no destination ref, FETCH_HEAD,
+    # tags, submodules, or automatic maintenance. No worktree path is added.
+    subprocess.run(
+        ["git", "--no-lazy-fetch", "-C", str(root), "-c", "fetch.negotiationAlgorithm=noop",
+         "fetch", "origin", "--no-tags", "--no-write-fetch-head", "--recurse-submodules=no",
+         "--no-auto-maintenance", "--refmap=", "--filter=blob:none", "--stdin"],
+        input=b"".join(oid + b"\n" for oid in missing), check=True,
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    if missing_objects():
+        raise ValueError("Canonical batch fetch did not provide every exact native source blob")
+
+
 def pinned_files(root: Path, names: tuple[str, ...], revision: str | None = None, *,
                  prepared_inputs: frozenset[str] = frozenset()) -> tuple[str, dict[str, bytes]]:
     """Read exact Git blobs without requiring sparse inputs to be checked out."""
@@ -193,7 +243,8 @@ def pinned_files(root: Path, names: tuple[str, ...], revision: str | None = None
             raise ValueError("Native preparation input is not a regular Git file: " + name)
         if name not in prepared_inputs:
             entries.append((name, oid))
-    raw = subprocess.check_output(["git", "-C", str(root), "cat-file", "--batch"],
+    prefetch_pinned_blobs(root, entries)
+    raw = subprocess.check_output(["git", "--no-lazy-fetch", "-C", str(root), "cat-file", "--batch"],
                                   input=b"".join(oid + b"\n" for _, oid in entries))
     stream = io.BytesIO(raw)
     files = {}
