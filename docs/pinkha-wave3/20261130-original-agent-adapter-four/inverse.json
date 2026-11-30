@@ -1,0 +1,216 @@
+{
+  "schema": "whole-sequential-utf8-inverse-v1",
+  "before": {
+    "bytes": 35502,
+    "sha256": "4c4c949195c88e685856dfe5be7ab4be42138b8bfd2d31f2682d111f473dde4b",
+    "gitBlob": "781af148db43ad40d026200fec313b6fc2a5ecee"
+  },
+  "after": {
+    "bytes": 35729,
+    "sha256": "74e3f93d1872284546064b7177d373a976597004047c731f39e8302bad5bb09c",
+    "gitBlob": "972c05a0d88fd4081153bbe2d90d7de4e0f27af8"
+  },
+  "operations": [
+    {
+      "offsetBytes": 23,
+      "before": "\"\"\"Run the five original lifetime methods over exact, unmodified 4f source.\n\nThe existing workflow selector and control filename remain routing identities.\nThe prior instrumented result is history, not this continuation's acceptance.\n\"\"\"",
+      "after": "\"\"\"Run only the four new original AgentSDK local-provider methods.\n\nThis is the original six-pin/owned-process route adapted to the real AgentSDK\npackage and its unchanged Platform dependency. No model inference, Application\nmethod, original lifetime test, Host proof or native installer is executed here.\n\"\"\""
+    },
+    {
+      "offsetBytes": 591,
+      "before": "CONTROL = ROOT / \"Scripts/ProductSplit/LifetimeDiagnostic\"",
+      "after": "CONTROL = ROOT / \"Scripts/CI/OriginalModelAcceptance\""
+    },
+    {
+      "offsetBytes": 645,
+      "before": "EVIDENCE = ROOT / \"build/scriptwidget-lifetime-unmodified\"",
+      "after": "EVIDENCE = ROOT / \"build/original-agent-adapters\""
+    },
+    {
+      "offsetBytes": 695,
+      "before": "PLATFORM = ROOT / \"Packages/HanlinPlatform\"",
+      "after": "PLATFORM = ROOT / \"Packages/HanlinAgentSDK\"\nSOURCE_ROOTS = (ROOT / \"Packages/HanlinAgentSDK\", ROOT / \"Packages/HanlinPlatform\")"
+    },
+    {
+      "offsetBytes": 975,
+      "before": "BASE_COMMIT = \"4f1be30b4ee52e1d7836eea87464cf082382a4bf\"",
+      "after": "BASE_COMMIT = \"d07c467bd4f7fc18c81ab1a6ac543f3fc1e36830\""
+    },
+    {
+      "offsetBytes": 1032,
+      "before": "BASE_TREE = \"f687db1e43d11a1fcdbff7a527b7c4ee0e8f30cf\"",
+      "after": "BASE_TREE = \"4236363959c793bb3c3693d1495b5c3aa17c0eeb\""
+    },
+    {
+      "offsetBytes": 1149,
+      "before": "STARTED = float(os.environ.get(\"COMPOSITION_ROUTE_STARTED_UNIX\", \"0\"))",
+      "after": "STARTED = float(os.environ.get(\"ADAPTER_ACCEPTANCE_STARTED_UNIX\", \"0\"))"
+    },
+    {
+      "offsetBytes": 1221,
+      "before": "RECEIPT = {\"schema\": \"hanlin-scriptwidget-five-unmodified-v1\", \"status\": \"NOT_STARTED\",\n           \"historicalRun\": \"46355513518\", \"historicalStatus\": \"FAIL\",\n           \"historicalKnownGroupsClosed\": True, \"historicalEscapedPID\": 12695,\n           \"historicalEscapedAncestry\": \"NOT_OBSERVED\",\n           \"unmodifiedCurrentAcceptanceClaimed\": False,\n           \"hostOrNativePreparationReplayed\": False, \"compiledProductsReused\": False,\n           \"diagnosticPredecessorRun\": \"46382976854\",\n           \"diagnosticPredecessorStatus\": \"PASS_INSTRUMENTED_FIVE_METHOD_DIAGNOSTIC\",\n           \"instrumentedSourceOverlayFiles\": 0, \"unmodifiedTestInvocations\": 0,\n           \"commands\": [], \"cleanupFailures\": []}",
+      "after": "RECEIPT = {\"schema\": \"hanlin-original-agent-adapters-four-v1\", \"status\": \"NOT_STARTED\",\n           \"sourceMethodsChanged\": False, \"originalLifetimeMethodsExecuted\": 0,\n           \"applicationMethodsExecuted\": 0, \"realModelInference\": \"NOT_RUN\",\n           \"hostOrNativePreparationReplayed\": False, \"compiledProductsReused\": False,\n           \"controlledBackendScope\": \"Real original provider/AgentSession with the original controlled fixture driver\",\n           \"unmodifiedTestInvocations\": 0, \"commands\": [], \"cleanupFailures\": []}"
+    },
+    {
+      "offsetBytes": 6539,
+      "before": "    for directory, directories, files in os.walk(PLATFORM, followlinks=False):\n        directories[:] = [name for name in directories\n                          if not (Path(directory) == PLATFORM and name in (\".build\", \".swiftpm\"))]\n        for name in directories:\n            value = (Path(directory) / name).lstat()\n            require(stat.S_ISDIR(value.st_mode) and not stat.S_ISLNK(value.st_mode),\n                    \"Platform source directory is not a real directory\")\n        for name in files:\n            actual_paths.add((Path(directory) / name).relative_to(ROOT).as_posix())\n",
+      "after": "    for source_root in SOURCE_ROOTS:\n        require(source_root.is_dir() and not source_root.is_symlink(), \"Original source root is unavailable\")\n        for directory, directories, files in os.walk(source_root, followlinks=False):\n            directories[:] = [name for name in directories\n                              if not (Path(directory) == source_root and name in (\".build\", \".swiftpm\"))]\n            for name in directories:\n                value = (Path(directory) / name).lstat()\n                require(stat.S_ISDIR(value.st_mode) and not stat.S_ISLNK(value.st_mode),\n                        \"Original package source directory is not a real directory\")\n            for name in files:\n                actual_paths.add((Path(directory) / name).relative_to(ROOT).as_posix())\n"
+    },
+    {
+      "offsetBytes": 7588,
+      "before": "relative == \"Packages/HanlinPlatform/Package.resolved\"",
+      "after": "relative == \"Packages/HanlinAgentSDK/Package.resolved\""
+    },
+    {
+      "offsetBytes": 7367,
+      "before": "\"Complete Platform source membership changed\"",
+      "after": "\"Complete AgentSDK and Platform source membership changed\""
+    },
+    {
+      "offsetBytes": 19135,
+      "before": "def lifetime_results(raw, expected, suite):",
+      "after": "def adapter_results(raw, expected, suite):"
+    },
+    {
+      "offsetBytes": 19190,
+      "before": "len(expected) == len(set(expected)) == 5",
+      "after": "len(expected) == len(set(expected)) == 4"
+    },
+    {
+      "offsetBytes": 19325,
+      "before": "suite == \"Current ScriptWidget preparation lifetime\"",
+      "after": "suite == \"Original local text host adapter\""
+    },
+    {
+      "offsetBytes": 19382,
+      "before": "\"Exactly five source-matched methods in the current named suite required\"",
+      "after": "\"Exactly four original AgentSDK methods in the selected suite required\""
+    },
+    {
+      "offsetBytes": 20869,
+      "before": "len(starts) == len(passes) == 5",
+      "after": "len(starts) == len(passes) == 4"
+    },
+    {
+      "offsetBytes": 21011,
+      "before": "len(summaries) == 1 and summaries[0][0] == 5",
+      "after": "len(summaries) == 1 and summaries[0][0] == 4"
+    },
+    {
+      "offsetBytes": 21069,
+      "before": "\"Five unique actual starts/passes, one named suite and one exact terminal count required\"",
+      "after": "\"Four unique actual starts/passes, one named suite and one exact terminal count required\""
+    },
+    {
+      "offsetBytes": 21523,
+      "before": "\"status\": \"PASS_FIVE_ORIGINAL_CURRENT_CONTRACT_METHODS\", \"tests\": 5,\n            \"passed\": 5",
+      "after": "\"status\": \"PASS_FOUR_ORIGINAL_AGENT_ADAPTER_METHODS\", \"tests\": 4,\n            \"passed\": 4"
+    },
+    {
+      "offsetBytes": 21948,
+      "before": "\"An unrelated zero-XCTest summary is not accepted as these five Swift Testing results.\"",
+      "after": "\"An unrelated zero-XCTest summary is not accepted as these four Swift Testing results.\""
+    },
+    {
+      "offsetBytes": 22710,
+      "before": "os.environ.get(\"GITHUB_JOB\") == \"scriptwidget-lifetime-diagnostic\"",
+      "after": "os.environ.get(\"GITHUB_JOB\") == \"original-agent-adapters\""
+    },
+    {
+      "offsetBytes": 23950,
+      "before": "\"hanlin-scriptwidget-five-unmodified-request-v1\"",
+      "after": "\"hanlin-original-agent-adapters-request-v1\""
+    },
+    {
+      "offsetBytes": 24341,
+      "before": "\"hanlin-scriptwidget-five-unmodified-inputs-v1\"",
+      "after": "\"hanlin-original-agent-adapters-inputs-v1\""
+    },
+    {
+      "offsetBytes": 24484,
+      "before": "and len(inputs[\"sourceRows\"]) == 384 and inputs[\"overlays\"] == [],",
+      "after": "and len(inputs[\"sourceRows\"]) == inputs[\"sourceCount\"] and inputs[\"overlays\"] == [],"
+    },
+    {
+      "offsetBytes": 24581,
+      "before": "\"Exactly384 original Platform rows and zero source overlays required\"",
+      "after": "\"Complete original AgentSDK/Platform source rows and zero source overlays required\""
+    },
+    {
+      "offsetBytes": 24849,
+      "before": "status=\"RUNNING_UNMODIFIED_FIVE\"",
+      "after": "status=\"RUNNING_ORIGINAL_AGENT_ADAPTERS\""
+    },
+    {
+      "offsetBytes": 25750,
+      "before": "owner = owner_module.Owner(EVIDENCE, \"diagnostic\", STARTED)",
+      "after": "owner = owner_module.Owner(EVIDENCE, \"agent-adapters\", STARTED)"
+    },
+    {
+      "offsetBytes": 26381,
+      "before": "and identity[4] == \"aa992d9685af97c45ab15891eed3f6ea3d17293a\"",
+      "after": "and identity[4] == \"2d70eff4f19403ccd81a0ef2e09557392e4e644a\""
+    },
+    {
+      "offsetBytes": 26505,
+      "before": "\"Unmodified acceptance source must be the exact isolated sole-parent child of4f\"",
+      "after": "\"Adapter acceptance source must be the exact isolated sole-parent child ofd07\""
+    },
+    {
+      "offsetBytes": 28590,
+      "before": "\"git\", \"ls-tree\", \"-r\", \"-z\", \"HEAD\", \"--\", \"Packages/HanlinPlatform\"",
+      "after": "\"git\", \"ls-tree\", \"-r\", \"-z\", \"HEAD\", \"--\", \"Packages/HanlinAgentSDK\", \"Packages/HanlinPlatform\""
+    },
+    {
+      "offsetBytes": 29396,
+      "before": "\"Actual384-row Platform Git tree differs\"",
+      "after": "\"Actual complete two-package Git tree differs\""
+    },
+    {
+      "offsetBytes": 29655,
+      "before": "[\"swift\", \"package\", \"--package-path\", \"Packages/HanlinPlatform\", \"resolve\"]",
+      "after": "[\"swift\", \"package\", \"--package-path\", \"Packages/HanlinAgentSDK\", \"resolve\"]"
+    },
+    {
+      "offsetBytes": 30907,
+      "before": "[\"swift\", \"test\", \"--package-path\", \"Packages/HanlinPlatform\",",
+      "after": "[\"swift\", \"test\", \"--package-path\", \"Packages/HanlinAgentSDK\","
+    },
+    {
+      "offsetBytes": 31029,
+      "before": "\"original-current-lifetime-five\",",
+      "after": "\"original-local-adapter-four\","
+    },
+    {
+      "offsetBytes": 31254,
+      "before": "lifetime_results(raw.decode(), inputs[\"methods\"], inputs[\"suite\"])",
+      "after": "adapter_results(raw.decode(), inputs[\"methods\"], inputs[\"suite\"])"
+    },
+    {
+      "offsetBytes": 31328,
+      "before": "RECEIPT[\"status\"] = \"PASS_UNMODIFIED_FIVE_METHODS\"",
+      "after": "RECEIPT[\"status\"] = \"PASS_ORIGINAL_AGENT_ADAPTER_FOUR\""
+    },
+    {
+      "offsetBytes": 35474,
+      "before": "RECEIPT[\"unmodifiedCurrentAcceptanceClaimed\"] = RECEIPT[\"status\"] == \"PASS_UNMODIFIED_FIVE_METHODS\"",
+      "after": "RECEIPT[\"originalAgentAdapterAcceptanceClaimed\"] = RECEIPT[\"status\"] == \"PASS_ORIGINAL_AGENT_ADAPTER_FOUR\""
+    },
+    {
+      "offsetBytes": 33911,
+      "before": "replace_exact(\"Packages/HanlinPlatform/Package.resolved\",",
+      "after": "replace_exact(\"Packages/HanlinAgentSDK/Package.resolved\","
+    }
+  ],
+  "wholeForwardAndReverse": "PASS",
+  "ownerUnchanged": {
+    "bytes": 71616,
+    "sha256": "84298faf2ed9e0846c9b035e5e7432b48b8e87f188407cb02fa01e686999d6e9",
+    "gitBlob": "6916e1acc279338482a2366bc2d180cdd5f8d8c1"
+  },
+  "monitorUnchanged": {
+    "bytes": 31012,
+    "sha256": "e8a62df954b35390ae2aa7923280e9d9c8d8667c4e48f7649cb5d89147bcc7e2",
+    "gitBlob": "28abb17f585261d6f3a46c894ed588755e4d0d8f"
+  }
+}

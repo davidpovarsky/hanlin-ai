@@ -1,0 +1,297 @@
+{
+  "schema": "hanlin-original-agent-four-toolchain-source-qualification-v1",
+  "status": "PASS_EXISTING_ORIGINAL_SOURCE_JOIN_NO_NEW_RUNTIME",
+  "agentDriver": {
+    "bytes": 35729,
+    "sha256": "74e3f93d1872284546064b7177d373a976597004047c731f39e8302bad5bb09c",
+    "gitBlob": "972c05a0d88fd4081153bbe2d90d7de4e0f27af8"
+  },
+  "agentWorkflow": {
+    "bytes": 2135,
+    "sha256": "fe824a8b604b8b53e0b4bda1dc47f9552629c6011fa6824afb27ebcbbca32c66",
+    "gitBlob": "a44051ba84d7393b401e5e2f6a7651ac8ff838a6"
+  },
+  "originalRun": "46390710577",
+  "originalSource": "003c212adb384a3211ad338496f73df00cd4de2f",
+  "originalReceipt": {
+    "bytes": 1883336,
+    "sha256": "d9d6f453e07e54be8a22a1e5421719fce4e450ca1215ea62aba0aca1f090ad60",
+    "gitBlob": "d40c35c6cbd1c1f2ca3ae5feb593cad16eb74b55"
+  },
+  "originalClosureStatus": "PASS_UNMODIFIED_FIVE_METHODS",
+  "originalLogs": {
+    "diagnostic-xcode-version.log": {
+      "bytes": 31,
+      "sha256": "67c5b47bcf0e788aecae2f9b3af345813bdf7fe736faefb9666a7f4b2bf27ba7",
+      "gitBlob": "be452d5caed3be6381a461e533eeefc4385442e8",
+      "literal": "Xcode 27.2\nBuild version 27B52\n"
+    },
+    "diagnostic-swift-version.log": {
+      "bytes": 128,
+      "sha256": "448e3f9c46706640fe62ea0140ecfccbb330baba2076b2916c0423af9642ee06",
+      "gitBlob": "079ddd11ea88c5cc3fc55e2d8799a7b5acb507f2",
+      "literal": "swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n"
+    },
+    "diagnostic-macos-version.log": {
+      "bytes": 66,
+      "sha256": "4ef10a0fc370704ea84699cf3851e51488598c5f1ab35cb572eb6b96278a8e5c",
+      "gitBlob": "88752e44750f552adad4172155edd182ed8f4816",
+      "literal": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0.1\nBuildVersion:\t\t26A434\n"
+    }
+  },
+  "observedExactExecutableWitnesses": [
+    {
+      "commandArgv": [
+        "swift",
+        "package",
+        "--package-path",
+        "Packages/HanlinPlatform",
+        "resolve"
+      ],
+      "process": {
+        "first": {
+          "pid": 4984,
+          "ppid": 4483,
+          "pgid": 4984,
+          "uid": 501,
+          "gid": 20,
+          "ruid": 501,
+          "rgid": 20,
+          "status": 2,
+          "startSeconds": 1796030899,
+          "startMicroseconds": 603936,
+          "comm": "swift",
+          "name": "swift",
+          "executable": "/usr/bin/swiftc"
+        },
+        "latest": {
+          "pid": 4984,
+          "ppid": 4483,
+          "pgid": 4984,
+          "uid": 501,
+          "gid": 20,
+          "ruid": 501,
+          "rgid": 20,
+          "status": 2,
+          "startSeconds": 1796030899,
+          "startMicroseconds": 603936,
+          "comm": "swift-package",
+          "name": "swift-package",
+          "executable": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package"
+        },
+        "depth": 0,
+        "parentWitness": {
+          "pid": 4483,
+          "ppid": 4476,
+          "pgid": 989,
+          "uid": 501,
+          "gid": 20,
+          "ruid": 501,
+          "rgid": 20,
+          "status": 2,
+          "startSeconds": 1796030883,
+          "startMicroseconds": 466664,
+          "comm": "Python",
+          "name": "Python",
+          "executable": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+        },
+        "closed": true,
+        "signals": [],
+        "firstObservedMonotonic": 280.514212458,
+        "closure": "ORIGINAL_OWNER_REAP_AND_POSITIVE_GROUP_ESRCH"
+      }
+    },
+    {
+      "commandArgv": [
+        "swift",
+        "package",
+        "--package-path",
+        "Packages/HanlinPlatform",
+        "resolve"
+      ],
+      "process": {
+        "first": {
+          "pid": 4986,
+          "ppid": 4985,
+          "pgid": 4984,
+          "uid": 501,
+          "gid": 20,
+          "ruid": 501,
+          "rgid": 20,
+          "status": 2,
+          "startSeconds": 1796030899,
+          "startMicroseconds": 619582,
+          "comm": "xcodebuild",
+          "name": "xcodebuild",
+          "executable": "/Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild"
+        },
+        "latest": {
+          "pid": 4986,
+          "ppid": 4985,
+          "pgid": 4984,
+          "uid": 501,
+          "gid": 20,
+          "ruid": 501,
+          "rgid": 20,
+          "status": 2,
+          "startSeconds": 1796030899,
+          "startMicroseconds": 619582,
+          "comm": "xcodebuild",
+          "name": "xcodebuild",
+          "executable": "/Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild"
+        },
+        "depth": 2,
+        "parentWitness": {
+          "pid": 4985,
+          "ppid": 4984,
+          "pgid": 4984,
+          "uid": 501,
+          "gid": 20,
+          "ruid": 501,
+          "rgid": 20,
+          "status": 2,
+          "startSeconds": 1796030899,
+          "startMicroseconds": 614451,
+          "comm": "bash",
+          "name": "bash",
+          "executable": "/bin/bash"
+        },
+        "parentWitnessAfter": {
+          "pid": 4985,
+          "ppid": 4984,
+          "pgid": 4984,
+          "uid": 501,
+          "gid": 20,
+          "ruid": 501,
+          "rgid": 20,
+          "status": 2,
+          "startSeconds": 1796030899,
+          "startMicroseconds": 614451,
+          "comm": "bash",
+          "name": "bash",
+          "executable": "/bin/bash"
+        },
+        "closed": true,
+        "signals": [],
+        "firstObservedMonotonic": 280.58412375,
+        "closure": "PROC_PIDINFO_ESRCH_AND_KILL0_ESRCH"
+      }
+    },
+    {
+      "commandArgv": [
+        "swift",
+        "package",
+        "--package-path",
+        "Packages/HanlinPlatform",
+        "resolve"
+      ],
+      "process": {
+        "first": {
+          "pid": 5004,
+          "ppid": 4984,
+          "pgid": 5004,
+          "uid": 501,
+          "gid": 20,
+          "ruid": 501,
+          "rgid": 20,
+          "status": 2,
+          "startSeconds": 1796030901,
+          "startMicroseconds": 324587,
+          "comm": "swift-frontend",
+          "name": "swift-frontend",
+          "executable": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend"
+        },
+        "latest": {
+          "pid": 5004,
+          "ppid": 4984,
+          "pgid": 5004,
+          "uid": 501,
+          "gid": 20,
+          "ruid": 501,
+          "rgid": 20,
+          "status": 2,
+          "startSeconds": 1796030901,
+          "startMicroseconds": 324587,
+          "comm": "swift-frontend",
+          "name": "swift-frontend",
+          "executable": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend"
+        },
+        "depth": 1,
+        "parentWitness": {
+          "pid": 4984,
+          "ppid": 4483,
+          "pgid": 4984,
+          "uid": 501,
+          "gid": 20,
+          "ruid": 501,
+          "rgid": 20,
+          "status": 2,
+          "startSeconds": 1796030899,
+          "startMicroseconds": 603936,
+          "comm": "swift-package",
+          "name": "swift-package",
+          "executable": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package"
+        },
+        "parentWitnessAfter": {
+          "pid": 4984,
+          "ppid": 4483,
+          "pgid": 4984,
+          "uid": 501,
+          "gid": 20,
+          "ruid": 501,
+          "rgid": 20,
+          "status": 2,
+          "startSeconds": 1796030899,
+          "startMicroseconds": 603936,
+          "comm": "swift-package",
+          "name": "swift-package",
+          "executable": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package"
+        },
+        "closed": true,
+        "signals": [],
+        "firstObservedMonotonic": 282.236523875,
+        "closure": "PROC_PIDINFO_ESRCH_AND_KILL0_ESRCH"
+      }
+    }
+  ],
+  "systemCompilerBefore": {
+    "path": "/usr/bin/swiftc",
+    "bytes": 200560,
+    "sha256": "34129c71a01a74f7f3b2443521519b2e5447553fa187f5fcafaaf8c42cc192e2",
+    "gitBlob": "560c3403e0847419736cb8963f73844787e12be0",
+    "mode": 493,
+    "metadata": [
+      16777230,
+      1152921500312607511,
+      33261,
+      0,
+      0,
+      78,
+      200560,
+      1790233837000000000,
+      1790233837000000000
+    ]
+  },
+  "systemCompilerAfter": {
+    "path": "/usr/bin/swiftc",
+    "bytes": 200560,
+    "sha256": "34129c71a01a74f7f3b2443521519b2e5447553fa187f5fcafaaf8c42cc192e2",
+    "gitBlob": "560c3403e0847419736cb8963f73844787e12be0",
+    "mode": 493,
+    "metadata": [
+      16777230,
+      1152921500312607511,
+      33261,
+      0,
+      0,
+      78,
+      200560,
+      1790233837000000000,
+      1790233837000000000
+    ]
+  },
+  "interpretation": "The original accepted unmodified-five run genuinely used Xcode_27.2.app, Xcode27.2/27B52 and Swift6.4.2. The new Agent4 source keeps this exact runtime gate; no evidence says a future xcode-27 runner necessarily has it. A different selected13 toolchain is not substituted.",
+  "futureRun": null,
+  "testsExecutedHere": 0,
+  "hostProbe": false
+}

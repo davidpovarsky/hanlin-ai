@@ -1,0 +1,51 @@
+{
+  "schema": "hanlin-original-agent-adapters-request-v1",
+  "ready": false,
+  "baseCommit": "d07c467bd4f7fc18c81ab1a6ac543f3fc1e36830",
+  "baseTree": "4236363959c793bb3c3693d1495b5c3aa17c0eeb",
+  "inputs": {
+    "bytes": 138405,
+    "sha256": "65a92da6f95542355be7cef133d7e515ccd381a5b33f874b86499a82fead4ce8",
+    "gitBlob": "c0572a605913ab89205a8827b02d0efa911b90d2"
+  },
+  "controlFiles": {
+    "Scripts/CI/run_original_agent_adapters.py": {
+      "bytes": 35729,
+      "sha256": "74e3f93d1872284546064b7177d373a976597004047c731f39e8302bad5bb09c",
+      "gitBlob": "972c05a0d88fd4081153bbe2d90d7de4e0f27af8"
+    },
+    "Scripts/ProductSplit/query_isolation_route_observed.py": {
+      "bytes": 71616,
+      "sha256": "84298faf2ed9e0846c9b035e5e7432b48b8e87f188407cb02fa01e686999d6e9",
+      "gitBlob": "6916e1acc279338482a2366bc2d180cdd5f8d8c1"
+    },
+    "Scripts/CI/OriginalModelAcceptance/darwin_owned_processes.py": {
+      "bytes": 31012,
+      "sha256": "e8a62df954b35390ae2aa7923280e9d9c8d8667c4e48f7649cb5d89147bcc7e2",
+      "gitBlob": "28abb17f585261d6f3a46c894ed588755e4d0d8f"
+    }
+  },
+  "publishedChanges": {
+    "Scripts/CI/run_original_agent_adapters.py": "A",
+    "Scripts/ProductSplit/query_isolation_route_observed.py": "A",
+    "Scripts/CI/OriginalModelAcceptance/darwin_owned_processes.py": "A",
+    "Scripts/CI/OriginalModelAcceptance/request.json": "A",
+    "Scripts/CI/OriginalModelAcceptance/inputs.json": "A",
+    ".github/workflows/validate-original-agent-adapters.yml": "A"
+  },
+  "limits": {
+    "admissionBytes": 35582036122,
+    "liveFloorBytes": 1073741824,
+    "ownedGrowthBytes": 12884901888,
+    "jobSeconds": 12600,
+    "activeSeconds": 12480,
+    "resolveSeconds": 1200,
+    "testSeconds": 1200,
+    "directCommands": 80,
+    "compiledRetentionBytes": 2147483648,
+    "cumulativeProcesses": 2048,
+    "liveProcesses": 512
+  },
+  "status": "NOT_RUN",
+  "rootActivationOnly": true
+}
