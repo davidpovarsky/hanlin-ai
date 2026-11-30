@@ -1,0 +1,207 @@
+{
+  "schema": "hanlin-scriptwidget-five-unmodified-request-v1",
+  "ready": true,
+  "baseCommit": "4f1be30b4ee52e1d7836eea87464cf082382a4bf",
+  "baseTree": "f687db1e43d11a1fcdbff7a527b7c4ee0e8f30cf",
+  "publication": "One isolated exact direct child of4f, no active product/source pin update; Root alone publishes/activates/dispatches",
+  "inputs": {
+    "gitBlob": "6ef0a7700b7df736b4a0a7ba9ba18b16508d8034",
+    "bytes": 101941,
+    "sha256": "939dd422524680bcf99d0e264611b1c63e01a8b682f138a9e8f23b887384aa70"
+  },
+  "controlFiles": {
+    "Scripts/ProductSplit/scriptwidget_lifetime_diagnostic.py": {
+      "gitBlob": "781af148db43ad40d026200fec313b6fc2a5ecee",
+      "bytes": 35502,
+      "sha256": "4c4c949195c88e685856dfe5be7ab4be42138b8bfd2d31f2682d111f473dde4b"
+    },
+    "Scripts/ProductSplit/query_isolation_route_observed.py": {
+      "gitBlob": "6916e1acc279338482a2366bc2d180cdd5f8d8c1",
+      "bytes": 71616,
+      "sha256": "84298faf2ed9e0846c9b035e5e7432b48b8e87f188407cb02fa01e686999d6e9"
+    },
+    "Scripts/ProductSplit/LifetimeDiagnostic/darwin_owned_processes.py": {
+      "gitBlob": "28abb17f585261d6f3a46c894ed588755e4d0d8f",
+      "bytes": 31012,
+      "sha256": "e8a62df954b35390ae2aa7923280e9d9c8d8667c4e48f7649cb5d89147bcc7e2"
+    },
+    "Scripts/ProductSplit/LifetimeDiagnostic/inputs.json": {
+      "gitBlob": "6ef0a7700b7df736b4a0a7ba9ba18b16508d8034",
+      "bytes": 101941,
+      "sha256": "939dd422524680bcf99d0e264611b1c63e01a8b682f138a9e8f23b887384aa70"
+    },
+    ".github/workflows/validate-app-split.yml": {
+      "gitBlob": "84530008efe364d1e845bdf1e014cf805755d348",
+      "bytes": 85931,
+      "sha256": "9752de42b71470b9f7ab5e53de6e2deea3b6642891d384da23d6b9c630afcfc9"
+    }
+  },
+  "publishedChanges": {
+    "Scripts/ProductSplit/scriptwidget_lifetime_diagnostic.py": "A",
+    "Scripts/ProductSplit/query_isolation_route_observed.py": "A",
+    "Scripts/ProductSplit/LifetimeDiagnostic/darwin_owned_processes.py": "A",
+    "Scripts/ProductSplit/LifetimeDiagnostic/inputs.json": "A",
+    ".github/workflows/validate-app-split.yml": "M",
+    "Scripts/ProductSplit/LifetimeDiagnostic/request.json": "A"
+  },
+  "limits": {
+    "originalCurrentAdmissionBytes": 35582036122,
+    "originalLiveFloorBytes": 1073741824,
+    "originalOwnedGrowthBytes": 12884901888,
+    "originalJobMinutes": 210,
+    "originalActiveSeconds": 12480,
+    "originalPerOwnerAndCombinedDirectCommands": 80,
+    "plannedMaximumDirectCommands": 20,
+    "resolverSeconds": 1200,
+    "testSeconds": 1200,
+    "gitReadSeconds": 30,
+    "toolchainReadSeconds": 30,
+    "oneStackSampleSeconds": 0,
+    "oneStackOwnerCommandSeconds": 0,
+    "originalDirectGroupCleanup": "SIGTERM10/SIGKILL5/reap1 and original group-ESRCH checks unchanged",
+    "witnessedDescendantCleanup": "Individual exact current PID/birth/user/executable identity only; TERM10/KILL5; positive PID and observed-PGID closure separate; original root closure is consumed without reprobing after its positive ESRCH",
+    "observerThreadJoinMaximumSeconds": 45,
+    "originalLogCapBytes": 134217728,
+    "markerBytes": 0,
+    "fixtureArtifactAggregateBytes": 0,
+    "stackBytes": 0,
+    "perPhaseAncestryTraceBytes": 8388608,
+    "maximumCompiledRetentionLogicalBytes": 2147483648,
+    "allocationCensus": "Bounded at command phase boundaries; original live floor/deadline poll remains constant-time",
+    "compilerInputsFresh": true,
+    "installerOrHostRestorationInvocations": 0
+  },
+  "runtimeIdentity": {
+    "developerDirectory": "/Applications/Xcode_27.2.app/Contents/Developer",
+    "Xcode": "27.2",
+    "build": "27B52",
+    "macOS": "27.0.1",
+    "macOSBuild": "26A434",
+    "architecture": "arm64",
+    "python": "3.12.10",
+    "SwiftVersionLog": {
+      "bytes": 128,
+      "sha256": "448e3f9c46706640fe62ea0140ecfccbb330baba2076b2916c0423af9642ee06"
+    }
+  },
+  "diagnosticScope": {
+    "originalMethods": 5,
+    "originalFilterUnchanged": true,
+    "originalAssertionsDeadlinesHandlersFamiliesUnchanged": true,
+    "instrumentedSourceOverlayFiles": 0,
+    "originalPackageManifestUnchanged": true,
+    "originalResolverInvokedOnce": true,
+    "authoredResolvedLock": false,
+    "sourceRestoredFinally": true,
+    "completePlatformRows": 384,
+    "productionSDKPinChanged": false,
+    "shippingSourceActivation": false,
+    "productAcceptance": false,
+    "stackCheckpoint": "Disabled: no diagnostic source markers or sampler in the unmodified continuation.",
+    "checkoutDepth": 3,
+    "lineage": "Head is a sole-parent child of 4f; 4f parent aa992 and exact original tree are observed from three retained commit depths",
+    "meaning": "Only the exact original five methods may receive fresh unmodified runtime acceptance; no App, companion, ABI or other product result."
+  },
+  "compiledRetention": {
+    "status": "NOT_RUN",
+    "inputDirectory": "Packages/HanlinPlatform/.build/arm64-apple-macosx/debug",
+    "wholeModeAndLinkInventory": "compiled-inputs.original.json",
+    "providerArchiveIdentity": null,
+    "meaning": "If physically present, retain actual unmodified compiled inputs and their mode/link inventory. The historical diagnostic record was NOT_PRESENT; no prior product or relocation is reused."
+  },
+  "historicalFailure": {
+    "runID": "46355513518",
+    "restore54": "PASS",
+    "lifetime": "FAIL_1200_SECOND_DEADLINE",
+    "printedTestEvents": 0,
+    "bodyEntry": "UNOBSERVED",
+    "orphanPID": 12695,
+    "orphanIdentity": "UNOBSERVED",
+    "companion": "NOT_BUILT"
+  },
+  "activation": {
+    "rootWindow": "W3-Hanlin-unmodified-five-4f-20261130-1",
+    "owner": "Root only; one isolated direct child of4f",
+    "actualRun": null,
+    "sourceReview": {
+      "gitBlob": "e628b231a1b215ff7e9ea90d2a5c25f500d831b0",
+      "bytes": 3852,
+      "sha256": "fe331d1df8de1d2db15c1e4a227e0ae4ffce1e8623d635572cb6378c355cb77f"
+    },
+    "priorActualRun": "46382976854",
+    "priorSource": "c7fa3f0d620446eac7d665f3289e610a855cf618",
+    "priorResult": "PASS_INSTRUMENTED_FIVE_METHOD_DIAGNOSTIC; five methods passed with temporary instrumentation; no unmodified acceptance reuse.",
+    "change": "Remove all five temporary Swift overlays and their marker/artifact environment, stage parser and sampler. Compile and execute the original five methods once.",
+    "retained": "Exact384 original Platform rows, six pins, family fixture7f0dfe07, filter/assertions/deadlines/handler behavior, whole result parser, authenticated direct/mirror origins, owner6916 and monitor28abb.",
+    "unchangedBehavioralTestsReplayed": "Only the necessary five methods under unmodified source; no Host191/foreground53/helper-boundary or unrelated tests.",
+    "freshCompileReason": "No compiled diagnostic product was retained, and the diagnostic source was instrumented.",
+    "futureCompletionGuaranteed": false
+  },
+  "actualRun": null,
+  "observerPredecessor": {
+    "runID": "46370584793",
+    "sourceCommit": "cd584fd1e91ad85b54685cc940420f4108006007",
+    "status": "FAIL",
+    "custodyHandoff": "6a345cf78dd330802bc6a2b982807625de05bb60",
+    "originalMonitor": "3db645e5aebd7891d257b3e5ea090c58c2da1be4",
+    "actualPredicate": "Child snapshot returned None while the immediate absence predicate returned False",
+    "offendingPID": "NOT_RECORDED",
+    "underlyingOSCause": "UNPROVEN",
+    "diagnosticTestInvocations": 0,
+    "compiledInputs": "NOT_PRESENT"
+  },
+  "provisionalObservationPolicy": {
+    "signalAuthority": false,
+    "adoptionAuthority": false,
+    "rawBSDAndKillZeroEvidenceRetained": true,
+    "pollSeconds": 0.05,
+    "commandDeadlineUnchanged": true,
+    "cleanupBudget": "Existing TERM10/KILL5 windows only; pending records receive no signals",
+    "terminalPositiveAbsenceRequired": true,
+    "identityReuseRemainsFailure": true,
+    "closedPIDNotReprobed": true,
+    "unclosedOwnedAndUnresolvedProvisionalCount": 512,
+    "cumulativeRetainedProcessRecords": 2048,
+    "closedRecordsEvicted": false
+  },
+  "unmodifiedAcceptance": {
+    "expectedStatus": "PASS_UNMODIFIED_FIVE_METHODS",
+    "requiredSourceRows": 384,
+    "requiredOverlays": 0,
+    "requiredMethods": [
+      "scriptWidgetDefaultLifetimeAllowsHTTPBeyondFiveSeconds",
+      "scriptWidgetCallerDeadlineCancelsRealTransport",
+      "scriptWidgetTaskCancellationStopsTransportWithoutCommittingStorage",
+      "scriptWidgetCancellationRejectsQueuedPreparationBeforeSideEffects",
+      "scriptWidgetDeadlineInterruptsCompilerGuardedSynchronousLoop"
+    ],
+    "requiredTests": 5,
+    "schema": "hanlin-scriptwidget-five-unmodified-v1",
+    "instrumentedPredecessor": {
+      "runID": "46382976854",
+      "sourceCommit": "c7fa3f0d620446eac7d665f3289e610a855cf618",
+      "status": "PASS_INSTRUMENTED_FIVE_METHOD_DIAGNOSTIC",
+      "artifactID": 15359862094,
+      "artifact": {
+        "bytes": 401656,
+        "sha256": "678da6cbeedbd41337841525a976164a516563398a16caed81e7adde1c1ffa98"
+      },
+      "receipt": {
+        "member": "receipt.original.json",
+        "bytes": 2095676,
+        "sha256": "20ba2d1cddba42ab9899a6990195e1c01a8754c9b2752d1408bc7dafa276c3f4"
+      },
+      "compiledInputs": {
+        "member": "compiled-inputs.original.json",
+        "bytes": 60,
+        "sha256": "4279d82d9e6e772c066d5e579b207baf88486e9e55b7aab76f9ff11aad576654",
+        "status": "NOT_PRESENT"
+      },
+      "scope": "Five instrumented methods genuinely passed; historical diagnosis only, no unmodified result reuse.",
+      "newBehavioralTestResultReused": false
+    },
+    "oldWorkflowSelector": "scriptwidget_lifetime_diagnostic",
+    "selectorMeaning": "Existing registered routing only; mode is bound by this separate source/request/receipt schema.",
+    "nativeAppCompanionAcceptance": false
+  }
+}
