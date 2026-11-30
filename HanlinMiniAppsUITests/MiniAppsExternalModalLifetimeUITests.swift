@@ -15,7 +15,7 @@ final class MiniAppsExternalModalLifetimeUITests: XCTestCase {
     }
 
     override func tearDownWithError() throws {
-        if testRun?.hasSucceeded == false {
+        if (testRun?.totalFailureCount ?? 0) > 0 {
             let screenshot = XCTAttachment(screenshot: app.screenshot())
             screenshot.name = "external-modal-failure"
             screenshot.lifetime = .keepAlways

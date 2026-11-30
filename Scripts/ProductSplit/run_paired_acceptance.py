@@ -1262,6 +1262,7 @@ def main():
     system_resources = None
     extra26_inputs = None
     extra26_products = None
+    descriptor_routes = None
     try:
         if RUN_EXTRA26:
             from paired_extra26 import Original54Deadline
@@ -1426,12 +1427,22 @@ def main():
         # Preserve XCTest results/attachments without a second, 600-second
         # simulator sysdiagnose after a failure. Targeted capture remains below.
         test_base = base + ["-collect-test-diagnostics", "never"]
+        if RUN_EXTRA26:
+            from paired_extra26 import inventory
+            from paired_descriptor_products import (begin_build_binding, record_original_build,
+                completed_original_command, seal_original_routes, admit_original_phase,
+                finish_original_phase, route_receipt)
+            descriptor_routes = begin_build_binding(ROOT, derived, EVIDENCE, state,
+                inventory(ROOT), extra26_inputs, EXTRA26_ORIGINAL54_DEADLINE)
         state["status"] = "BUILD_FAILED"
         # The observed cold first-product build was still compiling after 40 min.
         # Allow 60 min for that build; first-launch, routing and UI deadlines stay unchanged.
         mini_action = "build-for-testing" if TEST_SCOPE in {"miniapp_authoring", "miniapp_sdk04", "miniapp_complete"} else "build"
         command(base + ["-scheme", "HanlinMiniApps", mini_action,
             "-resultBundlePath", str(EVIDENCE / "MiniBuild.xcresult")], "mini-build.log", timeout=3600)
+        if descriptor_routes is not None:
+            record_original_build(descriptor_routes, "miniapps",
+                completed_original_command(descriptor_routes, "mini-build.log"))
         state["app_intents_metadata"]["com.itorah.hanlinminiapps"] = capture_app_intents_metadata(products["com.itorah.hanlinminiapps"])
         # The original full-app workflow uses this exact pinned upstream generator:
         # Xcode 27.2 advertises its outputs but can omit the generator build commands.
@@ -1443,6 +1454,9 @@ def main():
             "original-a2ui-generator.log", timeout=360)
         command(base + ["-scheme", "AI_HLY", "build-for-testing",
             "-resultBundlePath", str(EVIDENCE / "AIBuild.xcresult")], "ai-build.log", timeout=1800)
+        if descriptor_routes is not None:
+            record_original_build(descriptor_routes, "hanlin",
+                completed_original_command(descriptor_routes, "ai-build.log"))
         state["app_intents_metadata"]["com.itorah.chavrusachat"] = capture_app_intents_metadata(products["com.itorah.chavrusachat"])
         state["status"] = "INFRA_ERROR"
         expected_names = {"com.itorah.chavrusachat": "Hanlin AI",
@@ -1514,8 +1528,9 @@ def main():
             raise RuntimeError("The installed products do not share the OS-provided App Group container")
         state["app_group"] = {"status": "EXECUTED_PASS", "containers": containers}
         if RUN_EXTRA26:
-            from paired_extra26 import capture_products
-            extra26_products = capture_products(derived, EVIDENCE, state)
+            from paired_extra26 import resolve_descriptor, write_json
+            extra26_products = seal_original_routes(descriptor_routes, resolve_descriptor(derived))
+            state["extra26_product_binding"] = write_json(EVIDENCE / "extra26-before-original54-products.json", extra26_products)
         if TEST_SCOPE in {"miniapp_widget_recovery_os", "miniapp_widget_state_os", "miniapp_widget_voiceover_os", "miniapp_widget_families_os", "miniapp_widget_layout_os"}:
             _, raw = command(["xcrun", "simctl", "get_app_container", simulator,
                 "com.itorah.hanlinminiapps", "data"], "widget-recovery-mini-data-container.txt")
@@ -1624,7 +1639,18 @@ def main():
             argv = test_base + ["-scheme", "HanlinMiniApps", "test-without-building",
                 "-resultBundlePath", str(runtime_result)]
             argv += ["-only-testing:" + selector for selector in runtime_selectors]
-            code, _ = command(argv, "original-runtimes.log", timeout=2400 if TEST_SCOPE == "miniapp_complete" else 1200, allow_failure=True)
+            if descriptor_routes is not None:
+                argv = admit_original_phase(descriptor_routes, "runtime25", argv, state)
+            try:
+                code, _ = command(argv, "original-runtimes.log", timeout=2400 if TEST_SCOPE == "miniapp_complete" else 1200, allow_failure=True)
+            except BaseException as error:
+                if descriptor_routes is not None:
+                    state["runtime25_descriptor_closure"] = finish_original_phase(
+                        descriptor_routes, "runtime25", "original-runtimes.log", error)
+                raise
+            if descriptor_routes is not None:
+                state["runtime25_descriptor_closure"] = finish_original_phase(
+                    descriptor_routes, "runtime25", "original-runtimes.log")
             state["original_runtime_summary"] = verify_native_result(runtime_result, "original-runtimes",
                 runtime_selectors, 17 if TEST_SCOPE == "miniapp_authoring" else 25, code)
             observed_images = {(request["path"], request["status"])
@@ -1634,6 +1660,8 @@ def main():
             state["native_adapter_assets"]["native_request_proof"] = "EXECUTED_PASS_RESOURCE_TRANSPORT"
             _, raw = command(modal_fixture["verify_command"], "external-modal-result.json")
             state["external_modal_result"] = json.loads(raw)
+            if descriptor_routes is not None:
+                descriptor_routes.require_closed("runtime25")
         if TEST_SCOPE == "miniapp_sdk04":
             _, raw = command(["xcrun", "simctl", "get_app_container", simulator,
                 "com.itorah.hanlinminiapps", "data"], "sdk04-mini-data-container.txt")
@@ -1689,10 +1717,21 @@ def main():
         if TEST_SCOPE in MIGRATION_SCOPES:
             from upgrade_shortcut_migration import test_command
             argv = test_command(argv, state["migration_inputs"])
-        code, _ = command(argv, "paired-tests.log",
-                          timeout=7200 if TEST_SCOPE in {"miniapp_studio_gallery_os", "miniapp_studio_editor_os"} else
-                          5400 if TEST_SCOPE == "miniapp_system_surfaces_os" else 2100,
-                          allow_failure=True)
+        if descriptor_routes is not None:
+            argv = admit_original_phase(descriptor_routes, "paired29", argv, state)
+        try:
+            code, _ = command(argv, "paired-tests.log",
+                              timeout=7200 if TEST_SCOPE in {"miniapp_studio_gallery_os", "miniapp_studio_editor_os"} else
+                              5400 if TEST_SCOPE == "miniapp_system_surfaces_os" else 2100,
+                              allow_failure=True)
+        except BaseException as error:
+            if descriptor_routes is not None:
+                state["paired29_descriptor_closure"] = finish_original_phase(
+                    descriptor_routes, "paired29", "paired-tests.log", error)
+            raise
+        if descriptor_routes is not None:
+            state["paired29_descriptor_closure"] = finish_original_phase(
+                descriptor_routes, "paired29", "paired-tests.log")
         if migration_upgrade_setup:
             from upgrade_shortcut_migration import finish
             state["migration_upgrade_exit"] = finish(migration_upgrade_setup, state)
@@ -1743,6 +1782,8 @@ def main():
         if state["status"] != "EXECUTED_PASS":
             raise RuntimeError("Original native acceptance did not pass every case in the recorded scope")
         if RUN_EXTRA26:
+            descriptor_routes.require_closed("paired29")
+            state["original54_descriptor_routes"] = route_receipt(descriptor_routes)
             from paired_extra26 import continue_after_paired
             state["status"] = "EXTRA26_NOT_RUN"
             state["original54_job_budget"] = EXTRA26_ORIGINAL54_DEADLINE.complete()
@@ -1751,7 +1792,8 @@ def main():
             original54["status"] = "EXECUTED_PASS"
             state["original54_status"] = "EXECUTED_PASS"
             state["extra26"] = continue_after_paired(
-                ROOT, EVIDENCE, derived, original54, extra26_inputs, extra26_products, command)
+                ROOT, EVIDENCE, derived, original54, extra26_inputs, extra26_products, command,
+                descriptor_routes=descriptor_routes)
             state["status"] = "EXECUTED_PASS"
     except Exception as error:
         EXTRA26_ORIGINAL54_DEADLINE = None  # Failure-only diagnostics cannot launch continuation.

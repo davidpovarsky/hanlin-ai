@@ -123,7 +123,7 @@ def inventory(root):
     return scope
 
 
-def source_snapshot(root, scope):
+def source_snapshot(root, scope, descriptor_closure=False):
     def git(*arguments):
         return subprocess.check_output(["git", "-C", str(root), *arguments], timeout=120)
     head = git("rev-parse", "HEAD").decode().strip()
@@ -136,6 +136,9 @@ def source_snapshot(root, scope):
         "Scripts/ProductSplit/paired_extra26.py", "Scripts/CI/verify_selected_tests.py",
         "AI_HLY.xcodeproj/project.pbxproj", "HanlinMiniAppsApp/HanlinMiniApps.entitlements",
         "AI_HLY/AI_HLY.entitlements", INVENTORY})
+    if descriptor_closure:
+        from paired_descriptor_products import additional_source_paths
+        selected = sorted(set(selected) | additional_source_paths(root, scope))
     untracked = [name for name in git("ls-files", "--others", "--exclude-standard", "-z").decode().split("\0")
                  if name and Path(name).suffix in {".swift", ".m", ".mm", ".h", ".c", ".cpp", ".pbxproj", ".entitlements"}]
     return {"head": head, "canonicalWorkingPatchSHA256": hashlib.sha256(patch).hexdigest(),
@@ -147,7 +150,7 @@ def source_snapshot(root, scope):
 
 def observe_inputs(root, evidence, state, command, phase):
     scope = inventory(root)
-    source = source_snapshot(root, scope)
+    source = source_snapshot(root, scope, descriptor_closure=state.get("requested_test_scope") == COMPOSITE_SCOPE)
     require(source["head"] == state["sha"], "The original paired source changed")
     _, raw = command(["node", "Scripts/MiniApps/stage-sdk.mjs", "--fingerprint",
                       "--repository", str(root)], "extra26-" + phase + "-sdk.json", timeout=120)
@@ -338,7 +341,13 @@ def validate_admission(payload):
         require(0 < native_phase.get("timeout", 0) <= budget, "Original54 native phase budget was extended")
         argv = native_phase["argv"]
         selected = [item.removeprefix("-only-testing:") for item in argv if item.startswith("-only-testing:")]
-        require(selected == state[key] and argv[argv.index("-scheme") + 1] == scheme
+        if payload.get("descriptorRoutes") is not None:
+            from paired_descriptor_products import validate_completed_descriptor_phase
+            validate_completed_descriptor_phase(payload, prefix, argv)
+            scheme_matches = True
+        else:
+            scheme_matches = argv[argv.index("-scheme") + 1] == scheme
+        require(selected == state[key] and scheme_matches
                 and "test-without-building" in argv
                 and argv[argv.index("-resultBundlePath") + 1] == proof["resultBundle"]
                 and argv[argv.index("-destination") + 1] == "platform=iOS Simulator,id=" + state["simulator"],
@@ -489,7 +498,7 @@ def reconcile(summary, tree, scope, simulator, runtime, phase):
             "parameterValuesExactlyReconciled": True, "device": device["device"], "tests": rows}
 
 
-def continue_after_paired(root, evidence, derived, original54, before_inputs, before_products, command):
+def continue_after_paired(root, evidence, derived, original54, before_inputs, before_products, command, descriptor_routes=None):
     receipt = {"status": "NOT_RUN", "source": original54["sha"], "nativeJobsStarted": 0,
                "originalControllerSHA256": ORIGINAL_CONTROLLER_SHA256,
                "inventorySHA256": INVENTORY_SHA256,
@@ -499,7 +508,8 @@ def continue_after_paired(root, evidence, derived, original54, before_inputs, be
         receipt["original54"] = write_json(evidence / "original54-acceptance.json", original54)
         scope = inventory(root)
         current_inputs = observe_inputs(root, evidence, original54, command, "admission")
-        current_products = product_snapshot(derived)
+        current_products = (descriptor_routes.current_projection() if descriptor_routes is not None
+                            else product_snapshot(derived))
         _, raw = command(["xcrun", "simctl", "list", "devices", "-j"], "extra26-owned-device.json")
         devices = [device for device in json.loads(raw)["devices"].get(original54["runtime"], [])
                    if device["udid"] == original54["simulator"]]
@@ -522,6 +532,9 @@ def continue_after_paired(root, evidence, derived, original54, before_inputs, be
                    "beforeProducts": before_products, "currentProducts": current_products,
                    "proofs": proofs, "device": devices[0], "runtime": runtimes[0],
                    "freeBytes": shutil.disk_usage(evidence).free, "admittedAt": time.time()}
+        if descriptor_routes is not None:
+            from paired_descriptor_products import route_receipt
+            payload["descriptorRoutes"] = route_receipt(descriptor_routes)
         receipt["admission"] = write_json(evidence / "extra26-admission.json", payload)
         descriptor = current_products["descriptor"]["path"]
         argv = ["xcodebuild", "-xctestrun", descriptor, "-destination", "platform=iOS Simulator,id=" + original54["simulator"],
@@ -531,7 +544,23 @@ def continue_after_paired(root, evidence, derived, original54, before_inputs, be
                 "CODE_SIGNING_REQUIRED=YES", "CODE_SIGN_IDENTITY=-", "-collect-test-diagnostics", "never",
                 "test-without-building", "-resultBundlePath", str(result)]
         argv += ["-only-testing:" + selector for selector in scope["selectors"]]
-        phase = admit_and_execute(payload, lambda: run_native(root, evidence, argv, receipt))
+        def execute_original_extra26():
+            if descriptor_routes is not None:
+                from paired_descriptor_products import admit_original_phase
+                require(admit_original_phase(descriptor_routes, "extra26", argv, original54) == argv,
+                        "Original extra26 descriptor argv changed")
+            return run_native(root, evidence, argv, receipt)
+        try:
+            phase = admit_and_execute(payload, execute_original_extra26)
+        except BaseException as error:
+            if descriptor_routes is not None and "extra26" in descriptor_routes.phases:
+                from paired_descriptor_products import finish_original_phase
+                receipt["descriptorClosure"] = finish_original_phase(descriptor_routes, "extra26", primary_error=error)
+            raise
+        if descriptor_routes is not None:
+            from paired_descriptor_products import finish_original_phase, extra26_completion
+            receipt["descriptorClosure"] = finish_original_phase(
+                descriptor_routes, "extra26", extra26_completion(phase, argv))
         require(result.is_dir(), "Original extra26 produced no xcresult")
         _, raw = command(["xcrun", "xcresulttool", "get", "test-results", "summary", "--path", str(result)],
                          "extra26-summary.json")
@@ -544,13 +573,16 @@ def continue_after_paired(root, evidence, derived, original54, before_inputs, be
         reconciliation = reconcile(summary, tree, scope, original54["simulator"], runtimes[0], phase)
         receipt["reconciliation"] = write_json(evidence / "extra26-reconciliation.json", reconciliation)
         after_inputs = observe_inputs(root, evidence, original54, command, "after")
-        after_products = product_snapshot(derived)
+        after_products = (descriptor_routes.current_projection() if descriptor_routes is not None
+                          else product_snapshot(derived))
         receipt["afterInputs"] = write_json(evidence / "extra26-after-inputs.json", after_inputs)
         receipt["afterProducts"] = write_json(evidence / "extra26-after-products.json", after_products)
         require(before_inputs == after_inputs and before_products == after_products,
                 "Source/compiler/SDK or original app/test/descriptor changed during extra26")
         require(reconciliation["status"] == "EXACT_REQUIRED_EXTRA26_PASSED",
                 "An original extra26 invocation failed, skipped, stopped or did not execute")
+        if descriptor_routes is not None:
+            descriptor_routes.require_closed("extra26")
         receipt.update(status="EXACT_ORIGINAL_EXTRA26_ACCEPTANCE_PASSED", sourceAndOriginalProductsUnchanged=True)
     except BaseException as error:
         receipt.update(status="FAILED" if receipt["nativeJobsStarted"] else "NOT_RUN_PREREQUISITE_FAILED",

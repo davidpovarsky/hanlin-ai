@@ -222,7 +222,7 @@ final class MiniAppsProductionRuntimeUITests: XCTestCase {
         // XCTest's synchronous teardown is nonisolated even on this MainActor
         // suite. Keep diagnostics inline, as in the compiled paired-product suite,
         // instead of sending the entire XCTestCase to an actor-isolated helper.
-        if testRun?.hasSucceeded == false {
+        if (testRun?.totalFailureCount ?? 0) > 0 {
             let screenshot = XCTAttachment(screenshot: app.screenshot())
             screenshot.name = "companion-runtime-failure"
             screenshot.lifetime = .keepAlways
