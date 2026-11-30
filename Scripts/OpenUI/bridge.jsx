@@ -103,12 +103,15 @@ window.hanlinOpenUI = {
       updateNative(input, key, library);
     } else {
       const restoredState = decodeState(input.state ?? {});
-      previousState = restoredState;
       mounted ??= createRoot(document.getElementById('root'));
-      mounted.render(<ThemeProvider><Renderer library={library} response={input.program} isStreaming={!input.complete}
+      // The original Renderer restores ordinary form keys before its $bindings.
+      // Finish that hydration against the prior renderer baseline before a newer
+      // shared host snapshot becomes the baseline for subsequent user changes.
+      flushSync(() => mounted.render(<ThemeProvider><Renderer key={input.generation} library={library} response={input.program} isStreaming={!input.complete}
         initialState={restoredState} onStateUpdate={state => stateChanged(state, input.generation)}
         onAction={event => action(event, input.generation)}
-        toolProvider={reactToolProvider} publishObservability={false} /></ThemeProvider>);
+        toolProvider={reactToolProvider} publishObservability={false} /></ThemeProvider>));
+      previousState = restoredState;
     }
   },
   field(id, value, generation, editSequence) {
