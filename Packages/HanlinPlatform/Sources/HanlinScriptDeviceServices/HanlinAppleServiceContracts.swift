@@ -69,19 +69,34 @@ public struct HanlinScriptLocationValue: Codable, Hashable, Sendable {
     public let altitude: Double
     public let horizontalAccuracy: Double
     public let timestamp: Date
+    public let verticalAccuracy: Double?
+    public let speed: Double?
+    public let speedAccuracy: Double?
+    public let course: Double?
+    public let courseAccuracy: Double?
 
     public init(
         latitude: Double,
         longitude: Double,
         altitude: Double,
         horizontalAccuracy: Double,
-        timestamp: Date
+        timestamp: Date,
+        verticalAccuracy: Double? = nil,
+        speed: Double? = nil,
+        speedAccuracy: Double? = nil,
+        course: Double? = nil,
+        courseAccuracy: Double? = nil
     ) {
         self.latitude = latitude
         self.longitude = longitude
         self.altitude = altitude
         self.horizontalAccuracy = horizontalAccuracy
         self.timestamp = timestamp
+        self.verticalAccuracy = verticalAccuracy
+        self.speed = speed
+        self.speedAccuracy = speedAccuracy
+        self.course = course
+        self.courseAccuracy = courseAccuracy
     }
 }
 
