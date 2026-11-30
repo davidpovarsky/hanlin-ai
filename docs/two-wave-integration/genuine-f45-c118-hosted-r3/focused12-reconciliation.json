@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "status": "EXACT_ONCE_TWELVE_FOCUSED_CONTROLS_PASS",
+  "atUTC": "2026-11-30T03:05:01.243842+00:00",
+  "executionOwner": "/root/mac_build_resume",
+  "ownerRoot": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/hosted-genuine-f45-c118-empty-directory-controls-r3-owner-r1",
+  "outputRoot": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/hosted-genuine-f45-c118-empty-directory-controls-r3",
+  "ownerManifestSHA256": "38e32af65ffa0adf8c61a4c2795a04bc381683095baa5d04c1e49d0fda1c52a5",
+  "ownerTerminalSHA256": "54a6ba1a0ba50845dcd2f772e1741ca30d9100f202219248cc73b1e5ceab6ffc",
+  "controlReceiptSHA256": "b020583b6e5d82060e75f3b77bd0a7d4600956d2b059a4298eab1297168cbf9f",
+  "rawControlLogSHA256": "66b64aebfa31e5b9efd4a92efe87c1164ddfadb203750a074e707775478efea8",
+  "rootReleaseSHA256": "5dfbba8745d1e3f37238b0bc74cd6a1785e520ff9632f0991dff475d773996f6",
+  "actualControlIDs": [
+    "test_01_unchanged_empty_directory_retains_original_schema",
+    "test_02_atime_only_change_is_accepted_without_schema_change",
+    "test_03_device_change_is_rejected",
+    "test_04_inode_change_is_rejected",
+    "test_05_file_type_change_with_same_permissions_is_rejected",
+    "test_06_uid_change_is_rejected",
+    "test_07_gid_change_is_rejected",
+    "test_08_size_change_is_rejected",
+    "test_09_link_count_change_is_rejected",
+    "test_10_one_nanosecond_mtime_change_is_rejected",
+    "test_11_one_nanosecond_ctime_change_is_rejected",
+    "test_12_nonempty_directory_keeps_original_rejection"
+  ],
+  "actualControls": {
+    "run": 12,
+    "pass": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "actualInvocationCount": 1,
+  "unittestSeconds": 0.006,
+  "ownerSeconds": 0.21223239228129387,
+  "toolSeconds": 0.37,
+  "toolExitCode": 0,
+  "ownerExitCode": 0,
+  "sourcePayloadCount": 42,
+  "sourceBeforeAfterEqual": true,
+  "ownerDerivation": {
+    "literalOperations": 13,
+    "wholeForwardAndInverseExact": true,
+    "allOriginalFunctionsByteExact": [
+      "sha",
+      "free",
+      "sources",
+      "allocated",
+      "save",
+      "savej"
+    ],
+    "originalSHA256": "e42c1649ab11cf66c09a2a5d4b4a1b1f218133cecba1c2c0a9db3ef26350e89c",
+    "actualSHA256": "343e39932fafece3e56f207f200e0b4372e626aea8d7c8dee70066c539b3531b"
+  },
+  "originalOuterSeconds": 60,
+  "originalMaximumNewBytes": 4194304,
+  "originalMinimumFreshFreeBytes": 654194304,
+  "old29Repeated": false,
+  "nativeInvocations": 0,
+  "producerInvocations": 0,
+  "simulatorInvocations": 0,
+  "APIInvocations": 0,
+  "scope": "Deterministic injected stat observations and actual private empty-directory admission; no hosted filesystem atime measurement, platform acceptance, prior-failure cause or genuine migration acceptance.",
+  "preInvocationReviewOnlyStop": {
+    "error": "Not exact inverse substitution: hosted-genuine-f45-c118-empty-directory-controls-r3",
+    "cause": "Reviewer used overlapping path substring instead of full assignment literal",
+    "toolsInvoked": 0,
+    "controlsInvoked": 0,
+    "resolution": "Exact assignment literals make forward and reverse replacements unambiguous; owner behavior unchanged"
+  },
+  "actualFreeBeforeSeal": 1889181696
+}

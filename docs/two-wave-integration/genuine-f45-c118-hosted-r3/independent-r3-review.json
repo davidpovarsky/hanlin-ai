@@ -1,0 +1,79 @@
+{
+  "actions": {
+    "APIOrDispatch": 0,
+    "GitMutations": 0,
+    "MacOperations": 0,
+    "candidateImports": 0,
+    "controls": 0,
+    "native": 0
+  },
+  "allPayloadModesExact": true,
+  "candidateManifestSHA256": "c2d4aa7b36e9c59bf6b51754c4da57b04a0b50c65098ebd7e8ff4fefd555b5e8",
+  "candidatePath": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/hosted-genuine-f45-c118-migration-source-proposal-r3",
+  "controller": {
+    "bytes": 60303,
+    "sha256": "255837b10d767cc15ffc93dbb1e2b1e1610fe5005f5ff1a23268c588eca450d3"
+  },
+  "findings": [
+    "All four complete forward and reverse transformations were recomputed against both the retained before-R2 copies and the actual immutable R2 packet. Only one controller comparison changes; release metadata changes only the controller bytes/hash, and the two workflow copies change only their release digest.",
+    "The new comparison checks exactly device, inode, full mode, UID, GID, size, link count, mtime nanoseconds and ctime nanoseconds on both observations. Access time is excluded. Absolute path, unlinked ancestors, owned directory, actual emptiness, original error and original returned fields remain unchanged.",
+    "All other 31 top-level declarations remain byte-identical. The three unchanged callsites occur only in run(): R3 lines906,942,954 (R2 lines902,938,950). Original engines, fixtures, scope, source/provenance checks, cleanup logic, deadlines and capacity limits are unchanged.",
+    "The complete focused harness and held plan were read. Its twelve cases cover unchanged returned schema, deterministic atime-only acceptance, rejection of each of the nine stable fields, and the original nonempty rejection while retaining the private payload. The mode negative changes file type with unchanged permission bits; the two timestamp negatives change one nanosecond.",
+    "Controller/helper byte pins are verified before their separately authorized future import. The harness applies denial patches to subprocess Popen/run/check_call/check_output/call, os system/kill/killpg and socket.socket before importing candidate code. Its executed test bodies would only call the changed identity function against private temporary directories. Source before/after equality and bounded exclusive raw-log/receipt writes remain required.",
+    "All 13 historical owner copies match the existing actual R2 owner packet. All original 29 test-body byte hashes and raw-log PASS identities match. The historical harness does not call controller main/run/empty_directory_identity, has no dynamic controller lookup, and the unchanged cleanup helper contains no reference to the changed function. The held-release case still fails at the unchanged held-status predicate before infrastructure hashes."
+  ],
+  "focusedControls": {
+    "actualInvocations": 0,
+    "bytes": 9998,
+    "count": 12,
+    "sha256": "e1a045e3f6bff5e291492082627568373bd2a6b139206549fa63e6067842c73d"
+  },
+  "historicalReuse": {
+    "actualControllerSHA256": "d054079f7800aa4e876bb63eda63941727272a10e489e94efe327cfa21077881",
+    "actualOwnerManifestSHA256": "b42a660a861b9c117b0e622ab875c18cbfc1b9c3eb0755851397cd2c128621a3",
+    "actualOwnerSHA256": "040d60eed8ce374451aec5b0f4d394cb6167cdbe8846fbbf08bad3ebc006b198",
+    "actualReceiptSHA256": "c14e739e9573e3d539c3bb9673904a0ad49859532aa1cb3543289c29ae95aa16",
+    "actualSourceBeforeAfterEqual": true,
+    "controllerSeconds": 0.501164355315268,
+    "errors": 0,
+    "failures": 0,
+    "limitation": "This remains the genuine R2 result; there is no fresh R3 29-test or native/platform/migration result.",
+    "newExecution": false,
+    "skips": 0,
+    "status": "QUALIFIED_ONLY_FOR_UNCHANGED_EXERCISED_CLOSURE",
+    "tests": 29
+  },
+  "limits": [
+    "The atime-only case uses injected deterministic observations; it does not establish actual hosted filesystem behavior or explain any previous failure.",
+    "The 12 controls are unexecuted. A separate exact root release and bounded owner must enforce the proposed60-second/4MiB/fresh-floor envelope.",
+    "This peer review does not release native work, workflow publication, a dispatch, or a source change."
+  ],
+  "plan": {
+    "bytes": 3234,
+    "sha256": "5ccfd893018faec2af0aafe7c39b520b39bc0d1e298499364b1b7ffefd874ad1"
+  },
+  "proposedControlEnvelope": {
+    "eachEncodedOutputLimitBytes": 131072,
+    "externalBoundedOwnerRequired": true,
+    "freshMinimumBytes": 654194304,
+    "maximumNewOutputBytes": 4194304,
+    "newOutputAbsentAtRead": true,
+    "outerSeconds": 60
+  },
+  "release": {
+    "bytes": 24176,
+    "sha256": "91faeae9e335d53e6d35425352c395258e7b58d6aa48e5828da56b47ef5da1aa"
+  },
+  "reviewedAtNs": 1796006708715970127,
+  "reviewer": "/root/mac_build_resume",
+  "reviewerOnlyStop": {
+    "firstCheck": "The reviewer initially compared ast.get_source_segment bytes to authoring hashes that include full leading indentation and final LF.",
+    "outcome": "Read-only AssertionError; zero candidate changes, imports, tests or writes.",
+    "preserved": true,
+    "resolution": "The retained materializer explicitly uses complete source lines. Recomputing that exact representation matched all 29 hashes; the first body is457 B versus452 B for the reviewer's shortened segment."
+  },
+  "schema": 1,
+  "status": "PASS_SOURCE_ONLY_NO_CONCRETE_BLOCKER",
+  "verifiedPayloadBytes": 644886,
+  "verifiedPayloads": 42
+}

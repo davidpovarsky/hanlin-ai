@@ -1,0 +1,262 @@
+{
+  "controlInvocations": 0,
+  "nativeInvocations": 0,
+  "parentManifestSHA256": "58e0221ebf1a17238cf5bb75934ba429e6c6d543cc7662f3bc0ea1c8aeeb3a11",
+  "payloadBytes": 644886,
+  "payloads": [
+    {
+      "bytes": 41890,
+      "mode": 420,
+      "path": ".github/workflows/validate-app-split.yml",
+      "sha256": "cbca6f2fad05c4527961c369dcb837b89b15a446c69132cfcdc4122790ea9af8"
+    },
+    {
+      "bytes": 2250,
+      "mode": 420,
+      "path": "R3-REVIEW.md",
+      "sha256": "24f2050319e88e1a440dd32cc1a9deba5a20d54802b4b05ab4f5b110d22dc47a"
+    },
+    {
+      "bytes": 6481,
+      "mode": 420,
+      "path": "Scripts/ProductSplit/HostedMigration/old_build_prefix_adapter.py",
+      "sha256": "26cfa16adf7e3cb6a723e38034706664baf0b3d350858469e93787879c6445f4"
+    },
+    {
+      "bytes": 3899,
+      "mode": 420,
+      "path": "Scripts/ProductSplit/HostedMigration/old_intent_metadata.py",
+      "sha256": "83e4811f7199bbb4ed489c363e5dff3b60b07d0b7b1966060174db03094aefe1"
+    },
+    {
+      "bytes": 20821,
+      "mode": 420,
+      "path": "Scripts/ProductSplit/HostedMigration/owned_simulator_cleanup.py",
+      "sha256": "beb251f7ed308b37b3dda85e912c8e3e21593f717af657de6480a498526ad946"
+    },
+    {
+      "bytes": 147160,
+      "mode": 420,
+      "path": "Scripts/ProductSplit/HostedMigration/prepared-resource-membership.json.gz",
+      "sha256": "9c71e8386f65a0220cf33f85807ac6e905cf7db9b4289532620739fc862c3afb"
+    },
+    {
+      "bytes": 4771,
+      "mode": 420,
+      "path": "Scripts/ProductSplit/HostedMigration/product_checkpoint.py",
+      "sha256": "a483883aaa94ffa3fb3936752e3ab086fed0b56563506dcd387bf390df8044d3"
+    },
+    {
+      "bytes": 24176,
+      "mode": 420,
+      "path": "Scripts/ProductSplit/HostedMigration/release.json",
+      "sha256": "91faeae9e335d53e6d35425352c395258e7b58d6aa48e5828da56b47ef5da1aa"
+    },
+    {
+      "bytes": 60303,
+      "mode": 420,
+      "path": "Scripts/ProductSplit/HostedMigration/run_hosted_migration.py",
+      "sha256": "255837b10d767cc15ffc93dbb1e2b1e1610fe5005f5ff1a23268c588eca450d3"
+    },
+    {
+      "bytes": 41890,
+      "mode": 420,
+      "path": "before-r2/.github/workflows/validate-app-split.yml",
+      "sha256": "7c1418ac3b4d31c7ebbce293622eb6a8c5994ea5806eaa4ae2ec8b079304d004"
+    },
+    {
+      "bytes": 24176,
+      "mode": 420,
+      "path": "before-r2/Scripts/ProductSplit/HostedMigration/release.json",
+      "sha256": "53b418a0b79450c51ffb60485f17246ae5972dcf9cd8ca92dc281e00f531e83d"
+    },
+    {
+      "bytes": 59972,
+      "mode": 420,
+      "path": "before-r2/Scripts/ProductSplit/HostedMigration/run_hosted_migration.py",
+      "sha256": "d054079f7800aa4e876bb63eda63941727272a10e489e94efe327cfa21077881"
+    },
+    {
+      "bytes": 4929,
+      "mode": 420,
+      "path": "before-r2/dedicated-job.yml",
+      "sha256": "cca6a091f6e71882f36387ac14c7220773b34036823e61682722806be1c32e57"
+    },
+    {
+      "bytes": 3200,
+      "mode": 420,
+      "path": "controller-r2-r3-whole-inverses.json",
+      "sha256": "f9bef97296e5ff2f8c7658dd1d3084eb1b4720ed10bfea80e481771b648d6fb4"
+    },
+    {
+      "bytes": 2898,
+      "mode": 420,
+      "path": "controller-r2-r3.patch",
+      "sha256": "0d33631a91d09db372735b55e9e70f1bc08deebe7372f6934c111b7f62faaa28"
+    },
+    {
+      "bytes": 3234,
+      "mode": 420,
+      "path": "controls-proposal/plan.held.json",
+      "sha256": "5ccfd893018faec2af0aafe7c39b520b39bc0d1e298499364b1b7ffefd874ad1"
+    },
+    {
+      "bytes": 7909,
+      "mode": 420,
+      "path": "controls-proposal/reuse-of-r2-29.json",
+      "sha256": "7738c143c99001420e0d0b3991f8337790904d45a54ebe90bd08f6c344e241d1"
+    },
+    {
+      "bytes": 9998,
+      "mode": 420,
+      "path": "controls-proposal/test_empty_directory_identity.py",
+      "sha256": "e1a045e3f6bff5e291492082627568373bd2a6b139206549fa63e6067842c73d"
+    },
+    {
+      "bytes": 4929,
+      "mode": 420,
+      "path": "dedicated-job.yml",
+      "sha256": "73b040a50675c844bc9ed55721125f814fb004e9cce110f8ee4bc7a182e90f54"
+    },
+    {
+      "bytes": 2316,
+      "mode": 420,
+      "path": "historical/controls-r2-owner/MANIFEST.json",
+      "sha256": "b42a660a861b9c117b0e622ab875c18cbfc1b9c3eb0755851397cd2c128621a3"
+    },
+    {
+      "bytes": 506,
+      "mode": 420,
+      "path": "historical/controls-r2-owner/actual-controls-receipt.json",
+      "sha256": "c14e739e9573e3d539c3bb9673904a0ad49859532aa1cb3543289c29ae95aa16"
+    },
+    {
+      "bytes": 10485,
+      "mode": 420,
+      "path": "historical/controls-r2-owner/candidate-MANIFEST.json",
+      "sha256": "58e0221ebf1a17238cf5bb75934ba429e6c6d543cc7662f3bc0ea1c8aeeb3a11"
+    },
+    {
+      "bytes": 3864,
+      "mode": 420,
+      "path": "historical/controls-r2-owner/controls-plan.held.json",
+      "sha256": "9fb6d667cb1342cb67bef137a917b96f070966e026c943bdc99aa992b75ac589"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "path": "historical/controls-r2-owner/controls.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 480,
+      "mode": 420,
+      "path": "historical/controls-r2-owner/controls.stdout",
+      "sha256": "ab09136bf3531cfc489c5cc110075f1af65fe3a55f7038ec1c41befb4a517998"
+    },
+    {
+      "bytes": 1852,
+      "mode": 420,
+      "path": "historical/controls-r2-owner/invocation-intent.json",
+      "sha256": "3a90792a7003b50a9008164e9ca511b08f87fc15299f189cf241811144d7417a"
+    },
+    {
+      "bytes": 1180,
+      "mode": 420,
+      "path": "historical/controls-r2-owner/launch.json",
+      "sha256": "661bb6a5243371eb09b8cfde27578888f13be2dc6533a0c6ed0389e0447bc8e0"
+    },
+    {
+      "bytes": 4316,
+      "mode": 420,
+      "path": "historical/controls-r2-owner/raw-controls.txt",
+      "sha256": "1bbb80c4ef58b8f4434960c51f9788e109ebb29375fc6bc15481fff963fe593a"
+    },
+    {
+      "bytes": 2262,
+      "mode": 420,
+      "path": "historical/controls-r2-owner/root-release.json",
+      "sha256": "0cb4927884fdd705475686ffd3c4af011e0335442503a627c21fafbdc21558c9"
+    },
+    {
+      "bytes": 16141,
+      "mode": 420,
+      "path": "historical/controls-r2-owner/source-after.json",
+      "sha256": "4913342f7c225e904f241cc801cf48bc9e2a29740b17ee9d857fe2b610935b85"
+    },
+    {
+      "bytes": 16141,
+      "mode": 420,
+      "path": "historical/controls-r2-owner/source-before.json",
+      "sha256": "4913342f7c225e904f241cc801cf48bc9e2a29740b17ee9d857fe2b610935b85"
+    },
+    {
+      "bytes": 2519,
+      "mode": 420,
+      "path": "historical/controls-r2-owner/terminal.json",
+      "sha256": "040d60eed8ce374451aec5b0f4d394cb6167cdbe8846fbbf08bad3ebc006b198"
+    },
+    {
+      "bytes": 10485,
+      "mode": 420,
+      "path": "historical/r2-MANIFEST.json",
+      "sha256": "58e0221ebf1a17238cf5bb75934ba429e6c6d543cc7662f3bc0ea1c8aeeb3a11"
+    },
+    {
+      "bytes": 27174,
+      "mode": 420,
+      "path": "historical/test_hosted_owner-r2.py",
+      "sha256": "1cf22ef31e83e26c590b2b8b7f2bf6b39a72759163a3bfc393f0c65000d5a46b"
+    },
+    {
+      "bytes": 913,
+      "mode": 420,
+      "path": "materialization-receipt.json",
+      "sha256": "015ed91a83cd47aa0288349f62a4d5746fc454b45ba04c039b0536af8c7ef62b"
+    },
+    {
+      "bytes": 9807,
+      "mode": 420,
+      "path": "preparation/materialization-inputs.json",
+      "sha256": "4354628102790e547c5239134f6e507109c2e509fb9f77925f2baee1e35faee1"
+    },
+    {
+      "bytes": 10000,
+      "mode": 420,
+      "path": "preparation/materialize-r3.part-01",
+      "sha256": "a4e28edad04e74be772c29d6da187c1804453c91e4925f61352095db667a94fb"
+    },
+    {
+      "bytes": 9756,
+      "mode": 420,
+      "path": "preparation/materialize-r3.part-02",
+      "sha256": "c23128a7df39f249080440e8458decd15ae9c30db63501d1e735d20ed4e76221"
+    },
+    {
+      "bytes": 19756,
+      "mode": 420,
+      "path": "preparation/materialize-r3.py",
+      "sha256": "c3a6677412b1c08241ae0259136a66c5f2e5bf829487eeb5536aaa6371e04f27"
+    },
+    {
+      "bytes": 6677,
+      "mode": 420,
+      "path": "preparation/preparation-history.json",
+      "sha256": "a11672d1c49509c11ce29f5f7f4715f8b44badf65d72ec39eb37b7fd2fb15507"
+    },
+    {
+      "bytes": 12319,
+      "mode": 420,
+      "path": "r3-static-source-validation.json",
+      "sha256": "e16929d9e255227a559f735c48d727341c58069d8a3ddf067a43b19d4ec55b15"
+    },
+    {
+      "bytes": 1051,
+      "mode": 420,
+      "path": "source-references.json",
+      "sha256": "17177bf0954466ad8b48361038405c4b9aeabb158ebbb06ed114fd4089448b0f"
+    }
+  ],
+  "schema": 1,
+  "status": "HELD_SOURCE_AND_FOCUSED_CONTROL_PROPOSAL"
+}

@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "status": "SEALED_ACTUAL_MOCKED_CONTROL_TERMINAL",
+  "members": [
+    {
+      "path": "actual-controls-receipt.json",
+      "bytes": 2471,
+      "mode": 420,
+      "sha256": "b020583b6e5d82060e75f3b77bd0a7d4600956d2b059a4298eab1297168cbf9f"
+    },
+    {
+      "path": "candidate-MANIFEST.json",
+      "bytes": 8547,
+      "mode": 420,
+      "sha256": "c2d4aa7b36e9c59bf6b51754c4da57b04a0b50c65098ebd7e8ff4fefd555b5e8"
+    },
+    {
+      "path": "controls-plan.held.json",
+      "bytes": 3234,
+      "mode": 420,
+      "sha256": "5ccfd893018faec2af0aafe7c39b520b39bc0d1e298499364b1b7ffefd874ad1"
+    },
+    {
+      "path": "controls.stderr",
+      "bytes": 0,
+      "mode": 420,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "controls.stdout",
+      "bytes": 1981,
+      "mode": 420,
+      "sha256": "cae94a04fa9f4ba9c6f979cd7a7cbe654ef2d99107dce62776a102bbbf6b95c4"
+    },
+    {
+      "path": "invocation-intent.json",
+      "bytes": 1883,
+      "mode": 420,
+      "sha256": "2ff3f071b3627d6d36646b57c829fde89d3fcef0adc4c3df5d5bb610f555beac"
+    },
+    {
+      "path": "launch.json",
+      "bytes": 1210,
+      "mode": 420,
+      "sha256": "fdae4e8a365c74731e5133b8c753dadb55294e61f0835510dcaa1548c591bc27"
+    },
+    {
+      "path": "raw-controls.txt",
+      "bytes": 1471,
+      "mode": 420,
+      "sha256": "66b64aebfa31e5b9efd4a92efe87c1164ddfadb203750a074e707775478efea8"
+    },
+    {
+      "path": "root-release.json",
+      "bytes": 3065,
+      "mode": 420,
+      "sha256": "5dfbba8745d1e3f37238b0bc74cd6a1785e520ff9632f0991dff475d773996f6"
+    },
+    {
+      "path": "source-after.json",
+      "bytes": 13239,
+      "mode": 420,
+      "sha256": "33bd3821537f536a09062c2abdbdd664799f36da646543292a0a92bf280c5e3a"
+    },
+    {
+      "path": "source-before.json",
+      "bytes": 13239,
+      "mode": 420,
+      "sha256": "33bd3821537f536a09062c2abdbdd664799f36da646543292a0a92bf280c5e3a"
+    },
+    {
+      "path": "terminal.json",
+      "bytes": 4655,
+      "mode": 420,
+      "sha256": "54a6ba1a0ba50845dcd2f772e1741ca30d9100f202219248cc73b1e5ceab6ffc"
+    }
+  ],
+  "payloadBytes": 54995,
+  "outputRoot": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/hosted-genuine-f45-c118-empty-directory-controls-r3"
+}
