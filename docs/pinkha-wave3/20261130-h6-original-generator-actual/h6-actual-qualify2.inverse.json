@@ -1,0 +1,51 @@
+{
+  "schema": "h6-qualifier-exact-sibling-role-followers-v1",
+  "before": {
+    "bytes": 15437,
+    "sha256": "3220cdbaed72efd518ca69ec960a5a150e2cec763708e30b490911374baba074",
+    "git": "0ed794d69e319294a934c0abf1fb497116c8fa59"
+  },
+  "after": {
+    "bytes": 16563,
+    "sha256": "1c9e04b95508039ed8a57da2632a2c9cee3ec16f9218ab250e17c462e4e96c0f",
+    "git": "6672f304f0b5088bf7a69cdc450f48f51d403363"
+  },
+  "operations": [
+    {
+      "before": "PREFIX=\"pinkha-h6-generator-46386554860-1/\"\n",
+      "after": "PREFIX=\"pinkha-h6-generator-46386554860-1/\"\nSIBLING_ROLES={\"pinkha-h6-generator-46386554860-1.owner/owner.json\":\"owner.original.json\",\"pinkha-h6-generator-46386554860-1.bound.json\":\"bound-plan.original.json\"}\n"
+    },
+    {
+      "before": "pulse();require(name.startswith(PREFIX) and not row.get(\"directory\"),\"exact known producer evidence prefix\")",
+      "after": "pulse();require((name.startswith(PREFIX) or name in SIBLING_ROLES) and not row.get(\"directory\"),\"exact known producer evidence prefix and two original sibling roles\")"
+    },
+    {
+      "before": "selected[name[len(PREFIX):]]=b",
+      "after": "selected[SIBLING_ROLES[name] if name in SIBLING_ROLES else name[len(PREFIX):]]=b"
+    },
+    {
+      "before": "require(receipt[\"generatorInvocations\"]==receipt[\"generatorAdmissionAttempts\"]==1",
+      "after": "require(selected[\"bound-plan.original.json\"]==selected[\"evidence/run-plan.executed.json\"],\"exact original sibling executed-plan copy\")\nowner_ref=receipt[\"exclusiveHostedOwner\"][\"before\"];owner_body=selected[\"owner.original.json\"]\nrequire(pin(owner_body)[\"bytes\"]==owner_ref[\"bytes\"] and digest(owner_body)==owner_ref[\"sha256\"] and receipt[\"exclusiveHostedOwner\"][\"before\"]==receipt[\"exclusiveHostedOwner\"][\"after\"],\"exact original sibling owner bytes and stable custody\")\nowner_record=json.loads(owner_body);require(owner_record[\"sourceCommit\"]==COMMIT and owner_record[\"sourceTree\"]==TREE and owner_record[\"context\"][\"GITHUB_SHA\"]==WORKFLOW and owner_record[\"context\"][\"GITHUB_RUN_ID\"]==\"46386554860\",\"actual original exclusive owner identity\")\nrequire(receipt[\"generatorInvocations\"]==receipt[\"generatorAdmissionAttempts\"]==1"
+    },
+    {
+      "before": "for name,b in selected.items():rows.append({\"member\":PREFIX+name,**put(outroot/name,b)})",
+      "after": "for name,b in selected.items():\n original_name=next((original for original,local in SIBLING_ROLES.items() if local==name),PREFIX+name)\n rows.append({\"member\":original_name,**put(outroot/name,b)})"
+    }
+  ],
+  "wholeForwardReverse": true,
+  "originalRefusal": "exact known producer evidence prefix; before target retention/network/children",
+  "twoObservedSiblingMembers": [
+    {
+      "path": "pinkha-h6-generator-46386554860-1.owner/owner.json",
+      "bytes": 1810,
+      "sha256": "aa1510fb873d2e4795b2c52f9825a1fe6eef59224878ecd7cf749f99e7994e94"
+    },
+    {
+      "path": "pinkha-h6-generator-46386554860-1.bound.json",
+      "bytes": 2610,
+      "sha256": "020b66408b9e5bc4114455f0e1e822684ffb92667cf0ee198a45f63dfa9122d4"
+    }
+  ],
+  "runtimeSourceChanged": false,
+  "artifactOrGeneratorRepeated": false
+}

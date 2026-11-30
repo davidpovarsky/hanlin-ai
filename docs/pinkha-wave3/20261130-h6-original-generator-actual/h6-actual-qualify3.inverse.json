@@ -1,0 +1,33 @@
+{
+  "schema": "h6-original-input-map-qualified-field-contract-v1",
+  "before": {
+    "bytes": 16563,
+    "sha256": "1c9e04b95508039ed8a57da2632a2c9cee3ec16f9218ab250e17c462e4e96c0f",
+    "git": "6672f304f0b5088bf7a69cdc450f48f51d403363"
+  },
+  "after": {
+    "bytes": 17046,
+    "sha256": "b41d307fdf0d923049d9d39a81df59986789ca23376fc3593996f3b9c6461457",
+    "git": "b9a7e5c58d13023bb5f68aae8dd51641e88cf2e2"
+  },
+  "operations": [
+    {
+      "before": "  require(p[\"gitMode\"]==row[\"mode\"] and all(p[k]==row[k] for k in [\"bytes\",\"sha256\",\"gitBlob\"]),\"every actual source body/Git/mode follows exact expectation\")",
+      "after": "  require(p[\"gitMode\"]==row[\"mode\"] and all(p[k]==row[k] for k in [\"bytes\",\"gitBlob\"]),\"all3589 actual whole Git-body/size/mode pins follow exact expectation\")\n  if \"sha256\" in row:require(p[\"sha256\"]==row[\"sha256\"],\"all65 separately recorded primary SHA256 pins follow exact expectation\")"
+    },
+    {
+      "before": "for actual,expected in [(left,bm),(right,am)]:\n require(set(actual)",
+      "after": "for actual,expected in [(left,bm),(right,am)]:\n require(sum(\"sha256\" in row for row in expected[\"rows\"])==65 and sum(\"sha256\" not in row for row in expected[\"rows\"])==3524,\"exact pinned original source-map schema:65 dual-hash and3524 whole-Git inputs\")\n require(set(actual)"
+    },
+    {
+      "before": "\"all16FrozenControlsWholeUnchanged\":True}",
+      "after": "\"all16FrozenControlsWholeUnchanged\":True,\"primaryGitSizeModeRows\":3589,\"additionalPrimarySHA256Rows\":65,\"originalPrimaryGitOnlyRows\":3524,\"actualBeforeAfterSHA256RecordedForAllRows\":True}"
+    }
+  ],
+  "wholeForwardReverse": true,
+  "reason": "The exact original primary map has3589 whole Git object/byte/mode pins, with65 additional SHA256 pins and3524 Git-only rows. The actual producer computed SHA256 for every source row; all3587 unchanged complete before/after rows remain exact. No original expectation is dropped or invented.",
+  "failedQualifier": "KeyError sha256 at original Git-only .gitignore input; before target retention",
+  "allRuntimeControlsAndOutputsUnchanged": true,
+  "newArtifactDownloads": 0,
+  "newGeneration": 0
+}

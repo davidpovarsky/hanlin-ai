@@ -1,0 +1,42 @@
+{
+  "schema": "h6-actual-original-local-reader-data-followers-v1",
+  "before": {
+    "bytes": 11617,
+    "sha256": "0e26c11bc58d6ad1bb0b07283e8d85bc408e79319da34b53a618c7f66d41544a"
+  },
+  "after": {
+    "bytes": 11836,
+    "sha256": "638d0d2b7f760ccb4b77895488c58e5aba28bac48494edb344f5d7a5571d7592"
+  },
+  "operations": [
+    {
+      "before": "S=json.loads(\"{\\\"allowanceDerivation\\\":{\\\"archiveBytes\\\":446574741,\\\"concurrentReserveBytes\\\":134217728,\\\"controlsIndexesReceiptsBudgetBytes\\\":33554432,\\\"liveFloorBytes\\\":2147483648,\\\"originalCopiesPerArchive\\\":1,\\\"ownedAllowanceBytes\\\":547238037,\\\"requiredFreeBytes\\\":2828939413,\\\"requiredMemoryBytes\\\":1610612736,\\\"selectedOriginalsBudgetBytes\\\":67108864},\\\"artifactMetadata\\\":[{\\\"id\\\":15359637448,\\\"name\\\":\\\"pinkha-current-native-evidence-46377738218-1\\\",\\\"size_in_bytes\\\":446574741,\\\"url\\\":\\\"https://api.github.com/repos/davidpovarsky/anytype-swift/actions/artifacts/15359637448\\\",\\\"archive_download_url\\\":\\\"https://api.github.com/repos/davidpovarsky/anytype-swift/actions/artifacts/15359637448/zip\\\",\\\"expired\\\":false,\\\"created_at\\\":\\\"2026-11-30T08:35:27Z\\\",\\\"expires_at\\\":\\\"2026-12-14T08:35:07Z\\\",\\\"updated_at\\\":\\\"2026-11-30T08:35:27Z\\\",\\\"digest\\\":\\\"sha256:fcb52efba4ba489d780e5f11e2d30bbff7f4e01d8eb00f3318488e1d6f1cea31\\\",\\\"workflow_run\\\":{\\\"id\\\":46377738218,\\\"repository_id\\\":1289863025,\\\"head_repository_id\\\":1289863025,\\\"head_branch\\\":\\\"codex/chatgpt-wave15-final-20261125\\\",\\\"head_sha\\\":\\\"e156736406627502d513aade9c91d5fbbb5666ad\\\"}}],\\\"files\\\":[{\\\"role\\\":\\\"app\\\",\\\"artifactID\\\":15359637448,\\\"fileID\\\":\\\"file_0000000054fc81f48ff90c88bc17c6bf\\\",\\\"connectorHost\\\":\\\"sdmntprnortheu.oaiusercontent.com\\\",\\\"connectorPath\\\":\\\"/files/00000000-54fc-81f4-8ff9-0c88bc17c6bf/raw\\\",\\\"bytes\\\":446574741,\\\"sha256\\\":\\\"fcb52efba4ba489d780e5f11e2d30bbff7f4e01d8eb00f3318488e1d6f1cea31\\\"}],\\\"jobID\\\":141709153807,\\\"originalHostIntakeRefusal\\\":null,\\\"platformBinding\\\":{\\\"MacExecution\\\":false,\\\"egid\\\":1000,\\\"euid\\\":1000,\\\"memorySource\\\":\\\"/proc/meminfo MemAvailable_kB times1024\\\",\\\"platform\\\":\\\"linux\\\",\\\"rssUnit\\\":\\\"KiB converted to bytes\\\"},\\\"priorNumericAdmission\\\":{\\\"MemAvailableBytes\\\":8990261248,\\\"archiveBytes\\\":446574741,\\\"artifactDownloads\\\":0,\\\"artifactID\\\":15359637448,\\\"at\\\":1796028195.6703246,\\\"concurrentReserveBytes\\\":134217728,\\\"freeBytes\\\":12095238144,\\\"gid\\\":1000,\\\"liveFloorBytes\\\":2147483648,\\\"ownedAllowanceBytes\\\":547238037,\\\"requiredFreeBytes\\\":2828939413,\\\"requiredMemoryBytes\\\":1610612736,\\\"schema\\\":\\\"app8-original-local-pre-download-admission-v1\\\",\\\"targetFilesCreated\\\":0,\\\"uid\\\":1000},\\\"profile\\\":{\\\"admissionBytes\\\":2828939413,\\\"deadlineSeconds\\\":270,\\\"expandedCap\\\":2147483648,\\\"liveBytes\\\":2281701376,\\\"memoryAdmissionBytes\\\":1610612736,\\\"packedCap\\\":446574741,\\\"retainedCap\\\":547238037},\\\"root\\\":\\\"/workspace/scratch/ae335eba85e3/apple_release/app8-original-custody\\\",\\\"rootAuthorization\\\":\\\"Sole App8 original local custody after Root terminal; exact identity followers over actual App7 receiver.\\\",\\\"runID\\\":46377738218,\\\"schema\\\":\\\"pinkha-current-app-original-connector-local-custody-v1\\\",\\\"source\\\":\\\"e156736406627502d513aade9c91d5fbbb5666ad\\\",\\\"sourceController\\\":{\\\"originalBytes\\\":11661,\\\"sha256\\\":\\\"45aa42a61fa644ed61b17263c363f6af894b4179b046c551322814dd94c94e7e\\\",\\\"path\\\":\\\"app7-local-reader.redacted.py\\\",\\\"sameLogic\\\":true},\\\"upstreamArtifactDownloads\\\":1}\")\n",
+      "after": "S=json.loads(\"{\\\"allowanceDerivation\\\":{\\\"archiveBytes\\\":14939316,\\\"concurrentReserveBytes\\\":134217728,\\\"controlsIndexesReceiptsBudgetBytes\\\":33554432,\\\"liveFloorBytes\\\":2147483648,\\\"originalCopiesPerArchive\\\":1,\\\"ownedAllowanceBytes\\\":115602612,\\\"requiredFreeBytes\\\":2397303988,\\\"requiredMemoryBytes\\\":1610612736,\\\"selectedOriginalsBudgetBytes\\\":67108864},\\\"artifactMetadata\\\":[{\\\"id\\\":15360408131,\\\"name\\\":\\\"h6-original-generator-46386554860-1\\\",\\\"size_in_bytes\\\":14939316,\\\"url\\\":\\\"https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/15360408131\\\",\\\"archive_download_url\\\":\\\"https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/15360408131/zip\\\",\\\"expired\\\":false,\\\"created_at\\\":\\\"2026-11-30T09:01:58Z\\\",\\\"expires_at\\\":\\\"2026-12-14T09:01:56Z\\\",\\\"updated_at\\\":\\\"2026-11-30T09:01:58Z\\\",\\\"digest\\\":\\\"sha256:68d89fee2fbffbac364a2f2dfdba997941eea16b329b9ebf241f9e5fa33fd314\\\",\\\"workflow_run\\\":{\\\"id\\\":46386554860,\\\"repository_id\\\":1295277723,\\\"head_repository_id\\\":1295277723,\\\"head_branch\\\":\\\"codex/chatgpt-wave3-h6-original-generator-hosted-20261130\\\",\\\"head_sha\\\":\\\"e32ff91374e1e833089d27aecc7fdf5f2a54bc52\\\"}}],\\\"files\\\":[{\\\"role\\\":\\\"h6\\\",\\\"artifactID\\\":15360408131,\\\"fileID\\\":\\\"file_0000000044d881f48925ef41b84221b6\\\",\\\"connectorHost\\\":\\\"sdmntprnortheu.oaiusercontent.com\\\",\\\"connectorPath\\\":\\\"/files/00000000-44d8-81f4-8925-ef41b84221b6/raw\\\",\\\"bytes\\\":14939316,\\\"sha256\\\":\\\"68d89fee2fbffbac364a2f2dfdba997941eea16b329b9ebf241f9e5fa33fd314\\\"}],\\\"jobID\\\":141738270949,\\\"originalHostIntakeRefusal\\\":null,\\\"platformBinding\\\":{\\\"MacExecution\\\":false,\\\"egid\\\":1000,\\\"euid\\\":1000,\\\"memorySource\\\":\\\"/proc/meminfo MemAvailable_kB times1024\\\",\\\"platform\\\":\\\"linux\\\",\\\"rssUnit\\\":\\\"KiB converted to bytes\\\"},\\\"priorNumericAdmission\\\":{\\\"schema\\\":\\\"h6-actual-original-artifact-predownload-admission-v1\\\",\\\"unix\\\":1796029596.0952916,\\\"platform\\\":\\\"local-linux\\\",\\\"UID\\\":1000,\\\"GID\\\":1000,\\\"freeBytes\\\":11626283008,\\\"memoryBytes\\\":8625364992,\\\"requiredFreeBytes\\\":2397303988,\\\"requiredMemoryBytes\\\":1610612736,\\\"liveBytes\\\":2281701376,\\\"ownedAllowanceBytes\\\":115602612,\\\"archiveBytes\\\":14939316,\\\"archiveSHA256\\\":\\\"68d89fee2fbffbac364a2f2dfdba997941eea16b329b9ebf241f9e5fa33fd314\\\",\\\"artifactID\\\":15360408131,\\\"runID\\\":46386554860,\\\"artifactDownloadsBeforeAdmission\\\":0},\\\"profile\\\":{\\\"admissionBytes\\\":2397303988,\\\"deadlineSeconds\\\":270,\\\"expandedCap\\\":2147483648,\\\"liveBytes\\\":2281701376,\\\"memoryAdmissionBytes\\\":1610612736,\\\"packedCap\\\":14939316,\\\"retainedCap\\\":115602612},\\\"root\\\":\\\"/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody1\\\",\\\"rootAuthorization\\\":\\\"Root sole H6 original artifact intake after successful actual run; same previously qualified local single-original receiver, no generation or build replay.\\\",\\\"runID\\\":46386554860,\\\"schema\\\":\\\"pinkha-h6-original-generator-connector-local-custody-v1\\\",\\\"source\\\":\\\"e32ff91374e1e833089d27aecc7fdf5f2a54bc52\\\",\\\"sourceController\\\":{\\\"path\\\":\\\"app8-local-reader.redacted.py\\\",\\\"originalBytes\\\":11617,\\\"sha256\\\":\\\"0e26c11bc58d6ad1bb0b07283e8d85bc408e79319da34b53a618c7f66d41544a\\\",\\\"sameLogic\\\":true},\\\"upstreamArtifactDownloads\\\":1,\\\"producerSource\\\":\\\"2819de8802adb6a658c2f9289fcb2c423bddee6f\\\"}\")\n"
+    }
+  ],
+  "wholeForwardReverse": true,
+  "allDefinitionsWholeUnchanged": [
+    "require",
+    "digest",
+    "live",
+    "put",
+    "write_json",
+    "NoRedirect",
+    "local_memory"
+  ],
+  "allOtherExecutableBytesWholeUnchanged": true,
+  "guards": {
+    "admissionBytes": 2397303988,
+    "deadlineSeconds": 270,
+    "expandedCap": 2147483648,
+    "liveBytes": 2281701376,
+    "memoryAdmissionBytes": 1610612736,
+    "packedCap": 14939316,
+    "retainedCap": 115602612
+  },
+  "sourcePlan": {
+    "bytes": 3547,
+    "sha256": "acc8f1675e9b078965807e73217e96147ffec6419215c5d96396d5956d804eea"
+  },
+  "runtimeCapabilityBindingOnly": "The single URLS placeholder is filled from the one original private connector response; no capability is published."
+}

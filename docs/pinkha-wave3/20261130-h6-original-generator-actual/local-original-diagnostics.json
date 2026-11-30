@@ -1,0 +1,56 @@
+{
+  "schema": "pinkha-h6-actual-intake-and-qualification-original-provider-results-v1",
+  "results": [
+    {
+      "key": "h6Actual1:reader-start-provider",
+      "provider": {
+        "chunk_id": "9b5dc4",
+        "wall_time_seconds": 0.000041109,
+        "exit_code": 1,
+        "original_token_count": 343,
+        "output": "{\"numericAdmission\": {\"MemAvailableBytes\": 8589230080, \"freeBytes\": 11625476096, \"memoryOriginal\": {\"availableBytes\": 8589230080, \"method\": \"Local Linux /proc/meminfo MemAvailable kB times1024; no cache or swap estimate\", \"totalBytes\": 10451427328}, \"requiredFreeBytes\": 2397303988, \"requiredMemoryBytes\": 1610612736, \"unix\": 1796029733.3831992}}\n{\"elapsedSeconds\": 0.004630975003237836, \"failure\": {\"message\": \"credential capability excluded from retained source\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/workspace/scratch/ae335eba85e3/apple_release/h6-actual-local-reader.private.py\\\", line 55, in <module>\\n    require(all(url not in source for url in URLS.values()),\\\"credential capability excluded from retained source\\\")\\n  File \\\"/workspace/scratch/ae335eba85e3/apple_release/h6-actual-local-reader.private.py\\\", line 7, in require\\n    if not value:raise ValueError(message)\\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^\\nValueError: credential capability excluded from retained source\\n\", \"type\": \"ValueError\"}, \"files\": [], \"freeAfter\": 11625467904, \"peakResidentBytes\": 15728640, \"receipt\": {\"bytes\": 1626, \"mode\": 384, \"path\": \"/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody1/receipt.json\", \"sha256\": \"0580c9a5f94e746c5538c986b8eefd29cc509207f394ae139b22e75561682d9e\"}, \"status\": \"FAIL\", \"summaries\": []}\n"
+      }
+    },
+    {
+      "key": "h6Actual2:qualification-provider",
+      "provider": {
+        "chunk_id": "ee9b83",
+        "wall_time_seconds": 0.004719258,
+        "exit_code": 1,
+        "original_token_count": 182,
+        "output": "{\"admission\": {\"freeBytes\": 11606331392, \"memoryBytes\": 8563519488, \"requiredFreeBytes\": 2397303988, \"requiredMemoryBytes\": 1610612736}}\nTraceback (most recent call last):\n  File \"/workspace/scratch/ae335eba85e3/apple_release/h6-actual-qualify.py\", line 55, in <module>\n    pulse();require(name.startswith(PREFIX) and not row.get(\"directory\"),\"exact known producer evidence prefix\")\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/ae335eba85e3/apple_release/h6-actual-qualify.py\", line 14, in require\n    if not value:raise ValueError(message)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: exact known producer evidence prefix\n"
+      }
+    },
+    {
+      "key": "h6Actual2:qualification2-provider",
+      "provider": {
+        "chunk_id": "11330d",
+        "wall_time_seconds": 0.138620542,
+        "exit_code": 1,
+        "original_token_count": 218,
+        "output": "{\"admission\": {\"freeBytes\": 11606241280, \"memoryBytes\": 8645558272, \"requiredFreeBytes\": 2397303988, \"requiredMemoryBytes\": 1610612736}}\nTraceback (most recent call last):\n  File \"/workspace/scratch/ae335eba85e3/apple_release/h6-actual-qualify2.py\", line 97, in <module>\n    require(p[\"gitMode\"]==row[\"mode\"] and all(p[k]==row[k] for k in [\"bytes\",\"sha256\",\"gitBlob\"]),\"every actual source body/Git/mode follows exact expectation\")\n                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/ae335eba85e3/apple_release/h6-actual-qualify2.py\", line 97, in <genexpr>\n    require(p[\"gitMode\"]==row[\"mode\"] and all(p[k]==row[k] for k in [\"bytes\",\"sha256\",\"gitBlob\"]),\"every actual source body/Git/mode follows exact expectation\")\n                                                    ~~~^^^\nKeyError: 'sha256'\n"
+      }
+    },
+    {
+      "key": "h6Actual2:qualification3-provider",
+      "provider": {
+        "chunk_id": "d4f241",
+        "wall_time_seconds": 0.29832528,
+        "exit_code": 0,
+        "original_token_count": 461,
+        "output": "{\"admission\": {\"freeBytes\": 11605336064, \"memoryBytes\": 8647421952, \"requiredFreeBytes\": 2397303988, \"requiredMemoryBytes\": 1610612736}}\n{\"status\": \"PASS_ORIGINAL_NORMAL_GENERATION_TWO_OUTPUTS_AND_SOURCE_CUSTODY\", \"qualification\": {\"path\": \"/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/qualification.json\", \"bytes\": 43303, \"sha256\": \"d166b53c2ad01a528e55d1ce37560e36ed24bef08d48be980b96fd96b3f465b3\", \"git\": \"3656d041cd2b8bb77488636008290d8fdee2f6a0\"}, \"outputs\": [{\"path\": \"Package.swift\", \"gitMode\": \"100644\", \"before\": {\"bytes\": 88935, \"sha256\": \"19941dae0308d9b58320dab728381f342b517b6f43feddda59682716e1278aaf\", \"git\": \"29e37335038255d67f9d01f08ee125daee1eeeb6\"}, \"after\": {\"bytes\": 88986, \"sha256\": \"593b442379bd32c1c5efadcb2cfcfdf1d4e7cab889b3c038c1d1a6ecfa80597a\", \"git\": \"52d5d0de543b0f8dac916587d98e8f2f8ee5f819\"}, \"beforeMember\": \"pinkha-h6-generator-46386554860-1/evidence/Package.before.original.swift\", \"afterMember\": \"pinkha-h6-generator-46386554860-1/evidence/Package.after.original.swift\"}, {\"path\": \"docs/agent-sdk/unified-package-manifest.json\", \"gitMode\": \"100644\", \"before\": {\"bytes\": 4053, \"sha256\": \"7c7a46ea0b8771ff8a4090e4f94008af7ca1af02ebd3315bd4394b606a6017ca\", \"git\": \"06d3b46404351b32abbd6c092666069e9d35ea49\"}, \"after\": {\"bytes\": 4053, \"sha256\": \"d8b724b1314b58ccdab2736041e126fd20a7c61782faa89f30f88be5d5df9562\", \"git\": \"0d526b78a57827fc74997368fb9aa65d34ec239d\"}, \"beforeMember\": \"pinkha-h6-generator-46386554860-1/evidence/metadata.before.original.json\", \"afterMember\": \"pinkha-h6-generator-46386554860-1/evidence/metadata.after.original.json\"}], \"commands\": 17, \"sourceRows\": 3589, \"allOtherRowsWholeExact\": 3587, \"processes\": 185, \"observedGroups\": 120, \"unadmittedClosed\": 3, \"selectedOriginals\": 86, \"selectedBytes\": 14918860, \"elapsedSeconds\": 0.345140724995872}\n"
+      }
+    },
+    {
+      "key": "h6Actual2:receiver-terminal-provider",
+      "provider": {
+        "chunk_id": "1ad565",
+        "wall_time_seconds": 0.000021084,
+        "exit_code": 0,
+        "original_token_count": 327,
+        "output": "{\"elapsedSeconds\": 1.902429937996203, \"failure\": null, \"files\": [{\"archive\": {\"bytes\": 14939316, \"mode\": 384, \"path\": \"/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/h6.evidence.original.zip\", \"sha256\": \"68d89fee2fbffbac364a2f2dfdba997941eea16b329b9ebf241f9e5fa33fd314\"}, \"expandedBytes\": 14918860, \"memberCount\": 86, \"memberIndex\": {\"bytes\": 22093, \"mode\": 384, \"path\": \"/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/h6.zip-members.original.json\", \"sha256\": \"766096c0a8b84745471dbd55669b11eb4d5d1268785cd9dcbc5d928d9456f58f\"}, \"role\": \"h6\"}], \"freeAfter\": 11610042368, \"peakResidentBytes\": 48103424, \"receipt\": {\"bytes\": 593047, \"mode\": 384, \"path\": \"/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/receipt.json\", \"sha256\": \"b780529e9d958cca2c2cbca40bab87a21216abf7c9b150895a23f7850564139b\"}, \"status\": \"PASS_ONE_EXISTING_CONNECTOR_ZIP_WHOLE_MEMBERS_NO_EXECUTION\", \"summaries\": [{\"allKnownGroupsClosed\": null, \"bytes\": 962464, \"error\": null, \"failure\": null, \"firstFailure\": null, \"member\": \"pinkha-h6-generator-46386554860-1/receipt.json\", \"sha256\": \"7f539d049c5736e5862e4e7e3957e50709abec75d484c6283891e93412a94ab6\", \"status\": \"PASS_ORIGINAL_H6_HOSTED_GENERATION_AND_ACTUAL_METADATA_ONLY\"}]}\n"
+      }
+    }
+  ]
+}
+

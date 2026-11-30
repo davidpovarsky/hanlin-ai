@@ -1,0 +1,85 @@
+{
+  "schema": "pinkha-h6-genuine-normal-generator-two-output-adoption-v1",
+  "status": "READY_FOR_ROOT_EXACT_TWO_FILE_ADOPTION",
+  "repository": "davidpovarsky/hanlin-ai",
+  "inputCommit": "2819de8802adb6a658c2f9289fcb2c423bddee6f",
+  "inputTree": "81e9d8f4a0950744a70eb2ff2be2b913a615fc0d",
+  "workflowCommit": "e32ff91374e1e833089d27aecc7fdf5f2a54bc52",
+  "runID": 46386554860,
+  "jobID": 141738270949,
+  "originalGeneratorGit": "da1ce8c5a32f6aeeb8d0c30e4e6f9cffb36598dc",
+  "actualCommand": [
+    "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+    "Scripts/SDK/generate_manifest.py"
+  ],
+  "originalProducerReceipt": {
+    "git": "3b075dfbcc184b7323b9022f6d38583fe2c2c415",
+    "bytes": 962464,
+    "sha256": "7f539d049c5736e5862e4e7e3957e50709abec75d484c6283891e93412a94ab6"
+  },
+  "qualification": {
+    "git": "3656d041cd2b8bb77488636008290d8fdee2f6a0",
+    "bytes": 43303,
+    "sha256": "d166b53c2ad01a528e55d1ce37560e36ed24bef08d48be980b96fd96b3f465b3"
+  },
+  "changes": [
+    {
+      "path": "Package.swift",
+      "mode": "100644",
+      "before": {
+        "bytes": 88935,
+        "sha256": "19941dae0308d9b58320dab728381f342b517b6f43feddda59682716e1278aaf",
+        "git": "29e37335038255d67f9d01f08ee125daee1eeeb6"
+      },
+      "after": {
+        "bytes": 88986,
+        "sha256": "593b442379bd32c1c5efadcb2cfcfdf1d4e7cab889b3c038c1d1a6ecfa80597a",
+        "git": "52d5d0de543b0f8dac916587d98e8f2f8ee5f819"
+      },
+      "originalBeforeMember": "pinkha-h6-generator-46386554860-1/evidence/Package.before.original.swift",
+      "originalAfterMember": "pinkha-h6-generator-46386554860-1/evidence/Package.after.original.swift"
+    },
+    {
+      "path": "docs/agent-sdk/unified-package-manifest.json",
+      "mode": "100644",
+      "before": {
+        "bytes": 4053,
+        "sha256": "7c7a46ea0b8771ff8a4090e4f94008af7ca1af02ebd3315bd4394b606a6017ca",
+        "git": "06d3b46404351b32abbd6c092666069e9d35ea49"
+      },
+      "after": {
+        "bytes": 4053,
+        "sha256": "d8b724b1314b58ccdab2736041e126fd20a7c61782faa89f30f88be5d5df9562",
+        "git": "0d526b78a57827fc74997368fb9aa65d34ec239d"
+      },
+      "originalBeforeMember": "pinkha-h6-generator-46386554860-1/evidence/metadata.before.original.json",
+      "originalAfterMember": "pinkha-h6-generator-46386554860-1/evidence/metadata.after.original.json"
+    }
+  ],
+  "wholePathMapForwardAndInverse": {
+    "forward": "Replace exactly the two named before blobs with the actual after blobs at unchanged Git mode 100644.",
+    "inverse": "Restore each exact whole before blob at the same path and mode.",
+    "otherSelectedRowsUnchanged": 3587,
+    "originalCompleteGitIndexBeforeAfterUnchanged": true,
+    "sourceBefore": {
+      "git": "e3b236618c4cdfc972b623553355eb988b48eaa0",
+      "bytes": 2902340,
+      "sha256": "1cf7a62e415228656eb7a67f46b85accbd944212f679d70e143330a452b6c180"
+    },
+    "sourceAfter": {
+      "git": "519a31ad00f6fc0b79aef01004f5e023e15510bc",
+      "bytes": 2902340,
+      "sha256": "97e081d28aacac917ade163be56dd0492528db69e890f55a72ded6a15b05888e"
+    }
+  },
+  "distinction": "These after blobs existed as source-derived expectations before this run. This actual original normal invocation now supplies generation provenance. No new commit, parentage, selected13 installation, package/App build, migration, native behavior or runtime acceptance is asserted.",
+  "normalModeDescriptiveContract": {
+    "selectedGit": "9386108118e5aef15a20b3aaa72cc345a9e07b86",
+    "originalGit": "ccf5397c1bf7e634329a72588e4e91be53b89200",
+    "erratumGit": "864e5a63ff0516644ea70819550c0451fc0af0d7",
+    "reason": "One stale descriptive actualCommand string used --check; actual argv, normalMode and executed controller always selected normal generation."
+  },
+  "rootPublicationRequired": true,
+  "refMutationPerformed": false,
+  "compilerOrGeneratorReplayPerformed": false
+}

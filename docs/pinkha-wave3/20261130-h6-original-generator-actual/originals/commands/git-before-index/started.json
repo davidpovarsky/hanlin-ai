@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "/usr/bin/git",
+    "-c",
+    "core.autocrlf=false",
+    "-c",
+    "core.eol=lf",
+    "-c",
+    "core.sparseCheckout=true",
+    "-c",
+    "core.sparseCheckoutCone=false",
+    "-c",
+    "core.hooksPath=/dev/null",
+    "-c",
+    "submodule.recurse=false",
+    "ls-files",
+    "-t",
+    "-s",
+    "-z"
+  ],
+  "cleanupErrors": [],
+  "cwd": "/Users/runner/work/_temp/pinkha-h6-generator-46386554860-1/source",
+  "freeBytesBefore": 48434077696,
+  "pgid": 2658,
+  "pid": 2658,
+  "startedAt": 1796029267.534988,
+  "status": "FAIL",
+  "termination": [],
+  "timeoutSeconds": 30
+}

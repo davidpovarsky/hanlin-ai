@@ -1,0 +1,34 @@
+{
+  "argv": [
+    "/usr/bin/xcodebuild",
+    "-version"
+  ],
+  "cleanupErrors": [],
+  "commandStatus": "PASS_COMMAND",
+  "cwd": "/Users/runner/work/_temp/pinkha-h6-generator-46386554860-1/source",
+  "exitCode": 0,
+  "finishedAt": 1796029249.746229,
+  "freeBytesBefore": 48630591488,
+  "logBytes": 31,
+  "logSHA256": "67c5b47bcf0e788aecae2f9b3af345813bdf7fe736faefb9666a7f4b2bf27ba7",
+  "minimumFreeBytes": 48630587392,
+  "ownedGroupObservationStatus": "ABSENT_ESRCH",
+  "ownedGroupObservations": [
+    {
+      "at": 1796029249.747345,
+      "status": "ABSENT_ESRCH"
+    }
+  ],
+  "ownedGroupPresentAfterExit": false,
+  "pgid": 2291,
+  "pid": 2291,
+  "processExitReceipt": {
+    "bytes": 586,
+    "path": "/Users/runner/work/_temp/pinkha-h6-generator-46386554860-1/commands/xcode-version/process-exit.json",
+    "sha256": "32c12c8299354b42570d53863583dbfd43f93128d93a7aa5a60e2eb6928a2214"
+  },
+  "startedAt": 1796029248.6595771,
+  "status": "PASS_COMMAND",
+  "termination": [],
+  "timeoutSeconds": 20
+}

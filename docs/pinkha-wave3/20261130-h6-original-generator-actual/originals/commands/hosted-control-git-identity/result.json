@@ -1,0 +1,38 @@
+{
+  "argv": [
+    "/usr/bin/git",
+    "-C",
+    "/Users/runner/work/hanlin-ai/hanlin-ai",
+    "rev-parse",
+    "HEAD",
+    "HEAD^{tree}"
+  ],
+  "cleanupErrors": [],
+  "commandStatus": "PASS_COMMAND",
+  "cwd": "/Users/runner/work/_temp/pinkha-h6-generator-46386554860-1/source",
+  "exitCode": 0,
+  "finishedAt": 1796029256.631337,
+  "freeBytesBefore": 48621772800,
+  "logBytes": 82,
+  "logSHA256": "fae2accb2139ca86f82ce2c408ac237701ae9670c7ceb44fb291365a6dcbb396",
+  "minimumFreeBytes": 48621637632,
+  "ownedGroupObservationStatus": "ABSENT_ESRCH",
+  "ownedGroupObservations": [
+    {
+      "at": 1796029256.6323562,
+      "status": "ABSENT_ESRCH"
+    }
+  ],
+  "ownedGroupPresentAfterExit": false,
+  "pgid": 2445,
+  "pid": 2445,
+  "processExitReceipt": {
+    "bytes": 666,
+    "path": "/Users/runner/work/_temp/pinkha-h6-generator-46386554860-1/commands/hosted-control-git-identity/process-exit.json",
+    "sha256": "2ecdca923aa69d7d7f8c9bc53951bb4949ebb8b737c54903d51b3593185572b3"
+  },
+  "startedAt": 1796029255.616728,
+  "status": "PASS_COMMAND",
+  "termination": [],
+  "timeoutSeconds": 15
+}

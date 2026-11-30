@@ -1,0 +1,65 @@
+{
+  "schema": "hanlin-h6-hosted-original-generation-plan-v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "sourceCommit": "2819de8802adb6a658c2f9289fcb2c423bddee6f",
+  "sourceTree": "81e9d8f4a0950744a70eb2ff2be2b913a615fc0d",
+  "controlRelativePath": "Tools/H6OriginalGenerator",
+  "workflowRelativePath": ".github/workflows/h6-original-sdk-generation.yml",
+  "expectedRootWindow": "W3-H6-original-generator-hosted-2819-20261130-1",
+  "sourceInput": {
+    "bytes": 909402,
+    "sha256": "8509fe52d746357fc5e93043c979b2c9886830aef4712cc531066fac38250e43",
+    "gitBlob": "b023b75f75f5be8761147deacb5b0417e0939001"
+  },
+  "sourceAfterExpectation": {
+    "bytes": 909402,
+    "sha256": "1d7be63173783c5656cbc9ee718d98eef876aa47ffe350b986df53fa6b03167a",
+    "gitBlob": "cbc6ad604ef1005b34b38f4879d753432d0eb37b"
+  },
+  "resourceBasis": {
+    "bytes": 2536,
+    "sha256": "e82485d7305389a42746c2854bf8ab846c069b035dffcdae8a0dcfdb24687613",
+    "gitBlob": "f25cea3006739d62d75a624847af047b87ca6ec6"
+  },
+  "owner": {
+    "bytes": 65546,
+    "sha256": "5c1f5f36347f7598bcb4ce6957b7f2d46b5bc70ad4b49cbb4a317dfbc55e3a7c",
+    "gitBlob": "c40b1d03e8074d9104256cf92eca3de19b0f4edc"
+  },
+  "monitor": {
+    "bytes": 29312,
+    "sha256": "e3ec669b83da36b773e943ab77486b9566a218d695c12ceffd649a098f73b577",
+    "gitBlob": "01171c2e81a171f93d30415be5ed56713c22bd2f"
+  },
+  "commandCount": 17,
+  "generatorCommands": 1,
+  "innerManifestEvaluations": 19,
+  "maximumWorkers": 2,
+  "ownerSeconds": 1800,
+  "cleanupSeconds": 120,
+  "providerSeconds": 1980,
+  "executionScope": "One normal-mode invocation of the whole original generator; nineteen original dump-package evaluations, max_workers=2. Only its two original output files may change. No resolver, tests, App/native build, selected13 install or runtime.",
+  "workflowSource": {
+    "bytes": 2613,
+    "sha256": "9f6e634971239c0d5cbb9d058269a1c33676aa455f66fffbc1fe453c70eef365",
+    "gitBlob": "0669a6807674bbc119a9d1d85e79df5010d03d56"
+  },
+  "hostedIdentity": {
+    "xcode": "Xcode 27.2\nBuild version 27B52",
+    "developerDir": "/Applications/Xcode_27.2.app/Contents/Developer",
+    "python": "3.12.10",
+    "macOS": "27.0.1",
+    "macOSBuild": "26A434",
+    "architecture": "arm64",
+    "swiftVersion": "6.4.2",
+    "swiftBuild": "swiftlang-6.4.2.1.9"
+  },
+  "controller": {
+    "bytes": 48225,
+    "sha256": "25c994626c67093858d9a7368d59c15fa2294d1ee97260eaaa07e66c7b529f93",
+    "gitBlob": "308a4033355e3a766d2cb4116daa50c1bfc7eff2"
+  },
+  "ready": true,
+  "rootWindow": "W3-H6-original-generator-hosted-2819-20261130-1",
+  "admissionEpoch": 1796029245.448925
+}

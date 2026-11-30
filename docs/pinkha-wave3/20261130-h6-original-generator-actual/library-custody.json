@@ -1,0 +1,48 @@
+{
+  "schema": "pinkha-h6-original-artifact-library-custody-v1",
+  "status": "PASS_ORIGINAL_ZIP_SAVED_AND_LIBRARY_METADATA_APPLIED",
+  "runID": 46386554860,
+  "artifactID": 15360408131,
+  "connectorOriginalFileID": "file_0000000044d881f48925ef41b84221b6",
+  "archiveBytes": 14939316,
+  "archiveSHA256": "68d89fee2fbffbac364a2f2dfdba997941eea16b329b9ebf241f9e5fa33fd314",
+  "localPath": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/h6.evidence.original.zip",
+  "libraryFileID": "libfile_fde3_f-8597f1e4a3948191a6b46702367c8cd0_d52b211aea588191a4774fdc87e8f421",
+  "libraryReturnedFileID": "file_000000006dc082109c81a285490d1647",
+  "metadataBefore": {
+    "st_dev": 65040,
+    "st_ino": 136716,
+    "st_mode": 33152,
+    "st_uid": 1000,
+    "st_gid": 1000,
+    "st_nlink": 1,
+    "st_size": 14939316,
+    "st_blocks": 29184,
+    "st_mtime_ns": 1796029815552620800,
+    "st_ctime_ns": 1796029815552620800
+  },
+  "metadataAfter": {
+    "st_dev": 65040,
+    "st_ino": 136716,
+    "st_mode": 33152,
+    "st_uid": 1000,
+    "st_gid": 1000,
+    "st_nlink": 1,
+    "st_size": 14939316,
+    "st_blocks": 29192,
+    "st_mtime_ns": 1796029815552620800,
+    "st_ctime_ns": 1796030610503358700
+  },
+  "appliedXattrs": {
+    "user.library-file-version": "0",
+    "user.library-file-id": "libfile_fde3_f-8597f1e4a3948191a6b46702367c8cd0_d52b211aea588191a4774fdc87e8f421"
+  },
+  "contentVerifiedByOfficialMetadataHelper": true,
+  "upstreamArtifactDownloads": 1,
+  "additionalGitHubDownloads": 0,
+  "archiveContentMutation": false,
+  "metadataChangeReason": "Official Library identity/version extended attributes; ctime/allocation changes are retained without assuming allocation remains unchanged.",
+  "wholeZipCustodyReceiptGit": "4067f68295622c62f7b651a996703dfdcefc00d5",
+  "qualificationGit": "3656d041cd2b8bb77488636008290d8fdee2f6a0",
+  "providerResponseRetainedLocally": true
+}

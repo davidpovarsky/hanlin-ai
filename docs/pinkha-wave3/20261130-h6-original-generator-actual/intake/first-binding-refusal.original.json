@@ -1,0 +1,35 @@
+{
+  "GitHubDownloads": 0,
+  "admission": {
+    "MemAvailableBytes": 8589230080,
+    "freeBytes": 11625476096,
+    "memoryOriginal": {
+      "availableBytes": 8589230080,
+      "method": "Local Linux /proc/meminfo MemAvailable kB times1024; no cache or swap estimate",
+      "totalBytes": 10451427328
+    },
+    "requiredFreeBytes": 2397303988,
+    "requiredMemoryBytes": 1610612736,
+    "unix": 1796029733.3831992
+  },
+  "archivesExpandedOnDisk": false,
+  "childrenStarted": 0,
+  "connectorFileReadAttempts": 0,
+  "elapsedSeconds": 0.004630975003237836,
+  "failure": {
+    "message": "credential capability excluded from retained source",
+    "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/ae335eba85e3/apple_release/h6-actual-local-reader.private.py\", line 55, in <module>\n    require(all(url not in source for url in URLS.values()),\"credential capability excluded from retained source\")\n  File \"/workspace/scratch/ae335eba85e3/apple_release/h6-actual-local-reader.private.py\", line 7, in require\n    if not value:raise ValueError(message)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: credential capability excluded from retained source\n",
+    "type": "ValueError"
+  },
+  "files": [],
+  "finishedUnix": 1796029733.387338,
+  "freeAfter": 11625467904,
+  "originalIntakeFloorChanged": false,
+  "peakResidentBytes": 15728640,
+  "retainedLogicalBytesBeforeReceipt": 3547,
+  "runID": 46386554860,
+  "schema": "pinkha-h6-original-generator-connector-local-custody-v1",
+  "source": "e32ff91374e1e833089d27aecc7fdf5f2a54bc52",
+  "status": "FAIL",
+  "upstreamArtifactDownloads": 1
+}

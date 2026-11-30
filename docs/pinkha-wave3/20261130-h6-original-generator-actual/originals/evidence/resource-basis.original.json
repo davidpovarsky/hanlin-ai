@@ -1,0 +1,42 @@
+{
+  "schema": "hanlin-h6-hosted-original-generation-resource-basis-v1",
+  "originalOwnerFloor": 2147483648,
+  "concurrentReserve": 134217728,
+  "componentCaps": {
+    "sourceCheckout": 268435456,
+    "gitObjectsAndIndex": 536870912,
+    "moduleCache": 1073741824,
+    "temporary": 268435456,
+    "commandsControlsAndReceipts": 67108864
+  },
+  "ownedAllocationCap": 2214592512,
+  "defaultSwiftPMCacheGrowthAllowance": 536870912,
+  "requiredFreshBytes": 5041553408,
+  "liveDataBytes": 2281701376,
+  "admissionMemoryBytes": 1610612736,
+  "liveMemoryBytes": 1073741824,
+  "sourceLogicalBytes": 110859683,
+  "sourceFileCount": 3589,
+  "conservative16KiBFileAllocation": 153501696,
+  "measuredIncrementalPeak": null,
+  "componentEstimates": "Source membership/length is primary exact. Rounded source allocation is conservative arithmetic. Git/cache/temp caps are explicit unmeasured admission allowances, not claimed observed peaks.",
+  "scope": "One normal-mode invocation of the whole original generator; nineteen original dump-package evaluations, max_workers=2. Only its two original output files may change. No resolver, tests, App/native build, selected13 install or runtime.",
+  "defaultCacheAccount": "Original command argv is unchanged. Existing SwiftPM default user cache remains an explicit allowance, guarded through actual aggregate Data-volume change without attributing other owners. No shared cache deletion or traversal is scheduled.",
+  "privateEnvironment": {
+    "TMPDIR": "<OUTPUT>/tmp",
+    "SWIFTPM_MODULECACHE_OVERRIDE": "<OUTPUT>/module-cache",
+    "CLANG_MODULE_CACHE_PATH": "<OUTPUT>/module-cache",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "maximumCommandCount": 17,
+  "sourceFetchSeconds": 240,
+  "checkoutSeconds": 300,
+  "generatorSeconds": 600,
+  "ownerSeconds": 1800,
+  "cleanupSeconds": 120,
+  "providerSeconds": 1980,
+  "originalMonitorSupplement": "Exact 01171c2e on original-generator-generate; original reap/positive ESRCH reused without root PID/PGID re-probe, separate witnessed descendants.",
+  "historicalMacRequiredFreshBytes": 5033164800,
+  "hostedControlsAndProviderAllowance": 8388608,
+  "hostedProviderAccounting": "An initial workflow disk observation precedes provider checkout/setup; the controller repeats complete disk/Mach admission after those steps. The eight MiB control checkout and bound-plan charge is checked independently. Provider-installed Python is not assigned a fabricated peak or ownership; its actual allocation is already reflected in the fresh controller disk operand."
+}

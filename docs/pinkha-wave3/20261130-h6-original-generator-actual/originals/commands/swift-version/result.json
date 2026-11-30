@@ -1,0 +1,34 @@
+{
+  "argv": [
+    "/usr/bin/swift",
+    "--version"
+  ],
+  "cleanupErrors": [],
+  "commandStatus": "PASS_COMMAND",
+  "cwd": "/Users/runner/work/_temp/pinkha-h6-generator-46386554860-1/source",
+  "exitCode": 0,
+  "finishedAt": 1796029253.934224,
+  "freeBytesBefore": 48630542336,
+  "logBytes": 128,
+  "logSHA256": "448e3f9c46706640fe62ea0140ecfccbb330baba2076b2916c0423af9642ee06",
+  "minimumFreeBytes": 48629809152,
+  "ownedGroupObservationStatus": "ABSENT_ESRCH",
+  "ownedGroupObservations": [
+    {
+      "at": 1796029253.93536,
+      "status": "ABSENT_ESRCH"
+    }
+  ],
+  "ownedGroupPresentAfterExit": false,
+  "pgid": 2420,
+  "pid": 2420,
+  "processExitReceipt": {
+    "bytes": 582,
+    "path": "/Users/runner/work/_temp/pinkha-h6-generator-46386554860-1/commands/swift-version/process-exit.json",
+    "sha256": "d0f0c86477b89168386859ad05dc5c4e422d3fd1fd71b13b5b241a0bc0819e28"
+  },
+  "startedAt": 1796029249.752087,
+  "status": "PASS_COMMAND",
+  "termination": [],
+  "timeoutSeconds": 20
+}

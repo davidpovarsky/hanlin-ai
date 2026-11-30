@@ -1,0 +1,99 @@
+{
+  "schema": "pinkha-root-actual-h6-generator-source-adoption-review-v1",
+  "source": {
+    "commit": "2819de8802adb6a658c2f9289fcb2c423bddee6f",
+    "tree": "81e9d8f4a0950744a70eb2ff2be2b913a615fc0d",
+    "selectedRows": 3589,
+    "allOtherRowsUnchanged": 3587,
+    "primaryGitSizeModeRows": 3589,
+    "additionalPrimarySHA256Rows": 65,
+    "actualSHA256ComputedForAllRows": true,
+    "manifests": 19,
+    "applicationSources": 533,
+    "targets": 121,
+    "products": 52,
+    "localPackageEdges": 0
+  },
+  "normalGeneratorActual": {
+    "git": "3b075dfbcc184b7323b9022f6d38583fe2c2c415",
+    "bytes": 962464,
+    "sha256": "7f539d049c5736e5862e4e7e3957e50709abec75d484c6283891e93412a94ab6"
+  },
+  "rootRead": "Eight complete original bodies, all byte counts and SHA256 matched authenticated primary Git blobs",
+  "wholeSourceJoin": {
+    "rows": 3589,
+    "primarySHA256Rows": 65,
+    "otherRowsWholeByteAndLosslessMetadataEqual": 3587,
+    "changedRows": [
+      "Package.swift",
+      "docs/agent-sdk/unified-package-manifest.json"
+    ],
+    "largeIntegerMetadataComparison": "Exact original decimal strings; no JavaScript 64-bit rounding"
+  },
+  "outputs": [
+    {
+      "path": "Package.swift",
+      "mode": "100644",
+      "before": {
+        "bytes": 88935,
+        "sha256": "19941dae0308d9b58320dab728381f342b517b6f43feddda59682716e1278aaf",
+        "git": "29e37335038255d67f9d01f08ee125daee1eeeb6"
+      },
+      "after": {
+        "bytes": 88986,
+        "sha256": "593b442379bd32c1c5efadcb2cfcfdf1d4e7cab889b3c038c1d1a6ecfa80597a",
+        "git": "52d5d0de543b0f8dac916587d98e8f2f8ee5f819"
+      },
+      "originalBeforeMember": "pinkha-h6-generator-46386554860-1/evidence/Package.before.original.swift",
+      "originalAfterMember": "pinkha-h6-generator-46386554860-1/evidence/Package.after.original.swift"
+    },
+    {
+      "path": "docs/agent-sdk/unified-package-manifest.json",
+      "mode": "100644",
+      "before": {
+        "bytes": 4053,
+        "sha256": "7c7a46ea0b8771ff8a4090e4f94008af7ca1af02ebd3315bd4394b606a6017ca",
+        "git": "06d3b46404351b32abbd6c092666069e9d35ea49"
+      },
+      "after": {
+        "bytes": 4053,
+        "sha256": "d8b724b1314b58ccdab2736041e126fd20a7c61782faa89f30f88be5d5df9562",
+        "git": "0d526b78a57827fc74997368fb9aa65d34ec239d"
+      },
+      "originalBeforeMember": "pinkha-h6-generator-46386554860-1/evidence/metadata.before.original.json",
+      "originalAfterMember": "pinkha-h6-generator-46386554860-1/evidence/metadata.after.original.json"
+    }
+  ],
+  "generatorInvocations": 1,
+  "closure": {
+    "rootGroups": 17,
+    "rootCommands": 17,
+    "allOriginalGroupsClosed": true,
+    "processes": 185,
+    "groups": 120,
+    "unadmitted": 3,
+    "closed": true,
+    "failures": 0
+  },
+  "selected13InstallationAccepted": false,
+  "appAccepted": false,
+  "runtimeAccepted": false,
+  "adoptedSourceCommit": "3bf587fb7f5a418fe1e4cea6f4322034959f0c3a",
+  "adoptedTree": "4db44ae65af58694183aef317fe453045dedfea1",
+  "adoptionPrimaryCompare": "Exactly two modified paths, one commit; whole tree inverse returns81e9d8f4a0950744a70eb2ff2be2b913a615fc0d; expected-head nonforce update and primary readback passed",
+  "completeEvidenceCustody": {
+    "fileCount": 108,
+    "totalBytes": 15714031,
+    "uniqueBlobs": 103,
+    "originalMembers": 86,
+    "index": {
+      "git": "d2a9819a3b7f9bb3db9cdd8e745fdc100107ba5b",
+      "bytes": 42248,
+      "sha256": "dd5f20c460d85208a4c8421f261cefa433e5592bc59c30eb95797de9ce61b3ac"
+    },
+    "originatingAgent": "apple_release",
+    "rootCriticalOriginalReads": 8,
+    "otherOriginals": "Use the sealed agent whole-primary and original ZIP CRC/SHA qualification; no duplicate test or artifact download"
+  },
+  "sourceOrRuntimeReplay": false
+}

@@ -1,0 +1,35 @@
+{
+  "argv": [
+    "/usr/bin/xcrun",
+    "--find",
+    "swift"
+  ],
+  "cleanupErrors": [],
+  "commandStatus": "PASS_COMMAND",
+  "cwd": "/Users/runner/work/_temp/pinkha-h6-generator-46386554860-1/source",
+  "exitCode": 0,
+  "finishedAt": 1796029254.958338,
+  "freeBytesBefore": 48629694464,
+  "logBytes": 98,
+  "logSHA256": "4df898e0c9fac5cbd022ac2ca5429614288b902375de186b29b35c0734e50587",
+  "minimumFreeBytes": 48629661696,
+  "ownedGroupObservationStatus": "ABSENT_ESRCH",
+  "ownedGroupObservations": [
+    {
+      "at": 1796029254.9600792,
+      "status": "ABSENT_ESRCH"
+    }
+  ],
+  "ownedGroupPresentAfterExit": false,
+  "pgid": 2442,
+  "pid": 2442,
+  "processExitReceipt": {
+    "bytes": 591,
+    "path": "/Users/runner/work/_temp/pinkha-h6-generator-46386554860-1/commands/swift-tool-path/process-exit.json",
+    "sha256": "8c6afa4553d68de1f4ee269c798328600566e6a9ef55a970d8f0fdef29c8549c"
+  },
+  "startedAt": 1796029253.939231,
+  "status": "PASS_COMMAND",
+  "termination": [],
+  "timeoutSeconds": 15
+}

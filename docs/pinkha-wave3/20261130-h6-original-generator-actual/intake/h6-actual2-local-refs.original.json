@@ -1,0 +1,102 @@
+{
+  "allowanceDerivation": {
+    "archiveBytes": 14939316,
+    "concurrentReserveBytes": 134217728,
+    "controlsIndexesReceiptsBudgetBytes": 33554432,
+    "liveFloorBytes": 2147483648,
+    "originalCopiesPerArchive": 1,
+    "ownedAllowanceBytes": 115602612,
+    "requiredFreeBytes": 2397303988,
+    "requiredMemoryBytes": 1610612736,
+    "selectedOriginalsBudgetBytes": 67108864
+  },
+  "artifactMetadata": [
+    {
+      "archive_download_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/15360408131/zip",
+      "created_at": "2026-11-30T09:01:58Z",
+      "digest": "sha256:68d89fee2fbffbac364a2f2dfdba997941eea16b329b9ebf241f9e5fa33fd314",
+      "expired": false,
+      "expires_at": "2026-12-14T09:01:56Z",
+      "id": 15360408131,
+      "name": "h6-original-generator-46386554860-1",
+      "size_in_bytes": 14939316,
+      "updated_at": "2026-11-30T09:01:58Z",
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/15360408131",
+      "workflow_run": {
+        "head_branch": "codex/chatgpt-wave3-h6-original-generator-hosted-20261130",
+        "head_repository_id": 1295277723,
+        "head_sha": "e32ff91374e1e833089d27aecc7fdf5f2a54bc52",
+        "id": 46386554860,
+        "repository_id": 1295277723
+      }
+    }
+  ],
+  "files": [
+    {
+      "artifactID": 15360408131,
+      "bytes": 14939316,
+      "connectorHost": "sdmntprnortheu.oaiusercontent.com",
+      "connectorPath": "/files/00000000-44d8-81f4-8925-ef41b84221b6/raw",
+      "fileID": "file_0000000044d881f48925ef41b84221b6",
+      "role": "h6",
+      "sha256": "68d89fee2fbffbac364a2f2dfdba997941eea16b329b9ebf241f9e5fa33fd314"
+    }
+  ],
+  "jobID": 141738270949,
+  "originalHostIntakeRefusal": null,
+  "originalIntakeFailure": {
+    "bytes": 1626,
+    "connectorFileReadAttempts": 0,
+    "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody1/receipt.json",
+    "reason": "Private preparer replaced the redaction-template literal as well as the one permitted URLS assignment; original guard refused before any GET.",
+    "sha256": "0580c9a5f94e746c5538c986b8eefd29cc509207f394ae139b22e75561682d9e"
+  },
+  "platformBinding": {
+    "MacExecution": false,
+    "egid": 1000,
+    "euid": 1000,
+    "memorySource": "/proc/meminfo MemAvailable_kB times1024",
+    "platform": "linux",
+    "rssUnit": "KiB converted to bytes"
+  },
+  "priorNumericAdmission": {
+    "GID": 1000,
+    "UID": 1000,
+    "archiveBytes": 14939316,
+    "archiveSHA256": "68d89fee2fbffbac364a2f2dfdba997941eea16b329b9ebf241f9e5fa33fd314",
+    "artifactDownloadsBeforeAdmission": 0,
+    "artifactID": 15360408131,
+    "freeBytes": 11626283008,
+    "liveBytes": 2281701376,
+    "memoryBytes": 8625364992,
+    "ownedAllowanceBytes": 115602612,
+    "platform": "local-linux",
+    "requiredFreeBytes": 2397303988,
+    "requiredMemoryBytes": 1610612736,
+    "runID": 46386554860,
+    "schema": "h6-actual-original-artifact-predownload-admission-v1",
+    "unix": 1796029596.0952916
+  },
+  "producerSource": "2819de8802adb6a658c2f9289fcb2c423bddee6f",
+  "profile": {
+    "admissionBytes": 2397303988,
+    "deadlineSeconds": 270,
+    "expandedCap": 2147483648,
+    "liveBytes": 2281701376,
+    "memoryAdmissionBytes": 1610612736,
+    "packedCap": 14939316,
+    "retainedCap": 115602612
+  },
+  "root": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2",
+  "rootAuthorization": "Root sole H6 original artifact intake after successful actual run; same previously qualified local single-original receiver, no generation or build replay.",
+  "runID": 46386554860,
+  "schema": "pinkha-h6-original-generator-connector-local-custody-v1",
+  "source": "e32ff91374e1e833089d27aecc7fdf5f2a54bc52",
+  "sourceController": {
+    "originalBytes": 11617,
+    "path": "app8-local-reader.redacted.py",
+    "sameLogic": true,
+    "sha256": "0e26c11bc58d6ad1bb0b07283e8d85bc408e79319da34b53a618c7f66d41544a"
+  },
+  "upstreamArtifactDownloads": 1
+}

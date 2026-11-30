@@ -1,0 +1,49 @@
+{
+  "argv": [
+    "/usr/bin/git",
+    "-c",
+    "core.autocrlf=false",
+    "-c",
+    "core.eol=lf",
+    "-c",
+    "core.sparseCheckout=true",
+    "-c",
+    "core.sparseCheckoutCone=false",
+    "-c",
+    "core.hooksPath=/dev/null",
+    "-c",
+    "submodule.recurse=false",
+    "status",
+    "--porcelain=v1",
+    "-z",
+    "--untracked-files=no"
+  ],
+  "cleanupErrors": [],
+  "commandStatus": "PASS_COMMAND",
+  "cwd": "/Users/runner/work/_temp/pinkha-h6-generator-46386554860-1/source",
+  "exitCode": 0,
+  "finishedAt": 1796029312.21016,
+  "freeBytesBefore": 48415109120,
+  "logBytes": 65,
+  "logSHA256": "d5d12396315e4b334bf59443934cd2f35648b0417781581ad66294b878cc97c4",
+  "minimumFreeBytes": 48415105024,
+  "ownedGroupObservationStatus": "ABSENT_ESRCH",
+  "ownedGroupObservations": [
+    {
+      "at": 1796029312.211823,
+      "status": "ABSENT_ESRCH"
+    }
+  ],
+  "ownedGroupPresentAfterExit": false,
+  "pgid": 3964,
+  "pid": 3964,
+  "processExitReceipt": {
+    "bytes": 873,
+    "path": "/Users/runner/work/_temp/pinkha-h6-generator-46386554860-1/commands/git-after-status/process-exit.json",
+    "sha256": "bc818b799511ad5f581f253ce03fa0f9657162e7b82e848dc170ec7987032fb1"
+  },
+  "startedAt": 1796029311.187967,
+  "status": "PASS_COMMAND",
+  "termination": [],
+  "timeoutSeconds": 20
+}

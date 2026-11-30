@@ -1,0 +1,790 @@
+{
+  "schema": "hanlin-h6-actual-normal-generator-independent-original-qualification-v1",
+  "status": "PASS_ORIGINAL_NORMAL_GENERATION_TWO_OUTPUTS_AND_SOURCE_CUSTODY",
+  "runID": 46386554860,
+  "attempt": 1,
+  "jobID": 141738270949,
+  "workflowSourceCommit": "e32ff91374e1e833089d27aecc7fdf5f2a54bc52",
+  "sourceCommit": "2819de8802adb6a658c2f9289fcb2c423bddee6f",
+  "sourceTree": "81e9d8f4a0950744a70eb2ff2be2b913a615fc0d",
+  "admission": {
+    "freeBytes": 11605336064,
+    "memoryBytes": 8647421952,
+    "requiredFreeBytes": 2397303988,
+    "requiredMemoryBytes": 1610612736
+  },
+  "archive": {
+    "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/h6.evidence.original.zip",
+    "bytes": 14939316,
+    "sha256": "68d89fee2fbffbac364a2f2dfdba997941eea16b329b9ebf241f9e5fa33fd314",
+    "members": 86
+  },
+  "actualReceipt": {
+    "bytes": 962464,
+    "sha256": "7f539d049c5736e5862e4e7e3957e50709abec75d484c6283891e93412a94ab6",
+    "git": "3b075dfbcc184b7323b9022f6d38583fe2c2c415"
+  },
+  "generatorCommand": {
+    "argv": [
+      "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+      "Scripts/SDK/generate_manifest.py"
+    ],
+    "original": {
+      "bytes": 403398,
+      "sha256": "e58b33d858217cb9ad680e7f597eed95caab4c752d3141878121cd06d059deb7",
+      "git": "a00f85b835bfed593c9537e3910ecf5f96dc9542"
+    },
+    "startedAt": 1796029272.112162,
+    "finishedAt": 1796029304.477509,
+    "elapsedSeconds": 32.365346908569336,
+    "timeoutSeconds": 600,
+    "exitCode": 0,
+    "PGID": 2822
+  },
+  "controllerSeconds": 69.92069879099998,
+  "all17OriginalRootGroupsClosed": true,
+  "witnessedDescendants": {
+    "processes": 185,
+    "groups": 120,
+    "unadmittedPositiveAbsenceWithoutSignalAuthority": 3,
+    "closed": true,
+    "signals": 0,
+    "original": {
+      "bytes": 375645,
+      "sha256": "a433a465980cf92f9241402dd3d9d17807b554641b463f4063d403fde218642a",
+      "git": "c1351b7abf2e73b0556d209dea8ef266d2867a25"
+    }
+  },
+  "source": {
+    "selectedRows": 3589,
+    "unchangedWholeRows": 3587,
+    "changes": [
+      "Package.swift",
+      "docs/agent-sdk/unified-package-manifest.json"
+    ],
+    "applicationSources": 533,
+    "originalManifests": 19,
+    "allPhysicalModesMetadataPreservedExceptTwoOutputs": true,
+    "skippedGitIndexEntries": 17241,
+    "originalIndexBeforeAfterUnchanged": true,
+    "sourceBeforeOriginal": {
+      "bytes": 2902340,
+      "sha256": "1cf7a62e415228656eb7a67f46b85accbd944212f679d70e143330a452b6c180",
+      "git": "e3b236618c4cdfc972b623553355eb988b48eaa0"
+    },
+    "sourceAfterOriginal": {
+      "bytes": 2902340,
+      "sha256": "97e081d28aacac917ade163be56dd0492528db69e890f55a72ded6a15b05888e",
+      "git": "519a31ad00f6fc0b79aef01004f5e023e15510bc"
+    },
+    "all16FrozenControlsWholeUnchanged": true,
+    "primaryGitSizeModeRows": 3589,
+    "additionalPrimarySHA256Rows": 65,
+    "originalPrimaryGitOnlyRows": 3524,
+    "actualBeforeAfterSHA256RecordedForAllRows": true
+  },
+  "actualGeneratedOutputs": [
+    {
+      "path": "Package.swift",
+      "gitMode": "100644",
+      "before": {
+        "bytes": 88935,
+        "sha256": "19941dae0308d9b58320dab728381f342b517b6f43feddda59682716e1278aaf",
+        "git": "29e37335038255d67f9d01f08ee125daee1eeeb6"
+      },
+      "after": {
+        "bytes": 88986,
+        "sha256": "593b442379bd32c1c5efadcb2cfcfdf1d4e7cab889b3c038c1d1a6ecfa80597a",
+        "git": "52d5d0de543b0f8dac916587d98e8f2f8ee5f819"
+      },
+      "beforeMember": "pinkha-h6-generator-46386554860-1/evidence/Package.before.original.swift",
+      "afterMember": "pinkha-h6-generator-46386554860-1/evidence/Package.after.original.swift"
+    },
+    {
+      "path": "docs/agent-sdk/unified-package-manifest.json",
+      "gitMode": "100644",
+      "before": {
+        "bytes": 4053,
+        "sha256": "7c7a46ea0b8771ff8a4090e4f94008af7ca1af02ebd3315bd4394b606a6017ca",
+        "git": "06d3b46404351b32abbd6c092666069e9d35ea49"
+      },
+      "after": {
+        "bytes": 4053,
+        "sha256": "d8b724b1314b58ccdab2736041e126fd20a7c61782faa89f30f88be5d5df9562",
+        "git": "0d526b78a57827fc74997368fb9aa65d34ec239d"
+      },
+      "beforeMember": "pinkha-h6-generator-46386554860-1/evidence/metadata.before.original.json",
+      "afterMember": "pinkha-h6-generator-46386554860-1/evidence/metadata.after.original.json"
+    }
+  ],
+  "printedReceiptOriginal": {
+    "bytes": 3737,
+    "sha256": "4b8a374b1ee0146b2441b911c8eb87ae9aca7a6bbb8dfc48aa093b4fb76cf419",
+    "git": "004097caf54f87da60991d69f0f81f4db834eae7"
+  },
+  "printedAndStoredMetadataEqual": true,
+  "declaredProducts": 52,
+  "declaredTargets": 121,
+  "selected13InstallAccepted": false,
+  "packageOrAppTestsRun": 0,
+  "resolverInvocations": 0,
+  "productBuilds": 0,
+  "runtimeAcceptance": false,
+  "actualHostedTools": {
+    "python": "Python 3.12.10",
+    "xcode": "Xcode 27.2\nBuild version 27B52",
+    "swift": "swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0",
+    "selectedSwift": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift"
+  },
+  "resources": {
+    "aggregateDecreaseOwnershipAttributed": false,
+    "defaultSwiftPMCacheTraversalOrDeletion": false,
+    "maximumAggregateDataFreeDecrease": 231317504,
+    "minimumFreeBytes": 48399687680,
+    "minimumMemoryBytes": 2853502976,
+    "peakAllocatedBytes": 162111488,
+    "peakComponentAllocation": {
+      "commandsControlsAndReceipts": 14225408,
+      "gitObjectsAndIndex": 27623424,
+      "moduleCache": 700416,
+      "sourceCheckout": 119889920,
+      "temporary": 49152
+    },
+    "samples": 76
+  },
+  "freeAfterProducer": 48399540224,
+  "localArchiveMetadataBefore": {
+    "st_dev": "65040",
+    "st_ino": "136716",
+    "st_mode": "33152",
+    "st_nlink": "1",
+    "st_uid": "1000",
+    "st_gid": "1000",
+    "st_size": "14939316",
+    "st_atime_ns": "1796029815580621377",
+    "st_mtime_ns": "1796029815552620736",
+    "st_ctime_ns": "1796029815552620736",
+    "st_blocks": "29184"
+  },
+  "localArchiveMetadataAfter": {
+    "st_dev": "65040",
+    "st_ino": "136716",
+    "st_mode": "33152",
+    "st_nlink": "1",
+    "st_uid": "1000",
+    "st_gid": "1000",
+    "st_size": "14939316",
+    "st_atime_ns": "1796029815580621377",
+    "st_mtime_ns": "1796029815552620736",
+    "st_ctime_ns": "1796029815552620736",
+    "st_blocks": "29184"
+  },
+  "localOriginalFiles": [
+    {
+      "member": "pinkha-h6-generator-46386554860-1/evidence/Package.after.original.swift",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/evidence/Package.after.original.swift",
+      "bytes": 88986,
+      "sha256": "593b442379bd32c1c5efadcb2cfcfdf1d4e7cab889b3c038c1d1a6ecfa80597a",
+      "git": "52d5d0de543b0f8dac916587d98e8f2f8ee5f819"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/evidence/Package.before.original.swift",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/evidence/Package.before.original.swift",
+      "bytes": 88935,
+      "sha256": "19941dae0308d9b58320dab728381f342b517b6f43feddda59682716e1278aaf",
+      "git": "29e37335038255d67f9d01f08ee125daee1eeeb6"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/evidence/activation.original.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/evidence/activation.original.json",
+      "bytes": 2597,
+      "sha256": "2e168e5a0bb7a428336d09e69271f200e83926ab56b69ca0af8890a70c986548",
+      "git": "6bddaf8e648cbcc1c156a1661c8ee10648fed3ac"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/evidence/control-inputs-after.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/evidence/control-inputs-after.json",
+      "bytes": 9223,
+      "sha256": "4b6131754e94d4792d5bea40730d54b6cdc3d532918cf42c9f64373e720f96a0",
+      "git": "0635b36f4898e60ad048da49c8286eddbfff4a33"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/evidence/controller.original.py",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/evidence/controller.original.py",
+      "bytes": 48225,
+      "sha256": "25c994626c67093858d9a7368d59c15fa2294d1ee97260eaaa07e66c7b529f93",
+      "git": "308a4033355e3a766d2cb4116daa50c1bfc7eff2"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/evidence/control-inputs-before.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/evidence/control-inputs-before.json",
+      "bytes": 9223,
+      "sha256": "4b6131754e94d4792d5bea40730d54b6cdc3d532918cf42c9f64373e720f96a0",
+      "git": "0635b36f4898e60ad048da49c8286eddbfff4a33"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/evidence/metadata.after.original.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/evidence/metadata.after.original.json",
+      "bytes": 4053,
+      "sha256": "d8b724b1314b58ccdab2736041e126fd20a7c61782faa89f30f88be5d5df9562",
+      "git": "0d526b78a57827fc74997368fb9aa65d34ec239d"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/evidence/metadata.before.original.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/evidence/metadata.before.original.json",
+      "bytes": 4053,
+      "sha256": "7c7a46ea0b8771ff8a4090e4f94008af7ca1af02ebd3315bd4394b606a6017ca",
+      "git": "06d3b46404351b32abbd6c092666069e9d35ea49"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/evidence/resource-basis.original.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/evidence/resource-basis.original.json",
+      "bytes": 2536,
+      "sha256": "e82485d7305389a42746c2854bf8ab846c069b035dffcdae8a0dcfdb24687613",
+      "git": "f25cea3006739d62d75a624847af047b87ca6ec6"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/evidence/run-plan.executed.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/evidence/run-plan.executed.json",
+      "bytes": 2610,
+      "sha256": "020b66408b9e5bc4114455f0e1e822684ffb92667cf0ee198a45f63dfa9122d4",
+      "git": "2ec33dad642a0ee362cd0c9ae6aedb9a3dbd7a5b"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/evidence/source-after.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/evidence/source-after.json",
+      "bytes": 2902340,
+      "sha256": "97e081d28aacac917ade163be56dd0492528db69e890f55a72ded6a15b05888e",
+      "git": "519a31ad00f6fc0b79aef01004f5e023e15510bc"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/evidence/source-before.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/evidence/source-before.json",
+      "bytes": 2902340,
+      "sha256": "1cf7a62e415228656eb7a67f46b85accbd944212f679d70e143330a452b6c180",
+      "git": "e3b236618c4cdfc972b623553355eb988b48eaa0"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/evidence/workflow.original.yml",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/evidence/workflow.original.yml",
+      "bytes": 2613,
+      "sha256": "9f6e634971239c0d5cbb9d058269a1c33676aa455f66fffbc1fe453c70eef365",
+      "git": "0669a6807674bbc119a9d1d85e79df5010d03d56"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/git-after-identity/original.log",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/git-after-identity/original.log",
+      "bytes": 82,
+      "sha256": "e5e6996d842fecb0e3829c43fa8ee855b07bb2929cb8778aa8c11d538510121e",
+      "git": "038d4ae44d8963366ec12e8d536c6979b4367c1d"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/git-after-identity/process-exit.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/git-after-identity/process-exit.json",
+      "bytes": 848,
+      "sha256": "ec1044a0b22bf6445ad1b0358fc17389876741918f5264055205cafb259da11e",
+      "git": "42ca4334c2717a916de4cce886fb08131ca95dbd"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/git-after-identity/result.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/git-after-identity/result.json",
+      "bytes": 1268,
+      "sha256": "e1c511be73564b1ba0e25225e3119d77bcb5a9ad181793b6647e2e4415beff48",
+      "git": "26172a92523d3a04af75999b2b6713a76109de84"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/git-after-identity/started.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/git-after-identity/started.json",
+      "bytes": 590,
+      "sha256": "1a06e9bf2f93c84e0eca6f3e9e951a8283211323b86cb9c90fa83a5a977653e6",
+      "git": "0ffb473aee5035abb24440b79153a58f2f0b1901"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/git-after-index/original.log",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/git-after-index/original.log",
+      "bytes": 3381691,
+      "sha256": "c258cb7f74ab50b0fcf53c254213a514f2598276dcecceb65c718cf0ac93d10a",
+      "git": "649ed29452f6c0d942f194b289b2866c690babe9"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/git-after-index/result.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/git-after-index/result.json",
+      "bytes": 1269,
+      "sha256": "3c3866c86a5c845991fe58148732ec9e3b697e1841c1d339cea8001d746061db",
+      "git": "d869fb39d8c6f295f241d9524f9e620a42a86d30"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/git-after-index/process-exit.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/git-after-index/process-exit.json",
+      "bytes": 851,
+      "sha256": "885b5d75b5d8fd8e00aae0beaedd606042037db3f2546032673d3f51279414e5",
+      "git": "3b8d43aeaaf65482521c76f043f11ed152a68e48"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/git-after-index/started.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/git-after-index/started.json",
+      "bytes": 588,
+      "sha256": "0d8f3d161fed55607cf220e6550e2ce62cbb3021a942f23de617ea1a3d624e0f",
+      "git": "e8c786efacec8327ca6d665de29d809de9ec25e3"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/git-after-status/original.log",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/git-after-status/original.log",
+      "bytes": 65,
+      "sha256": "d5d12396315e4b334bf59443934cd2f35648b0417781581ad66294b878cc97c4",
+      "git": "ac46e18b89e893282b0a300c11cbb8538bb69155"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/git-after-status/process-exit.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/git-after-status/process-exit.json",
+      "bytes": 873,
+      "sha256": "bc818b799511ad5f581f253ce03fa0f9657162e7b82e848dc170ec7987032fb1",
+      "git": "58ca5c4bc3fa855a11937800b2d7adf513a0185a"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/git-after-status/result.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/git-after-status/result.json",
+      "bytes": 1291,
+      "sha256": "5d472a6e004bd8a94eca4829d66a459ea9f60aed5ef668191692ab92f9f149ac",
+      "git": "0e84d8f8ce7bf76fda4e6e1ad922fd588aad676a"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/git-after-status/started.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/git-after-status/started.json",
+      "bytes": 616,
+      "sha256": "9cd1aba514ac338ac7a4be85592d1a7b6a61afd5e175fca50551467eb3dda769",
+      "git": "2f20d82b536b3389c29b784c98b24f091dc062dc"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/git-before-identity/original.log",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/git-before-identity/original.log",
+      "bytes": 82,
+      "sha256": "e5e6996d842fecb0e3829c43fa8ee855b07bb2929cb8778aa8c11d538510121e",
+      "git": "038d4ae44d8963366ec12e8d536c6979b4367c1d"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/git-before-identity/process-exit.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/git-before-identity/process-exit.json",
+      "bytes": 848,
+      "sha256": "3d713c0d04652ba5f10ed6ef27ef6c23c8543f0d7fe3a9f8f4fe298b902b4378",
+      "git": "2d179740627ce1a4526a4e3a02c717073d0ca265"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/git-before-identity/result.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/git-before-identity/result.json",
+      "bytes": 1269,
+      "sha256": "58256d074a5846c33a3a2560219b0a777763af7cbb26338aa6b66ba1e3143032",
+      "git": "322567158921eabee24928ac28e5c9fae0b9e74f"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/git-before-identity/started.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/git-before-identity/started.json",
+      "bytes": 590,
+      "sha256": "43abdbceba356ec6659c6fa98534b5f10086f5a43b9490bf99981c5284d0eadf",
+      "git": "10979291082a4fefa63b3c86e38370cdccff7b2d"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/git-before-index/process-exit.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/git-before-index/process-exit.json",
+      "bytes": 851,
+      "sha256": "2599d8b4386e1b5b71ffa352d8998e7c98719fbddf86f584941d4d7e11687734",
+      "git": "6dda0fe0ab9aba8c7ca602e6c984d84a425d94e5"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/git-before-index/result.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/git-before-index/result.json",
+      "bytes": 1269,
+      "sha256": "17513495228a0fa67b02ab6f912d4c0aba53a66d7f8f32ef313348ac45366c1a",
+      "git": "101632b1c5342b827998fe1bb8f76669fcd72fc5"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/git-before-index/original.log",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/git-before-index/original.log",
+      "bytes": 3381691,
+      "sha256": "c258cb7f74ab50b0fcf53c254213a514f2598276dcecceb65c718cf0ac93d10a",
+      "git": "649ed29452f6c0d942f194b289b2866c690babe9"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/git-before-index/started.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/git-before-index/started.json",
+      "bytes": 588,
+      "sha256": "0e83b75c873bf18ec0bc6f6c3ae626c5c0514665755e919755934c73bf537c0d",
+      "git": "a5cea29c73031a8c5c64be60fc7645ebc79bf3b5"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/git-before-status/process-exit.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/git-before-status/process-exit.json",
+      "bytes": 873,
+      "sha256": "9b37623235be4b2540c4cc39a098a808ff6f49a1977e3e36062e33b736082a6a",
+      "git": "ab5c34ca3ca024be65abc88b3930ba0220bbe6cc"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/git-before-status/original.log",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/git-before-status/original.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/git-before-status/result.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/git-before-status/result.json",
+      "bytes": 1292,
+      "sha256": "776ddb65a48cb5db51fb963982a7e9d169b96c603cc1f44300690889ccb11383",
+      "git": "b79fe839d8d9a01c8f39a9ae9c6d0bcb6359912f"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/git-before-status/started.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/git-before-status/started.json",
+      "bytes": 616,
+      "sha256": "54adaca46da129806c3b8943dd2f9addff5029fef69a2210ddcf297b144a6482",
+      "git": "3134663b9db9d6c970ddc4dd845bf75822ead12e"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/git-checkout-exact-candidate/original.log",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/git-checkout-exact-candidate/original.log",
+      "bytes": 89,
+      "sha256": "0e9cf1482256e3657c15307cc20a6a253ffbba3913ecb838f1e4fc97dfa36023",
+      "git": "241050b521f96156fabce5be3ab7f1ede5c86c86"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/git-checkout-exact-candidate/process-exit.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/git-checkout-exact-candidate/process-exit.json",
+      "bytes": 882,
+      "sha256": "d4e3f10335f553c5404474fcbc86160924246e3ab40bb5430d0473726a02bf03",
+      "git": "53c41aa8f65c6c7674f6c88fe03d49792f71eb62"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/git-checkout-exact-candidate/result.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/git-checkout-exact-candidate/result.json",
+      "bytes": 1311,
+      "sha256": "2316155362d9b0ececcfd78ff019040d6f38063fb5a87f8537270342d4b92f04",
+      "git": "05941c57fc9d763c4210eda8e4ccc8d3ae2b1786"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/git-checkout-exact-candidate/started.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/git-checkout-exact-candidate/started.json",
+      "bytes": 623,
+      "sha256": "1087c65a335de3d0e8ee8226633add328b498613764a902f26ae5b0fcda41002",
+      "git": "c05a656cacf3c300b13d7f05dd0b0859772aa11a"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/git-fetch-exact-candidate/original.log",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/git-fetch-exact-candidate/original.log",
+      "bytes": 124,
+      "sha256": "b87da78de9e33be9a12cb71048b34d7ca7eb8baf2e5b00c7d7f120973f9b4a1a",
+      "git": "e1289dd7fd07a67de7e7508370b9b15bc9a70026"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/git-fetch-exact-candidate/process-exit.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/git-fetch-exact-candidate/process-exit.json",
+      "bytes": 938,
+      "sha256": "db5f76ed8c0ccbe38777c606270a877cddf4ee498a689a4c8f3a3d7630e5c1ea",
+      "git": "e3a92b3f701a155ce46066e62d2f0a0827c4a775"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/git-fetch-exact-candidate/result.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/git-fetch-exact-candidate/result.json",
+      "bytes": 1365,
+      "sha256": "629085405e3f4eb4dfda045cdf636d19d9a716823b15a0ad316af4938479bded",
+      "git": "7a4ad0cf0a4bf802306ca6187b6674332bfbb1cb"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/git-fetch-exact-candidate/started.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/git-fetch-exact-candidate/started.json",
+      "bytes": 679,
+      "sha256": "658e5065f3cf39722e2403676df605678de7479eab71fddd1b426dd6f6b6a0b5",
+      "git": "f4c3742711d19e55f7128ffa5f121c83a4fa3a09"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/git-init/original.log",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/git-init/original.log",
+      "bytes": 694,
+      "sha256": "7bc038b41850d210832f9c2d0b207d9d96ef07a2fa7f55a672f9ab22239b0d51",
+      "git": "61920db1932dad739120b978d7256d910f5ac721"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/git-init/process-exit.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/git-init/process-exit.json",
+      "bytes": 904,
+      "sha256": "edc38df258c2d1342c621e59d507cabaca83441f835ab4b70cd51b71fbae5b76",
+      "git": "fd47f8444e7467073879a995c6e9b78c32f41e13"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/git-init/result.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/git-init/result.json",
+      "bytes": 1315,
+      "sha256": "d117c239f43744cb111d5211c7fbecb164b4e3fc6fa2676cc2f04447aa6e24a1",
+      "git": "9e5292d90f15998430074e52792b790da695190f"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/git-init/started.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/git-init/started.json",
+      "bytes": 645,
+      "sha256": "b336c903cbaaa42163601a164eb562e09572633959282dec86037ede92c51dd9",
+      "git": "35b8f328d38644b536e2f67803ff6065a9799d52"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/git-remote/original.log",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/git-remote/original.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/git-remote/process-exit.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/git-remote/process-exit.json",
+      "bytes": 893,
+      "sha256": "63cacbc237523d0fd330ca88307911ecd5c3d602ccc8834e34d3cea13d02e1c9",
+      "git": "7d98def2698d66dbd227ab5da191d6cb985ac689"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/git-remote/result.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/git-remote/result.json",
+      "bytes": 1305,
+      "sha256": "ba300c31e1e7da1838afb4d09ee162c21f2ea54529f2b5307efb8c661baf0661",
+      "git": "8003d7d779f3bb65d3aafd5cf2275127e51c6687"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/git-remote/started.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/git-remote/started.json",
+      "bytes": 636,
+      "sha256": "90b62dbbaf36f85dd6d679fcbca3a64974718fb3971ca6ab76018f5053393115",
+      "git": "4b14b9f7639f970ae758a20606386d9a8b3d471e"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/git-version/process-exit.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/git-version/process-exit.json",
+      "bytes": 580,
+      "sha256": "a9fce4406db11a97251531dc0169b950fd64201d269e58a03d1d0fb3e78017e3",
+      "git": "24eed84cdf97314adb7a6aa82e1500f912e0ac68"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/git-version/original.log",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/git-version/original.log",
+      "bytes": 35,
+      "sha256": "2aa6da9ca331dc6de6fe72460146b9d1ebc22c8df24f3eb2a4c4f7c3c41b93ca",
+      "git": "1ea836c003fbb3eb13ab05c3e811747b75a3f9a1"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/git-version/result.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/git-version/result.json",
+      "bytes": 993,
+      "sha256": "b4e39e3de0a48fe3bba5e133b78d5d0868fb1045a289842ef71597b0271e66f4",
+      "git": "10dbe95d0d671deb766eb87cf007e1f31571a678"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/git-version/started.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/git-version/started.json",
+      "bytes": 321,
+      "sha256": "2626823b06040ece5e31b098d706433952a78b0b9381c0070dfe479049753ed7",
+      "git": "91982e00245acaca32bb41c940d18476683831fe"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/hosted-control-git-identity/original.log",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/hosted-control-git-identity/original.log",
+      "bytes": 82,
+      "sha256": "fae2accb2139ca86f82ce2c408ac237701ae9670c7ceb44fb291365a6dcbb396",
+      "git": "48a2fd72dec30bf16081515b65bfe4220fc70c12"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/hosted-control-git-identity/result.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/hosted-control-git-identity/result.json",
+      "bytes": 1096,
+      "sha256": "ef66e7ff40650bfc96af9fa71d46b55fa911fcb849b779156e51e697ce7d4029",
+      "git": "b95af1fcbd0436f168380db0ef38c959e220dc61"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/hosted-control-git-identity/process-exit.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/hosted-control-git-identity/process-exit.json",
+      "bytes": 666,
+      "sha256": "2ecdca923aa69d7d7f8c9bc53951bb4949ebb8b737c54903d51b3593185572b3",
+      "git": "4ff813905ad6c634bb73d774a9ddb327419141af"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/hosted-control-git-identity/started.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/hosted-control-git-identity/started.json",
+      "bytes": 408,
+      "sha256": "34341a137503aafc60d2f803e348aac1d4f4167f468e40ad38c7057a674832fa",
+      "git": "9511f47ed4ef15b22a23190b5f3c7fca62c8e7ac"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/original-generator-generate/descendants.original.jsonl",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/original-generator-generate/descendants.original.jsonl",
+      "bytes": 295642,
+      "sha256": "47f799e5af1b9e54d5a20cd03f4f8c93499acaca26ac4b6cd52c669863984565",
+      "git": "0e0f126f26c93221025caff0104e0d4154f188c4"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/original-generator-generate/original.log",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/original-generator-generate/original.log",
+      "bytes": 3737,
+      "sha256": "4b8a374b1ee0146b2441b911c8eb87ae9aca7a6bbb8dfc48aa093b4fb76cf419",
+      "git": "004097caf54f87da60991d69f0f81f4db834eae7"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/original-generator-generate/process-exit.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/original-generator-generate/process-exit.json",
+      "bytes": 709,
+      "sha256": "ed9ed63579f136c697adf2fc425427b65522195dff8c25255179d754ff0399ba",
+      "git": "74a4c94a9b072eae5491a4aa11e1db93687f4690"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/original-generator-generate/result.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/original-generator-generate/result.json",
+      "bytes": 403398,
+      "sha256": "e58b33d858217cb9ad680e7f597eed95caab4c752d3141878121cd06d059deb7",
+      "git": "a00f85b835bfed593c9537e3910ecf5f96dc9542"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/original-generator-generate/witnessed-descendant-closure.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/original-generator-generate/witnessed-descendant-closure.json",
+      "bytes": 375645,
+      "sha256": "a433a465980cf92f9241402dd3d9d17807b554641b463f4063d403fde218642a",
+      "git": "c1351b7abf2e73b0556d209dea8ef266d2867a25"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/python-version/original.log",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/python-version/original.log",
+      "bytes": 15,
+      "sha256": "9dcfe8b0cd3c0e7dc319ce79c66bba0bef6c1928973103b72d03f57bf32bb412",
+      "git": "70835103667d8c485037a6326ee4a438224fb07e"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/original-generator-generate/started.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/original-generator-generate/started.json",
+      "bytes": 449,
+      "sha256": "ae1cd06279588bdf8560376a2df9e831a6ad95d64f6be256411a50c7d510ccb5",
+      "git": "7dc724fcb2a53bd67db2a03c356a79c21e7337cc"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/python-version/process-exit.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/python-version/process-exit.json",
+      "bytes": 633,
+      "sha256": "197362688f18b4f46bb52b097493fd665f5fb9e0a0dda02bf4fb2e0db36b1810",
+      "git": "e21dcd12bdaf486f0097cf9456d460c2839ab117"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/python-version/result.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/python-version/result.json",
+      "bytes": 1049,
+      "sha256": "388fd3aea331e25b912ba44155cf530003b9e69aaacf0933bfd473695067ff10",
+      "git": "4fec3bac2158bccd14e68272971d763c0fd9bd4b"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/python-version/started.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/python-version/started.json",
+      "bytes": 374,
+      "sha256": "0e1d379893c8422c6240518572616a963735730f0a407c14e45644c3e8bfc308",
+      "git": "95d3a0ca9b709bb659e201d44e3a20821db264a2"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/swift-tool-path/original.log",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/swift-tool-path/original.log",
+      "bytes": 98,
+      "sha256": "4df898e0c9fac5cbd022ac2ca5429614288b902375de186b29b35c0734e50587",
+      "git": "b911fa5bf2a4b2bdc411efeeeb271925aa17ad4a"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/swift-tool-path/process-exit.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/swift-tool-path/process-exit.json",
+      "bytes": 591,
+      "sha256": "8c6afa4553d68de1f4ee269c798328600566e6a9ef55a970d8f0fdef29c8549c",
+      "git": "91b9a5afa034954af9afc4dfd418ef28f6b25c6c"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/swift-tool-path/result.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/swift-tool-path/result.json",
+      "bytes": 1009,
+      "sha256": "7dd99cc9007fc2712aea8757d6f78fcda0f9ee730c5b7c8b403c1c30680ff3bb",
+      "git": "9d5d85993cc1477d422545f4595e4b51e64045a2"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/swift-tool-path/started.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/swift-tool-path/started.json",
+      "bytes": 333,
+      "sha256": "b9be859fffbd9d256b409e314785dc2bbcb2001d2b26b765e96bbdfb1f3aef29",
+      "git": "460d8e1d6dd227be4c62803d58205559d360e135"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/swift-version/original.log",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/swift-version/original.log",
+      "bytes": 128,
+      "sha256": "448e3f9c46706640fe62ea0140ecfccbb330baba2076b2916c0423af9642ee06",
+      "git": "079ddd11ea88c5cc3fc55e2d8799a7b5acb507f2"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/swift-version/process-exit.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/swift-version/process-exit.json",
+      "bytes": 582,
+      "sha256": "d0f0c86477b89168386859ad05dc5c4e422d3fd1fd71b13b5b241a0bc0819e28",
+      "git": "9cdf0cc9a09335b5292b060d5c7edeac438a3f03"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/swift-version/result.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/swift-version/result.json",
+      "bytes": 996,
+      "sha256": "f0466498ca42b91c3d13e8becf0c406140ddf2d6dea4a8e9042b13c3aef55417",
+      "git": "01ea977fb1290708d15108b342155f9a8252b333"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/swift-version/started.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/swift-version/started.json",
+      "bytes": 323,
+      "sha256": "41dcb055afd20e0c1bfe6b05174df852110d884e13fe1c2bc7a3ffe238b4309e",
+      "git": "dceaf3b38a59839e1496c8b8743d1c79c2b1c423"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/xcode-version/original.log",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/xcode-version/original.log",
+      "bytes": 31,
+      "sha256": "67c5b47bcf0e788aecae2f9b3af345813bdf7fe736faefb9666a7f4b2bf27ba7",
+      "git": "be452d5caed3be6381a461e533eeefc4385442e8"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/xcode-version/process-exit.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/xcode-version/process-exit.json",
+      "bytes": 586,
+      "sha256": "32c12c8299354b42570d53863583dbfd43f93128d93a7aa5a60e2eb6928a2214",
+      "git": "cfeb68c6f912696bfda1a1f4c6f97b1c354a28e0"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/xcode-version/result.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/xcode-version/result.json",
+      "bytes": 1001,
+      "sha256": "76efc6ad2dbfb42074fd689b659025703255aaa7b17f2cf9fc297521378c516a",
+      "git": "39a38b8f2f3201f7e25343919a3dd14a692d8c2a"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/commands/xcode-version/started.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/commands/xcode-version/started.json",
+      "bytes": 328,
+      "sha256": "855cbfe2ea8a31644dadfe94b624b93c2777783d728ad19c7d689cabdb83d354",
+      "git": "a6c4fdbaf2a8725b4cd68ae2520c7075f6a172b7"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1/receipt.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/receipt.json",
+      "bytes": 962464,
+      "sha256": "7f539d049c5736e5862e4e7e3957e50709abec75d484c6283891e93412a94ab6",
+      "git": "3b075dfbcc184b7323b9022f6d38583fe2c2c415"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1.owner/owner.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/owner.original.json",
+      "bytes": 1810,
+      "sha256": "aa1510fb873d2e4795b2c52f9825a1fe6eef59224878ecd7cf749f99e7994e94",
+      "git": "9cc43f6d5ca92289462e74b996c9ea4732f616e9"
+    },
+    {
+      "member": "pinkha-h6-generator-46386554860-1.bound.json",
+      "path": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/selected-originals/bound-plan.original.json",
+      "bytes": 2610,
+      "sha256": "020b66408b9e5bc4114455f0e1e822684ffb92667cf0ee198a45f63dfa9122d4",
+      "git": "2ec33dad642a0ee362cd0c9ae6aedb9a3dbd7a5b"
+    }
+  ],
+  "localElapsedSeconds": 0.345140724995872,
+  "firstLocalBindingRefusalPreserved": true,
+  "upstreamArtifactDownloads": 1,
+  "newCompilerOrGeneratorInvocations": 0
+}

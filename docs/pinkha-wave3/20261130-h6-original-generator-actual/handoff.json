@@ -1,0 +1,178 @@
+{
+  "schema": "pinkha-h6-genuine-normal-generator-actual-handoff-v1",
+  "status": "PASS_ORIGINAL_NORMAL_GENERATION_READY_FOR_ROOT_ADOPTION",
+  "repository": "davidpovarsky/hanlin-ai",
+  "index": {
+    "git": "d2a9819a3b7f9bb3db9cdd8e745fdc100107ba5b",
+    "bytes": 42248,
+    "sha256": "dd5f20c460d85208a4c8421f261cefa433e5592bc59c30eb95797de9ce61b3ac"
+  },
+  "publicationPrefix": "docs/pinkha-wave3/20261130-h6-original-generator-actual",
+  "payloadFiles": 108,
+  "payloadBytes": 15714031,
+  "uniqueBlobs": 103,
+  "source": {
+    "commit": "2819de8802adb6a658c2f9289fcb2c423bddee6f",
+    "tree": "81e9d8f4a0950744a70eb2ff2be2b913a615fc0d",
+    "selectedRows": 3589,
+    "allOtherRowsUnchanged": 3587,
+    "primaryGitSizeModeRows": 3589,
+    "additionalPrimarySHA256Rows": 65,
+    "actualSHA256ComputedForAllRows": true,
+    "manifests": 19,
+    "applicationSources": 533,
+    "targets": 121,
+    "products": 52,
+    "localPackageEdges": 0
+  },
+  "origin": {
+    "runID": 46386554860,
+    "attempt": 1,
+    "jobID": 141738270949,
+    "workflowSourceCommit": "e32ff91374e1e833089d27aecc7fdf5f2a54bc52",
+    "generatorGit": "da1ce8c5a32f6aeeb8d0c30e4e6f9cffb36598dc",
+    "command": [
+      "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+      "Scripts/SDK/generate_manifest.py"
+    ],
+    "elapsedSeconds": 32.365346908569336,
+    "controllerSeconds": 69.92069879099998,
+    "actualReceipt": {
+      "git": "3b075dfbcc184b7323b9022f6d38583fe2c2c415",
+      "bytes": 962464,
+      "sha256": "7f539d049c5736e5862e4e7e3957e50709abec75d484c6283891e93412a94ab6"
+    }
+  },
+  "outputs": [
+    {
+      "path": "Package.swift",
+      "mode": "100644",
+      "before": {
+        "bytes": 88935,
+        "sha256": "19941dae0308d9b58320dab728381f342b517b6f43feddda59682716e1278aaf",
+        "git": "29e37335038255d67f9d01f08ee125daee1eeeb6"
+      },
+      "after": {
+        "bytes": 88986,
+        "sha256": "593b442379bd32c1c5efadcb2cfcfdf1d4e7cab889b3c038c1d1a6ecfa80597a",
+        "git": "52d5d0de543b0f8dac916587d98e8f2f8ee5f819"
+      },
+      "originalBeforeMember": "pinkha-h6-generator-46386554860-1/evidence/Package.before.original.swift",
+      "originalAfterMember": "pinkha-h6-generator-46386554860-1/evidence/Package.after.original.swift"
+    },
+    {
+      "path": "docs/agent-sdk/unified-package-manifest.json",
+      "mode": "100644",
+      "before": {
+        "bytes": 4053,
+        "sha256": "7c7a46ea0b8771ff8a4090e4f94008af7ca1af02ebd3315bd4394b606a6017ca",
+        "git": "06d3b46404351b32abbd6c092666069e9d35ea49"
+      },
+      "after": {
+        "bytes": 4053,
+        "sha256": "d8b724b1314b58ccdab2736041e126fd20a7c61782faa89f30f88be5d5df9562",
+        "git": "0d526b78a57827fc74997368fb9aa65d34ec239d"
+      },
+      "originalBeforeMember": "pinkha-h6-generator-46386554860-1/evidence/metadata.before.original.json",
+      "originalAfterMember": "pinkha-h6-generator-46386554860-1/evidence/metadata.after.original.json"
+    }
+  ],
+  "adoption": {
+    "git": "cb13859d4fcd07477e22c6378ef01b776d0b8d18",
+    "bytes": 3896,
+    "sha256": "efa57057a967fb5e75e98e59fd6e7c3b8191c87c79d37463598fea978fb6497a"
+  },
+  "qualification": {
+    "git": "3656d041cd2b8bb77488636008290d8fdee2f6a0",
+    "bytes": 43303,
+    "sha256": "d166b53c2ad01a528e55d1ce37560e36ed24bef08d48be980b96fd96b3f465b3"
+  },
+  "originalClosure": {
+    "rootCommands": 17,
+    "allRootGroupsClosed": true,
+    "witnessedProcesses": 185,
+    "witnessedGroups": 120,
+    "unadmittedPIDsLaterPositivelyAbsent": 3,
+    "signalAuthorityForUnadmitted": false,
+    "signals": 0,
+    "original": {
+      "git": "c1351b7abf2e73b0556d209dea8ef266d2867a25",
+      "bytes": 375645,
+      "sha256": "a433a465980cf92f9241402dd3d9d17807b554641b463f4063d403fde218642a"
+    }
+  },
+  "originalSourceMaps": {
+    "before": {
+      "git": "e3b236618c4cdfc972b623553355eb988b48eaa0",
+      "bytes": 2902340,
+      "sha256": "1cf7a62e415228656eb7a67f46b85accbd944212f679d70e143330a452b6c180"
+    },
+    "after": {
+      "git": "519a31ad00f6fc0b79aef01004f5e023e15510bc",
+      "bytes": 2902340,
+      "sha256": "97e081d28aacac917ade163be56dd0492528db69e890f55a72ded6a15b05888e"
+    }
+  },
+  "actualToolchain": {
+    "python": "Python 3.12.10",
+    "xcode": "Xcode 27.2\nBuild version 27B52",
+    "swift": "swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0",
+    "selectedSwift": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift"
+  },
+  "resources": {
+    "aggregateDecreaseOwnershipAttributed": false,
+    "defaultSwiftPMCacheTraversalOrDeletion": false,
+    "maximumAggregateDataFreeDecrease": 231317504,
+    "minimumFreeBytes": 48399687680,
+    "minimumMemoryBytes": 2853502976,
+    "peakAllocatedBytes": 162111488,
+    "peakComponentAllocation": {
+      "commandsControlsAndReceipts": 14225408,
+      "gitObjectsAndIndex": 27623424,
+      "moduleCache": 700416,
+      "sourceCheckout": 119889920,
+      "temporary": 49152
+    },
+    "samples": 76
+  },
+  "archive": {
+    "artifactID": 15360408131,
+    "bytes": 14939316,
+    "sha256": "68d89fee2fbffbac364a2f2dfdba997941eea16b329b9ebf241f9e5fa33fd314",
+    "connectorFileID": "file_0000000044d881f48925ef41b84221b6",
+    "all86MembersCRCAndSHA256": true,
+    "localPath": "/workspace/scratch/ae335eba85e3/apple_release/h6-generator-actual-original-custody2/h6.evidence.original.zip",
+    "libraryFileID": "libfile_fde3_f-8597f1e4a3948191a6b46702367c8cd0_d52b211aea588191a4774fdc87e8f421",
+    "libraryCustody": {
+      "git": "c0f03765dfec7a5dbd86e00cccc91538d8012ec7",
+      "bytes": 1908,
+      "sha256": "9db2892d0173934b9ef8f502b410b82ee336dcce0e6979bc74a74cb8bac85ce6"
+    },
+    "localIntakeReceipt": {
+      "git": "4067f68295622c62f7b651a996703dfdcefc00d5",
+      "bytes": 593047,
+      "sha256": "b780529e9d958cca2c2cbca40bab87a21216abf7c9b150895a23f7850564139b"
+    },
+    "upstreamDownloads": 1
+  },
+  "preservedLocalDiagnostics": {
+    "firstPrivateBindingRefusal": "Before connector read; URL binding normalized source mismatch; corrected only the private one-assignment binding and retained both original receipts.",
+    "firstQualifierRefusal": "Exact uploaded role siblings owner and bound-plan required explicit observed mappings; no generic path fallback.",
+    "secondQualifierRefusal": "Original input schema has 65 additional SHA rows and 3,524 Git-only rows; all 3,589 Git/bytes/modes and every supplied SHA remain checked.",
+    "providerOriginal": {
+      "git": "3f16a256b50db2f5bce22961afbd28ad298b2504",
+      "bytes": 7828,
+      "sha256": "4ff05775e64bf94fe906227d35b0858affe6599da50040770f451fef2939075c"
+    }
+  },
+  "acceptanceLimits": {
+    "selected13Installation": false,
+    "packageTests": false,
+    "AppBuild": false,
+    "nativeBuild": false,
+    "migration": false,
+    "UIOrRuntime": false
+  },
+  "noRefMutation": true,
+  "noGeneratorReplay": true
+}

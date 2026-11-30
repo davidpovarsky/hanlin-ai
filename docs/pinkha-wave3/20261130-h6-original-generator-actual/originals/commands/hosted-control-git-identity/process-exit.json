@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "/usr/bin/git",
+    "-C",
+    "/Users/runner/work/hanlin-ai/hanlin-ai",
+    "rev-parse",
+    "HEAD",
+    "HEAD^{tree}"
+  ],
+  "cleanupErrors": [],
+  "commandStatus": "PASS_COMMAND",
+  "cwd": "/Users/runner/work/_temp/pinkha-h6-generator-46386554860-1/source",
+  "exitCode": 0,
+  "finishedAt": 1796029256.631337,
+  "freeBytesBefore": 48621772800,
+  "logBytes": 82,
+  "logSHA256": "fae2accb2139ca86f82ce2c408ac237701ae9670c7ceb44fb291365a6dcbb396",
+  "minimumFreeBytes": 48621637632,
+  "pgid": 2445,
+  "pid": 2445,
+  "startedAt": 1796029255.616728,
+  "status": "EXIT_RECORDED_PENDING_GROUP_OBSERVATION",
+  "termination": [],
+  "timeoutSeconds": 15
+}

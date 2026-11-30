@@ -1,0 +1,34 @@
+{
+  "argv": [
+    "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+    "--version"
+  ],
+  "cleanupErrors": [],
+  "commandStatus": "PASS_COMMAND",
+  "cwd": "/Users/runner/work/_temp/pinkha-h6-generator-46386554860-1/source",
+  "exitCode": 0,
+  "finishedAt": 1796029246.6116748,
+  "freeBytesBefore": 48630915072,
+  "logBytes": 15,
+  "logSHA256": "9dcfe8b0cd3c0e7dc319ce79c66bba0bef6c1928973103b72d03f57bf32bb412",
+  "minimumFreeBytes": 48630910976,
+  "ownedGroupObservationStatus": "ABSENT_ESRCH",
+  "ownedGroupObservations": [
+    {
+      "at": 1796029246.612609,
+      "status": "ABSENT_ESRCH"
+    }
+  ],
+  "ownedGroupPresentAfterExit": false,
+  "pgid": 2265,
+  "pid": 2265,
+  "processExitReceipt": {
+    "bytes": 633,
+    "path": "/Users/runner/work/_temp/pinkha-h6-generator-46386554860-1/commands/python-version/process-exit.json",
+    "sha256": "197362688f18b4f46bb52b097493fd665f5fb9e0a0dda02bf4fb2e0db36b1810"
+  },
+  "startedAt": 1796029245.602607,
+  "status": "PASS_COMMAND",
+  "termination": [],
+  "timeoutSeconds": 10
+}
