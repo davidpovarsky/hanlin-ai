@@ -1,0 +1,36 @@
+{
+  "schema": "original-application-old-writer-no-run-handoff-v1",
+  "status": "WORKFLOW_FAILURE_SELECTED_JOB_CANCELLED_NO_RUNNER",
+  "sourceCommit": "92933d3dca0ee1b495a961ceed9a03d318097897",
+  "sourceTree": "86bfa26bb354ab7ae99090ae119b44aeee53b67e",
+  "runID": 46480782148,
+  "runAttempt": 2,
+  "workflowID": 436012701,
+  "jobID": 142097512017,
+  "labels": [
+    "xcode-27"
+  ],
+  "completedAt": "2026-11-30T19:09:21Z",
+  "sourceIndex": {
+    "bytes": 5254,
+    "sha256": "8efab43ec276836e725cb2b50c9a8c17d3995e2ae2041fa0b94f84f3b3058f67",
+    "gitBlob": "e7daf2bf70bcfc3ffccf2dc66c6fc5e7a5dbc4c0"
+  },
+  "qualification": {
+    "bytes": 5288,
+    "sha256": "7754f53d2d3e46dfdd6d64976c8d95c5a6dc5070b55a95ab0643a2df4f33104d",
+    "gitBlob": "8eafdd67de9fc32bc4a8681e2f0a72ec50c9ea3a"
+  },
+  "runnerID": 0,
+  "steps": 0,
+  "artifactCount": 0,
+  "providerCause": "UNKNOWN",
+  "compilerOrTestStarted": false,
+  "oldStoreProduced": false,
+  "oldSchemaMigrationOrReopenAcceptance": false,
+  "artifactDownloads": 0,
+  "retryOrDispatchByCustodian": false,
+  "priorAttemptHandoff": "c702c4405f0bcf10129e46e6067acf52bb46b147",
+  "rootRetryOwner": "/root",
+  "evidencePrefix": "docs/pinkha-wave3/20261130-old-writer-attempt2-no-run"
+}

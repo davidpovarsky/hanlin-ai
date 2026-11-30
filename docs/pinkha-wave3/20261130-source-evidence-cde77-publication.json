@@ -1,0 +1,2109 @@
+{
+  "schema": "root-hanlin-original-packets-normal-publication-v1",
+  "subsequentClockObservation": "2026-11-30 18:37:33 UTC",
+  "repository": "davidpovarsky/hanlin-ai",
+  "branch": "codex/chatgpt-wave3-hanlin-source-evidence-20261130",
+  "commit": {
+    "sha": "cde77a11652447f9d29f1b79edd85b3ffb9b3367",
+    "node_id": "C_kwDOTTRem9oAKGNkZTc3YTExNjUyNDQ3ZjlkMjlmMWI3OWVkZDg1YjNmZmI5YjMzNjc",
+    "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/cde77a11652447f9d29f1b79edd85b3ffb9b3367",
+    "html_url": "https://github.com/davidpovarsky/hanlin-ai/commit/cde77a11652447f9d29f1b79edd85b3ffb9b3367",
+    "author": {
+      "name": "davidpovarsky",
+      "email": "davidpovarski1@gmail.com",
+      "date": "2026-11-30T18:36:53Z"
+    },
+    "committer": {
+      "name": "davidpovarsky",
+      "email": "davidpovarski1@gmail.com",
+      "date": "2026-11-30T18:36:53Z"
+    },
+    "tree": {
+      "sha": "815b58eca7f26f3d27aa66eea2fe7573541522c7",
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/815b58eca7f26f3d27aa66eea2fe7573541522c7"
+    },
+    "message": "Preserve original Application carrier and Host continuation evidence\n\nRetain complete source packets, original Host441 results, new pure3 execution, original no-run provider outcomes and Root source/publication/dispatch reviews. The 229 added documentation paths include 170 original packet payloads (10,156,709 bytes).\n\nRuntime source refs and Anytype SDK pins are unchanged. Host441 exporter failure remains distinct from Host199 passes. Old writer and Host56 attempt1 never acquired runners. Root selected one Host56 job retry; no new native or product acceptance is inferred.",
+    "parents": [
+      {
+        "sha": "0c969760d7d9b1fa098bf98fce511d3fdab6b1f9",
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/0c969760d7d9b1fa098bf98fce511d3fdab6b1f9",
+        "html_url": "https://github.com/davidpovarsky/hanlin-ai/commit/0c969760d7d9b1fa098bf98fce511d3fdab6b1f9"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "compare": {
+    "repository_full_name": "davidpovarsky/hanlin-ai",
+    "base": "0c969760d7d9b1fa098bf98fce511d3fdab6b1f9",
+    "head": "cde77a11652447f9d29f1b79edd85b3ffb9b3367",
+    "status": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "total_commits": 1,
+    "too_large": null,
+    "base_commit": {
+      "sha": "0c969760d7d9b1fa098bf98fce511d3fdab6b1f9",
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/commits/0c969760d7d9b1fa098bf98fce511d3fdab6b1f9",
+      "html_url": "https://github.com/davidpovarsky/hanlin-ai/commit/0c969760d7d9b1fa098bf98fce511d3fdab6b1f9"
+    },
+    "merge_base_commit": {
+      "sha": "0c969760d7d9b1fa098bf98fce511d3fdab6b1f9",
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/commits/0c969760d7d9b1fa098bf98fce511d3fdab6b1f9",
+      "html_url": "https://github.com/davidpovarsky/hanlin-ai/commit/0c969760d7d9b1fa098bf98fce511d3fdab6b1f9"
+    },
+    "files": [
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-attempt2-original/INDEX.json",
+        "status": "added",
+        "additions": 546,
+        "deletions": 0,
+        "changes": 546,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-attempt2-original/intake.original.stderr",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-attempt2-original/intake.original.stdout",
+        "status": "added",
+        "additions": 2,
+        "deletions": 0,
+        "changes": 2,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-attempt2-original/intake.receipt.json",
+        "status": "added",
+        "additions": 6568,
+        "deletions": 0,
+        "changes": 6568,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-attempt2-original/library-custody.json",
+        "status": "added",
+        "additions": 11,
+        "deletions": 0,
+        "changes": 11,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-attempt2-original/observation3/jobs.original.json",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "changes": 1,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-attempt2-original/originals/app-split-evidence/composition-restore-current-original-host191.command.json",
+        "status": "added",
+        "additions": 6893,
+        "deletions": 0,
+        "changes": 6893,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-attempt2-original/originals/app-split-evidence/composition-restore-current-original-host191.descendants.jsonl",
+        "status": "added",
+        "additions": 221,
+        "deletions": 0,
+        "changes": 221,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-attempt2-original/originals/app-split-evidence/composition-restore-current-original-host191.log",
+        "status": "added",
+        "additions": 328,
+        "deletions": 0,
+        "changes": 328,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-attempt2-original/originals/app-split-evidence/composition-restore-original-host-refreshed-complete-native-export.command.json",
+        "status": "added",
+        "additions": 32,
+        "deletions": 0,
+        "changes": 32,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-attempt2-original/originals/app-split-evidence/composition-restore-original-host-refreshed-complete-native-export.log",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "changes": 1,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-attempt2-original/originals/app-split-evidence/composition-restore.receipt.json",
+        "status": "added",
+        "additions": 8947,
+        "deletions": 0,
+        "changes": 8947,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-attempt2-original/originals/app-split-evidence/host-test-evidence.json",
+        "status": "added",
+        "additions": 927,
+        "deletions": 0,
+        "changes": 927,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-attempt2-original/originals/app-split-evidence/host-tests-current.log",
+        "status": "added",
+        "additions": 204,
+        "deletions": 0,
+        "changes": 204,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-attempt2-original/originals/app-split-evidence/miniapp-cli-relocation.log",
+        "status": "added",
+        "additions": 9,
+        "deletions": 0,
+        "changes": 9,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-attempt2-original/originals/app-split-evidence/package-lifecycle.log",
+        "status": "added",
+        "additions": 15,
+        "deletions": 0,
+        "changes": 15,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-attempt2-original/originals/app-split-evidence/sdk-mini-composition-workflow-outcomes.json",
+        "status": "added",
+        "additions": 31,
+        "deletions": 0,
+        "changes": 31,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-attempt2-original/originals/runtime-host/host-metadata.json",
+        "status": "added",
+        "additions": 14,
+        "deletions": 0,
+        "changes": 14,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-attempt2-original/packed-host-originals/MiniAppSDK/docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+        "status": "added",
+        "additions": 496,
+        "deletions": 0,
+        "changes": 496,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-attempt2-original/packed-host-originals/MiniAppSDK/docs/miniapp-sdk/extension-reachability.json",
+        "status": "added",
+        "additions": 5646,
+        "deletions": 0,
+        "changes": 5646,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-attempt2-original/packed-host-originals/MiniAppSDK/docs/miniapp-sdk/extension-reachability.md",
+        "status": "added",
+        "additions": 78,
+        "deletions": 0,
+        "changes": 78,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-attempt2-original/packed-host-originals/MiniAppSDK/docs/miniapp-sdk/source-inventory.json",
+        "status": "added",
+        "additions": 15959,
+        "deletions": 0,
+        "changes": 15959,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-attempt2-original/packed-host-originals/package-lock.json",
+        "status": "added",
+        "additions": 2066,
+        "deletions": 0,
+        "changes": 2066,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-attempt2-original/packed-host-originals/package.json",
+        "status": "added",
+        "additions": 29,
+        "deletions": 0,
+        "changes": 29,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-attempt2-original/packed-source-custody.original.stderr",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-attempt2-original/packed-source-custody.original.stdout",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "changes": 1,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-attempt2-original/packed-source-custody.receipt.json",
+        "status": "added",
+        "additions": 97,
+        "deletions": 0,
+        "changes": 97,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-attempt2-original/qualification.json",
+        "status": "added",
+        "additions": 343,
+        "deletions": 0,
+        "changes": 343,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-attempt2-original/qualification.original.stderr",
+        "status": "added",
+        "additions": 11,
+        "deletions": 0,
+        "changes": 11,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-attempt2-original/qualification.original.stdout",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-attempt2-original/qualification2.original.stderr",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-attempt2-original/qualification2.original.stdout",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "changes": 1,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-attempt2-original/qualify_originals.before-path-correction.py",
+        "status": "added",
+        "additions": 142,
+        "deletions": 0,
+        "changes": 142,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-attempt2-original/qualify_originals.py",
+        "status": "added",
+        "additions": 142,
+        "deletions": 0,
+        "changes": 142,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-attempt2-original/read_originals.before.py",
+        "status": "added",
+        "additions": 152,
+        "deletions": 0,
+        "changes": 152,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-attempt2-original/read_originals.py",
+        "status": "added",
+        "additions": 152,
+        "deletions": 0,
+        "changes": 152,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-attempt2-original/read_packed_host_sources.py",
+        "status": "added",
+        "additions": 126,
+        "deletions": 0,
+        "changes": 126,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-attempt2-original/read_selected_supplement.py",
+        "status": "added",
+        "additions": 102,
+        "deletions": 0,
+        "changes": 102,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-attempt2-original/reader.full-inverse.json",
+        "status": "added",
+        "additions": 53,
+        "deletions": 0,
+        "changes": 53,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-attempt2-original/selected-supplement.original.stderr",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-attempt2-original/selected-supplement.original.stdout",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "changes": 1,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-attempt2-original/selected-supplement.receipt.json",
+        "status": "added",
+        "additions": 103,
+        "deletions": 0,
+        "changes": 103,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-attempt2-original/source-diagnosis/install-tooling.original.mjs",
+        "status": "added",
+        "additions": 157,
+        "deletions": 0,
+        "changes": 157,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-attempt2-original/source-diagnosis/prepare-ios-dependencies.original.mjs",
+        "status": "added",
+        "additions": 1010,
+        "deletions": 0,
+        "changes": 1010,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-attempt2-original/terminal/artifacts.original.json",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "changes": 1,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-attempt2-original/terminal/job.original.log",
+        "status": "added",
+        "additions": 3398,
+        "deletions": 0,
+        "changes": 3398,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-attempt2-original/terminal/run.original.json",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "changes": 1,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-reuse-source/HANDOFF.json",
+        "status": "added",
+        "additions": 240,
+        "deletions": 0,
+        "changes": 240,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-reuse-source/INDEX.json",
+        "status": "added",
+        "additions": 328,
+        "deletions": 0,
+        "changes": 328,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-reuse-source/after/controller.py",
+        "status": "added",
+        "additions": 2643,
+        "deletions": 0,
+        "changes": 2643,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-reuse-source/after/helper.py",
+        "status": "added",
+        "additions": 1989,
+        "deletions": 0,
+        "changes": 1989,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-reuse-source/after/spec.json",
+        "status": "added",
+        "additions": 17646,
+        "deletions": 0,
+        "changes": 17646,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-reuse-source/after/workflow.yml",
+        "status": "added",
+        "additions": 1324,
+        "deletions": 0,
+        "changes": 1324,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-reuse-source/apple-independent-review.json",
+        "status": "added",
+        "additions": 140,
+        "deletions": 0,
+        "changes": 140,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-reuse-source/before/controller.py",
+        "status": "added",
+        "additions": 2531,
+        "deletions": 0,
+        "changes": 2531,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-reuse-source/before/helper.py",
+        "status": "added",
+        "additions": 1520,
+        "deletions": 0,
+        "changes": 1520,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-reuse-source/before/spec.json",
+        "status": "added",
+        "additions": 17311,
+        "deletions": 0,
+        "changes": 17311,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-reuse-source/before/workflow.yml",
+        "status": "added",
+        "additions": 1322,
+        "deletions": 0,
+        "changes": 1322,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-reuse-source/budget-proof.json",
+        "status": "added",
+        "additions": 235,
+        "deletions": 0,
+        "changes": 235,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-reuse-source/declaration-proof.json",
+        "status": "added",
+        "additions": 607,
+        "deletions": 0,
+        "changes": 607,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-reuse-source/derive.py",
+        "status": "added",
+        "additions": 299,
+        "deletions": 0,
+        "changes": 299,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-reuse-source/derive_spec.py",
+        "status": "added",
+        "additions": 221,
+        "deletions": 0,
+        "changes": 221,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-reuse-source/full-inverse.json",
+        "status": "added",
+        "additions": 1890,
+        "deletions": 0,
+        "changes": 1890,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-reuse-source/new/controller_functions.py",
+        "status": "added",
+        "additions": 66,
+        "deletions": 0,
+        "changes": 66,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-reuse-source/new/helper_functions.py",
+        "status": "added",
+        "additions": 455,
+        "deletions": 0,
+        "changes": 455,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-reuse-source/qualification.json",
+        "status": "added",
+        "additions": 348,
+        "deletions": 0,
+        "changes": 348,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-reuse-source/receiver-shape.json",
+        "status": "added",
+        "additions": 37,
+        "deletions": 0,
+        "changes": 37,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-reuse-source/root/active-spec.json",
+        "status": "added",
+        "additions": 17646,
+        "deletions": 0,
+        "changes": 17646,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-reuse-source/root/controller.py.diff",
+        "status": "added",
+        "additions": 396,
+        "deletions": 0,
+        "changes": 396,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-reuse-source/root/dispatch-actual.json",
+        "status": "added",
+        "additions": 601,
+        "deletions": 0,
+        "changes": 601,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-reuse-source/root/dispatch-published.json",
+        "status": "added",
+        "additions": 173,
+        "deletions": 0,
+        "changes": 173,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-reuse-source/root/dispatch-reviewed-host56.yml",
+        "status": "added",
+        "additions": 174,
+        "deletions": 0,
+        "changes": 174,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-reuse-source/root/dispatch-source-review.json",
+        "status": "added",
+        "additions": 74,
+        "deletions": 0,
+        "changes": 74,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-reuse-source/root/helper.py.diff",
+        "status": "added",
+        "additions": 540,
+        "deletions": 0,
+        "changes": 540,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-reuse-source/root/independent-review.json",
+        "status": "added",
+        "additions": 264,
+        "deletions": 0,
+        "changes": 264,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-reuse-source/root/original-query-owner.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-reuse-source/root/publication-plan.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-reuse-source/root/published.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-reuse-source/root/review.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-reuse-source/root/workflow.yml.diff",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-reuse-source/seal.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-reuse-source/source-splices.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host441-reuse-source/spec-operations.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host56-attempt1-no-run/HANDOFF.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host56-attempt1-no-run/INDEX.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host56-attempt1-no-run/observation1/jobs.original.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host56-attempt1-no-run/observation1/run.original.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host56-attempt1-no-run/observation2/jobs.original.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host56-attempt1-no-run/observation3/jobs.original.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host56-attempt1-no-run/observation4/jobs.original.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host56-attempt1-no-run/observation5/jobs.original.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host56-attempt1-no-run/root-attempt2-retry.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host56-attempt1-no-run/terminal/artifacts.original.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host56-attempt1-no-run/terminal/qualification.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host56-attempt1-no-run/terminal/qualify_terminal.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-host56-attempt1-no-run/terminal/run.original.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/HANDOFF.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/INDEX.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/before/current/AI_HLYTests/HanlinApplicationEmbeddingTests.swift",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/before/old/AI_HLYTests/HanlinApplicationEmbeddingTests.swift",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/before/old/docs/native-artifacts.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/original-helpers/allowance.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/original-helpers/newcarrier.swift",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/original-helpers/oldcarrier.swift",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/original-helpers/provenance.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/original-helpers/select_simulator.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/original-helpers/simulator.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/original-helpers/stage_a2ui.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/original-helpers/stage_headers.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/original-helpers/store.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/original-helpers/unit.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/original-helpers/workflow.yml",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/packet/BUDGET.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/packet/EXECUTION-PROPOSAL.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/packet/FULL-INVERSE.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/packet/NEW-PURE-VALIDATION-PLAN.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/packet/OUTPUT-CONTRACT.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/packet/QUALIFICATION.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/packet/source-inputs.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/packet/test_original_application_admission.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/primary-basis/common/github-tree.original.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/primary-basis/common/toolchain-originals.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/primary-basis/current/AI_HLY.xcodeproj/project.pbxproj",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/primary-basis/current/AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/primary-basis/current/AI_HLY/AI_HLY.swift",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/primary-basis/current/AI_HLY/Downstream/SDK/HanlinApplicationConfiguration.swift",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/primary-basis/current/AI_HLY/Downstream/SDK/HanlinApplicationContext.swift",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/primary-basis/current/AI_HLY/Downstream/SDK/HanlinApplicationData.swift",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/primary-basis/current/AI_HLYTests/HanlinApplicationEmbeddingTests.swift",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/primary-basis/current/AI_HLYTests/NativeScriptRuntimeWireTests.swift",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/primary-basis/current/AI_HLYTests/ProviderModelCatalogTests.swift",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/primary-basis/current/Package.swift",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/primary-basis/current/Scripts/SDK/native_artifacts.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/primary-basis/current/app-tree.original.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/primary-basis/current/docs-tree.original.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/primary-basis/current/docs/native-artifacts.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/primary-basis/current/project-tree.original.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/primary-basis/current/root-tree.original.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/primary-basis/current/scripts-tree.original.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/primary-basis/current/tests-tree.original.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/primary-basis/old/AI_HLY.xcodeproj/project.pbxproj",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/primary-basis/old/AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/primary-basis/old/AI_HLY/AI_HLY.swift",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/primary-basis/old/AI_HLYTests/HanlinApplicationEmbeddingTests.swift",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/primary-basis/old/Package.swift",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/primary-basis/old/Scripts/SDK/native_artifacts.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/primary-basis/old/app-tree.original.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/primary-basis/old/docs-tree.original.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/primary-basis/old/docs/native-artifacts.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/primary-basis/old/project-tree.original.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/primary-basis/old/root-tree.original.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/primary-basis/old/scripts-tree.original.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/primary-basis/old/tests-tree.original.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/root/dispatch-reviewed-application-old.yml",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/root/manual-registration-published.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/root/old-dispatch-actual.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/root/old-dispatch-published.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/root/old-dispatch-source-review.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/root/old-publication-plan.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/root/old-published.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/root/old-request-active.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/root/primary/anchors.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/root/primary/pure-owner-bodies.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/root/primary/workflows-before-registration.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/root/pure3-actual-review.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/root/pure3-main.diff",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/root/pure3-source-review.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/root/review_carrier.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/root/whole-source-inverse-review.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/root/workflow-trigger-review.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/source-proof.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/source-rows.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/source/current/.github/workflows/validate-original-application-models.yml",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/source/current/AI_HLYTests/HanlinApplicationEmbeddingTests.swift",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/source/current/Scripts/CI/OriginalApplicationAcceptance/darwin_owned_descendants.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/source/current/Scripts/CI/OriginalApplicationAcceptance/expected-pins.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/source/current/Scripts/CI/OriginalApplicationAcceptance/inputs.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/source/current/Scripts/CI/OriginalApplicationAcceptance/original_application_graph.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/source/current/Scripts/CI/OriginalApplicationAcceptance/original_application_native.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/source/current/Scripts/CI/OriginalApplicationAcceptance/original_application_test_hooks.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/source/current/Scripts/CI/OriginalApplicationAcceptance/original_store_transport.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/source/current/Scripts/CI/OriginalApplicationAcceptance/request.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/source/current/Scripts/CI/OriginalApplicationAcceptance/store_custody.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/source/current/Scripts/CI/run_original_application_models.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/source/current/Scripts/ProductSplit/original_application_owner.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/source/old/.github/workflows/validate-original-application-models.yml",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/source/old/AI_HLYTests/HanlinApplicationEmbeddingTests.swift",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/source/old/Scripts/CI/OriginalApplicationAcceptance/darwin_owned_descendants.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/source/old/Scripts/CI/OriginalApplicationAcceptance/expected-pins.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/source/old/Scripts/CI/OriginalApplicationAcceptance/inputs.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/source/old/Scripts/CI/OriginalApplicationAcceptance/original_application_graph.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/source/old/Scripts/CI/OriginalApplicationAcceptance/original_application_native.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/source/old/Scripts/CI/OriginalApplicationAcceptance/original_application_test_hooks.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/source/old/Scripts/CI/OriginalApplicationAcceptance/original_store_transport.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/source/old/Scripts/CI/OriginalApplicationAcceptance/request.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/source/old/Scripts/CI/OriginalApplicationAcceptance/store_custody.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/source/old/Scripts/CI/run_original_application_models.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/source/old/Scripts/ProductSplit/original_application_owner.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-carriers3/source/old/docs/native-artifacts.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-old-writer-attempt1/HANDOFF.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-old-writer-attempt1/INDEX.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-old-writer-attempt1/observation1/jobs.original.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-old-writer-attempt1/observation1/run.original.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-old-writer-attempt1/observation2/jobs.original.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-old-writer-attempt1/observation3/jobs.original.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-old-writer-attempt1/observation4/jobs.original.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-old-writer-attempt1/observation5/jobs.original.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-old-writer-attempt1/terminal/artifacts.original.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-old-writer-attempt1/terminal/qualification.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-old-writer-attempt1/terminal/qualify_terminal.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-old-writer-attempt1/terminal/run.original.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-pure3-actual/HANDOFF.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-pure3-actual/INDEX.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-pure3-actual/controller.original.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-pure3-actual/original.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-pure3-actual/policy.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-pure3-actual/process-exit.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-pure3-actual/qualification.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-pure3-actual/qualify_originals.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-pure3-actual/receipt.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-pure3-actual/result.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-pure3-actual/root-review/pure3-actual-review.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-pure3-actual/root-review/pure3-source-review.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-pure3-actual/source-after.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-pure3-actual/source-before.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-pure3-actual/source/original_application_test_hooks.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-pure3-actual/source/original_store_transport.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-pure3-actual/source/source-inputs.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-original-application-pure3-actual/source/test_original_application_admission.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      }
+    ]
+  },
+  "fullTreeInverse": {
+    "candidate": "815b58eca7f26f3d27aa66eea2fe7573541522c7",
+    "paths": 229,
+    "expected": "3459dbdc6523d9ff08f35dda505be417a187e8e3",
+    "actual": "3459dbdc6523d9ff08f35dda505be417a187e8e3",
+    "pass": true
+  },
+  "newBlobsWholeReadback": [
+    {
+      "path": "docs/pinkha-wave3/20261130-original-application-carriers3/root/manual-registration-published.json",
+      "gitBlob": "03194c7f3457339a5ff34fc1793730e46171d057",
+      "bytes": 5612,
+      "wholeReadback": true
+    },
+    {
+      "path": "docs/pinkha-wave3/20261130-original-application-carriers3/root/old-dispatch-actual.json",
+      "gitBlob": "9079a253cb62949526bf9155936f39ef0bd7136e",
+      "bytes": 56654,
+      "wholeReadback": true
+    },
+    {
+      "path": "docs/pinkha-wave3/20261130-original-application-carriers3/root/old-dispatch-published.json",
+      "gitBlob": "9e3cf834ee730b901383e65d0e44a909aa4ea7cc",
+      "bytes": 9357,
+      "wholeReadback": true
+    },
+    {
+      "path": "docs/pinkha-wave3/20261130-original-application-carriers3/root/old-dispatch-source-review.json",
+      "gitBlob": "7e99e81a57dad6383a16e6452d2a098421c6ac8b",
+      "bytes": 4697,
+      "wholeReadback": true
+    },
+    {
+      "path": "docs/pinkha-wave3/20261130-original-application-carriers3/root/old-publication-plan.json",
+      "gitBlob": "5dc531c808098545bc5e667a8bb6247bb035096b",
+      "bytes": 6810,
+      "wholeReadback": true
+    },
+    {
+      "path": "docs/pinkha-wave3/20261130-original-application-carriers3/root/old-published.json",
+      "gitBlob": "e36afd99cf6ac0078a5559fe7f2a51b24e26c5a3",
+      "bytes": 15029,
+      "wholeReadback": true
+    },
+    {
+      "path": "docs/pinkha-wave3/20261130-original-application-carriers3/root/primary/anchors.json",
+      "gitBlob": "4b03b97118419637e6f3ce1ae409810242599897",
+      "bytes": 12458,
+      "wholeReadback": true
+    },
+    {
+      "path": "docs/pinkha-wave3/20261130-original-application-carriers3/root/primary/pure-owner-bodies.json",
+      "gitBlob": "737a002fdbe99ea8ca969900a07fbc4949c2c48e",
+      "bytes": 49362,
+      "wholeReadback": true
+    },
+    {
+      "path": "docs/pinkha-wave3/20261130-original-application-carriers3/root/primary/workflows-before-registration.json",
+      "gitBlob": "91c13a6f8f75a1d19c09d89bf6cfa5babfde3070",
+      "bytes": 632551,
+      "wholeReadback": true
+    },
+    {
+      "path": "docs/pinkha-wave3/20261130-original-application-carriers3/root/pure3-main.diff",
+      "gitBlob": "3a75f5f7f0f73aea6070cace322e5769bab6c261",
+      "bytes": 5697,
+      "wholeReadback": true
+    },
+    {
+      "path": "docs/pinkha-wave3/20261130-original-application-carriers3/root/review_carrier.py",
+      "gitBlob": "ef043730582d5cd7601539601cf9fb1f8c157f5a",
+      "bytes": 12911,
+      "wholeReadback": true
+    },
+    {
+      "path": "docs/pinkha-wave3/20261130-original-application-carriers3/root/whole-source-inverse-review.json",
+      "gitBlob": "f6b1fe590aeee9e1dd1e89a6a0a69113bb48ce0d",
+      "bytes": 127447,
+      "wholeReadback": true
+    },
+    {
+      "path": "docs/pinkha-wave3/20261130-original-application-carriers3/root/workflow-trigger-review.json",
+      "gitBlob": "1f8901822a68b2898f9fcea30d68e3657e2e8dd1",
+      "bytes": 33986,
+      "wholeReadback": true
+    },
+    {
+      "path": "docs/pinkha-wave3/20261130-host441-reuse-source/root/controller.py.diff",
+      "gitBlob": "ff992692e253cc4cb802c60e28b270dd85c6a85d",
+      "bytes": 30845,
+      "wholeReadback": true
+    },
+    {
+      "path": "docs/pinkha-wave3/20261130-host441-reuse-source/root/dispatch-actual.json",
+      "gitBlob": "80e993451d619afeae270dee32288cdcf8f63fa1",
+      "bytes": 57412,
+      "wholeReadback": true
+    },
+    {
+      "path": "docs/pinkha-wave3/20261130-host441-reuse-source/root/dispatch-published.json",
+      "gitBlob": "2a0924f7135a580834c24076621a48f97f2789d9",
+      "bytes": 14874,
+      "wholeReadback": true
+    },
+    {
+      "path": "docs/pinkha-wave3/20261130-host441-reuse-source/root/dispatch-source-review.json",
+      "gitBlob": "b9e6da622fe43cc15ea64cc5fa0cc4ab6c7e9714",
+      "bytes": 2334,
+      "wholeReadback": true
+    },
+    {
+      "path": "docs/pinkha-wave3/20261130-host441-reuse-source/root/helper.py.diff",
+      "gitBlob": "1cd6adfe625ffa1bf4d1b4298272c7f676b3ebd2",
+      "bytes": 35666,
+      "wholeReadback": true
+    },
+    {
+      "path": "docs/pinkha-wave3/20261130-host441-reuse-source/root/independent-review.json",
+      "gitBlob": "168292c13958207f43bc91eec8468dce7697b731",
+      "bytes": 9260,
+      "wholeReadback": true
+    },
+    {
+      "path": "docs/pinkha-wave3/20261130-host441-reuse-source/root/publication-plan.json",
+      "gitBlob": "1bca20e26f877ff5eb4f3cf9e9d2e3736a296a55",
+      "bytes": 2409,
+      "wholeReadback": true
+    },
+    {
+      "path": "docs/pinkha-wave3/20261130-host441-reuse-source/root/published.json",
+      "gitBlob": "5f8a4d2f4d2b0234a2e571fa82174e0a31f51061",
+      "bytes": 7845,
+      "wholeReadback": true
+    },
+    {
+      "path": "docs/pinkha-wave3/20261130-host441-reuse-source/root/review.py",
+      "gitBlob": "a04db7cead80469f77aa416d141f242b9189f072",
+      "bytes": 10666,
+      "wholeReadback": true
+    },
+    {
+      "path": "docs/pinkha-wave3/20261130-host441-reuse-source/root/workflow.yml.diff",
+      "gitBlob": "a9e02db52233e1382ca342b48aac69b21c408d89",
+      "bytes": 8922,
+      "wholeReadback": true
+    },
+    {
+      "path": "docs/pinkha-wave3/20261130-host56-attempt1-no-run/root-attempt2-retry.json",
+      "gitBlob": "b9b7e171a7f36940b2475918be80017324819cea",
+      "bytes": 51453,
+      "wholeReadback": true
+    }
+  ],
+  "before": {
+    "ref": "refs/heads/codex/chatgpt-wave3-hanlin-source-evidence-20261130",
+    "node_id": "REF_kwDOTTRem9oAPnJlZnMvaGVhZHMvY29kZXgvY2hhdGdwdC13YXZlMy1oYW5saW4tc291cmNlLWV2aWRlbmNlLTIwMjYxMTMw",
+    "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/refs/heads/codex/chatgpt-wave3-hanlin-source-evidence-20261130",
+    "object": {
+      "sha": "0c969760d7d9b1fa098bf98fce511d3fdab6b1f9",
+      "type": "commit",
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/0c969760d7d9b1fa098bf98fce511d3fdab6b1f9"
+    }
+  },
+  "publication": {
+    "success": true
+  },
+  "after": {
+    "ref": "refs/heads/codex/chatgpt-wave3-hanlin-source-evidence-20261130",
+    "node_id": "REF_kwDOTTRem9oAPnJlZnMvaGVhZHMvY29kZXgvY2hhdGdwdC13YXZlMy1oYW5saW4tc291cmNlLWV2aWRlbmNlLTIwMjYxMTMw",
+    "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/refs/heads/codex/chatgpt-wave3-hanlin-source-evidence-20261130",
+    "object": {
+      "sha": "cde77a11652447f9d29f1b79edd85b3ffb9b3367",
+      "type": "commit",
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/cde77a11652447f9d29f1b79edd85b3ffb9b3367"
+    }
+  },
+  "payloadSummary": {
+    "count": 170,
+    "bytes": 10156709,
+    "categories": {
+      "carrier": {
+        "count": 68,
+        "bytes": 3152990
+      },
+      "host-actual": {
+        "count": 46,
+        "bytes": 2543244
+      },
+      "host-source": {
+        "count": 20,
+        "bytes": 4239504
+      },
+      "old-terminal": {
+        "count": 10,
+        "bytes": 40498
+      },
+      "pure3-actual": {
+        "count": 16,
+        "bytes": 104887
+      },
+      "host56-terminal": {
+        "count": 10,
+        "bytes": 75586
+      }
+    }
+  },
+  "productionSourceChanges": 0,
+  "workflowRegistrations": 0,
+  "testsReplayed": 0,
+  "exactRuntimeRefsPreserved": {
+    "old": "92933d3dca0ee1b495a961ceed9a03d318097897",
+    "host56": "56f06088a05dae88bc1a4dbc9fb691cde267cf51",
+    "anytypeSDK": "9e35545895e5da16fc7f8e961ee6d42cc75e2140"
+  }
+}
