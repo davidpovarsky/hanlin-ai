@@ -1,0 +1,429 @@
+{
+  "schema": "pinkha-root-unmodified-five-original-artifact-intake-v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "runID": 46390710577,
+  "sourceCommit": "003c212adb384a3211ad338496f73df00cd4de2f",
+  "artifactID": 15364151203,
+  "connectorFileID": "file_00000000026481f4b53f1e77385275be",
+  "githubArtifactDownloadInvocations": 1,
+  "localTransferAttempts": 0,
+  "status": "PASS_WHOLE_ORIGINAL_ARCHIVE_INTAKE",
+  "members": [
+    {
+      "path": "Package.resolved.after-resolve.original",
+      "bytes": 1771,
+      "sha256": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d",
+      "crc32": 3698731214
+    },
+    {
+      "path": "Package.resolved.before.original",
+      "bytes": 1771,
+      "sha256": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d",
+      "crc32": 3698731214
+    },
+    {
+      "path": "checkout-01-origin.original.json",
+      "bytes": 3749,
+      "sha256": "baac9d6b5a9e38e9788b33bc165a1e79c71325527310326dc3bb43453c985496",
+      "crc32": 930581965
+    },
+    {
+      "path": "checkout-02-origin.original.json",
+      "bytes": 3780,
+      "sha256": "974c1e393c5d8947a8f3d19ba3e6a1514637088e72cea8aa204432eea58332ad",
+      "crc32": 3571761078
+    },
+    {
+      "path": "checkout-03-origin.original.json",
+      "bytes": 3907,
+      "sha256": "837b2c9a38b703262ef0d32f3940dd9814b4e072c1b7d29fbead7c46110e18bd",
+      "crc32": 1095793359
+    },
+    {
+      "path": "checkout-04-origin.original.json",
+      "bytes": 3774,
+      "sha256": "b90fa31d52b33bc1d490589caedcb34cf9ce6c65e07ef7b3acb572ee255ea4c4",
+      "crc32": 3471574722
+    },
+    {
+      "path": "checkout-05-origin.original.json",
+      "bytes": 3861,
+      "sha256": "d48ee03612eaa3e46bda799f91f54505e8f7f6bceb432b5ad1554e97435336c7",
+      "crc32": 908098643
+    },
+    {
+      "path": "checkout-06-origin.original.json",
+      "bytes": 3777,
+      "sha256": "c61dcfe74ff8dfab07f4cfa8d05a4835008407c8be5e7155bf375b61abf61805",
+      "crc32": 3685027621
+    },
+    {
+      "path": "compiled-inputs.original.json",
+      "bytes": 60,
+      "sha256": "4279d82d9e6e772c066d5e579b207baf88486e9e55b7aab76f9ff11aad576654",
+      "crc32": 1190080214
+    },
+    {
+      "path": "diagnostic-checkout-01-clean.command.json",
+      "bytes": 850,
+      "sha256": "b9d550691722ad5315d9323a1e29c404897aab1031aa10fcbdf7339278b368d9",
+      "crc32": 1799096793
+    },
+    {
+      "path": "diagnostic-checkout-01-clean.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "crc32": 0
+    },
+    {
+      "path": "diagnostic-checkout-01-revision.command.json",
+      "bytes": 773,
+      "sha256": "8cf4f7f66d41250f3224431d458fe8dbb99827f92c955761b1be6f1db694bb33",
+      "crc32": 1660535810
+    },
+    {
+      "path": "diagnostic-checkout-01-revision.log",
+      "bytes": 41,
+      "sha256": "94098fe59679476facf34875e5540582a31c5685612df691eb2e69f715642ba7",
+      "crc32": 2422200285
+    },
+    {
+      "path": "diagnostic-checkout-02-clean.command.json",
+      "bytes": 853,
+      "sha256": "1c95930f3375b32869fae1a7abb4432cd8eb8319d32f4d0d4dd15ad6408f796c",
+      "crc32": 4228298394
+    },
+    {
+      "path": "diagnostic-checkout-02-clean.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "crc32": 0
+    },
+    {
+      "path": "diagnostic-checkout-02-revision.command.json",
+      "bytes": 775,
+      "sha256": "58e09ec9917e2b770030ca5ba78d9fb4c29b599eae55745182f3c3d65f98e6c0",
+      "crc32": 1292611701
+    },
+    {
+      "path": "diagnostic-checkout-02-revision.log",
+      "bytes": 41,
+      "sha256": "b83937f7c636d6b112be5835b7bed033720c19a4ced445cd5a123092e789adef",
+      "crc32": 4243066500
+    },
+    {
+      "path": "diagnostic-checkout-03-clean.command.json",
+      "bytes": 864,
+      "sha256": "b0aa3d4149450a0eb4e4d26c795d6c565a6e5d0a282c30c5e686f90b20cbb288",
+      "crc32": 4090538002
+    },
+    {
+      "path": "diagnostic-checkout-03-clean.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "crc32": 0
+    },
+    {
+      "path": "diagnostic-checkout-03-revision.command.json",
+      "bytes": 786,
+      "sha256": "e024399fabaf2c74117578477100729e33cf7d8a9328807d5c3d2626d61ea70d",
+      "crc32": 2819432845
+    },
+    {
+      "path": "diagnostic-checkout-03-revision.log",
+      "bytes": 41,
+      "sha256": "ba0bc27ce6aab5fb38ab786d41f4111a5cb35e4997395ce9a78ba96b08582970",
+      "crc32": 2656028318
+    },
+    {
+      "path": "diagnostic-checkout-04-clean.command.json",
+      "bytes": 852,
+      "sha256": "d6b0aa5cfe3eddc3ef9519d46155694601cfd65fe5d47b8673a1fd66a51cfa8c",
+      "crc32": 3074886719
+    },
+    {
+      "path": "diagnostic-checkout-04-clean.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "crc32": 0
+    },
+    {
+      "path": "diagnostic-checkout-04-revision.command.json",
+      "bytes": 775,
+      "sha256": "01edaa91fb830f84b57f9cc671f3d42baceaeb28a36cb272d068dbfb532eca66",
+      "crc32": 2439877356
+    },
+    {
+      "path": "diagnostic-checkout-04-revision.log",
+      "bytes": 41,
+      "sha256": "786842a3aaee62ed5c424ee998390befe9ead041b8dc1d8cd1c7ac63dfbaf8e9",
+      "crc32": 1612942814
+    },
+    {
+      "path": "diagnostic-checkout-05-clean.command.json",
+      "bytes": 860,
+      "sha256": "7afec10da68635b12815633a63066b1054763c1178803b3d496e984ba47b9936",
+      "crc32": 2669378678
+    },
+    {
+      "path": "diagnostic-checkout-05-clean.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "crc32": 0
+    },
+    {
+      "path": "diagnostic-checkout-05-revision.command.json",
+      "bytes": 782,
+      "sha256": "33b0ba086a73f493d190869d92779e7a905fa135ab8db3ce05b8b79de9356893",
+      "crc32": 3904433408
+    },
+    {
+      "path": "diagnostic-checkout-05-revision.log",
+      "bytes": 41,
+      "sha256": "e4d48bdff95b926ec32413e4db790336071d2802027f30fd56fc433c4b1da53d",
+      "crc32": 939738399
+    },
+    {
+      "path": "diagnostic-checkout-06-clean.command.json",
+      "bytes": 852,
+      "sha256": "965de107e0d379b2716470bea8fde7800c0fc475828fce31952f59159c257d40",
+      "crc32": 3484336861
+    },
+    {
+      "path": "diagnostic-checkout-06-clean.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "crc32": 0
+    },
+    {
+      "path": "diagnostic-checkout-06-revision.command.json",
+      "bytes": 775,
+      "sha256": "a49ca25da201e63cd11865c22755e6b15b1c7569866671695aa77f25c6805dff",
+      "crc32": 3883041134
+    },
+    {
+      "path": "diagnostic-checkout-06-revision.log",
+      "bytes": 41,
+      "sha256": "8e8693c70e5a1d5d0852f235224dffb1430483d7737c5b787bda0ebe3748748d",
+      "crc32": 2752289728
+    },
+    {
+      "path": "diagnostic-macos-version.command.json",
+      "bytes": 634,
+      "sha256": "0d1f3ca666d0fc588172caeb9fc7529988c8f189033ce008b351b22155b64e36",
+      "crc32": 2918215358
+    },
+    {
+      "path": "diagnostic-macos-version.log",
+      "bytes": 66,
+      "sha256": "4ef10a0fc370704ea84699cf3851e51488598c5f1ab35cb572eb6b96278a8e5c",
+      "crc32": 2894203878
+    },
+    {
+      "path": "diagnostic-original-current-lifetime-five.command.json",
+      "bytes": 1380467,
+      "sha256": "c2e0ea313b00b5acd90209b4864a0690ad36fd9f07ab0e8ed16dc37f9b7f5227",
+      "crc32": 724405642
+    },
+    {
+      "path": "diagnostic-original-current-lifetime-five.log",
+      "bytes": 36502,
+      "sha256": "29496c71622fc64bb5619fc553e3d63765eba99db61fba7e9ecb091741b4ccc7",
+      "crc32": 1901998433
+    },
+    {
+      "path": "diagnostic-original-six-pin-resolve.command.json",
+      "bytes": 262683,
+      "sha256": "4183004d22896d506618b54feb946ad5335f78e9f939ce9da0abbf6e407d03f6",
+      "crc32": 4066374089
+    },
+    {
+      "path": "diagnostic-original-six-pin-resolve.log",
+      "bytes": 5091,
+      "sha256": "81cceef80369c73122cc7de5a534b4ce8ee7d8611369d4e7bbed23672f08e9ac",
+      "crc32": 1339182737
+    },
+    {
+      "path": "diagnostic-platform-tree-before.command.json",
+      "bytes": 726,
+      "sha256": "62b6458299e9d1ade52ce656d325028fe1faf5cf9134d25d92efea83ce529f7e",
+      "crc32": 623842303
+    },
+    {
+      "path": "diagnostic-platform-tree-before.log",
+      "bytes": 57359,
+      "sha256": "0e57dd4e3ff2ef8bf302941303d09f2e8cec7231e05d93b20abbf049eeb13722",
+      "crc32": 336319815
+    },
+    {
+      "path": "diagnostic-source-lineage.command.json",
+      "bytes": 715,
+      "sha256": "ea4b764470650ac8dd6970ea3a025b76c74497184a720ddcfa8093ccf9c84866",
+      "crc32": 1172116729
+    },
+    {
+      "path": "diagnostic-source-scope.command.json",
+      "bytes": 734,
+      "sha256": "3118c7ed32fded7624ea1e9e8f883263646c9660845780d2584842dac88d5164",
+      "crc32": 355831328
+    },
+    {
+      "path": "diagnostic-source-lineage.log",
+      "bytes": 246,
+      "sha256": "7f152ad89ea815cb08ffc6ca8c7f98fb3561c788d1a11f6b359f8479979b5ee5",
+      "crc32": 2603893577
+    },
+    {
+      "path": "diagnostic-source-scope.log",
+      "bytes": 336,
+      "sha256": "b78c8bf14424ace3ca468502f720f99f24a1f1d59e6ca0fe5ca6a4488356b642",
+      "crc32": 786381441
+    },
+    {
+      "path": "diagnostic-swift-version.command.json",
+      "bytes": 652,
+      "sha256": "8d77681b1f59ca8c9ddf0faec4db26940dd6c760d3ee5db0693262dc03b67467",
+      "crc32": 1785150132
+    },
+    {
+      "path": "diagnostic-xcode-version.command.json",
+      "bytes": 645,
+      "sha256": "a572667a8df0daeeafb3b8e92062bad08a5afabb07ff777ad2ceb239f0b6a8ed",
+      "crc32": 2388948812
+    },
+    {
+      "path": "diagnostic-xcode-version.log",
+      "bytes": 31,
+      "sha256": "67c5b47bcf0e788aecae2f9b3af345813bdf7fe736faefb9666a7f4b2bf27ba7",
+      "crc32": 4283013301
+    },
+    {
+      "path": "receipt.original.json",
+      "bytes": 1883336,
+      "sha256": "d9d6f453e07e54be8a22a1e5421719fce4e450ca1215ea62aba0aca1f090ad60",
+      "crc32": 149151672
+    },
+    {
+      "path": "diagnostic-swift-version.log",
+      "bytes": 128,
+      "sha256": "448e3f9c46706640fe62ea0140ecfccbb330baba2076b2916c0423af9642ee06",
+      "crc32": 925403282
+    },
+    {
+      "path": "resolve-descendants.original.jsonl",
+      "bytes": 176241,
+      "sha256": "94178f646eadec461c6b0cb0badc2b843c1f1cafc4c3b845a4d42ed0a73cae97",
+      "crc32": 1566322053
+    },
+    {
+      "path": "six-checkouts.original.json",
+      "bytes": 8890,
+      "sha256": "8e64fc8548a87174bc6396a6273f9d5372565aaa478dd56c32e9a8fadc40e006",
+      "crc32": 891352872
+    },
+    {
+      "path": "source-before-test.original.json",
+      "bytes": 121284,
+      "sha256": "be2ea4935c4a3ff35e4882848504056cd54e18d0cfe97d8385866ccc64f723bc",
+      "crc32": 1706583923
+    },
+    {
+      "path": "source-after-test.original.json",
+      "bytes": 121284,
+      "sha256": "be2ea4935c4a3ff35e4882848504056cd54e18d0cfe97d8385866ccc64f723bc",
+      "crc32": 1706583923
+    },
+    {
+      "path": "source-before.original.json",
+      "bytes": 121284,
+      "sha256": "be2ea4935c4a3ff35e4882848504056cd54e18d0cfe97d8385866ccc64f723bc",
+      "crc32": 1706583923
+    },
+    {
+      "path": "source-restored.original.json",
+      "bytes": 121284,
+      "sha256": "be2ea4935c4a3ff35e4882848504056cd54e18d0cfe97d8385866ccc64f723bc",
+      "crc32": 1706583923
+    },
+    {
+      "path": "test-descendants.original.jsonl",
+      "bytes": 873307,
+      "sha256": "8df9c5465f1227f9cb55976ea30ef1bcb71d19ffd849333ec89b4fbdde0585db",
+      "crc32": 1339047208
+    }
+  ],
+  "archive": {
+    "path": "/workspace/scratch/ae335eba85e3/root/hanlin-unmodified-46390710577/hanlin-unmodified-five-46390710577-original.zip",
+    "bytes": 293610,
+    "sha256": "f28449ae6b4dff1f201cddc3d6465294c9f42dd674ea7498aa79deb44bc56a9c",
+    "originalMetadata": {
+      "device": 65040,
+      "inode": 137450,
+      "bytes": 293610,
+      "mode": 33188,
+      "mtimeNs": 1796031412770924986,
+      "ctimeNs": 1796031412771032612
+    }
+  },
+  "allMemberCRCAndSHA256": true,
+  "expandedBytes": 5210418,
+  "fileCount": 57,
+  "archiveMetadataAfter": {
+    "device": 65040,
+    "inode": 137450,
+    "bytes": 293610,
+    "mode": 33188,
+    "mtimeNs": 1796031412770924986,
+    "ctimeNs": 1796031412771032612
+  },
+  "originalReceipt": {
+    "path": "receipt.original.json",
+    "bytes": 1883336,
+    "sha256": "d9d6f453e07e54be8a22a1e5421719fce4e450ca1215ea62aba0aca1f090ad60",
+    "crc32": 149151672,
+    "literalStatus": "PASS_UNMODIFIED_FIVE_METHODS"
+  },
+  "actualMethodResults": {
+    "status": "PASS_FIVE_ORIGINAL_CURRENT_CONTRACT_METHODS",
+    "tests": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "suites": 1,
+    "suite": "Current ScriptWidget preparation lifetime",
+    "methods": [
+      "scriptWidgetDefaultLifetimeAllowsHTTPBeyondFiveSeconds",
+      "scriptWidgetCallerDeadlineCancelsRealTransport",
+      "scriptWidgetTaskCancellationStopsTransportWithoutCommittingStorage",
+      "scriptWidgetCancellationRejectsQueuedPreparationBeforeSideEffects",
+      "scriptWidgetDeadlineInterruptsCompilerGuardedSynchronousLoop"
+    ],
+    "startLines": {
+      "scriptWidgetDefaultLifetimeAllowsHTTPBeyondFiveSeconds": 569,
+      "scriptWidgetCallerDeadlineCancelsRealTransport": 572,
+      "scriptWidgetTaskCancellationStopsTransportWithoutCommittingStorage": 575,
+      "scriptWidgetCancellationRejectsQueuedPreparationBeforeSideEffects": 578,
+      "scriptWidgetDeadlineInterruptsCompilerGuardedSynchronousLoop": 581
+    },
+    "passLines": {
+      "scriptWidgetDefaultLifetimeAllowsHTTPBeyondFiveSeconds": 571,
+      "scriptWidgetCallerDeadlineCancelsRealTransport": 574,
+      "scriptWidgetTaskCancellationStopsTransportWithoutCommittingStorage": 577,
+      "scriptWidgetCancellationRejectsQueuedPreparationBeforeSideEffects": 580,
+      "scriptWidgetDeadlineInterruptsCompilerGuardedSynchronousLoop": 583
+    },
+    "preambleLine": 565,
+    "suiteStartLine": 568,
+    "suitePassLine": 584,
+    "terminalLine": 585,
+    "xctestBoilerplate": "An unrelated zero-XCTest summary is not accepted as these five Swift Testing results."
+  },
+  "actualUnmodifiedTestInvocations": 1,
+  "unmodifiedCurrentAcceptanceClaimed": true,
+  "knownDirectGroupsClosed": true,
+  "witnessedDescendantsClosed": true,
+  "cleanupFailures": [],
+  "productAcceptance": false,
+  "generatorOrTestsReplayed": false,
+  "elapsedSeconds": 0.06565310899168253
+}

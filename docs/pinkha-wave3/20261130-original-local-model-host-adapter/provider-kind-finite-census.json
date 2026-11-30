@@ -1,0 +1,559 @@
+{
+  "schema": "hanlin-local-provider-finite-source-switch-review-v1",
+  "status": "PASS_FINITE_SOURCE_REVIEW_NOT_COMPILATION",
+  "sourceBasis": "3bf587fb7f5a418fe1e4cea6f4322034959f0c3a",
+  "catalogOnlySuccessor": "2d70eff4f19403ccd81a0ef2e09557392e4e644a",
+  "adapterHandoff": "ea61a116562b8f80a7f07edcf0bbe5b94317215e",
+  "scope": {
+    "completeModule": "Packages/HanlinPlatform/Sources/HanlinChatCore",
+    "files": 27,
+    "originalBytes": 257215,
+    "allOriginalWholePrimaryReadback": true,
+    "knownCallSites": [
+      "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinAgentSession.swift",
+      "AI_HLY/Downstream/SDK/HanlinApplicationHostModel.swift",
+      "AI_HLY/Services/ChatServices/APIManager.swift",
+      "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinChatPresentation.swift"
+    ],
+    "wholeRepositoryBodyCensusClaimed": false,
+    "SwiftCompilerExhaustiveness": "NOT_RUN"
+  },
+  "switches": [
+    {
+      "path": "HanlinAISDKProviderFactory.swift",
+      "function": "normalizedBaseURL",
+      "localLLM": "Explicit native endpoint return; no remote normalization"
+    },
+    {
+      "path": "HanlinAISDKProviderFactory.swift",
+      "function": "resolve",
+      "localLLM": "Explicit nativeProviderInjectionRequired; no network provider fallback"
+    },
+    {
+      "path": "HanlinAISDKProviderFactory.swift",
+      "function": "providerOptions",
+      "localLLM": "Explicit native reasoning branch; no remote fields"
+    },
+    {
+      "path": "HanlinAISDKProviderFactory.swift",
+      "function": "cacheProviderOptions",
+      "localLLM": "Explicit empty native cache options"
+    },
+    {
+      "path": "HanlinAISDKProviderFactory.swift",
+      "function": "cacheBreakpointProviderOptions",
+      "localLLM": "Original default returns nil; unchanged whole switch"
+    },
+    {
+      "path": "HanlinChatRequestBuilder.swift",
+      "function": "cacheWireFields",
+      "localLLM": "Explicit empty native branch; the public request entry also explicitly refuses local transport"
+    },
+    {
+      "path": "HanlinConversationMetadataGenerator.swift",
+      "function": "decodeCompletedStream",
+      "localLLM": "Original default preserves native finish reason and requires stop; unchanged whole file"
+    }
+  ],
+  "switchCount": 7,
+  "explicitLocalCaseFollowers": 5,
+  "originalDefaultBranchesRetained": 2,
+  "knownCallSitePolicy": [
+    "The same original AgentSession uses providerDescriptor.kind to withhold model tools for local text; remote aliases and continuation remain unchanged.",
+    "The original application admission validates provider/model/personality/file generation plus host lease before returning the same-session provider.",
+    "Original APIManager remote and original LOCAL driver paths remain present; only the shared personality formatter is extracted.",
+    "Pinkha chooses the original local admission when the original catalog selects LOCAL, otherwise preserves the same remote session path."
+  ],
+  "originalRows": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKAgentEngine.swift",
+      "before": {
+        "bytes": 47666,
+        "sha256": "26b29f02ce571eec9431a424c955b010dd324da0768aa3a2f83637581e629136",
+        "gitBlob": "fe1c500c0ff6c20637f3d04dea38a876866c0a52"
+      },
+      "selected": {
+        "bytes": 48322,
+        "sha256": "7e4823136bf5c829d4c9523c4b3f640777ac3d058787f1401af484f1eec19165",
+        "gitBlob": "77a494b06b30627df7e618de3bc9987112e791c5"
+      },
+      "primaryReadAt": "3bf587fb7f5a418fe1e4cea6f4322034959f0c3a"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKJSONOutput.swift",
+      "before": {
+        "bytes": 958,
+        "sha256": "33625097663a99aacb96db8b1905231fe758609c407d6c730176d0ff4309e275",
+        "gitBlob": "08a617b364a1f1b308da52cb4c1b6038e4582fe4"
+      },
+      "selected": {
+        "bytes": 958,
+        "sha256": "33625097663a99aacb96db8b1905231fe758609c407d6c730176d0ff4309e275",
+        "gitBlob": "08a617b364a1f1b308da52cb4c1b6038e4582fe4"
+      },
+      "primaryReadAt": "3bf587fb7f5a418fe1e4cea6f4322034959f0c3a"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKModels.swift",
+      "before": {
+        "bytes": 9513,
+        "sha256": "c5c14c6feb0643b286cb23373887c5ec1c8b291f318fc900536718b601105474",
+        "gitBlob": "90a586f6b0a48bedeaff79673640a0a800c06bdb"
+      },
+      "selected": {
+        "bytes": 9531,
+        "sha256": "ff95c3f0a26a7bfd523a64f8472fabd676021c4ffa02273c89804e229e9a8fc6",
+        "gitBlob": "4db73f1ea52a167a2d044c5a3efc6452a493d869"
+      },
+      "primaryReadAt": "3bf587fb7f5a418fe1e4cea6f4322034959f0c3a"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKProviderFactory.swift",
+      "before": {
+        "bytes": 20576,
+        "sha256": "ecc0a654d3666de86aa2a2df29cae15a5f2fbd9ec4ab76b10b148f4e51349d7f",
+        "gitBlob": "394a029b6d470b7cabf59ba7dde4a4df5e788be4"
+      },
+      "selected": {
+        "bytes": 20886,
+        "sha256": "8e1363233482a5beaeb869324035ad97aa06915ae3e0f8ce82a286a0e73ac142",
+        "gitBlob": "920cccde9e66496a39e0813486c94c8832988ee1"
+      },
+      "primaryReadAt": "3bf587fb7f5a418fe1e4cea6f4322034959f0c3a"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKRunControl.swift",
+      "before": {
+        "bytes": 1389,
+        "sha256": "271bebe38767759adac2a49914b8aef4a85c01823232784797ee8055e26aea07",
+        "gitBlob": "5b6ccf8a27601905e24c442be73d47400133957c"
+      },
+      "selected": {
+        "bytes": 1389,
+        "sha256": "271bebe38767759adac2a49914b8aef4a85c01823232784797ee8055e26aea07",
+        "gitBlob": "5b6ccf8a27601905e24c442be73d47400133957c"
+      },
+      "primaryReadAt": "3bf587fb7f5a418fe1e4cea6f4322034959f0c3a"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinCapturedStreamReplay.swift",
+      "before": {
+        "bytes": 7787,
+        "sha256": "ad4f7d48c49e918db2f826d02556b63a95e29f0b34637d1f853a9bc6c20169ce",
+        "gitBlob": "9c8da6db693b1ec7b6c2ead643b1356e1b68a8b6"
+      },
+      "selected": {
+        "bytes": 7787,
+        "sha256": "ad4f7d48c49e918db2f826d02556b63a95e29f0b34637d1f853a9bc6c20169ce",
+        "gitBlob": "9c8da6db693b1ec7b6c2ead643b1356e1b68a8b6"
+      },
+      "primaryReadAt": "3bf587fb7f5a418fe1e4cea6f4322034959f0c3a"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatEngine.swift",
+      "before": {
+        "bytes": 11506,
+        "sha256": "04fb53a01da89b2af0f3b9e4f0773891a7d52daec9e2e3bbb7596c81ac829a93",
+        "gitBlob": "42a59dbd47adbda9c9d41117431c515774c35c69"
+      },
+      "selected": {
+        "bytes": 11506,
+        "sha256": "04fb53a01da89b2af0f3b9e4f0773891a7d52daec9e2e3bbb7596c81ac829a93",
+        "gitBlob": "42a59dbd47adbda9c9d41117431c515774c35c69"
+      },
+      "primaryReadAt": "3bf587fb7f5a418fe1e4cea6f4322034959f0c3a"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatGPTPlanClient.swift",
+      "before": {
+        "bytes": 30932,
+        "sha256": "14f8bc46a2590eb483b94d292e05a37d732cb34af207872faf897abe50bc3aab",
+        "gitBlob": "50a426bb80d898d415bb98efff5e3e756af44bd3"
+      },
+      "selected": {
+        "bytes": 30932,
+        "sha256": "14f8bc46a2590eb483b94d292e05a37d732cb34af207872faf897abe50bc3aab",
+        "gitBlob": "50a426bb80d898d415bb98efff5e3e756af44bd3"
+      },
+      "primaryReadAt": "3bf587fb7f5a418fe1e4cea6f4322034959f0c3a"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatGPTPlanTransport.swift",
+      "before": {
+        "bytes": 5659,
+        "sha256": "2000443780bf8038ca7a02c156bf49087e84937bbe77e1cee1bca766374440e2",
+        "gitBlob": "c31785afc267749daeb79e5a6a4df70801eb199f"
+      },
+      "selected": {
+        "bytes": 5659,
+        "sha256": "2000443780bf8038ca7a02c156bf49087e84937bbe77e1cee1bca766374440e2",
+        "gitBlob": "c31785afc267749daeb79e5a6a4df70801eb199f"
+      },
+      "primaryReadAt": "3bf587fb7f5a418fe1e4cea6f4322034959f0c3a"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatGPTPlanWire.swift",
+      "before": {
+        "bytes": 8866,
+        "sha256": "18fed34ca6de1742f18b5b59bd3b4774103acfce57e44803ff537818e8327900",
+        "gitBlob": "c2fe05a9b974979fbfedc98b3f957ac04f9bb163"
+      },
+      "selected": {
+        "bytes": 8866,
+        "sha256": "18fed34ca6de1742f18b5b59bd3b4774103acfce57e44803ff537818e8327900",
+        "gitBlob": "c2fe05a9b974979fbfedc98b3f957ac04f9bb163"
+      },
+      "primaryReadAt": "3bf587fb7f5a418fe1e4cea6f4322034959f0c3a"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatMessage.swift",
+      "before": {
+        "bytes": 1040,
+        "sha256": "b6ebae1ff8788ca405cb9e5b54379894d9c5f29a58e81101d07b8df53f805704",
+        "gitBlob": "c99be01a793abd27f9af7819fd571f183258ece2"
+      },
+      "selected": {
+        "bytes": 1040,
+        "sha256": "b6ebae1ff8788ca405cb9e5b54379894d9c5f29a58e81101d07b8df53f805704",
+        "gitBlob": "c99be01a793abd27f9af7819fd571f183258ece2"
+      },
+      "primaryReadAt": "3bf587fb7f5a418fe1e4cea6f4322034959f0c3a"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatModelConfiguration.swift",
+      "before": {
+        "bytes": 7593,
+        "sha256": "41eabd65699bd1a457e10d541295a8fd26964b9480eeefbc6f0083f82be9a824",
+        "gitBlob": "0cfdc40f1a2e962a84cf6acd74f2f652c8602a56"
+      },
+      "selected": {
+        "bytes": 7593,
+        "sha256": "41eabd65699bd1a457e10d541295a8fd26964b9480eeefbc6f0083f82be9a824",
+        "gitBlob": "0cfdc40f1a2e962a84cf6acd74f2f652c8602a56"
+      },
+      "primaryReadAt": "3bf587fb7f5a418fe1e4cea6f4322034959f0c3a"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatProviderSession.swift",
+      "before": {
+        "bytes": 2647,
+        "sha256": "999dd302efc17f718a22593f8568d57e2d47b0c3da01f682e2899973e2c2746f",
+        "gitBlob": "b67b7a4d99f84be2e0cc3df7863d5b263b66aef7"
+      },
+      "selected": {
+        "bytes": 2647,
+        "sha256": "999dd302efc17f718a22593f8568d57e2d47b0c3da01f682e2899973e2c2746f",
+        "gitBlob": "b67b7a4d99f84be2e0cc3df7863d5b263b66aef7"
+      },
+      "primaryReadAt": "3bf587fb7f5a418fe1e4cea6f4322034959f0c3a"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatRequestBuilder.swift",
+      "before": {
+        "bytes": 21847,
+        "sha256": "3d4dca321ec21c8e374ff2a74305405fbb8b97a044187684c1a1825f7416881a",
+        "gitBlob": "08e051d5d438f2e77467e24f3054f438343b7f33"
+      },
+      "selected": {
+        "bytes": 22024,
+        "sha256": "3fdb79a52045c9b47f58fcd9989add41a8523aa33f1cbacfba0e9fc7d4e7ec7d",
+        "gitBlob": "e328083ec4100b93d2b74c333bc7402cc598110f"
+      },
+      "primaryReadAt": "3bf587fb7f5a418fe1e4cea6f4322034959f0c3a"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatStreamEvent.swift",
+      "before": {
+        "bytes": 1488,
+        "sha256": "d5760c05a0c9154b8716e3f9c95be4df7dc1c42974dd21612ab43bdb235094ef",
+        "gitBlob": "81b56aa2a03543803757352c91b808ad200ae288"
+      },
+      "selected": {
+        "bytes": 1488,
+        "sha256": "d5760c05a0c9154b8716e3f9c95be4df7dc1c42974dd21612ab43bdb235094ef",
+        "gitBlob": "81b56aa2a03543803757352c91b808ad200ae288"
+      },
+      "primaryReadAt": "3bf587fb7f5a418fe1e4cea6f4322034959f0c3a"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatStreamParser.swift",
+      "before": {
+        "bytes": 13009,
+        "sha256": "2adcbbb6fdc9c526668444bc8cbd76e0b8eee2ee7062f6d0735b7c92750387b2",
+        "gitBlob": "7a97fe99346b3807d5caf86ae9796149c9ca4cae"
+      },
+      "selected": {
+        "bytes": 13009,
+        "sha256": "2adcbbb6fdc9c526668444bc8cbd76e0b8eee2ee7062f6d0735b7c92750387b2",
+        "gitBlob": "7a97fe99346b3807d5caf86ae9796149c9ca4cae"
+      },
+      "primaryReadAt": "3bf587fb7f5a418fe1e4cea6f4322034959f0c3a"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatStructuredPart.swift",
+      "before": {
+        "bytes": 1096,
+        "sha256": "3cd3fbb880ee98450dc022920380b4c38baa84bca421b4739b6b525ac17ae262",
+        "gitBlob": "e4ce0a0910ec97bb2a5d87962df51fd03c3fae56"
+      },
+      "selected": {
+        "bytes": 1096,
+        "sha256": "3cd3fbb880ee98450dc022920380b4c38baa84bca421b4739b6b525ac17ae262",
+        "gitBlob": "e4ce0a0910ec97bb2a5d87962df51fd03c3fae56"
+      },
+      "primaryReadAt": "3bf587fb7f5a418fe1e4cea6f4322034959f0c3a"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatTransportTrace.swift",
+      "before": {
+        "bytes": 569,
+        "sha256": "6acef2c38d98f14c34221a1995913d03c6ec1b34f3ad6df31b0d889cddbb8395",
+        "gitBlob": "99f3184e127f48ddb289a23b9a01b715b1d670b8"
+      },
+      "selected": {
+        "bytes": 569,
+        "sha256": "6acef2c38d98f14c34221a1995913d03c6ec1b34f3ad6df31b0d889cddbb8395",
+        "gitBlob": "99f3184e127f48ddb289a23b9a01b715b1d670b8"
+      },
+      "primaryReadAt": "3bf587fb7f5a418fe1e4cea6f4322034959f0c3a"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinConversationMetadata.swift",
+      "before": {
+        "bytes": 3845,
+        "sha256": "0dda9c30798cc858919f9c1cce565352ba4ee0d8edf2626ec367ae73fd23cf2c",
+        "gitBlob": "c2a3075b5e34c59a9abb894dde2d8e0ffae6d927"
+      },
+      "selected": {
+        "bytes": 3845,
+        "sha256": "0dda9c30798cc858919f9c1cce565352ba4ee0d8edf2626ec367ae73fd23cf2c",
+        "gitBlob": "c2a3075b5e34c59a9abb894dde2d8e0ffae6d927"
+      },
+      "primaryReadAt": "3bf587fb7f5a418fe1e4cea6f4322034959f0c3a"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinConversationMetadataGenerator.swift",
+      "before": {
+        "bytes": 2304,
+        "sha256": "8818d90c65d9392f68e12e78f3d96f59ba434d4bdc4007dd16b78e9adf9316ec",
+        "gitBlob": "1e4e0812d993ccc6f8b1f4d5fd691ffecd02ef5a"
+      },
+      "selected": {
+        "bytes": 2304,
+        "sha256": "8818d90c65d9392f68e12e78f3d96f59ba434d4bdc4007dd16b78e9adf9316ec",
+        "gitBlob": "1e4e0812d993ccc6f8b1f4d5fd691ffecd02ef5a"
+      },
+      "primaryReadAt": "3bf587fb7f5a418fe1e4cea6f4322034959f0c3a"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinGoogleCachedContent.swift",
+      "before": {
+        "bytes": 14618,
+        "sha256": "5954892745f45e4498089775eeba1ae4a32718912c23eae2bbb4f1166e9f092c",
+        "gitBlob": "203a61bbfdd11049c66db02371e74f058bf597b3"
+      },
+      "selected": {
+        "bytes": 14618,
+        "sha256": "5954892745f45e4498089775eeba1ae4a32718912c23eae2bbb4f1166e9f092c",
+        "gitBlob": "203a61bbfdd11049c66db02371e74f058bf597b3"
+      },
+      "primaryReadAt": "3bf587fb7f5a418fe1e4cea6f4322034959f0c3a"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinNativeStructuredResponse.swift",
+      "before": {
+        "bytes": 8406,
+        "sha256": "aa102dfa161fdc72b939bbf103fad18d8c5e20ac307ab4c0ae92425cd2987eb6",
+        "gitBlob": "dd0201c3485f7154b452cf6c237162f266c40c11"
+      },
+      "selected": {
+        "bytes": 8406,
+        "sha256": "aa102dfa161fdc72b939bbf103fad18d8c5e20ac307ab4c0ae92425cd2987eb6",
+        "gitBlob": "dd0201c3485f7154b452cf6c237162f266c40c11"
+      },
+      "primaryReadAt": "3bf587fb7f5a418fe1e4cea6f4322034959f0c3a"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinNonEmptyLanguageModel.swift",
+      "before": {
+        "bytes": 5939,
+        "sha256": "d62ad35a0e618bbfedb56dd79a9301585725589184aaaf3a26ab870d8a17716e",
+        "gitBlob": "e4690c00af7ff565375d32c94b5bbc4342062c87"
+      },
+      "selected": {
+        "bytes": 5939,
+        "sha256": "d62ad35a0e618bbfedb56dd79a9301585725589184aaaf3a26ab870d8a17716e",
+        "gitBlob": "e4690c00af7ff565375d32c94b5bbc4342062c87"
+      },
+      "primaryReadAt": "3bf587fb7f5a418fe1e4cea6f4322034959f0c3a"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinOpenTelemetryTracer.swift",
+      "before": {
+        "bytes": 16683,
+        "sha256": "3278fd5539dfb554b645180886aa31421b3d02096a67b45aa6ba26b21e442292",
+        "gitBlob": "e164eda0d19d905745d81b60543a3da618470260"
+      },
+      "selected": {
+        "bytes": 16683,
+        "sha256": "3278fd5539dfb554b645180886aa31421b3d02096a67b45aa6ba26b21e442292",
+        "gitBlob": "e164eda0d19d905745d81b60543a3da618470260"
+      },
+      "primaryReadAt": "3bf587fb7f5a418fe1e4cea6f4322034959f0c3a"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinPromptCachePolicy.swift",
+      "before": {
+        "bytes": 4610,
+        "sha256": "7cce9937a6ca748c24ca8fd21ddfc8b5ef5f9a5d0453dcb706ecbbc71af1e752",
+        "gitBlob": "24fda84f586583930136200a1368e6371d4a9772"
+      },
+      "selected": {
+        "bytes": 4610,
+        "sha256": "7cce9937a6ca748c24ca8fd21ddfc8b5ef5f9a5d0453dcb706ecbbc71af1e752",
+        "gitBlob": "24fda84f586583930136200a1368e6371d4a9772"
+      },
+      "primaryReadAt": "3bf587fb7f5a418fe1e4cea6f4322034959f0c3a"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinPromptCachePolicyMutation.swift",
+      "before": {
+        "bytes": 1591,
+        "sha256": "137c820ca8849be5568d8b4c741afa36a38951a0a8b99c8fc4ee80f49457be6d",
+        "gitBlob": "312dd5c7734602844f22cf82453cd94f7d780a07"
+      },
+      "selected": {
+        "bytes": 1591,
+        "sha256": "137c820ca8849be5568d8b4c741afa36a38951a0a8b99c8fc4ee80f49457be6d",
+        "gitBlob": "312dd5c7734602844f22cf82453cd94f7d780a07"
+      },
+      "primaryReadAt": "3bf587fb7f5a418fe1e4cea6f4322034959f0c3a"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinPromptCachePreset.swift",
+      "before": {
+        "bytes": 5078,
+        "sha256": "a50e123107a8e59791c32a4228ba12bf690c1038a6324238ffbfa0e68ebc7cf4",
+        "gitBlob": "d4d84553385b62e39f340fea7a350758e2abef50"
+      },
+      "selected": {
+        "bytes": 5078,
+        "sha256": "a50e123107a8e59791c32a4228ba12bf690c1038a6324238ffbfa0e68ebc7cf4",
+        "gitBlob": "d4d84553385b62e39f340fea7a350758e2abef50"
+      },
+      "primaryReadAt": "3bf587fb7f5a418fe1e4cea6f4322034959f0c3a"
+    }
+  ],
+  "typedReferenceAndSwitchHits": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKAgentEngine.swift",
+      "line": 627,
+      "source": "providerKind: HanlinAISDKProviderKind) throws -> HanlinAISDKToolApprovalRequest {"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKAgentEngine.swift",
+      "line": 656,
+      "source": "providerKind: HanlinAISDKProviderKind) throws {"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKAgentEngine.swift",
+      "line": 671,
+      "source": "providerKind: HanlinAISDKProviderKind"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKModels.swift",
+      "line": 4,
+      "source": "public enum HanlinAISDKProviderKind: String, Codable, Hashable, Sendable {"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKModels.swift",
+      "line": 15,
+      "source": "public let kind: HanlinAISDKProviderKind"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKModels.swift",
+      "line": 24,
+      "source": "kind: HanlinAISDKProviderKind,"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKProviderFactory.swift",
+      "line": 33,
+      "source": "let kind: HanlinAISDKProviderKind"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKProviderFactory.swift",
+      "line": 93,
+      "source": "kind: HanlinAISDKProviderKind"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKProviderFactory.swift",
+      "line": 101,
+      "source": "switch kind {"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKProviderFactory.swift",
+      "line": 135,
+      "source": "switch descriptor.kind {"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKProviderFactory.swift",
+      "line": 196,
+      "source": "kind: HanlinAISDKProviderKind,"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKProviderFactory.swift",
+      "line": 206,
+      "source": "switch kind {"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKProviderFactory.swift",
+      "line": 242,
+      "source": "kind: HanlinAISDKProviderKind,"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKProviderFactory.swift",
+      "line": 249,
+      "source": "switch kind {"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKProviderFactory.swift",
+      "line": 304,
+      "source": "kind: HanlinAISDKProviderKind"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKProviderFactory.swift",
+      "line": 309,
+      "source": "switch kind {"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKProviderFactory.swift",
+      "line": 335,
+      "source": "kind: HanlinAISDKProviderKind,"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatRequestBuilder.swift",
+      "line": 426,
+      "source": "let kind: HanlinAISDKProviderKind"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatRequestBuilder.swift",
+      "line": 440,
+      "source": "switch kind {"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinConversationMetadataGenerator.swift",
+      "line": 18,
+      "source": "providerKind: HanlinAISDKProviderKind = .openAI) async throws -> Self {"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinConversationMetadataGenerator.swift",
+      "line": 32,
+      "source": "switch providerKind {"
+    }
+  ],
+  "limits": [
+    "This is the complete27-file ChatCore module and named call sites, not an exhaustive3591-file compiler result.",
+    "Seven new Swift tests, real GGUF inference and native cancellation latency are NOT_RUN.",
+    "The actual unmodified lifetime5 applies to its earlier exact384 Platform source only; it is not acceptance of changed ChatCore."
+  ]
+}

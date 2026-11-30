@@ -1,0 +1,28 @@
+{
+  "argv": [
+    "git",
+    "-C",
+    "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/.build/checkouts/SwiftyJSON",
+    "-c",
+    "core.fsmonitor=false",
+    "status",
+    "--porcelain=v1",
+    "-z",
+    "--untracked-files=all"
+  ],
+  "closed": true,
+  "cwd": "/Users/runner/work/hanlin-ai/hanlin-ai",
+  "exitCode": 0,
+  "finishedUnix": 1796030935.7920299,
+  "log": "/Users/runner/work/hanlin-ai/hanlin-ai/build/scriptwidget-lifetime-unmodified/diagnostic-checkout-01-clean.log",
+  "original": {
+    "bytes": 0,
+    "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/scriptwidget-lifetime-unmodified/diagnostic-checkout-01-clean.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "pgid": 6980,
+  "pid": 6980,
+  "signals": [],
+  "startedUnix": 1796030935.166816,
+  "timeoutSeconds": 30
+}

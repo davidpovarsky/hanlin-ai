@@ -1,0 +1,49 @@
+{
+  "schema": "hanlin-original-local-and-preset-handoff-v1",
+  "ready": false,
+  "sourceIndex": {
+    "path": "source-index.json",
+    "bytes": 11079,
+    "sha256": "caac9862cedaa57e10c2dba47b7e91d7046b043a6480bf6e37d2ac31d38b2d49",
+    "gitBlob": "cfaa89a6f58328a778ab9cde22cc367dc13fc5d1"
+  },
+  "inverse": {
+    "path": "whole-source-inverse.json",
+    "bytes": 64624,
+    "sha256": "a46b940b81edb1dad6d7d83817cd918068cb0d7219471defb56ca1f7d619ab1f",
+    "gitBlob": "3a02b79998cbaaeea02681221c7890e4b4c72e7d"
+  },
+  "diff": {
+    "path": "source.diff",
+    "bytes": 65616,
+    "sha256": "eea14cadbb7b07730b611833820a5660b06c65c27f077d15ec34abdb13d74565",
+    "gitBlob": "6b9dfe944f21d3d8e53bfb99f1dbaed956f6f12d"
+  },
+  "dependencies": {
+    "path": "source-dependencies.json",
+    "bytes": 3270,
+    "sha256": "77ef21f386d85d0640c8f16ec8a205ff317c6b764a1c2a23fdcbfa72d667d74b",
+    "gitBlob": "a583fe39ed342e370d0b2d8abe00a5ddb70e094c"
+  },
+  "acceptancePlan": {
+    "path": "acceptance-plan.json",
+    "bytes": 2861,
+    "sha256": "f0fdca0f285935ab95aa4226278c29adfdaea920d6ab7a54f96bf5bd3a77b5c1",
+    "gitBlob": "ba6512a344f08eafee80bf6a6daafd6e74d67261"
+  },
+  "sourceProof": {
+    "path": "source-proof.json",
+    "bytes": 1310,
+    "sha256": "0d53a0f3bd3a0621bed53832ac032212493bcbd28f06c78bcd912cadb676ee44",
+    "gitBlob": "3d47570513b081be6a5f643b8c4377139f738b99"
+  },
+  "sdkBase": "3bf587fb7f5a418fe1e4cea6f4322034959f0c3a",
+  "consumerBase": "cabc41e3897a2b4f44ba43520897f679e74e885f",
+  "sourceFiles": 13,
+  "newTests": 7,
+  "entrypoint": "Existing original catalog -> prepareModelForHost -> existing AgentSession/engine -> real LocalLLMStreamDriver or original remote provider -> same host presentation.",
+  "ownership": "One original app-scoped catalog; existing host conversation/session/account/Space authority. No second APIManager, runtime, transcript store or tool dispatcher.",
+  "remoteBehavior": "Existing remote provider branches and tool callbacks remain in the original shared path; local-only suppression does not grant or reroute tool authority.",
+  "integration": "Root review/commit only. Rebase one consumer path onto current integration preserving current AnyNativeTextRendererTests and Apple graph followers. No ref/activation by this packet.",
+  "actualAcceptance": "NOT_RUN"
+}

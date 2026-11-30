@@ -1,0 +1,258 @@
+{
+  "schema": "hanlin-original-local-and-preset-source-index-v1",
+  "ready": false,
+  "sourceBases": {
+    "sdk": "3bf587fb7f5a418fe1e4cea6f4322034959f0c3a",
+    "sdkSourceParent": "2819de8802adb6a658c2f9289fcb2c423bddee6f",
+    "consumer": "cabc41e3897a2b4f44ba43520897f679e74e885f"
+  },
+  "files": [
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "baseCommit": "3bf587fb7f5a418fe1e4cea6f4322034959f0c3a",
+      "path": "AI_HLY/Downstream/ChatCore/HanlinSystemPromptSections.swift",
+      "mode": "100644",
+      "change": "M",
+      "before": {
+        "bytes": 739,
+        "sha256": "7a8f6d3d43fcead5917f7685a15e156d7e7cfd19b1424f953af69e09399fd4ff",
+        "gitBlob": "3fe7f1df790833f3b2773a5f978d9ef5025c7c4c"
+      },
+      "after": {
+        "bytes": 2572,
+        "sha256": "dc97c31a0ef9bf4d4dc72f0d4d73df3fc1f584f04bfeda838b410fefb558f593",
+        "gitBlob": "54301d700884d793d598059982f715895f3b3413"
+      },
+      "localBefore": "before-sdk/AI_HLY/Downstream/ChatCore/HanlinSystemPromptSections.swift",
+      "localAfter": "after-sdk/AI_HLY/Downstream/ChatCore/HanlinSystemPromptSections.swift"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "baseCommit": "3bf587fb7f5a418fe1e4cea6f4322034959f0c3a",
+      "path": "AI_HLY/Downstream/Compatibility/LocalLLMStreamingAdapter.swift",
+      "mode": "100644",
+      "change": "M",
+      "before": {
+        "bytes": 1937,
+        "sha256": "e35ef2ba2d79670971cef884d7df060d1a736e80463897e5e735f38c1beaa8ce",
+        "gitBlob": "e0b338ff6c237eea38115c0e7167a68f6d25dcf3"
+      },
+      "after": {
+        "bytes": 7765,
+        "sha256": "e85daacd1275181b2cc54a080003b6a43311838c11dc0887b162fbbc639cfc53",
+        "gitBlob": "0051820398a56ca90e4b15f4c5940f8392d2faae"
+      },
+      "localBefore": "before-sdk/AI_HLY/Downstream/Compatibility/LocalLLMStreamingAdapter.swift",
+      "localAfter": "after-sdk/AI_HLY/Downstream/Compatibility/LocalLLMStreamingAdapter.swift"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "baseCommit": "3bf587fb7f5a418fe1e4cea6f4322034959f0c3a",
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationHostModel.swift",
+      "mode": "100644",
+      "change": "M",
+      "before": {
+        "bytes": 8583,
+        "sha256": "0de7fe14ace0fd986cde5f0c663c25d50b0bb274d281ae6d7a6e8e694024851a",
+        "gitBlob": "86830d0755890e72c663d4ddf6c909dc3d325e3f"
+      },
+      "after": {
+        "bytes": 12758,
+        "sha256": "0b9688afaa8a6fc6c8647538119ab204f583412e012a6a0613d14595cfc629ef",
+        "gitBlob": "e5aaced54982f8ccd9b840a72bcd48db54fb022d"
+      },
+      "localBefore": "before-sdk/AI_HLY/Downstream/SDK/HanlinApplicationHostModel.swift",
+      "localAfter": "after-sdk/AI_HLY/Downstream/SDK/HanlinApplicationHostModel.swift"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "baseCommit": "3bf587fb7f5a418fe1e4cea6f4322034959f0c3a",
+      "path": "AI_HLY/Services/ChatServices/APIManager.swift",
+      "mode": "100644",
+      "change": "M",
+      "before": {
+        "bytes": 232463,
+        "sha256": "7b8abd9ac609a9c76e15df80d0484c040d581311bd88eafd64f889806a1a4ef8",
+        "gitBlob": "99cf14e692a4a0706aa54bbd7474a17421bc7758"
+      },
+      "after": {
+        "bytes": 228968,
+        "sha256": "ab648616f16bee633fd95204bd27f35b23adf278d4ed3218fbd63f614e14cc0d",
+        "gitBlob": "118ed56d2b391d065b3eaa399aadc6fdda4380f3"
+      },
+      "localBefore": "before-sdk/AI_HLY/Services/ChatServices/APIManager.swift",
+      "localAfter": "after-sdk/AI_HLY/Services/ChatServices/APIManager.swift"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "baseCommit": "3bf587fb7f5a418fe1e4cea6f4322034959f0c3a",
+      "path": "AI_HLYTests/ProviderModelCatalogTests.swift",
+      "mode": "100644",
+      "change": "M",
+      "before": {
+        "bytes": 5194,
+        "sha256": "3f871c377196b89ea15e3491644b982a91cf9bd9d36e9373250b971794666a75",
+        "gitBlob": "773140528a74d6fe9049bab91fc70bea95a69ca7"
+      },
+      "after": {
+        "bytes": 9834,
+        "sha256": "b06f0a85126b44e0834b773f357c887aacf1fec8d7c4e52a3bd59dcc9cfc9266",
+        "gitBlob": "da76ec984f31ccd5bf9ff3f5e8cdb65a2e646af8"
+      },
+      "localBefore": "before-sdk/AI_HLYTests/ProviderModelCatalogTests.swift",
+      "localAfter": "after-sdk/AI_HLYTests/ProviderModelCatalogTests.swift"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "baseCommit": "3bf587fb7f5a418fe1e4cea6f4322034959f0c3a",
+      "path": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinAgentSession.swift",
+      "mode": "100644",
+      "change": "M",
+      "before": {
+        "bytes": 44190,
+        "sha256": "d3df3aa5d174769a45a42196cf06131138810d03bbf89871baa528cb93de2c7a",
+        "gitBlob": "558154ac5c39cb4519b568e55c2b4084db1ed51d"
+      },
+      "after": {
+        "bytes": 44400,
+        "sha256": "c1c89e9c22c8366528bbc273595ec04ae86325008d5d4b6bec2f98ec96af2ba4",
+        "gitBlob": "1758dd09c88929140d174439cb4fb96412d60e26"
+      },
+      "localBefore": "before-sdk/Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinAgentSession.swift",
+      "localAfter": "after-sdk/Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinAgentSession.swift"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "baseCommit": "3bf587fb7f5a418fe1e4cea6f4322034959f0c3a",
+      "path": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/Providers/HanlinLocalTextProvider.swift",
+      "mode": "100644",
+      "change": "A",
+      "before": null,
+      "after": {
+        "bytes": 10822,
+        "sha256": "cd6b2176ad3464652e4a93d22943ae6315219ad6f3cf81921bbe37ebdd850f47",
+        "gitBlob": "edba6496d7692f6b403639cbabea4e9861a26366"
+      },
+      "localBefore": null,
+      "localAfter": "after-sdk/Packages/HanlinAgentSDK/Sources/HanlinAgentCore/Providers/HanlinLocalTextProvider.swift"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "baseCommit": "3bf587fb7f5a418fe1e4cea6f4322034959f0c3a",
+      "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HanlinLocalTextProviderTests.swift",
+      "mode": "100644",
+      "change": "A",
+      "before": null,
+      "after": {
+        "bytes": 12210,
+        "sha256": "260cd9a94e371a0f305b42ed3758928176d938b53faaa8dc40950b205ba85e53",
+        "gitBlob": "ddd0f7cb0029daa309dbc15c448ee894fb872ee5"
+      },
+      "localBefore": null,
+      "localAfter": "after-sdk/Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HanlinLocalTextProviderTests.swift"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "baseCommit": "3bf587fb7f5a418fe1e4cea6f4322034959f0c3a",
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKAgentEngine.swift",
+      "mode": "100644",
+      "change": "M",
+      "before": {
+        "bytes": 47666,
+        "sha256": "26b29f02ce571eec9431a424c955b010dd324da0768aa3a2f83637581e629136",
+        "gitBlob": "fe1c500c0ff6c20637f3d04dea38a876866c0a52"
+      },
+      "after": {
+        "bytes": 48322,
+        "sha256": "7e4823136bf5c829d4c9523c4b3f640777ac3d058787f1401af484f1eec19165",
+        "gitBlob": "77a494b06b30627df7e618de3bc9987112e791c5"
+      },
+      "localBefore": "before-sdk/Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKAgentEngine.swift",
+      "localAfter": "after-sdk/Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKAgentEngine.swift"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "baseCommit": "3bf587fb7f5a418fe1e4cea6f4322034959f0c3a",
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKModels.swift",
+      "mode": "100644",
+      "change": "M",
+      "before": {
+        "bytes": 9513,
+        "sha256": "c5c14c6feb0643b286cb23373887c5ec1c8b291f318fc900536718b601105474",
+        "gitBlob": "90a586f6b0a48bedeaff79673640a0a800c06bdb"
+      },
+      "after": {
+        "bytes": 9531,
+        "sha256": "ff95c3f0a26a7bfd523a64f8472fabd676021c4ffa02273c89804e229e9a8fc6",
+        "gitBlob": "4db73f1ea52a167a2d044c5a3efc6452a493d869"
+      },
+      "localBefore": "before-sdk/Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKModels.swift",
+      "localAfter": "after-sdk/Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKModels.swift"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "baseCommit": "3bf587fb7f5a418fe1e4cea6f4322034959f0c3a",
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKProviderFactory.swift",
+      "mode": "100644",
+      "change": "M",
+      "before": {
+        "bytes": 20576,
+        "sha256": "ecc0a654d3666de86aa2a2df29cae15a5f2fbd9ec4ab76b10b148f4e51349d7f",
+        "gitBlob": "394a029b6d470b7cabf59ba7dde4a4df5e788be4"
+      },
+      "after": {
+        "bytes": 20886,
+        "sha256": "8e1363233482a5beaeb869324035ad97aa06915ae3e0f8ce82a286a0e73ac142",
+        "gitBlob": "920cccde9e66496a39e0813486c94c8832988ee1"
+      },
+      "localBefore": "before-sdk/Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKProviderFactory.swift",
+      "localAfter": "after-sdk/Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKProviderFactory.swift"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "baseCommit": "3bf587fb7f5a418fe1e4cea6f4322034959f0c3a",
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatRequestBuilder.swift",
+      "mode": "100644",
+      "change": "M",
+      "before": {
+        "bytes": 21847,
+        "sha256": "3d4dca321ec21c8e374ff2a74305405fbb8b97a044187684c1a1825f7416881a",
+        "gitBlob": "08e051d5d438f2e77467e24f3054f438343b7f33"
+      },
+      "after": {
+        "bytes": 22024,
+        "sha256": "3fdb79a52045c9b47f58fcd9989add41a8523aa33f1cbacfba0e9fc7d4e7ec7d",
+        "gitBlob": "e328083ec4100b93d2b74c333bc7402cc598110f"
+      },
+      "localBefore": "before-sdk/Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatRequestBuilder.swift",
+      "localAfter": "after-sdk/Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatRequestBuilder.swift"
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "baseCommit": "cabc41e3897a2b4f44ba43520897f679e74e885f",
+      "path": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinChatPresentation.swift",
+      "mode": "100644",
+      "change": "M",
+      "before": {
+        "bytes": 39989,
+        "sha256": "264bc90f44040551b800b0bf762c5dd11de2af958c64fccce891cea6f1624f29",
+        "gitBlob": "da177e28affc7e352ee1c932bf4dcbab5bb33d41"
+      },
+      "after": {
+        "bytes": 40157,
+        "sha256": "40e72f2f17919a64bbf12d891267a1b976d74d3bbda9bd7b755223e35a7ee6ac",
+        "gitBlob": "c175157592c9559d1d37b0c57e93dd8fac9c6426"
+      },
+      "localBefore": "before-any/Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinChatPresentation.swift",
+      "localAfter": "after-any/Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinChatPresentation.swift"
+    }
+  ],
+  "counts": {
+    "sourceFiles": 13,
+    "sdkModified": 10,
+    "sdkAdded": 2,
+    "consumerModified": 1,
+    "deletions": 0
+  },
+  "runtimeAcceptance": "NOT_RUN"
+}

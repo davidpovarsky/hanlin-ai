@@ -1,0 +1,38 @@
+{
+  "schema": "hanlin-original-local-and-preset-source-proof-v1",
+  "status": "PASS_SOURCE_MECHANICS_ONLY",
+  "observedAt": "2026-11-30T09:58:09.564007+00:00",
+  "python": "3.12.14",
+  "platform": "Linux",
+  "sourceIndex": {
+    "path": "source-index.json",
+    "bytes": 11079,
+    "sha256": "caac9862cedaa57e10c2dba47b7e91d7046b043a6480bf6e37d2ac31d38b2d49",
+    "gitBlob": "cfaa89a6f58328a778ab9cde22cc367dc13fc5d1"
+  },
+  "inverse": {
+    "path": "whole-source-inverse.json",
+    "bytes": 64624,
+    "sha256": "a46b940b81edb1dad6d7d83817cd918068cb0d7219471defb56ca1f7d619ab1f",
+    "gitBlob": "3a02b79998cbaaeea02681221c7890e4b4c72e7d"
+  },
+  "pairs": 13,
+  "modifiedPairs": 11,
+  "additions": 2,
+  "sequentialUTF8Splices": 47,
+  "allSourceHashesRecomputed": true,
+  "allSDKBeforeimagesMatchOriginal3589Map": true,
+  "consumerBeforeimageExact": true,
+  "allForwardAndInverseExact": true,
+  "originalDriverAndConsumeWholePrefixPreserved": true,
+  "originalCatalogTestsWholePrefixPreserved": true,
+  "apiManagerOnlyTwoOriginalRegionsChanged": true,
+  "apiManagerWholeBeforeRestoredByTwoRegionInverse": true,
+  "allOtherSourceAbsentFromMutationSet": true,
+  "sourceTestCount": 7,
+  "swiftCompile": "NOT_RUN",
+  "sourceTests": "NOT_RUN",
+  "nativeModel": "NOT_RUN",
+  "app": "NOT_RUN",
+  "refMutation": false
+}

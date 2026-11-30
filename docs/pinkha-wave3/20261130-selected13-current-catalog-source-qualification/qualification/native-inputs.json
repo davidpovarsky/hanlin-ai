@@ -1,0 +1,190 @@
+{
+  "schema": "hanlin-current-catalog-sixteen-source-inputs-v1",
+  "sourceCommit": "3bf587fb7f5a418fe1e4cea6f4322034959f0c3a",
+  "sourceTree": "4db44ae65af58694183aef317fe453045dedfea1",
+  "catalog": {
+    "git": "4e35a7eed958b03bbd817208263dbc9f1161eb2d",
+    "bytes": 29918,
+    "sha256": "add212d25fd778de3fa12d9293baa1ea2e0505cd61167bb8e7d9755ade9625d7"
+  },
+  "rows": [
+    {
+      "path": "RuntimeDependencies.lock.json",
+      "git": "088982b2f1566d4825b2dffedd4cd141d25b8eea",
+      "bytes": 7967,
+      "sha256": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d",
+      "catalogSHA256": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d",
+      "matches": true,
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/3bf587fb7f5a418fe1e4cea6f4322034959f0c3a/RuntimeDependencies.lock.json",
+      "historicalCatalogSHA256": "6cdbc18a474febbfc912b35ecbf5b0b55438a6a3e6daf2c33a43792cd04bd50a",
+      "historicalMatch": false
+    },
+    {
+      "path": "Scripts/Expo/babel.config.cjs",
+      "git": "6d1a54a276fa677f3f6cef73d7a2e2dccdfd7886",
+      "bytes": 206,
+      "sha256": "62581fd5caf7b97cb36290093b7bbf7103e1c1b1300e0e11a1b3eaaf96c998ba",
+      "catalogSHA256": "62581fd5caf7b97cb36290093b7bbf7103e1c1b1300e0e11a1b3eaaf96c998ba",
+      "matches": true,
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/3bf587fb7f5a418fe1e4cea6f4322034959f0c3a/Scripts/Expo/babel.config.cjs",
+      "historicalCatalogSHA256": "62581fd5caf7b97cb36290093b7bbf7103e1c1b1300e0e11a1b3eaaf96c998ba",
+      "historicalMatch": true
+    },
+    {
+      "path": "Scripts/Expo/build-original-expo-source.mjs",
+      "git": "2da5e7edded32c1fc672c675560cfef62fba77aa",
+      "bytes": 9828,
+      "sha256": "855a9a79f1c27a2ba2f3796cf784ebb66a4a48df928b2ea8f6ca1ffd9e886c03",
+      "catalogSHA256": "855a9a79f1c27a2ba2f3796cf784ebb66a4a48df928b2ea8f6ca1ffd9e886c03",
+      "matches": true,
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/3bf587fb7f5a418fe1e4cea6f4322034959f0c3a/Scripts/Expo/build-original-expo-source.mjs",
+      "historicalCatalogSHA256": "855a9a79f1c27a2ba2f3796cf784ebb66a4a48df928b2ea8f6ca1ffd9e886c03",
+      "historicalMatch": true
+    },
+    {
+      "path": "Scripts/Expo/build-original-widget-runtime.mjs",
+      "git": "3530eb4cc4a51f46aacfb6b5543fb72c1ead7f7b",
+      "bytes": 5442,
+      "sha256": "5928bb12ed2fd2f6b2ecfeb6d8fc309d46e5837c58dcc4272d73af13434eb549",
+      "catalogSHA256": "5928bb12ed2fd2f6b2ecfeb6d8fc309d46e5837c58dcc4272d73af13434eb549",
+      "matches": true,
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/3bf587fb7f5a418fe1e4cea6f4322034959f0c3a/Scripts/Expo/build-original-widget-runtime.mjs",
+      "historicalCatalogSHA256": "5928bb12ed2fd2f6b2ecfeb6d8fc309d46e5837c58dcc4272d73af13434eb549",
+      "historicalMatch": true
+    },
+    {
+      "path": "Scripts/Expo/dependency-lock.json",
+      "git": "c5ae6905b3bd549f62e9e849d0e9c1cffd465238",
+      "bytes": 5374,
+      "sha256": "c0f45be81e5e16a0877e967b273484cac25eb5de5c7679a5922f14aaf12e65ff",
+      "catalogSHA256": "c0f45be81e5e16a0877e967b273484cac25eb5de5c7679a5922f14aaf12e65ff",
+      "matches": true,
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/3bf587fb7f5a418fe1e4cea6f4322034959f0c3a/Scripts/Expo/dependency-lock.json",
+      "historicalCatalogSHA256": "b9e3ad6d863e3e5136ad93924ce4edcb37da87578b113523640110af347eec65",
+      "historicalMatch": false
+    },
+    {
+      "path": "Scripts/Expo/package-lock.json",
+      "git": "d8a337f0f03ac71982eaf31624b7274892993f0b",
+      "bytes": 335402,
+      "sha256": "b4f10e5109d8f6c59a0a3f04d07f960b8377c2d90c1332b362821f66cec9f948",
+      "catalogSHA256": "b4f10e5109d8f6c59a0a3f04d07f960b8377c2d90c1332b362821f66cec9f948",
+      "matches": true,
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/3bf587fb7f5a418fe1e4cea6f4322034959f0c3a/Scripts/Expo/package-lock.json",
+      "historicalCatalogSHA256": "c08757cf46ac4d5c86a873f676af4a3be585db64ae2e1aa1e8288277d4eb63b8",
+      "historicalMatch": false
+    },
+    {
+      "path": "Scripts/Expo/prepare-ios-dependencies.mjs",
+      "git": "cd0c940c28d34c1e742284f8131a6bff46bd14cb",
+      "bytes": 66677,
+      "sha256": "97069b0e1ec619d906f4b6d196e38e6527790c3661f798abcca6258dacf18163",
+      "catalogSHA256": "97069b0e1ec619d906f4b6d196e38e6527790c3661f798abcca6258dacf18163",
+      "matches": true,
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/3bf587fb7f5a418fe1e4cea6f4322034959f0c3a/Scripts/Expo/prepare-ios-dependencies.mjs",
+      "historicalCatalogSHA256": "97069b0e1ec619d906f4b6d196e38e6527790c3661f798abcca6258dacf18163",
+      "historicalMatch": true
+    },
+    {
+      "path": "Scripts/ExpoNativeAPI/dependency-lock.json",
+      "git": "6d9ab3c6c81e34b67732bdd8a9687399fb2459d5",
+      "bytes": 1644,
+      "sha256": "eeb81efba1009177fcea2282a4a6a30bcf1fd3ca72a9dc8db066982cf6663baf",
+      "catalogSHA256": "eeb81efba1009177fcea2282a4a6a30bcf1fd3ca72a9dc8db066982cf6663baf",
+      "matches": true,
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/3bf587fb7f5a418fe1e4cea6f4322034959f0c3a/Scripts/ExpoNativeAPI/dependency-lock.json",
+      "historicalCatalogSHA256": "08657d657c1f4efa36149075b632cfc75685fc1ca9af0397fc1168fe9253b768",
+      "historicalMatch": false
+    },
+    {
+      "path": "Scripts/ExpoNativeAPI/multiscene-patch.mjs",
+      "git": "6458836440c9311566a776b9435a672dd472708b",
+      "bytes": 9142,
+      "sha256": "cafa8348a764155789169c411eb59555c6c7a2d3ef363b870e36f8d6b52c7cbd",
+      "catalogSHA256": "cafa8348a764155789169c411eb59555c6c7a2d3ef363b870e36f8d6b52c7cbd",
+      "matches": true,
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/3bf587fb7f5a418fe1e4cea6f4322034959f0c3a/Scripts/ExpoNativeAPI/multiscene-patch.mjs",
+      "historicalCatalogSHA256": "cafa8348a764155789169c411eb59555c6c7a2d3ef363b870e36f8d6b52c7cbd",
+      "historicalMatch": true
+    },
+    {
+      "path": "Scripts/ExpoNativeAPI/prepare-ios-dependencies.mjs",
+      "git": "184f4da05670be01362845f308334e0371315165",
+      "bytes": 14641,
+      "sha256": "950a2eb6e8713bdd1a395eee6df1779d91f63864af95c33658efa6d090676f66",
+      "catalogSHA256": "950a2eb6e8713bdd1a395eee6df1779d91f63864af95c33658efa6d090676f66",
+      "matches": true,
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/3bf587fb7f5a418fe1e4cea6f4322034959f0c3a/Scripts/ExpoNativeAPI/prepare-ios-dependencies.mjs",
+      "historicalCatalogSHA256": "950a2eb6e8713bdd1a395eee6df1779d91f63864af95c33658efa6d090676f66",
+      "historicalMatch": true
+    },
+    {
+      "path": "Scripts/NativeScript/build-metadata-tool.py",
+      "git": "d18df9cc24b68ade2a46f3c851c626edbca96a06",
+      "bytes": 8098,
+      "sha256": "f4318f38b1c6a9c56ba54edb0d270a6374178fa5a8e024ebfddb9790f7ae3cf5",
+      "catalogSHA256": "f4318f38b1c6a9c56ba54edb0d270a6374178fa5a8e024ebfddb9790f7ae3cf5",
+      "matches": true,
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/3bf587fb7f5a418fe1e4cea6f4322034959f0c3a/Scripts/NativeScript/build-metadata-tool.py",
+      "historicalCatalogSHA256": "f4318f38b1c6a9c56ba54edb0d270a6374178fa5a8e024ebfddb9790f7ae3cf5",
+      "historicalMatch": true
+    },
+    {
+      "path": "Scripts/NativeScript/build-step-metadata-generator-wrapper.py",
+      "git": "847f7a56ac3eaf5033b370ce5d7e8acbaca9fa72",
+      "bytes": 12320,
+      "sha256": "9e45c0aa8d951a6a59afa1eb4dbcad6e524fc1f408d2406d6c8e5a9efcdd7f8c",
+      "catalogSHA256": "9e45c0aa8d951a6a59afa1eb4dbcad6e524fc1f408d2406d6c8e5a9efcdd7f8c",
+      "matches": true,
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/3bf587fb7f5a418fe1e4cea6f4322034959f0c3a/Scripts/NativeScript/build-step-metadata-generator-wrapper.py",
+      "historicalCatalogSHA256": "71bf1d521abff7cc29c1e8d397a9ef2a55b09f758afb36f0a148be12350b664f",
+      "historicalMatch": false
+    },
+    {
+      "path": "Scripts/NativeScript/dependency-lock.json",
+      "git": "cbc40071262fe0eaf9c7bffde6afff8594e08d0d",
+      "bytes": 1274,
+      "sha256": "8499976a4ea0a069ed654b09b597d8fabede4bbbfb62227451a68707b851e8e5",
+      "catalogSHA256": "8499976a4ea0a069ed654b09b597d8fabede4bbbfb62227451a68707b851e8e5",
+      "matches": true,
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/3bf587fb7f5a418fe1e4cea6f4322034959f0c3a/Scripts/NativeScript/dependency-lock.json",
+      "historicalCatalogSHA256": "8499976a4ea0a069ed654b09b597d8fabede4bbbfb62227451a68707b851e8e5",
+      "historicalMatch": true
+    },
+    {
+      "path": "Scripts/NativeScript/package-lock.json",
+      "git": "ee378de53445a7efb50221b8558c7d0562ffe4de",
+      "bytes": 110219,
+      "sha256": "16f569f4bfa6f8806cfe72449866a0dc9a9331f33d2c67170d5292455c48b60b",
+      "catalogSHA256": "16f569f4bfa6f8806cfe72449866a0dc9a9331f33d2c67170d5292455c48b60b",
+      "matches": true,
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/3bf587fb7f5a418fe1e4cea6f4322034959f0c3a/Scripts/NativeScript/package-lock.json",
+      "historicalCatalogSHA256": "16f569f4bfa6f8806cfe72449866a0dc9a9331f33d2c67170d5292455c48b60b",
+      "historicalMatch": true
+    },
+    {
+      "path": "Scripts/NativeScript/prepare-ios-dependencies.mjs",
+      "git": "245e8695931aa1e8fff780173c144792f1c2eae2",
+      "bytes": 79003,
+      "sha256": "d8b92b178857001d13d32359444a5301b32a1dd7a553341d1f0b7f7fbb27ff75",
+      "catalogSHA256": "d8b92b178857001d13d32359444a5301b32a1dd7a553341d1f0b7f7fbb27ff75",
+      "matches": true,
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/3bf587fb7f5a418fe1e4cea6f4322034959f0c3a/Scripts/NativeScript/prepare-ios-dependencies.mjs",
+      "historicalCatalogSHA256": "b5114a3be1fc846e288128af08cef9f38b0cac8e34923780325c4edc2976ebd9",
+      "historicalMatch": false
+    },
+    {
+      "path": "Scripts/Runtime/prepare-runtime-core.sh",
+      "git": "531b63637eb8330c608ddb1a3f0689fda0d263f3",
+      "bytes": 9284,
+      "sha256": "c9f656c46db49769b8e5fb34e5ae3b81e07d3e3718e9736d97039aadadbecd25",
+      "catalogSHA256": "c9f656c46db49769b8e5fb34e5ae3b81e07d3e3718e9736d97039aadadbecd25",
+      "matches": true,
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/3bf587fb7f5a418fe1e4cea6f4322034959f0c3a/Scripts/Runtime/prepare-runtime-core.sh",
+      "historicalCatalogSHA256": "1ff99fabcbf8f40d515f3f1b944299286c1094a19520f9892a97f99cf8b64540",
+      "historicalMatch": false
+    }
+  ],
+  "all16Match": true,
+  "oldCatalogMismatchCount": 7
+}

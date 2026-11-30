@@ -1,0 +1,188 @@
+{
+  "schema": "pinkha-unmodified-five-raw-originals-publication-handoff-v1",
+  "status": "PASS_CUSTODY_OF_ROOT_QUALIFIED_UNMODIFIED_FIVE",
+  "repository": "davidpovarsky/hanlin-ai",
+  "publicationPrefix": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577",
+  "index": {
+    "path": "source-index.json",
+    "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/source-index.json",
+    "mode": "100644",
+    "bytes": 42285,
+    "sha256": "9559b98b34a18e16c845acca31ad0fb89a4cac82ec72ee49081be7bafb114e51",
+    "gitBlob": "126737d55471c9a0a0a0aade1b3b535da8ab45da"
+  },
+  "primaryReadback": {
+    "path": "custody/primary-readback.json",
+    "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/custody/primary-readback.json",
+    "mode": "100644",
+    "bytes": 17910,
+    "sha256": "0ffc02810eeee3e303c6a2ff0dd339f81e184d4c88b4cbdf92bb3505734fb9fc",
+    "gitBlob": "079081820d85c11eccf7ddc9fc4a01ce39913d4f"
+  },
+  "sourceCommit": "003c212adb384a3211ad338496f73df00cd4de2f",
+  "sourceTree": "fcf54080599fff226fe0523a1688064f94505205",
+  "runID": 46390710577,
+  "originalQualification": {
+    "path": "qualification.json",
+    "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/qualification.json",
+    "mode": "100644",
+    "bytes": 5666,
+    "sha256": "9481da8d48ca8c0b143ee3e0b15d833f5c2aeb48ff63153955ab5bdf62b4537c",
+    "gitBlob": "fa7708011b73d6d92f6a436885f0337a41341a0d",
+    "wholePrimaryReadback": true
+  },
+  "originalIntake": {
+    "path": "intake.receipt.json",
+    "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/intake.receipt.json",
+    "mode": "100644",
+    "bytes": 14447,
+    "sha256": "74345fdff1b16426f40bcf0e9da2ec77578b4120a4e7b8bfaacf2193574d2133",
+    "gitBlob": "01dd43682470143d425bfb013f30d12df5927aa4",
+    "wholePrimaryReadback": true
+  },
+  "originalReceipt": {
+    "path": "originals/receipt.original.json",
+    "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/receipt.original.json",
+    "mode": "100644",
+    "bytes": 1883336,
+    "sha256": "d9d6f453e07e54be8a22a1e5421719fce4e450ca1215ea62aba0aca1f090ad60",
+    "gitBlob": "d40c35c6cbd1c1f2ca3ae5feb593cad16eb74b55",
+    "originalArchiveMember": {
+      "path": "receipt.original.json",
+      "bytes": 1883336,
+      "sha256": "d9d6f453e07e54be8a22a1e5421719fce4e450ca1215ea62aba0aca1f090ad60",
+      "crc32": 149151672
+    },
+    "wholePrimaryReadback": true
+  },
+  "originalTestLog": {
+    "path": "originals/diagnostic-original-current-lifetime-five.log",
+    "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/diagnostic-original-current-lifetime-five.log",
+    "mode": "100644",
+    "bytes": 36502,
+    "sha256": "29496c71622fc64bb5619fc553e3d63765eba99db61fba7e9ecb091741b4ccc7",
+    "gitBlob": "5f1d4a4f53ab0b85bc6f5bdfb65c77243e061f07",
+    "originalArchiveMember": {
+      "path": "diagnostic-original-current-lifetime-five.log",
+      "bytes": 36502,
+      "sha256": "29496c71622fc64bb5619fc553e3d63765eba99db61fba7e9ecb091741b4ccc7",
+      "crc32": 1901998433
+    },
+    "wholePrimaryReadback": true
+  },
+  "originalBeforeAndAfterSource": [
+    {
+      "path": "originals/source-after-test.original.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/source-after-test.original.json",
+      "mode": "100644",
+      "bytes": 121284,
+      "sha256": "be2ea4935c4a3ff35e4882848504056cd54e18d0cfe97d8385866ccc64f723bc",
+      "gitBlob": "350d6b7cbbbcc9b179bb2477d3b7d317dfcba642",
+      "originalArchiveMember": {
+        "path": "source-after-test.original.json",
+        "bytes": 121284,
+        "sha256": "be2ea4935c4a3ff35e4882848504056cd54e18d0cfe97d8385866ccc64f723bc",
+        "crc32": 1706583923
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/source-before-test.original.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/source-before-test.original.json",
+      "mode": "100644",
+      "bytes": 121284,
+      "sha256": "be2ea4935c4a3ff35e4882848504056cd54e18d0cfe97d8385866ccc64f723bc",
+      "gitBlob": "350d6b7cbbbcc9b179bb2477d3b7d317dfcba642",
+      "originalArchiveMember": {
+        "path": "source-before-test.original.json",
+        "bytes": 121284,
+        "sha256": "be2ea4935c4a3ff35e4882848504056cd54e18d0cfe97d8385866ccc64f723bc",
+        "crc32": 1706583923
+      },
+      "wholePrimaryReadback": true
+    }
+  ],
+  "exactSixPinLock": {
+    "path": "originals/Package.resolved.after-resolve.original",
+    "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/Package.resolved.after-resolve.original",
+    "mode": "100644",
+    "bytes": 1771,
+    "sha256": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d",
+    "gitBlob": "09c0181f5a6df0c2d1b21237c717bfae8f60cca5",
+    "originalArchiveMember": {
+      "path": "Package.resolved.after-resolve.original",
+      "bytes": 1771,
+      "sha256": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d",
+      "crc32": 3698731214
+    },
+    "wholePrimaryReadback": true
+  },
+  "scope": {
+    "originalMembers": 57,
+    "originalExpandedBytes": 5210418,
+    "additionalRootIntakeQualificationAndRefusals": 4,
+    "rawTextPaths": 61,
+    "rawTextBytes": 5234510,
+    "uniqueOriginalBlobs": 52
+  },
+  "originalRuntimeResult": {
+    "literalStatus": "PASS_UNMODIFIED_FIVE_METHODS",
+    "methods": [
+      "scriptWidgetDefaultLifetimeAllowsHTTPBeyondFiveSeconds",
+      "scriptWidgetCallerDeadlineCancelsRealTransport",
+      "scriptWidgetTaskCancellationStopsTransportWithoutCommittingStorage",
+      "scriptWidgetCancellationRejectsQueuedPreparationBeforeSideEffects",
+      "scriptWidgetDeadlineInterruptsCompilerGuardedSynchronousLoop"
+    ],
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "buildSeconds": 240.27,
+    "suiteSeconds": 10.322,
+    "testCommandSeconds": 294.4247839450836,
+    "directGroups": 20,
+    "witnessedProcessRecords": 727,
+    "observedGroups": 606,
+    "allClosed": true,
+    "signals": 0
+  },
+  "preservationOnly": {
+    "originalArchiveReRead": false,
+    "artifactDownloaded": false,
+    "originalMethodOrGeneratorInvoked": false,
+    "rootOriginalBytesOrMetadataChanged": false,
+    "finalRefsChanged": false
+  },
+  "originalRootRefusalFiles": [
+    {
+      "path": "qualification.refusal1.original.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/qualification.refusal1.original.json",
+      "mode": "100644",
+      "bytes": 952,
+      "sha256": "8c67500856d563f704e488a6128e900bbfda33b9a2a8616b364706d0e762e96e",
+      "gitBlob": "704cc2b3d5988c7ea313e7a38b5289882e19cb33",
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "qualification.refusal2.original.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/qualification.refusal2.original.json",
+      "mode": "100644",
+      "bytes": 3027,
+      "sha256": "c29f7c52d48be7995997fda8618fec868846715612a585a0ff9f7455c6789461",
+      "gitBlob": "3ccae545ce670924ffd2bb5504625638caafe321",
+      "wholePrimaryReadback": true
+    }
+  ],
+  "observerCorrection": {
+    "path": "custody/chunk-observer-refusal.original.json",
+    "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/custody/chunk-observer-refusal.original.json",
+    "mode": "100644",
+    "bytes": 1920,
+    "sha256": "0a9f381bc2c7d4836cbe3120c774f382d5058a9492baa899f5be720cb4d36c27",
+    "gitBlob": "07944f7d8f4c9bfa4e9358f1fd814efc1bfd777f"
+  },
+  "compiledProductAcceptance": false,
+  "AppOrCompanionAcceptance": false,
+  "originalZip": "Already preserved once by Root; exact artifact and saved-file identity remain in the literal qualification/intake. This packet does not duplicate or re-download it.",
+  "integration": "Root may add every indexed repositoryPath plus this handoff and source-index as evidence-only paths. No shipping source, branch or active request is changed by this preservation."
+}

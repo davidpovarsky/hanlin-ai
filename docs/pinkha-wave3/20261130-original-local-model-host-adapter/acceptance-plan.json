@@ -1,0 +1,39 @@
+{
+  "schema": "hanlin-original-local-and-preset-acceptance-plan-v1",
+  "ready": false,
+  "sourceTests": {
+    "status": "NOT_RUN",
+    "agentCoreSuite": "HanlinLocalTextProviderTests",
+    "agentCoreMethods": [
+      "localIdentityCannotFallThroughToNetworkAndPreservesMessageRoles",
+      "originalSessionSuppressesLocalToolsThenRetainsRemoteToolContinuation",
+      "cancelKeepsOriginalRunOwnedUntilLocalDriverActuallyReturns",
+      "changedHostLeaseRefusesLateLocalOutputAndStillDrains"
+    ],
+    "applicationSuite": "ProviderModelCatalogTests",
+    "applicationMethods": [
+      "originalAgentPresetKeepsWireProviderAndRefusesChangedPersonality",
+      "originalLocalOutputProjectionKeepsReasoningPrefixAndStopRules",
+      "localFileGenerationChangeDoesNotMasqueradeAsOriginalModel"
+    ]
+  },
+  "executionOwner": "/root",
+  "newTestCount": 7,
+  "controlledBackendScope": "Real shared provider/engine/AgentSession and original fixture dispatcher; no real GGUF or model output claim.",
+  "applicationTestsScope": "Original SwiftData rows and durable-context checks, extracted original formatting, regular-file generation checks. No application mount or local model inference.",
+  "requiredActualModelScope": [
+    "Compile the exact source against the genuine selected13/full graph and original pinned LLM dependency.",
+    "Select an original LOCAL catalog row whose real installed model has explicit byte/model/runtime provenance; generate actual text and reasoning where supported.",
+    "Select an original remote agent preset; verify its original personality and wire base model, then exercise actual permitted tool continuation.",
+    "Cancel a real local generation and change the host account/Space; observe original stop plus positive driver return, no stale publication or cross-scope tool authority.",
+    "Reopen original catalog selection and repeat current-model admission without a second runtime/store/controller."
+  ],
+  "limitations": [
+    "No Swift compiler, seven new source tests, model runtime, selected13 installer or native App acceptance has run for this proposal.",
+    "The pinned original LLM core token loop has no actor suspension. Its stop request may wait behind that work; the adapter waits for actual completion and does not claim bounded native stop latency.",
+    "Local input is text only. Tools, attachments, structured output and network credential headers fail explicitly; no remote fallback is created.",
+    "The host imports the original preset personality section only. Standalone UserInfo, memory and document authority are not copied into the host account scope.",
+    "The original reserved Apple catalog identity/adapter remains unchanged; no new Apple preset alias is synthesized.",
+    "File metadata identifies a file generation, not whole GGUF byte integrity or successful native model loading."
+  ]
+}

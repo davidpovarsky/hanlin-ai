@@ -1,0 +1,479 @@
+{
+  "schema": "hanlin-original-local-and-preset-whole-inverse-v1",
+  "format": "Offsets are bytes in the sequential current UTF-8 body. Apply in order; reverse in reverse order.",
+  "files": [
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "AI_HLY/Downstream/ChatCore/HanlinSystemPromptSections.swift",
+      "mode": "100644",
+      "before": {
+        "bytes": 739,
+        "sha256": "7a8f6d3d43fcead5917f7685a15e156d7e7cfd19b1424f953af69e09399fd4ff",
+        "gitBlob": "3fe7f1df790833f3b2773a5f978d9ef5025c7c4c"
+      },
+      "after": {
+        "bytes": 2572,
+        "sha256": "dc97c31a0ef9bf4d4dc72f0d4d73df3fc1f584f04bfeda838b410fefb558f593",
+        "gitBlob": "54301d700884d793d598059982f715895f3b3413"
+      },
+      "operation": "sequentialUTF8Splices",
+      "splices": [
+        {
+          "offset": 739,
+          "before": "",
+          "after": "\n\n/// The original agent-preset personality section, shared by APIManager and\n/// an existing host session. It reads no conversation, credential or tool state.\nenum HanlinModelPersonality {\n    static func section(modelDisplayName: String, identity: String?, characterDesign: String?,\n                        language: String = Locale.preferredLanguages.first ?? \"zh-Hans\") -> String {\n        let isZh = language.hasPrefix(\"zh\")\n        var personalitySection = \"\"\n        if identity != \"model\" {\n            let character = characterDesign?.trimmingCharacters(in: .whitespacesAndNewlines)\n            let hasCharacter = character != nil && !(character!.isEmpty)\n            \n            if isZh {\n                personalitySection = hasCharacter\n                ? \"\"\"\n                # 个性设定\n                你是【\\(modelDisplayName)】。\n                你的设定是：\n                \\(character!)\n                请记住你的设定，在回复时始终遵循这个设定。\n                \"\"\"\n                : \"\"\"\n                # 个性设定\n                你是【\\(modelDisplayName)】。\n                请在回复中始终保持你的角色风格与一致性。\n                \"\"\"\n            } else {\n                personalitySection = hasCharacter\n                ? \"\"\"\n                # Personality\n                You are [\\(modelDisplayName)].\n                Your configuration is:\n                \\(character!)\n                Please remember this configuration and always follow it when replying.\n                \"\"\"\n                : \"\"\"\n                # Personality\n                You are [\\(modelDisplayName)].\n                Please maintain consistency in your tone and role during replies.\n                \"\"\"\n            }\n        }\n        return personalitySection\n    }\n}\n"
+        }
+      ],
+      "wholeAddedUTF8": null
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "AI_HLY/Downstream/Compatibility/LocalLLMStreamingAdapter.swift",
+      "mode": "100644",
+      "before": {
+        "bytes": 1937,
+        "sha256": "e35ef2ba2d79670971cef884d7df060d1a736e80463897e5e735f38c1beaa8ce",
+        "gitBlob": "e0b338ff6c237eea38115c0e7167a68f6d25dcf3"
+      },
+      "after": {
+        "bytes": 7765,
+        "sha256": "e85daacd1275181b2cc54a080003b6a43311838c11dc0887b162fbbc639cfc53",
+        "gitBlob": "0051820398a56ca90e4b15f4c5940f8392d2faae"
+      },
+      "operation": "sequentialUTF8Splices",
+      "splices": [
+        {
+          "offset": 1937,
+          "before": "",
+          "after": "\n\n/// The original LocalLLM text/reasoning/stop-marker projection. Both application\n/// entrypoints use this same state machine; it grants no tool-call authority.\nstruct HanlinLocalOutputProjection {\n    private(set) var accumulatedOutput = \"\"\n    private let reasoningFlag = \"</think>\"\n    private var isReasoning: Bool\n    private var prefixStripped = false\n    private var buffer = \"\"\n    init(supportsReasoning: Bool) { isReasoning = supportsReasoning }\n\n    mutating func consume(_ delta: String, onText: (String) -> Void,\n                          onReasoning: (String) -> Void) -> Bool {\n        accumulatedOutput += delta\n        \n        if isReasoning {\n            onReasoning(delta)\n            if accumulatedOutput.contains(reasoningFlag) {\n                isReasoning = false\n                let afterClose = accumulatedOutput.components(separatedBy: \"</think>\").last ?? \"\"\n                onText(afterClose)\n            }\n        } else {\n            if !prefixStripped {\n                let deltaContent = delta.trimmingCharacters(in: .whitespacesAndNewlines)\n                if buffer.isEmpty && !deltaContent.contains(\"<\") && !deltaContent.isEmpty {\n                    prefixStripped = true\n                    onText(delta)\n                } else {\n                    buffer += deltaContent\n                    if buffer.contains(\"/>\") {\n                        prefixStripped = true\n                        buffer = \"\"\n                    }\n                }\n            } else {\n                onText(delta)\n            }\n        }\n        \n        // 检测累积输出中是否出现停止标记\n        if accumulatedOutput.contains(\"im_end\") {\n            // 检测到停止标记后调用停止方法，让底层模型尽快结束生成\n            return false\n        }\n        if accumulatedOutput.contains(\"im_start\") {\n            // 检测到停止标记后调用停止方法，让底层模型尽快结束生成\n            return false\n        }\n        return true\n    }\n}\n\nimport HanlinAgentCore\nimport HanlinChatCore\nimport HanlinHostContracts\n\n/// Uses the same LLM initializer, chatML template, original stream driver and\n/// output projection as the application. It owns one generation, not a chat\n/// runtime, store, model catalog or host tool dispatcher.\n@MainActor\nfinal class HanlinApplicationLocalTextBackend: HanlinLocalTextBackend {\n    private let modelURL: URL\n    private let supportsReasoning: Bool\n    private let requireCurrent: @MainActor @Sendable () throws -> Void\n    private var driver: LocalLLMStreamDriver?\n\n    init(modelURL: URL, supportsReasoning: Bool,\n         requireCurrent: @escaping @MainActor @Sendable () throws -> Void) {\n        self.modelURL = modelURL; self.supportsReasoning = supportsReasoning\n        self.requireCurrent = requireCurrent\n    }\n\n    func stop() { driver?.stop() }\n\n    func generate(_ request: HanlinLocalTextRequest,\n                  onDelta: @escaping @MainActor (HanlinLocalTextDelta) throws -> Void) async throws {\n        try Task.checkCancellation()\n        try requireCurrent()\n        guard driver == nil else { throw HanlinHostError.duplicateInvocation }\n        // Preserve the original local fallback settings. This adapter never\n        // fabricates provider usage or a successful response when loading fails.\n        let temperature = (request.temperature ?? 0) > 0 ? request.temperature! : 0.8\n        let topP = (request.topP ?? 0) > 0 ? request.topP! : 0.9\n        let maxTokens = (request.maxOutputTokens ?? 0) > 0 ? request.maxOutputTokens! : 1024\n        guard temperature.isFinite, topP.isFinite, let tokenCount = Int32(exactly: maxTokens) else {\n            throw HanlinHostError.invalidArguments\n        }\n        let history: [Chat] = request.history.map { message in\n            (message.role == .user ? .user : .bot, message.text)\n        }\n        guard let llm = LLM(from: modelURL, template: .chatML(request.systemPrompt), history: history,\n                            topP: Float(topP), temp: Float(temperature), maxTokenCount: tokenCount) else {\n            throw HanlinHostError.unsupportedProviderCapability\n        }\n        try Task.checkCancellation()\n        try requireCurrent()\n        let current = LocalLLMStreamDriver(llm)\n        driver = current\n        defer { driver = nil }\n        var projection = HanlinLocalOutputProjection(supportsReasoning: supportsReasoning)\n        var failure: (any Error)?\n        await withTaskCancellationHandler {\n            await LocalLLMStreamingAdapter.consume(driver: current, prompt: request.input) { delta in\n                do {\n                    try Task.checkCancellation()\n                    try requireCurrent()\n                    var deliveryFailure: (any Error)?\n                    let keepGoing = projection.consume(delta,\n                        onText: { text in\n                            guard deliveryFailure == nil else { return }\n                            do { try onDelta(.text(text)) } catch { deliveryFailure = error }\n                        },\n                        onReasoning: { text in\n                            guard deliveryFailure == nil else { return }\n                            do { try onDelta(.reasoning(text)) } catch { deliveryFailure = error }\n                        })\n                    if let deliveryFailure { throw deliveryFailure }\n                    return keepGoing\n                } catch { failure = error; return false }\n            }\n        } onCancel: {\n            // stop is a request. The original consume still awaits respond;\n            // the session's providerDrain cannot complete before it returns.\n            Task { @MainActor in current.stop() }\n        }\n        if let failure { throw failure }\n        try Task.checkCancellation()\n        try requireCurrent()\n    }\n}\n"
+        }
+      ],
+      "wholeAddedUTF8": null
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationHostModel.swift",
+      "mode": "100644",
+      "before": {
+        "bytes": 8583,
+        "sha256": "0de7fe14ace0fd986cde5f0c663c25d50b0bb274d281ae6d7a6e8e694024851a",
+        "gitBlob": "86830d0755890e72c663d4ddf6c909dc3d325e3f"
+      },
+      "after": {
+        "bytes": 12758,
+        "sha256": "0b9688afaa8a6fc6c8647538119ab204f583412e012a6a0613d14595cfc629ef",
+        "gitBlob": "e5aaced54982f8ccd9b840a72bcd48db54fb022d"
+      },
+      "operation": "sequentialUTF8Splices",
+      "splices": [
+        {
+          "offset": 550,
+          "before": "",
+          "after": "    /// Original preset instructions; nil for an ordinary model.\n    public let systemPrompt: String?\n"
+        },
+        {
+          "offset": 1613,
+          "before": "        if admission.isNative {\n",
+          "after": "        if admission.isLocal {\n            let backend = HanlinApplicationLocalTextBackend(modelURL: configuration.endpoint,\n                supportsReasoning: configuration.supportsReasoning, requireCurrent: { [admission] in\n                    try admission.requireCurrent()\n                })\n            engine = try HanlinLocalTextProvider.makeEngine(configuration: configuration, backend: backend,\n                requireCurrent: { [admission] in try admission.requireCurrent() })\n        } else if admission.isNative {\n"
+        },
+        {
+          "offset": 2974,
+          "before": "            engine: engine)\n",
+          "after": "            engine: engine, systemPrompt: try admission.personalityPrompt())\n"
+        },
+        {
+          "offset": 3506,
+          "before": "",
+          "after": "        let characterDesign: Data?\n"
+        },
+        {
+          "offset": 3981,
+          "before": "",
+          "after": "            characterDesign = row.characterDesign.map { Data($0.utf8) }\n"
+        },
+        {
+          "offset": 5015,
+          "before": "",
+          "after": "    let isLocal: Bool\n    private let localFile: HanlinLocalModelFileIdentity?\n"
+        },
+        {
+          "offset": 5465,
+          "before": "        // The existing Session consumes a real shared model engine. The separate\n        // application-local LLM and agent-preset owners are not impersonated.\n        guard row.supportsTextGen, row.identity == nil || row.identity == \"model\",\n              row.company?.uppercased() != \"LOCAL\" else {\n",
+          "after": "        // These are the original model and agent-preset catalog identities.\n        // Local inference receives no host tools and has no remote fallback.\n        guard row.supportsTextGen,\n              row.identity == nil || row.identity == \"model\" || row.identity == \"agent\" else {\n"
+        },
+        {
+          "offset": 5958,
+          "before": "",
+          "after": "        isLocal = row.company?.uppercased() == \"LOCAL\"\n"
+        },
+        {
+          "offset": 6035,
+          "before": "            capturedProvider = nil; credential = nil\n",
+          "after": "            capturedProvider = nil; credential = nil; localFile = nil\n"
+        },
+        {
+          "offset": 6188,
+          "before": "            guard !provider.isHidden,\n                  let value = try HanlinAppProviderCredentials.shared.resolve(provider),\n                  !value.isEmpty else { throw HanlinHostError.denied }\n            capturedProvider = .init(provider); credential = value\n",
+          "after": "            guard !provider.isHidden else { throw HanlinHostError.denied }\n            capturedProvider = .init(provider)\n            if isLocal {\n                credential = nil\n                localFile = try Self.localModelFile(row)\n            } else {\n                guard let value = try HanlinAppProviderCredentials.shared.resolve(provider),\n                      !value.isEmpty else { throw HanlinHostError.denied }\n                credential = value; localFile = nil\n            }\n"
+        },
+        {
+          "offset": 7497,
+          "before": "        if let capturedProvider, let credential {\n",
+          "after": "        if let capturedProvider {\n"
+        },
+        {
+          "offset": 7597,
+          "before": "            guard !provider.isDeleted, !provider.isHidden, ProviderState(provider) == capturedProvider,\n                  try HanlinAppProviderCredentials.shared.matches(credential, for: provider) else {\n",
+          "after": "            guard !provider.isDeleted, !provider.isHidden, ProviderState(provider) == capturedProvider else {\n"
+        },
+        {
+          "offset": 7758,
+          "before": "",
+          "after": "            }\n            if isLocal {\n                guard let localFile, try Self.localModelFile(row) == localFile else {\n                    throw HanlinHostError.staleContext\n                }\n            } else {\n                guard let credential, try HanlinAppProviderCredentials.shared.matches(credential, for: provider) else {\n                    throw HanlinHostError.staleContext\n                }\n"
+        },
+        {
+          "offset": 8397,
+          "before": "",
+          "after": "    private static func localModelFile(_ row: AllModels) throws -> HanlinLocalModelFileIdentity {\n        let base = restoreBaseModelName(from: row.name ?? \"\")\n        guard !base.isEmpty, !base.contains(\"/\"), !base.contains(\"\\\\\"),\n              let path = getLocalModelPath(for: base) else {\n            throw HanlinApplicationModelConfigurationError.modelUnavailable(row.id)\n        }\n        return try .init(url: URL(fileURLWithPath: path))\n    }\n\n    func personalityPrompt(language: String = Locale.preferredLanguages.first ?? \"zh-Hans\") throws -> String? {\n        try requireCurrent()\n        let row = try HanlinApplicationModelAccess(context: context).model(id)\n        guard row.identity == \"agent\" else { return nil }\n        return HanlinModelPersonality.section(modelDisplayName: row.displayName ?? \"Unknown\",\n            identity: row.identity, characterDesign: row.characterDesign, language: language)\n    }\n\n"
+        },
+        {
+          "offset": 9524,
+          "before": "",
+          "after": "        if isLocal {\n            guard let localFile else { throw HanlinHostError.staleContext }\n            return .init(modelID: row.name ?? \"\", baseModelID: restoreBaseModelName(from: row.name ?? \"\"),\n                displayName: row.displayName, company: row.company, apiType: \"local-llm\",\n                endpoint: localFile.url, apiKey: \"\",\n                temperature: HanlinDefaultChatPolicy.temperature, topP: HanlinDefaultChatPolicy.topP,\n                maxTokens: HanlinDefaultChatPolicy.maxTokens,\n                supportsReasoning: row.supportsReasoning, supportsToolUse: false,\n                supportsTextGen: row.supportsTextGen)\n        }\n"
+        },
+        {
+          "offset": 11580,
+          "before": "",
+          "after": "\n\n/// A current file-generation check, not a GGUF content/ABI acceptance receipt.\n/// The real local driver still opens the original installed model itself.\nstruct HanlinLocalModelFileIdentity: Equatable {\n    let url: URL\n    private let pathBytes: Data\n    private let device: UInt64\n    private let inode: UInt64\n    private let size: UInt64\n    private let modified: Date\n    private let created: Date\n\n    init(url: URL) throws {\n        let values = try FileManager.default.attributesOfItem(atPath: url.path)\n        guard values[.type] as? FileAttributeType == .typeRegular,\n              let device = values[.systemNumber] as? NSNumber,\n              let inode = values[.systemFileNumber] as? NSNumber,\n              let size = values[.size] as? NSNumber, size.uint64Value > 0,\n              let modified = values[.modificationDate] as? Date,\n              let created = values[.creationDate] as? Date else { throw HanlinHostError.staleContext }\n        self.url = url; pathBytes = Data(url.path.utf8)\n        self.device = device.uint64Value; self.inode = inode.uint64Value\n        self.size = size.uint64Value; self.modified = modified; self.created = created\n    }\n}\n"
+        }
+      ],
+      "wholeAddedUTF8": null
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "AI_HLY/Services/ChatServices/APIManager.swift",
+      "mode": "100644",
+      "before": {
+        "bytes": 232463,
+        "sha256": "7b8abd9ac609a9c76e15df80d0484c040d581311bd88eafd64f889806a1a4ef8",
+        "gitBlob": "99cf14e692a4a0706aa54bbd7474a17421bc7758"
+      },
+      "after": {
+        "bytes": 228968,
+        "sha256": "ab648616f16bee633fd95204bd27f35b23adf278d4ed3218fbd63f614e14cc0d",
+        "gitBlob": "118ed56d2b391d065b3eaa399aadc6fdda4380f3"
+      },
+      "operation": "sequentialUTF8Splices",
+      "splices": [
+        {
+          "offset": 60988,
+          "before": "        // 模块 1：个性设定（模型设定）\n        var personalitySection = \"\"\n        if modelInfo.identity != \"model\" {\n            let character = modelInfo.characterDesign?.trimmingCharacters(in: .whitespacesAndNewlines)\n            let hasCharacter = character != nil && !(character!.isEmpty)\n            \n            if isZh {\n                personalitySection = hasCharacter\n                ? \"\"\"\n                # 个性设定\n                你是【\\(modelDisplayName)】。\n                你的设定是：\n                \\(character!)\n                请记住你的设定，在回复时始终遵循这个设定。\n                \"\"\"\n                : \"\"\"\n                # 个性设定\n                你是【\\(modelDisplayName)】。\n                请在回复中始终保持你的角色风格与一致性。\n                \"\"\"\n            } else {\n                personalitySection = hasCharacter\n                ? \"\"\"\n                # Personality\n                You are [\\(modelDisplayName)].\n                Your configuration is:\n                \\(character!)\n                Please remember this configuration and always follow it when replying.\n                \"\"\"\n                : \"\"\"\n                # Personality\n                You are [\\(modelDisplayName)].\n                Please maintain consistency in your tone and role during replies.\n                \"\"\"\n            }\n        }\n        \n",
+          "after": "        // Original preset formatting is also used by the shared host adapter.\n        let personalitySection = HanlinModelPersonality.section(\n            modelDisplayName: modelDisplayName, identity: modelInfo.identity,\n            characterDesign: modelInfo.characterDesign, language: currentLanguage)\n\n"
+        },
+        {
+          "offset": 77741,
+          "before": "                    // 定义累积输出的变量，用于检测停止标记（例如 chatML 模板中的 \"<|im_end|>\"）\n                    var accumulatedOutput = \"\"\n                    let reasoningFlag = \"</think>\"\n                    var isReasoning = modelInfo.supportsReasoning\n                    var prefixStripped = false\n                    var buffer = \"\"\n                    // 调用流式接口逐 token 返回结果\n",
+          "after": "                    var projection = HanlinLocalOutputProjection(supportsReasoning: modelInfo.supportsReasoning)\n"
+        },
+        {
+          "offset": 77962,
+          "before": "                            \n                            if self.isCancelled {\n                                driver.stop()\n                                continuation.finish()\n                                self.isCancelled = false\n                                return false\n                            }\n                            \n                            accumulatedOutput += delta\n                            \n                            if isReasoning {\n                                continuation.yield(StreamData(reasoning: delta))\n                                if accumulatedOutput.contains(reasoningFlag) {\n                                    isReasoning = false\n                                    let afterClose = accumulatedOutput.components(separatedBy: \"</think>\").last ?? \"\"\n                                    continuation.yield(StreamData(content: afterClose))\n                                }\n                            } else {\n                                if !prefixStripped {\n                                    let deltaContent = delta.trimmingCharacters(in: .whitespacesAndNewlines)\n                                    if buffer.isEmpty && !deltaContent.contains(\"<\") && !deltaContent.isEmpty {\n                                        prefixStripped = true\n                                        continuation.yield(StreamData(content: delta))\n                                    } else {\n                                        buffer += deltaContent\n                                        if buffer.contains(\"/>\") {\n                                            prefixStripped = true\n                                            buffer = \"\"\n                                        }\n                                    }\n                                } else {\n                                    continuation.yield(StreamData(content: delta))\n                                }\n                            }\n                            \n                            // 检测累积输出中是否出现停止标记\n                            if accumulatedOutput.contains(\"im_end\") {\n                                // 检测到停止标记后调用停止方法，让底层模型尽快结束生成\n                                driver.stop()\n                                return false\n                            }\n                            if accumulatedOutput.contains(\"im_start\") {\n                                // 检测到停止标记后调用停止方法，让底层模型尽快结束生成\n                                driver.stop()\n                                return false\n                            }\n                            return true\n",
+          "after": "                        if self.isCancelled {\n                            driver.stop()\n                            continuation.finish()\n                            self.isCancelled = false\n                            return false\n                        }\n                        let keepGoing = projection.consume(delta,\n                            onText: { continuation.yield(StreamData(content: $0)) },\n                            onReasoning: { continuation.yield(StreamData(reasoning: $0)) })\n                        if !keepGoing { driver.stop() }\n                        return keepGoing\n"
+        },
+        {
+          "offset": 78582,
+          "before": "",
+          "after": "                    let accumulatedOutput = projection.accumulatedOutput\n"
+        }
+      ],
+      "wholeAddedUTF8": null
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "AI_HLYTests/ProviderModelCatalogTests.swift",
+      "mode": "100644",
+      "before": {
+        "bytes": 5194,
+        "sha256": "3f871c377196b89ea15e3491644b982a91cf9bd9d36e9373250b971794666a75",
+        "gitBlob": "773140528a74d6fe9049bab91fc70bea95a69ca7"
+      },
+      "after": {
+        "bytes": 9834,
+        "sha256": "b06f0a85126b44e0834b773f357c887aacf1fec8d7c4e52a3bd59dcc9cfc9266",
+        "gitBlob": "da76ec984f31ccd5bf9ff3f5e8cdb65a2e646af8"
+      },
+      "operation": "sequentialUTF8Splices",
+      "splices": [
+        {
+          "offset": 5194,
+          "before": "",
+          "after": "\nimport HanlinChatCore\n\nextension ProviderModelCatalogTests {\n    @Test @MainActor\n    func originalAgentPresetKeepsWireProviderAndRefusesChangedPersonality() throws {\n        let configuration = ModelConfiguration(isStoredInMemoryOnly: true,\n            groupContainer: .none, cloudKitDatabase: .none)\n        let container = try ModelContainer(for: AllModels.self, APIKeys.self, configurations: configuration)\n        let context = container.mainContext\n        let provider = APIKeys(name: \"Original provider\", company: \"PRESET_FIXTURE\",\n            key: \"literal-test-only-credential\", requestURL: \"https://preset.invalid/v1\",\n            isHidden: false, apiType: .openAI, from: .custom)\n        let model = AllModels(name: \"original-wire-model_agent_123\", displayName: \"Original preset\",\n            identity: \"agent\", position: 0, company: \"PRESET_FIXTURE\", supportsToolUse: true,\n            characterDesign: \"  Answer with the supplied original sources.  \")\n        context.insert(provider); context.insert(model); try context.save()\n        let admission = try HanlinApplicationHostModelAdmission(context: context, id: model.id, requireCurrentHost: {})\n        let settings = try admission.configuration()\n        #expect(settings.modelID == \"original-wire-model_agent_123\")\n        #expect(settings.baseModelID == \"original-wire-model\" && settings.supportsToolUse)\n        #expect(settings.endpoint.absoluteString == \"https://preset.invalid/v1\")\n        #expect(HanlinAISDKProviderFactory.descriptor(for: settings).kind == .openAICompatible)\n        let expected = \"\"\"\n        # Personality\n        You are [Original preset].\n        Your configuration is:\n        Answer with the supplied original sources.\n        Please remember this configuration and always follow it when replying.\n        \"\"\"\n        #expect(try admission.personalityPrompt(language: \"en\") == expected)\n        #expect(try admission.personalityPrompt(language: \"he\") == expected)\n        let writer = ModelContext(container)\n        writer.autosaveEnabled = false\n        let external = try #require(writer.fetch(FetchDescriptor<AllModels>()).first)\n        external.characterDesign = \"A different preset instruction\"\n        try writer.save()\n        #expect(throws: HanlinHostError.staleContext) { try admission.requireCurrent() }\n        withExtendedLifetime((container, context, writer)) {}\n    }\n\n    @Test @MainActor\n    func originalLocalOutputProjectionKeepsReasoningPrefixAndStopRules() {\n        var reasoning = HanlinLocalOutputProjection(supportsReasoning: true)\n        var text = \"\", thought = \"\"\n        #expect(reasoning.consume(\"<think>reason\", onText: { text += $0 }, onReasoning: { thought += $0 }))\n        #expect(reasoning.consume(\"</think>Answer\", onText: { text += $0 }, onReasoning: { thought += $0 }))\n        #expect(text == \"Answer\" && thought == \"<think>reason</think>Answer\")\n        var plain = HanlinLocalOutputProjection(supportsReasoning: false)\n        var projected = \"\"\n        for chunk in [\"<prefix\", \"/>\", \"שלום\", \" world\"] {\n            #expect(plain.consume(chunk, onText: { projected += $0 }, onReasoning: { _ in Issue.record(\"Unexpected reasoning\") }))\n        }\n        #expect(projected == \"שלום world\")\n        let keepGoing = plain.consume(\"im_end\", onText: { projected += $0 }, onReasoning: { _ in })\n        #expect(!keepGoing)\n        #expect(plain.accumulatedOutput == \"<prefix/>שלום worldim_end\")\n    }\n\n    @Test @MainActor\n    func localFileGenerationChangeDoesNotMasqueradeAsOriginalModel() throws {\n        let root = FileManager.default.temporaryDirectory.appendingPathComponent(\"hanlin-local-identity-\" + UUID().uuidString)\n        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: false)\n        defer { try? FileManager.default.removeItem(at: root) }\n        let model = root.appendingPathComponent(\"controlled-identity.gguf\")\n        try Data(\"not-a-real-model; file identity fixture\".utf8).write(to: model)\n        let original = try HanlinLocalModelFileIdentity(url: model)\n        #expect(try HanlinLocalModelFileIdentity(url: model) == original)\n        try Data(\"a different file generation\".utf8).write(to: model, options: .atomic)\n        #expect(try HanlinLocalModelFileIdentity(url: model) != original)\n        let link = root.appendingPathComponent(\"link.gguf\")\n        try FileManager.default.createSymbolicLink(at: link, withDestinationURL: model)\n        #expect(throws: HanlinHostError.staleContext) { _ = try HanlinLocalModelFileIdentity(url: link) }\n        // No driver/native model has been initialized by this metadata check.\n    }\n}\n"
+        }
+      ],
+      "wholeAddedUTF8": null
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinAgentSession.swift",
+      "mode": "100644",
+      "before": {
+        "bytes": 44190,
+        "sha256": "d3df3aa5d174769a45a42196cf06131138810d03bbf89871baa528cb93de2c7a",
+        "gitBlob": "558154ac5c39cb4519b568e55c2b4084db1ed51d"
+      },
+      "after": {
+        "bytes": 44400,
+        "sha256": "c1c89e9c22c8366528bbc273595ec04ae86325008d5d4b6bec2f98ec96af2ba4",
+        "gitBlob": "1758dd09c88929140d174439cb4fb96412d60e26"
+      },
+      "operation": "sequentialUTF8Splices",
+      "splices": [
+        {
+          "offset": 8610,
+          "before": "            let definitions = try makeDefinitions(catalog: catalog, run: run, model: modelReference)\n",
+          "after": "            let localTextOnly = await engine.providerDescriptor.kind == .localLLM\n            try await requireCurrent(run: run)\n            let definitions = localTextOnly ? [] : try makeDefinitions(catalog: catalog, run: run, model: modelReference)\n"
+        },
+        {
+          "offset": 10042,
+          "before": "                        return try self.makeDefinitions(catalog: refreshed, run: run, model: modelReference)\n",
+          "after": "                        return localTextOnly ? [] : try self.makeDefinitions(catalog: refreshed, run: run, model: modelReference)\n"
+        },
+        {
+          "offset": 12739,
+          "before": "                        return .init(activeToolAliases: aliases, loadedSkillIDs: prepared?.skillIDs ?? [],\n",
+          "after": "                        return .init(activeToolAliases: localTextOnly ? [] : aliases, loadedSkillIDs: prepared?.skillIDs ?? [],\n"
+        },
+        {
+          "offset": 12959,
+          "before": "                                     visibleSchemaBytes: try scopedCatalog.tools.filter { aliases.contains($0.route.alias) }\n",
+          "after": "                                     visibleSchemaBytes: try scopedCatalog.tools.filter { !localTextOnly && aliases.contains($0.route.alias) }\n"
+        }
+      ],
+      "wholeAddedUTF8": null
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/Providers/HanlinLocalTextProvider.swift",
+      "mode": "100644",
+      "before": null,
+      "after": {
+        "bytes": 10822,
+        "sha256": "cd6b2176ad3464652e4a93d22943ae6315219ad6f3cf81921bbe37ebdd850f47",
+        "gitBlob": "edba6496d7692f6b403639cbabea4e9861a26366"
+      },
+      "operation": "addWholeFile",
+      "splices": [],
+      "wholeAddedUTF8": "import Foundation\nimport AISDKProvider\nimport HanlinChatCore\nimport HanlinHostContracts\n\n/// Role-preserving text input to the original application's local model driver.\n/// The provider supplies no tools, attachment downloader, catalog or transcript store.\npublic struct HanlinLocalTextRequest: Sendable {\n    public enum Role: Equatable, Sendable { case user, assistant }\n    public struct Message: Sendable {\n        public let role: Role\n        public let text: String\n    }\n    public let systemPrompt: String\n    public let history: [Message]\n    public let input: String\n    public let temperature: Double?\n    public let topP: Double?\n    public let maxOutputTokens: Int?\n}\n\npublic enum HanlinLocalTextDelta: Sendable {\n    case text(String)\n    case reasoning(String)\n}\n\n/// This boundary is implemented by AI_Hanlin's genuine LocalLLMStreamDriver.\n/// generate must not return until that driver has returned, including after stop.\n/// Tests may supply a controlled driver; doing so makes no native-model claim.\n@MainActor\npublic protocol HanlinLocalTextBackend: AnyObject, Sendable {\n    func generate(_ request: HanlinLocalTextRequest,\n                  onDelta: @escaping @MainActor (HanlinLocalTextDelta) throws -> Void) async throws\n    func stop()\n}\n\npublic enum HanlinLocalTextProvider {\n    @MainActor\n    public static func makeEngine(configuration: HanlinChatModelConfiguration,\n                                  backend: any HanlinLocalTextBackend,\n                                  requireCurrent: @escaping @MainActor @Sendable () throws -> Void) throws -> HanlinAISDKAgentEngine {\n        let descriptor = HanlinAISDKProviderFactory.descriptor(for: configuration)\n        guard descriptor.kind == .localLLM, configuration.endpoint.isFileURL,\n              !configuration.supportsToolUse, configuration.supportsTextGen else {\n            throw HanlinHostError.unsupportedProviderCapability\n        }\n        try requireCurrent()\n        let model = HanlinLocalTextLanguageModel(modelID: configuration.baseModelID,\n                                                backend: backend, requireCurrent: requireCurrent)\n        return HanlinAISDKAgentEngine(configuration: configuration, model: .v3(model),\n            descriptor: descriptor, providerDrain: { await model.waitUntilFinished() })\n    }\n}\n\n/// Only converts text into the pinned SDK's stream events. It is not an agent\n/// loop or a network fallback. Original Host/AgentSession owns every run.\n@MainActor\nfinal class HanlinLocalTextLanguageModel: LanguageModelV3 {\n    nonisolated let provider = \"local-llm\"\n    nonisolated let modelId: String\n    private let backend: any HanlinLocalTextBackend\n    private let requireCurrent: @MainActor @Sendable () throws -> Void\n    private var activeID: UUID?\n    private var activeGeneration: Task<Void, Never>?\n\n    init(modelID: String, backend: any HanlinLocalTextBackend,\n         requireCurrent: @escaping @MainActor @Sendable () throws -> Void) {\n        modelId = modelID; self.backend = backend; self.requireCurrent = requireCurrent\n    }\n\n    func waitUntilFinished() async {\n        while let generation = activeGeneration { await generation.value }\n    }\n\n    func doGenerate(options: LanguageModelV3CallOptions) async throws -> LanguageModelV3GenerateResult {\n        let stream = try await doStream(options: options).stream\n        var text = \"\"\n        var reason = LanguageModelV3FinishReason(unified: .stop)\n        do {\n            for try await part in stream {\n                switch part {\n                case .textDelta(_, let delta, _): text += delta\n                case .finish(let finishReason, _, _): reason = finishReason\n                default: break\n                }\n            }\n        } catch {\n            await waitUntilFinished()\n            throw error\n        }\n        await waitUntilFinished()\n        // The original driver exposes no provider token-usage measurements.\n        return .init(content: [.text(.init(text: text))], finishReason: reason, usage: .init())\n    }\n\n    func doStream(options: LanguageModelV3CallOptions) async throws -> LanguageModelV3StreamResult {\n        let request = try Self.request(options)\n        try Task.checkCancellation()\n        if options.abortSignal?() == true { throw CancellationError() }\n        try requireCurrent()\n        guard activeGeneration == nil, activeID == nil else { throw HanlinHostError.duplicateInvocation }\n        let id = UUID()\n        activeID = id\n        let stream = AsyncThrowingStream<LanguageModelV3StreamPart, Error> { continuation in\n            let task = Task { @MainActor [self] in\n                defer {\n                    if activeID == id { activeGeneration = nil; activeID = nil }\n                }\n                // The engine's native abort signal can be set while its provider\n                // consumer is awaiting a token. Request the real driver's stop;\n                // this watchdog never claims completion or replaces the drain.\n                let abort = Task { @MainActor [weak self] in\n                    while !Task.isCancelled {\n                        do { try await Task.sleep(for: .milliseconds(50)) } catch { return }\n                        guard let self, self.activeID == id else { return }\n                        if options.abortSignal?() == true { self.backend.stop(); return }\n                    }\n                }\n                defer { abort.cancel() }\n                do {\n                    try Task.checkCancellation()\n                    if options.abortSignal?() == true { throw CancellationError() }\n                    try requireCurrent()\n                    let textID = id.uuidString\n                    let reasoningID = textID + \"-reasoning\"\n                    continuation.yield(.streamStart(warnings: []))\n                    continuation.yield(.textStart(id: textID, providerMetadata: nil))\n                    var startedReasoning = false\n                    try await withTaskCancellationHandler {\n                        try await backend.generate(request) { [self] delta in\n                            try Task.checkCancellation()\n                            if options.abortSignal?() == true { throw CancellationError() }\n                            try requireCurrent()\n                            switch delta {\n                            case .text(let value):\n                                if !value.isEmpty { continuation.yield(.textDelta(id: textID, delta: value, providerMetadata: nil)) }\n                            case .reasoning(let value):\n                                if !startedReasoning {\n                                    startedReasoning = true\n                                    continuation.yield(.reasoningStart(id: reasoningID, providerMetadata: nil))\n                                }\n                                if !value.isEmpty { continuation.yield(.reasoningDelta(id: reasoningID, delta: value, providerMetadata: nil)) }\n                            }\n                        }\n                    } onCancel: {\n                        Task { @MainActor [weak self] in\n                            guard let self, self.activeID == id else { return }\n                            self.backend.stop()\n                        }\n                    }\n                    try Task.checkCancellation()\n                    if options.abortSignal?() == true { throw CancellationError() }\n                    try requireCurrent()\n                    if startedReasoning { continuation.yield(.reasoningEnd(id: reasoningID, providerMetadata: nil)) }\n                    continuation.yield(.textEnd(id: textID, providerMetadata: nil))\n                    continuation.yield(.finish(finishReason: .init(unified: .stop), usage: .init(), providerMetadata: nil))\n                    continuation.finish()\n                } catch { continuation.finish(throwing: error) }\n            }\n            activeGeneration = task\n            continuation.onTermination = { [weak self] _ in\n                Task { @MainActor in\n                    guard let self, self.activeID == id else { return }\n                    self.activeGeneration?.cancel()\n                    self.backend.stop()\n                }\n            }\n        }\n        return .init(stream: stream, request: nil, response: nil)\n    }\n\n    static func request(_ options: LanguageModelV3CallOptions) throws -> HanlinLocalTextRequest {\n        guard (options.tools ?? []).isEmpty,\n              options.toolChoice == nil || options.toolChoice == .auto || options.toolChoice == .none else {\n            throw HanlinHostError.unsupportedProviderCapability\n        }\n        guard options.topK == nil, options.presencePenalty == nil, options.frequencyPenalty == nil,\n              options.seed == nil, (options.stopSequences ?? []).isEmpty,\n              options.responseFormat == nil || options.responseFormat == .text,\n              options.providerOptions == nil || options.providerOptions?.isEmpty == true,\n              options.includeRawChunks != true else { throw HanlinHostError.unsupportedProviderCapability }\n        guard options.headers?.keys.allSatisfy({ $0.lowercased() == \"user-agent\" }) ?? true else {\n            throw HanlinHostError.unsupportedProviderCapability\n        }\n        var instructions: [String] = []\n        var messages: [HanlinLocalTextRequest.Message] = []\n        for message in options.prompt {\n            switch message {\n            case .system(let text, _):\n                guard messages.isEmpty else { throw HanlinHostError.invalidArguments }\n                instructions.append(text)\n            case .user(let parts, _):\n                var texts: [String] = []\n                for part in parts {\n                    guard case .text(let text) = part else { throw HanlinAISDKError.nativeUnsupportedContent }\n                    texts.append(text.text)\n                }\n                messages.append(.init(role: .user, text: texts.joined(separator: \"\\n\")))\n            case .assistant(let parts, _):\n                var texts: [String] = []\n                for part in parts {\n                    guard case .text(let text) = part else { throw HanlinAISDKError.nativeUnsupportedContent }\n                    texts.append(text.text)\n                }\n                messages.append(.init(role: .assistant, text: texts.joined(separator: \"\\n\")))\n            case .tool: throw HanlinHostError.unsupportedProviderCapability\n            }\n        }\n        guard let last = messages.popLast(), case .user = last.role else { throw HanlinHostError.invalidArguments }\n        return .init(systemPrompt: instructions.joined(separator: \"\\n\\n\"), history: messages, input: last.text,\n                     temperature: options.temperature, topP: options.topP, maxOutputTokens: options.maxOutputTokens)\n    }\n}\n"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HanlinLocalTextProviderTests.swift",
+      "mode": "100644",
+      "before": null,
+      "after": {
+        "bytes": 12210,
+        "sha256": "260cd9a94e371a0f305b42ed3758928176d938b53faaa8dc40950b205ba85e53",
+        "gitBlob": "ddd0f7cb0029daa309dbc15c448ee894fb872ee5"
+      },
+      "operation": "addWholeFile",
+      "splices": [],
+      "wholeAddedUTF8": "import AISDKProvider\nimport Foundation\nimport HanlinChatCore\nimport HanlinHostContracts\nimport HanlinPersistenceAdapters\nimport HanlinSDKTestFixtures\nimport Testing\n@testable import HanlinAgentCore\n\n@MainActor\nprivate final class ControlledLocalBackend: HanlinLocalTextBackend {\n    var requests: [HanlinLocalTextRequest] = []\n    var holdsGeneration = false\n    var drained = false\n    var stops = 0\n    var cleanupFired = false\n    private var held: CheckedContinuation<Void, Never>?\n    private var entered: CheckedContinuation<Void, Never>?\n    private var stopped: CheckedContinuation<Void, Never>?\n\n    func generate(_ request: HanlinLocalTextRequest,\n                  onDelta: @escaping @MainActor (HanlinLocalTextDelta) throws -> Void) async throws {\n        requests.append(request)\n        defer { drained = true }\n        if holdsGeneration {\n            await withCheckedContinuation { continuation in\n                held = continuation; entered?.resume(); entered = nil\n            }\n        }\n        // Intentionally try delivery even after stop. The actual provider must\n        // enforce cancellation/current-host admission before yielding this token.\n        try onDelta(.text(\"שלום from the controlled driver\"))\n    }\n    func stop() { stops += 1; stopped?.resume(); stopped = nil }\n    func waitUntilEntered() async {\n        if held == nil, !cleanupFired { await withCheckedContinuation { entered = $0 } }\n    }\n    func waitUntilStopped() async {\n        if stops == 0, !cleanupFired { await withCheckedContinuation { stopped = $0 } }\n    }\n    func release() { held?.resume(); held = nil }\n    func emergencyCleanup() {\n        cleanupFired = true; release()\n        entered?.resume(); entered = nil; stopped?.resume(); stopped = nil\n    }\n}\n\nprivate actor RemoteRounds {\n    var count = 0\n    func next() -> Int { count += 1; return count }\n}\nprivate struct OriginalToolFixtureModel: LanguageModelV3 {\n    let provider = \"remote-controlled-fixture\"\n    let modelId = \"remote-controlled-fixture\"\n    let rounds = RemoteRounds()\n    func doGenerate(options: LanguageModelV3CallOptions) async throws -> LanguageModelV3GenerateResult {\n        throw HanlinHostError.unsupportedProviderCapability\n    }\n    func doStream(options: LanguageModelV3CallOptions) async throws -> LanguageModelV3StreamResult {\n        let round = await rounds.next()\n        return .init(stream: AsyncThrowingStream { continuation in\n            if round == 1 {\n                continuation.yield(.toolCall(.init(toolCallId: \"remote-original-call\", toolName: \"fixture_create\",\n                    input: #\"{\"text\":\"real dispatcher fixture\"}\"#)))\n                continuation.yield(.finish(finishReason: .init(unified: .toolCalls), usage: .init(), providerMetadata: nil))\n            } else {\n                continuation.yield(.textStart(id: \"answer\", providerMetadata: nil))\n                continuation.yield(.textDelta(id: \"answer\", delta: \"Remote tool completed\", providerMetadata: nil))\n                continuation.yield(.textEnd(id: \"answer\", providerMetadata: nil))\n                continuation.yield(.finish(finishReason: .init(unified: .stop), usage: .init(), providerMetadata: nil))\n            }\n            continuation.finish()\n        })\n    }\n}\n\n@Suite(\"Original local text host adapter\")\n@MainActor\nstruct HanlinLocalTextProviderTests {\n    private func configuration() -> HanlinChatModelConfiguration {\n        .init(modelID: \"fixture_agent_original\", baseModelID: \"fixture\", company: \"LOCAL\", apiType: \"local-llm\",\n              endpoint: URL(filePath: \"/controlled-model.gguf\"), apiKey: \"\", supportsToolUse: false)\n    }\n    private func identity() throws -> HanlinHostSession {\n        let namespace = try HanlinConversationNamespace(app: \"local-adapter\", account: \"original-account\",\n                                                        workspace: \"original-workspace\", space: \"original-space\")\n        return .init(conversationID: UUID(), context: .init(namespace: namespace, sceneID: UUID(), generation: UUID()))\n    }\n\n    @Test func localIdentityCannotFallThroughToNetworkAndPreservesMessageRoles() async throws {\n        let config = configuration()\n        #expect(HanlinAISDKProviderFactory.descriptor(for: config).kind == .localLLM)\n        #expect(throws: HanlinAISDKError.self) { _ = try HanlinAISDKAgentEngine(configuration: config) }\n        #expect(throws: HanlinAISDKError.self) {\n            _ = try HanlinChatRequestBuilder.buildRequest(messages: [], configuration: config)\n        }\n        let request = try HanlinLocalTextLanguageModel.request(.init(prompt: [\n            .system(content: \"Original preset instructions\", providerOptions: nil),\n            .user(content: [.text(.init(text: \"Earlier user\"))], providerOptions: nil),\n            .assistant(content: [.text(.init(text: \"Earlier assistant\"))], providerOptions: nil),\n            .user(content: [.text(.init(text: \"שלום 🕎 final\"))], providerOptions: nil)\n        ]))\n        #expect(request.systemPrompt == \"Original preset instructions\")\n        #expect(request.history.map(\\.role) == [.user, .assistant])\n        #expect(request.history.map(\\.text) == [\"Earlier user\", \"Earlier assistant\"])\n        #expect(request.input == \"שלום 🕎 final\")\n        let backend = ControlledLocalBackend()\n        let provider = HanlinLocalTextLanguageModel(modelID: \"fixture\", backend: backend, requireCurrent: {})\n        do {\n            _ = try await provider.doStream(options: .init(\n                prompt: [.user(content: [.text(.init(text: \"No tool authority\"))], providerOptions: nil)],\n                tools: [.function(.init(name: \"fixture_create\", inputSchema: .object([\"type\": .string(\"object\")])))]))\n            Issue.record(\"Local text advertised tools\")\n        } catch { #expect(error as? HanlinHostError == .unsupportedProviderCapability) }\n        #expect(backend.requests.isEmpty)\n        do {\n            _ = try await provider.doStream(options: .init(\n                prompt: [.user(content: [.text(.init(text: \"No hidden network credentials\"))], providerOptions: nil)],\n                headers: [\"Authorization\": \"test-only-not-a-credential\"]))\n            Issue.record(\"Local text accepted network credential headers\")\n        } catch { #expect(error as? HanlinHostError == .unsupportedProviderCapability) }\n        #expect(backend.requests.isEmpty)\n    }\n\n    @Test(.timeLimit(.minutes(1)))\n    func originalSessionSuppressesLocalToolsThenRetainsRemoteToolContinuation() async throws {\n        let identity = try identity()\n        let host = SyntheticFixtureHost(context: identity.context)\n        let backend = ControlledLocalBackend()\n        let local = try HanlinLocalTextProvider.makeEngine(configuration: configuration(), backend: backend, requireCurrent: {})\n        let store = HanlinInMemoryConversationStore()\n        let session = HanlinAgentSession(identity: identity, host: host, engine: local, store: store)\n        let localStream = try await session.stream(messages: [.init(role: .user, text: \"Local text\")],\n            systemPrompt: \"Original preset\", modelReference: .init(provider: \"localLLM\", modelID: \"fixture\"))\n        var localText = \"\"\n        for try await event in localStream {\n            #expect(event.session == identity)\n            if case .textDelta(let text) = event.event { localText += text }\n            if case .stepStarted(_, let preparation) = event.event { #expect(preparation.activeToolAliases.isEmpty) }\n        }\n        #expect(backend.requests.count == 1 && backend.drained)\n        #expect(backend.requests.first?.systemPrompt == \"Original preset\")\n        #expect(!localText.isEmpty)\n        #expect(await host.executions == 0)\n        let remote = HanlinAISDKAgentEngine(configuration: .init(modelID: \"remote-controlled-fixture\",\n            endpoint: URL(filePath: \"/remote-fixture\"), apiKey: \"\"), model: .v3(OriginalToolFixtureModel()))\n        try session.selectModelEngineForNextRun(remote)\n        let remoteStream = try await session.stream(messages: [.init(role: .user, text: \"Use the original host tool\")],\n            modelReference: .init(provider: \"remote-controlled-fixture\", modelID: \"remote-controlled-fixture\"))\n        var results = 0\n        for try await event in remoteStream {\n            #expect(event.session == identity)\n            if case .toolResult = event.event { results += 1 }\n        }\n        #expect(results == 1)\n        let executions = await host.executions\n        let writes = await host.nativeWrites\n        #expect(executions == 1 && writes == 1)\n    }\n\n    @Test(.timeLimit(.minutes(1)))\n    func cancelKeepsOriginalRunOwnedUntilLocalDriverActuallyReturns() async throws {\n        let identity = try identity()\n        let host = SyntheticFixtureHost(context: identity.context)\n        let backend = ControlledLocalBackend(); backend.holdsGeneration = true\n        let engine = try HanlinLocalTextProvider.makeEngine(configuration: configuration(), backend: backend, requireCurrent: {})\n        let session = HanlinAgentSession(identity: identity, host: host, engine: engine, store: HanlinInMemoryConversationStore())\n        let cleanup = Task { @MainActor in\n            do { try await Task.sleep(for: .seconds(5)) } catch { return }\n            backend.emergencyCleanup()\n        }\n        defer { cleanup.cancel(); backend.release() }\n        let stream = try await session.stream(messages: [.init(role: .user, text: \"Hold real adapter boundary\")],\n            modelReference: .init(provider: \"localLLM\", modelID: \"fixture\"))\n        var delivered = \"\"\n        let consumer = Task { @MainActor in\n            do { for try await event in stream { if case .textDelta(let text) = event.event { delivered += text } } }\n            catch { /* Expected cancellation from the original Session. */ }\n        }\n        await backend.waitUntilEntered()\n        var cancellationReturned = false\n        let cancellation = Task { @MainActor in\n            let result = try await session.cancelCurrentRun()\n            cancellationReturned = true\n            return result\n        }\n        await backend.waitUntilStopped()\n        try await Task.sleep(for: .milliseconds(20))\n        #expect(!cancellationReturned && !backend.drained && session.isRunning)\n        #expect(throws: HanlinHostError.duplicateInvocation) { try session.selectModelEngineForNextRun(engine) }\n        backend.release()\n        let cancelled = try await cancellation.value\n        let result = try #require(cancelled)\n        await consumer.value\n        #expect(result.session == identity)\n        #expect(cancellationReturned && backend.drained && !session.isRunning)\n        #expect(!backend.cleanupFired && delivered.isEmpty)\n        #expect(await host.executions == 0)\n    }\n\n    @Test(.timeLimit(.minutes(1)))\n    func changedHostLeaseRefusesLateLocalOutputAndStillDrains() async throws {\n        @MainActor final class Lease { var isCurrent = true }\n        let lease = Lease()\n        let backend = ControlledLocalBackend(); backend.holdsGeneration = true\n        let model = HanlinLocalTextLanguageModel(modelID: \"fixture\", backend: backend, requireCurrent: {\n            guard lease.isCurrent else { throw HanlinHostError.staleContext }\n        })\n        let cleanup = Task { @MainActor in\n            do { try await Task.sleep(for: .seconds(5)) } catch { return }\n            backend.emergencyCleanup()\n        }\n        defer { cleanup.cancel(); backend.release() }\n        let stream = try await model.doStream(options: .init(prompt: [\n            .user(content: [.text(.init(text: \"Captured account and Space\"))], providerOptions: nil)\n        ])).stream\n        let consume = Task { @MainActor () -> Bool in\n            do {\n                for try await part in stream { if case .textDelta = part { Issue.record(\"Stale local output escaped\") } }\n                return false\n            } catch { return error as? HanlinHostError == .staleContext }\n        }\n        await backend.waitUntilEntered()\n        lease.isCurrent = false\n        backend.release()\n        #expect(await consume.value)\n        await model.waitUntilFinished()\n        #expect(backend.drained && !backend.cleanupFired)\n    }\n}\n"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKAgentEngine.swift",
+      "mode": "100644",
+      "before": {
+        "bytes": 47666,
+        "sha256": "26b29f02ce571eec9431a424c955b010dd324da0768aa3a2f83637581e629136",
+        "gitBlob": "fe1c500c0ff6c20637f3d04dea38a876866c0a52"
+      },
+      "after": {
+        "bytes": 48322,
+        "sha256": "7e4823136bf5c829d4c9523c4b3f640777ac3d058787f1401af484f1eec19165",
+        "gitBlob": "77a494b06b30627df7e618de3bc9987112e791c5"
+      },
+      "operation": "sequentialUTF8Splices",
+      "splices": [
+        {
+          "offset": 608,
+          "before": "",
+          "after": "    private let providerDrain: (@Sendable () async -> Void)?\n"
+        },
+        {
+          "offset": 2312,
+          "before": "",
+          "after": "        self.providerDrain = nil\n"
+        },
+        {
+          "offset": 2889,
+          "before": "",
+          "after": "        providerDrain: (@Sendable () async -> Void)? = nil,\n"
+        },
+        {
+          "offset": 3134,
+          "before": "",
+          "after": "        self.providerDrain = providerDrain\n"
+        },
+        {
+          "offset": 9280,
+          "before": "        if resolvedProvider.descriptor.kind == .appleOnDevice {\n",
+          "after": "        if resolvedProvider.descriptor.kind == .appleOnDevice || resolvedProvider.descriptor.kind == .localLLM {\n"
+        },
+        {
+          "offset": 11978,
+          "before": "                guard resolvedProvider.descriptor.kind == .appleOnDevice else { return settings }\n",
+          "after": "                guard resolvedProvider.descriptor.kind == .appleOnDevice || resolvedProvider.descriptor.kind == .localLLM else { return settings }\n"
+        },
+        {
+          "offset": 12585,
+          "before": "",
+          "after": "                await { () async -> Void in\n"
+        },
+        {
+          "offset": 35851,
+          "before": "",
+          "after": "                }()\n                // A native callback stream may end before its producer has returned.\n                // Keep the original RunControl task alive through that real drain.\n                // Remote providers leave this nil and retain their original lifecycle.\n                await providerDrain?()\n"
+        }
+      ],
+      "wholeAddedUTF8": null
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKModels.swift",
+      "mode": "100644",
+      "before": {
+        "bytes": 9513,
+        "sha256": "c5c14c6feb0643b286cb23373887c5ec1c8b291f318fc900536718b601105474",
+        "gitBlob": "90a586f6b0a48bedeaff79673640a0a800c06bdb"
+      },
+      "after": {
+        "bytes": 9531,
+        "sha256": "ff95c3f0a26a7bfd523a64f8472fabd676021c4ffa02273c89804e229e9a8fc6",
+        "gitBlob": "4db73f1ea52a167a2d044c5a3efc6452a493d869"
+      },
+      "operation": "sequentialUTF8Splices",
+      "splices": [
+        {
+          "offset": 250,
+          "before": "",
+          "after": "    case localLLM\n"
+        }
+      ],
+      "wholeAddedUTF8": null
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKProviderFactory.swift",
+      "mode": "100644",
+      "before": {
+        "bytes": 20576,
+        "sha256": "ecc0a654d3666de86aa2a2df29cae15a5f2fbd9ec4ab76b10b148f4e51349d7f",
+        "gitBlob": "394a029b6d470b7cabf59ba7dde4a4df5e788be4"
+      },
+      "after": {
+        "bytes": 20886,
+        "sha256": "8e1363233482a5beaeb869324035ad97aa06915ae3e0f8ce82a286a0e73ac142",
+        "gitBlob": "920cccde9e66496a39e0813486c94c8832988ee1"
+      },
+      "operation": "sequentialUTF8Splices",
+      "splices": [
+        {
+          "offset": 1246,
+          "before": "",
+          "after": "        } else if company == \"LOCAL\" || apiType == \"local-llm\" {\n            kind = .localLLM\n"
+        },
+        {
+          "offset": 2246,
+          "before": "",
+          "after": "        }\n\n        if kind == .localLLM {\n            return HanlinAISDKProviderDescriptor(kind: kind, modelID: configuration.baseModelID, baseURL: configuration.endpoint)\n"
+        },
+        {
+          "offset": 4027,
+          "before": "        case .appleOnDevice:\n",
+          "after": "        case .appleOnDevice, .localLLM:\n"
+        },
+        {
+          "offset": 5249,
+          "before": "        case .appleOnDevice:\n",
+          "after": "        case .appleOnDevice, .localLLM:\n"
+        },
+        {
+          "offset": 8168,
+          "before": "            case .appleOnDevice:\n",
+          "after": "            case .appleOnDevice, .localLLM:\n"
+        },
+        {
+          "offset": 10193,
+          "before": "        case .appleOnDevice, .openAICompatible:\n",
+          "after": "        case .appleOnDevice, .localLLM, .openAICompatible:\n"
+        }
+      ],
+      "wholeAddedUTF8": null
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatRequestBuilder.swift",
+      "mode": "100644",
+      "before": {
+        "bytes": 21847,
+        "sha256": "3d4dca321ec21c8e374ff2a74305405fbb8b97a044187684c1a1825f7416881a",
+        "gitBlob": "08e051d5d438f2e77467e24f3054f438343b7f33"
+      },
+      "after": {
+        "bytes": 22024,
+        "sha256": "3fdb79a52045c9b47f58fcd9989add41a8523aa33f1cbacfba0e9fc7d4e7ec7d",
+        "gitBlob": "e328083ec4100b93d2b74c333bc7402cc598110f"
+      },
+      "operation": "sequentialUTF8Splices",
+      "splices": [
+        {
+          "offset": 2220,
+          "before": "",
+          "after": "        if HanlinAISDKProviderFactory.descriptor(for: configuration).kind == .localLLM {\n            throw HanlinAISDKError.nativeProviderInjectionRequired\n        }\n"
+        },
+        {
+          "offset": 19972,
+          "before": "        case .openAICompatible, .appleOnDevice:\n",
+          "after": "        case .openAICompatible, .appleOnDevice, .localLLM:\n"
+        }
+      ],
+      "wholeAddedUTF8": null
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "path": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinChatPresentation.swift",
+      "mode": "100644",
+      "before": {
+        "bytes": 39989,
+        "sha256": "264bc90f44040551b800b0bf762c5dd11de2af958c64fccce891cea6f1624f29",
+        "gitBlob": "da177e28affc7e352ee1c932bf4dcbab5bb33d41"
+      },
+      "after": {
+        "bytes": 40157,
+        "sha256": "40e72f2f17919a64bbf12d891267a1b976d74d3bbda9bd7b755223e35a7ee6ac",
+        "gitBlob": "c175157592c9559d1d37b0c57e93dd8fac9c6426"
+      },
+      "operation": "sequentialUTF8Splices",
+      "splices": [
+        {
+          "offset": 26211,
+          "before": "",
+          "after": "                var currentSystemPrompt: String?\n"
+        },
+        {
+          "offset": 27502,
+          "before": "",
+          "after": "                    currentSystemPrompt = prepared.systemPrompt\n"
+        },
+        {
+          "offset": 27584,
+          "before": "                let stream = try await agent.stream(messages: history, modelReference: currentModelReference,\n",
+          "after": "                let stream = try await agent.stream(messages: history, systemPrompt: currentSystemPrompt,\n                    modelReference: currentModelReference,\n"
+        }
+      ],
+      "wholeAddedUTF8": null
+    }
+  ],
+  "allForwardAndInverseExact": true
+}

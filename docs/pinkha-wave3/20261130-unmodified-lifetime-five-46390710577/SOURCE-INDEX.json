@@ -1,0 +1,946 @@
+{
+  "schema": "pinkha-unmodified-five-complete-evidence-index-v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "publicationPrefix": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577",
+  "runID": 46390710577,
+  "sourceCommit": "003c212adb384a3211ad338496f73df00cd4de2f",
+  "sourceTree": "fcf54080599fff226fe0523a1688064f94505205",
+  "files": 66,
+  "totalBytes": 5306449,
+  "rows": [
+    {
+      "path": "originals/Package.resolved.after-resolve.original",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/Package.resolved.after-resolve.original",
+      "mode": "100644",
+      "bytes": 1771,
+      "sha256": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d",
+      "gitBlob": "09c0181f5a6df0c2d1b21237c717bfae8f60cca5",
+      "originalArchiveMember": {
+        "path": "Package.resolved.after-resolve.original",
+        "bytes": 1771,
+        "sha256": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d",
+        "crc32": 3698731214
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/Package.resolved.before.original",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/Package.resolved.before.original",
+      "mode": "100644",
+      "bytes": 1771,
+      "sha256": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d",
+      "gitBlob": "09c0181f5a6df0c2d1b21237c717bfae8f60cca5",
+      "originalArchiveMember": {
+        "path": "Package.resolved.before.original",
+        "bytes": 1771,
+        "sha256": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d",
+        "crc32": 3698731214
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/checkout-01-origin.original.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/checkout-01-origin.original.json",
+      "mode": "100644",
+      "bytes": 3749,
+      "sha256": "baac9d6b5a9e38e9788b33bc165a1e79c71325527310326dc3bb43453c985496",
+      "gitBlob": "a2f2b1175b627ca5bc331901e5b549fdef5d4c13",
+      "originalArchiveMember": {
+        "path": "checkout-01-origin.original.json",
+        "bytes": 3749,
+        "sha256": "baac9d6b5a9e38e9788b33bc165a1e79c71325527310326dc3bb43453c985496",
+        "crc32": 930581965
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/checkout-02-origin.original.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/checkout-02-origin.original.json",
+      "mode": "100644",
+      "bytes": 3780,
+      "sha256": "974c1e393c5d8947a8f3d19ba3e6a1514637088e72cea8aa204432eea58332ad",
+      "gitBlob": "8420dbed926852b265acfa6e14e5a6a347be77d9",
+      "originalArchiveMember": {
+        "path": "checkout-02-origin.original.json",
+        "bytes": 3780,
+        "sha256": "974c1e393c5d8947a8f3d19ba3e6a1514637088e72cea8aa204432eea58332ad",
+        "crc32": 3571761078
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/checkout-03-origin.original.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/checkout-03-origin.original.json",
+      "mode": "100644",
+      "bytes": 3907,
+      "sha256": "837b2c9a38b703262ef0d32f3940dd9814b4e072c1b7d29fbead7c46110e18bd",
+      "gitBlob": "97e134b0881f94c97bfe8ea86b8fc13c6e0dd4a4",
+      "originalArchiveMember": {
+        "path": "checkout-03-origin.original.json",
+        "bytes": 3907,
+        "sha256": "837b2c9a38b703262ef0d32f3940dd9814b4e072c1b7d29fbead7c46110e18bd",
+        "crc32": 1095793359
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/checkout-04-origin.original.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/checkout-04-origin.original.json",
+      "mode": "100644",
+      "bytes": 3774,
+      "sha256": "b90fa31d52b33bc1d490589caedcb34cf9ce6c65e07ef7b3acb572ee255ea4c4",
+      "gitBlob": "6fcbddc3c3083d3253de3a50a9477a51bd524e8f",
+      "originalArchiveMember": {
+        "path": "checkout-04-origin.original.json",
+        "bytes": 3774,
+        "sha256": "b90fa31d52b33bc1d490589caedcb34cf9ce6c65e07ef7b3acb572ee255ea4c4",
+        "crc32": 3471574722
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/checkout-05-origin.original.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/checkout-05-origin.original.json",
+      "mode": "100644",
+      "bytes": 3861,
+      "sha256": "d48ee03612eaa3e46bda799f91f54505e8f7f6bceb432b5ad1554e97435336c7",
+      "gitBlob": "f16d7811988dd2381630b29372af33b8d13af1f9",
+      "originalArchiveMember": {
+        "path": "checkout-05-origin.original.json",
+        "bytes": 3861,
+        "sha256": "d48ee03612eaa3e46bda799f91f54505e8f7f6bceb432b5ad1554e97435336c7",
+        "crc32": 908098643
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/checkout-06-origin.original.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/checkout-06-origin.original.json",
+      "mode": "100644",
+      "bytes": 3777,
+      "sha256": "c61dcfe74ff8dfab07f4cfa8d05a4835008407c8be5e7155bf375b61abf61805",
+      "gitBlob": "7565065bfd905fa4818d5ec9a10693b35d955ee8",
+      "originalArchiveMember": {
+        "path": "checkout-06-origin.original.json",
+        "bytes": 3777,
+        "sha256": "c61dcfe74ff8dfab07f4cfa8d05a4835008407c8be5e7155bf375b61abf61805",
+        "crc32": 3685027621
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/compiled-inputs.original.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/compiled-inputs.original.json",
+      "mode": "100644",
+      "bytes": 60,
+      "sha256": "4279d82d9e6e772c066d5e579b207baf88486e9e55b7aab76f9ff11aad576654",
+      "gitBlob": "a7e17895c8c53b1d00434d82fa70037965bacb82",
+      "originalArchiveMember": {
+        "path": "compiled-inputs.original.json",
+        "bytes": 60,
+        "sha256": "4279d82d9e6e772c066d5e579b207baf88486e9e55b7aab76f9ff11aad576654",
+        "crc32": 1190080214
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/diagnostic-checkout-01-clean.command.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/diagnostic-checkout-01-clean.command.json",
+      "mode": "100644",
+      "bytes": 850,
+      "sha256": "b9d550691722ad5315d9323a1e29c404897aab1031aa10fcbdf7339278b368d9",
+      "gitBlob": "77b59fbd7130822431e74aeabe99676a1988af3e",
+      "originalArchiveMember": {
+        "path": "diagnostic-checkout-01-clean.command.json",
+        "bytes": 850,
+        "sha256": "b9d550691722ad5315d9323a1e29c404897aab1031aa10fcbdf7339278b368d9",
+        "crc32": 1799096793
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/diagnostic-checkout-01-clean.log",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/diagnostic-checkout-01-clean.log",
+      "mode": "100644",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "originalArchiveMember": {
+        "path": "diagnostic-checkout-01-clean.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "crc32": 0
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/diagnostic-checkout-01-revision.command.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/diagnostic-checkout-01-revision.command.json",
+      "mode": "100644",
+      "bytes": 773,
+      "sha256": "8cf4f7f66d41250f3224431d458fe8dbb99827f92c955761b1be6f1db694bb33",
+      "gitBlob": "dfdfe730ef22751695c8a56c74b0331c793ba9ae",
+      "originalArchiveMember": {
+        "path": "diagnostic-checkout-01-revision.command.json",
+        "bytes": 773,
+        "sha256": "8cf4f7f66d41250f3224431d458fe8dbb99827f92c955761b1be6f1db694bb33",
+        "crc32": 1660535810
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/diagnostic-checkout-01-revision.log",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/diagnostic-checkout-01-revision.log",
+      "mode": "100644",
+      "bytes": 41,
+      "sha256": "94098fe59679476facf34875e5540582a31c5685612df691eb2e69f715642ba7",
+      "gitBlob": "039d0effd4c0a0296f48d97942a64d182dc0f68a",
+      "originalArchiveMember": {
+        "path": "diagnostic-checkout-01-revision.log",
+        "bytes": 41,
+        "sha256": "94098fe59679476facf34875e5540582a31c5685612df691eb2e69f715642ba7",
+        "crc32": 2422200285
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/diagnostic-checkout-02-clean.command.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/diagnostic-checkout-02-clean.command.json",
+      "mode": "100644",
+      "bytes": 853,
+      "sha256": "1c95930f3375b32869fae1a7abb4432cd8eb8319d32f4d0d4dd15ad6408f796c",
+      "gitBlob": "fc05c00dbdaf824acb79e75fe0c6112e843620bd",
+      "originalArchiveMember": {
+        "path": "diagnostic-checkout-02-clean.command.json",
+        "bytes": 853,
+        "sha256": "1c95930f3375b32869fae1a7abb4432cd8eb8319d32f4d0d4dd15ad6408f796c",
+        "crc32": 4228298394
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/diagnostic-checkout-02-clean.log",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/diagnostic-checkout-02-clean.log",
+      "mode": "100644",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "originalArchiveMember": {
+        "path": "diagnostic-checkout-02-clean.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "crc32": 0
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/diagnostic-checkout-02-revision.command.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/diagnostic-checkout-02-revision.command.json",
+      "mode": "100644",
+      "bytes": 775,
+      "sha256": "58e09ec9917e2b770030ca5ba78d9fb4c29b599eae55745182f3c3d65f98e6c0",
+      "gitBlob": "f95d6bc14ec3606b585d241f762bde848bd4c9fe",
+      "originalArchiveMember": {
+        "path": "diagnostic-checkout-02-revision.command.json",
+        "bytes": 775,
+        "sha256": "58e09ec9917e2b770030ca5ba78d9fb4c29b599eae55745182f3c3d65f98e6c0",
+        "crc32": 1292611701
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/diagnostic-checkout-02-revision.log",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/diagnostic-checkout-02-revision.log",
+      "mode": "100644",
+      "bytes": 41,
+      "sha256": "b83937f7c636d6b112be5835b7bed033720c19a4ced445cd5a123092e789adef",
+      "gitBlob": "e30d7e1a5373dfa7e4249d8908f48b6477c95e45",
+      "originalArchiveMember": {
+        "path": "diagnostic-checkout-02-revision.log",
+        "bytes": 41,
+        "sha256": "b83937f7c636d6b112be5835b7bed033720c19a4ced445cd5a123092e789adef",
+        "crc32": 4243066500
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/diagnostic-checkout-03-clean.command.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/diagnostic-checkout-03-clean.command.json",
+      "mode": "100644",
+      "bytes": 864,
+      "sha256": "b0aa3d4149450a0eb4e4d26c795d6c565a6e5d0a282c30c5e686f90b20cbb288",
+      "gitBlob": "0d5e16ad9443140909e04cf8ed602f63785a630a",
+      "originalArchiveMember": {
+        "path": "diagnostic-checkout-03-clean.command.json",
+        "bytes": 864,
+        "sha256": "b0aa3d4149450a0eb4e4d26c795d6c565a6e5d0a282c30c5e686f90b20cbb288",
+        "crc32": 4090538002
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/diagnostic-checkout-03-clean.log",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/diagnostic-checkout-03-clean.log",
+      "mode": "100644",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "originalArchiveMember": {
+        "path": "diagnostic-checkout-03-clean.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "crc32": 0
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/diagnostic-checkout-03-revision.command.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/diagnostic-checkout-03-revision.command.json",
+      "mode": "100644",
+      "bytes": 786,
+      "sha256": "e024399fabaf2c74117578477100729e33cf7d8a9328807d5c3d2626d61ea70d",
+      "gitBlob": "4009b6fc620ba72e2db79c430f719d0610faa6ed",
+      "originalArchiveMember": {
+        "path": "diagnostic-checkout-03-revision.command.json",
+        "bytes": 786,
+        "sha256": "e024399fabaf2c74117578477100729e33cf7d8a9328807d5c3d2626d61ea70d",
+        "crc32": 2819432845
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/diagnostic-checkout-03-revision.log",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/diagnostic-checkout-03-revision.log",
+      "mode": "100644",
+      "bytes": 41,
+      "sha256": "ba0bc27ce6aab5fb38ab786d41f4111a5cb35e4997395ce9a78ba96b08582970",
+      "gitBlob": "dbde5fabf8517d2eff0fa1a39b67b5b614ee9658",
+      "originalArchiveMember": {
+        "path": "diagnostic-checkout-03-revision.log",
+        "bytes": 41,
+        "sha256": "ba0bc27ce6aab5fb38ab786d41f4111a5cb35e4997395ce9a78ba96b08582970",
+        "crc32": 2656028318
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/diagnostic-checkout-04-clean.command.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/diagnostic-checkout-04-clean.command.json",
+      "mode": "100644",
+      "bytes": 852,
+      "sha256": "d6b0aa5cfe3eddc3ef9519d46155694601cfd65fe5d47b8673a1fd66a51cfa8c",
+      "gitBlob": "7559e6febc65a3cebc6a0317138124d7116cdc5e",
+      "originalArchiveMember": {
+        "path": "diagnostic-checkout-04-clean.command.json",
+        "bytes": 852,
+        "sha256": "d6b0aa5cfe3eddc3ef9519d46155694601cfd65fe5d47b8673a1fd66a51cfa8c",
+        "crc32": 3074886719
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/diagnostic-checkout-04-clean.log",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/diagnostic-checkout-04-clean.log",
+      "mode": "100644",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "originalArchiveMember": {
+        "path": "diagnostic-checkout-04-clean.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "crc32": 0
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/diagnostic-checkout-04-revision.command.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/diagnostic-checkout-04-revision.command.json",
+      "mode": "100644",
+      "bytes": 775,
+      "sha256": "01edaa91fb830f84b57f9cc671f3d42baceaeb28a36cb272d068dbfb532eca66",
+      "gitBlob": "d3e2fbdffc8ecc14003afe47cd3405e367e4bcbe",
+      "originalArchiveMember": {
+        "path": "diagnostic-checkout-04-revision.command.json",
+        "bytes": 775,
+        "sha256": "01edaa91fb830f84b57f9cc671f3d42baceaeb28a36cb272d068dbfb532eca66",
+        "crc32": 2439877356
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/diagnostic-checkout-04-revision.log",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/diagnostic-checkout-04-revision.log",
+      "mode": "100644",
+      "bytes": 41,
+      "sha256": "786842a3aaee62ed5c424ee998390befe9ead041b8dc1d8cd1c7ac63dfbaf8e9",
+      "gitBlob": "827e73db6a068bf94f58cdedeb9c3e4e191269ae",
+      "originalArchiveMember": {
+        "path": "diagnostic-checkout-04-revision.log",
+        "bytes": 41,
+        "sha256": "786842a3aaee62ed5c424ee998390befe9ead041b8dc1d8cd1c7ac63dfbaf8e9",
+        "crc32": 1612942814
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/diagnostic-checkout-05-clean.command.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/diagnostic-checkout-05-clean.command.json",
+      "mode": "100644",
+      "bytes": 860,
+      "sha256": "7afec10da68635b12815633a63066b1054763c1178803b3d496e984ba47b9936",
+      "gitBlob": "4ae3991b11ad138d4b22f61dfef8ca9643d7bd74",
+      "originalArchiveMember": {
+        "path": "diagnostic-checkout-05-clean.command.json",
+        "bytes": 860,
+        "sha256": "7afec10da68635b12815633a63066b1054763c1178803b3d496e984ba47b9936",
+        "crc32": 2669378678
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/diagnostic-checkout-05-clean.log",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/diagnostic-checkout-05-clean.log",
+      "mode": "100644",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "originalArchiveMember": {
+        "path": "diagnostic-checkout-05-clean.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "crc32": 0
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/diagnostic-checkout-05-revision.command.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/diagnostic-checkout-05-revision.command.json",
+      "mode": "100644",
+      "bytes": 782,
+      "sha256": "33b0ba086a73f493d190869d92779e7a905fa135ab8db3ce05b8b79de9356893",
+      "gitBlob": "265ae6cb8129b67618e608400a73613489e79817",
+      "originalArchiveMember": {
+        "path": "diagnostic-checkout-05-revision.command.json",
+        "bytes": 782,
+        "sha256": "33b0ba086a73f493d190869d92779e7a905fa135ab8db3ce05b8b79de9356893",
+        "crc32": 3904433408
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/diagnostic-checkout-05-revision.log",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/diagnostic-checkout-05-revision.log",
+      "mode": "100644",
+      "bytes": 41,
+      "sha256": "e4d48bdff95b926ec32413e4db790336071d2802027f30fd56fc433c4b1da53d",
+      "gitBlob": "4c9e76f54948ef0f54ac30b9f9458bd11fc87ac5",
+      "originalArchiveMember": {
+        "path": "diagnostic-checkout-05-revision.log",
+        "bytes": 41,
+        "sha256": "e4d48bdff95b926ec32413e4db790336071d2802027f30fd56fc433c4b1da53d",
+        "crc32": 939738399
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/diagnostic-checkout-06-clean.command.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/diagnostic-checkout-06-clean.command.json",
+      "mode": "100644",
+      "bytes": 852,
+      "sha256": "965de107e0d379b2716470bea8fde7800c0fc475828fce31952f59159c257d40",
+      "gitBlob": "387642e7973b3645860ec3ea8f9ffdcc5b222594",
+      "originalArchiveMember": {
+        "path": "diagnostic-checkout-06-clean.command.json",
+        "bytes": 852,
+        "sha256": "965de107e0d379b2716470bea8fde7800c0fc475828fce31952f59159c257d40",
+        "crc32": 3484336861
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/diagnostic-checkout-06-clean.log",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/diagnostic-checkout-06-clean.log",
+      "mode": "100644",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "originalArchiveMember": {
+        "path": "diagnostic-checkout-06-clean.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "crc32": 0
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/diagnostic-checkout-06-revision.command.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/diagnostic-checkout-06-revision.command.json",
+      "mode": "100644",
+      "bytes": 775,
+      "sha256": "a49ca25da201e63cd11865c22755e6b15b1c7569866671695aa77f25c6805dff",
+      "gitBlob": "3bc8ae4f46560908863cdc3f0c1a41ae650ba298",
+      "originalArchiveMember": {
+        "path": "diagnostic-checkout-06-revision.command.json",
+        "bytes": 775,
+        "sha256": "a49ca25da201e63cd11865c22755e6b15b1c7569866671695aa77f25c6805dff",
+        "crc32": 3883041134
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/diagnostic-checkout-06-revision.log",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/diagnostic-checkout-06-revision.log",
+      "mode": "100644",
+      "bytes": 41,
+      "sha256": "8e8693c70e5a1d5d0852f235224dffb1430483d7737c5b787bda0ebe3748748d",
+      "gitBlob": "117b25bed72af385a1afe83b8132959103970b0c",
+      "originalArchiveMember": {
+        "path": "diagnostic-checkout-06-revision.log",
+        "bytes": 41,
+        "sha256": "8e8693c70e5a1d5d0852f235224dffb1430483d7737c5b787bda0ebe3748748d",
+        "crc32": 2752289728
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/diagnostic-macos-version.command.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/diagnostic-macos-version.command.json",
+      "mode": "100644",
+      "bytes": 634,
+      "sha256": "0d1f3ca666d0fc588172caeb9fc7529988c8f189033ce008b351b22155b64e36",
+      "gitBlob": "52423a3543827ed1a5751f67798d9c45fad7f00f",
+      "originalArchiveMember": {
+        "path": "diagnostic-macos-version.command.json",
+        "bytes": 634,
+        "sha256": "0d1f3ca666d0fc588172caeb9fc7529988c8f189033ce008b351b22155b64e36",
+        "crc32": 2918215358
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/diagnostic-macos-version.log",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/diagnostic-macos-version.log",
+      "mode": "100644",
+      "bytes": 66,
+      "sha256": "4ef10a0fc370704ea84699cf3851e51488598c5f1ab35cb572eb6b96278a8e5c",
+      "gitBlob": "88752e44750f552adad4172155edd182ed8f4816",
+      "originalArchiveMember": {
+        "path": "diagnostic-macos-version.log",
+        "bytes": 66,
+        "sha256": "4ef10a0fc370704ea84699cf3851e51488598c5f1ab35cb572eb6b96278a8e5c",
+        "crc32": 2894203878
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/diagnostic-original-current-lifetime-five.command.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/diagnostic-original-current-lifetime-five.command.json",
+      "mode": "100644",
+      "bytes": 1380467,
+      "sha256": "c2e0ea313b00b5acd90209b4864a0690ad36fd9f07ab0e8ed16dc37f9b7f5227",
+      "gitBlob": "7abccbe568a4482de0837b38b1207d242d24a4dd",
+      "originalArchiveMember": {
+        "path": "diagnostic-original-current-lifetime-five.command.json",
+        "bytes": 1380467,
+        "sha256": "c2e0ea313b00b5acd90209b4864a0690ad36fd9f07ab0e8ed16dc37f9b7f5227",
+        "crc32": 724405642
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/diagnostic-original-current-lifetime-five.log",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/diagnostic-original-current-lifetime-five.log",
+      "mode": "100644",
+      "bytes": 36502,
+      "sha256": "29496c71622fc64bb5619fc553e3d63765eba99db61fba7e9ecb091741b4ccc7",
+      "gitBlob": "5f1d4a4f53ab0b85bc6f5bdfb65c77243e061f07",
+      "originalArchiveMember": {
+        "path": "diagnostic-original-current-lifetime-five.log",
+        "bytes": 36502,
+        "sha256": "29496c71622fc64bb5619fc553e3d63765eba99db61fba7e9ecb091741b4ccc7",
+        "crc32": 1901998433
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/diagnostic-original-six-pin-resolve.command.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/diagnostic-original-six-pin-resolve.command.json",
+      "mode": "100644",
+      "bytes": 262683,
+      "sha256": "4183004d22896d506618b54feb946ad5335f78e9f939ce9da0abbf6e407d03f6",
+      "gitBlob": "c6d84e1838f8b6fbc5d398bb6d5ae48eff59d0dd",
+      "originalArchiveMember": {
+        "path": "diagnostic-original-six-pin-resolve.command.json",
+        "bytes": 262683,
+        "sha256": "4183004d22896d506618b54feb946ad5335f78e9f939ce9da0abbf6e407d03f6",
+        "crc32": 4066374089
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/diagnostic-original-six-pin-resolve.log",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/diagnostic-original-six-pin-resolve.log",
+      "mode": "100644",
+      "bytes": 5091,
+      "sha256": "81cceef80369c73122cc7de5a534b4ce8ee7d8611369d4e7bbed23672f08e9ac",
+      "gitBlob": "8a4764763f608984eacf31aa466b8b7cc048e6fd",
+      "originalArchiveMember": {
+        "path": "diagnostic-original-six-pin-resolve.log",
+        "bytes": 5091,
+        "sha256": "81cceef80369c73122cc7de5a534b4ce8ee7d8611369d4e7bbed23672f08e9ac",
+        "crc32": 1339182737
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/diagnostic-platform-tree-before.command.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/diagnostic-platform-tree-before.command.json",
+      "mode": "100644",
+      "bytes": 726,
+      "sha256": "62b6458299e9d1ade52ce656d325028fe1faf5cf9134d25d92efea83ce529f7e",
+      "gitBlob": "4dbd6f062c9c66eb66740b7a76a53dc039217dcf",
+      "originalArchiveMember": {
+        "path": "diagnostic-platform-tree-before.command.json",
+        "bytes": 726,
+        "sha256": "62b6458299e9d1ade52ce656d325028fe1faf5cf9134d25d92efea83ce529f7e",
+        "crc32": 623842303
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/diagnostic-platform-tree-before.log",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/diagnostic-platform-tree-before.log",
+      "mode": "100644",
+      "bytes": 57359,
+      "sha256": "0e57dd4e3ff2ef8bf302941303d09f2e8cec7231e05d93b20abbf049eeb13722",
+      "gitBlob": "6081ecdc2d02eb917a372a1d5a4796af61311f84",
+      "originalArchiveMember": {
+        "path": "diagnostic-platform-tree-before.log",
+        "bytes": 57359,
+        "sha256": "0e57dd4e3ff2ef8bf302941303d09f2e8cec7231e05d93b20abbf049eeb13722",
+        "crc32": 336319815
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/diagnostic-source-lineage.command.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/diagnostic-source-lineage.command.json",
+      "mode": "100644",
+      "bytes": 715,
+      "sha256": "ea4b764470650ac8dd6970ea3a025b76c74497184a720ddcfa8093ccf9c84866",
+      "gitBlob": "90fc2e15c11b7fb1bcb84b7ffea51ea4fddef919",
+      "originalArchiveMember": {
+        "path": "diagnostic-source-lineage.command.json",
+        "bytes": 715,
+        "sha256": "ea4b764470650ac8dd6970ea3a025b76c74497184a720ddcfa8093ccf9c84866",
+        "crc32": 1172116729
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/diagnostic-source-lineage.log",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/diagnostic-source-lineage.log",
+      "mode": "100644",
+      "bytes": 246,
+      "sha256": "7f152ad89ea815cb08ffc6ca8c7f98fb3561c788d1a11f6b359f8479979b5ee5",
+      "gitBlob": "b909a75cd577eaa147727a2e88838c00659f0439",
+      "originalArchiveMember": {
+        "path": "diagnostic-source-lineage.log",
+        "bytes": 246,
+        "sha256": "7f152ad89ea815cb08ffc6ca8c7f98fb3561c788d1a11f6b359f8479979b5ee5",
+        "crc32": 2603893577
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/diagnostic-source-scope.command.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/diagnostic-source-scope.command.json",
+      "mode": "100644",
+      "bytes": 734,
+      "sha256": "3118c7ed32fded7624ea1e9e8f883263646c9660845780d2584842dac88d5164",
+      "gitBlob": "280765dd9966388913b1028072e534b89fcc037b",
+      "originalArchiveMember": {
+        "path": "diagnostic-source-scope.command.json",
+        "bytes": 734,
+        "sha256": "3118c7ed32fded7624ea1e9e8f883263646c9660845780d2584842dac88d5164",
+        "crc32": 355831328
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/diagnostic-source-scope.log",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/diagnostic-source-scope.log",
+      "mode": "100644",
+      "bytes": 336,
+      "sha256": "b78c8bf14424ace3ca468502f720f99f24a1f1d59e6ca0fe5ca6a4488356b642",
+      "gitBlob": "6b4d9f5fb3f2986a25a446c270a0138c37efa3de",
+      "originalArchiveMember": {
+        "path": "diagnostic-source-scope.log",
+        "bytes": 336,
+        "sha256": "b78c8bf14424ace3ca468502f720f99f24a1f1d59e6ca0fe5ca6a4488356b642",
+        "crc32": 786381441
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/diagnostic-swift-version.command.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/diagnostic-swift-version.command.json",
+      "mode": "100644",
+      "bytes": 652,
+      "sha256": "8d77681b1f59ca8c9ddf0faec4db26940dd6c760d3ee5db0693262dc03b67467",
+      "gitBlob": "a147ff3df53e974ee3babe32387c1d9d52e65fa6",
+      "originalArchiveMember": {
+        "path": "diagnostic-swift-version.command.json",
+        "bytes": 652,
+        "sha256": "8d77681b1f59ca8c9ddf0faec4db26940dd6c760d3ee5db0693262dc03b67467",
+        "crc32": 1785150132
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/diagnostic-swift-version.log",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/diagnostic-swift-version.log",
+      "mode": "100644",
+      "bytes": 128,
+      "sha256": "448e3f9c46706640fe62ea0140ecfccbb330baba2076b2916c0423af9642ee06",
+      "gitBlob": "079ddd11ea88c5cc3fc55e2d8799a7b5acb507f2",
+      "originalArchiveMember": {
+        "path": "diagnostic-swift-version.log",
+        "bytes": 128,
+        "sha256": "448e3f9c46706640fe62ea0140ecfccbb330baba2076b2916c0423af9642ee06",
+        "crc32": 925403282
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/diagnostic-xcode-version.command.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/diagnostic-xcode-version.command.json",
+      "mode": "100644",
+      "bytes": 645,
+      "sha256": "a572667a8df0daeeafb3b8e92062bad08a5afabb07ff777ad2ceb239f0b6a8ed",
+      "gitBlob": "083c93499c480dfff2002f5dd04e0b671d2ebd6e",
+      "originalArchiveMember": {
+        "path": "diagnostic-xcode-version.command.json",
+        "bytes": 645,
+        "sha256": "a572667a8df0daeeafb3b8e92062bad08a5afabb07ff777ad2ceb239f0b6a8ed",
+        "crc32": 2388948812
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/diagnostic-xcode-version.log",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/diagnostic-xcode-version.log",
+      "mode": "100644",
+      "bytes": 31,
+      "sha256": "67c5b47bcf0e788aecae2f9b3af345813bdf7fe736faefb9666a7f4b2bf27ba7",
+      "gitBlob": "be452d5caed3be6381a461e533eeefc4385442e8",
+      "originalArchiveMember": {
+        "path": "diagnostic-xcode-version.log",
+        "bytes": 31,
+        "sha256": "67c5b47bcf0e788aecae2f9b3af345813bdf7fe736faefb9666a7f4b2bf27ba7",
+        "crc32": 4283013301
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/receipt.original.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/receipt.original.json",
+      "mode": "100644",
+      "bytes": 1883336,
+      "sha256": "d9d6f453e07e54be8a22a1e5421719fce4e450ca1215ea62aba0aca1f090ad60",
+      "gitBlob": "d40c35c6cbd1c1f2ca3ae5feb593cad16eb74b55",
+      "originalArchiveMember": {
+        "path": "receipt.original.json",
+        "bytes": 1883336,
+        "sha256": "d9d6f453e07e54be8a22a1e5421719fce4e450ca1215ea62aba0aca1f090ad60",
+        "crc32": 149151672
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/resolve-descendants.original.jsonl",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/resolve-descendants.original.jsonl",
+      "mode": "100644",
+      "bytes": 176241,
+      "sha256": "94178f646eadec461c6b0cb0badc2b843c1f1cafc4c3b845a4d42ed0a73cae97",
+      "gitBlob": "75c5d36dfcd6249a4b52732023b9dd08034c6610",
+      "originalArchiveMember": {
+        "path": "resolve-descendants.original.jsonl",
+        "bytes": 176241,
+        "sha256": "94178f646eadec461c6b0cb0badc2b843c1f1cafc4c3b845a4d42ed0a73cae97",
+        "crc32": 1566322053
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/six-checkouts.original.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/six-checkouts.original.json",
+      "mode": "100644",
+      "bytes": 8890,
+      "sha256": "8e64fc8548a87174bc6396a6273f9d5372565aaa478dd56c32e9a8fadc40e006",
+      "gitBlob": "bf0437ad85ac9bc7749d5d1a9b16ab29f916754c",
+      "originalArchiveMember": {
+        "path": "six-checkouts.original.json",
+        "bytes": 8890,
+        "sha256": "8e64fc8548a87174bc6396a6273f9d5372565aaa478dd56c32e9a8fadc40e006",
+        "crc32": 891352872
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/source-after-test.original.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/source-after-test.original.json",
+      "mode": "100644",
+      "bytes": 121284,
+      "sha256": "be2ea4935c4a3ff35e4882848504056cd54e18d0cfe97d8385866ccc64f723bc",
+      "gitBlob": "350d6b7cbbbcc9b179bb2477d3b7d317dfcba642",
+      "originalArchiveMember": {
+        "path": "source-after-test.original.json",
+        "bytes": 121284,
+        "sha256": "be2ea4935c4a3ff35e4882848504056cd54e18d0cfe97d8385866ccc64f723bc",
+        "crc32": 1706583923
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/source-before-test.original.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/source-before-test.original.json",
+      "mode": "100644",
+      "bytes": 121284,
+      "sha256": "be2ea4935c4a3ff35e4882848504056cd54e18d0cfe97d8385866ccc64f723bc",
+      "gitBlob": "350d6b7cbbbcc9b179bb2477d3b7d317dfcba642",
+      "originalArchiveMember": {
+        "path": "source-before-test.original.json",
+        "bytes": 121284,
+        "sha256": "be2ea4935c4a3ff35e4882848504056cd54e18d0cfe97d8385866ccc64f723bc",
+        "crc32": 1706583923
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/source-before.original.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/source-before.original.json",
+      "mode": "100644",
+      "bytes": 121284,
+      "sha256": "be2ea4935c4a3ff35e4882848504056cd54e18d0cfe97d8385866ccc64f723bc",
+      "gitBlob": "350d6b7cbbbcc9b179bb2477d3b7d317dfcba642",
+      "originalArchiveMember": {
+        "path": "source-before.original.json",
+        "bytes": 121284,
+        "sha256": "be2ea4935c4a3ff35e4882848504056cd54e18d0cfe97d8385866ccc64f723bc",
+        "crc32": 1706583923
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/source-restored.original.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/source-restored.original.json",
+      "mode": "100644",
+      "bytes": 121284,
+      "sha256": "be2ea4935c4a3ff35e4882848504056cd54e18d0cfe97d8385866ccc64f723bc",
+      "gitBlob": "350d6b7cbbbcc9b179bb2477d3b7d317dfcba642",
+      "originalArchiveMember": {
+        "path": "source-restored.original.json",
+        "bytes": 121284,
+        "sha256": "be2ea4935c4a3ff35e4882848504056cd54e18d0cfe97d8385866ccc64f723bc",
+        "crc32": 1706583923
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "originals/test-descendants.original.jsonl",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/originals/test-descendants.original.jsonl",
+      "mode": "100644",
+      "bytes": 873307,
+      "sha256": "8df9c5465f1227f9cb55976ea30ef1bcb71d19ffd849333ec89b4fbdde0585db",
+      "gitBlob": "0e82cb6196b7fbec224ae6a0caca001b21187796",
+      "originalArchiveMember": {
+        "path": "test-descendants.original.jsonl",
+        "bytes": 873307,
+        "sha256": "8df9c5465f1227f9cb55976ea30ef1bcb71d19ffd849333ec89b4fbdde0585db",
+        "crc32": 1339047208
+      },
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "intake.receipt.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/intake.receipt.json",
+      "mode": "100644",
+      "bytes": 14447,
+      "sha256": "74345fdff1b16426f40bcf0e9da2ec77578b4120a4e7b8bfaacf2193574d2133",
+      "gitBlob": "01dd43682470143d425bfb013f30d12df5927aa4",
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "qualification.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/qualification.json",
+      "mode": "100644",
+      "bytes": 5666,
+      "sha256": "9481da8d48ca8c0b143ee3e0b15d833f5c2aeb48ff63153955ab5bdf62b4537c",
+      "gitBlob": "fa7708011b73d6d92f6a436885f0337a41341a0d",
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "qualification.refusal1.original.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/qualification.refusal1.original.json",
+      "mode": "100644",
+      "bytes": 952,
+      "sha256": "8c67500856d563f704e488a6128e900bbfda33b9a2a8616b364706d0e762e96e",
+      "gitBlob": "704cc2b3d5988c7ea313e7a38b5289882e19cb33",
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "qualification.refusal2.original.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/qualification.refusal2.original.json",
+      "mode": "100644",
+      "bytes": 3027,
+      "sha256": "c29f7c52d48be7995997fda8618fec868846715612a585a0ff9f7455c6789461",
+      "gitBlob": "3ccae545ce670924ffd2bb5504625638caafe321",
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "custody/source-index.original.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/custody/source-index.original.json",
+      "mode": "100644",
+      "bytes": 50254,
+      "sha256": "11e36d4628589d781ea80fd29994ef329f55a823e27856589dc245e2d8608775",
+      "gitBlob": "22675ba8e5eb8e8cc06fa927fd49173fc372fe9b"
+    },
+    {
+      "path": "custody/read_original_chunk.py",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/custody/read_original_chunk.py",
+      "mode": "100644",
+      "bytes": 1520,
+      "sha256": "105ac183c63b00b3131ebcd38a1970cf8cd41aa35eb7074acebca753adbcd235",
+      "gitBlob": "550ebb8538ebe49f9870cdd2c4728f517ed0139b"
+    },
+    {
+      "path": "custody/chunk-observer-refusal.original.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/custody/chunk-observer-refusal.original.json",
+      "mode": "100644",
+      "bytes": 1920,
+      "sha256": "0a9f381bc2c7d4836cbe3120c774f382d5058a9492baa899f5be720cb4d36c27",
+      "gitBlob": "07944f7d8f4c9bfa4e9358f1fd814efc1bfd777f"
+    },
+    {
+      "path": "custody/post-transfer.provider.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/custody/post-transfer.provider.json",
+      "mode": "100644",
+      "bytes": 335,
+      "sha256": "62f4fe9b1cf5a7086175745040c693999bfbbad33f96668e33c0694f23fb3fa0",
+      "gitBlob": "271b882cc6c6c37a9180ee38ef47108c9d22fa65"
+    },
+    {
+      "path": "custody/primary-readback.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-unmodified-lifetime-five-46390710577/custody/primary-readback.json",
+      "mode": "100644",
+      "bytes": 17910,
+      "sha256": "0ffc02810eeee3e303c6a2ff0dd339f81e184d4c88b4cbdf92bb3505734fb9fc",
+      "gitBlob": "079081820d85c11eccf7ddc9fc4a01ce39913d4f"
+    }
+  ],
+  "originalRawTextFiles": 61,
+  "allRaw57MemberBodiesPreserved": true,
+  "sourceAndRuntimeEdits": false
+}

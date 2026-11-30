@@ -1,0 +1,83 @@
+{
+  "schema": "hanlin-original-current-catalog-source-applicability-v1",
+  "status": "PASS_SOURCE_APPLICABILITY_REUSE_EXISTING_PUBLICATION",
+  "readyToExecute": false,
+  "selectedSource": "3bf587fb7f5a418fe1e4cea6f4322034959f0c3a",
+  "catalogBefore": {
+    "git": "b5bb775a5f4e075984d46a191850c89e4ac50b9a",
+    "bytes": 29920,
+    "sha256": "dbe59f99192406be1260e6d17d087f4d49b0f500e1e78814ce151d8e1693f9dc"
+  },
+  "catalogAfter": {
+    "git": "4e35a7eed958b03bbd817208263dbc9f1161eb2d",
+    "bytes": 29918,
+    "sha256": "add212d25fd778de3fa12d9293baa1ea2e0505cd61167bb8e7d9755ade9625d7"
+  },
+  "catalogSourceProvenance": "5fa883b7437fb05fbea843b26322c1a37872fa89",
+  "existingPublication": {
+    "releaseID": 462693878,
+    "tag": "sdk-native-v1-db5c9f8dce3029e29205e29be296211d54a2414960dcbd37900deb5719689eaa",
+    "catalogAssetID": 810021191,
+    "contentSHA256": "db5c9f8dce3029e29205e29be296211d54a2414960dcbd37900deb5719689eaa"
+  },
+  "originalPreparation": {
+    "runID": 46312010544,
+    "sourceCommit": "5fa883b7437fb05fbea843b26322c1a37872fa89",
+    "status": "PASS_CURRENT_SOURCE_PREPARATION",
+    "directCommands": 69,
+    "hostReuseCommands": 15,
+    "totalOwnerCommands": 84,
+    "allKnownGroupsClosed": true,
+    "receipt": {
+      "git": "9a7c112b900b55d5603caaaafae207b095308e9a",
+      "bytes": 256724,
+      "sha256": "36ae74f63c10e23610b81fcbe2fc2f65202154c5b617f082f52146736025d4ac"
+    },
+    "publicationReceipt": {
+      "git": "a2f8e0a84755d52cc5c9e2e549fb96993aa6f2e6",
+      "bytes": 4045,
+      "sha256": "3024df25394bc32965a8e3ef236a6e08bece7a35a5cbe4db3989c53a46fe2f77"
+    },
+    "hostReuseReceipt": {
+      "git": "cd68ac726afe167a5d34ec004b1a828c4fcd9459",
+      "bytes": 62452,
+      "sha256": "0f02391cfb7160cd95adab2b94423f7f7ccf7b6c268a2f8135cb8df1c63d54bb"
+    },
+    "hostProof": {
+      "git": "b446a80a32dc8f23b66905cbd42a487431a03f15",
+      "bytes": 597467,
+      "sha256": "78338b4b751700287b1107e6283c1b27dab00545aef9d3914428fa87b5ca2b9d"
+    }
+  },
+  "sourceQualification": {
+    "nativeInputs": 16,
+    "nativeInputsMatch": 16,
+    "sdkAndHostSelectors": 69,
+    "unchangedSubtreeWitnesses": 64,
+    "unchangedFileWitnesses": 5,
+    "differences": 0,
+    "all20AssetMetadataMatch": true,
+    "originalCatalogContentIdentityRecomputed": "db5c9f8dce3029e29205e29be296211d54a2414960dcbd37900deb5719689eaa"
+  },
+  "remedy": "Root may commit the byte-exact published catalog as the sole docs/native-artifacts.json replacement on the chosen SDK successor. Its sourceCommit stays 5fa; genuine full52 Package.swift and metadata stay exact. The original selected13 installer then downloads/authenticates the selected published archives and runs unchanged source/Node SDK validation. No new native preparation is needed for these unchanged inputs.",
+  "scope": {
+    "sourceApplicability": true,
+    "newNativeBuild": false,
+    "newHostTests": false,
+    "newSelected13Install": false,
+    "newResolver": false,
+    "newApplicationBuild": false,
+    "newRuntimeAcceptance": false
+  },
+  "futureBinding": {
+    "sdkRevision": null,
+    "nativeCatalog": {
+      "git": "4e35a7eed958b03bbd817208263dbc9f1161eb2d",
+      "bytes": 29918,
+      "sha256": "add212d25fd778de3fa12d9293baa1ea2e0505cd61167bb8e7d9755ade9625d7"
+    },
+    "installationRequired": true,
+    "sourceContractStillInactive": true
+  },
+  "originalFailurePreserved": "One GitHub browser-download URL fetch returned connector404; Root recovered the same29,918-byte asset through the original authenticated gh GET. No runtime or native asset replay."
+}

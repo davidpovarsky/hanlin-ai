@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "git",
+    "log",
+    "-2",
+    "--first-parent",
+    "--format=tformat:%H%n%P%n%T",
+    "HEAD"
+  ],
+  "closed": true,
+  "cwd": "/Users/runner/work/hanlin-ai/hanlin-ai",
+  "exitCode": 0,
+  "finishedUnix": 1796030884.627224,
+  "log": "/Users/runner/work/hanlin-ai/hanlin-ai/build/scriptwidget-lifetime-unmodified/diagnostic-source-lineage.log",
+  "original": {
+    "bytes": 246,
+    "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/scriptwidget-lifetime-unmodified/diagnostic-source-lineage.log",
+    "sha256": "7f152ad89ea815cb08ffc6ca8c7f98fb3561c788d1a11f6b359f8479979b5ee5"
+  },
+  "pgid": 4579,
+  "pid": 4579,
+  "signals": [],
+  "startedUnix": 1796030884.0981262,
+  "timeoutSeconds": 30
+}

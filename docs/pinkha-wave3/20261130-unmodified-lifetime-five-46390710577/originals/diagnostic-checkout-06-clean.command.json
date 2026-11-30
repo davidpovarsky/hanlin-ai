@@ -1,0 +1,28 @@
+{
+  "argv": [
+    "git",
+    "-C",
+    "/Users/runner/work/hanlin-ai/hanlin-ai/Packages/HanlinPlatform/.build/checkouts/swift-atomics",
+    "-c",
+    "core.fsmonitor=false",
+    "status",
+    "--porcelain=v1",
+    "-z",
+    "--untracked-files=all"
+  ],
+  "closed": true,
+  "cwd": "/Users/runner/work/hanlin-ai/hanlin-ai",
+  "exitCode": 0,
+  "finishedUnix": 1796030942.391488,
+  "log": "/Users/runner/work/hanlin-ai/hanlin-ai/build/scriptwidget-lifetime-unmodified/diagnostic-checkout-06-clean.log",
+  "original": {
+    "bytes": 0,
+    "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/scriptwidget-lifetime-unmodified/diagnostic-checkout-06-clean.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "pgid": 7024,
+  "pid": 7024,
+  "signals": [],
+  "startedUnix": 1796030941.726104,
+  "timeoutSeconds": 30
+}

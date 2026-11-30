@@ -1,0 +1,109 @@
+{
+  "schema": "pinkha.root.local-adapter-source-review.v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "sourceBase": "2d70eff4f19403ccd81a0ef2e09557392e4e644a",
+  "handoff": "ea61a116562b8f80a7f07edcf0bbe5b94317215e",
+  "index": "cfaa89a6f58328a778ab9cde22cc367dc13fc5d1",
+  "rootWholePrimaryBodies": 24,
+  "rootWholeInverse": {
+    "files": 13,
+    "operations": 47,
+    "paths": [
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "path": "AI_HLY/Downstream/ChatCore/HanlinSystemPromptSections.swift",
+        "splices": 1,
+        "wholeForwardAndInverse": true
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "path": "AI_HLY/Downstream/Compatibility/LocalLLMStreamingAdapter.swift",
+        "splices": 1,
+        "wholeForwardAndInverse": true
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "path": "AI_HLY/Downstream/SDK/HanlinApplicationHostModel.swift",
+        "splices": 16,
+        "wholeForwardAndInverse": true
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "path": "AI_HLY/Services/ChatServices/APIManager.swift",
+        "splices": 4,
+        "wholeForwardAndInverse": true
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "path": "AI_HLYTests/ProviderModelCatalogTests.swift",
+        "splices": 1,
+        "wholeForwardAndInverse": true
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "path": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinAgentSession.swift",
+        "splices": 4,
+        "wholeForwardAndInverse": true
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "path": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/Providers/HanlinLocalTextProvider.swift",
+        "splices": 0,
+        "wholeForwardAndInverse": true
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HanlinLocalTextProviderTests.swift",
+        "splices": 0,
+        "wholeForwardAndInverse": true
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKAgentEngine.swift",
+        "splices": 8,
+        "wholeForwardAndInverse": true
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKModels.swift",
+        "splices": 1,
+        "wholeForwardAndInverse": true
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKProviderFactory.swift",
+        "splices": 6,
+        "wholeForwardAndInverse": true
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatRequestBuilder.swift",
+        "splices": 2,
+        "wholeForwardAndInverse": true
+      },
+      {
+        "repository": "davidpovarsky/anytype-swift",
+        "path": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinChatPresentation.swift",
+        "splices": 3,
+        "wholeForwardAndInverse": true
+      }
+    ]
+  },
+  "sourceDecision": "ADOPT_SOURCE_WITH_RUNTIME_GATES_PENDING",
+  "review": [
+    "Original shared AgentSession and provider factory own the run; local routing injects the genuine existing LocalLLM backend.",
+    "Local provider refuses tools, nontext content and network credential headers; original remote tool paths remain eligible.",
+    "Both captured and independent durable model/provider contexts are revalidated; host lease and local file generation checked before/after suspension and token delivery.",
+    "Cancellation requests stop and keeps original RunControl owned through native producer drain; native original core stop is queued, not asserted to preempt immediately.",
+    "Original APIManager personality/output logic is extracted into common helpers; no second catalog, transcript or dispatch authority.",
+    "Anytype follower passes original preset instructions to existing session.",
+    "Native16 preparationinputs and69 exact source selectors do not intersect these12 paths; generatedPackage/metadata and manifest dependencies unchanged."
+  ],
+  "pending": [
+    "Seven new Swift regression tests NOT_RUN.",
+    "Full Application compilation NOT_RUN.",
+    "Real installedGGUF generation/cancellation NOT_RUN.",
+    "Finite ChatCore provider-kind source census is in progress; compiler exhaustiveness remains pending."
+  ],
+  "previousAcceptanceScope": "Unmodified lifetime5 PASS remains valid for its exact original source/run; changed ChatCore files here are not claimed whole-identical to that384-row scope."
+}

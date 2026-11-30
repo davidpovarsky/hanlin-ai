@@ -1,0 +1,117 @@
+{
+  "schema": "pinkha.root.native-catalog-reuse.v1",
+  "selectedSource": "3bf587fb7f5a418fe1e4cea6f4322034959f0c3a",
+  "actualProducerSource": "5fa883b7437fb05fbea843b26322c1a37872fa89",
+  "all16NativeInputs": [
+    {
+      "path": "RuntimeDependencies.lock.json",
+      "sha256": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d",
+      "proof": "genuine H6 generation source map"
+    },
+    {
+      "path": "Scripts/Expo/babel.config.cjs",
+      "sha256": "62581fd5caf7b97cb36290093b7bbf7103e1c1b1300e0e11a1b3eaaf96c998ba",
+      "proof": "whole exact3bf primary contents"
+    },
+    {
+      "path": "Scripts/Expo/build-original-expo-source.mjs",
+      "sha256": "855a9a79f1c27a2ba2f3796cf784ebb66a4a48df928b2ea8f6ca1ffd9e886c03",
+      "proof": "whole exact3bf primary contents"
+    },
+    {
+      "path": "Scripts/Expo/build-original-widget-runtime.mjs",
+      "sha256": "5928bb12ed2fd2f6b2ecfeb6d8fc309d46e5837c58dcc4272d73af13434eb549",
+      "proof": "whole exact3bf primary contents"
+    },
+    {
+      "path": "Scripts/Expo/dependency-lock.json",
+      "sha256": "c0f45be81e5e16a0877e967b273484cac25eb5de5c7679a5922f14aaf12e65ff",
+      "proof": "whole exact3bf primary contents"
+    },
+    {
+      "path": "Scripts/Expo/package-lock.json",
+      "sha256": "b4f10e5109d8f6c59a0a3f04d07f960b8377c2d90c1332b362821f66cec9f948",
+      "proof": "whole exact3bf primary contents"
+    },
+    {
+      "path": "Scripts/Expo/prepare-ios-dependencies.mjs",
+      "sha256": "97069b0e1ec619d906f4b6d196e38e6527790c3661f798abcca6258dacf18163",
+      "proof": "whole exact3bf primary contents"
+    },
+    {
+      "path": "Scripts/ExpoNativeAPI/dependency-lock.json",
+      "sha256": "eeb81efba1009177fcea2282a4a6a30bcf1fd3ca72a9dc8db066982cf6663baf",
+      "proof": "whole exact3bf primary contents"
+    },
+    {
+      "path": "Scripts/ExpoNativeAPI/multiscene-patch.mjs",
+      "sha256": "cafa8348a764155789169c411eb59555c6c7a2d3ef363b870e36f8d6b52c7cbd",
+      "proof": "whole exact3bf primary contents"
+    },
+    {
+      "path": "Scripts/ExpoNativeAPI/prepare-ios-dependencies.mjs",
+      "sha256": "950a2eb6e8713bdd1a395eee6df1779d91f63864af95c33658efa6d090676f66",
+      "proof": "whole exact3bf primary contents"
+    },
+    {
+      "path": "Scripts/NativeScript/build-metadata-tool.py",
+      "sha256": "f4318f38b1c6a9c56ba54edb0d270a6374178fa5a8e024ebfddb9790f7ae3cf5",
+      "proof": "whole exact3bf primary contents"
+    },
+    {
+      "path": "Scripts/NativeScript/build-step-metadata-generator-wrapper.py",
+      "sha256": "9e45c0aa8d951a6a59afa1eb4dbcad6e524fc1f408d2406d6c8e5a9efcdd7f8c",
+      "proof": "whole exact3bf primary contents"
+    },
+    {
+      "path": "Scripts/NativeScript/dependency-lock.json",
+      "sha256": "8499976a4ea0a069ed654b09b597d8fabede4bbbfb62227451a68707b851e8e5",
+      "proof": "whole exact3bf primary contents"
+    },
+    {
+      "path": "Scripts/NativeScript/package-lock.json",
+      "sha256": "16f569f4bfa6f8806cfe72449866a0dc9a9331f33d2c67170d5292455c48b60b",
+      "proof": "whole exact3bf primary contents"
+    },
+    {
+      "path": "Scripts/NativeScript/prepare-ios-dependencies.mjs",
+      "sha256": "d8b92b178857001d13d32359444a5301b32a1dd7a553341d1f0b7f7fbb27ff75",
+      "proof": "whole exact3bf primary contents"
+    },
+    {
+      "path": "Scripts/Runtime/prepare-runtime-core.sh",
+      "sha256": "c9f656c46db49769b8e5fb34e5ae3b81e07d3e3718e9736d97039aadadbecd25",
+      "proof": "whole exact3bf primary contents"
+    }
+  ],
+  "selectors": {
+    "count": 69,
+    "unchangedSubtrees": 64,
+    "unchangedFiles": 5,
+    "primaryTrees": 18
+  },
+  "release": {
+    "id": 462693878,
+    "tag": "sdk-native-v1-db5c9f8dce3029e29205e29be296211d54a2414960dcbd37900deb5719689eaa",
+    "archives": 20,
+    "totalBytes": 289407168,
+    "metadataSizeDigestJoins": true
+  },
+  "limits": [
+    "Release asset metadata joins do not replace selected13 physical archive verification.",
+    "No new native preparation or install was executed for this source adoption.",
+    "Catalog sourceCommit retains actual producer5fa; it is not rewritten to selected source."
+  ],
+  "sourceAdoption": {
+    "commit": "2d70eff4f19403ccd81a0ef2e09557392e4e644a",
+    "parent": "3bf587fb7f5a418fe1e4cea6f4322034959f0c3a",
+    "tree": "98e5390347fc077a9875701904fdc33bea5687de",
+    "changedPaths": 1,
+    "wholeByteInverse": true,
+    "wholeTreeInverse": "4db44ae65af58694183aef317fe453045dedfea1",
+    "primaryReadback": true,
+    "force": false
+  },
+  "adapterSuccessor": "d07c467bd4f7fc18c81ab1a6ac543f3fc1e36830",
+  "adapterNativeInputIntersection": 0
+}

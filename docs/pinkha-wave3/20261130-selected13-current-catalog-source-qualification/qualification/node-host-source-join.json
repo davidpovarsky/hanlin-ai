@@ -1,0 +1,3665 @@
+{
+  "schema": "hanlin-current-catalog-sdk-source-join-v1",
+  "actualProducerSource": "5fa883b7437fb05fbea843b26322c1a37872fa89",
+  "actualProducerTree": "5a61e90a0f796bdf689f38d9bc2aaa117ab899fd",
+  "selectedSource": "3bf587fb7f5a418fe1e4cea6f4322034959f0c3a",
+  "selectedTree": "4db44ae65af58694183aef317fe453045dedfea1",
+  "selectorAuthority": {
+    "path": "Scripts/MiniApps/stage-sdk.mjs",
+    "git": "d57cd1daf46a984d6f43fe0e3b667252c37e6f24",
+    "bytes": 28751,
+    "sha256": "27f3293d62ec9b6e5981618bf361c56a0ca5d5b74c2c1c11333cc47189d4ebae",
+    "functions": [
+      "sdkInputs",
+      "inputReceipt",
+      "collectSDKSourceInputs"
+    ]
+  },
+  "nativeAuthority": {
+    "path": "Scripts/SDK/native_artifacts.py",
+    "git": "22f7dd65008f82310aff83d623d51065906cb7f5",
+    "bytes": 51056,
+    "sha256": "7077bb4a58244fd9655af78a91b10faf889521a4a30c1584734a7d8c1c809065",
+    "functions": [
+      "verify_source_inputs",
+      "node_sdk_source_files",
+      "validate_node_support",
+      "install"
+    ]
+  },
+  "selection": {
+    "direct": [
+      "Scripts/CI/IntegrationValidation/project_graph.py",
+      "Scripts/ProductSplit/extension_inventory.py",
+      "Scripts/Expo/package.json",
+      "Scripts/Expo/package-lock.json",
+      "Scripts/Expo/dependency-lock.json",
+      "Scripts/Expo/babel.config.cjs",
+      "Scripts/Expo/metro.config.cjs",
+      "Scripts/Expo/prepare-types.mjs",
+      "Scripts/Expo/build-original-widget-runtime.mjs",
+      "Scripts/Expo/sync-original-ui-exports.mjs",
+      "Scripts/NativeScript/package.json",
+      "Scripts/NativeScript/package-lock.json",
+      "Scripts/NativeScript/dependency-lock.json",
+      "Scripts/ExpoNativeAPI/dependency-lock.json",
+      "Tools/SwiftUIBridge/configuration.json",
+      "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPI/HanlinExpoNativeAPIManager.swift",
+      "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPI/HanlinExpoNativeAPIHostVersions.swift",
+      "Packages/HanlinPlatform/Package.swift",
+      "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinIdentifiers.swift",
+      "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinDescriptors.swift",
+      "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinRuntimeProfiles.swift",
+      "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
+      "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinInstallContracts.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinPreparedAssistantToolDeclaration.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+AssistantTools.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift",
+      "AI_HLY/Downstream/Scripting/HanlinScriptCanonicalAdapter.swift",
+      "AI_HLY/Downstream/MCP/ToolIntegration/AssistantToolBridge.swift",
+      "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinScriptAnalyzer.swift",
+      "Packages/HanlinAppExtensionsSDK/Package.swift",
+      "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinScriptingWidgets.swift",
+      "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/ScriptWidgetControls/Original/ScriptWidgetSelectTimerIntent.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinWidgetProgram.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinNativePresentationMetadata.swift",
+      "Packages/HanlinPlatform/Sources/HanlinWidgetCompiler/HanlinWidgetCompiler.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNotificationEvent.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNotificationInvocation.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationDelivery.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetHostAction.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetHostActionIntent.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinLiveActivityHostActionIntent.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptAppIntentBridge.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinExtensionNodeView.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionContracts.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift",
+      "Packages/HanlinAppExtensionsSDK/Sources/HanlinNotificationExtension/HanlinNotificationService.swift",
+      "AI_HLY/Downstream/ScriptingPlatform/HanlinNotificationApplicationDelegate.swift",
+      "docs/widget-engines/UPSTREAM_SOURCE_MANIFEST.json",
+      "docs/miniapp-sdk/source-inventory.json",
+      "docs/miniapp-sdk/extension-reachability.json"
+    ],
+    "recursive": [
+      "Scripts/MiniApps",
+      "Packages/HanlinExpoUI",
+      "Packages/HanlinExpoNativeAPIJS",
+      "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services",
+      "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/window-factory",
+      "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions",
+      "Packages/HanlinAppExtensionsSDK/Sources",
+      "AI_HLY/Downstream/ScriptingPlatform",
+      "Packages/HanlinExpoRuntime/Sources/ExpoWidgets",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift",
+      "docs/miniapp-sdk",
+      "docs/hanlin-nativescript-guide.md",
+      "docs/hanlin-expo-runtime.md"
+    ],
+    "targets": [
+      "Scripts/CI/IntegrationValidation/project_graph.py",
+      "Scripts/ProductSplit/extension_inventory.py",
+      "Scripts/Expo/package.json",
+      "Scripts/Expo/package-lock.json",
+      "Scripts/Expo/dependency-lock.json",
+      "Scripts/Expo/babel.config.cjs",
+      "Scripts/Expo/metro.config.cjs",
+      "Scripts/Expo/prepare-types.mjs",
+      "Scripts/Expo/build-original-widget-runtime.mjs",
+      "Scripts/Expo/sync-original-ui-exports.mjs",
+      "Scripts/NativeScript/package.json",
+      "Scripts/NativeScript/package-lock.json",
+      "Scripts/NativeScript/dependency-lock.json",
+      "Scripts/ExpoNativeAPI/dependency-lock.json",
+      "Tools/SwiftUIBridge/configuration.json",
+      "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPI/HanlinExpoNativeAPIManager.swift",
+      "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPI/HanlinExpoNativeAPIHostVersions.swift",
+      "Packages/HanlinPlatform/Package.swift",
+      "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinIdentifiers.swift",
+      "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinDescriptors.swift",
+      "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinRuntimeProfiles.swift",
+      "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
+      "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinInstallContracts.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinPreparedAssistantToolDeclaration.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+AssistantTools.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift",
+      "AI_HLY/Downstream/Scripting/HanlinScriptCanonicalAdapter.swift",
+      "AI_HLY/Downstream/MCP/ToolIntegration/AssistantToolBridge.swift",
+      "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinScriptAnalyzer.swift",
+      "Packages/HanlinAppExtensionsSDK/Package.swift",
+      "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinScriptingWidgets.swift",
+      "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/ScriptWidgetControls/Original/ScriptWidgetSelectTimerIntent.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinWidgetProgram.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinNativePresentationMetadata.swift",
+      "Packages/HanlinPlatform/Sources/HanlinWidgetCompiler/HanlinWidgetCompiler.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNotificationEvent.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNotificationInvocation.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationDelivery.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetHostAction.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetHostActionIntent.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinLiveActivityHostActionIntent.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptAppIntentBridge.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinExtensionNodeView.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionContracts.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift",
+      "Packages/HanlinAppExtensionsSDK/Sources/HanlinNotificationExtension/HanlinNotificationService.swift",
+      "AI_HLY/Downstream/ScriptingPlatform/HanlinNotificationApplicationDelegate.swift",
+      "docs/widget-engines/UPSTREAM_SOURCE_MANIFEST.json",
+      "docs/miniapp-sdk/source-inventory.json",
+      "docs/miniapp-sdk/extension-reachability.json",
+      "Scripts/MiniApps",
+      "Packages/HanlinExpoUI",
+      "Packages/HanlinExpoNativeAPIJS",
+      "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services",
+      "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/window-factory",
+      "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions",
+      "Packages/HanlinAppExtensionsSDK/Sources",
+      "AI_HLY/Downstream/ScriptingPlatform",
+      "Packages/HanlinExpoRuntime/Sources/ExpoWidgets",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift",
+      "docs/miniapp-sdk",
+      "docs/hanlin-nativescript-guide.md",
+      "docs/hanlin-expo-runtime.md",
+      "Scripts/Runtime/runtime_host_archive.py",
+      "Scripts/MiniApps/stage-sdk.mjs",
+      "AI_HLY/Downstream/RuntimeCore/Node/Host"
+    ]
+  },
+  "comparisons": [
+    {
+      "path": "Scripts/CI/IntegrationValidation/project_graph.py",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Scripts/CI",
+      "tree": "bf0f3957ca66d9aaaa6114b42b75a4fde30457bc",
+      "chain": [
+        {
+          "path": "Scripts",
+          "before": {
+            "path": "Scripts",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "73bd9681a19bf66b397993d17a132c1f29df728c",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/73bd9681a19bf66b397993d17a132c1f29df728c"
+          },
+          "after": {
+            "path": "Scripts",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ac5a1c9791dd1df11329e29a26faa28b44712f91",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ac5a1c9791dd1df11329e29a26faa28b44712f91"
+          }
+        },
+        {
+          "path": "Scripts/CI",
+          "before": {
+            "path": "CI",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "bf0f3957ca66d9aaaa6114b42b75a4fde30457bc",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/bf0f3957ca66d9aaaa6114b42b75a4fde30457bc"
+          },
+          "after": {
+            "path": "CI",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "bf0f3957ca66d9aaaa6114b42b75a4fde30457bc",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/bf0f3957ca66d9aaaa6114b42b75a4fde30457bc"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Scripts/ProductSplit/extension_inventory.py",
+      "status": "UNCHANGED_FILE",
+      "ancestor": "Scripts/ProductSplit/extension_inventory.py",
+      "tree": "c9d999f03373778da87bf19f28df5ca5428f2426",
+      "chain": [
+        {
+          "path": "Scripts",
+          "before": {
+            "path": "Scripts",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "73bd9681a19bf66b397993d17a132c1f29df728c",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/73bd9681a19bf66b397993d17a132c1f29df728c"
+          },
+          "after": {
+            "path": "Scripts",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ac5a1c9791dd1df11329e29a26faa28b44712f91",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ac5a1c9791dd1df11329e29a26faa28b44712f91"
+          }
+        },
+        {
+          "path": "Scripts/ProductSplit",
+          "before": {
+            "path": "ProductSplit",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "389f216fc9995bb802d6571ab2fa809084213dc0",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/389f216fc9995bb802d6571ab2fa809084213dc0"
+          },
+          "after": {
+            "path": "ProductSplit",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d1eb37bc06ffa9bb96ecc4c70c82536efb87edeb",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/d1eb37bc06ffa9bb96ecc4c70c82536efb87edeb"
+          }
+        },
+        {
+          "path": "Scripts/ProductSplit/extension_inventory.py",
+          "before": {
+            "path": "extension_inventory.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c9d999f03373778da87bf19f28df5ca5428f2426",
+            "size": 4263,
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/c9d999f03373778da87bf19f28df5ca5428f2426"
+          },
+          "after": {
+            "path": "extension_inventory.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c9d999f03373778da87bf19f28df5ca5428f2426",
+            "size": 4263,
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/c9d999f03373778da87bf19f28df5ca5428f2426"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Scripts/Expo/package.json",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Scripts/Expo",
+      "tree": "8ca2fde0c6bd08ddafb7c25508258d75e8479da1",
+      "chain": [
+        {
+          "path": "Scripts",
+          "before": {
+            "path": "Scripts",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "73bd9681a19bf66b397993d17a132c1f29df728c",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/73bd9681a19bf66b397993d17a132c1f29df728c"
+          },
+          "after": {
+            "path": "Scripts",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ac5a1c9791dd1df11329e29a26faa28b44712f91",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ac5a1c9791dd1df11329e29a26faa28b44712f91"
+          }
+        },
+        {
+          "path": "Scripts/Expo",
+          "before": {
+            "path": "Expo",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8ca2fde0c6bd08ddafb7c25508258d75e8479da1",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8ca2fde0c6bd08ddafb7c25508258d75e8479da1"
+          },
+          "after": {
+            "path": "Expo",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8ca2fde0c6bd08ddafb7c25508258d75e8479da1",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8ca2fde0c6bd08ddafb7c25508258d75e8479da1"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Scripts/Expo/package-lock.json",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Scripts/Expo",
+      "tree": "8ca2fde0c6bd08ddafb7c25508258d75e8479da1",
+      "chain": [
+        {
+          "path": "Scripts",
+          "before": {
+            "path": "Scripts",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "73bd9681a19bf66b397993d17a132c1f29df728c",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/73bd9681a19bf66b397993d17a132c1f29df728c"
+          },
+          "after": {
+            "path": "Scripts",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ac5a1c9791dd1df11329e29a26faa28b44712f91",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ac5a1c9791dd1df11329e29a26faa28b44712f91"
+          }
+        },
+        {
+          "path": "Scripts/Expo",
+          "before": {
+            "path": "Expo",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8ca2fde0c6bd08ddafb7c25508258d75e8479da1",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8ca2fde0c6bd08ddafb7c25508258d75e8479da1"
+          },
+          "after": {
+            "path": "Expo",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8ca2fde0c6bd08ddafb7c25508258d75e8479da1",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8ca2fde0c6bd08ddafb7c25508258d75e8479da1"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Scripts/Expo/dependency-lock.json",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Scripts/Expo",
+      "tree": "8ca2fde0c6bd08ddafb7c25508258d75e8479da1",
+      "chain": [
+        {
+          "path": "Scripts",
+          "before": {
+            "path": "Scripts",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "73bd9681a19bf66b397993d17a132c1f29df728c",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/73bd9681a19bf66b397993d17a132c1f29df728c"
+          },
+          "after": {
+            "path": "Scripts",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ac5a1c9791dd1df11329e29a26faa28b44712f91",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ac5a1c9791dd1df11329e29a26faa28b44712f91"
+          }
+        },
+        {
+          "path": "Scripts/Expo",
+          "before": {
+            "path": "Expo",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8ca2fde0c6bd08ddafb7c25508258d75e8479da1",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8ca2fde0c6bd08ddafb7c25508258d75e8479da1"
+          },
+          "after": {
+            "path": "Expo",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8ca2fde0c6bd08ddafb7c25508258d75e8479da1",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8ca2fde0c6bd08ddafb7c25508258d75e8479da1"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Scripts/Expo/babel.config.cjs",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Scripts/Expo",
+      "tree": "8ca2fde0c6bd08ddafb7c25508258d75e8479da1",
+      "chain": [
+        {
+          "path": "Scripts",
+          "before": {
+            "path": "Scripts",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "73bd9681a19bf66b397993d17a132c1f29df728c",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/73bd9681a19bf66b397993d17a132c1f29df728c"
+          },
+          "after": {
+            "path": "Scripts",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ac5a1c9791dd1df11329e29a26faa28b44712f91",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ac5a1c9791dd1df11329e29a26faa28b44712f91"
+          }
+        },
+        {
+          "path": "Scripts/Expo",
+          "before": {
+            "path": "Expo",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8ca2fde0c6bd08ddafb7c25508258d75e8479da1",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8ca2fde0c6bd08ddafb7c25508258d75e8479da1"
+          },
+          "after": {
+            "path": "Expo",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8ca2fde0c6bd08ddafb7c25508258d75e8479da1",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8ca2fde0c6bd08ddafb7c25508258d75e8479da1"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Scripts/Expo/metro.config.cjs",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Scripts/Expo",
+      "tree": "8ca2fde0c6bd08ddafb7c25508258d75e8479da1",
+      "chain": [
+        {
+          "path": "Scripts",
+          "before": {
+            "path": "Scripts",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "73bd9681a19bf66b397993d17a132c1f29df728c",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/73bd9681a19bf66b397993d17a132c1f29df728c"
+          },
+          "after": {
+            "path": "Scripts",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ac5a1c9791dd1df11329e29a26faa28b44712f91",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ac5a1c9791dd1df11329e29a26faa28b44712f91"
+          }
+        },
+        {
+          "path": "Scripts/Expo",
+          "before": {
+            "path": "Expo",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8ca2fde0c6bd08ddafb7c25508258d75e8479da1",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8ca2fde0c6bd08ddafb7c25508258d75e8479da1"
+          },
+          "after": {
+            "path": "Expo",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8ca2fde0c6bd08ddafb7c25508258d75e8479da1",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8ca2fde0c6bd08ddafb7c25508258d75e8479da1"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Scripts/Expo/prepare-types.mjs",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Scripts/Expo",
+      "tree": "8ca2fde0c6bd08ddafb7c25508258d75e8479da1",
+      "chain": [
+        {
+          "path": "Scripts",
+          "before": {
+            "path": "Scripts",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "73bd9681a19bf66b397993d17a132c1f29df728c",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/73bd9681a19bf66b397993d17a132c1f29df728c"
+          },
+          "after": {
+            "path": "Scripts",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ac5a1c9791dd1df11329e29a26faa28b44712f91",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ac5a1c9791dd1df11329e29a26faa28b44712f91"
+          }
+        },
+        {
+          "path": "Scripts/Expo",
+          "before": {
+            "path": "Expo",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8ca2fde0c6bd08ddafb7c25508258d75e8479da1",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8ca2fde0c6bd08ddafb7c25508258d75e8479da1"
+          },
+          "after": {
+            "path": "Expo",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8ca2fde0c6bd08ddafb7c25508258d75e8479da1",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8ca2fde0c6bd08ddafb7c25508258d75e8479da1"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Scripts/Expo/build-original-widget-runtime.mjs",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Scripts/Expo",
+      "tree": "8ca2fde0c6bd08ddafb7c25508258d75e8479da1",
+      "chain": [
+        {
+          "path": "Scripts",
+          "before": {
+            "path": "Scripts",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "73bd9681a19bf66b397993d17a132c1f29df728c",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/73bd9681a19bf66b397993d17a132c1f29df728c"
+          },
+          "after": {
+            "path": "Scripts",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ac5a1c9791dd1df11329e29a26faa28b44712f91",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ac5a1c9791dd1df11329e29a26faa28b44712f91"
+          }
+        },
+        {
+          "path": "Scripts/Expo",
+          "before": {
+            "path": "Expo",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8ca2fde0c6bd08ddafb7c25508258d75e8479da1",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8ca2fde0c6bd08ddafb7c25508258d75e8479da1"
+          },
+          "after": {
+            "path": "Expo",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8ca2fde0c6bd08ddafb7c25508258d75e8479da1",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8ca2fde0c6bd08ddafb7c25508258d75e8479da1"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Scripts/Expo/sync-original-ui-exports.mjs",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Scripts/Expo",
+      "tree": "8ca2fde0c6bd08ddafb7c25508258d75e8479da1",
+      "chain": [
+        {
+          "path": "Scripts",
+          "before": {
+            "path": "Scripts",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "73bd9681a19bf66b397993d17a132c1f29df728c",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/73bd9681a19bf66b397993d17a132c1f29df728c"
+          },
+          "after": {
+            "path": "Scripts",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ac5a1c9791dd1df11329e29a26faa28b44712f91",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ac5a1c9791dd1df11329e29a26faa28b44712f91"
+          }
+        },
+        {
+          "path": "Scripts/Expo",
+          "before": {
+            "path": "Expo",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8ca2fde0c6bd08ddafb7c25508258d75e8479da1",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8ca2fde0c6bd08ddafb7c25508258d75e8479da1"
+          },
+          "after": {
+            "path": "Expo",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8ca2fde0c6bd08ddafb7c25508258d75e8479da1",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8ca2fde0c6bd08ddafb7c25508258d75e8479da1"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Scripts/NativeScript/package.json",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Scripts/NativeScript",
+      "tree": "dcf6959408bc34cdb69406d5d43f9ba5fd41b40d",
+      "chain": [
+        {
+          "path": "Scripts",
+          "before": {
+            "path": "Scripts",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "73bd9681a19bf66b397993d17a132c1f29df728c",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/73bd9681a19bf66b397993d17a132c1f29df728c"
+          },
+          "after": {
+            "path": "Scripts",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ac5a1c9791dd1df11329e29a26faa28b44712f91",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ac5a1c9791dd1df11329e29a26faa28b44712f91"
+          }
+        },
+        {
+          "path": "Scripts/NativeScript",
+          "before": {
+            "path": "NativeScript",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "dcf6959408bc34cdb69406d5d43f9ba5fd41b40d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/dcf6959408bc34cdb69406d5d43f9ba5fd41b40d"
+          },
+          "after": {
+            "path": "NativeScript",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "dcf6959408bc34cdb69406d5d43f9ba5fd41b40d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/dcf6959408bc34cdb69406d5d43f9ba5fd41b40d"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Scripts/NativeScript/package-lock.json",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Scripts/NativeScript",
+      "tree": "dcf6959408bc34cdb69406d5d43f9ba5fd41b40d",
+      "chain": [
+        {
+          "path": "Scripts",
+          "before": {
+            "path": "Scripts",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "73bd9681a19bf66b397993d17a132c1f29df728c",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/73bd9681a19bf66b397993d17a132c1f29df728c"
+          },
+          "after": {
+            "path": "Scripts",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ac5a1c9791dd1df11329e29a26faa28b44712f91",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ac5a1c9791dd1df11329e29a26faa28b44712f91"
+          }
+        },
+        {
+          "path": "Scripts/NativeScript",
+          "before": {
+            "path": "NativeScript",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "dcf6959408bc34cdb69406d5d43f9ba5fd41b40d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/dcf6959408bc34cdb69406d5d43f9ba5fd41b40d"
+          },
+          "after": {
+            "path": "NativeScript",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "dcf6959408bc34cdb69406d5d43f9ba5fd41b40d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/dcf6959408bc34cdb69406d5d43f9ba5fd41b40d"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Scripts/NativeScript/dependency-lock.json",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Scripts/NativeScript",
+      "tree": "dcf6959408bc34cdb69406d5d43f9ba5fd41b40d",
+      "chain": [
+        {
+          "path": "Scripts",
+          "before": {
+            "path": "Scripts",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "73bd9681a19bf66b397993d17a132c1f29df728c",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/73bd9681a19bf66b397993d17a132c1f29df728c"
+          },
+          "after": {
+            "path": "Scripts",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ac5a1c9791dd1df11329e29a26faa28b44712f91",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ac5a1c9791dd1df11329e29a26faa28b44712f91"
+          }
+        },
+        {
+          "path": "Scripts/NativeScript",
+          "before": {
+            "path": "NativeScript",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "dcf6959408bc34cdb69406d5d43f9ba5fd41b40d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/dcf6959408bc34cdb69406d5d43f9ba5fd41b40d"
+          },
+          "after": {
+            "path": "NativeScript",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "dcf6959408bc34cdb69406d5d43f9ba5fd41b40d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/dcf6959408bc34cdb69406d5d43f9ba5fd41b40d"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Scripts/ExpoNativeAPI/dependency-lock.json",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Scripts/ExpoNativeAPI",
+      "tree": "fb0d10d8f25c6cb6e75a8c477151b578dad7bc15",
+      "chain": [
+        {
+          "path": "Scripts",
+          "before": {
+            "path": "Scripts",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "73bd9681a19bf66b397993d17a132c1f29df728c",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/73bd9681a19bf66b397993d17a132c1f29df728c"
+          },
+          "after": {
+            "path": "Scripts",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ac5a1c9791dd1df11329e29a26faa28b44712f91",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ac5a1c9791dd1df11329e29a26faa28b44712f91"
+          }
+        },
+        {
+          "path": "Scripts/ExpoNativeAPI",
+          "before": {
+            "path": "ExpoNativeAPI",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "fb0d10d8f25c6cb6e75a8c477151b578dad7bc15",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/fb0d10d8f25c6cb6e75a8c477151b578dad7bc15"
+          },
+          "after": {
+            "path": "ExpoNativeAPI",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "fb0d10d8f25c6cb6e75a8c477151b578dad7bc15",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/fb0d10d8f25c6cb6e75a8c477151b578dad7bc15"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Tools/SwiftUIBridge/configuration.json",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Tools",
+      "tree": "bffb097717997f089404b62278760d2cc30b079f",
+      "chain": [
+        {
+          "path": "Tools",
+          "before": {
+            "path": "Tools",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "bffb097717997f089404b62278760d2cc30b079f",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/bffb097717997f089404b62278760d2cc30b079f"
+          },
+          "after": {
+            "path": "Tools",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "bffb097717997f089404b62278760d2cc30b079f",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/bffb097717997f089404b62278760d2cc30b079f"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPI/HanlinExpoNativeAPIManager.swift",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Packages/HanlinExpoNativeAPI",
+      "tree": "1d5c566f226d4514f079da90c39020a59d1adec3",
+      "chain": [
+        {
+          "path": "Packages",
+          "before": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c9b0cefaf5eae1303eda52493d141fc2661319c9",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/c9b0cefaf5eae1303eda52493d141fc2661319c9"
+          },
+          "after": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0715934fccf4a573f018733e9996effa579a230d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/0715934fccf4a573f018733e9996effa579a230d"
+          }
+        },
+        {
+          "path": "Packages/HanlinExpoNativeAPI",
+          "before": {
+            "path": "HanlinExpoNativeAPI",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "1d5c566f226d4514f079da90c39020a59d1adec3",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/1d5c566f226d4514f079da90c39020a59d1adec3"
+          },
+          "after": {
+            "path": "HanlinExpoNativeAPI",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "1d5c566f226d4514f079da90c39020a59d1adec3",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/1d5c566f226d4514f079da90c39020a59d1adec3"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPI/HanlinExpoNativeAPIHostVersions.swift",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Packages/HanlinExpoNativeAPI",
+      "tree": "1d5c566f226d4514f079da90c39020a59d1adec3",
+      "chain": [
+        {
+          "path": "Packages",
+          "before": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c9b0cefaf5eae1303eda52493d141fc2661319c9",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/c9b0cefaf5eae1303eda52493d141fc2661319c9"
+          },
+          "after": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0715934fccf4a573f018733e9996effa579a230d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/0715934fccf4a573f018733e9996effa579a230d"
+          }
+        },
+        {
+          "path": "Packages/HanlinExpoNativeAPI",
+          "before": {
+            "path": "HanlinExpoNativeAPI",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "1d5c566f226d4514f079da90c39020a59d1adec3",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/1d5c566f226d4514f079da90c39020a59d1adec3"
+          },
+          "after": {
+            "path": "HanlinExpoNativeAPI",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "1d5c566f226d4514f079da90c39020a59d1adec3",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/1d5c566f226d4514f079da90c39020a59d1adec3"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPlatform/Package.swift",
+      "status": "UNCHANGED_FILE",
+      "ancestor": "Packages/HanlinPlatform/Package.swift",
+      "tree": "2d4e529c825939fbc302539852da52cdf7cbbaf9",
+      "chain": [
+        {
+          "path": "Packages",
+          "before": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c9b0cefaf5eae1303eda52493d141fc2661319c9",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/c9b0cefaf5eae1303eda52493d141fc2661319c9"
+          },
+          "after": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0715934fccf4a573f018733e9996effa579a230d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/0715934fccf4a573f018733e9996effa579a230d"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform",
+          "before": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8dc3eb686caa63985ab7eb1d14a19ce68a814b29",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8dc3eb686caa63985ab7eb1d14a19ce68a814b29"
+          },
+          "after": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ac30cfd132945b0661a9cfd6aafc64a80b367317",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ac30cfd132945b0661a9cfd6aafc64a80b367317"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform/Package.swift",
+          "before": {
+            "path": "Package.swift",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2d4e529c825939fbc302539852da52cdf7cbbaf9",
+            "size": 10823,
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/2d4e529c825939fbc302539852da52cdf7cbbaf9"
+          },
+          "after": {
+            "path": "Package.swift",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2d4e529c825939fbc302539852da52cdf7cbbaf9",
+            "size": 10823,
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/2d4e529c825939fbc302539852da52cdf7cbbaf9"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinIdentifiers.swift",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Packages/HanlinPlatform/Sources",
+      "tree": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+      "chain": [
+        {
+          "path": "Packages",
+          "before": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c9b0cefaf5eae1303eda52493d141fc2661319c9",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/c9b0cefaf5eae1303eda52493d141fc2661319c9"
+          },
+          "after": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0715934fccf4a573f018733e9996effa579a230d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/0715934fccf4a573f018733e9996effa579a230d"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform",
+          "before": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8dc3eb686caa63985ab7eb1d14a19ce68a814b29",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8dc3eb686caa63985ab7eb1d14a19ce68a814b29"
+          },
+          "after": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ac30cfd132945b0661a9cfd6aafc64a80b367317",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ac30cfd132945b0661a9cfd6aafc64a80b367317"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources",
+          "before": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          },
+          "after": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinDescriptors.swift",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Packages/HanlinPlatform/Sources",
+      "tree": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+      "chain": [
+        {
+          "path": "Packages",
+          "before": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c9b0cefaf5eae1303eda52493d141fc2661319c9",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/c9b0cefaf5eae1303eda52493d141fc2661319c9"
+          },
+          "after": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0715934fccf4a573f018733e9996effa579a230d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/0715934fccf4a573f018733e9996effa579a230d"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform",
+          "before": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8dc3eb686caa63985ab7eb1d14a19ce68a814b29",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8dc3eb686caa63985ab7eb1d14a19ce68a814b29"
+          },
+          "after": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ac30cfd132945b0661a9cfd6aafc64a80b367317",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ac30cfd132945b0661a9cfd6aafc64a80b367317"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources",
+          "before": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          },
+          "after": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinRuntimeProfiles.swift",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Packages/HanlinPlatform/Sources",
+      "tree": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+      "chain": [
+        {
+          "path": "Packages",
+          "before": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c9b0cefaf5eae1303eda52493d141fc2661319c9",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/c9b0cefaf5eae1303eda52493d141fc2661319c9"
+          },
+          "after": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0715934fccf4a573f018733e9996effa579a230d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/0715934fccf4a573f018733e9996effa579a230d"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform",
+          "before": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8dc3eb686caa63985ab7eb1d14a19ce68a814b29",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8dc3eb686caa63985ab7eb1d14a19ce68a814b29"
+          },
+          "after": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ac30cfd132945b0661a9cfd6aafc64a80b367317",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ac30cfd132945b0661a9cfd6aafc64a80b367317"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources",
+          "before": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          },
+          "after": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Packages/HanlinPlatform/Sources",
+      "tree": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+      "chain": [
+        {
+          "path": "Packages",
+          "before": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c9b0cefaf5eae1303eda52493d141fc2661319c9",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/c9b0cefaf5eae1303eda52493d141fc2661319c9"
+          },
+          "after": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0715934fccf4a573f018733e9996effa579a230d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/0715934fccf4a573f018733e9996effa579a230d"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform",
+          "before": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8dc3eb686caa63985ab7eb1d14a19ce68a814b29",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8dc3eb686caa63985ab7eb1d14a19ce68a814b29"
+          },
+          "after": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ac30cfd132945b0661a9cfd6aafc64a80b367317",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ac30cfd132945b0661a9cfd6aafc64a80b367317"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources",
+          "before": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          },
+          "after": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinInstallContracts.swift",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Packages/HanlinPlatform/Sources",
+      "tree": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+      "chain": [
+        {
+          "path": "Packages",
+          "before": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c9b0cefaf5eae1303eda52493d141fc2661319c9",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/c9b0cefaf5eae1303eda52493d141fc2661319c9"
+          },
+          "after": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0715934fccf4a573f018733e9996effa579a230d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/0715934fccf4a573f018733e9996effa579a230d"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform",
+          "before": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8dc3eb686caa63985ab7eb1d14a19ce68a814b29",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8dc3eb686caa63985ab7eb1d14a19ce68a814b29"
+          },
+          "after": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ac30cfd132945b0661a9cfd6aafc64a80b367317",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ac30cfd132945b0661a9cfd6aafc64a80b367317"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources",
+          "before": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          },
+          "after": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinPreparedAssistantToolDeclaration.swift",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Packages/HanlinPlatform/Sources",
+      "tree": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+      "chain": [
+        {
+          "path": "Packages",
+          "before": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c9b0cefaf5eae1303eda52493d141fc2661319c9",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/c9b0cefaf5eae1303eda52493d141fc2661319c9"
+          },
+          "after": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0715934fccf4a573f018733e9996effa579a230d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/0715934fccf4a573f018733e9996effa579a230d"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform",
+          "before": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8dc3eb686caa63985ab7eb1d14a19ce68a814b29",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8dc3eb686caa63985ab7eb1d14a19ce68a814b29"
+          },
+          "after": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ac30cfd132945b0661a9cfd6aafc64a80b367317",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ac30cfd132945b0661a9cfd6aafc64a80b367317"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources",
+          "before": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          },
+          "after": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+AssistantTools.swift",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Packages/HanlinPlatform/Sources",
+      "tree": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+      "chain": [
+        {
+          "path": "Packages",
+          "before": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c9b0cefaf5eae1303eda52493d141fc2661319c9",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/c9b0cefaf5eae1303eda52493d141fc2661319c9"
+          },
+          "after": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0715934fccf4a573f018733e9996effa579a230d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/0715934fccf4a573f018733e9996effa579a230d"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform",
+          "before": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8dc3eb686caa63985ab7eb1d14a19ce68a814b29",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8dc3eb686caa63985ab7eb1d14a19ce68a814b29"
+          },
+          "after": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ac30cfd132945b0661a9cfd6aafc64a80b367317",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ac30cfd132945b0661a9cfd6aafc64a80b367317"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources",
+          "before": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          },
+          "after": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Packages/HanlinPlatform/Sources",
+      "tree": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+      "chain": [
+        {
+          "path": "Packages",
+          "before": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c9b0cefaf5eae1303eda52493d141fc2661319c9",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/c9b0cefaf5eae1303eda52493d141fc2661319c9"
+          },
+          "after": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0715934fccf4a573f018733e9996effa579a230d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/0715934fccf4a573f018733e9996effa579a230d"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform",
+          "before": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8dc3eb686caa63985ab7eb1d14a19ce68a814b29",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8dc3eb686caa63985ab7eb1d14a19ce68a814b29"
+          },
+          "after": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ac30cfd132945b0661a9cfd6aafc64a80b367317",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ac30cfd132945b0661a9cfd6aafc64a80b367317"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources",
+          "before": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          },
+          "after": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          }
+        }
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/Scripting/HanlinScriptCanonicalAdapter.swift",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "AI_HLY/Downstream/Scripting",
+      "tree": "18c23a9a32d3a7a9c9aafee28a8f0ecb6990dfcc",
+      "chain": [
+        {
+          "path": "AI_HLY",
+          "before": {
+            "path": "AI_HLY",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ec4c90e67ef745a89df13bbb80ee0c58c541b247",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ec4c90e67ef745a89df13bbb80ee0c58c541b247"
+          },
+          "after": {
+            "path": "AI_HLY",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "82a41d47a79117bf12c749a71a3d19f255d6dcbc",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/82a41d47a79117bf12c749a71a3d19f255d6dcbc"
+          }
+        },
+        {
+          "path": "AI_HLY/Downstream",
+          "before": {
+            "path": "Downstream",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "5d40e98c83add1df9ddd81d06a2fcb148b993b51",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/5d40e98c83add1df9ddd81d06a2fcb148b993b51"
+          },
+          "after": {
+            "path": "Downstream",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "41011c8782c3bc4827848001878ee5d02c3bd5d1",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/41011c8782c3bc4827848001878ee5d02c3bd5d1"
+          }
+        },
+        {
+          "path": "AI_HLY/Downstream/Scripting",
+          "before": {
+            "path": "Scripting",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "18c23a9a32d3a7a9c9aafee28a8f0ecb6990dfcc",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/18c23a9a32d3a7a9c9aafee28a8f0ecb6990dfcc"
+          },
+          "after": {
+            "path": "Scripting",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "18c23a9a32d3a7a9c9aafee28a8f0ecb6990dfcc",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/18c23a9a32d3a7a9c9aafee28a8f0ecb6990dfcc"
+          }
+        }
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/MCP/ToolIntegration/AssistantToolBridge.swift",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "AI_HLY/Downstream/MCP",
+      "tree": "d1db2ae71e810a718345e94488ea598f4df0d0e5",
+      "chain": [
+        {
+          "path": "AI_HLY",
+          "before": {
+            "path": "AI_HLY",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ec4c90e67ef745a89df13bbb80ee0c58c541b247",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ec4c90e67ef745a89df13bbb80ee0c58c541b247"
+          },
+          "after": {
+            "path": "AI_HLY",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "82a41d47a79117bf12c749a71a3d19f255d6dcbc",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/82a41d47a79117bf12c749a71a3d19f255d6dcbc"
+          }
+        },
+        {
+          "path": "AI_HLY/Downstream",
+          "before": {
+            "path": "Downstream",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "5d40e98c83add1df9ddd81d06a2fcb148b993b51",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/5d40e98c83add1df9ddd81d06a2fcb148b993b51"
+          },
+          "after": {
+            "path": "Downstream",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "41011c8782c3bc4827848001878ee5d02c3bd5d1",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/41011c8782c3bc4827848001878ee5d02c3bd5d1"
+          }
+        },
+        {
+          "path": "AI_HLY/Downstream/MCP",
+          "before": {
+            "path": "MCP",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d1db2ae71e810a718345e94488ea598f4df0d0e5",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/d1db2ae71e810a718345e94488ea598f4df0d0e5"
+          },
+          "after": {
+            "path": "MCP",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d1db2ae71e810a718345e94488ea598f4df0d0e5",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/d1db2ae71e810a718345e94488ea598f4df0d0e5"
+          }
+        }
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "AI_HLY/Downstream/ScriptingPlatform",
+      "tree": "8432e2e79418aaa9a0556e1589c29257eebf4b20",
+      "chain": [
+        {
+          "path": "AI_HLY",
+          "before": {
+            "path": "AI_HLY",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ec4c90e67ef745a89df13bbb80ee0c58c541b247",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ec4c90e67ef745a89df13bbb80ee0c58c541b247"
+          },
+          "after": {
+            "path": "AI_HLY",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "82a41d47a79117bf12c749a71a3d19f255d6dcbc",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/82a41d47a79117bf12c749a71a3d19f255d6dcbc"
+          }
+        },
+        {
+          "path": "AI_HLY/Downstream",
+          "before": {
+            "path": "Downstream",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "5d40e98c83add1df9ddd81d06a2fcb148b993b51",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/5d40e98c83add1df9ddd81d06a2fcb148b993b51"
+          },
+          "after": {
+            "path": "Downstream",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "41011c8782c3bc4827848001878ee5d02c3bd5d1",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/41011c8782c3bc4827848001878ee5d02c3bd5d1"
+          }
+        },
+        {
+          "path": "AI_HLY/Downstream/ScriptingPlatform",
+          "before": {
+            "path": "ScriptingPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8432e2e79418aaa9a0556e1589c29257eebf4b20",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8432e2e79418aaa9a0556e1589c29257eebf4b20"
+          },
+          "after": {
+            "path": "ScriptingPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8432e2e79418aaa9a0556e1589c29257eebf4b20",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8432e2e79418aaa9a0556e1589c29257eebf4b20"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinScriptAnalyzer.swift",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Packages/HanlinPlatform/Sources",
+      "tree": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+      "chain": [
+        {
+          "path": "Packages",
+          "before": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c9b0cefaf5eae1303eda52493d141fc2661319c9",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/c9b0cefaf5eae1303eda52493d141fc2661319c9"
+          },
+          "after": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0715934fccf4a573f018733e9996effa579a230d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/0715934fccf4a573f018733e9996effa579a230d"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform",
+          "before": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8dc3eb686caa63985ab7eb1d14a19ce68a814b29",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8dc3eb686caa63985ab7eb1d14a19ce68a814b29"
+          },
+          "after": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ac30cfd132945b0661a9cfd6aafc64a80b367317",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ac30cfd132945b0661a9cfd6aafc64a80b367317"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources",
+          "before": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          },
+          "after": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Package.swift",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Packages/HanlinAppExtensionsSDK",
+      "tree": "bb5607b7b6ebccbb3ef4e88708d5982f56bd3373",
+      "chain": [
+        {
+          "path": "Packages",
+          "before": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c9b0cefaf5eae1303eda52493d141fc2661319c9",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/c9b0cefaf5eae1303eda52493d141fc2661319c9"
+          },
+          "after": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0715934fccf4a573f018733e9996effa579a230d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/0715934fccf4a573f018733e9996effa579a230d"
+          }
+        },
+        {
+          "path": "Packages/HanlinAppExtensionsSDK",
+          "before": {
+            "path": "HanlinAppExtensionsSDK",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "bb5607b7b6ebccbb3ef4e88708d5982f56bd3373",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/bb5607b7b6ebccbb3ef4e88708d5982f56bd3373"
+          },
+          "after": {
+            "path": "HanlinAppExtensionsSDK",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "bb5607b7b6ebccbb3ef4e88708d5982f56bd3373",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/bb5607b7b6ebccbb3ef4e88708d5982f56bd3373"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinScriptingWidgets.swift",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Packages/HanlinWidgetSDK",
+      "tree": "41d5f727d92232ec36f624c1d19aac4f54d7c8e0",
+      "chain": [
+        {
+          "path": "Packages",
+          "before": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c9b0cefaf5eae1303eda52493d141fc2661319c9",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/c9b0cefaf5eae1303eda52493d141fc2661319c9"
+          },
+          "after": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0715934fccf4a573f018733e9996effa579a230d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/0715934fccf4a573f018733e9996effa579a230d"
+          }
+        },
+        {
+          "path": "Packages/HanlinWidgetSDK",
+          "before": {
+            "path": "HanlinWidgetSDK",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "41d5f727d92232ec36f624c1d19aac4f54d7c8e0",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/41d5f727d92232ec36f624c1d19aac4f54d7c8e0"
+          },
+          "after": {
+            "path": "HanlinWidgetSDK",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "41d5f727d92232ec36f624c1d19aac4f54d7c8e0",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/41d5f727d92232ec36f624c1d19aac4f54d7c8e0"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/ScriptWidgetControls/Original/ScriptWidgetSelectTimerIntent.swift",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Packages/HanlinWidgetSDK",
+      "tree": "41d5f727d92232ec36f624c1d19aac4f54d7c8e0",
+      "chain": [
+        {
+          "path": "Packages",
+          "before": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c9b0cefaf5eae1303eda52493d141fc2661319c9",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/c9b0cefaf5eae1303eda52493d141fc2661319c9"
+          },
+          "after": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0715934fccf4a573f018733e9996effa579a230d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/0715934fccf4a573f018733e9996effa579a230d"
+          }
+        },
+        {
+          "path": "Packages/HanlinWidgetSDK",
+          "before": {
+            "path": "HanlinWidgetSDK",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "41d5f727d92232ec36f624c1d19aac4f54d7c8e0",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/41d5f727d92232ec36f624c1d19aac4f54d7c8e0"
+          },
+          "after": {
+            "path": "HanlinWidgetSDK",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "41d5f727d92232ec36f624c1d19aac4f54d7c8e0",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/41d5f727d92232ec36f624c1d19aac4f54d7c8e0"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinWidgetProgram.swift",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Packages/HanlinPlatform/Sources",
+      "tree": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+      "chain": [
+        {
+          "path": "Packages",
+          "before": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c9b0cefaf5eae1303eda52493d141fc2661319c9",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/c9b0cefaf5eae1303eda52493d141fc2661319c9"
+          },
+          "after": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0715934fccf4a573f018733e9996effa579a230d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/0715934fccf4a573f018733e9996effa579a230d"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform",
+          "before": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8dc3eb686caa63985ab7eb1d14a19ce68a814b29",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8dc3eb686caa63985ab7eb1d14a19ce68a814b29"
+          },
+          "after": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ac30cfd132945b0661a9cfd6aafc64a80b367317",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ac30cfd132945b0661a9cfd6aafc64a80b367317"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources",
+          "before": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          },
+          "after": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinNativePresentationMetadata.swift",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Packages/HanlinPlatform/Sources",
+      "tree": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+      "chain": [
+        {
+          "path": "Packages",
+          "before": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c9b0cefaf5eae1303eda52493d141fc2661319c9",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/c9b0cefaf5eae1303eda52493d141fc2661319c9"
+          },
+          "after": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0715934fccf4a573f018733e9996effa579a230d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/0715934fccf4a573f018733e9996effa579a230d"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform",
+          "before": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8dc3eb686caa63985ab7eb1d14a19ce68a814b29",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8dc3eb686caa63985ab7eb1d14a19ce68a814b29"
+          },
+          "after": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ac30cfd132945b0661a9cfd6aafc64a80b367317",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ac30cfd132945b0661a9cfd6aafc64a80b367317"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources",
+          "before": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          },
+          "after": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinWidgetCompiler/HanlinWidgetCompiler.swift",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Packages/HanlinPlatform/Sources",
+      "tree": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+      "chain": [
+        {
+          "path": "Packages",
+          "before": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c9b0cefaf5eae1303eda52493d141fc2661319c9",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/c9b0cefaf5eae1303eda52493d141fc2661319c9"
+          },
+          "after": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0715934fccf4a573f018733e9996effa579a230d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/0715934fccf4a573f018733e9996effa579a230d"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform",
+          "before": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8dc3eb686caa63985ab7eb1d14a19ce68a814b29",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8dc3eb686caa63985ab7eb1d14a19ce68a814b29"
+          },
+          "after": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ac30cfd132945b0661a9cfd6aafc64a80b367317",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ac30cfd132945b0661a9cfd6aafc64a80b367317"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources",
+          "before": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          },
+          "after": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNotificationEvent.swift",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Packages/HanlinPlatform/Sources",
+      "tree": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+      "chain": [
+        {
+          "path": "Packages",
+          "before": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c9b0cefaf5eae1303eda52493d141fc2661319c9",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/c9b0cefaf5eae1303eda52493d141fc2661319c9"
+          },
+          "after": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0715934fccf4a573f018733e9996effa579a230d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/0715934fccf4a573f018733e9996effa579a230d"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform",
+          "before": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8dc3eb686caa63985ab7eb1d14a19ce68a814b29",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8dc3eb686caa63985ab7eb1d14a19ce68a814b29"
+          },
+          "after": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ac30cfd132945b0661a9cfd6aafc64a80b367317",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ac30cfd132945b0661a9cfd6aafc64a80b367317"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources",
+          "before": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          },
+          "after": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNotificationInvocation.swift",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Packages/HanlinPlatform/Sources",
+      "tree": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+      "chain": [
+        {
+          "path": "Packages",
+          "before": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c9b0cefaf5eae1303eda52493d141fc2661319c9",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/c9b0cefaf5eae1303eda52493d141fc2661319c9"
+          },
+          "after": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0715934fccf4a573f018733e9996effa579a230d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/0715934fccf4a573f018733e9996effa579a230d"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform",
+          "before": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8dc3eb686caa63985ab7eb1d14a19ce68a814b29",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8dc3eb686caa63985ab7eb1d14a19ce68a814b29"
+          },
+          "after": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ac30cfd132945b0661a9cfd6aafc64a80b367317",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ac30cfd132945b0661a9cfd6aafc64a80b367317"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources",
+          "before": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          },
+          "after": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationDelivery.swift",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Packages/HanlinPlatform/Sources",
+      "tree": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+      "chain": [
+        {
+          "path": "Packages",
+          "before": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c9b0cefaf5eae1303eda52493d141fc2661319c9",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/c9b0cefaf5eae1303eda52493d141fc2661319c9"
+          },
+          "after": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0715934fccf4a573f018733e9996effa579a230d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/0715934fccf4a573f018733e9996effa579a230d"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform",
+          "before": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8dc3eb686caa63985ab7eb1d14a19ce68a814b29",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8dc3eb686caa63985ab7eb1d14a19ce68a814b29"
+          },
+          "after": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ac30cfd132945b0661a9cfd6aafc64a80b367317",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ac30cfd132945b0661a9cfd6aafc64a80b367317"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources",
+          "before": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          },
+          "after": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Packages/HanlinPlatform/Sources",
+      "tree": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+      "chain": [
+        {
+          "path": "Packages",
+          "before": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c9b0cefaf5eae1303eda52493d141fc2661319c9",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/c9b0cefaf5eae1303eda52493d141fc2661319c9"
+          },
+          "after": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0715934fccf4a573f018733e9996effa579a230d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/0715934fccf4a573f018733e9996effa579a230d"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform",
+          "before": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8dc3eb686caa63985ab7eb1d14a19ce68a814b29",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8dc3eb686caa63985ab7eb1d14a19ce68a814b29"
+          },
+          "after": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ac30cfd132945b0661a9cfd6aafc64a80b367317",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ac30cfd132945b0661a9cfd6aafc64a80b367317"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources",
+          "before": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          },
+          "after": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetHostAction.swift",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Packages/HanlinPlatform/Sources",
+      "tree": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+      "chain": [
+        {
+          "path": "Packages",
+          "before": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c9b0cefaf5eae1303eda52493d141fc2661319c9",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/c9b0cefaf5eae1303eda52493d141fc2661319c9"
+          },
+          "after": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0715934fccf4a573f018733e9996effa579a230d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/0715934fccf4a573f018733e9996effa579a230d"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform",
+          "before": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8dc3eb686caa63985ab7eb1d14a19ce68a814b29",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8dc3eb686caa63985ab7eb1d14a19ce68a814b29"
+          },
+          "after": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ac30cfd132945b0661a9cfd6aafc64a80b367317",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ac30cfd132945b0661a9cfd6aafc64a80b367317"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources",
+          "before": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          },
+          "after": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetHostActionIntent.swift",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Packages/HanlinPlatform/Sources",
+      "tree": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+      "chain": [
+        {
+          "path": "Packages",
+          "before": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c9b0cefaf5eae1303eda52493d141fc2661319c9",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/c9b0cefaf5eae1303eda52493d141fc2661319c9"
+          },
+          "after": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0715934fccf4a573f018733e9996effa579a230d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/0715934fccf4a573f018733e9996effa579a230d"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform",
+          "before": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8dc3eb686caa63985ab7eb1d14a19ce68a814b29",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8dc3eb686caa63985ab7eb1d14a19ce68a814b29"
+          },
+          "after": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ac30cfd132945b0661a9cfd6aafc64a80b367317",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ac30cfd132945b0661a9cfd6aafc64a80b367317"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources",
+          "before": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          },
+          "after": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinLiveActivityHostActionIntent.swift",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Packages/HanlinPlatform/Sources",
+      "tree": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+      "chain": [
+        {
+          "path": "Packages",
+          "before": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c9b0cefaf5eae1303eda52493d141fc2661319c9",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/c9b0cefaf5eae1303eda52493d141fc2661319c9"
+          },
+          "after": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0715934fccf4a573f018733e9996effa579a230d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/0715934fccf4a573f018733e9996effa579a230d"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform",
+          "before": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8dc3eb686caa63985ab7eb1d14a19ce68a814b29",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8dc3eb686caa63985ab7eb1d14a19ce68a814b29"
+          },
+          "after": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ac30cfd132945b0661a9cfd6aafc64a80b367317",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ac30cfd132945b0661a9cfd6aafc64a80b367317"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources",
+          "before": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          },
+          "after": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptAppIntentBridge.swift",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Packages/HanlinPlatform/Sources",
+      "tree": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+      "chain": [
+        {
+          "path": "Packages",
+          "before": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c9b0cefaf5eae1303eda52493d141fc2661319c9",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/c9b0cefaf5eae1303eda52493d141fc2661319c9"
+          },
+          "after": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0715934fccf4a573f018733e9996effa579a230d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/0715934fccf4a573f018733e9996effa579a230d"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform",
+          "before": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8dc3eb686caa63985ab7eb1d14a19ce68a814b29",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8dc3eb686caa63985ab7eb1d14a19ce68a814b29"
+          },
+          "after": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ac30cfd132945b0661a9cfd6aafc64a80b367317",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ac30cfd132945b0661a9cfd6aafc64a80b367317"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources",
+          "before": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          },
+          "after": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinExtensionNodeView.swift",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Packages/HanlinPlatform/Sources",
+      "tree": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+      "chain": [
+        {
+          "path": "Packages",
+          "before": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c9b0cefaf5eae1303eda52493d141fc2661319c9",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/c9b0cefaf5eae1303eda52493d141fc2661319c9"
+          },
+          "after": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0715934fccf4a573f018733e9996effa579a230d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/0715934fccf4a573f018733e9996effa579a230d"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform",
+          "before": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8dc3eb686caa63985ab7eb1d14a19ce68a814b29",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8dc3eb686caa63985ab7eb1d14a19ce68a814b29"
+          },
+          "after": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ac30cfd132945b0661a9cfd6aafc64a80b367317",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ac30cfd132945b0661a9cfd6aafc64a80b367317"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources",
+          "before": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          },
+          "after": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionContracts.swift",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Packages/HanlinPlatform/Sources",
+      "tree": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+      "chain": [
+        {
+          "path": "Packages",
+          "before": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c9b0cefaf5eae1303eda52493d141fc2661319c9",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/c9b0cefaf5eae1303eda52493d141fc2661319c9"
+          },
+          "after": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0715934fccf4a573f018733e9996effa579a230d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/0715934fccf4a573f018733e9996effa579a230d"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform",
+          "before": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8dc3eb686caa63985ab7eb1d14a19ce68a814b29",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8dc3eb686caa63985ab7eb1d14a19ce68a814b29"
+          },
+          "after": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ac30cfd132945b0661a9cfd6aafc64a80b367317",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ac30cfd132945b0661a9cfd6aafc64a80b367317"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources",
+          "before": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          },
+          "after": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Packages/HanlinPlatform/Sources",
+      "tree": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+      "chain": [
+        {
+          "path": "Packages",
+          "before": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c9b0cefaf5eae1303eda52493d141fc2661319c9",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/c9b0cefaf5eae1303eda52493d141fc2661319c9"
+          },
+          "after": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0715934fccf4a573f018733e9996effa579a230d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/0715934fccf4a573f018733e9996effa579a230d"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform",
+          "before": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8dc3eb686caa63985ab7eb1d14a19ce68a814b29",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8dc3eb686caa63985ab7eb1d14a19ce68a814b29"
+          },
+          "after": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ac30cfd132945b0661a9cfd6aafc64a80b367317",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ac30cfd132945b0661a9cfd6aafc64a80b367317"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources",
+          "before": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          },
+          "after": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinNotificationExtension/HanlinNotificationService.swift",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Packages/HanlinAppExtensionsSDK",
+      "tree": "bb5607b7b6ebccbb3ef4e88708d5982f56bd3373",
+      "chain": [
+        {
+          "path": "Packages",
+          "before": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c9b0cefaf5eae1303eda52493d141fc2661319c9",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/c9b0cefaf5eae1303eda52493d141fc2661319c9"
+          },
+          "after": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0715934fccf4a573f018733e9996effa579a230d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/0715934fccf4a573f018733e9996effa579a230d"
+          }
+        },
+        {
+          "path": "Packages/HanlinAppExtensionsSDK",
+          "before": {
+            "path": "HanlinAppExtensionsSDK",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "bb5607b7b6ebccbb3ef4e88708d5982f56bd3373",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/bb5607b7b6ebccbb3ef4e88708d5982f56bd3373"
+          },
+          "after": {
+            "path": "HanlinAppExtensionsSDK",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "bb5607b7b6ebccbb3ef4e88708d5982f56bd3373",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/bb5607b7b6ebccbb3ef4e88708d5982f56bd3373"
+          }
+        }
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinNotificationApplicationDelegate.swift",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "AI_HLY/Downstream/ScriptingPlatform",
+      "tree": "8432e2e79418aaa9a0556e1589c29257eebf4b20",
+      "chain": [
+        {
+          "path": "AI_HLY",
+          "before": {
+            "path": "AI_HLY",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ec4c90e67ef745a89df13bbb80ee0c58c541b247",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ec4c90e67ef745a89df13bbb80ee0c58c541b247"
+          },
+          "after": {
+            "path": "AI_HLY",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "82a41d47a79117bf12c749a71a3d19f255d6dcbc",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/82a41d47a79117bf12c749a71a3d19f255d6dcbc"
+          }
+        },
+        {
+          "path": "AI_HLY/Downstream",
+          "before": {
+            "path": "Downstream",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "5d40e98c83add1df9ddd81d06a2fcb148b993b51",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/5d40e98c83add1df9ddd81d06a2fcb148b993b51"
+          },
+          "after": {
+            "path": "Downstream",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "41011c8782c3bc4827848001878ee5d02c3bd5d1",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/41011c8782c3bc4827848001878ee5d02c3bd5d1"
+          }
+        },
+        {
+          "path": "AI_HLY/Downstream/ScriptingPlatform",
+          "before": {
+            "path": "ScriptingPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8432e2e79418aaa9a0556e1589c29257eebf4b20",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8432e2e79418aaa9a0556e1589c29257eebf4b20"
+          },
+          "after": {
+            "path": "ScriptingPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8432e2e79418aaa9a0556e1589c29257eebf4b20",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8432e2e79418aaa9a0556e1589c29257eebf4b20"
+          }
+        }
+      ]
+    },
+    {
+      "path": "docs/widget-engines/UPSTREAM_SOURCE_MANIFEST.json",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "docs/widget-engines",
+      "tree": "b3978ec29936e96c10e4c0fcfc92f69b9892378d",
+      "chain": [
+        {
+          "path": "docs",
+          "before": {
+            "path": "docs",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8313dd2a4ee1e7dc6a5a7aef2c3068c37b4b032d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8313dd2a4ee1e7dc6a5a7aef2c3068c37b4b032d"
+          },
+          "after": {
+            "path": "docs",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "74d9f1923eb3fccab05d6933e5215da4df1e5e50",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/74d9f1923eb3fccab05d6933e5215da4df1e5e50"
+          }
+        },
+        {
+          "path": "docs/widget-engines",
+          "before": {
+            "path": "widget-engines",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b3978ec29936e96c10e4c0fcfc92f69b9892378d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/b3978ec29936e96c10e4c0fcfc92f69b9892378d"
+          },
+          "after": {
+            "path": "widget-engines",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b3978ec29936e96c10e4c0fcfc92f69b9892378d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/b3978ec29936e96c10e4c0fcfc92f69b9892378d"
+          }
+        }
+      ]
+    },
+    {
+      "path": "docs/miniapp-sdk/source-inventory.json",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "docs/miniapp-sdk",
+      "tree": "abaab30ed6e21a83c796c469be5182bd8c5fcf37",
+      "chain": [
+        {
+          "path": "docs",
+          "before": {
+            "path": "docs",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8313dd2a4ee1e7dc6a5a7aef2c3068c37b4b032d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8313dd2a4ee1e7dc6a5a7aef2c3068c37b4b032d"
+          },
+          "after": {
+            "path": "docs",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "74d9f1923eb3fccab05d6933e5215da4df1e5e50",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/74d9f1923eb3fccab05d6933e5215da4df1e5e50"
+          }
+        },
+        {
+          "path": "docs/miniapp-sdk",
+          "before": {
+            "path": "miniapp-sdk",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "abaab30ed6e21a83c796c469be5182bd8c5fcf37",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/abaab30ed6e21a83c796c469be5182bd8c5fcf37"
+          },
+          "after": {
+            "path": "miniapp-sdk",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "abaab30ed6e21a83c796c469be5182bd8c5fcf37",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/abaab30ed6e21a83c796c469be5182bd8c5fcf37"
+          }
+        }
+      ]
+    },
+    {
+      "path": "docs/miniapp-sdk/extension-reachability.json",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "docs/miniapp-sdk",
+      "tree": "abaab30ed6e21a83c796c469be5182bd8c5fcf37",
+      "chain": [
+        {
+          "path": "docs",
+          "before": {
+            "path": "docs",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8313dd2a4ee1e7dc6a5a7aef2c3068c37b4b032d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8313dd2a4ee1e7dc6a5a7aef2c3068c37b4b032d"
+          },
+          "after": {
+            "path": "docs",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "74d9f1923eb3fccab05d6933e5215da4df1e5e50",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/74d9f1923eb3fccab05d6933e5215da4df1e5e50"
+          }
+        },
+        {
+          "path": "docs/miniapp-sdk",
+          "before": {
+            "path": "miniapp-sdk",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "abaab30ed6e21a83c796c469be5182bd8c5fcf37",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/abaab30ed6e21a83c796c469be5182bd8c5fcf37"
+          },
+          "after": {
+            "path": "miniapp-sdk",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "abaab30ed6e21a83c796c469be5182bd8c5fcf37",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/abaab30ed6e21a83c796c469be5182bd8c5fcf37"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Scripts/MiniApps",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Scripts/MiniApps",
+      "tree": "3f679a18dfd049d1fd7ca4239225b3331c98aabe",
+      "chain": [
+        {
+          "path": "Scripts",
+          "before": {
+            "path": "Scripts",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "73bd9681a19bf66b397993d17a132c1f29df728c",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/73bd9681a19bf66b397993d17a132c1f29df728c"
+          },
+          "after": {
+            "path": "Scripts",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ac5a1c9791dd1df11329e29a26faa28b44712f91",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ac5a1c9791dd1df11329e29a26faa28b44712f91"
+          }
+        },
+        {
+          "path": "Scripts/MiniApps",
+          "before": {
+            "path": "MiniApps",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "3f679a18dfd049d1fd7ca4239225b3331c98aabe",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/3f679a18dfd049d1fd7ca4239225b3331c98aabe"
+          },
+          "after": {
+            "path": "MiniApps",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "3f679a18dfd049d1fd7ca4239225b3331c98aabe",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/3f679a18dfd049d1fd7ca4239225b3331c98aabe"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinExpoUI",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Packages/HanlinExpoUI",
+      "tree": "884d762b4c31e52b57788b1928b7a32909134074",
+      "chain": [
+        {
+          "path": "Packages",
+          "before": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c9b0cefaf5eae1303eda52493d141fc2661319c9",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/c9b0cefaf5eae1303eda52493d141fc2661319c9"
+          },
+          "after": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0715934fccf4a573f018733e9996effa579a230d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/0715934fccf4a573f018733e9996effa579a230d"
+          }
+        },
+        {
+          "path": "Packages/HanlinExpoUI",
+          "before": {
+            "path": "HanlinExpoUI",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "884d762b4c31e52b57788b1928b7a32909134074",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/884d762b4c31e52b57788b1928b7a32909134074"
+          },
+          "after": {
+            "path": "HanlinExpoUI",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "884d762b4c31e52b57788b1928b7a32909134074",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/884d762b4c31e52b57788b1928b7a32909134074"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPIJS",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Packages/HanlinExpoNativeAPIJS",
+      "tree": "14f292d8507d02d9fd2c7743b466d28f8b490084",
+      "chain": [
+        {
+          "path": "Packages",
+          "before": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c9b0cefaf5eae1303eda52493d141fc2661319c9",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/c9b0cefaf5eae1303eda52493d141fc2661319c9"
+          },
+          "after": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0715934fccf4a573f018733e9996effa579a230d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/0715934fccf4a573f018733e9996effa579a230d"
+          }
+        },
+        {
+          "path": "Packages/HanlinExpoNativeAPIJS",
+          "before": {
+            "path": "HanlinExpoNativeAPIJS",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "14f292d8507d02d9fd2c7743b466d28f8b490084",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/14f292d8507d02d9fd2c7743b466d28f8b490084"
+          },
+          "after": {
+            "path": "HanlinExpoNativeAPIJS",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "14f292d8507d02d9fd2c7743b466d28f8b490084",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/14f292d8507d02d9fd2c7743b466d28f8b490084"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Packages/HanlinNativeScriptRuntime",
+      "tree": "14373dc81171600079e458087872d4e8ea7bbc1c",
+      "chain": [
+        {
+          "path": "Packages",
+          "before": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c9b0cefaf5eae1303eda52493d141fc2661319c9",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/c9b0cefaf5eae1303eda52493d141fc2661319c9"
+          },
+          "after": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0715934fccf4a573f018733e9996effa579a230d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/0715934fccf4a573f018733e9996effa579a230d"
+          }
+        },
+        {
+          "path": "Packages/HanlinNativeScriptRuntime",
+          "before": {
+            "path": "HanlinNativeScriptRuntime",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "14373dc81171600079e458087872d4e8ea7bbc1c",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/14373dc81171600079e458087872d4e8ea7bbc1c"
+          },
+          "after": {
+            "path": "HanlinNativeScriptRuntime",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "14373dc81171600079e458087872d4e8ea7bbc1c",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/14373dc81171600079e458087872d4e8ea7bbc1c"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/window-factory",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Packages/HanlinNativeScriptRuntime",
+      "tree": "14373dc81171600079e458087872d4e8ea7bbc1c",
+      "chain": [
+        {
+          "path": "Packages",
+          "before": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c9b0cefaf5eae1303eda52493d141fc2661319c9",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/c9b0cefaf5eae1303eda52493d141fc2661319c9"
+          },
+          "after": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0715934fccf4a573f018733e9996effa579a230d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/0715934fccf4a573f018733e9996effa579a230d"
+          }
+        },
+        {
+          "path": "Packages/HanlinNativeScriptRuntime",
+          "before": {
+            "path": "HanlinNativeScriptRuntime",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "14373dc81171600079e458087872d4e8ea7bbc1c",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/14373dc81171600079e458087872d4e8ea7bbc1c"
+          },
+          "after": {
+            "path": "HanlinNativeScriptRuntime",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "14373dc81171600079e458087872d4e8ea7bbc1c",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/14373dc81171600079e458087872d4e8ea7bbc1c"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Packages/HanlinPlatform/Sources",
+      "tree": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+      "chain": [
+        {
+          "path": "Packages",
+          "before": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c9b0cefaf5eae1303eda52493d141fc2661319c9",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/c9b0cefaf5eae1303eda52493d141fc2661319c9"
+          },
+          "after": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0715934fccf4a573f018733e9996effa579a230d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/0715934fccf4a573f018733e9996effa579a230d"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform",
+          "before": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8dc3eb686caa63985ab7eb1d14a19ce68a814b29",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8dc3eb686caa63985ab7eb1d14a19ce68a814b29"
+          },
+          "after": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ac30cfd132945b0661a9cfd6aafc64a80b367317",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ac30cfd132945b0661a9cfd6aafc64a80b367317"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources",
+          "before": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          },
+          "after": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Packages/HanlinPlatform/Sources",
+      "tree": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+      "chain": [
+        {
+          "path": "Packages",
+          "before": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c9b0cefaf5eae1303eda52493d141fc2661319c9",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/c9b0cefaf5eae1303eda52493d141fc2661319c9"
+          },
+          "after": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0715934fccf4a573f018733e9996effa579a230d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/0715934fccf4a573f018733e9996effa579a230d"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform",
+          "before": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8dc3eb686caa63985ab7eb1d14a19ce68a814b29",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8dc3eb686caa63985ab7eb1d14a19ce68a814b29"
+          },
+          "after": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ac30cfd132945b0661a9cfd6aafc64a80b367317",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ac30cfd132945b0661a9cfd6aafc64a80b367317"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources",
+          "before": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          },
+          "after": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Packages/HanlinAppExtensionsSDK",
+      "tree": "bb5607b7b6ebccbb3ef4e88708d5982f56bd3373",
+      "chain": [
+        {
+          "path": "Packages",
+          "before": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c9b0cefaf5eae1303eda52493d141fc2661319c9",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/c9b0cefaf5eae1303eda52493d141fc2661319c9"
+          },
+          "after": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0715934fccf4a573f018733e9996effa579a230d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/0715934fccf4a573f018733e9996effa579a230d"
+          }
+        },
+        {
+          "path": "Packages/HanlinAppExtensionsSDK",
+          "before": {
+            "path": "HanlinAppExtensionsSDK",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "bb5607b7b6ebccbb3ef4e88708d5982f56bd3373",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/bb5607b7b6ebccbb3ef4e88708d5982f56bd3373"
+          },
+          "after": {
+            "path": "HanlinAppExtensionsSDK",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "bb5607b7b6ebccbb3ef4e88708d5982f56bd3373",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/bb5607b7b6ebccbb3ef4e88708d5982f56bd3373"
+          }
+        }
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "AI_HLY/Downstream/ScriptingPlatform",
+      "tree": "8432e2e79418aaa9a0556e1589c29257eebf4b20",
+      "chain": [
+        {
+          "path": "AI_HLY",
+          "before": {
+            "path": "AI_HLY",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ec4c90e67ef745a89df13bbb80ee0c58c541b247",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ec4c90e67ef745a89df13bbb80ee0c58c541b247"
+          },
+          "after": {
+            "path": "AI_HLY",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "82a41d47a79117bf12c749a71a3d19f255d6dcbc",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/82a41d47a79117bf12c749a71a3d19f255d6dcbc"
+          }
+        },
+        {
+          "path": "AI_HLY/Downstream",
+          "before": {
+            "path": "Downstream",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "5d40e98c83add1df9ddd81d06a2fcb148b993b51",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/5d40e98c83add1df9ddd81d06a2fcb148b993b51"
+          },
+          "after": {
+            "path": "Downstream",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "41011c8782c3bc4827848001878ee5d02c3bd5d1",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/41011c8782c3bc4827848001878ee5d02c3bd5d1"
+          }
+        },
+        {
+          "path": "AI_HLY/Downstream/ScriptingPlatform",
+          "before": {
+            "path": "ScriptingPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8432e2e79418aaa9a0556e1589c29257eebf4b20",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8432e2e79418aaa9a0556e1589c29257eebf4b20"
+          },
+          "after": {
+            "path": "ScriptingPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8432e2e79418aaa9a0556e1589c29257eebf4b20",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8432e2e79418aaa9a0556e1589c29257eebf4b20"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Sources/ExpoWidgets",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Packages/HanlinExpoRuntime",
+      "tree": "35c362d35d7cbcd38f0c2ca0d251aaaf9d3adb91",
+      "chain": [
+        {
+          "path": "Packages",
+          "before": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c9b0cefaf5eae1303eda52493d141fc2661319c9",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/c9b0cefaf5eae1303eda52493d141fc2661319c9"
+          },
+          "after": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0715934fccf4a573f018733e9996effa579a230d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/0715934fccf4a573f018733e9996effa579a230d"
+          }
+        },
+        {
+          "path": "Packages/HanlinExpoRuntime",
+          "before": {
+            "path": "HanlinExpoRuntime",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "35c362d35d7cbcd38f0c2ca0d251aaaf9d3adb91",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/35c362d35d7cbcd38f0c2ca0d251aaaf9d3adb91"
+          },
+          "after": {
+            "path": "HanlinExpoRuntime",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "35c362d35d7cbcd38f0c2ca0d251aaaf9d3adb91",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/35c362d35d7cbcd38f0c2ca0d251aaaf9d3adb91"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Packages/HanlinPlatform/Sources",
+      "tree": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+      "chain": [
+        {
+          "path": "Packages",
+          "before": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c9b0cefaf5eae1303eda52493d141fc2661319c9",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/c9b0cefaf5eae1303eda52493d141fc2661319c9"
+          },
+          "after": {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0715934fccf4a573f018733e9996effa579a230d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/0715934fccf4a573f018733e9996effa579a230d"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform",
+          "before": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8dc3eb686caa63985ab7eb1d14a19ce68a814b29",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8dc3eb686caa63985ab7eb1d14a19ce68a814b29"
+          },
+          "after": {
+            "path": "HanlinPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ac30cfd132945b0661a9cfd6aafc64a80b367317",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ac30cfd132945b0661a9cfd6aafc64a80b367317"
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources",
+          "before": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          },
+          "after": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9d8004199de762c3b841a3fdb0725872ae7dfb2",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e9d8004199de762c3b841a3fdb0725872ae7dfb2"
+          }
+        }
+      ]
+    },
+    {
+      "path": "docs/miniapp-sdk",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "docs/miniapp-sdk",
+      "tree": "abaab30ed6e21a83c796c469be5182bd8c5fcf37",
+      "chain": [
+        {
+          "path": "docs",
+          "before": {
+            "path": "docs",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8313dd2a4ee1e7dc6a5a7aef2c3068c37b4b032d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8313dd2a4ee1e7dc6a5a7aef2c3068c37b4b032d"
+          },
+          "after": {
+            "path": "docs",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "74d9f1923eb3fccab05d6933e5215da4df1e5e50",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/74d9f1923eb3fccab05d6933e5215da4df1e5e50"
+          }
+        },
+        {
+          "path": "docs/miniapp-sdk",
+          "before": {
+            "path": "miniapp-sdk",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "abaab30ed6e21a83c796c469be5182bd8c5fcf37",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/abaab30ed6e21a83c796c469be5182bd8c5fcf37"
+          },
+          "after": {
+            "path": "miniapp-sdk",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "abaab30ed6e21a83c796c469be5182bd8c5fcf37",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/abaab30ed6e21a83c796c469be5182bd8c5fcf37"
+          }
+        }
+      ]
+    },
+    {
+      "path": "docs/hanlin-nativescript-guide.md",
+      "status": "UNCHANGED_FILE",
+      "ancestor": "docs/hanlin-nativescript-guide.md",
+      "tree": "e6b42029ea2770ca5463f42e731eeed89daece36",
+      "chain": [
+        {
+          "path": "docs",
+          "before": {
+            "path": "docs",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8313dd2a4ee1e7dc6a5a7aef2c3068c37b4b032d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8313dd2a4ee1e7dc6a5a7aef2c3068c37b4b032d"
+          },
+          "after": {
+            "path": "docs",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "74d9f1923eb3fccab05d6933e5215da4df1e5e50",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/74d9f1923eb3fccab05d6933e5215da4df1e5e50"
+          }
+        },
+        {
+          "path": "docs/hanlin-nativescript-guide.md",
+          "before": {
+            "path": "hanlin-nativescript-guide.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e6b42029ea2770ca5463f42e731eeed89daece36",
+            "size": 17048,
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/e6b42029ea2770ca5463f42e731eeed89daece36"
+          },
+          "after": {
+            "path": "hanlin-nativescript-guide.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e6b42029ea2770ca5463f42e731eeed89daece36",
+            "size": 17048,
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/e6b42029ea2770ca5463f42e731eeed89daece36"
+          }
+        }
+      ]
+    },
+    {
+      "path": "docs/hanlin-expo-runtime.md",
+      "status": "UNCHANGED_FILE",
+      "ancestor": "docs/hanlin-expo-runtime.md",
+      "tree": "1fdbe98aecc198f29e8305e8f8a28efc581bc7d2",
+      "chain": [
+        {
+          "path": "docs",
+          "before": {
+            "path": "docs",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8313dd2a4ee1e7dc6a5a7aef2c3068c37b4b032d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/8313dd2a4ee1e7dc6a5a7aef2c3068c37b4b032d"
+          },
+          "after": {
+            "path": "docs",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "74d9f1923eb3fccab05d6933e5215da4df1e5e50",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/74d9f1923eb3fccab05d6933e5215da4df1e5e50"
+          }
+        },
+        {
+          "path": "docs/hanlin-expo-runtime.md",
+          "before": {
+            "path": "hanlin-expo-runtime.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1fdbe98aecc198f29e8305e8f8a28efc581bc7d2",
+            "size": 18662,
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/1fdbe98aecc198f29e8305e8f8a28efc581bc7d2"
+          },
+          "after": {
+            "path": "hanlin-expo-runtime.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1fdbe98aecc198f29e8305e8f8a28efc581bc7d2",
+            "size": 18662,
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/1fdbe98aecc198f29e8305e8f8a28efc581bc7d2"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Scripts/Runtime/runtime_host_archive.py",
+      "status": "UNCHANGED_FILE",
+      "ancestor": "Scripts/Runtime/runtime_host_archive.py",
+      "tree": "22e41aecb0e080c6c47af756f33a35b59929d531",
+      "chain": [
+        {
+          "path": "Scripts",
+          "before": {
+            "path": "Scripts",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "73bd9681a19bf66b397993d17a132c1f29df728c",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/73bd9681a19bf66b397993d17a132c1f29df728c"
+          },
+          "after": {
+            "path": "Scripts",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ac5a1c9791dd1df11329e29a26faa28b44712f91",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ac5a1c9791dd1df11329e29a26faa28b44712f91"
+          }
+        },
+        {
+          "path": "Scripts/Runtime",
+          "before": {
+            "path": "Runtime",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "9d12686392d87fe5d6d378703681997f9a01ee0d",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/9d12686392d87fe5d6d378703681997f9a01ee0d"
+          },
+          "after": {
+            "path": "Runtime",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c863120c810a1840235f3ad472e04124e10a1cd1",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/c863120c810a1840235f3ad472e04124e10a1cd1"
+          }
+        },
+        {
+          "path": "Scripts/Runtime/runtime_host_archive.py",
+          "before": {
+            "path": "runtime_host_archive.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "22e41aecb0e080c6c47af756f33a35b59929d531",
+            "size": 11341,
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/22e41aecb0e080c6c47af756f33a35b59929d531"
+          },
+          "after": {
+            "path": "runtime_host_archive.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "22e41aecb0e080c6c47af756f33a35b59929d531",
+            "size": 11341,
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/22e41aecb0e080c6c47af756f33a35b59929d531"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Scripts/MiniApps/stage-sdk.mjs",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "Scripts/MiniApps",
+      "tree": "3f679a18dfd049d1fd7ca4239225b3331c98aabe",
+      "chain": [
+        {
+          "path": "Scripts",
+          "before": {
+            "path": "Scripts",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "73bd9681a19bf66b397993d17a132c1f29df728c",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/73bd9681a19bf66b397993d17a132c1f29df728c"
+          },
+          "after": {
+            "path": "Scripts",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ac5a1c9791dd1df11329e29a26faa28b44712f91",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ac5a1c9791dd1df11329e29a26faa28b44712f91"
+          }
+        },
+        {
+          "path": "Scripts/MiniApps",
+          "before": {
+            "path": "MiniApps",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "3f679a18dfd049d1fd7ca4239225b3331c98aabe",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/3f679a18dfd049d1fd7ca4239225b3331c98aabe"
+          },
+          "after": {
+            "path": "MiniApps",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "3f679a18dfd049d1fd7ca4239225b3331c98aabe",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/3f679a18dfd049d1fd7ca4239225b3331c98aabe"
+          }
+        }
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host",
+      "status": "UNCHANGED_SUBTREE",
+      "ancestor": "AI_HLY/Downstream/RuntimeCore",
+      "tree": "e8c08585d708ce09e4127158e9de3bdba17d5582",
+      "chain": [
+        {
+          "path": "AI_HLY",
+          "before": {
+            "path": "AI_HLY",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ec4c90e67ef745a89df13bbb80ee0c58c541b247",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ec4c90e67ef745a89df13bbb80ee0c58c541b247"
+          },
+          "after": {
+            "path": "AI_HLY",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "82a41d47a79117bf12c749a71a3d19f255d6dcbc",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/82a41d47a79117bf12c749a71a3d19f255d6dcbc"
+          }
+        },
+        {
+          "path": "AI_HLY/Downstream",
+          "before": {
+            "path": "Downstream",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "5d40e98c83add1df9ddd81d06a2fcb148b993b51",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/5d40e98c83add1df9ddd81d06a2fcb148b993b51"
+          },
+          "after": {
+            "path": "Downstream",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "41011c8782c3bc4827848001878ee5d02c3bd5d1",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/41011c8782c3bc4827848001878ee5d02c3bd5d1"
+          }
+        },
+        {
+          "path": "AI_HLY/Downstream/RuntimeCore",
+          "before": {
+            "path": "RuntimeCore",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e8c08585d708ce09e4127158e9de3bdba17d5582",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e8c08585d708ce09e4127158e9de3bdba17d5582"
+          },
+          "after": {
+            "path": "RuntimeCore",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e8c08585d708ce09e4127158e9de3bdba17d5582",
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/e8c08585d708ce09e4127158e9de3bdba17d5582"
+          }
+        }
+      ]
+    }
+  ],
+  "unchangedSelectors": 69,
+  "changedSelectors": 0,
+  "preparedResources": "The original four prepared SDK documents and five Widget files remain installed/validated from the same published catalog under the original explicit predicates; no current Git source is rewritten to fabricate their hashes.",
+  "runtimeClaim": false
+}

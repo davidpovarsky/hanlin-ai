@@ -1,0 +1,1671 @@
+{
+  "allKnownGroupsClosed": true,
+  "artifactOriginal": {
+    "bytes": 749,
+    "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/composition-host-reuse-original-host-artifact.log",
+    "sha256": "21e201887308f031022aa0d920ea0d424aa0ddd9310500ec336d0c788817533e"
+  },
+  "automaticTestFallback": false,
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "Scripts.Runtime.Tests.test_sdk_installation_relocation.SDKInstallationRelocationTests.test_only_authenticated_installation_prefixes_may_relocate"
+      ],
+      "closed": true,
+      "cwd": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer",
+      "exitCode": 0,
+      "finishedUnix": 1795988898.7415302,
+      "log": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/composition-host-reuse-installation-relocation-regression.log",
+      "original": {
+        "bytes": 310,
+        "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/composition-host-reuse-installation-relocation-regression.log",
+        "sha256": "529fa579c2b5ef82dc63176e6e1948fe28cb7df9965558cb5f8b97055ee78fa8"
+      },
+      "pgid": 11902,
+      "pid": 11902,
+      "signals": [],
+      "startedUnix": 1795988897.561964,
+      "timeoutSeconds": 120
+    },
+    {
+      "argv": [
+        "gh",
+        "api",
+        "repos/davidpovarsky/hanlin-ai/actions/runs/46291525373"
+      ],
+      "closed": true,
+      "cwd": "/Users/runner/work/hanlin-ai/hanlin-ai",
+      "exitCode": 0,
+      "finishedUnix": 1795988900.075178,
+      "log": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/composition-host-reuse-original-host-run.log",
+      "original": {
+        "bytes": 13409,
+        "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/composition-host-reuse-original-host-run.log",
+        "sha256": "acaee9beb1e2fbb681d6464ba977332315267d50170c7decea29e112617ae5d1"
+      },
+      "pgid": 11998,
+      "pid": 11998,
+      "signals": [],
+      "startedUnix": 1795988898.745738,
+      "timeoutSeconds": 60
+    },
+    {
+      "argv": [
+        "gh",
+        "api",
+        "repos/davidpovarsky/hanlin-ai/actions/runs/46291525373/jobs?filter=all&per_page=100"
+      ],
+      "closed": true,
+      "cwd": "/Users/runner/work/hanlin-ai/hanlin-ai",
+      "exitCode": 0,
+      "finishedUnix": 1795988901.324618,
+      "log": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/composition-host-reuse-original-host-jobs.log",
+      "original": {
+        "bytes": 11973,
+        "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/composition-host-reuse-original-host-jobs.log",
+        "sha256": "274e50a6ea0a9c6434c1cf5992d0c95ca84978686bab66a138c3f68c96dfe5a9"
+      },
+      "pgid": 12172,
+      "pid": 12172,
+      "signals": [],
+      "startedUnix": 1795988900.086184,
+      "timeoutSeconds": 60
+    },
+    {
+      "argv": [
+        "gh",
+        "api",
+        "repos/davidpovarsky/hanlin-ai/actions/artifacts/15323220233"
+      ],
+      "closed": true,
+      "cwd": "/Users/runner/work/hanlin-ai/hanlin-ai",
+      "exitCode": 0,
+      "finishedUnix": 1795988901.986851,
+      "log": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/composition-host-reuse-original-host-artifact.log",
+      "original": {
+        "bytes": 749,
+        "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/composition-host-reuse-original-host-artifact.log",
+        "sha256": "21e201887308f031022aa0d920ea0d424aa0ddd9310500ec336d0c788817533e"
+      },
+      "pgid": 12186,
+      "pid": 12186,
+      "signals": [],
+      "startedUnix": 1795988901.327562,
+      "timeoutSeconds": 60
+    },
+    {
+      "argv": [
+        "gh",
+        "api",
+        "repos/davidpovarsky/hanlin-ai/actions/artifacts/15323220233/zip"
+      ],
+      "closed": true,
+      "cwd": "/Users/runner/work/hanlin-ai/hanlin-ai",
+      "exitCode": 0,
+      "finishedUnix": 1795988904.289344,
+      "log": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/host191-original-artifact.zip",
+      "original": {
+        "bytes": 77398215,
+        "path": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/host191-original-artifact.zip",
+        "sha256": "84d304fcf2eee3edbccba4a4acc44c53521ed05e205b2f3c14c450b79d1e95a5"
+      },
+      "pgid": 12199,
+      "pid": 12199,
+      "signals": [],
+      "startedUnix": 1795988902.0023968,
+      "stderr": {
+        "bytes": 0,
+        "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/composition-host-reuse-original-host-artifact-zip.stderr.original",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timeoutSeconds": 600
+    },
+    {
+      "argv": [
+        "node",
+        "Scripts/MiniApps/install-tooling.mjs",
+        "--repository=/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer",
+        "--engine=expo",
+        "--ignore-scripts"
+      ],
+      "closed": true,
+      "cwd": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer",
+      "exitCode": 0,
+      "finishedUnix": 1795988923.915164,
+      "log": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/composition-host-reuse-original-host-prerequisite-1.log",
+      "original": {
+        "bytes": 162,
+        "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/composition-host-reuse-original-host-prerequisite-1.log",
+        "sha256": "42f7059692330963894658c5a33bde08cab13581bccf4e698e41d07b425d9eea"
+      },
+      "pgid": 12225,
+      "pid": 12225,
+      "signals": [],
+      "startedUnix": 1795988904.3595898,
+      "timeoutSeconds": 600
+    },
+    {
+      "argv": [
+        "node",
+        "Scripts/MiniApps/install-tooling.mjs",
+        "--repository=/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer",
+        "--engine=nativescript",
+        "--ignore-scripts"
+      ],
+      "closed": true,
+      "cwd": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer",
+      "exitCode": 0,
+      "finishedUnix": 1795988929.528386,
+      "log": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/composition-host-reuse-original-host-prerequisite-2.log",
+      "original": {
+        "bytes": 169,
+        "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/composition-host-reuse-original-host-prerequisite-2.log",
+        "sha256": "497573a5999ee1740afb4fbe174a52f4a2b08f65ab45164b3240d8972e8ab3d3"
+      },
+      "pgid": 12912,
+      "pid": 12912,
+      "signals": [],
+      "startedUnix": 1795988923.922046,
+      "timeoutSeconds": 600
+    },
+    {
+      "argv": [
+        "node",
+        "Scripts/Expo/prepare-types.mjs"
+      ],
+      "closed": true,
+      "cwd": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer",
+      "exitCode": 0,
+      "finishedUnix": 1795988938.025694,
+      "log": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/composition-host-reuse-original-host-prerequisite-3.log",
+      "original": {
+        "bytes": 90,
+        "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/composition-host-reuse-original-host-prerequisite-3.log",
+        "sha256": "6104127c609c61304c6058c86e9f827fd85219a10aef358ef5957cb8b6ed2723"
+      },
+      "pgid": 13261,
+      "pid": 13261,
+      "signals": [],
+      "startedUnix": 1795988929.5329652,
+      "timeoutSeconds": 600
+    },
+    {
+      "argv": [
+        "node",
+        "Scripts/MiniApps/generate-scriptwidget-types.mjs",
+        "--check"
+      ],
+      "closed": true,
+      "cwd": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer",
+      "exitCode": 0,
+      "finishedUnix": 1795988938.706979,
+      "log": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/composition-host-reuse-original-host-prerequisite-4.log",
+      "original": {
+        "bytes": 80,
+        "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/composition-host-reuse-original-host-prerequisite-4.log",
+        "sha256": "778490182e5e05ce51de83f36f55386af20ef093efe1e562ce1c3418ebf539bb"
+      },
+      "pgid": 13646,
+      "pid": 13646,
+      "signals": [],
+      "startedUnix": 1795988938.0290291,
+      "timeoutSeconds": 600
+    },
+    {
+      "argv": [
+        "node",
+        "Scripts/Audit/audit-miniapp-sdk.mjs",
+        "--write"
+      ],
+      "closed": true,
+      "cwd": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer",
+      "exitCode": 0,
+      "finishedUnix": 1795988940.511873,
+      "log": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/composition-host-reuse-original-host-prerequisite-5.log",
+      "original": {
+        "bytes": 81,
+        "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/composition-host-reuse-original-host-prerequisite-5.log",
+        "sha256": "f278a98d7c8d4cd0d335dc9b9ea04d8c78293a1f515ab1fb7349d1758ff1c87d"
+      },
+      "pgid": 13659,
+      "pid": 13659,
+      "signals": [],
+      "startedUnix": 1795988938.708472,
+      "timeoutSeconds": 600
+    },
+    {
+      "argv": [
+        "node",
+        "Scripts/Audit/audit-miniapp-sdk.mjs",
+        "--check"
+      ],
+      "closed": true,
+      "cwd": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer",
+      "exitCode": 0,
+      "finishedUnix": 1795988941.5602822,
+      "log": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/composition-host-reuse-original-host-prerequisite-6.log",
+      "original": {
+        "bytes": 77,
+        "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/composition-host-reuse-original-host-prerequisite-6.log",
+        "sha256": "6d938ed7d69471fb67d14ac1b2beae53a4383c809514a5f10888d2b14cfb1b06"
+      },
+      "pgid": 13686,
+      "pid": 13686,
+      "signals": [],
+      "startedUnix": 1795988940.516705,
+      "timeoutSeconds": 600
+    },
+    {
+      "argv": [
+        "python3",
+        "Scripts/Audit/audit_miniapp_reachability.py"
+      ],
+      "closed": true,
+      "cwd": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer",
+      "exitCode": 0,
+      "finishedUnix": 1795988946.1649752,
+      "log": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/composition-host-reuse-original-host-prerequisite-7.log",
+      "original": {
+        "bytes": 146,
+        "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/composition-host-reuse-original-host-prerequisite-7.log",
+        "sha256": "044ded2dc424c2d251b3a711c4de52fe39b209b1d0ae81571a99b6e767a74567"
+      },
+      "pgid": 13688,
+      "pid": 13688,
+      "signals": [],
+      "startedUnix": 1795988941.566263,
+      "timeoutSeconds": 600
+    },
+    {
+      "argv": [
+        "python3",
+        "Scripts/Audit/audit_miniapp_reachability.py",
+        "--check"
+      ],
+      "closed": true,
+      "cwd": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer",
+      "exitCode": 0,
+      "finishedUnix": 1795988949.544568,
+      "log": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/composition-host-reuse-original-host-prerequisite-8.log",
+      "original": {
+        "bytes": 73,
+        "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/composition-host-reuse-original-host-prerequisite-8.log",
+        "sha256": "7b19f509ed8c422635c67e2f14152dbb745f34bb451d1b3a45a6faa0234fa8a7"
+      },
+      "pgid": 13696,
+      "pid": 13696,
+      "signals": [],
+      "startedUnix": 1795988946.1697412,
+      "timeoutSeconds": 600
+    },
+    {
+      "argv": [
+        "node",
+        "Scripts/MiniApps/stage-sdk.mjs",
+        "--repository=/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer",
+        "--output=/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer/build/host191-reuse-sdk/MiniAppSDK"
+      ],
+      "closed": true,
+      "cwd": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer",
+      "exitCode": 0,
+      "finishedUnix": 1795988970.5406039,
+      "log": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/composition-host-reuse-original-current-sdk-for-host-reuse.log",
+      "original": {
+        "bytes": 276,
+        "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/composition-host-reuse-original-current-sdk-for-host-reuse.log",
+        "sha256": "d8ff742719631fa449a39c1d4d0aaa8c10092064f7586d5c84d1e1e91d7a8849"
+      },
+      "pgid": 14040,
+      "pid": 14040,
+      "signals": [],
+      "startedUnix": 1795988949.546782,
+      "timeoutSeconds": 600
+    },
+    {
+      "argv": [
+        "python3",
+        "Scripts/Runtime/host191_verified_reuse.py",
+        "restore",
+        "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/host191-original-artifact.zip"
+      ],
+      "closed": true,
+      "cwd": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer",
+      "exitCode": 0,
+      "finishedUnix": 1795989016.760772,
+      "log": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/composition-host-reuse-admit-original-host191.log",
+      "original": {
+        "bytes": 479935,
+        "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/composition-host-reuse-admit-original-host191.log",
+        "sha256": "45546a588681e7c845b14ea09beedfc36d0288b27b89320e7c8d8e37ce02f604"
+      },
+      "pgid": 14721,
+      "pid": 14721,
+      "signals": [],
+      "startedUnix": 1795988970.545739,
+      "timeoutSeconds": 600
+    }
+  ],
+  "copies": [
+    {
+      "destination": "/Users/runner/work/hanlin-ai/hanlin-ai/docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+      "destinationIdentity": {
+        "bytes": 146477,
+        "gitBlob": "d6d72f2dc0dd01192ae986f661a90599e58f58db",
+        "metadata": {
+          "ctime_ns": 1795989016989965874,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2239603,
+          "mode": 33188,
+          "mtime_ns": 1795989016988163249,
+          "nlink": 1,
+          "size": 146477,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "ed56ae4e9700572287b05b7e814ba98439e33f9fd3fd264718d5b0e588da261e"
+      },
+      "source": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer/docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+      "sourceIdentity": {
+        "bytes": 146477,
+        "gitBlob": "d6d72f2dc0dd01192ae986f661a90599e58f58db",
+        "metadata": {
+          "ctime_ns": 1795988939982707374,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2128755,
+          "mode": 33188,
+          "mtime_ns": 1795988939982707374,
+          "nlink": 1,
+          "size": 146477,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "ed56ae4e9700572287b05b7e814ba98439e33f9fd3fd264718d5b0e588da261e"
+      }
+    },
+    {
+      "destination": "/Users/runner/work/hanlin-ai/hanlin-ai/docs/miniapp-sdk/extension-reachability.json",
+      "destinationIdentity": {
+        "bytes": 236449,
+        "gitBlob": "612157532a4b81eddf68a78eb2cdf40da1640829",
+        "metadata": {
+          "ctime_ns": 1795989016998126583,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2239605,
+          "mode": 33188,
+          "mtime_ns": 1795989016996343416,
+          "nlink": 1,
+          "size": 236449,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "c8a303d397baf355ee1b6a9431d404e8380b5f48002a95641930453a34e5a4e6"
+      },
+      "source": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer/docs/miniapp-sdk/extension-reachability.json",
+      "sourceIdentity": {
+        "bytes": 236449,
+        "gitBlob": "612157532a4b81eddf68a78eb2cdf40da1640829",
+        "metadata": {
+          "ctime_ns": 1795988945875228208,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2135363,
+          "mode": 33188,
+          "mtime_ns": 1795988945875228208,
+          "nlink": 1,
+          "size": 236449,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "c8a303d397baf355ee1b6a9431d404e8380b5f48002a95641930453a34e5a4e6"
+      }
+    },
+    {
+      "destination": "/Users/runner/work/hanlin-ai/hanlin-ai/docs/miniapp-sdk/extension-reachability.md",
+      "destinationIdentity": {
+        "bytes": 41379,
+        "gitBlob": "f95fad0e55c236912e263017037f88b310526172",
+        "metadata": {
+          "ctime_ns": 1795989017002531374,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2239607,
+          "mode": 33188,
+          "mtime_ns": 1795989017001798624,
+          "nlink": 1,
+          "size": 41379,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "70024c3b20423d1231a258b3c7608aebca721a8501891225f9c7852474d46554"
+      },
+      "source": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer/docs/miniapp-sdk/extension-reachability.md",
+      "sourceIdentity": {
+        "bytes": 41379,
+        "gitBlob": "f95fad0e55c236912e263017037f88b310526172",
+        "metadata": {
+          "ctime_ns": 1795988945877215541,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2135364,
+          "mode": 33188,
+          "mtime_ns": 1795988945877215541,
+          "nlink": 1,
+          "size": 41379,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "70024c3b20423d1231a258b3c7608aebca721a8501891225f9c7852474d46554"
+      }
+    },
+    {
+      "destination": "/Users/runner/work/hanlin-ai/hanlin-ai/docs/miniapp-sdk/source-inventory.json",
+      "destinationIdentity": {
+        "bytes": 571227,
+        "gitBlob": "f557ebc34d0efc77130ec11f73f377f7c2a7ed9c",
+        "metadata": {
+          "ctime_ns": 1795989017015288041,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2239609,
+          "mode": 33188,
+          "mtime_ns": 1795989017010260916,
+          "nlink": 1,
+          "size": 571227,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "106100096852f31c6b06101e3a49a2bde4a7c7f3d90898b07ec77a2160a5b1c0"
+      },
+      "source": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer/docs/miniapp-sdk/source-inventory.json",
+      "sourceIdentity": {
+        "bytes": 571227,
+        "gitBlob": "f557ebc34d0efc77130ec11f73f377f7c2a7ed9c",
+        "metadata": {
+          "ctime_ns": 1795988939981174374,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2135366,
+          "mode": 33188,
+          "mtime_ns": 1795988939981174374,
+          "nlink": 1,
+          "size": 571227,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "106100096852f31c6b06101e3a49a2bde4a7c7f3d90898b07ec77a2160a5b1c0"
+      }
+    },
+    {
+      "destination": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/host191-original-46291525373/app-split-evidence/composition-prepare.receipt.json",
+      "destinationIdentity": {
+        "bytes": 113029,
+        "gitBlob": "9bee758ba2c68ad8231a8d4b7da1f15580bfec78",
+        "metadata": {
+          "ctime_ns": 1795989017021372916,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2239612,
+          "mode": 33188,
+          "mtime_ns": 1795989017020227791,
+          "nlink": 1,
+          "size": 113029,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "b5c9e00f1c972f0bac508ae92b476b4a21ecfc8fcd67a202dfeb5f4b5ca5f487"
+      },
+      "source": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer/build/app-split-evidence/host191-original-46291525373/app-split-evidence/composition-prepare.receipt.json",
+      "sourceIdentity": {
+        "bytes": 113029,
+        "gitBlob": "9bee758ba2c68ad8231a8d4b7da1f15580bfec78",
+        "metadata": {
+          "ctime_ns": 1795988970736565833,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2238805,
+          "mode": 33188,
+          "mtime_ns": 1795988970736337083,
+          "nlink": 1,
+          "size": 113029,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "b5c9e00f1c972f0bac508ae92b476b4a21ecfc8fcd67a202dfeb5f4b5ca5f487"
+      }
+    },
+    {
+      "destination": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/host191-original-46291525373/app-split-evidence/composition-inputs.receipt.json",
+      "destinationIdentity": {
+        "bytes": 153170,
+        "gitBlob": "2c27836015f8e5d91c5c0021cbf332b020fdb954",
+        "metadata": {
+          "ctime_ns": 1795989017026756583,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2239613,
+          "mode": 33188,
+          "mtime_ns": 1795989017024429999,
+          "nlink": 1,
+          "size": 153170,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "82417e2eb343c117abb480c76db9a2c2ba6afb617f4054117244d244987aeb0f"
+      },
+      "source": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer/build/app-split-evidence/host191-original-46291525373/app-split-evidence/composition-inputs.receipt.json",
+      "sourceIdentity": {
+        "bytes": 153170,
+        "gitBlob": "2c27836015f8e5d91c5c0021cbf332b020fdb954",
+        "metadata": {
+          "ctime_ns": 1795988970737364333,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2238806,
+          "mode": 33188,
+          "mtime_ns": 1795988970737199916,
+          "nlink": 1,
+          "size": 153170,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "82417e2eb343c117abb480c76db9a2c2ba6afb617f4054117244d244987aeb0f"
+      }
+    },
+    {
+      "destination": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/host191-original-46291525373/app-split-evidence/composition-current-host-copies.json",
+      "destinationIdentity": {
+        "bytes": 16471,
+        "gitBlob": "437e5dfb7dadd22e6e25191256786a7a2d791092",
+        "metadata": {
+          "ctime_ns": 1795989017029067041,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2239614,
+          "mode": 33188,
+          "mtime_ns": 1795989017028392833,
+          "nlink": 1,
+          "size": 16471,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "d57dfe101dcff378423d30a4b25515c4173713f43c9a65d26c3cd0afb9ab1691"
+      },
+      "source": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer/build/app-split-evidence/host191-original-46291525373/app-split-evidence/composition-current-host-copies.json",
+      "sourceIdentity": {
+        "bytes": 16471,
+        "gitBlob": "437e5dfb7dadd22e6e25191256786a7a2d791092",
+        "metadata": {
+          "ctime_ns": 1795988970737838958,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2238807,
+          "mode": 33188,
+          "mtime_ns": 1795988970737750374,
+          "nlink": 1,
+          "size": 16471,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "d57dfe101dcff378423d30a4b25515c4173713f43c9a65d26c3cd0afb9ab1691"
+      }
+    },
+    {
+      "destination": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/host191-original-46291525373/app-split-evidence/composition-current-runtime-artifact-preparation.json",
+      "destinationIdentity": {
+        "bytes": 8241,
+        "gitBlob": "24d45c3cc30e311abb2043f41290ec15c0b53f67",
+        "metadata": {
+          "ctime_ns": 1795989017030569666,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2239615,
+          "mode": 33188,
+          "mtime_ns": 1795989017029844416,
+          "nlink": 1,
+          "size": 8241,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "d40eda5d84497ba8e277d690ac44c9e9cdeb00169d87dd0bfcedb70a68df76e2"
+      },
+      "source": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer/build/app-split-evidence/host191-original-46291525373/app-split-evidence/composition-current-runtime-artifact-preparation.json",
+      "sourceIdentity": {
+        "bytes": 8241,
+        "gitBlob": "24d45c3cc30e311abb2043f41290ec15c0b53f67",
+        "metadata": {
+          "ctime_ns": 1795988970738216458,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2238808,
+          "mode": 33188,
+          "mtime_ns": 1795988970738129958,
+          "nlink": 1,
+          "size": 8241,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "d40eda5d84497ba8e277d690ac44c9e9cdeb00169d87dd0bfcedb70a68df76e2"
+      }
+    },
+    {
+      "destination": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/host191-original-46291525373/app-split-evidence/composition-prepare-current-original-host191.command.json",
+      "destinationIdentity": {
+        "bytes": 754,
+        "gitBlob": "edb7a635ec0041925a6e60bdba731df5e0c4f226",
+        "metadata": {
+          "ctime_ns": 1795989017031325999,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2239616,
+          "mode": 33188,
+          "mtime_ns": 1795989017030988291,
+          "nlink": 1,
+          "size": 754,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "e66e781091a45ebfe31e917804dd3c2c9d48c23519b830d82a8ede695315f371"
+      },
+      "source": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer/build/app-split-evidence/host191-original-46291525373/app-split-evidence/composition-prepare-current-original-host191.command.json",
+      "sourceIdentity": {
+        "bytes": 754,
+        "gitBlob": "edb7a635ec0041925a6e60bdba731df5e0c4f226",
+        "metadata": {
+          "ctime_ns": 1795988970738525083,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2238809,
+          "mode": 33188,
+          "mtime_ns": 1795988970738456999,
+          "nlink": 1,
+          "size": 754,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "e66e781091a45ebfe31e917804dd3c2c9d48c23519b830d82a8ede695315f371"
+      }
+    },
+    {
+      "destination": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/host191-original-46291525373/app-split-evidence/composition-prepare-current-original-host191.log",
+      "destinationIdentity": {
+        "bytes": 22702,
+        "gitBlob": "baa017d81db90d977d20d3a18af7b0146ff01226",
+        "metadata": {
+          "ctime_ns": 1795989017034786166,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2239617,
+          "mode": 33188,
+          "mtime_ns": 1795989017033681541,
+          "nlink": 1,
+          "size": 22702,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "a6cc3222bd9727ee854370858e9cb115f094255fd596b191d8d6d02af076a466"
+      },
+      "source": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer/build/app-split-evidence/host191-original-46291525373/app-split-evidence/composition-prepare-current-original-host191.log",
+      "sourceIdentity": {
+        "bytes": 22702,
+        "gitBlob": "baa017d81db90d977d20d3a18af7b0146ff01226",
+        "metadata": {
+          "ctime_ns": 1795988970739166999,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2238810,
+          "mode": 33188,
+          "mtime_ns": 1795988970739061708,
+          "nlink": 1,
+          "size": 22702,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "a6cc3222bd9727ee854370858e9cb115f094255fd596b191d8d6d02af076a466"
+      }
+    },
+    {
+      "destination": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/host191-original-46291525373/app-split-evidence/composition-prepare-current-host191-copy-verification.command.json",
+      "destinationIdentity": {
+        "bytes": 779,
+        "gitBlob": "1a69d95a2015825ca02a43d0a1dff34f59d5738e",
+        "metadata": {
+          "ctime_ns": 1795989017036157583,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2239618,
+          "mode": 33188,
+          "mtime_ns": 1795989017035875374,
+          "nlink": 1,
+          "size": 779,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "acc3905970330d1d6686a332415f99f6ef5ce2f7b21e148263229a14ea3a2f76"
+      },
+      "source": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer/build/app-split-evidence/host191-original-46291525373/app-split-evidence/composition-prepare-current-host191-copy-verification.command.json",
+      "sourceIdentity": {
+        "bytes": 779,
+        "gitBlob": "1a69d95a2015825ca02a43d0a1dff34f59d5738e",
+        "metadata": {
+          "ctime_ns": 1795988970739479249,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2238811,
+          "mode": 33188,
+          "mtime_ns": 1795988970739416291,
+          "nlink": 1,
+          "size": 779,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "acc3905970330d1d6686a332415f99f6ef5ce2f7b21e148263229a14ea3a2f76"
+      }
+    },
+    {
+      "destination": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/host191-original-46291525373/app-split-evidence/composition-prepare-current-host191-copy-verification.log",
+      "destinationIdentity": {
+        "bytes": 826,
+        "gitBlob": "d6c4c90483035143bf85b7eaf22910f8ecba2028",
+        "metadata": {
+          "ctime_ns": 1795989017038072958,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2239619,
+          "mode": 33188,
+          "mtime_ns": 1795989017036783166,
+          "nlink": 1,
+          "size": 826,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "663decefaa17ad2e433343dcc2562fd457476e96d4075522dc3ab7de70a84d56"
+      },
+      "source": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer/build/app-split-evidence/host191-original-46291525373/app-split-evidence/composition-prepare-current-host191-copy-verification.log",
+      "sourceIdentity": {
+        "bytes": 826,
+        "gitBlob": "d6c4c90483035143bf85b7eaf22910f8ecba2028",
+        "metadata": {
+          "ctime_ns": 1795988970739732083,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2238812,
+          "mode": 33188,
+          "mtime_ns": 1795988970739670041,
+          "nlink": 1,
+          "size": 826,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "663decefaa17ad2e433343dcc2562fd457476e96d4075522dc3ab7de70a84d56"
+      }
+    },
+    {
+      "destination": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/host191-original-46291525373/app-split-evidence/composition-prepare-current-host191-after-original-core.command.json",
+      "destinationIdentity": {
+        "bytes": 827,
+        "gitBlob": "48b511c5cdc9da6c021e2ef4a9ad1e32614347f3",
+        "metadata": {
+          "ctime_ns": 1795989017040985916,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2239620,
+          "mode": 33188,
+          "mtime_ns": 1795989017040194458,
+          "nlink": 1,
+          "size": 827,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "25e0c3751af796e65d0927b304751aa43ad1a7e829d521cde1cc83c14ca61d2b"
+      },
+      "source": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer/build/app-split-evidence/host191-original-46291525373/app-split-evidence/composition-prepare-current-host191-after-original-core.command.json",
+      "sourceIdentity": {
+        "bytes": 827,
+        "gitBlob": "48b511c5cdc9da6c021e2ef4a9ad1e32614347f3",
+        "metadata": {
+          "ctime_ns": 1795988970740027791,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2238813,
+          "mode": 33188,
+          "mtime_ns": 1795988970739947208,
+          "nlink": 1,
+          "size": 827,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "25e0c3751af796e65d0927b304751aa43ad1a7e829d521cde1cc83c14ca61d2b"
+      }
+    },
+    {
+      "destination": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/host191-original-46291525373/app-split-evidence/composition-prepare-current-host191-after-original-core.log",
+      "destinationIdentity": {
+        "bytes": 826,
+        "gitBlob": "d6c4c90483035143bf85b7eaf22910f8ecba2028",
+        "metadata": {
+          "ctime_ns": 1795989017044738416,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2239621,
+          "mode": 33188,
+          "mtime_ns": 1795989017043535208,
+          "nlink": 1,
+          "size": 826,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "663decefaa17ad2e433343dcc2562fd457476e96d4075522dc3ab7de70a84d56"
+      },
+      "source": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer/build/app-split-evidence/host191-original-46291525373/app-split-evidence/composition-prepare-current-host191-after-original-core.log",
+      "sourceIdentity": {
+        "bytes": 826,
+        "gitBlob": "d6c4c90483035143bf85b7eaf22910f8ecba2028",
+        "metadata": {
+          "ctime_ns": 1795988970740352333,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2238814,
+          "mode": 33188,
+          "mtime_ns": 1795988970740278249,
+          "nlink": 1,
+          "size": 826,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "663decefaa17ad2e433343dcc2562fd457476e96d4075522dc3ab7de70a84d56"
+      }
+    },
+    {
+      "destination": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/host191-original-46291525373/app-split-evidence/host-test-evidence.json",
+      "destinationIdentity": {
+        "bytes": 52481,
+        "gitBlob": "7ec3ef4d7603329b29c7cf820f59d10190e842b6",
+        "metadata": {
+          "ctime_ns": 1795989017048915458,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2239622,
+          "mode": 33188,
+          "mtime_ns": 1795989017047217166,
+          "nlink": 1,
+          "size": 52481,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "507190a45cb18f180f1cb3c3fdf59bbb7bdd6d6c05a8a11d3c18bf31abba2d3b"
+      },
+      "source": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer/build/app-split-evidence/host191-original-46291525373/app-split-evidence/host-test-evidence.json",
+      "sourceIdentity": {
+        "bytes": 52481,
+        "gitBlob": "7ec3ef4d7603329b29c7cf820f59d10190e842b6",
+        "metadata": {
+          "ctime_ns": 1795988970740747083,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2238815,
+          "mode": 33188,
+          "mtime_ns": 1795988970740665083,
+          "nlink": 1,
+          "size": 52481,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "507190a45cb18f180f1cb3c3fdf59bbb7bdd6d6c05a8a11d3c18bf31abba2d3b"
+      }
+    },
+    {
+      "destination": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/host191-original-46291525373/app-split-evidence/host-tests-current.log",
+      "destinationIdentity": {
+        "bytes": 19403,
+        "gitBlob": "bef46dda3b33ff72d7dc148d9d1a722f13493a84",
+        "metadata": {
+          "ctime_ns": 1795989017051825916,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2239623,
+          "mode": 33188,
+          "mtime_ns": 1795989017051205333,
+          "nlink": 1,
+          "size": 19403,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "8f65e406ba1dbec24def9ea5ab2f18bfcff25d6693e87245862030c3b96b7dc9"
+      },
+      "source": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer/build/app-split-evidence/host191-original-46291525373/app-split-evidence/host-tests-current.log",
+      "sourceIdentity": {
+        "bytes": 19403,
+        "gitBlob": "bef46dda3b33ff72d7dc148d9d1a722f13493a84",
+        "metadata": {
+          "ctime_ns": 1795988970741229583,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2238816,
+          "mode": 33188,
+          "mtime_ns": 1795988970741137874,
+          "nlink": 1,
+          "size": 19403,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "8f65e406ba1dbec24def9ea5ab2f18bfcff25d6693e87245862030c3b96b7dc9"
+      }
+    },
+    {
+      "destination": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/host191-original-46291525373/app-split-evidence/package-lifecycle.log",
+      "destinationIdentity": {
+        "bytes": 896,
+        "gitBlob": "0a831bbe4d0958593438d7a3bab455c1a96ecb40",
+        "metadata": {
+          "ctime_ns": 1795989017052706916,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2239624,
+          "mode": 33188,
+          "mtime_ns": 1795989017052373541,
+          "nlink": 1,
+          "size": 896,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "41c2ea2ad176fd42051f8f058c7a1391108f24a500fbf49009098d560a46512c"
+      },
+      "source": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer/build/app-split-evidence/host191-original-46291525373/app-split-evidence/package-lifecycle.log",
+      "sourceIdentity": {
+        "bytes": 896,
+        "gitBlob": "0a831bbe4d0958593438d7a3bab455c1a96ecb40",
+        "metadata": {
+          "ctime_ns": 1795988970741522791,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2238817,
+          "mode": 33188,
+          "mtime_ns": 1795988970741455624,
+          "nlink": 1,
+          "size": 896,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "41c2ea2ad176fd42051f8f058c7a1391108f24a500fbf49009098d560a46512c"
+      }
+    },
+    {
+      "destination": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/host191-original-46291525373/app-split-evidence/miniapp-cli-relocation.log",
+      "destinationIdentity": {
+        "bytes": 221,
+        "gitBlob": "3fa3f5195b69162919f4d68909eda93c02d998b9",
+        "metadata": {
+          "ctime_ns": 1795989017053439666,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2239625,
+          "mode": 33188,
+          "mtime_ns": 1795989017053065666,
+          "nlink": 1,
+          "size": 221,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "a8a456d3f8f58d3e24257428a88b23e8d07132ed857811fc68687851d054a619"
+      },
+      "source": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer/build/app-split-evidence/host191-original-46291525373/app-split-evidence/miniapp-cli-relocation.log",
+      "sourceIdentity": {
+        "bytes": 221,
+        "gitBlob": "3fa3f5195b69162919f4d68909eda93c02d998b9",
+        "metadata": {
+          "ctime_ns": 1795988970741785749,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2238818,
+          "mode": 33188,
+          "mtime_ns": 1795988970741727916,
+          "nlink": 1,
+          "size": 221,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "a8a456d3f8f58d3e24257428a88b23e8d07132ed857811fc68687851d054a619"
+      }
+    },
+    {
+      "destination": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/host191-original-46291525373/runtime-host/RuntimeHostResources.zip",
+      "destinationIdentity": {
+        "bytes": 81951119,
+        "gitBlob": "2bd91898df40611eea207edfb8a978bd3dc07bcc",
+        "metadata": {
+          "ctime_ns": 1795989017497364958,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2239641,
+          "mode": 33188,
+          "mtime_ns": 1795989017294201708,
+          "nlink": 1,
+          "size": 81951119,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "f4a6908c32709a7b5602ebed00ce62c83d6d232ade9e70818513100972112e99"
+      },
+      "source": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer/build/app-split-evidence/host191-original-46291525373/runtime-host/RuntimeHostResources.zip",
+      "sourceIdentity": {
+        "bytes": 81951119,
+        "gitBlob": "2bd91898df40611eea207edfb8a978bd3dc07bcc",
+        "metadata": {
+          "ctime_ns": 1795988970938862249,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2238820,
+          "mode": 33188,
+          "mtime_ns": 1795988970934218374,
+          "nlink": 1,
+          "size": 81951119,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "f4a6908c32709a7b5602ebed00ce62c83d6d232ade9e70818513100972112e99"
+      }
+    },
+    {
+      "destination": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/host191-original-46291525373/runtime-host/host-metadata.json",
+      "destinationIdentity": {
+        "bytes": 584,
+        "gitBlob": "8bf0de59aa6715b4afe922fabb6cdaff0e32bd17",
+        "metadata": {
+          "ctime_ns": 1795989017593136083,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2239645,
+          "mode": 33188,
+          "mtime_ns": 1795989017592107666,
+          "nlink": 1,
+          "size": 584,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "4478f08897b75342a921fb440a5fb76c494d52aa040c5f753756c747aec50080"
+      },
+      "source": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer/build/app-split-evidence/host191-original-46291525373/runtime-host/host-metadata.json",
+      "sourceIdentity": {
+        "bytes": 584,
+        "gitBlob": "8bf0de59aa6715b4afe922fabb6cdaff0e32bd17",
+        "metadata": {
+          "ctime_ns": 1795988971019844458,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2238821,
+          "mode": 33188,
+          "mtime_ns": 1795988971019640166,
+          "nlink": 1,
+          "size": 584,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "4478f08897b75342a921fb440a5fb76c494d52aa040c5f753756c747aec50080"
+      }
+    },
+    {
+      "destination": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/host191-original-46291525373/runtime-host/runtime-host.sha256",
+      "destinationIdentity": {
+        "bytes": 91,
+        "gitBlob": "f1e4f1e107fef84506d7c48c5b51f9f63b38e977",
+        "metadata": {
+          "ctime_ns": 1795989017594909249,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2239646,
+          "mode": 33188,
+          "mtime_ns": 1795989017594231624,
+          "nlink": 1,
+          "size": 91,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "efcf437dac4e812ce40de88fb68c9b1c73596de48616cc2791dc38434ff1f271"
+      },
+      "source": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer/build/app-split-evidence/host191-original-46291525373/runtime-host/runtime-host.sha256",
+      "sourceIdentity": {
+        "bytes": 91,
+        "gitBlob": "f1e4f1e107fef84506d7c48c5b51f9f63b38e977",
+        "metadata": {
+          "ctime_ns": 1795988971020340499,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2238822,
+          "mode": 33188,
+          "mtime_ns": 1795988971020166708,
+          "nlink": 1,
+          "size": 91,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "efcf437dac4e812ce40de88fb68c9b1c73596de48616cc2791dc38434ff1f271"
+      }
+    },
+    {
+      "destination": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/host-tests-current.log",
+      "destinationIdentity": {
+        "bytes": 19403,
+        "gitBlob": "bef46dda3b33ff72d7dc148d9d1a722f13493a84",
+        "metadata": {
+          "ctime_ns": 1795989017598046499,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2239647,
+          "mode": 33188,
+          "mtime_ns": 1795989017597252333,
+          "nlink": 1,
+          "size": 19403,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "8f65e406ba1dbec24def9ea5ab2f18bfcff25d6693e87245862030c3b96b7dc9"
+      },
+      "source": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer/build/app-split-evidence/host-tests-current.log",
+      "sourceIdentity": {
+        "bytes": 19403,
+        "gitBlob": "bef46dda3b33ff72d7dc148d9d1a722f13493a84",
+        "metadata": {
+          "ctime_ns": 1795989016340657416,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2239533,
+          "mode": 33188,
+          "mtime_ns": 1795989016340273458,
+          "nlink": 1,
+          "size": 19403,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "8f65e406ba1dbec24def9ea5ab2f18bfcff25d6693e87245862030c3b96b7dc9"
+      }
+    },
+    {
+      "destination": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/package-lifecycle.log",
+      "destinationIdentity": {
+        "bytes": 896,
+        "gitBlob": "0a831bbe4d0958593438d7a3bab455c1a96ecb40",
+        "metadata": {
+          "ctime_ns": 1795989017599038999,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2239648,
+          "mode": 33188,
+          "mtime_ns": 1795989017598502916,
+          "nlink": 1,
+          "size": 896,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "41c2ea2ad176fd42051f8f058c7a1391108f24a500fbf49009098d560a46512c"
+      },
+      "source": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer/build/app-split-evidence/package-lifecycle.log",
+      "sourceIdentity": {
+        "bytes": 896,
+        "gitBlob": "0a831bbe4d0958593438d7a3bab455c1a96ecb40",
+        "metadata": {
+          "ctime_ns": 1795989016341888916,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2239534,
+          "mode": 33188,
+          "mtime_ns": 1795989016341628833,
+          "nlink": 1,
+          "size": 896,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "41c2ea2ad176fd42051f8f058c7a1391108f24a500fbf49009098d560a46512c"
+      }
+    },
+    {
+      "destination": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/miniapp-cli-relocation.log",
+      "destinationIdentity": {
+        "bytes": 221,
+        "gitBlob": "3fa3f5195b69162919f4d68909eda93c02d998b9",
+        "metadata": {
+          "ctime_ns": 1795989017600609958,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2239649,
+          "mode": 33188,
+          "mtime_ns": 1795989017600154041,
+          "nlink": 1,
+          "size": 221,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "a8a456d3f8f58d3e24257428a88b23e8d07132ed857811fc68687851d054a619"
+      },
+      "source": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer/build/app-split-evidence/miniapp-cli-relocation.log",
+      "sourceIdentity": {
+        "bytes": 221,
+        "gitBlob": "3fa3f5195b69162919f4d68909eda93c02d998b9",
+        "metadata": {
+          "ctime_ns": 1795989016343844291,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2239535,
+          "mode": 33188,
+          "mtime_ns": 1795989016343615666,
+          "nlink": 1,
+          "size": 221,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "a8a456d3f8f58d3e24257428a88b23e8d07132ed857811fc68687851d054a619"
+      }
+    },
+    {
+      "destination": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/host-test-evidence.json",
+      "destinationIdentity": {
+        "bytes": 52481,
+        "gitBlob": "7ec3ef4d7603329b29c7cf820f59d10190e842b6",
+        "metadata": {
+          "ctime_ns": 1795989017603089666,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2239650,
+          "mode": 33188,
+          "mtime_ns": 1795989017602261083,
+          "nlink": 1,
+          "size": 52481,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "507190a45cb18f180f1cb3c3fdf59bbb7bdd6d6c05a8a11d3c18bf31abba2d3b"
+      },
+      "source": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer/build/app-split-evidence/host-test-evidence.json",
+      "sourceIdentity": {
+        "bytes": 52481,
+        "gitBlob": "7ec3ef4d7603329b29c7cf820f59d10190e842b6",
+        "metadata": {
+          "ctime_ns": 1795989016338616791,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2239532,
+          "mode": 33188,
+          "mtime_ns": 1795989016338040666,
+          "nlink": 1,
+          "size": 52481,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "507190a45cb18f180f1cb3c3fdf59bbb7bdd6d6c05a8a11d3c18bf31abba2d3b"
+      }
+    },
+    {
+      "destination": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/host191-reuse.json",
+      "destinationIdentity": {
+        "bytes": 597467,
+        "gitBlob": "b446a80a32dc8f23b66905cbd42a487431a03f15",
+        "metadata": {
+          "ctime_ns": 1795989017608366541,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2239651,
+          "mode": 33188,
+          "mtime_ns": 1795989017604845124,
+          "nlink": 1,
+          "size": 597467,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "78338b4b751700287b1107e6283c1b27dab00545aef9d3914428fa87b5ca2b9d"
+      },
+      "source": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer/build/app-split-evidence/host191-reuse.json",
+      "sourceIdentity": {
+        "bytes": 597467,
+        "gitBlob": "b446a80a32dc8f23b66905cbd42a487431a03f15",
+        "metadata": {
+          "ctime_ns": 1795989016371232708,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2239536,
+          "mode": 33188,
+          "mtime_ns": 1795989016371211041,
+          "nlink": 1,
+          "size": 597467,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "78338b4b751700287b1107e6283c1b27dab00545aef9d3914428fa87b5ca2b9d"
+      }
+    },
+    {
+      "destination": "/Users/runner/work/hanlin-ai/hanlin-ai/build/runtime-host/RuntimeHostResources.zip",
+      "destinationIdentity": {
+        "bytes": 82525750,
+        "gitBlob": "157849cd50aaa66729f403b844b9192436cf636a",
+        "metadata": {
+          "ctime_ns": 1795989018128907499,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2239654,
+          "mode": 33188,
+          "mtime_ns": 1795989017834690541,
+          "nlink": 1,
+          "size": 82525750,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "27b4f8d474c39c2f8f8c03d32f6a208005ac63fbb1b4f9cec6cb0cc863ada150"
+      },
+      "source": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer/build/runtime-host/RuntimeHostResources.zip",
+      "sourceIdentity": {
+        "bytes": 82525750,
+        "gitBlob": "157849cd50aaa66729f403b844b9192436cf636a",
+        "metadata": {
+          "ctime_ns": 1795989002251279499,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2238855,
+          "mode": 33188,
+          "mtime_ns": 1795989002251279499,
+          "nlink": 1,
+          "size": 82525750,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "27b4f8d474c39c2f8f8c03d32f6a208005ac63fbb1b4f9cec6cb0cc863ada150"
+      }
+    },
+    {
+      "destination": "/Users/runner/work/hanlin-ai/hanlin-ai/build/runtime-host/host-metadata.json",
+      "destinationIdentity": {
+        "bytes": 997,
+        "gitBlob": "6d399309268b4064ac276bc072ce5b3e9c06e53e",
+        "metadata": {
+          "ctime_ns": 1795989018236405958,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2239696,
+          "mode": 33188,
+          "mtime_ns": 1795989018235870791,
+          "nlink": 1,
+          "size": 997,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "fbf1565464e60a47998f94fd1b56887108af62259b5609f52d07d5c05baa3439"
+      },
+      "source": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer/build/runtime-host/host-metadata.json",
+      "sourceIdentity": {
+        "bytes": 997,
+        "gitBlob": "6d399309268b4064ac276bc072ce5b3e9c06e53e",
+        "metadata": {
+          "ctime_ns": 1795989013465092416,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2239267,
+          "mode": 33188,
+          "mtime_ns": 1795989013465075666,
+          "nlink": 1,
+          "size": 997,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "fbf1565464e60a47998f94fd1b56887108af62259b5609f52d07d5c05baa3439"
+      }
+    },
+    {
+      "destination": "/Users/runner/work/hanlin-ai/hanlin-ai/build/runtime-host/runtime-host.sha256",
+      "destinationIdentity": {
+        "bytes": 91,
+        "gitBlob": "c55774b5adf4f20c857b57ae5e883c24e8ad5407",
+        "metadata": {
+          "ctime_ns": 1795989018237413333,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2239697,
+          "mode": 33188,
+          "mtime_ns": 1795989018236799833,
+          "nlink": 1,
+          "size": 91,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "d555c25621cb0a862d74c3a36de58d27e707eaece3d903d060888196ec2dd231"
+      },
+      "source": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer/build/runtime-host/runtime-host.sha256",
+      "sourceIdentity": {
+        "bytes": 91,
+        "gitBlob": "c55774b5adf4f20c857b57ae5e883c24e8ad5407",
+        "metadata": {
+          "ctime_ns": 1795989013465611041,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2239268,
+          "mode": 33188,
+          "mtime_ns": 1795989013465599749,
+          "nlink": 1,
+          "size": 91,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "d555c25621cb0a862d74c3a36de58d27e707eaece3d903d060888196ec2dd231"
+      }
+    },
+    {
+      "destination": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer/AI_HLY/RuntimeHostResources.zip",
+      "destinationIdentity": {
+        "bytes": 82525750,
+        "gitBlob": "157849cd50aaa66729f403b844b9192436cf636a",
+        "metadata": {
+          "ctime_ns": 1795989018742183124,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2239700,
+          "mode": 33188,
+          "mtime_ns": 1795989018485292124,
+          "nlink": 1,
+          "size": 82525750,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "27b4f8d474c39c2f8f8c03d32f6a208005ac63fbb1b4f9cec6cb0cc863ada150"
+      },
+      "source": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer/build/runtime-host/RuntimeHostResources.zip",
+      "sourceIdentity": {
+        "bytes": 82525750,
+        "gitBlob": "157849cd50aaa66729f403b844b9192436cf636a",
+        "metadata": {
+          "ctime_ns": 1795989002251279499,
+          "dev": 16777227,
+          "gid": 20,
+          "ino": 2238855,
+          "mode": 33188,
+          "mtime_ns": 1795989002251279499,
+          "nlink": 1,
+          "size": 82525750,
+          "uid": 501
+        },
+        "mode": "100644",
+        "sha256": "27b4f8d474c39c2f8f8c03d32f6a208005ac63fbb1b4f9cec6cb0cc863ada150"
+      }
+    }
+  ],
+  "directOwnerCalls": 15,
+  "executedCurrentHostTests": false,
+  "failure": null,
+  "finishedUnix": 1795989024.242561,
+  "historicalEvidenceRewritten": false,
+  "hostGuardRegressionReuse": {
+    "bytes": 8485,
+    "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/composition-host-guard-six-method-reuse.json",
+    "sha256": "136a21c12fdd766dc5f2e45a251821fc93840c3e5cc44c805606d27b8822deda"
+  },
+  "jobsOriginal": {
+    "bytes": 11973,
+    "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/composition-host-reuse-original-host-jobs.log",
+    "sha256": "274e50a6ea0a9c6434c1cf5992d0c95ca84978686bab66a138c3f68c96dfe5a9"
+  },
+  "maximumDirectOwnerCalls": 15,
+  "origin": {
+    "artifactID": 15323220233,
+    "jobID": 141435987203,
+    "repository": "davidpovarsky/hanlin-ai",
+    "runAttempt": "1",
+    "runID": "46291525373",
+    "sourceCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+    "sourceTree": "a9a6dcd11a25e09175d1b3592abbf0b46eee50d0"
+  },
+  "originalArchive": {
+    "bytes": 77398215,
+    "path": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/host191-original-artifact.zip",
+    "sha256": "84d304fcf2eee3edbccba4a4acc44c53521ed05e205b2f3c14c450b79d1e95a5"
+  },
+  "originalOverallStatus": "FAIL",
+  "originalPerOwnerCallCap": 80,
+  "packagingRegressionReuse": {
+    "bytes": 4904,
+    "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/composition-packaging-three-method-reuse.json",
+    "sha256": "af885047d84bad46386ab4e891e49cd97401ea9fb837d5a72e97da710f9f1592"
+  },
+  "phase": "host-reuse",
+  "rawSDKComparisonOriginals": {
+    "admission": false,
+    "copies": [
+      {
+        "destination": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/host191-sdk-comparison/original.miniapp-sdk.original.json",
+        "destinationIdentity": {
+          "bytes": 5272483,
+          "gitBlob": "4aceb543510914c0821729c485fc3e0552606d4e",
+          "metadata": {
+            "ctime_ns": 1795989016813961124,
+            "dev": 16777227,
+            "gid": 20,
+            "ino": 2239592,
+            "mode": 33188,
+            "mtime_ns": 1795989016786002208,
+            "nlink": 1,
+            "size": 5272483,
+            "uid": 501
+          },
+          "mode": "100644",
+          "sha256": "80204c5b4041bbcb1529cb2178fc402a4bc3f124ebf8649ee62bc79154deba57"
+        },
+        "source": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer/build/app-split-evidence/host191-sdk-comparison/original.miniapp-sdk.original.json",
+        "sourceIdentity": {
+          "bytes": 5272483,
+          "gitBlob": "4aceb543510914c0821729c485fc3e0552606d4e",
+          "metadata": {
+            "ctime_ns": 1795988978450406124,
+            "dev": 16777227,
+            "gid": 20,
+            "ino": 2238849,
+            "mode": 33188,
+            "mtime_ns": 1795988978450297124,
+            "nlink": 1,
+            "size": 5272483,
+            "uid": 501
+          },
+          "mode": "100644",
+          "sha256": "80204c5b4041bbcb1529cb2178fc402a4bc3f124ebf8649ee62bc79154deba57"
+        }
+      },
+      {
+        "destination": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/host191-sdk-comparison/current.miniapp-sdk.original.json",
+        "destinationIdentity": {
+          "bytes": 5272483,
+          "gitBlob": "ebc3533b65c46e74487dd96e62c4a1d33a0f3888",
+          "metadata": {
+            "ctime_ns": 1795989016889987749,
+            "dev": 16777227,
+            "gid": 20,
+            "ino": 2239593,
+            "mode": 33188,
+            "mtime_ns": 1795989016874085208,
+            "nlink": 1,
+            "size": 5272483,
+            "uid": 501
+          },
+          "mode": "100644",
+          "sha256": "9b51e6d84c5e70b36163f6a6f300de72c5d8c5011d9f12cc04074f5313731380"
+        },
+        "source": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer/build/app-split-evidence/host191-sdk-comparison/current.miniapp-sdk.original.json",
+        "sourceIdentity": {
+          "bytes": 5272483,
+          "gitBlob": "ebc3533b65c46e74487dd96e62c4a1d33a0f3888",
+          "metadata": {
+            "ctime_ns": 1795988978473786791,
+            "dev": 16777227,
+            "gid": 20,
+            "ino": 2238850,
+            "mode": 33188,
+            "mtime_ns": 1795988978473727416,
+            "nlink": 1,
+            "size": 5272483,
+            "uid": 501
+          },
+          "mode": "100644",
+          "sha256": "9b51e6d84c5e70b36163f6a6f300de72c5d8c5011d9f12cc04074f5313731380"
+        }
+      },
+      {
+        "destination": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/host191-sdk-comparison/observation.json",
+        "destinationIdentity": {
+          "bytes": 621,
+          "gitBlob": "07c9433bec8be9175cde98257c34597dc7a27101",
+          "metadata": {
+            "ctime_ns": 1795989016897909416,
+            "dev": 16777227,
+            "gid": 20,
+            "ino": 2239594,
+            "mode": 33188,
+            "mtime_ns": 1795989016897254374,
+            "nlink": 1,
+            "size": 621,
+            "uid": 501
+          },
+          "mode": "100644",
+          "sha256": "24846c82180c0df4e6c01e22f5ae705a887346a06629efd1ab70f46f1c0bb762"
+        },
+        "source": "/Users/runner/work/_temp/hanlin-sdk-mini-composition-46312010544-1/current-producer/build/app-split-evidence/host191-sdk-comparison/observation.json",
+        "sourceIdentity": {
+          "bytes": 621,
+          "gitBlob": "07c9433bec8be9175cde98257c34597dc7a27101",
+          "metadata": {
+            "ctime_ns": 1795988978486349166,
+            "dev": 16777227,
+            "gid": 20,
+            "ino": 2238851,
+            "mode": 33188,
+            "mtime_ns": 1795988978486328333,
+            "nlink": 1,
+            "size": 621,
+            "uid": 501
+          },
+          "mode": "100644",
+          "sha256": "24846c82180c0df4e6c01e22f5ae705a887346a06629efd1ab70f46f1c0bb762"
+        }
+      }
+    ],
+    "status": "COMPLETE_RAW_ORIGINALS"
+  },
+  "regressions": {
+    "bytes": 310,
+    "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/composition-host-reuse-installation-relocation-regression.log",
+    "sha256": "529fa579c2b5ef82dc63176e6e1948fe28cb7df9965558cb5f8b97055ee78fa8"
+  },
+  "runOriginal": {
+    "bytes": 13409,
+    "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/composition-host-reuse-original-host-run.log",
+    "sha256": "acaee9beb1e2fbb681d6464ba977332315267d50170c7decea29e112617ae5d1"
+  },
+  "schemaVersion": 1,
+  "startedUnix": 1795988704.0,
+  "status": "PASS_EXPLICIT_ORIGINAL_HOST_REUSE",
+  "verification": {
+    "bytes": 1130,
+    "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/composition-prepare-current-original-host191-reuse-copy-verification.log",
+    "sha256": "b962f28e548303dcd5bad8107e5dc8bf3515d7d7440e2e3a5fcb34d565087371"
+  }
+}

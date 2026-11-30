@@ -1,0 +1,24 @@
+{
+  "reason": "Original producer result-parser line indices are zero-based; independent reader initially subtracted one and expected a different textual terminal. Corrected only read-only line addressing and exact observed terminal grammar; original records and tests unchanged.",
+  "changes": [
+    [
+      "lines[m[\"startLines\"][name]-1]",
+      "lines[m[\"startLines\"][name]]"
+    ],
+    [
+      "lines[m[\"passLines\"][name]-1]",
+      "lines[m[\"passLines\"][name]]"
+    ],
+    [
+      "assert \"5 tests passed\" in lines[m[\"terminalLine\"]-1]",
+      "assert re.fullmatch(r\"✔ Test run with 5 tests in 1 suite passed after [0-9.]+ seconds\\\\.\", lines[m[\"terminalLine\"]])"
+    ]
+  ],
+  "firstFailure": {
+    "chunk_id": "7f3c88",
+    "wall_time_seconds": 0.000057223,
+    "exit_code": 1,
+    "original_token_count": 23,
+    "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 37, in <module>\nAssertionError\n"
+  }
+}

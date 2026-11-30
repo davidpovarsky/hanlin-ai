@@ -1,0 +1,21 @@
+{
+  "status": "READ_REFUSED_BEFORE_OPEN",
+  "message": "First exact-metadata comparison refused on originals/Package.resolved.before.original because nanosecond JSON integers were round-tripped through a JavaScript number.",
+  "originalTraceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 5, in <module>\nAssertionError\n",
+  "correction": "Load exact integer metadata from unchanged local custody index within Python; transfer only blob identity/offset through JavaScript.",
+  "diagnosisProvider": {
+    "chunk_id": "e3b4cb",
+    "wall_time_seconds": 0.001203055,
+    "exit_code": 0,
+    "original_token_count": 109,
+    "output": "{\n  \"originalIntegerMetadataMatches\": true,\n  \"serializedDifferenceFields\": {\n    \"st_ino\": {\n      \"original\": 137458,\n      \"serialized\": 137459\n    },\n    \"st_mtime_ns\": {\n      \"original\": 1796031484932085897,\n      \"serialized\": 1796031484932232400\n    },\n    \"st_ctime_ns\": {\n      \"original\": 1796031484932085897,\n      \"serialized\": 1796031484932232400\n    }\n  },\n  \"path\": \"originals/Package.resolved.after-resolve.original\"\n}\n"
+  },
+  "initialDiagnosticLookupNote": "Initial diagnostic selected the first row by duplicate content Git SHA, which names a different identical-content file. This diagnostic is retained, superseded by exact original path lookup.",
+  "exactPathDiagnosis": {
+    "chunk_id": "ddf6b8",
+    "wall_time_seconds": 0.000062253,
+    "exit_code": 0,
+    "original_token_count": 89,
+    "output": "{\n  \"originalIntegerMetadataMatches\": true,\n  \"serializedDifferenceFields\": {\n    \"st_mtime_ns\": {\n      \"original\": 1796031484932232448,\n      \"serialized\": 1796031484932232400\n    },\n    \"st_ctime_ns\": {\n      \"original\": 1796031484932232448,\n      \"serialized\": 1796031484932232400\n    }\n  },\n  \"path\": \"originals/Package.resolved.before.original\"\n}\n"
+  }
+}

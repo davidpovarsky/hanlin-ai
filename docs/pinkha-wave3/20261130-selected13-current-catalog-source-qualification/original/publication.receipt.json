@@ -1,0 +1,97 @@
+{
+  "beforeExportSignatures": {
+    "bytes": 13553,
+    "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/current-prepared-before-export-signatures.json",
+    "sha256": "6515f406eb0dc9dec9a61f3a0a499afa54f2b23d9a631341bb9375049a696748"
+  },
+  "currentHostCopies": {
+    "bytes": 62452,
+    "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/composition-host-reuse.receipt.json",
+    "sha256": "0f02391cfb7160cd95adab2b94423f7f7ccf7b6c268a2f8135cb8df1c63d54bb"
+  },
+  "frameworkConstructionRequested": false,
+  "installedSignatures": {
+    "bytes": 11918,
+    "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/current-installed-native-signatures.json",
+    "sha256": "051a546082b9f1de75f88e2a3389d62f26e327c0af28979c4f0cf66c838bba93"
+  },
+  "nativeCasesExecutedHere": 0,
+  "nodeNativeBinaryScope": "Re-exported actual full-ICU donor; no current native compilation",
+  "originalInstallerReceipt": {
+    "bytes": 4604,
+    "path": "/Users/runner/work/hanlin-ai/hanlin-ai/.hanlin-sdk/native-artifacts-installed.json",
+    "sha256": "49ebd34b5e877f455437f08f1315bfd2f350256e5ffab1fb74a6a95d2f298b16"
+  },
+  "originalNativeScriptPreparation": {
+    "bytes": 1226,
+    "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/composition-prepare-original-current-nativescript-preparation.log",
+    "sha256": "d28a7df80a4e3b0ddeefd5f53463c8f48261b2e40198487046af395685f1d831"
+  },
+  "originalRuntimeArtifactInput": {
+    "bytes": 177484052,
+    "gitBlob": "616cb33faa3b444ef81b63a58e9e8e2ace68210a",
+    "metadata": {
+      "ctime_ns": 1795988801256647041,
+      "dev": 16777227,
+      "gid": 20,
+      "ino": 2110840,
+      "mode": 33188,
+      "mtime_ns": 1795988801256647041,
+      "nlink": 1,
+      "size": 177484052,
+      "uid": 501
+    },
+    "mode": "100644",
+    "path": "/Users/runner/work/_temp/hanlin-sdk-mini-runtime-input-46312010544-1/hanlin-runtime-c314b28a5a15c7c48fa9ad492e29e4fef3c8b4e235e6b7cd52703f458c86af95.zip",
+    "sha256": "74140310a4d93cddadff96cc4798b5539479a1830c3efd6d85ac7b7ad720ac8c"
+  },
+  "originalRuntimeArtifactPreparation": {
+    "bytes": 8242,
+    "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/composition-current-runtime-artifact-preparation.json",
+    "sha256": "7877925f44b37526057b9396738a1fb6b2b2cd534ee0781a5689984170ee5f36"
+  },
+  "preparationScope": "Original metadata/shared-JS preparation. Its original metadata-tool readiness/build guard remains active.",
+  "preparedCatalog": {
+    "bytes": 29917,
+    "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/native-catalog.current.prepared.original.json",
+    "sha256": "94204c44baf771dcafa124de7c5d5729041f8bc8484e72453142722500b1c41a"
+  },
+  "publishedCatalog": {
+    "bytes": 29918,
+    "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/prepared-native/native-artifacts.json",
+    "sha256": "add212d25fd778de3fa12d9293baa1ea2e0505cd61167bb8e7d9755ade9625d7"
+  },
+  "regeneratedArchiveTargets": [
+    "NodeMobile",
+    "HanlinNativeScriptHostSupport",
+    "HanlinNodeHostSupport"
+  ],
+  "releaseTag": "sdk-native-v1-db5c9f8dce3029e29205e29be296211d54a2414960dcbd37900deb5719689eaa",
+  "reusedArchiveTargets": [
+    "ExpoAsset",
+    "ExpoBrownfield",
+    "ExpoModulesCore",
+    "ExpoModulesJSI",
+    "ExpoModulesWorklets",
+    "ExpoUI",
+    "HanlinExpoHeaderSupport",
+    "HanlinExpoWidgetRuntimeSupport",
+    "HanlinPythonHostSupport",
+    "Libffi",
+    "NSCWinterTC",
+    "Python",
+    "React",
+    "ReactNativeDependencies",
+    "ReactNativeHeaders",
+    "TNSWidgets",
+    "hermesvm"
+  ],
+  "runID": "46312010544",
+  "sealedArchiveResources": {
+    "bytes": 26101,
+    "path": "/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/regenerated-sealed-archive-resources.json",
+    "sha256": "0492ea5cadc7552f07819752ff85cf40c6e7d8b3bd76727a81b38a9bf86c8383"
+  },
+  "sourceCommit": "5fa883b7437fb05fbea843b26322c1a37872fa89",
+  "status": "PASS_ORIGINAL_CURRENT_PUBLICATION_INSTALLATION"
+}
