@@ -1,0 +1,153 @@
+{
+  "APIInvocations": 0,
+  "CIReuse": {
+    "authority": {
+      "bytes": 36553,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-editor-failure-observations-cf08e93f-source-admission-r1/current-ci-reuse-qualification.json",
+      "sha256": "675ed5692f418ce8881d64c15686f66bfc8e3f6318132cba38c946a04009f0b2"
+    },
+    "historicalActualResult": {
+      "fail": 0,
+      "identities": 796,
+      "pass": 794,
+      "skip": 2
+    },
+    "historicalActualSource": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+    "scope": "Historical c1f control/dependency equality and direct-consumer qualification retained through825 unchanged consumed identities. No new global CI or changed native interaction acceptance."
+  },
+  "GitInvocations": 0,
+  "actualFiveFailureHistory": {
+    "attempt": 1,
+    "findingsSHA256": "63176eb73a0d78ba9d8b4eb5823aa56e0afc4e6724f5bdb60b4a60727f7c8f6a",
+    "reconciliationSHA256": "e2c9ccda721bbfee78ee77aa1d2453fc987c95be0030317b8c9a47f725f14adc",
+    "result": {
+      "fail": 5,
+      "overall": "INFRA_ERROR",
+      "pass": 0,
+      "skip": 0
+    },
+    "runID": 46369757999,
+    "source": "cf08e93fb4f59f018b70d87e1ef3c8d5e0394a23"
+  },
+  "all52MethodRegionsExact": true,
+  "allOriginalWaitCallLinesExact": true,
+  "baseCommit": "cf08e93fb4f59f018b70d87e1ef3c8d5e0394a23",
+  "baseTree": "30c68af1050fd9d75bddf32a489b9c492a783a9c",
+  "changedMethods": [
+    "studioReplaceText",
+    "studioAssistanceCase",
+    "studioCaptureFailure",
+    "studioVisibleFilesControl"
+  ],
+  "compiler": {
+    "diagnosticBytes": 0,
+    "exit": 0,
+    "inputsBeforeAfterExact": true,
+    "localSDK": "27.0",
+    "localXcode": "27.0/27A266a",
+    "noSignals": true,
+    "notHosted27_2OrNativeAcceptance": true,
+    "originalCapSeconds": 120,
+    "ownedProcessesAbsentQualifiedByTerminal": true,
+    "rawReceipt": {
+      "bytes": 2585,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/editor-db3111-whole52-compiler-terminal-r1/mac-originals/execution/receipt.json",
+      "sha256": "2b1b18ac140ec3fd07895692b3898bdabd1a5a28c933fa11b5d9c242756637b1"
+    },
+    "reconciliationSHA256": "de09464c6dcc525128b7ea158ed3e2915a38f9bbd6b3552b6cf70bf78aa33dfc",
+    "seconds": 8.861178083054256,
+    "sevenInputs": [
+      {
+        "bytes": 392772,
+        "gitBlob": "24bdabcc4319fbf2fb8f517d83d008352b505040",
+        "mode": "100644",
+        "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+        "sha256": "db3111feb189593166baadaa5b25834260e55aa049d173fb0a01d9c181f4ccac"
+      },
+      {
+        "bytes": 15644,
+        "gitBlob": "680c81e83af645a3d4bf9fca5504c7dcaf8b149a",
+        "mode": "100644",
+        "path": "Scripts/ProductSplit/verify_targets.py",
+        "sha256": "7d98c480a0a9866115527277abd093e897671705a6164e86b5952e00093c1602"
+      },
+      {
+        "bytes": 25273,
+        "gitBlob": "b55c8ad18015700b6b866657938219c67203ba49",
+        "mode": "100644",
+        "path": "Scripts/CI/IntegrationValidation/project_graph.py",
+        "sha256": "b55b15a969fb438d32f78db491e65ea51d755019d3f2d563e61e1cffe9f9afbd"
+      },
+      {
+        "bytes": 4263,
+        "gitBlob": "c9d999f03373778da87bf19f28df5ca5428f2426",
+        "mode": "100644",
+        "path": "Scripts/ProductSplit/extension_inventory.py",
+        "sha256": "969011d17099fada7c7010528579ec8b3a256b8c7bb25fcfd609789e800068a8"
+      },
+      {
+        "bytes": 273246,
+        "gitBlob": "eca0f05f53e0f253154904efd4c1e350a34f00ec",
+        "mode": "100644",
+        "path": "AI_HLY.xcodeproj/project.pbxproj",
+        "sha256": "d1545319d516eadd1898c53590c7412d3335097ba65c81354efaa478bfc2e1d8"
+      },
+      {
+        "bytes": 3843,
+        "gitBlob": "e4941679bbebe2411aed0e716b2d71f923a28d7b",
+        "mode": "100644",
+        "path": "AI_HLY.xcodeproj/xcshareddata/xcschemes/HanlinMiniApps.xcscheme",
+        "sha256": "45badd3c80274ccba347b3a511b3a1f889b6a0e9e2adfa53198870cc79eaaad7"
+      },
+      {
+        "bytes": 5513,
+        "gitBlob": "955191a3ac9879d198999af6cd4810518a10ec89",
+        "mode": "100644",
+        "path": "AI_HLY.xcodeproj/xcshareddata/xcschemes/AI_HLY.xcscheme",
+        "sha256": "1a37dc5e015ee2e29e873f3e6d6035d6e933ec4eb27848c1263e51c9958af480"
+      }
+    ],
+    "status": "TYPECHECK_PASS",
+    "terminalManifestSHA256": "8568438016010c3bded6f9d0eb7098465a74b03a5448bb2eb0262738fd4c2f52"
+  },
+  "consumerBoundaries": {
+    "FilesHelperAlsoConsumedByShare": true,
+    "directConsumersSHA256": "5617fa930c997418be73d9aab2efce8ec48b5ea0a5ae6598ba77f9fbf8fc5bc1",
+    "failureCaptureCost": "XCTest AX/PNG capture and attachment calls do not have a cancellable API bound; failure-only original-error attribution and original outer limits remain. No performance or native outcome inferred.",
+    "noShareNativeReuseFromEditorCompiler": true,
+    "unchangedHomeQueryPredicates": true
+  },
+  "homeHelperByteExact": true,
+  "methodRegions": 223,
+  "nativeInvocations": 0,
+  "newCompilerInvocations": 0,
+  "newTests": 0,
+  "other219RegionsExact": true,
+  "schema": 1,
+  "source": {
+    "bytes": 392772,
+    "gitBlob": "24bdabcc4319fbf2fb8f517d83d008352b505040",
+    "sha256": "db3111feb189593166baadaa5b25834260e55aa049d173fb0a01d9c181f4ccac"
+  },
+  "sourceBindings": {
+    "authority": {
+      "bytes": 366331,
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/w1-editor-failure-observations-cf08e93f-controller-candidate-r1/source-input-bindings.json",
+      "sha256": "f52bdea778fb371d2da31d03391a557ebe0e0c420a8fd6a036727ef69bc72e20"
+    },
+    "candidateRawBytes": 366341,
+    "candidateRawSHA256": "8db639b0c86aef30dd1902dc48f9484d7bf7de086f817d771aa38923b9c076e0",
+    "count": 826,
+    "reboundRow": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+    "unchangedRows": 825,
+    "verification": "All826 actual parent Git blob/mode/type identities equal the retained complete cf08 map;825 raw hashes retain original authority, seven current compiler payloads rehashed and exact blob IDs reconstructed.",
+    "wholeRowInverseExact": true
+  },
+  "sourcePath": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+  "sourceTree": "c943018f5053148331c679886b4ca628d7c3be67",
+  "sourceWholeInverseExact": true,
+  "sourceWholeInverseOperations": 7,
+  "status": "EXACT_EDITOR_DB3111_PUBLICATION_MAPPING_NO_NEW_EXECUTION",
+  "testDefinitions": 52,
+  "waitLineCountIncludingDeclaration": 165
+}
