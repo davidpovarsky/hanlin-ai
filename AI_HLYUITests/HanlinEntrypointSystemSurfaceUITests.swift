@@ -4145,7 +4145,16 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
                     try require(Date() < deadline, "The original Studio case deadline expired while clearing its observed path suffix.")
                     try require(wait(12) { field.exists && field.isEnabled && field.isHittable },
                                 "Select the exact observed path suffix using the native keyboard.")
-                    field.typeKey("a", modifierFlags: .command)
+                    field.press(forDuration: 1.2)
+                    var selectAll = mini.menuItems["Select All"].firstMatch
+                    if !selectAll.exists { selectAll = mini.buttons["Select All"].firstMatch }
+                    if !selectAll.exists {
+                        let select = firstButton(mini, ["Select"])
+                        if select.exists && select.isHittable { select.tap() }
+                        selectAll = mini.menuItems["Select All"].firstMatch
+                        if !selectAll.exists { selectAll = mini.buttons["Select All"].firstMatch }
+                    }
+                    try tap(selectAll, "Select the exact current text using the native selection menu.")
                     try require(field.value as? String == remaining,
                                 "The observed path suffix changed during native selection.")
                     try require(Date() < deadline, "The original Studio case deadline expired while clearing its observed path suffix.")
@@ -4296,7 +4305,21 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         try tap(address, "Read the actual browser address for the opened API reference.")
         let actualAddress = try XCTUnwrap(address.value as? String)
         let url = try XCTUnwrap(URL(string: actualAddress))
-        try require(url.scheme == "https" && url.host == "docs.expo.dev", "The real reference opened another destination.")
+        do {
+            try require(url.scheme == "https" && url.host == "docs.expo.dev", "The real reference opened another destination.")
+        } catch {
+            studioCaptureFailure(safari, "reference-address", details: [
+                "query": "safari.textFields.firstMatch",
+                "queriedValueReadBeforeOriginalError": true,
+                "queriedAddressValue": actualAddress,
+                "queriedAddressUTF8Bytes": actualAddress.utf8.count,
+                "parsedSchemePresent": url.scheme != nil,
+                "parsedScheme": url.scheme ?? "",
+                "parsedHostPresent": url.host != nil,
+                "parsedHost": url.host ?? ""
+            ])
+            throw error
+        }
         record["referenceOpened"] = true; record["referenceURL"] = "https://docs.expo.dev/"
         record["referenceAddressObserved"] = actualAddress
         record["referenceProcessID"] = try studioObservedPID(safari)
@@ -4363,7 +4386,7 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
     private func studioCaptureFailure(_ application: XCUIApplication, _ kind: String,
                                       details: [String: Any]) {
         guard record["surface"] as? String == "studioEditor",
-              ["files-control", "expo-identity", "home-container"].contains(kind),
+              ["files-control", "expo-identity", "home-container", "reference-address"].contains(kind),
               let runID = record["runID"] as? String,
               let parsedRunID = UUID(uuidString: runID),
               parsedRunID.uuidString.lowercased() == runID,
@@ -4419,6 +4442,12 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         if let data = try? JSONSerialization.data(withJSONObject: observation, options: [.sortedKeys]),
            data.count <= 2048 {
             try? data.write(to: directory.appendingPathComponent(label + ".json"), options: .withoutOverwriting)
+            if kind == "home-container" || kind == "reference-address" {
+                let boundary = XCTAttachment(data: data, uniformTypeIdentifier: "public.json")
+                boundary.name = label + "-boundary"
+                boundary.lifetime = .keepAlways
+                add(boundary)
+            }
         } else {
             let omitted: [String: Any] = [
                 "schema": 1, "runID": runID, "kind": kind, "afterOriginalError": true,
@@ -4427,6 +4456,12 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
             if let data = try? JSONSerialization.data(withJSONObject: omitted, options: [.sortedKeys]),
                data.count <= 2048 {
                 try? data.write(to: directory.appendingPathComponent(label + ".json"), options: .withoutOverwriting)
+                if kind == "home-container" || kind == "reference-address" {
+                    let boundary = XCTAttachment(data: data, uniformTypeIdentifier: "public.json")
+                    boundary.name = label + "-boundary"
+                    boundary.lifetime = .keepAlways
+                    add(boundary)
+                }
             }
         }
         let captureStartedUptime = ProcessInfo.processInfo.systemUptime
@@ -4453,7 +4488,7 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         guard state != .notRunning && state != .unknown else { return nil }
         let exact = NSPredicate(format: "label IN %@ OR identifier IN %@", labels as NSArray, labels as NSArray)
         if !buttons && labels != ["On My iPad"] {
-            // Bind the exact folder cell, then activate its unique contained thumbnail, not the caption.
+            // Bind the exact folder cell and its unique contained thumbnail, then activate the cell.
             let fileViews = application.collectionViews.matching(identifier: "File View")
                 .allElementsBoundByIndex.filter {
                     $0.exists && $0.isEnabled && $0.isHittable
@@ -4474,7 +4509,7 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
                 let frame = image.frame
                 return !frame.isEmpty && bounds.contains(frame)
             }
-            return thumbnails.count == 1 ? thumbnails[0] : nil
+            return thumbnails.count == 1 ? container : nil
         }
         let queries = buttons ? [application.buttons] : [application.cells, application.staticTexts]
         return queries.flatMap { $0.matching(exact).allElementsBoundByAccessibilityElement }
