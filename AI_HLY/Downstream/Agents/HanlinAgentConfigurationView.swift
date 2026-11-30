@@ -98,7 +98,10 @@ struct HanlinAgentConfigurationView: View {
                     capabilities: ["original-host-actions"])
             } catch { self.error = error.localizedDescription }
             await catalogSession.prepare(modelContext: modelContext)
+            let otherProfiles = models.filter { $0.identity == "agent" && $0.id != profile.id }
+                .compactMap { try? $0.agentProfileSnapshot() }
             capabilities = HanlinComposerCapabilities.catalog()
+                + HanlinAgentAssistantToolExports.descriptors(profiles: otherProfiles)
         }
         .sheet(isPresented: $choosingIcon) {
             IconSelectionView(icons: getIconList(), selectedIcon: $profile.icon)

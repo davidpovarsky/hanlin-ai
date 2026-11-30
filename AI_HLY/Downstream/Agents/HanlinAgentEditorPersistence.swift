@@ -13,7 +13,7 @@ enum HanlinAgentEditorPersistence {
         var profile = profile
         profile.model = .init(provider: base.company ?? "", modelID: base.name ?? "")
         try profile.validate()
-        try validateKnownCapabilities(profile)
+        try validateKnownCapabilities(profile, context: base.modelContext)
         let row = AllModels(id: profile.id,
             name: profile.model.modelID + "_agent_" + profile.id.uuidString,
             displayName: profile.name, identity: "agent", position: position,
@@ -41,7 +41,7 @@ enum HanlinAgentEditorPersistence {
             if let base {
                 candidate.model = .init(provider: base.company ?? "", modelID: base.name ?? "")
             }
-            try validateKnownCapabilities(candidate)
+            try validateKnownCapabilities(candidate, context: context)
             try row.setAgentProfile(candidate)
             if let base { applyCapabilities(from: base, to: row) }
             if case .replace = cacheMutation { row.promptCachePolicyJSON = cachePolicyJSON }
@@ -60,8 +60,12 @@ enum HanlinAgentEditorPersistence {
         }
     }
 
-    private static func validateKnownCapabilities(_ profile: HanlinAgentProfile) throws {
+    private static func validateKnownCapabilities(_ profile: HanlinAgentProfile, context: ModelContext?) throws {
+        let otherProfiles = try context?.fetch(FetchDescriptor<AllModels>())
+            .filter { $0.identity == "agent" && $0.id != profile.id }
+            .compactMap { try? $0.agentProfileSnapshot() } ?? []
         let catalog = HanlinComposerCapabilities.catalog()
+            + HanlinAgentAssistantToolExports.descriptors(profiles: otherProfiles)
         for selection in profile.tools where selection.exposure != .disabled {
             // Uninstalled references remain importable and visible as unavailable.
             // Installed declarations reuse the same native composer validator.
