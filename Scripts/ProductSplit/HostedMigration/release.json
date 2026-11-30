@@ -502,6 +502,10 @@
     "xcodeVersion": "Xcode 27.2\nBuild version 27B52"
   },
   "infrastructureFiles": {
+    "Scripts/ProductSplit/HostedMigration/generated_audit_roundtrip.py": {
+      "bytes": 24516,
+      "sha256": "5fb2abfb0e9d18a8b9efdc92afcbf80f8dc24ab439289ed5439bfc10e3db7d17"
+    },
     "Scripts/ProductSplit/HostedMigration/old_build_prefix_adapter.py": {
       "bytes": 6481,
       "sha256": "26cfa16adf7e3cb6a723e38034706664baf0b3d350858469e93787879c6445f4"
@@ -523,8 +527,8 @@
       "sha256": "a483883aaa94ffa3fb3936752e3ab086fed0b56563506dcd387bf390df8044d3"
     },
     "Scripts/ProductSplit/HostedMigration/run_hosted_migration.py": {
-      "bytes": 60303,
-      "sha256": "255837b10d767cc15ffc93dbb1e2b1e1610fe5005f5ff1a23268c588eca450d3"
+      "bytes": 60919,
+      "sha256": "07e36f0915120b795bbd29bb70a5d40ed72351458f9b8de2cc12c87ed2a84e00"
     }
   },
   "newInfrastructureBounds": {
@@ -532,6 +536,21 @@
     "eachProductContainerSeconds": 600,
     "eachResourceInventorySeconds": 900,
     "fixtureExtractionSeconds": 300,
+    "generatedAuditRoundTrip": {
+      "continuousFreeBytes": 1073741824,
+      "documentGitObservationBytes": 1048576,
+      "eachCheckoutEvidenceBytes": 4194304,
+      "eachDocumentBytes": 1048576,
+      "eachDocumentSetBytes": 1048576,
+      "eachGuardPhaseSeconds": 30,
+      "headGitObservationBytes": 128,
+      "journalBytes": 65536,
+      "producerArgvAndCaps": "UNCHANGED",
+      "restoration": "EXACT_QUALIFIED_DOCUMENT_BYTES_ONLY_NO_GIT_RESET_NO_RETRY",
+      "sourceFlagsObservationBytes": 33554432,
+      "trackedDiffObservationBytes": 262144,
+      "twoCheckoutEvidenceBytes": 8388608
+    },
     "jobSeconds": 21600,
     "metadataToolSeconds": 1800,
     "ownedSimulatorCleanup": {
@@ -711,11 +730,11 @@
     "sha256": "56d19a4b8c677831fb91e1f8155a68e411b42fd4807ad618d6f169569e1bb5a4"
   },
   "rootReview": {
-    "bytes": 7034,
+    "bytes": 3623,
     "path": "root-execution-review.json",
-    "sha256": "3bc9403b95929452462508502584588a83b086e47a1a769acef3728c3ae9bf1e"
+    "sha256": "ac24adc28bbd3cd7b742c66db9ff554559ee707f97c80a70b640bfaee1361ba7"
   },
-  "rootReviewSHA256": "3bc9403b95929452462508502584588a83b086e47a1a769acef3728c3ae9bf1e",
+  "rootReviewSHA256": "ac24adc28bbd3cd7b742c66db9ff554559ee707f97c80a70b640bfaee1361ba7",
   "schema": 1,
   "scope": "miniapp_shortcut_migration_nativescript_os",
   "status": "ROOT_APPROVED_ONE_HOSTED_F45_C118_NATIVE_MIGRATION"

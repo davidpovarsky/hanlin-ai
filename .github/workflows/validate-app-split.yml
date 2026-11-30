@@ -632,7 +632,7 @@ jobs:
       RUNTIME_CORE_ARTIFACT_RUN_ID: ${{ inputs.runtime_bundle_artifact_run_id }}
       PYTHONDONTWRITEBYTECODE: '1'
       HANLIN_MIGRATION_JOB_CLOCK: ${{ github.workspace }}/build/hosted-migration-route-authority/job-clock.json
-      HANLIN_MIGRATION_RELEASE_SHA256: ab86332745cfd2af4b88bd068c76b7440482ae712231b7e2a6cbcaa7777300ac
+      HANLIN_MIGRATION_RELEASE_SHA256: 9a24c45597e31808c75b753fa4ed570e65b7ad0c65edf8a3d0255c17ae891bba
     steps:
       - name: Check out only the reviewed migration infrastructure
         uses: actions/checkout@v7.0.1

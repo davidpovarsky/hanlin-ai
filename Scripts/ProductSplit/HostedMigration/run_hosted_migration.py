@@ -27,6 +27,7 @@ import unicodedata
 import zipfile
 
 from owned_simulator_cleanup import CLEANUP_BOUNDS, run_native_with_cleanup
+from generated_audit_roundtrip import AUDIT_BOUNDS, GeneratedAuditRoundTrip
 
 
 OLD = "f45d6edcf20ab18f31fb7b25e33358754e3602d0"
@@ -644,8 +645,16 @@ def prepare(owner, label, root, env, old_donor=None):
         if not host_destination.exists():
             exclusive_json(phase / "host-donor-copy.json",
                            copy_independent_tree(old_donor / "build/runtime-host", host_destination))
-    owner.run(label + "-runtime-host", ["bash", "Scripts/Runtime/prepare-runtime-host.sh"],
-              root, 3600, env)
+    audit = GeneratedAuditRoundTrip(
+        root, phase / "generated-audit-roundtrip", label, OLD if label == "old" else CURRENT,
+        read_command, preparation_checkpoint).begin()
+    try:
+        owner.run(label + "-runtime-host", ["bash", "Scripts/Runtime/prepare-runtime-host.sh"],
+                  root, 3600, env)
+    except BaseException as error:
+        audit.failed(error)
+        raise
+    audit_receipt = audit.complete()
     archive = root / "build/runtime-host/RuntimeHostResources.zip"
     require(bound_file(destination) == native_host_before,
             "The RuntimeCore shipping Host changed before the original replacement")
@@ -663,6 +672,7 @@ def prepare(owner, label, root, env, old_donor=None):
               "originalShippingHostCopy": host_copy,
               "hostMetadata": bound_file(root / "build/runtime-host/host-metadata.json"),
               "metadataToolProvenance": bound_file(tool / "provenance.json"),
+              "generatedAuditProvenance": audit_receipt,
               "config": bound_file(root / "Config.xcconfig"),
               "status": "ORIGINAL_PRODUCERS_COMPLETED_NOT_APP_ACCEPTANCE"}
     exclusive_json(phase / "receipt.json", result)
@@ -831,6 +841,8 @@ def verify_release(release_path, release_sha):
         "Original native timing/capacity bounds changed")
     require(release["newInfrastructureBounds"]["ownedSimulatorCleanup"] == CLEANUP_BOUNDS,
             "Separate owned-device cleanup bounds changed")
+    require(release["newInfrastructureBounds"]["generatedAuditRoundTrip"] == AUDIT_BOUNDS,
+            "Separate exact generated-audit reconciliation bounds changed")
     for name, row in release["infrastructureFiles"].items():
         require(record(ROOT / name) == row, "Infrastructure source changed: " + name)
     require(git(ROOT, "rev-parse", "HEAD").decode().strip() == os.environ["GITHUB_SHA"],
