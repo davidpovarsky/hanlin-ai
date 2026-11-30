@@ -1082,7 +1082,7 @@ jobs:
         run: echo "COMPOSITION_ROUTE_STARTED_UNIX=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v7.0.1
         with:
-          fetch-depth: 11
+          fetch-depth: 12
       - uses: actions/setup-node@v7.1.0
         with:
           node-version: '24.5.0'
@@ -1275,7 +1275,8 @@ jobs:
               'nativeReuse': 'Read composition-current-native-adoption.json: the exact actual5fa current20 archives are reinstalled by the unchanged original installer. The original publication, source16 and fullICU provenance remain literal; no native preparation/export/publication is replayed.',
               'hostAndForeground': 'Read composition-preparation-reuse-admission.json and preparation-original-46312010544. Host191/lifecycle7/CLI1 keep their original2ae execution; foreground53 keeps actual5fa portable execution. Both require unchanged full source/runtime/archive inputs and are not replayed here.',
               'currentLifetime5': 'Read composition-lifetime.receipt.json and its complete original Swift log; accepted earlier17+1 is not replayed.',
-              'ownedPhaseCalls': {'restorationMaximum': 57, 'lifetimeMaximum': 4, 'pairedMaximum': 5, 'totalMaximum': 66, 'originalPerOwnerCap': 80},
+              'compilerAdmission': 'Read composition-system-compiler-observation.json and the exact merged-stream join. Literal b77 metadata refusal remains separate; its accepted lineage1 is reused only with whole source/runtime proof. Four new admission regressions are current execution. Fresh installed inputs are never inferred from old receipts.',
+              'ownedPhaseCalls': {'restorationMaximum': 59, 'lifetimeMaximum': 4, 'pairedMaximum': 5, 'totalMaximum': 68, 'originalPerOwnerCap': 80},
               'widgetFixtures': 'Read composition-current-widget-fixtures.json; generated ZIP custody is not rendering acceptance.',
               'companionProduct': 'Read paired-product/producer-manifest.json, raw producer-build-receipt.json and complete1025 pre/post SDK source join. Only the actual original MiniApps build may be exported. A later paired UI failure remains literal; no standalone acceptance is synthesized.',
               'assistant5Projection10Adapter2Engine': 'NOT_RUN_BY_PAIRED3',

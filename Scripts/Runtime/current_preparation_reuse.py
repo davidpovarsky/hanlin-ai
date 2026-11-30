@@ -75,6 +75,81 @@ def whole(path, maximum=128 * 1024**2, *, system_tool=False):
         os.close(descriptor)
 
 
+def system_compiler_metadata(value):
+    return {key: getattr(value, "st_" + key) for key in
+            ("dev", "ino", "size", "mtime_ns", "ctime_ns", "mode", "uid", "gid", "nlink")}
+
+
+def require_system_compiler_metadata(value):
+    require(stat.S_ISREG(value["mode"]), "The fixed system compiler must be regular")
+    require(value["uid"] == 0, "The fixed system compiler must be root-owned")
+    require(value["nlink"] > 0, "The fixed system compiler must have a positive link count")
+    require(value["size"] == 200560 and value["size"] <= 1024**2,
+            "The fixed system compiler must retain its exact original bounded size")
+
+
+def system_compiler_identity(*, observe=False):
+    """Only this fixed Apple tool may have multiple stable hard links."""
+    live()
+    path = Path("/usr/bin/swiftc")
+    initial = path.lstat()
+    resolved = path.resolve(strict=True)
+    observation = {"path": str(path), "resolvedPath": str(resolved),
+        "metadata": system_compiler_metadata(initial), "currentEUID": os.geteuid(),
+        "platform": sys.platform, "architecture": os.uname().machine,
+        "developerDirectory": os.environ.get("DEVELOPER_DIR")}
+    if observe:
+        print(json.dumps({"fixedSystemCompilerObservation": observation}, sort_keys=True), flush=True)
+    require(observation["platform"] == "darwin" and observation["architecture"] == "arm64"
+            and observation["developerDirectory"] ==
+                "/Applications/Xcode_27.2.app/Contents/Developer",
+            "The exact original Apple arm64/Xcode selection is required")
+    require(resolved == path and not stat.S_ISLNK(initial.st_mode),
+            "The fixed system compiler must not be aliased or symbolic")
+    require_system_compiler_metadata(observation["metadata"])
+    descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+    try:
+        before = os.fstat(descriptor)
+        require(stable(initial) == stable(before),
+                "The fixed system compiler changed before its no-follow open")
+        require_system_compiler_metadata(system_compiler_metadata(before))
+        count, digest = 0, hashlib.sha256()
+        while True:
+            live()
+            part = os.read(descriptor, 64 * 1024)
+            if not part:
+                break
+            count += len(part)
+            require(count <= 200560, "The fixed system compiler grew during read")
+            digest.update(part)
+        after = os.fstat(descriptor)
+        path_after = path.lstat()
+        require(stable(initial) == stable(before) == stable(after) == stable(path_after),
+                "The fixed system compiler metadata changed during read")
+        identity = {"bytes": count, "sha256": digest.hexdigest()}
+        require(identity == {"bytes": 200560,
+            "sha256": "34129c71a01a74f7f3b2443521519b2e5447553fa187f5fcafaaf8c42cc192e2"},
+            "The fixed system compiler differs from the whole original Apple tool")
+        return {"schemaVersion": 1, "status": "VERIFIED_FIXED_SYSTEM_COMPILER",
+            **observation, "openedBefore": system_compiler_metadata(before),
+            "openedAfter": system_compiler_metadata(after),
+            "pathAfter": system_compiler_metadata(path_after), "identity": identity,
+            "genericOwnedFilePolicyChanged": False}
+    finally:
+        os.close(descriptor)
+
+
+def exact_merged_swift_version(current, stdout, stderr, reported):
+    require(all(isinstance(body, bytes) for body in (current, stdout, stderr)),
+            "Whole original and current Swift streams are required")
+    require(current == stderr + stdout and stdout.decode("utf-8").strip() == reported,
+            "Fresh Swift output must equal the exact original stderr followed by stdout")
+    return {"bytes": len(current), "sha256": hashlib.sha256(current).hexdigest(),
+        "originalStdout": {"bytes": len(stdout), "sha256": hashlib.sha256(stdout).hexdigest()},
+        "originalStderr": {"bytes": len(stderr), "sha256": hashlib.sha256(stderr).hexdigest()},
+        "comparison": "Exact original stderr + stdout bytes; no current-stream normalization"}
+
+
 def checked(path, pin, maximum=128 * 1024**2):
     require(whole(path, maximum) == {key: pin[key] for key in ("bytes", "sha256")},
             "Whole original differs: " + str(path))
@@ -120,6 +195,20 @@ def configuration():
             and cfg["origin"]["overall"] == "FAIL"
             and cfg["origin"]["lifetime"] == "NOT_RUN",
             "The exact failed-run/successful-preparation origin is not active")
+    correction = cfg["systemCompilerCorrection"]
+    require(correction["origin"] == {"repository": "davidpovarsky/hanlin-ai",
+                "runID": "46323228453", "runAttempt": "1", "jobID": 141535960713,
+                "sourceCommit": "b77a1aad9e32be4449095cd1cdda1be586db2792",
+                "sourceTree": "4f32a07302df67c486b2316678a04569c8da615a",
+                "immediateParent": cfg["origin"]["sourceCommit"],
+                "overall": "FAIL", "lifetime": "NOT_RUN", "paired": "NOT_RUN"}
+            and correction["status"] == "SOURCE_CORRECTION_ACTUAL_SYSTEM_METADATA_PENDING"
+            and correction["compiler"] == {"path": "/usr/bin/swiftc", "bytes": 200560,
+                "sha256": "34129c71a01a74f7f3b2443521519b2e5447553fa187f5fcafaaf8c42cc192e2"}
+            and correction["testSource"]["path"] ==
+                "Scripts/Runtime/Tests/test_current_preparation_reuse.py"
+            and set(correction["testedDefinitions"]) == {"require", "join_prepared_source"},
+            "The exact b77 failure, original compiler and accepted lineage method are required")
     return value, cfg
 
 
@@ -258,11 +347,12 @@ def join_prepared_source(current, historical, value, head):
 
 def compare_census(current, predecessor, cfg):
     allowed = set(cfg["continuationSourcePaths"])
-    require(len(allowed) == 6 and set(predecessor["rows"]).issubset(current["rows"])
+    require(len(allowed) == 7 and set(predecessor["rows"]).issubset(current["rows"])
             and set(current["rows"]) - set(predecessor["rows"]) ==
                 {"Scripts/Runtime/current_preparation_reuse.py",
-                 "Scripts/Runtime/Tests/test_current_preparation_reuse.py"},
-            "Complete physical source membership differs beyond the two reviewed control additions")
+                 "Scripts/Runtime/Tests/test_current_preparation_reuse.py",
+                 "Scripts/Runtime/Tests/test_system_compiler_admission.py"},
+            "Complete physical source membership differs beyond the three reviewed control additions")
     unchanged = []
     for name, row in predecessor["rows"].items():
         if name not in allowed:
@@ -274,6 +364,108 @@ def compare_census(current, predecessor, cfg):
         require(current[key] == predecessor[key], "Current complete source census baseline differs")
     return {"unchangedPaths": unchanged, "reviewedControlPaths": sorted(allowed),
             "predecessorCount": predecessor["count"], "currentCount": current["count"]}
+
+
+def join_current_preparation_source(current, historical, value, head):
+    """Keep the actual b77 parent and its actual 5fa parent as distinct records."""
+    correction = value["preparationEvidenceReuse"]["systemCompilerCorrection"]
+    previous = current["preparationPredecessor"]
+    require(previous == correction["source"]
+            and previous["commit"] == value["failedCurrentAdmissionCommit"] ==
+                "b77a1aad9e32be4449095cd1cdda1be586db2792"
+            and previous["tree"] == value["failedCurrentAdmissionTree"] ==
+                "4f32a07302df67c486b2316678a04569c8da615a",
+            "The exact failed b77 preparation predecessor is required")
+    join_prepared_source(previous, historical, value, previous["commit"])
+    require(set(current) == set(previous) | {"preparationPredecessor"}
+            and current["commit"] == head and current["commit"] != previous["commit"]
+            and re.fullmatch(r"[0-9a-f]{40}", current["tree"])
+            and current["parent"] == previous["commit"],
+            "Current preparation must be the explicit direct child of b77")
+    for key in set(previous) - {"commit", "tree", "parent"}:
+        require(current[key] == previous[key], "A current preparation baseline changed: " + key)
+
+
+def retained_original(pin):
+    body = pin["body"].encode("utf-8")
+    require(len(body) == pin["bytes"]
+            and hashlib.sha256(body).hexdigest() == pin["sha256"]
+            and hashlib.sha1(b"blob " + str(len(body)).encode() + b"\0" + body).hexdigest() ==
+                pin["gitBlob"], "A whole retained b77 original differs")
+    return body
+
+
+def lineage_regression_admission(value, *, write):
+    """Requalify the one executed method; retain the enclosing restore FAIL."""
+    cfg = value["preparationEvidenceReuse"]["systemCompilerCorrection"]
+    originals = cfg["originals"]
+    require(set(originals) == {"restoreReceipt", "lineageLog", "failureLog", "swiftVersion"},
+            "Exact four original b77 evidence roles are required")
+    bodies = {key: retained_original(pin) for key, pin in originals.items()}
+    receipt = json.loads(bodies["restoreReceipt"])
+    require(receipt["status"] == "FAIL" and receipt["phase"] == "restore"
+            and receipt["failure"] == {"type": "ValueError",
+                "message": "Original command failed: current-preparation-reuse-admission"}
+            and receipt["allKnownGroupsClosed"] is True
+            and receipt["directOwnerCalls"] == receipt["totalDirectOwnerCalls"] ==
+                len(receipt["commands"]) == 52
+            and all(row["closed"] is True and row["signals"] == [] for row in receipt["commands"])
+            and all(row["exitCode"] == 0 for row in receipt["commands"][:51])
+            and receipt["commands"][-1]["exitCode"] == 1,
+            "The literal failed b77 restoration and its closed command results changed")
+    selector = ("Scripts.Runtime.Tests.test_current_preparation_reuse.CurrentPreparationSourceTests."
+        "test_parent_and_source_baseline_are_distinct_authenticated_fields")
+    command = receipt["commands"][10]
+    require(command["argv"] == ["python3", "-B", "-m", "unittest", "-v", selector]
+            and command["timeoutSeconds"] == 120,
+            "The original one-method command is not the accepted lineage invocation")
+    for index, role in ((10, "lineageLog"), (50, "swiftVersion"), (51, "failureLog")):
+        require({key: receipt["commands"][index]["original"][key] for key in ("bytes", "sha256")} ==
+                {key: originals[role][key] for key in ("bytes", "sha256")},
+                "A whole b77 log does not join its actual closed owner command")
+    log = bodies["lineageLog"].decode("utf-8")
+    expected = ("test_parent_and_source_baseline_are_distinct_authenticated_fields "
+        "(" + selector + ") ... ok")
+    require([line for line in log.splitlines() if line.endswith(" ... ok")] == [expected]
+            and len(re.findall(r"(?m)^Ran 1 test in [0-9.]+s$", log)) == 1
+            and log.splitlines().count("OK") == 1
+            and not any(token in log for token in ("skipped", "FAILED", "ERROR")),
+            "The original lineage method does not have its exact unique pass")
+    require(bodies["failureLog"].endswith(
+                b"ValueError: Bounded owned regular original required\n"),
+            "The original combined metadata refusal must remain literal")
+    checked(ROOT / cfg["testSource"]["path"], cfg["testSource"], 64 * 1024)
+    source = (ROOT / "Scripts/Runtime/current_preparation_reuse.py").read_text()
+    for name, pin in cfg["testedDefinitions"].items():
+        start = source.index("def " + name + "(")
+        end = source.index("\n\ndef ", start + 1)
+        body = source[start:end].encode("utf-8")
+        require({"bytes": len(body), "sha256": hashlib.sha256(body).hexdigest()} == pin,
+                "An exercised original lineage definition changed: " + name)
+    runtime = cfg["python"]
+    executable = Path(sys.executable).resolve(strict=True)
+    require(sys.version == runtime["version"]
+            and executable == Path(runtime["executable"]["path"]).resolve(strict=True)
+            and whole(executable, 1024**2, system_tool=True) ==
+                {key: runtime["executable"][key] for key in ("bytes", "sha256")},
+            "The actual original lineage Python executable/runtime differs")
+    destination = physical(Path(os.environ["SPLIT_EVIDENCE"])) / "preparation-original-46323228453"
+    names = {"restoreReceipt": "composition-restore.receipt.original.json",
+        "lineageLog": "lineage.original.log", "failureLog": "admission-failure.original.log",
+        "swiftVersion": "swift-version.original.log"}
+    references = {}
+    for key, body in bodies.items():
+        path = destination / names[key]
+        if write:
+            create(path, body)
+        checked(path, originals[key], 2 * 1024**2)
+        references[key] = ref(path, 2 * 1024**2)
+    return {"status": "REUSED_VERIFIED_METHOD_PASS", "origin": cfg["origin"],
+        "originalAggregateStatus": "FAIL", "originalCommandStatus": "PASS",
+        "count": 1, "selector": selector, "originals": references,
+        "currentTestSource": ref(ROOT / cfg["testSource"]["path"]),
+        "testedDefinitions": cfg["testedDefinitions"], "python": runtime,
+        "executedCurrentLineageTests": False, "automaticTestFallback": False}
 
 
 def verify_originals(value, cfg):
@@ -332,7 +524,7 @@ def verify_originals(value, cfg):
     return initial, prepared, host, foreground, publication
 
 
-def foreground_admission(foreground, cfg, swift_version_path):
+def foreground_admission(foreground, cfg, swift_version_path, system_observation):
     raw_base = Path(foreground["raw_evidence_manifest"]["path"]).parent
     local_base = original_path("app-split-evidence/foreground/raw-origin")
     manifest = json.loads(checked(local_base / "manifest.json", foreground["raw_evidence_manifest"]))
@@ -383,14 +575,19 @@ def foreground_admission(foreground, cfg, swift_version_path):
     require(len(foreground["compiler_tools"]) == 1
             and foreground["compiler_tools"][0]["path"] == "/usr/bin/swiftc",
             "Original compiler tool path differs")
-    require(whole(Path("/usr/bin/swiftc"), 1024**2, system_tool=True) ==
-            {key: foreground["compiler_tools"][0][key] for key in ("bytes", "sha256")},
-            "The actual original system compiler tool differs")
-    current_toolchain = physical(swift_version_path).read_text().strip()
-    require(current_toolchain == foreground["toolchain"]
-            and raw(events[2]["stdout"]).decode().strip() == foreground["toolchain"]
-            and events[1]["argv"] == events[2]["argv"] == ["/usr/bin/swiftc", "--version"],
-            "Fresh actual Swift toolchain differs; no portable test fallback")
+    require(physical(system_observation["path"]) ==
+                physical(Path(os.environ["SPLIT_EVIDENCE"])) / "composition-system-compiler-observation.json",
+            "The fixed early system-compiler observation is required")
+    observed = json.loads(checked(system_observation["path"], system_observation, 64 * 1024))
+    require(system_compiler_identity() == observed
+            and observed["identity"] ==
+                {key: foreground["compiler_tools"][0][key] for key in ("bytes", "sha256")},
+            "The actual fixed system compiler changed after early admission")
+    require(events[1]["argv"] == events[2]["argv"] == ["/usr/bin/swiftc", "--version"],
+            "Original exact Swift version command changed")
+    current_toolchain = checked(swift_version_path, ref(swift_version_path, 64 * 1024), 64 * 1024)
+    stream_join = exact_merged_swift_version(current_toolchain,
+        raw(events[2]["stdout"]), raw(events[2]["stderr"]), foreground["toolchain"])
     for name, key in (("contracts-provenance.json", "contracts"),
                       ("core-provenance.json", "catalog_request")):
         declared = foreground["canonical_provenance"][key]
@@ -408,6 +605,7 @@ def foreground_admission(foreground, cfg, swift_version_path):
             "originalReport": ref(original_path("app-split-evidence/foreground/foreground-results.json")),
             "originalRawManifest": ref(local_base / "manifest.json"),
             "sourceCount": 44, "currentToolchain": ref(swift_version_path),
+            "systemCompilerObservation": system_observation, "exactOriginalStreamJoin": stream_join,
             "executedCurrentForegroundTests": False,
             "scope": foreground["scope"], "automaticTestFallback": False}
 
@@ -513,7 +711,10 @@ def verify(*, write):
     require(context["schemaVersion"] == 1 and context["startedUnix"] ==
             float(os.environ["COMPOSITION_ROUTE_STARTED_UNIX"]),
             "Current adoption context is from another owner clock")
-    join_prepared_source(context["source"], prepared["prepared"]["source"], value, os.environ["GITHUB_SHA"])
+    join_current_preparation_source(context["source"], prepared["prepared"]["source"], value, os.environ["GITHUB_SHA"])
+    lineage = lineage_regression_admission(value, write=False)
+    require(context["lineageRegression"] == lineage,
+            "The accepted lineage method's current source/runtime admission changed")
     current_after = json.loads(checked(Path(context["sourceAfter"]["path"]), context["sourceAfter"]))
     previous_after = original_json("app-split-evidence/composition-after-whole-source.json", cfg)
     census = compare_census(current_after, previous_after, cfg)
@@ -526,7 +727,9 @@ def verify(*, write):
              "currentSource": context["source"], "currentRunID": os.environ["GITHUB_RUN_ID"],
              "currentRunAttempt": os.environ["GITHUB_RUN_ATTEMPT"],
              "sourceCensus": census, "host": host_admission(value, cfg, context["source"]),
-             "foreground": foreground_admission(foreground, cfg, Path(context["swiftVersion"]["path"])),
+             "foreground": foreground_admission(foreground, cfg, Path(context["swiftVersion"]["path"]),
+                                                   context["systemCompilerObservation"]),
+             "lineageRegression": lineage,
              "originalPreparation": ref(original_path("app-split-evidence/composition-prepare.receipt.json")),
              "originalLifetimeFailure": ref(original_path("app-split-evidence/composition-lifetime.receipt.json")),
              "originalPackageGeneration": ref(original_path("app-split-evidence/composition-current-package-generation.json")),
@@ -557,11 +760,12 @@ def paired_export_origin(binding_path):
             and binding["runID"] == os.environ["GITHUB_RUN_ID"]
             and binding["runAttempt"] == os.environ["GITHUB_RUN_ATTEMPT"]
             and source["commit"] == os.environ["GITHUB_SHA"]
-            and source["parent"] == cfg["origin"]["sourceCommit"]
+            and source["parent"] == value["failedCurrentAdmissionCommit"]
             and source["failedLifetimeTree"] == cfg["origin"]["sourceTree"]
             and source["sourceBaseCommit"] == value["sourceBaseCommit"]
             and source["sourceBaseTree"] == value["sourceBaseTree"],
             "Actual paired export source/run lineage differs")
+    join_current_preparation_source(source, cfg["source"], value, os.environ["GITHUB_SHA"])
     snapshots = []
     for key, name in (("sourceBefore", "composition-before-paired-whole-source.json"),
                       ("sourceAfter", "composition-after-paired-whole-source.json")):
@@ -730,10 +934,17 @@ def paired_export_origin(binding_path):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("action", choices=("admit", "verify"))
+    parser.add_argument("action", choices=("observe-system-tool", "admit", "verify"))
     args = parser.parse_args()
-    proof = verify(write=args.action == "admit")
-    print(json.dumps(proof["host"], sort_keys=True), flush=True)
+    if args.action == "observe-system-tool":
+        configuration()
+        observation = system_compiler_identity(observe=True)
+        reference = dump(physical(Path(os.environ["SPLIT_EVIDENCE"])) /
+            "composition-system-compiler-observation.json", observation)
+        print(json.dumps({"systemCompilerObservation": reference}, sort_keys=True), flush=True)
+    else:
+        proof = verify(write=args.action == "admit")
+        print(json.dumps(proof["host"], sort_keys=True), flush=True)
 
 
 if __name__ == "__main__":

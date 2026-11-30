@@ -38,6 +38,8 @@ FAILED_SDK_ADMISSION = "e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815"
 FAILED_SDK_ADMISSION_TREE = "48cfcd2cdde3ffae06b6197e08e22c85b626c589"
 FAILED_LIFETIME = "5fa883b7437fb05fbea843b26322c1a37872fa89"
 FAILED_LIFETIME_TREE = "5a61e90a0f796bdf689f38d9bc2aaa117ab899fd"
+FAILED_CURRENT_ADMISSION = "b77a1aad9e32be4449095cd1cdda1be586db2792"
+FAILED_CURRENT_ADMISSION_TREE = "4f32a07302df67c486b2316678a04569c8da615a"
 PREPARATION_REUSE_HELPER = "Scripts/Runtime/current_preparation_reuse.py"
 COMPANION_EXPORTER = "Scripts/ProductSplit/export_cross_app_simulator.py"
 HOST_REUSE_RUN = "46291525373"
@@ -52,7 +54,7 @@ ORIGINAL = ROOT / "Scripts/ProductSplit/query_isolation_route.py"
 ORIGINAL_SHA256 = "2f0670a53e752dcc266e2b9cd961a35735f6531330a10a25eaa200ab60e11143"
 LOCK = "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
 PLATFORM_LOCK = "Packages/HanlinPlatform/Package.resolved"
-PHASE_MAX_DIRECT_CALLS = {"restore": 57, "lifetime": 4, "paired": 5}
+PHASE_MAX_DIRECT_CALLS = {"restore": 59, "lifetime": 4, "paired": 5}
 ICU_ALLOWANCE_BYTES = 2 * 1024**3
 ICU_RUN = "46130310047"
 ICU_ARTIFACT = 15267116282
@@ -76,6 +78,7 @@ ROUTE_PATHS = {
     "Scripts/Runtime/Tests/test_sdk_installation_relocation.py",
     PREPARATION_REUSE_HELPER,
     "Scripts/Runtime/Tests/test_current_preparation_reuse.py",
+    "Scripts/Runtime/Tests/test_system_compiler_admission.py",
 }
 ARCHIVE_CORRECTION_PATHS = {
     "Scripts/SDK/native_artifacts.py",
@@ -180,6 +183,10 @@ def load_inputs(original):
             and value["failedSDKAdmissionTree"] == FAILED_SDK_ADMISSION_TREE
             and value["failedLifetimeCommit"] == FAILED_LIFETIME
             and value["failedLifetimeTree"] == FAILED_LIFETIME_TREE
+            and value["failedCurrentAdmissionCommit"] == FAILED_CURRENT_ADMISSION
+            and value["failedCurrentAdmissionTree"] == FAILED_CURRENT_ADMISSION_TREE
+            and value["preparationEvidenceReuse"]["systemCompilerCorrection"]["source"]["commit"] == FAILED_CURRENT_ADMISSION
+            and value["preparationEvidenceReuse"]["systemCompilerCorrection"]["source"]["tree"] == FAILED_CURRENT_ADMISSION_TREE
             and value["preparationEvidenceReuse"]["origin"]["sourceCommit"] == FAILED_LIFETIME
             and value["preparationEvidenceReuse"]["origin"]["sourceTree"] == FAILED_LIFETIME_TREE
             and value["preparationEvidenceReuse"]["status"] == "EXACT_ORIGINAL_EVIDENCE_BOUND"
@@ -283,7 +290,8 @@ def fixed_sources(original, value, owner, label, prepared_outputs=None, resolved
 
 
 def head_scope(original, value, owner):
-    identities = owner.run(["git", "rev-parse", "HEAD", "HEAD^{tree}",
+    identities = owner.run(["git", "rev-parse",
+                            "HEAD", "HEAD^{tree}",
                             "HEAD^1", "HEAD^1^{tree}",
                             "HEAD^1^1", "HEAD^1^1^{tree}",
                             "HEAD^1^1^1", "HEAD^1^1^1^{tree}",
@@ -292,31 +300,33 @@ def head_scope(original, value, owner):
                             "HEAD^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^{tree}",
                             "HEAD^1^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^1^{tree}",
                             "HEAD^1^1^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^1^1^{tree}",
-                            "HEAD^1^1^1^1^1^1^1^2", "HEAD^1^1^1^1^1^1^1^2^{tree}",
                             "HEAD^1^1^1^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^1^1^1^{tree}",
-                            "HEAD^1^1^1^1^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^1^1^1^2"],
+                            "HEAD^1^1^1^1^1^1^1^1^2", "HEAD^1^1^1^1^1^1^1^1^2^{tree}",
+                            "HEAD^1^1^1^1^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^1^1^1^1^{tree}",
+                            "HEAD^1^1^1^1^1^1^1^1^1^1^1", "HEAD^1^1^1^1^1^1^1^1^1^1^2"],
                            "composition-source-identities", 30).read_text().splitlines()
-    require(len(identities) == 24 and identities[0] == os.environ["GITHUB_SHA"]
-            and identities[2:4] == [FAILED_LIFETIME, FAILED_LIFETIME_TREE]
-            and identities[4:6] == [FAILED_SDK_ADMISSION, FAILED_SDK_ADMISSION_TREE]
-            and identities[6:8] == [FAILED_REGRESSION, FAILED_REGRESSION_TREE]
-            and identities[8:10] == [FAILED_PREPARATION, FAILED_PREPARATION_TREE]
-            and identities[10:12] == [SCHEMA_ROUTE, SCHEMA_ROUTE_TREE]
-            and identities[12:14] == [PREVIOUS_ROUTE, PREVIOUS_ROUTE_TREE]
-            and identities[14:16] == [value["sourceBaseCommit"], value["sourceBaseTree"]]
-            and identities[16:18] == [CURRENT_LIFETIME, CURRENT_LIFETIME_TREE]
-            and identities[18:20] == [PR23, value["pr23Tree"]]
-            and identities[20:22] == [value["shippingCommit"], value["shippingTree"]]
-            and identities[22:] == [BASE, SDK],
-            "Exact5fa/e77/956/2ae and every original route/source generation required")
-    raw = owner.run(["git", "diff", "--no-renames", "--name-status", identities[14], identities[0]],
+    require(len(identities) == 26 and identities[0] == os.environ["GITHUB_SHA"]
+            and identities[2:4] == [FAILED_CURRENT_ADMISSION, FAILED_CURRENT_ADMISSION_TREE]
+            and identities[4:6] == [FAILED_LIFETIME, FAILED_LIFETIME_TREE]
+            and identities[6:8] == [FAILED_SDK_ADMISSION, FAILED_SDK_ADMISSION_TREE]
+            and identities[8:10] == [FAILED_REGRESSION, FAILED_REGRESSION_TREE]
+            and identities[10:12] == [FAILED_PREPARATION, FAILED_PREPARATION_TREE]
+            and identities[12:14] == [SCHEMA_ROUTE, SCHEMA_ROUTE_TREE]
+            and identities[14:16] == [PREVIOUS_ROUTE, PREVIOUS_ROUTE_TREE]
+            and identities[16:18] == [value["sourceBaseCommit"], value["sourceBaseTree"]]
+            and identities[18:20] == [CURRENT_LIFETIME, CURRENT_LIFETIME_TREE]
+            and identities[20:22] == [PR23, value["pr23Tree"]]
+            and identities[22:24] == [value["shippingCommit"], value["shippingTree"]]
+            and identities[24:] == [BASE, SDK],
+            "Exact b77/5fa/e77/956/2ae and every original route/source generation required")
+    raw = owner.run(["git", "diff", "--no-renames", "--name-status", identities[16], identities[0]],
                     "composition-exact-delta", 30).read_text().splitlines()
     expected = {row["status"] + "\t" + row["path"] for row in value["changedPaths"]}
     require(len(raw) == len(expected) == len(value["changedPaths"]) and set(raw) == expected
             and {row["path"] for row in value["changedPaths"]} ==
                 ROUTE_PATHS | ARCHIVE_CORRECTION_PATHS | {WIDGET_SCHEMA, COMPANION_EXPORTER},
             "Only the original finite route/schema and explicit preparation continuation are allowed")
-    child = owner.run(["git", "diff", "--no-renames", "--name-status", FAILED_LIFETIME, identities[0]],
+    child = owner.run(["git", "diff", "--no-renames", "--name-status", FAILED_LIFETIME, FAILED_CURRENT_ADMISSION],
                       "composition-exact-preparation-child", 30).read_text().splitlines()
     required_child = {"M\t.github/workflows/validate-app-split.yml",
         "M\tScripts/ProductSplit/sdk_mini_composition.py",
@@ -326,24 +336,38 @@ def head_scope(original, value, owner):
         "M\tScripts/ProductSplit/export_cross_app_simulator.py"}
     require(len(child) == 6 and set(child) == required_child
             and {row.split("\t", 1)[1] for row in child} ==
-                set(value["preparationEvidenceReuse"]["continuationSourcePaths"]),
-            "The immediate5fa child must contain only the exact4M2A continuation")
+                set(value["preparationEvidenceReuse"]["continuationSourcePaths"]) -
+                    {"Scripts/Runtime/Tests/test_system_compiler_admission.py"},
+            "The original immediate5fa child must retain its exact4M2A continuation")
+    correction = owner.run(["git", "diff", "--no-renames", "--name-status",
+                            FAILED_CURRENT_ADMISSION, identities[0]],
+                           "composition-exact-system-compiler-child", 30).read_text().splitlines()
+    require(len(correction) == 5 and set(correction) == {
+                "M\t.github/workflows/validate-app-split.yml",
+                "M\tScripts/ProductSplit/sdk_mini_composition.py",
+                "M\tScripts/ProductSplit/sdk_mini_composition_inputs.json",
+                "M\tScripts/Runtime/current_preparation_reuse.py",
+                "A\tScripts/Runtime/Tests/test_system_compiler_admission.py"},
+            "The direct b77 child may contain only the exact4M1A compiler-admission correction")
     require(not owner.run(["git", "status", "--porcelain", "--untracked-files=normal"],
                           "composition-initial-status", 30).read_text().strip(),
             "The composition requires a clean fresh checkout")
-    return {"commit": identities[0], "tree": identities[1], "parent": identities[2],
-            "failedLifetimeTree": identities[3],
-            "failedSDKAdmissionCommit": identities[4], "failedSDKAdmissionTree": identities[5],
-            "failedRegressionCommit": identities[6], "failedRegressionTree": identities[7],
-            "failedPreparationCommit": identities[8], "failedPreparationTree": identities[9],
-            "schemaRouteCommit": identities[10], "schemaRouteTree": identities[11],
-            "previousRouteCommit": identities[12], "previousRouteTree": identities[13],
-            "sourceBaseCommit": identities[14], "sourceBaseTree": identities[15],
-            "sourceBaseParents": [identities[16], identities[18]],
-            "currentLifetimeCommit": identities[16], "currentLifetimeTree": identities[17],
-            "pr23Commit": identities[18], "pr23Tree": identities[19],
-            "shippingCommit": identities[20], "shippingTree": identities[21],
-            "shippingParents": identities[22:]}
+    previous = {"commit": identities[2], "tree": identities[3], "parent": identities[4],
+            "failedLifetimeTree": identities[5],
+            "failedSDKAdmissionCommit": identities[6], "failedSDKAdmissionTree": identities[7],
+            "failedRegressionCommit": identities[8], "failedRegressionTree": identities[9],
+            "failedPreparationCommit": identities[10], "failedPreparationTree": identities[11],
+            "schemaRouteCommit": identities[12], "schemaRouteTree": identities[13],
+            "previousRouteCommit": identities[14], "previousRouteTree": identities[15],
+            "sourceBaseCommit": identities[16], "sourceBaseTree": identities[17],
+            "sourceBaseParents": [identities[18], identities[20]],
+            "currentLifetimeCommit": identities[18], "currentLifetimeTree": identities[19],
+            "pr23Commit": identities[20], "pr23Tree": identities[21],
+            "shippingCommit": identities[22], "shippingTree": identities[23],
+            "shippingParents": identities[24:]}
+    return {**previous, "commit": identities[0], "tree": identities[1],
+            "parent": identities[2], "preparationPredecessor": previous}
+
 
 def current_inputs(original, value, owner, evidence):
     """One original package generation and one exact immutable Runtime artifact."""
@@ -1591,10 +1615,22 @@ def restore_preparation(original, value, owner, evidence):
     """Reinstall the exact published 5fa inputs, then admit its closed evidence."""
     require(shutil.disk_usage(ROOT).free >= original.ADMISSION_BYTES + ICU_ALLOWANCE_BYTES + HOST_REUSE_ALLOWANCE_BYTES,
             "Unchanged conservative current-product admission is unavailable")
-    identity = head_scope(original, value, owner)
     helper = original.module(ROOT / PREPARATION_REUSE_HELPER, "current_preparation_reuse")
     cfg = value["preparationEvidenceReuse"]
+    # Fail with the real fixed-tool metadata before any preparation download,
+    # installation, fixture generation or expensive whole-source restoration.
+    owner.run(["python3", "-B", PREPARATION_REUSE_HELPER, "observe-system-tool"],
+              "current-system-compiler-observation", 30)
+    system_observation = original.record(evidence / "composition-system-compiler-observation.json")
+    swift_version = owner.run(["/usr/bin/swiftc", "--version"], "current-portable-toolchain", 30)
+    correction = cfg["systemCompilerCorrection"]
+    early_stream_join = helper.exact_merged_swift_version(swift_version.read_bytes(),
+        helper.retained_original(correction["originalStreams"]["stdout"]),
+        helper.retained_original(correction["originalStreams"]["stderr"]),
+        correction["reportedToolchain"])
+    identity = head_scope(original, value, owner)
     before = fixed_sources(original, value, owner, "composition-reuse-before")
+    lineage = helper.lineage_regression_admission(value, write=True)
     private = Path(os.environ["RUNNER_TEMP"]).resolve() / (
         "hanlin-preparation-adoption-" + os.environ["GITHUB_RUN_ID"] + "-" + os.environ["GITHUB_RUN_ATTEMPT"])
     require(not private.exists() and not private.is_symlink(), "Fresh current adoption root required")
@@ -1633,22 +1669,27 @@ def restore_preparation(original, value, owner, evidence):
               "preparation-original-zip", 600, binary=archive, maximum=pin["bytes"])
     custody = helper.extract(archive, helper.origin_root(), cfg, original, owner)
     initial, prior, prior_host, prior_foreground, prior_publication = helper.verify_originals(value, cfg)
-    helper.join_prepared_source(identity, prior["prepared"]["source"], value, os.environ["GITHUB_SHA"])
+    helper.join_current_preparation_source(identity, prior["prepared"]["source"], value, os.environ["GITHUB_SHA"])
     before_join = helper.compare_census(json.loads(Path(before["path"]).read_text()),
         helper.original_json("app-split-evidence/composition-before-whole-source.json", cfg), cfg)
     owner.run(["python3", "Scripts/ProductSplit/verify_targets.py"], "current-original-target-membership", 120)
-    regression = owner.run(["python3", "-B", "-m", "unittest", "-v",
-        "Scripts.Runtime.Tests.test_current_preparation_reuse.CurrentPreparationSourceTests.test_parent_and_source_baseline_are_distinct_authenticated_fields"],
-        "preparation-source-lineage-regression", 120)
+    selected = correction["newRegressions"]
+    test_source = (ROOT / selected["source"]["path"]).read_text()
+    require(re.findall(r"^    def (test_[^(]+)\(", test_source, re.M) == selected["methods"]
+            and len(selected["methods"]) == 4,
+            "The four exact new compiler-admission methods must match their authenticated source")
+    selectors = ["Scripts.Runtime.Tests.test_system_compiler_admission.SystemCompilerAdmissionTests." + name
+                 for name in selected["methods"]]
+    regression = owner.run(["python3", "-B", "-m", "unittest", "-v", *selectors],
+        "system-compiler-admission-regressions", 120)
     raw = regression.read_text()
-    expected_line = ("test_parent_and_source_baseline_are_distinct_authenticated_fields "
-        "(Scripts.Runtime.Tests.test_current_preparation_reuse.CurrentPreparationSourceTests."
-        "test_parent_and_source_baseline_are_distinct_authenticated_fields) ... ok")
-    require([line for line in raw.splitlines() if line.endswith(" ... ok")] == [expected_line]
-            and len(re.findall(r"(?m)^Ran 1 test in [0-9.]+s$", raw)) == 1
+    expected_lines = [name + " (" + selector + ") ... ok"
+                      for name, selector in zip(selected["methods"], selectors)]
+    require([line for line in raw.splitlines() if line.endswith(" ... ok")] == expected_lines
+            and len(re.findall(r"(?m)^Ran 4 tests in [0-9.]+s$", raw)) == 1
             and raw.splitlines().count("OK") == 1
             and not any(token in raw for token in ("skipped", "FAILED", "ERROR")),
-            "Exactly the new source-lineage regression must pass without repeating accepted methods")
+            "Exactly four new admission regressions must pass; no accepted method is replayed")
     native = original.module(ROOT / "Scripts/SDK/native_artifacts.py", "original_current_native_adoption")
     catalog_path = evidence / "prepared-native/native-artifacts.json"
     source_catalog = helper.original_path("app-split-evidence/prepared-native/native-artifacts.json")
@@ -1765,11 +1806,12 @@ def restore_preparation(original, value, owner, evidence):
     require(set(changes).issubset(allowed) and
             set(changes).intersection({row["path"] for row in original.TRACKED_NATIVE_INPUTS}) == set(tracked.changed),
             "Current reconstruction changed an undeclared tracked source")
-    swift_version = owner.run(["/usr/bin/swiftc", "--version"], "current-portable-toolchain", 30)
     context = original.json_put(evidence / "composition-preparation-reuse-context.json",
         {"schemaVersion": 1, "startedUnix": float(os.environ["COMPOSITION_ROUTE_STARTED_UNIX"]),
          "source": identity, "sourceBefore": before, "sourceAfter": after,
          "swiftVersion": original.record(swift_version), "origin": origin,
+         "systemCompilerObservation": system_observation, "earlySwiftStreamJoin": early_stream_join,
+         "lineageRegression": lineage, "newAdmissionRegressionLog": original.record(regression),
          "originalCustody": custody, "sourceBeforeJoin": before_join, "sourceAfterJoin": after_join})
     verified = owner.run(["python3", "-B", PREPARATION_REUSE_HELPER, "admit"],
                          "current-preparation-reuse-admission", 600)
@@ -1806,6 +1848,9 @@ def restore_preparation(original, value, owner, evidence):
             "generatedSourceOutputs": generated_outputs, "widgetFixtureGeneration": fixture_proof,
             "preparedDocumentationCopies": held_documents, "foreground": admission["foreground"],
             "hostTests": admission["host"], "hostTestsExecutedHere": False,
+            "systemCompilerObservation": system_observation,
+            "lineageRegression": admission["lineageRegression"],
+            "newAdmissionRegressionLog": original.record(regression),
             "completedAcceptanceReplayed": False, "hostMetadata": original.record(ROOT / "build/runtime-host/host-metadata.json"),
             "hostArchive": original.record(ROOT / "AI_HLY/RuntimeHostResources.zip"),
             "pairedUI": "NOT_RUN", "assistant5Projection10Adapter2Engine": "NOT_RUN"}
@@ -1860,7 +1905,10 @@ def lifetime_results(raw, expected, suite):
 def lifetime(original, value, owner, evidence, prepared):
     cfg = value["lifetimePackage"]
     require(prepared["source"]["commit"] == os.environ["GITHUB_SHA"]
-            and prepared["source"]["parent"] == value["failedLifetimeCommit"]
+            and prepared["source"]["parent"] == value["failedCurrentAdmissionCommit"]
+            and prepared["source"]["preparationPredecessor"]["commit"] == value["failedCurrentAdmissionCommit"]
+            and prepared["source"]["preparationPredecessor"]["tree"] == value["failedCurrentAdmissionTree"]
+            and prepared["source"]["preparationPredecessor"]["parent"] == value["failedLifetimeCommit"]
             and prepared["source"]["failedLifetimeTree"] == value["failedLifetimeTree"]
             and prepared["source"]["failedSDKAdmissionCommit"] == value["failedSDKAdmissionCommit"]
             and prepared["source"]["failedSDKAdmissionTree"] == value["failedSDKAdmissionTree"]
