@@ -47,8 +47,8 @@ enum HanlinComposerCapabilities {
                 title: source.descriptor.title.preferredValue(), summary: source.descriptor.summary.preferredValue(),
                 systemImage: LegacyToolCanonicalAdapter.category(for: name) == "map" ? "map" : "wrench.and.screwdriver",
                 configuration: name == "search_nearby_locations" ? .init(panels: [
-                    .init(id: "region", title: "Search area", fields: [
-                        .init(key: "location", title: "Search area", kind: .location, required: true)
+                    .init(id: "region", title: RuntimeL10n.string("Nearby search area"), fields: [
+                        .init(key: "location", title: RuntimeL10n.string("Nearby search area"), kind: .location, required: true)
                     ])
                 ]) : nil))
         }
