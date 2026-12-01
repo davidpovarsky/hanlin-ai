@@ -1,0 +1,235 @@
+import Foundation
+#if canImport(Speech) && canImport(AVFoundation)
+@preconcurrency import Speech
+@preconcurrency import AVFoundation
+import CoreMedia
+
+/// The single native Speech owner. File consumers share this implementation;
+/// existing UI remains the owner of its microphone, AVAudioEngine and audio tap.
+public struct HanlinAppleSpeechService: Sendable {
+    public typealias ProgressHandler = @Sendable (HanlinAppleSpeechProgress) async -> Void
+    public init() {}
+
+    public func execute(_ request: HanlinSpeechOperationRequest, input: HanlinAppleResourceInput? = nil,
+                        progress: ProgressHandler? = nil) async throws -> HanlinSpeechOperationResult {
+        try Task.checkCancellation()
+        try request.validate(externalAudioProvided: input != nil)
+        var result = HanlinSpeechOperationResult(operation: request.operation)
+        switch request.operation {
+        case .authorizationStatus:
+            result.engine = .legacy; result.authorizationStatus = Self.authorizationStatus()
+        case .requestAuthorization:
+            guard (Bundle.main.object(forInfoDictionaryKey: "NSSpeechRecognitionUsageDescription") as? String)?.isEmpty == false else {
+                throw HanlinAppleSpeechError.missingUsageDescription
+            }
+            let status = await withCheckedContinuation { continuation in
+                SFSpeechRecognizer.requestAuthorization { continuation.resume(returning: $0) }
+            }
+            result.engine = .legacy; result.authorizationStatus = Self.authorizationStatus(status)
+        case .supportedLocales:
+            result.engine = request.effectiveEngine
+            switch request.effectiveEngine {
+            case .legacy:
+                result.supportedLocales = SFSpeechRecognizer.supportedLocales().map(\.identifier).sorted()
+            case .transcriber:
+                result.supportedLocales = await SpeechTranscriber.supportedLocales.map(\.identifier).sorted()
+                result.installedLocales = await SpeechTranscriber.installedLocales.map(\.identifier).sorted()
+                result.isAvailable = SpeechTranscriber.isAvailable
+            case .dictation:
+                result.supportedLocales = await DictationTranscriber.supportedLocales.map(\.identifier).sorted()
+                result.installedLocales = await DictationTranscriber.installedLocales.map(\.identifier).sorted()
+            case .detector: throw HanlinSpeechOperationRequest.invalid("detector_has_no_locale")
+            }
+        case .availability:
+            result.engine = request.effectiveEngine
+            result.requestedLocale = request.locale
+            if request.effectiveEngine == .legacy {
+                let locale = Locale(identifier: request.locale ?? Locale.current.identifier)
+                let recognizer = SFSpeechRecognizer(locale: locale)
+                result.effectiveLocale = recognizer?.locale.identifier
+                result.isAvailable = recognizer?.isAvailable ?? false
+                result.supportsOnDeviceRecognition = recognizer?.supportsOnDeviceRecognition ?? false
+                result.authorizationStatus = Self.authorizationStatus()
+            } else {
+                do {
+                    let selected = try await Self.module(request)
+                    result.effectiveLocale = selected.locale
+                    result.isAvailable = true
+                    result.assetStatus = Self.assetStatus(await AssetInventory.status(forModules: [selected.native]))
+                } catch HanlinAppleSpeechError.unsupportedLocale(_, _) {
+                    result.isAvailable = false
+                } catch HanlinAppleSpeechError.unavailableEngine(_) {
+                    result.isAvailable = false
+                }
+            }
+        case .reservedLocales:
+            result.reservedLocales = await AssetInventory.reservedLocales.map(\.identifier).sorted()
+            result.nativeMaximumReservedLocales = AssetInventory.maximumReservedLocales
+        case .reserveLocale, .releaseLocale:
+            let locale = Locale(identifier: request.locale!)
+            result.requestedLocale = request.locale; result.effectiveLocale = locale.identifier
+            if request.operation == .reserveLocale { result.changed = try await AssetInventory.reserve(locale: locale) }
+            else { result.changed = await AssetInventory.release(reservedLocale: locale) }
+            result.reservedLocales = await AssetInventory.reservedLocales.map(\.identifier).sorted()
+            result.nativeMaximumReservedLocales = AssetInventory.maximumReservedLocales
+        case .assetStatus, .installAssets:
+            let selected = try await Self.module(request)
+            result.engine = request.effectiveEngine; result.requestedLocale = request.locale
+            result.effectiveLocale = selected.locale
+            if request.operation == .installAssets {
+                result.changed = try await Self.installAssets(for: selected.native, progress: progress)
+                result.warnings.append("Apple consolidates asset downloads and may retry an interrupted download later. Query asset_status for the current installation state.")
+            }
+            result.assetStatus = Self.assetStatus(await AssetInventory.status(forModules: [selected.native]))
+            result.reservedLocales = await AssetInventory.reservedLocales.map(\.identifier).sorted()
+            result.nativeMaximumReservedLocales = AssetInventory.maximumReservedLocales
+        case .endModelRetention:
+            await SpeechModels.endRetention()
+            result.warnings.append("The native request to end model retention completed. Actual memory reclamation remains managed by Apple.")
+        case .transcribeFile, .detectActivity:
+            if request.effectiveEngine == .legacy {
+                guard SFSpeechRecognizer.authorizationStatus() == .authorized else {
+                    throw HanlinAppleSpeechError.authorizationRequired(Self.authorizationStatus())
+                }
+            }
+            await progress?(.init(stage: "preparingAudio"))
+            let resource = try Self.audioSnapshot(request, input: input)
+            defer { resource.cleanup() }
+            guard case .fileURL(let url) = resource.input else { throw HanlinAppleSpeechError.audioPreparationFailed }
+            if request.effectiveEngine == .legacy {
+                result = try await Self.transcribeLegacy(request, audioURL: url, progress: progress)
+            } else {
+                result = try await Self.analyze(request, audioURL: url, progress: progress)
+            }
+        }
+        try Task.checkCancellation()
+        return result
+    }
+
+    /// Typed compatibility seam for the original voice-input UI. This method
+    /// does not acquire the microphone or alter the caller's audio session.
+    public static func nativeLegacyRecognizer(locale: Locale, requiresOnDeviceRecognition: Bool = false,
+                                               requiresAvailability: Bool = true) throws -> SFSpeechRecognizer {
+        guard let recognizer = SFSpeechRecognizer(locale: locale) else {
+            throw HanlinAppleSpeechError.unsupportedLocale(locale.identifier, .legacy)
+        }
+        if requiresAvailability && !recognizer.isAvailable { throw HanlinAppleSpeechError.unavailableEngine(.legacy) }
+        if requiresOnDeviceRecognition && !recognizer.supportsOnDeviceRecognition {
+            throw HanlinAppleSpeechError.onDeviceRecognitionUnavailable(locale.identifier)
+        }
+        return recognizer
+    }
+
+    /// Existing UI request/buffer ownership and injected test starters are
+    /// retained. File recognition uses the same native task entry point.
+    public static func startNativeLegacyRecognition(
+        recognizer: SFSpeechRecognizer, request: SFSpeechRecognitionRequest,
+        resultHandler: @escaping @Sendable (SFSpeechRecognitionResult?, (any Error)?) -> Void
+    ) -> SFSpeechRecognitionTask {
+        recognizer.recognitionTask(with: request, resultHandler: resultHandler)
+    }
+
+    public static func authorizationStatus() -> String { authorizationStatus(SFSpeechRecognizer.authorizationStatus()) }
+    static func authorizationStatus(_ status: SFSpeechRecognizerAuthorizationStatus) -> String {
+        switch status {
+        case .notDetermined: "notDetermined"
+        case .denied: "denied"
+        case .restricted: "restricted"
+        case .authorized: "authorized"
+        @unknown default: "unknown"
+        }
+    }
+
+    static func assetStatus(_ status: AssetInventory.Status) -> String {
+        switch status {
+        case .unsupported: "unsupported"
+        case .downloading: "downloading"
+        case .supported: "supported"
+        case .installed: "installed"
+        @unknown default: "unknown"
+        }
+    }
+
+    private static func installAssets(for module: any SpeechModule, progress: ProgressHandler?) async throws -> Bool {
+        try Task.checkCancellation()
+        guard let installation = try await AssetInventory.assetInstallationRequest(supporting: [module]) else { return false }
+        let reporter = Task {
+            while !Task.isCancelled {
+                let value = installation.progress
+                await progress?(.init(stage: "installingAssets",
+                    fractionCompleted: value.totalUnitCount > 0 ? value.fractionCompleted : nil,
+                    completedUnitCount: value.completedUnitCount, totalUnitCount: value.totalUnitCount))
+                do { try await Task.sleep(for: .milliseconds(200)) } catch { return }
+            }
+        }
+        do {
+            try await withTaskCancellationHandler {
+                try await installation.downloadAndInstall()
+                try Task.checkCancellation()
+            } onCancel: { installation.progress.cancel() }
+            reporter.cancel(); await reporter.value
+            let value = installation.progress
+            await progress?(.init(stage: "assetsInstalled",
+                fractionCompleted: value.totalUnitCount > 0 ? value.fractionCompleted : nil,
+                completedUnitCount: value.completedUnitCount, totalUnitCount: value.totalUnitCount))
+            return true
+        } catch {
+            reporter.cancel(); await reporter.value
+            throw error
+        }
+    }
+
+    private static func audioSnapshot(_ request: HanlinSpeechOperationRequest,
+                                      input: HanlinAppleResourceInput?) throws -> HanlinAppleResourceSnapshot {
+        let original: HanlinAppleResourceInput
+        if let input { original = input }
+        else if let value = request.audioBase64, let data = Data(base64Encoded: value), !data.isEmpty { original = .data(data) }
+        else { throw HanlinSpeechOperationRequest.invalid("invalid_audio_base64") }
+        let snapshot = try HanlinAppleResourceAccess.snapshot(original, checkCancellation: { try Task.checkCancellation() })
+        switch snapshot.input {
+        case .fileURL: return snapshot
+        case .data(let data):
+            let url = FileManager.default.temporaryDirectory.appendingPathComponent("hanlin-speech-" + UUID().uuidString)
+            do {
+                try data.write(to: url, options: .atomic)
+                try Task.checkCancellation()
+                return .init(temporaryURL: url)
+            } catch { try? FileManager.default.removeItem(at: url); throw error }
+        }
+    }
+
+    static func timeRange(_ value: CMTimeRange) -> HanlinAppleSpeechTimeRange? {
+        let start = value.start.seconds, duration = value.duration.seconds
+        guard value.isValid, start.isFinite, duration.isFinite, duration >= 0 else { return nil }
+        return .init(startSeconds: start, durationSeconds: duration)
+    }
+
+    static func seconds(_ value: CMTime) -> Double? { value.isNumeric && value.seconds.isFinite ? value.seconds : nil }
+}
+#endif
+
+public enum HanlinAppleSpeechError: Error, Equatable, Sendable, LocalizedError {
+    case missingUsageDescription
+    case authorizationRequired(String)
+    case unsupportedLocale(String, HanlinSpeechEngine)
+    case unavailableEngine(HanlinSpeechEngine)
+    case onDeviceRecognitionUnavailable(String)
+    case assetsRequired(String)
+    case audioPreparationFailed
+    case noFinalRecognitionResult
+    case requiresOS27(String)
+
+    public var errorDescription: String? {
+        switch self {
+        case .missingUsageDescription: "NSSpeechRecognitionUsageDescription is required before requesting Apple's speech authorization."
+        case .authorizationRequired(let status): "Legacy speech authorization is \(status). Request authorization explicitly before recognition."
+        case .unsupportedLocale(let locale, let engine): "Speech locale \(locale) is not supported by the native \(engine.rawValue) engine."
+        case .unavailableEngine(let engine): "The native \(engine.rawValue) speech engine is currently unavailable."
+        case .onDeviceRecognitionUnavailable(let locale): "The installed legacy recognizer does not support on-device recognition for \(locale)."
+        case .assetsRequired(let status): "Speech model assets are \(status). Use install_assets explicitly before analysis."
+        case .audioPreparationFailed: "The authorized audio could not be prepared for native analysis."
+        case .noFinalRecognitionResult: "Native speech recognition finished without a final result."
+        case .requiresOS27(let option): "The \(option) option requires iOS 27 or macOS 27."
+        }
+    }
+}

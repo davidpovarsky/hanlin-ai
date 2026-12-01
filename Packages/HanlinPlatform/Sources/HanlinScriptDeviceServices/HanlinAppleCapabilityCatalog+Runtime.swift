@@ -68,6 +68,11 @@ extension HanlinAppleCapabilityCatalog {
                                      "addOnly": HanlinApplePhotosService.authorizationStatus(for: .addOnly)]
         }
         #endif
+        #if canImport(Speech) && canImport(AVFoundation)
+        if appBundle && families.contains("speech") {
+            permissions["speech"] = ["legacy": HanlinAppleSpeechService.authorizationStatus()]
+        }
+        #endif
         try Task.checkCancellation()
         let observedAt = Date()
         for index in records.indices {
@@ -127,6 +132,21 @@ extension HanlinAppleCapabilityCatalog {
                     }
                 } else { entry.runtimeAvailability = "unknown" }
                 notes.append("Photos readWrite and addOnly authorization are independent. The selected access level determines which usage description is required. Limited library access does not grant all assets or albums.")
+                #else
+                entry.runtimeAvailability = "unsupported"
+                #endif
+            case "speech":
+                #if canImport(Speech) && canImport(AVFoundation)
+                requirements["legacySpeechAuthorization"] = authorization["legacy"] ?? "notInspected"
+                requirements["microphone"] = "notAcquiredByFileAPI"
+                if entry.operationID == "speech.authorization_status" {
+                    entry.runtimeAvailability = appBundle ? "available" : "unknown"
+                } else if entry.operationID == "speech.request_authorization" {
+                    entry.runtimeAvailability = appBundle && usageDescriptionPresent("NSSpeechRecognitionUsageDescription") ? "available" : "unavailable"
+                } else if ["speech.supported_locales", "speech.availability", "speech.asset_status", "speech.reserved_locales"].contains(entry.operationID) {
+                    entry.runtimeAvailability = "available"
+                } else { entry.runtimeAvailability = "unknown" }
+                notes.append("SpeechAnalyzer model/hardware/locale and file availability are resolved per request. Legacy speech authorization is independent; file analysis never starts a microphone or downloads assets implicitly.")
                 #else
                 entry.runtimeAvailability = "unsupported"
                 #endif
@@ -206,7 +226,7 @@ extension HanlinAppleCapabilityCatalog {
             default:
                 entry.runtimeAvailability = "unknown"
             }
-            if !appBundle && ["contacts", "calendar", "notifications", "location", "alarms", "photos"].contains(entry.family) {
+            if !appBundle && ["contacts", "calendar", "notifications", "location", "alarms", "photos", "speech"].contains(entry.family) {
                 notes.append("Permission probes requiring a host application were skipped outside an app/extension bundle.")
             }
             if entry.mayRequestSystemPermission, entry.family != "photos",
