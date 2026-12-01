@@ -231,6 +231,31 @@ extension HanlinAISDKProviderFactory {
         return result.isEmpty ? nil : result
     }
 
+    /// Overlay one explicit turn setting without replacing an injected model or its other options.
+    /// Nil inherits the original options. An empty effort restores the provider's default.
+    static func applyingReasoningEffort(
+        _ effort: String?,
+        to options: ProviderOptions?,
+        configuration: HanlinChatModelConfiguration,
+        kind: HanlinAISDKProviderKind
+    ) -> ProviderOptions? {
+        guard configuration.supportsReasoning, let effort else { return options }
+        let provider: String
+        switch kind {
+        case .openAI, .openAIResponses: provider = "openai"
+        case .openAICompatible: provider = "hanlin-openai-compatible"
+        case .appleOnDevice, .anthropic, .google: return options
+        }
+        var result = options ?? [:]
+        if effort.isEmpty {
+            result[provider]?.removeValue(forKey: "reasoningEffort")
+            if result[provider]?.isEmpty == true { result.removeValue(forKey: provider) }
+        } else {
+            result[provider, default: [:]]["reasoningEffort"] = .string(effort)
+        }
+        return result.isEmpty ? nil : result
+    }
+
     static func cacheProviderOptions(
         configuration: HanlinChatModelConfiguration,
         kind: HanlinAISDKProviderKind,
