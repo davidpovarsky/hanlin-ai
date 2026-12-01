@@ -21,6 +21,7 @@ let package = Package(
             .product(name: "HanlinExtensionContracts", package: "HanlinPlatform"),
             .product(name: "HanlinPlatformContracts", package: "HanlinPlatform"),
             .product(name: "HanlinScriptExtensions", package: "HanlinPlatform"),
+            .product(name: "HanlinScriptDeviceServices", package: "HanlinPlatform"),
             .product(name: "HanlinScriptUI", package: "HanlinPlatform"),
             .product(name: "HanlinExpoWidgetNative", package: "HanlinExpoRuntime"),
             .product(name: "HanlinExpoWidgetsExtension", package: "HanlinExpoRuntime"),

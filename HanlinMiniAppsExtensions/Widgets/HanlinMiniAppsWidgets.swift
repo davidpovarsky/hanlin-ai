@@ -12,6 +12,9 @@ struct HanlinMiniAppsWidgetBundle: WidgetBundle {
         HanlinScriptingWidget(kind: HanlinExtensionHostConfiguration.hanlinWidgetKind)
         HanlinScriptingLiveActivityWidget()
         HanlinOriginalScriptWidgetLiveActivityWidget()
+        #if os(iOS) && !targetEnvironment(macCatalyst) && canImport(AlarmKit)
+        HanlinAppleAlarmLiveActivityWidget()
+        #endif
         HanlinOriginalExpoWidget()
         ExpoWidgets.WidgetLiveActivity()
         ScriptWidgetButtonControlWidget()
