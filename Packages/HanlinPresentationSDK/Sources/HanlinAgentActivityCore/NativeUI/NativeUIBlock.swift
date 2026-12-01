@@ -163,6 +163,7 @@ public struct NativeUIBlock: Codable, Identifiable, Hashable, @unchecked Sendabl
     public var preferredExpandedPresentation: NativeUIExpandedPresentation?
     public var allowsExpansion: Bool?
     public var file: NativeUIFileReference?
+    public var imageAnalysis: NativeUIImageAnalysis?
 
     public init(
         id: String = UUID().uuidString,
@@ -184,7 +185,8 @@ public struct NativeUIBlock: Codable, Identifiable, Hashable, @unchecked Sendabl
         compactItemLimit: Int? = nil,
         preferredExpandedPresentation: NativeUIExpandedPresentation? = nil,
         allowsExpansion: Bool? = nil,
-        file: NativeUIFileReference? = nil
+        file: NativeUIFileReference? = nil,
+        imageAnalysis: NativeUIImageAnalysis? = nil
     ) {
         self.id = id
         self.type = type
@@ -206,5 +208,6 @@ public struct NativeUIBlock: Codable, Identifiable, Hashable, @unchecked Sendabl
         self.preferredExpandedPresentation = preferredExpandedPresentation
         self.allowsExpansion = allowsExpansion
         self.file = file
+        self.imageAnalysis = imageAnalysis
     }
 }

@@ -11,6 +11,8 @@ typealias NativeUIFileReference = HanlinAgentActivityCore.NativeUIFileReference
 typealias NativeUIFileArea = HanlinAgentActivityCore.NativeUIFileArea
 typealias NativeUIFileScope = HanlinAgentActivityCore.NativeUIFileScope
 typealias NativeUIBlock = HanlinAgentActivityCore.NativeUIBlock
+typealias NativeUIImageAnalysis = HanlinAgentActivityCore.NativeUIImageAnalysis
+typealias NativeUIImageGeometry = HanlinAgentActivityCore.NativeUIImageGeometry
 //
 //  NativeUIBlock.swift
 //  AI_HLY

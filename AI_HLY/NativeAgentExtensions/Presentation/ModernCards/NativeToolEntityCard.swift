@@ -22,7 +22,7 @@ struct NativeToolEntityCard: View {
                         .lineLimit(block.compactLineLimit ?? 4)
                         .textSelection(.enabled)
                 }
-                NativeUIEmbeddedImage(block: block)
+                NativeUIEmbeddedImage(block: block, presentationMode: .compact)
                 if let file = block.file {
                     NativeRetainedFileRow(reference: file, onLaunchRequest: onLaunchRequest)
                 }

@@ -308,6 +308,8 @@ enum ChatPresentationBridge {
       || !block.children.isEmpty
       || (block.body?.count ?? 0) > lineLimit * 24
       || block.type == .searchResults && !block.items.isEmpty
+      || block.file != nil
+      || block.imageAnalysis != nil
   }
 
   /// Adapts NativeUIBlock and canonical tool expansion preferences to ChatResolvedExpansion.

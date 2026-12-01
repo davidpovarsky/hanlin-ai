@@ -263,7 +263,7 @@ private struct NativeCardView: View {
                         isSelectable: presentationMode == .expanded
                     )
                 }
-                NativeUIEmbeddedImage(block: block)
+                NativeUIEmbeddedImage(block: block, presentationMode: presentationMode)
                 if let file = block.file {
                     NativeRetainedFileRow(reference: file, onLaunchRequest: onLaunchRequest)
                 }
@@ -353,8 +353,11 @@ private struct NativeSearchResultsView: View {
 /// The same image surface serves legacy, modern and expanded native cards.
 struct NativeUIEmbeddedImage: View {
     let block: NativeUIBlock
+    var presentationMode: NativeUIPresentationMode = .expanded
     var body: some View {
-        if let base64 = block.embeddedImageBase64,
+        if let analysis = block.imageAnalysis {
+            NativeUIImageAnalysisView(analysis: analysis, presentationMode: presentationMode)
+        } else if let base64 = block.embeddedImageBase64,
            let data = Data(base64Encoded: base64), let image = UIImage(data: data) {
             Image(uiImage: image)
                 .resizable().scaledToFit()
@@ -683,8 +686,8 @@ private extension View {
     }
 }
 
-private extension NativeUIBlock {
-    var recursiveItemCount: Int {
+extension NativeUIBlock {
+    fileprivate var recursiveItemCount: Int {
         items.count + children.reduce(0) { $0 + $1.recursiveItemCount }
     }
 
@@ -697,5 +700,6 @@ private extension NativeUIBlock {
             || (body?.count ?? 0) > lineLimit * 24
             || !items.isEmpty
             || file != nil
+            || imageAnalysis != nil
     }
 }
