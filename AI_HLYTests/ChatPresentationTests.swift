@@ -315,10 +315,24 @@ struct ChatPresentationTests {
     }
 
     @Test func internalBrowserAcceptsOnlyRealWebURLs() throws {
-        #expect(ChatLinkPresentation.isWebURL(try #require(URL(string: "https://example.com/path"))))
-        for value in ["file:///tmp/test", "mailto:test@example.com", "chavrusachat://open", "relative/path", "https:relative"] {
-            #expect(!ChatLinkPresentation.isWebURL(try #require(URL(string: value))))
+        for value in ["https://example.com/path", "http://example.com", "HTTPS://example.com/path"] {
+            let url = try #require(URL(string: value))
+            #expect(ChatWebLink(url)?.url.scheme == url.scheme?.lowercased())
         }
+        for value in ["file:///tmp/test", "mailto:test@example.com", "chavrusachat://open", "relative/path",
+                      "https:relative", "https:///path", "javascript:void(0)", "data:text/plain,link",
+                      "https://user:password@example.com/", "https://example%20.com/"] {
+            #expect(URL(string: value).flatMap(ChatWebLink.init) == nil)
+        }
+        let base = try #require(URL(string: "https://example.com/"))
+        #expect(ChatWebLink(try #require(URL(string: "path", relativeTo: base))) == nil)
+    }
+
+    @Test func chromeHandoffPreservesValidatedWebDestination() throws {
+        let secure = try #require(URL(string: "https://example.com:8080/a%2Fb?q=a%2Bb#anchor"))
+        let plain = try #require(URL(string: "http://example.com/"))
+        #expect(ChatWebLink(secure)?.chromeURL?.absoluteString == "googlechromes://example.com:8080/a%2Fb?q=a%2Bb#anchor")
+        #expect(ChatWebLink(plain)?.chromeURL?.absoluteString == "googlechrome://example.com/")
     }
 
     @MainActor private final class RenderProbe { var count = 0 }

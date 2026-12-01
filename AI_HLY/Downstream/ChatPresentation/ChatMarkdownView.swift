@@ -1,5 +1,6 @@
 import HanlinLocalization
 import SwiftUI
+import SafariServices
 import SwiftStreamingMarkdown
 import UIKit
 import HanlinPresentationKit
@@ -157,34 +158,152 @@ struct ChatMarkdownView: View {
     }
 }
 
-/// Web links use the app's existing Safari controller; other URL schemes retain system routing.
 struct ChatLinkPresentation: ViewModifier {
     var citationGroups: [HanlinCitationGroup] = []
-    @State private var link: URL?
+    @State private var browser = ChatWebBrowser()
     @State private var citationGroup: HanlinCitationGroup?
-    @State private var citationLink: URL?
 
     func body(content: Content) -> some View {
         content
+            .background { browser.presentationAnchor }
             .environment(\.openURL, OpenURLAction { url in
                 if url.scheme == "hanlin-citation" {
-                    citationGroup = citationGroups.first(where: { $0.url == url })
+                    guard let group = citationGroups.first(where: { $0.url == url }) else { return .discarded }
+                    citationGroup = group
                     return .handled
                 }
-                guard Self.isWebURL(url) else { return .systemAction }
-                link = url
-                return .handled
+                return browser.open(url) ? .handled : .discarded
             })
-            .sheet(item: $link) { SafariView(url: $0).ignoresSafeArea() }
             .sheet(item: $citationGroup) { group in
-                HanlinSourcesList(sources: group.sources, title: String(localized: "reference_materials", bundle: HanlinLocalization.bundle)) { source in
-                    if let url = source.url, Self.isWebURL(url) { citationLink = url }
-                }
-                .sheet(item: $citationLink) { SafariView(url: $0).ignoresSafeArea() }
+                ChatResourceSourcesSheet(sources: group.sources)
             }
     }
+}
 
-    static func isWebURL(_ url: URL) -> Bool {
-        ["https", "http"].contains(url.scheme?.lowercased() ?? "") && url.host?.isEmpty == false
+struct ChatResourceSourcesSheet: View {
+    let sources: [HanlinSourceReference]
+    var openKnowledge: ((String) -> Void)? = nil
+    @State private var browser = ChatWebBrowser()
+
+    var body: some View {
+        HanlinSourcesList(sources: sources, title: String(localized: "reference_materials", bundle: HanlinLocalization.bundle)) { source in
+            if let url = source.url, url.scheme != nil {
+                browser.open(url)
+            } else {
+                openKnowledge?(source.title)
+            }
+        }
+        .background { browser.presentationAnchor }
+    }
+}
+
+struct ChatWebLink {
+    let url: URL
+
+    init?(_ url: URL) {
+        guard url.baseURL == nil, var parts = URLComponents(url: url, resolvingAgainstBaseURL: false),
+              let scheme = parts.scheme?.lowercased(), scheme == "http" || scheme == "https",
+              let host = parts.host, !host.isEmpty,
+              host.rangeOfCharacter(from: .whitespacesAndNewlines.union(.controlCharacters)) == nil,
+              parts.user == nil, parts.password == nil else { return nil }
+        parts.scheme = scheme
+        guard let normalized = parts.url else { return nil }
+        self.url = normalized
+    }
+
+    var chromeURL: URL? {
+        var parts = URLComponents(url: url, resolvingAgainstBaseURL: false)
+        parts?.scheme = url.scheme?.lowercased() == "https" ? "googlechromes" : "googlechrome"
+        return parts?.url
+    }
+}
+
+@MainActor
+final class ChatWebBrowser: NSObject, @MainActor SFSafariViewControllerDelegate {
+    private weak var anchor: UIView?
+
+    var presentationAnchor: some View {
+        Anchor(browser: self)
+            .frame(width: 0, height: 0)
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+    }
+
+    @discardableResult
+    func open(_ url: URL) -> Bool {
+        guard let link = ChatWebLink(url), var presenter = anchor?.window?.rootViewController else { return false }
+        while let presented = presenter.presentedViewController {
+            if presented is SFSafariViewController { return true }
+            guard !presented.isBeingDismissed else { return false }
+            presenter = presented
+        }
+        guard !presenter.isBeingPresented, presenter.viewIfLoaded?.window != nil else { return false }
+
+        let safari = SFSafariViewController(url: link.url)
+        safari.delegate = self
+        presenter.present(safari, animated: true)
+        return true
+    }
+
+    func safariViewController(
+        _ controller: SFSafariViewController,
+        activityItemsFor url: URL,
+        title: String?
+    ) -> [UIActivity] {
+        guard let link = ChatWebLink(url) else { return [] }
+        var activities: [UIActivity] = [
+            ExternalBrowserActivity(destination: link.url, identifier: "default",
+                title: String(localized: "Open in default browser", bundle: HanlinLocalization.bundle),
+                symbol: "arrow.up.right.square")
+        ]
+        if let chrome = link.chromeURL, UIApplication.shared.canOpenURL(chrome) {
+            activities.append(ExternalBrowserActivity(destination: chrome, identifier: "chrome",
+                title: String(localized: "Open in Chrome", bundle: HanlinLocalization.bundle),
+                symbol: "globe"))
+        }
+        return activities
+    }
+
+    private struct Anchor: UIViewRepresentable {
+        let browser: ChatWebBrowser
+
+        func makeUIView(context: Context) -> UIView {
+            let view = UIView()
+            view.isUserInteractionEnabled = false
+            browser.anchor = view
+            return view
+        }
+
+        func updateUIView(_ view: UIView, context: Context) {
+            browser.anchor = view
+        }
+    }
+
+    private final class ExternalBrowserActivity: UIActivity {
+        let destination: URL
+        let identifier: String
+        let title: String
+        let symbol: String
+
+        init(destination: URL, identifier: String, title: String, symbol: String) {
+            self.destination = destination
+            self.identifier = identifier
+            self.title = title
+            self.symbol = symbol
+            super.init()
+        }
+
+        override var activityType: UIActivity.ActivityType? { .init("hanlin.browser." + identifier) }
+        override var activityTitle: String? { title }
+        override var activityImage: UIImage? { UIImage(systemName: symbol) }
+        override func canPerform(withActivityItems activityItems: [Any]) -> Bool { true }
+
+        override func perform() {
+            MainActor.assumeIsolated {
+                UIApplication.shared.open(destination, options: [:]) { opened in
+                    self.activityDidFinish(opened)
+                }
+            }
+        }
     }
 }

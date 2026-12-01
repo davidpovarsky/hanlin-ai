@@ -1572,7 +1572,10 @@ struct ChatBubbleView: View {
     @ViewBuilder
     private func messageContent() -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            if showsAgentActivitySummary { activityContent() }
+            if showsAgentActivitySummary {
+                activityContent()
+                    .modifier(ChatLinkPresentation())
+            }
             
             #if HANLIN_A2UI_POC
             if let projection = orderedModelContent {
@@ -1933,92 +1936,8 @@ struct ChatBubbleView: View {
             }
             .accessibilityElement(children: .contain).accessibilityIdentifier("hanlin-reference-materials")
             .sheet(isPresented: $isSourcesSheetPresented) {
-                HanlinSourcesList(sources: references, title: String(localized: "reference_materials", bundle: HanlinLocalization.bundle)) { source in
-                    if let url = source.url, ChatLinkPresentation.isWebURL(url) { selectedLink = url }
-                    else { openKnowledgeRecord(with: source.title) }
-                }
-                .sheet(item: $selectedLink) { url in SafariView(url: url).ignoresSafeArea() }
+                ChatResourceSourcesSheet(sources: references, openKnowledge: { openKnowledgeRecord(with: $0) })
             }
-        }
-    }
-
-    // MARK: - 参考资料项
-    @State private var selectedLink: URL?
-    
-    @ViewBuilder
-    private func resourceItemView(resource: Resource, index: Int) -> some View {
-        
-        HStack(alignment: .center) {
-            
-            resourceIcon(urlString: resource.icon)
-            
-            Text("[\(index + 1)]", bundle: HanlinLocalization.bundle)
-                .foregroundColor(temporaryRecord ? .primary : Color(.hanlinHLBluefont))
-                .font(HanlinTypography.footnote.monospacedDigit())
-                .lineLimit(1)
-            
-            if let url = URL(string: resource.link), ChatLinkPresentation.isWebURL(url) {
-                
-                Button(action: {
-                    selectedLink = url
-                }) {
-                    Text(resource.title)
-                        .foregroundColor(temporaryRecord ? .primary : Color(.hanlinHLBluefont))
-                        .font(HanlinTypography.footnote)
-                        .lineLimit(1)
-                }
-                
-            } else if let url = URL(string: resource.link), url.scheme != nil {
-                Link(resource.title, destination: url)
-                    .font(HanlinTypography.footnote)
-                    .lineLimit(1)
-            } else {
-                Button(action: {
-                    openKnowledgeRecord(with: resource.title)
-                }) {
-                    Text(resource.title)
-                        .foregroundColor(temporaryRecord ? .primary : Color(.hanlinHLBluefont))
-                        .font(HanlinTypography.footnote)
-                        .lineLimit(1)
-                }
-            }
-            
-        }
-    }
-
-    // MARK: - 资源图标
-    @ViewBuilder
-    private func resourceIcon(urlString: String) -> some View {
-        if let iconURL = URL(string: urlString) {
-            AsyncImage(url: iconURL) { phase in
-                switch phase {
-                case .empty:
-                    ProgressView()
-                        .frame(width: size_16, height: size_16)
-                case .success(let image):
-                    image
-                        .resizable()
-                        .scaledToFit()
-                        .clipShape(Circle())
-                        .frame(width: size_16, height: size_16)
-                case .failure:
-                    Image(systemName: "newspaper.circle")
-                        .resizable()
-                        .scaledToFit()
-                        .clipShape(Circle())
-                        .foregroundColor(.hanlinHLBluefont)
-                        .frame(width: size_16, height: size_16)
-                @unknown default:
-                    EmptyView()
-                }
-            }
-        } else {
-            Image(systemName: "backpack.circle")
-                .resizable()
-                .scaledToFit()
-                .clipShape(Circle())
-                .foregroundColor(.hanlinHLBluefont)
-                .frame(width: size_16, height: size_16)
         }
     }
 

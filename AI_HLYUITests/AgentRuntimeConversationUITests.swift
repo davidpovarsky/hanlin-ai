@@ -799,6 +799,50 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         attachScreenshot("post149101-Hebrew-empty-chat-and-sidebar", in: app)
     }
 
+    func testOriginalMarkdownWebLinkOpensSafariAndReturnsToChat() throws {
+        continueAfterFailure = false
+        let app = launchAcceptanceApp(isolatedStore: true)
+        defer { app.terminate() }
+        openChat(in: app)
+        sendPrompt("PROMPT_CHAT_PRESENTATION", in: app)
+
+        let answerLink = app.textViews.matching(NSPredicate(format: "label CONTAINS %@", "Example")).firstMatch
+        XCTAssertTrue(answerLink.waitForExistence(timeout: 30) && answerLink.isHittable)
+        let image = try XCTUnwrap(answerLink.screenshot().image.cgImage)
+        let request = VNRecognizeTextRequest()
+        request.recognitionLanguages = ["en-US"]
+        try VNImageRequestHandler(cgImage: image, options: [:]).perform([request])
+        let boxes = try (request.results ?? []).compactMap { row -> CGRect? in
+            guard let text = row.topCandidates(1).first, let range = text.string.range(of: "Example") else { return nil }
+            return try text.boundingBox(for: range)?.boundingBox
+        }
+        XCTAssertEqual(boxes.count, 1)
+        let box = try XCTUnwrap(boxes.first)
+        answerLink.coordinate(withNormalizedOffset: CGVector(dx: box.midX, dy: 1 - box.midY)).tap()
+
+        let safariAddress = app.descendants(matching: .any).matching(
+            NSPredicate(format: "label == %@ OR value == %@", "example.com", "example.com")
+        ).firstMatch
+        XCTAssertTrue(safariAddress.waitForExistence(timeout: 15), "The native Safari address must display the tapped host")
+        attachScreenshot("CHATUX06_OriginalInlineLinkSafari", in: app)
+
+        let share = app.buttons["Share"].firstMatch
+        XCTAssertTrue(share.waitForExistence(timeout: 5) && share.isHittable)
+        share.tap()
+        let external = app.buttons["Open in default browser"].firstMatch
+        XCTAssertTrue(external.waitForExistence(timeout: 5), "Safari's native actions must offer the system browser handoff")
+        let shareDismiss = app.buttons.matching(NSPredicate(format: "label IN %@", ["Close", "Dismiss", "Cancel"])).firstMatch
+        XCTAssertTrue(shareDismiss.waitForExistence(timeout: 5) && shareDismiss.isHittable)
+        shareDismiss.tap()
+
+        let done = app.buttons.matching(NSPredicate(format: "label IN %@", ["Done", "Close"])).firstMatch
+        XCTAssertTrue(done.waitForExistence(timeout: 5) && done.isHittable)
+        done.tap()
+        XCTAssertTrue(safariAddress.waitForNonExistence(timeout: 10))
+        XCTAssertTrue(answerLink.waitForExistence(timeout: 5) && answerLink.isHittable)
+        XCTAssertTrue(chatInputElement(in: app).isHittable)
+    }
+
     func testUI03SearchMessageAndDeduplicatedCitations() throws {
         try exerciseUI03SearchMessageAndDeduplicatedCitations(hebrew: false)
     }

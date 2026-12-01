@@ -8,7 +8,6 @@ import HanlinLocalization
 
 import SwiftUI
 import SwiftData
-import SafariServices
 
 @MainActor
 struct SettingsView: View {
@@ -282,15 +281,4 @@ struct SettingsView: View {
             NavigationStack { HanlinHelpView(topic: .costs) }
         }
     }
-}
-
-struct SafariView: UIViewControllerRepresentable {
-    let url: URL
-
-    func makeUIViewController(context: Context) -> SFSafariViewController {
-        print("加载的 URL: \(url.absoluteString)") // 调试日志
-        return SFSafariViewController(url: url)
-    }
-
-    func updateUIViewController(_ uiViewController: SFSafariViewController, context: Context) {}
 }

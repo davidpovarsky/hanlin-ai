@@ -119,7 +119,7 @@ struct ChatView: View {
     @State private var showsResearchSources = false
     @State private var workflowPanelProfileID: UUID?
     @State private var showsAgentWorkspace = false
-    @Environment(\.openURL) private var openRichURL
+    @State private var richLinkBrowser = ChatWebBrowser()
 
     #if HANLIN_A2UI_POC
     @State private var a2uiPresentation: HanlinA2UIAppPresentation?
@@ -468,6 +468,7 @@ struct ChatView: View {
                     if let url = URL(string: source.link) { Link(source.title, destination: url) }
                 }
                 .navigationTitle(Text("Sources", bundle: HanlinLocalization.bundle))
+                .modifier(ChatLinkPresentation())
             }
         } else { canonicalChatWorkspace }
     }
@@ -540,6 +541,7 @@ struct ChatView: View {
     // Opaque boundaries keep the original modifier order without adding layout containers.
     private var agentConnectedWorkspace: some View {
         chatWorkspaceStack
+        .background { richLinkBrowser.presentationAnchor }
         .chatMotionPreferences()
         .environment(\.hanlinAgentDelegationControls, liveDelegationControls)
         .toolbar {
@@ -1461,10 +1463,8 @@ struct ChatView: View {
               let type = event["type"]?.string else { throw HanlinHostError.invalidArguments }
         if type == "open_url" {
             guard let destination = event["params"]?.object?["url"]?.string, let url = URL(string: destination),
-                  ["https", "http"].contains(url.scheme?.lowercased() ?? "") else { throw HanlinHostError.invalidArguments }
-            return await withCheckedContinuation { continuation in
-                openRichURL(url) { accepted in continuation.resume(returning: .bool(accepted)) }
-            }
+                  ChatWebLink(url) != nil else { throw HanlinHostError.invalidArguments }
+            return .bool(richLinkBrowser.open(url))
         }
         guard type == "continue_conversation" else { throw HanlinHostError.unknownTool }
         let arguments = try HanlinJSONValue.decodeCanonicalJSON(JSONEncoder().encode(PresentationValue.object(event)))
