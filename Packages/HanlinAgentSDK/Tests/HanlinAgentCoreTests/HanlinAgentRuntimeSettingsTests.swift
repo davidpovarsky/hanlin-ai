@@ -16,16 +16,19 @@ private struct RuntimeProviderCall: Sendable {
     let temperature: Double?
     let maximumOutputTokens: Int?
     let options: ProviderOptions?
+    let abortSignal: (@Sendable () -> Bool)?
 }
 
 /// Captures options at the original SDK provider boundary and can leave a real
 /// stream pending. This fixture makes no external-provider or device claim.
 private actor RuntimeModelSource {
-    enum Behavior: Sendable { case immediate, held, toolThenText }
+    enum Behavior: Sendable { case immediate, held, heldUntilAbort, toolThenText }
     private var behavior: Behavior
     private var streams: [Int: AsyncThrowingStream<LanguageModelV3StreamPart, Error>.Continuation] = [:]
     private(set) var calls: [RuntimeProviderCall] = []
     private(set) var cancelled = Set<Int>()
+    private(set) var observedProviderAbort = Set<Int>()
+    private var abortWatchers: [Int: Task<Void, Never>] = [:]
 
     init(_ behavior: Behavior = .immediate) { self.behavior = behavior }
 
@@ -33,15 +36,29 @@ private actor RuntimeModelSource {
 
     func open(_ options: LanguageModelV3CallOptions) -> LanguageModelV3StreamResult {
         calls.append(.init(temperature: options.temperature, maximumOutputTokens: options.maxOutputTokens,
-                           options: options.providerOptions))
+                           options: options.providerOptions, abortSignal: options.abortSignal))
         let id = calls.count
         let pair = AsyncThrowingStream<LanguageModelV3StreamPart, Error>.makeStream()
         streams[id] = pair.continuation
         pair.continuation.onTermination = { [weak self] termination in
-            if case .cancelled = termination { Task { await self?.recordCancellation(id) } }
+            let wasCancelled: Bool
+            if case .cancelled = termination { wasCancelled = true } else { wasCancelled = false }
+            Task { await self?.recordTermination(id, wasCancelled: wasCancelled) }
         }
         switch behavior {
         case .held: break
+        case .heldUntilAbort:
+            // A provider owns its native task/transport. Observe the actual SDK
+            // call option instead of pretending result.stop() forcibly cancels it.
+            if let signal = options.abortSignal {
+                abortWatchers[id] = Task { [weak self] in
+                    do {
+                        while !signal() { try await Task.sleep(for: .milliseconds(10)) }
+                        try Task.checkCancellation()
+                        await self?.finishAfterProviderAbort(id)
+                    } catch {}
+                }
+            }
         case .toolThenText where id == 1:
             pair.continuation.yield(.toolCall(.init(toolCallId: "runtime/write",
                 toolName: "fixture_create", input: #"{"text":"Original effect"}"#)))
@@ -53,6 +70,8 @@ private actor RuntimeModelSource {
     }
 
     func finishAll() {
+        for watcher in abortWatchers.values { watcher.cancel() }
+        abortWatchers.removeAll()
         for stream in streams.values { finish(stream) }
     }
 
@@ -63,7 +82,15 @@ private actor RuntimeModelSource {
         return false
     }
 
-    private func recordCancellation(_ id: Int) { cancelled.insert(id) }
+    private func recordTermination(_ id: Int, wasCancelled: Bool) {
+        if wasCancelled { cancelled.insert(id) }
+        abortWatchers.removeValue(forKey: id)?.cancel()
+    }
+
+    private func finishAfterProviderAbort(_ id: Int) {
+        observedProviderAbort.insert(id)
+        streams[id]?.finish(throwing: CancellationError())
+    }
 
     private func finish(_ stream: AsyncThrowingStream<LanguageModelV3StreamPart, Error>.Continuation) {
         stream.yield(.textStart(id: "answer", providerMetadata: nil))
@@ -327,7 +354,7 @@ private enum RuntimeFixtureError: Error { case conditionNotReached }
 
     @Test(.timeLimit(.minutes(1))) @MainActor
     func primaryDeadlineCancelsTheProviderAndRejectsItsLateTool() async throws {
-        let identity = try self.identity(), source = RuntimeModelSource(.held)
+        let identity = try self.identity(), source = RuntimeModelSource(.heldUntilAbort)
         let host = RuntimeDeadlineHost(context: identity.context), store = HanlinInMemoryConversationStore()
         let session = HanlinAgentSession(identity: identity, host: host, engine: engine(source), store: store)
         var completionError: HanlinHostError?
@@ -340,7 +367,9 @@ private enum RuntimeFixtureError: Error { case conditionNotReached }
         defer { consumer.cancel(); Task { await source.finishAll() } }
         try await eventually { await source.calls.count == 1 }
         #expect(await consumer.value == .deadlineExceeded)
-        try await eventually { await source.cancelled.contains(1) }
+        try await eventually { await source.observedProviderAbort.contains(1) }
+        let call = try #require(await source.calls.first)
+        #expect(call.abortSignal?() == true)
         #expect(await source.emitLateTool(1))
         #expect(completionError == .deadlineExceeded)
         #expect(session.isInvalidated && !session.isRunning && session.currentRunID == nil)
@@ -352,6 +381,38 @@ private enum RuntimeFixtureError: Error { case conditionNotReached }
             Issue.record("A timed-out identity regained execution authority.")
         } catch { #expect(error as? HanlinHostError == .staleContext) }
         #expect(await source.calls.count == 1)
+    }
+
+    @Test(.timeLimit(.minutes(1))) @MainActor
+    func uncooperativeProviderKeepsNoAuthorityAfterDeadline() async throws {
+        let identity = try self.identity(), source = RuntimeModelSource(.held)
+        let host = RuntimeDeadlineHost(context: identity.context), store = HanlinInMemoryConversationStore()
+        let session = HanlinAgentSession(identity: identity, host: host, engine: engine(source), store: store)
+        let stream = try await session.stream(messages: [.init(role: .user, text: "Ignore the provider abort")],
+            modelReference: .init(provider: "fixture", modelID: "runtime"), agentProfile: profile(timeout: 1))
+        let consumer = Task { @MainActor () -> HanlinHostError? in
+            do { for try await _ in stream {}; return nil } catch { return error as? HanlinHostError }
+        }
+        defer { consumer.cancel(); Task { await source.finishAll() } }
+        try await eventually { await source.calls.count == 1 }
+        #expect(await consumer.value == .deadlineExceeded)
+        let call = try #require(await source.calls.first)
+        #expect(call.abortSignal?() == true)
+        #expect(await source.observedProviderAbort.isEmpty)
+        // The uncooperative provider remains able to produce bytes. This is not
+        // a claim of physically terminating somebody else's task or transport.
+        #expect(await source.emitLateTool(1) == false)
+        await source.finishAll()
+        try await session.invalidateAndDrain()
+        #expect(session.isInvalidated && !session.isRunning && session.currentRunID == nil)
+        do {
+            try await consume(session)
+            Issue.record("An uncooperative provider revived an expired identity.")
+        } catch { #expect(error as? HanlinHostError == .staleContext) }
+        #expect(await source.calls.count == 1)
+        #expect(await host.invocations.isEmpty)
+        let saved = try #require(await store.load(identity.conversationID, namespace: identity.context.namespace))
+        #expect(!saved.entries.contains { if case .toolResult = $0.payload { return true }; return false })
     }
 
     @Test(.timeLimit(.minutes(1))) @MainActor

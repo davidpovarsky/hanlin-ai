@@ -263,7 +263,7 @@ private final class AgentTestHarness {
             if occupied {
                 prepared = try await harness.prepare(request)
                 try await harness.store.save(.init(namespace: request.session.context.namespace,
-                    conversationID: request.session.conversationID, revision: 1), replacing: nil)
+                    conversationID: request.session.conversationID, revision: 0), replacing: nil)
             } else {
                 let foreign = HanlinHostSession(conversationID: UUID(), context: request.session.context)
                 let host = SyntheticFixtureHost(context: foreign.context)

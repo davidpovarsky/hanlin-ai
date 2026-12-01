@@ -271,12 +271,17 @@ public actor HanlinAISDKAgentEngine {
             let stopper = StreamStopper()
             let cancellation = HanlinChatTransportCancellation()
             let streamSettings: CallSettings = {
-                guard resolvedProvider.descriptor.kind == .appleOnDevice else { return settings }
-                var nativeSettings = settings
-                // Producer stop() waits for a pending provider to finish. Give the native
-                // bridge this stream's existing stop state so it can cancel that request.
-                nativeSettings.abortSignal = { stopper.isCancellationRequested }
-                return nativeSettings
+                var requestSettings = settings
+                // The original SDK's stop() requests shutdown but deliberately waits
+                // for its provider stream to finish. Every provider, including an
+                // injected/local implementation, needs this request's cancellation
+                // signal to stop pending work cooperatively. HTTP transport
+                // cancellation and original Host receipt draining remain separate.
+                let inheritedSignal = settings.abortSignal
+                requestSettings.abortSignal = {
+                    stopper.isCancellationRequested || inheritedSignal?() == true
+                }
+                return requestSettings
             }()
             let task = HanlinChatTransportCancellation.$current.withValue(cancellation) { Task {
                 do {
