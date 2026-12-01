@@ -426,7 +426,7 @@ struct AppleNativeTool: NativeTool {
         if kind == .location, let object = value as? [String: Any] {
             let children = ["authorization", "location"].compactMap { key -> NativeUIBlock? in
                 guard let values = object[key] as? [String: Any] else { return nil }
-                return .init(type: .keyValueList, title: RuntimeL10n.string(key), keyValues: scalarValues(values), allowsExpansion: true)
+                return .init(type: .keyValueList, title: fieldTitle(key), keyValues: scalarValues(values), allowsExpansion: true)
             }
             let places = (object["placemarks"] as? [[String: Any]] ?? []).map { place in
                 NativeUIListItem(title: place["name"] as? String ?? place["formattedAddress"] as? String ?? title,
@@ -488,20 +488,24 @@ struct AppleNativeTool: NativeTool {
                       actions: kind == .notifications ? [settings, copy] : [copy], allowsExpansion: true)]
     }
 
+    private func fieldTitle(_ key: String) -> String {
+        RuntimeL10n.string(key == "location" ? "Location" : key)
+    }
+
     private func scalarValues(_ object: [String: Any]) -> [NativeUIKeyValue] {
         object.keys.sorted().compactMap { key in
             guard let value = object[key], !(value is [Any]), !(value is NSNull) else { return nil }
             if let measurement = value as? [String: Any] {
                 if let amount = measurement["value"], let unit = measurement["unit"] as? String {
-                    return .init(id: key, key: RuntimeL10n.string(key), value: "\(amount) \(unit)")
+                    return .init(id: key, key: fieldTitle(key), value: "\(amount) \(unit)")
                 }
                 let details = scalarValues(measurement).map { $0.key + ": " + $0.value }.joined(separator: "\n")
-                return details.isEmpty ? nil : .init(id: key, key: RuntimeL10n.string(key), value: details)
+                return details.isEmpty ? nil : .init(id: key, key: fieldTitle(key), value: details)
             }
             if let number = value as? NSNumber, CFGetTypeID(number) == CFBooleanGetTypeID() {
-                return .init(id: key, key: RuntimeL10n.string(key), value: RuntimeL10n.string(number.boolValue ? "Yes" : "No"))
+                return .init(id: key, key: fieldTitle(key), value: RuntimeL10n.string(number.boolValue ? "Yes" : "No"))
             }
-            return .init(id: key, key: RuntimeL10n.string(key), value: String(describing: value))
+            return .init(id: key, key: fieldTitle(key), value: String(describing: value))
         }
     }
 }
