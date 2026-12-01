@@ -54,6 +54,7 @@ public struct HanlinAppleCapabilityDescriptor: Codable, Sendable {
     public var implementationStatus: String
     public var exposure: [String: String]
     public var runtimeAvailability: String
+    public var runtimeObservation: HanlinAppleCapabilityRuntimeObservation? = nil
     public var verification: [String: String]
     public var toolIDs: [String]
     public var presentation: [String: String]

@@ -1,0 +1,179 @@
+import Foundation
+
+/// Native observations are distinct from implementation, host binding and profile
+/// permission. These values never assert that an operation has executed.
+public struct HanlinAppleCapabilityRuntimeObservation: Codable, Sendable {
+    public let observedAt: Date
+    public let authorization: [String: String]
+    public let requirements: [String: String]
+    public let notes: [String]
+
+    public init(observedAt: Date, authorization: [String: String] = [:],
+                requirements: [String: String] = [:], notes: [String] = []) {
+        self.observedAt = observedAt; self.authorization = authorization
+        self.requirements = requirements; self.notes = notes
+    }
+}
+
+extension HanlinAppleCapabilityCatalog {
+    /// Reads only nonprompt native status APIs. Host adapters separately decorate
+    /// actual consumer bindings and caller/profile scope. The CLI exports static
+    /// operations and never calls this method.
+    @MainActor
+    public static func liveSnapshot(_ query: HanlinAppleCapabilityQuery = .init()) async throws -> [HanlinAppleCapabilityDescriptor] {
+        try Task.checkCancellation()
+        var records = search(query)
+        let families = Set(records.map(\.family))
+        let appBundle = ["app", "appex"].contains(Bundle.main.bundleURL.pathExtension.lowercased())
+        var permissions: [String: [String: String]] = [:]
+        #if os(iOS)
+        if appBundle {
+            if families.contains("calendar") {
+                let value = HanlinAppleCalendarService.authorizationStatus()
+                permissions["calendar"] = ["event": value.event, "reminder": value.reminder]
+            }
+            if families.contains("contacts") {
+                permissions["contacts"] = ["contacts": HanlinAppleContactsService.authorizationStatus]
+            }
+            if families.contains("location") {
+                let value = HanlinAppleLocationService().authorizationStatus()
+                permissions["location"] = ["location": value.authorizationStatus,
+                                           "accuracy": value.accuracyAuthorization,
+                                           "servicesEnabled": String(value.locationServicesEnabled)]
+            }
+            if families.contains("notifications") {
+                try Task.checkCancellation()
+                let value = await HanlinAppleNotificationService().authorizationStatus()
+                permissions["notifications"] = [
+                    "notifications": value.authorizationStatus, "alertSetting": value.alertSetting,
+                    "badgeSetting": value.badgeSetting, "soundSetting": value.soundSetting,
+                    "notificationCenterSetting": value.notificationCenterSetting,
+                    "lockScreenSetting": value.lockScreenSetting, "timeSensitiveSetting": value.timeSensitiveSetting
+                ]
+            }
+        }
+        #elseif canImport(Contacts)
+        if appBundle && families.contains("contacts") {
+            permissions["contacts"] = ["contacts": HanlinAppleContactsService.authorizationStatus]
+        }
+        #endif
+        try Task.checkCancellation()
+        let observedAt = Date()
+        for index in records.indices {
+            var entry = records[index]
+            let authorization = permissions[entry.family] ?? [:]
+            var requirements = ["applicationContext": appBundle ? "present" : "absent"]
+            for key in entry.usageDescriptions {
+                requirements[key] = usageDescriptionPresent(key) ? "present" : "missing"
+            }
+            for entitlement in entry.requiredEntitlements {
+                requirements[entitlement] = "notInspected"
+            }
+            var notes: [String] = []
+            switch entry.family {
+            case "system":
+                entry.runtimeAvailability = "available"
+            case "maps":
+                #if os(iOS)
+                entry.runtimeAvailability = ["maps.map_url", "maps.categories"].contains(entry.operationID) ? "available" : "unknown"
+                if entry.runtimeAvailability == "unknown" {
+                    notes.append("MapKit network availability and service throttling are determined by the requested operation; discovery makes no network request.")
+                }
+                #else
+                entry.runtimeAvailability = "unsupported"
+                notes.append("This shared MapKit service implementation currently targets iOS.")
+                #endif
+            case "weather":
+                #if os(iOS)
+                entry.runtimeAvailability = "unknown"
+                notes.append("WeatherKit entitlement, provider authorization and regional availability require the real requested query; discovery does not query the weather provider.")
+                #else
+                entry.runtimeAvailability = "unsupported"
+                #endif
+            case "contacts":
+                if let state = authorization["contacts"] {
+                    entry.runtimeAvailability = entry.operationID == "contacts.authorization_status" ||
+                        entry.operationID == "contacts.request_access" ? "available" : permissionAvailability(state)
+                } else { entry.runtimeAvailability = "unknown" }
+            case "calendar":
+                #if os(iOS)
+                if entry.operationID == "calendar.authorization_status" || entry.operationID == "calendar.request_access" {
+                    entry.runtimeAvailability = appBundle ? "available" : "unknown"
+                } else if let operation = HanlinCalendarOperation(rawValue: String(entry.operationID.dropFirst("calendar.".count))),
+                          let entity = operation.authorizationEntityType, let state = authorization[entity] {
+                    entry.runtimeAvailability = permissionAvailability(state)
+                } else {
+                    entry.runtimeAvailability = "unknown"
+                    notes.append("Availability depends on the call's entity_type; event and reminder authorization are reported separately.")
+                }
+                #else
+                entry.runtimeAvailability = "unsupported"
+                #endif
+            case "notifications":
+                #if os(iOS)
+                if let state = authorization["notifications"] {
+                    entry.runtimeAvailability = entry.operationID == "notifications.schedule" ? permissionAvailability(state) : "available"
+                } else { entry.runtimeAvailability = "unknown" }
+                #else
+                entry.runtimeAvailability = "unsupported"
+                #endif
+            case "location":
+                #if os(iOS)
+                if ["location.geocode_address", "location.reverse_geocode"].contains(entry.operationID) {
+                    entry.runtimeAvailability = "unknown"
+                    notes.append("Geocoding uses MapKit's network service without requesting user location.")
+                } else if entry.operationID == "location.distance" {
+                    entry.runtimeAvailability = "available"
+                } else if entry.operationID == "location.authorization_status" || entry.operationID == "location.request_access" {
+                    entry.runtimeAvailability = appBundle ? "available" : "unknown"
+                } else if authorization["servicesEnabled"] == "false" {
+                    entry.runtimeAvailability = "unavailable"
+                } else if let state = authorization["location"] {
+                    entry.runtimeAvailability = permissionAvailability(state)
+                } else { entry.runtimeAvailability = "unknown" }
+                if entry.operationID == "location.request_full_accuracy" {
+                    notes.append("The requested purposeKey must exist in the host's temporary location usage descriptions.")
+                }
+                #else
+                entry.runtimeAvailability = "unsupported"
+                #endif
+            default:
+                entry.runtimeAvailability = "unknown"
+            }
+            if !appBundle && ["contacts", "calendar", "notifications", "location"].contains(entry.family) {
+                notes.append("Permission probes requiring a host application were skipped outside an app/extension bundle.")
+            }
+            if entry.mayRequestSystemPermission,
+               entry.usageDescriptions.contains(where: { requirements[$0] == "missing" }),
+               appBundle, entry.runtimeAvailability != "unsupported" {
+                entry.runtimeAvailability = "unavailable"
+                notes.append("A required host usage description is missing.")
+            }
+            if !authorization.isEmpty {
+                notes.append("Availability reflects native authorization, not a completed operation or a guarantee that a specific item exists.")
+            }
+            entry.runtimeObservation = .init(observedAt: observedAt, authorization: authorization,
+                                             requirements: requirements, notes: notes)
+            records[index] = entry
+        }
+        return records
+    }
+
+    static func permissionAvailability(_ state: String) -> String {
+        switch state {
+        case "authorized", "full", "authorizedAlways", "authorizedWhenInUse", "provisional", "ephemeral": "available"
+        case "limited": "limited"
+        case "notDetermined", "not_determined", "write_only": "permissionRequired"
+        case "denied": "denied"
+        case "restricted": "restricted"
+        default: "unknown"
+        }
+    }
+
+    private static func usageDescriptionPresent(_ key: String) -> Bool {
+        guard let value = Bundle.main.object(forInfoDictionaryKey: key) else { return false }
+        if let text = value as? String { return !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+        if let values = value as? [String: String] { return !values.isEmpty }
+        return false
+    }
+}

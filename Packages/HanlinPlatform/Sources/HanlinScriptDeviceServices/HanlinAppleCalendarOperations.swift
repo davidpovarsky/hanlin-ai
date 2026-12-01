@@ -123,11 +123,7 @@ extension HanlinAppleCalendarService {
     }
 
     private func authorizeOperation(_ request: HanlinCalendarOperationRequest) async throws {
-        let eventOnly: Set<HanlinCalendarOperation> = [.listEvents, .getEvent, .createEvent, .updateEvent, .deleteEvent]
-        let reminderOnly: Set<HanlinCalendarOperation> = [.listReminders, .getReminder, .createReminder,
-            .updateReminder, .deleteReminder, .completeReminder, .reopenReminder]
-        let entity = eventOnly.contains(request.operation) ? "event" :
-            reminderOnly.contains(request.operation) ? "reminder" : request.entityType ?? "both"
+        let entity = request.operation.authorizationEntityType ?? request.entityType ?? "both"
         if entity != "reminder", !(try await requestCalendarAuthorization()) {
             throw HanlinAppleDeviceServiceError.denied(.calendar)
         }
@@ -137,17 +133,8 @@ extension HanlinAppleCalendarService {
     }
 
     private func authorizationValues() -> [String: Any] {
-        func value(_ entity: EKEntityType) -> String {
-            switch EKEventStore.authorizationStatus(for: entity) {
-            case .notDetermined: "not_determined"
-            case .restricted: "restricted"
-            case .denied: "denied"
-            case .fullAccess: "full"
-            case .writeOnly: "write_only"
-            @unknown default: "unknown"
-            }
-        }
-        return ["event": value(.event), "reminder": value(.reminder)]
+        let state = Self.authorizationStatus()
+        return ["event": state.event, "reminder": state.reminder]
     }
 
     private func selectedCalendar(_ identifier: String?, entity: String?) throws -> EKCalendar {

@@ -38,6 +38,16 @@ public enum HanlinCalendarOperation: String, Codable, Sendable, CaseIterable {
     case findByExternalIdentifier = "find_by_external_identifier"
     case refresh
 
+    /// Nil means the caller selects entity_type (default both).
+    public var authorizationEntityType: String? {
+        switch self {
+        case .listEvents, .getEvent, .createEvent, .updateEvent, .deleteEvent: "event"
+        case .listReminders, .getReminder, .createReminder, .updateReminder, .deleteReminder,
+             .completeReminder, .reopenReminder: "reminder"
+        default: nil
+        }
+    }
+
     public var changesData: Bool {
         switch self {
         case .createCalendar, .updateCalendar, .deleteCalendar,
