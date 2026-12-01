@@ -6014,9 +6014,12 @@
 			"dependencies" = ("C0CA92CB46DB8D474390D107", );
 			"fileSystemSynchronizedGroups" = ("C1D9E69575D3B7BC691961CD", );
 			"name" = "HanlinMiniAppsTests";
-			"packageProductDependencies" = (
-				"499632C6BDF7BBBDF296C7D6",
-				"D7532BF517832175AD2CF8EE","F80000000000000000000053", "A10000000000000000000015", "C10000000000000000000021", );
+			packageProductDependencies = (
+				"499632C6BDF7BBBDF296C7D6" ,
+				"D7532BF517832175AD2CF8EE" ,
+				"F80000000000000000000053" ,
+				"A10000000000000000000015" ,
+			);
 			"productName" = "HanlinMiniAppsTests";
 			"productReference" = "145350813A91990EA5F13A88";
 			"productType" = "com.apple.product-type.bundle.unit-test";
@@ -6054,9 +6057,12 @@
 		EE337AFAF2E9CA5BC30BC377 = {
 			"isa" = "PBXFrameworksBuildPhase";
 			"buildActionMask" = "2147483647";
-			"files" = (
-				"9D281EC999A9E368745F917A",
-				"D50F4D163E01EE6798757607","27E5EA35A3EEA9C6064501CA", "48464889287ACCC43468009D", "E40956A56BB0674B33B35099", );
+			files = (
+				"9D281EC999A9E368745F917A" ,
+				"D50F4D163E01EE6798757607" ,
+				"27E5EA35A3EEA9C6064501CA" ,
+				"48464889287ACCC43468009D" ,
+			);
 			"runOnlyForDeploymentPostprocessing" = "0";
 		};
 		F820C81AA4E27696CB4C26CD = {

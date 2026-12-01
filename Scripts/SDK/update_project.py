@@ -150,6 +150,49 @@ def product_is_covered(product, objects, closure):
 
 
 
+def wire_miniapps_hosted_test_link_ownership(text):
+    """Resolve the hosted tests' Extensions symbols from their application."""
+    objects = parse_project(text)["objects"]
+    targets = {value.get("name"): (key, value) for key, value in objects.items()
+               if value.get("isa") == "PBXNativeTarget"}
+    host_id, host = targets["HanlinMiniApps"]
+    unit_id, unit = targets["HanlinMiniAppsTests"]
+    if unit.get("productType") != "com.apple.product-type.bundle.unit-test":
+        raise ValueError("MiniApps package ownership requires a hosted unit-test bundle")
+    configurations = objects[unit["buildConfigurationList"]]["buildConfigurations"]
+    expected_host = "$(BUILT_PRODUCTS_DIR)/HanlinMiniApps.app/HanlinMiniApps"
+    if not configurations or any(
+        objects[key]["buildSettings"].get("BUNDLE_LOADER") != "$(TEST_HOST)"
+        or objects[key]["buildSettings"].get("TEST_HOST") != expected_host
+        for key in configurations
+    ):
+        raise ValueError("MiniApps tests must resolve symbols through their original TEST_HOST")
+    if not any(objects[key].get("target") == host_id for key in unit.get("dependencies", [])):
+        raise ValueError("MiniApps tests must retain their application target dependency")
+
+    # The original app already owns this entire static module closure. A second
+    # test product edge makes Xcode synthesize a PackageProduct framework while
+    # the same objects also reach the app through its other SDK roots. Preserve
+    # imports and test sources; BUNDLE_LOADER resolves their symbols from the host.
+    # Match the canonical package identity as well as the name, so independent
+    # libraries and every other test product keep their existing link behavior.
+    covered = {key for key, value in objects.items()
+               if value.get("isa") == "XCSwiftPackageProductDependency"
+               and value.get("package") == ROOT_PACKAGE
+               and value.get("productName") == "HanlinScriptExtensions"}
+    host_phase = next(key for key in host["buildPhases"]
+                      if objects[key]["isa"] == "PBXFrameworksBuildPhase")
+    host_links = {objects[key].get("productRef") for key in objects[host_phase]["files"]}
+    if not covered.intersection(host.get("packageProductDependencies", [])) or not covered.intersection(host_links):
+        raise ValueError("MiniApps application must retain its canonical HanlinScriptExtensions product")
+    phase = next(key for key in unit["buildPhases"]
+                 if objects[key]["isa"] == "PBXFrameworksBuildPhase")
+    declared = [key for key in unit.get("packageProductDependencies", []) if key not in covered]
+    linked = [key for key in objects[phase]["files"] if objects[key].get("productRef") not in covered]
+    text = edit_object(text, unit_id, lambda block: replace_list(block, "packageProductDependencies", declared))
+    return edit_object(text, phase, lambda block: replace_list(block, "files", linked))
+
+
 def widget_cxx_import_flags(package):
     # Read the genuine original producer from the evaluated unified manifest.
     producers = [target for target in package["targets"] if target["name"] == "ExpoWidgetsHost"]
@@ -612,6 +655,7 @@ def update(package=None):
     text = wire_widget_cxx_imports(text, package)
     text = wire_miniapps_ios_system_resources(text)
     text = wire_original_source_fixtures(text)
+    text = wire_miniapps_hosted_test_link_ownership(text)
     parse_project(text)
     return text
 
