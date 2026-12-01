@@ -14,11 +14,12 @@ enum AgentHostServicesAdapter {
         operationID: String,
         parametersJSON: String = "{}",
         schemaRevision: Int = 1,
-        context: HanlinHostCallContext? = nil
+        context: HanlinHostCallContext? = nil,
+        progress: HanlinSystemServicesBroker.ProgressHandler? = nil
     ) async throws -> String {
         try await HanlinHostServicesBroker.shared.systemServices.executeApple(
             operationID: operationID, parametersJSON: parametersJSON,
-            schemaRevision: schemaRevision, context: context ?? .forAgent())
+            schemaRevision: schemaRevision, context: context ?? .forAgent(), progress: progress)
     }
 
     static func appleCapabilities(queryJSON: String = "{}", context: HanlinHostCallContext? = nil) async throws -> String {

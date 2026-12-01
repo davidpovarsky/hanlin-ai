@@ -15,6 +15,9 @@ import HanlinPlatformContracts
 import HanlinScriptDeviceServices
 
 public actor HanlinSystemServicesBroker {
+    /// Encoded native progress values travel through the existing call's sink.
+    /// This does not create an execution, owner, or second progress registry.
+    public typealias ProgressHandler = @Sendable (String) async -> Void
     private let contactsService = HanlinAppleContactsService()
     private let weatherService = HanlinAppleWeatherService()
 
@@ -22,7 +25,10 @@ public actor HanlinSystemServicesBroker {
     
     // Helper to check capabilities
     nonisolated private func requireCapability(_ cap: String, in context: HanlinHostCallContext) throws {
-        guard context.effectiveCapabilities.contains(cap) || context.effectiveCapabilities.contains("all") else {
+        let canonical = HanlinHostCapabilityAuthority.canonicalCapabilityID(cap)
+        guard context.effectiveCapabilities.contains("all") || context.effectiveCapabilities.contains(where: {
+            HanlinHostCapabilityAuthority.canonicalCapabilityID($0) == canonical
+        }) else {
             throw HanlinHostServiceError.capabilityNotGranted(cap)
         }
     }
@@ -64,38 +70,56 @@ public actor HanlinSystemServicesBroker {
     
     public func recognizeSpeech(audioURL: URL? = nil, context: HanlinHostCallContext) async throws -> String {
         try requireCapability("speech-recognition", in: context)
-        let status = SFSpeechRecognizer.authorizationStatus()
-        guard status == .authorized || status == .notDetermined else {
-            throw HanlinHostServiceError.systemAuthorizationDenied("speech-recognition")
-        }
-        guard let recognizer = SFSpeechRecognizer(), recognizer.isAvailable else {
-            throw HanlinHostServiceError.systemCapabilityUnavailable("Speech recognizer is not available on this device/simulator.")
-        }
         guard let audioURL else {
             throw HanlinHostServiceError.invalidRequest("Audio URL is required for headless speech recognition.")
         }
-        let request = SFSpeechURLRecognitionRequest(url: audioURL)
-        return try await withCheckedThrowingContinuation { continuation in
-            recognizer.recognitionTask(with: request) { result, error in
-                if let error {
-                    continuation.resume(throwing: error)
-                } else if let result, result.isFinal {
-                    continuation.resume(returning: result.bestTranscription.formattedString)
-                }
-            }
-        }
+        try requireAppleOperation("speech.transcribe_file", context: context)
+        var request = HanlinSpeechOperationRequest(operation: .transcribeFile)
+        request.engine = .legacy
+        request.locale = Locale.current.identifier
+        // This compatibility API receives an already authorized native URL;
+        // free-code JSON never converts arbitrary paths into resource authority.
+        let result = try await HanlinAppleSpeechService().execute(request, input: .fileURL(audioURL))
+        return result.text ?? ""
     }
     
     // MARK: - 4. Translation
     
     public func translateText(_ text: String, context: HanlinHostCallContext) async throws -> String {
         try requireCapability("translation", in: context)
-        guard #available(iOS 17.4, *) else {
-            throw HanlinHostServiceError.systemCapabilityUnavailable("Translation framework requires iOS 17.4+")
+        try requireAppleOperation("translation.translate_text", context: context)
+        var detection = HanlinNaturalLanguageRequest(operation: .detectLanguage)
+        detection.text = text
+        let detected = try await HanlinAppleNaturalLanguageService().execute(detection)
+        guard let source = detected.dominantLanguage else {
+            throw HanlinHostServiceError.invalidRequest("The text's language could not be identified. Supply sourceLanguage through translation.translate_text.")
         }
-        // Apple's Translation framework requires an active SwiftUI TranslationSession (.translationTask).
-        // Headless non-interactive execution must explicitly signal session requirement.
-        throw HanlinHostServiceError.systemCapabilityUnavailable("Interactive SwiftUI TranslationSession required for Translation framework.")
+        var request = HanlinTranslationRequest(operation: .translateText)
+        request.text = text
+        request.sourceLanguage = source
+        request.mode = .installed
+        let result = try await HanlinAppleTranslationService().execute(request)
+        guard let translated = result.responses.first else {
+            throw HanlinHostServiceError.systemCapabilityUnavailable("The native translation session returned no translated text.")
+        }
+        return translated.targetText
+    }
+
+    /// A system-created SwiftUI session stays on its original main actor. The
+    /// caller supplies the live scene's host context, never one decoded from JSON.
+    @MainActor
+    public func executeTranslation(
+        _ request: HanlinTranslationRequest,
+        session: TranslationSession,
+        context: HanlinHostCallContext,
+        progress: HanlinAppleTranslationService.ProgressHandler? = nil
+    ) async throws -> HanlinTranslationResult {
+        try requireCapability("translation", in: context)
+        try requireAppleOperation("translation." + request.operation.rawValue, context: context)
+        guard context.canPresentUI else {
+            throw HanlinHostServiceError.invalidCallerContext("Interactive translation requires the original active UI context.")
+        }
+        return try await HanlinAppleTranslationService().execute(request, session: session, progress: progress)
     }
     
     // MARK: - 5. WeatherKit
@@ -234,7 +258,8 @@ public actor HanlinSystemServicesBroker {
 
 extension HanlinSystemServicesBroker {
     /// Metadata reads never invoke a service or request an OS permission.
-    public func invokeApple(operation: String, payloadJSON: String, context: HanlinHostCallContext) async throws -> String {
+    public func invokeApple(operation: String, payloadJSON: String, context: HanlinHostCallContext,
+                            progress: ProgressHandler? = nil) async throws -> String {
         try Task.checkCancellation()
         switch operation {
         case "apple.catalog":
@@ -248,10 +273,13 @@ extension HanlinSystemServicesBroker {
                 var entry = descriptor
                 let bound = entry.operationID.hasPrefix("calendar.") ||
                     entry.operationID.hasPrefix("contacts.") || entry.operationID.hasPrefix("maps.") ||
+                    entry.operationID.hasPrefix("speech.") || entry.operationID.hasPrefix("translation.") ||
                     entry.operationID.hasPrefix("photos.") || entry.operationID.hasPrefix("natural_language.") || entry.operationID.hasPrefix("pdf.") || entry.operationID.hasPrefix("vision.") || entry.operationID.hasPrefix("alarms.") || entry.operationID.hasPrefix("location.") || entry.operationID.hasPrefix("weather.") || entry.operationID.hasPrefix("notifications.") || entry.operationID == "system.information"
                 if bound {
                     let allowed = context.allowsAppleAPI && (entry.operationID == "system.information"
-                        || context.effectiveCapabilities.contains(entry.family)
+                        || context.effectiveCapabilities.contains(where: {
+                            HanlinHostCapabilityAuthority.canonicalCapabilityID($0) == HanlinHostCapabilityAuthority.canonicalCapabilityID(entry.family)
+                        })
                         || context.effectiveCapabilities.contains("all"))
                     for consumer in ["agent", "expo", "nativescript"] {
                         entry.exposure[consumer] = allowed ? "exposed" : "notExposed"
@@ -269,6 +297,8 @@ extension HanlinSystemServicesBroker {
                     if entry.family == "pdf" { entry.toolIDs = ["apple_pdf"] }
                     if entry.family == "natural_language" { entry.toolIDs = ["apple_natural_language"] }
                     if entry.family == "photos" { entry.toolIDs = ["apple_photos"] }
+                    if entry.family == "speech" { entry.toolIDs = ["apple_speech"] }
+                    if entry.family == "translation" { entry.toolIDs = ["apple_translation"] }
                     if entry.operationID == "system.information" { entry.toolIDs = ["apple_system_information"] }
                     entry.exposure["builtinTool"] = allowed && !entry.toolIDs.isEmpty ? "exposed" : "notExposed"
                 }
@@ -292,7 +322,7 @@ extension HanlinSystemServicesBroker {
             return try await executeApple(
                 operationID: operationID,
                 parametersJSON: String(decoding: try parameters.canonicalJSONData(limits: .unbounded), as: UTF8.self),
-                schemaRevision: header.schemaRevision ?? 1, context: context)
+                schemaRevision: header.schemaRevision ?? 1, context: context, progress: progress)
         default:
             throw HanlinHostServiceError.invalidRequest("Unknown Apple host operation: \(operation)")
         }
@@ -304,18 +334,13 @@ extension HanlinSystemServicesBroker {
         operationID: String,
         parametersJSON: String = "{}",
         schemaRevision: Int = 1,
-        context: HanlinHostCallContext
+        context: HanlinHostCallContext,
+        progress: ProgressHandler? = nil
     ) async throws -> String {
         guard schemaRevision == HanlinAppleCapabilityCatalog.schemaRevision else {
             throw HanlinHostServiceError.invalidRequest("Unsupported Apple API schema revision: \(schemaRevision)")
         }
-        guard context.allowsAppleAPI,
-              context.appleOperationIDs?.contains(operationID) ?? true else {
-            throw HanlinHostServiceError.capabilityNotGranted(operationID)
-        }
-        guard HanlinAppleCapabilityCatalog.descriptor(for: operationID) != nil else {
-            throw HanlinHostServiceError.invalidRequest("Unknown Apple API operation: \(operationID)")
-        }
+        try requireAppleOperation(operationID, context: context)
         try Task.checkCancellation()
         let data = Data(parametersJSON.utf8)
         guard case var .object(parameters) = try HanlinJSONValue.decodeCanonicalJSON(data, limits: .unbounded) else {
@@ -363,6 +388,28 @@ extension HanlinSystemServicesBroker {
             }
             let service = await MainActor.run { HanlinAppleLocationService() }
             let result = try await service.execute(HanlinLocationOperationRequest.decode(json))
+            return try Self.appleJSON(result)
+        }
+        if operationID.hasPrefix("speech.") || operationID.hasPrefix("translation.") {
+            let family = operationID.hasPrefix("speech.") ? "speech" : "translation"
+            try requireCapability(family, in: context)
+            let action = String(operationID.dropFirst(family.count + 1))
+            if let supplied = parameters["operation"], supplied != .string(action) {
+                throw HanlinHostServiceError.invalidRequest("Apple operationID and operation parameter disagree.")
+            }
+            parameters["operation"] = .string(action)
+            let json = String(decoding: try HanlinJSONValue.object(parameters).canonicalJSONData(limits: .unbounded), as: UTF8.self)
+            if family == "speech" {
+                let result = try await HanlinAppleSpeechService().execute(HanlinSpeechOperationRequest.decode(json), progress: { event in
+                    if let progress, let encoded = try? Self.appleJSON(event) { await progress(encoded) }
+                })
+                return try Self.appleJSON(result)
+            }
+            // Interactive sessions are supplied by executeTranslation on the
+            // existing NativeApp host; this headless route never opens a window.
+            let result = try await HanlinAppleTranslationService().execute(HanlinTranslationRequest.decode(json), progress: { event in
+                if let progress, let encoded = try? Self.appleJSON(event) { await progress(encoded) }
+            })
             return try Self.appleJSON(result)
         }
         if operationID.hasPrefix("photos.") {
@@ -477,6 +524,15 @@ extension HanlinSystemServicesBroker {
             }
         default:
             throw HanlinHostServiceError.unsupportedByPlatform("This catalog operation has no installed host binding: \(operationID)")
+        }
+    }
+
+    private nonisolated func requireAppleOperation(_ operationID: String, context: HanlinHostCallContext) throws {
+        guard context.allowsAppleAPI, context.appleOperationIDs?.contains(operationID) ?? true else {
+            throw HanlinHostServiceError.capabilityNotGranted(operationID)
+        }
+        guard HanlinAppleCapabilityCatalog.descriptor(for: operationID) != nil else {
+            throw HanlinHostServiceError.invalidRequest("Unknown Apple API operation: \(operationID)")
         }
     }
 

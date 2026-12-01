@@ -1,6 +1,8 @@
 import Foundation
 import CryptoKit
 import UIKit
+import ImageIO
+import UniformTypeIdentifiers
 import HanlinPlatformContracts
 import HanlinScriptDeviceServices
 
@@ -8,7 +10,7 @@ import HanlinScriptDeviceServices
 /// implementation and API schemas remain in HanlinScriptDeviceServices.
 @MainActor
 struct AppleNativeTool: NativeTool {
-    enum Kind: CaseIterable { case system, notifications, contacts, maps, location, weather, alarms, vision, pdf, naturalLanguage, photos, catalog }
+    enum Kind: CaseIterable, Sendable { case system, notifications, contacts, maps, location, weather, alarms, vision, pdf, naturalLanguage, photos, speech, translation, catalog }
     let kind: Kind
 
     var name: String {
@@ -24,6 +26,8 @@ struct AppleNativeTool: NativeTool {
         case .pdf: "apple_pdf"
         case .naturalLanguage: "apple_natural_language"
         case .photos: "apple_photos"
+        case .speech: "apple_speech"
+        case .translation: "apple_translation"
         case .catalog: "apple_capabilities"
         }
     }
@@ -40,6 +44,8 @@ struct AppleNativeTool: NativeTool {
         case .pdf: "PDF documents"
         case .naturalLanguage: "Language analysis"
         case .photos: "Photos and albums"
+        case .speech: "Speech recognition"
+        case .translation: "Apple translation"
         case .catalog: "Apple API catalog"
         }
         return RuntimeL10n.string(key)
@@ -57,6 +63,8 @@ struct AppleNativeTool: NativeTool {
         case .pdf: "doc.richtext"
         case .naturalLanguage: "textformat.abc"
         case .photos: "photo.on.rectangle.angled"
+        case .speech: "waveform"
+        case .translation: "character.bubble"
         case .catalog: "apple.terminal"
         }
     }
@@ -73,6 +81,8 @@ struct AppleNativeTool: NativeTool {
         case .pdf: "pdf"
         case .naturalLanguage: "natural_language"
         case .photos: "photos"
+        case .speech: "speech"
+        case .translation: "translation"
         case .catalog: nil
         }
     }
@@ -109,6 +119,10 @@ struct AppleNativeTool: NativeTool {
             "Schedule native AlarmKit alarms and countdown timers; inspect authorization and actual saved IDs/states; pause, resume, snooze, stop or cancel. Fixed dates preserve their instant; relative clock schedules use the device time zone. Provide a stable UUID for each new alarm. An OS acknowledgment means acceptance, not proof of delivery. Only this application’s alarms are accessible; never replace an existing UUID implicitly."
         case .naturalLanguage:
             "Analyze actual text locally with Apple NaturalLanguage: identify languages and hypotheses, tokenize and locate units, label syntax/names/lemmas/sentiment, compile/query gazetteers, inspect native embeddings, calculate vectors/distances/neighbors, discover contextual models, explicitly request system model assets, and return contextual token vectors. Text offsets are UTF-16 and validated against the original string. Models and assets report actual availability; no automatic downloads or invented vectors. Native contextual sequence limits are reported. Counts are caller-controlled."
+        case .speech:
+            "Use Apple's shared native Speech service to inspect authorization, supported and installed locales, recognition availability and asset status; explicitly reserve, release, install or end model retention; transcribe actual audio or detect speech activity. Choose the real legacy, transcriber or dictation engine and locale. Use parameters.audioBase64 or a scoped audioAttachment supplied by this caller. No arbitrary path or URL is accepted. Partial transcripts and asset progress are actual native events. No model download, microphone capture or cloud fallback occurs implicitly. Native asset/permission acknowledgments survive late cancellation; do not automatically repeat them."
+        case .translation:
+            "Discover actual Apple Translation languages, pair availability and installed-session readiness; translate one text or an ordered streaming batch, with caller identifiers and UTF-16 formatting spans. Installed mode requires sourceLanguage and uses installed native models without a download prompt. Interactive operations, including explicit prepare_languages, require an active system-supplied TranslationSession in the original native translation screen. A returned open-screen action is not an executed translation or model download. Partial batches contain only actual completed native responses and must not be described as fully completed."
         case .photos:
             "Query actual PhotoKit assets and albums with explicit filters, inspect native metadata/resources, render previews, export original image/video/resource bytes, create and edit assets/albums/membership/order, inspect authorization and persistent changes. Use real returned IDs and resource revisions. Asset creation accepts ordered scoped inputAttachments or parameters.inputsBase64 matching its resource descriptors. Read-write and add-only access are distinct; limited access never grants the entire library. Native commit receipts survive presentation failures; never automatically repeat a mutation. Original exports may retain metadata; rendered previews explicitly report stripping. Caller controls pagination, rendering and network access. Returned files support native preview and sharing."
         case .pdf:
@@ -170,6 +184,10 @@ struct AppleNativeTool: NativeTool {
                 envelopeProperties["inputAttachments"] = NativeToolSchema.stringArray(
                     description: "Ordered authorized chat attachment handles for photos.create_asset. Each handle matches the resource descriptor at the same index. Alternative to parameters.inputsBase64; invalid contracts are rejected before reading any attachment.")
             }
+            if kind == .speech {
+                envelopeProperties["audioAttachment"] = NativeToolSchema.string(
+                    description: "An existing audio attachment handle authorized by the original caller. Alternative to parameters.audioBase64; only for transcription or activity detection.")
+            }
             var completeSchema = NativeToolSchema.object(properties: envelopeProperties, required: ["operationID"])
             if !definitions.isEmpty { completeSchema["$defs"] = definitions }
             parameters = completeSchema
@@ -179,6 +197,8 @@ struct AppleNativeTool: NativeTool {
 
     func execute(argumentsJSON: String, context: NativeToolExecutionContext) async -> NativeToolResult {
         var nativeResponse: String?
+        var visionRequest: HanlinVisionOperationRequest?
+        var translationRequest: HanlinTranslationRequest?
         do {
             let response: String
             if kind == .catalog {
@@ -190,6 +210,7 @@ struct AppleNativeTool: NativeTool {
                 var allowedKeys: Set<String> = ["operationID", "parameters"]
                 if kind == .vision { allowedKeys.formUnion(["imageAttachment", "comparisonImageAttachment"]) }
                 if kind == .pdf || kind == .photos { allowedKeys.insert("inputAttachments") }
+                if kind == .speech { allowedKeys.insert("audioAttachment") }
                 guard case let .object(arguments) = try HanlinJSONValue.decodeCanonicalJSON(Data(argumentsJSON.utf8), limits: .unbounded),
                       Set(arguments.keys).isSubset(of: allowedKeys),
                       case let .string(operationID)? = arguments["operationID"],
@@ -198,6 +219,24 @@ struct AppleNativeTool: NativeTool {
                     throw HanlinHostServiceError.invalidRequest("Select a supported operationID and provide a parameters object.")
                 }
                 try applyComposer(context.composerConfiguration, operationID: operationID, parameters: &parameters)
+                if kind == .speech {
+                    var validation = parameters
+                    let operation = String(operationID.dropFirst("speech.".count))
+                    if let supplied = validation["operation"], supplied != .string(operation) {
+                        throw HanlinHostServiceError.invalidRequest("Speech operationID and operation parameter disagree.")
+                    }
+                    validation["operation"] = .string(operation)
+                    _ = try HanlinSpeechOperationRequest.decode(
+                        String(decoding: try HanlinJSONValue.object(validation).canonicalJSONData(limits: .unbounded), as: UTF8.self),
+                        externalAudioProvided: arguments["audioAttachment"] != nil)
+                    if let value = arguments["audioAttachment"] {
+                        guard case let .string(handle) = value, !handle.isEmpty, parameters["audioBase64"] == nil else {
+                            throw HanlinHostServiceError.invalidRequest("Use exactly one authorized audio attachment or base64 audio.")
+                        }
+                        try Task.checkCancellation()
+                        parameters["audioBase64"] = .string(try await context.resolveAttachment(handle: handle).base64EncodedString())
+                    }
+                }
                 if kind == .vision {
                     // Validate the native contract before any authorized file is read.
                     // Discovery and wrong-operation fields never consume attachment bytes.
@@ -259,20 +298,49 @@ struct AppleNativeTool: NativeTool {
                         parameters["inputsBase64"] = .array(inputs)
                     }
                 }
+                let parametersJSON = String(decoding: try HanlinJSONValue.object(parameters).canonicalJSONData(limits: .unbounded), as: UTF8.self)
+                if kind == .vision {
+                    var effective = parameters
+                    effective["operation"] = .string(String(operationID.dropFirst("vision.".count)))
+                    visionRequest = try HanlinVisionOperationRequest.decode(String(decoding:
+                        try HanlinJSONValue.object(effective).canonicalJSONData(limits: .unbounded), as: UTF8.self))
+                }
+                if kind == .translation {
+                    var effective = parameters
+                    let operation = String(operationID.dropFirst("translation.".count))
+                    if let supplied = effective["operation"], supplied != .string(operation) {
+                        throw HanlinHostServiceError.invalidRequest("Translation operationID and operation parameter disagree.")
+                    }
+                    effective["operation"] = .string(operation)
+                    let request = try HanlinTranslationRequest.decode(String(decoding:
+                        try HanlinJSONValue.object(effective).canonicalJSONData(limits: .unbounded), as: UTF8.self))
+                    translationRequest = request
+                    if request.operation.usesSession && request.effectiveMode == .interactive {
+                        return try translationSessionRequired(request)
+                    }
+                }
+                let sink = context.progressHandler
+                let selectedKind = kind
                 response = try await AgentHostServicesAdapter.invokeApple(
-                    operationID: operationID,
-                    parametersJSON: String(decoding: try HanlinJSONValue.object(parameters).canonicalJSONData(limits: .unbounded), as: UTF8.self))
+                    operationID: operationID, parametersJSON: parametersJSON, progress: { encoded in
+                        guard let sink else { return }
+                        await Self.deliverNativeProgress(encoded, kind: selectedKind, sink: sink)
+                    })
             }
             // Keep the actual native acknowledgment even if presentation or file
             // retention subsequently fails. Never turn that ambiguity into a replay.
             nativeResponse = response
-            let blocks = try await resultBlocks(json: response, context: context)
+            let blocks = try await resultBlocks(json: response, context: context,
+                visionRequest: visionRequest, translationRequest: translationRequest)
+            let partial = kind == .translation &&
+                (try? JSONDecoder().decode(HanlinTranslationResult.self, from: Data(response.utf8)))?.completionStatus == "partial"
             return NativeToolResult(
                 modelText: response, userText: blocks.first?.body ?? title, uiBlocks: blocks,
-                outcome: .succeeded,
+                outcome: partial ? .failed : .succeeded,
                 diagnostics: NativeToolExecutionDiagnostics(
                     backendRoute: "host-services/system-broker", source: "native",
-                    capabilityDecision: "allowed", availabilityDecision: "native-response",
+                    failureCategory: partial ? "native-partial-result" : nil,
+                    capabilityDecision: "allowed", availabilityDecision: partial ? "native-partial-response" : "native-response",
                     modelResultByteCount: response.utf8.count,
                     uiBlockTypes: blocks.map { $0.type.rawValue }, callerIdentity: "agent"),
                 isStoreEligible: true, fullResultMIMEType: "application/json")
@@ -308,6 +376,50 @@ struct AppleNativeTool: NativeTool {
 
     private var composer: HanlinComposerConfiguration? {
         switch kind {
+        case .speech:
+            .init(panels: [.init(id: "speech-options", title: RuntimeL10n.string("Speech settings"), fields: [
+                .init(key: "locale", title: RuntimeL10n.string("Recognition locale"), kind: .text),
+                .init(key: "engine", title: RuntimeL10n.string("Speech engine"), kind: .choice,
+                    defaultValue: .string("model"), options: [
+                        .init(id: "model", title: RuntimeL10n.string("From your message")),
+                        .init(id: "transcriber", title: RuntimeL10n.string("Speech transcriber")),
+                        .init(id: "dictation", title: RuntimeL10n.string("Speech dictation")),
+                        .init(id: "legacy", title: RuntimeL10n.string("Legacy speech recognition"))
+                    ]),
+                .init(key: "requiresOnDeviceRecognition", title: RuntimeL10n.string("Keep legacy recognition on device"), kind: .toggle),
+                .init(key: "reportPartialResults", title: RuntimeL10n.string("Show partial transcripts"), kind: .toggle),
+                .init(key: "modelRetention", title: RuntimeL10n.string("Speech model retention"), kind: .choice,
+                    defaultValue: .string("model"), options: [
+                        .init(id: "model", title: RuntimeL10n.string("From your message")),
+                        .init(id: "whileInUse", title: RuntimeL10n.string("While analyzing")),
+                        .init(id: "lingering", title: RuntimeL10n.string("Keep briefly after analysis")),
+                        .init(id: "processLifetime", title: RuntimeL10n.string("Until this app process ends"))
+                    ]),
+                .init(key: "sensitivity", title: RuntimeL10n.string("Speech detection sensitivity"), kind: .choice,
+                    defaultValue: .string("model"), options: [
+                        .init(id: "model", title: RuntimeL10n.string("From your message")),
+                        .init(id: "low", title: RuntimeL10n.string("Low")),
+                        .init(id: "medium", title: RuntimeL10n.string("Medium")),
+                        .init(id: "high", title: RuntimeL10n.string("High"))
+                    ])
+            ])])
+        case .translation:
+            .init(panels: [.init(id: "translation-options", title: RuntimeL10n.string("Translation settings"), fields: [
+                .init(key: "sourceLanguage", title: RuntimeL10n.string("Source language code"), kind: .text),
+                .init(key: "targetLanguage", title: RuntimeL10n.string("Target language code"), kind: .text),
+                .init(key: "mode", title: RuntimeL10n.string("Translation session"), kind: .choice,
+                    defaultValue: .string("model"), options: [
+                        .init(id: "model", title: RuntimeL10n.string("From your message")),
+                        .init(id: "installed", title: RuntimeL10n.string("Installed language models")),
+                        .init(id: "interactive", title: RuntimeL10n.string("Native interactive session"))
+                    ]),
+                .init(key: "preferredStrategy", title: RuntimeL10n.string("Preferred translation strategy"), kind: .choice,
+                    defaultValue: .string("model"), options: [
+                        .init(id: "model", title: RuntimeL10n.string("From your message")),
+                        .init(id: "lowLatency", title: RuntimeL10n.string("Low latency")),
+                        .init(id: "highFidelity", title: RuntimeL10n.string("High fidelity"))
+                    ])
+            ])])
         case .notifications:
             .init(panels: [.init(id: "notification-settings", title: RuntimeL10n.string("Notification settings"), fields: [
                 .init(key: "delivery", title: RuntimeL10n.string("Delivery"), kind: .choice, defaultValue: .string("model"), options: [
@@ -445,6 +557,38 @@ struct AppleNativeTool: NativeTool {
             throw HanlinHostServiceError.invalidRequest("Invalid Apple tool composer configuration.")
         }
         guard case let .object(configuration) = value else { return }
+        if kind == .speech,
+           let operation = HanlinSpeechOperation(rawValue: String(operationID.dropFirst("speech.".count))) {
+            for key in ["engine", "locale", "modelRetention", "sensitivity"] where operation.requestKeys.contains(key) {
+                if let value = configuration[key] {
+                    if case let .string(text) = value, text.isEmpty || text == "model" { continue }
+                    parameters[key] = value
+                }
+            }
+            if operation == .transcribeFile, parameters["engine"] == .string("legacy"),
+               let value = configuration["requiresOnDeviceRecognition"] { parameters["requiresOnDeviceRecognition"] = value }
+            if operation == .transcribeFile, case let .bool(partial)? = configuration["reportPartialResults"] {
+                if parameters["engine"] == .string("legacy") {
+                    parameters["reportPartialResults"] = .bool(partial)
+                } else {
+                    guard case var .array(options) = parameters["reportingOptions"] ?? .array([]) else {
+                        throw HanlinHostServiceError.invalidRequest("Speech reportingOptions must be an array.")
+                    }
+                    options.removeAll { $0 == .string("volatileResults") }
+                    if partial { options.append(.string("volatileResults")) }
+                    parameters["reportingOptions"] = .array(options)
+                }
+            }
+        }
+        if kind == .translation,
+           let operation = HanlinTranslationOperation(rawValue: String(operationID.dropFirst("translation.".count))) {
+            for key in ["sourceLanguage", "targetLanguage", "mode", "preferredStrategy"] where operation.requestKeys.contains(key) {
+                if let value = configuration[key] {
+                    if case let .string(text) = value, text.isEmpty || text == "model" { continue }
+                    parameters[key] = value
+                }
+            }
+        }
         if kind == .photos,
            let operation = HanlinPhotosOperation(rawValue: String(operationID.dropFirst("photos.".count))) {
             if operation == .queryAssets {
@@ -644,7 +788,9 @@ struct AppleNativeTool: NativeTool {
         }
     }
 
-    private func resultBlocks(json: String, context: NativeToolExecutionContext) async throws -> [NativeUIBlock] {
+    private func resultBlocks(json: String, context: NativeToolExecutionContext,
+                              visionRequest: HanlinVisionOperationRequest? = nil,
+                              translationRequest: HanlinTranslationRequest? = nil) async throws -> [NativeUIBlock] {
         let value = try JSONSerialization.jsonObject(with: Data(json.utf8), options: [.fragmentsAllowed])
         let copy = NativeUIAction(type: .copyText, title: RuntimeL10n.string("Copy response"),
                                   systemImage: "doc.on.doc", text: json)
@@ -662,6 +808,66 @@ struct AppleNativeTool: NativeTool {
                               .init(type: .openURL, title: RuntimeL10n.string("Apple documentation"), systemImage: "book", url: $0)
                           })
                 }, actions: [copy], compactItemLimit: 4, allowsExpansion: true)]
+        }
+        if kind == .speech, let object = value as? [String: Any] {
+            let result = try JSONDecoder().decode(HanlinSpeechOperationResult.self, from: Data(json.utf8))
+            var actions = [copy]
+            if let text = result.text, !text.isEmpty {
+                actions.insert(.init(type: .copyText, title: RuntimeL10n.string("Copy transcript"),
+                    systemImage: "doc.on.doc", text: text), at: 0)
+            }
+            let segments = result.segments.enumerated().map { index, segment in
+                NativeUIListItem(id: String(index), title: segment.text,
+                    subtitle: segment.isFinal ? RuntimeL10n.string("Final transcript") : RuntimeL10n.string("Partial transcript"),
+                    body: segment.audioRange.map { String(format: "%.3f–%.3f s", $0.startSeconds, $0.startSeconds + $0.durationSeconds) },
+                    actions: [.init(type: .copyText, title: RuntimeL10n.string("Copy transcript"), systemImage: "doc.on.doc", text: segment.text)])
+            }
+            var values = scalarValues(object.filter { !["text", "metadata"].contains($0.key) })
+            for key in ["supportedLocales", "installedLocales", "reservedLocales"] {
+                if let locales = object[key] as? [String] {
+                    values.append(.init(key: fieldTitle(key), value: locales.joined(separator: ", ")))
+                }
+            }
+            var children: [NativeUIBlock] = []
+            if let metadata = object["metadata"] as? [String: Any] {
+                children.append(.init(type: .keyValueList, title: RuntimeL10n.string("Speech metadata"),
+                    keyValues: scalarValues(metadata), allowsExpansion: true))
+            }
+            if !result.activity.isEmpty {
+                children.append(.init(type: .card, title: RuntimeL10n.string("Speech activity"),
+                    items: result.activity.enumerated().map { index, activity in
+                        .init(id: String(index), title: activity.speechDetected ? RuntimeL10n.string("Speech detected") : RuntimeL10n.string("No speech detected"),
+                            subtitle: activity.isFinal ? RuntimeL10n.string("Final observation") : RuntimeL10n.string("Partial observation"),
+                            body: activity.audioRange.map { String(format: "%.3f–%.3f s", $0.startSeconds, $0.startSeconds + $0.durationSeconds) })
+                    }, compactItemLimit: 4, allowsExpansion: true))
+            }
+            return [.init(type: .card, title: title, body: result.text,
+                footnote: result.warnings.joined(separator: "\n"), systemImage: image,
+                items: segments, keyValues: values, actions: actions, children: children,
+                compactLineLimit: 6, compactItemLimit: 4, preferredExpandedPresentation: .fullScreen, allowsExpansion: true)]
+        }
+        if kind == .translation, let object = value as? [String: Any] {
+            let result = try JSONDecoder().decode(HanlinTranslationResult.self, from: Data(json.utf8))
+            var actions = [copy]
+            if !result.responses.isEmpty {
+                actions.insert(.init(type: .copyText, title: RuntimeL10n.string("Copy translation"), systemImage: "doc.on.doc",
+                    text: result.responses.map(\.targetText).joined(separator: "\n\n")), at: 0)
+            }
+            actions.append(.init(type: .openAppRoute, title: RuntimeL10n.string("Open native translation"),
+                systemImage: image, route: try HanlinAppleTranslationRoute.route(request: translationRequest)))
+            var items = result.responses.map { response in
+                NativeUIListItem(id: String(response.requestIndex), title: response.targetText,
+                    subtitle: response.sourceLanguage + " → " + response.targetLanguage, body: response.sourceText,
+                    actions: [.init(type: .copyText, title: RuntimeL10n.string("Copy translation"), systemImage: "doc.on.doc", text: response.targetText)])
+            }
+            items.append(contentsOf: (result.supportedLanguages ?? []).map { language in
+                .init(id: language.identifier, title: language.localizedName ?? language.identifier, subtitle: language.identifier)
+            })
+            return [.init(type: .card, title: title,
+                body: result.completionStatus == "partial" ? RuntimeL10n.string("Only part of the translation batch completed.") : nil,
+                footnote: (result.warnings + [result.failure?.description].compactMap { $0 }).joined(separator: "\n"),
+                systemImage: image, items: items, keyValues: scalarValues(object), actions: actions,
+                compactItemLimit: 4, preferredExpandedPresentation: .fullScreen, allowsExpansion: true)]
         }
         if kind == .contacts, let object = value as? [String: Any] {
             let contacts = object["contacts"] as? [[String: Any]] ?? []
@@ -946,6 +1152,18 @@ struct AppleNativeTool: NativeTool {
                 preferredExpandedPresentation: .fullScreen, allowsExpansion: true)]
         }
         if kind == .vision, let object = value as? [String: Any] {
+            let nativeResult = try JSONDecoder().decode(HanlinVisionOperationResult.self, from: Data(json.utf8))
+            var sourceFile: NativeUIFileReference?
+            if nativeResult.image != nil, let encoded = visionRequest?.imageBase64,
+               let bytes = Data(base64Encoded: encoded), let source = CGImageSourceCreateWithData(bytes as CFData, nil),
+               let typeID = CGImageSourceGetType(source) {
+                let type = UTType(typeID as String)
+                sourceFile = try await retainArtifact([
+                    "dataBase64": encoded,
+                    "mimeType": type?.preferredMIMEType ?? "application/octet-stream"
+                ], fallbackFileName: "vision-source." + (type?.preferredFilenameExtension ?? "image"))
+            }
+            let analysis = HanlinVisionPresentation.analysis(result: nativeResult, request: visionRequest, sourceFile: sourceFile)
             var actions = [copy]
             if let text = object["text"] as? String, !text.isEmpty {
                 actions.insert(.init(type: .copyText, title: RuntimeL10n.string("Copy recognized text"),
@@ -992,7 +1210,7 @@ struct AppleNativeTool: NativeTool {
             return [.init(type: .card, title: title, body: object["text"] as? String,
                 footnote: (object["warnings"] as? [String])?.joined(separator: "\n"), systemImage: image,
                 keyValues: values, actions: actions, children: children, compactLineLimit: 6,
-                preferredExpandedPresentation: .fullScreen, allowsExpansion: true)]
+                preferredExpandedPresentation: .fullScreen, allowsExpansion: true, file: sourceFile, imageAnalysis: analysis)]
         }
         if let items = value as? [[String: Any]], kind == .notifications {
             return [.init(type: .card, title: title,
@@ -1014,6 +1232,66 @@ struct AppleNativeTool: NativeTool {
         return [.init(type: .keyValueList, title: title, body: acknowledgment,
                       systemImage: image, keyValues: object.map(scalarValues) ?? [.init(key: title, value: String(describing: value))],
                       actions: kind == .notifications ? [settings, copy] : [copy], allowsExpansion: true)]
+    }
+
+    private static func deliverNativeProgress(_ encoded: String, kind: Kind,
+                                               sink: @MainActor @Sendable (String) -> Void) {
+        let data = Data(encoded.utf8)
+        if kind == .speech, let event = try? JSONDecoder().decode(HanlinAppleSpeechProgress.self, from: data) {
+            if let transcript = event.transcript {
+                sink(RuntimeL10n.string(transcript.isFinal ? "Final transcript" : "Partial transcript") + ": " + transcript.text)
+            } else if let activity = event.activity {
+                sink(RuntimeL10n.string(activity.speechDetected ? "Speech detected" : "No speech detected"))
+            } else if let fraction = event.fractionCompleted, fraction.isFinite {
+                sink(RuntimeL10n.format("Installing speech model: %.0f%%", fraction * 100))
+            } else {
+                let key: String
+                switch event.stage {
+                case "preparingAudio": key = "Preparing audio"
+                case "installingAssets": key = "Installing speech model"
+                case "assetsInstalled": key = "Speech model installed"
+                case "operationAcknowledged": key = "System acknowledgment received"
+                default: key = "Analyzing speech"
+                }
+                sink(RuntimeL10n.string(key))
+            }
+        } else if kind == .translation,
+                  let event = try? JSONDecoder().decode(HanlinAppleTranslationProgress.self, from: data) {
+            if let completed = event.completedUnitCount, let total = event.totalUnitCount {
+                sink(RuntimeL10n.format("Translated %lld of %lld items", Int64(completed), Int64(total)))
+            } else {
+                let key: String
+                switch event.stage {
+                case "preparingLanguages": key = "Preparing translation languages"
+                case "languagesReady": key = "Translation languages are ready"
+                case "languagesNotReady": key = "Translation languages are not ready"
+                case "partial": key = "Only part of the translation batch completed."
+                default: key = "Translating"
+                }
+                sink(RuntimeL10n.string(key))
+            }
+        }
+    }
+
+    private func translationSessionRequired(_ request: HanlinTranslationRequest) throws -> NativeToolResult {
+        let message = RuntimeL10n.string("Open native translation to continue with Apple's interactive session. This operation has not run.")
+        let route = try HanlinAppleTranslationRoute.route(request: request)
+        let response: HanlinJSONValue = .object([
+            "status": .string("requiresInteractiveSession"),
+            "operationID": .string("translation." + request.operation.rawValue),
+            "operationExecuted": .bool(false),
+            "message": .string(message)
+        ])
+        return NativeToolResult(modelText: String(decoding: try response.canonicalJSONData(limits: .unbounded), as: UTF8.self),
+            userText: message,
+            uiBlocks: [.init(type: .card, title: title, body: message, systemImage: image,
+                actions: [.init(type: .openAppRoute, title: RuntimeL10n.string("Open native translation"), systemImage: image, route: route)],
+                allowsExpansion: true)],
+            outcome: .rejectedByAvailability,
+            diagnostics: .init(backendRoute: "host-services/system-broker", source: "native",
+                failureCategory: "interactive-session-required", capabilityDecision: "allowed",
+                availabilityDecision: "awaiting-original-ui-session", callerIdentity: "agent"),
+            isStoreEligible: true, fullResultMIMEType: "application/json")
     }
 
     private func photoPreviewActions(assetID: String?) -> [NativeUIAction] {

@@ -25,10 +25,11 @@ public final class SwiftMiniAppHostServicesAdapter: NSObject, @unchecked Sendabl
     }
     
     /// Call a documented native Apple operation without creating a tool or another runtime.
-    public func invokeApple(operationID: String, parametersJSON: String = "{}", schemaRevision: Int = 1) async throws -> String {
+    public func invokeApple(operationID: String, parametersJSON: String = "{}", schemaRevision: Int = 1,
+                            progress: HanlinSystemServicesBroker.ProgressHandler? = nil) async throws -> String {
         try await HanlinHostServicesBroker.shared.systemServices.executeApple(
             operationID: operationID, parametersJSON: parametersJSON,
-            schemaRevision: schemaRevision, context: context)
+            schemaRevision: schemaRevision, context: context, progress: progress)
     }
 
     public func appleCapabilities(queryJSON: String = "{}") async throws -> String {

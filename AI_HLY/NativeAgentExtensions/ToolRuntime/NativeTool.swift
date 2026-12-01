@@ -33,6 +33,8 @@ struct NativeToolExecutionContext {
     /// Immutable user settings selected before sending; distinct from model arguments.
     var composerConfiguration: HanlinJSONValue?
     var attachmentResolver: (@Sendable (String) async throws -> Data)?
+    /// The original call's activity sink; absent for callers without a live UI.
+    var progressHandler: (@MainActor @Sendable (String) -> Void)?
 
     init(
         localeIdentifier: String,
@@ -43,7 +45,8 @@ struct NativeToolExecutionContext {
         requestID: String? = nil,
         capabilitySession: AssistantCapabilitySession? = nil,
         composerConfiguration: HanlinJSONValue? = nil,
-        attachmentResolver: (@Sendable (String) async throws -> Data)? = nil
+        attachmentResolver: (@Sendable (String) async throws -> Data)? = nil,
+        progressHandler: (@MainActor @Sendable (String) -> Void)? = nil
     ) {
         self.localeIdentifier = localeIdentifier
         self.modelContext = modelContext
@@ -54,6 +57,7 @@ struct NativeToolExecutionContext {
         self.capabilitySession = capabilitySession
         self.composerConfiguration = composerConfiguration
         self.attachmentResolver = attachmentResolver
+        self.progressHandler = progressHandler
     }
 
     var effectiveChatID: String? {

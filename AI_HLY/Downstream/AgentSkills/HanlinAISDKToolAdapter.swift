@@ -816,6 +816,11 @@ final class HanlinAISDKToolAdapter {
                     chatID: sessionChatID,
                     requestID: roundReqID
                 )
+            },
+            progressHandler: { [weak self] message in
+                guard let self, !self.completedCallIDs.contains(callID) else { return }
+                self.callbacks.onAgentEvent?(.toolExecutionProgress(id: "\(callID):execution", message: message))
+                self.sdkProgressHandlers[callID]?(message)
             }
         )
 
@@ -892,6 +897,7 @@ final class HanlinAISDKToolAdapter {
             while let block = blocks.popLast() {
                 blocks.append(contentsOf: block.children)
                 if let file = block.file { files.insert(file) }
+                if let file = block.imageAnalysis?.sourceFile { files.insert(file) }
                 for action in block.actions + block.items.flatMap(\.actions) {
                     if let file = action.file { files.insert(file) }
                 }
