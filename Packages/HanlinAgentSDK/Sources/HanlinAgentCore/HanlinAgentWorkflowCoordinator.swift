@@ -22,9 +22,10 @@ public struct HanlinWorkflowStepOutcome: Sendable {
 public struct HanlinWorkflowStepFailure: Error, LocalizedError, Sendable {
     public let message: String
     public let receipt: HanlinWorkflowExecutionReceipt
+    public let output: HanlinJSONValue?
     public var errorDescription: String? { message }
-    public init(message: String, receipt: HanlinWorkflowExecutionReceipt) {
-        self.message = message; self.receipt = receipt
+    public init(message: String, receipt: HanlinWorkflowExecutionReceipt, output: HanlinJSONValue? = nil) {
+        self.message = message; self.receipt = receipt; self.output = output
     }
 }
 
@@ -75,12 +76,7 @@ public final class HanlinAgentWorkflowCoordinator {
     public func resume(_ runID: UUID) async throws -> HanlinAgentWorkflowRun {
         guard !isRunning, !admitting else { throw HanlinHostError.duplicateInvocation }
         admitting = true; defer { admitting = false }
-        try await persistenceTail?.value
-        guard let record = try await store.load(runID, namespace: namespace),
-              record.entries.allSatisfy({ if case .workflowEvent = $0.payload { return true }; return false }),
-              let saved = record.workflowRun, saved.id == runID else { throw HanlinHostError.invalidRecord }
-        try record.validate(); snapshot = saved; revision = record.revision; persistenceTail = nil
-        journal = record.entries; lastSnapshot = saved
+        let saved = try await loadSnapshot(runID)
         // A process loss after a durable pending marker is never permission to repeat its effect.
         if saved.checkpoints.values.contains(where: { $0.state == .running || $0.state == .uncertain }) {
             snapshot?.state = .needsReconciliation
@@ -93,6 +89,23 @@ public final class HanlinAgentWorkflowCoordinator {
         }
         pauseRequested = false; cancellationRequested = false
         return try await execute()
+    }
+
+    /// Loads a durable snapshot without resuming, dispatching or claiming a live run.
+    public func inspect(_ runID: UUID) async throws -> HanlinAgentWorkflowRun {
+        guard !isRunning, !admitting else { throw HanlinHostError.duplicateInvocation }
+        admitting = true; defer { admitting = false }
+        return try await loadSnapshot(runID)
+    }
+
+    private func loadSnapshot(_ runID: UUID) async throws -> HanlinAgentWorkflowRun {
+        try await persistenceTail?.value
+        guard let record = try await store.load(runID, namespace: namespace),
+              record.entries.allSatisfy({ if case .workflowEvent = $0.payload { return true }; return false }),
+              let saved = record.workflowRun, saved.id == runID else { throw HanlinHostError.invalidRecord }
+        try record.validate(); snapshot = saved; revision = record.revision; persistenceTail = nil
+        journal = record.entries; lastSnapshot = saved
+        return saved
     }
 
     public func requestPause() async throws {
@@ -243,7 +256,10 @@ public final class HanlinAgentWorkflowCoordinator {
                 defer { activeSteps.removeValue(forKey: path) }
                 outcome = try await withTaskCancellationHandler { try await task.value } onCancel: { task.cancel() }
                 guard outcome.receipt.invocationID == invocationID else { throw HanlinHostError.resultMismatch }
-                guard outcome.receipt.effectState != .uncertain else { throw HanlinHostError.unresolvedWrite }
+                guard outcome.receipt.effectState != .uncertain else {
+                    throw HanlinWorkflowStepFailure(message: HanlinHostError.unresolvedWrite.localizedDescription,
+                        receipt: outcome.receipt, output: outcome.output)
+                }
             case .assign:
                 guard let key = step.variable, let value = try step.value?.resolve(in: root) else { throw HanlinHostError.invalidArguments }
                 snapshot?.variables[key] = value
@@ -308,6 +324,7 @@ public final class HanlinAgentWorkflowCoordinator {
             let uncertain = enteredHost && (known == nil || known?.effectState == .uncertain)
             snapshot?.checkpoints[path]?.state = uncertain ? .uncertain : .failed
             snapshot?.checkpoints[path]?.error = error.localizedDescription
+            snapshot?.checkpoints[path]?.output = failure?.output
             snapshot?.checkpoints[path]?.receipt = known ?? (enteredHost ? nil : .init(invocationID: invocationID, effectState: .notDispatched))
             try await persist()
             // Recovery branches may handle a confirmed no-effect failure; uncertainty must be reconciled.

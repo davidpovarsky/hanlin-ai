@@ -147,6 +147,13 @@ private enum WorkflowFixtureFailure: Error { case deliveryLost }
         #expect(await harness.writeCount() == 1)
         let record = try #require(await store.load(invocationID, namespace: parent.context.namespace))
         #expect(record.entries.contains { if case .hostResultIdentity = $0.payload { return true }; return false })
+        #expect(record.entries.contains {
+            if case .workflowHostReceipt(let receipt) = $0.payload {
+                return receipt.invocationID == invocationID && receipt.output == .string("Created synthetic note")
+                    && receipt.session == result.session && receipt.effectState == .confirmedCommitted
+            }
+            return false
+        })
     }
 
     @Test(.timeLimit(.minutes(1))) @MainActor
@@ -167,6 +174,8 @@ private enum WorkflowFixtureFailure: Error { case deliveryLost }
         #expect(finished.state == .completed && finished.output == .object(["chosen": .bool(true)]))
         #expect(await harness.writeCount() == 2)
         let reopened = coordinator(parent: parent, store: store, harness: harness)
+        #expect(try await reopened.inspect(run.id).state == .completed)
+        #expect(await harness.writeCount() == 2)
         #expect(try await reopened.resume(run.id).state == .completed)
         #expect(await harness.writeCount() == 2)
         #expect(await harness.probe.calls == 0)
@@ -288,4 +297,12 @@ private enum WorkflowFixtureFailure: Error { case deliveryLost }
         #expect(definition.steps[0].dependencies.isEmpty)
         #expect(try JSONDecoder().decode(HanlinAgentWorkflowDefinition.self, from: JSONEncoder().encode(definition)) == definition)
     }
+    @Test func explicitValueWireFormatResolvesTypedObjectsAndEscapedPointers() throws {
+        let data = Data(#"{"kind":"object","members":{"value":{"kind":"reference","pointer":"/inputs/a~1b"},"label":{"kind":"template","text":"Count: ${/inputs/count}"}}}"#.utf8)
+        let expression = try JSONDecoder().decode(HanlinWorkflowValue.self, from: data)
+        let output = try expression.resolve(in: .object(["inputs": .object(["a/b": .integer(7), "count": .integer(2)])]))
+        #expect(output == .object(["value": .integer(7), "label": .string("Count: 2")]))
+        #expect(try JSONDecoder().decode(HanlinWorkflowValue.self, from: JSONEncoder().encode(expression)) == expression)
+    }
+
 }

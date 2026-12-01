@@ -548,6 +548,11 @@ public final class HanlinAgentSession {
                     throw HanlinAgentHostOperationFailure(session: identity, runID: run, message: output.modelText,
                         effectState: receipt.effectState, receipt: receipt)
                 }
+                let outputValue = (try? HanlinJSONValue.decodeCanonicalJSON(Data(output.modelText.utf8), limits: .unbounded))
+                    ?? .string(output.modelText)
+                try append(.workflowHostReceipt(.init(invocationID: invocationID,
+                    operationID: logicalToolID.providerInstanceID.rawValue + ":" + logicalToolID.localToolID.rawValue,
+                    session: identity, runID: run, output: outputValue, effectState: receipt.effectState)), run: run)
                 try append(.finished(reason: "hostOperation"), run: run)
                 try await persist(model: profile.model)
                 onRunCompletion?(.init(session: identity, runID: run, outcome: .completed))

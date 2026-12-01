@@ -9,6 +9,28 @@ public indirect enum HanlinWorkflowValue: Codable, Hashable, Sendable {
     case array([HanlinWorkflowValue])
     /// Interpolates ${/inputs/name} using RFC 6901 pointers.
     case template(String)
+    private enum CodingKeys: String, CodingKey { case kind, value, pointer, members, items, text }
+    private enum Kind: String, Codable { case literal, reference, object, array, template }
+    public init(from decoder: Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        switch try values.decode(Kind.self, forKey: .kind) {
+        case .literal: self = .literal(try values.decode(HanlinJSONValue.self, forKey: .value))
+        case .reference: self = .reference(try values.decode(String.self, forKey: .pointer))
+        case .object: self = .object(try values.decode([String: Self].self, forKey: .members))
+        case .array: self = .array(try values.decode([Self].self, forKey: .items))
+        case .template: self = .template(try values.decode(String.self, forKey: .text))
+        }
+    }
+    public func encode(to encoder: Encoder) throws {
+        var values = encoder.container(keyedBy: CodingKeys.self)
+        switch self {
+        case .literal(let value): try values.encode(Kind.literal, forKey: .kind); try values.encode(value, forKey: .value)
+        case .reference(let pointer): try values.encode(Kind.reference, forKey: .kind); try values.encode(pointer, forKey: .pointer)
+        case .object(let members): try values.encode(Kind.object, forKey: .kind); try values.encode(members, forKey: .members)
+        case .array(let items): try values.encode(Kind.array, forKey: .kind); try values.encode(items, forKey: .items)
+        case .template(let text): try values.encode(Kind.template, forKey: .kind); try values.encode(text, forKey: .text)
+        }
+    }
     public func resolve(in root: HanlinJSONValue) throws -> HanlinJSONValue {
         switch self {
         case .literal(let value): return value
@@ -52,6 +74,30 @@ public indirect enum HanlinWorkflowValue: Codable, Hashable, Sendable {
 public indirect enum HanlinWorkflowCondition: Codable, Hashable, Sendable {
     case equals(HanlinWorkflowValue, HanlinWorkflowValue), exists(String)
     case all([HanlinWorkflowCondition]), any([HanlinWorkflowCondition]), not(HanlinWorkflowCondition)
+    private enum CodingKeys: String, CodingKey { case kind, left, right, pointer, conditions, condition }
+    private enum Kind: String, Codable { case equals, exists, all, any, not }
+    public init(from decoder: Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        switch try values.decode(Kind.self, forKey: .kind) {
+        case .equals: self = .equals(try values.decode(HanlinWorkflowValue.self, forKey: .left),
+                                     try values.decode(HanlinWorkflowValue.self, forKey: .right))
+        case .exists: self = .exists(try values.decode(String.self, forKey: .pointer))
+        case .all: self = .all(try values.decode([Self].self, forKey: .conditions))
+        case .any: self = .any(try values.decode([Self].self, forKey: .conditions))
+        case .not: self = .not(try values.decode(Self.self, forKey: .condition))
+        }
+    }
+    public func encode(to encoder: Encoder) throws {
+        var values = encoder.container(keyedBy: CodingKeys.self)
+        switch self {
+        case .equals(let left, let right):
+            try values.encode(Kind.equals, forKey: .kind); try values.encode(left, forKey: .left); try values.encode(right, forKey: .right)
+        case .exists(let pointer): try values.encode(Kind.exists, forKey: .kind); try values.encode(pointer, forKey: .pointer)
+        case .all(let conditions): try values.encode(Kind.all, forKey: .kind); try values.encode(conditions, forKey: .conditions)
+        case .any(let conditions): try values.encode(Kind.any, forKey: .kind); try values.encode(conditions, forKey: .conditions)
+        case .not(let condition): try values.encode(Kind.not, forKey: .kind); try values.encode(condition, forKey: .condition)
+        }
+    }
     public func evaluate(in root: HanlinJSONValue) throws -> Bool {
         switch self {
         case .equals(let left, let right): return try left.resolve(in: root) == right.resolve(in: root)
@@ -289,4 +335,21 @@ public enum HanlinWorkflowJournalEvent: Codable, Hashable, Sendable {
     case checkpoint(HanlinWorkflowStepCheckpoint)
     case state(HanlinAgentWorkflowRun.State)
     case variables([String: HanlinJSONValue])
+}
+
+/// A native API acknowledgment stored by the original host after a real invocation.
+/// It carries evidence only; loading it never authorizes another call.
+public struct HanlinWorkflowHostReceipt: Codable, Hashable, Sendable {
+    public let invocationID: UUID
+    public let operationID: String
+    public let session: HanlinHostSession
+    public let runID: UUID
+    public let output: HanlinJSONValue
+    public let effectState: HanlinHostEffectState
+    public let completedAt: Date
+    public init(invocationID: UUID, operationID: String, session: HanlinHostSession, runID: UUID,
+                output: HanlinJSONValue, effectState: HanlinHostEffectState, completedAt: Date = .now) {
+        self.invocationID = invocationID; self.operationID = operationID; self.session = session; self.runID = runID
+        self.output = output; self.effectState = effectState; self.completedAt = completedAt
+    }
 }

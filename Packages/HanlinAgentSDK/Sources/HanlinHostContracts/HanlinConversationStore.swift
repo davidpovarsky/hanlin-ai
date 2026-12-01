@@ -12,6 +12,7 @@ public enum HanlinTranscriptPayload: Codable, Hashable, Sendable {
     case structuredPart(HanlinChatStructuredPart, context: HanlinHostContext)
     case presentationReference(version: Int, opaqueReference: String)
     case workflowEvent(HanlinWorkflowJournalEvent)
+    case workflowHostReceipt(HanlinWorkflowHostReceipt)
     case finished(reason: String)
     case cancelled
     case failed(code: HanlinHostError)
@@ -65,6 +66,11 @@ public struct HanlinConversationRecord: Codable, Hashable, Sendable {
         var structured = [UUID: HanlinChatStructuredPartSequence]()
         for entry in entries {
             guard entry.step >= 0, last.map({ entry.sequence > $0 }) ?? true else { throw HanlinHostError.invalidRecord }
+            if case .workflowHostReceipt(let receipt) = entry.payload {
+                guard receipt.session.context.namespace == namespace, receipt.runID == entry.runID,
+                      receipt.invocationID == conversationID || receipt.session.conversationID == conversationID,
+                      !receipt.operationID.isEmpty else { throw HanlinHostError.invalidRecord }
+            }
             if case .toolResult(_, let outcome) = entry.payload {
                 guard outcome.context.namespace == namespace else { throw HanlinHostError.invalidRecord }
             }

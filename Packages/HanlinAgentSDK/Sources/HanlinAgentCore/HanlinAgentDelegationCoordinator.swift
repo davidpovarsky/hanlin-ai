@@ -34,6 +34,14 @@ public struct HanlinAgentDelegationResult: Sendable {
     public let structuredParts: [HanlinChatStructuredPart]
     public let usage: HanlinChatTokenUsage?
     public let error: String?
+    public init(delegationID: UUID, profile: HanlinAgentProfile, role: String = "", parentToolCallID: String? = nil,
+                session: HanlinHostSession? = nil, runID: UUID? = nil, outcome: Outcome,
+                text: String = "", structuredParts: [HanlinChatStructuredPart] = [],
+                usage: HanlinChatTokenUsage? = nil, error: String? = nil) {
+        self.delegationID = delegationID; self.profile = profile; self.role = role; self.parentToolCallID = parentToolCallID
+        self.session = session; self.runID = runID; self.outcome = outcome; self.text = text
+        self.structuredParts = structuredParts; self.usage = usage; self.error = error
+    }
 }
 
 public enum HanlinAgentDelegationEvent: Sendable {
