@@ -16,14 +16,41 @@ import Testing
             .appending(path: "HanlinSystemPath-" + UUID().uuidString, directoryHint: .isDirectory)
     }
 
-    #if canImport(Darwin)
-    @Test func systemAliasCreatesReloadsUpdatesAndDeletesSameConversation() async throws {
-        let root = fixtureRoot()
+    // Simulator containers can be rooted under /Users, outside Darwin's system aliases.
+    // Always prove reopen/CAS against the actual private container. Exercise the real
+    // /tmp -> /private/tmp alias separately on macOS, where that directory is writable.
+    private static var directoryRoutes: [String] {
+        #if os(macOS)
+        ["private-container", "system-alias"]
+        #else
+        ["private-container"]
+        #endif
+    }
+
+    private func fixtureRoot(route: String) -> URL {
+        #if os(macOS)
+        if route == "system-alias" {
+            return URL(filePath: "/private/tmp", directoryHint: .isDirectory)
+                .appending(path: "HanlinSystemPath-" + UUID().uuidString, directoryHint: .isDirectory)
+        }
+        #endif
+        return fixtureRoot()
+    }
+
+    private func reopenDirectory(_ physical: URL, route: String) throws -> URL {
+        guard route == "system-alias" else { return physical }
+        let path = physical.path(percentEncoded: false)
+        // A failed fixture prerequisite must stop before constructing a different directory.
+        try #require(path.hasPrefix("/private/tmp/"))
+        return URL(filePath: String(path.dropFirst("/private".count)), directoryHint: .isDirectory)
+    }
+
+    @Test(arguments: Self.directoryRoutes)
+    func createsReloadsUpdatesAndDeletesSameConversation(route: String) async throws {
+        let root = fixtureRoot(route: route)
         defer { try? FileManager.default.removeItem(at: root) }
         let physical = root.appending(path: "Application Support/GSDHanlinConversations", directoryHint: .isDirectory)
-        let physicalPath = physical.path(percentEncoded: false)
-        #expect(physicalPath.hasPrefix("/private/var/") || physicalPath.hasPrefix("/private/tmp/"))
-        let alias = URL(filePath: String(physicalPath.dropFirst("/private".count)), directoryHint: .isDirectory)
+        let alias = try reopenDirectory(physical, route: route)
         let store = try HanlinPrivateConversationStore(directory: alias)
         let sameStore = try HanlinPrivateConversationStore(directory: physical)
         let ns = try HanlinConversationNamespace(app: "gsd", account: "fixture", workspace: "local", space: "tasks")
@@ -42,8 +69,9 @@ import Testing
         #expect(try await sameStore.load(id, namespace: ns) == nil)
     }
 
-    @Test func systemAliasReadsExistingVersionOneWithoutRewriting() async throws {
-        let root = fixtureRoot()
+    @Test(arguments: Self.directoryRoutes)
+    func readsExistingVersionOneWithoutRewriting(route: String) async throws {
+        let root = fixtureRoot(route: route)
         defer { try? FileManager.default.removeItem(at: root) }
         let physical = root.appending(path: "Conversations", directoryHint: .isDirectory)
         let originalStore = try HanlinPrivateConversationStore(directory: physical)
@@ -53,14 +81,10 @@ import Testing
         try await originalStore.save(original, replacing: nil)
         let file = try recordFile(in: physical)
         let before = try Data(contentsOf: file)
-        let path = physical.path(percentEncoded: false)
-        #expect(path.hasPrefix("/private/var/") || path.hasPrefix("/private/tmp/"))
-        let reopened = try HanlinPrivateConversationStore(
-            directory: URL(filePath: String(path.dropFirst("/private".count)), directoryHint: .isDirectory))
+        let reopened = try HanlinPrivateConversationStore(directory: reopenDirectory(physical, route: route))
         #expect(try await reopened.load(original.conversationID, namespace: ns) == original)
         #expect(try Data(contentsOf: file) == before)
     }
-    #endif
 
     @Test(arguments: ["root", "ancestor", "namespace", "record", "dangling-root"])
     func privateSymlinksRemainRejected(position: String) async throws {
