@@ -505,6 +505,7 @@ struct HanlinCompactChatWorkspace: View {
             capabilityDraft: endpoint?.capabilityDraft ?? sessionBridge.homeDraft,
             composerCapabilities: HanlinComposerCapabilities.catalog()
         )
+        .hanlinPresentationProfileStyle(endpoint?.presentationProfile)
         .onGeometryChange(for: CGFloat.self) { geo in
             geo.size.height
         } action: { height in

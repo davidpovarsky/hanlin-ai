@@ -1,4 +1,5 @@
 import SwiftUI
+import HanlinChatUI
 
 /// Adapts the existing live endpoint to the original composer, without keeping
 /// another draft, model selection, tool catalog, or send implementation.
@@ -61,5 +62,6 @@ struct HanlinMountedComposerContent: View {
             capabilityDraft: endpoint.capabilityDraft,
             composerCapabilities: HanlinComposerCapabilities.catalog()
         )
+        .hanlinPresentationProfileStyle(endpoint.presentationProfile)
     }
 }

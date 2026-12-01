@@ -42,21 +42,23 @@ public extension ChatMotionConfiguration {
 }
 
 private struct ChatMotionPreferences: ViewModifier {
-    @AppStorage(ChatMotionPreset.storageKey) private var storedID = ChatMotionPreset.relaxed.rawValue
+    let profilePreset: ChatMotionPreset?
+    @AppStorage(ChatMotionPreset.storageKey) private var storedID: String?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.hanlinChatMotionPresetOverride) private var hostPreset
 
     func body(content: Content) -> some View {
         content
-            .environment(\.chatMotion, .forPreset(hostPreset ?? .fromStoredID(storedID), reduceMotion: reduceMotion))
+            .environment(\.chatMotion, .forPreset(hostPreset ?? storedID.map(ChatMotionPreset.fromStoredID)
+                ?? profilePreset ?? .relaxed, reduceMotion: reduceMotion))
             .onAppear { normalize() }
             .onChange(of: storedID) { _, _ in normalize() }
     }
 
     private func normalize() {
-        guard hostPreset == nil else { return }
+        guard hostPreset == nil, let storedID else { return }
         let validID = ChatMotionPreset.fromStoredID(storedID).rawValue
-        if storedID != validID { storedID = validID }
+        if storedID != validID { self.storedID = validID }
     }
 }
 
@@ -72,7 +74,7 @@ private struct HanlinChatMotionOverride: ViewModifier {
 }
 
 public extension View {
-    func chatMotionPreferences() -> some View { modifier(ChatMotionPreferences()) }
+    func chatMotionPreferences() -> some View { modifier(ChatMotionPreferences(profilePreset: nil)) }
 
     /// Selects an original motion preset for this subtree without writing the
     /// host's stored preference. Accessibility Reduce Motion remains authoritative.
@@ -81,14 +83,21 @@ public extension View {
     }
 }
 
+// Shared implementation; the profile path does not become an explicit Host override.
+extension View {
+    func hanlinProfileMotionPreferences(_ preset: ChatMotionPreset?) -> some View {
+        modifier(ChatMotionPreferences(profilePreset: preset))
+    }
+}
+
 /// The sole user-facing control, embedded in the existing General Settings.
 public struct ChatMotionPresetPicker: View {
     public init() {}
-    @AppStorage(ChatMotionPreset.storageKey) private var storedID = ChatMotionPreset.relaxed.rawValue
+    @AppStorage(ChatMotionPreset.storageKey) private var storedID: String?
 
     public var body: some View {
         Picker(selection: Binding(
-            get: { ChatMotionPreset.fromStoredID(storedID) },
+            get: { storedID.map(ChatMotionPreset.fromStoredID) ?? .relaxed },
             set: { storedID = $0.rawValue }
         )) {
             Text("Smooth and relaxed", bundle: HanlinLocalization.bundle).tag(ChatMotionPreset.relaxed)
@@ -102,7 +111,10 @@ public struct ChatMotionPresetPicker: View {
         .pickerStyle(.menu)
         .accessibilityIdentifier("hanlin-chat-motion-preset")
         .onAppear {
-            storedID = ChatMotionPreset.fromStoredID(storedID).rawValue
+            if let storedID {
+                let normalized = ChatMotionPreset.fromStoredID(storedID).rawValue
+                if storedID != normalized { self.storedID = normalized }
+            }
         }
     }
 }
