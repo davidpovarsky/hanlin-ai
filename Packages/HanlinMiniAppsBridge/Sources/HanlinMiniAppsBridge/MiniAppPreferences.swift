@@ -34,6 +34,17 @@ public struct MiniAppPreferences: Codable, Hashable, Sendable {
         favorites = Array(remaining.prefix(insertion)) + moved + Array(remaining.dropFirst(insertion))
     }
 
+    /// Reorder the displayed rows in their existing slots. Other apps may have
+    /// added or removed favorites since the picker captured its list.
+    public mutating func reorderFavorites(_ orderedIDs: [String]) {
+        var unlisted = Set(favorites)
+        let ordered = orderedIDs.filter { unlisted.remove($0) != nil }
+        let slots = favorites.indices.filter { !unlisted.contains(favorites[$0]) }
+        for (index, id) in zip(slots, ordered) {
+            favorites[index] = id
+        }
+    }
+
     public func orderedItems(_ catalog: [MiniAppCatalogItem], includeHidden: Bool = false) -> [MiniAppCatalogItem] {
         let byID = Dictionary(catalog.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         let first = favorites.compactMap { byID[$0] }

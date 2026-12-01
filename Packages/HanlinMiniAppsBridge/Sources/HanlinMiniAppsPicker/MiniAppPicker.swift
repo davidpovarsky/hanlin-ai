@@ -389,7 +389,7 @@ private enum MiniAppPickerChange: Sendable {
         case let .visible(id, value): preferences.setVisible(id, value)
         case let .removeFavorites(ids): preferences.favorites.removeAll { ids.contains($0) }
         case let .order(ids):
-            preferences.favorites = ids + preferences.favorites.filter { !ids.contains($0) }
+            preferences.reorderFavorites(ids)
         case let .newWindow(value): preferences.opensInNewWindow = value
         }
     }
