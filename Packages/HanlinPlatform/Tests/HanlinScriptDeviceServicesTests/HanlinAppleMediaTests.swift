@@ -121,6 +121,30 @@ struct HanlinAppleMediaTests {
     }
 
     @Test @MainActor
+    func suppliedWAVEKeepsAudioFormatThroughFileAndInlineInspection() async throws {
+        let directory = try Self.directory()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let source = directory.appendingPathComponent("source.wav")
+        try Self.audio(source)
+        let bytes = try Data(contentsOf: source)
+        let opaque = directory.appendingPathComponent("authorized-input")
+        try FileManager.default.moveItem(at: source, to: opaque)
+        let service = HanlinAppleMediaService()
+        let file = try await service.execute(.init(operation: .listTracks), inputs: [.fileURL(opaque)])
+        var request = HanlinMediaRequest(operation: .listTracks)
+        request.inputBase64 = [bytes.base64EncodedString()]
+        let inline = try await service.execute(request)
+        for result in [file, inline] {
+            let track = try #require(result.tracks.first)
+            #expect(result.tracks.count == 1 && track.mediaType == AVMediaType.audio.rawValue)
+            #expect(track.timeRange.duration.seconds == 2)
+            #expect(track.formats.first?.audioSampleRate == 48_000)
+            #expect(track.formats.first?.audioChannels == 1)
+        }
+        #expect(try Data(contentsOf: opaque) == bytes)
+    }
+
+    @Test @MainActor
     func actualNativeFramesHaveOrderedReceiptsRealPixelsAndFailures() async throws {
         let directory = try Self.directory()
         defer { try? FileManager.default.removeItem(at: directory) }
