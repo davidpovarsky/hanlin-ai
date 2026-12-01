@@ -121,7 +121,7 @@ extension HanlinAppleCapabilityCatalog {
                 "Unknown keys, explicit nulls, invalid spans and incompatible operation fields fail before native execution.",
                 "Interactive mode without the system-supplied session returns interactive_session_required; the host may present its existing authorized native UI and retry with that exact session.",
                 "Unsupported languages/pairs, unidentified source language, absent models, cancelled native sessions and native internal errors retain distinct codes.",
-                "Nonempty partial native batches are explicit partial results with failure details; zero-result native failures throw. Task cancellation always throws CancellationError.",
+                "Nonempty partial native batches are explicit partial results with failure details; zero-result native failures throw. Translation cancellation throws CancellationError. A successful native prepare_languages acknowledgment survives late cancellation; native preparation errors are preserved unless Apple acknowledges cancellation.",
                 "A completed prepare call reports actual readiness, not a promise that models remain installed. Model installation may persist after cancellation; query native language status to reconcile."
             ]
             var example = "var request = HanlinTranslationRequest(operation: ." + String(describing: operation) + ")\n"

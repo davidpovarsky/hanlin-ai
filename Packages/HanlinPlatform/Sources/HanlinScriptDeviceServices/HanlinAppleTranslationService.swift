@@ -72,7 +72,12 @@ public struct HanlinAppleTranslationService: Sendable {
                 Task { @MainActor in owner.cancel() }
             }
         } catch {
-            if Task.isCancelled { throw CancellationError() }
+            // Preparation may have installed persistent assets before failing.
+            // Preserve the native mutation error unless native cancellation is
+            // itself acknowledged. Pure translation still normalizes cancellation.
+            if Task.isCancelled && (request.operation != .prepareLanguages || error is CancellationError || TranslationError.alreadyCancelled ~= error) {
+                throw CancellationError()
+            }
             throw Self.normalized(error)
         }
     }
@@ -119,11 +124,13 @@ public struct HanlinAppleTranslationService: Sendable {
             await progress?(.init(stage: "preparingLanguages"))
             try Task.checkCancellation()
             try await session.prepareTranslation()
-            try Task.checkCancellation()
+            // Apple's successful return acknowledges preparation. A later
+            // cancellation cannot erase that outcome or undo installed models.
             result.isReady = await session.isReady
-            try Task.checkCancellation()
             await progress?(.init(stage: result.isReady == true ? "languagesReady" : "languagesNotReady"))
-            try Task.checkCancellation()
+            if Task.isCancelled {
+                result.warnings.append("Native language preparation completed before cancellation was observed. Query language-pair availability to reconcile installed assets.")
+            }
             return result
         }
         let inputs: [HanlinAppleTranslationInput]

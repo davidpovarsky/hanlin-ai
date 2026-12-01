@@ -84,7 +84,11 @@ native failure throws. A partial batch can be resumed by explicitly submitting
 missing requestIndex values; it is never blindly retried.
 
 Task cancellation calls TranslationSession.cancel and suppresses further
-completion. The supplied UI session belongs to the one invocation, because
+translation completion. If prepareTranslation has already returned successfully,
+its actual preparation acknowledgment/readiness is retained despite late
+cancellation. A native preparation error remains visible because assets may
+already have changed; it is normalized to cancellation only when Apple itself
+acknowledges cancellation. The supplied UI session belongs to the one invocation, because
 Apple's cancellation affects work in that session and a cancelled session
 cannot be reused. Headless calls own independent sessions. Native batches have
 backpressure through awaited progress handlers. There are no application
