@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "18c5a23c9977e62ddfea857b34a12a2d37755072",
+  "sourceCommit": "2707e4ecf47a5af17dacab906b1e8991e9881f59",
   "snapshotIdentity": "Base commit plus exact current hashes; uncommitted audit sources are listed separately",
-  "uncommittedSourcePaths": [],
+  "uncommittedSourcePaths": [
+    "Scripts/Audit/audit_miniapp_reachability.py"
+  ],
   "status": "IN_PROGRESS_SOURCE_AUDIT",
   "sdkAuthority": "source-inventory.json",
   "sdkSources": [
@@ -1043,7 +1045,7 @@
       "file": "Scripts/Audit/audit_miniapp_reachability.py",
       "line": 2,
       "anchor": "Curated source-backed extension matrix",
-      "sha256": "9434d7c75324053c9d046f380765a7315fd45bcc54ed2502988d850cd9a9cd8d"
+      "sha256": "ac3e456db116dbc9615665968aff68c600622d31f63bd8454edc94a2ff526fee"
     },
     "miniAppsBootstrap": {
       "file": "HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
@@ -1189,6 +1191,24 @@
       "anchor": "public enum HanlinExpoWidgetsIntegration",
       "sha256": "31eb63c6009caea2bf403a1b85ea3c059e86f65494d6150c9a8bb6e6597ac31d"
     },
+    "expoTimelineByName": {
+      "file": "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/HanlinExpoWidgetsIntegration.swift",
+      "line": 237,
+      "anchor": "WidgetCenter.shared.reloadTimelines(ofKind: name)",
+      "sha256": "31eb63c6009caea2bf403a1b85ea3c059e86f65494d6150c9a8bb6e6597ac31d"
+    },
+    "expoTimelineGeneric": {
+      "file": "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/HanlinExpoWidgetsIntegration.swift",
+      "line": 238,
+      "anchor": "        WidgetCenter.shared.reloadTimelines(ofKind: genericWidgetKind)",
+      "sha256": "31eb63c6009caea2bf403a1b85ea3c059e86f65494d6150c9a8bb6e6597ac31d"
+    },
+    "expoGenericConfiguration": {
+      "file": "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinOriginalExpoWidget.swift",
+      "line": 121,
+      "anchor": "AppIntentConfiguration(kind: HanlinExpoWidgetsIntegration.genericWidgetKind,",
+      "sha256": "e103056e846e54c6cde439b5eba5b193b8261ac25b081cbf93ddcc2d0ff7b3b7"
+    },
     "shareSDKFacade": {
       "file": "AI_HLY/Downstream/SDK/HanlinApplicationComponents.swift",
       "line": 179,
@@ -1197,9 +1217,9 @@
     },
     "shareComposer": {
       "file": "AI_HLY/Views/Components/ChatViewBottom.swift",
-      "line": 466,
+      "line": 471,
       "anchor": "ChavrusaShareInboxView(platform: .shared, useInChat:",
-      "sha256": "9e6f73773f6922cf95ae537ac8409ecd008ba80a881ddda553a016ae1e84cbbd"
+      "sha256": "446e70acf9765900d7160f42b17f7e277486704f70e1e5218a55a6211dae18f7"
     },
     "hostControlButtonRegistration": {
       "file": "HanlinScriptingWidgets/HanlinScriptingWidgets.swift",
@@ -1530,6 +1550,9 @@
         "widgetCallback",
         "originalExpoWidget",
         "originalExpoModule",
+        "expoTimelineByName",
+        "expoTimelineGeneric",
+        "expoGenericConfiguration",
         "widgetHostDeclaration",
         "widgetHostCompiler",
         "widgetHostExecutor",
@@ -1543,7 +1566,7 @@
         "nativeActionDispatch",
         "expoActionDispatch"
       ],
-      "stop": "Original renderer callbacks retain their local execution path. An explicit hostAction validates the current widget program and one same-package Expo/NativeScript appIntent action, queues a foreground invocation and wakes the existing Host after enqueue. The real handler may call all five canonical runtimes and retains its actual action value/error. A placed-widget OS tap and runtime result readback require separate executed evidence.",
+      "stop": "Expo reloads both the named timeline and the generic kind registered by the widget configuration. OS delivery to a placed widget requires an observed timeline update. Original renderer callbacks retain their local execution path. An explicit hostAction validates the current widget program and one same-package Expo/NativeScript appIntent action, queues a foreground invocation and wakes the existing Host after enqueue. The real handler may call all five canonical runtimes and retains its actual action value/error. A placed-widget OS tap and runtime result readback require separate executed evidence.",
       "owner": "INT-02/INT-03"
     },
     "notification": {
@@ -5144,7 +5167,10 @@
         "widgetCallback",
         "originalExpoWidget",
         "originalExpoModule",
-        "originalExpoRegistry"
+        "originalExpoRegistry",
+        "expoTimelineByName",
+        "expoTimelineGeneric",
+        "expoGenericConfiguration"
       ],
       "sourceSupport": "Original engine widget rendering and actions exist, including the original Expo Widgets module, registration picker, timeline and configuration integration. This is separate from a canonical Host-runtime bridge.",
       "status": "source-wired",
