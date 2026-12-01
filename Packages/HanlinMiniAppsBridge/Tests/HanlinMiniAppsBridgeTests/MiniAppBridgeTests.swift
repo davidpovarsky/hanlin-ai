@@ -129,7 +129,8 @@ private func invocation(id: UUID = UUID(), text: String = "שלום 🙂") -> Mi
     let launch = try sender.enqueue(original)
     let producer = try MiniAppBridgeStore(containerURL: root)
     let requestID = try #require(MiniAppBridgeStore.requestID(from: launch))
-    let request = try #require(producer.request(id: requestID))
+    let storedRequest = try producer.request(id: requestID)
+    let request = try #require(storedRequest)
     let cancelled = MiniAppResult(requestID: requestID, status: .cancelled, operation: .replaceDocument)
     try producer.complete(cancelled)
 
