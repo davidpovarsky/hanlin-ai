@@ -436,12 +436,9 @@ private struct SkillCenterSkillRow: View {
         }
         .padding(.vertical, 2)
         .task(id: loadID) {
+            guard !Task.isCancelled else { return }
             operation?.cancel()
             await refreshCompatibility()
-        }
-        .onChange(of: isEnabled) { _, _ in
-            operation?.cancel()
-            compatibility.invalidate()
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { localRefreshID = UUID() }
