@@ -16,6 +16,7 @@ from types import SimpleNamespace
 import execution
 import gate
 import run_app
+from _owned_process_test_fixture import OwnedGroupModel, SIGNED_UID_PROCESS_TABLE
 
 
 class ProductionConfigurationTests(unittest.TestCase):
@@ -177,6 +178,101 @@ class OwnedExecutionTests(unittest.TestCase):
                             "Owned child remained alive after the original command deadline")
 
 
+    def test_exited_leader_still_requires_descendant_kill_and_original_graces(self):
+        for first, grace in ((signal.SIGTERM, 10), (signal.SIGINT, 30)):
+            with self.subTest(first=int(first)):
+                model = OwnedGroupModel()
+                with model.installed():
+                    result = execution.finish_owned(model.process, first, grace)
+                self.assertEqual(model.signals, [first, signal.SIGKILL])
+                self.assertEqual(model.clock, grace)
+                self.assertEqual(result["exit_code"], 0)
+                self.assertTrue(result["forced_kill"])
+                self.assertTrue(result["owned_process_group_empty"])
+                self.assertEqual(result["owned_group_status"], "CONFIRMED_EMPTY")
+
+    def test_logged_success_cannot_leave_descendants(self):
+        model = OwnedGroupModel()
+        with tempfile.TemporaryDirectory() as temp, model.installed():
+            log = Path(temp) / "synthetic.log"
+            code = execution.logged(["synthetic-control"], log)
+            record = json.loads(log.with_suffix(".log.process.json").read_text())
+        self.assertEqual(code, 0)
+        self.assertEqual(model.signals, [signal.SIGTERM, signal.SIGKILL])
+        self.assertTrue(record["termination"]["owned_process_group_empty"])
+        self.assertTrue(model.popen.call_args.kwargs["start_new_session"])
+
+    def test_captured_success_keeps_original_output_and_closes_descendants(self):
+        model = OwnedGroupModel()
+        with model.installed():
+            result, record = execution.captured(["synthetic-control"])
+        self.assertEqual((result.returncode, result.stdout, result.stderr),
+                         (0, "retained diagnostic\n", "retained stderr\n"))
+        self.assertEqual(model.signals, [signal.SIGTERM, signal.SIGKILL])
+        self.assertTrue(record["termination"]["owned_process_group_empty"])
+
+    def test_original_timeout_signal_status_partial_output_and_receipts_are_retained(self):
+        for route in ("logged", "captured"):
+            with self.subTest(route=route), tempfile.TemporaryDirectory() as temp:
+                model = OwnedGroupModel(timeout=True)
+                folder = Path(temp)
+                with model.installed():
+                    if route == "logged":
+                        log = folder / "synthetic.log"
+                        code = execution.logged(["synthetic-control"], log)
+                        record = json.loads(log.with_suffix(".log.process.json").read_text())
+                        self.assertEqual(code, 124)
+                        self.assertIn("no successful execution is inferred", log.read_text())
+                    elif route == "captured":
+                        result, record = execution.captured(["synthetic-control"])
+                        self.assertEqual(result.returncode, 124)
+                        self.assertIn("retained diagnostic", result.stdout)
+                self.assertEqual(model.signals[0], signal.SIGKILL)
+                self.assertTrue(record["timed_out"])
+                self.assertTrue(record["termination"]["owned_process_group_empty"])
+
+    def test_interruptions_keep_original_signal_and_exception_and_close_the_group(self):
+        for route, first in (("logged", signal.SIGTERM), ("captured", signal.SIGKILL)):
+            with self.subTest(route=route), tempfile.TemporaryDirectory() as temp:
+                model = OwnedGroupModel(interrupted=True)
+                with model.installed(), self.assertRaises(KeyboardInterrupt):
+                    if route == "logged":
+                        execution.logged(["synthetic-control"], Path(temp) / "synthetic.log")
+                    elif route == "captured":
+                        execution.captured(["synthetic-control"])
+                self.assertEqual(model.signals[0], first)
+                self.assertFalse(model.present)
+
+    def test_synthetic_signed_uid_observation_is_accepted_without_live_read(self):
+        model = OwnedGroupModel(denied=True, table=SIGNED_UID_PROCESS_TABLE)
+        with model.installed():
+            result = execution.finish_owned(model.process)
+        self.assertTrue(result["owned_process_group_empty"])
+        self.assertFalse(result["signal_sent"])
+        self.assertEqual(result["terminal_observation"]["observedProcessCount"], 5)
+        self.assertEqual(result["terminal_observation"]["matchingProcesses"], [])
+        self.assertLessEqual(model.ps.call_args.kwargs["timeout"], 2)
+
+    def test_unresolved_observation_blocks_all_command_returns_and_preserves_receipts(self):
+        for route in ("logged", "captured"):
+            with self.subTest(route=route), tempfile.TemporaryDirectory() as temp:
+                model = OwnedGroupModel(denied=True, table="incomplete process observation\n")
+                folder = Path(temp)
+                with model.installed(), self.assertRaises(RuntimeError) as caught:
+                    if route == "logged":
+                        execution.logged(["synthetic-control"], folder / "synthetic.log")
+                    elif route == "captured":
+                        execution.captured(["synthetic-control"])
+                failure = caught.exception.termination
+                self.assertFalse(failure["owned_process_group_empty"])
+                self.assertEqual(failure["owned_group_status"], "UNRESOLVED")
+                if route == "logged":
+                    path = folder / "synthetic.log.process.json"
+                    record = json.loads(path.read_text())
+                    self.assertEqual(record["termination"], failure)
+                    self.assertIn("finished_utc", record)
+
+
 class RecordingBoundaryTests(unittest.TestCase):
     def test_missing_or_invalid_recording_is_not_capture_proof(self):
         for data in (None, b"not an actual mp4"):
@@ -201,6 +297,50 @@ class RecordingBoundaryTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 record.start()
             self.assertEqual(record.output.read_bytes(), original)
+
+
+    def test_recording_start_failure_drains_group_and_preserves_original_readiness_failure(self):
+        model = OwnedGroupModel()
+        with tempfile.TemporaryDirectory() as temp, model.installed():
+            recording = execution.Recording("synthetic-device-no-simulator", Path(temp))
+            with self.assertRaisesRegex(RuntimeError, "exited before readiness"):
+                recording.start()
+            record = json.loads(recording.receipt.read_text())
+            self.assertTrue(recording.stream.closed)
+        self.assertEqual(model.signals, [signal.SIGINT, signal.SIGKILL])
+        self.assertEqual(model.clock, 30)
+        self.assertEqual(record["status"], "FAILED_TO_START")
+        self.assertTrue(record["termination"]["owned_process_group_empty"])
+
+    def test_recording_finish_rejects_forced_descendant_kill_even_after_leader_success(self):
+        model = OwnedGroupModel()
+        with tempfile.TemporaryDirectory() as temp, model.installed():
+            recording = execution.Recording("synthetic-device-no-simulator", Path(temp))
+            recording.process = model.process
+            recording.stream = recording.log.open("wb")
+            recording.output.write_bytes(b"\x00\x00\x00\x18ftypSYNTHETIC-NOT-VIDEO")
+            with self.assertRaisesRegex(RuntimeError, "missing, incomplete or failed"):
+                recording.finish()
+            record = json.loads(recording.receipt.read_text())
+            self.assertTrue(recording.stream.closed)
+        self.assertEqual(model.signals, [signal.SIGINT, signal.SIGKILL])
+        self.assertEqual(model.clock, 30)
+        self.assertEqual(record["status"], "FAILED_RECORDING")
+        self.assertEqual(record["visual_review"], "NOT_REVIEWED")
+        self.assertTrue(record["termination"]["forced_kill"])
+
+    def test_recording_unresolved_cleanup_retains_failure_receipt_and_closes_stream(self):
+        model = OwnedGroupModel(denied=True, table="incomplete process observation\n")
+        with tempfile.TemporaryDirectory() as temp, model.installed():
+            recording = execution.Recording("synthetic-device-no-simulator", Path(temp))
+            recording.process = model.process
+            recording.stream = recording.log.open("wb")
+            with self.assertRaises(RuntimeError):
+                recording.finish()
+            record = json.loads(recording.receipt.read_text())
+            self.assertTrue(recording.stream.closed)
+        self.assertEqual(record["status"], "FAILED_RECORDING")
+        self.assertFalse(record["termination"]["owned_process_group_empty"])
 
 
 if __name__ == "__main__":
