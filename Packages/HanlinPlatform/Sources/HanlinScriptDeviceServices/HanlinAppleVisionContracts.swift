@@ -3,6 +3,8 @@ import Foundation
 public enum HanlinVisionOperation: String, Codable, CaseIterable, Sendable {
     case supportedLanguages = "supported_languages"
     case recognizeText = "recognize_text"
+    case recognizeDocument = "recognize_document"
+    case documentCapabilities = "document_capabilities"
     case supportedSymbologies = "supported_symbologies"
     case barcodes, rectangles
     case classifyImage = "classify_image"
@@ -19,14 +21,18 @@ public enum HanlinVisionOperation: String, Codable, CaseIterable, Sendable {
     case featurePrint = "feature_print"
     case compareImages = "compare_images"
 
-    var requiresImage: Bool { self != .supportedLanguages && self != .supportedSymbologies }
+    var requiresImage: Bool { self != .supportedLanguages && self != .supportedSymbologies && self != .documentCapabilities }
 
     var requestKeys: Set<String> {
         let image: Set<String> = ["operation", "imageBase64", "orientation", "maximumImageDimension", "region", "revision"]
         let observations = image.union(["minimumConfidence", "limit"])
         switch self {
         case .supportedLanguages: return ["operation", "recognitionLevel", "revision"]
-        case .supportedSymbologies: return ["operation", "revision"]
+        case .supportedSymbologies, .documentCapabilities: return ["operation", "revision"]
+        case .recognizeDocument:
+            return observations.union(["recognitionLanguages", "automaticallyDetectsLanguage",
+                                       "usesLanguageCorrection", "customWords", "minimumTextHeight", "topCandidates",
+                                       "symbologies", "coalesceCompositeSymbologies"])
         case .recognizeText:
             return observations.union(["recognitionLevel", "recognitionLanguages", "automaticallyDetectsLanguage",
                                        "usesLanguageCorrection", "customWords", "minimumTextHeight", "topCandidates"])
@@ -298,5 +304,7 @@ public struct HanlinVisionOperationResult: Codable, Sendable {
     public var instanceIDs: [Int]?
     public var featurePrint: HanlinAppleVisionFeaturePrint?
     public var distance: Double?
+    /// Present only for document recognition. Nil preserves older result decoding.
+    public var documents: [HanlinAppleVisionDocument]?
     public var warnings: [String] = []
 }

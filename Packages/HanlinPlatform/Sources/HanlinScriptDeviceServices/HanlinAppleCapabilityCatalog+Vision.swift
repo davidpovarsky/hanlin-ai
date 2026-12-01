@@ -5,7 +5,7 @@ extension HanlinAppleCapabilityCatalog {
         let normalized: [String: Any] = ["type": "number", "minimum": 0, "maximum": 1]
         let nonempty: [String: Any] = ["type": "string", "minLength": 1]
         let strings: [String: Any] = ["type": "array", "items": string]
-        let definitions: [String: Any] = [
+        var definitions: [String: Any] = [
             "HanlinAppleVisionRect": object(["x": number, "y": number, "width": number, "height": number],
                                            required: ["x", "y", "width", "height"]),
             "HanlinAppleVisionPoint": object(["x": number, "y": number, "confidence": number], required: ["x", "y"]),
@@ -35,6 +35,7 @@ extension HanlinAppleCapabilityCatalog {
                 "revision": integer, "elementType": string, "elementCount": integer, "dataBase64": string
             ], required: ["revision", "elementType", "elementCount", "dataBase64"])
         ]
+        definitions.merge(visionDocumentDefinitions) { original, _ in original }
         var response = object([
             "operation": string, "image": ["$ref": "#/$defs/HanlinAppleVisionImageInfo"],
             "requestRevision": integer, "supportedLanguages": strings, "effectiveLanguages": strings,
@@ -44,6 +45,7 @@ extension HanlinAppleCapabilityCatalog {
             "outputImages": ["type": "array", "items": ["$ref": "#/$defs/HanlinAppleVisionImageResult"]],
             "instanceIDs": ["type": "array", "items": integer],
             "featurePrint": ["$ref": "#/$defs/HanlinAppleVisionFeaturePrint"], "distance": number,
+            "documents": ["type": "array", "items": ["$ref": "#/$defs/HanlinAppleVisionDocument"]],
             "warnings": strings
         ], required: ["operation", "observations", "outputImages", "warnings"])
         response["$defs"] = definitions
@@ -87,6 +89,8 @@ extension HanlinAppleCapabilityCatalog {
         let specs: [(HanlinVisionOperation, String, String)] = [
             (.supportedLanguages, "Discover native OCR languages for the selected level/revision", "גילוי שפות OCR הזמינות במערכת"),
             (.recognizeText, "Recognize text with language, confidence and geometry", "זיהוי טקסט עם שפה, ביטחון ומיקום"),
+            (.documentCapabilities, "Discover native document languages and Swift Vision barcode identifiers", "גילוי שפות וסוגי ברקודים לניתוח מסמכים"),
+            (.recognizeDocument, "Read native document structure, tables, cells, paragraphs and lists", "קריאת מבנה מסמך, טבלאות, תאים, פסקאות ורשימות"),
             (.supportedSymbologies, "Discover native barcode symbologies", "גילוי סוגי ברקודים נתמכים"),
             (.barcodes, "Detect and decode barcodes and QR payloads", "זיהוי ופענוח ברקודים וקודי QR"),
             (.rectangles, "Detect document and object rectangles", "זיהוי מלבני מסמכים ועצמים"),
@@ -120,11 +124,18 @@ extension HanlinAppleCapabilityCatalog {
                     "OCR confidence is the top recognized text candidate's score. Other observation and joint scores remain the native model's estimates.",
                     "Only actual native supported languages, barcode symbologies and request revisions are accepted. A base-language alias resolves to an available identifier; unsupported explicit locales fail.",
                     "No default image-size or result-count ceiling is imposed; callers can choose downsampling and output limits. Large images and model execution remain subject to real device resources.",
-                    "Cancellation invokes VNRequest.cancel and suppresses stale results. A file provider may finish its coordinated read before cancellation is observed.",
+                    operation == .recognizeDocument || operation == .documentCapabilities
+                        ? "Cancellation cancels the joined native Swift request task and suppresses stale results. A file provider may finish its coordinated read before cancellation is observed."
+                        : "Cancellation invokes VNRequest.cancel and suppresses stale results. A file provider may finish its coordinated read before cancellation is observed.",
                     "Input file URLs must already be authorized by the host. Security-scoped access and a coordinated immutable data snapshot are used; no network URL is fetched.",
                     "Face/pose outputs do not identify a person. Classifier labels are native technical identifiers; similarity distance is not an identity or verification decision.",
                     "PNG mask/cutout outputs preserve the source. The host stores/shares them through its existing artifact service; no source-app deep link is fabricated."
                 ])
+            if operation == .recognizeDocument || operation == .documentCapabilities {
+                record.sourcePath = "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleVisionService+Documents.swift"
+                record.limitations.append("Document analysis uses the public Swift RecognizeDocumentsRequest on iOS/macOS26 or later. Discover its own language and barcode identifiers with vision.document_capabilities; these are distinct from the Objective-C barcode identifiers. Native table ranges are zero-based and inclusive. Nested content and reading order come directly from Vision; no layout is inferred from OCR boxes.")
+                record.limitations.append("Document requests use native async task cancellation; their joined worker suppresses stale results. Confidence/limit filter whole document observations, preserving the complete selected hierarchy. No data-detector match is treated as an instruction or automatically opened.")
+            }
             if operation == .barcodes {
                 record.limitations.append("Without a caller-selected revision, Vision barcode detection retries earlier installed revisions after an empty/failed native result. Every explicit symbology must be supported by the retry; an explicit revision is never changed. Results and warnings identify the actual native revision, including known model differences on simulators.")
             }
@@ -143,6 +154,21 @@ extension HanlinAppleCapabilityCatalog {
                 "https://developer.apple.com/documentation/vision/vnrecognizetextrequest",
                 "https://developer.apple.com/documentation/vision/vngenerateforegroundinstancemaskrequest"
             ]
+            if operation == .recognizeDocument || operation == .documentCapabilities {
+                record.documentationURLs = [
+                    "https://developer.apple.com/documentation/vision/recognizedocumentsrequest",
+                    "https://developer.apple.com/documentation/vision/documentobservation",
+                    "https://developer.apple.com/videos/play/wwdc2025/272/"
+                ]
+                record.examples.append(.init(consumer: "swift", language: "swift", code:
+                    """
+                    var request = HanlinVisionOperationRequest(operation: .recognizeDocument)
+                    request.recognitionLanguages = ["en-US"]
+                    let result = try await HanlinAppleVisionService().execute(request, input: .data(imageData))
+                    let tables = result.documents?.first?.content.tables
+                    """,
+                    verification: "sourceReviewed; nativeExecutionNOT_RUN"))
+            }
             if operation == .recognizeText {
                 record.examples = [.init(consumer: "swift", language: "swift", code:
                     "var request = HanlinVisionOperationRequest(operation: .recognizeText)\nrequest.recognitionLanguages = [\"he-IL\", \"en-US\"]\nrequest.usesLanguageCorrection = false\nlet result = try await HanlinAppleVisionService().execute(request, input: .data(imageData))",
