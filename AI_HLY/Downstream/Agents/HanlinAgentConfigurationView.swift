@@ -43,6 +43,7 @@ struct HanlinAgentConfigurationView: View {
         Form {
             Section {
                 TextField(text("Summary"), text: $profile.summary, axis: .vertical)
+                HanlinAgentLineListField(title: HanlinTeamText.value("roles"), values: $profile.roles)
                 Button { choosingIcon = true } label: {
                     Label(text("Choose icon"), systemImage: profile.icon.isEmpty ? "person.crop.circle" : profile.icon)
                 }
@@ -66,6 +67,13 @@ struct HanlinAgentConfigurationView: View {
             childSection
             Section {
                 NavigationLink {
+                    HanlinAgentTeamLibraryView(profile: $profile, capabilities: capabilities, models: models)
+                } label: {
+                    LabeledContent(HanlinTeamText.value("library"), value: profile.teams.count.formatted())
+                }
+            } footer: { Text(HanlinTeamText.value("savedWithAgent")) }
+            Section {
+                NavigationLink {
                     HanlinAgentWorkflowLibraryView(workflows: $profile.workflows,
                         capabilities: capabilities, agents: templates)
                 } label: {
@@ -76,6 +84,11 @@ struct HanlinAgentConfigurationView: View {
             }
             if let existingModel {
                 Section {
+                    NavigationLink {
+                        HanlinAgentTeamRunsView(profileID: existingModel.id)
+                    } label: {
+                        Label(HanlinTeamText.value("runs"), systemImage: "person.3.sequence")
+                    }
                     NavigationLink {
                         HanlinAgentWorkflowRunsView(profileID: existingModel.id)
                     } label: {
