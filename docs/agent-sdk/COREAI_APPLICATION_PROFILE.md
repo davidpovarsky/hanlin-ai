@@ -132,3 +132,34 @@ cancellation, tool behavior, UI behavior, physical-device operation or release
 acceptance. The preparer's existing four cache suites remain those original
 suites. CoreAI component and original-app runtime cases require separate native
 queue admission and their actual original tests.
+
+## Canonical standalone dependency lock — 2026-12-01
+
+The optional Packages/HanlinCoreAI/Package.resolved is the exact 16-pin output
+of the original Xcode resolver, SHA256
+466113493d4f055c20236309c83b8d674465c3a3cd983c182cf0444a9fab689e.
+It is the first committed lock for this standalone optional package. The
+existing HanlinAgentSDK, HanlinPlatform and default application locks are unchanged.
+This file is not a resolved lock for the separate flattened optional application
+profile; that combined application graph still requires its own actual resolution
+and source-bound qualification.
+
+The canonical review retains Apple's CoreAILM revision
+d18e4ac0cd0f98ae086ad6d7294da8e14c7f235f, the original swift-ai-sdk revision,
+Transformers 1.4.0, Jinja 2.5.2 and XGrammar 0.2.2. ZIPFoundation 0.9.21 is within the
+existing Platform up-to-next-minor-from-0.9.19 constraint and is explicitly selected
+only in this optional graph. Selected EventSource 1.6.1, argument-parser 1.8.2,
+ASN1 1.7.6, Atomics 1.3.1, Collections 1.7.7, Crypto 4.5.2 and HuggingFace 1.0.1
+differ from the upstream development lock; no previous pass is attributed to
+those changed inputs. The actual pinned OpenTelemetry 2.6.0 manifest requires
+Atomics from 1.3.1, so blindly restoring the upstream 1.3.0 selection is invalid.
+The installed Swift 6.4 compiler selects the Transformers Swift 6.1 manifest,
+whose exact yyjson requirement is 0.13.0 rather than the legacy manifest's 0.12.0.
+
+All 16 actual prepared checkout revisions and manifest variants were inspected.
+Dependency resolution and scheme discovery are preparation evidence, not native
+runtime acceptance. The original 11-case standalone gate still requires actual
+compilation, all 10 boundary cases, and licensed real-model streaming,
+cancellation and resume with the original limits. Keep the exact source SHA,
+this lock, model file hashes, native result IDs and measured resource evidence
+together; a skipped real-model case cannot qualify the runtime.
