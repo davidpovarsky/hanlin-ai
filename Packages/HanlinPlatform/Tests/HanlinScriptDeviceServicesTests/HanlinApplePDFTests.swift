@@ -163,8 +163,10 @@ struct HanlinApplePDFTests {
         var split = HanlinPDFOperationRequest(operation: .split); split.pageGroups = [[2], [1, 2]]
         let pieces = try await service.execute(split, inputs: [.data(bookmarkedData)])
         #expect(pieces.artifacts.map(\.pageCount) == [1, 2])
-        let first = try #require(Data(base64Encoded: try #require(pieces.artifacts.first).dataBase64))
-        let second = try #require(Data(base64Encoded: try #require(pieces.artifacts.last).dataBase64))
+        let firstArtifact = try #require(pieces.artifacts.first)
+        let secondArtifact = try #require(pieces.artifacts.last)
+        let first = try #require(Data(base64Encoded: firstArtifact.dataBase64))
+        let second = try #require(Data(base64Encoded: secondArtifact.dataBase64))
         let merged = try await service.execute(.init(operation: .merge), inputs: [.data(first), .data(second)])
         let document = try #require(PDFDocument(data: Self.pdfData(merged)))
         #expect(document.pageCount == 3)
