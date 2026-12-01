@@ -124,6 +124,7 @@ public struct HanlinAgentProfile: Codable, Hashable, Sendable, Identifiable {
     public var runtime: HanlinAgentRuntimeConfiguration
     public var toolExports: [HanlinAgentToolExport]
     public var workflows: [HanlinAgentWorkflowDefinition]
+    public var triggers: [HanlinAgentTriggerDefinition]
 
     public init(id: UUID = UUID(), revision: Int = 1, name: String, icon: String = "",
                 summary: String = "", instructions: String = "", model: HanlinModelReference,
@@ -133,7 +134,7 @@ public struct HanlinAgentProfile: Codable, Hashable, Sendable, Identifiable {
                 presentationProfileID: String? = nil, presentationProfileVersion: Int? = nil,
                 home: HanlinAgentHomeConfiguration = .init(), children: [HanlinAgentChildReference] = [],
                 runtime: HanlinAgentRuntimeConfiguration = .init(), toolExports: [HanlinAgentToolExport] = [],
-                workflows: [HanlinAgentWorkflowDefinition] = []) {
+                workflows: [HanlinAgentWorkflowDefinition] = [], triggers: [HanlinAgentTriggerDefinition] = []) {
         self.schemaVersion = Self.currentSchemaVersion; self.id = id; self.revision = revision
         self.name = name; self.icon = icon; self.summary = summary; self.instructions = instructions
         self.model = model; self.tools = tools; self.defaultToolExposure = defaultToolExposure
@@ -141,7 +142,7 @@ public struct HanlinAgentProfile: Codable, Hashable, Sendable, Identifiable {
         self.memoryScope = memoryScope; self.suggestedStarters = suggestedStarters
         self.presentationProfileID = presentationProfileID; self.presentationProfileVersion = presentationProfileVersion
         self.home = home; self.children = children; self.runtime = runtime; self.toolExports = toolExports
-        self.workflows = workflows
+        self.workflows = workflows; self.triggers = triggers
     }
 
     public func validate() throws {
@@ -189,6 +190,17 @@ public struct HanlinAgentProfile: Codable, Hashable, Sendable, Identifiable {
         }
         if let schema = runtime.responseSchema { try Self.validateSchemaRoot(schema) }
         try HanlinAgentWorkflowDefinition.validateLibrary(workflows)
+        guard Set(triggers.map(\.id)).count == triggers.count else { throw HanlinAgentProfileError.invalid("Trigger identifiers must be unique.") }
+        for trigger in triggers {
+            try trigger.validate()
+            if trigger.target == .workflow, trigger.agentID == nil || trigger.agentID == id,
+               trigger.agentRevision == nil || trigger.agentRevision == revision {
+                guard workflows.contains(where: { workflow in workflow.id == trigger.workflowID
+                    && (trigger.workflowRevision.map { $0 == workflow.revision } ?? true) }) else {
+                    throw HanlinAgentProfileError.invalid("A trigger references an unavailable workflow.")
+                }
+            }
+        }
     }
 
     private static func validateSchemaRoot(_ schema: HanlinJSONValue) throws {
@@ -214,6 +226,11 @@ public struct HanlinAgentProfile: Codable, Hashable, Sendable, Identifiable {
     public func duplicated(id: UUID = UUID(), name: String? = nil) -> Self {
         var copy = self
         copy.id = id; copy.revision = 1
+        copy.triggers = triggers.map { original in
+            var trigger = original.duplicated()
+            if trigger.agentID == self.id { trigger.agentID = id; trigger.agentRevision = nil }
+            return trigger
+        }
         if let name { copy.name = name }
         return copy
     }
@@ -239,7 +256,7 @@ public struct HanlinAgentProfile: Codable, Hashable, Sendable, Identifiable {
     private enum CodingKeys: String, CodingKey {
         case schemaVersion, id, revision, name, icon, summary, instructions, model, tools, defaultToolExposure
         case freeAPIAccess, appleOperationIDs, knowledgeReferences, memoryScope, suggestedStarters
-        case presentationProfileID, presentationProfileVersion, home, children, runtime, toolExports, workflows
+        case presentationProfileID, presentationProfileVersion, home, children, runtime, toolExports, workflows, triggers
     }
 
     public init(from decoder: Decoder) throws {
@@ -266,6 +283,7 @@ public struct HanlinAgentProfile: Codable, Hashable, Sendable, Identifiable {
         runtime = try c.decodeIfPresent(HanlinAgentRuntimeConfiguration.self, forKey: .runtime) ?? .init()
         toolExports = try c.decodeIfPresent([HanlinAgentToolExport].self, forKey: .toolExports) ?? []
         workflows = try c.decodeIfPresent([HanlinAgentWorkflowDefinition].self, forKey: .workflows) ?? []
+        triggers = try c.decodeIfPresent([HanlinAgentTriggerDefinition].self, forKey: .triggers) ?? []
     }
 }
 
