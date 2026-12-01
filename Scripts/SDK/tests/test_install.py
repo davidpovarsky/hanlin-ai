@@ -203,6 +203,37 @@ class SDKInstallTests(unittest.TestCase):
         self.assertIn(str(self.repository / ".git/objects"), alternates.read_text())
 
 
+    def test_sparse_bootstrap_loads_original_project_graph_dependencies(self):
+        canonical_root = SCRIPT.parents[2]
+        graph_inputs = (
+            "Scripts/CI/IntegrationValidation/project_graph.py",
+            "Scripts/ProductSplit/extension_inventory.py",
+        )
+        for relative in graph_inputs:
+            destination = self.repository / relative
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_bytes((canonical_root / relative).read_bytes())
+        generator = self.repository / "Scripts/SDK/generate_manifest.py"
+        root_statement = "root=Path(__file__).resolve().parents[2]"
+        generator.write_text(GENERATOR.replace(
+            root_statement,
+            root_statement + "\nimport sys\n"
+            'sys.path.insert(0, str(root/"Scripts/CI/IntegrationValidation"))\n'
+            "from project_graph import parse_project\n"
+            'assert parse_project("{ name = CanonicalCore; }")["name"] == "CanonicalCore"'))
+        self.git("add", ".")
+        self.git("commit", "-m", "Exercise original project graph during sparse bootstrap")
+        self.revision = self.git("rev-parse", "HEAD")
+        self.lock_products(["HanlinAgentCore"])
+
+        receipt = self.install()
+        sdk = self.host / "Vendor/HanlinSDK"
+        self.assertEqual(receipt["state"], "installed")
+        for relative in graph_inputs:
+            self.assertEqual((sdk / relative).read_bytes(),
+                             (canonical_root / relative).read_bytes())
+        self.assertEqual(installer.check(self.host, self.lock, "Vendor/HanlinSDK")["state"], "installed")
+
     def test_sparse_bootstrap_never_materializes_unselected_application_payload(self):
         payload = self.repository / "AI_HLY/Unselected/large-runtime.dat"
         payload.parent.mkdir(parents=True)
