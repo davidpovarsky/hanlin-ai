@@ -62,7 +62,13 @@ struct ChatSavedExcerptsView: View {
     private func savedDetail(_ excerpt: ChatSavedExcerpt) -> some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                ChatMarkdownView(text: excerpt.quote)
+                if excerpt.isWholeMessage {
+                    ChatMarkdownView(text: excerpt.quote, allowsRemoteImages: false)
+                } else {
+                    Text(excerpt.quote)
+                        .textSelection(.enabled)
+                        .accessibilityIdentifier("hanlin-saved-excerpt-detail-text")
+                }
                 if let destination = ChatSourceDestination(excerpt: excerpt),
                    let chat = chats.first(where: { $0.id == destination.chatRecordID }),
                    let message = chat.messages?.first(where: { $0.id == destination.messageID }),

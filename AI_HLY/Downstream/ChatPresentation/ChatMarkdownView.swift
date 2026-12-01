@@ -20,6 +20,7 @@ struct ChatMarkdownView: View {
     var documentSelectionMode = false
     var onSelectionChanged: (@MainActor (ChatTextQuote) -> Void)?
     var selectAllRequest: Binding<Bool>?
+    var allowsRemoteImages = true
     @Environment(\.hanlinMessageCitations) private var citations
     @Environment(\.chatExcerptSource) private var source
     @Environment(\.chatSourceDestination) private var destination
@@ -101,7 +102,7 @@ struct ChatMarkdownView: View {
 
     private var highlight: MarkdownSelectionHighlight? {
         guard let destination, highlightedRequestID == destination.id, destination.messageID == source?.messageID,
-              destination.sourceDigest == ChatSavedExcerpt.digest(messageText ?? text),
+              destination.permitsStoredSelection(in: messageText ?? text),
               let selection = destination.selection, let storedBlockID = selection.sourceBlockID else { return nil }
         let blockID: String
         let messagePrefix = "hanlin-message:"
@@ -149,6 +150,7 @@ struct ChatMarkdownView: View {
     }
 
     private var imageConfig: ImageConfig {
+        guard allowsRemoteImages else { return .disabled }
         #if HANLIN_A2UI_POC
         return ImageConfig(enabled: true,
             allowedImageTypes: [.remote(allowedDomains: [])], fullscreenViewerEnabled: true)

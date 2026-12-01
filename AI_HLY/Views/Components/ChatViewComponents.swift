@@ -64,7 +64,7 @@ struct ChatBubbleView: View {
     @Environment(\.hanlinA2UIAppPresentation) private var a2uiAppPresentation
     #endif
     @State private var isPersonallySaved = false
-    @State private var handledDocumentSelectionID: UUID?
+    @State private var handledSavedSourceID: UUID?
     let temporaryRecord: Bool
     let id: UUID
     let text: String               // 回复内容
@@ -267,9 +267,16 @@ struct ChatBubbleView: View {
         containerWidth > 0 ? containerWidth : UIScreen.main.bounds.width
     }
     
+    private var savedSourceSurface: ChatSourceDestination.Surface? {
+        guard let destination = selectionSourceDestination, destination.messageID == id else { return nil }
+        let translation = saveTranlatedText?.trimmingCharacters(in: .whitespacesAndNewlines) ?? translatedText
+        return destination.matchingSurface(original: text, translation: translation)
+    }
+
     var body: some View {
         VStack(alignment: messageAlignment) {
             contentView()
+                .environment(\.chatSourceDestination, savedSourceSurface == .original ? selectionSourceDestination : nil)
         }
         .frame(maxWidth: .infinity, alignment: role == "information" ? .center : (role == "user" ? .trailing : .leading))
         .onGeometryChange(for: CGFloat.self) { proxy in
@@ -293,12 +300,14 @@ struct ChatBubbleView: View {
         .sheet(isPresented: $isTextSelectionSheetPresented) {
             TextSelectionView(text: text,
                 savePersonal: { savePersonalExcerpt($0.text, selection: $0) })
+                .environment(\.chatSourceDestination, savedSourceSurface == .original ? selectionSourceDestination : nil)
                 .environment(\.hanlinMessageCitations, HanlinMessageCitations(messageID: id,
                     evidence: agentRun?.evidenceItems ?? [], transcript: agentRun?.transcriptItems ?? [], resources: resources ?? []))
         }
         .sheet(isPresented: $translatedTextSelectionSheetPresented) {
             TextSelectionView(text: translatedText,
                 savePersonal: { savePersonalExcerpt($0.text, markdown: translatedText, selection: $0) })
+                .environment(\.chatSourceDestination, savedSourceSurface == .translation ? selectionSourceDestination : nil)
         }
         .sheet(isPresented: $isKnowledgeWritingSheetPresented) {
             if let record = recordToWrite {
@@ -321,19 +330,16 @@ struct ChatBubbleView: View {
             translated = !translatedText.isEmpty
         }
         .onChange(of: selectionSourceDestination?.id, initial: true) { _, requestID in
-            guard let destination = selectionSourceDestination, destination.id != handledDocumentSelectionID,
-                  destination.messageID == id,
-                  destination.selection?.sourceBlockID?.hasPrefix("hanlin-message:") == true else { return }
-            if destination.sourceDigest == ChatSavedExcerpt.digest(text) {
-                handledDocumentSelectionID = requestID
-                isTextSelectionSheetPresented = true
-            } else {
-                let translation = saveTranlatedText?.trimmingCharacters(in: .whitespacesAndNewlines) ?? translatedText
-                if !translation.isEmpty, destination.sourceDigest == ChatSavedExcerpt.digest(translation) {
-                    handledDocumentSelectionID = requestID
-                    isTranslateExpanded = true
-                    translatedTextSelectionSheetPresented = true
-                }
+            guard let destination = selectionSourceDestination, destination.id != handledSavedSourceID,
+                  let surface = savedSourceSurface else { return }
+            handledSavedSourceID = requestID
+            let opensWholeDocument = destination.selection?.sourceBlockID?.hasPrefix("hanlin-message:") == true
+            switch surface {
+            case .original:
+                if opensWholeDocument { isTextSelectionSheetPresented = true }
+            case .translation:
+                isTranslateExpanded = true
+                if opensWholeDocument { translatedTextSelectionSheetPresented = true }
             }
         }
         .tint(temporaryRecord ? .primary : nil)
@@ -1915,6 +1921,7 @@ struct ChatBubbleView: View {
                     ChatMarkdownView(text: translatedText,
                         savePersonal: { savePersonalExcerpt($0.text, markdown: translatedText, selection: $0) },
                         saveKnowledge: { createAndSaveKnowledgeRecord(with: $0) })
+                    .environment(\.chatSourceDestination, savedSourceSurface == .translation ? selectionSourceDestination : nil)
                     .environment(\.chatMessageLongPressPreview, { source, point in
                         presentTranslatedMessagePreview(from: source, at: point)
                     })

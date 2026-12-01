@@ -1054,7 +1054,8 @@ final class AgentRuntimeConversationUITests: XCTestCase {
 
     func testNativePartialSelectionSaveAndOriginalLongPressPreview() throws {
         continueAfterFailure = false
-        let app = launchAcceptanceApp()
+        let app = launchAcceptanceApp(isolatedStore: true)
+        defer { app.terminate() }
         openChat(in: app)
         sendPrompt("PROMPT_CHAT_PRESENTATION", in: app)
         let paragraph = app.textViews.matching(NSPredicate(format: "label == 'alpha beta gamma'")).firstMatch
@@ -1077,12 +1078,17 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         attachScreenshot("Chat_OriginalOpaquePreview", in: app)
         tapElement(wholeCopy)
 
+        app.terminate()
+        app.launch()
         let saved = chatListToolbarButton("hanlin-saved-messages-open", in: app)
         tapElement(saved)
         let excerpt = app.staticTexts["hanlin-saved-excerpt-text"].firstMatch
         XCTAssertTrue(excerpt.waitForExistence(timeout: 10))
         XCTAssertEqual(excerpt.label, "alpha", "The selected substring, not the whole paragraph, must reach personal storage")
         tapElement(excerpt)
+        let detailText = app.staticTexts["hanlin-saved-excerpt-detail-text"].firstMatch
+        XCTAssertTrue(detailText.waitForExistence(timeout: 5))
+        XCTAssertEqual(detailText.label, "alpha")
         let openSource = app.buttons["hanlin-saved-open-source"].firstMatch
         XCTAssertTrue(openSource.waitForExistence(timeout: 5))
         tapElement(openSource)

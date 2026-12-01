@@ -161,6 +161,10 @@ struct ChatPresentationTests {
         let source = ChatExcerptSource(chatRecordID: UUID(), messageID: UUID(), groupID: nil, runID: nil, title: "Source")
         let repeated = ChatSavedExcerpt(source: source, markdown: "hello hello", quote: "hello")
         #expect(repeated.utf16Location == nil)
+        let overlapping = ChatSavedExcerpt(source: source, markdown: "banana", quote: "ana")
+        #expect(overlapping.utf16Location == nil)
+        let splitEmoji = ChatSavedExcerpt(source: source, markdown: "👋🏽", quote: "👋")
+        #expect(splitEmoji.utf16Location == nil)
         let formatted = ChatSavedExcerpt(source: source, markdown: "**hello** world", quote: "hello world")
         #expect(formatted.quote == "hello world")
         #expect(formatted.utf16Location == nil)
@@ -186,6 +190,52 @@ struct ChatPresentationTests {
         reopened.mainContext.delete(saved)
         try reopened.mainContext.save()
         #expect(try reopened.mainContext.fetchCount(FetchDescriptor<ChatSavedExcerpt>()) == 0)
+    }
+
+    @Test func contextualSavedQuoteRecoversUnicodeSelectionAfterColdReopen() throws {
+        let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let url = directory.appending(path: "saved.store")
+        let source = ChatExcerptSource(chatRecordID: UUID(), messageID: UUID(), groupID: UUID(), runID: UUID(), title: "Saved translation")
+        let quote = "שלום 👋🏽"
+        let block = "Before " + quote + " after e\u{301}."
+        let original = "Introduction. " + String(repeating: "abc.", count: 20) + "\n\n" + block
+        let edited = "Revised introduction. " + original
+        let selection = ChatTextQuote(text: quote, renderedText: block, range: (block as NSString).range(of: quote), sourceBlockID: "p-1")
+
+        do {
+            let container = try ModelContainer(for: ChatSavedExcerpt.self,
+                configurations: ModelConfiguration(url: url, cloudKitDatabase: .none))
+            try ChatSavedExcerpt.save(source: source, markdown: original, quote: quote, selection: selection, in: container.mainContext)
+        }
+        let reopened = try ModelContainer(for: ChatSavedExcerpt.self,
+            configurations: ModelConfiguration(url: url, cloudKitDatabase: .none))
+        let record = try #require(reopened.mainContext.fetch(FetchDescriptor<ChatSavedExcerpt>()).first)
+        let destination = try #require(ChatSourceDestination(excerpt: record))
+        #expect(!record.isWholeMessage)
+        #expect(record.runID == source.runID)
+        #expect(record.groupID == source.groupID)
+        #expect(destination.selection == selection)
+        #expect(destination.matchingSurface(original: "Unrelated English answer", translation: edited) == .translation)
+        #expect(destination.permitsStoredSelection(in: edited))
+        #expect(destination.matchingSurface(original: edited, translation: edited) == nil)
+        #expect(!destination.permitsStoredSelection(in: edited + "\n\n" + original))
+        #expect(!destination.permitsStoredSelection(in: edited.replacingOccurrences(of: quote, with: "Other text")))
+    }
+
+    @Test func malformedStoredRangesFallBackToTheSavedText() throws {
+        let source = ChatExcerptSource(chatRecordID: UUID(), messageID: UUID(), groupID: nil, runID: nil, title: "Source")
+        let rendered = "A 👋🏽 B"
+        let selection = ChatTextQuote(text: "👋🏽", renderedText: rendered,
+            range: (rendered as NSString).range(of: "👋🏽"), sourceBlockID: "p-0")
+        let excerpt = ChatSavedExcerpt(source: source, markdown: rendered, quote: selection.text, selection: selection)
+        excerpt.renderedLength = 2
+        let destination = try #require(ChatSourceDestination(excerpt: excerpt))
+        #expect(destination.selection == nil)
+        #expect(!destination.permitsStoredSelection(in: rendered))
+        #expect(destination.matchingSurface(original: rendered, translation: "") == .original)
+        #expect(excerpt.quote == selection.text)
     }
 
     @Test func addingSavedExcerptsMigratesTheExistingApplicationSchemaWithoutDeletingChat() throws {

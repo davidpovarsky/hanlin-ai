@@ -41,14 +41,39 @@ final class ChatSavedExcerpt {
         self.quote = quote
         // A renderer supplies selected *visible* text, which need not be contiguous Markdown.
         // Store offsets only when the source has one exact match; never invent an ambiguous range.
-        if let range = markdown.range(of: quote),
-           markdown[range.upperBound...].range(of: quote) == nil {
+        if let range = Self.uniqueQuoteRange(quote, in: markdown) {
             let nsRange = NSRange(range, in: markdown)
             utf16Location = nsRange.location
             utf16Length = nsRange.length
             prefix = String(markdown[..<range.lowerBound].suffix(48))
             suffix = String(markdown[range.upperBound...].prefix(48))
         }
+    }
+
+    static func uniqueQuoteRange(
+        _ quote: String, in source: String, prefix: String = "", suffix: String = ""
+    ) -> Range<String.Index>? {
+        guard !quote.isEmpty else { return nil }
+        let sourceText = source as NSString
+        var offset = 0
+        var match: Range<String.Index>?
+        while offset < sourceText.length {
+            let found = sourceText.range(of: quote, options: .literal,
+                range: NSRange(location: offset, length: sourceText.length - offset))
+            guard found.location != NSNotFound else { break }
+            // Advance one UTF-16 unit so overlapping occurrences count too.
+            offset = found.location + 1
+            guard let candidate = Range(found, in: source),
+                  source[..<candidate.lowerBound].utf16.suffix(prefix.utf16.count).elementsEqual(prefix.utf16),
+                  source[candidate.upperBound...].utf16.prefix(suffix.utf16.count).elementsEqual(suffix.utf16) else { continue }
+            guard match == nil else { return nil }
+            match = candidate
+        }
+        return match
+    }
+
+    var isWholeMessage: Bool {
+        renderedLocation == nil && quote.utf16.elementsEqual(sourceMarkdown.utf16)
     }
 
     static func digest(_ text: String) -> String {
@@ -98,6 +123,11 @@ struct ChatTextQuote: Sendable, Equatable {
     let renderedText: String
     let range: NSRange
     let sourceBlockID: String?
+
+    var isExactRenderedRange: Bool {
+        guard !text.isEmpty, let selected = Range(range, in: renderedText) else { return false }
+        return renderedText[selected].utf16.elementsEqual(text.utf16)
+    }
 }
 
 struct ChatSourceDestination: Sendable, Equatable, Identifiable {
@@ -107,6 +137,13 @@ struct ChatSourceDestination: Sendable, Equatable, Identifiable {
     let quote: String
     let sourceDigest: String
     let selection: ChatTextQuote?
+    private let prefix: String
+    private let suffix: String
+
+    enum Surface {
+        case original
+        case translation
+    }
 
     init?(excerpt: ChatSavedExcerpt) {
         guard let chatID = excerpt.chatRecordID, let messageID = excerpt.messageID else { return nil }
@@ -114,10 +151,36 @@ struct ChatSourceDestination: Sendable, Equatable, Identifiable {
         self.messageID = messageID
         quote = excerpt.quote
         sourceDigest = excerpt.sourceDigest
+        prefix = excerpt.prefix
+        suffix = excerpt.suffix
         if let rendered = excerpt.renderedText, let location = excerpt.renderedLocation,
-           let length = excerpt.renderedLength {
-            selection = ChatTextQuote(text: excerpt.quote, renderedText: rendered,
+           let length = excerpt.renderedLength, location >= 0, length > 0, location <= rendered.utf16.count,
+           length <= rendered.utf16.count - location {
+            let saved = ChatTextQuote(text: excerpt.quote, renderedText: rendered,
                 range: NSRange(location: location, length: length), sourceBlockID: excerpt.sourceBlockID)
+            selection = saved.isExactRenderedRange ? saved : nil
         } else { selection = nil }
+    }
+
+    func matchingSurface(original: String, translation: String) -> Surface? {
+        if matchesSnapshot(original) { return .original }
+        if !translation.isEmpty, matchesSnapshot(translation) { return .translation }
+        let originalMatches = containsContextualQuote(in: original)
+        let translationMatches = containsContextualQuote(in: translation)
+        guard originalMatches != translationMatches else { return nil }
+        return originalMatches ? .original : .translation
+    }
+
+    func permitsStoredSelection(in markdown: String) -> Bool {
+        selection != nil && (matchesSnapshot(markdown) || containsContextualQuote(in: markdown))
+    }
+
+    private func matchesSnapshot(_ markdown: String) -> Bool {
+        ChatSavedExcerpt.digest(markdown) == sourceDigest
+    }
+
+    private func containsContextualQuote(in markdown: String) -> Bool {
+        guard selection != nil, !prefix.isEmpty || !suffix.isEmpty else { return false }
+        return ChatSavedExcerpt.uniqueQuoteRange(quote, in: markdown, prefix: prefix, suffix: suffix) != nil
     }
 }
