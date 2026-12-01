@@ -63,7 +63,10 @@ public struct HanlinRichDocumentView: View {
         .allowsHitTesting(!controller.isCommitting)
         .onAppear { controller.attach(session); session.onChange = onChange; session.receive(document) }
         .onDisappear { controller.detach(session) }
-        .onChange(of: document) { _, next in session.onChange = onChange; session.receive(next) }
+        .onChange(of: document) { _, next in
+            session.onChange = onChange; session.receive(next)
+            controller.inputScope.refresh()
+        }
     }
 }
 
