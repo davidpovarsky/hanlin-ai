@@ -22,6 +22,13 @@ struct NativeToolEntityCard: View {
                         .lineLimit(block.compactLineLimit ?? 4)
                         .textSelection(.enabled)
                 }
+                NativeUIEmbeddedImage(block: block)
+                if let file = block.file {
+                    NativeRetainedFileRow(reference: file, onLaunchRequest: onLaunchRequest)
+                }
+                if !block.items.isEmpty {
+                    NativeUIItemRows(block: block, presentationMode: .compact, onLaunchRequest: onLaunchRequest)
+                }
                 ForEach(block.keyValues.prefix(4)) { pair in
                     LabeledContent(pair.key) {
                         Text(pair.value)
@@ -55,9 +62,7 @@ struct NativeToolEntityCard: View {
     }
 
     private var hasMoreContent: Bool {
-        block.children.isEmpty == false
-            || block.keyValues.count > 4
-            || (block.body?.count ?? 0) > 360
+        block.hasExpandableContent
     }
 
     private var defaultTitle: String {

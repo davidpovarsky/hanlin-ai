@@ -263,14 +263,7 @@ private struct NativeCardView: View {
                         isSelectable: presentationMode == .expanded
                     )
                 }
-                if let base64 = block.embeddedImageBase64,
-                   let data = Data(base64Encoded: base64),
-                   let image = UIImage(data: data) {
-                    Image(uiImage: image)
-                        .resizable()
-                        .scaledToFit()
-                        .accessibilityLabel(block.title ?? String(localized: "Image", bundle: HanlinLocalization.bundle))
-                }
+                NativeUIEmbeddedImage(block: block)
                 if let file = block.file {
                     NativeRetainedFileRow(reference: file, onLaunchRequest: onLaunchRequest)
                 }
@@ -357,7 +350,20 @@ private struct NativeSearchResultsView: View {
     }
 }
 
-private struct NativeUIItemRows: View {
+/// The same image surface serves legacy, modern and expanded native cards.
+struct NativeUIEmbeddedImage: View {
+    let block: NativeUIBlock
+    var body: some View {
+        if let base64 = block.embeddedImageBase64,
+           let data = Data(base64Encoded: base64), let image = UIImage(data: data) {
+            Image(uiImage: image)
+                .resizable().scaledToFit()
+                .accessibilityLabel(block.title ?? String(localized: "Image", bundle: HanlinLocalization.bundle))
+        }
+    }
+}
+
+struct NativeUIItemRows: View {
     let block: NativeUIBlock
     let presentationMode: NativeUIPresentationMode
     let onLaunchRequest: ((NativeAppLaunchRequest) -> Void)?
@@ -508,7 +514,7 @@ struct NativeActionControlGroup: View {
     }
 }
 
-private struct NativeRetainedFileRow: View {
+struct NativeRetainedFileRow: View {
     let reference: NativeUIFileReference
     let onLaunchRequest: ((NativeAppLaunchRequest) -> Void)?
 
