@@ -327,7 +327,7 @@ enum ScriptWidgetRemindersCache {
             let request: ScriptWidgetReminderMutation
             do { request = try ScriptWidgetReminderMutation(kind: kind, options: options) }
             catch { reject.call(withArguments: [error.localizedDescription]); return }
-            guard state.executionSession.registerDataQuery() else { reject.call(withArguments: ["[query_limit] Too many system data operations"]); return }
+            guard state.executionSession.registerDataQuery() else { reject.call(withArguments: ["[execution_cancelled] This execution is no longer active."]); return }
             queue.async {
                 do {
                     func validate() throws {
@@ -382,7 +382,7 @@ enum ScriptWidgetRemindersCache {
         return ScriptWidgetRuntimePromise { resolve, reject in
             guard let state, state.isCurrentExecution, permitted(state) else { reject.call(withArguments: [ScriptWidgetRemindersError.denied.localizedDescription]); return }
             if let error { reject.call(withArguments: [error]); return }
-            guard state.executionSession.registerDataQuery() else { reject.call(withArguments: ["[query_limit] Too many system data queries"]); return }
+            guard state.executionSession.registerDataQuery() else { reject.call(withArguments: ["[execution_cancelled] This execution is no longer active."]); return }
             guard status(state) == "authorized" else { try? defaults(state).removeValue(forKey: key(state)); reject.call(withArguments: [ScriptWidgetRemindersError.denied.localizedDescription]); return }
             let selection: ScriptWidgetCalendarSelection
             do {

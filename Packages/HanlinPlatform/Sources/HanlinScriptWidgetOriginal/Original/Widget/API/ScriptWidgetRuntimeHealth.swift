@@ -104,7 +104,7 @@ import HealthKit
                 return
             }
             guard state.executionSession.registerDataQuery() else {
-                reject.call(withArguments: ["[query_limit] System data query limit exceeded"])
+                reject.call(withArguments: ["[execution_cancelled] This execution is no longer active."])
                 return
             }
             guard HKHealthStore.isHealthDataAvailable() else {
@@ -166,7 +166,7 @@ import HealthKit
                 return
             }
             guard state.executionSession.registerDataQuery() else {
-                reject.call(withArguments: ["[query_limit] System data query limit exceeded"])
+                reject.call(withArguments: ["[execution_cancelled] This execution is no longer active."])
                 return
             }
             guard HKHealthStore.isHealthDataAvailable() else {
@@ -223,7 +223,7 @@ import HealthKit
                 return
             }
             guard state.executionSession.registerDataQuery() else {
-                reject.call(withArguments: ["[query_limit] System data query limit exceeded"])
+                reject.call(withArguments: ["[execution_cancelled] This execution is no longer active."])
                 return
             }
             guard HKHealthStore.isHealthDataAvailable() else {
@@ -280,7 +280,7 @@ import HealthKit
                 return
             }
             guard state.executionSession.registerDataQuery() else {
-                reject.call(withArguments: ["[query_limit] System data query limit exceeded"])
+                reject.call(withArguments: ["[execution_cancelled] This execution is no longer active."])
                 return
             }
             guard HKHealthStore.isHealthDataAvailable() else {
@@ -653,7 +653,7 @@ extension ScriptWidgetRuntimeHealth {
             guard !state.isTimelineProjection, !state.isLiveActivityPresentation else { reject.call(withArguments: ["[timeline_read_only] Read Health in the current app/widget entry"]); return }
             let query: ScriptWidgetHealthReadQuery
             do { query = try .init(kind: kind, options: options) } catch { reject.call(withArguments: [ScriptWidgetHealthReadError.invalidOptions.localizedDescription]); return }
-            guard state.executionSession.registerDataQuery() else { reject.call(withArguments: ["[query_limit] Too many system data queries"]); return }
+            guard state.executionSession.registerDataQuery() else { reject.call(withArguments: ["[execution_cancelled] This execution is no longer active."]); return }
             let provider: any ScriptWidgetExpandedHealthProviding
             #if DEBUG
             provider = state.expandedHealthProviderForTesting ?? ScriptWidgetExpandedHealthSystemProvider()

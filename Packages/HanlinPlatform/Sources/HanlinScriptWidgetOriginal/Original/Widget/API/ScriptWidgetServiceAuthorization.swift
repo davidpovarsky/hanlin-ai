@@ -23,7 +23,7 @@ enum ScriptWidgetServiceError: LocalizedError, Equatable {
         case .invalidCallback: "[service_callback] The authorization callback could not be verified."
         case .expiredAuthorization: "[service_expired] Start a new service authorization."
         case .consumedAuthorization: "[service_replay] This authorization has already completed."
-        case .cancelled: "[service_cancelled] Authorization was cancelled."
+        case .cancelled: "[service_cancelled] Operation was cancelled."
         case .authorizationFailed: "[service_authorization] Service authorization failed."
         case .invalidCredential: "[service_credential] The service credential is invalid. Reconnect in the app."
         case .locked: "[service_locked] Unlock this device to use the connected service."

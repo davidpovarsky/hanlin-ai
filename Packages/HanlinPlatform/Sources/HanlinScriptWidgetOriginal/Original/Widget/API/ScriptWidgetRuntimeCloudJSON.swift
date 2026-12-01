@@ -40,8 +40,11 @@ import WidgetKit
                 reject.call(withArguments: ["[permission_denied] Declare icloud in widget.json and connect this installation in the app."]); return
             }
             guard !state.isTimelineProjection, !state.isLiveActivityPresentation,
-                  !writing || state.isUserInitiatedAction, state.executionSession.registerDataQuery() else {
+                  !writing || state.isUserInitiatedAction else {
                 reject.call(withArguments: ["[icloud:read_only] Writes and sync require a user action; future/Live Activity presentations cannot access iCloud JSON."]); return
+            }
+            guard state.executionSession.registerDataQuery() else {
+                reject.call(withArguments: ["[execution_cancelled] This execution is no longer active."]); return
             }
             // The bridge copies JSON-compatible arguments; validation and bounded I/O
             // run on the native serial worker.

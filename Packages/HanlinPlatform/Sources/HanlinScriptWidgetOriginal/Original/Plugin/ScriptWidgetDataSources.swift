@@ -416,7 +416,7 @@ enum DataSourcePluginExecutor {
                     } else if let text = String(data: data, encoding: .utf8) { resolve.call(withArguments: [text]) }
                     else { reject.call(withArguments: ["Data source returned non-UTF-8 text"]) }
                 }
-                guard state.isCurrentExecution, state.executionSession.register(task) else { task.cancel(); reject.call(withArguments: ["Network request budget exceeded"]); return }
+                guard state.isCurrentExecution, state.executionSession.register(task) else { task.cancel(); reject.call(withArguments: ["[execution_cancelled] This execution is no longer active."]); return }
                 task.resume()
             } catch { reject.call(withArguments: [error.localizedDescription]) }
         }

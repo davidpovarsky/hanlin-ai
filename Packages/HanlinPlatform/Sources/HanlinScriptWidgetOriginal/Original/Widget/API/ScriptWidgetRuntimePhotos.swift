@@ -219,7 +219,7 @@ final class ScriptWidgetRuntimePhotos: NSObject, ScriptWidgetRuntimePhotosExport
         return ScriptWidgetRuntimePromise { resolve, reject in
             guard let state, permitted(state), state.isCurrentExecution else { reject.call(withArguments: [ScriptWidgetPhotosError.denied.localizedDescription]); return }
             if state.isTimelineProjection || state.isLiveActivityPresentation { resolve.call(withArguments: [["authorized", "limited"].contains(provider(state).status())]); return }
-            guard state.executionSession.registerDataQuery() else { reject.call(withArguments: ["[query_limit] Too many system data queries"]); return }
+            guard state.executionSession.registerDataQuery() else { reject.call(withArguments: ["[execution_cancelled] This execution is no longer active."]); return }
             requestSystemAuthorization { granted in
                 state.executionSession.callbackQueue.async {
                     if state.isCurrentExecution && permitted(state) { resolve.call(withArguments: [granted]) }
@@ -233,7 +233,7 @@ final class ScriptWidgetRuntimePhotos: NSObject, ScriptWidgetRuntimePhotosExport
             guard let state, permitted(state), state.isCurrentExecution, let snapshot = state.executionSnapshot else { reject.call(withArguments: [ScriptWidgetPhotosError.denied.localizedDescription]); return }
             let query: ScriptWidgetPhotoQuery
             do { query = try .init(options) } catch { reject.call(withArguments: [ScriptWidgetPhotosError.invalid.localizedDescription]); return }
-            guard state.executionSession.registerDataQuery() else { reject.call(withArguments: ["[query_limit] Too many system data queries"]); return }
+            guard state.executionSession.registerDataQuery() else { reject.call(withArguments: ["[execution_cancelled] This execution is no longer active."]); return }
             queue.async {
                 let store = snapshot.context.defaults, container = snapshot.context.container
                 let key = "ScriptWidget.PhotosCache.v1." + SHA256.hash(data: Data(state.storageNamespace.utf8)).map { String(format: "%02x", $0) }.joined()

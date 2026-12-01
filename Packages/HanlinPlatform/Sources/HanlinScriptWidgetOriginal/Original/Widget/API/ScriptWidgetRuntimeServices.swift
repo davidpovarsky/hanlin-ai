@@ -48,7 +48,7 @@ import JavaScriptCore
             guard !state.isTimelineProjection && !state.isLiveActivityPresentation else {
                 reject.call(withArguments: ["[timeline_read_only] Read services in the current entry, then reuse a display snapshot"]); return
             }
-            guard state.executionSession.registerDataQuery() else { reject.call(withArguments: ["[query_limit] Too many system data queries"]); return }
+            guard state.executionSession.registerDataQuery() else { reject.call(withArguments: ["[execution_cancelled] This execution is no longer active."]); return }
             let pending = ScriptWidgetServiceExecutionQuery(session: state.executionSession)
             guard pending.register() else { reject.call(withArguments: ["[execution_inactive] Service query was cancelled"]); return }
             queue.async {
@@ -76,7 +76,7 @@ import JavaScriptCore
                         ownerID: owner, expectedConnectionID: connection.policy.connectionID, isUserInitiatedAction: false,
                         hasNetworkPermission: manifest.permissions.contains(.network),
                         allowsHost: { ScriptWidgetNetworkPolicy.host($0, matchesAny: manifest.networkDomains) })
-                    guard pending.reserveNetwork() else { throw ScriptWidgetServiceError.networkLimit }
+                    guard pending.reserveNetwork() else { throw ScriptWidgetServiceError.cancelled }
                     let task = reader(state).read(plan, credential: connection.credential, revalidate: validateCurrent) { result in
                         state.executionSession.callbackQueue.async {
                             pending.complete()

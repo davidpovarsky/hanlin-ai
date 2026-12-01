@@ -424,7 +424,7 @@ struct ScriptWidgetCalendarProvider {
         return ScriptWidgetRuntimePromise { resolve, reject in
             guard let state else { reject.call(withArguments: ["[permission_denied] Install this widget and declare calendar in widget.json"]); return }
             if let error { reject.call(withArguments: [error]); return }
-            guard state.executionSession.registerDataQuery() else { reject.call(withArguments: ["[query_limit] Too many system data queries"]); return }
+            guard state.executionSession.registerDataQuery() else { reject.call(withArguments: ["[execution_cancelled] This execution is no longer active."]); return }
             guard isAvailable() else { reject.call(withArguments: ["[unavailable] Calendar is unavailable"]); return }
             guard authorizationStatus(for: state) == "authorized" else {
                 try? defaults(for: state).removeValue(forKey: cacheKey(state))

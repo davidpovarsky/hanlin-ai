@@ -6,7 +6,7 @@ import CryptoKit
 // Public native system capability adapters share one execution/identity gate.
 // Grants are installation-local metadata, never authored package contents.
 enum ScriptWidgetSystemServiceError: String, Error, LocalizedError {
-    case invalidOptions = "invalid_options", permissionDenied = "permission_denied", unavailable, queryLimit = "query_limit", readOnly = "read_only", scopeChanged = "scope_changed", limitExceeded = "limit_exceeded", outcomeUnknown = "outcome_unknown", staleRequest = "request_conflict"
+    case invalidOptions = "invalid_options", permissionDenied = "permission_denied", unavailable, cancelled = "execution_cancelled", readOnly = "read_only", scopeChanged = "scope_changed", limitExceeded = "limit_exceeded", outcomeUnknown = "outcome_unknown", staleRequest = "request_conflict"
     var errorDescription: String? { "[\(rawValue)] System operation could not complete. Existing user data is preserved." }
 }
 
@@ -124,7 +124,7 @@ enum ScriptWidgetSystemServices {
             do {
                 try context.validate()
                 context = .init(state: state, permission: permission, writing: writing, grantRequired: grant, initialGrant: grant ? try context.access.load() : nil)
-                guard state.executionSession.registerDataQuery() else { throw ScriptWidgetSystemServiceError.queryLimit }
+                guard state.executionSession.registerDataQuery() else { throw ScriptWidgetSystemServiceError.cancelled }
             } catch { reject.call(withArguments: [safeError(error)]); return }
             let captured = context
             let finish: (Result<Any, Error>) -> Void = { result in

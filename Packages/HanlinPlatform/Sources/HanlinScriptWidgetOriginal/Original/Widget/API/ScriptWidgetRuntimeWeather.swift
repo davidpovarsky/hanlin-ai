@@ -69,7 +69,7 @@ struct ScriptWidgetWeatherOptions {
                     finish(.success(normalized))
                 } catch { finish(cached.map(Result.success) ?? .failure(error)) }
             }
-            guard context.state.executionSession.register(task) else { task.cancel(); throw ScriptWidgetSystemServiceError.queryLimit }
+            guard context.state.executionSession.register(task) else { task.cancel(); throw ScriptWidgetSystemServiceError.cancelled }
             task.resume()
         }
     }

@@ -166,7 +166,7 @@ final class ScriptWidgetMusicReadCache {
         return ScriptWidgetRuntimePromise { resolve,reject in
             guard let state, permitted(state) else { reject.call(withArguments:[ScriptWidgetMusicError.permission.localizedDescription]); return }
             guard !state.isTimelineProjection && !state.isLiveActivityPresentation else { reject.call(withArguments:["[timeline_read_only] Prepare Music display data in the current entry"]); return }
-            guard state.executionSession.registerDataQuery() else { reject.call(withArguments:["[query_limit] Too many system data queries"]); return }
+            guard state.executionSession.registerDataQuery() else { reject.call(withArguments:["[execution_cancelled] This execution is no longer active."]); return }
             func deliver() {
                 state.executionSession.callbackQueue.async {
                     guard state.isCurrentExecution else { return }

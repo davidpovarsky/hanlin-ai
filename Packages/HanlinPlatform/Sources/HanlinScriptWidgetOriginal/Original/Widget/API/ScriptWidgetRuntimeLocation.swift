@@ -134,7 +134,7 @@ import CoreLocation
             return nil
         }
         guard state.executionSession.registerDataQuery() else {
-            reject.call(withArguments: ["[query_limit] System data query limit exceeded"])
+            reject.call(withArguments: ["[execution_cancelled] This execution is no longer active."])
             return nil
         }
         return state

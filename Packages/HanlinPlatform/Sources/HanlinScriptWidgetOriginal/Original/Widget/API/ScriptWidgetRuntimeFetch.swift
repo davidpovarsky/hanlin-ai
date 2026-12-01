@@ -319,7 +319,7 @@ private func performScriptWidgetFetch(_ httpMethod: String, _ url: String, _ par
         }
         guard state.isCurrentExecution, executionSession.register(task) else {
             task.cancel()
-            reject.call(withArguments: ["Network request budget exceeded"])
+            reject.call(withArguments: ["[execution_cancelled] This execution is no longer active."])
             return
         }
         task.resume()
