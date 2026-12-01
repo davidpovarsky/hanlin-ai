@@ -3,6 +3,8 @@ import SwiftData
 import HanlinPlatformContracts
 import HanlinChatCore
 import HanlinAgentCore
+import HanlinAgentActivityCore
+import HanlinHostContracts
 
 /// Adapts canonical Hanlin tools into SDK `HanlinAISDKToolDefinition`s,
 /// routing execution through `AssistantToolBridge.PreparedTools`, meta-tools (`LoadSkillTool`,
@@ -72,6 +74,8 @@ final class HanlinAISDKToolAdapter {
     var sdkProgressHandlers: [String: @MainActor @Sendable (String) -> Void] = [:]
     var sdkPreDispatchHandlers: [String: @MainActor @Sendable (String) throws -> Void] = [:]
     var sdkOutcomeHandlers: [String: @MainActor @Sendable (NativeToolExecutionOutcome) -> Void] = [:]
+    /// Exact original Host invocation provenance; populated and removed by that Host only.
+    var sdkCallIdentities: [String: HanlinHostCallIdentity] = [:]
     var maxActiveStepSchemaBytes: Int? = nil
 
     static func buildUnknownToolErrorMessage(
@@ -883,6 +887,28 @@ final class HanlinAISDKToolAdapter {
         let userText = result.userText ?? result.modelText
         var resultRef: String? = nil
         var embeddedPayload = result.embeddedPayload
+        let artifactProvenance = HanlinAgentArtifactDescriptor.Provenance(call: sdkCallIdentities[callID])
+        var artifactIndexErrors: [String] = []
+        if let originalContext = session.originalHostCallContext() {
+            var blocks = result.uiBlocks, files = Set<NativeUIFileReference>()
+            while let block = blocks.popLast() {
+                blocks.append(contentsOf: block.children)
+                if let file = block.file { files.insert(file) }
+                for action in block.actions + block.items.flatMap(\.actions) {
+                    if let file = action.file { files.insert(file) }
+                }
+            }
+            for file in files where file.agentWorkspace != nil {
+                do {
+                    _ = try await session.resultStore.registerRetainedFile(file, context: originalContext,
+                        provenance: artifactProvenance)
+                } catch {
+                    // The actual native output is already retained and its outcome was
+                    // observed above. Index failure must not turn it into a replay request.
+                    artifactIndexErrors.append(AgentDiagnosticsRedactor.sanitize(error.localizedDescription))
+                }
+            }
+        }
 
         // Large result store handling
         let shouldStore = result.fullResultPayload != nil
@@ -890,7 +916,8 @@ final class HanlinAISDKToolAdapter {
         if shouldStore {
             let payloadToStore = result.fullResultPayload ?? result.modelText
             let mimeType = result.fullResultMIMEType ?? "text/plain"
-            if let ref = session.resultStore.store(payloadToStore, mimeType: mimeType) {
+            if let ref = session.resultStore.store(payloadToStore, mimeType: mimeType,
+                metadata: ["tool": alias, "toolCallID": callID], provenance: artifactProvenance) {
                 resultRef = ref
                 if let currentPayload = embeddedPayload {
                     embeddedPayload = HanlinEmbeddedResultPayload(
@@ -913,6 +940,11 @@ final class HanlinAISDKToolAdapter {
             }
         }
 
+        if !artifactIndexErrors.isEmpty {
+            modelText += "\n[The original native output remains retained. Artifact index update failed: "
+                + artifactIndexErrors.joined(separator: "; ")
+                + ". Inspect the retained output; do not repeat the native operation to repair metadata.]"
+        }
         var effectiveUIBlocks = result.uiBlocks
         let isSuccess = result.outcome.isSuccess
         if !isSuccess && effectiveUIBlocks.isEmpty && !userText.isEmpty {
