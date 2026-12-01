@@ -57,6 +57,7 @@ public struct HanlinAppleVisionService: Sendable {
         let prepared = try prepare(input: input, base64: options.imageBase64, orientation: options.orientation,
                                    maximumDimension: options.maximumImageDimension, cancellation: cancellation)
         result.image = prepared.info
+        defer { prepared.resource.cleanup() }
         let handler = prepared.handler
         func run(_ request: VNImageBasedRequest) throws {
             try configure(request, options: options)
@@ -252,6 +253,7 @@ public struct HanlinAppleVisionService: Sendable {
                 let other = try prepare(input: comparisonInput, base64: options.comparisonImageBase64,
                     orientation: options.comparisonOrientation, maximumDimension: options.maximumImageDimension,
                     cancellation: cancellation)
+                defer { other.resource.cleanup() }
                 let comparison = VNGenerateImageFeaturePrintRequest()
                 try configure(comparison, options: options)
                 comparison.revision = request.revision
@@ -306,34 +308,30 @@ public struct HanlinAppleVisionService: Sendable {
     private struct Prepared {
         let handler: VNImageRequestHandler
         let info: HanlinAppleVisionImageInfo
+        let resource: HanlinAppleResourceSnapshot
     }
 
     private static func prepare(input: HanlinAppleVisionInput?, base64: String?, orientation: Int?,
                                 maximumDimension: Int?, cancellation: HanlinAppleVisionCancellation) throws -> Prepared {
         try cancellation.check()
-        let data: Data
-        switch input {
-        case .data(let bytes): data = bytes
-        case .fileURL(let url):
-            guard url.isFileURL else { throw HanlinAppleDeviceServiceError.invalidRequest("vision_requires_authorized_file_url") }
-            let scoped = url.startAccessingSecurityScopedResource()
-            defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-            var coordinationError: NSError?
-            var snapshot: Result<Data, Error>?
-            NSFileCoordinator(filePresenter: nil).coordinate(readingItemAt: url, options: .withoutChanges, error: &coordinationError) { resolvedURL in
-                snapshot = Result { try Data(contentsOf: resolvedURL, options: .uncached) }
-            }
-            if let coordinationError { throw coordinationError }
-            guard let snapshot else { throw HanlinAppleDeviceServiceError.invalidRequest("vision_file_snapshot_unavailable") }
-            data = try snapshot.get()
-        case nil:
+        let originalInput: HanlinAppleResourceInput
+        if let input { originalInput = input }
+        else {
             guard let base64, let decoded = Data(base64Encoded: base64), !decoded.isEmpty else {
                 throw HanlinAppleDeviceServiceError.invalidRequest("invalid_vision_image_base64")
             }
-            data = decoded
+            originalInput = .data(decoded)
+        }
+        let resource = try HanlinAppleResourceAccess.snapshot(originalInput, checkCancellation: cancellation.check)
+        var preparedSuccessfully = false
+        defer { if !preparedSuccessfully { resource.cleanup() } }
+        let source: CGImageSource?
+        switch resource.input {
+        case .data(let data): source = CGImageSourceCreateWithData(data as CFData, nil)
+        case .fileURL(let url): source = CGImageSourceCreateWithURL(url as CFURL, nil)
         }
         try cancellation.check()
-        guard !data.isEmpty, let source = CGImageSourceCreateWithData(data as CFData, nil),
+        guard let source,
               let properties = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
               let width = (properties[kCGImagePropertyPixelWidth] as? NSNumber)?.intValue,
               let height = (properties[kCGImagePropertyPixelHeight] as? NSNumber)?.intValue,
@@ -360,14 +358,18 @@ public struct HanlinAppleVisionService: Sendable {
             processedWidth = image.width; processedHeight = image.height
             handler = VNImageRequestHandler(cgImage: image, orientation: orientation, options: [:])
         } else {
-            handler = VNImageRequestHandler(data: data, orientation: orientation, options: [:])
+            switch resource.input {
+            case .data(let data): handler = VNImageRequestHandler(data: data, orientation: orientation, options: [:])
+            case .fileURL(let url): handler = VNImageRequestHandler(url: url, orientation: orientation, options: [:])
+            }
         }
         let rotated = [5, 6, 7, 8].contains(orientationNumber)
+        preparedSuccessfully = true
         return .init(handler: handler, info: .init(
             pixelWidth: rotated ? processedHeight : processedWidth,
             pixelHeight: rotated ? processedWidth : processedHeight,
             orientation: orientationNumber, originalPixelWidth: width, originalPixelHeight: height,
-            wasDownsampled: processedWidth < width || processedHeight < height))
+            wasDownsampled: processedWidth < width || processedHeight < height), resource: resource)
     }
 
     static func rect(_ value: CGRect) -> HanlinAppleVisionRect {

@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import PDFKit       // 用于处理 PDF 文件
+import HanlinScriptDeviceServices
 import ZIPFoundation // 用于解压 DOCX、PPTX 文件
 import CoreXLSX     // 用于解析 XLSX 文件
 
@@ -165,12 +165,10 @@ func extractContent(from fileURL: URL) async throws -> String {
         return truncateContent(content)
 
     case "pdf":
-        if let pdfDocument = PDFDocument(url: fileURL),
-           let content = pdfDocument.string, !content.isEmpty {
-            return truncateContent(content)
-        } else {
-            return "PDF 文件为空或无法提取文本"
-        }
+        let request = HanlinPDFOperationRequest(operation: .extractText)
+        let result = try await HanlinApplePDFService().execute(request, inputs: [.fileURL(fileURL)])
+        try Task.checkCancellation()
+        return result.text ?? ""
 
     case "docx":
         let content = try await Task.detached {

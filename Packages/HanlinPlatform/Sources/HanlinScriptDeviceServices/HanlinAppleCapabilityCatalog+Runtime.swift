@@ -88,6 +88,13 @@ extension HanlinAppleCapabilityCatalog {
                 entry.runtimeAvailability = "unsupported"
                 notes.append("This shared MapKit service implementation currently targets iOS.")
                 #endif
+            case "pdf":
+                #if canImport(PDFKit) && canImport(ImageIO)
+                entry.runtimeAvailability = "available"
+                notes.append("PDFKit is present; caller artifact authorization, document passwords, PDF permissions and resource availability are evaluated for the requested document.")
+                #else
+                entry.runtimeAvailability = "unsupported"
+                #endif
             case "vision":
                 #if canImport(Vision)
                 entry.runtimeAvailability = ["vision.supported_languages", "vision.supported_symbologies"].contains(entry.operationID) ? "available" : "unknown"

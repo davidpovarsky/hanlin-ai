@@ -71,10 +71,7 @@ public enum HanlinAppleVisionCropAndScale: String, Codable, CaseIterable, Sendab
 /// SDK callers can pass Data or an already authorized file URL without base64.
 /// Authorization is resolved by the existing host/artifact service before this
 /// type crosses a consumer boundary. This is not a grant or bookmark registry.
-public enum HanlinAppleVisionInput: Sendable {
-    case data(Data)
-    case fileURL(URL)
-}
+public typealias HanlinAppleVisionInput = HanlinAppleResourceInput
 
 public struct HanlinVisionOperationRequest: Codable, Sendable {
     public var operation: HanlinVisionOperation
