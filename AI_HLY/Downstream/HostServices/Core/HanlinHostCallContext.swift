@@ -24,6 +24,8 @@ public struct HanlinHostCallContext: Sendable {
     public let runtimeSessionID: HanlinRuntimeSessionID
     public let effectiveCapabilities: Set<String>
     public let storageScope: HanlinHostStorageScope
+    /// Immutable original Session ownership; a file reference never supplies this authority.
+    public let agentWorkspace: HanlinAgentWorkspaceIdentity?
     public let runtimeWorkspaceIdentifier: String
     public let userGesturePresent: Bool
     public let canPresentUI: Bool
@@ -42,7 +44,8 @@ public struct HanlinHostCallContext: Sendable {
         canPresentUI: Bool,
         allowsAppleAPI: Bool = true,
         allowsAppleFreeCode: Bool = true,
-        appleOperationIDs: Set<String>? = nil
+        appleOperationIDs: Set<String>? = nil,
+        agentWorkspace: HanlinAgentWorkspaceIdentity? = nil
     ) {
         self.allowsAppleAPI = allowsAppleAPI
         self.allowsAppleFreeCode = allowsAppleFreeCode
@@ -56,6 +59,7 @@ public struct HanlinHostCallContext: Sendable {
         // Preserve declared metadata while using the personal-host capability policy.
         self.effectiveCapabilities = effectiveCapabilities.union(["all"])
         self.storageScope = storageScope
+        self.agentWorkspace = agentWorkspace
         self.runtimeWorkspaceIdentifier = runtimeWorkspaceIdentifier
         self.userGesturePresent = userGesturePresent
         self.canPresentUI = canPresentUI
@@ -72,7 +76,29 @@ public struct HanlinHostCallContext: Sendable {
         runtimeSessionID: HanlinRuntimeSessionID? = nil,
         isFreeCode: Bool = false
     ) -> HanlinHostCallContext {
-        let appSession = try! HanlinAppSessionID(validating: makeSessionID(kind: "app-session"))
+        makeAgentContext(runtimeSessionID: runtimeSessionID ?? current?.runtimeSessionID,
+                         appSessionID: current?.appSessionID,
+                         workspace: current?.agentWorkspace, isFreeCode: isFreeCode)
+    }
+
+    /// The caller must pass the original admitted Session (or a validated canonical
+    /// history binding for read-only display), never the currently selected model.
+    public static func forAgent(session: HanlinHostSession, profileID: UUID?, temporary: Bool,
+                                isFreeCode: Bool = false) -> HanlinHostCallContext {
+        let namespace = session.context.namespace
+        let workspace = HanlinAgentWorkspaceIdentity(app: namespace.app, account: namespace.account,
+            workspace: namespace.workspace, space: namespace.space, conversationID: session.conversationID,
+            profileID: profileID, isTemporary: temporary)
+        return makeAgentContext(runtimeSessionID: nil,
+            appSessionID: try! HanlinAppSessionID(validating: session.id.uuidString.lowercased()),
+            workspace: workspace, isFreeCode: isFreeCode)
+    }
+
+    private static func makeAgentContext(runtimeSessionID: HanlinRuntimeSessionID?,
+                                         appSessionID: HanlinAppSessionID?,
+                                         workspace: HanlinAgentWorkspaceIdentity?,
+                                         isFreeCode: Bool) -> HanlinHostCallContext {
+        let appSession = appSessionID ?? (try! HanlinAppSessionID(validating: makeSessionID(kind: "app-session")))
         let runtimeSession = runtimeSessionID ?? (try! HanlinRuntimeSessionID(validating: makeSessionID(kind: "runtime-session")))
         return HanlinHostCallContext(
             subject: .provider(try! HanlinProviderInstanceID(validating: "hanlin-assistant")),
@@ -83,12 +109,13 @@ public struct HanlinHostCallContext: Sendable {
             runtimeSessionID: runtimeSession,
             effectiveCapabilities: ["all"],
             storageScope: .agent,
-            runtimeWorkspaceIdentifier: "agent-\(runtimeSession.rawValue)",
+            runtimeWorkspaceIdentifier: workspace?.storageIdentifier ?? "agent-\(runtimeSession.rawValue)",
             userGesturePresent: false,
             canPresentUI: false,
             allowsAppleAPI: !isFreeCode || (HanlinAgentProfileContext.current?.freeAPIAccess ?? true),
             allowsAppleFreeCode: HanlinAgentProfileContext.current?.freeAPIAccess ?? true,
-            appleOperationIDs: HanlinAgentProfileContext.current?.appleOperationIDs.map(Set.init)
+            appleOperationIDs: HanlinAgentProfileContext.current?.appleOperationIDs.map(Set.init),
+            agentWorkspace: workspace
         )
     }
 
@@ -143,7 +170,8 @@ public struct HanlinHostCallContext: Sendable {
             canPresentUI: false,
             allowsAppleAPI: HanlinAgentProfileContext.current?.freeAPIAccess ?? true,
             allowsAppleFreeCode: HanlinAgentProfileContext.current?.freeAPIAccess ?? true,
-            appleOperationIDs: HanlinAgentProfileContext.current?.appleOperationIDs.map(Set.init)
+            appleOperationIDs: HanlinAgentProfileContext.current?.appleOperationIDs.map(Set.init),
+            agentWorkspace: current?.agentWorkspace
         )
     }
 }

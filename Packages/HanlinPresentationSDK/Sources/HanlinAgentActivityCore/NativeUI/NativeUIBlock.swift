@@ -1,4 +1,5 @@
 import Foundation
+import HanlinPlatformContracts
 
 
 public enum NativeUIBlockType: String, Codable, Hashable {
@@ -41,6 +42,8 @@ public struct NativeUIFileReference: Codable, Hashable, Sendable {
     public var area: NativeUIFileArea
     public var scope: NativeUIFileScope
     public var ownerID: String?
+    /// Comparison/provenance only. The presenting original conversation grants access.
+    public var agentWorkspace: HanlinAgentWorkspaceIdentity?
     public var fileName: String
     public var mimeType: String
     public var byteCount: Int
@@ -48,11 +51,13 @@ public struct NativeUIFileReference: Codable, Hashable, Sendable {
 
     public init(virtualPath: String, area: NativeUIFileArea = .documents,
                 scope: NativeUIFileScope = .agent, ownerID: String? = nil,
-                fileName: String, mimeType: String, byteCount: Int, sha256: String) {
+                fileName: String, mimeType: String, byteCount: Int, sha256: String,
+                agentWorkspace: HanlinAgentWorkspaceIdentity? = nil) {
         self.virtualPath = virtualPath
         self.area = area
         self.scope = scope
         self.ownerID = ownerID
+        self.agentWorkspace = agentWorkspace
         self.fileName = fileName
         self.mimeType = mimeType
         self.byteCount = byteCount
