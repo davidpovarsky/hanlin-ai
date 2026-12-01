@@ -401,9 +401,101 @@ final class HanlinAppAgentSessionOwner {
     }
 
     func stream(request: Request, modelContext: ModelContext, configuration: HanlinChatModelConfiguration,
-                engineFactory: @MainActor () async throws -> HanlinAISDKAgentEngine, toolAdapter: HanlinAISDKToolAdapter?,
+                engineFactory: @escaping @MainActor () async throws -> HanlinAISDKAgentEngine, toolAdapter: HanlinAISDKToolAdapter?,
                 messages: [HanlinAISDKMessage], systemPrompt: String?, dataAccess: DataAccess? = nil,
                 transport: HanlinAISDKTurnTransport? = nil) async throws -> AsyncThrowingStream<HanlinAgentEvent, Error> {
+        let prepared = try await prepareRun(request: request, modelContext: modelContext,
+            configuration: configuration, engineFactory: engineFactory, toolAdapter: toolAdapter, dataAccess: dataAccess)
+        let session = prepared.session, reference = prepared.reference, referenceData = prepared.presentationReference
+        guard let engine = prepared.engine else {
+            releasePreparedRun(prepared, request: request)
+            throw HanlinHostError.unsupportedProviderCapability
+        }
+        let descriptor = await engine.providerDescriptor
+        let native: HanlinNativeStructuredResponse?
+        if presentation != nil, HanlinNativeStructuredResponse.supports(descriptor) {
+            native = .init(messageID: reference.messageID, validateCompleteParts: { [weak self] parts in
+                guard let self, let presentation = self.presentation,
+                      self.session?.identity == session.identity else { throw HanlinHostError.staleContext }
+                try presentation.validateCompleteParts(parts)
+            })
+        } else { native = nil }
+        var effectiveSystemPrompt = systemPrompt
+        if let instructions = presentation?.modelInstructions, !instructions.isEmpty {
+            effectiveSystemPrompt = [systemPrompt, instructions].compactMap { $0 }.joined(separator: "\n\n")
+        }
+        do {
+            try requirePreparedRun(prepared, request: request, modelContext: modelContext, dataAccess: dataAccess)
+            if let interaction = request.interaction {
+                guard bindings.contains(where: { $0.session == interaction.origin.session && $0.canonicalRunID == interaction.origin.runID
+                    && $0.reference.messageID == interaction.origin.messageID }) else { throw HanlinHostError.staleContext }
+                return try await session.continueInteraction(interaction, messages: messages,
+                    modelReference: .init(provider: descriptor.kind.rawValue, modelID: descriptor.modelID),
+                    systemPrompt: effectiveSystemPrompt, structuredResponse: native, presentationReference: referenceData, transport: transport,
+                    agentProfile: toolAdapter?.session.agentProfile)
+            }
+            return try await session.stream(messages: messages, systemPrompt: effectiveSystemPrompt,
+                modelReference: .init(provider: descriptor.kind.rawValue, modelID: descriptor.modelID),
+                structuredResponse: native, presentationReference: referenceData, transport: transport,
+                agentProfile: toolAdapter?.session.agentProfile)
+        } catch {
+            releasePreparedRun(prepared, request: request)
+            throw error
+        }
+    }
+
+
+    private struct PreparedRun {
+        let session: HanlinAgentSession
+        let engine: HanlinAISDKAgentEngine?
+        let reference: HanlinAppAgentRowReference
+        let presentationReference: String
+    }
+
+    /// Admit an actual Host run without constructing a provider or submitting a model request.
+    /// The original Session, Host, conditional store and row ownership remain shared.
+    func executeHostOperation(request: Request, modelContext: ModelContext,
+                              toolAdapter: HanlinAISDKToolAdapter, dataAccess: DataAccess,
+                              logicalToolID: HanlinLogicalToolID, arguments: HanlinJSONValue,
+                              invocationID: UUID, profile: HanlinAgentProfile) async throws -> HanlinAgentHostOperationResult {
+        guard request.interaction == nil else { throw HanlinHostError.invalidArguments }
+        let prepared = try await prepareRun(request: request, modelContext: modelContext,
+            configuration: nil, engineFactory: nil, toolAdapter: toolAdapter, dataAccess: dataAccess)
+        defer { releasePreparedRun(prepared, request: request) }
+        try requirePreparedRun(prepared, request: request, modelContext: modelContext, dataAccess: dataAccess)
+        let result = try await prepared.session.executeHostOperation(logicalToolID: logicalToolID,
+            arguments: arguments, invocationID: invocationID, profile: profile,
+            presentationReference: prepared.presentationReference,
+            onStarted: { [weak self] event in
+                guard let self else { throw HanlinHostError.staleContext }
+                try self.receive(event, uiRunID: request.uiRunID)
+            })
+        try producerStreamDrained(uiRunID: request.uiRunID)
+        return result
+    }
+
+    private func requirePreparedRun(_ prepared: PreparedRun, request: Request,
+                                    modelContext: ModelContext, dataAccess: DataAccess?) throws {
+        try Task.checkCancellation()
+        guard activeUIRunID == request.uiRunID, activeReference == prepared.reference,
+              session === prepared.session,
+              contextGeneration == prepared.session.identity.context.generation else { throw HanlinHostError.staleContext }
+        if let dataAccess { try requireDataAccess(dataAccess, request: request, modelContext: modelContext) }
+        guard !splitCoordinator.hasRunningSession(for: request.conversationID) else { throw HanlinHostError.unresolvedWrite }
+    }
+
+    private func releasePreparedRun(_ prepared: PreparedRun, request: Request) {
+        guard activeUIRunID == request.uiRunID, session === prepared.session else { return }
+        activeUIRunID = nil; activeReference = nil; activeUserOperation = nil
+        childSessions = childSessions.filter { $0.value.isRunning }
+        childCoordinators = childCoordinators.filter { !$0.value.runningDelegationIDs.isEmpty }
+        workflowCoordinators = workflowCoordinators.filter { $0.value.isRunning }
+    }
+
+    private func prepareRun(request: Request, modelContext: ModelContext,
+                            configuration: HanlinChatModelConfiguration?,
+                            engineFactory: (@MainActor () async throws -> HanlinAISDKAgentEngine)?,
+                            toolAdapter: HanlinAISDKToolAdapter?, dataAccess: DataAccess?) async throws -> PreparedRun {
         let userOperation = RuntimeUserOperation.current
         try Task.checkCancellation()
         guard !starting, activeUIRunID == nil else { throw HanlinHostError.duplicateInvocation }
@@ -446,7 +538,7 @@ final class HanlinAppAgentSessionOwner {
                 conversation: request.conversation, conversationID: request.conversationID, temporary: request.temporary)
             let generation = UUID()
             contextGeneration = generation
-            let originalEngine = try await engineFactory()
+            let originalEngine = try await engineFactory?()
             guard !registration.isRevoked, contextGeneration == generation else { throw HanlinHostError.staleContext }
             let context = HanlinHostContext(namespace: namespace, sceneID: request.sceneID, generation: generation,
                 objectReference: request.conversationID.uuidString, localeIdentifier: Locale.current.identifier)
@@ -523,25 +615,12 @@ final class HanlinAppAgentSessionOwner {
                 try presentation?.replay(record, bindings: restored)
             }
         }
-        guard let session, let host, let engine, contextGeneration == session.identity.context.generation else { throw HanlinHostError.staleContext }
+        guard let session, let host, contextGeneration == session.identity.context.generation else { throw HanlinHostError.staleContext }
         if let dataAccess { try requireDataAccess(dataAccess, request: request, modelContext: modelContext) }
         host.toolAdapter = toolAdapter
         bindAttachments(to: toolAdapter, identity: session.identity)
         let reference = HanlinAppAgentRowReference(rowID: request.rowID, uiRunID: request.uiRunID, messageID: request.rowID)
         let referenceData = "hanlin.app.row.v1:" + (try JSONEncoder().encode(HanlinAppAgentStoredRowReference(reference: reference, session: session.identity))).base64EncodedString()
-        let descriptor = await engine.providerDescriptor
-        let native: HanlinNativeStructuredResponse?
-        if presentation != nil, HanlinNativeStructuredResponse.supports(descriptor) {
-            native = .init(messageID: reference.messageID, validateCompleteParts: { [weak self] parts in
-                guard let self, let presentation = self.presentation,
-                      self.session?.identity == session.identity else { throw HanlinHostError.staleContext }
-                try presentation.validateCompleteParts(parts)
-            })
-        } else { native = nil }
-        var effectiveSystemPrompt = systemPrompt
-        if let instructions = presentation?.modelInstructions, !instructions.isEmpty {
-            effectiveSystemPrompt = [systemPrompt, instructions].compactMap { $0 }.joined(separator: "\n\n")
-        }
         // Engine preparation and history loading can suspend. Recheck the
         // original coordinator and destructive-mutation generation before admission.
         guard !registration.isRevoked else { throw HanlinHostError.staleContext }
@@ -551,24 +630,7 @@ final class HanlinAppAgentSessionOwner {
         if let dataAccess { try requireDataAccess(dataAccess, request: request, modelContext: modelContext) }
         activeUIRunID = request.uiRunID; activeReference = reference; completion = nil
         activeUserOperation = userOperation
-        do {
-            if let interaction = request.interaction {
-                guard bindings.contains(where: { $0.session == interaction.origin.session && $0.canonicalRunID == interaction.origin.runID
-                    && $0.reference.messageID == interaction.origin.messageID }) else { throw HanlinHostError.staleContext }
-                return try await session.continueInteraction(interaction, messages: messages,
-                    modelReference: .init(provider: descriptor.kind.rawValue, modelID: descriptor.modelID),
-                    systemPrompt: effectiveSystemPrompt, structuredResponse: native, presentationReference: referenceData, transport: transport,
-                    agentProfile: toolAdapter?.session.agentProfile)
-            }
-            return try await session.stream(messages: messages, systemPrompt: effectiveSystemPrompt,
-                modelReference: .init(provider: descriptor.kind.rawValue, modelID: descriptor.modelID),
-                structuredResponse: native, presentationReference: referenceData, transport: transport,
-                agentProfile: toolAdapter?.session.agentProfile)
-        } catch {
-            activeUIRunID = nil; activeReference = nil
-            activeUserOperation = nil
-            throw error
-        }
+        return .init(session: session, engine: engine, reference: reference, presentationReference: referenceData)
     }
 
 
@@ -678,7 +740,7 @@ final class HanlinAppAgentSessionOwner {
     }
 
     func makeDelegatedSession(parent: HanlinAgentSession, request: Request, modelContext: ModelContext,
-                              access: DataAccess, engine: HanlinAISDKAgentEngine,
+                              access: DataAccess, engine: HanlinAISDKAgentEngine?,
                               childConversationID: UUID, adapter: HanlinAISDKToolAdapter?) async throws -> HanlinAgentSession {
         try requireDelegationParent(parent, request: request, modelContext: modelContext, access: access)
         let generation = contextGeneration
@@ -952,8 +1014,8 @@ final class HanlinAppAgentSessionOwner {
         return result
     }
 
-    private static func sameEngineConfiguration(_ one: HanlinChatModelConfiguration?, _ two: HanlinChatModelConfiguration) -> Bool {
-        guard let one else { return false }
+    private static func sameEngineConfiguration(_ one: HanlinChatModelConfiguration?, _ two: HanlinChatModelConfiguration?) -> Bool {
+        guard let one, let two else { return one == nil && two == nil }
         // updatedAt is bookkeeping, not an engine input. Compare the complete real input closure.
         return one.modelID == two.modelID && one.baseModelID == two.baseModelID && one.company == two.company
             && one.apiType == two.apiType && one.endpoint == two.endpoint && one.apiKey.utf8.elementsEqual(two.apiKey.utf8)

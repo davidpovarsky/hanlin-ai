@@ -3,8 +3,8 @@ import HanlinAgentCore
 import HanlinHostContracts
 import HanlinPlatformContracts
 
-struct HanlinAgentWorkflowCommand: Codable {
-    enum Operation: String, Codable {
+struct HanlinAgentWorkflowCommand: Codable, Sendable {
+    enum Operation: String, Codable, Sendable {
         case list, show, save, delete, duplicate, run, runs, status, pause, resume, cancel, intervene, retry, reconcile
     }
     var operation: Operation

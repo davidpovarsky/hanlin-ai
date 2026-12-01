@@ -71,4 +71,19 @@ struct HanlinAgentWorkflowAppTests {
         #expect(!descriptors.contains { $0.reference.capabilityID == disabledName })
         #expect(tools.contains { $0.name == enabledName } && !tools.contains { $0.name == disabledName })
     }
+    @Test func independentlyOwnedRunLifecyclesDoNotSupersedeAnotherAgent() async throws {
+        let first = AgentRunLifecycleCoordinator(), second = AgentRunLifecycleCoordinator()
+        let firstID = UUID(), secondID = UUID()
+        let firstAdmission = try #require(first.reserveRunAdmission(runID: firstID))
+        #expect(await first.beginRun(admission: firstAdmission, recorder: nil))
+        let secondAdmission = try #require(second.reserveRunAdmission(runID: secondID))
+        #expect(await second.beginRun(admission: secondAdmission, recorder: nil))
+        #expect(first.isCurrentRun(firstID) && first.isCurrentAdmission(firstAdmission))
+        #expect(second.isCurrentRun(secondID) && second.isCurrentAdmission(secondAdmission))
+        second.cancelRun(runID: secondID)
+        #expect(first.isCurrentRun(firstID))
+        #expect(!second.isCurrentRun(secondID))
+        first.finishRun(runID: firstID)
+    }
+
 }

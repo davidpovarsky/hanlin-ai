@@ -115,6 +115,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
     }
     
     private var context: ModelContext
+    private let runLifecycle: AgentRunLifecycleCoordinator
     private let providerCredentials: HanlinAppProviderCredentials
     private let chatEngineFactory: () -> HanlinChatEngine
     private var currentTask: URLSessionDataTask? // 当前流式请求任务
@@ -130,10 +131,12 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         context: ModelContext,
         chatEngineFactory: (() -> HanlinChatEngine)? = nil,
         agentSessionOwner: HanlinAppAgentSessionOwner? = nil,
-        providerCredentials: HanlinAppProviderCredentials = .shared
+        providerCredentials: HanlinAppProviderCredentials = .shared,
+        runLifecycle: AgentRunLifecycleCoordinator = .shared
     ) {
         self.context = context
         self.providerCredentials = providerCredentials
+        self.runLifecycle = runLifecycle
         self.agentSessionOwner = agentSessionOwner ?? HanlinAppAgentSessionOwner()
         self.chatEngineFactory = chatEngineFactory ?? {
             if HanlinNativeA2UIAcceptanceProvider.isEnabled { return HanlinNativeA2UIAcceptanceProvider.makeChatEngine() }
@@ -1531,7 +1534,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                                          lifecycleAdmission: AgentRunLifecycleCoordinator.RunAdmission) throws {
         try Task.checkCancellation()
         guard requestAdmissionEpoch == epoch, requestLifecycleAdmission == lifecycleAdmission,
-              AgentRunLifecycleCoordinator.shared.isCurrentAdmission(lifecycleAdmission) else {
+              self.runLifecycle.isCurrentAdmission(lifecycleAdmission) else {
             throw HanlinChatError.cancelled
         }
         try agentSessionOwner.requireRequestAdmission(ownerAdmission)
@@ -1552,7 +1555,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         retireAgentProducer()
         activeAgentRunID = nil
         initializingRunID = nil
-        if let cancelledRunID { AgentRunLifecycleCoordinator.shared.cancelRun(runID: cancelledRunID) }
+        if let cancelledRunID { self.runLifecycle.cancelRun(runID: cancelledRunID) }
     }
 
     func completeAgentDiagnostics(status: String, error: Error? = nil) async {
@@ -2569,7 +2572,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             let userOperation = depth == 0 ? RuntimeUserOperation(id: currentRunID) : RuntimeUserOperation.current
             // Establish the OS handoff before scheduling the producer or any
             // attachment/preparation await, while the original send is active.
-            if depth == 0, AgentRunLifecycleCoordinator.shared.isCurrentRun(currentRunID), let userOperation {
+            if depth == 0, self.runLifecycle.isCurrentRun(currentRunID), let userOperation {
                 RuntimeBackgroundContinuation.shared.begin(userOperation)
                 userOperation.recordWorkEvent(id: "run:admitted")
             }
@@ -2577,10 +2580,10 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                 defer {
                     if depth == 0 {
                         if let userOperation { RuntimeBackgroundContinuation.shared.end(userOperation) }
-                        AgentRunLifecycleCoordinator.shared.finishRun(runID: currentRunID)
+                        self.runLifecycle.finishRun(runID: currentRunID)
                     }
                 }
-                guard AgentRunLifecycleCoordinator.shared.isCurrentRun(currentRunID) else {
+                guard self.runLifecycle.isCurrentRun(currentRunID) else {
                     RuntimeUserOperation.finishStream(continuation)
                     return
                 }
@@ -3301,14 +3304,14 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                 self.activeAgentProducerTask?.cancel()
                 self.activeAgentProducerTask = producerTask
                 self.activeAgentRunID = currentRunID
-                AgentRunLifecycleCoordinator.shared.attachProducerTask(producerTask, for: currentRunID)
+                self.runLifecycle.attachProducerTask(producerTask, for: currentRunID)
             }
             continuation.onTermination = { @Sendable termination in
                 RuntimeUserOperation.handleStreamTermination(termination, ownsRun: depth == 0,
                     cancelProducer: { producerTask.cancel() },
                     cancelOwnedRun: {
                         Task { @MainActor in
-                            AgentRunLifecycleCoordinator.shared.cancelRun(runID: currentRunID)
+                            self.runLifecycle.cancelRun(runID: currentRunID)
                         }
                     })
             }
@@ -3758,6 +3761,186 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         }
     }
     
+    private struct AdmittedRequest {
+        let epoch: UUID
+        let owner: HanlinAppAgentSessionOwner.RequestAdmission
+        let lifecycle: AgentRunLifecycleCoordinator.RunAdmission
+    }
+
+    private func admitRequest(_ agentSDKRequest: HanlinAppAgentSessionOwner.Request?,
+                              runID: UUID) async throws -> AdmittedRequest {
+        // Revoke the captured same-manager request synchronously, before the first suspension.
+        // Both the outer producer and its entered Host/CAS work must retire before B owns diagnostics.
+        let ownerAdmission = try agentSessionOwner.beginRequestAdmission(
+            replacing: self.agentSDKRequest, request: agentSDKRequest, modelContext: context)
+        let admissionEpoch = UUID()
+        requestAdmissionEpoch = admissionEpoch
+        initializingRunID = runID
+        guard let lifecycleAdmission = self.runLifecycle.reserveRunAdmission(runID: runID) else {
+            throw HanlinChatError.cancelled
+        }
+        requestLifecycleAdmission = lifecycleAdmission
+        let producerDrain = retireAgentProducer()
+        currentTask?.cancel()
+        currentTask = nil
+        await producerDrain?.value
+        try requireRequestAdmission(epoch: admissionEpoch, ownerAdmission: ownerAdmission,
+                                    lifecycleAdmission: lifecycleAdmission)
+        try await agentSessionOwner.drainRequestAdmission(ownerAdmission)
+        try requireRequestAdmission(epoch: admissionEpoch, ownerAdmission: ownerAdmission,
+                                    lifecycleAdmission: lifecycleAdmission)
+        self.agentSDKRequest = agentSDKRequest
+        dataAccess = nil
+        dataModel = nil
+        guard await self.runLifecycle.beginRun(admission: lifecycleAdmission, recorder: nil) else {
+            throw HanlinChatError.cancelled
+        }
+        try requireRequestAdmission(epoch: admissionEpoch, ownerAdmission: ownerAdmission,
+                                    lifecycleAdmission: lifecycleAdmission)
+        guard self.runLifecycle.isCurrentRun(runID) else { throw HanlinChatError.cancelled }
+        isCancelled = false
+        reportProgressController = ReportProgressController()
+        latestToolProgressSummary = nil
+        searchQueries = []
+        return .init(epoch: admissionEpoch, owner: ownerAdmission, lifecycle: lifecycleAdmission)
+    }
+
+
+    /// Executes the user's selected workflow in the original conversation. Model execution,
+    /// when a workflow contains an agent step, is admitted by that real child independently.
+    func executeWorkflowCommand(_ command: HanlinAgentWorkflowCommand, profileID: UUID,
+                                request: HanlinAppAgentSessionOwner.Request,
+                                onStreamData: @escaping @MainActor @Sendable (StreamData) -> Void = { _ in }) async throws -> HanlinJSONValue {
+        guard request.interaction == nil,
+              let model = try context.fetch(FetchDescriptor<AllModels>()).first(where: { $0.id == profileID && $0.identity == "agent" }),
+              let profile = try model.agentProfileSnapshot() else { throw HanlinHostError.invalidArguments }
+        try profile.validate()
+        let admission = try await admitRequest(request, runID: request.uiRunID)
+        let userOperation = RuntimeUserOperation(id: request.uiRunID)
+        RuntimeBackgroundContinuation.shared.begin(userOperation)
+        userOperation.recordWorkEvent(id: "workflow:admitted")
+        return try await withTaskCancellationHandler {
+            try await withCheckedThrowingContinuation { resultContinuation in
+                let producer = RuntimeUserOperation.producerTask(operation: userOperation) { [self] in
+                    defer {
+                        if requestAdmissionEpoch == admission.epoch {
+                            agentSessionOwner.onDelegationEvent = nil
+                            agentSessionOwner.onDelegationActivityEvents = nil
+                            agentSessionOwner.workflowCommandHandler = nil
+                        }
+                        RuntimeBackgroundContinuation.shared.end(userOperation)
+                        runLifecycle.finishRun(runID: request.uiRunID)
+                    }
+                    do {
+                        try requireRequestAdmission(epoch: admission.epoch, ownerAdmission: admission.owner,
+                            lifecycleAdmission: admission.lifecycle)
+                        let access = try bindDataAccess(request: request, model: profile.model)
+                        let profiles = try HanlinAgentAssistantToolExports.profiles(in: context)
+                        let capabilities = AssistantCapabilitySession(chatID: request.conversationID.uuidString,
+                            isTemporaryChat: request.temporary, agentProfile: profile, availableAgentProfiles: profiles)
+                        let scope = try HanlinComposerCapabilities.scope(.init(chatID: request.conversationID,
+                            mcpServerIDs: [], mcpGloballyEnabled: MCPRuntimeProvider.shared.configuration.isEnabled,
+                            isTemporaryChat: request.temporary), attachments: capabilities.catalogAttachments,
+                            catalog: HanlinComposerCapabilities.catalog() + HanlinAgentAssistantToolExports.descriptors(profiles: profiles))
+                        capabilities.boundToolScope = scope
+                        let legacy = LegacyToolCanonicalAdapter.sources(
+                            memoryEnabled: isMemoryEnabled() && profile.memoryScope != .off,
+                            mapEnabled: isMapEnabled(), calendarEnabled: isCalendarEnabled(), searchEnabled: isSearchEnabled(),
+                            knowledgeEnabled: isKnowledgeEnabled(), codeEnabled: isCodeEnabled(), healthEnabled: isHealthEnabled(),
+                            weatherEnabled: isWeatherEnabled(), canvasEnabled: isCanvasEnabled())
+                        let prepared = try await AssistantToolBridge.prepare(scope: scope, legacySources: legacy,
+                            legacyExecutor: { [weak self] name, json, toolContext in
+                                guard let self else { return .init(modelText: "The original workflow owner is no longer available.", outcome: .rejectedByAvailability) }
+                                do { _ = try self.requireDataAccess(expected: access) }
+                                catch { return .init(modelText: error.localizedDescription, outcome: .rejectedByAvailability) }
+                                return await self.executeLegacyTool(name: name, argumentsJSON: json,
+                                    context: toolContext, continuation: nil)
+                            }, agentProfiles: profiles)
+                        try await capabilities.prepareExplicitSelections(using: prepared)
+                        guard capabilities.permitsToolAlias(HanlinAgentWorkflowTools.managementName),
+                              let route = prepared.authority.backendRoutes.first(where: { $0.route.alias == HanlinAgentWorkflowTools.managementName })?.route else {
+                            throw HanlinHostError.denied
+                        }
+                        let accepts: @MainActor @Sendable () -> Bool = { [weak self] in
+                            guard let self else { return false }
+                            return self.requestAdmissionEpoch == admission.epoch
+                                && self.runLifecycle.isCurrentAdmission(admission.lifecycle)
+                                && self.runLifecycle.isCurrentRun(request.uiRunID)
+                                && self.agentSessionOwner.isCurrentRequest(request.uiRunID)
+                        }
+                        let projection = HanlinAgentDelegationActivityProjection(ownerRunID: request.uiRunID) { event in
+                            guard accepts() else { return }
+                            onStreamData(StreamData(agentEvents: [event]))
+                        }
+                        agentSessionOwner.onDelegationEvent = { event in
+                            guard accepts() else { return }
+                            projection.receive(event)
+                        }
+                        agentSessionOwner.onDelegationActivityEvents = { id, events in
+                            guard accepts() else { return }
+                            projection.receiveToolEvents(events, delegationID: id)
+                        }
+                        capabilities.delegateAgents = { [weak self, weak capabilities] requests in
+                            guard let self, let capabilities, accepts() else { throw HanlinHostError.staleContext }
+                            let parent = try self.agentSessionOwner.delegationParent(uiRunID: request.uiRunID)
+                            return try await self.performAgentDelegations(requests, parent: parent, capabilitySession: capabilities)
+                        }
+                        capabilities.workflowOperation = { [weak self, weak capabilities] command, exported, toolCallID in
+                            guard let self, let capabilities, accepts() else { throw HanlinHostError.staleContext }
+                            let parent = try self.agentSessionOwner.delegationParent(uiRunID: request.uiRunID)
+                            return try await self.handleWorkflow(command, exportedProfile: exported, parent: parent,
+                                capabilitySession: capabilities, parentToolCallID: toolCallID)
+                        }
+                        agentSessionOwner.workflowCommandHandler = { [weak capabilities] command in
+                            guard accepts(), let operation = capabilities?.workflowOperation else { throw HanlinHostError.staleContext }
+                            return try await operation(command, nil, nil)
+                        }
+                        let adapter = HanlinAISDKToolAdapter(session: capabilities, preparedTools: prepared,
+                            modelContext: context, currentLanguage: Locale.current.identifier,
+                            progressSummaryRequired: false, supportsReportProgress: false,
+                            callbacks: .init(onStreamData: { data in
+                                guard accepts() else { return }
+                                onStreamData(data)
+                            }, onAgentEvent: { event in
+                                guard accepts() else { return }
+                                switch event {
+                                case .toolExecutionStarted(let execution):
+                                    userOperation.beginTool(id: execution.id, title: execution.name)
+                                case .toolExecutionCompleted(let id, _), .toolExecutionFailed(let id, _):
+                                    userOperation.endTool(id: id)
+                                case .toolApprovalChanged(let approval):
+                                    userOperation.updateApproval(id: approval.callID,
+                                        isPending: approval.disposition == .awaiting || approval.disposition == .providerRequired)
+                                default: break
+                                }
+                                onStreamData(StreamData(agentEvents: [event]))
+                            }, onProgressMessage: { message in
+                                guard accepts() else { return }
+                                onStreamData(StreamData(agentEvents: [.progressMessage(message)]))
+                            }))
+                        try requireRequestAdmission(epoch: admission.epoch, ownerAdmission: admission.owner,
+                            lifecycleAdmission: admission.lifecycle)
+                        let result = try await agentSessionOwner.executeHostOperation(request: request, modelContext: context,
+                            toolAdapter: adapter, dataAccess: access, logicalToolID: route.logicalToolID,
+                            arguments: HanlinAgentWorkflowTools.json(command), invocationID: request.uiRunID, profile: profile)
+                        let value = try HanlinJSONValue.decodeCanonicalJSON(Data(result.output.modelText.utf8), limits: .unbounded)
+                        try? userOperation.markSucceeded()
+                        resultContinuation.resume(returning: value)
+                    } catch {
+                        userOperation.markFailed()
+                        resultContinuation.resume(throwing: error)
+                    }
+                }
+                userOperation.bindProducerCancellation { producer.cancel() }
+                activeAgentProducerTask = producer
+                activeAgentRunID = request.uiRunID
+                runLifecycle.attachProducerTask(producer, for: request.uiRunID)
+            }
+        } onCancel: {
+            userOperation.interrupt(reason: "The workflow operation was cancelled.")
+        }
+    }
+
     // MARK: - 主流式请求入口
     func sendStreamRequest(messages: [RequestMessage],
                            modelName: String,
@@ -3790,40 +3973,9 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         }
         try HanlinComposerCapabilities.validate(assistantToolScope.capabilityAttachments)
         if let agentSDKRequest, agentSDKRequest.uiRunID != runID { throw HanlinHostError.resultMismatch }
-        // Revoke the captured same-manager request synchronously, before the first suspension.
-        // Both the outer producer and its entered Host/CAS work must retire before B owns diagnostics.
-        let ownerAdmission = try agentSessionOwner.beginRequestAdmission(
-            replacing: self.agentSDKRequest, request: agentSDKRequest, modelContext: context)
-        let admissionEpoch = UUID()
-        requestAdmissionEpoch = admissionEpoch
-        initializingRunID = runID
-        guard let lifecycleAdmission = AgentRunLifecycleCoordinator.shared.reserveRunAdmission(runID: runID) else {
-            throw HanlinChatError.cancelled
-        }
-        requestLifecycleAdmission = lifecycleAdmission
-        let producerDrain = retireAgentProducer()
-        currentTask?.cancel()
-        currentTask = nil
-        await producerDrain?.value
-        try requireRequestAdmission(epoch: admissionEpoch, ownerAdmission: ownerAdmission,
-                                    lifecycleAdmission: lifecycleAdmission)
-        try await agentSessionOwner.drainRequestAdmission(ownerAdmission)
-        try requireRequestAdmission(epoch: admissionEpoch, ownerAdmission: ownerAdmission,
-                                    lifecycleAdmission: lifecycleAdmission)
-        self.agentSDKRequest = agentSDKRequest
-        dataAccess = nil
-        dataModel = nil
-        guard await AgentRunLifecycleCoordinator.shared.beginRun(admission: lifecycleAdmission, recorder: nil) else {
-            throw HanlinChatError.cancelled
-        }
-        try requireRequestAdmission(epoch: admissionEpoch, ownerAdmission: ownerAdmission,
-                                    lifecycleAdmission: lifecycleAdmission)
-        guard AgentRunLifecycleCoordinator.shared.isCurrentRun(runID) else { throw HanlinChatError.cancelled }
-        isCancelled = false
-        reportProgressController = ReportProgressController()
-        latestToolProgressSummary = nil
-        searchQueries = []
-        
+        let admission = try await admitRequest(agentSDKRequest, runID: runID)
+        let admissionEpoch = admission.epoch, ownerAdmission = admission.owner, lifecycleAdmission = admission.lifecycle
+
         let currentLanguage = Locale.preferredLanguages.first ?? "zh-Hans"
         
         // 从数据库查询模型信息
@@ -3862,7 +4014,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             throw error
         }
         guard !isCancelled, !Task.isCancelled,
-              AgentRunLifecycleCoordinator.shared.attachRecorder(recorder, for: runID) else {
+              self.runLifecycle.attachRecorder(recorder, for: runID) else {
             await recorder?.complete(status: "cancelled")
             throw HanlinChatError.cancelled
         }
@@ -4408,21 +4560,21 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             throw HanlinAgentProfileError.invalid("The child's configured base model is unavailable or ambiguous.")
         }
         let manager = APIManager(context: context, chatEngineFactory: chatEngineFactory,
-            agentSessionOwner: agentSessionOwner, providerCredentials: providerCredentials)
+            agentSessionOwner: agentSessionOwner, providerCredentials: providerCredentials, runLifecycle: runLifecycle)
         // Reuse the immutable, still-current lease; creating another lease would revoke the parent.
         try agentSessionOwner.requireDataAccess(access, request: original, modelContext: context)
         manager.agentSDKRequest = original; manager.dataAccess = access; manager.dataModel = profile.model
         let native = HanlinAppleModelCatalogAdapter.isNative(model)
-        let supportsTools = model.agentCapabilities.supportsNativeToolCalling && !native
+        let supportsTools = resolveHostOperation != nil || (model.agentCapabilities.supportsNativeToolCalling && !native)
         if !supportsTools, profile.defaultToolExposure == .direct || profile.tools.contains(where: { $0.exposure == .direct }) {
             throw HanlinComposerCapabilityError.toolsUnsupported
         }
 
-        if resolveHostOperation != nil && !supportsTools { throw HanlinComposerCapabilityError.toolsUnsupported }
-        let configuration: HanlinChatModelConfiguration
-        let engine: HanlinAISDKAgentEngine
-        if native {
-            configuration = try HanlinAppleModelCatalogAdapter.configuration(for: model,
+        let engine: HanlinAISDKAgentEngine?
+        if resolveHostOperation != nil {
+            engine = nil
+        } else if native {
+            let configuration = try HanlinAppleModelCatalogAdapter.configuration(for: model,
                 temperature: profile.runtime.temperature ?? HanlinChatGenerationDefaults.temperature)
             engine = try HanlinAppleOnDeviceProvider.makeEngine(configuration: configuration)
         } else {
@@ -4433,7 +4585,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             }
             let admission = try manager.makeProviderRequestAdmission(model: profile.model,
                 configuration: provider, credential: credential)
-            configuration = .init(modelID: profile.model.modelID, baseModelID: profile.model.modelID,
+            let configuration = HanlinChatModelConfiguration(modelID: profile.model.modelID, baseModelID: profile.model.modelID,
                 displayName: profile.name, company: profile.model.provider, apiType: provider.apiType.rawValue,
                 endpoint: endpoint, apiKey: credential,
                 temperature: profile.runtime.temperature ?? HanlinChatGenerationDefaults.temperature,
@@ -4529,9 +4681,9 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         let acceptsLiveCallback: @MainActor @Sendable () -> Bool = { [weak self] in
             guard let self, let callbackLifecycleAdmission else { return false }
             return self.requestAdmissionEpoch == callbackEpoch
-                && AgentRunLifecycleCoordinator.shared.isCurrentAdmission(callbackLifecycleAdmission)
+                && self.runLifecycle.isCurrentAdmission(callbackLifecycleAdmission)
                 && self.agentSessionOwner.isCurrentRequest(runID)
-                && AgentRunLifecycleCoordinator.shared.isCurrentRun(runID)
+                && self.runLifecycle.isCurrentRun(runID)
         }
 
         let delegationActivity = HanlinAgentDelegationActivityProjection(ownerRunID: runID) { event in
@@ -4628,7 +4780,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             let fetch = await chatEngine.makeAISDKFetch(
                 onRequest: { [weak self] request in
                     let (recorder, roundID, isActive) = await MainActor.run { [weak self] () -> (AgentDiagnosticsRecorder?, UUID?, Bool) in
-                        (self?.agentDiagnosticsRecorder, toolAdapter?.currentRoundID, AgentRunLifecycleCoordinator.shared.isCurrentRun(runID))
+                        (self?.agentDiagnosticsRecorder, toolAdapter?.currentRoundID, self?.runLifecycle.isCurrentRun(runID) ?? false)
                     }
                     if isActive, let recorder, let roundID {
                         let body = request.httpBody ?? Data()
@@ -4638,7 +4790,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                 },
                 onResponse: { [weak self] request, response in
                     let (recorder, roundID, isActive) = await MainActor.run { [weak self] () -> (AgentDiagnosticsRecorder?, UUID?, Bool) in
-                        (self?.agentDiagnosticsRecorder, toolAdapter?.currentRoundID, AgentRunLifecycleCoordinator.shared.isCurrentRun(runID))
+                        (self?.agentDiagnosticsRecorder, toolAdapter?.currentRoundID, self?.runLifecycle.isCurrentRun(runID) ?? false)
                     }
                     if isActive, let recorder, let roundID {
                         let reqID = response.allHeaderFields["x-request-id"] as? String
@@ -4680,7 +4832,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             let event = agentEvent.event
             self.agentDiagnosticsRecorder?.journal.stage("SwiftAISDK.event", round: currentStepID, text: String(describing: event))
             try RuntimeUserOperation.current?.checkInterruption()
-            if Task.isCancelled || !AgentRunLifecycleCoordinator.shared.isCurrentRun(runID) {
+            if Task.isCancelled || !self.runLifecycle.isCurrentRun(runID) {
                 await agentSessionOwner.invalidate(uiRunID: runID)
                 RuntimeUserOperation.finishStream(continuation)
                 await self.agentDiagnosticsRecorder?.complete(status: "cancelled")

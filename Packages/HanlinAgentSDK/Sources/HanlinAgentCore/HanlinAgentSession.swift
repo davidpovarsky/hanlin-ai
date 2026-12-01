@@ -43,7 +43,8 @@ public struct HanlinAgentHostOperationFailure: Error, LocalizedError, Sendable {
     public var errorDescription: String? { message }
 }
 
-/// A DI/persistence facade over ONE HanlinAISDKAgentEngine. No app singleton, SwiftData or renderer.
+/// A DI/persistence facade over the original Host and optional HanlinAISDKAgentEngine.
+/// A host-only consumer uses the same dispatcher/CAS without a model. No app singleton, SwiftData or renderer.
 @MainActor
 public final class HanlinAgentSession {
     public let identity: HanlinHostSession
@@ -53,7 +54,7 @@ public final class HanlinAgentSession {
     public var onProviderToolApproval: (@MainActor @Sendable (HanlinAgentToolApproval) async -> Bool)?
     public var onSessionInvalidated: (@MainActor @Sendable (HanlinHostSession) -> Void)?
     private let host: any HanlinHostIntegration
-    private let engine: HanlinAISDKAgentEngine
+    private let engine: HanlinAISDKAgentEngine?
     private let store: any HanlinConversationStore
     private let capabilities: (any HanlinHostCapabilitySource)?
     private let interactions: (any HanlinHostInteractionSource)?
@@ -83,7 +84,7 @@ public final class HanlinAgentSession {
     private var interactionRequests = Set<UUID>()
     private var completedLiveRuns = Set<UUID>()
 
-    public init(identity: HanlinHostSession, host: any HanlinHostIntegration, engine: HanlinAISDKAgentEngine,
+    public init(identity: HanlinHostSession, host: any HanlinHostIntegration, engine: HanlinAISDKAgentEngine? = nil,
                 store: any HanlinConversationStore, capabilities: (any HanlinHostCapabilitySource)? = nil,
                 interactions: (any HanlinHostInteractionSource)? = nil,
                 diagnostics: (any HanlinDiagnosticsSink)? = nil) {
@@ -115,6 +116,7 @@ public final class HanlinAgentSession {
                              structuredResponse: HanlinNativeStructuredResponse?,
                              presentationReference: String?, transport: HanlinAISDKTurnTransport?,
                              lineage: HanlinAgentRunLineage? = nil) async throws -> AsyncThrowingStream<HanlinAgentEvent, Error> {
+        guard let engine else { throw HanlinHostError.unsupportedProviderCapability }
         guard !invalidated else { throw HanlinHostError.staleContext }
         guard !isRunning else { throw HanlinHostError.duplicateInvocation }
         guard host.apiVersion.major == 1 else { throw HanlinHostError.unsupportedVersion }
@@ -494,8 +496,10 @@ public final class HanlinAgentSession {
     public func executeHostOperation(logicalToolID: HanlinLogicalToolID, arguments: HanlinJSONValue,
                                      invocationID: UUID, profile: HanlinAgentProfile,
                                      lineage: HanlinAgentRunLineage? = nil,
-                                     onStarted: (@MainActor @Sendable (HanlinAgentEvent) -> Void)? = nil) async throws -> HanlinAgentHostOperationResult {
+                                     presentationReference: String? = nil,
+                                     onStarted: (@MainActor @Sendable (HanlinAgentEvent) throws -> Void)? = nil) async throws -> HanlinAgentHostOperationResult {
         try profile.validate()
+        guard presentationReference.map({ !$0.isEmpty && $0.utf8.count <= 4096 }) ?? true else { throw HanlinHostError.invalidArguments }
         guard !invalidated, !isRunning else { throw HanlinHostError.staleContext }
         let run = UUID(), providerCallID = "workflow:" + invocationID.uuidString.lowercased()
         activeRun = run
@@ -537,8 +541,11 @@ public final class HanlinAgentSession {
                 guard let tool = allowed.tools.first(where: { $0.route.logicalToolID == logicalToolID }),
                       let definition = try makeDefinitions(catalog: allowed, run: run, model: profile.model)
                         .first(where: { $0.name == tool.route.alias }) else { throw HanlinHostError.unknownTool }
+                if let presentationReference {
+                    try append(.presentationReference(version: 1, opaqueReference: presentationReference), run: run)
+                }
                 try await persist(model: profile.model)
-                onStarted?(.init(session: identity, interactionOrigin: nil, runID: run,
+                try onStarted?(.init(session: identity, interactionOrigin: nil, runID: run,
                     step: 0, sequence: sequence, event: .runStarted))
                 let data = try arguments.canonicalJSONData()
                 let output = try await definition.execute(String(decoding: data, as: UTF8.self), providerCallID)

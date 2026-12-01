@@ -128,6 +128,33 @@ private enum WorkflowFixtureFailure: Error { case deliveryLost }
             }, performer: { try await harness.perform($0) })
     }
 
+
+    @Test(.timeLimit(.minutes(1))) @MainActor
+    func hostOnlySessionRequiresNoModelEngineAndPreservesOriginalPresentationReference() async throws {
+        let identity = try parent(), store = HanlinInMemoryConversationStore()
+        let host = SyntheticFixtureHost(context: identity.context)
+        let session = HanlinAgentSession(identity: identity, host: host, store: store)
+        do {
+            _ = try await session.stream(messages: [], modelReference: profile().model)
+            Issue.record("A host-only session admitted a model stream.")
+        } catch { #expect(error as? HanlinHostError == .unsupportedProviderCapability) }
+        #expect(!session.isRunning)
+        let tool = try SyntheticFixtureHost.tool("fixture_create", risk: .write, guarantee: .independentObjectCreation)
+        let result = try await session.executeHostOperation(logicalToolID: tool.route.logicalToolID,
+            arguments: .object(["text": .string("Real fixture write without a provider")]),
+            invocationID: UUID(), profile: profile(), presentationReference: "fixture.original.row")
+        #expect(result.receipt.effectState == .confirmedCommitted)
+        #expect(await host.nativeWrites == 1)
+        let record = try #require(await store.load(identity.conversationID, namespace: identity.context.namespace))
+        #expect(record.entries.contains {
+            if case .presentationReference(let version, let reference) = $0.payload {
+                return version == 1 && reference == "fixture.original.row" && $0.runID == result.runID
+            }
+            return false
+        })
+        #expect(!session.isRunning)
+    }
+
     @Test(.timeLimit(.minutes(1))) @MainActor
     func deterministicOperationUsesOriginalHostAndRejectsDuplicateInvocation() async throws {
         let parent = try parent(), store = HanlinInMemoryConversationStore()
