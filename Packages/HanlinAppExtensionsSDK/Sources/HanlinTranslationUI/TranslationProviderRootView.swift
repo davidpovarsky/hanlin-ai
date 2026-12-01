@@ -1,5 +1,6 @@
 #if canImport(TranslationUIProvider)
 import HanlinLocalization
+import HanlinChatUI
 // TranslationProviderRootView.swift
 // ChavrusaChatTranslationProvider
 
@@ -8,9 +9,11 @@ import HanlinScriptExtensions
 import SwiftUI
 @preconcurrency import TranslationUIProvider
 
+@MainActor
 public struct TranslationProviderRootView: View {
     public let context: any TranslationUIProviderContext
     @State private var session: TranslationProviderSession
+    @State private var chatDraft = HanlinComposerDraft()
 
     public init(context: any TranslationUIProviderContext, services: HanlinTranslationHostServices) {
         self.context = context
@@ -36,7 +39,7 @@ public struct TranslationProviderRootView: View {
                     case let .miniApp(app):
                         TranslationProviderMiniAppView(session: session, app: app)
                     case .chat:
-                        TranslationProviderMiniChatView(session: session)
+                        TranslationProviderMiniChatView(session: session, draft: chatDraft)
                     }
                 }
         }
