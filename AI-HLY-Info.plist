@@ -39,10 +39,14 @@
 	<array>
 		<string>remote-notification</string>
 		<string>processing</string>
+		<string>fetch</string>
 	</array>
+	<key>HanlinAgentBackgroundTaskIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER).agent-refresh</string>
 	<key>BGTaskSchedulerPermittedIdentifiers</key>
 	<array>
 		<string>$(PRODUCT_BUNDLE_IDENTIFIER).runtime.*</string>
+		<string>$(PRODUCT_BUNDLE_IDENTIFIER).agent-refresh</string>
 	</array>
 	<key>UIFileSharingEnabled</key>
 	<true/>
