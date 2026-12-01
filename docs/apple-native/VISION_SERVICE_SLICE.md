@@ -49,3 +49,11 @@ The next native increments must still implement document layout/tables, supporte
 - [Native feature prints](https://developer.apple.com/documentation/vision/vngenerateimagefeatureprintrequest)
 
 The implementation was checked against the installed iPhoneOS27.0 Vision headers and Swift interface. That SDK inspection is source evidence, not execution evidence.
+
+## Simulator compute selection
+
+A real SDK 27 simulator test returned Vision inference-context error 9 during barcode detection. The shared service now queries public `VNRequest.supportedComputeStageDevices` and selects only a CPU device actually advertised for each simulator stage, using `setComputeDevice(_:for:)`. Unsupported stages keep native automatic selection and report that fact. The native request revision, image, symbologies, pipeline and fixture assertions stay unchanged. Physical devices retain automatic native acceleration. This is an implemented execution-path fix awaiting the next exact-source run, not a claimed pass.
+
+References:
+- https://developer.apple.com/documentation/vision/vnrequest/supportedcomputestagedevices
+- https://developer.apple.com/documentation/vision/vnrequest/setcomputedevice(_:for:)

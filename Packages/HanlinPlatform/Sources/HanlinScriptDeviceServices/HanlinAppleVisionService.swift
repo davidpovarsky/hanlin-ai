@@ -5,6 +5,7 @@ import ImageIO
 import CoreImage
 import CoreGraphics
 import CoreVideo
+import CoreML
 
 /// Native Vision requests run off the main actor. Every call owns its request
 /// and cancellation state; consumers do not share mutable Vision observations.
@@ -62,6 +63,7 @@ public struct HanlinAppleVisionService: Sendable {
         func run(_ request: VNImageBasedRequest) throws {
             try configure(request, options: options)
             result.requestRevision = request.revision
+            result.warnings.append(contentsOf: try configureSimulatorComputeDevices(request))
             try cancellation.bind(request)
             try handler.perform([request])
             try cancellation.check()
@@ -258,6 +260,7 @@ public struct HanlinAppleVisionService: Sendable {
                 try configure(comparison, options: options)
                 comparison.revision = request.revision
                 comparison.imageCropAndScaleOption = request.imageCropAndScaleOption
+                result.warnings.append(contentsOf: try configureSimulatorComputeDevices(comparison))
                 try cancellation.bind(comparison)
                 try other.handler.perform([comparison])
                 try cancellation.check()
@@ -291,6 +294,34 @@ public struct HanlinAppleVisionService: Sendable {
             request.regionOfInterest = CGRect(x: region.x, y: 1 - region.y - region.height,
                                                width: region.width, height: region.height)
         }
+    }
+
+    /// Simulators can advertise a host GPU that a particular Vision inference
+    /// context cannot initialize. Use the public per-stage device capability
+    /// query and select a real supported CPU; keep the installed request revision.
+    /// Physical devices retain native automatic acceleration.
+    private static func configureSimulatorComputeDevices(_ request: VNRequest) throws -> [String] {
+        #if targetEnvironment(simulator)
+        let stages = try request.supportedComputeStageDevices
+        var selected: [String] = []
+        var automatic: [String] = []
+        for (stage, devices) in stages {
+            if let cpu = devices.first(where: { if case .cpu = $0 { return true }; return false }) {
+                request.setComputeDevice(cpu, for: stage)
+                selected.append(stage.rawValue)
+            } else { automatic.append(stage.rawValue) }
+        }
+        var notes: [String] = []
+        if !selected.isEmpty {
+            notes.append("Simulator Vision execution uses native advertised CPU devices for stages: " + selected.sorted().joined(separator: ", "))
+        }
+        if !automatic.isEmpty {
+            notes.append("No CPU device is advertised for simulator stages; native automatic selection remains: " + automatic.sorted().joined(separator: ", "))
+        }
+        return notes
+        #else
+        return []
+        #endif
     }
 
     static func resolveLanguages(_ requested: [String], supported: [String]) throws -> [String] {
