@@ -1,9 +1,6 @@
 import {compileTypeScript, compileTypeScriptProject} from './typescript-compiler.mjs';
 import {resolveMCPPackageRoot} from './mcp-package-generations.mjs';
-import {runtimeCapabilities} from './runtime-capabilities.mjs';
-import { verifyLifecyclePlan } from './lifecycle-planner.mjs';
 import { globalNodeModules } from './global-package-state.mjs';
-import {executeLifecycleInJobs} from './lifecycle-executor.mjs';
 import { ExecutionJobs, resolveNodeCLIEntryPoint } from './execution-jobs.mjs';
 import {MCPLineFrames} from './mcp-framing.mjs';
 import {StringDecoder} from 'node:string_decoder';
@@ -88,12 +85,12 @@ diagnostic('runtime_paths_configured', {
   npmCache,
   npmPrefix,
   npmTemp,
+  startupMilliseconds: Math.round(process.uptime() * 1000),
 });
 
-const { commitInstall, installPackage, previewPackage, rollbackInstall } =
-  await import('./package-installer.mjs');
-const { commitGlobalPackage, installGlobalPackage, listGlobalPackages, previewGlobalPackage, rollbackGlobalPackage, stageGlobalPackage, stageUninstallGlobalPackage, uninstallGlobalPackage } =
-  await import('./global-package-manager.mjs');
+// Package managers and the original shell graph load on their authenticated routes.
+// Cold Node startup must publish health without first initializing npm/Yarn;
+// durable installs admit their job before waiting for those optional imports.
 
 const workerURL = new URL('./server-worker.mjs', import.meta.url);
 const executionWorkerURL = new URL('./execution-worker.mjs', import.meta.url);
@@ -121,7 +118,10 @@ const server = http.createServer(async (request, response) => {
   try {
     if (!authorized(request)) return json(response, 401, { error: 'Unauthorized' });
     const url = new URL(request.url, 'http://127.0.0.1');
-    if (request.method === 'GET' && url.pathname === '/v1/runtime/capabilities')return json(response,200,runtimeCapabilities());
+    if (request.method === 'GET' && url.pathname === '/v1/runtime/capabilities') {
+      const {runtimeCapabilities} = await import('./runtime-capabilities.mjs');
+      return json(response,200,runtimeCapabilities());
+    }
     if (request.method === 'GET' && url.pathname === '/health') return json(response, 200, { ok: true, nodeVersion: process.versions.node, protocolVersion: 2, modulePolicyHooksAvailable });
     if (request.method === 'GET' && url.pathname === '/v1/runtime') {
       return json(response, 200, {
@@ -193,38 +193,47 @@ const server = http.createServer(async (request, response) => {
       return json(response, 200, await compileTypeScriptProject(await readJSON(request)));
     }
     if (request.method === 'GET' && url.pathname === '/v1/packages/node') {
+      const {listGlobalPackages} = await import('./global-package-manager.mjs');
       return json(response, 200, { packages: await listGlobalPackages({ root }) });
     }
     if (request.method === 'POST' && url.pathname === '/v1/packages/node/preview') {
       const body = await readJSON(request);
+      const {previewGlobalPackage} = await import('./global-package-manager.mjs');
       return json(response, 200, await previewGlobalPackage({ root, name: body.name, version: body.version }));
     }
     if (request.method === 'POST' && url.pathname === '/v1/packages/lifecycle/verify') {
       const body = await readJSON(request);
+      const {verifyLifecyclePlan} = await import('./lifecycle-planner.mjs');
       return json(response, 200, await verifyLifecyclePlan(body.packageRoot, body.plan));
     }
     if (request.method === 'POST' && url.pathname === '/v1/packages/node/install') {
       const body = await readJSON(request);
+      const {installGlobalPackage} = await import('./global-package-manager.mjs');
       return json(response, 200, await installGlobalPackage({ root, name: body.name, version: body.version }));
     }
     if (request.method === 'POST' && url.pathname === '/v1/packages/node/stage') {
       const body = await readJSON(request);
+      const {stageGlobalPackage} = await import('./global-package-manager.mjs');
       return json(response, 200, await stageGlobalPackage({ root, name: body.name, version: body.version }));
     }
     if (request.method === 'POST' && url.pathname === '/v1/packages/node/stage-uninstall') {
       const body = await readJSON(request);
+      const {stageUninstallGlobalPackage} = await import('./global-package-manager.mjs');
       return json(response, 200, await stageUninstallGlobalPackage({root,name:body.name}));
     }
     if (request.method === 'POST' && url.pathname === '/v1/packages/node/commit') {
       const body = await readJSON(request);
+      const {commitGlobalPackage} = await import('./global-package-manager.mjs');
       return json(response, 200, await commitGlobalPackage({ root, transactionID: body.transactionID }));
     }
     if (request.method === 'POST' && url.pathname === '/v1/packages/node/rollback') {
       const body = await readJSON(request);
+      const {rollbackGlobalPackage} = await import('./global-package-manager.mjs');
       return json(response, 200, await rollbackGlobalPackage({ root, transactionID: body.transactionID }));
     }
     if (request.method === 'POST' && url.pathname === '/v1/packages/node/uninstall') {
       const body = await readJSON(request);
+      const {uninstallGlobalPackage} = await import('./global-package-manager.mjs');
       return json(response, 200, await uninstallGlobalPackage({ root, name: body.name }));
     }
     const installStatusMatch = url.pathname.match(/^\/v1\/install\/status\/([0-9a-f-]+)$/i);
@@ -238,6 +247,7 @@ const server = http.createServer(async (request, response) => {
     }
     if (request.method === 'POST' && url.pathname === '/v1/install/preview') {
       const body = await readJSON(request);
+      const {previewPackage} = await import('./package-installer.mjs');
       return json(response, 200, await previewPackage(body.source, { root, entryPointOverride: body.entryPointOverride }));
     }
     if (request.method === 'POST' && url.pathname === '/v1/install') {
@@ -248,6 +258,8 @@ const server = http.createServer(async (request, response) => {
         const progress=data=>{installProgress.set(body.operationID,data);const written=emit(data);emitGlobal('install',data);return written;};
         await progress({operationID:body.operationID,phase:'resolving',fraction:0});
         try {
+          const {installPackage} = await import('./package-installer.mjs');
+          signal.throwIfAborted();
           const descriptor = await installPackage({
             root,
             operationID: body.operationID,
@@ -256,10 +268,13 @@ const server = http.createServer(async (request, response) => {
             entryPointOverride: body.entryPointOverride,
             arguments: body.arguments,
             signal,
-            executeLifecycle: options=>executeLifecycleInJobs({...options,jobs:executionJobs,runtimeRoot:root,
-              onProgress: detail=>{
-                progress({operationID:body.operationID,phase:'installingDependencies',fraction:0.68,lifecycle:detail});
-              }}),
+            executeLifecycle: async options=>{
+              const {executeLifecycleInJobs} = await import('./lifecycle-executor.mjs');
+              return executeLifecycleInJobs({...options,jobs:executionJobs,runtimeRoot:root,
+                onProgress: detail=>{
+                  progress({operationID:body.operationID,phase:'installingDependencies',fraction:0.68,lifecycle:detail});
+                }});
+            },
             emit: (channel, data) => {
               if (channel === 'install') return progress(data);
               else emitGlobal(channel, data);
@@ -294,12 +309,14 @@ const server = http.createServer(async (request, response) => {
     }
     if (request.method === 'POST' && url.pathname === '/v1/install/commit') {
       const body = await readJSON(request);
+      const {commitInstall} = await import('./package-installer.mjs');
       await commitInstall({ root, operationID: body.operationID, serverID: body.serverID });
       installProgress.delete(body.operationID);
       return json(response, 200, { committed: true });
     }
     if (request.method === 'POST' && url.pathname === '/v1/install/rollback') {
       const body = await readJSON(request);
+      const {rollbackInstall} = await import('./package-installer.mjs');
       await rollbackInstall({ root, operationID: body.operationID, serverID: body.serverID });
       installProgress.delete(body.operationID);
       return json(response, 200, { rolledBack: true });
@@ -368,7 +385,8 @@ server.listen(0, '127.0.0.1', async () => {
   const temporary = `${readyPath}.tmp`;
   await fs.writeFile(temporary, JSON.stringify(ready), { mode: 0o600 });
   await fs.rename(temporary, readyPath);
-  diagnostic('host_ready', { port: address.port, nodeVersion: process.versions.node, modulePolicyHooksAvailable });
+  diagnostic('host_ready', { port: address.port, nodeVersion: process.versions.node, modulePolicyHooksAvailable,
+    startupMilliseconds: Math.round(process.uptime() * 1000) });
 });
 
 function authorized(request) {
