@@ -17,16 +17,20 @@ import Testing
         var queue = HanlinAgentTriggerQueue()
         let first = HanlinAgentTriggerEvent(id: "share:batch-1", kind: .shareReceived, sourceID: "original-inbox",
             correlationID: "same-batch", payload: .object(["value": .integer(1)]))
-        let id = try #require(queue.ingest(first, trigger: trigger, ownerProfileID: profile.id, profile: profile))
+        let admitted = try queue.ingest(first, trigger: trigger, ownerProfileID: profile.id, profile: profile)
+        let id = try #require(admitted)
         queue = try JSONDecoder().decode(HanlinAgentTriggerQueue.self, from: JSONEncoder().encode(queue))
-        #expect(try queue.ingest(first, trigger: trigger, ownerProfileID: profile.id, profile: profile) == nil)
+        let duplicate = try queue.ingest(first, trigger: trigger, ownerProfileID: profile.id, profile: profile)
+        #expect(duplicate == nil)
         var second = first; second.id = "share:batch-2"; second.payload = .object(["value": .integer(2)])
-        #expect(try queue.ingest(second, trigger: trigger, ownerProfileID: profile.id, profile: profile) == id)
+        let coalesced = try queue.ingest(second, trigger: trigger, ownerProfileID: profile.id, profile: profile)
+        #expect(coalesced == id)
         #expect(queue.deliveries.count == 1 && queue.deliveries[0].eventIDs == [first.id, second.id])
         #expect(queue.deliveries[0].inputs == second.payload)
         queue.deliveries[0].state = .running
         var third = first; third.id = "share:batch-3"
-        #expect(try queue.ingest(third, trigger: trigger, ownerProfileID: profile.id, profile: profile) != id)
+        let newDelivery = try queue.ingest(third, trigger: trigger, ownerProfileID: profile.id, profile: profile)
+        #expect(newDelivery != id)
         #expect(queue.deliveries.count == 2)
     }
 
@@ -35,7 +39,8 @@ import Testing
         var trigger = initial; trigger.enabled = false
         let observed = HanlinAgentTriggerEvent(id: "actual", kind: .shareReceived, sourceID: "original-inbox", payload: .object([:]))
         var queue = HanlinAgentTriggerQueue()
-        #expect(try queue.ingest(observed, trigger: trigger, ownerProfileID: profile.id, profile: profile) == nil)
+        let disabled = try queue.ingest(observed, trigger: trigger, ownerProfileID: profile.id, profile: profile)
+        #expect(disabled == nil)
         trigger.enabled = true
         var test = observed; test.id = "manual-test"; test.isTest = true
         _ = try queue.ingest(test, trigger: trigger, ownerProfileID: profile.id, profile: profile)
@@ -47,7 +52,8 @@ import Testing
         var trigger = initial; trigger.readOnlyRetry = .init(maximumAttempts: 4, delaySeconds: 2)
         var queue = HanlinAgentTriggerQueue()
         let event = HanlinAgentTriggerEvent(id: "actual", kind: .shareReceived, sourceID: "original-inbox", payload: .object([:]))
-        let id = try #require(queue.ingest(event, trigger: trigger, ownerProfileID: profile.id, profile: profile))
+        let admitted = try queue.ingest(event, trigger: trigger, ownerProfileID: profile.id, profile: profile)
+        let id = try #require(admitted)
         queue.deliveries[0].state = .running; queue.deliveries[0].attempts = 1
         let actualRun = UUID(); queue.deliveries[0].uiRunID = actualRun
         var reopened = try JSONDecoder().decode(HanlinAgentTriggerQueue.self, from: JSONEncoder().encode(queue))
@@ -65,9 +71,11 @@ import Testing
         let start = try #require(ISO8601DateFormatter().date(from: "2026-11-01T00:00:00Z"))
         var schedule = HanlinAgentSchedule(kind: .calendar, startAt: start,
             components: .init(hour: 1, minute: 30), timeZoneIdentifier: "America/New_York")
-        let first = try #require(schedule.next(after: start))
+        let firstDate = try schedule.next(after: start)
+        let first = try #require(firstDate)
         schedule.repeatedTimePolicy = .last
-        let last = try #require(schedule.next(after: start))
+        let lastDate = try schedule.next(after: start)
+        let last = try #require(lastDate)
         #expect(last.timeIntervalSince(first) == 3_600)
         let interval = HanlinAgentSchedule(kind: .interval, startAt: start, intervalSeconds: 60)
         #expect(try interval.next(after: start.addingTimeInterval(149)) == start.addingTimeInterval(180))
