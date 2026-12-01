@@ -3,6 +3,7 @@ import Foundation
 import PDFKit
 import UIKit
 import Testing
+import HanlinHostContracts
 import HanlinPlatformContracts
 import HanlinScriptDeviceServices
 @testable import AI_Hanlin
@@ -45,16 +46,20 @@ struct HanlinApplePDFToolTests {
 
     @Test func exportedActualPDFIsRetainedAndVerifiedForNativePreviewAndSharing() async throws {
         let source = fixture()
-        let result = await AppleNativeTool(kind: .pdf).execute(
+        let host = try fileContext()
+        let result = await HanlinHostCallContext.$current.withValue(host) {
+            await AppleNativeTool(kind: .pdf).execute(
             argumentsJSON: #"{"operationID":"pdf.export","inputAttachments":["document"]}"#,
             context: context(source))
+        }
         #expect(result.outcome == .succeeded, "\(result.modelText)")
         let native = try JSONDecoder().decode(HanlinPDFOperationResult.self,
             from: Data(result.modelText.utf8))
         let artifact = try #require(native.artifacts.first)
         let bytes = try #require(Data(base64Encoded: artifact.dataBase64))
         let file = try #require(result.uiBlocks.first?.children.compactMap(\.file).first)
-        let url = try await NativeUIRetainedFileResolver.resolve(file)
+        #expect(file.agentWorkspace == host.agentWorkspace)
+        let url = try await NativeUIRetainedFileResolver.resolve(file, context: host)
         defer { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
         #expect(try Data(contentsOf: url) == bytes)
         #expect(file.byteCount == bytes.count)
@@ -68,15 +73,19 @@ struct HanlinApplePDFToolTests {
     }
 
     @Test func pageRenderingRetainsActualNativeImageWithTheSameFileContract() async throws {
-        let result = await AppleNativeTool(kind: .pdf).execute(
+        let host = try fileContext()
+        let result = await HanlinHostCallContext.$current.withValue(host) {
+            await AppleNativeTool(kind: .pdf).execute(
             argumentsJSON: #"{"operationID":"pdf.render_pages","parameters":{"pageNumbers":[2],"dpi":72},"inputAttachments":["document"]}"#,
             context: context(fixture()))
+        }
         #expect(result.outcome == .succeeded, "\(result.modelText)")
         let native = try JSONDecoder().decode(HanlinPDFOperationResult.self,
             from: Data(result.modelText.utf8))
         let preview = try #require(native.pages.first?.image)
         let file = try #require(result.uiBlocks.first?.children.compactMap(\.file).first)
-        let url = try await NativeUIRetainedFileResolver.resolve(file)
+        #expect(file.agentWorkspace == host.agentWorkspace)
+        let url = try await NativeUIRetainedFileResolver.resolve(file, context: host)
         defer { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
         let bytes = try Data(contentsOf: url)
         #expect(bytes == Data(base64Encoded: preview.dataBase64))
@@ -119,6 +128,14 @@ struct HanlinApplePDFToolTests {
             #expect(handle == "document")
             return data
         })
+    }
+
+    private func fileContext() throws -> HanlinHostCallContext {
+        let session = HanlinHostSession(conversationID: UUID(), context: .init(
+            namespace: try .init(app: "apple-native-host-tests", account: "fixture",
+                                 workspace: "disposable", space: UUID().uuidString),
+            sceneID: UUID(), generation: UUID()))
+        return .forAgent(session: session, profileID: nil, temporary: true)
     }
 
     private func fixture() -> Data {

@@ -3,6 +3,7 @@ import Foundation
 import Photos
 import Testing
 import UIKit
+import HanlinHostContracts
 import HanlinPlatformContracts
 import HanlinScriptDeviceServices
 @testable import AI_Hanlin
@@ -94,15 +95,19 @@ struct HanlinApplePhotosHostTests {
                 "assetID": id, "imageOptions": ["version": "original", "networkAccessAllowed": false]
             ]]
             let json = String(decoding: try JSONSerialization.data(withJSONObject: arguments), as: UTF8.self)
-            let result = await AppleNativeTool(kind: .photos).execute(argumentsJSON: json,
-                context: .init(localeIdentifier: "he", chatID: UUID().uuidString, requestID: UUID().uuidString))
+            let host = try fileContext()
+            let result = await HanlinHostCallContext.$current.withValue(host) {
+                await AppleNativeTool(kind: .photos).execute(argumentsJSON: json,
+                    context: .init(localeIdentifier: "he", chatID: UUID().uuidString, requestID: UUID().uuidString))
+            }
             #expect(result.outcome == .succeeded, "\(result.modelText)")
             let native = try JSONDecoder().decode(HanlinPhotosOperationResult.self, from: Data(result.modelText.utf8))
             let artifact = try #require(native.artifacts.first)
             let returnedBytes = try #require(Data(base64Encoded: artifact.dataBase64))
             #expect(returnedBytes == bytes && !artifact.metadataStripped)
             let file = try #require(result.uiBlocks.first?.children.compactMap(\.file).first)
-            let url = try await NativeUIRetainedFileResolver.resolve(file)
+            #expect(file.agentWorkspace == host.agentWorkspace)
+            let url = try await NativeUIRetainedFileResolver.resolve(file, context: host)
             retained = url
             #expect(try Data(contentsOf: url) == bytes)
             #expect(file.byteCount == bytes.count && file.mimeType == "image/jpeg")
@@ -117,6 +122,14 @@ struct HanlinApplePhotosHostTests {
         }
         if let retained { try FileManager.default.removeItem(at: retained.deletingLastPathComponent()) }
         try await removeOwned(id, service: service)
+    }
+
+    private func fileContext() throws -> HanlinHostCallContext {
+        let session = HanlinHostSession(conversationID: UUID(), context: .init(
+            namespace: try .init(app: "apple-native-host-tests", account: "fixture",
+                                 workspace: "disposable", space: UUID().uuidString),
+            sceneID: UUID(), generation: UUID()))
+        return .forAgent(session: session, profileID: nil, temporary: true)
     }
 
     private func removeOwned(_ id: String, service: HanlinApplePhotosService) async throws {
