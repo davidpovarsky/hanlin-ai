@@ -12,6 +12,13 @@ public enum HanlinPDFOperation: String, Codable, CaseIterable, Sendable {
     case bookmarks
     case setBookmarks = "set_bookmarks"
     case export
+    case annotations
+    case addAnnotations = "add_annotations"
+    case updateAnnotations = "update_annotations"
+    case removeAnnotations = "remove_annotations"
+    case highlightText = "highlight_text"
+    case formFields = "form_fields"
+    case fillForm = "fill_form"
 
     var requestKeys: Set<String> {
         let input: Set<String> = ["operation", "inputsBase64", "passwords"]
@@ -35,12 +42,19 @@ public enum HanlinPDFOperation: String, Codable, CaseIterable, Sendable {
         case .bookmarks: return input
         case .setBookmarks: return input.union(output).union(["bookmarks"])
         case .export: return input.union(output)
+        case .annotations: return pages.union(["annotationTypes", "includeFormValues", "limit", "offset"])
+        case .formFields: return pages.union(["fieldNames", "includeFormValues", "limit", "offset"])
+        case .addAnnotations: return input.union(output).union(["annotations"])
+        case .updateAnnotations: return input.union(output).union(["annotationUpdates"])
+        case .removeAnnotations: return input.union(output).union(["annotationTargets"])
+        case .highlightText: return pages.union(output).union(["query", "caseSensitive", "backwards", "limit", "markupType", "annotationStyle"])
+        case .fillForm: return input.union(output).union(["formUpdates"])
         }
     }
 
     var acceptsMultipleInputs: Bool { self == .merge || self == .createFromImages }
     var producesDocument: Bool {
-        [.createFromImages, .merge, .split, .reorderPages, .rotatePages, .setBookmarks, .export].contains(self)
+        [.createFromImages, .merge, .split, .reorderPages, .rotatePages, .setBookmarks, .export, .addAnnotations, .updateAnnotations, .removeAnnotations, .highlightText, .fillForm].contains(self)
     }
 }
 
@@ -64,6 +78,9 @@ public struct HanlinApplePDFRect: Codable, Hashable, Sendable {
     public let y: Double
     public let width: Double
     public let height: Double
+    public init(x: Double, y: Double, width: Double, height: Double) {
+        self.x = x; self.y = y; self.width = width; self.height = height
+    }
 }
 
 public struct HanlinApplePDFMetadata: Codable, Sendable {
@@ -146,6 +163,15 @@ public struct HanlinPDFOperationRequest: Codable, Sendable {
     public var saveTextFromOCR: Bool?
     public var saveImagesAsJPEG: Bool?
     public var optimizeImagesForScreen: Bool?
+    public var annotationTypes: [String]?
+    public var includeFormValues: Bool?
+    public var fieldNames: [String]?
+    public var annotations: [HanlinApplePDFAnnotationInput]?
+    public var annotationUpdates: [HanlinApplePDFAnnotationUpdate]?
+    public var annotationTargets: [HanlinApplePDFAnnotationReference]?
+    public var markupType: HanlinApplePDFAnnotationType?
+    public var annotationStyle: HanlinApplePDFAnnotationProperties?
+    public var formUpdates: [HanlinApplePDFFormUpdate]?
 
     public init(operation: HanlinPDFOperation, inputsBase64: [String]? = nil) {
         self.operation = operation; self.inputsBase64 = inputsBase64
@@ -176,7 +202,11 @@ public struct HanlinPDFOperationRequest: Codable, Sendable {
             "outputUserPassword": outputUserPassword != nil, "outputPermissions": outputPermissions != nil,
             "allowUnencryptedOutput": allowUnencryptedOutput != nil, "burnInAnnotations": burnInAnnotations != nil,
             "saveTextFromOCR": saveTextFromOCR != nil, "saveImagesAsJPEG": saveImagesAsJPEG != nil,
-            "optimizeImagesForScreen": optimizeImagesForScreen != nil
+            "optimizeImagesForScreen": optimizeImagesForScreen != nil,
+            "annotationTypes": annotationTypes != nil, "includeFormValues": includeFormValues != nil,
+            "fieldNames": fieldNames != nil, "annotations": annotations != nil,
+            "annotationUpdates": annotationUpdates != nil, "annotationTargets": annotationTargets != nil,
+            "markupType": markupType != nil, "annotationStyle": annotationStyle != nil, "formUpdates": formUpdates != nil
         ]
         guard Set(supplied.filter(\.value).map(\.key)).isSubset(of: operation.requestKeys),
               externalInputCount >= 0, (externalInputCount > 0) != (inputsBase64 != nil) else {
@@ -237,6 +267,7 @@ public struct HanlinPDFOperationRequest: Codable, Sendable {
         for date in [metadata?.creationDate, metadata?.modificationDate].compactMap({ $0 }) {
             guard date.timeIntervalSince1970.isFinite else { throw HanlinAppleDeviceServiceError.invalidRequest("finite_pdf_metadata_date") }
         }
+        try validateAnnotationFields()
         var pending = bookmarks ?? []
         while let bookmark = pending.popLast() {
             guard bookmark.pageNumber.map({ $0 > 0 }) != false,
@@ -265,6 +296,7 @@ public struct HanlinPDFOperationRequest: Codable, Sendable {
         if let value = root["metadata"] {
             _ = try object(value, keys: ["title", "author", "subject", "creator", "producer", "keywords", "creationDate", "modificationDate"])
         }
+        try validateAnnotationJSON(root)
         var pending = root["bookmarks"] as? [Any] ?? []
         while let value = pending.popLast() {
             let item = try object(value, keys: ["title", "pageNumber", "x", "y", "isOpen", "children"])
@@ -326,6 +358,11 @@ public struct HanlinPDFOperationResult: Codable, Sendable {
     public var totalSelectedPages: Int?
     public var hasMore: Bool?
     public var warnings: [String] = []
+    public var annotations: [HanlinApplePDFAnnotationResult]?
+    public var formFields: [HanlinApplePDFFormField]?
+    public var totalAnnotations: Int?
+    public var affectedAnnotations: Int?
+    public var matchedTextOccurrences: Int?
 }
 
 public enum HanlinApplePDFError: Error, Equatable, Sendable {

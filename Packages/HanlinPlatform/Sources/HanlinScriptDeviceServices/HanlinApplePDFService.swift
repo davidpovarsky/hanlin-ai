@@ -213,6 +213,48 @@ public actor HanlinApplePDFService {
             }
             Self.applyMetadata(request.metadata, to: document)
             result.artifacts = [try Self.artifact(document, name: "export.pdf", request: request, sourceEncrypted: document.isEncrypted)]
+        case .annotations:
+            let values = try Self.annotationResults(document, pages: selected, types: request.annotationTypes,
+                                                    includeFormValues: request.includeFormValues ?? true)
+            let offset = min(request.offset ?? 0, values.count)
+            result.annotations = Array(values.dropFirst(offset).prefix(request.limit ?? values.count))
+            result.totalAnnotations = values.count
+            result.hasMore = offset + (result.annotations?.count ?? 0) < values.count
+        case .formFields:
+            let values = try Self.formFields(document, pages: selected, names: request.fieldNames,
+                                            includeValues: request.includeFormValues ?? true)
+            let offset = min(request.offset ?? 0, values.count)
+            result.formFields = Array(values.dropFirst(offset).prefix(request.limit ?? values.count))
+            result.totalAnnotations = values.count
+            result.hasMore = offset + (result.formFields?.count ?? 0) < values.count
+        case .addAnnotations:
+            result.annotations = try Self.addAnnotations(request.annotations!, to: document)
+            result.affectedAnnotations = result.annotations?.count
+            Self.applyMetadata(request.metadata, to: document)
+            result.artifacts = [try Self.artifact(document, name: "annotated.pdf", request: request, sourceEncrypted: document.isEncrypted)]
+        case .updateAnnotations:
+            result.annotations = try Self.updateAnnotations(request.annotationUpdates!, in: document)
+            result.affectedAnnotations = result.annotations?.count
+            Self.applyMetadata(request.metadata, to: document)
+            result.artifacts = [try Self.artifact(document, name: "annotations-updated.pdf", request: request, sourceEncrypted: document.isEncrypted)]
+        case .removeAnnotations:
+            result.affectedAnnotations = try Self.removeAnnotations(request.annotationTargets!, from: document)
+            Self.applyMetadata(request.metadata, to: document)
+            result.artifacts = [try Self.artifact(document, name: "annotations-removed.pdf", request: request, sourceEncrypted: document.isEncrypted)]
+        case .highlightText:
+            let highlighted = try Self.highlightText(request, document: document, pages: selected)
+            result.annotations = highlighted.annotations
+            result.affectedAnnotations = highlighted.annotations.count
+            result.matchedTextOccurrences = highlighted.matches
+            result.hasMore = highlighted.hasMore
+            Self.applyMetadata(request.metadata, to: document)
+            result.artifacts = [try Self.artifact(document, name: "highlighted.pdf", request: request, sourceEncrypted: document.isEncrypted)]
+            result.warnings.append("Text markup annotates the native text layer; it does not redact or remove underlying content.")
+        case .fillForm:
+            result.formFields = try Self.fillForm(request.formUpdates!, in: document)
+            result.affectedAnnotations = result.formFields?.count
+            Self.applyMetadata(request.metadata, to: document)
+            result.artifacts = [try Self.artifact(document, name: "form-filled.pdf", request: request, sourceEncrypted: document.isEncrypted)]
         case .createFromImages:
             preconditionFailure("Image creation returns before PDF input parsing")
         }
@@ -238,7 +280,7 @@ public actor HanlinApplePDFService {
         return document
     }
 
-    private static func require(_ allowed: Bool, _ permission: String) throws {
+    static func require(_ allowed: Bool, _ permission: String) throws {
         guard allowed else { throw HanlinApplePDFError.permissionDenied(permission) }
     }
 
@@ -255,7 +297,7 @@ public actor HanlinApplePDFService {
         return count == 0 ? [] : Array(1...count)
     }
 
-    private static func page(_ number: Int, in document: PDFDocument) throws -> PDFPage {
+    static func page(_ number: Int, in document: PDFDocument) throws -> PDFPage {
         guard number >= 1, number <= document.pageCount, let page = document.page(at: number - 1) else {
             throw HanlinApplePDFError.pageOutOfRange(number)
         }

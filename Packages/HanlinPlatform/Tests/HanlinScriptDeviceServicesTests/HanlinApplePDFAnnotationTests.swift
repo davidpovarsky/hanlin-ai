@@ -1,0 +1,217 @@
+import Foundation
+import Testing
+@testable import HanlinScriptDeviceServices
+#if canImport(UIKit) && canImport(PDFKit)
+import UIKit
+import PDFKit
+#endif
+
+@Suite("Apple PDF annotation and form contracts")
+struct HanlinApplePDFAnnotationTests {
+    @Test(arguments: [
+        #"{"operation":"add_annotations","annotations":[]}"#,
+        #"{"operation":"add_annotations","annotations":[{"pageNumber":1,"type":"text","properties":{}}]}"#,
+        #"{"operation":"add_annotations","annotations":[{"pageNumber":1,"type":"line","properties":{"bounds":{"x":0,"y":0,"width":20,"height":20}}}]}"#,
+        #"{"operation":"add_annotations","annotations":[{"pageNumber":1,"type":"ink","properties":{"bounds":{"x":0,"y":0,"width":20,"height":20},"paths":[[{"kind":"line","points":[{"x":1,"y":1}]}]]}}]}"#,
+        #"{"operation":"add_annotations","annotations":[{"pageNumber":1,"type":"widget","properties":{"bounds":{"x":0,"y":0,"width":20,"height":20}}}]}"#,
+        #"{"operation":"update_annotations","annotationUpdates":[{"target":{"pageNumber":1,"annotationIndex":0},"properties":{"contents":"x"}}]}"#,
+        #"{"operation":"update_annotations","annotationUpdates":[{"target":{"pageNumber":1,"annotationIndex":1},"properties":{"contents":null}}]}"#,
+        #"{"operation":"update_annotations","annotationUpdates":[{"target":{"pageNumber":1,"annotationIndex":1},"properties":{"contents":"x","clearFields":["contents"]}}]}"#,
+        #"{"operation":"update_annotations","annotationUpdates":[{"target":{"pageNumber":1,"annotationIndex":1},"properties":{"color":{"red":2,"green":0,"blue":0}}}]}"#,
+        #"{"operation":"update_annotations","annotationUpdates":[{"target":{"pageNumber":1,"annotationIndex":1},"properties":{"unknown":"x"}}]}"#,
+        #"{"operation":"remove_annotations","annotationTargets":[{"pageNumber":1,"annotationIndex":1},{"pageNumber":1,"annotationIndex":1}]}"#,
+        #"{"operation":"highlight_text","query":"x","markupType":"square"}"#,
+        #"{"operation":"fill_form","formUpdates":[{"fieldName":"a","text":"b","buttonValue":"On"}]}"#,
+        #"{"operation":"fill_form","formUpdates":[{"fieldName":"a","target":{"pageNumber":1,"annotationIndex":1},"text":"b"}]}"#,
+        #"{"operation":"fill_form","formUpdates":[{"fieldName":"a","choiceIndices":[-1]}]}"#,
+        #"{"operation":"fill_form","formUpdates":[{"fieldName":"a","choiceIndices":[0,0]}]}"#,
+        #"{"operation":"form_fields","includeFormValues":null}"#,
+        #"{"operation":"update_annotations","annotationUpdates":[{"target":{"pageNumber":1,"annotationIndex":1},"properties":{}}]}"#
+    ])
+    func invalidAnnotationInputFailsBeforeDocumentRead(json: String) {
+        #expect(throws: (any Error).self) { try HanlinPDFOperationRequest.decode(json, externalInputCount: 1) }
+    }
+
+    @Test
+    func exactSchemasExposeRealNativeUnitsAndSensitiveFormInput() throws {
+        for operation in [HanlinPDFOperation.annotations, .addAnnotations, .updateAnnotations,
+                          .removeAnnotations, .highlightText, .formFields, .fillForm] {
+            let descriptor = try #require(HanlinAppleCapabilityCatalog.descriptor(for: "pdf." + operation.rawValue))
+            let schema = try #require(try JSONSerialization.jsonObject(with: Data(descriptor.requestSchemaJSON.utf8)) as? [String: Any])
+            let properties = try #require(schema["properties"] as? [String: Any])
+            #expect(Set(properties.keys) == operation.requestKeys)
+            #expect(descriptor.limitations.contains { $0.contains("not secure redaction") })
+            if operation == .fillForm {
+                let updates = try #require(properties["formUpdates"] as? [String: Any])
+                #expect(updates["writeOnly"] as? Bool == true)
+            }
+        }
+        let decoded = try HanlinPDFOperationRequest.decode(
+            #"{"operation":"add_annotations","annotations":[{"pageNumber":1,"type":"freeText","properties":{"bounds":{"x":-3,"y":2,"width":5000,"height":100},"contents":"שלום Hanlin","color":{"red":0,"green":0,"blue":1}}}]}"#,
+            externalInputCount: 1)
+        #expect(decoded.annotations?.first?.properties.color?.alpha == 1)
+        let types = try HanlinAppleCapabilityCatalog.typeScriptDeclarations()
+        #expect(types.contains("HanlinApplePDFAnnotationReference"))
+        #expect(types.contains("HanlinApplePDFFormUpdate"))
+    }
+
+    #if canImport(UIKit) && canImport(PDFKit)
+    @Test @MainActor
+    func nativeAnnotationsPersistGeometryPatchAndSimultaneousRemoval() async throws {
+        let source = Self.document()
+        let service = HanlinApplePDFService()
+        var note = HanlinApplePDFAnnotationProperties()
+        note.bounds = .init(x: 40, y: 400, width: 260, height: 60)
+        note.contents = "שלום Hanlin"; note.fontSize = 18; note.alignment = .right
+        var circle = HanlinApplePDFAnnotationProperties()
+        circle.bounds = .init(x: 50, y: 250, width: 100, height: 80)
+        circle.color = .init(red: 1, green: 0, blue: 0)
+        circle.interiorColor = .init(red: 0, green: 1, blue: 0, alpha: 0.4)
+        circle.border = .init(style: .dashed, width: 2, dashPattern: [4, 2])
+        var ink = HanlinApplePDFAnnotationProperties()
+        ink.bounds = .init(x: 200, y: 250, width: 160, height: 100)
+        ink.paths = [[.init(kind: .move, points: [.init(x: 0, y: 0)]),
+                      .init(kind: .cubic, points: [.init(x: 20, y: 90), .init(x: 90, y: 10), .init(x: 150, y: 80)])]]
+        var link = HanlinApplePDFAnnotationProperties()
+        link.bounds = .init(x: 40, y: 180, width: 150, height: 30)
+        link.destination = .init(pageNumber: 2, x: 0, y: 792)
+        var add = HanlinPDFOperationRequest(operation: .addAnnotations)
+        add.annotations = [
+            .init(pageNumber: 1, type: .freeText, properties: note, name: "note"),
+            .init(pageNumber: 1, type: .circle, properties: circle, name: "circle"),
+            .init(pageNumber: 1, type: .ink, properties: ink, name: "ink"),
+            .init(pageNumber: 1, type: .link, properties: link, name: "link")
+        ]
+        let added = try await service.execute(add, inputs: [.data(source)])
+        let addedBytes = try Self.bytes(added)
+        let read = try await service.execute(.init(operation: .annotations), inputs: [.data(addedBytes)])
+        let annotations = try #require(read.annotations)
+        #expect(annotations.count == 4)
+        let actualCircle = try #require(annotations.first { $0.reference.expectedName == "circle" })
+        #expect(actualCircle.properties.bounds == circle.bounds)
+        #expect(annotations.first { $0.reference.expectedName == "note" }?.properties.contents == "שלום Hanlin")
+        #expect(annotations.first { $0.reference.expectedName == "ink" }?.properties.paths?.isEmpty == false)
+        #expect(annotations.first { $0.reference.expectedName == "link" }?.properties.destination?.pageNumber == 2)
+        var patch = HanlinApplePDFAnnotationProperties()
+        patch.contents = "Circle updated"
+        var update = HanlinPDFOperationRequest(operation: .updateAnnotations)
+        update.annotationUpdates = [.init(target: actualCircle.reference, properties: patch)]
+        let updated = try await service.execute(update, inputs: [.data(addedBytes)])
+        #expect(updated.annotations?.first?.properties.bounds == circle.bounds)
+        #expect(updated.annotations?.first?.properties.contents == "Circle updated")
+        let updatedBytes = try Self.bytes(updated)
+        let updatedRead = try await service.execute(.init(operation: .annotations), inputs: [.data(updatedBytes)])
+        let updatedAnnotations = try #require(updatedRead.annotations)
+        var remove = HanlinPDFOperationRequest(operation: .removeAnnotations)
+        remove.annotationTargets = updatedAnnotations.filter {
+            ["note", "ink"].contains($0.reference.expectedName ?? "")
+        }.map(\.reference)
+        let removed = try await service.execute(remove, inputs: [.data(updatedBytes)])
+        #expect(removed.affectedAnnotations == 2)
+        let remaining = try await service.execute(.init(operation: .annotations), inputs: [.data(Self.bytes(removed))])
+        #expect(Set(remaining.annotations?.compactMap(\.reference.expectedName) ?? []) == ["circle", "link"])
+        let unchanged = try #require(PDFDocument(data: source))
+        #expect(unchanged.page(at: 0)?.annotations.isEmpty == true)
+        update.annotationUpdates = [.init(target: .init(pageNumber: 1, annotationIndex: 1, expectedName: "stale-name"), properties: patch)]
+        do {
+            _ = try await service.execute(update, inputs: [.data(addedBytes)])
+            Issue.record("A stale native annotation name must not target another object")
+        } catch is HanlinAppleDeviceServiceError {}
+    }
+
+    @Test @MainActor
+    func nativeTextMarkupUsesSelectionGeometryAndPreservesUnderlyingText() async throws {
+        var request = HanlinPDFOperationRequest(operation: .highlightText)
+        request.query = "HANLIN"; request.limit = 1; request.markupType = .underline
+        let service = HanlinApplePDFService()
+        let result = try await service.execute(request, inputs: [.data(Self.document())])
+        #expect(result.matchedTextOccurrences == 1)
+        #expect(result.hasMore == true)
+        let annotation = try #require(result.annotations?.first)
+        #expect(annotation.properties.quadrilateralPoints?.count == 4)
+        #expect((annotation.properties.bounds?.width ?? 0) > 0)
+        let output = try #require(PDFDocument(data: Self.bytes(result)))
+        #expect(output.page(at: 0)?.string?.contains("HANLIN") == true)
+        #expect(output.page(at: 0)?.annotations.contains { $0.type == PDFAnnotationSubtype.underline.rawValue } == true)
+    }
+
+    @Test @MainActor
+    func nativeFormsRoundTripTextChoicesRadioAndPasswordRedaction() async throws {
+        let service = HanlinApplePDFService()
+        func input(_ type: HanlinApplePDFWidgetType, name: String, y: Double,
+                   configure: (inout HanlinApplePDFWidgetDefinition) -> Void = { _ in }) -> HanlinApplePDFAnnotationInput {
+            var widget = HanlinApplePDFWidgetDefinition(type: type, fieldName: name)
+            configure(&widget)
+            var properties = HanlinApplePDFAnnotationProperties()
+            properties.bounds = .init(x: 50, y: y, width: 240, height: 30)
+            properties.fontSize = 14
+            return .init(pageNumber: 1, type: .widget, properties: properties, widget: widget)
+        }
+        var add = HanlinPDFOperationRequest(operation: .addAnnotations)
+        add.annotations = [
+            input(.text, name: "name", y: 600) { $0.maximumLength = 12; $0.accessibleLabel = "שם" },
+            input(.checkBox, name: "agree", y: 550) { $0.buttonOnValue = "accepted" },
+            input(.radioButton, name: "priority", y: 500) { $0.buttonOnValue = "low"; $0.allowsToggleToOff = true },
+            input(.radioButton, name: "priority", y: 450) { $0.buttonOnValue = "high"; $0.allowsToggleToOff = true },
+            input(.choice, name: "choices", y: 350) {
+                $0.isListChoice = true; $0.allowsMultipleSelection = true
+                $0.choices = [.init(label: "Apple", value: "A"), .init(label: "Banana", value: "B"), .init(label: "Orange", value: "O")]
+            },
+            input(.text, name: "secret", y: 300) { $0.isPassword = true },
+            input(.text, name: "locked", y: 250) { $0.isReadOnly = true }
+        ]
+        let created = try await service.execute(add, inputs: [.data(Self.document())])
+        let inputBytes = try Self.bytes(created)
+        var name = HanlinApplePDFFormUpdate(fieldName: "name"); name.text = "Hanlin"
+        var checkbox = HanlinApplePDFFormUpdate(fieldName: "agree"); checkbox.buttonValue = "accepted"
+        var radio = HanlinApplePDFFormUpdate(fieldName: "priority"); radio.buttonValue = "high"
+        var choices = HanlinApplePDFFormUpdate(fieldName: "choices"); choices.choiceIndices = [2, 0]
+        var secret = HanlinApplePDFFormUpdate(fieldName: "secret"); secret.text = "hidden-value"
+        var fill = HanlinPDFOperationRequest(operation: .fillForm)
+        fill.formUpdates = [name, checkbox, radio, choices, secret]
+        let filled = try await service.execute(fill, inputs: [.data(inputBytes)])
+        let filledBytes = try Self.bytes(filled)
+        let read = try await service.execute(.init(operation: .formFields), inputs: [.data(filledBytes)])
+        let fields = try #require(read.formFields)
+        #expect(fields.first { $0.fieldName == "name" }?.stringValue == "Hanlin")
+        #expect(fields.first { $0.fieldName == "agree" }?.buttonState == "on")
+        #expect(fields.filter { $0.fieldName == "priority" && $0.buttonState == "on" }.count == 1)
+        #expect(fields.first { $0.fieldName == "priority" && $0.buttonOnValue == "high" }?.buttonState == "on")
+        #expect(fields.first { $0.fieldName == "choices" }?.selectedValues == ["A", "O"])
+        let actualSecret = try #require(fields.first { $0.fieldName == "secret" })
+        #expect(actualSecret.isPassword && actualSecret.valueRedacted)
+        #expect(actualSecret.stringValue == nil)
+        let native = try #require(PDFDocument(data: filledBytes))
+        #expect(native.page(at: 0)?.annotations.first { $0.fieldName == "secret" }?.widgetStringValue == "hidden-value")
+        var tooLong = HanlinApplePDFFormUpdate(fieldName: "name"); tooLong.text = String(repeating: "x", count: 13)
+        fill.formUpdates = [tooLong]
+        do {
+            _ = try await service.execute(fill, inputs: [.data(filledBytes)])
+            Issue.record("The actual native field maximum must be enforced")
+        } catch is HanlinAppleDeviceServiceError {}
+        var locked = HanlinApplePDFFormUpdate(fieldName: "locked"); locked.text = "not allowed"
+        fill.formUpdates = [locked]
+        do {
+            _ = try await service.execute(fill, inputs: [.data(filledBytes)])
+            Issue.record("Native read-only fields must not be filled")
+        } catch HanlinApplePDFError.permissionDenied("formFieldReadOnly") {}
+        let original = try #require(PDFDocument(data: inputBytes))
+        #expect(original.page(at: 0)?.annotations.first { $0.fieldName == "name" }?.widgetStringValue != "Hanlin")
+    }
+
+    @MainActor
+    private static func document() -> Data {
+        UIGraphicsPDFRenderer(bounds: CGRect(x: 0, y: 0, width: 612, height: 792)).pdfData { context in
+            for title in ["HANLIN FIRST PAGE", "HANLIN SECOND PAGE"] {
+                context.beginPage()
+                (title as NSString).draw(at: CGPoint(x: 40, y: 30),
+                    withAttributes: [.font: UIFont.systemFont(ofSize: 24), .foregroundColor: UIColor.black])
+            }
+        }
+    }
+    private static func bytes(_ result: HanlinPDFOperationResult) throws -> Data {
+        let artifact = try #require(result.artifacts.first)
+        return try #require(Data(base64Encoded: artifact.dataBase64))
+    }
+    #endif
+}

@@ -43,6 +43,7 @@ extension HanlinAppleCapabilityCatalog {
                 "text": string, "locations": ["type": "array", "items": ["$ref": "#/$defs/HanlinApplePDFSearchLocation"]]
             ], required: ["text", "locations"])
         ]
+        definitions.merge(pdfAnnotationDefinitions) { current, _ in current }
         // OCR uses the same public Vision DTO; schema/type generation must not
         // fork or hand-maintain a second observation model.
         if let vision = visionOperations.first,
@@ -57,11 +58,14 @@ extension HanlinAppleCapabilityCatalog {
             "matches": ["type": "array", "items": ["$ref": "#/$defs/HanlinApplePDFSearchMatch"]],
             "bookmarks": ["type": "array", "items": ["$ref": "#/$defs/HanlinApplePDFBookmark"]],
             "artifacts": ["type": "array", "items": ["$ref": "#/$defs/HanlinApplePDFArtifact"]],
-            "text": string, "totalSelectedPages": integer, "hasMore": boolean, "warnings": strings
+            "text": string, "totalSelectedPages": integer, "hasMore": boolean, "warnings": strings,
+            "annotations": ["type": "array", "items": ["$ref": "#/$defs/HanlinApplePDFAnnotationResult"]],
+            "formFields": ["type": "array", "items": ["$ref": "#/$defs/HanlinApplePDFFormField"]],
+            "totalAnnotations": integer, "affectedAnnotations": integer, "matchedTextOccurrences": integer
         ], required: ["operation", "inputDocuments", "pages", "matches", "bookmarks", "artifacts", "warnings"])
         response["$defs"] = reachableDefinitions(in: response, definitions: definitions)
         let password: [String: Any] = ["type": "string", "format": "password", "writeOnly": true]
-        let properties: [String: Any] = [
+        var properties: [String: Any] = [
             "inputsBase64": ["type": "array", "minItems": 1,
                              "items": ["type": "string", "minLength": 1, "contentEncoding": "base64"],
                              "description": "One PDF for single-document operations; ordered PDFs for merge or encoded images for create_from_images. SDK callers may instead pass authorized ResourceInput values."],
@@ -100,6 +104,7 @@ extension HanlinAppleCapabilityCatalog {
             "burnInAnnotations": boolean, "saveTextFromOCR": boolean,
             "saveImagesAsJPEG": boolean, "optimizeImagesForScreen": boolean
         ]
+        properties.merge(pdfAnnotationRequestProperties) { current, _ in current }
         let specs: [(HanlinPDFOperation, String, String, [String])] = [
             (.info, "Inspect PDF security, metadata and page boxes", "בדיקת מטא־דאטה, הרשאות ועמודי PDF", []),
             (.extractText, "Extract page text and actually OCR scanned pages", "חילוץ טקסט ו־OCR אמיתי לעמודים סרוקים", []),
@@ -112,7 +117,14 @@ extension HanlinAppleCapabilityCatalog {
             (.rotatePages, "Rotate selected pages by native quarter turns", "סיבוב עמודים בזוויות נתמכות", ["rotationDegrees"]),
             (.bookmarks, "Read the native hierarchical outline", "קריאת עץ סימניות מקורי", []),
             (.setBookmarks, "Replace the native outline with validated destinations", "עריכת סימניות ויעדי עמודים", ["bookmarks"]),
-            (.export, "Export PDF with native metadata, encryption and image options", "ייצוא PDF עם מטא־דאטה והצפנה", [])
+            (.export, "Export PDF with native metadata, encryption and image options", "ייצוא PDF עם מטא־דאטה והצפנה", []),
+            (.annotations, "Inspect native annotations, geometry and form metadata", "קריאת הערות, מיקומים ושדות טופס מקוריים", []),
+            (.addAnnotations, "Add native notes, text, shapes, ink, links and form widgets", "הוספת הערות, דיו, קישורים ושדות טופס", ["annotations"]),
+            (.updateAnnotations, "Patch selected native annotations and preserve omitted fields", "עריכת הערות נבחרות תוך שימור יתר השדות", ["annotationUpdates"]),
+            (.removeAnnotations, "Remove exactly the returned annotation references", "הסרת הערות לפי המזהים המדויקים שהוחזרו", ["annotationTargets"]),
+            (.highlightText, "Mark native text matches with per-line selection geometry", "סימון מופעי טקסט לפי מיקום השורות המקורי", ["query"]),
+            (.formFields, "Inspect actual form field names, types, constraints and values", "קריאת שמות, סוגים, מגבלות וערכי שדות טופס", []),
+            (.fillForm, "Fill text, choice, checkbox and radio fields with native validation", "מילוי טקסט, בחירות, תיבות סימון וכפתורי רדיו", ["formUpdates"])
         ]
         return specs.map { operation, english, hebrew, required in
             var requestProperties = properties.filter { operation.requestKeys.contains($0.key) }
@@ -121,11 +133,13 @@ extension HanlinAppleCapabilityCatalog {
                 inputSchema["maxItems"] = 1; requestProperties["inputsBase64"] = inputSchema
             }
             var requestSchema = object(requestProperties, required: ["operation", "inputsBase64"] + required)
+            var requestDefinitions = definitions
             if operation == .setBookmarks {
                 var bookmarkInput = bookmarkProperties
                 bookmarkInput["children"] = ["type": "array", "items": ["$ref": "#/$defs/HanlinApplePDFBookmarkInput"]]
-                requestSchema["$defs"] = ["HanlinApplePDFBookmarkInput": object(bookmarkInput, required: ["title"])]
+                requestDefinitions["HanlinApplePDFBookmarkInput"] = object(bookmarkInput, required: ["title"])
             }
+            requestSchema["$defs"] = reachableDefinitions(in: requestSchema, definitions: requestDefinitions)
             var record = descriptor(operationID: "pdf." + operation.rawValue, family: "pdf", framework: "PDFKit",
                 english: english, hebrew: hebrew, request: requestSchema, response: response,
                 swiftSymbol: "HanlinApplePDFService.execute(_: HanlinPDFOperationRequest, inputs: [HanlinAppleResourceInput], progress: (@Sendable (HanlinApplePDFProgress) -> Void)?) async throws -> HanlinPDFOperationResult",
@@ -140,7 +154,11 @@ extension HanlinAppleCapabilityCatalog {
                     "extract_text performs shared native Vision OCR when requested or when the page lacks text. search uses the existing PDF text layer; native saveTextFromOCR can create a searchable export.",
                     "Native PDFKit page copies may lose links outside the output document. Split bookmark headings survive when their destination page was omitted.",
                     "Output paging and raster dimensions are caller-controlled; no arbitrary page count or text-length ceiling is imposed. Native file, parser and memory errors remain visible.",
-                    "PDF rendering and serialization are synchronous native stages; cancellation is observed between pages/stages and during delegated Vision OCR."
+                    "PDF rendering and serialization are synchronous native stages; cancellation is observed between pages/stages and during delegated Vision OCR.",
+                    "Annotation references use one-based pageNumber and annotationIndex for the exact input document; native names are checked when supplied. After editing, use references from the returned new document.",
+                    "Annotation bounds use page-space points. Line, ink and quadrilateral coordinates are relative to annotation bounds, bottom-left origin; quad points use native Z order: upper-left, upper-right, lower-left, lower-right.",
+                    "Native form read-only flags, field maximum lengths, radio export values and choice options are respected. Choice indices are zero-based native option indices. Password field values are omitted from metadata; formUpdates are sensitive write-only inputs.",
+                    "Annotations and flattened appearances are not secure redaction. Signature fields may be inspected, but cryptographic signing and XFA execution are not implemented. Links and form actions are never executed by this service."
                 ])
             record.frameworks = operation == .extractText ? ["PDFKit", "Vision", "ImageIO"] : ["PDFKit", "ImageIO"]
             record.allowedContexts = ["mainApplication", "appIntent", "backgroundTask"]
@@ -149,12 +167,14 @@ extension HanlinAppleCapabilityCatalog {
                 "result": "page text; native PDF preview; page images; bookmarks; artifacts",
                 "composer": "authorized documents; page selection; operation options; sensitive password entry",
                 "open": "Existing host PDF/Quick Look preview or document share/export.",
-                "sensitiveParameters": "passwords; outputOwnerPassword; outputUserPassword"
+                "sensitiveParameters": "passwords; outputOwnerPassword; outputUserPassword; formUpdates"
             ]
             record.documentationURLs = [
                 "https://developer.apple.com/documentation/pdfkit/pdfdocument",
                 "https://developer.apple.com/documentation/pdfkit/pdfpage",
-                "https://developer.apple.com/documentation/pdfkit/pdfdocumentwriteoption"
+                "https://developer.apple.com/documentation/pdfkit/pdfdocumentwriteoption",
+                "https://developer.apple.com/documentation/pdfkit/pdfannotation",
+                "https://developer.apple.com/documentation/pdfkit/adding-widgets-to-a-pdf-document"
             ]
             if operation == .extractText {
                 record.examples = [.init(consumer: "swift", language: "swift", code:

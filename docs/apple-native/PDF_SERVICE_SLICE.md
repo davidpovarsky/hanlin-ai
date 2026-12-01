@@ -76,7 +76,7 @@ These fixtures were **authored, not executed by this worker**. The integration o
 
 ## Remaining approved PDF scope
 
-Editable annotation operations, form inspection/filling and additional document UI remain the next increment. Existing annotations can already be included/omitted during rendering or flattened through native export, but that is not a claim that annotation or form editing is implemented.
+The following increment implements seven annotation/form operations in the same service; see PDF_ANNOTATIONS_AND_FORMS.md for exact contracts and native fixtures. Document UI integration and final native acceptance remain tracked independently.
 
 ## Primary references inspected
 
