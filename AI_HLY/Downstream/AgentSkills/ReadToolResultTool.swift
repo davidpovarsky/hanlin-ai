@@ -22,7 +22,7 @@ public enum ReadToolResultTool {
                         ],
                         "limit": [
                             "type": "integer",
-                            "description": "The maximum number of bytes to read (default: 4096, max: 16384)."
+                            "description": "The requested number of bytes to read (default: 4096). Explicit lengths are limited only by the remaining bytes and actual host/provider capacity."
                         ]
                     ],
                     "required": ["reference"]
@@ -48,8 +48,9 @@ public enum ReadToolResultTool {
         }
 
         let ref = args.reference.trimmingCharacters(in: .whitespacesAndNewlines)
-        let offset = max(0, args.offset ?? 0)
-        let limit = min(max(1, args.limit ?? ToolResultStore.defaultReadLimit), ToolResultStore.maxReadLimit)
+        let offset = args.offset ?? 0
+        let limit = args.limit ?? ToolResultStore.defaultReadLimit
+        guard offset >= 0, limit > 0 else { return "Error: offset must be nonnegative and limit must be positive." }
 
         guard let slice = session.resultStore.read(reference: ref, offset: offset, limit: limit) else {
             return "Error: Tool result reference '\(ref)' not found or has expired."

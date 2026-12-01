@@ -40,7 +40,8 @@ public final class ToolResultStore: @unchecked Sendable {
     }
 
     public static let defaultReadLimit = 4096
-    public static let maxReadLimit = 16384
+    /// Compatibility value only: explicit read lengths are bounded by the actual remaining bytes.
+    public static let maxReadLimit = Int.max
     public let directory: URL
     private let scopedRoot: URL?
     public let maxEntries: Int?
@@ -102,7 +103,7 @@ public final class ToolResultStore: @unchecked Sendable {
     }
 
     public convenience init(maxStoredBytes: Int) {
-        self.init(maxEntries: 100, maxTotalBytes: maxStoredBytes)
+        self.init(maxEntries: nil, maxTotalBytes: maxStoredBytes)
     }
 
     /// Existing filesystem authority stays anchored in the captured namespace root.
@@ -179,7 +180,7 @@ public final class ToolResultStore: @unchecked Sendable {
 
     public func read(reference: String, offset: Int = 0, limit: Int = defaultReadLimit) -> ToolResultSlice? {
         lock.lock(); defer { lock.unlock() }
-        guard Self.validReference(reference), let record = entries[reference], offset >= 0 else { return nil }
+        guard Self.validReference(reference), let record = entries[reference], offset >= 0, limit > 0 else { return nil }
         do {
             try validateScopedDirectory()
             if offset >= record.byteCount { return ToolResultSlice(chunk: "", offset: offset, totalBytes: record.byteCount, hasMore: false) }
@@ -188,11 +189,13 @@ public final class ToolResultStore: @unchecked Sendable {
             let handle = try FileHandle(forReadingFrom: payloadURL(reference))
             defer { try? handle.close() }
             try handle.seek(toOffset: UInt64(offset))
-            let count = min(max(1, min(limit, Self.maxReadLimit)) + 4, record.byteCount - offset)
+            let remaining = record.byteCount - offset
+            let requested = min(limit, remaining)
+            let count = requested + min(4, remaining - requested)
             let data = try handle.read(upToCount: count) ?? Data()
             var start = 0
             while start < data.count && (data[start] & 0xC0) == 0x80 { start += 1 }
-            var end = min(start + max(1, min(limit, Self.maxReadLimit)), data.count)
+            var end = start + min(requested, data.count - start)
             while end > start && end < data.count && (data[end] & 0xC0) == 0x80 { end -= 1 }
             if end == start {
                 end = min(start + 1, data.count)

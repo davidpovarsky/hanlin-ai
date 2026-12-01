@@ -65,6 +65,30 @@ struct HanlinAgentWorkspaceBindingTests {
         #expect(original.fullPayload(for: reference) == "only original owner bytes")
     }
 
+    @Test func explicitByteBudgetAddsNoEntryQuotaAndExplicitReadLengthIsPreserved() throws {
+        let budgeted = ToolResultStore(maxStoredBytes: 10_000)
+        defer { try? FileManager.default.removeItem(at: budgeted.directory) }
+        var references: [String] = []
+        for _ in 0..<105 {
+            let retained = budgeted.store("one byte budget choice")
+            references.append(try #require(retained))
+        }
+        #expect(budgeted.maxEntries == nil)
+        for reference in references { #expect(budgeted.fullPayload(for: reference) != nil) }
+
+        let unbounded = ToolResultStore()
+        defer { try? FileManager.default.removeItem(at: unbounded.directory) }
+        let payload = String(repeating: "שלום 😀 ", count: 8_000)
+        let stored = unbounded.store(payload)
+        let reference = try #require(stored)
+        let read = unbounded.read(reference: reference, limit: Int.max)
+        let slice = try #require(read)
+        #expect(slice.chunk == payload && !slice.hasMore)
+        #expect(slice.sliceLength > 16_384)
+        #expect(unbounded.read(reference: reference, offset: -1, limit: 1) == nil)
+        #expect(unbounded.read(reference: reference, limit: 0) == nil)
+    }
+
     @Test func nestedRuntimeContextInheritsOnlyOriginalCapturedOwner() throws {
         let original = try session(), profileID = UUID()
         let context = HanlinHostCallContext.forAgent(session: original, profileID: profileID, temporary: true)
