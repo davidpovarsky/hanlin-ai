@@ -93,3 +93,99 @@ enum HanlinAppleResourceAccess {
         }
     }
 }
+
+
+#if canImport(Darwin)
+import Darwin
+
+/// Call-owned staging for a newly authorized output. The host still owns the
+/// destination grant and artifact registration. This primitive never replaces
+/// an existing item and does not publish an incomplete native export.
+struct HanlinAppleResourceOutput {
+    let directory: URL
+    let destinationURL: URL?
+    private let scopeURL: URL?
+    private let scopeStarted: Bool
+
+    init(newFileURL: URL?) throws {
+        if let newFileURL {
+            guard newFileURL.isFileURL, !newFileURL.hasDirectoryPath,
+                  !newFileURL.lastPathComponent.isEmpty else {
+                throw HanlinAppleDeviceServiceError.invalidRequest("apple_output_requires_new_file_url")
+            }
+        }
+        let scoped = newFileURL?.startAccessingSecurityScopedResource() ?? false
+        let parent = newFileURL?.deletingLastPathComponent() ?? FileManager.default.temporaryDirectory
+        let staging = parent.appendingPathComponent(".hanlin-apple-output-" + UUID().uuidString, isDirectory: true)
+        do {
+            if let newFileURL { try Self.requireAbsent(newFileURL) }
+            guard try parent.resourceValues(forKeys: [.isDirectoryKey]).isDirectory == true else {
+                throw HanlinAppleDeviceServiceError.invalidRequest("apple_output_parent_directory_required")
+            }
+            try FileManager.default.createDirectory(at: staging, withIntermediateDirectories: false,
+                                                   attributes: [.posixPermissions: 0o700])
+        } catch {
+            if scoped { newFileURL?.stopAccessingSecurityScopedResource() }
+            throw error
+        }
+        directory = staging; destinationURL = newFileURL
+        scopeURL = newFileURL; scopeStarted = scoped
+    }
+
+    func fileURL(extension suffix: String?) -> URL {
+        let value = directory.appendingPathComponent("export")
+        return suffix.map { value.appendingPathExtension($0) } ?? value
+    }
+
+    /// The last cancellation boundary occurs before the exclusive native
+    /// rename. Once rename succeeds, its acknowledgment must survive a late
+    /// cancellation. A concurrent creator receives EEXIST, never an overwrite.
+    func commit(_ stagedURL: URL, checkCancellation: () throws -> Void) throws {
+        guard let destinationURL else {
+            throw HanlinAppleDeviceServiceError.invalidRequest("apple_output_file_destination_required")
+        }
+        var coordinationError: NSError?
+        var outcome: Result<Void, Error>?
+        NSFileCoordinator(filePresenter: nil).coordinate(writingItemAt: destinationURL, options: [],
+                                                         error: &coordinationError) { resolvedURL in
+            outcome = Result {
+                try checkCancellation()
+                try Self.requireAbsent(resolvedURL)
+                let status = stagedURL.withUnsafeFileSystemRepresentation { source in
+                    resolvedURL.withUnsafeFileSystemRepresentation { destination -> Int32 in
+                        guard let source, let destination else { errno = EINVAL; return -1 }
+                        return renameatx_np(AT_FDCWD, source, AT_FDCWD, destination, UInt32(RENAME_EXCL))
+                    }
+                }
+                guard status == 0 else {
+                    throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO)
+                }
+            }
+        }
+        // A successful commit is authoritative even if coordination reports a
+        // later observer error; reporting cancellation would lose a real write.
+        if let outcome {
+            switch outcome {
+            case .success: return
+            case .failure(let error): throw error
+            }
+        }
+        if let coordinationError { throw coordinationError }
+        throw HanlinAppleDeviceServiceError.invalidRequest("apple_output_coordination_unavailable")
+    }
+
+    func cleanup() {
+        try? FileManager.default.removeItem(at: directory)
+        if scopeStarted { scopeURL?.stopAccessingSecurityScopedResource() }
+    }
+
+    private static func requireAbsent(_ url: URL) throws {
+        // attributesOfItem observes dangling symlinks, which fileExists alone
+        // follows. Native RENAME_EXCL remains the final race-free authority.
+        if FileManager.default.fileExists(atPath: url.path) ||
+            (try? FileManager.default.attributesOfItem(atPath: url.path)) != nil {
+            throw CocoaError(.fileWriteFileExists)
+        }
+    }
+}
+#endif

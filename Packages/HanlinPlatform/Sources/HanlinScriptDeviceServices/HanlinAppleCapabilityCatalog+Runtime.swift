@@ -135,6 +135,16 @@ extension HanlinAppleCapabilityCatalog {
                 #else
                 entry.runtimeAvailability = "unsupported"
                 #endif
+            case "media":
+                #if canImport(AVFoundation) && canImport(CoreGraphics) && canImport(ImageIO) && canImport(Darwin)
+                entry.runtimeAvailability = "unknown"
+                requirements["authorizedInput"] = "evaluatedPerRequest"
+                requirements["nativeMediaCompatibility"] = "evaluatedPerRequest"
+                requirements["newOutputDestinations"] = "hostAuthorizedWhenRequested"
+                notes.append("AVFoundation is present. Input readability, native codecs, preset/type compatibility and output scope are evaluated per request. Discovery starts no capture, playback or export.")
+                #else
+                entry.runtimeAvailability = "unsupported"
+                #endif
             case "sound_analysis":
                 #if canImport(SoundAnalysis) && canImport(AVFAudio)
                 entry.runtimeAvailability = "unknown"
