@@ -99,22 +99,22 @@ struct TorahPhotoStudyPresentationState {
         switch result.status {
         case .verified:
             return sourceCandidate == nil
-                ? String(localized: "לא נמצא מקור מתאים בספריה", bundle: HanlinLocalization.bundle)
-                : String(localized: "מאומת", bundle: HanlinLocalization.bundle)
+                ? String(localized: "No matching source was found in the library.", table: "PhotoStudy", bundle: HanlinLocalization.bundle)
+                : String(localized: "Verified", table: "PhotoStudy", bundle: HanlinLocalization.bundle)
         case .ambiguous:
             return chosenCandidate == nil
-                ? String(localized: "הזיהוי אינו ודאי. בחר מקור מהרשימה כדי לפתוח אותו.", bundle: HanlinLocalization.bundle)
-                : String(localized: "מקור שנבחר על ידך — הזיהוי אינו מאומת", bundle: HanlinLocalization.bundle)
+                ? String(localized: "The identification is uncertain. Choose a source from the list to open it.", table: "PhotoStudy", bundle: HanlinLocalization.bundle)
+                : String(localized: "You selected this source. The identification is not verified.", table: "PhotoStudy", bundle: HanlinLocalization.bundle)
         case .notFound:
-            return String(localized: "לא נמצא מקור מתאים בספריה", bundle: HanlinLocalization.bundle)
+            return String(localized: "No matching source was found in the library.", table: "PhotoStudy", bundle: HanlinLocalization.bundle)
         case .insufficientImage:
-            return String(localized: "לא ניתן לזהות מספיק טקסט בתמונה. נסה תמונה אחרת או תקן את התמלול.", bundle: HanlinLocalization.bundle)
+            return String(localized: "Not enough text could be recognized. Try another image or edit the transcription.", table: "PhotoStudy", bundle: HanlinLocalization.bundle)
         case .corpusUnavailable:
-            return String(localized: "הספריה הדרושה אינה זמינה לחיפוש", bundle: HanlinLocalization.bundle)
+            return String(localized: "The required library is unavailable for search.", table: "PhotoStudy", bundle: HanlinLocalization.bundle)
         case .cancelled:
-            return String(localized: "הזיהוי בוטל", bundle: HanlinLocalization.bundle)
+            return String(localized: "Identification cancelled", table: "PhotoStudy", bundle: HanlinLocalization.bundle)
         case .failed:
-            return String(localized: "זיהוי המקור נכשל. נסה שוב.", bundle: HanlinLocalization.bundle)
+            return String(localized: "Source identification failed. Try again.", table: "PhotoStudy", bundle: HanlinLocalization.bundle)
         }
     }
 }
@@ -156,7 +156,7 @@ public struct TorahPhotoStudyCaptureView: View {
                 }
 
                 if isProcessing {
-                    ProgressView(String(localized: "מזהה קטע ומאתר מקור בספריה...", bundle: HanlinLocalization.bundle))
+                    ProgressView(String(localized: "Identifying the passage and finding its source…", table: "PhotoStudy", bundle: HanlinLocalization.bundle))
                         .padding()
                 }
 
@@ -168,7 +168,7 @@ public struct TorahPhotoStudyCaptureView: View {
                             .foregroundStyle(.secondary)
                             .accessibilityIdentifier("hanlin-torah-identification-status")
                         if !ocrText.isEmpty {
-                            Button(String(localized: "תיקון תמלול", bundle: HanlinLocalization.bundle)) {
+                            Button(String(localized: "Edit transcription", table: "PhotoStudy", bundle: HanlinLocalization.bundle)) {
                                 editedText = ocrText
                                 isEditingTranscription = true
                             }
@@ -182,11 +182,11 @@ public struct TorahPhotoStudyCaptureView: View {
                 bottomActionToolbar
             }
             .padding()
-            .navigationTitle(String(localized: "צילום ולימוד ספר", bundle: HanlinLocalization.bundle))
+            .navigationTitle(String(localized: "Photo study", table: "PhotoStudy", bundle: HanlinLocalization.bundle))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(String(localized: "סגור", bundle: HanlinLocalization.bundle)) {
+                    Button(String(localized: "Close", bundle: HanlinLocalization.bundle)) {
                         dismiss()
                     }
                 }
@@ -217,7 +217,6 @@ public struct TorahPhotoStudyCaptureView: View {
                 transcriptionEditorSheet
             }
         }
-        .environment(\.layoutDirection, .rightToLeft)
         .accessibilityIdentifier("hanlin-torah-photo-study")
         .onDisappear { cancelIdentification() }
     }
@@ -230,14 +229,14 @@ public struct TorahPhotoStudyCaptureView: View {
                 .frame(width: 80, height: 80)
                 .foregroundColor(.secondary)
 
-            Text(String(localized: "צלם קטע מתוך ספר פיזי או בחר תמונה מגלריה", bundle: HanlinLocalization.bundle))
+            Text(String(localized: "Photograph a passage from a book or choose an image from Photos.", table: "PhotoStudy", bundle: HanlinLocalization.bundle))
                 .font(HanlinTypography.headline)
                 .multilineTextAlignment(.center)
                 .foregroundColor(.primary)
 
             HStack(spacing: 16) {
                 Button(action: { showPhotoPicker = true }) {
-                    Label(String(localized: "בחר תמונה", bundle: HanlinLocalization.bundle), systemImage: "photo.on.rectangle")
+                    Label(String(localized: "Choose photo", table: "PhotoStudy", bundle: HanlinLocalization.bundle), systemImage: "photo.on.rectangle")
                         .padding(.horizontal, 16)
                         .padding(.vertical, 10)
                         .background(Color.accentColor.opacity(0.1))
@@ -307,8 +306,8 @@ public struct TorahPhotoStudyCaptureView: View {
                     .font(HanlinTypography.headline)
                 Spacer()
                 Text(lastIdentificationStatus == .verified
-                    ? String(localized: "מאומת", bundle: HanlinLocalization.bundle)
-                    : String(localized: "לא מאומת", bundle: HanlinLocalization.bundle))
+                    ? String(localized: "Verified", table: "PhotoStudy", bundle: HanlinLocalization.bundle)
+                    : String(localized: "Unverified", table: "PhotoStudy", bundle: HanlinLocalization.bundle))
                     .font(HanlinTypography.caption)
                     .padding(.horizontal, 8)
                     .padding(.vertical, 3)
@@ -336,7 +335,7 @@ public struct TorahPhotoStudyCaptureView: View {
                         .accessibilityIdentifier("hanlin-torah-candidate-\(index)")
                     }
                 } label: {
-                    Label(String(localized: "בחירת מקור", bundle: HanlinLocalization.bundle), systemImage: "list.bullet")
+                    Label(String(localized: "Choose source", table: "PhotoStudy", bundle: HanlinLocalization.bundle), systemImage: "list.bullet")
                 }
                 .accessibilityIdentifier("hanlin-torah-choose-candidate")
             }
@@ -352,14 +351,14 @@ public struct TorahPhotoStudyCaptureView: View {
 
             HStack(spacing: 12) {
                 Button(action: openHere) {
-                    Label(String(localized: "פתח כאן", bundle: HanlinLocalization.bundle), systemImage: "book")
+                    Label(String(localized: "Open here", table: "PhotoStudy", bundle: HanlinLocalization.bundle), systemImage: "book")
                         .font(HanlinTypography.subheadline)
                 }
                 .disabled(presentation.sourceToOpen == nil)
                 .accessibilityIdentifier("hanlin-torah-open-source")
 
                 Button(action: openInMaktabah) {
-                    Label(String(localized: "פתח ב-Maktabah", bundle: HanlinLocalization.bundle), systemImage: "arrow.up.forward.app")
+                    Label(String(localized: "Open in Maktabah", table: "PhotoStudy", bundle: HanlinLocalization.bundle), systemImage: "arrow.up.forward.app")
                         .font(HanlinTypography.subheadline)
                 }
                 .disabled(presentation.sourceToOpen == nil)
@@ -373,7 +372,7 @@ public struct TorahPhotoStudyCaptureView: View {
                 }) {
                     Image(systemName: "pencil")
                 }
-                .accessibilityLabel(String(localized: "תיקון תמלול", bundle: HanlinLocalization.bundle))
+                .accessibilityLabel(String(localized: "Edit transcription", table: "PhotoStudy", bundle: HanlinLocalization.bundle))
                 .accessibilityIdentifier("hanlin-torah-edit-transcription")
             }
         }
@@ -385,17 +384,17 @@ public struct TorahPhotoStudyCaptureView: View {
     private var bottomActionToolbar: some View {
         HStack(spacing: 12) {
             Button(action: { showPhotoPicker = true }) {
-                Label(String(localized: "גלריה", bundle: HanlinLocalization.bundle), systemImage: "photo")
+                Label(String(localized: "Photos", bundle: HanlinLocalization.bundle), systemImage: "photo")
             }
             .buttonStyle(.bordered)
 
             Button(action: { showCamera = true }) {
-                Label(String(localized: "צלם", bundle: HanlinLocalization.bundle), systemImage: "camera")
+                Label(String(localized: "Camera", bundle: HanlinLocalization.bundle), systemImage: "camera")
             }
             .buttonStyle(.bordered)
 
             Button(action: processIdentification) {
-                Label(String(localized: "זהה מקור", bundle: HanlinLocalization.bundle), systemImage: "sparkle.magnifyingglass")
+                Label(String(localized: "Identify source", table: "PhotoStudy", bundle: HanlinLocalization.bundle), systemImage: "sparkle.magnifyingglass")
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(.borderedProminent)
@@ -408,17 +407,17 @@ public struct TorahPhotoStudyCaptureView: View {
             VStack {
                 TextEditor(text: $editedText)
                     .padding()
-                    .navigationTitle(String(localized: "תיקון תמלול", bundle: HanlinLocalization.bundle))
+                    .navigationTitle(String(localized: "Edit transcription", table: "PhotoStudy", bundle: HanlinLocalization.bundle))
                     .navigationBarTitleDisplayMode(.inline)
                     .toolbar {
                         ToolbarItem(placement: .confirmationAction) {
-                            Button(String(localized: "זהה מחדש", bundle: HanlinLocalization.bundle)) {
+                            Button(String(localized: "Identify again", table: "PhotoStudy", bundle: HanlinLocalization.bundle)) {
                                 isEditingTranscription = false
                                 processIdentificationWithText(editedText)
                             }
                         }
                         ToolbarItem(placement: .cancellationAction) {
-                            Button(String(localized: "ביטול", bundle: HanlinLocalization.bundle)) {
+                            Button(String(localized: "Cancel", table: "PhotoStudy", bundle: HanlinLocalization.bundle)) {
                                 isEditingTranscription = false
                             }
                         }
@@ -449,7 +448,7 @@ public struct TorahPhotoStudyCaptureView: View {
         statusMessage = nil
         let requestID = presentation.begin()
         guard let imageData = image.jpegData(compressionQuality: 0.9) ?? image.pngData() else {
-            presentation.fail(String(localized: "לא ניתן לקרוא את התמונה. בחר תמונה אחרת.", bundle: HanlinLocalization.bundle),
+            presentation.fail(String(localized: "This image could not be read. Choose another image.", table: "PhotoStudy", bundle: HanlinLocalization.bundle),
                 for: requestID)
             return
         }
@@ -490,7 +489,8 @@ public struct TorahPhotoStudyCaptureView: View {
                 if presentation.requestID == requestID { presentation.cancelPending() }
             } catch {
                 guard !Task.isCancelled else { return }
-                presentation.fail("שגיאה בפענוח: \(error.localizedDescription)", for: requestID)
+                presentation.fail(String(localized: "Text recognition failed: \(error.localizedDescription)",
+                    table: "PhotoStudy", bundle: HanlinLocalization.bundle), for: requestID)
             }
         }
         #endif
@@ -502,7 +502,7 @@ public struct TorahPhotoStudyCaptureView: View {
         statusMessage = nil
         let requestID = presentation.begin(transcription: trimmed)
         guard !trimmed.isEmpty else {
-            presentation.fail(String(localized: "לא הוזן טקסט לזיהוי", bundle: HanlinLocalization.bundle), for: requestID)
+            presentation.fail(String(localized: "Enter text to identify.", table: "PhotoStudy", bundle: HanlinLocalization.bundle), for: requestID)
             return
         }
 
@@ -544,7 +544,7 @@ public struct TorahPhotoStudyCaptureView: View {
         if UIApplication.shared.canOpenURL(url) {
             UIApplication.shared.open(url)
         } else {
-            statusMessage = "אפליקציית Maktabah אינה מותקנת במכשיר"
+            statusMessage = String(localized: "Maktabah is not installed on this device.", table: "PhotoStudy", bundle: HanlinLocalization.bundle)
         }
         #endif
     }
