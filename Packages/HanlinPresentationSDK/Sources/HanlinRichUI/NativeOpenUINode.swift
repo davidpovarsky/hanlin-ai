@@ -12,7 +12,11 @@ struct NativeOpenUINode: View {
     let configuration: OpenUIRendererConfiguration
     @State private var selectedTab = ""
     private var node: [String: PresentationValue] { value.object ?? [:] }
-    private var props: [String: PresentationValue] { node["props"]?.object ?? [:] }
+    private var props: [String: PresentationValue] {
+        var result = node["props"]?.object ?? [:]
+        if let pending = runtime.value(for: id, fallback: nil) { result["currentValue"] = pending }
+        return result
+    }
     private var type: String { node["typeName"]?.string ?? "" }
     private var id: String { node["id"]?.string ?? "" }
     private var enabled: Bool { node["enabled"] == .bool(true) }
