@@ -36,7 +36,8 @@ def condition(value):
 
 def get_manifests():
     paths=sorted((ROOT/"Packages").glob("*/Package.swift"))
-    paths=[p for p in paths if p.parent.name!="HanlinSwiftUIBridgeGenerator"]
+    # Keep the optional Apple 27 runtime outside shared macOS 26 product closures.
+    paths=[p for p in paths if p.parent.name not in {"HanlinSwiftUIBridgeGenerator", "HanlinCoreAI"}]
     def read(path):
         run=subprocess.run(["swift","package","--package-path",str(path.parent),"dump-package"],
                            capture_output=True,text=True,check=True)
