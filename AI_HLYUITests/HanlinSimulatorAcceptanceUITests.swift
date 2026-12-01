@@ -101,19 +101,33 @@ final class HanlinSimulatorAcceptanceUITests: XCTestCase {
     }
 
     func testDraftSurvivesLeavingAndReturningToSeededChat() throws {
+        app.launchEnvironment["HANLIN_PHASE2_STORE_ID"] = UUID().uuidString
         try launch(language: "en", locale: "en_US")
-        let input = openAcceptanceChat()
+        let navigation = HanlinSidebarAcceptanceNavigation(app: app)
+        let input = navigation.openSeededConversation()
         let draft = "Restored draft " + UUID().uuidString
         enterDraft(draft, in: input)
-        let home = app.tabBars.buttons["hanlin-home-tab"].firstMatch
-        XCTAssertTrue(home.waitForExistence(timeout: 10) && home.isHittable, "The home tab must be reachable for a genuine navigation round trip")
-        home.tap()
-        let row = app.descendants(matching: .any).matching(
-            NSPredicate(format: "label CONTAINS %@ OR identifier CONTAINS %@", "Agent Acceptance Chat", "Agent Acceptance Chat")
-        ).firstMatch
-        XCTAssertTrue(row.waitForExistence(timeout: 15), "Returning to the conversation list must expose the same chat")
-        row.tap()
-        XCTAssertTrue(input.waitForExistence(timeout: 15))
-        XCTAssertEqual(input.value as? String, draft, "Returning to the same chat must restore the draft")
+
+        let settings = navigation.openSettings()
+        let window = app.windows.firstMatch.frame
+        XCTAssertFalse(input.isHittable,
+                       "The original Settings destination must actually cover the chat.")
+        XCTAssertEqual(settings.frame.minX, window.minX, accuracy: 3,
+                       "Settings must use the original full-screen destination.")
+        XCTAssertEqual(settings.frame.maxX, window.maxX, accuracy: 3)
+        XCTAssertGreaterThan(settings.frame.height, window.height * 0.75)
+        XCTAssertFalse(app.tabBars.firstMatch.exists,
+                       "The original navigation belongs to the sidebar.")
+        let destination = XCTAttachment(screenshot: app.screenshot())
+        destination.name = "Draft roundtrip — original full-screen Settings"
+        destination.lifetime = .keepAlways
+        add(destination)
+
+        navigation.dismissSettings()
+        let returnedInput = navigation.openSeededConversation()
+        XCTAssertTrue(returnedInput.waitForExistence(timeout: 15))
+        XCTAssertEqual(returnedInput.value as? String, draft,
+                       "Returning to the exact same seeded chat must restore the complete draft.")
+        assertInsideWindow(returnedInput)
     }
 }
