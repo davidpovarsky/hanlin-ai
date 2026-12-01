@@ -177,7 +177,9 @@ struct HanlinDualWidgetEnginesTests {
                 print("Original HTTP native evidence retained at \(root.path)")
             }
         }
-        recordStage("test", "started", ["executionTimeout": HanlinOriginalScriptWidgetSession.executionTimeout])
+        let fixtureLimits = try HanlinScriptExecutionLimits(timeoutMilliseconds: 5_000)
+        let fixtureTimeout = Double(fixtureLimits.timeoutMilliseconds!) / 1_000
+        recordStage("test", "started", ["executionTimeout": fixtureTimeout])
         let portFile = root.appending(path: "port")
         let wireFile = root.appending(path: "wire.jsonl")
         if let directory = ProcessInfo.processInfo.environment["HANLIN_WIDGET_EVIDENCE_DIR"] {
@@ -298,7 +300,7 @@ struct HanlinDualWidgetEnginesTests {
             let native = try HanlinOriginalScriptWidgetSession(context: context,
                 root: root.appending(path: label), identity: UUID().uuidString,
                 preparedJavaScript: program.javaScript, files: program.resources,
-                values: [:], environment: [:], isUserInitiatedAction: false)
+                values: [:], environment: [:], isUserInitiatedAction: false, limits: fixtureLimits)
             let completed = DispatchSemaphore(value: 0)
             var result: Result<HTTPResult, Error>?
             var rendered: (String, [String])?
@@ -322,7 +324,7 @@ struct HanlinDualWidgetEnginesTests {
                     result = .failure(HanlinScriptWidgetError(message)); completed.signal()
                 }
                 let render: @convention(block) (HanlinScriptWidgetOriginal.ScriptWidgetRuntimeElement) -> Void = { element in
-                    if let error = HanlinScriptWidgetOriginal.ScriptWidgetRuntimeContract.validateElementTree(element) {
+                    if let error = HanlinScriptWidgetOriginal.ScriptWidgetRuntimeContract.validateElementTree(element, session: state.executionSession) {
                         failed(error.localizedDescription); return
                     }
                     guard let tag = element.tagAsString(), let children = element.getChildren() as? [String] else {
@@ -368,8 +370,8 @@ struct HanlinDualWidgetEnginesTests {
                 recordStage(label, "evaluating")
                 context.evaluateScript("$main().then(__httpTestDone, e => __httpTestFailed(String(e)));")
             }
-            guard completed.wait(timeout: .now() + HanlinOriginalScriptWidgetSession.executionTimeout) == .success else {
-                recordStage(label, "timeout", ["executionTimeout": HanlinOriginalScriptWidgetSession.executionTimeout])
+            guard completed.wait(timeout: .now() + fixtureTimeout) == .success else {
+                recordStage(label, "timeout", ["executionTimeout": fixtureTimeout])
                 throw HanlinScriptWidgetError("The original HTTP execution did not finish within its native budget (stage: \(label); evidence: \(root.path))")
             }
             return try native.onJavaScriptQueue { try #require(result).get() }

@@ -24,7 +24,8 @@ public struct HanlinWidgetPackageMetadata: Codable, Sendable {
 
 public enum HanlinWidgetCompiler {
     public static func prepare(
-        manifest: HanlinScriptingManifest, entryPath: String, files: [String: Data]
+        manifest: HanlinScriptingManifest, entryPath: String, files: [String: Data],
+        limits: HanlinScriptExecutionLimits = .unbounded
     ) throws -> HanlinWidgetProgram {
         try manifest.validateWidgetMetadata()
         guard let engine = manifest.declaredWidgetEngine, engine != .legacy,
@@ -32,7 +33,7 @@ public enum HanlinWidgetCompiler {
         let metadata = try JSONDecoder().decode(HanlinWidgetPackageMetadata.self, from: field.canonicalJSONData(limits: .unbounded))
         let widgetFiles = try AuthoringOwnership.project(manifest: manifest, entryPath: entryPath, files: files)
         return try prepare(engine: engine, metadata: metadata, entryPath: entryPath, files: widgetFiles,
-                           includesOriginalWidgetManifest: true)
+                           includesOriginalWidgetManifest: true, limits: limits)
     }
 
     /// Host targets refer to an installed appIntent action. The authoring
@@ -86,7 +87,8 @@ public enum HanlinWidgetCompiler {
     }
 
     public static func preparePresentation(_ declaration: HanlinNativePresentationMetadata,
-                                           files: [String: Data]) throws -> HanlinWidgetProgram {
+                                           files: [String: Data],
+                                           limits: HanlinScriptExecutionLimits = .unbounded) throws -> HanlinWidgetProgram {
         guard !declaration.actions.contains(where: { $0.kind == .hostAction }) else {
             throw HanlinWidgetProgramError.compilationFailed("Host actions are widget and Live Activity handoffs; native presentations use their local actions.")
         }
@@ -101,7 +103,7 @@ public enum HanlinWidgetCompiler {
         let scoped = directory.isEmpty ? files : files.filter { $0.key.hasPrefix(directory + "/") }
         return try prepare(engine: declaration.engine,
             metadata: .init(sourceFormat: format, actions: declaration.actions, families: ["systemLarge"]),
-            entryPath: declaration.sourcePath, files: scoped)
+            entryPath: declaration.sourcePath, files: scoped, limits: limits)
     }
 
     /// A canonical source-bearing app has two consumers of its archive. Keep
@@ -411,14 +413,16 @@ public enum HanlinWidgetCompiler {
 
     private static func prepare(engine: HanlinWidgetEngine, metadata: HanlinWidgetPackageMetadata,
                                 entryPath: String, files: [String: Data],
-                                includesOriginalWidgetManifest: Bool = false) throws -> HanlinWidgetProgram {
+                                includesOriginalWidgetManifest: Bool = false,
+                                limits: HanlinScriptExecutionLimits = .unbounded) throws -> HanlinWidgetProgram {
+        try HanlinOriginalScriptWidgetSession.validateLimits(limits)
         let metadata = try includesOriginalWidgetManifest
             ? originalScriptWidgetActions(engine: engine, metadata: metadata, entryPath: entryPath, files: files)
             : metadata
         guard metadata.abiVersion == HanlinWidgetProgram.abiVersion,
               let source = files[entryPath],
               let entrySource = String(data: source, encoding: .utf8) else { throw HanlinWidgetProgramError.invalidSource }
-        if engine == .scriptwidget { try HanlinOriginalScriptWidgetSession.validateSource(entrySource) }
+        try HanlinOriginalScriptWidgetSession.validateSource(entrySource, limits: limits)
         // The declared format, not the filename extension, identifies the entry.
         // Expo-layout expressions commonly use .json or another asset suffix.
         var sources: [String: String] = [entryPath: entrySource]
@@ -436,13 +440,11 @@ public enum HanlinWidgetCompiler {
 #if canImport(JavaScriptCore)
         // One invocation owns the VM; neither compiler contexts nor JSValues are cached.
         guard let context = JSContext() else { throw HanlinWidgetProgramError.missingCompiler }
-        var deadline: ContinuousClock.Instant? = engine == .scriptwidget
-            ? ContinuousClock.now.advanced(by: .seconds(HanlinOriginalScriptWidgetSession.compileTimeout)) : nil
+        var deadline = limits.compileTimeoutMilliseconds.map { ContinuousClock.now.advanced(by: .milliseconds($0)) }
         // Upstream starts this deadline for each compiler invocation. A package
         // can contain independently compiled modules and $import sources.
         let begin: @convention(block) () -> Void = {
-            deadline = engine == .scriptwidget
-                ? ContinuousClock.now.advanced(by: .seconds(HanlinOriginalScriptWidgetSession.compileTimeout)) : nil
+            deadline = limits.compileTimeoutMilliseconds.map { ContinuousClock.now.advanced(by: .milliseconds($0)) }
         }
         let active: @convention(block) () -> Bool = { deadline.map { ContinuousClock.now < $0 } ?? true }
         context.setObject(begin, forKeyedSubscript: "__scriptWidgetBeginCompile" as NSString)
@@ -450,14 +452,14 @@ public enum HanlinWidgetCompiler {
         context.evaluateScript(babel)
         context.evaluateScript(adapter)
         guard active() else {
-            throw HanlinWidgetProgramError.compilationFailed("Compiler exceeded the original ScriptWidget time limit")
+            throw HanlinWidgetProgramError.compilationFailed("Compiler exceeded the caller-selected compilation time limit")
         }
         let actionsData = try JSONEncoder().encode(metadata.actions)
         let actionObjects = try JSONSerialization.jsonObject(with: actionsData)
         let result = context.objectForKeyedSubscript("__hanlinCompileWidget")?.call(withArguments: [[
             "engine": engine.rawValue, "format": metadata.sourceFormat.rawValue,
             "entry": entryPath, "files": sources, "actions": actionObjects,
-            "sourceByteLimit": engine == .scriptwidget ? HanlinOriginalScriptWidgetSession.maximumSourceBytes as Any : NSNull()
+            "sourceByteLimit": limits.maximumSourceBytes.map { $0 as Any } ?? NSNull()
         ]])
         if let exception = context.exception { throw HanlinWidgetProgramError.compilationFailed(exception.toString() ?? "Unknown compiler exception") }
         // Every original transform checked its own deadline. Packaging the
@@ -465,17 +467,18 @@ public enum HanlinWidgetCompiler {
         guard let javaScript = result?.toString(), !javaScript.isEmpty else {
             throw HanlinWidgetProgramError.compilationFailed("Compiler produced no output")
         }
-        if engine == .scriptwidget { try HanlinOriginalScriptWidgetSession.validatePreparedJavaScript(javaScript) }
+        try HanlinOriginalScriptWidgetSession.validatePreparedJavaScript(javaScript, limits: limits)
         var imports: [String: String] = [:]
         if engine == .scriptwidget, context.objectForKeyedSubscript("__hanlinWidgetUsesModules")?.toBool() != true {
             for (path, code) in sources where path != entryPath {
-                try HanlinOriginalScriptWidgetSession.validateSource(code)
+                try HanlinOriginalScriptWidgetSession.validateSource(code, limits: limits)
                 let output = context.objectForKeyedSubscript("__hanlinCompileWidget")?.call(withArguments: [[
-                    "engine": "scriptwidget-import", "format": "jsx", "entry": path, "files": sources, "actions": []
+                    "engine": "scriptwidget-import", "format": "jsx", "entry": path, "files": sources, "actions": [],
+                    "sourceByteLimit": limits.maximumSourceBytes.map { $0 as Any } ?? NSNull()
                 ]])
                 if let exception = context.exception { throw HanlinWidgetProgramError.compilationFailed(exception.toString() ?? "Import compilation failed") }
                 guard let text = output?.toString() else { throw HanlinWidgetProgramError.invalidSource }
-                try HanlinOriginalScriptWidgetSession.validatePreparedJavaScript(text)
+                try HanlinOriginalScriptWidgetSession.validatePreparedJavaScript(text, limits: limits)
                 imports[path] = text
             }
         }

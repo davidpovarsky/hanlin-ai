@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import HanlinPlatformContracts
 import JavaScriptCore
 import Combine
 import CryptoKit
@@ -69,17 +70,6 @@ enum ScriptWidgetMemoryPressure {
 
 enum ScriptWidgetRuntimeContract {
     static let apiVersion = ScriptWidgetBuildContract.nativeRuntimeAPIVersion
-    static let maximumSourceBytes = 512 * 1_024
-    static let maximumTranspiledBytes = 2 * 1_024 * 1_024
-    static let executionTimeout: DispatchTimeInterval = .seconds(5)
-    /// Checked before/after trusted Babel parsing and during AST traversal.
-    /// Public JavaScriptCore APIs cannot preempt a native parser/built-in call.
-    static let compileTimeout: TimeInterval = 10
-    static let maximumElementNodes = 1_000
-    static let maximumMaterialBackgrounds = 4
-    static let maximumElementDepth = 64
-    static let maximumPropsPerElement = 128
-
     static let globalAPIs = [
         "$alarms", "$calendar", "$component", "$console", "$contacts",
         "$device", "$documents", "$dynamic_island", "$element", "$error",
@@ -90,80 +80,119 @@ enum ScriptWidgetRuntimeContract {
         "$xml", "console", "fetch"
     ]
 
-    static func validateSource(_ source: String) -> ScriptWidgetError? {
-        validateByteCount(source.utf8.count, maximum: maximumSourceBytes, label: "Source")
+    static func validateSource(_ source: String, limits: HanlinScriptExecutionLimits = .unbounded) -> ScriptWidgetError? {
+        validateByteCount(source.utf8.count, maximum: limits.maximumSourceBytes, label: "Source")
     }
 
-    static func validateTranspiled(_ source: String) -> ScriptWidgetError? {
-        validateByteCount(source.utf8.count, maximum: maximumTranspiledBytes, label: "Transpiled script")
+    static func validateTranspiled(_ source: String, limits: HanlinScriptExecutionLimits = .unbounded) -> ScriptWidgetError? {
+        validateByteCount(source.utf8.count, maximum: limits.maximumPreparedSourceBytes, label: "Prepared script")
     }
 
-    private static func validateByteCount(_ count: Int, maximum: Int, label: String) -> ScriptWidgetError? {
-        guard count <= maximum else {
-            return .resourceLimit("\(label) exceeds the \(maximum)-byte runtime memory budget")
-        }
-        return nil
+    private static func validateByteCount(_ count: Int, maximum: Int?, label: String) -> ScriptWidgetError? {
+        guard let maximum, count > maximum else { return nil }
+        return .resourceLimit("\(label) exceeds the caller-selected \(maximum)-byte limit")
     }
 
-    static var javascriptDescriptor: [String: Any] {
+    static func javascriptDescriptor(limits: HanlinScriptExecutionLimits = .unbounded) -> [String: Any] {
         [
             "apiVersion": apiVersion,
             "limits": [
-                "sourceBytes": maximumSourceBytes,
-                "transpiledBytes": maximumTranspiledBytes,
-                "executionMilliseconds": 5_000,
-                "elementNodes": maximumElementNodes,
-                "elementDepth": maximumElementDepth,
-                "propsPerElement": maximumPropsPerElement,
-                "systemDataQueries": NSNull(), // no product admission quota; execution cancellation still applies
+                "sourceBytes": limits.maximumSourceBytes.map { $0 as Any } ?? NSNull(),
+                "transpiledBytes": limits.maximumPreparedSourceBytes.map { $0 as Any } ?? NSNull(),
+                "executionMilliseconds": limits.timeoutMilliseconds.map { $0 as Any } ?? NSNull(),
+                "compileMilliseconds": limits.compileTimeoutMilliseconds.map { $0 as Any } ?? NSNull(),
+                "outputBytes": limits.maximumOutputBytes.map { $0 as Any } ?? NSNull(),
+                "elementNodes": limits.maximumElementNodes.map { $0 as Any } ?? NSNull(),
+                "elementDepth": limits.maximumElementDepth.map { $0 as Any } ?? NSNull(),
+                "propsPerElement": limits.maximumPropertiesPerElement.map { $0 as Any } ?? NSNull(),
+                "materialBackgrounds": limits.maximumMaterialBackgrounds.map { $0 as Any } ?? NSNull(),
+                "systemDataQueries": NSNull(),
             ] as [String: Any],
         ]
     }
 
-    static func validateElementTree(_ root: ScriptWidgetRuntimeElement) -> ScriptWidgetError? {
-        var count = 0
-        var materials = 0
-        var activePath: Set<ObjectIdentifier> = []
-
-        func visit(_ element: ScriptWidgetRuntimeElement, depth: Int) -> ScriptWidgetError? {
-            guard depth <= maximumElementDepth else {
-                return .resourceLimit("Element tree exceeds the maximum depth of \(maximumElementDepth)")
-            }
-            count += 1
-            if element.tagAsString()?.lowercased() != "spacer", ["ultraThin", "thin", "regular", "thick", "ultraThick"].contains(element.getPropString("backgroundMaterial") ?? "") {
-                materials += 1
-                guard materials <= maximumMaterialBackgrounds else {
-                    return .resourceLimit("Element tree exceeds the \(maximumMaterialBackgrounds)-material background limit")
+    static func validateOutput(_ roots: [ScriptWidgetRuntimeElement],
+                               session: ScriptWidgetExecutionSession) -> ScriptWidgetError? {
+        guard let maximum = session.limits.maximumOutputBytes else { return nil }
+        var stack = roots.reversed().map { ($0, false) }
+        var records: [ObjectIdentifier: [String: Any]] = [:]
+        do {
+            while let (element, visited) = stack.popLast() {
+                guard session.isActive else { return session.failure }
+                if visited {
+                    let children = try HanlinOriginalScriptWidgetSession.flattenedChildValues(element.getChildren())
+                    let values: [Any] = children.map { child in
+                        if let element = child as? ScriptWidgetRuntimeElement { return records[ObjectIdentifier(element)]! }
+                        return child
+                    }
+                    records[ObjectIdentifier(element)] = ["tag": element.tagAsString() ?? "",
+                        "props": element.getProps(), "children": values]
+                } else {
+                    stack.append((element, true))
+                    for child in element.childrenAsElements().reversed() { stack.append((child, false)) }
                 }
             }
-            guard count <= maximumElementNodes else {
-                return .resourceLimit("Element tree exceeds the \(maximumElementNodes)-node limit")
-            }
-            guard element.getProps().count <= maximumPropsPerElement else {
-                return .resourceLimit("Element has more than \(maximumPropsPerElement) properties")
-            }
-            let identifier = ObjectIdentifier(element)
-            guard activePath.insert(identifier).inserted else {
-                return .resourceLimit("Element tree contains a cycle")
-            }
-            defer { activePath.remove(identifier) }
-            for child in element.childrenAsElements() {
-                if let error = visit(child, depth: depth + 1) { return error }
-            }
-            return nil
-        }
+            let payload = roots.map { records[ObjectIdentifier($0)]! }
+            let bytes = try HanlinOriginalScriptWidgetSession.jsonData(payload)
+            return bytes.count <= maximum ? nil : .resourceLimit("Widget result exceeds the caller-selected output byte limit")
+        } catch { return .scriptError("Foundation could not encode the widget output: " + error.localizedDescription) }
+    }
 
-        return visit(root, depth: 1)
+    static func validateElementTree(_ root: ScriptWidgetRuntimeElement,
+                                   session: ScriptWidgetExecutionSession) -> ScriptWidgetError? {
+        enum Step {
+            case enter(Any, Int)
+            case leave(AnyObject)
+        }
+        let limits = session.limits
+        var count = 0, materials = 0
+        var active: Set<ObjectIdentifier> = []
+        var stack: [Step] = [.enter(root, 1)]
+        while let step = stack.popLast() {
+            guard session.isActive else { return session.failure }
+            switch step {
+            case let .leave(value): active.remove(ObjectIdentifier(value))
+            case let .enter(value, depth):
+                if let element = value as? ScriptWidgetRuntimeElement {
+                    let id = ObjectIdentifier(element)
+                    guard active.insert(id).inserted else { return .scriptError("Element tree contains a cycle") }
+                    stack.append(.leave(element))
+                    if let maximum = limits.maximumElementDepth, depth > maximum {
+                        return .resourceLimit("Element tree exceeds the caller-selected depth of \(maximum)")
+                    }
+                    count += 1
+                    if let maximum = limits.maximumElementNodes, count > maximum {
+                        return .resourceLimit("Element tree exceeds the caller-selected \(maximum)-node limit")
+                    }
+                    if let maximum = limits.maximumPropertiesPerElement, element.getProps().count > maximum {
+                        return .resourceLimit("Element exceeds the caller-selected \(maximum)-property limit")
+                    }
+                    if element.tagAsString()?.lowercased() != "spacer",
+                       ["ultraThin", "thin", "regular", "thick", "ultraThick"].contains(element.getPropString("backgroundMaterial") ?? "") {
+                        materials += 1
+                        if let maximum = limits.maximumMaterialBackgrounds, materials > maximum {
+                            return .resourceLimit("Element tree exceeds the caller-selected \(maximum)-material limit")
+                        }
+                    }
+                    for child in element.getChildren().reversed() { stack.append(.enter(child, depth + 1)) }
+                } else if let array = value as? NSArray {
+                    let id = ObjectIdentifier(array)
+                    guard active.insert(id).inserted else { return .scriptError("Element child array contains a cycle") }
+                    stack.append(.leave(array))
+                    for index in (0..<array.count).reversed() { stack.append(.enter(array.object(at: index), depth)) }
+                }
+            }
+        }
+        return nil
     }
 }
 
-/// A bounded XML-to-object bridge for scripts. XML input is untrusted even when
+/// The original XML-to-object bridge follows caller-selected execution limits. XML input is untrusted even when
 /// it comes from a declared network host or a package resource.
 private final class ScriptWidgetXMLParser: NSObject, XMLParserDelegate {
-    private static let maximumInputBytes = 256 * 1_024
-    private static let maximumNodes = 2_048
-    private static let maximumDepth = 32
-    private static let maximumTextBytes = 256 * 1_024
+    private let session: ScriptWidgetExecutionSession?
+    private var limits: HanlinScriptExecutionLimits { session?.limits ?? .unbounded }
+    private init(session: ScriptWidgetExecutionSession?) { self.session = session }
 
     private final class Node {
         let name: String
@@ -177,8 +206,19 @@ private final class ScriptWidgetXMLParser: NSObject, XMLParserDelegate {
         }
 
         var object: [String: Any] {
-            ["name": name, "attributes": attributes, "text": text,
-             "children": children.map(\.object)]
+            var stack: [(Node, Bool)] = [(self, false)]
+            var results: [ObjectIdentifier: [String: Any]] = [:]
+            while let (node, visited) = stack.popLast() {
+                if visited {
+                    let children = node.children.map { results.removeValue(forKey: ObjectIdentifier($0))! }
+                    results[ObjectIdentifier(node)] = ["name": node.name, "attributes": node.attributes,
+                                                       "text": node.text, "children": children]
+                } else {
+                    stack.append((node, true))
+                    for child in node.children.reversed() { stack.append((child, false)) }
+                }
+            }
+            return results[ObjectIdentifier(self)]!
         }
     }
 
@@ -188,9 +228,9 @@ private final class ScriptWidgetXMLParser: NSObject, XMLParserDelegate {
     private var textBytes = 0
     private var failure: String?
 
-    static func parse(_ source: String) -> String {
-        guard source.utf8.count <= maximumInputBytes else {
-            return response(error: "XML exceeds the 256 KiB input limit")
+    static func parse(_ source: String, session: ScriptWidgetExecutionSession?) -> String {
+        if let maximum = session?.limits.maximumSourceBytes, source.utf8.count > maximum {
+            return response(error: "XML exceeds the caller-selected source byte limit")
         }
         // DTDs and entities are unnecessary for widget data feeds. Reject them
         // before libxml sees the input, in addition to disabling resolution.
@@ -198,25 +238,28 @@ private final class ScriptWidgetXMLParser: NSObject, XMLParserDelegate {
               source.range(of: "<!ENTITY", options: .caseInsensitive) == nil else {
             return response(error: "XML DTDs and entity declarations are not supported")
         }
-        let delegate = ScriptWidgetXMLParser()
+        let delegate = ScriptWidgetXMLParser(session: session)
         let parser = XMLParser(data: Data(source.utf8))
         parser.delegate = delegate
         parser.shouldResolveExternalEntities = false
         parser.externalEntityResolvingPolicy = .never
         parser.allowedExternalEntityURLs = []
         guard parser.parse(), delegate.failure == nil, let root = delegate.root else {
-            return response(error: delegate.failure ?? "Invalid XML")
+            return response(error: delegate.failure ?? parser.parserError?.localizedDescription ?? "Invalid XML")
         }
-        return response(value: root.object)
+        return response(value: root.object, maximumBytes: session?.limits.maximumOutputBytes)
     }
 
-    private static func response(value: [String: Any]? = nil, error: String? = nil) -> String {
+    private static func response(value: [String: Any]? = nil, error: String? = nil, maximumBytes: Int? = nil) -> String {
         var payload: [String: Any] = ["ok": error == nil]
         if let value { payload["value"] = value }
         if let error { payload["error"] = error }
         guard let data = try? JSONSerialization.data(withJSONObject: payload),
               let string = String(data: data, encoding: .utf8) else {
             return "{\"ok\":false,\"error\":\"Invalid XML\"}"
+        }
+        if let maximumBytes, data.count > maximumBytes {
+            return response(error: "XML result exceeds the caller-selected output byte limit")
         }
         return string
     }
@@ -225,8 +268,10 @@ private final class ScriptWidgetXMLParser: NSObject, XMLParserDelegate {
                 namespaceURI: String?, qualifiedName qName: String?,
                 attributes attributeDict: [String: String]) {
         nodeCount += 1
-        guard nodeCount <= Self.maximumNodes, stack.count < Self.maximumDepth else {
-            failure = "XML exceeds the node or depth limit"
+        guard session?.isActive ?? true,
+              limits.maximumElementNodes.map({ nodeCount <= $0 }) ?? true,
+              limits.maximumElementDepth.map({ stack.count < $0 }) ?? true else {
+            failure = session?.isActive == false ? "XML execution was cancelled" : "XML exceeds the caller-selected element node or depth limit"
             parser.abortParsing()
             return
         }
@@ -243,8 +288,8 @@ private final class ScriptWidgetXMLParser: NSObject, XMLParserDelegate {
 
     func parser(_ parser: XMLParser, foundCharacters string: String) {
         textBytes += string.utf8.count
-        guard textBytes <= Self.maximumTextBytes else {
-            failure = "XML exceeds the text limit"
+        guard session?.isActive ?? true, limits.maximumOutputBytes.map({ textBytes <= $0 }) ?? true else {
+            failure = session?.isActive == false ? "XML execution was cancelled" : "XML text exceeds the caller-selected output limit"
             parser.abortParsing()
             return
         }
@@ -342,13 +387,19 @@ enum ScriptWidgetCompiler {
     static func compile(
         _ source: String,
         babelContent: String,
-        timeLimit: TimeInterval = ScriptWidgetRuntimeContract.compileTimeout
+        limits: HanlinScriptExecutionLimits = .unbounded,
+        isActive: @escaping () -> Bool = { true }
     ) -> Result<String, ScriptWidgetError> {
+        guard limits.maximumMemoryBytes == nil else {
+            return .failure(.resourceLimit("Public JavaScriptCore does not support an enforceable per-context memory limit"))
+        }
         guard let context = JSContext() else {
             return .failure(.internalError("Unable to create compiler context"))
         }
-        let deadline = ContinuousClock.now.advanced(by: .seconds(timeLimit))
-        let withinDeadline: @convention(block) () -> Bool = { ContinuousClock.now < deadline }
+        let deadline = limits.compileTimeoutMilliseconds.map { ContinuousClock.now.advanced(by: .milliseconds($0)) }
+        let withinDeadline: @convention(block) () -> Bool = {
+            isActive() && (deadline.map { ContinuousClock.now < $0 } ?? true)
+        }
         context["__scriptWidgetCompileActive"] = unsafeBitCast(withinDeadline, to: JSValue.self)
         guard withinDeadline() else {
             return .failure(.resourceLimit("Compilation exceeded its time limit"))
@@ -407,13 +458,13 @@ enum ScriptWidgetCompiler {
         let transformed = context.objectForKeyedSubscript("ScriptWidgetTransform")?
             .call(withArguments: [source])
         if !withinDeadline() {
-            return .failure(.resourceLimit("Compilation exceeded the \(Int(timeLimit))-second time limit"))
+            return .failure(.resourceLimit("Compilation cancelled or exceeded its caller-selected time limit"))
         }
         guard let output = transformed?.toString() else {
             return .failure(.transformError(exceptionInfo ?? "Transform result is nil"))
         }
         if let exceptionInfo { return .failure(.scriptException(exceptionInfo)) }
-        if let error = ScriptWidgetRuntimeContract.validateTranspiled(output) { return .failure(error) }
+        if let error = ScriptWidgetRuntimeContract.validateTranspiled(output, limits: limits) { return .failure(error) }
         return .success(output)
     }
 }
@@ -469,7 +520,8 @@ class ScriptWidgetRuntime {
     private var package : ScriptWidgetPackage
     private var performanceTrace: ScriptWidgetRuntimeTrace?
 
-    init(package: ScriptWidgetPackage, environments: [String:String], executionSnapshot: ScriptWidgetExecutionSnapshot? = nil, isDarkMode: Bool? = nil, isUserInitiatedAction: Bool = false, hostContext: JSContext? = nil) {
+    init(package: ScriptWidgetPackage, environments: [String:String], executionSnapshot: ScriptWidgetExecutionSnapshot? = nil, isDarkMode: Bool? = nil, isUserInitiatedAction: Bool = false, hostContext: JSContext? = nil,
+         limits: HanlinScriptExecutionLimits = .unbounded) {
         self.runtimeContext = hostContext ?? JSContext()!
         let executionPackage = executionSnapshot?.package ?? package
         self.package = executionPackage
@@ -486,7 +538,7 @@ class ScriptWidgetRuntime {
         let runningState = ScriptWidgetRunningState(
             package: executionPackage, isDarkMode: isDarkMode ?? ScriptWidgetRuntimeDevice.systemIsDarkMode,
             isTimelineProjection: resolvedEnvironment["timeline-is-projection"] == "true",
-            isLiveActivityPresentation: ["live-activity","dynamic-island"].contains(resolvedEnvironment["widget-size"] ?? ""), executionSnapshot: executionSnapshot, isUserInitiatedAction: isUserInitiatedAction
+            isLiveActivityPresentation: ["live-activity","dynamic-island"].contains(resolvedEnvironment["widget-size"] ?? ""), executionSnapshot: executionSnapshot, isUserInitiatedAction: isUserInitiatedAction, limits: limits
         )
         runtimeContext.scriptWidgetRunningState = runningState
         ScriptWidgetExecutionGuard.install(on: runtimeContext, session: runningState.executionSession)
@@ -563,11 +615,12 @@ class ScriptWidgetRuntime {
             runtimeContext["$health"] = ScriptWidgetRuntimeHealth.self
             runtimeContext["$location"] = ScriptWidgetRuntimeLocation.self
             runtimeContext["$storage"] = ScriptWidgetRuntimeStorage.self
-            runtimeContext["$runtime"] = ScriptWidgetRuntimeContract.javascriptDescriptor
+            runtimeContext["$runtime"] = ScriptWidgetRuntimeContract.javascriptDescriptor(limits: runningState?.executionSession.limits ?? .unbounded)
             runtimeContext["$dataSource"] = ScriptWidgetRuntimeDataSource.self
 
+            let xmlSession = runningState?.executionSession
             let parseXML: @convention(block) (String) -> String = { source in
-                ScriptWidgetXMLParser.parse(source)
+                ScriptWidgetXMLParser.parse(source, session: xmlSession)
             }
             runtimeContext["$xml_parse"] = unsafeBitCast(parseXML, to: JSValue.self)
 
@@ -581,6 +634,10 @@ class ScriptWidgetRuntime {
     }
 
     private func packagePreflightError() -> ScriptWidgetError? {
+        if runningState?.executionSession.limits.maximumMemoryBytes != nil {
+            return .resourceLimit("Public JavaScriptCore does not support an enforceable per-context memory limit")
+        }
+        if let session = runningState?.executionSession, !session.isActive { return session.failure }
         do { try runningState?.validateExecutionSnapshot() }
         catch {
             if runningState?.executionSnapshot == nil, (error as? ScriptWidgetStorageNamespaceError) == .inventoryRequired {
@@ -608,7 +665,7 @@ class ScriptWidgetRuntime {
         if wrapMain, let captured = runningState?.executionSnapshot, paramJSX != captured.source {
             return Fail(error: .scriptError("[package:source_changed] Run the captured entry or explicitly capture an editor override.")).eraseToAnyPublisher()
         }
-        if let error = ScriptWidgetRuntimeContract.validateSource(paramJSX) {
+        if let error = ScriptWidgetRuntimeContract.validateSource(paramJSX, limits: runningState?.executionSession.limits ?? .unbounded) {
             return Fail(error: error).eraseToAnyPublisher()
         }
         let JSX = wrapMain
@@ -622,7 +679,10 @@ class ScriptWidgetRuntime {
                 self.performanceTrace?.increment("compiled.artifact.hit")
                 self.performanceTrace?.increment("source.bytes", by: paramJSX.utf8.count)
                 self.performanceTrace?.increment("transpiled.bytes", by: artifact.javaScript.utf8.count)
-                promise(.success(artifact.javaScript))
+                if let error = ScriptWidgetRuntimeContract.validateTranspiled(artifact.javaScript, limits: self.runningState?.executionSession.limits ?? .unbounded) {
+                        promise(.failure(error)); return
+                    }
+                    promise(.success(artifact.javaScript))
                 return
             }
             self.performanceTrace?.increment("compiled.artifact.miss")
@@ -641,7 +701,10 @@ class ScriptWidgetRuntime {
                 if wrapMain, callAsynFunctionName.isEmpty {
                     _ = ScriptWidgetCompiledArtifactStore.save(package: self.package, source: paramJSX, javaScript: cached)
                 }
-                promise(.success(cached))
+                if let error = ScriptWidgetRuntimeContract.validateTranspiled(cached, limits: self.runningState?.executionSession.limits ?? .unbounded) {
+                        promise(.failure(error)); return
+                    }
+                    promise(.success(cached))
                 return
             }
             self.performanceTrace?.increment("transpile.cache.miss")
@@ -654,12 +717,19 @@ class ScriptWidgetRuntime {
             }
 
             let compileResult = self.performanceTrace?.measure("transpile.execute", {
-                ScriptWidgetCompiler.compile(JSX, babelContent: babelContent)
-            }) ?? ScriptWidgetCompiler.compile(JSX, babelContent: babelContent)
+                ScriptWidgetCompiler.compile(JSX, babelContent: babelContent,
+                    limits: self.runningState?.executionSession.limits ?? .unbounded,
+                    isActive: { self.runningState?.executionSession.isActive ?? false })
+            }) ?? ScriptWidgetCompiler.compile(JSX, babelContent: babelContent,
+                    limits: self.runningState?.executionSession.limits ?? .unbounded,
+                    isActive: { self.runningState?.executionSession.isActive ?? false })
             guard case .success(let jsOutput) = compileResult else {
                 if wrapMain, callAsynFunctionName.isEmpty,
                    let fallback = ScriptWidgetCompiledArtifactStore.loadLastKnownGood(package: self.package) {
                     self.performanceTrace?.increment("compiled.artifact.last-known-good")
+                    if let error = ScriptWidgetRuntimeContract.validateTranspiled(fallback.javaScript, limits: self.runningState?.executionSession.limits ?? .unbounded) {
+                        promise(.failure(error)); return
+                    }
                     promise(.success(fallback.javaScript))
                 } else if case .failure(let error) = compileResult {
                     promise(.failure(error))
@@ -725,92 +795,82 @@ class ScriptWidgetRuntime {
 extension ScriptWidgetRuntime {
 
     private func resolveWidgetElementTree(_ root: ScriptWidgetRuntimeElement) -> Result<ScriptWidgetRuntimeElement, ScriptWidgetError> {
-        var activePath = Set<ObjectIdentifier>()
-
-        func singleFragmentElement(_ values: [Any]) -> ScriptWidgetRuntimeElement? {
-            var flattened: [Any] = []
-            func append(_ value: Any) {
-                if let nested = value as? [Any] {
-                    nested.forEach(append)
-                } else {
-                    flattened.append(value)
-                }
+        guard let session = runningState?.executionSession else { return .failure(.scriptError("Execution session ended")) }
+        final class Frame {
+            let element: ScriptWidgetRuntimeElement
+            let depth: Int
+            let retained: [ScriptWidgetRuntimeElement]
+            let children: [Any]
+            var next = 0
+            var resolved: [Any] = []
+            init(element: ScriptWidgetRuntimeElement, depth: Int, retained: [ScriptWidgetRuntimeElement], children: [Any]) {
+                self.element = element; self.depth = depth; self.retained = retained; self.children = children
             }
-            values.forEach(append)
-            guard flattened.count == 1 else { return nil }
-            return flattened[0] as? ScriptWidgetRuntimeElement
         }
-
-        func resolve(_ element: ScriptWidgetRuntimeElement, depth: Int, unwrapFragment: Bool) -> Result<ScriptWidgetRuntimeElement, ScriptWidgetError> {
-            guard depth <= ScriptWidgetRuntimeContract.maximumElementDepth else {
-                return .failure(.resourceLimit("Element tree exceeds the maximum depth of \(ScriptWidgetRuntimeContract.maximumElementDepth)"))
+        var active = Set<ObjectIdentifier>()
+        var count = 0
+        func frame(_ input: ScriptWidgetRuntimeElement, depth: Int, unwrap: Bool) throws -> Frame {
+            if let maximum = session.limits.maximumElementDepth, depth > maximum {
+                throw ScriptWidgetError.resourceLimit("Element tree exceeds the caller-selected depth of \(maximum)")
             }
-
-            var current = element
-            var insertedIdentifiers: [ObjectIdentifier] = []
-            defer { insertedIdentifiers.forEach { activePath.remove($0) } }
-
-            for _ in 0..<ScriptWidgetRuntimeContract.maximumElementDepth {
-                let identifier = ObjectIdentifier(current)
-                guard activePath.insert(identifier).inserted else {
-                    return .failure(.resourceLimit("Element tree contains a component cycle"))
-                }
-                insertedIdentifiers.append(identifier)
-
-                guard current.tagAsString() == nil,
-                      getTypeOfValue(current.tag) == "function" else {
-                    break
-                }
-
-                var argument = current.getProps()
-                argument["children"] = current.getChildren()
-                guard let resultValue = current.tag.call(withArguments: [argument]),
-                      resultValue.isObject,
-                      let resolved = resultValue.toObject() as? ScriptWidgetRuntimeElement else {
-                    return .failure(.scriptError("Custom component must return a ScriptWidget element"))
-                }
-                current = resolved
-            }
-
-            guard current.tagAsString() != nil else {
-                return .failure(.resourceLimit("Component resolution exceeds the maximum depth"))
-            }
-
-            if unwrapFragment,
-               current.tagAsString() == "Fragment",
-               let child = singleFragmentElement(current.getChildren()) {
-                return resolve(child, depth: depth, unwrapFragment: true)
-            }
-
-            func resolveChild(_ child: Any) -> Result<Any, ScriptWidgetError> {
-                if let childElement = child as? ScriptWidgetRuntimeElement {
-                    return resolve(childElement, depth: depth + 1, unwrapFragment: false).map { $0 as Any }
-                }
-                if let nested = child as? [Any] {
-                    var resolvedChildren: [Any] = []
-                    for nestedChild in nested {
-                        switch resolveChild(nestedChild) {
-                        case .success(let value): resolvedChildren.append(value)
-                        case .failure(let error): return .failure(error)
-                        }
+            var element = input
+            var retained: [ScriptWidgetRuntimeElement] = []
+            var componentDepth = 0
+            while true {
+                guard session.isActive else { throw session.failure }
+                let id = ObjectIdentifier(element)
+                guard active.insert(id).inserted else { throw ScriptWidgetError.scriptError("Element tree contains a component cycle") }
+                retained.append(element)
+                if element.tagAsString() == nil {
+                    componentDepth += 1
+                    if let maximum = session.limits.maximumElementDepth, componentDepth > maximum {
+                        throw ScriptWidgetError.resourceLimit("Component resolution exceeds the caller-selected depth of \(maximum)")
                     }
-                    return .success(resolvedChildren)
+                    guard getTypeOfValue(element.tag) == "function" else { throw ScriptWidgetError.scriptError("Invalid component tag") }
+                    var arguments = element.getProps()
+                    arguments["children"] = element.getChildren()
+                    guard let next = element.tag.call(withArguments: [arguments])?.toObject() as? ScriptWidgetRuntimeElement else {
+                        throw ScriptWidgetError.scriptError("Custom component must return a ScriptWidget element")
+                    }
+                    element = next
+                    continue
                 }
-                return .success(child)
-            }
-
-            var resolvedChildren: [Any] = []
-            for child in current.getChildren() {
-                switch resolveChild(child) {
-                case .success(let value): resolvedChildren.append(value)
-                case .failure(let error): return .failure(error)
+                let children = try HanlinOriginalScriptWidgetSession.flattenedChildValues(element.getChildren()) {
+                    guard session.isActive else { throw session.failure }
                 }
+                if unwrap, element.tagAsString() == "Fragment", children.count == 1,
+                   let only = children.first as? ScriptWidgetRuntimeElement {
+                    element = only
+                    continue
+                }
+                count += 1
+                if let maximum = session.limits.maximumElementNodes, count > maximum {
+                    throw ScriptWidgetError.resourceLimit("Element tree exceeds the caller-selected \(maximum)-node limit")
+                }
+                return Frame(element: element, depth: depth, retained: retained, children: children)
             }
-            current.children = resolvedChildren
-            return .success(current)
         }
-
-        return resolve(root, depth: 1, unwrapFragment: true)
+        do {
+            var stack = [try frame(root, depth: 1, unwrap: true)]
+            while let current = stack.last {
+                guard session.isActive else { throw session.failure }
+                if current.next < current.children.count {
+                    let child = current.children[current.next]
+                    current.next += 1
+                    if let child = child as? ScriptWidgetRuntimeElement {
+                        stack.append(try frame(child, depth: current.depth + 1, unwrap: false))
+                    } else { current.resolved.append(child) }
+                } else {
+                    current.element.children = current.resolved
+                    current.retained.forEach { active.remove(ObjectIdentifier($0)) }
+                    stack.removeLast()
+                    if let parent = stack.last { parent.resolved.append(current.element) }
+                    else { return .success(current.element) }
+                }
+            }
+            return .failure(.scriptError("Element tree produced no root"))
+        } catch let error as ScriptWidgetError { return .failure(error) }
+        catch { return .failure(.scriptError(error.localizedDescription)) }
     }
 
     func executeJSXSyncForWidget(_ JSX: String) -> (ScriptWidgetRuntimeElement? , ScriptWidgetError?) {
@@ -841,9 +901,7 @@ extension ScriptWidgetRuntime {
                 .sink(receiveCompletion: { result.finish($0) }, receiveValue: { result.receive($0) })
             result.install(token)
         }
-        return result.wait(until: .now() + ScriptWidgetRuntimeContract.executionTimeout) {
-            self.runningState?.executionSession.cancel(.timeout)
-        }
+        return result.wait(session: runningState!.executionSession)
     }
 
     private func internalExecuteJSXForWidget(_ JSX: String) -> AnyPublisher<ScriptWidgetRuntimeElement, ScriptWidgetError> {
@@ -985,8 +1043,8 @@ extension ScriptWidgetRuntime {
             }
 
             DispatchQueue.global().async {
-                guard semaphore.wait(timeout: .now() + ScriptWidgetRuntimeContract.executionTimeout) == .success else {
-                    promise(.failure(.resourceLimit("Script exceeded the 5-second execution limit")))
+                guard self.runningState?.executionSession.wait(for: semaphore) == true else {
+                    promise(.failure(self.runningState?.executionSession.failure ?? .scriptError("Script execution ended")))
                     return
                 }
                 // The context retains its render block and result cell. Drop
@@ -1007,11 +1065,14 @@ extension ScriptWidgetRuntime {
                     promise(.failure(.scriptError("Transform result is not Element : \(String(describing: resultElement))")))
                     return
                 }
-                if let validationError = ScriptWidgetRuntimeContract.validateElementTree(element) {
+                if let validationError = ScriptWidgetRuntimeContract.validateElementTree(element, session: self.runningState!.executionSession) {
                     promise(.failure(validationError))
                     return
                 }
 
+                if let error = ScriptWidgetRuntimeContract.validateOutput([element], session: self.runningState!.executionSession) {
+                    promise(.failure(error)); return
+                }
                 // success
                 promise(.success(element))
             }
@@ -1038,9 +1099,7 @@ extension ScriptWidgetRuntime {
                 .sink(receiveCompletion: { result.finish($0) }, receiveValue: { result.receive($0) })
             result.install(token)
         }
-        return result.wait(until: .now() + ScriptWidgetRuntimeContract.executionTimeout) {
-            self.runningState?.executionSession.cancel(.timeout)
-        }
+        return result.wait(session: runningState!.executionSession)
     }
 
     private func internalExecuteJSXForDynamicIsland(_ JSX: String) -> AnyPublisher<ScriptWidgetDynamicIslandRuntimeElement, ScriptWidgetError> {
@@ -1227,8 +1286,8 @@ extension ScriptWidgetRuntime {
             }
 
             DispatchQueue.global().async {
-                guard semaphore.wait(timeout: .now() + ScriptWidgetRuntimeContract.executionTimeout) == .success else {
-                    promise(.failure(.resourceLimit("Script exceeded the 5-second execution limit")))
+                guard self.runningState?.executionSession.wait(for: semaphore) == true else {
+                    promise(.failure(self.runningState?.executionSession.failure ?? .scriptError("Script execution ended")))
                     return
                 }
                 // The context retains its render block and result cell. Drop
@@ -1258,11 +1317,14 @@ extension ScriptWidgetRuntime {
                     element.compactTrailing,
                     element.minimal,
                 ].compactMap { $0 }
-                if let validationError = roots.compactMap({ ScriptWidgetRuntimeContract.validateElementTree($0) }).first {
+                if let validationError = roots.compactMap({ ScriptWidgetRuntimeContract.validateElementTree($0, session: self.runningState!.executionSession) }).first {
                     promise(.failure(validationError))
                     return
                 }
 
+                if let error = ScriptWidgetRuntimeContract.validateOutput(roots, session: self.runningState!.executionSession) {
+                    promise(.failure(error)); return
+                }
                 // success
                 promise(.success(element))
             }
@@ -1288,9 +1350,7 @@ extension ScriptWidgetRuntime {
                 .sink(receiveCompletion: { result.finish($0) }, receiveValue: { result.receive($0) })
             result.install(token)
         }
-        return result.wait(until: .now() + ScriptWidgetRuntimeContract.executionTimeout) {
-            self.runningState?.executionSession.cancel(.timeout)
-        }
+        return result.wait(session: runningState!.executionSession)
     }
 
     private func internalExecuteJSXForFunction(_ JSX: String, _ functionName: String) -> AnyPublisher<String, ScriptWidgetError> {
@@ -1413,8 +1473,8 @@ extension ScriptWidgetRuntime {
             mainResult.invokeMethod("then", withArguments: [unsafeBitCast(complete, to: JSValue.self), unsafeBitCast(failed, to: JSValue.self)])
 
             DispatchQueue.global().async {
-                guard semaphore.wait(timeout: .now() + ScriptWidgetRuntimeContract.executionTimeout) == .success else {
-                    promise(.failure(.resourceLimit("Script exceeded the 5-second execution limit")))
+                guard self.runningState?.executionSession.wait(for: semaphore) == true else {
+                    promise(.failure(self.runningState?.executionSession.failure ?? .scriptError("Script execution ended")))
                     return
                 }
                 // check javascript exception

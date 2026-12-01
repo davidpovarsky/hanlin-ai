@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import HanlinPlatformContracts
 import CryptoKit
 import ImageIO
 import Darwin
@@ -636,7 +637,8 @@ enum ScriptWidgetMetadataFile {
         defer { close(descriptor) }
         var info = stat()
         guard fstat(descriptor, &info) == 0, (info.st_mode & S_IFMT) == S_IFREG,
-              info.st_size >= 0, info.st_size <= maximumBytes else { return nil }
+              info.st_size >= 0, Int(exactly: info.st_size) != nil,
+                  maximumBytes.map({ info.st_size <= $0 }) ?? true else { return nil }
         var data = Data()
         var buffer = [UInt8](repeating: 0, count: 8_192)
         while true {
@@ -646,7 +648,8 @@ enum ScriptWidgetMetadataFile {
                 return nil
             }
             if count == 0 { return data }
-            guard data.count <= maximumBytes - count else { return nil }
+            guard data.count <= Int.max - count,
+                      maximumBytes.map({ count <= $0 && data.count <= $0 - count }) ?? true else { return nil }
             data.append(contentsOf: buffer.prefix(count))
         }
     }
@@ -683,16 +686,16 @@ enum ScriptWidgetPackageFiles {
     static func components(_ relative: String) -> [String]? {
         let parts = relative.split(separator: "/", omittingEmptySubsequences: false).map(String.init)
         guard relative.range(of: "^[A-Za-z]:", options: .regularExpression) == nil,
-              (1...16).contains(parts.count), parts.allSatisfy({
+              !parts.isEmpty, parts.allSatisfy({
             !$0.isEmpty && $0 != "." && $0 != ".." && !$0.contains("\\") &&
-            $0.utf8.count <= 255 && $0.unicodeScalars.allSatisfy { !CharacterSet.controlCharacters.contains($0) || $0.value == 0x200C || $0.value == 0x200D }
+            $0.utf8.count <= Int(NAME_MAX) && $0.unicodeScalars.allSatisfy { !CharacterSet.controlCharacters.contains($0) || $0.value == 0x200C || $0.value == 0x200D }
         }) else { return nil }
         return parts
     }
 
     static func identity(_ name: String) -> String { name.precomposedStringWithCanonicalMapping.lowercased() }
 
-    static func names(_ directory: Int32, maximumCount: Int = 100_000) -> [String]? {
+    static func names(_ directory: Int32, maximumCount: Int? = nil) -> [String]? {
         let copy = dup(directory)
         guard copy >= 0 else { return nil }
         guard let stream = fdopendir(copy) else { close(copy); return nil }
@@ -703,9 +706,7 @@ enum ScriptWidgetPackageFiles {
         while let entry = readdir(stream) {
             let name = withUnsafePointer(to: &entry.pointee.d_name) { String(cString: UnsafeRawPointer($0).assumingMemoryBound(to: CChar.self)) }
             if name != "." && name != ".." { result.append(name) }
-            // Archive/package limits bound authored trees, but a library can
-            // legitimately hold more than 500 packages.
-            if result.count > maximumCount { return nil }
+            if let maximumCount, result.count > maximumCount { return nil }
             errno = 0
         }
         return errno == 0 ? result : nil
@@ -764,7 +765,7 @@ enum ScriptWidgetPackageFiles {
         return operation(directory, last)
     }
 
-    static func list(root: URL, relative: String? = nil, maximumCount: Int = 100_000) -> [String]? {
+    static func list(root: URL, relative: String? = nil, maximumCount: Int? = nil) -> [String]? {
         if let relative {
             return withParent(root: root, relative: relative) { directory, name in
                 let child = openat(directory, name, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC)
@@ -798,7 +799,7 @@ enum ScriptWidgetPackageFiles {
         } ?? false
     }
 
-    static func read(root: URL, relative: String, maximumBytes: Int = 25 * 1_024 * 1_024) -> Data? {
+    static func read(root: URL, relative: String, maximumBytes: Int? = nil) -> Data? {
         withParent(root: root, relative: relative) { directory, name in
             let fd = openat(directory, name, O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC)
             guard fd >= 0 else { return nil }
@@ -808,21 +809,23 @@ enum ScriptWidgetPackageFiles {
             // openat. Its descriptor still holds a complete private snapshot;
             // zero links is valid here, while multiple links remain rejected.
             guard fstat(fd, &info) == 0, info.st_mode & S_IFMT == S_IFREG, info.st_nlink <= 1,
-                  info.st_size >= 0, info.st_size <= maximumBytes else { return nil }
+                  info.st_size >= 0, Int(exactly: info.st_size) != nil,
+                  maximumBytes.map({ info.st_size <= $0 }) ?? true else { return nil }
             var data = Data()
             var bytes = [UInt8](repeating: 0, count: 16_384)
             while true {
                 let count = Darwin.read(fd, &bytes, bytes.count)
                 if count < 0 { if errno == EINTR { continue }; return nil }
                 if count == 0 { return data }
-                guard data.count <= maximumBytes - count else { return nil }
+                guard data.count <= Int.max - count,
+                      maximumBytes.map({ count <= $0 && data.count <= $0 - count }) ?? true else { return nil }
                 data.append(contentsOf: bytes.prefix(count))
             }
         }
     }
 
-    static func write(_ data: Data, root: URL, relative: String) -> Bool {
-        guard data.count <= 25 * 1_024 * 1_024 else { return false }
+    static func write(_ data: Data, root: URL, relative: String, maximumBytes: Int? = nil) -> Bool {
+        guard maximumBytes.map({ data.count <= $0 }) ?? true else { return false }
         return withParent(root: root, relative: relative, create: true) { directory, name in
             var existing = stat()
             if fstatat(directory, name, &existing, AT_SYMLINK_NOFOLLOW) == 0 {
@@ -922,35 +925,62 @@ enum ScriptWidgetPackageFiles {
         } ?? false
     }
 
-    static func removeTree(root: URL, relative: String, maximumDepth: Int = 16, expectedReceipt: ScriptWidgetStoragePublicationReceipt? = nil) -> Bool {
-        guard (0...32).contains(maximumDepth) else { return false }
-        var remaining = 10_000
-        func remove(_ parent: Int32, _ name: String, _ depth: Int) -> Bool {
-            guard remaining > 0, depth <= maximumDepth else { return false }
-            remaining -= 1
-            var info = stat()
-            guard fstatat(parent, name, &info, AT_SYMLINK_NOFOLLOW) == 0 else { return false }
-            if depth == 0, let expectedReceipt {
-                guard info.st_mode & S_IFMT == S_IFDIR, expectedReceipt.matches(parent: parent, name: name) else { return false }
+    static func removeTree(root: URL, relative: String, maximumDepth: Int? = nil,
+                           expectedReceipt: ScriptWidgetStoragePublicationReceipt? = nil) -> Bool {
+        guard maximumDepth.map({ $0 >= 0 }) ?? true else { return false }
+        // Explicit descriptor frames preserve the pinned-inode checks without
+        // consuming Swift stack space for a caller-authorized deep package.
+        final class Frame {
+            let parent: Int32, directory: Int32
+            let name: String
+            let info: stat
+            let depth: Int
+            let children: [String]
+            var next = 0
+            init(parent: Int32, directory: Int32, name: String, info: stat, depth: Int, children: [String]) {
+                self.parent = parent; self.directory = directory; self.name = name
+                self.info = info; self.depth = depth; self.children = children
             }
-            if info.st_mode & S_IFMT == S_IFDIR {
+            deinit { close(directory) }
+        }
+        return withParent(root: root, relative: relative) { parent, name in
+            var frames: [Frame] = []
+            func enter(_ parent: Int32, _ name: String, _ depth: Int) -> Bool {
+                guard maximumDepth.map({ depth <= $0 }) ?? true else { return false }
+                var info = stat()
+                guard fstatat(parent, name, &info, AT_SYMLINK_NOFOLLOW) == 0 else { return false }
+                if depth == 0, let expectedReceipt {
+                    guard info.st_mode & S_IFMT == S_IFDIR, expectedReceipt.matches(parent: parent, name: name) else { return false }
+                }
+                if info.st_mode & S_IFMT != S_IFDIR {
+                    guard depth > 0 || info.st_mode & S_IFMT == S_IFREG else { return false }
+                    return unlinkat(parent, name, 0) == 0
+                }
                 let child = openat(parent, name, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC)
                 guard child >= 0 else { return false }
-                defer { close(child) }
                 var opened = stat()
                 guard fstat(child, &opened) == 0, opened.st_dev == info.st_dev, opened.st_ino == info.st_ino,
-                      let children = names(child) else { return false }
-                for entry in children { if !remove(child, entry, depth + 1) { return false } }
-                var final = stat()
-                guard fstatat(parent, name, &final, AT_SYMLINK_NOFOLLOW) == 0,
-                      final.st_dev == opened.st_dev, final.st_ino == opened.st_ino else { return false }
-                return unlinkat(parent, name, AT_REMOVEDIR) == 0
+                      !frames.contains(where: { $0.info.st_dev == opened.st_dev && $0.info.st_ino == opened.st_ino }),
+                      let children = names(child) else { close(child); return false }
+                frames.append(Frame(parent: parent, directory: child, name: name, info: opened, depth: depth, children: children))
+                return true
             }
-            // Uninstall can remove an unsafe child entry without following it.
-            guard depth > 0 || info.st_mode & S_IFMT == S_IFREG else { return false }
-            return unlinkat(parent, name, 0) == 0
-        }
-        return withParent(root: root, relative: relative) { remove($0, $1, 0) } ?? false
+            guard enter(parent, name, 0) else { return false }
+            while let current = frames.last {
+                if current.next < current.children.count {
+                    let child = current.children[current.next]
+                    current.next += 1
+                    guard enter(current.directory, child, current.depth + 1) else { return false }
+                } else {
+                    var final = stat()
+                    guard fstatat(current.parent, current.name, &final, AT_SYMLINK_NOFOLLOW) == 0,
+                          final.st_dev == current.info.st_dev, final.st_ino == current.info.st_ino,
+                          unlinkat(current.parent, current.name, AT_REMOVEDIR) == 0 else { return false }
+                    frames.removeLast()
+                }
+            }
+            return true
+        } ?? false
     }
 
     static func removeFile(root: URL, relative: String) -> Bool {
@@ -984,35 +1014,59 @@ enum ScriptWidgetPackageFiles {
                     a.st_mtimespec.tv_sec == b.st_mtimespec.tv_sec && a.st_mtimespec.tv_nsec == b.st_mtimespec.tv_nsec &&
                     a.st_ctimespec.tv_sec == b.st_ctimespec.tv_sec && a.st_ctimespec.tv_nsec == b.st_ctimespec.tv_nsec
                 }
-                func copy(_ source: Int32, _ target: Int32, depth: Int) throws {
-                    guard let children = names(source, maximumCount: limits.maximumEntries + 1) else {
+                final class CopyFrame {
+                    let source: Int32, target: Int32
+                    let depth: Int
+                    let children: [String]
+                    let ownsDescriptors: Bool
+                    let sourceIdentity: String
+                    var next = 0
+                    var identities = Set<String>()
+                    init(source: Int32, target: Int32, depth: Int, children: [String], ownsDescriptors: Bool, sourceIdentity: String) {
+                        self.source = source; self.target = target; self.depth = depth
+                        self.children = children; self.ownsDescriptors = ownsDescriptors; self.sourceIdentity = sourceIdentity
+                    }
+                    deinit { if ownsDescriptors { close(source); close(target) } }
+                }
+                guard let rootChildren = names(source) else { throw ScriptWidgetStorageNamespaceError.unavailable }
+                var frames = [CopyFrame(source: source, target: target, depth: 0, children: rootChildren.sorted(), ownsDescriptors: false, sourceIdentity: "\(info.st_dev):\(info.st_ino)")]
+                while let frame = frames.last {
+                    try Task.checkCancellation()
+                    if frame.next == frame.children.count { frames.removeLast(); continue }
+                    let name = frame.children[frame.next]
+                    frame.next += 1
+                    if frame.depth == 0 && name == "__Build" { continue }
+                    guard components(name)?.count == 1, frame.identities.insert(identity(name)).inserted else {
+                        throw ScriptWidgetStorageNamespaceError.invalidName
+                    }
+                    count += 1
+                    guard limits.maximumEntries.map({ count <= $0 }) ?? true,
+                          limits.maximumDepth.map({ frame.depth < $0 }) ?? true else {
                         throw ScriptWidgetStorageNamespaceError.limitExceeded
                     }
-                    var identities = Set<String>()
-                    for name in children.sorted() {
-                        if depth == 0 && name == "__Build" { continue }
-                        guard components(name)?.count == 1, identities.insert(identity(name)).inserted else {
-                            throw ScriptWidgetStorageNamespaceError.invalidName
+                    let source = frame.source, target = frame.target
+                    var listed = stat()
+                    guard fstatat(source, name, &listed, AT_SYMLINK_NOFOLLOW) == 0 else { throw ScriptWidgetStorageNamespaceError.conflict }
+                    if listed.st_mode & S_IFMT == S_IFDIR {
+                        let input = openat(source, name, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC)
+                        guard input >= 0 else { throw ScriptWidgetStorageNamespaceError.unavailable }
+                        var opened = stat()
+                        guard fstat(input, &opened) == 0, opened.st_dev == listed.st_dev, opened.st_ino == listed.st_ino,
+                              mkdirat(target, name, 0o700) == 0 else { close(input); throw ScriptWidgetStorageNamespaceError.conflict }
+                        let sourceIdentity = "\(opened.st_dev):\(opened.st_ino)"
+                        guard !frames.contains(where: { $0.sourceIdentity == sourceIdentity }) else {
+                            close(input); throw ScriptWidgetStorageNamespaceError.conflict
                         }
-                        count += 1
-                        guard count <= limits.maximumEntries, depth < limits.maximumDepth else { throw ScriptWidgetStorageNamespaceError.limitExceeded }
-                        var listed = stat()
-                        guard fstatat(source, name, &listed, AT_SYMLINK_NOFOLLOW) == 0 else { throw ScriptWidgetStorageNamespaceError.conflict }
-                        if listed.st_mode & S_IFMT == S_IFDIR {
-                            let input = openat(source, name, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC)
-                            guard input >= 0 else { throw ScriptWidgetStorageNamespaceError.unavailable }
-                            defer { close(input) }
-                            var opened = stat()
-                            guard fstat(input, &opened) == 0, opened.st_dev == listed.st_dev, opened.st_ino == listed.st_ino,
-                                  mkdirat(target, name, 0o700) == 0 else { throw ScriptWidgetStorageNamespaceError.conflict }
-                            let output = openat(target, name, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC)
-                            guard output >= 0 else { throw ScriptWidgetStorageNamespaceError.unavailable }
-                            defer { close(output) }
-                            guard preserveWidgetProtection(output) else { throw ScriptWidgetStorageNamespaceError.unavailable }
-                            try copy(input, output, depth: depth + 1)
-                        } else {
+                        let output = openat(target, name, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC)
+                        guard output >= 0 else { close(input); throw ScriptWidgetStorageNamespaceError.unavailable }
+                        guard preserveWidgetProtection(output), let children = names(input) else {
+                            close(input); close(output); throw ScriptWidgetStorageNamespaceError.unavailable
+                        }
+                        frames.append(CopyFrame(source: input, target: output, depth: frame.depth + 1,
+                                                children: children.sorted(), ownsDescriptors: true, sourceIdentity: sourceIdentity))
+                    } else {
                             guard listed.st_mode & S_IFMT == S_IFREG, listed.st_nlink == 1, listed.st_size >= 0,
-                                  listed.st_size <= limits.maximumFileBytes else { throw ScriptWidgetStorageNamespaceError.limitExceeded }
+                                  Int(exactly: listed.st_size) != nil, limits.maximumFileBytes.map({ listed.st_size <= $0 }) ?? true else { throw ScriptWidgetStorageNamespaceError.limitExceeded }
                             let input = openat(source, name, O_RDONLY | O_NONBLOCK | O_NOFOLLOW | O_CLOEXEC)
                             guard input >= 0 else { throw ScriptWidgetStorageNamespaceError.unavailable }
                             defer { close(input) }
@@ -1026,10 +1080,13 @@ enum ScriptWidgetPackageFiles {
                             guard preserveWidgetProtection(output) else { throw ScriptWidgetStorageNamespaceError.unavailable }
                             var bytes = [UInt8](repeating: 0, count: 16_384), size = 0
                             while true {
+                                try Task.checkCancellation()
                                 let n = Darwin.read(input, &bytes, bytes.count)
                                 if n < 0 { if errno == EINTR { continue }; throw ScriptWidgetStorageNamespaceError.unavailable }
                                 if n == 0 { break }
-                                guard size <= limits.maximumFileBytes - n, total <= limits.maximumTotalBytes - n else {
+                                guard size <= Int.max - n, total <= Int.max - n,
+                                      limits.maximumFileBytes.map({ n <= $0 && size <= $0 - n }) ?? true,
+                                      limits.maximumTotalBytes.map({ n <= $0 && total <= $0 - n }) ?? true else {
                                     throw ScriptWidgetStorageNamespaceError.limitExceeded
                                 }
                                 size += n; total += n
@@ -1050,10 +1107,8 @@ enum ScriptWidgetPackageFiles {
                                   fstatat(source, name, &current, AT_SYMLINK_NOFOLLOW) == 0, unchanged(opened, current) else {
                                 throw ScriptWidgetStorageNamespaceError.conflict
                             }
-                        }
                     }
                 }
-                try copy(source, target, depth: 0)
             }
         }
         guard let result else { throw ScriptWidgetStorageNamespaceError.unavailable }
@@ -1062,13 +1117,21 @@ enum ScriptWidgetPackageFiles {
 }
 
 struct ScriptWidgetExecutionSnapshotLimits {
-    var maximumEntries = 500
-    var maximumFileBytes = 25 * 1024 * 1024
-    var maximumTotalBytes = 64 * 1024 * 1024
-    var maximumDepth = 16
+    var maximumEntries: Int? = nil
+    var maximumFileBytes: Int? = nil
+    var maximumTotalBytes: Int? = nil
+    var maximumDepth: Int? = nil
     var isValid: Bool {
-        (1...500).contains(maximumEntries) && (1...(25 * 1024 * 1024)).contains(maximumFileBytes) &&
-        (1...(64 * 1024 * 1024)).contains(maximumTotalBytes) && (1...16).contains(maximumDepth)
+        [maximumEntries, maximumFileBytes, maximumTotalBytes, maximumDepth].allSatisfy { $0.map { $0 > 0 } ?? true }
+    }
+}
+
+extension ScriptWidgetExecutionSnapshotLimits {
+    init(_ execution: HanlinScriptExecutionLimits, overrides: Self = .init()) {
+        self.init(maximumEntries: overrides.maximumEntries ?? execution.maximumSnapshotEntries,
+                  maximumFileBytes: overrides.maximumFileBytes ?? execution.maximumSnapshotFileBytes,
+                  maximumTotalBytes: overrides.maximumTotalBytes ?? execution.maximumSnapshotBytes,
+                  maximumDepth: overrides.maximumDepth ?? execution.maximumSnapshotDepth)
     }
 }
 
@@ -1084,12 +1147,11 @@ enum ScriptWidgetPackageName {
 /// process exit releases the kernel lease; a later acquisition removes stale
 /// unleased folders. Imported files can never choose these directory names.
 final class ScriptWidgetExecutionFiles: Sendable {
-    static let maximumActiveSnapshots = 32
     let directory: URL
     private let parent: URL
     private let lease: Int32
 
-    init(temporaryRoot: URL? = nil) throws {
+    init(temporaryRoot: URL? = nil, maximumActiveSnapshots: Int? = nil) throws {
         let temporary = (temporaryRoot ?? FileManager.default.temporaryDirectory).standardizedFileURL.resolvingSymlinksInPath()
         let rootName = "__ScriptWidgetExecutions.v1"
         guard ScriptWidgetPackageFiles.ensureDirectory(root: temporary, relative: rootName) else {
@@ -1106,16 +1168,16 @@ final class ScriptWidgetExecutionFiles: Sendable {
                 if fd >= 0 {
                     var info = stat()
                     if fstat(fd, &info) == 0, info.st_mode & S_IFMT == S_IFREG, info.st_nlink == 1, flock(fd, LOCK_EX | LOCK_NB) == 0 {
-                        if !ScriptWidgetPackageFiles.removeTree(root: parent, relative: name, maximumDepth: 18) { retained += 1 }
+                        if !ScriptWidgetPackageFiles.removeTree(root: parent, relative: name) { retained += 1 }
                         _ = flock(fd, LOCK_UN)
                     } else { retained += 1 }
                     close(fd)
                 } else {
                     // An allocation interrupted before its lease was created.
-                    if !ScriptWidgetPackageFiles.removeTree(root: parent, relative: name, maximumDepth: 18) { retained += 1 }
+                    if !ScriptWidgetPackageFiles.removeTree(root: parent, relative: name) { retained += 1 }
                 }
             }
-            guard retained < Self.maximumActiveSnapshots else { return nil }
+            guard maximumActiveSnapshots.map({ retained < $0 }) ?? true else { return nil }
             let name = UUID().uuidString.lowercased()
             guard ScriptWidgetPackageFiles.ensureDirectory(root: parent, relative: name) else { return nil }
             let directory = parent.appendingPathComponent(name)
@@ -1132,7 +1194,7 @@ final class ScriptWidgetExecutionFiles: Sendable {
     }
 
     deinit {
-        _ = ScriptWidgetPackageFiles.removeTree(root: parent, relative: directory.lastPathComponent, maximumDepth: 18)
+        _ = ScriptWidgetPackageFiles.removeTree(root: parent, relative: directory.lastPathComponent)
         _ = flock(lease, LOCK_UN)
         close(lease)
     }

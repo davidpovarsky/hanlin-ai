@@ -41,10 +41,10 @@ public struct HanlinScriptWidgetRuntime: Sendable {
     public func run(program: HanlinWidgetProgram, values: [String: HanlinValue],
                     environment: [String: HanlinValue], actionID: String? = nil,
                     actionValue: Bool? = nil, actionParameters: HanlinValue = .null, nativeRoot: URL? = nil,
-                    nativeIdentity: String? = nil) throws -> HanlinScriptWidgetExecution {
+                    nativeIdentity: String? = nil, limits: HanlinScriptExecutionLimits = .unbounded) throws -> HanlinScriptWidgetExecution {
         let result = try evaluate(program: program, values: values, environment: environment,
             actionID: actionID, actionValue: actionValue, actionParameters: actionParameters,
-            nativeRoot: nativeRoot, nativeIdentity: nativeIdentity, requiresRender: true)
+            nativeRoot: nativeRoot, nativeIdentity: nativeIdentity, requiresRender: true, limits: limits)
         guard let node = result.node else {
             throw HanlinScriptWidgetError("The script did not call $render or $dynamic_island")
         }
@@ -57,19 +57,19 @@ public struct HanlinScriptWidgetRuntime: Sendable {
     public func performAction(program: HanlinWidgetProgram, values: [String: HanlinValue],
                               environment: [String: HanlinValue], actionID: String,
                               actionValue: Bool? = nil, nativeRoot: URL,
-                              nativeIdentity: String) throws -> [String: HanlinValue] {
+                              nativeIdentity: String, limits: HanlinScriptExecutionLimits = .unbounded) throws -> [String: HanlinValue] {
         try evaluate(program: program, values: values, environment: environment,
             actionID: actionID, actionValue: actionValue, actionParameters: .null,
-            nativeRoot: nativeRoot, nativeIdentity: nativeIdentity, requiresRender: false).values
+            nativeRoot: nativeRoot, nativeIdentity: nativeIdentity, requiresRender: false, limits: limits).values
     }
 
     private func evaluate(program: HanlinWidgetProgram, values: [String: HanlinValue],
                           environment: [String: HanlinValue], actionID: String?,
                           actionValue: Bool?, actionParameters: HanlinValue,
                           nativeRoot: URL?, nativeIdentity: String?,
-                          requiresRender: Bool) throws -> HanlinScriptWidgetEvaluation {
+                          requiresRender: Bool, limits: HanlinScriptExecutionLimits) throws -> HanlinScriptWidgetEvaluation {
         try program.validate(engine: .scriptwidget)
-        try HanlinOriginalScriptWidgetSession.validatePreparedJavaScript(program.javaScript)
+        try HanlinOriginalScriptWidgetSession.validatePreparedJavaScript(program.javaScript, limits: limits)
         guard let context = JSContext(), let util = Self.resource("util.js") else {
             throw HanlinScriptWidgetError("Missing ScriptWidget runtime resource")
         }
@@ -83,16 +83,18 @@ public struct HanlinScriptWidgetRuntime: Sendable {
         let native = try HanlinOriginalScriptWidgetSession(context: context,
             root: nativeRoot ?? temporary!, identity: nativeIdentity ?? UUID().uuidString,
             preparedJavaScript: program.javaScript, files: program.resources,
-            values: values.mapValues { $0.toAny() },
-            environment: environment.mapValues { value in
+            values: try values.mapValues { try HanlinWidgetJSON.object($0) },
+            environment: try environment.mapValues { value in
                 if case let .string(text) = value { return text }
-                return (try? String(data: value.jsonValue().canonicalJSONData(limits: .unbounded), encoding: .utf8)) ?? ""
-            }, isUserInitiatedAction: actionID != nil || actionValue != nil)
+                return String(decoding: try JSONSerialization.data(withJSONObject: HanlinWidgetJSON.object(value), options: [.fragmentsAllowed, .sortedKeys]), as: UTF8.self)
+            }, isUserInitiatedAction: actionID != nil || actionValue != nil, limits: limits)
         let completion = HanlinScriptWidgetCompletion()
-        let deadline = ContinuousClock.now.advanced(by: .seconds(HanlinOriginalScriptWidgetSession.executionTimeout))
+        let deadline = native.deadline
         var rendered: ScriptWidgetRuntimeElement?
         var presentationEffect = HanlinNativePresentationEffect()
         var dynamicRegions: [String: ScriptWidgetRuntimeElement] = [:]
+        let nativeEnvironment = try environment.mapValues { try HanlinWidgetJSON.object($0) }
+        let nativeActionParameters = try HanlinWidgetJSON.object(actionParameters)
         native.onJavaScriptQueue {
             native.installAPIs()
             context.setObject(ScriptWidgetRuntimeElement.self, forKeyedSubscript: "$element" as NSString)
@@ -153,18 +155,18 @@ public struct HanlinScriptWidgetRuntime: Sendable {
                 """)
             let importScript: @convention(block) (String) -> Bool = { path in
                 guard let script = program.imports[path], let current = JSContext.current() else { return false }
-                do { try HanlinOriginalScriptWidgetSession.validatePreparedJavaScript(script) }
+                do { try HanlinOriginalScriptWidgetSession.validatePreparedJavaScript(script, limits: limits) }
                 catch { completion.finish(.failure(error)); return false }
                 current.evaluateScript(script)
                 return current.exception == nil
             }
             context.setObject(importScript, forKeyedSubscript: "$import" as NSString)
-            let getenv: @convention(block) (String) -> Any = { environment[$0]?.toAny() ?? "" }
+            let getenv: @convention(block) (String) -> Any = { nativeEnvironment[$0] ?? "" }
             context.setObject(getenv, forKeyedSubscript: "$getenv" as NSString)
-            context.setObject(environment.mapValues { $0.toAny() }, forKeyedSubscript: "$widget" as NSString)
+            context.setObject(nativeEnvironment, forKeyedSubscript: "$widget" as NSString)
             context.setObject(actionID ?? "", forKeyedSubscript: "__hanlinAction" as NSString)
             context.setObject(!requiresRender, forKeyedSubscript: "__hanlinActionOnly" as NSString)
-            var event: [String: Any] = ["parameters": actionParameters.toAny()]
+            var event: [String: Any] = ["parameters": nativeActionParameters]
             if let actionValue { event["value"] = actionValue }
             context.setObject(event, forKeyedSubscript: "__hanlinEvent" as NSString)
             let expand: @convention(block) () -> Void = {
@@ -249,11 +251,10 @@ public struct HanlinScriptWidgetRuntime: Sendable {
                     return
                 }
                 do {
-                    var budget = FreezeBudget(deadline: deadline)
-                    var active: Set<ObjectIdentifier> = []
+                    var budget = FreezeBudget(limits: limits, checkActive: { try native.checkActive() })
                     var frozen: HanlinScriptWidgetPreparedNode?
                     if requiresRender, let rendered {
-                        frozen = try freeze(rendered, depth: 1, budget: &budget, active: &active, context: current)
+                        frozen = try freeze(rendered, budget: &budget, context: current)
                     }
                     var regions: [String: HanlinScriptWidgetPreparedNode] = [:]
                     if requiresRender {
@@ -261,7 +262,8 @@ public struct HanlinScriptWidgetRuntime: Sendable {
                             // The original engine validates each submitted
                             // Dynamic Island root separately.
                             budget.nodes = 0
-                            regions[key] = try freeze(element, depth: 1, budget: &budget, active: &active, context: current)
+                            budget.materials = 0
+                            regions[key] = try freeze(element, budget: &budget, context: current)
                         }
                         if frozen == nil, !fallback.isEmpty {
                             frozen = .init(tag: "vstack", props: [:],
@@ -273,8 +275,16 @@ public struct HanlinScriptWidgetRuntime: Sendable {
                         expandedCenter: regions["expandedCenter"], expandedBottom: regions["expandedBottom"],
                         compactLeading: regions["compactLeading"], compactTrailing: regions["compactTrailing"], minimal: regions["minimal"])
                     try budget.checkTime()
-                    completion.finish(.success(.init(node: frozen, values: try HanlinWidgetJSON.dictionary(native.values()),
-                        presentationEffect: presentationEffect, dynamicIsland: island)))
+                    let result = HanlinScriptWidgetEvaluation(node: frozen, values: try HanlinWidgetJSON.dictionary(native.values()),
+                        presentationEffect: presentationEffect, dynamicIsland: island)
+                    if let maximum = limits.maximumOutputBytes {
+                        // Exact UTF-8 bytes of the existing Codable result envelope.
+                        let bytes = try JSONEncoder().encode(result)
+                        guard bytes.count <= maximum else {
+                            throw HanlinScriptWidgetError("Widget result exceeds the caller-selected output byte limit")
+                        }
+                    }
+                    completion.finish(.success(result))
                 } catch { completion.finish(.failure(error)) }
             }
             context.setObject(render, forKeyedSubscript: "$render" as NSString)
@@ -288,7 +298,7 @@ public struct HanlinScriptWidgetRuntime: Sendable {
             context.evaluateScript(program.javaScript)
             context.evaluateScript("$main().then(__hanlinFinishWidget,function(e){$error(String(e));});")
         }
-        let result = completion.wait(until: deadline)
+        let result = completion.wait(until: deadline, isActive: { native.isActive })
         native.cancel()
         // Drain prior native callbacks before releasing the context/package.
         native.onJavaScriptQueue {
@@ -304,107 +314,118 @@ public struct HanlinScriptWidgetRuntime: Sendable {
     }
 
     private struct FreezeBudget {
-        let deadline: ContinuousClock.Instant
+        let limits: HanlinScriptExecutionLimits
+        let checkActive: () throws -> Void
         var nodes = 0
-        func checkTime() throws {
-            guard ContinuousClock.now < deadline else { throw HanlinScriptWidgetError("Widget execution budget exceeded") }
-        }
-        mutating func node() throws {
-            try checkTime()
-            guard nodes < HanlinOriginalScriptWidgetSession.maximumElementNodes else {
-                throw HanlinScriptWidgetError("Original ScriptWidget element-node limit exceeded")
+        var materials = 0
+        func checkTime() throws { try checkActive() }
+        mutating func node(_ element: ScriptWidgetRuntimeElement, depth: Int) throws {
+            try checkActive()
+            if let maximum = limits.maximumElementDepth, depth > maximum {
+                throw HanlinScriptWidgetError("Widget exceeds the caller-selected element depth")
             }
             nodes += 1
+            if let maximum = limits.maximumElementNodes, nodes > maximum {
+                throw HanlinScriptWidgetError("Widget exceeds the caller-selected element count")
+            }
+            if let maximum = limits.maximumPropertiesPerElement, element.getProps().count > maximum {
+                throw HanlinScriptWidgetError("Widget exceeds the caller-selected properties per element")
+            }
+            if element.tagAsString()?.lowercased() != "spacer",
+               ["ultraThin", "thin", "regular", "thick", "ultraThick"].contains(element.getPropString("backgroundMaterial") ?? "") {
+                materials += 1
+                if let maximum = limits.maximumMaterialBackgrounds, materials > maximum {
+                    throw HanlinScriptWidgetError("Widget exceeds the caller-selected material background count")
+                }
+            }
         }
         func value(_ object: Any) throws -> HanlinValue {
-            try checkTime()
+            try checkActive()
             return try HanlinWidgetJSON.value(object)
         }
     }
 
-    private func singleFragmentElement(_ values: [Any], budget: FreezeBudget) throws -> ScriptWidgetRuntimeElement? {
-        var flattened: [Any] = []
-        var activeArrays: Set<ObjectIdentifier> = []
-        func append(_ value: Any) throws {
-            try budget.checkTime()
-            if let nested = value as? NSArray {
-                let identifier = ObjectIdentifier(nested)
-                guard activeArrays.insert(identifier).inserted else {
-                    throw HanlinScriptWidgetError("Widget child array contains a cycle")
+    // The same original component semantics, using explicit frames instead of
+    // the Swift call stack. Arrays and root Fragments do not add element depth.
+    private func freeze(_ input: ScriptWidgetRuntimeElement, budget: inout FreezeBudget,
+                        context: JSContext) throws -> HanlinScriptWidgetPreparedNode {
+        final class Frame {
+            let tag: String
+            let props: [String: HanlinValue]
+            let sourceChildren: [Any]
+            let retained: [ScriptWidgetRuntimeElement]
+            let depth: Int
+            var next = 0
+            var children: [HanlinScriptWidgetPreparedNode.Child] = []
+            init(tag: String, props: [String: HanlinValue], sourceChildren: [Any],
+                 retained: [ScriptWidgetRuntimeElement], depth: Int) {
+                self.tag = tag; self.props = props; self.sourceChildren = sourceChildren
+                self.retained = retained; self.depth = depth
+            }
+        }
+        var active: Set<ObjectIdentifier> = []
+        func frame(_ input: ScriptWidgetRuntimeElement, depth: Int, unwrap: Bool,
+                   budget: inout FreezeBudget) throws -> Frame {
+            var element = input
+            var retained: [ScriptWidgetRuntimeElement] = []
+            var componentDepth = 0
+            while true {
+                try budget.checkTime()
+                guard active.insert(ObjectIdentifier(element)).inserted else {
+                    throw HanlinScriptWidgetError("Widget component cycle")
                 }
-                defer { activeArrays.remove(identifier) }
-                for child in nested { try append(child) }
-            } else {
-                flattened.append(value)
-            }
-        }
-        for value in values { try append(value) }
-        guard flattened.count == 1 else { return nil }
-        return flattened[0] as? ScriptWidgetRuntimeElement
-    }
-
-    // Source-derived component resolution, performed only by the VM owner.
-    private func freeze(_ input: ScriptWidgetRuntimeElement, depth: Int, budget: inout FreezeBudget,
-                        active: inout Set<ObjectIdentifier>, context: JSContext,
-                        unwrapFragment: Bool = true) throws -> HanlinScriptWidgetPreparedNode {
-        guard depth <= HanlinOriginalScriptWidgetSession.maximumElementDepth else {
-            throw HanlinScriptWidgetError("Original ScriptWidget element-depth limit exceeded")
-        }
-        try budget.checkTime()
-        var element = input
-        var inserted: [ObjectIdentifier] = []
-        defer { inserted.forEach { active.remove($0) } }
-        for _ in 0..<HanlinOriginalScriptWidgetSession.maximumElementDepth {
-            try budget.checkTime()
-            let identifier = ObjectIdentifier(element)
-            guard active.insert(identifier).inserted else { throw HanlinScriptWidgetError("Widget component cycle") }
-            inserted.append(identifier)
-            if element.tagAsString() != nil { break }
-            var arguments = element.getProps()
-            arguments["children"] = element.getChildren()
-            guard let result = element.tag.call(withArguments: [arguments])?.toObject() as? ScriptWidgetRuntimeElement else {
-                throw HanlinScriptWidgetError("Custom component must return a ScriptWidget element")
-            }
-            element = result
-        }
-        guard let tag = element.tagAsString() else {
-            throw HanlinScriptWidgetError("Invalid native widget element")
-        }
-        // Upstream normalizes only a single-element root Fragment, keeping the
-        // same depth. Its discarded wrapper must not consume an element slot.
-        if unwrapFragment, tag == "Fragment",
-           let child = try singleFragmentElement(element.getChildren(), budget: budget) {
-            return try freeze(child, depth: depth, budget: &budget, active: &active, context: context)
-        }
-        try budget.node()
-        guard element.getProps().count <= HanlinOriginalScriptWidgetSession.maximumPropsPerElement else {
-            throw HanlinScriptWidgetError("Invalid native widget element")
-        }
-        var props: [String: HanlinValue] = [:]
-        for (key, value) in element.getProps() {
-            guard let key = key as? String else { throw HanlinScriptWidgetError("Invalid property key") }
-            props[key] = try budget.value(value)
-        }
-        var children: [HanlinScriptWidgetPreparedNode.Child] = []
-        var activeArrays: Set<ObjectIdentifier> = []
-        func append(_ value: Any) throws {
-            try budget.checkTime()
-            if let child = value as? ScriptWidgetRuntimeElement {
-                children.append(.element(try freeze(child, depth: depth + 1, budget: &budget, active: &active, context: context, unwrapFragment: false)))
-            } else if let nested = value as? NSArray {
-                let identifier = ObjectIdentifier(nested)
-                guard activeArrays.insert(identifier).inserted else {
-                    throw HanlinScriptWidgetError("Widget child array contains a cycle")
+                retained.append(element)
+                if element.tagAsString() == nil {
+                    componentDepth += 1
+                    if let maximum = budget.limits.maximumElementDepth, componentDepth > maximum {
+                        throw HanlinScriptWidgetError("Component exceeds the caller-selected resolution depth")
+                    }
+                    var arguments = element.getProps()
+                    arguments["children"] = element.getChildren()
+                    guard let result = element.tag.call(withArguments: [arguments])?.toObject() as? ScriptWidgetRuntimeElement else {
+                        throw HanlinScriptWidgetError("Custom component must return a ScriptWidget element")
+                    }
+                    element = result
+                    continue
                 }
-                defer { activeArrays.remove(identifier) }
-                for item in nested { try append(item) }
-            } else {
-                children.append(.value(try budget.value(value)))
+                let children = try HanlinOriginalScriptWidgetSession.flattenedChildValues(element.getChildren(),
+                    checkCancellation: budget.checkActive)
+                if unwrap, element.tagAsString() == "Fragment", children.count == 1,
+                   let only = children.first as? ScriptWidgetRuntimeElement {
+                    element = only
+                    continue
+                }
+                try budget.node(element, depth: depth)
+                guard let tag = element.tagAsString() else { throw HanlinScriptWidgetError("Invalid native widget element") }
+                var props: [String: HanlinValue] = [:]
+                for (key, value) in element.getProps() {
+                    guard let key = key as? String else { throw HanlinScriptWidgetError("Invalid property key") }
+                    props[key] = try budget.value(value)
+                }
+                return Frame(tag: tag, props: props, sourceChildren: children, retained: retained, depth: depth)
             }
         }
-        for child in element.getChildren() { try append(child) }
-        if let exception = context.exception { throw HanlinScriptWidgetError(exception.toString() ?? "Component exception") }
-        return .init(tag: tag, props: props, children: children)
+        var stack = [try frame(input, depth: 1, unwrap: true, budget: &budget)]
+        while let current = stack.last {
+            try budget.checkTime()
+            if current.next < current.sourceChildren.count {
+                let child = current.sourceChildren[current.next]
+                current.next += 1
+                if let child = child as? ScriptWidgetRuntimeElement {
+                    stack.append(try frame(child, depth: current.depth + 1, unwrap: false, budget: &budget))
+                } else { current.children.append(.value(try budget.value(child))) }
+            } else {
+                let node = HanlinScriptWidgetPreparedNode(tag: current.tag, props: current.props, children: current.children)
+                current.retained.forEach { active.remove(ObjectIdentifier($0)) }
+                stack.removeLast()
+                if let parent = stack.last { parent.children.append(.element(node)) }
+                else {
+                    if let exception = context.exception { throw HanlinScriptWidgetError(exception.toString() ?? "Component exception") }
+                    return node
+                }
+            }
+        }
+        throw HanlinScriptWidgetError("Native widget produced no root")
     }
 
     private static func resource(_ name: String) -> String? {
@@ -413,7 +434,7 @@ public struct HanlinScriptWidgetRuntime: Sendable {
 }
 
 
-private struct HanlinScriptWidgetEvaluation: Sendable {
+private struct HanlinScriptWidgetEvaluation: Codable, Sendable {
     let node: HanlinScriptWidgetPreparedNode?
     let values: [String: HanlinValue]
     let presentationEffect: HanlinNativePresentationEffect
@@ -432,8 +453,8 @@ private final class HanlinScriptWidgetCompletion: @unchecked Sendable {
         lock.unlock()
         signal.signal()
     }
-    func wait(until deadline: ContinuousClock.Instant) -> Result<HanlinScriptWidgetEvaluation, Error> {
-        while ContinuousClock.now < deadline {
+    func wait(until deadline: ContinuousClock.Instant?, isActive: () -> Bool) -> Result<HanlinScriptWidgetEvaluation, Error> {
+        while isActive(), deadline.map({ ContinuousClock.now < $0 }) ?? true {
             lock.lock(); let current = result; lock.unlock()
             if let current { return current }
             if Thread.isMainThread {
@@ -445,6 +466,6 @@ private final class HanlinScriptWidgetCompletion: @unchecked Sendable {
             }
         }
         lock.lock(); defer { lock.unlock() }
-        return result ?? .failure(HanlinScriptWidgetError("ScriptWidget native execution timed out."))
+        return result ?? .failure(HanlinScriptWidgetError("ScriptWidget execution was cancelled or exceeded its caller-selected deadline."))
     }
 }

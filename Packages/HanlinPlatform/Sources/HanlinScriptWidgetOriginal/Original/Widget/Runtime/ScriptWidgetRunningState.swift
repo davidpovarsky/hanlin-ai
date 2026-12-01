@@ -12,6 +12,7 @@
 //
 
 import Foundation
+import HanlinPlatformContracts
 import JavaScriptCore
 
 enum ScriptWidgetExecutionCancellation: String, Equatable {
@@ -26,6 +27,12 @@ enum ScriptWidgetExecutionCancellation: String, Equatable {
 /// are reported by the actual operation. Cancellation stays authoritative.
 final class ScriptWidgetExecutionSession: @unchecked Sendable {
     let id = UUID()
+    let limits: HanlinScriptExecutionLimits
+    let deadline: ContinuousClock.Instant?
+    init(limits: HanlinScriptExecutionLimits = .unbounded) {
+        self.limits = limits
+        self.deadline = limits.timeoutMilliseconds.map { ContinuousClock.now.advanced(by: .milliseconds($0)) }
+    }
     let callbackQueue = DispatchQueue(label: "ScriptWidget.ExecutionCallbacks", qos: .userInitiated)
     private let lock = NSLock()
     private var tasks: [ObjectIdentifier: URLSessionTask] = [:]
@@ -42,11 +49,29 @@ final class ScriptWidgetExecutionSession: @unchecked Sendable {
 
     var totalDataQueries: Int { lock.withLock { dataQueryCount } }
     var totalNetworkRequests: Int { lock.withLock { networkRequestCount } }
-    var cancellation: ScriptWidgetExecutionCancellation? { lock.withLock { cancellationReason } }
-    var isActive: Bool { lock.withLock { cancellationReason == nil } }
+    var cancellation: ScriptWidgetExecutionCancellation? {
+        _ = isActive
+        return lock.withLock { cancellationReason }
+    }
+    var isActive: Bool {
+        if let deadline, ContinuousClock.now >= deadline { cancel(.timeout) }
+        return lock.withLock { cancellationReason == nil }
+    }
+    var failure: ScriptWidgetError {
+        cancellation == .timeout
+            ? .resourceLimit("Script exceeded its caller-selected execution time limit")
+            : .scriptError("Script execution was cancelled")
+    }
+    func wait(for semaphore: DispatchSemaphore) -> Bool {
+        while isActive {
+            if semaphore.wait(timeout: .now() + .milliseconds(10)) == .success { return isActive }
+        }
+        return false
+    }
 
     func registerDataQuery() -> Bool {
-        lock.withLock {
+        guard isActive else { return false }
+        return lock.withLock {
             guard cancellationReason == nil else { return false }
             dataQueryCount += 1
             return true
@@ -54,7 +79,8 @@ final class ScriptWidgetExecutionSession: @unchecked Sendable {
     }
 
     func register(_ task: URLSessionTask) -> Bool {
-        lock.withLock {
+        guard isActive else { return false }
+        return lock.withLock {
             let key = ObjectIdentifier(task)
             guard cancellationReason == nil, tasks[key] == nil else { return false }
             tasks[key] = task
@@ -64,7 +90,8 @@ final class ScriptWidgetExecutionSession: @unchecked Sendable {
     }
 
     func registerServiceNetworkRequest() -> UUID? {
-        lock.withLock {
+        guard isActive else { return nil }
+        return lock.withLock {
             guard cancellationReason == nil else { return nil }
             let id = UUID()
             serviceNetworkRequests.insert(id)
@@ -83,7 +110,8 @@ final class ScriptWidgetExecutionSession: @unchecked Sendable {
 
     /// Native reads share this execution's real cancellation lifetime.
     func registerCancellation(_ handler: @escaping () -> Void) -> UUID? {
-        lock.withLock {
+        guard isActive else { return nil }
+        return lock.withLock {
             guard cancellationReason == nil else { return nil }
             let id = UUID()
             cancellationHandlers[id] = handler
@@ -96,7 +124,8 @@ final class ScriptWidgetExecutionSession: @unchecked Sendable {
     }
 
     func registerPromiseDelivery(_ delivery: ScriptWidgetPromiseDelivery) -> Bool {
-        lock.withLock {
+        guard isActive else { return false }
+        return lock.withLock {
             guard cancellationReason == nil else { return false }
             promiseDeliveries[ObjectIdentifier(delivery)] = WeakPromiseDelivery(delivery)
             return true
@@ -175,13 +204,16 @@ enum ScriptWidgetExecutionGuard {
         context["__scriptWidgetExecutionActive"] = unsafeBitCast(active, to: JSValue.self)
         let compileDynamic: @convention(block) (String) -> NSDictionary = { source in
             guard session.isActive else { return ["error": "Script execution cancelled or timed out"] }
-            if let error = ScriptWidgetRuntimeContract.validateSource(source) { return ["error": error.displayMessage] }
+            if let error = ScriptWidgetRuntimeContract.validateSource(source, limits: session.limits) { return ["error": error.displayMessage] }
             let key = ScriptWidgetTranspileCache.key(for: source, babelFingerprint: ScriptWidgetCompiler.fingerprint)
-            if let cached = ScriptWidgetTranspileCache.get(key) { return ["code": cached] }
+            if let cached = ScriptWidgetTranspileCache.get(key) {
+                if let error = ScriptWidgetRuntimeContract.validateTranspiled(cached, limits: session.limits) { return ["error": error.displayMessage] }
+                return ["code": cached]
+            }
             guard let babel = ScriptManager.readBundleFile(bundle: "support", fileName: "core.js") else {
                 return ["error": "Compiler resources are unavailable"]
             }
-            switch ScriptWidgetCompiler.compile(source, babelContent: babel) {
+            switch ScriptWidgetCompiler.compile(source, babelContent: babel, limits: session.limits, isActive: { session.isActive }) {
             case .success(let output):
                 ScriptWidgetTranspileCache.set(key, output)
                 return ["code": output]
@@ -301,7 +333,8 @@ class ScriptWidgetRunningState {
         return sharedFetchManager
     }
 
-    init(package: ScriptWidgetPackage, isDarkMode: Bool? = nil, isTimelineProjection: Bool = false, isLiveActivityPresentation: Bool = false, executionSnapshot: ScriptWidgetExecutionSnapshot? = nil, isUserInitiatedAction: Bool = false) {
+    init(package: ScriptWidgetPackage, isDarkMode: Bool? = nil, isTimelineProjection: Bool = false, isLiveActivityPresentation: Bool = false, executionSnapshot: ScriptWidgetExecutionSnapshot? = nil, isUserInitiatedAction: Bool = false,
+         limits: HanlinScriptExecutionLimits = .unbounded) {
         self.isUserInitiatedAction = isUserInitiatedAction
         self.isDarkMode = isDarkMode
         self.isTimelineProjection = isTimelineProjection
@@ -310,7 +343,7 @@ class ScriptWidgetRunningState {
         self.previewStorage = package.readonly && executionSnapshot == nil ? ScriptWidgetPreviewStorageBackend(namespace: "script.\(package.name).") : nil
         self.logger = ScriptWidgetConsoleLogger()
         self.package = package
-        self.executionSession = ScriptWidgetExecutionSession()
+        self.executionSession = ScriptWidgetExecutionSession(limits: limits)
         #if DEBUG
         if executionSnapshot == nil, package.managedScope == nil, ScriptManager.usesIsolatedUnitTestBuildCache {
             storageContainerForTesting = ScriptManager.localFallbackDirectoryURL("__Build").deletingLastPathComponent()
@@ -328,7 +361,7 @@ class ScriptWidgetRunningState {
               package.path.standardizedFileURL.resolvingSymlinksInPath() == scope.context.libraryRoot.appendingPathComponent(package.name) else {
             throw ScriptWidgetStorageNamespaceError.conflict
         }
-        let snapshot = try ScriptWidgetExecutionSnapshot(name: package.name, role: scope.role, context: scope.context, entryOverride: source)
+        let snapshot = try ScriptWidgetExecutionSnapshot(name: package.name, role: scope.role, context: scope.context, entryOverride: source, executionLimits: executionSession.limits)
         package = snapshot.package
         executionSnapshot = snapshot
     }

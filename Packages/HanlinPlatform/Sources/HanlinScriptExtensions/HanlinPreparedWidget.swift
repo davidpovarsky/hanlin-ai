@@ -4,6 +4,7 @@ import OSLog
 import HanlinPlatformContracts
 import HanlinScriptContracts
 import HanlinScriptUI
+import HanlinScriptWidgetOriginal
 
 public struct HanlinWidgetActionContext: Codable, Hashable, Sendable {
     public let identity: HanlinScriptExtensionIdentity
@@ -64,10 +65,197 @@ public struct HanlinScriptWidgetPreparedNode: Codable, Hashable, Sendable {
     }
 }
 
+extension HanlinScriptWidgetPreparedNode {
+    private enum NodeKey: String, CodingKey { case tag, props, children }
+    private enum ChildKey: String, CodingKey { case element, value }
+    private enum AssociatedKey: String, CodingKey { case value = "_0" }
+
+    public func encode(to encoder: Encoder) throws {
+        var pending: [(HanlinScriptWidgetPreparedNode, Encoder)] = [(self, encoder)]
+        while let (node, encoder) = pending.popLast() {
+            var fields = encoder.container(keyedBy: NodeKey.self)
+            try fields.encode(node.tag, forKey: .tag)
+            try fields.encode(node.props, forKey: .props)
+            var children = fields.nestedUnkeyedContainer(forKey: .children)
+            for child in node.children {
+                var envelope = children.nestedContainer(keyedBy: ChildKey.self)
+                switch child {
+                case let .element(element):
+                    var associated = envelope.nestedContainer(keyedBy: AssociatedKey.self, forKey: .element)
+                    pending.append((element, associated.superEncoder(forKey: .value)))
+                case let .value(value):
+                    var associated = envelope.nestedContainer(keyedBy: AssociatedKey.self, forKey: .value)
+                    try associated.encode(value, forKey: .value)
+                }
+            }
+        }
+    }
+
+    public init(from decoder: Decoder) throws {
+        final class Frame {
+            let tag: String
+            let props: [String: HanlinValue]
+            var input: UnkeyedDecodingContainer
+            var children: [Child] = []
+            init(_ decoder: Decoder) throws {
+                let fields = try decoder.container(keyedBy: NodeKey.self)
+                tag = try fields.decode(String.self, forKey: .tag)
+                props = try fields.decode([String: HanlinValue].self, forKey: .props)
+                input = try fields.nestedUnkeyedContainer(forKey: .children)
+            }
+        }
+        var stack = [try Frame(decoder)]
+        var root: HanlinScriptWidgetPreparedNode?
+        while let frame = stack.last {
+            if frame.input.isAtEnd {
+                let node = Self(tag: frame.tag, props: frame.props, children: frame.children)
+                stack.removeLast()
+                if let parent = stack.last { parent.children.append(.element(node)) }
+                else { root = node }
+            } else {
+                let envelope = try frame.input.nestedContainer(keyedBy: ChildKey.self)
+                guard envelope.allKeys.count == 1 else {
+                    throw DecodingError.dataCorrupted(.init(codingPath: envelope.codingPath,
+                        debugDescription: "Widget child must contain exactly one element or value"))
+                }
+                if envelope.contains(.element) {
+                    let associated = try envelope.nestedContainer(keyedBy: AssociatedKey.self, forKey: .element)
+                    stack.append(try Frame(associated.superDecoder(forKey: .value)))
+                } else {
+                    let associated = try envelope.nestedContainer(keyedBy: AssociatedKey.self, forKey: .value)
+                    frame.children.append(.value(try associated.decode(HanlinValue.self, forKey: .value)))
+                }
+            }
+        }
+        guard let root else {
+            throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath, debugDescription: "Widget root is missing"))
+        }
+        self = root
+    }
+
+    public static func == (lhs: Self, rhs: Self) -> Bool {
+        var work = [(lhs, rhs)]
+        while let (left, right) = work.popLast() {
+            guard left.tag == right.tag, left.props == right.props, left.children.count == right.children.count else { return false }
+            for (left, right) in zip(left.children, right.children) {
+                switch (left, right) {
+                case let (.element(left), .element(right)): work.append((left, right))
+                case let (.value(left), .value(right)): if left != right { return false }
+                default: return false
+                }
+            }
+        }
+        return true
+    }
+
+    public func hash(into hasher: inout Hasher) {
+        var work: [Child] = [.element(self)]
+        while let child = work.popLast() {
+            switch child {
+            case let .element(node):
+                hasher.combine(0); hasher.combine(node.tag); hasher.combine(node.props); hasher.combine(node.children.count)
+                work.append(contentsOf: node.children.reversed())
+            case let .value(value): hasher.combine(1); hasher.combine(value)
+            }
+        }
+    }
+}
+
 enum HanlinWidgetJSON {
+    /// This is a typed Foundation bridge, not a second JSON parser. Explicit
+    /// frames reject cycles before Foundation sees them and avoid recursive
+    /// HanlinValue/JSONValue conversions at the widget boundary.
     static func value(_ object: Any) throws -> HanlinValue {
-        let data = try JSONSerialization.data(withJSONObject: object, options: [.fragmentsAllowed, .sortedKeys])
-        return try HanlinValue(jsonValue: HanlinJSONValue.decodeCanonicalJSON(data, limits: .unbounded))
+        _ = try HanlinOriginalScriptWidgetSession.jsonData(object)
+        enum Step {
+            case visit(Any)
+            case array(NSArray, Int)
+            case object(NSDictionary, [String])
+        }
+        var work: [Step] = [.visit(object)]
+        var values: [HanlinValue] = []
+        var active = Set<ObjectIdentifier>()
+        while let step = work.popLast() {
+            switch step {
+            case let .visit(value):
+                if value is NSNull { values.append(.null) }
+                else if let text = value as? String { values.append(.string(text)) }
+                else if let number = value as? NSNumber {
+                    // Preserve the original Foundation/canonical numeric wire,
+                    // including integral NSNumber doubles and negative zero.
+                    // Only a scalar reaches the existing parser: no recursion.
+                    let bytes = try JSONSerialization.data(withJSONObject: number, options: [.fragmentsAllowed])
+                    let scalar = try HanlinJSONValue.decodeCanonicalJSON(bytes, limits: .unbounded)
+                    values.append(try HanlinValue(jsonValue: scalar))
+                } else if let array = value as? NSArray {
+                    guard active.insert(ObjectIdentifier(array)).inserted else { throw HanlinScriptWidgetError("Widget JSON contains a cycle") }
+                    work.append(.array(array, array.count))
+                    for index in (0..<array.count).reversed() { work.append(.visit(array.object(at: index))) }
+                } else if let object = value as? NSDictionary {
+                    guard active.insert(ObjectIdentifier(object)).inserted else { throw HanlinScriptWidgetError("Widget JSON contains a cycle") }
+                    var keys: [String] = []
+                    for key in object.allKeys {
+                        guard let key = key as? String else { throw HanlinScriptWidgetError("Widget JSON object requires string keys") }
+                        keys.append(key)
+                    }
+                    work.append(.object(object, keys))
+                    for key in keys.reversed() { work.append(.visit(object.object(forKey: key)!)) }
+                } else { throw HanlinScriptWidgetError("Widget value is not representable as JSON") }
+            case let .array(array, count):
+                let items = Array(values.suffix(count))
+                values.removeLast(count)
+                values.append(.array(items))
+                active.remove(ObjectIdentifier(array))
+            case let .object(object, keys):
+                let items = Array(values.suffix(keys.count))
+                values.removeLast(keys.count)
+                values.append(.object(try HanlinObject(uniqueMembers: zip(keys, items).map { (key: $0.0, value: $0.1) })))
+                active.remove(ObjectIdentifier(object))
+            }
+        }
+        guard let result = values.last else { throw HanlinScriptWidgetError("Widget JSON is empty") }
+        return result
+    }
+
+    static func object(_ value: HanlinValue) throws -> Any {
+        enum Step {
+            case visit(HanlinValue)
+            case array(Int)
+            case object([String])
+        }
+        var work: [Step] = [.visit(value)]
+        var values: [Any] = []
+        while let step = work.popLast() {
+            switch step {
+            case let .visit(value):
+                switch value {
+                case .null: values.append(NSNull())
+                case let .bool(value): values.append(value)
+                case let .integer(value): values.append(value)
+                case let .number(value):
+                    guard value.isFinite else { throw HanlinScriptWidgetError("Widget JSON contains a non-finite number") }
+                    values.append(value)
+                case let .string(value): values.append(value)
+                case let .data(value): values.append(value)
+                case let .array(items):
+                    work.append(.array(items.count))
+                    for item in items.reversed() { work.append(.visit(item)) }
+                case let .object(items):
+                    let members = Array(items)
+                    work.append(.object(members.map(\.key)))
+                    for item in members.reversed() { work.append(.visit(item.value)) }
+                }
+            case let .array(count):
+                let items = Array(values.suffix(count))
+                values.removeLast(count); values.append(items)
+            case let .object(keys):
+                let items = Array(values.suffix(keys.count))
+                values.removeLast(keys.count)
+                values.append(Dictionary(uniqueKeysWithValues: zip(keys, items)))
+            }
+        }
+        guard let result = values.last else { throw HanlinScriptWidgetError("Widget value is empty") }
+        return result
     }
 
     static func dictionary(_ object: [String: Any]) throws -> [String: HanlinValue] {

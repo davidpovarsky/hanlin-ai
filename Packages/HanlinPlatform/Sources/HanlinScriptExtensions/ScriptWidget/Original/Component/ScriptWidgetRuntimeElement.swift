@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import HanlinScriptWidgetOriginal
 import JavaScriptCore
 
 @objc protocol ScriptWidgetRuntimeElementExports: JSExport {
@@ -91,23 +92,10 @@ import JavaScriptCore
     }
 
     public static func convertAnyObjectsToElements(objects: [Any], elements: inout [ScriptWidgetRuntimeElement]) -> Void {
-        for child in objects {
-
-            // element directly
-            if let child = child as? ScriptWidgetRuntimeElement {
-                elements.append(child)
-                continue
-            }
-
-            // array
-            if let embedElements = child as? [Any] {
-                Self.convertAnyObjectsToElements(objects: embedElements, elements: &elements)
-                continue
-            }
-
-            // !!! should not go here, otherwise add more support code here is required
-//            assert(false, "New element type found, type is \(type(of: child))")
-        }
+        // Rendering receives a previously validated tree. Direct compatibility
+        // callers also avoid recursing forever on a malformed child array.
+        guard let values = try? HanlinOriginalScriptWidgetSession.flattenedChildValues(objects) else { return }
+        elements.append(contentsOf: values.compactMap { $0 as? ScriptWidgetRuntimeElement })
     }
 
     public func getPropString(_ key: String) -> String? {

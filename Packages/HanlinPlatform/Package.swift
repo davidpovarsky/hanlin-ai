@@ -239,6 +239,7 @@ let package = Package(
             name: "HanlinScriptWidgetOriginal",
             dependencies: [
                 "HanlinExtensionContracts",
+                "HanlinPlatformContracts",
                 "HanlinScriptDeviceServices",
                 .product(name: "ZIPFoundation", package: "ZIPFoundation")
             ],

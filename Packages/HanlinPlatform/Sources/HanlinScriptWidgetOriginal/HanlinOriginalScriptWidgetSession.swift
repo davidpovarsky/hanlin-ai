@@ -1,4 +1,5 @@
 import Foundation
+import HanlinPlatformContracts
 import CryptoKit
 import JavaScriptCore
 
@@ -20,45 +21,110 @@ public final class HanlinOriginalScriptWidgetSession {
 
     public static var globalAPIs: [String] { ScriptWidgetRuntimeContract.globalAPIs }
     public static var apiVersion: String { ScriptWidgetBuildContract.nativeRuntimeAPIVersion }
-    public static var maximumSourceBytes: Int { ScriptWidgetRuntimeContract.maximumSourceBytes }
-    public static var maximumElementNodes: Int { ScriptWidgetRuntimeContract.maximumElementNodes }
-    public static var maximumElementDepth: Int { ScriptWidgetRuntimeContract.maximumElementDepth }
-    public static var maximumPropsPerElement: Int { ScriptWidgetRuntimeContract.maximumPropsPerElement }
-    public static var compileTimeout: TimeInterval { ScriptWidgetRuntimeContract.compileTimeout }
+    /// Legacy introspection now reports no product default ceiling.
+    public static var maximumSourceBytes: Int? { nil }
+    public static var maximumElementNodes: Int? { nil }
+    public static var maximumElementDepth: Int? { nil }
+    public static var maximumPropsPerElement: Int? { nil }
+    public static var compileTimeout: TimeInterval? { nil }
+    public static var executionTimeout: TimeInterval? { nil }
 
-    public static func validateSource(_ source: String) throws {
-        if let error = ScriptWidgetRuntimeContract.validateSource(source) {
-            throw HanlinOriginalScriptWidgetFailure(error.localizedDescription)
+    public static func validateLimits(_ limits: HanlinScriptExecutionLimits) throws {
+        guard limits.maximumMemoryBytes == nil else {
+            throw HanlinOriginalScriptWidgetFailure(
+                "Public JavaScriptCore does not support an enforceable per-context maximumMemoryBytes limit")
         }
     }
 
-    public static func validatePreparedJavaScript(_ source: String) throws {
-        if let error = ScriptWidgetRuntimeContract.validateTranspiled(source) {
-            throw HanlinOriginalScriptWidgetFailure(error.localizedDescription)
+    public static func validateSource(_ source: String, limits: HanlinScriptExecutionLimits = .unbounded) throws {
+        try validateLimits(limits)
+        if let error = ScriptWidgetRuntimeContract.validateSource(source, limits: limits) {
+            throw HanlinOriginalScriptWidgetFailure(error.displayMessage)
         }
     }
-    public static var executionTimeout: TimeInterval {
-        switch ScriptWidgetRuntimeContract.executionTimeout {
-        case let .seconds(value): return Double(value)
-        case let .milliseconds(value): return Double(value) / 1_000
-        case let .microseconds(value): return Double(value) / 1_000_000
-        case let .nanoseconds(value): return Double(value) / 1_000_000_000
-        case .never: return .infinity
-        @unknown default: return 5
+
+    public static func validatePreparedJavaScript(_ source: String, limits: HanlinScriptExecutionLimits = .unbounded) throws {
+        try validateLimits(limits)
+        if let error = ScriptWidgetRuntimeContract.validateTranspiled(source, limits: limits) {
+            throw HanlinOriginalScriptWidgetFailure(error.displayMessage)
+        }
+    }
+
+    /// Iterative traversal of the original bridge's nested child arrays.
+    /// Keep NSArray references alive on the active path so a genuine cycle
+    /// cannot be mistaken for an address reused after a temporary bridge dies.
+    public static func flattenedChildValues(_ values: [Any],
+                                           checkCancellation: () throws -> Void = {}) throws -> [Any] {
+        enum Step { case value(Any); case leave(NSArray) }
+        var work = values.reversed().map { Step.value($0) }
+        var active: Set<ObjectIdentifier> = []
+        var result: [Any] = []
+        while let step = work.popLast() {
+            try checkCancellation()
+            switch step {
+            case let .leave(array): active.remove(ObjectIdentifier(array))
+            case let .value(value):
+                if let array = value as? NSArray {
+                    guard active.insert(ObjectIdentifier(array)).inserted else {
+                        throw HanlinOriginalScriptWidgetFailure("Widget child array contains a cycle")
+                    }
+                    work.append(.leave(array))
+                    for index in (0..<array.count).reversed() { work.append(.value(array.object(at: index))) }
+                } else { result.append(value) }
+            }
+        }
+        return result
+    }
+
+    /// Foundation remains the JSON codec. Reject reference cycles iteratively
+    /// before entering it, and propagate its real representation/depth errors.
+    public static func jsonData(_ object: Any) throws -> Data {
+        enum Check { case visit(Any); case leave(AnyObject) }
+        var checks: [Check] = [.visit(object)]
+        var active = Set<ObjectIdentifier>()
+        while let check = checks.popLast() {
+            switch check {
+            case let .leave(value): active.remove(ObjectIdentifier(value))
+            case let .visit(value):
+                if let array = value as? NSArray {
+                    guard active.insert(ObjectIdentifier(array)).inserted else {
+                        throw HanlinOriginalScriptWidgetFailure("Widget JSON contains a cycle")
+                    }
+                    checks.append(.leave(array))
+                    for index in (0..<array.count).reversed() { checks.append(.visit(array.object(at: index))) }
+                } else if let fields = value as? NSDictionary {
+                    guard active.insert(ObjectIdentifier(fields)).inserted else {
+                        throw HanlinOriginalScriptWidgetFailure("Widget JSON contains a cycle")
+                    }
+                    checks.append(.leave(fields))
+                    for value in fields.allValues { checks.append(.visit(value)) }
+                }
+            }
+        }
+        return try JSONSerialization.data(withJSONObject: object, options: [.fragmentsAllowed, .sortedKeys])
+    }
+
+    public var limits: HanlinScriptExecutionLimits { runtime.runningState!.executionSession.limits }
+    public var deadline: ContinuousClock.Instant? { runtime.runningState!.executionSession.deadline }
+    public var isActive: Bool { runtime.runningState?.executionSession.isActive ?? false }
+    public func checkActive() throws {
+        guard let session = runtime.runningState?.executionSession, session.isActive else {
+            throw HanlinOriginalScriptWidgetFailure(runtime.runningState?.executionSession.failure.displayMessage ?? "Script execution ended")
         }
     }
 
     public init(context: JSContext, root: URL, identity: String,
                 preparedJavaScript: String, files: [String: Data],
                 values: [String: Any], environment: [String: String],
-                isUserInitiatedAction: Bool) throws {
-        let prepared = try Self.prepare(root: root, identity: identity, javaScript: preparedJavaScript, files: files, values: values)
+                isUserInitiatedAction: Bool, limits: HanlinScriptExecutionLimits = .unbounded) throws {
+        try Self.validatePreparedJavaScript(preparedJavaScript, limits: limits)
+        let prepared = try Self.prepare(root: root, identity: identity, javaScript: preparedJavaScript, files: files, values: values, limits: limits)
         self.transaction = prepared.transaction
         self.snapshot = prepared.snapshot
         self.installedPackage = prepared.package
         self.runtime = ScriptWidgetRuntime(package: prepared.snapshot.package,
             environments: environment, executionSnapshot: prepared.snapshot,
-            isUserInitiatedAction: isUserInitiatedAction, hostContext: context)
+            isUserInitiatedAction: isUserInitiatedAction, hostContext: context, limits: limits)
     }
 
     public func onJavaScriptQueue<T>(_ work: () throws -> T) rethrows -> T {
@@ -84,7 +150,7 @@ public final class HanlinOriginalScriptWidgetSession {
     /// Original storage installation and generation binding. Every supplied
     /// identity comes from the installed Hanlin artifact under its store lock.
     private static func prepare(root: URL, identity: String, javaScript: String,
-                                files: [String: Data], values: [String: Any]) throws
+                                files: [String: Data], values: [String: Any], limits: HanlinScriptExecutionLimits) throws
         -> (snapshot: ScriptWidgetExecutionSnapshot, package: ScriptWidgetPackage, transaction: HanlinOriginalScriptWidgetTransaction) {
         let manager = FileManager.default
         try manager.createDirectory(at: root, withIntermediateDirectories: true)
@@ -140,7 +206,7 @@ public final class HanlinOriginalScriptWidgetSession {
         let binding = try context.boundDirectory(name: name, role: .source)
         let package = ScriptWidgetPackage(path: library.appendingPathComponent(name), readonly: false,
             managedScope: .init(context: context, role: .source, binding: binding))
-        let snapshot = try ScriptWidgetExecutionSnapshot(name: name, role: .source, context: context)
+        let snapshot = try ScriptWidgetExecutionSnapshot(name: name, role: .source, context: context, executionLimits: limits)
         transaction.namespace = snapshot.storageNamespace
         // No additional Hanlin approval screen. Upstream selection screens can
         // still select concrete Contacts, Home items and imported documents.
@@ -169,7 +235,7 @@ private final class HanlinOriginalScriptWidgetTransaction: ScriptWidgetStorageBa
         self.metadata = metadata
         self.records = try values.mapValues { value in
             if let dictionary = value as? [String: Any] {
-                return try JSONSerialization.data(withJSONObject: dictionary, options: [.sortedKeys])
+                return try HanlinOriginalScriptWidgetSession.jsonData(dictionary)
             }
             return value
         }
@@ -214,7 +280,7 @@ private final class HanlinOriginalScriptWidgetTransaction: ScriptWidgetStorageBa
     func setExportedValue(_ value: Any, forKey key: String) throws {
         guard !key.isEmpty, key.utf8.count <= ScriptWidgetAtomicPreferences.maximumKeyBytes,
               let namespace else { throw ScriptWidgetStorageNamespaceError.invalidName }
-        let bytes = try JSONSerialization.data(withJSONObject: value, options: [.fragmentsAllowed, .sortedKeys])
+        let bytes = try HanlinOriginalScriptWidgetSession.jsonData(value)
         guard bytes.count <= ScriptWidgetAtomicPreferences.maximumValueBytes else {
             throw ScriptWidgetStorageNamespaceError.limitExceeded
         }

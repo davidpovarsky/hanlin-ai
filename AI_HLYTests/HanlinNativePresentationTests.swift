@@ -132,17 +132,18 @@ final class HanlinNativePresentationTests: XCTestCase {
         let nestedResult = try HanlinScriptWidgetRuntime.shared.run(program: nested, values: [:], environment: [:])
         XCTAssertEqual(nestedResult.node.children, [.value(.string("leaf"))])
 
+        let configured = try HanlinScriptExecutionLimits(maximumSourceBytes: 4_096, maximumElementNodes: 8)
         let excessiveElements = """
             export default function render() {
-              $render(<vstack>{Array.from({length: \(HanlinOriginalScriptWidgetSession.maximumElementNodes)}, () => <text>x</text>)}</vstack>);
+              $render(<vstack>{Array.from({length: \(configured.maximumElementNodes!)}, () => <text>x</text>)}</vstack>);
             }
             """
         let invalid = try HanlinWidgetCompiler.preparePresentation(metadata,
             files: ["native/island.tsx": Data(excessiveElements.utf8)])
-        XCTAssertThrowsError(try HanlinScriptWidgetRuntime.shared.run(program: invalid, values: [:], environment: [:]))
+        XCTAssertThrowsError(try HanlinScriptWidgetRuntime.shared.run(program: invalid, values: [:], environment: [:], limits: configured))
         XCTAssertThrowsError(try HanlinWidgetCompiler.preparePresentation(metadata,
             files: ["native/island.tsx": Data(String(repeating: " ",
-                count: HanlinOriginalScriptWidgetSession.maximumSourceBytes + 1).utf8)]))
+                count: configured.maximumSourceBytes! + 1).utf8)], limits: configured))
     }
 
     func testNativePresentationRejectsRemovedGenerationAndDifferentProductStore() throws {

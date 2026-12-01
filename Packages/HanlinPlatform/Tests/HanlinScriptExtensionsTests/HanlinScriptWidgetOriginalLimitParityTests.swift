@@ -1,4 +1,5 @@
 import Foundation
+import HanlinPlatformContracts
 import HanlinScriptContracts
 import HanlinScriptExtensions
 import HanlinScriptWidgetOriginal
@@ -6,12 +7,15 @@ import HanlinWidgetCompiler
 import Testing
 
 extension HanlinDualWidgetEnginesTests {
-    @Test func rootFragmentsPreserveOriginalElementAllowances() throws {
+    @Test func rootFragmentsPreserveCallerSelectedElementAllowances() throws {
+        let maximumNodes = 1_200
+        let maximumDepth = 96
+        let limits = try HanlinScriptExecutionLimits(maximumElementNodes: maximumNodes, maximumElementDepth: maximumDepth)
         func run(_ source: String) throws -> HanlinScriptWidgetExecution {
             try HanlinScriptWidgetRuntime.shared.run(program: .init(engine: .scriptwidget,
                 sourceSHA256: String(repeating: "a", count: 64), compilerSHA256: String(repeating: "b", count: 64),
                 javaScript: "async function $main() { \(source) }", actions: [], families: ["systemMedium"]),
-                values: [:], environment: [:])
+                values: [:], environment: [:], limits: limits)
         }
         func elementCount(_ node: HanlinScriptWidgetPreparedNode) -> Int {
             1 + node.children.reduce(0) { count, child in
@@ -25,8 +29,6 @@ extension HanlinDualWidgetEnginesTests {
                 return nil
             }.max() ?? 0)
         }
-        let maximumNodes = HanlinOriginalScriptWidgetSession.maximumElementNodes
-        let maximumDepth = HanlinOriginalScriptWidgetSession.maximumElementDepth
         func wideTree(_ leaves: Int) -> String {
             "ScriptWidget.createElement('vstack', {}, Array.from({length:\(leaves)}, () => ScriptWidget.createElement('text', {}, 'x')))"
         }
@@ -46,7 +48,7 @@ extension HanlinDualWidgetEnginesTests {
             .init(engine: .scriptwidget, sourcePath: "native/root.tsx", sourceFormat: "tsx"),
             files: ["native/root.tsx": Data(entry.utf8),
                     "native/tree.ts": Data("export const tree = \(wideTree(maximumNodes - 1));".utf8)])
-        let wide = try HanlinScriptWidgetRuntime.shared.run(program: compiled, values: [:], environment: [:]).node
+        let wide = try HanlinScriptWidgetRuntime.shared.run(program: compiled, values: [:], environment: [:], limits: limits).node
         #expect(wide.tag == "vstack")
         #expect(elementCount(wide) == maximumNodes)
         let deep = try run("""

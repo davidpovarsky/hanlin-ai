@@ -40,7 +40,7 @@ enum ScriptWidgetError: Error {
         case .internalError: return "Retry. If this persists, export the package and report the diagnostic."
         case .transformError: return "Check the highlighted JSX syntax and property values."
         case .scriptError, .scriptException: return "Use the reported line and stack trace to inspect the script."
-        case .resourceLimit: return "Reduce source size, imported work, network data, or execution time."
+        case .resourceLimit: return "Adjust the caller-selected execution limits or the workload."
         }
     }
 
@@ -105,11 +105,31 @@ final class ScriptWidgetSynchronousResult<Value>: @unchecked Sendable {
         else { self.subscription = subscription; lock.unlock() }
     }
 
+    func wait(session: ScriptWidgetExecutionSession) -> (Value?, ScriptWidgetError?) {
+        while session.isActive {
+            lock.lock(); let finished = result != nil; lock.unlock()
+            if finished { break }
+            _ = semaphore.wait(timeout: .now() + .milliseconds(10))
+        }
+        lock.lock()
+        if result == nil { result = .failure(session.failure) }
+        let terminal = result!
+        let token = subscription
+        subscription = nil
+        value = nil
+        lock.unlock()
+        cancel(token)
+        switch terminal {
+        case .success(let value): return (value, nil)
+        case .failure(let error): return (nil, error)
+        }
+    }
+
     func wait(until deadline: DispatchTime, onTimeout: () -> Void = {}) -> (Value?, ScriptWidgetError?) {
         _ = semaphore.wait(timeout: deadline)
         lock.lock()
         let timedOut = result == nil
-        if timedOut { result = .failure(.resourceLimit("Script exceeded the 5-second execution limit")) }
+        if timedOut { result = .failure(.resourceLimit("Script exceeded the caller-selected execution time limit")) }
         let terminal = result!
         let token = subscription
         subscription = nil

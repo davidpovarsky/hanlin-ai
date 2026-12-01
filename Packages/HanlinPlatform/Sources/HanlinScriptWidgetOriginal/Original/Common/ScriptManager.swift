@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import HanlinPlatformContracts
 import Darwin
 import SwiftUI
 import ZIPFoundation
@@ -506,7 +507,7 @@ final class ScriptWidgetPackageStorageContext: @unchecked Sendable {
 /// One bounded execution image. Resource lifetime follows the package retained
 /// by the renderer, while identity validation always checks the original binding.
 final class ScriptWidgetExecutionSnapshot {
-    static let maximumSourceBytes = ScriptWidgetRuntimeContract.maximumTranspiledBytes // Hanlin snapshots store already-prepared JavaScript; raw input is checked by the authoring compiler.
+    static let maximumSourceBytes: Int? = nil // Hanlin snapshots store already-prepared JavaScript; raw input is checked by the authoring compiler.
     let package: ScriptWidgetPackage
     let source: String
     let hasUnsavedEntry: Bool
@@ -515,15 +516,16 @@ final class ScriptWidgetExecutionSnapshot {
     var storageNamespace: String { "ScriptWidgetStorage.v2:" + binding.ownerID + ":" }
 
     init(name: String, role: ScriptWidgetStorageDirectoryRole, context: ScriptWidgetPackageStorageContext,
-         entryOverride: String? = nil, limits: ScriptWidgetExecutionSnapshotLimits = .init()) throws {
+         entryOverride: String? = nil, limits: ScriptWidgetExecutionSnapshotLimits = .init(),
+         executionLimits: HanlinScriptExecutionLimits = .unbounded) throws {
         let binding = try context.boundDirectory(name: name, role: role)
-        let files = try ScriptWidgetExecutionFiles()
+        let files = try ScriptWidgetExecutionFiles(maximumActiveSnapshots: executionLimits.maximumActiveSnapshots)
         guard ScriptWidgetPackageFiles.ensureDirectory(root: files.directory, relative: binding.name) else {
             throw ScriptWidgetStorageNamespaceError.unavailable
         }
         let path = files.directory.appendingPathComponent(binding.name)
         try ScriptWidgetPackageFiles.copyExecutionPackage(root: context.libraryRoot, relative: binding.name, receipt: binding.receipt,
-            destination: path, limits: limits)
+            destination: path, limits: ScriptWidgetExecutionSnapshotLimits(executionLimits, overrides: limits))
         guard try context.boundDirectory(name: binding.name, role: role) == binding else { throw ScriptWidgetStorageNamespaceError.conflict }
         let package = ScriptWidgetPackage(path: path, readonly: true, executionFiles: files,
             compiledScope: entryOverride == nil ? .init(context: context, role: role, binding: binding) : nil)
@@ -534,10 +536,10 @@ final class ScriptWidgetExecutionSnapshot {
             }
             entry = manifest.entry
         } else { entry = "main.jsx" }
-        guard let bytes = ScriptWidgetPackageFiles.read(root: path, relative: entry, maximumBytes: Self.maximumSourceBytes),
+        guard let bytes = ScriptWidgetPackageFiles.read(root: path, relative: entry, maximumBytes: executionLimits.maximumPreparedSourceBytes),
               let captured = String(data: bytes, encoding: .utf8) else { throw ScriptWidgetStorageNamespaceError.unavailable }
         let source = entryOverride ?? captured
-        guard source.utf8.count <= Self.maximumSourceBytes else { throw ScriptWidgetStorageNamespaceError.limitExceeded }
+        guard executionLimits.maximumPreparedSourceBytes.map({ source.utf8.count <= $0 }) ?? true else { throw ScriptWidgetStorageNamespaceError.limitExceeded }
         self.package = package
         self.source = source
         self.hasUnsavedEntry = entryOverride != nil && source != captured

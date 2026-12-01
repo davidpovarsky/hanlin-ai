@@ -504,26 +504,154 @@ public struct HanlinScriptContractSupport: Hashable, Sendable {
     )
 }
 
+/// Caller-selected execution bounds. A missing or null field is unbounded.
+/// Engines must reject explicitly requested limits they cannot enforce; this
+/// contract does not promise a per-context heap limit on JavaScriptCore.
 public struct HanlinScriptExecutionLimits: Codable, Hashable, Sendable {
-    public let timeoutMilliseconds: Int64
-    public let maximumOutputBytes: Int
+    public static let unbounded = try! Self()
+    public let timeoutMilliseconds: Int64?
+    public let maximumOutputBytes: Int?
     public let maximumMemoryBytes: Int64?
+    public let compileTimeoutMilliseconds: Int64?
+    public let maximumSourceBytes: Int?
+    public let maximumPreparedSourceBytes: Int?
+    public let maximumElementNodes: Int?
+    public let maximumElementDepth: Int?
+    public let maximumPropertiesPerElement: Int?
+    public let maximumMaterialBackgrounds: Int?
+    public let maximumSnapshotEntries: Int?
+    public let maximumSnapshotFileBytes: Int?
+    public let maximumSnapshotBytes: Int?
+    public let maximumSnapshotDepth: Int?
+    public let maximumActiveSnapshots: Int?
 
     public init(
-        timeoutMilliseconds: Int64,
-        maximumOutputBytes: Int,
-        maximumMemoryBytes: Int64? = nil
+        timeoutMilliseconds: Int64? = nil,
+        maximumOutputBytes: Int? = nil,
+        maximumMemoryBytes: Int64? = nil,
+        compileTimeoutMilliseconds: Int64? = nil,
+        maximumSourceBytes: Int? = nil,
+        maximumPreparedSourceBytes: Int? = nil,
+        maximumElementNodes: Int? = nil,
+        maximumElementDepth: Int? = nil,
+        maximumPropertiesPerElement: Int? = nil,
+        maximumMaterialBackgrounds: Int? = nil,
+        maximumSnapshotEntries: Int? = nil,
+        maximumSnapshotFileBytes: Int? = nil,
+        maximumSnapshotBytes: Int? = nil,
+        maximumSnapshotDepth: Int? = nil,
+        maximumActiveSnapshots: Int? = nil
     ) throws {
-        guard timeoutMilliseconds > 0,
-              maximumOutputBytes > 0,
-              maximumOutputBytes <= 8 * 1_048_576,
-              maximumMemoryBytes.map({ $0 > 0 }) ?? true
-        else {
-            throw HanlinContractError.invalidSchema(reason: "invalid script execution limits")
+        guard timeoutMilliseconds.map({ $0 > 0 }) ?? true else {
+            throw HanlinContractError.invalidSchema(reason: "timeoutMilliseconds must be positive when specified")
+        }
+        guard maximumOutputBytes.map({ $0 > 0 }) ?? true else {
+            throw HanlinContractError.invalidSchema(reason: "maximumOutputBytes must be positive when specified")
+        }
+        guard maximumMemoryBytes.map({ $0 > 0 }) ?? true else {
+            throw HanlinContractError.invalidSchema(reason: "maximumMemoryBytes must be positive when specified")
+        }
+        guard compileTimeoutMilliseconds.map({ $0 > 0 }) ?? true else {
+            throw HanlinContractError.invalidSchema(reason: "compileTimeoutMilliseconds must be positive when specified")
+        }
+        guard maximumSourceBytes.map({ $0 > 0 }) ?? true else {
+            throw HanlinContractError.invalidSchema(reason: "maximumSourceBytes must be positive when specified")
+        }
+        guard maximumPreparedSourceBytes.map({ $0 > 0 }) ?? true else {
+            throw HanlinContractError.invalidSchema(reason: "maximumPreparedSourceBytes must be positive when specified")
+        }
+        guard maximumElementNodes.map({ $0 > 0 }) ?? true else {
+            throw HanlinContractError.invalidSchema(reason: "maximumElementNodes must be positive when specified")
+        }
+        guard maximumElementDepth.map({ $0 > 0 }) ?? true else {
+            throw HanlinContractError.invalidSchema(reason: "maximumElementDepth must be positive when specified")
+        }
+        guard maximumPropertiesPerElement.map({ $0 > 0 }) ?? true else {
+            throw HanlinContractError.invalidSchema(reason: "maximumPropertiesPerElement must be positive when specified")
+        }
+        guard maximumMaterialBackgrounds.map({ $0 > 0 }) ?? true else {
+            throw HanlinContractError.invalidSchema(reason: "maximumMaterialBackgrounds must be positive when specified")
+        }
+        guard maximumSnapshotEntries.map({ $0 > 0 }) ?? true else {
+            throw HanlinContractError.invalidSchema(reason: "maximumSnapshotEntries must be positive when specified")
+        }
+        guard maximumSnapshotFileBytes.map({ $0 > 0 }) ?? true else {
+            throw HanlinContractError.invalidSchema(reason: "maximumSnapshotFileBytes must be positive when specified")
+        }
+        guard maximumSnapshotBytes.map({ $0 > 0 }) ?? true else {
+            throw HanlinContractError.invalidSchema(reason: "maximumSnapshotBytes must be positive when specified")
+        }
+        guard maximumSnapshotDepth.map({ $0 > 0 }) ?? true else {
+            throw HanlinContractError.invalidSchema(reason: "maximumSnapshotDepth must be positive when specified")
+        }
+        guard maximumActiveSnapshots.map({ $0 > 0 }) ?? true else {
+            throw HanlinContractError.invalidSchema(reason: "maximumActiveSnapshots must be positive when specified")
         }
         self.timeoutMilliseconds = timeoutMilliseconds
         self.maximumOutputBytes = maximumOutputBytes
         self.maximumMemoryBytes = maximumMemoryBytes
+        self.compileTimeoutMilliseconds = compileTimeoutMilliseconds
+        self.maximumSourceBytes = maximumSourceBytes
+        self.maximumPreparedSourceBytes = maximumPreparedSourceBytes
+        self.maximumElementNodes = maximumElementNodes
+        self.maximumElementDepth = maximumElementDepth
+        self.maximumPropertiesPerElement = maximumPropertiesPerElement
+        self.maximumMaterialBackgrounds = maximumMaterialBackgrounds
+        self.maximumSnapshotEntries = maximumSnapshotEntries
+        self.maximumSnapshotFileBytes = maximumSnapshotFileBytes
+        self.maximumSnapshotBytes = maximumSnapshotBytes
+        self.maximumSnapshotDepth = maximumSnapshotDepth
+        self.maximumActiveSnapshots = maximumActiveSnapshots
+    }
+
+    private enum CodingKeys: String, CodingKey, CaseIterable {
+        case timeoutMilliseconds
+        case maximumOutputBytes
+        case maximumMemoryBytes
+        case compileTimeoutMilliseconds
+        case maximumSourceBytes
+        case maximumPreparedSourceBytes
+        case maximumElementNodes
+        case maximumElementDepth
+        case maximumPropertiesPerElement
+        case maximumMaterialBackgrounds
+        case maximumSnapshotEntries
+        case maximumSnapshotFileBytes
+        case maximumSnapshotBytes
+        case maximumSnapshotDepth
+        case maximumActiveSnapshots
+    }
+    private struct InputKey: CodingKey {
+        let stringValue: String
+        var intValue: Int? { nil }
+        init?(stringValue: String) { self.stringValue = stringValue }
+        init?(intValue: Int) { return nil }
+    }
+    public init(from decoder: Decoder) throws {
+        let input = try decoder.container(keyedBy: InputKey.self)
+        let allowed = Set(CodingKeys.allCases.map(\.rawValue))
+        if let unknown = input.allKeys.first(where: { !allowed.contains($0.stringValue) }) {
+            throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath + [unknown],
+                debugDescription: "Unknown execution limit: " + unknown.stringValue))
+        }
+        let fields = try decoder.container(keyedBy: CodingKeys.self)
+        try self.init(
+            timeoutMilliseconds: fields.decodeIfPresent(Int64.self, forKey: .timeoutMilliseconds),
+            maximumOutputBytes: fields.decodeIfPresent(Int.self, forKey: .maximumOutputBytes),
+            maximumMemoryBytes: fields.decodeIfPresent(Int64.self, forKey: .maximumMemoryBytes),
+            compileTimeoutMilliseconds: fields.decodeIfPresent(Int64.self, forKey: .compileTimeoutMilliseconds),
+            maximumSourceBytes: fields.decodeIfPresent(Int.self, forKey: .maximumSourceBytes),
+            maximumPreparedSourceBytes: fields.decodeIfPresent(Int.self, forKey: .maximumPreparedSourceBytes),
+            maximumElementNodes: fields.decodeIfPresent(Int.self, forKey: .maximumElementNodes),
+            maximumElementDepth: fields.decodeIfPresent(Int.self, forKey: .maximumElementDepth),
+            maximumPropertiesPerElement: fields.decodeIfPresent(Int.self, forKey: .maximumPropertiesPerElement),
+            maximumMaterialBackgrounds: fields.decodeIfPresent(Int.self, forKey: .maximumMaterialBackgrounds),
+            maximumSnapshotEntries: fields.decodeIfPresent(Int.self, forKey: .maximumSnapshotEntries),
+            maximumSnapshotFileBytes: fields.decodeIfPresent(Int.self, forKey: .maximumSnapshotFileBytes),
+            maximumSnapshotBytes: fields.decodeIfPresent(Int.self, forKey: .maximumSnapshotBytes),
+            maximumSnapshotDepth: fields.decodeIfPresent(Int.self, forKey: .maximumSnapshotDepth),
+            maximumActiveSnapshots: fields.decodeIfPresent(Int.self, forKey: .maximumActiveSnapshots)
+        )
     }
 }
 
