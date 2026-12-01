@@ -126,6 +126,7 @@ actor NodeRuntimeService {
     private var commandPump: Task<Void, Never>?
     private var activeCommands: [String: Task<Void, Never>] = [:]
     private var userOperations: [UUID: RuntimeUserOperation] = [:]
+    private var hostContexts: [UUID: HanlinHostCallContext] = [:]
     private struct LaunchContext: Sendable {
         let readyURL: URL
         let token: String
@@ -235,11 +236,13 @@ actor NodeRuntimeService {
         let operation = RuntimeUserOperation.current
         try operation?.checkInterruption()
         if let operation { userOperations[request.id] = operation }
+        if let context = HanlinHostCallContext.current { hostContexts[request.id] = context }
         let interruption = operation?.registerInterruption { reason in
             Task { await self.interruptExecution(id: request.id, reason: reason) }
         }
         defer {
             userOperations.removeValue(forKey: request.id)
+            hostContexts.removeValue(forKey: request.id)
             if let interruption { operation?.unregisterInterruption(interruption) }
         }
         let environment = try await environmentStore?.resolved(scopes: [.shared, .node, .execution(request.id)], overrides: request.environment)
@@ -339,13 +342,16 @@ actor NodeRuntimeService {
                     }
                     let dispatcher = commandDispatcher
                     let operation = userOperations[command.parentExecutionID]
+                    let hostContext = hostContexts[command.parentExecutionID]
                     activeCommands[command.ownerKey] = Task {
                         do {
                             // Inherit only this receipt's explicit operation,
                             // never another chat's capability or progress locals.
                             try await RuntimeUserOperation.$current.withValue(operation) {
                                 try operation?.checkInterruption()
-                                try await dispatcher.execute(command, node: self)
+                                try await HanlinHostCallContext.$current.withValue(hostContext) {
+                                    try await dispatcher.execute(command, node: self)
+                                }
                             }
                         }
                         catch {
@@ -398,14 +404,14 @@ actor NodeRuntimeService {
 
     /// Observe a previously submitted operation without replaying its input.
     func waitForExecution(id: UUID) async throws -> RuntimeExecutionResult {
+        // An observer may report output or cancel the job, but must never
+        // replace or remove the submitting execution's authorization/owner.
         let operation = RuntimeUserOperation.current
         try operation?.checkInterruption()
-        if let operation { userOperations[id] = operation }
         let interruption = operation?.registerInterruption { reason in
             Task { await self.interruptExecution(id: id, reason: reason) }
         }
         defer {
-            userOperations.removeValue(forKey: id)
             if let interruption { operation?.unregisterInterruption(interruption) }
         }
         let host = try await ensureRunning()

@@ -5,6 +5,7 @@ import { workerData } from 'node:worker_threads';
 /** Resolve real installed bin files. Native interpreter validity remains the
  * chosen engine's responsibility; no shell wrappers are parsed into commands. */
 export async function resolveRuntimeCommand(command, cwd, environment) {
+  if (command === 'hanlin-apple') return {engine: 'apple-service'};
   if (['node', 'nodejs', 'python', 'python3'].includes(command)) return {};
   const candidates = command.includes('/') || command.includes('\\') ? [path.resolve(cwd, command)]
     : (environment.PATH ?? '').split(path.delimiter).filter(Boolean).map(folder => path.resolve(cwd, folder, command));

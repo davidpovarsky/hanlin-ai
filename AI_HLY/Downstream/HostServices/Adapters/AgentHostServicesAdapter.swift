@@ -7,7 +7,23 @@ enum AgentHostServicesAdapter {
 
     /// Build context for agent tool execution (all capabilities, no UI).
     static func makeContext() -> HanlinHostCallContext {
-        HanlinHostCallContext.forAgent()
+        HanlinHostCallContext.forAgent(isFreeCode: true)
+    }
+
+    static func invokeApple(
+        operationID: String,
+        parametersJSON: String = "{}",
+        schemaRevision: Int = 1,
+        context: HanlinHostCallContext? = nil
+    ) async throws -> String {
+        try await HanlinHostServicesBroker.shared.systemServices.executeApple(
+            operationID: operationID, parametersJSON: parametersJSON,
+            schemaRevision: schemaRevision, context: context ?? .forAgent())
+    }
+
+    static func appleCapabilities(queryJSON: String = "{}", context: HanlinHostCallContext? = nil) async throws -> String {
+        try await HanlinHostServicesBroker.shared.invokeApple(
+            operation: "apple.catalog", payloadJSON: queryJSON, context: context ?? .forAgent())
     }
 
     /// Execute a runtime through the broker with agent or explicit restricted permissions.

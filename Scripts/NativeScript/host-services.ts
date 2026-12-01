@@ -1,3 +1,5 @@
+import { createAppleServices } from '../../Packages/HanlinExpoUI/src/apple-services';
+export type { AppleJSON, AppleParameters, AppleCapabilityQuery, AppleCapabilityDescriptor, AppleNativeServices, AppleInvocationOptions } from '../../Packages/HanlinExpoUI/src/apple-services';
 import { createMiniAppAssistant } from '../../Packages/HanlinExpoUI/src/miniapp-assistant';
 export type { MiniAppAssistant, MiniAppAssistantRequest, MiniAppAssistantPart, MiniAppAssistantModel, MiniAppAssistantEvent, MiniAppAssistantUsage, MiniAppAssistantRun, MiniAppAssistantResult, MiniAppAssistantOptions, MiniAppAssistantAbortSignal, MiniAppAssistantJSON } from '../../Packages/HanlinExpoUI/src/miniapp-assistant';
 import type { MiniAppLiveActivities } from "../../Packages/HanlinExpoUI/src/system-surfaces";
@@ -144,6 +146,17 @@ export function createHostServicesForBridge(bridge: NativeRuntimeBridge) {
         });
     });
   }
+  function appleTransport<T>(operation: string, payload: unknown): Promise<T> {
+    return new Promise((resolve, reject) => {
+      boundBridge.sendRequestActionCapabilityPayloadJSONCompletion(
+        'hanlin.host-services', operation, 'apple', JSON.stringify(payload), (receipt, error) => {
+          if (error !== null) { reject(new Error(error)); return; }
+          if (receipt === null) { reject(new Error('Apple API returned no result.')); return; }
+          try { resolve(JSON.parse(receipt) as T); }
+          catch { reject(new Error('Apple API returned invalid JSON.')); }
+        });
+    });
+  }
   const liveActivities: MiniAppLiveActivities = {
     areEnabled: async () => (await surface<{enabled: boolean}>('liveActivities.areEnabled')).enabled,
     list: async () => (await surface<{activityIDs: string[]}>('liveActivities.list')).activityIDs,
@@ -184,6 +197,7 @@ export function createHostServicesForBridge(bridge: NativeRuntimeBridge) {
         );
       });
     },
+    apple: createAppleServices(appleTransport),
     assistant: createMiniAppAssistant(assistant),
     miniapps,
     liveActivities,

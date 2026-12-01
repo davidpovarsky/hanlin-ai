@@ -15,7 +15,9 @@ import HanlinPlatformContracts
 import HanlinScriptDeviceServices
 
 public actor HanlinSystemServicesBroker {
-    
+    private let contactsService = HanlinAppleContactsService()
+    private let weatherService = HanlinAppleWeatherService()
+
     public init() {}
     
     // Helper to check capabilities
@@ -29,23 +31,13 @@ public actor HanlinSystemServicesBroker {
     
     public func fetchContacts(query: String, context: HanlinHostCallContext) async throws -> [String] {
         try requireCapability("contacts", in: context)
-        let store = CNContactStore()
-        let authStatus = CNContactStore.authorizationStatus(for: .contacts)
-        guard authStatus == .authorized || authStatus == .notDetermined else {
-            throw HanlinHostServiceError.systemAuthorizationDenied("contacts")
-        }
-        
-        let granted = try await store.requestAccess(for: .contacts)
-        guard granted else {
-            throw HanlinHostServiceError.systemAuthorizationDenied("contacts")
-        }
-        
-        let predicate = CNContact.predicateForContacts(matchingName: query)
-        let keysToFetch = [CNContactGivenNameKey, CNContactFamilyNameKey, CNContactPhoneNumbersKey] as [CNKeyDescriptor]
-        let contacts = try store.unifiedContacts(matching: predicate, keysToFetch: keysToFetch)
-        return contacts.map { "\($0.givenName) \($0.familyName)" }
+        let parameters: HanlinJSONValue = .object(["query": .string(query)])
+        let json = String(decoding: try parameters.canonicalJSONData(limits: .unbounded), as: UTF8.self)
+        let response = try await executeApple(operationID: "contacts.search", parametersJSON: json, context: context)
+        let result = try JSONDecoder().decode(HanlinContactOperationResult.self, from: Data(response.utf8))
+        return result.contacts.map { $0.displayName }
     }
-    
+
     // MARK: - 2. Camera/Microphone
     
     public func requestCameraAccess(context: HanlinHostCallContext) async throws -> Bool {
@@ -110,10 +102,12 @@ public actor HanlinSystemServicesBroker {
     
     public func fetchWeather(latitude: Double, longitude: Double, context: HanlinHostCallContext) async throws -> String {
         try requireCapability("weather", in: context)
-        let location = CLLocation(latitude: latitude, longitude: longitude)
-        let weatherService = WeatherService.shared
-        let weather = try await weatherService.weather(for: location)
-        return "Temp: \(weather.currentWeather.temperature.value) C"
+        let result = try await weatherService.execute(.init(
+            operation: .current, coordinate: .init(latitude: latitude, longitude: longitude), units: .metric))
+        guard let current = result.current else {
+            throw HanlinHostServiceError.systemCapabilityUnavailable("Current weather is unavailable.")
+        }
+        return "\(current.temperature.value) \(current.temperature.unit)"
     }
     
     // MARK: - 6. Keychain
@@ -182,13 +176,10 @@ public actor HanlinSystemServicesBroker {
     
     // MARK: - 10. MapKit search
     
+    @MainActor
     public func searchMap(query: String, context: HanlinHostCallContext) async throws -> [MKMapItem] {
         try requireCapability("maps", in: context)
-        let request = MKLocalSearch.Request()
-        request.naturalLanguageQuery = query
-        let search = MKLocalSearch(request: request)
-        let response = try await search.start()
-        return response.mapItems
+        return try await HanlinAppleMapsService().searchNative(.init(operation: .search, query: query))
     }
     
     // MARK: - 11. PDF/Vision document utilities
@@ -234,17 +225,8 @@ public actor HanlinSystemServicesBroker {
     
     public func requestLocationAccess(context: HanlinHostCallContext) async throws -> Bool {
         try requireCapability("location", in: context)
-        nonisolated(unsafe) let manager = CLLocationManager()
-        let status = await MainActor.run { manager.authorizationStatus }
-        switch status {
-        case .authorizedWhenInUse, .authorizedAlways:
-            return true
-        case .notDetermined:
-            await MainActor.run { manager.requestWhenInUseAuthorization() }
-            return true
-        default:
-            throw HanlinHostServiceError.systemAuthorizationDenied("location")
-        }
+        let service = await MainActor.run { HanlinAppleLocationService() }
+        return try await service.requestAccess().granted
     }
     
     public func requestNotificationAccess(context: HanlinHostCallContext) async throws -> Bool {
@@ -252,4 +234,207 @@ public actor HanlinSystemServicesBroker {
         let service = HanlinAppleNotificationService()
         return try await service.requestAuthorization()
     }
+}
+
+
+// MARK: - Unified Apple API transport
+
+extension HanlinSystemServicesBroker {
+    /// Metadata reads never invoke a service or request an OS permission.
+    public func invokeApple(operation: String, payloadJSON: String, context: HanlinHostCallContext) async throws -> String {
+        try Task.checkCancellation()
+        switch operation {
+        case "apple.catalog":
+            var query = try JSONDecoder().decode(HanlinAppleCapabilityQuery.self, from: Data(payloadJSON.utf8))
+            let requestedConsumer = query.consumer
+            query.consumer = nil // Filter after applying this installed host's bindings.
+            let entries = HanlinAppleCapabilityCatalog.search(query).filter {
+                context.appleOperationIDs?.contains($0.operationID) ?? true
+            }.map { descriptor in
+                var entry = descriptor
+                let bound = entry.operationID.hasPrefix("calendar.") ||
+                    entry.operationID.hasPrefix("contacts.") || entry.operationID.hasPrefix("maps.") ||
+                    entry.operationID.hasPrefix("location.") || entry.operationID.hasPrefix("weather.") || entry.operationID.hasPrefix("notifications.") || entry.operationID == "system.information"
+                if bound {
+                    for consumer in ["agent", "expo", "nativescript"] { entry.exposure[consumer] = "exposed" }
+                    for consumer in ["agentFreeCode", "node", "typescript"] {
+                        entry.exposure[consumer] = context.allowsAppleFreeCode ? "exposed" : "notExposed"
+                    }
+                    // These engines do not yet have an installed binding.
+                    for consumer in ["python", "jsc"] { entry.exposure[consumer] = "notExposed" }
+                    if entry.family == "notifications" { entry.toolIDs = ["apple_notifications"] }
+                    if entry.family == "contacts" { entry.toolIDs = ["apple_contacts"] }
+                    if entry.family == "maps" { entry.toolIDs = ["apple_maps"] }
+                    if entry.family == "location" { entry.toolIDs = ["apple_location"] }
+                    if entry.family == "weather" { entry.toolIDs = ["apple_weather"] }
+                    if entry.operationID == "system.information" { entry.toolIDs = ["apple_system_information"] }
+                    entry.exposure["builtinTool"] = entry.toolIDs.isEmpty ? "notExposed" : "exposed"
+                }
+                return entry
+            }.filter { entry in
+                requestedConsumer.map { entry.exposure[$0] == "exposed" } ?? true
+            }
+            return try Self.appleJSON(entries)
+        case "apple.invoke":
+            let data = Data(payloadJSON.utf8)
+            guard case let .object(envelope) = try HanlinJSONValue.decodeCanonicalJSON(data, limits: .unbounded),
+                  Set(envelope.keys).isSubset(of: ["operationID", "parameters", "schemaRevision"]),
+                  case let .string(operationID)? = envelope["operationID"] else {
+                throw HanlinHostServiceError.invalidRequest("apple.invoke requires operationID, an optional parameters object, and schemaRevision.")
+            }
+            let header = try JSONDecoder().decode(AppleInvocationHeader.self, from: data)
+            let parameters = envelope["parameters"] ?? .object([:])
+            guard case .object = parameters else {
+                throw HanlinHostServiceError.invalidRequest("Apple API parameters must be a JSON object.")
+            }
+            return try await executeApple(
+                operationID: operationID,
+                parametersJSON: String(decoding: try parameters.canonicalJSONData(limits: .unbounded), as: UTF8.self),
+                schemaRevision: header.schemaRevision ?? 1, context: context)
+        default:
+            throw HanlinHostServiceError.invalidRequest("Unknown Apple host operation: \(operation)")
+        }
+    }
+
+    /// One native implementation per operation. A caller supplies data, never a
+    /// substitute host identity, account, permission decision, or service handler.
+    public func executeApple(
+        operationID: String,
+        parametersJSON: String = "{}",
+        schemaRevision: Int = 1,
+        context: HanlinHostCallContext
+    ) async throws -> String {
+        guard schemaRevision == HanlinAppleCapabilityCatalog.schemaRevision else {
+            throw HanlinHostServiceError.invalidRequest("Unsupported Apple API schema revision: \(schemaRevision)")
+        }
+        guard context.allowsAppleAPI,
+              context.appleOperationIDs?.contains(operationID) ?? true else {
+            throw HanlinHostServiceError.capabilityNotGranted(operationID)
+        }
+        guard HanlinAppleCapabilityCatalog.descriptor(for: operationID) != nil else {
+            throw HanlinHostServiceError.invalidRequest("Unknown Apple API operation: \(operationID)")
+        }
+        try Task.checkCancellation()
+        let data = Data(parametersJSON.utf8)
+        guard case var .object(parameters) = try HanlinJSONValue.decodeCanonicalJSON(data, limits: .unbounded) else {
+            throw HanlinHostServiceError.invalidRequest("Apple API parameters must be a JSON object.")
+        }
+        if operationID.hasPrefix("calendar.") {
+            try requireCapability("calendar", in: context)
+            let action = String(operationID.dropFirst("calendar.".count))
+            if let supplied = parameters["operation"], supplied != .string(action) {
+                throw HanlinHostServiceError.invalidRequest("Calendar operationID and operation parameter disagree.")
+            }
+            parameters["operation"] = .string(action)
+            let json = String(decoding: try HanlinJSONValue.object(parameters).canonicalJSONData(limits: .unbounded), as: UTF8.self)
+            let request = try HanlinCalendarOperationRequest.decode(json)
+            let service = await MainActor.run { HanlinAppleCalendarService() }
+            // The existing service owns validation, permissions, stable IDs and
+            // commit receipts. Do not replace its acknowledged write on cancellation.
+            return try await service.execute(request).modelText
+        }
+        if operationID.hasPrefix("contacts.") {
+            try requireCapability("contacts", in: context)
+            let action = String(operationID.dropFirst("contacts.".count))
+            if let supplied = parameters["operation"], supplied != .string(action) {
+                throw HanlinHostServiceError.invalidRequest("Contact operationID and operation parameter disagree.")
+            }
+            parameters["operation"] = .string(action)
+            let json = String(decoding: try HanlinJSONValue.object(parameters).canonicalJSONData(limits: .unbounded), as: UTF8.self)
+            let request = try HanlinContactOperationRequest.decode(json)
+            let result = try await contactsService.execute(request)
+            return try Self.appleJSON(result)
+        }
+        if operationID.hasPrefix("maps.") || operationID.hasPrefix("location.") {
+            let family = operationID.hasPrefix("maps.") ? "maps" : "location"
+            try requireCapability(family, in: context)
+            let action = String(operationID.dropFirst(family.count + 1))
+            if let supplied = parameters["operation"], supplied != .string(action) {
+                throw HanlinHostServiceError.invalidRequest("Apple operationID and operation parameter disagree.")
+            }
+            parameters["operation"] = .string(action)
+            let json = String(decoding: try HanlinJSONValue.object(parameters).canonicalJSONData(limits: .unbounded), as: UTF8.self)
+            if family == "maps" {
+                let service = await MainActor.run { HanlinAppleMapsService() }
+                let result = try await service.execute(HanlinMapOperationRequest.decode(json))
+                return try Self.appleJSON(result)
+            }
+            let service = await MainActor.run { HanlinAppleLocationService() }
+            let result = try await service.execute(HanlinLocationOperationRequest.decode(json))
+            return try Self.appleJSON(result)
+        }
+        if operationID.hasPrefix("weather.") {
+            try requireCapability("weather", in: context)
+            let action = String(operationID.dropFirst("weather.".count))
+            if let supplied = parameters["operation"], supplied != .string(action) {
+                throw HanlinHostServiceError.invalidRequest("Weather operationID and operation parameter disagree.")
+            }
+            parameters["operation"] = .string(action)
+            let json = String(decoding: try HanlinJSONValue.object(parameters).canonicalJSONData(limits: .unbounded), as: UTF8.self)
+            let result = try await weatherService.execute(HanlinWeatherOperationRequest.decode(json))
+            return try Self.appleJSON(result)
+        }
+        switch operationID {
+        case "system.information":
+            guard parameters.isEmpty else { throw HanlinHostServiceError.invalidRequest("system.information takes no parameters.") }
+            return try await Self.appleJSON(HanlinAppleSystemService.information())
+        case "notifications.authorization_status", "notifications.request_authorization",
+             "notifications.pending", "notifications.delivered", "notifications.schedule",
+             "notifications.remove_pending", "notifications.remove_delivered":
+            try requireCapability("notifications", in: context)
+            let service = HanlinAppleNotificationService()
+            switch operationID {
+            case "notifications.authorization_status":
+                guard parameters.isEmpty else { throw HanlinHostServiceError.invalidRequest("This notification operation takes no parameters.") }
+                return try await Self.appleJSON(service.authorizationStatus())
+            case "notifications.request_authorization":
+                guard parameters.isEmpty else { throw HanlinHostServiceError.invalidRequest("This notification operation takes no parameters.") }
+                let granted = try await service.requestAuthorization()
+                return try Self.appleJSON(granted)
+            case "notifications.pending":
+                guard parameters.isEmpty else { throw HanlinHostServiceError.invalidRequest("This notification operation takes no parameters.") }
+                return try await Self.appleJSON(service.pending())
+            case "notifications.delivered":
+                guard parameters.isEmpty else { throw HanlinHostServiceError.invalidRequest("This notification operation takes no parameters.") }
+                return try await Self.appleJSON(service.delivered())
+            case "notifications.schedule":
+                let request = try HanlinAppleNotificationScheduleRequest.decode(parametersJSON)
+                let receipt = try await service.scheduleWithReceipt(request.notification)
+                return try Self.appleJSON(receipt)
+            default:
+                guard Set(parameters.keys) == ["ids"] else {
+                    throw HanlinHostServiceError.invalidRequest("Notification removal requires only ids.")
+                }
+                let request = try JSONDecoder().decode(AppleIdentifierRequest.self, from: data)
+                guard !request.ids.isEmpty, request.ids.allSatisfy({ !$0.isEmpty }) else {
+                    throw HanlinHostServiceError.invalidRequest("Notification ids must be nonempty strings.")
+                }
+                let receipt: HanlinAppleMutationReceipt
+                if operationID == "notifications.remove_pending" {
+                    receipt = try await service.removePendingWithReceipt(ids: request.ids)
+                } else {
+                    receipt = try await service.removeDeliveredWithReceipt(ids: request.ids)
+                }
+                return try Self.appleJSON(receipt)
+            }
+        default:
+            throw HanlinHostServiceError.unsupportedByPlatform("This catalog operation has no installed host binding: \(operationID)")
+        }
+    }
+
+    private nonisolated static func appleJSON<T: Encodable>(_ value: T) throws -> String {
+        let encoder = JSONEncoder()
+        encoder.dateEncodingStrategy = .iso8601
+        encoder.outputFormatting = [.sortedKeys]
+        return String(decoding: try encoder.encode(value), as: UTF8.self)
+    }
+}
+
+private struct AppleInvocationHeader: Decodable {
+    let operationID: String
+    let schemaRevision: Int?
+}
+
+private struct AppleIdentifierRequest: Decodable {
+    let ids: [String]
 }

@@ -22,6 +22,18 @@ public final class SwiftMiniAppHostServicesAdapter: NSObject, @unchecked Sendabl
         super.init()
     }
     
+    /// Call a documented native Apple operation without creating a tool or another runtime.
+    public func invokeApple(operationID: String, parametersJSON: String = "{}", schemaRevision: Int = 1) async throws -> String {
+        try await HanlinHostServicesBroker.shared.systemServices.executeApple(
+            operationID: operationID, parametersJSON: parametersJSON,
+            schemaRevision: schemaRevision, context: context)
+    }
+
+    public func appleCapabilities(queryJSON: String = "{}") async throws -> String {
+        try await HanlinHostServicesBroker.shared.invokeApple(
+            operation: "apple.catalog", payloadJSON: queryJSON, context: context)
+    }
+
     // Provides runtime, file, sqlite, and network services to compiled Swift mini apps
     func executeRuntime(
         _ kind: RuntimeKind,

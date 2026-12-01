@@ -1,3 +1,5 @@
+import { createAppleServices } from './apple-services';
+export type { AppleJSON, AppleParameters, AppleCapabilityQuery, AppleCapabilityDescriptor, AppleNativeServices, AppleInvocationOptions } from './apple-services';
 import { createMiniAppAssistant } from './miniapp-assistant';
 export type { MiniAppAssistant, MiniAppAssistantRequest, MiniAppAssistantPart, MiniAppAssistantModel, MiniAppAssistantEvent, MiniAppAssistantUsage, MiniAppAssistantRun, MiniAppAssistantResult, MiniAppAssistantOptions, MiniAppAssistantAbortSignal, MiniAppAssistantJSON } from './miniapp-assistant';
 import type { MiniAppLiveActivities } from "./system-surfaces";
@@ -162,6 +164,7 @@ function publishWidget(request: ExpoWidgetPublicationRequest | string, family?: 
 }
 
 export const hostServices = {
+  apple: createAppleServices(invoke),
   assistant: createMiniAppAssistant(invoke),
   actions: {
     /** Call once after loading the complete action table. Runs until session teardown. */

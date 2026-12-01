@@ -5,7 +5,7 @@ import path from 'node:path';
 import os from 'node:os';
 import {randomUUID,createHash} from 'node:crypto';
 import {ExecutionJobs} from '../execution-jobs.mjs';
-import {runCommand,capabilities} from '../native-commands.mjs';
+import {runCommand,capabilities,apple} from '../native-commands.mjs';
 import {runtimeCapabilities} from '../runtime-capabilities.mjs';
 import {Worker} from 'node:worker_threads';
 import {once} from 'node:events';
@@ -111,4 +111,99 @@ test('actual persistent MCP Worker can inspect the module but cannot inherit a c
   const result=JSON.parse(line.slice('COMMAND_SCOPE '.length));
   assert.equal(result.capabilities.finiteCommandsConnected,false);
   assert.equal(result.errorCode,'HANLIN_NATIVE_COMMAND_ADAPTER_UNAVAILABLE');
+});
+
+
+// Real execution Workers and durable command ports; the responder below tests
+// transport behavior only and does not substitute for Apple native acceptance.
+for (const moduleKind of ['esm', 'commonjs']) {
+  test('Apple API ' + moduleKind + ' transport keeps simultaneous owners and native error receipts distinct', async t => {
+    const root = await fs.mkdtemp(path.join(os.tmpdir(), 'hanlin-apple-transport-'));
+    t.after(() => fs.rm(root, {recursive: true, force: true}));
+    const jobs = new ExecutionJobs({root: path.join(root, 'jobs'), workerURL: new URL('../execution-worker.mjs', import.meta.url)});
+    await jobs.initialize();
+    const owners = ['first-שלום', 'second-🙂', 'native-error'];
+    const parents = [];
+    for (const owner of owners) {
+      const body = "const owner=" + JSON.stringify(owner) + ";" +
+        "try {const catalog=await apple.catalog({family:'system'});" +
+        "const value=await apple.invoke('system.information',{owner});return {catalog,value};}" +
+        "catch(error) {return {code:error.code,message:error.message,parentExecutionID:error.parentExecutionID,exitCode:error.exitCode};}";
+      const source = moduleKind === 'esm'
+        ? "import {apple} from 'hanlin:runtime';export default await (async()=>{" + body + "})();"
+        : "const {apple}=require('hanlin:runtime');module.exports=(async()=>{" + body + "})();";
+      parents.push(await jobs.start({source, moduleKind, workspace: root}));
+    }
+    const served = new Set();
+    const requests = [];
+    const deadline = performance.now() + 20000;
+    while (parents.some(parent => !jobs.snapshot(parent.executionID).completedAt)) {
+      assert.ok(performance.now() < deadline, 'Apple transport workers did not finish');
+      for (const parent of parents) {
+        for (const command of await jobs.commandRequests(parent.executionID)) {
+          if (served.has(command.id)) continue;
+          served.add(command.id); requests.push({parent: parent.executionID, command});
+          assert.equal(command.command, 'hanlin-apple');
+          assert.equal(command.engine, 'apple-service');
+          assert.equal(command.arguments.length, 2);
+          const operation = command.arguments[0];
+          const payload = JSON.parse(command.arguments[1]);
+          const failing = operation === 'apple.invoke' && payload.parameters.owner === 'native-error';
+          if (operation === 'apple.invoke') {
+            assert.equal(payload.operationID, 'system.information');
+            assert.equal(payload.schemaRevision, 1);
+          } else {
+            assert.equal(operation, 'apple.catalog'); assert.equal(payload.family, 'system');
+          }
+          const directory = path.dirname(command.standardInputPath);
+          const stdoutPath = path.join(directory, 'apple-test-output.json');
+          const stderrPath = path.join(directory, 'apple-test-error.txt');
+          await fs.writeFile(stdoutPath, JSON.stringify(operation === 'apple.catalog'
+            ? [{operationID: 'system.information'}] : {owner: payload.parameters.owner, parent: parent.executionID}));
+          await fs.writeFile(stderrPath, failing ? 'Native permission denied for this owning context' : '');
+          const response = {executionID: command.id, exitCode: failing ? 1 : 0, stdoutPath, stderrPath};
+          const responsePath = path.join(directory, 'response.json');
+          await fs.writeFile(responsePath + '.tmp', JSON.stringify(response));
+          await fs.rename(responsePath + '.tmp', responsePath);
+        }
+      }
+      await new Promise(resolve => setTimeout(resolve, 10));
+    }
+    assert.equal(requests.length, 6, 'No duplicate request or automatic retry may occur');
+    for (let index = 0; index < parents.length; index++) {
+      const ended = await jobs.wait(parents[index].executionID);
+      assert.equal(ended.state, 'completed', JSON.stringify(ended));
+      const value = ended.result.value;
+      if (owners[index] === 'native-error') {
+        assert.equal(value.code, 'HANLIN_APPLE_API_FAILED');
+        assert.equal(value.parentExecutionID, parents[index].executionID);
+        assert.equal(value.exitCode, 1);
+        assert.match(value.message, /Native permission denied/);
+      } else {
+        assert.equal(value.value.owner, owners[index]);
+        assert.equal(value.value.parent, parents[index].executionID);
+        assert.deepEqual(value.catalog, [{operationID: 'system.information'}]);
+      }
+    }
+  });
+}
+test('Apple transport validates payloads and never invents an unattached native result', async () => {
+  await assert.rejects(apple.invoke(''), /operationID/);
+  await assert.rejects(apple.invoke('system.information', []), /parameters/);
+  await assert.rejects(apple.invoke('system.information', {}, {schemaRevision: 0}), /schemaRevision/);
+  await assert.rejects(apple.invoke('system.information', {}, {owner: 'spoofed'}), /schemaRevision/);
+  await assert.rejects(apple.catalog(null), /query/);
+  await assert.rejects(apple.invoke('system.information'), error => error.code === 'HANLIN_NATIVE_COMMAND_ADAPTER_UNAVAILABLE');
+});
+
+
+test('Apple wire rejects nonfinite values before enqueue so invalid schedules cannot become immediate', async () => {
+  for (const seconds of [NaN, Infinity, -Infinity]) {
+    await assert.rejects(apple.invoke('notifications.schedule', {
+      id: 'invalid', title: 'Never deliver', trigger: {kind: 'timeInterval', seconds}
+    }), /finite JSON numbers/);
+  }
+  await assert.rejects(apple.invoke('notifications.schedule', {trigger: undefined}), /plain JSON/);
+  const cycle = {}; cycle.self = cycle;
+  await assert.rejects(apple.invoke('system.information', cycle), /JSON cycle/);
 });

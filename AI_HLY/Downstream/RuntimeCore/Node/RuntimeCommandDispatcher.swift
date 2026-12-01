@@ -52,6 +52,23 @@ struct RuntimeCommandDispatcher: Sendable {
                         result = try await python.executeCLI(entryPoint: entry, arguments: arguments, workspace: workspace, environment: environment, standardInput: input)
                     } else { throw RuntimeCoreError.runtimeUnavailable(.localPython) }
                 }
+            case "apple-service":
+                guard request.command == "hanlin-apple", request.arguments.count == 2,
+                      ["apple.invoke", "apple.catalog"].contains(request.arguments[0]),
+                      let context = HanlinHostCallContext.current else {
+                    throw RuntimeCoreError.invalidRequest("Apple API calls require their original, live host execution context.")
+                }
+                let output = try await HanlinHostServicesBroker.shared.invokeApple(
+                    operation: request.arguments[0], payloadJSON: request.arguments[1], context: context)
+                let stdout = directory.appending(path: "apple-stdout.json")
+                let stderr = directory.appending(path: "apple-stderr.log")
+                // A completed native mutation retains its actual reply even if
+                // cancellation arrives afterwards. This command is never retried.
+                try Data(output.utf8).write(to: stdout, options: .atomic)
+                try Data().write(to: stderr, options: .atomic)
+                try writeResponse(directory: directory, exitCode: 0,
+                    stdout: stdout.path, stderr: stderr.path, executionID: request.id)
+                return
             case "shell":
                 guard let shell else { throw RuntimeCoreError.runtimeUnavailable(.shell) }
                 result = try await shell.execute(tokens: [request.command] + request.arguments, workspace: workspace,

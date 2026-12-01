@@ -10,6 +10,12 @@ actor HanlinHostServicesBroker {
     nonisolated let capabilityAuthority = HanlinHostCapabilityAuthority.shared
     nonisolated let runtimeBroker = HanlinRuntimeBroker.shared
     nonisolated let availability = RuntimeAvailabilityStore.shared
+    nonisolated let systemServices = HanlinSystemServicesBroker()
+
+    /// The existing host transport is shared by all Apple API consumers.
+    func invokeApple(operation: String, payloadJSON: String, context: HanlinHostCallContext) async throws -> String {
+        try await systemServices.invokeApple(operation: operation, payloadJSON: payloadJSON, context: context)
+    }
 
     private init() {}
 

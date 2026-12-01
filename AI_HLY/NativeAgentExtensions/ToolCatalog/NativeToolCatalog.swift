@@ -41,6 +41,7 @@ final class NativeToolCatalog {
         didRegisterBuiltins = true
         register(QuickCalculateTool())
         registerRuntimeTools()
+        registerAppleTools()
         registerNativeAppTools()
     }
 

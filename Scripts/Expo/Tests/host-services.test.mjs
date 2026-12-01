@@ -7,7 +7,7 @@ import ts from '../node_modules/typescript/lib/typescript.js';
 
 const require = createRequire(new URL('../package.json', import.meta.url));
 const moduleSources = new Map(await Promise.all(
-  ['host-services', 'miniapp-actions', 'miniapp-assistant'].map(async name => [
+  ['host-services', 'miniapp-actions', 'miniapp-assistant', 'apple-services'].map(async name => [
     './' + name,
     await readFile(new URL('../../../Packages/HanlinExpoUI/src/' + name + '.ts', import.meta.url), 'utf8'),
   ])));
@@ -71,4 +71,46 @@ test('Expo assistant uses the actual shared facade through the bound native modu
   assert.equal(result.usage.cacheWriteTokens, 3);
   assert.deepEqual(calls.map(call => call.operation), ['assistant.start', 'assistant.next', 'assistant.next']);
   assert.ok(calls.slice(1).every(call => call.payload.requestID === 'expo-owned'));
+});
+
+
+test('Apple facade preserves complete native envelopes and schema revisions', async () => {
+  const calls = [];
+  const host = facade({async invoke(operation, json) {
+    const payload = JSON.parse(json); calls.push({operation, payload});
+    return operation === 'apple.catalog' ? '[{"operationID":"contacts.search","frameworks":["Contacts"]}]'
+      : '{"operation":"create","committed":true,"contacts":[{"identifier":"native-only","displayName":"שלום 🙂"}]}';
+  }});
+  const catalog = await host.apple.catalog({family: 'contacts', consumer: 'expo'});
+  assert.equal(catalog[0].operationID, 'contacts.search');
+  const result = await host.apple.invoke('contacts.create', {item: {givenName: 'שלום 🙂'}});
+  assert.equal(result.committed, true); assert.equal(result.contacts[0].identifier, 'native-only');
+  assert.deepEqual(calls, [
+    {operation: 'apple.catalog', payload: {family: 'contacts', consumer: 'expo'}},
+    {operation: 'apple.invoke', payload: {operationID: 'contacts.create', parameters: {item: {givenName: 'שלום 🙂'}}, schemaRevision: 1}}
+  ]);
+});
+test('Apple facade does not retry rejected mutations or suppress native failures', async () => {
+  const expected = new Error('OS permission denied');
+  let calls = 0;
+  const host = facade({async invoke() { calls++; throw expected; }});
+  await assert.rejects(host.apple.invoke('contacts.delete', {identifier: 'stable-id'}), error => error === expected);
+  assert.equal(calls, 1);
+  await assert.rejects(host.apple.invoke('system.information', []), /parameters/);
+  await assert.rejects(host.apple.invoke('', {}), /operationID/);
+  await assert.rejects(host.apple.invoke('system.information', {}, {schemaRevision: 0}), /schemaRevision/);
+  assert.equal(calls, 1, 'Invalid arguments must not reach native code');
+});
+
+
+test('Apple shared Expo facade rejects lossy JSON instead of changing native intent', async () => {
+  let calls = 0;
+  const host = facade({async invoke() { calls++; return '{}'; }});
+  for (const seconds of [NaN, Infinity, -Infinity]) {
+    await assert.rejects(host.apple.invoke('notifications.schedule', {
+      id: 'invalid', title: 'Never deliver', trigger: {kind: 'timeInterval', seconds}
+    }), /finite JSON numbers/);
+  }
+  await assert.rejects(host.apple.invoke('notifications.schedule', {trigger: undefined}), /plain JSON/);
+  assert.equal(calls, 0);
 });

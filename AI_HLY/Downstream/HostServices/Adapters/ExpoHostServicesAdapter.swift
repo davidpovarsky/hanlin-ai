@@ -72,6 +72,10 @@ public final class ExpoHostServicesAdapter: NSObject, @unchecked Sendable, Hanli
     }
 
     public func invoke(operation: String, payloadJSON: String) async throws -> String {
+        if operation.hasPrefix("apple.") {
+            return try await HanlinHostServicesBroker.shared.invokeApple(
+                operation: operation, payloadJSON: payloadJSON, context: context)
+        }
         if operation.hasPrefix("assistant.") {
             guard let assistantService else {
                 throw HanlinHostServiceError.unsupportedByPlatform("Assistant services are unavailable in this host.")

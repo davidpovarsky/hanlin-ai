@@ -1,0 +1,432 @@
+import Foundation
+import UIKit
+import HanlinPlatformContracts
+import HanlinScriptDeviceServices
+
+/// Native tools and rich presentations over the existing host broker. Service
+/// implementation and API schemas remain in HanlinScriptDeviceServices.
+@MainActor
+struct AppleNativeTool: NativeTool {
+    enum Kind: CaseIterable { case system, notifications, contacts, maps, location, weather, catalog }
+    let kind: Kind
+
+    var name: String {
+        switch kind {
+        case .system: "apple_system_information"
+        case .notifications: "apple_notifications"
+        case .contacts: "apple_contacts"
+        case .maps: "apple_maps"
+        case .location: "apple_location"
+        case .weather: "apple_weather"
+        case .catalog: "apple_capabilities"
+        }
+    }
+    private var title: String {
+        RuntimeL10n.string(switch kind {
+        case .system: "Device information"
+        case .notifications: "Apple notifications"
+        case .contacts: "Apple contacts"
+        case .maps: "Apple Maps"
+        case .location: "Location"
+        case .weather: "Apple Weather"
+        case .catalog: "Apple API catalog"
+        })
+    }
+    private var image: String {
+        switch kind {
+        case .system: "iphone"
+        case .notifications: "bell.badge"
+        case .contacts: "person.crop.rectangle.stack"
+        case .maps: "map"
+        case .location: "location"
+        case .weather: "cloud.sun"
+        case .catalog: "apple.terminal"
+        }
+    }
+    private var family: String? {
+        switch kind {
+        case .system: "system"
+        case .notifications: "notifications"
+        case .contacts: "contacts"
+        case .maps: "maps"
+        case .location: "location"
+        case .weather: "weather"
+        case .catalog: nil
+        }
+    }
+    private var descriptors: [HanlinAppleCapabilityDescriptor] {
+        HanlinAppleCapabilityCatalog.search(.init(family: family))
+    }
+
+    var catalogEntry: NativeToolCatalogEntry {
+        .init(name: name, title: title, summary: toolDescription,
+              categories: ["apple", family ?? "developer"],
+              keywords: descriptors.flatMap(\.keywords) + ["Apple", "native", "מקורי"],
+              systemImage: image,
+              presentationProfile: RuntimeToolSupport.profile(
+                name: name, image: image, running: "Working with Apple services",
+                completed: "Apple service response received", arguments: ["operationID", "family", "text"]),
+              composerConfiguration: composer)
+    }
+
+    private var toolDescription: String {
+        switch kind {
+        case .system:
+            "Read the actual current OS, application, storage, thermal and power information. Missing optional values mean unavailable, not zero."
+        case .catalog:
+            "Discover implemented native Apple APIs, exact input/output schemas, Swift symbols, consumer bindings, examples, OS and permission requirements, and verification status. Discovery never requests system permission. An exposed API may still require OS authorization."
+        case .notifications:
+            "Read authorization, pending and delivered notifications; request OS permission; schedule or replace by stable ID; remove pending/delivered requests. Only this application's notifications are accessible. A committed schedule means the OS accepted it, not that delivery occurred. Removal is requested asynchronously; read again to reconcile. Parameters follow the selected operation's catalog schema."
+        case .maps:
+            "Search real MapKit places, nearby categories, route steps and ETA; generate supported Apple Maps links. Supply actual coordinates. Public transit supports ETA or native Maps navigation; unsupported route options are rejected."
+        case .location:
+            "Inspect/request system location authorization, current location with caller-defined freshness and accuracy, forward/reverse geocoding and distance. An authorization request returns its actual outcome. Geocoding and location requests support cancellation."
+        case .weather:
+            "Read native WeatherKit current, hourly, daily and minute forecasts, alerts, availability, units, attribution and source metadata. Unavailable regional data remains absent with availability status. Retain the returned Apple Weather attribution and legal links."
+        case .contacts:
+            "Search, read, create, patch and delete real Contacts records; manage groups and membership; inspect containers; import/export vCard. Use actual returned identifiers. Omitted patch fields stay unchanged; empty arrays clear. Limited system access is respected. Never infer a committed change from a search or from an ID alone."
+        }
+    }
+
+    func openAIToolSchema() -> [String: Any] {
+        let parameters: [String: Any]
+        if kind == .system {
+            parameters = NativeToolSchema.object(properties: [:])
+        } else if kind == .catalog {
+            parameters = NativeToolSchema.object(properties: [
+                "text": NativeToolSchema.string(description: "Text in identifiers, descriptions or keywords."),
+                "family": NativeToolSchema.string(description: "Optional native API family."),
+                "framework": NativeToolSchema.string(description: "Optional Apple framework name."),
+                "consumer": NativeToolSchema.string(description: "Return only APIs exposed to this installed consumer.",
+                    enumValues: ["swift", "sdk", "agent", "agentFreeCode", "node", "typescript", "python", "jsc", "expo", "nativescript", "builtinTool"]),
+                "implementedOnly": NativeToolSchema.boolean(description: "Defaults to true. Availability and test status are separate.")
+            ])
+        } else {
+            // All fields come from the same native contracts. Operation-specific
+            // required fields and validation are enforced by the native service.
+            var properties: [String: Any] = [:]
+            var operationNotes: [String] = []
+            for entry in descriptors {
+                if let schema = try? JSONSerialization.jsonObject(with: Data(entry.requestSchemaJSON.utf8)) as? [String: Any],
+                   let declared = schema["properties"] as? [String: Any] {
+                    for (key, value) in declared where key != "operation" { properties[key] = value }
+                    let required = (schema["required"] as? [String] ?? []).filter { $0 != "operation" }
+                    operationNotes.append(entry.operationID + ": " + (entry.summary["en"] ?? "") +
+                        (required.isEmpty ? "" : "; requires " + required.joined(separator: ", ")))
+                }
+            }
+            var argumentSchema = NativeToolSchema.object(properties: properties)
+            argumentSchema["description"] = operationNotes.joined(separator: "\n")
+            parameters = NativeToolSchema.object(properties: [
+                "operationID": NativeToolSchema.string(description: "Exact native operation.",
+                    enumValues: descriptors.map(\.operationID)),
+                "parameters": argumentSchema
+            ], required: ["operationID"])
+        }
+        return NativeToolSchema.function(name: name, description: toolDescription, parameters: parameters)
+    }
+
+    func execute(argumentsJSON: String, context: NativeToolExecutionContext) async -> NativeToolResult {
+        do {
+            let response: String
+            if kind == .catalog {
+                response = try await AgentHostServicesAdapter.appleCapabilities(queryJSON: argumentsJSON)
+            } else if kind == .system {
+                _ = try NativeToolJSON.validatedDictionary(from: argumentsJSON, allowedKeys: [])
+                response = try await AgentHostServicesAdapter.invokeApple(operationID: "system.information")
+            } else {
+                guard case let .object(arguments) = try HanlinJSONValue.decodeCanonicalJSON(Data(argumentsJSON.utf8), limits: .unbounded),
+                      Set(arguments.keys).isSubset(of: ["operationID", "parameters"]),
+                      case let .string(operationID)? = arguments["operationID"],
+                      descriptors.contains(where: { $0.operationID == operationID }),
+                      case var .object(parameters) = arguments["parameters"] ?? .object([:]) else {
+                    throw HanlinHostServiceError.invalidRequest("Select a supported operationID and provide a parameters object.")
+                }
+                try applyComposer(context.composerConfiguration, operationID: operationID, parameters: &parameters)
+                response = try await AgentHostServicesAdapter.invokeApple(
+                    operationID: operationID,
+                    parametersJSON: String(decoding: try HanlinJSONValue.object(parameters).canonicalJSONData(limits: .unbounded), as: UTF8.self))
+            }
+            let blocks = try resultBlocks(json: response, context: context)
+            return NativeToolResult(
+                modelText: response, userText: blocks.first?.body ?? title, uiBlocks: blocks,
+                outcome: .succeeded,
+                diagnostics: NativeToolExecutionDiagnostics(
+                    backendRoute: "host-services/system-broker", source: "native",
+                    capabilityDecision: "allowed", availabilityDecision: "native-response",
+                    modelResultByteCount: response.utf8.count,
+                    uiBlockTypes: blocks.map { $0.type.rawValue }, callerIdentity: "agent"))
+        } catch {
+            var result = RuntimeToolSupport.failure(error, title: title)
+            result.diagnostics.backendRoute = "host-services/system-broker"
+            return result
+        }
+    }
+
+    private var composer: HanlinComposerConfiguration? {
+        switch kind {
+        case .notifications:
+            .init(panels: [.init(id: "notification-settings", title: RuntimeL10n.string("Notification settings"), fields: [
+                .init(key: "delivery", title: RuntimeL10n.string("Delivery"), kind: .choice, defaultValue: .string("model"), options: [
+                    .init(id: "model", title: RuntimeL10n.string("From your message")),
+                    .init(id: "immediate", title: RuntimeL10n.string("Immediately")),
+                    .init(id: "after", title: RuntimeL10n.string("After a duration")),
+                    .init(id: "onDate", title: RuntimeL10n.string("At a date and time"))
+                ]),
+                .init(key: "delaySeconds", title: RuntimeL10n.string("Delay"), kind: .duration, minimum: 0.001),
+                .init(key: "deliveryDate", title: RuntimeL10n.string("Delivery date"), kind: .dateTime),
+                .init(key: "silent", title: RuntimeL10n.string("Silent notification"), kind: .toggle)
+            ])])
+        case .contacts:
+            .init(panels: [.init(id: "contact-search", title: RuntimeL10n.string("Contact search"), fields: [
+                .init(key: "query", title: RuntimeL10n.string("Search contacts"), kind: .text),
+                .init(key: "includeImage", title: RuntimeL10n.string("Include contact photos"), kind: .toggle)
+            ])])
+        case .maps:
+            .init(panels: [.init(id: "map-options", title: RuntimeL10n.string("Map options"), fields: [
+                .init(key: "searchArea", title: RuntimeL10n.string("Nearby search area"), kind: .location),
+                .init(key: "routeSource", title: RuntimeL10n.string("Route start"), kind: .location),
+                .init(key: "routeDestination", title: RuntimeL10n.string("Route destination"), kind: .location),
+                .init(key: "transport", title: RuntimeL10n.string("Transport"), kind: .choice, options: [
+                    .init(id: "automobile", title: RuntimeL10n.string("Driving")),
+                    .init(id: "walking", title: RuntimeL10n.string("Walking")),
+                    .init(id: "cycling", title: RuntimeL10n.string("Cycling")),
+                    .init(id: "transit", title: RuntimeL10n.string("Public transport"))
+                ])
+            ])])
+        case .location:
+            .init(panels: [.init(id: "location-options", title: RuntimeL10n.string("Location options"), fields: [
+                .init(key: "maximumAgeSeconds", title: RuntimeL10n.string("Maximum location age"), kind: .duration, minimum: 0),
+                .init(key: "maximumHorizontalAccuracyMeters", title: RuntimeL10n.string("Required accuracy in meters"), kind: .number, minimum: 0)
+            ])])
+        case .weather:
+            .init(panels: [.init(id: "weather-options", title: RuntimeL10n.string("Weather options"), fields: [
+                .init(key: "coordinate", title: RuntimeL10n.string("Forecast location"), kind: .location),
+                .init(key: "units", title: RuntimeL10n.string("Units"), kind: .choice, options: [
+                    .init(id: "metric", title: RuntimeL10n.string("Metric")),
+                    .init(id: "imperial", title: RuntimeL10n.string("Imperial"))
+                ])
+            ])])
+        case .system, .catalog: nil
+        }
+    }
+
+    private func applyComposer(_ value: HanlinJSONValue?, operationID: String,
+                               parameters: inout HanlinObject<HanlinJSONValue>) throws {
+        guard let value else { return }
+        if let composer, !composer.validationIssues(for: value).isEmpty {
+            throw HanlinHostServiceError.invalidRequest("Invalid Apple tool composer configuration.")
+        }
+        guard case let .object(configuration) = value else { return }
+        if kind == .contacts {
+            if operationID == "contacts.search", let query = configuration["query"] { parameters["query"] = query }
+            if ["contacts.search", "contacts.get"].contains(operationID), let image = configuration["includeImage"] {
+                parameters["includeImage"] = image
+            }
+        }
+        if kind == .maps {
+            if operationID == "maps.nearby", case let .object(area)? = configuration["searchArea"] {
+                parameters["coordinate"] = .object(["latitude": area["latitude"]!, "longitude": area["longitude"]!])
+                parameters["radiusMeters"] = area["radiusMeters"]
+                parameters["region"] = nil
+            }
+            if ["maps.directions", "maps.eta", "maps.map_url"].contains(operationID) {
+                for (field, parameter) in [("routeSource", "source"), ("routeDestination", "destination")] {
+                    if case let .object(coordinate)? = configuration[field] {
+                        parameters[parameter] = .object(["latitude": coordinate["latitude"]!, "longitude": coordinate["longitude"]!])
+                    }
+                }
+                if let transport = configuration["transport"] { parameters["transport"] = transport }
+            }
+        }
+        if operationID == "location.current_location" {
+            for key in ["maximumAgeSeconds", "maximumHorizontalAccuracyMeters"] {
+                if let value = configuration[key] { parameters[key] = value }
+            }
+        }
+        if kind == .weather, operationID != "weather.attribution" {
+            if case let .object(coordinate)? = configuration["coordinate"] {
+                parameters["coordinate"] = .object(["latitude": coordinate["latitude"]!, "longitude": coordinate["longitude"]!])
+            }
+            if let units = configuration["units"] { parameters["units"] = units }
+        }
+        guard operationID == "notifications.schedule" else { return }
+        if let silent = configuration["silent"] { parameters["silent"] = silent }
+        guard case let .string(delivery)? = configuration["delivery"], delivery != "model" else { return }
+        switch delivery {
+        case "immediate":
+            parameters["trigger"] = .object(["kind": .string("immediate")])
+        case "after":
+            guard let seconds = configuration["delaySeconds"] else {
+                throw HanlinHostServiceError.invalidRequest("Choose a notification delay in the composer.")
+            }
+            parameters["trigger"] = .object(["kind": .string("timeInterval"), "seconds": seconds, "repeats": .bool(false)])
+        case "onDate":
+            guard case let .string(raw)? = configuration["deliveryDate"],
+                  let date = HanlinComposerTemporalValue.dateTime(raw) else {
+                throw HanlinHostServiceError.invalidRequest("Choose the notification date and time in the composer.")
+            }
+            var calendar = Calendar(identifier: .gregorian)
+            calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+            let components = calendar.dateComponents([.year, .month, .day, .hour, .minute, .second], from: date)
+            var values: HanlinObject<HanlinJSONValue> = [:]
+            for (key, number) in [("year", components.year), ("month", components.month), ("day", components.day),
+                                  ("hour", components.hour), ("minute", components.minute), ("second", components.second)] {
+                if let number { values[key] = .integer(Int64(number)) }
+            }
+            parameters["trigger"] = .object(["kind": .string("calendar"), "components": .object(values),
+                                             "timeZoneIdentifier": .string("UTC"), "repeats": .bool(false)])
+        default: throw HanlinHostServiceError.invalidRequest("Unknown notification delivery configuration.")
+        }
+    }
+
+    private func resultBlocks(json: String, context: NativeToolExecutionContext) throws -> [NativeUIBlock] {
+        let value = try JSONSerialization.jsonObject(with: Data(json.utf8), options: [.fragmentsAllowed])
+        let copy = NativeUIAction(type: .copyText, title: RuntimeL10n.string("Copy response"),
+                                  systemImage: "doc.on.doc", text: json)
+        let settings = NativeUIAction(type: .openURL, title: RuntimeL10n.string("Open notification settings"),
+                                      systemImage: "gear", url: UIApplication.openNotificationSettingsURLString)
+        if kind == .catalog, let entries = value as? [[String: Any]] {
+            let language = context.isHebrew ? "he" : "en"
+            return [.init(type: .card, title: title, body: RuntimeL10n.string("Available API definitions"),
+                systemImage: image, items: entries.map { entry in
+                    .init(id: entry["operationID"] as? String ?? UUID().uuidString,
+                          title: entry["operationID"] as? String ?? "",
+                          subtitle: (entry["summary"] as? [String: String])?[language],
+                          body: entry["swiftSymbol"] as? String,
+                          actions: (entry["documentationURLs"] as? [String] ?? []).prefix(1).map {
+                              .init(type: .openURL, title: RuntimeL10n.string("Apple documentation"), systemImage: "book", url: $0)
+                          })
+                }, actions: [copy], compactItemLimit: 4, allowsExpansion: true)]
+        }
+        if kind == .contacts, let object = value as? [String: Any] {
+            let contacts = object["contacts"] as? [[String: Any]] ?? []
+            let groups = object["groups"] as? [[String: Any]] ?? []
+            let containers = object["containers"] as? [[String: Any]] ?? []
+            let items: [NativeUIListItem] = (contacts + groups + containers).map { item in
+                let fields = item["fields"] as? [String: Any] ?? [:]
+                let details = ["phones", "emails"].flatMap { key in
+                    (fields[key] as? [[String: Any]] ?? []).compactMap { $0["value"] as? String }
+                }.joined(separator: "\n")
+                return .init(id: item["identifier"] as? String ?? UUID().uuidString,
+                             title: item["displayName"] as? String ?? item["name"] as? String ?? "",
+                             subtitle: item["identifier"] as? String, body: details,
+                             actions: details.isEmpty ? [] : [.init(type: .copyText, title: RuntimeL10n.string("Copy contact details"), systemImage: "doc.on.doc", text: details)])
+            }
+            return [.init(type: .card, title: title, body: object["verificationWarning"] as? String,
+                          systemImage: image, items: items, keyValues: scalarValues(object),
+                          actions: [copy], compactItemLimit: 4, allowsExpansion: true)]
+        }
+        if kind == .maps, let object = value as? [String: Any] {
+            let places = object["items"] as? [[String: Any]] ?? []
+            let routes = object["routes"] as? [[String: Any]] ?? []
+            var actions = [copy]
+            if let url = object["mapURL"] as? String {
+                actions.insert(.init(type: .openURL, title: RuntimeL10n.string("Open in Maps"), systemImage: "map", url: url), at: 0)
+            }
+            var items: [NativeUIListItem] = places.map { place in
+                .init(title: place["name"] as? String ?? "", subtitle: place["address"] as? String,
+                      body: place["phoneNumber"] as? String,
+                      actions: (place["mapURL"] as? String).map {
+                          [.init(type: .openURL, title: RuntimeL10n.string("Open in Maps"), systemImage: "map", url: $0)]
+                      } ?? [])
+            }
+            items += (object["categories"] as? [[String: Any]] ?? []).map {
+                .init(title: $0["name"] as? String ?? "", subtitle: $0["rawValue"] as? String)
+            }
+            let children = routes.map { route in
+                NativeUIBlock(type: .card, title: route["name"] as? String,
+                    systemImage: "arrow.triangle.turn.up.right.diamond",
+                    items: (route["steps"] as? [[String: Any]] ?? []).map {
+                        .init(title: $0["instructions"] as? String ?? "", body: $0["notice"] as? String)
+                    }, keyValues: scalarValues(route), compactItemLimit: 3, allowsExpansion: true)
+            }
+            return [.init(type: .card, title: title, systemImage: image, items: items,
+                          keyValues: (object["eta"] as? [String: Any]).map(scalarValues) ?? scalarValues(object),
+                          actions: actions, children: children, compactItemLimit: 4, allowsExpansion: true)]
+        }
+        if kind == .location, let object = value as? [String: Any] {
+            let children = ["authorization", "location"].compactMap { key -> NativeUIBlock? in
+                guard let values = object[key] as? [String: Any] else { return nil }
+                return .init(type: .keyValueList, title: RuntimeL10n.string(key), keyValues: scalarValues(values), allowsExpansion: true)
+            }
+            let places = (object["placemarks"] as? [[String: Any]] ?? []).map { place in
+                NativeUIListItem(title: place["name"] as? String ?? place["formattedAddress"] as? String ?? title,
+                                 body: scalarValues(place).map { $0.key + ": " + $0.value }.joined(separator: "\n"))
+            }
+            return [.init(type: .card, title: title, systemImage: image, items: places,
+                          keyValues: scalarValues(object), actions: [copy], children: children, compactItemLimit: 4, allowsExpansion: true)]
+        }
+        if kind == .weather, let object = value as? [String: Any] {
+            let attribution = object["attribution"] as? [String: Any] ?? [:]
+            var actions = [copy]
+            if let url = attribution["legalPageURL"] as? String {
+                actions.insert(.init(type: .openURL, title: RuntimeL10n.string("Weather data attribution"), systemImage: "info.circle", url: url), at: 0)
+            }
+            var children: [NativeUIBlock] = []
+            if let current = object["current"] as? [String: Any] {
+                children.append(.init(type: .keyValueList, title: current["condition"] as? String,
+                                      systemImage: current["symbolName"] as? String, keyValues: scalarValues(current), allowsExpansion: true))
+            }
+            for key in ["hourly", "daily", "minute", "alerts"] {
+                if let records = object[key] as? [[String: Any]] {
+                    children.append(.init(type: .card, title: RuntimeL10n.string(key),
+                        items: records.map { record in
+                            .init(title: record["date"] as? String ?? record["summary"] as? String ?? "",
+                                  subtitle: record["condition"] as? String ?? record["severity"] as? String,
+                                  body: scalarValues(record).map { $0.key + ": " + $0.value }.joined(separator: "\n"),
+                                  actions: (record["detailsURL"] as? String).map {
+                                      [.init(type: .openURL, title: RuntimeL10n.string("Open"), systemImage: "arrow.up.forward.app", url: $0)]
+                                  } ?? [])
+                        }, compactItemLimit: 3, allowsExpansion: true))
+                }
+            }
+            if let availability = object["availability"] as? [String: Any] {
+                children.append(.init(type: .keyValueList, title: RuntimeL10n.string("Availability"), keyValues: scalarValues(availability)))
+            }
+            return [.init(type: .card, title: title, footnote: attribution["legalAttributionText"] as? String,
+                          systemImage: image, imageURL: attribution["squareMarkURL"] as? String,
+                          actions: actions, children: children, allowsExpansion: true)]
+        }
+        if let items = value as? [[String: Any]], kind == .notifications {
+            return [.init(type: .card, title: title,
+                          body: items.isEmpty ? RuntimeL10n.string("No notifications") : nil, systemImage: image,
+                          items: items.map { item in
+                              .init(id: item["id"] as? String ?? UUID().uuidString,
+                                    title: item["title"] as? String ?? "",
+                                    subtitle: item["nextTriggerDate"] as? String ?? item["deliveredDate"] as? String,
+                                    body: item["body"] as? String)
+                          }, actions: [settings, copy], compactItemLimit: 4, allowsExpansion: true)]
+        }
+        let object = value as? [String: Any]
+        let acknowledgment: String?
+        if object?["meaning"] as? String == "acceptedBySystem" {
+            acknowledgment = RuntimeL10n.string("Accepted by iOS. Delivery depends on system settings.")
+        } else if object?["meaning"] as? String == "requested" {
+            acknowledgment = RuntimeL10n.string("Removal requested. Refresh the list to confirm.")
+        } else { acknowledgment = nil }
+        return [.init(type: .keyValueList, title: title, body: acknowledgment,
+                      systemImage: image, keyValues: object.map(scalarValues) ?? [.init(key: title, value: String(describing: value))],
+                      actions: kind == .notifications ? [settings, copy] : [copy], allowsExpansion: true)]
+    }
+
+    private func scalarValues(_ object: [String: Any]) -> [NativeUIKeyValue] {
+        object.keys.sorted().compactMap { key in
+            guard let value = object[key], !(value is [Any]), !(value is NSNull) else { return nil }
+            if let measurement = value as? [String: Any] {
+                guard let amount = measurement["value"], let unit = measurement["unit"] as? String else { return nil }
+                return .init(id: key, key: RuntimeL10n.string(key), value: "\(amount) \(unit)")
+            }
+            if let number = value as? NSNumber, CFGetTypeID(number) == CFBooleanGetTypeID() {
+                return .init(id: key, key: RuntimeL10n.string(key), value: RuntimeL10n.string(number.boolValue ? "Yes" : "No"))
+            }
+            return .init(id: key, key: RuntimeL10n.string(key), value: String(describing: value))
+        }
+    }
+}
+
+extension NativeToolCatalog {
+    func registerAppleTools() {
+        for kind in AppleNativeTool.Kind.allCases { register(AppleNativeTool(kind: kind)) }
+    }
+}

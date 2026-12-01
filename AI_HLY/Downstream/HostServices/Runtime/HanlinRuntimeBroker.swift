@@ -37,7 +37,9 @@ actor HanlinRuntimeBroker {
                 workspace: workspace, environment: environment,
                 limits: effectiveLimits
             )
-            return try await core.node.executeJavaScript(request)
+            return try await HanlinHostCallContext.$current.withValue(context) {
+                try await core.node.executeJavaScript(request)
+            }
 
         case .localPython:
             let request = RuntimeExecutionRequest(
@@ -127,9 +129,11 @@ actor HanlinRuntimeBroker {
 
         let workspace = try deriveWorkspace(for: context)
         _ = try await core.ensureStarted(.node)
-        return try await core.node.executePortableShell(RuntimeExecutionRequest(
-            source: command, arguments: arguments, workspace: workspace, environment: environment,
-            limits: limits ?? RuntimeExecutionLimits()))
+        return try await HanlinHostCallContext.$current.withValue(context) {
+            try await core.node.executePortableShell(RuntimeExecutionRequest(
+                source: command, arguments: arguments, workspace: workspace, environment: environment,
+                limits: limits ?? RuntimeExecutionLimits()))
+        }
     }
 
     // MARK: - TypeScript Compilation Only
@@ -159,12 +163,11 @@ actor HanlinRuntimeBroker {
             environment: environment,
             limits: limits ?? RuntimeExecutionLimits()
         )
-        return try await core.typeScript.compileAndExecute(
-            source: source,
-            request: request,
-            fileName: fileName,
-            compileOnly: compileOnly
-        )
+        return try await HanlinHostCallContext.$current.withValue(context) {
+            try await core.typeScript.compileAndExecute(
+                source: source, request: request, fileName: fileName, compileOnly: compileOnly
+            )
+        }
     }
 
     func compileTypeScript(

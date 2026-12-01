@@ -52,3 +52,59 @@ export function openOutput(receipt,channel='stdout') {
   if(typeof file!=='string')throw new TypeError('The actual command receipt has no output file for this channel.');
   return createReadStream(file);
 }
+
+
+/** Native Apple services through the original per-execution command port.
+ * Available in broker-managed Node/TypeScript jobs; no extra MiniApp is created.
+ * Missing account, permission, hardware or parent scope remains a native error.
+ */
+export const apple = Object.freeze({
+  async invoke(operationID, parameters = {}, options = {}) {
+    if (typeof operationID !== 'string' || !operationID || operationID.includes('\0'))
+      throw new TypeError('Apple operationID must be a nonempty string.');
+    if (!parameters || typeof parameters !== 'object' || Array.isArray(parameters))
+      throw new TypeError('Apple parameters must be an object.');
+    if (!options || typeof options !== 'object' || Array.isArray(options)
+        || Object.keys(options).some(key => key !== 'schemaRevision'))
+      throw new TypeError('Apple options accept only schemaRevision.');
+    const schemaRevision = options.schemaRevision ?? 1;
+    if (!Number.isSafeInteger(schemaRevision) || schemaRevision < 1)
+      throw new TypeError('Apple schemaRevision must be a positive integer.');
+    return invokeAppleTransport('apple.invoke', {operationID, parameters, schemaRevision});
+  },
+  async catalog(query = {}) {
+    if (!query || typeof query !== 'object' || Array.isArray(query))
+      throw new TypeError('Apple catalog query must be an object.');
+    return invokeAppleTransport('apple.catalog', query);
+  },
+});
+
+async function invokeAppleTransport(operation, payload) {
+  validateAppleJSON(payload);
+  const encoded = JSON.stringify(payload);
+  const receipt = await runCommand('hanlin-apple', [operation, encoded]);
+  if (receipt.exitCode !== 0) {
+    const detail = receipt.stderrPath ? await fs.readFile(receipt.stderrPath, 'utf8') : 'No native error receipt.';
+    throw Object.assign(new Error(detail.trim()), {
+      code: 'HANLIN_APPLE_API_FAILED', commandID: receipt.commandID,
+      parentExecutionID: receipt.parentExecutionID, exitCode: receipt.exitCode,
+    });
+  }
+  if (typeof receipt.stdoutPath !== 'string') throw new Error('Apple API returned no native result artifact.');
+  return JSON.parse(await fs.readFile(receipt.stdoutPath, 'utf8'));
+}
+
+function validateAppleJSON(value, ancestors = new Set()) {
+  if (value === null || typeof value === 'string' || typeof value === 'boolean') return;
+  if (typeof value === 'number') {
+    if (!Number.isFinite(value)) throw new TypeError('Apple payload requires finite JSON numbers.');
+    return;
+  }
+  if (typeof value !== 'object' || Object.prototype.toString.call(value) !== '[object Object]' && !Array.isArray(value)
+      || typeof value.toJSON === 'function')
+    throw new TypeError('Apple payload must contain only plain JSON objects and values.');
+  if (ancestors.has(value)) throw new TypeError('Apple payload cannot contain a JSON cycle.');
+  ancestors.add(value);
+  for (const item of Array.isArray(value) ? value : Object.values(value)) validateAppleJSON(item, ancestors);
+  ancestors.delete(value);
+}
