@@ -92,6 +92,8 @@ private struct HanlinManageWorkflowsTool: NativeTool {
         Reconcile reads original host receipts; it does not accept a caller-claimed success.
         Retry is explicit and only valid after a confirmed no-effect failure.
         Pause takes effect at a step boundary; intervene changes variables for subsequent steps.
+        While paused or awaitingInput, intervene can also provide an inputs object patch to replace
+        missing protected inputs. Completed/running/uncertain steps are preserved and never replayed.
         """, parameters: NativeToolSchema.object(properties: [
             "operation": NativeToolSchema.string(description: "Operation", enumValues: [
                 "list","show","save","delete","duplicate","run","runs","status","pause","resume","cancel","intervene","retry","reconcile"]),

@@ -197,6 +197,45 @@ private enum WorkflowFixtureFailure: Error { case deliveryLost }
     }
 
     @Test(.timeLimit(.minutes(1))) @MainActor
+    func explicitInputRepairPreservesCommittedStepsAndSchemaBeforeResume() async throws {
+        let parent = try parent(), store = HanlinInMemoryConversationStore()
+        let harness = WorkflowActualHostHarness(parent: parent, store: store), protected = WorkflowProtectedValueFixture()
+        protected.available = true
+        let definition = HanlinAgentWorkflowDefinition(title: "Repair unavailable input",
+            inputSchema: .object(["type": .string("object"), "properties": .object([
+                "password": .object(["type": .string("string")])]), "required": .array([.string("password")])]),
+            steps: [write("first"), write("after", dependencies: ["first"], text: .reference("/inputs/password"))])
+        let coordinator = HanlinAgentWorkflowCoordinator(namespace: parent.context.namespace, store: store,
+            admission: { _ in }, performer: { invocation in
+                let result = try await harness.perform(invocation)
+                if invocation.step.id == "first" { protected.available = false }
+                return result
+            }, valueProtection: protected.policy)
+        let run = HanlinAgentWorkflowRun(definition: definition, profile: profile(), parentSession: parent,
+            parentRunID: UUID(), inputs: .object(["password": .string(protected.secret)]))
+        let waiting = try await coordinator.start(run)
+        #expect(waiting.state == .awaitingInput && waiting.checkpoints["first"]?.receipt?.effectState == .confirmedCommitted)
+        #expect(await harness.writeCount() == 1)
+        do {
+            try await coordinator.intervene(variables: [:], inputs: .object(["password": .integer(44)]))
+            Issue.record("An invalid input patch changed the paused workflow.")
+        } catch { }
+        #expect(coordinator.snapshot?.inputs == waiting.inputs)
+        try await coordinator.intervene(variables: ["continuedByUser": .bool(true)],
+            inputs: .object(["password": .string("repaired input")]))
+        #expect(coordinator.snapshot?.checkpoints["first"] == waiting.checkpoints["first"])
+        let completed = try await coordinator.resume(run.id)
+        #expect(completed.state == .completed && harness.submittedArguments.last == .object(["text": .string("repaired input")]))
+        #expect(await harness.writeCount() == 2)
+        let saved = try await store.load(run.id, namespace: parent.context.namespace)
+        let actual = try #require(saved)
+        #expect(actual.entries.contains { if case .workflowEvent(.inputs) = $0.payload { return true }; return false })
+        #expect(!String(decoding: try JSONEncoder().encode(actual), as: UTF8.self).contains(protected.secret))
+        _ = try await coordinator.resume(run.id)
+        #expect(await harness.writeCount() == 2)
+    }
+
+    @Test(.timeLimit(.minutes(1))) @MainActor
     func hostOnlySessionRequiresNoModelEngineAndPreservesOriginalPresentationReference() async throws {
         let identity = try parent(), store = HanlinInMemoryConversationStore()
         let host = SyntheticFixtureHost(context: identity.context)

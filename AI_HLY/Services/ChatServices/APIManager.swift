@@ -4325,7 +4325,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         case .status: return try HanlinAgentWorkflowTools.json(snapshot)
         case .pause: try await coordinator.requestPause()
         case .cancel: try await coordinator.cancel()
-        case .intervene: try await coordinator.intervene(variables: command.variables ?? [:])
+        case .intervene: try await coordinator.intervene(variables: command.variables ?? [:], inputs: command.inputs)
         case .retry:
             guard let path = command.checkpointPath else { throw HanlinHostError.invalidArguments }
             try await coordinator.retryFailed(path: path)

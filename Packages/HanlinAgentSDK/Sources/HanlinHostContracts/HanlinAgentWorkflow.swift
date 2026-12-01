@@ -335,6 +335,7 @@ public enum HanlinWorkflowJournalEvent: Codable, Hashable, Sendable {
     case checkpoint(HanlinWorkflowStepCheckpoint)
     case state(HanlinAgentWorkflowRun.State)
     case variables([String: HanlinJSONValue])
+    case inputs(HanlinJSONValue)
 }
 
 /// A native API acknowledgment stored by the original host after a real invocation.

@@ -140,10 +140,31 @@ public final class HanlinAgentWorkflowCoordinator {
         for task in activeSteps.values { task.cancel() }
         if !isRunning { snapshot?.state = .cancelled; try await persist() }
     }
-    /// Changes apply at the next boundary; a started call keeps its immutable arguments.
-    public func intervene(variables: [String: HanlinJSONValue]) async throws {
-        guard snapshot != nil else { throw HanlinHostError.invalidRecord }
-        snapshot?.variables.merge(variables, uniquingKeysWith: { _, updated in updated })
+    /// Variable patches apply at the next boundary. Input repair is explicit and only
+    /// available while paused/awaiting input; completed or uncertain calls keep their receipts.
+    public func intervene(variables: [String: HanlinJSONValue], inputs: HanlinJSONValue? = nil) async throws {
+        guard var candidate = snapshot else { throw HanlinHostError.invalidRecord }
+        if let inputs {
+            guard !isRunning, [.paused, .awaitingInput].contains(candidate.state),
+                  case .object(let existing) = candidate.inputs, case .object(let patch) = inputs else {
+                throw HanlinHostError.invalidArguments
+            }
+            let merged = Dictionary(uniqueKeysWithValues: existing.map { ($0.key, $0.value) })
+                .merging(patch.map { ($0.key, $0.value) }, uniquingKeysWith: { _, updated in updated })
+            candidate.inputs = .object(try .init(uniqueMembers: merged.map { ($0.key, $0.value) }))
+            try HanlinHostSchemaValidation(schemaJSON: candidate.definition.inputSchema.canonicalJSONData())
+                .validate(argumentsJSON: resolved(candidate.inputs).canonicalJSONData())
+            // These argument values were frozen BEFORE host admission and have no effect
+            // receipt. An explicit input repair may reevaluate them at the next boundary.
+            for (path, checkpoint) in candidate.checkpoints where checkpoint.state == .pending && checkpoint.receipt == nil {
+                candidate.checkpoints[path]?.arguments = nil
+                candidate.checkpoints[path]?.value = nil
+            }
+        }
+        candidate.variables.merge(variables, uniquingKeysWith: { _, updated in updated })
+        // Protect the candidate before it becomes observable or durable.
+        if let valueProtection { candidate = try valueProtection.protectSnapshot(candidate) }
+        snapshot = candidate
         try await persist()
     }
     /// Host reconciliation is required; callers cannot supply a claimed success as a checkpoint.
@@ -411,6 +432,7 @@ public final class HanlinAgentWorkflowCoordinator {
         var changes: [HanlinWorkflowJournalEvent] = []
         if lastSnapshot?.state != run.state { changes.append(.state(run.state)) }
         if lastSnapshot?.variables != run.variables { changes.append(.variables(run.variables)) }
+        if lastSnapshot?.inputs != run.inputs { changes.append(.inputs(run.inputs)) }
         for key in run.checkpoints.keys.sorted() {
             if let checkpoint = run.checkpoints[key], checkpoint != lastSnapshot?.checkpoints[key] {
                 changes.append(.checkpoint(checkpoint))
