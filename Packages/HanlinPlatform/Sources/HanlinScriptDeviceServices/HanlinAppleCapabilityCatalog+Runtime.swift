@@ -88,6 +88,13 @@ extension HanlinAppleCapabilityCatalog {
                 entry.runtimeAvailability = "unsupported"
                 notes.append("This shared MapKit service implementation currently targets iOS.")
                 #endif
+            case "vision":
+                #if canImport(Vision)
+                entry.runtimeAvailability = ["vision.supported_languages", "vision.supported_symbologies"].contains(entry.operationID) ? "available" : "unknown"
+                notes.append("Vision analysis requires a valid authorized image and a supported native request/model. Discovery does not execute an image-analysis model.")
+                #else
+                entry.runtimeAvailability = "unsupported"
+                #endif
             case "weather":
                 #if os(iOS)
                 entry.runtimeAvailability = "unknown"

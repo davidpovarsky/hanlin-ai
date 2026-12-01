@@ -1,0 +1,462 @@
+import Foundation
+#if canImport(Vision) && canImport(ImageIO) && canImport(CoreImage)
+@preconcurrency import Vision
+import ImageIO
+import CoreImage
+import CoreGraphics
+import CoreVideo
+
+/// Native Vision requests run off the main actor. Every call owns its request
+/// and cancellation state; consumers do not share mutable Vision observations.
+public struct HanlinAppleVisionService: Sendable {
+    private static let queue = DispatchQueue(label: "Hanlin.Apple.Vision", qos: .userInitiated, attributes: .concurrent)
+
+    public init() {}
+
+    public func execute(_ request: HanlinVisionOperationRequest, input: HanlinAppleVisionInput? = nil,
+                        comparisonInput: HanlinAppleVisionInput? = nil) async throws -> HanlinVisionOperationResult {
+        try Task.checkCancellation()
+        try request.validate(externalImageProvided: input != nil, externalComparisonProvided: comparisonInput != nil)
+        let cancellation = HanlinAppleVisionCancellation()
+        return try await withTaskCancellationHandler {
+            try await withCheckedThrowingContinuation { continuation in
+                Self.queue.async {
+                    do {
+                        let result = try autoreleasepool {
+                            try cancellation.check()
+                            return try Self.perform(request, input: input, comparisonInput: comparisonInput,
+                                                    cancellation: cancellation)
+                        }
+                        try cancellation.check()
+                        continuation.resume(returning: result)
+                    } catch { continuation.resume(throwing: cancellation.failure(error)) }
+                }
+            }
+        } onCancel: { cancellation.cancel() }
+    }
+
+    private static func perform(_ options: HanlinVisionOperationRequest, input: HanlinAppleVisionInput?,
+                                comparisonInput: HanlinAppleVisionInput?,
+                                cancellation: HanlinAppleVisionCancellation) throws -> HanlinVisionOperationResult {
+        var result = HanlinVisionOperationResult(operation: options.operation)
+        if options.operation == .supportedLanguages {
+            let request = VNRecognizeTextRequest()
+            try configure(request, options: options)
+            request.recognitionLevel = options.recognitionLevel == .fast ? .fast : .accurate
+            result.requestRevision = request.revision
+            result.supportedLanguages = try request.supportedRecognitionLanguages()
+            return result
+        }
+        if options.operation == .supportedSymbologies {
+            let request = VNDetectBarcodesRequest()
+            try configure(request, options: options)
+            result.requestRevision = request.revision
+            result.supportedSymbologies = try request.supportedSymbologies().map(\.rawValue)
+            return result
+        }
+        let prepared = try prepare(input: input, base64: options.imageBase64, orientation: options.orientation,
+                                   maximumDimension: options.maximumImageDimension, cancellation: cancellation)
+        result.image = prepared.info
+        let handler = prepared.handler
+        func run(_ request: VNImageBasedRequest) throws {
+            try configure(request, options: options)
+            result.requestRevision = request.revision
+            try cancellation.bind(request)
+            try handler.perform([request])
+            try cancellation.check()
+        }
+        switch options.operation {
+        case .recognizeText:
+            let request = VNRecognizeTextRequest()
+            try configure(request, options: options)
+            request.recognitionLevel = options.recognitionLevel == .fast ? .fast : .accurate
+            let supported = try request.supportedRecognitionLanguages()
+            if let languages = options.recognitionLanguages {
+                request.recognitionLanguages = try resolveLanguages(languages, supported: supported)
+            }
+            if let value = options.automaticallyDetectsLanguage { request.automaticallyDetectsLanguage = value }
+            if let value = options.usesLanguageCorrection { request.usesLanguageCorrection = value }
+            if let value = options.customWords { request.customWords = value }
+            if let value = options.minimumTextHeight { request.minimumTextHeight = Float(value) }
+            try run(request)
+            result.effectiveLanguages = request.recognitionLanguages
+            result.observations = (request.results ?? []).compactMap { value in
+                let candidates = value.topCandidates(options.topCandidates ?? 1)
+                guard let first = candidates.first else { return nil }
+                var row = rectangle(value, kind: "text", confidence: Double(first.confidence))
+                row.text = candidates.first?.string
+                row.textCandidates = candidates.map { .init(text: $0.string, confidence: Double($0.confidence)) }
+                return row
+            }
+        case .barcodes:
+            let request = VNDetectBarcodesRequest()
+            try configure(request, options: options)
+            if let names = options.symbologies {
+                let supported = try request.supportedSymbologies()
+                request.symbologies = try names.map { name in
+                    guard let value = supported.first(where: { $0.rawValue == name }) else {
+                        throw HanlinAppleDeviceServiceError.invalidRequest("unsupported_vision_barcode_symbology:\(name)")
+                    }
+                    return value
+                }
+            }
+            if let value = options.coalesceCompositeSymbologies { request.coalesceCompositeSymbologies = value }
+            try run(request)
+            result.observations = (request.results ?? []).map { value in
+                var row = rectangle(value, kind: "barcode")
+                row.symbology = value.symbology.rawValue; row.text = value.payloadStringValue
+                row.payloadBase64 = value.payloadData?.base64EncodedString()
+                row.supplementalText = value.supplementalPayloadString
+                row.supplementalPayloadBase64 = value.supplementalPayloadData?.base64EncodedString()
+                row.isGS1DataCarrier = value.isGS1DataCarrier; row.isColorInverted = value.isColorInverted
+                return row
+            }
+        case .rectangles:
+            let request = VNDetectRectanglesRequest()
+            if let value = options.minimumAspectRatio { request.minimumAspectRatio = Float(value) }
+            if let value = options.maximumAspectRatio { request.maximumAspectRatio = Float(value) }
+            if let value = options.minimumSize { request.minimumSize = Float(value) }
+            if let value = options.quadratureTolerance { request.quadratureTolerance = Float(value) }
+            request.minimumConfidence = Float(options.minimumConfidence ?? 0)
+            // Zero is the public native API's unbounded observation setting.
+            request.maximumObservations = options.maximumObservations ?? 0
+            try run(request)
+            result.observations = (request.results ?? []).map { rectangle($0, kind: "rectangle") }
+        case .classifyImage:
+            let request = VNClassifyImageRequest()
+            try run(request)
+            result.observations = (request.results ?? []).map {
+                var row = HanlinAppleVisionObservation(id: $0.uuid, kind: "classification", confidence: Double($0.confidence))
+                row.identifier = $0.identifier; return row
+            }
+        case .faces, .faceLandmarks:
+            let faces: [VNFaceObservation]
+            if options.operation == .faceLandmarks {
+                let request = VNDetectFaceLandmarksRequest()
+                try run(request); faces = request.results ?? []
+            } else {
+                let request = VNDetectFaceRectanglesRequest()
+                try run(request); faces = request.results ?? []
+            }
+            result.observations = faces.map { value in
+                var row = HanlinAppleVisionObservation(id: value.uuid, kind: "face", confidence: Double(value.confidence))
+                row.bounds = rect(value.boundingBox)
+                row.rollRadians = value.roll?.doubleValue; row.yawRadians = value.yaw?.doubleValue
+                row.pitchRadians = value.pitch?.doubleValue
+                if let landmarks = value.landmarks { row.landmarks = landmarkValues(landmarks, face: value.boundingBox) }
+                return row
+            }
+        case .humanRectangles:
+            let request = VNDetectHumanRectanglesRequest()
+            if let value = options.upperBodyOnly { request.upperBodyOnly = value }
+            try run(request)
+            result.observations = (request.results ?? []).map {
+                var row = HanlinAppleVisionObservation(id: $0.uuid, kind: "human", confidence: Double($0.confidence))
+                row.bounds = rect($0.boundingBox); row.upperBodyOnly = $0.upperBodyOnly; return row
+            }
+        case .bodyPose:
+            let request = VNDetectHumanBodyPoseRequest()
+            try run(request)
+            result.observations = try (request.results ?? []).map { value in
+                var row = HanlinAppleVisionObservation(id: value.uuid, kind: "bodyPose", confidence: Double(value.confidence))
+                row.points = pointValues(try value.recognizedPoints(.all).values)
+                return row
+            }
+        case .handPose:
+            let request = VNDetectHumanHandPoseRequest()
+            try configure(request, options: options)
+            if let count = options.maximumHandCount {
+                // SDK27 documents a real maximum of six for revision1.
+                guard request.revision != 1 || count <= 6 else {
+                    throw HanlinAppleDeviceServiceError.invalidRequest("vision_revision1_native_hand_limit_6")
+                }
+                request.maximumHandCount = count
+            }
+            try run(request)
+            result.observations = try (request.results ?? []).map { value in
+                var row = HanlinAppleVisionObservation(id: value.uuid, kind: "handPose", confidence: Double(value.confidence))
+                row.points = pointValues(try value.recognizedPoints(.all).values)
+                switch value.chirality {
+                case .left: row.chirality = "left"
+                case .right: row.chirality = "right"
+                case .unknown: row.chirality = "unknown"
+                @unknown default: row.chirality = "unknown"
+                }
+                return row
+            }
+        case .attentionSaliency, .objectSaliency:
+            let observations: [VNSaliencyImageObservation]
+            if options.operation == .attentionSaliency {
+                let request = VNGenerateAttentionBasedSaliencyImageRequest()
+                try run(request); observations = request.results ?? []
+            } else {
+                let request = VNGenerateObjectnessBasedSaliencyImageRequest()
+                try run(request); observations = request.results ?? []
+            }
+            for observation in observations {
+                result.observations += (observation.salientObjects ?? []).map { rectangle($0, kind: "salientObject") }
+                if options.includeOutputImage == true {
+                    result.outputImages.append(try imageResult(observation.pixelBuffer, kind: "saliency"))
+                }
+            }
+        case .foregroundMask, .removeBackground:
+            let request = VNGenerateForegroundInstanceMaskRequest()
+            try run(request)
+            guard let observation = request.results?.first else {
+                result.instanceIDs = []; return result
+            }
+            let available = observation.allInstances
+            let selected = options.instanceIDs.flatMap { $0.isEmpty ? nil : IndexSet($0) } ?? available
+            guard selected.isSubset(of: available) else {
+                throw HanlinAppleDeviceServiceError.invalidRequest("vision_foreground_instance_not_present")
+            }
+            result.instanceIDs = Array(available)
+            guard !selected.isEmpty else { return result }
+            let buffer: CVPixelBuffer
+            if options.operation == .removeBackground {
+                buffer = try observation.generateMaskedImage(ofInstances: selected, from: handler,
+                    croppedToInstancesExtent: options.cropToInstances ?? false)
+            } else {
+                buffer = try observation.generateScaledMaskForImage(forInstances: selected, from: handler)
+            }
+            try cancellation.check()
+            result.outputImages = [try imageResult(buffer, kind: options.operation == .removeBackground ? "foreground" : "mask")]
+        case .personSegmentation:
+            let request = VNGeneratePersonSegmentationRequest()
+            switch options.quality ?? .accurate {
+            case .accurate: request.qualityLevel = .accurate
+            case .balanced: request.qualityLevel = .balanced
+            case .fast: request.qualityLevel = .fast
+            }
+            request.outputPixelFormat = kCVPixelFormatType_OneComponent8
+            try run(request)
+            result.outputImages = try (request.results ?? []).map { try imageResult($0.pixelBuffer, kind: "personMask") }
+        case .featurePrint, .compareImages:
+            let request = VNGenerateImageFeaturePrintRequest()
+            request.imageCropAndScaleOption = cropOption(options.cropAndScale)
+            try run(request)
+            guard let first = request.results?.first else {
+                throw HanlinAppleDeviceServiceError.invalidRequest("vision_feature_print_unavailable")
+            }
+            if options.operation == .featurePrint {
+                let type: String
+                switch first.elementType {
+                case .float: type = "float32"
+                case .double: type = "float64"
+                case .unknown: type = "unknown"
+                @unknown default: type = "unknown"
+                }
+                result.featurePrint = .init(revision: request.revision, elementType: type,
+                    elementCount: first.elementCount, dataBase64: first.data.base64EncodedString())
+            } else {
+                let other = try prepare(input: comparisonInput, base64: options.comparisonImageBase64,
+                    orientation: options.comparisonOrientation, maximumDimension: options.maximumImageDimension,
+                    cancellation: cancellation)
+                let comparison = VNGenerateImageFeaturePrintRequest()
+                try configure(comparison, options: options)
+                comparison.revision = request.revision
+                comparison.imageCropAndScaleOption = request.imageCropAndScaleOption
+                try cancellation.bind(comparison)
+                try other.handler.perform([comparison])
+                try cancellation.check()
+                guard let second = comparison.results?.first else {
+                    throw HanlinAppleDeviceServiceError.invalidRequest("vision_comparison_feature_print_unavailable")
+                }
+                var distance: Float = 0
+                try first.computeDistance(&distance, to: second)
+                result.distance = Double(distance)
+            }
+        case .supportedLanguages, .supportedSymbologies:
+            preconditionFailure("Metadata operations return before image preparation")
+        }
+        try cancellation.check()
+        let filtered = result.observations.filter { $0.confidence >= (options.minimumConfidence ?? 0) }
+        result.totalObservations = filtered.count
+        result.observations = options.limit.map { Array(filtered.prefix($0)) } ?? filtered
+        result.truncated = result.observations.count < filtered.count
+        if options.operation == .recognizeText { result.text = result.observations.compactMap(\.text).joined(separator: "\n") }
+        return result
+    }
+
+    private static func configure(_ request: VNImageBasedRequest, options: HanlinVisionOperationRequest) throws {
+        if let revision = options.revision {
+            guard type(of: request).supportedRevisions.contains(revision) else {
+                throw HanlinAppleDeviceServiceError.invalidRequest("unsupported_vision_request_revision")
+            }
+            if request.revision != revision { request.revision = revision }
+        }
+        if let region = options.region {
+            request.regionOfInterest = CGRect(x: region.x, y: 1 - region.y - region.height,
+                                               width: region.width, height: region.height)
+        }
+    }
+
+    static func resolveLanguages(_ requested: [String], supported: [String]) throws -> [String] {
+        var resolved: [String] = []
+        for language in requested {
+            let value = supported.first(where: { $0.caseInsensitiveCompare(language) == .orderedSame }) ??
+                (!language.contains("-") && !language.contains("_") ?
+                    supported.first(where: { Locale(identifier: $0).language.languageCode?.identifier == language.lowercased() }) : nil)
+            guard let value else { throw HanlinAppleDeviceServiceError.invalidRequest("unsupported_vision_language:\(language)") }
+            if !resolved.contains(value) { resolved.append(value) }
+        }
+        return resolved
+    }
+
+    private struct Prepared {
+        let handler: VNImageRequestHandler
+        let info: HanlinAppleVisionImageInfo
+    }
+
+    private static func prepare(input: HanlinAppleVisionInput?, base64: String?, orientation: Int?,
+                                maximumDimension: Int?, cancellation: HanlinAppleVisionCancellation) throws -> Prepared {
+        try cancellation.check()
+        let data: Data
+        switch input {
+        case .data(let bytes): data = bytes
+        case .fileURL(let url):
+            guard url.isFileURL else { throw HanlinAppleDeviceServiceError.invalidRequest("vision_requires_authorized_file_url") }
+            let scoped = url.startAccessingSecurityScopedResource()
+            defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+            var coordinationError: NSError?
+            var snapshot: Result<Data, Error>?
+            NSFileCoordinator(filePresenter: nil).coordinate(readingItemAt: url, options: .withoutChanges, error: &coordinationError) { resolvedURL in
+                snapshot = Result { try Data(contentsOf: resolvedURL, options: .uncached) }
+            }
+            if let coordinationError { throw coordinationError }
+            guard let snapshot else { throw HanlinAppleDeviceServiceError.invalidRequest("vision_file_snapshot_unavailable") }
+            data = try snapshot.get()
+        case nil:
+            guard let base64, let decoded = Data(base64Encoded: base64), !decoded.isEmpty else {
+                throw HanlinAppleDeviceServiceError.invalidRequest("invalid_vision_image_base64")
+            }
+            data = decoded
+        }
+        try cancellation.check()
+        guard !data.isEmpty, let source = CGImageSourceCreateWithData(data as CFData, nil),
+              let properties = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
+              let width = (properties[kCGImagePropertyPixelWidth] as? NSNumber)?.intValue,
+              let height = (properties[kCGImagePropertyPixelHeight] as? NSNumber)?.intValue,
+              width > 0, height > 0 else {
+            throw HanlinAppleDeviceServiceError.invalidRequest("invalid_or_unsupported_vision_image")
+        }
+        let orientationNumber = orientation ?? (properties[kCGImagePropertyOrientation] as? NSNumber)?.intValue ?? 1
+        guard (1...8).contains(orientationNumber),
+              let orientation = CGImagePropertyOrientation(rawValue: UInt32(orientationNumber)) else {
+            throw HanlinAppleDeviceServiceError.invalidRequest("invalid_image_orientation_metadata")
+        }
+        let handler: VNImageRequestHandler
+        var processedWidth = width; var processedHeight = height
+        if let maximumDimension {
+            let options: [CFString: Any] = [
+                kCGImageSourceCreateThumbnailFromImageAlways: true,
+                kCGImageSourceCreateThumbnailWithTransform: false,
+                kCGImageSourceThumbnailMaxPixelSize: maximumDimension,
+                kCGImageSourceShouldCacheImmediately: true
+            ]
+            guard let image = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary) else {
+                throw HanlinAppleDeviceServiceError.invalidRequest("vision_image_downsampling_failed")
+            }
+            processedWidth = image.width; processedHeight = image.height
+            handler = VNImageRequestHandler(cgImage: image, orientation: orientation, options: [:])
+        } else {
+            handler = VNImageRequestHandler(data: data, orientation: orientation, options: [:])
+        }
+        let rotated = [5, 6, 7, 8].contains(orientationNumber)
+        return .init(handler: handler, info: .init(
+            pixelWidth: rotated ? processedHeight : processedWidth,
+            pixelHeight: rotated ? processedWidth : processedHeight,
+            orientation: orientationNumber, originalPixelWidth: width, originalPixelHeight: height,
+            wasDownsampled: processedWidth < width || processedHeight < height))
+    }
+
+    static func rect(_ value: CGRect) -> HanlinAppleVisionRect {
+        .init(x: value.minX, y: 1 - value.maxY, width: value.width, height: value.height)
+    }
+
+    static func point(_ value: CGPoint) -> HanlinAppleVisionPoint {
+        .init(x: value.x, y: 1 - value.y)
+    }
+
+    private static func rectangle(_ value: VNRectangleObservation, kind: String, confidence: Double? = nil) -> HanlinAppleVisionObservation {
+        var row = HanlinAppleVisionObservation(id: value.uuid, kind: kind, confidence: confidence ?? Double(value.confidence))
+        row.bounds = rect(value.boundingBox)
+        row.corners = ["topLeft": point(value.topLeft), "topRight": point(value.topRight),
+                       "bottomLeft": point(value.bottomLeft), "bottomRight": point(value.bottomRight)]
+        return row
+    }
+
+    private static func pointValues<S: Sequence>(_ values: S) -> [String: HanlinAppleVisionPoint] where S.Element == VNRecognizedPoint {
+        Dictionary(uniqueKeysWithValues: values.map { value in
+            (value.identifier.rawValue, HanlinAppleVisionPoint(x: value.x, y: 1 - value.y, confidence: Double(value.confidence)))
+        })
+    }
+
+    private static func landmarkValues(_ value: VNFaceLandmarks2D, face: CGRect) -> [String: [HanlinAppleVisionPoint]] {
+        let regions: [(String, VNFaceLandmarkRegion2D?)] = [
+            ("allPoints", value.allPoints), ("faceContour", value.faceContour), ("leftEye", value.leftEye),
+            ("rightEye", value.rightEye), ("leftEyebrow", value.leftEyebrow), ("rightEyebrow", value.rightEyebrow),
+            ("nose", value.nose), ("noseCrest", value.noseCrest), ("medianLine", value.medianLine),
+            ("outerLips", value.outerLips), ("innerLips", value.innerLips), ("leftPupil", value.leftPupil),
+            ("rightPupil", value.rightPupil)
+        ]
+        var result: [String: [HanlinAppleVisionPoint]] = [:]
+        for (name, region) in regions {
+            guard let region else { continue }
+            result[name] = region.normalizedPoints.map {
+                .init(x: face.minX + $0.x * face.width, y: 1 - (face.minY + $0.y * face.height))
+            }
+        }
+        return result
+    }
+
+    private static func cropOption(_ value: HanlinAppleVisionCropAndScale?) -> VNImageCropAndScaleOption {
+        switch value ?? .scaleFill {
+        case .centerCrop: .centerCrop
+        case .scaleFit: .scaleFit
+        case .scaleFill: .scaleFill
+        }
+    }
+
+    private static func imageResult(_ buffer: CVPixelBuffer, kind: String) throws -> HanlinAppleVisionImageResult {
+        let image = CIImage(cvPixelBuffer: buffer)
+        guard let data = CIContext().pngRepresentation(of: image, format: .RGBA8,
+                colorSpace: CGColorSpaceCreateDeviceRGB()) else {
+            throw HanlinAppleDeviceServiceError.invalidRequest("vision_output_image_encoding_failed")
+        }
+        return .init(kind: kind, mimeType: "image/png", pixelWidth: CVPixelBufferGetWidth(buffer),
+                     pixelHeight: CVPixelBufferGetHeight(buffer), dataBase64: data.base64EncodedString())
+    }
+}
+
+/// The only cross-thread native operation is the public VNRequest.cancel().
+/// Request ownership/installation is synchronized; observations remain worker-local.
+final class HanlinAppleVisionCancellation: @unchecked Sendable {
+    private let lock = NSLock()
+    private var cancelled = false
+    private var active: VNRequest?
+
+    func bind(_ request: VNRequest) throws {
+        lock.lock()
+        let isCancelled = cancelled
+        if !isCancelled { active = request }
+        lock.unlock()
+        if isCancelled { request.cancel(); throw CancellationError() }
+    }
+
+    func check() throws {
+        lock.lock(); let isCancelled = cancelled; lock.unlock()
+        if isCancelled { throw CancellationError() }
+    }
+
+    func failure(_ error: Error) -> Error {
+        lock.lock(); let isCancelled = cancelled; lock.unlock()
+        return isCancelled ? CancellationError() : error
+    }
+
+    func cancel() {
+        lock.lock(); cancelled = true; let request = active; lock.unlock()
+        request?.cancel()
+    }
+}
+#endif

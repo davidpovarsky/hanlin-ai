@@ -1,8 +1,6 @@
 import Foundation
+import HanlinScriptDeviceServices
 import TorahLibraryKit
-#if canImport(Vision)
-import Vision
-#endif
 #if canImport(UIKit)
 import UIKit
 #endif
@@ -34,68 +32,25 @@ public enum TorahOCRService {
         imageData: Data,
         region: (x: Double, y: Double, width: Double, height: Double)? = nil
     ) async throws -> (rawText: String, lines: [(text: String, box: (x: Double, y: Double, width: Double, height: Double), confidence: Double)]) {
-        #if canImport(Vision) && canImport(UIKit)
-        guard let uiImage = UIImage(data: imageData), let cgImage = uiImage.cgImage else {
-            throw ITorahSharedStorageError.directoryNotFound("Invalid image data")
+        #if canImport(Vision) && canImport(ImageIO) && canImport(CoreImage)
+        var request = HanlinVisionOperationRequest(operation: .recognizeText)
+        request.recognitionLevel = .accurate
+        request.recognitionLanguages = ["he-IL", "he", "en-US"]
+        request.usesLanguageCorrection = false // Preserve rabbinic abbreviations.
+        if let r = region {
+            // Preserve the existing caller's top-left clipping convention.
+            let x = max(0.0, min(1.0, r.x))
+            let y = max(0.0, min(1.0, r.y))
+            let width = max(0.0, min(1.0 - x, r.width))
+            let height = max(0.0, min(1.0 - y, r.height))
+            request.region = .init(x: x, y: y, width: width, height: height)
         }
-
-        return try await withCheckedThrowingContinuation { continuation in
-            let request = VNRecognizeTextRequest { request, error in
-                if let error = error {
-                    continuation.resume(throwing: error)
-                    return
-                }
-
-                guard let observations = request.results as? [VNRecognizedTextObservation] else {
-                    continuation.resume(returning: ("", []))
-                    return
-                }
-
-                var lines: [(text: String, box: (x: Double, y: Double, width: Double, height: Double), confidence: Double)] = []
-                var fullText: [String] = []
-
-                for obs in observations {
-                    guard let topCandidate = obs.topCandidates(1).first else { continue }
-                    // Convert bounding box from Vision coordinates (origin bottom-left) to top-left coordinates
-                    let box = (
-                        x: Double(obs.boundingBox.origin.x),
-                        y: Double(1.0 - (obs.boundingBox.origin.y + obs.boundingBox.size.height)),
-                        width: Double(obs.boundingBox.size.width),
-                        height: Double(obs.boundingBox.size.height)
-                    )
-                    lines.append((
-                        text: topCandidate.string,
-                        box: box,
-                        confidence: Double(topCandidate.confidence)
-                    ))
-                    fullText.append(topCandidate.string)
-                }
-
-                continuation.resume(returning: (fullText.joined(separator: "\n"), lines))
-            }
-
-            request.recognitionLevel = .accurate
-            request.recognitionLanguages = ["he-IL", "he", "en-US"]
-            request.usesLanguageCorrection = false // Preserve exact rabbinic / acronym spelling
-
-            if let r = region {
-                // Coordinate transform: SwiftUI/UIKit has (0,0) at top-left, Vision has (0,0) at bottom-left
-                let clampedX = max(0.0, min(1.0, r.x))
-                let clampedW = max(0.0, min(1.0 - clampedX, r.width))
-                let clampedTopY = max(0.0, min(1.0, r.y))
-                let clampedH = max(0.0, min(1.0 - clampedTopY, r.height))
-                let visionY = max(0.0, min(1.0, 1.0 - (clampedTopY + clampedH)))
-                request.regionOfInterest = CGRect(x: clampedX, y: visionY, width: clampedW, height: clampedH)
-            }
-
-            let orientation = CGImagePropertyOrientation(uiImage.imageOrientation)
-            let handler = VNImageRequestHandler(cgImage: cgImage, orientation: orientation, options: [:])
-            do {
-                try handler.perform([request])
-            } catch {
-                continuation.resume(throwing: error)
-            }
+        let result = try await HanlinAppleVisionService().execute(request, input: .data(imageData))
+        let lines = result.observations.compactMap { observation -> (text: String, box: (x: Double, y: Double, width: Double, height: Double), confidence: Double)? in
+            guard let text = observation.text, let box = observation.bounds else { return nil }
+            return (text, (box.x, box.y, box.width, box.height), observation.confidence)
         }
+        return (result.text ?? "", lines)
         #else
         throw ITorahSharedStorageError.directoryNotFound("Apple Vision framework is unavailable in this environment")
         #endif
