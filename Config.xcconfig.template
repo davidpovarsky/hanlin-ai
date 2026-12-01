@@ -1,9 +1,11 @@
-// Configuration Template for API Keys
-// Copy this file to Config.xcconfig and fill in your actual API keys
-// This template file can be safely committed to git
+// Manual configuration template; API key slots are intentionally unconfigured.
+// For a fresh simulator checkout, generate the canonical CI configuration first:
+// python3 Scripts/CI/IntegrationValidation/run_cache_app_native.py --phase configure-simulator
+// See docs/ci/CONFIG_BOOTSTRAP.md. Preserve any existing local Config.xcconfig.
+// Keep actual authorized API credentials only in the ignored local configuration.
 
-HANLIN_API_KEY = YOUR_HANLIN_API_KEY_HERE
-HANLIN_OPEN_API_KEY = YOUR_HANLIN_OPEN_API_KEY_HERE
+HANLIN_API_KEY =
+HANLIN_OPEN_API_KEY =
 FRAMEWORK_SEARCH_PATHS = "$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks" "$(SRCROOT)/Artifacts/ModularFrameworks" $(inherited)
 HEADER_SEARCH_PATHS = "$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders" "$(SRCROOT)/Artifacts/ReactModularHeaders" $(inherited) "$(BUILT_PRODUCTS_DIR)/React.framework/Headers" "$(BUILT_PRODUCTS_DIR)/ExpoModulesCore.framework/Headers" "$(BUILT_PRODUCTS_DIR)/Python.framework/Headers"
 CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES = YES
