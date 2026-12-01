@@ -44,6 +44,26 @@ import Testing
         #expect(reopened.supportsToolUse && reopened.supportsMultimodal && reopened.supportsReasoning && reopened.price == 2)
     }
 
+    @Test func committedGenerationAndEqualContentRestoreKeepDistinctLineageAfterReopen() throws {
+        let (container, row, original) = try fixture()
+        let source = HanlinAgentAuthoringSource(conversationID: UUID(), responseRowID: UUID(),
+            uiRunID: UUID(), canonicalRunID: UUID(), model: original.model)
+        try row.updateAgentVersionHistory(expectedRevision: row.agentVersionHistory().revision) { history, current in
+            history.draft = .init(baseProfileRevision: current.revision, profile: original, source: source)
+        }
+        try row.commitAgentProfileDraft(expectedHistoryRevision: row.agentVersionHistory().revision, expectedDraftRevision: 1)
+        try row.restoreAgentProfile(revision: 1)
+        try container.mainContext.save()
+        let reader = ModelContext(container)
+        let stored = try #require(reader.fetch(FetchDescriptor<AllModels>()).first { $0.id == original.id })
+        let history = try stored.agentVersionHistory()
+        #expect(try stored.agentProfileSnapshot()?.revision == 3)
+        #expect(history.snapshots.map(\.revision) == [1, 2])
+        #expect(history.draft == nil && history.metadata(for: 2)?.source == source)
+        #expect(history.metadata(for: 3)?.restoredFromRevision == 1)
+        #expect(history.metadata(for: 1)?.source == nil && history.metadata(for: 3)?.source == nil)
+    }
+
     @Test func staleContextCannotOverwriteMetadataOrClearAnotherSavedDraft() throws {
         let (container, row, original) = try fixture()
         let other = ModelContext(container); other.autosaveEnabled = false

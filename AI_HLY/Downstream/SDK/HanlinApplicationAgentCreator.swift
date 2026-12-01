@@ -137,7 +137,7 @@ public extension HanlinApplicationContext {
         let originals = try modelContainer.mainContext.fetch(FetchDescriptor<AllModels>()).filter { $0.id == proposal.profile.id }
         if originals.isEmpty {
             guard expectedHistoryRevision == nil, expectedDraftRevision == nil else { throw HanlinAgentProfileError.revisionConflict }
-            return try createAgentProfile(proposal.profile)
+            return try createAgentProfile(proposal.profile, source: source)
         }
         guard originals.count == 1, let expectedHistoryRevision else { throw HanlinAgentProfileError.revisionConflict }
         let draft = try saveAgentDraft(proposal.profile, expectedHistoryRevision: expectedHistoryRevision,

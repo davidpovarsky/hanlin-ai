@@ -133,7 +133,7 @@ public extension HanlinApplicationContext {
     /// An explicit create/save action uses the original model row and writer.
     /// Merely generating or editing a draft never calls this method.
     @discardableResult
-    func createAgentProfile(_ profile: HanlinAgentProfile) throws -> HanlinAgentProfile {
+    func createAgentProfile(_ profile: HanlinAgentProfile, source: HanlinAgentAuthoringSource? = nil) throws -> HanlinAgentProfile {
         let context = modelContainer.mainContext
         let rows = try context.fetch(FetchDescriptor<AllModels>())
         guard !rows.contains(where: { $0.id == profile.id }) else { throw HanlinAgentProfileError.identityMismatch }
@@ -146,7 +146,7 @@ public extension HanlinApplicationContext {
         let row = AllModels(id: profile.id, name: profile.model.modelID + "_agent_" + profile.id.uuidString,
             displayName: profile.name, identity: "agent", position: position,
             company: profile.model.provider, systemProvision: false)
-        try row.setAgentProfile(profile, in: context)
+        try row.setAgentProfile(profile, in: context, source: source)
         context.insert(row)
         do { try context.save() }
         catch { context.delete(row); throw error }

@@ -174,12 +174,14 @@ extension AllModels {
         return try .imported(from: Data(raw.utf8), profileID: id, currentRevision: current.revision)
     }
 
-    func setAgentProfile(_ requestedProfile: HanlinAgentProfile, in hostContext: ModelContext? = nil) throws {
-        try writeAgentProfile(requestedProfile, in: hostContext, consumingDraft: nil)
+    func setAgentProfile(_ requestedProfile: HanlinAgentProfile, in hostContext: ModelContext? = nil,
+                         source: HanlinAgentAuthoringSource? = nil) throws {
+        try writeAgentProfile(requestedProfile, in: hostContext, source: source)
     }
 
     private func writeAgentProfile(_ requestedProfile: HanlinAgentProfile, in hostContext: ModelContext?,
-                                   consumingDraft: HanlinAgentProfileDraft?) throws {
+                                   consumingDraft: HanlinAgentProfileDraft? = nil,
+                                   source: HanlinAgentAuthoringSource? = nil, restoredFromRevision: Int? = nil) throws {
         guard identity == "agent", requestedProfile.id == id else { throw HanlinAgentProfileError.identityMismatch }
         guard !isDeleted else { throw HanlinHostError.staleContext }
         if let hostContext, let modelContext, hostContext !== modelContext { throw HanlinHostError.staleContext }
@@ -205,14 +207,15 @@ extension AllModels {
             draft.profile = try HanlinWorkflowProtectedInputs.protectProfile(draft.profile, in: hostContext ?? modelContext)
             history.draft = draft
         }
-        if let current, current != profile {
+        let authoringSource = consumingDraft?.source ?? source
+        if let current, current != profile || restoredFromRevision != nil || authoringSource != nil {
             guard current.revision < Int.max else { throw HanlinAgentProfileError.invalid("Agent revision cannot be advanced.") }
             if !history.snapshots.contains(where: { $0.revision == current.revision }) {
                 history.snapshots.append(try HanlinWorkflowProtectedInputs.protectProfile(current, in: hostContext ?? modelContext))
             }
             updated.revision = current.revision + 1
         }
-        history.recordSavedVersion(updated)
+        history.recordSavedVersion(updated, source: authoringSource, restoredFromRevision: restoredFromRevision)
         try history.advanceRevision()
         try history.validate(profileID: id, currentRevision: updated.revision)
         // Encode everything before changing the original model, preserving atomic ModelContext save.
@@ -248,7 +251,7 @@ extension AllModels {
         if current.revision == revision { return }
         var historical = try agentVersionHistory().profile(revision: revision, current: current)
         historical.revision = current.revision
-        try setAgentProfile(historical)
+        try writeAgentProfile(historical, in: modelContext, restoredFromRevision: revision)
     }
 
     private struct AgentProfileWriteBaseline {

@@ -55,6 +55,25 @@ import Testing
         }
     }
 
+    @Test func generatedAndRestoredMetadataRoundTripsWithoutInventingLegacySources() throws {
+        let first = profile()
+        let source = HanlinAgentAuthoringSource(conversationID: UUID(), responseRowID: UUID(), uiRunID: UUID(),
+            canonicalRunID: nil, model: first.model)
+        var second = first; second.revision = 2
+        var history = HanlinAgentProfileHistory(snapshots: [first])
+        history.recordSavedVersion(first, source: source)
+        history.recordSavedVersion(second, restoredFromRevision: 1)
+        try history.setState(.published, for: 1, current: second)
+        let decoded = try HanlinAgentProfileHistory.imported(from: history.encoded(), profileID: first.id, currentRevision: 2)
+        #expect(decoded.metadata(for: 1)?.source == source)
+        #expect(decoded.metadata(for: 2)?.restoredFromRevision == 1 && decoded.metadata(for: 2)?.source == nil)
+        let legacy = Data(#"{"schemaVersion":1,"versions":[{"revision":1,"state":"draft","note":""}]}"#.utf8)
+        let migrated = try HanlinAgentProfileHistory.imported(from: legacy, profileID: first.id, currentRevision: 1)
+        #expect(migrated.metadata(for: 1)?.source == nil && migrated.metadata(for: 1)?.restoredFromRevision == nil)
+        history.versions = [.init(revision: 1, restoredFromRevision: 2)]
+        #expect(throws: (any Error).self) { try history.validate(profileID: first.id, currentRevision: 2) }
+    }
+
     @Test func exactDiffPreservesTypedToolExposureAndNestedConfiguration() throws {
         let old = profile()
         var new = old; new.revision = 2; new.name = "Edited"

@@ -15,10 +15,14 @@ public struct HanlinAgentVersionMetadata: Codable, Hashable, Sendable, Identifia
     public var recordedAt: Date?
     public var stateChangedAt: Date?
     public var note: String
+    public let source: HanlinAgentAuthoringSource?
+    public let restoredFromRevision: Int?
     public init(revision: Int, state: HanlinAgentVersionState = .draft,
-                recordedAt: Date? = nil, stateChangedAt: Date? = nil, note: String = "") {
+                recordedAt: Date? = nil, stateChangedAt: Date? = nil, note: String = "",
+                source: HanlinAgentAuthoringSource? = nil, restoredFromRevision: Int? = nil) {
         self.revision = revision; self.state = state; self.recordedAt = recordedAt
         self.stateChangedAt = stateChangedAt; self.note = note
+        self.source = source; self.restoredFromRevision = restoredFromRevision
     }
 }
 
@@ -93,6 +97,12 @@ public struct HanlinAgentProfileHistory: Codable, Hashable, Sendable {
         guard versions.allSatisfy({ available.contains($0.revision) }) else {
             throw HanlinAgentProfileError.invalid("Version metadata references an unavailable original snapshot.")
         }
+        for version in versions {
+            if let origin = version.restoredFromRevision,
+               origin >= version.revision || !available.contains(origin) {
+                throw HanlinAgentProfileError.invalid("The restored version references an unavailable earlier revision.")
+            }
+        }
         if let draft {
             guard draft.revision > 0, draft.baseProfileRevision > 0,
                   available.contains(draft.baseProfileRevision), draft.profile.id == profileID,
@@ -133,9 +143,11 @@ public struct HanlinAgentProfileHistory: Codable, Hashable, Sendable {
         }
     }
 
-    public mutating func recordSavedVersion(_ profile: HanlinAgentProfile, at date: Date = Date()) {
+    public mutating func recordSavedVersion(_ profile: HanlinAgentProfile, source: HanlinAgentAuthoringSource? = nil,
+                                            restoredFromRevision: Int? = nil, at date: Date = Date()) {
         guard !versions.contains(where: { $0.revision == profile.revision }) else { return }
-        versions.append(.init(revision: profile.revision, state: .draft, recordedAt: date, stateChangedAt: date))
+        versions.append(.init(revision: profile.revision, state: .draft, recordedAt: date, stateChangedAt: date,
+            source: source, restoredFromRevision: restoredFromRevision))
     }
 
     public mutating func advanceRevision() throws {
