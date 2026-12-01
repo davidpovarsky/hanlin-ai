@@ -52,6 +52,8 @@ FAILED_HOST_REFRESH = "48a0f040c6fa9c63c6c81946dee8586da55b3339"
 FAILED_HOST_REFRESH_TREE = "61b2df3697b4445570d6b6a6b5222be0d71e257f"
 COMPLETED_HOST_SOURCE = "441b0cb4ca01e4bbd4db477cb5ca9e68a514f868"
 COMPLETED_HOST_TREE = "07ef07fb106c7f17ecdccf4c70ba9c7dcc8c4c51"
+REUSED_HOST_SOURCE = "56f06088a05dae88bc1a4dbc9fb691cde267cf51"
+REUSED_HOST_TREE = "63cdd8caa05a82425e4f3088986a7cce04c2d5e5"
 SHARED_ASSISTANT_PATHS = {
     "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
     "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppAssistantToolRuntime.swift",
@@ -75,7 +77,7 @@ ORIGINAL = ROOT / "Scripts/ProductSplit/query_isolation_route.py"
 ORIGINAL_SHA256 = "2f0670a53e752dcc266e2b9cd961a35735f6531330a10a25eaa200ab60e11143"
 LOCK = "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
 PLATFORM_LOCK = "Packages/HanlinPlatform/Package.resolved"
-PHASE_MAX_DIRECT_CALLS = {"restore": 61, "lifetime-reuse": 7, "paired": 5}
+PHASE_MAX_DIRECT_CALLS = {"restore": 62, "lifetime-reuse": 7, "paired": 5}
 ICU_ALLOWANCE_BYTES = 2 * 1024**3
 ICU_RUN = "46130310047"
 ICU_ARTIFACT = 15267116282
@@ -249,6 +251,7 @@ def load_inputs(original):
     refresh = original.module(ROOT / PREPARATION_REUSE_HELPER, "current_host_refresh_policy")
     refresh.host_refresh_policy(value)
     refresh.completed_host_policy(value)
+    refresh.inventory_order_policy(value)
     return value
 
 
@@ -327,11 +330,15 @@ def fixed_sources(original, value, owner, label, prepared_outputs=None, resolved
 
 
 def head_scope(original, value, owner):
-    identities = owner.run(['git', 'rev-parse', 'HEAD', 'HEAD^{tree}', 'HEAD^1', 'HEAD^1^{tree}', 'HEAD^1^1', 'HEAD^1^1^{tree}', 'HEAD^1^1^1', 'HEAD^1^1^1^{tree}', 'HEAD^1^1^1^1', 'HEAD^1^1^1^1^{tree}', 'HEAD^1^1^1^1^1', 'HEAD^1^1^1^1^1^{tree}', 'HEAD^1^1^1^1^1^1', 'HEAD^1^1^1^1^1^1^{tree}', 'HEAD^1^1^1^1^1^1^1', 'HEAD^1^1^1^1^1^1^1^{tree}', 'HEAD^1^1^1^1^1^1^1^1', 'HEAD^1^1^1^1^1^1^1^1^{tree}', 'HEAD^1^1^1^1^1^1^1^1^1', 'HEAD^1^1^1^1^1^1^1^1^1^{tree}', 'HEAD^1^1^1^1^1^1^1^1^1^1', 'HEAD^1^1^1^1^1^1^1^1^1^1^{tree}', 'HEAD^1^1^1^1^1^1^1^1^1^1^1', 'HEAD^1^1^1^1^1^1^1^1^1^1^1^{tree}', 'HEAD^1^1^1^1^1^1^1^1^1^1^1^1', 'HEAD^1^1^1^1^1^1^1^1^1^1^1^1^{tree}', 'HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1', 'HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^{tree}', 'HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1', 'HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1^{tree}', 'HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1^1', 'HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1^1^{tree}', 'HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1^2', 'HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1^2^{tree}', 'HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1^1^1', 'HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1^1^1^{tree}', 'HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1^1^1^1', 'HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1^1^1^2'],
+    identities = owner.run(['git', 'rev-parse', 'HEAD', 'HEAD^{tree}', 'HEAD^1', 'HEAD^1^{tree}', 'HEAD^1^1', 'HEAD^1^1^{tree}', 'HEAD^1^1^1', 'HEAD^1^1^1^{tree}', 'HEAD^1^1^1^1', 'HEAD^1^1^1^1^{tree}', 'HEAD^1^1^1^1^1', 'HEAD^1^1^1^1^1^{tree}', 'HEAD^1^1^1^1^1^1', 'HEAD^1^1^1^1^1^1^{tree}', 'HEAD^1^1^1^1^1^1^1', 'HEAD^1^1^1^1^1^1^1^{tree}', 'HEAD^1^1^1^1^1^1^1^1', 'HEAD^1^1^1^1^1^1^1^1^{tree}', 'HEAD^1^1^1^1^1^1^1^1^1', 'HEAD^1^1^1^1^1^1^1^1^1^{tree}', 'HEAD^1^1^1^1^1^1^1^1^1^1', 'HEAD^1^1^1^1^1^1^1^1^1^1^{tree}', 'HEAD^1^1^1^1^1^1^1^1^1^1^1', 'HEAD^1^1^1^1^1^1^1^1^1^1^1^{tree}', 'HEAD^1^1^1^1^1^1^1^1^1^1^1^1', 'HEAD^1^1^1^1^1^1^1^1^1^1^1^1^{tree}', 'HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1', 'HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^{tree}', 'HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1', 'HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1^{tree}', 'HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1^1', 'HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1^1^{tree}', 'HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1^1^1', 'HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1^1^1^{tree}', 'HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1^1^2', 'HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1^1^2^{tree}', 'HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1^1^1^1', 'HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1^1^1^1^{tree}', 'HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1^1^1^1^1', 'HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1^1^1^1^1^2'],
                            "composition-source-identities", 30).read_text().splitlines()
-    require(len(identities) == 38, "The current completed-Host child and all eighteen exact ancestor generations are required")
+    require(len(identities) == 40, "The exact custody-order child and all nineteen original ancestor generations are required")
+    inventory_head, identities = identities[:2], identities[2:]
+    require(inventory_head[0] == os.environ["GITHUB_SHA"]
+            and identities[:2] == [REUSED_HOST_SOURCE, REUSED_HOST_TREE],
+            "Canonical custody ordering must be the exact direct child of56f")
     reuse_head, identities = identities[:2], identities[2:]
-    require(reuse_head[0] == os.environ["GITHUB_SHA"]
+    require(reuse_head[0] == REUSED_HOST_SOURCE
             and identities[:2] == [COMPLETED_HOST_SOURCE, COMPLETED_HOST_TREE],
             "Current Host reuse must be the exact direct child of441")
     refresh_head, identities = identities[:2], identities[2:]
@@ -359,7 +366,7 @@ def head_scope(original, value, owner):
             and identities[22:24] == [value["shippingCommit"], value["shippingTree"]]
             and identities[24:] == [BASE, SDK],
             "Exact aa992/63bc/b77/5fa/e77/956/2ae and every original route/source generation required")
-    raw = owner.run(["git", "diff", "--no-renames", "--name-status", identities[16], reuse_head[0]],
+    raw = owner.run(["git", "diff", "--no-renames", "--name-status", identities[16], inventory_head[0]],
                     "composition-exact-delta", 30).read_text().splitlines()
     expected = {row["status"] + "\t" + row["path"] for row in value["changedPaths"]}
     require(len(raw) == len(expected) == len(value["changedPaths"]) and set(raw) == expected
@@ -428,6 +435,15 @@ def head_scope(original, value, owner):
         "M\tScripts/ProductSplit/sdk_mini_composition_inputs.json",
         "M\tScripts/Runtime/current_preparation_reuse.py"},
         "Only the exact four control files may change in the direct441 Host reuse")
+    inventory_child = owner.run(["git", "diff", "--no-renames", "--name-status",
+                                 REUSED_HOST_SOURCE, inventory_head[0]],
+                                "composition-exact-inventory-order-child", 30).read_text().splitlines()
+    require(len(inventory_child) == 4 and set(inventory_child) == {
+        "M\t.github/workflows/validate-app-split.yml",
+        "M\tScripts/ProductSplit/sdk_mini_composition.py",
+        "M\tScripts/ProductSplit/sdk_mini_composition_inputs.json",
+        "M\tScripts/Runtime/current_preparation_reuse.py"},
+        "Only the exact four control files may change in the direct56f inventory-order correction")
     require(not owner.run(["git", "status", "--porcelain", "--untracked-files=normal"],
                           "composition-initial-status", 30).read_text().strip(),
             "The composition requires a clean fresh checkout")
@@ -456,8 +472,10 @@ def head_scope(original, value, owner):
                         "parent": companion_head[0], "sharedAssistantPredecessor": failed_companion}
     completed_host = {**host_predecessor, "commit": refresh_head[0], "tree": refresh_head[1],
                       "parent": shared_head[0], "hostRefreshPredecessor": host_predecessor}
-    return {**completed_host, "commit": reuse_head[0], "tree": reuse_head[1],
-            "parent": refresh_head[0], "completedHostPredecessor": completed_host}
+    reused_host = {**completed_host, "commit": reuse_head[0], "tree": reuse_head[1],
+                   "parent": refresh_head[0], "completedHostPredecessor": completed_host}
+    return {**reused_host, "commit": inventory_head[0], "tree": inventory_head[1],
+            "parent": reuse_head[0], "inventoryOrderPredecessor": reused_host}
 
 
 def current_inputs(original, value, owner, evidence):

@@ -12302,8 +12302,8 @@
       "sha256": "78ff20e5d30d5e25cc31cb206d9fe91af8d8134a0cee6f8159ab0121976d5dae"
     },
     "Scripts/Runtime/current_preparation_reuse.py": {
-      "bytes": 127872,
-      "sha256": "569671d4863852712cbf8ad95a304d95510d105b36cf0b8557d3210c1f958033"
+      "bytes": 131343,
+      "sha256": "4025459cd9d270cff3f234e532917fe758e0b0464831661b4fff322bd60f896b"
     },
     "Scripts/Runtime/Tests/test_current_preparation_reuse.py": {
       "bytes": 4572,
@@ -13361,7 +13361,7 @@
     "originalLogCapBytes": 134217728,
     "runtimeGrant": null,
     "maximumLifetimeOwnedCommands": 7,
-    "totalDirectOwnerRunCalls": 73,
+    "totalDirectOwnerRunCalls": 74,
     "currentLifetimeResolveMaximumSeconds": 1200,
     "currentLifetimeTestMaximumSeconds": 1200,
     "maximumInputsOwnedCommands": 9,
@@ -13377,7 +13377,7 @@
     "hostReuseSDKStageBytes": 1073741824,
     "hostReusePackedArchiveBytes": 134217728,
     "hostReuseRawComparisonMaximumBytes": 67108864,
-    "maximumRestorationOwnedCommands": 61,
+    "maximumRestorationOwnedCommands": 62,
     "selectedPhases": [
       "restore",
       "lifetime-reuse",
@@ -13567,6 +13567,27 @@
         "ownedCeilingRaised": false,
         "newTestsOrNativeFrameworkBuilds": 0,
         "currentExecution": "NOT_RUN"
+      },
+      "inventoryOrderContinuation": {
+        "source": {
+          "commit": "56f06088a05dae88bc1a4dbc9fb691cde267cf51",
+          "tree": "63cdd8caa05a82425e4f3088986a7cce04c2d5e5",
+          "parent": "441b0cb4ca01e4bbd4db477cb5ca9e68a514f868"
+        },
+        "newExact56fToCurrentChildDiffCalls": 1,
+        "restorationMaximum": 62,
+        "lifetimeReuseMaximum": 7,
+        "pairedMaximum": 5,
+        "totalMaximum": 74,
+        "originalPerOwnerCap": 80,
+        "exactAncestryOperands": 40,
+        "checkoutFetchDepth": 19,
+        "equation": "61 + 1 = 62; 62 + 7 + 5 = 74",
+        "transportSeconds": 600,
+        "pairedSeconds": 9000,
+        "activeSeconds": 12480,
+        "jobMinutes": 210,
+        "currentRuntime": "NOT_RUN"
       }
     },
     "newAdmissionRegressionsCurrentExecution": false,
@@ -16841,6 +16862,50 @@
       },
       "currentAppABIOrDeviceAcceptance": "NOT_RUN",
       "automaticTestFallback": false
+    },
+    "inventoryOrderCorrection": {
+      "schema": "hanlin-host441-canonical-inventory-order-v1",
+      "status": "SOURCE_CORRECTION_NATIVE_NOT_RUN",
+      "source": {
+        "commit": "56f06088a05dae88bc1a4dbc9fb691cde267cf51",
+        "tree": "63cdd8caa05a82425e4f3088986a7cce04c2d5e5",
+        "parent": "441b0cb4ca01e4bbd4db477cb5ca9e68a514f868"
+      },
+      "allowedChangedPaths": [
+        ".github/workflows/validate-app-split.yml",
+        "Scripts/ProductSplit/sdk_mini_composition.py",
+        "Scripts/ProductSplit/sdk_mini_composition_inputs.json",
+        "Scripts/Runtime/current_preparation_reuse.py"
+      ],
+      "previousHelper": {
+        "bytes": 127872,
+        "sha256": "569671d4863852712cbf8ad95a304d95510d105b36cf0b8557d3210c1f958033"
+      },
+      "originalInventorySHA256": "4960f1d6828c2768de7e1d1b78ab4f8b57f9e4a210df5c608d733824e3e2f5c4",
+      "originalArchiveSHA256": "c3d74f42f5cd110ffb083b73b5656a8b47c36b6997c869c9eab398a784f6ce8d",
+      "originalCustody": {
+        "bytes": 260212,
+        "sha256": "f3b732d98abc710100a145b52352244ab4491a536b3e77a416aa58c871d919f5",
+        "gitBlob": "31e9b73a2c4626dfe4e365681f097e88cc99eeae"
+      },
+      "observedZIPDirectoryOrderSHA256": "b7e974fa0c2fbeda04e834f8614329976749c03a469c363135364642ddbc49fe",
+      "all449OriginalRowsEqualByPath": true,
+      "canonicalOrder": "Lexical member filename; every original byte/hash/CRC/metadata field retained",
+      "newExact56fToCurrentChildDiffCalls": 1,
+      "restorationMaximum": 62,
+      "lifetimeReuseMaximum": 7,
+      "pairedMaximum": 5,
+      "totalMaximum": 74,
+      "originalPerOwnerCap": 80,
+      "exactAncestryOperands": 40,
+      "checkoutFetchDepth": 19,
+      "equation": "61 + 1 = 62; 62 + 7 + 5 = 74",
+      "transportSeconds": 600,
+      "pairedSeconds": 9000,
+      "activeSeconds": 12480,
+      "jobMinutes": 210,
+      "newBehavioralAcceptanceReplayed": false,
+      "currentRuntime": "NOT_RUN"
     }
   },
   "companionExport": {

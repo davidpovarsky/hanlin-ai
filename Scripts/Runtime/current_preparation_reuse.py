@@ -214,6 +214,7 @@ def configuration():
         host_refresh_policy(value)
     if "completedHostReuse" in cfg:
         completed_host_policy(value)
+    inventory_order_policy(value)
     return value, cfg
 
 
@@ -607,6 +608,9 @@ def join_family_preparation_source(current, historical, value, head):
 
 def join_companion_preparation_source(current, historical, value, head):
     """Preserve failed4f and accepted003c as separate sources, not interchangeable heads."""
+    if "inventoryOrderPredecessor" in current:
+        join_inventory_order_preparation_source(current, historical, value, head)
+        return
     if "completedHostPredecessor" in current:
         join_completed_host_preparation_source(current, historical, value, head)
         return
@@ -1314,6 +1318,57 @@ def join_completed_host_preparation_source(current, historical, value, head):
         require(current[key] == previous[key], "An original source lineage field changed: " + key)
 
 
+def inventory_order_policy(value):
+    """Bind one direct56f correction without rewriting the original441 custody."""
+    selected = value["preparationEvidenceReuse"]["inventoryOrderCorrection"]
+    require(selected["schema"] == "hanlin-host441-canonical-inventory-order-v1"
+            and selected["source"] == {
+                "commit": "56f06088a05dae88bc1a4dbc9fb691cde267cf51",
+                "tree": "63cdd8caa05a82425e4f3088986a7cce04c2d5e5",
+                "parent": "441b0cb4ca01e4bbd4db477cb5ca9e68a514f868"}
+            and set(selected["allowedChangedPaths"]) == {
+                ".github/workflows/validate-app-split.yml",
+                "Scripts/ProductSplit/sdk_mini_composition.py",
+                "Scripts/ProductSplit/sdk_mini_composition_inputs.json",
+                "Scripts/Runtime/current_preparation_reuse.py"}
+            and len(selected["allowedChangedPaths"]) == 4
+            and selected["previousHelper"] == {
+                "bytes": 127872,
+                "sha256": "569671d4863852712cbf8ad95a304d95510d105b36cf0b8557d3210c1f958033"}
+            and selected["originalInventorySHA256"] ==
+                value["preparationEvidenceReuse"]["completedHostReuse"]["artifact"]["inventory"]["sha256"] ==
+                "4960f1d6828c2768de7e1d1b78ab4f8b57f9e4a210df5c608d733824e3e2f5c4"
+            and selected["originalArchiveSHA256"] ==
+                value["preparationEvidenceReuse"]["completedHostReuse"]["artifact"]["sha256"] ==
+                "c3d74f42f5cd110ffb083b73b5656a8b47c36b6997c869c9eab398a784f6ce8d"
+            and value["limits"]["maximumRestorationOwnedCommands"] == 62
+            and value["limits"]["totalDirectOwnerRunCalls"] == 74
+            and selected["originalPerOwnerCap"] == 80
+            and selected["restorationMaximum"] == 62
+            and selected["lifetimeReuseMaximum"] == 7
+            and selected["pairedMaximum"] == 5
+            and selected["exactAncestryOperands"] == 40
+            and selected["checkoutFetchDepth"] == 19,
+            "Only the exact direct56f lexical-order correction and unchanged441 pins are allowed")
+    return selected
+
+
+def join_inventory_order_preparation_source(current, historical, value, head):
+    selected = inventory_order_policy(value)
+    previous = current["inventoryOrderPredecessor"]
+    require({key: previous[key] for key in ("commit", "tree", "parent")} == selected["source"]
+            and "inventoryOrderPredecessor" not in previous,
+            "The original56f source must remain a distinct complete predecessor")
+    join_completed_host_preparation_source(previous, historical, value, previous["commit"])
+    require(set(current) == set(previous) | {"inventoryOrderPredecessor"}
+            and current["commit"] == head and current["commit"] != previous["commit"]
+            and re.fullmatch(r"[0-9a-f]{40}", current["tree"])
+            and current["parent"] == previous["commit"],
+            "Canonical custody ordering requires the explicit direct56f child")
+    for key in set(previous) - {"commit", "tree", "parent"}:
+        require(current[key] == previous[key], "An original source lineage field changed: " + key)
+
+
 def completed_host_root():
     evidence = physical(Path(os.environ["SPLIT_EVIDENCE"]))
     require(evidence == ROOT / "build/app-split-evidence", "Fixed current evidence root required")
@@ -1481,7 +1536,8 @@ def restore_completed_host_originals():
         with zipfile.ZipFile(archive_path) as archive:
             infos = archive.infolist()
             require(len(infos) == 449, "Original441 complete ZIP membership differs")
-            for item in infos:
+            # The pinned original inventory uses lexical paths, not ZIP directory order.
+            for item in sorted(infos, key=lambda entry: entry.filename):
                 current()
                 name, mode = item.filename, item.external_attr >> 16
                 path = PurePosixPath(name)
