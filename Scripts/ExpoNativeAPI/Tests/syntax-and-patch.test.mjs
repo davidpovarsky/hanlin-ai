@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { assertNativeEntrypointGuard, assertNativeEntrypointContract } from './native-entrypoint-contract.mjs';
 
 const repoRoot = resolve(import.meta.dirname, '..', '..', '..');
 
@@ -31,16 +32,7 @@ test('NativeScriptNativeApiModule.mm has valid C++ function signature for instal
     'Must not contain leftover duplicate parameter continuation before guard'
   );
 
-  // Check the body immediately after the opening brace
-  const methodStart = content.indexOf('bool NativeScriptNativeApiModule::installWorkletRuntime');
-  assert.ok(methodStart !== -1, 'installWorkletRuntime method must be found');
-  const slice = content.slice(methodStart, methodStart + 800);
-
-  assert.ok(
-    slice.includes('[HANLIN_EXPO_NATIVEAPI_DENIAL] NativeScriptNativeApiModule::installWorkletRuntime rejected'),
-    'installWorkletRuntime must begin with denial guard and return false'
-  );
-  assert.ok(slice.includes('return false;'), 'installWorkletRuntime must return false on denial');
+  assertNativeEntrypointGuard(content, 'installWorkletRuntime');
 });
 
 test('NativeScriptNativeApiModule.mm guards all 4 native entrypoints', async () => {
@@ -57,35 +49,8 @@ test('NativeScriptNativeApiModule.mm guards all 4 native entrypoints', async () 
 
   const content = await readFile(moduleMmPath, 'utf8');
 
-  const requiredGuards = [
-    {
-      name: 'install',
-      guard: '[HANLIN_EXPO_NATIVEAPI_DENIAL] NativeScriptNativeApiModule::install rejected',
-      ret: 'return false;',
-    },
-    {
-      name: 'installWorkletRuntime',
-      guard: '[HANLIN_EXPO_NATIVEAPI_DENIAL] NativeScriptNativeApiModule::installWorkletRuntime rejected',
-      ret: 'return false;',
-    },
-    {
-      name: 'NativeScriptCreateUIKitHost',
-      guard: '[HANLIN_EXPO_NATIVEAPI_DENIAL] NativeScriptCreateUIKitHost rejected',
-      ret: 'return nil;',
-    },
-    {
-      name: 'NativeScriptRunUIKitHostLifecycle',
-      guard: '[HANLIN_EXPO_NATIVEAPI_DENIAL] NativeScriptRunUIKitHostLifecycle rejected',
-      ret: 'return nil;',
-    },
-  ];
-
-  for (const item of requiredGuards) {
-    assert.ok(content.includes(item.guard), `Entrypoint ${item.name} must have log: ${item.guard}`);
-    const pos = content.indexOf(item.guard);
-    const sub = content.slice(pos, pos + 300);
-    assert.ok(sub.includes(item.ret), `Entrypoint ${item.name} must return properly on denial: ${item.ret}`);
-  }
+  const gateSource = await readFile(resolve(repoRoot, 'Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/bridge/HanlinExpoNativeAPIGate.mm'), 'utf8');
+  assertNativeEntrypointContract(content, gateSource);
 });
 
 test('prepare-ios-dependencies.mjs executes idempotently without duplicate insertions', () => {
