@@ -88,6 +88,9 @@ Before its first Git checkout, the installer enables sparse checkout for the
 canonical module manifests, project dependency metadata and shared installer
 scripts. It derives the requested product closure from those original manifests
 and only then materializes the selected target source/resource directories.
+The bootstrap also includes the original extension inventory imported by the
+project graph parser. This shared metadata is required even by source-only
+profiles; it does not materialize extension implementations or native assets.
 Unselected application resources and native blobs are never written to disk
 during this bootstrap. Remote clones use Git's blob filter; an Oracle
 `--source-cache` installation reuses the existing object store without
@@ -111,6 +114,12 @@ rerun for this changed checkout path. See
 `evidence/consumer-installation-2026-11-23/sparse-bootstrap-regression.txt` and
 `sparse-installer-regressions.txt`. These checks verify installation mechanics;
 the original host's acceptance remains separately recorded.
+
+The focused project-graph bootstrap regression imports and executes the original
+parser with its canonical extension inventory from a real sparse Git checkout.
+It catches missing transitive generator inputs that the smaller fixture generator
+alone cannot detect. The original generator and selected consumer profile still
+require their separate integration receipt.
 
 
 ## Original auxiliary surfaces and system actions
