@@ -84,7 +84,7 @@ enum HanlinAppleNativeDiagnostics {
                         : VNImageRequestHandler(data: data, orientation: .up, options: [:])
                     let start = Date()
                     try handler.perform([request])
-                    print("HANLIN_VISION_PROBE \(mode) revision=\(request.revision) seconds=\(Date().timeIntervalSince(start)) count=\(request.results?.count ?? 0) payloads=\(request.results?.compactMap(\.payloadStringValue) ?? [])")
+                    print("HANLIN_VISION_PROBE \(mode) revision=\(request.revision) seconds=\(Date().timeIntervalSince(start)) resultsNil=\(request.results == nil) count=\(request.results?.count ?? 0) payloads=\(request.results?.compactMap(\.payloadStringValue) ?? [])")
                 } catch {
                     let native = error as NSError
                     print("HANLIN_VISION_PROBE \(mode) error=\(native.domain):\(native.code) description=\(native.localizedDescription) underlying=\(String(describing: native.userInfo[NSUnderlyingErrorKey]))")
