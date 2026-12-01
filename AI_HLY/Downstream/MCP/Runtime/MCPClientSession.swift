@@ -10,6 +10,17 @@ struct MCPToolCallOutput: Sendable {
 }
 
 actor MCPClientSession {
+    enum ToolListError: LocalizedError, Equatable {
+        case repeatedCursor(String)
+
+        var errorDescription: String? {
+            switch self {
+            case .repeatedCursor(let cursor):
+                return "The MCP server repeated a tools/list cursor: " + cursor
+            }
+        }
+    }
+
     nonisolated let toolListChanges: AsyncStream<Void>
 
     let server: MCPServerDescriptor
@@ -20,6 +31,7 @@ actor MCPClientSession {
     private var serverIcons: [MCP.Icon]?
     private var disconnectTask: Task<Void, Never>?
     private var toolLoadTask: Task<[MCPToolDescriptor], Error>?
+    private var toolLoadInvalidated = false
     private var disconnected = false
 
     init(server: MCPServerDescriptor, transport: EmbeddedNodeMCPTransport) {
@@ -36,18 +48,16 @@ actor MCPClientSession {
     }
 
     func connect() async throws -> [MCPToolDescriptor] {
-        await client.onNotification(ToolListChangedNotification.self) { [toolListChangeContinuation] _ in
-            toolListChangeContinuation.yield()
+        await client.onNotification(ToolListChangedNotification.self) { [weak self] _ in
+            await self?.invalidateTools()
         }
         let initialization = try await client.connect(transport: transport)
         serverIcons = initialization.serverInfo.icons.map { Array($0.prefix(8)) }
-        tools = try await loadTools()
-        return tools
+        return try await loadTools()
     }
 
     func refreshTools() async throws -> [MCPToolDescriptor] {
-        tools = try await loadTools()
-        return tools
+        return try await loadTools()
     }
 
     /// The wire SDK has its own numeric projection. Display DTO admission never
@@ -118,25 +128,67 @@ actor MCPClientSession {
             try Task.checkCancellation()
             return result
         }
-        let task = Task { try await self.performLoadTools() }
+        let task = Task { try await self.loadCurrentTools() }
         toolLoadTask = task
-        defer { toolLoadTask = nil }
         let result = try await task.value
         try Task.checkCancellation()
         return result
     }
 
+    private func invalidateTools() {
+        toolLoadInvalidated = true
+        toolListChangeContinuation.yield()
+    }
+
+    private func loadCurrentTools() async throws -> [MCPToolDescriptor] {
+        // Clear the shared task before it completes, rather than in an awaiting
+        // caller. A later notification must never join an already-stale result.
+        defer { toolLoadTask = nil }
+        while true {
+            try Task.checkCancellation()
+            toolLoadInvalidated = false
+            let result: [MCPToolDescriptor]
+            do {
+                result = try await performLoadTools()
+            } catch {
+                // Preserve the original failure. If its notification observer
+                // joined this failed read, leave one refresh event after it drains.
+                if toolLoadInvalidated { toolListChangeContinuation.yield() }
+                throw error
+            }
+            if toolLoadInvalidated { continue }
+            // Commit within this task so an older waiter cannot overwrite a newer
+            // catalog after actor reentrancy has admitted another refresh.
+            tools = result
+            return result
+        }
+    }
+
     private func performLoadTools() async throws -> [MCPToolDescriptor] {
         await transport.beginSchemaObservation()
-        var result: [Tool] = []
-        var cursor: String?
-        repeat {
-            let page = try await client.listTools(cursor: cursor)
-            result.append(contentsOf: page.tools)
-            cursor = page.nextCursor
-        } while cursor != nil
+        let result: [Tool]
+        let originalSchemas: [String: Data]
+        do {
+            var listed: [Tool] = []
+            var cursor: String?
+            var seenCursors: Set<Data> = []
+            repeat {
+                let page = try await client.listTools(cursor: cursor)
+                listed.append(contentsOf: page.tools)
+                cursor = page.nextCursor
+                if let cursor, !seenCursors.insert(Data(cursor.utf8)).inserted {
+                    throw ToolListError.repeatedCursor(cursor)
+                }
+            } while cursor != nil
+            originalSchemas = try await transport.finishSchemaObservation()
+            result = listed
+        } catch {
+            // This also clears pending request IDs after SDK/transport failures.
+            // Cleanup cannot replace the original request or schema error.
+            await transport.discardSchemaObservation()
+            throw error
+        }
 
-        let originalSchemas = try await transport.finishSchemaObservation()
         var descriptors: [MCPToolDescriptor] = []
         for tool in result {
             let exposed = MCPToolNameCodec.exposedName(

@@ -47,19 +47,22 @@ actor EmbeddedNodeMCPTransport: MCP.Transport {
     private var originalSchemas: [String: Data] = [:]
     private var schemaRequestIDs: Set<Data> = []
     private var schemaObservationError: (any Error)?
+    private var schemaObservationActive = false
 
     func beginSchemaObservation() {
+        discardSchemaObservation()
+        schemaObservationActive = true
+    }
+
+    func discardSchemaObservation() {
+        schemaObservationActive = false
         originalSchemas.removeAll()
         schemaRequestIDs.removeAll()
         schemaObservationError = nil
     }
 
     func finishSchemaObservation() throws -> [String: Data] {
-        defer {
-            originalSchemas.removeAll()
-            schemaRequestIDs.removeAll()
-            schemaObservationError = nil
-        }
+        defer { discardSchemaObservation() }
         if let schemaObservationError { throw schemaObservationError }
         return originalSchemas
     }
@@ -141,7 +144,8 @@ actor EmbeddedNodeMCPTransport: MCP.Transport {
             throw MCPError.runtimeUnavailable("The server transport is disconnected.")
         }
         guard let generation else { throw MCPError.invalidHostResponse }
-        if let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+        if schemaObservationActive,
+           let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
            object["method"] as? String == "tools/list", let id = object["id"],
            let key = try? JSONSerialization.data(withJSONObject: ["id": id], options: [.sortedKeys]) {
             schemaRequestIDs.insert(key)
@@ -188,6 +192,7 @@ actor EmbeddedNodeMCPTransport: MCP.Transport {
     }
 
     private func performDisconnect() async {
+        discardSchemaObservation()
         let task = eventTask
         eventTask = nil
         task?.cancel()

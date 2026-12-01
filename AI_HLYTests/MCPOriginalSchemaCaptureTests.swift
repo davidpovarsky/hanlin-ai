@@ -6,7 +6,7 @@ import Testing
 @MainActor
 @Suite("Original MCP schema capture", .serialized)
 struct MCPOriginalSchemaCaptureTests {
-    @Test(.timeLimit(.minutes(2)), arguments: ["single", "paged"])
+    @Test(.timeLimit(.minutes(2)), arguments: ["single", "paged", "opaque_cursors"])
     func largeAndPaginatedOriginalCatalogsKeepExactSchemas(_ scenario: String) async throws {
         let fixture = try await fixture(scenario: scenario)
         defer { try? FileManager.default.removeItem(at: fixture.package) }
@@ -70,6 +70,96 @@ struct MCPOriginalSchemaCaptureTests {
         await fixture.session.disconnect()
     }
 
+    @Test(.timeLimit(.minutes(2)))
+    func notificationDuringPaginationIsReloadedBeforePublication() async throws {
+        let fixture = try await fixture(scenario: "invalidation")
+        defer { try? FileManager.default.removeItem(at: fixture.package) }
+        do {
+            let catalog = MCPToolCatalog()
+            let original = try await fixture.session.connect()
+            try verify(original, version: 0)
+            _ = await catalog.replace(server: fixture.server, tools: original)
+            let armed = try await fixture.session.call(name: "rotate", argumentsJSON: #"{"arm":true}"#)
+            #expect(!armed.isError)
+
+            let notificationRefresh = Task {
+                for await _ in fixture.session.toolListChanges {
+                    return try await fixture.session.refreshTools()
+                }
+                throw CancellationError()
+            }
+            defer { notificationRefresh.cancel() }
+            let direct = try await fixture.session.refreshTools()
+            let notified = try await notificationRefresh.value
+            for tools in [direct, notified] {
+                try verify(tools, version: 1)
+                _ = await catalog.replace(server: fixture.server, tools: tools)
+            }
+            try verify(await fixture.session.tools, version: 1)
+            #expect(await catalog.liveDescriptor(serverID: fixture.server.id, toolName: "v0_tool_299") == nil)
+            #expect(await catalog.liveDescriptor(serverID: fixture.server.id, toolName: "v1_tool_299") != nil)
+            await fixture.session.disconnect()
+        } catch {
+            await fixture.session.disconnect()
+            throw error
+        }
+    }
+
+    @Test(.timeLimit(.minutes(2)), arguments: ["list_error", "invalidated_error"])
+    func failedPagePreservesServerErrorAndClearsObservation(_ scenario: String) async throws {
+        let fixture = try await fixture(scenario: scenario)
+        defer { try? FileManager.default.removeItem(at: fixture.package) }
+        do {
+            var changes = fixture.session.toolListChanges.makeAsyncIterator()
+            let loading = Task { try await fixture.session.connect() }
+            defer { loading.cancel() }
+            if scenario == "invalidated_error" {
+                // Consume the notification while its older list is still pending.
+                #expect(await changes.next() != nil)
+            }
+            do {
+                _ = try await loading.value
+                Issue.record("The tools/list server error was lost.")
+            } catch {
+                #expect(String(describing: error).contains("fixture-tools-list-failure"))
+            }
+            #expect(await fixture.session.tools.isEmpty)
+            if scenario == "invalidated_error" {
+                // A consumed invalidation must remain actionable after the older
+                // read fails, without replacing that read's original server error.
+                #expect(await changes.next() != nil)
+            }
+            // Read the real transport after a page succeeded and the next request
+            // failed. No schemas, pending IDs, or capture error may survive.
+            #expect(try await fixture.transport.finishSchemaObservation().isEmpty)
+            try verify(try await fixture.session.refreshTools(), version: 0)
+            await fixture.session.disconnect()
+        } catch {
+            await fixture.session.disconnect()
+            throw error
+        }
+    }
+
+    @Test(.timeLimit(.minutes(2)))
+    func repeatedCursorFailsWithoutAnArbitraryPageLimit() async throws {
+        let fixture = try await fixture(scenario: "cursor_cycle")
+        defer { try? FileManager.default.removeItem(at: fixture.package) }
+        do {
+            do {
+                _ = try await fixture.session.connect()
+                Issue.record("The repeated tools/list cursor was accepted.")
+            } catch let error as MCPClientSession.ToolListError {
+                #expect(error == .repeatedCursor("A"))
+            }
+            #expect(await fixture.session.tools.isEmpty)
+            #expect(try await fixture.transport.finishSchemaObservation().isEmpty)
+            await fixture.session.disconnect()
+        } catch {
+            await fixture.session.disconnect()
+            throw error
+        }
+    }
+
     private func verify(_ tools: [MCPToolDescriptor], version: Int) throws {
         #expect(tools.count == 301)
         #expect(Set(tools.map(\.originalName)) == Set((0..<300).map { "v\(version)_tool_\($0)" } + ["rotate"]))
@@ -86,7 +176,8 @@ struct MCPOriginalSchemaCaptureTests {
     }
 
     private func fixture(scenario: String) async throws -> (
-        package: URL, server: MCPServerDescriptor, session: MCPClientSession
+        package: URL, server: MCPServerDescriptor, session: MCPClientSession,
+        transport: EmbeddedNodeMCPTransport
     ) {
         let id = UUID()
         let package = RuntimeFileLayout.default.mcpPackages.appending(
@@ -106,7 +197,7 @@ struct MCPOriginalSchemaCaptureTests {
                 requiredMigration: false))
             let host = try await AppRuntimeCore.shared.node.ensureRunning()
             let transport = EmbeddedNodeMCPTransport(server: configuration, connection: host)
-            return (package, server, MCPClientSession(server: server, transport: transport))
+            return (package, server, MCPClientSession(server: server, transport: transport), transport)
         } catch {
             try? FileManager.default.removeItem(at: package)
             throw error
@@ -118,6 +209,10 @@ struct MCPOriginalSchemaCaptureTests {
         import {createInterface} from 'node:readline';
         const scenario = "\#(scenario)";
         let version = 0;
+        let catalogReadVersion = 0;
+        let invalidateNextList = false;
+        let listErrorSent = false;
+        let cyclePage = 0;
         const exactSchema = '{"type":"object","properties":{"n":{"const":1.234567890123456789}},"required":["n"]}';
         const description = 'x'.repeat(5000);
         function reply(request, result) {
@@ -141,17 +236,48 @@ struct MCPOriginalSchemaCaptureTests {
               reply(request, '{"tools":['+tool('same_name')+']'+next+'}');
               return;
             }
-            const tools = Array.from({length:300}, (_, index) => tool('v'+version+'_tool_'+index));
+            if (scenario === 'cursor_cycle') {
+              const next = request.params?.cursor === 'A' ? 'B' : 'A';
+              reply(request, '{"tools":['+tool('cycle_'+cyclePage++)+'],"nextCursor":'+JSON.stringify(next)+'}');
+              return;
+            }
+            if (['list_error','invalidated_error'].includes(scenario) && request.params?.cursor && !listErrorSent) {
+              listErrorSent = true;
+              if (scenario === 'invalidated_error') {
+                process.stdout.write('{"jsonrpc":"2.0","method":"notifications/tools/list_changed"}\n');
+              }
+              setTimeout(() => process.stdout.write(JSON.stringify({jsonrpc:'2.0',id:request.id,
+                error:{code:-32603,message:'fixture-tools-list-failure'}})+'\n'),10);
+              return;
+            }
+            const currentCursor = request.params?.cursor;
+            const offset = scenario === 'opaque_cursors'
+              ? currentCursor === '\u00e9' ? 150 : currentCursor === 'e\u0301' ? 300 : 0
+              : Number(currentCursor ?? 0);
+            if (offset === 0) {
+              catalogReadVersion = version;
+              if (invalidateNextList) {
+                invalidateNextList = false;
+                version += 1;
+                process.stdout.write('{"jsonrpc":"2.0","method":"notifications/tools/list_changed"}\n');
+              }
+            }
+            const tools = Array.from({length:300}, (_, index) => tool('v'+catalogReadVersion+'_tool_'+index));
             tools.push('{"name":"rotate","inputSchema":{"type":"object"}}');
-            const offset = Number(request.params?.cursor ?? 0);
             const end = scenario === 'single' ? tools.length : Math.min(offset+150,tools.length);
-            const next = end < tools.length ? ',"nextCursor":'+JSON.stringify(String(end)) : '';
+            const nextCursor = scenario === 'opaque_cursors' ? end === 150 ? '\u00e9' : 'e\u0301' : String(end);
+            const next = end < tools.length ? ',"nextCursor":'+JSON.stringify(nextCursor) : '';
             // Keep response delivery asynchronous, as it is for a real remote catalog.
             setTimeout(() => reply(request,'{"tools":['+tools.slice(offset,end).join(',')+']'+next+'}'), 10);
           } else if (request.method === 'tools/call' && request.params.name === 'rotate') {
-            version += 1;
-            reply(request, JSON.stringify({content:[{type:'text',text:'catalog rotated'}],isError:false}));
-            process.stdout.write('{"jsonrpc":"2.0","method":"notifications/tools/list_changed"}\n');
+            if (request.params.arguments?.arm === true) {
+              invalidateNextList = true;
+              reply(request, JSON.stringify({content:[{type:'text',text:'catalog invalidation armed'}],isError:false}));
+            } else {
+              version += 1;
+              reply(request, JSON.stringify({content:[{type:'text',text:'catalog rotated'}],isError:false}));
+              process.stdout.write('{"jsonrpc":"2.0","method":"notifications/tools/list_changed"}\n');
+            }
           }
         });
         """#
