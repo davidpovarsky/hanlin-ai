@@ -146,3 +146,48 @@ identity-mismatched prefixes; wildcard masking; absent iCloud association; local
 and original GitHub naming failure modes; reuse of later compatible candidates;
 one creation per role; GET readback; uncertain creation; wrong certificates; and
 existing cache ownership protections.
+
+## Bind the verified local profiles to the original Release targets
+
+Before freezing the final release source, use
+`bind_local_distribution_profiles.py` in an isolated release checkout. It reuses
+the canonical project parser and editor and changes only the existing Release
+`PROVISIONING_PROFILE_SPECIFIER` for `HanlinApp` and
+`HanlinScriptingWidgets`. Share, Translation Provider, Notification Service,
+Debug settings, capabilities, and entitlement files remain byte-for-byte
+unchanged. An unexpected existing profile or unrelated dirty source blocks the
+operation.
+
+The coordinator supplies its public `HASH_BOUND_SIGNING_READINESS_RECHECK`
+receipt. The helper requires a present distribution identity, exact current
+source entitlement hashes, uniquely verified selected names and UUIDs, unchanged
+installed profile hashes, and unexpired profiles. This binds previously observed
+facts; it does not perform a new Apple account, CMS trust, or Xcode signing check.
+
+Preview first, using the complete source SHA and the actual compatible installed
+profile names:
+
+```bash
+python3 Scripts/ProductSplit/bind_local_distribution_profiles.py \
+  --repository /path/to/isolated-release \
+  --expected-source-sha FULL_40_CHARACTER_SOURCE_SHA \
+  --readiness /path/to/signing-input-closure.json \
+  --main-profile 'Hanlin ai App Store Mac 148901 85e374570dba' \
+  --widgets-profile 'Hanlin Widget App Store Wave 2 ca631021 20261125' \
+  --evidence /path/to/new-preview-evidence
+```
+
+Review the exact `binding.patch`, then repeat with a new evidence directory and
+`--apply`. Retain the before/proposed project files and receipt, review and commit
+the two-field project change, and freeze that new commit before production UI or
+archive execution. The receipt distinguishes preview, applied fields, and an
+already-bound no-op. Repeating the binding preserves file bytes and modification
+time. The helper never installs or creates profiles, changes a keychain, signs,
+archives, or uploads. Signing admission and final embedded-profile verification
+remain mandatory release checks.
+
+Run the focused portable controls from `Scripts/ProductSplit`:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v test_local_profile_binding
+```
