@@ -29,6 +29,8 @@ public struct HanlinConversationRequest: Sendable {
     public var imageSize: String
     public var imageReversePrompt: String
     public var observation: Bool
+    /// False for actual event/background admission; no user-initiated OS continuation is requested.
+    public var userInitiated: Bool
     /// An original admitted host action. Session validation is unchanged.
     public var interaction: HanlinHostInteractionRequest?
 
@@ -63,6 +65,7 @@ public struct HanlinConversationRequest: Sendable {
         self.imageSize = imageSize
         self.imageReversePrompt = imageReversePrompt
         self.observation = observation
+        self.userInitiated = userInitiated
         self.interaction = interaction
     }
 }
@@ -88,8 +91,18 @@ public enum HanlinConversationControllerState: Equatable, Sendable {
     case failed(String)
 }
 
+/// Actual row and UI activity identifiers, persisted before any provider or tool dispatch.
+public struct HanlinConversationRunAdmission: Codable, Hashable, Sendable {
+    public let conversationID: UUID
+    public let responseRowID: UUID
+    public let uiRunID: UUID
+    public let profileID: UUID?
+}
+
 public enum HanlinConversationUpdate: Sendable {
     case state(HanlinConversationControllerState)
+    case admitted(HanlinConversationRunAdmission)
+    case workflowResult(HanlinJSONValue)
     case message(HanlinConversationMessageSnapshot)
     case agentEvent(HanlinAgentEvent)
     case approval(HanlinConversationApproval?)
@@ -118,11 +131,14 @@ public final class HanlinConversationController {
     public private(set) var pendingApproval: HanlinConversationApproval?
     public private(set) var operationalState = ""
     public private(set) var operationalDescription = ""
+    public private(set) var lastAdmission: HanlinConversationRunAdmission?
+    public private(set) var lastWorkflowResult: HanlinJSONValue?
     public var isRunning: Bool { state == .preparing || state == .streaming }
 
     @ObservationIgnored let application: HanlinApplicationContext
     @ObservationIgnored let sessionOwner = HanlinAppAgentSessionOwner()
     @ObservationIgnored private let sceneID = UUID()
+    @ObservationIgnored private let runLifecycle = AgentRunLifecycleCoordinator()
     @ObservationIgnored private let richPresentation = HanlinAppRichPresentation()
     #if HANLIN_A2UI_POC
     @ObservationIgnored let nativePresentation = HanlinA2UIAppPresentation()
@@ -161,7 +177,24 @@ public final class HanlinConversationController {
 
     /// Consume the returned stream. Cancellation of that consumer stops only
     /// this admitted run; late work cannot cancel a later send.
-    public func send(_ request: HanlinConversationRequest) throws
+    public func send(_ request: HanlinConversationRequest,
+                     onAdmission: (@MainActor (HanlinConversationRunAdmission) throws -> Void)? = nil) throws
+        -> AsyncThrowingStream<HanlinConversationUpdate, Error> {
+        try begin(request, workflow: nil, onAdmission: onAdmission)
+    }
+
+    /// Executes the original workflow Host tool using the same owner, projection and rows.
+    /// A deterministic workflow does not need a provider/model request.
+    public func sendWorkflow(_ command: HanlinAgentWorkflowCommand, profileID: UUID,
+                             userInitiated: Bool = true,
+                             onAdmission: (@MainActor (HanlinConversationRunAdmission) throws -> Void)? = nil) throws
+        -> AsyncThrowingStream<HanlinConversationUpdate, Error> {
+        try begin(.init(text: "", modelRecordID: profileID, observation: true, userInitiated: userInitiated),
+                  workflow: command, onAdmission: onAdmission)
+    }
+
+    private func begin(_ request: HanlinConversationRequest, workflow: HanlinAgentWorkflowCommand?,
+                       onAdmission: (@MainActor (HanlinConversationRunAdmission) throws -> Void)?) throws
         -> AsyncThrowingStream<HanlinConversationUpdate, Error> {
         guard !conversationWasDeleted else { throw HanlinApplicationError.conversationNotFound(conversationID) }
         guard activeToken == nil else { throw HanlinHostError.duplicateInvocation }
@@ -171,6 +204,7 @@ public final class HanlinConversationController {
         activeToken = token
         activeLease?.onRevoke { [weak self] in self?.stop(ifCurrent: token) }
         state = .preparing
+        lastAdmission = nil; lastWorkflowResult = nil
         return AsyncThrowingStream { continuation in
             self.continuation = continuation
             continuation.yield(.state(.preparing))
@@ -180,7 +214,7 @@ public final class HanlinConversationController {
                 }
             }
             activeTask = Task { [self] in
-                await perform(request, token: token, continuation: continuation)
+                await perform(request, workflow: workflow, onAdmission: onAdmission, token: token, continuation: continuation)
             }
         }
     }
@@ -256,7 +290,8 @@ public final class HanlinConversationController {
         Task { await manager?.completeAgentDiagnostics(status: "cancelled") }
     }
 
-    private func perform(_ request: HanlinConversationRequest, token: UUID,
+    private func perform(_ request: HanlinConversationRequest, workflow: HanlinAgentWorkflowCommand?,
+                         onAdmission: (@MainActor (HanlinConversationRunAdmission) throws -> Void)?, token: UUID,
                          continuation: AsyncThrowingStream<HanlinConversationUpdate, Error>.Continuation) async {
         defer {
             if activeToken == token {
@@ -332,7 +367,8 @@ public final class HanlinConversationController {
             let projection = HanlinConversationStreamProjection(record: record, context: context,
                 messages: rows, assistant: assistant, coordinator: coordinator, lease: activeLease)
             self.projection = projection
-            let manager = APIManager(context: context, agentSessionOwner: sessionOwner)
+            let manager = APIManager(context: context, agentSessionOwner: sessionOwner,
+                runLifecycle: runLifecycle, userInitiated: request.userInitiated)
             manager.presentationInstructions = richPresentation.instructions(
                 conversation: record, conversationID: conversationID)
             _ = richPresentation.state(for: assistant, conversation: record,
@@ -348,23 +384,6 @@ public final class HanlinConversationController {
             state = .streaming
             continuation.yield(.state(.streaming))
             publish(projection)
-            let stream = try await manager.sendStreamRequest(messages: input, modelName: modelName,
-                modelRecordID: model.id, groupID: groupID, runID: coordinator.runID,
-                ifSearch: model.supportsSearch && request.search,
-                ifKnowledge: model.supportsSearch && request.knowledge,
-                ifToolUse: model.supportsToolUse && (request.tools || !request.capabilityAttachments.isEmpty), assistantToolScope: toolScope,
-                ifThink: model.supportsReasoning && request.reasoning,
-                ifAudio: model.supportsVoiceGen && request.audio,
-                ifPlanning: !model.supportsReasoning && request.planning,
-                thinkingLength: request.thinkingLength, isObservation: request.observation,
-                temperature: request.temperature ?? record.temperature,
-                topP: request.topP ?? record.topP, maxTokens: request.maxTokens ?? record.maxTokens,
-                canvasData: record.canvas ?? CanvasData(),
-                selectedURLs: request.interaction == nil ? request.urls.map(\.absoluteString) : [],
-                selectedPromptsContent: request.interaction == nil ? request.prompts.map(\.content) : [],
-                systemMessage: request.systemMessage ?? (record.useSystemMessage ? "Default" : record.systemMessage ?? ""),
-                selectedImageSize: request.imageSize, imageReversePrompt: request.imageReversePrompt,
-                agentSDKRequest: originalRequest)
             try requireCurrent(token)
             let buffer = HanlinChatStreamBuffer { [weak self] chunk in
                 guard let self, activeToken == token else { return }
@@ -373,9 +392,43 @@ public final class HanlinConversationController {
                 publish(projection)
             }
             do {
-                for try await chunk in stream {
+                let admission = HanlinConversationRunAdmission(conversationID: conversationID,
+                    responseRowID: assistant.id, uiRunID: coordinator.runID,
+                    profileID: model.identity == "agent" ? model.id : nil)
+                // A host queue can persist these real IDs atomically before dispatch.
+                try context.save()
+                try onAdmission?(admission)
+                lastAdmission = admission
+                continuation.yield(.admitted(admission))
+                if let workflow {
+                    guard model.identity == "agent" else { throw HanlinHostError.invalidArguments }
+                    let value = try await manager.executeWorkflowCommand(workflow, profileID: model.id,
+                        request: originalRequest, onStreamData: { chunk in buffer.append(chunk) })
                     try requireCurrent(token)
-                    buffer.append(chunk)
+                    lastWorkflowResult = value
+                    continuation.yield(.workflowResult(value))
+                } else {
+                    let stream = try await manager.sendStreamRequest(messages: input, modelName: modelName,
+                        modelRecordID: model.id, groupID: groupID, runID: coordinator.runID,
+                        ifSearch: model.supportsSearch && request.search,
+                        ifKnowledge: model.supportsSearch && request.knowledge,
+                        ifToolUse: model.supportsToolUse && (request.tools || !request.capabilityAttachments.isEmpty), assistantToolScope: toolScope,
+                        ifThink: model.supportsReasoning && request.reasoning,
+                        ifAudio: model.supportsVoiceGen && request.audio,
+                        ifPlanning: !model.supportsReasoning && request.planning,
+                        thinkingLength: request.thinkingLength, isObservation: request.observation,
+                        temperature: request.temperature ?? record.temperature,
+                        topP: request.topP ?? record.topP, maxTokens: request.maxTokens ?? record.maxTokens,
+                        canvasData: record.canvas ?? CanvasData(),
+                        selectedURLs: request.interaction == nil ? request.urls.map(\.absoluteString) : [],
+                        selectedPromptsContent: request.interaction == nil ? request.prompts.map(\.content) : [],
+                        systemMessage: request.systemMessage ?? (record.useSystemMessage ? "Default" : record.systemMessage ?? ""),
+                        selectedImageSize: request.imageSize, imageReversePrompt: request.imageReversePrompt,
+                        agentSDKRequest: originalRequest)
+                    for try await chunk in stream {
+                        try requireCurrent(token)
+                        buffer.append(chunk)
+                    }
                 }
                 buffer.flush()
                 buffer.cancel()

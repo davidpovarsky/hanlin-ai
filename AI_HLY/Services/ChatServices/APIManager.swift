@@ -116,6 +116,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
     
     private var context: ModelContext
     private let runLifecycle: AgentRunLifecycleCoordinator
+    private let userInitiated: Bool
     private let providerCredentials: HanlinAppProviderCredentials
     private let chatEngineFactory: () -> HanlinChatEngine
     private var currentTask: URLSessionDataTask? // 当前流式请求任务
@@ -132,11 +133,13 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         chatEngineFactory: (() -> HanlinChatEngine)? = nil,
         agentSessionOwner: HanlinAppAgentSessionOwner? = nil,
         providerCredentials: HanlinAppProviderCredentials = .shared,
-        runLifecycle: AgentRunLifecycleCoordinator = .shared
+        runLifecycle: AgentRunLifecycleCoordinator = .shared,
+        userInitiated: Bool = true
     ) {
         self.context = context
         self.providerCredentials = providerCredentials
         self.runLifecycle = runLifecycle
+        self.userInitiated = userInitiated
         self.agentSessionOwner = agentSessionOwner ?? HanlinAppAgentSessionOwner()
         self.chatEngineFactory = chatEngineFactory ?? {
             if HanlinNativeA2UIAcceptanceProvider.isEnabled { return HanlinNativeA2UIAcceptanceProvider.makeChatEngine() }
@@ -2573,13 +2576,13 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             // Establish the OS handoff before scheduling the producer or any
             // attachment/preparation await, while the original send is active.
             if depth == 0, self.runLifecycle.isCurrentRun(currentRunID), let userOperation {
-                RuntimeBackgroundContinuation.shared.begin(userOperation)
+                if self.userInitiated { RuntimeBackgroundContinuation.shared.begin(userOperation) }
                 userOperation.recordWorkEvent(id: "run:admitted")
             }
             let producerTask = RuntimeUserOperation.producerTask(operation: userOperation) {
                 defer {
                     if depth == 0 {
-                        if let userOperation { RuntimeBackgroundContinuation.shared.end(userOperation) }
+                        if self.userInitiated, let userOperation { RuntimeBackgroundContinuation.shared.end(userOperation) }
                         self.runLifecycle.finishRun(runID: currentRunID)
                     }
                 }
@@ -3817,7 +3820,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         try profile.validate()
         let admission = try await admitRequest(request, runID: request.uiRunID)
         let userOperation = RuntimeUserOperation(id: request.uiRunID)
-        RuntimeBackgroundContinuation.shared.begin(userOperation)
+        if userInitiated { RuntimeBackgroundContinuation.shared.begin(userOperation) }
         userOperation.recordWorkEvent(id: "workflow:admitted")
         return try await withTaskCancellationHandler {
             try await withCheckedThrowingContinuation { resultContinuation in
@@ -3828,7 +3831,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                             agentSessionOwner.onDelegationActivityEvents = nil
                             agentSessionOwner.workflowCommandHandler = nil
                         }
-                        RuntimeBackgroundContinuation.shared.end(userOperation)
+                        if userInitiated { RuntimeBackgroundContinuation.shared.end(userOperation) }
                         runLifecycle.finishRun(runID: request.uiRunID)
                     }
                     do {
@@ -4572,7 +4575,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             throw HanlinAgentProfileError.invalid("The child's configured base model is unavailable or ambiguous.")
         }
         let manager = APIManager(context: context, chatEngineFactory: chatEngineFactory,
-            agentSessionOwner: agentSessionOwner, providerCredentials: providerCredentials, runLifecycle: runLifecycle)
+            agentSessionOwner: agentSessionOwner, providerCredentials: providerCredentials, runLifecycle: runLifecycle, userInitiated: userInitiated)
         // Reuse the immutable, still-current lease; creating another lease would revoke the parent.
         try agentSessionOwner.requireDataAccess(access, request: original, modelContext: context)
         manager.agentSDKRequest = original; manager.dataAccess = access; manager.dataModel = profile.model

@@ -3,19 +3,19 @@ import HanlinAgentCore
 import HanlinHostContracts
 import HanlinPlatformContracts
 
-struct HanlinAgentWorkflowCommand: Codable, Sendable {
-    enum Operation: String, Codable, Sendable {
+public struct HanlinAgentWorkflowCommand: Codable, Sendable {
+    public enum Operation: String, Codable, Sendable {
         case list, show, save, delete, duplicate, run, runs, status, pause, resume, cancel, intervene, retry, reconcile
     }
-    var operation: Operation
-    var workflowID: UUID?
-    var runID: UUID?
-    var definition: HanlinAgentWorkflowDefinition?
-    var inputs: HanlinJSONValue?
-    var variables: [String: HanlinJSONValue]?
-    var checkpointPath: String?
-    var expectedRevision: Int?
-    init(operation: Operation, workflowID: UUID? = nil, runID: UUID? = nil,
+    public var operation: Operation
+    public var workflowID: UUID?
+    public var runID: UUID?
+    public var definition: HanlinAgentWorkflowDefinition?
+    public var inputs: HanlinJSONValue?
+    public var variables: [String: HanlinJSONValue]?
+    public var checkpointPath: String?
+    public var expectedRevision: Int?
+    public init(operation: Operation, workflowID: UUID? = nil, runID: UUID? = nil,
          definition: HanlinAgentWorkflowDefinition? = nil, inputs: HanlinJSONValue? = nil,
          variables: [String: HanlinJSONValue]? = nil, checkpointPath: String? = nil, expectedRevision: Int? = nil) {
         self.operation = operation; self.workflowID = workflowID; self.runID = runID; self.definition = definition
