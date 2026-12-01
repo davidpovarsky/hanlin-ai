@@ -123,7 +123,13 @@ class HostLinkOwnershipTests(unittest.TestCase):
     def test_every_declared_host_product_remains_reachable_and_unknown_products_are_kept(self):
         manifest = json.loads(subprocess.check_output(
             ["swift", "package", "--package-path", str(ROOT), "dump-package"], text=True))
-        self.assertEqual(len(manifest["products"]), 47)
+        # b2f5df37 added the original assistant profile as another public name
+        # for the same application implementation, without a second image.
+        self.assertEqual(len(manifest["products"]), 48)
+        application_products = {product["name"]: product["targets"]
+                                for product in manifest["products"]}
+        self.assertEqual(application_products["HanlinApplication"], ["AI_Hanlin"])
+        self.assertEqual(application_products["HanlinAssistantCapabilities"], ["AI_Hanlin"])
         self.assertEqual(len(manifest["targets"]), 114)
         target_names = {target["name"] for target in manifest["targets"]}
         self.assertIn("AI_Hanlin", target_names)
