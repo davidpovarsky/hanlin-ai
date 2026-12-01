@@ -248,7 +248,8 @@ extension HanlinSystemServicesBroker {
             var query = try JSONDecoder().decode(HanlinAppleCapabilityQuery.self, from: Data(payloadJSON.utf8))
             let requestedConsumer = query.consumer
             query.consumer = nil // Filter after applying this installed host's bindings.
-            let entries = HanlinAppleCapabilityCatalog.search(query).filter {
+            let snapshot = try await HanlinAppleCapabilityCatalog.liveSnapshot(query)
+            let entries = snapshot.filter {
                 context.appleOperationIDs?.contains($0.operationID) ?? true
             }.map { descriptor in
                 var entry = descriptor

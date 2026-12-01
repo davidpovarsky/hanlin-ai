@@ -22,7 +22,7 @@ struct AppleNativeTool: NativeTool {
         }
     }
     private var title: String {
-        RuntimeL10n.string(switch kind {
+        let key = switch kind {
         case .system: "Device information"
         case .notifications: "Apple notifications"
         case .contacts: "Apple contacts"
@@ -30,7 +30,8 @@ struct AppleNativeTool: NativeTool {
         case .location: "Location"
         case .weather: "Apple Weather"
         case .catalog: "Apple API catalog"
-        })
+        }
+        return RuntimeL10n.string(key)
     }
     private var image: String {
         switch kind {
