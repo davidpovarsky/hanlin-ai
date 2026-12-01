@@ -25,6 +25,7 @@ struct HanlinAgentConfigurationView: View {
     @State private var editGeneration = UUID()
     @State private var previewPrompt = ""
     @State private var choosingIcon = false
+    @State private var showsAgentTesting = false
     @State private var importing = false
     @State private var exporting = false
     @State private var document: HanlinAgentProfileDocument?
@@ -118,6 +119,16 @@ struct HanlinAgentConfigurationView: View {
             historySection
 
             Section {
+                Button {
+                    showsAgentTesting = true
+                } label: {
+                    Label(HanlinAgentTestingAppText.string("Agent tests"), systemImage: "checklist")
+                }
+                .disabled(!invalidFields.isEmpty)
+                .accessibilityIdentifier("hanlin-agent-testing-open")
+            }
+
+            Section {
                 Button { importing = true } label: {
                     Label(text("Import agent"), systemImage: "square.and.arrow.down")
                 }
@@ -152,6 +163,11 @@ struct HanlinAgentConfigurationView: View {
                 .compactMap { try? $0.agentProfileSnapshot() }
             capabilities = HanlinComposerCapabilities.catalog()
                 + HanlinAgentAssistantToolExports.descriptors(profiles: otherProfiles)
+        }
+        .sheet(isPresented: $showsAgentTesting) {
+            HanlinAgentTestingLaunchView(
+                profile: profile,
+                savedProfiles: existingModel?.agentProfileHistory ?? [])
         }
         .sheet(isPresented: $choosingIcon) {
             IconSelectionView(icons: getIconList(), selectedIcon: $profile.icon)
