@@ -12,8 +12,8 @@
 
 2. **Native Authorization Gate:**
    - Direct JSI access is guarded at the native boundary by `HanlinExpoNativeAPIGate`.
-   - Packages must declare and be granted the `ios-native-api` capability.
-   - Unauthorized packages attempting to call `TurboModuleRegistry.get('NativeScriptNativeApi')` or invoke `.install()` are rejected by the native gate.
+   - Authorization requires a live session and explicit runtime/view ownership. The legacy `isNativeAPIGranted` field is compatibility metadata, not an internal approval requirement, under the [existing autonomous runtime policy](https://github.com/davidpovarsky/hanlin-ai/commit/e96def9e4cb9f783e1c406c2deae73d10bec7e77).
+   - JSI installation, worklet installation and UIKit host lifecycle calls reject missing or revoked owners. UIKit calls use their supplied session; deferred work checks its executing runtime again. The legacy entrypoints reject ambiguous multi-session ownership, as established by the [session-isolation implementation](https://github.com/davidpovarsky/hanlin-ai/commit/f7d2f22eef969d6a52904a0c4bc91aee25709672).
 
 3. **Threading and Worklets:**
    - UI views (`NativeScriptUIView`) and Objective-C calls execute on the dedicated Worklets UI runtime / main thread via `react-native-worklets@0.13.1`.
