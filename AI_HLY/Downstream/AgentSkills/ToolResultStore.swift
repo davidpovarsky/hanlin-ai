@@ -42,6 +42,7 @@ public final class ToolResultStore: @unchecked Sendable {
     public static let defaultReadLimit = 4096
     public static let maxReadLimit = 16384
     public let directory: URL
+    private let scopedRoot: URL?
     public let maxEntries: Int?
     public let maxTotalBytes: Int?
     private let lock = NSLock()
@@ -58,20 +59,29 @@ public final class ToolResultStore: @unchecked Sendable {
         return totalBytes
     }
 
-    public init(maxEntries: Int? = nil, maxTotalBytes: Int? = nil, directory: URL? = nil) {
+    public convenience init(maxEntries: Int? = nil, maxTotalBytes: Int? = nil, directory: URL? = nil) {
+        self.init(maxEntries: maxEntries, maxTotalBytes: maxTotalBytes, directory: directory, scopedRoot: nil)
+    }
+
+    private init(maxEntries: Int?, maxTotalBytes: Int?, directory: URL?, scopedRoot: URL?) {
+        self.scopedRoot = scopedRoot
         self.maxEntries = maxEntries
         self.maxTotalBytes = maxTotalBytes
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
             ?? FileManager.default.temporaryDirectory
         self.directory = directory ?? base.appending(path: "Hanlin/ToolResults/\(UUID().uuidString)", directoryHint: .isDirectory)
         do {
+            try validateScopedDirectory()
             try FileManager.default.createDirectory(at: self.directory, withIntermediateDirectories: true)
+            try validateScopedDirectory()
             for file in try FileManager.default.contentsOfDirectory(at: self.directory, includingPropertiesForKeys: nil) where file.pathExtension == "json" {
                 do {
+                    try validateScopedFile(file)
                     let record = try JSONDecoder().decode(Record.self, from: Data(contentsOf: file))
                     guard Self.validReference(record.referenceID), record.byteCount >= 0,
                           file.deletingPathExtension().lastPathComponent == record.referenceID,
                           FileManager.default.fileExists(atPath: payloadURL(record.referenceID).path) else { continue }
+                    try validateScopedFile(payloadURL(record.referenceID))
                     entries[record.referenceID] = record
                     totalBytes += record.byteCount
                 } catch { storageError = error.localizedDescription }
@@ -85,12 +95,41 @@ public final class ToolResultStore: @unchecked Sendable {
         let base = workspace.isTemporary ? FileManager.default.temporaryDirectory
             : FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
                 ?? FileManager.default.temporaryDirectory
-        self.init(directory: base.appending(path: "Hanlin/ToolResults/Scoped/\(workspace.storageIdentifier)",
-                                           directoryHint: .isDirectory))
+        let root = base.standardizedFileURL.resolvingSymlinksInPath()
+        self.init(maxEntries: nil, maxTotalBytes: nil,
+            directory: root.appending(path: "Hanlin/ToolResults/Scoped/\(workspace.storageIdentifier)",
+                                      directoryHint: .isDirectory), scopedRoot: root)
     }
 
     public convenience init(maxStoredBytes: Int) {
         self.init(maxEntries: 100, maxTotalBytes: maxStoredBytes)
+    }
+
+    /// Existing filesystem authority stays anchored in the captured namespace root.
+    /// Revalidate for every operation because another job can replace a directory.
+    private func validateScopedDirectory() throws {
+        guard let scopedRoot else { return }
+        let rootParts = scopedRoot.standardizedFileURL.pathComponents
+        let parts = directory.standardizedFileURL.pathComponents
+        guard parts.starts(with: rootParts), parts.count > rootParts.count else {
+            throw CocoaError(.fileReadNoPermission)
+        }
+        var candidate = scopedRoot
+        for part in parts.dropFirst(rootParts.count) {
+            candidate.append(path: part)
+            if let attributes = try? FileManager.default.attributesOfItem(atPath: candidate.path),
+               attributes[.type] as? FileAttributeType == .typeSymbolicLink {
+                throw CocoaError(.fileReadNoPermission)
+            }
+        }
+    }
+
+    private func validateScopedFile(_ url: URL) throws {
+        guard scopedRoot != nil else { return }
+        let attributes = try FileManager.default.attributesOfItem(atPath: url.path)
+        guard attributes[.type] as? FileAttributeType == .typeRegular else {
+            throw CocoaError(.fileReadNoPermission)
+        }
     }
 
     private static func validReference(_ reference: String) -> Bool {
@@ -110,6 +149,7 @@ public final class ToolResultStore: @unchecked Sendable {
         let reference = "ref_" + UUID().uuidString.replacingOccurrences(of: "-", with: "").lowercased()
         let record = Record(referenceID: reference, byteCount: data.count, mimeType: mimeType, createdAt: Date(), metadata: metadata)
         do {
+            try validateScopedDirectory()
             try data.write(to: payloadURL(reference), options: .atomic)
             do { try JSONEncoder().encode(record).write(to: metadataURL(reference), options: .atomic) }
             catch { try? FileManager.default.removeItem(at: payloadURL(reference)); throw error }
@@ -140,8 +180,11 @@ public final class ToolResultStore: @unchecked Sendable {
     public func read(reference: String, offset: Int = 0, limit: Int = defaultReadLimit) -> ToolResultSlice? {
         lock.lock(); defer { lock.unlock() }
         guard Self.validReference(reference), let record = entries[reference], offset >= 0 else { return nil }
-        if offset >= record.byteCount { return ToolResultSlice(chunk: "", offset: offset, totalBytes: record.byteCount, hasMore: false) }
         do {
+            try validateScopedDirectory()
+            if offset >= record.byteCount { return ToolResultSlice(chunk: "", offset: offset, totalBytes: record.byteCount, hasMore: false) }
+            try validateScopedFile(metadataURL(reference))
+            try validateScopedFile(payloadURL(reference))
             let handle = try FileHandle(forReadingFrom: payloadURL(reference))
             defer { try? handle.close() }
             try handle.seek(toOffset: UInt64(offset))
@@ -163,14 +206,19 @@ public final class ToolResultStore: @unchecked Sendable {
     public func fullPayload(for reference: String) -> String? {
         lock.lock(); defer { lock.unlock() }
         guard Self.validReference(reference), entries[reference] != nil else { return nil }
-        do { return try String(contentsOf: payloadURL(reference), encoding: .utf8) }
-        catch { storageError = error.localizedDescription; return nil }
+        do {
+            try validateScopedDirectory()
+            try validateScopedFile(metadataURL(reference))
+            try validateScopedFile(payloadURL(reference))
+            return try String(contentsOf: payloadURL(reference), encoding: .utf8)
+        } catch { storageError = error.localizedDescription; return nil }
     }
 
     /// Explicit deletion only. Finishing a run does not delete referenced history.
     public func clear() {
         lock.lock(); defer { lock.unlock() }
         do {
+            try validateScopedDirectory()
             for reference in entries.keys {
                 try FileManager.default.removeItem(at: metadataURL(reference))
                 try FileManager.default.removeItem(at: payloadURL(reference))

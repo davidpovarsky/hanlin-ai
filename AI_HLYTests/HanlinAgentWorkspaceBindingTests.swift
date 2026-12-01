@@ -38,6 +38,33 @@ struct HanlinAgentWorkspaceBindingTests {
         #expect(capabilities.hostSession == original)
     }
 
+    @Test func resultStoreRejectsForeignOwnerDirectorySymlinkOnReopenAndExistingInstance() throws {
+        let firstSession = try session(), secondSession = try session()
+        let firstContext = HanlinHostCallContext.forAgent(session: firstSession, profileID: nil, temporary: true)
+        let secondContext = HanlinHostCallContext.forAgent(session: secondSession, profileID: nil, temporary: true)
+        let a = try #require(firstContext.agentWorkspace)
+        let b = try #require(secondContext.agentWorkspace)
+        let original = ToolResultStore(workspace: a)
+        let other = ToolResultStore(workspace: b)
+        defer {
+            try? FileManager.default.removeItem(at: other.directory)
+            try? FileManager.default.removeItem(at: original.directory)
+        }
+        let reference = try #require(original.store("only original owner bytes"))
+        let before = try FileManager.default.contentsOfDirectory(atPath: original.directory.path).sorted()
+        try FileManager.default.removeItem(at: other.directory)
+        try FileManager.default.createSymbolicLink(at: other.directory, withDestinationURL: original.directory)
+        let reopened = ToolResultStore(workspace: b)
+        #expect(reopened.lastStorageError != nil)
+        #expect(reopened.fullPayload(for: reference) == nil)
+        #expect(reopened.store("must not cross namespace") == nil)
+        #expect(other.store("existing instance must also reject") == nil)
+        reopened.clear()
+        let after = try FileManager.default.contentsOfDirectory(atPath: original.directory.path).sorted()
+        #expect(after == before)
+        #expect(original.fullPayload(for: reference) == "only original owner bytes")
+    }
+
     @Test func nestedRuntimeContextInheritsOnlyOriginalCapturedOwner() throws {
         let original = try session(), profileID = UUID()
         let context = HanlinHostCallContext.forAgent(session: original, profileID: profileID, temporary: true)
