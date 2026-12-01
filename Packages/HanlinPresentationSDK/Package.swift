@@ -34,7 +34,9 @@ let package = Package(
             .product(name: "HanlinMiniAppCore", package: "HanlinPlatform"),
             .product(name: "HanlinPlatformContracts", package: "HanlinPlatform")
         ]),
-        .target(name: "HanlinPresentationKit"),
+        .target(name: "HanlinPresentationKit", dependencies: [
+            .product(name: "HanlinPlatformContracts", package: "HanlinPlatform")
+        ]),
         .target(name: "HanlinChatPresentation"),
         .target(name: "HanlinAgentActivityCore", dependencies: [
             "HanlinPresentationKit", "HanlinLocalization",
