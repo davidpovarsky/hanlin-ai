@@ -102,7 +102,14 @@ enum SkillRuntimeRequirements {
                 if finding.confidence == .unknown || finding.kind == .unknown { complete = false }
                 if let value = finding.value {
                     switch finding.kind {
-                    case .moduleReference: add(.module, value)
+                    case .moduleReference:
+                        // The original compiler distinguishes erased type references
+                        // from runtime imports. Keep those syntax findings visible;
+                        // the actual TypeScript compiler still validates declarations.
+                        // Explicit requires.modules entries above are never removed.
+                        if !["typeOnlyImportNotRuntimeRequirement", "typeOnlyExportNotRuntimeRequirement"].contains(finding.reason) {
+                            add(.module, value)
+                        }
                     case .command: add(.command, value)
                     case .dependencyDeclaration: add(.unknown, "declared: " + value); complete = false
                     default: break

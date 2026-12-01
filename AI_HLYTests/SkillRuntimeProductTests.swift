@@ -194,6 +194,12 @@ struct SkillRuntimeProductTests {
         #expect(!session.isSkillLoaded(id), "Re-enabling must require a new explicit load")
     }
 
+    @Test(arguments: ["import", "export", "named", "query", "missing", "declared", "runtime"])
+    func typeOnlySyntaxUsesTheOriginalCompilerAndRuntimeRequirements(_ syntax: String) async throws {
+        try await importedSkillPlanExecuteAndReopen(
+            syntax == "runtime" ? "typescript-runtime-missing" : "typescript-type-" + syntax)
+    }
+
     nonisolated static let fixtures = ["instructions", "node", "python", "typescript", "jsc", "argv", "unicode",
         "missing-module", "unknown-engine", "disabled", "denied", "wrong-engine", "failure",
         "cancel", "restart", "reinstall", "openclaw", "shell", "requirements", "toml", "package-manifest", "hidden-resource"]
@@ -206,7 +212,11 @@ struct SkillRuntimeProductTests {
         let store = SkillStore(rootDirectoryURL: root.appending(path: "store"), onCatalogChange: {})
         let name = "phase2-" + UUID().uuidString.lowercased()
         let nonce = UUID().uuidString.lowercased()
-        let ext = ["python", "unicode", "requirements", "toml"].contains(fixture) ? "py" : fixture == "typescript" ? "ts" : fixture == "shell" ? "sh" : "js"
+        let typeScriptRequirementFixture = fixture.hasPrefix("typescript-")
+        let isTypeScript = fixture == "typescript" || typeScriptRequirementFixture
+        let typeModule = ["typescript-type-missing", "typescript-type-declared"].contains(fixture)
+            ? "hanlin_type_missing_" + nonce : "node:test"
+        let ext = ["python", "unicode", "requirements", "toml"].contains(fixture) ? "py" : isTypeScript ? "ts" : fixture == "shell" ? "sh" : "js"
         let path = "scripts/run." + ext
         let source: String
         switch fixture {
@@ -218,6 +228,16 @@ struct SkillRuntimeProductTests {
         // the separate argv case verifies argument preservation through Node.
         case "shell": source = "awk 'BEGIN { print \"\(nonce)\"; exit }'\n"
         case "typescript": source = "const value: string = '\(nonce)'; console.log(value); export default value;"
+        case "typescript-type-import", "typescript-type-missing", "typescript-type-declared":
+            source = "import type { TestContext } from '\(typeModule)';\nconst value: string = '\(nonce)'; console.log(value); export default value;"
+        case "typescript-type-export":
+            source = "export type { TestContext } from '\(typeModule)';\nconst value: string = '\(nonce)'; console.log(value); export default value;"
+        case "typescript-type-named":
+            source = "import { type TestContext } from '\(typeModule)';\nconst value: string = '\(nonce)'; console.log(value); export default value;"
+        case "typescript-type-query":
+            source = "type Context = import('\(typeModule)').TestContext;\nconst value: string = '\(nonce)'; console.log(value); export default value;"
+        case "typescript-runtime-missing":
+            source = "import 'hanlin_runtime_missing_\(nonce)';\nconsole.log('\(nonce)');"
         case "argv": source = "if(JSON.stringify(process.argv.slice(2))!==JSON.stringify(['\(nonce)','עברית']))throw Error('argv changed'); console.log('\(nonce)');"
         case "failure": source = "throw new Error('EXPECTED_FAILURE_\(nonce)');"
         case "cancel": source = "console.log('STARTED_\(nonce)'); await new Promise(resolve=>setTimeout(resolve,30000)); console.log('UNEXPECTED_LATE_\(nonce)');"
@@ -225,6 +245,7 @@ struct SkillRuntimeProductTests {
         }
         var metadata = ""
         if fixture == "missing-module" { metadata = "requires:\n  modules: [hanlin_missing_package_\(nonce)]\n" }
+        if fixture == "typescript-type-declared" { metadata = "requires:\n  modules: [\(typeModule)]\n" }
         if fixture == "openclaw" { metadata = "metadata:\n  openclaw:\n    requires:\n      bins: [node]\n" }
         let markdown = "---\nname: \(name)\ndescription: Product acceptance \(fixture)\n\(metadata)---\n\nUse the imported resource.\n"
         let archiveURL = root.appending(path: "skill.zip")
@@ -260,7 +281,7 @@ struct SkillRuntimeProductTests {
             return
         }
         let engine: RuntimeKind = ["python", "unicode", "requirements", "toml"].contains(fixture) ? .localPython
-            : fixture == "typescript" ? .typeScript : fixture == "jsc" ? .javaScriptCore : fixture == "shell" ? .shell : .node
+            : isTypeScript ? .typeScript : fixture == "jsc" ? .javaScriptCore : fixture == "shell" ? .shell : .node
         let initial = try await service.plan(skillID: id, path: path,
             engine: SkillRuntimeRequirements.engine(engine), catalog: catalog, store: store)
         #expect(initial.lastTest == nil, "Import must not manufacture an execution test")
@@ -297,9 +318,41 @@ struct SkillRuntimeProductTests {
             task.cancel()
         }
         let result = await task.value
-        if ["missing-module", "unknown-engine", "disabled", "denied", "wrong-engine", "failure", "cancel", "requirements", "toml", "package-manifest"].contains(fixture) {
+        if typeScriptRequirementFixture {
+            // Inspect the facts produced by the actual analysis used for this tool
+            // invocation, without substituting a synthetic report or rerunning it.
+            let findings = SkillRuntimeService.shared.findings(skillID: id, path: path, catalog: catalog)
+            let module = fixture == "typescript-runtime-missing" ? "hanlin_runtime_missing_" + nonce : typeModule
+            let finding = try #require(findings.first { $0.kind == .moduleReference && $0.value == module })
+            let plan = try await SkillRuntimeService.shared.plan(skillID: id, path: path,
+                engine: .typeScript, arguments: [nonce, "עברית"], catalog: catalog, store: store, forExecution: true)
+            #expect(plan.action.requirementsComplete)
+            let runtimeRequirement = plan.action.requirements.contains { $0.key.kind == .module && $0.key.name == module }
+            if fixture == "typescript-runtime-missing" {
+                #expect(!finding.reason.hasPrefix("typeOnly"))
+                #expect(runtimeRequirement && !plan.isExecutable)
+                #expect(plan.missingRequirements.isEmpty && plan.remediation.isEmpty,
+                    "An unobserved runtime package stays unknown; it does not become a guessed installation.")
+            } else {
+                #expect(["typeOnlyImportNotRuntimeRequirement", "typeOnlyExportNotRuntimeRequirement"].contains(finding.reason))
+                #expect(runtimeRequirement == (fixture == "typescript-type-declared"),
+                    "Erased syntax cannot add a runtime requirement or remove an explicit YAML declaration.")
+            }
+        }
+        if ["missing-module", "unknown-engine", "disabled", "denied", "wrong-engine", "failure", "cancel", "requirements", "toml", "package-manifest",
+            "typescript-runtime-missing", "typescript-type-missing", "typescript-type-declared"].contains(fixture) {
             #expect(!result.outcome.isSuccess, "\(fixture) incorrectly succeeded: \(result.modelText)")
             #expect(!result.modelText.contains("UNEXPECTED_LATE_" + nonce))
+            if fixture == "typescript-type-missing" {
+                #expect(result.modelText.contains("TypeScript compilation failed"))
+                #expect(result.modelText.contains(typeModule),
+                    "The original compiler must still reject missing declarations after runtime projection.")
+                #expect(try service.receipt(skillID: id, path: path, store: store) == nil)
+            }
+            if ["typescript-runtime-missing", "typescript-type-declared"].contains(fixture) {
+                #expect(result.modelText.contains("Skill requirements are not verified"))
+                #expect(try service.receipt(skillID: id, path: path, store: store) == nil)
+            }
             if fixture == "cancel" {
                 let recorded = try service.receipt(skillID: id, path: path, store: store)
                 let receipt = try #require(recorded)
