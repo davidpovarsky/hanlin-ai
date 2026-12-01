@@ -72,7 +72,8 @@ public struct HanlinAppleMediaService: Sendable {
             let snapshot = try HanlinAppleResourceAccess.fileSnapshot(input, checkCancellation: { try Task.checkCancellation() })
             snapshots.append(snapshot)
             guard case .fileURL(let url) = snapshot.input else { throw HanlinMediaRequest.invalid("native_file_snapshot_required") }
-            assets.append(Self.nativeAsset(url: url, preciseTiming: request.preciseTiming ?? true))
+            let type = try Self.snapshotMIMEType(url, original: input)
+            assets.append(Self.nativeAsset(url: url, preciseTiming: request.preciseTiming ?? true, mimeType: type))
             await progress?(.init(stage: "reading_inputs", completedUnitCount: assets.count, totalUnitCount: originals.count))
         }
         try Task.checkCancellation()
@@ -109,11 +110,42 @@ public struct HanlinAppleMediaService: Sendable {
 
 #if canImport(AVFoundation) && canImport(CoreGraphics) && canImport(ImageIO) && canImport(Darwin)
 extension HanlinAppleMediaService {
-    static func nativeAsset(url: URL, preciseTiming: Bool) -> AVURLAsset {
-        AVURLAsset(url: url, options: [
+    static func nativeAsset(url: URL, preciseTiming: Bool, mimeType: String? = nil) -> AVURLAsset {
+        var options: [String: Any] = [
             AVURLAssetPreferPreciseDurationAndTimingKey: preciseTiming,
             AVURLAssetReferenceRestrictionsKey: NSNumber(value: AVAssetReferenceRestrictions.forbidAll.rawValue)
-        ])
+        ]
+        if let mimeType { options[AVURLAssetOverrideMIMETypeKey] = mimeType }
+        return AVURLAsset(url: url, options: options)
+    }
+
+    /// Coordinated snapshots intentionally have opaque names. AVURLAsset needs
+    /// a container hint for some self-contained files (notably QuickTime on iOS).
+    private static func snapshotMIMEType(_ url: URL, original: HanlinAppleResourceInput) throws -> String? {
+        let file = try FileHandle(forReadingFrom: url)
+        defer { try? file.close() }
+        let prefix = try file.read(upToCount: 12) ?? Data()
+        func tag(_ start: Int, _ end: Int) -> String? {
+            guard prefix.count >= end else { return nil }
+            return String(data: prefix[start..<end], encoding: .ascii)
+        }
+        // ISO base media files identify their container using their ftyp brand.
+        let first = tag(0, 4), box = tag(4, 8), kind = tag(8, 12)
+        if box == "ftyp" {
+            switch kind {
+            case "qt  ": return UTType(AVFileType.mov.rawValue)?.preferredMIMEType
+            case "M4A ", "M4B ", "M4P ": return UTType(AVFileType.m4a.rawValue)?.preferredMIMEType
+            case "isom", "iso2", "mp41", "mp42", "avc1", "M4V ", "dash": return UTType(AVFileType.mp4.rawValue)?.preferredMIMEType
+            default: break
+            }
+        }
+        if first == "RIFF", kind == "WAVE" { return UTType(AVFileType.wav.rawValue)?.preferredMIMEType }
+        if first == "caff" { return UTType(AVFileType.caf.rawValue)?.preferredMIMEType }
+        if first == "FORM", kind == "AIFF" { return UTType(AVFileType.aiff.rawValue)?.preferredMIMEType }
+        if first == "FORM", kind == "AIFC" { return UTType(AVFileType.aifc.rawValue)?.preferredMIMEType }
+        if case .fileURL(let source) = original, let type = UTType(filenameExtension: source.pathExtension),
+           type.conforms(to: .audiovisualContent) { return type.preferredMIMEType }
+        return nil
     }
 
     static func nativeTime(_ value: HanlinMediaTimeInput) throws -> CMTime {

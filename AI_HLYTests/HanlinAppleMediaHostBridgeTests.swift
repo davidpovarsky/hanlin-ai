@@ -1,4 +1,5 @@
 import Foundation
+import AVFoundation
 import Speech
 import SoundAnalysis
 import Testing
@@ -15,6 +16,71 @@ private actor MediaAttachmentReadProbe {
 @Suite("Original Apple media tool and host bindings", .serialized)
 @MainActor
 struct HanlinAppleMediaHostBridgeTests {
+    @Test func originalAdaptersInspectSuppliedLocalMedia() async throws {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".wav")
+        defer { try? FileManager.default.removeItem(at: url) }
+        // A quarter-second of local PCM. No microphone, session, network or model is involved.
+        do {
+            let format = try #require(AVAudioFormat(standardFormatWithSampleRate: 16_000, channels: 1))
+            let buffer = try #require(AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 4_000))
+            buffer.frameLength = 4_000
+            let samples = try #require(buffer.floatChannelData?[0])
+            for i in 0..<4_000 { samples[i] = Float(sin(Double(i) * 2 * .pi * 440 / 16_000) * 0.2) }
+            let file = try AVAudioFile(forWriting: url, settings: format.settings)
+            try file.write(from: buffer)
+        }
+        let bytes = try Data(contentsOf: url)
+        let parameters = #"{"inputBase64":["\#(bytes.base64EncodedString())"]}"#
+        let session = HanlinHostSession(conversationID: UUID(), context: .init(
+            namespace: try .init(app: "native-media-inspection", account: UUID().uuidString,
+                workspace: "media", space: UUID().uuidString), sceneID: UUID(), generation: UUID()))
+        let context = HanlinHostCallContext.forAgent(session: session, profileID: nil, temporary: true)
+        let broker = HanlinHostServicesBroker.shared.systemServices
+        let catalog = try await broker.invokeApple(operation: "apple.catalog",
+            payloadJSON: #"{"family":"media","consumer":"agent"}"#, context: context)
+        let entries = try JSONDecoder().decode([HanlinAppleCapabilityDescriptor].self, from: Data(catalog.utf8))
+        #expect(Set(entries.map(\.operationID)) == ["media.inspect_asset", "media.list_tracks", "media.read_metadata", "media.export_capabilities"])
+        let inspected = try await broker.executeApple(operationID: "media.inspect_asset", context: context, inputs: [.fileURL(url)])
+        let asset = try #require(JSONDecoder().decode(HanlinMediaResult.self, from: Data(inspected.utf8)).asset)
+        #expect(asset.duration.seconds == 0.25)
+        #expect(asset.trackCount == 1)
+        let appID = try HanlinAppID(validating: "media-read-" + UUID().uuidString.lowercased())
+        let swift = SwiftMiniAppHostServicesAdapter(appID: appID)
+        let tracks = try await swift.invokeApple(operationID: "media.list_tracks", parametersJSON: parameters)
+        let track = try #require(JSONDecoder().decode(HanlinMediaResult.self, from: Data(tracks.utf8)).tracks.first)
+        #expect(track.mediaType == AVMediaType.audio.rawValue)
+        #expect(track.formats.first?.audioSampleRate == 16_000 && track.formats.first?.audioChannels == 1)
+
+        let expo = ExpoHostServicesAdapter(appID: appID, grantedCapabilities: ["media"])
+        let metadata = try await expo.invoke(operation: "apple.invoke",
+            payloadJSON: #"{"operationID":"media.read_metadata","parameters":\#(parameters)}"#)
+        let values = try JSONDecoder().decode(HanlinMediaResult.self, from: Data(metadata.utf8))
+        #expect(values.operation == .readMetadata && values.completionStatus == "completed")
+
+        let native = NativeScriptHostServicesAdapter(appID: appID, grantedCapabilities: ["media"])
+        let caps = #"{"operationID":"media.export_capabilities","parameters":{"inputBase64":["\#(bytes.base64EncodedString())"],"presetName":"\#(AVAssetExportPresetAppleM4A)"}}"#
+        let reply: String = try await withCheckedThrowingContinuation { continuation in
+            native.sendRequest("hanlin.host-services", action: "apple.invoke", capability: "media", payloadJSON: caps) { response, error in
+                if let response { continuation.resume(returning: response) }
+                else { continuation.resume(throwing: NSError(domain: "MediaInspectionFixture", code: 1,
+                    userInfo: [NSLocalizedDescriptionKey: error ?? "Missing native media response"])) }
+            }
+        }
+        let capability = try #require(JSONDecoder().decode(HanlinMediaResult.self, from: Data(reply.utf8)).exportCapabilities.first)
+        #expect(capability.presetName == AVAssetExportPresetAppleM4A)
+        #expect(capability.fileTypes.contains(AVFileType.m4a.rawValue))
+        #expect(try Data(contentsOf: url) == bytes)
+
+        await #expect(throws: (any Error).self) {
+            _ = try await broker.executeApple(operationID: "media.inspect_asset", parametersJSON: parameters,
+                context: context, inputs: [.fileURL(url)])
+        }
+        await #expect(throws: (any Error).self) {
+            _ = try await broker.executeApple(operationID: "media.list_tracks",
+                parametersJSON: #"{"operation":"inspect_asset"}"#, context: context, inputs: [.fileURL(url)])
+        }
+    }
+
     @Test func invalidSoundInputsNeverReadAnAttachment() async throws {
         let reads = MediaAttachmentReadProbe()
         let context = NativeToolExecutionContext(localeIdentifier: "en", chatID: UUID().uuidString,
