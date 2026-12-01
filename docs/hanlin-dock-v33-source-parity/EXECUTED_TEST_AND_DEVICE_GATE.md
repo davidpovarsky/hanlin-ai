@@ -7,7 +7,7 @@
 - **Clean Task Base Commit SHA:** `279f0ead777b961728ed91386c136e7e33659c36`
 - **Repair Branch:** `fix/hanlin-organizerdock-v33-final-repair-20261101`
 - **Historical Initial Dock Run ID (Preserved Evidence):** `41255137841` (`https://github.com/davidpovarsky/hanlin-ai/actions/runs/41255137841`, commit `161640097a8aab3eebbfb2da08d721e56ef2bca9`)
-- **TestFlight Upload:** `false` (`NOT_TRIGGERED`)
+- **Historical simulator run TestFlight upload:** `false`. Build 87901 was delivered by the later TestFlight run recorded below.
 - **Asana Writes:** `0` (`NO_ASANA_WRITES: true`)
 - **Main / Integration Branch Merge:** `false` (`NO_MAIN_OR_INTEGRATION_MERGE: true`)
 
@@ -26,7 +26,7 @@
 | **S6** | Actual native model popover zoom with expand-completion-then-push and cancellation-safe return | **PASS** | `ModelPopoverZoomOrderTests` (7.1–7.3), `testModelPopoverZoomExpandThenNavigate`, `testUI10ModelPickerSearchSelectionAndPersistence` |
 | **S7** | Real gestures, bounded measured heights, keyboard, attachments, iPhone/narrow/wide/RTL/reduce-motion usable | **PASS** | `OrganizerDockStateTests` (1.4–1.8), `testDrawerHandleDragCloseOpenAndComposerResize`, `testUI05RichCodeBlockHTMLCardAndAttachments`, `testUI06ComposerMultilineAttachmentsModelSelectorNoOverlap`, `testAccessibilityKeyboardRTLReduceMotion` |
 | **S8** | Tests executed on final code SHA with actual interactive geometry/video evidence and honest impacted regressions | **PASS** | Final CI Simulator Verification on `fix/hanlin-organizerdock-v33-final-repair-20261101` (detailed below) |
-| **S9** | **Actual physical iPad owner acceptance**; keep `DEVICE_PENDING` until genuinely verified; TestFlight separate explicit permission | **DEVICE_PENDING** | Requires physical iPad owner signoff (`CODE_READY_DEVICE_PENDING`) |
+| **S9** | **Actual physical iPad owner acceptance**; keep `DEVICE_PENDING` until genuinely verified; TestFlight separate explicit permission | **DEVICE_TESTED_WITH_OPEN_DEFECTS** | Owner tested build 87901 and recorded two defects. Physical acceptance remains open. |
 
 ---
 
@@ -90,4 +90,11 @@ In historical CI run `41255137841` (`161640097a8aab3eebbfb2da08d721e56ef2bca9`),
 ### Notes
 - Protected files (`ChatViewComponents.swift`, `ChatandFile.swift`, `APIManager.swift`) verified byte-identical to base `279f0ead` via `git diff --exit-code` before commit.
 - Annotation in the conformance job (`phase1-validation-<sha>` artifact not found) is due to the `Validate baseline…` job being planner-skipped for this impact set; the conformance job itself concluded `success`.
-- **S9 remains `DEVICE_PENDING`** → overall status **`CODE_READY_DEVICE_PENDING`**.
+
+## 5. TestFlight delivery and physical iPad findings
+
+Build 87901 was uploaded from Hanlin commit `35b9782bda76e2b2789d0532d22cf71a1a3f3500`. The diff from the historical simulator commit `c7b8d0127ddd980f29735aba8ae7fc4a3d8c0207` is this Markdown ledger. The delivery completed with App Store Connect processing reported valid. [Delivery run](https://github.com/davidpovarsky/hanlin-ai/actions/runs/41330431408) · [Commit comparison](https://github.com/davidpovarsky/hanlin-ai/compare/c7b8d0127ddd980f29735aba8ae7fc4a3d8c0207...35b9782bda76e2b2789d0532d22cf71a1a3f3500)
+
+The owner inspected build 87901 on a physical iPad on 2026-11-01. In compact width, installation and management entry points under Tools and Skills did not open their sheet or screen. Wide width showed the screen over chat. The owner also reported a problem when enlarging the All Models popover. The report supplies no detailed visual trace for the popover symptom. [Owner findings](https://app.asana.com/0/0/1220104897155612) · [DOCK-04](https://app.asana.com/0/0/1220083072465457) · [DOCK-05](https://app.asana.com/0/0/1220083072465393)
+
+S9 remains open for a fixed physical build. Repeat compact Tools/Skills installation and management navigation, the wide control case, and the All Models expand-before-navigation and back/dismissal sequence. The 2026-12-01 source audit used the original archive and existing simulator and delivery receipts. [DOCK-06](https://app.asana.com/0/0/1220083134348726)
