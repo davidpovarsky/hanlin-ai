@@ -61,6 +61,8 @@ public final class HanlinAgentSession {
     private let diagnostics: (any HanlinDiagnosticsSink)?
     public let dispatcher: HanlinHostDispatcher
     public var isRunning: Bool { activeRun != nil || !toolExecutions.isEmpty }
+    /// Actual synchronous revocation state, including cancellation while host IO drains.
+    public var isInvalidated: Bool { invalidated }
     private var activeRun: UUID?
     public var currentRunID: UUID? { activeRun }
     private var profileSnapshots: [UUID: HanlinAgentProfile] = [:]

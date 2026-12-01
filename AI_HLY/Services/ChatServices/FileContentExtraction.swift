@@ -190,6 +190,6 @@ func extractContent(from fileURL: URL) async throws -> String {
         return truncateContent(content)
 
     default:
-        return "不支持的文件类型：\(fileExtension)"
+        return "No text was extracted from this file (type: \(fileExtension))."
     }
 }

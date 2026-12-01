@@ -317,6 +317,7 @@ final class HanlinAppAgentSessionOwner {
             // A completed producer handle is not live Session work. Keep the idle Session
             // and its interaction/context authority while superseding any waiting admission.
             revocationGeneration = UUID()
+            if let binding = dataAccessBinding { finishAttachmentRequest(uiRunID: binding.request.uiRunID) }
             dataAccessBinding = nil
         }
         let registration = request.map {
@@ -355,6 +356,7 @@ final class HanlinAppAgentSessionOwner {
         let request: Request
         let context: ModelContext
         let storageOwner: ModelContainer
+        var attachmentsOpen = true
     }
 
     /// The existing request owner admits data preparation before constructing its engine.
@@ -373,6 +375,7 @@ final class HanlinAppAgentSessionOwner {
             conversation: request.conversation, conversationID: request.conversationID, temporary: request.temporary)
         HanlinConversationRunLease.register(owner: self, container: modelContext.container,
             conversationID: request.conversationID)
+        if let previous = dataAccessBinding { finishAttachmentRequest(uiRunID: previous.request.uiRunID) }
         let access = DataAccess(epoch: UUID(), namespace: namespace)
         dataAccessBinding = .init(access: access, request: request, context: modelContext, storageOwner: modelContext.container)
         return access
@@ -394,21 +397,105 @@ final class HanlinAppAgentSessionOwner {
         }
     }
 
+    private func requireAttachmentDataAccess(_ access: DataAccess, uiRunID: UUID) throws {
+        guard let binding = dataAccessBinding, binding.access == access, binding.attachmentsOpen,
+              binding.request.uiRunID == uiRunID else { throw HanlinHostError.staleContext }
+        try requireDataAccess(access, request: binding.request, modelContext: binding.context)
+    }
+
+    /// A selected native importer URL is staged under the existing request lease,
+    /// before the original engine creates its Session. No HostSession is fabricated.
+    func registerAttachmentFile(_ source: URL, mediaType: String? = nil,
+                                access: DataAccess, uiRunID: UUID) async throws -> AuthorizedAttachmentRegistry.Metadata {
+        try requireAttachmentDataAccess(access, uiRunID: uiRunID)
+        guard let binding = dataAccessBinding else { throw HanlinHostError.staleContext }
+        let original = binding.request
+        let namespace = access.namespace
+        let workspace = HanlinAgentWorkspaceIdentity(app: namespace.app, account: namespace.account,
+            workspace: namespace.workspace, space: namespace.space, conversationID: original.conversationID,
+            profileID: nil, isTemporary: original.temporary)
+        let context = HanlinHostCallContext(
+            subject: .provider(try HanlinProviderInstanceID(validating: "hanlin-assistant")),
+            origin: .assistantModel, appID: nil, installedPackageID: nil,
+            appSessionID: try HanlinAppSessionID(validating: original.uiRunID.uuidString.lowercased()),
+            runtimeSessionID: try HanlinRuntimeSessionID(validating: access.epoch.uuidString.lowercased()),
+            effectiveCapabilities: ["files"], storageScope: .agent,
+            runtimeWorkspaceIdentifier: workspace.storageIdentifier, userGesturePresent: false,
+            canPresentUI: false, agentWorkspace: workspace)
+        let result = try await AuthorizedAttachmentRegistry.shared.registerFile(source, mediaType: mediaType,
+            chatID: original.conversationID.uuidString, requestID: uiRunID.uuidString, context: context,
+            validateAuthority: { [weak self] in
+                guard let self else { throw HanlinHostError.staleContext }
+                try await self.requireAttachmentDataAccess(access, uiRunID: uiRunID)
+            })
+        try requireAttachmentDataAccess(access, uiRunID: uiRunID)
+        return result
+    }
+
+    func registerAttachmentData(_ data: Data, mediaType: String,
+                                access: DataAccess, uiRunID: UUID) async throws -> AuthorizedAttachmentRegistry.Metadata {
+        try requireAttachmentDataAccess(access, uiRunID: uiRunID)
+        guard let binding = dataAccessBinding else { throw HanlinHostError.staleContext }
+        let handle = try await AuthorizedAttachmentRegistry.shared.register(data: data, mimeType: mediaType,
+            chatID: binding.request.conversationID.uuidString, requestID: uiRunID.uuidString,
+            namespace: access.namespace, validateAuthority: { [weak self] in
+                guard let self else { throw HanlinHostError.staleContext }
+                try await self.requireAttachmentDataAccess(access, uiRunID: uiRunID)
+            })
+        try requireAttachmentDataAccess(access, uiRunID: uiRunID)
+        return .init(handle: handle, mediaType: mediaType, byteCount: data.count, fileName: nil)
+    }
+
+    /// End the captured request only. Resource callbacks already in progress retain
+    /// their file until returning an actual receipt; new reads lose authority now.
+    func finishAttachmentRequest(uiRunID: UUID) {
+        if let binding = dataAccessBinding, binding.request.uiRunID == uiRunID {
+            dataAccessBinding?.attachmentsOpen = false
+            let chatID = binding.request.conversationID.uuidString, namespace = binding.access.namespace
+            Task { await AuthorizedAttachmentRegistry.shared.clearRequest(chatID: chatID,
+                requestID: uiRunID.uuidString, namespace: namespace) }
+        } else if activeUIRunID == uiRunID, let identity = session?.identity {
+            Task { await AuthorizedAttachmentRegistry.shared.clearRequest(chatID: identity.conversationID.uuidString,
+                requestID: uiRunID.uuidString, namespace: identity.context.namespace) }
+        }
+    }
+
+    /// Issue the same registry resource to an actual root or live child Session.
+    /// A child's own conversation ID never impersonates the original attachment owner.
+    func attachmentFileAccess(handle: String, identity: HanlinHostSession) async throws -> AuthorizedAttachmentRegistry.FileAccess {
+        let origin = try attachmentRootOrigin(for: identity)
+        let registry = AuthorizedAttachmentRegistry.shared
+        let reference = try await registry.reference(forLegacyHandle: handle, session: origin.session,
+            requestID: origin.uiRunID.uuidString)
+        let current = try attachmentRootOrigin(for: identity)
+        guard current.session == origin.session, current.uiRunID == origin.uiRunID else { throw HanlinHostError.staleContext }
+        return try await registry.fileAccess(reference: reference, session: origin.session,
+            validateAuthority: { [weak self] in
+                guard let self else { throw HanlinHostError.staleContext }
+                let current = try await self.attachmentRootOrigin(for: identity)
+                guard current.session == origin.session, current.uiRunID == origin.uiRunID else { throw HanlinHostError.staleContext }
+            })
+    }
+
+    private func attachmentRootOrigin(for identity: HanlinHostSession) throws -> (session: HanlinHostSession, uiRunID: UUID) {
+        guard let root = session, !root.isInvalidated else { throw HanlinHostError.staleContext }
+        let uiRunID = try requireAttachmentOrigin(identity: root.identity)
+        if identity != root.identity {
+            guard let child = childSessions[identity.id], child.identity == identity,
+                  !child.isInvalidated, child.isRunning,
+                  child.identity.context.namespace == root.identity.context.namespace else { throw HanlinHostError.staleContext }
+        }
+        return (root.identity, uiRunID)
+    }
+
     /// Bind the actual tool adapter after the original HostSession exists. The row currently
     /// admitted by the owner supplies the turn, including a legitimate inline action on an
     /// older row. Diagnostics round IDs are never attachment authorization identities.
     private func bindAttachments(to adapter: HanlinAISDKToolAdapter?, identity: HanlinHostSession) {
         adapter?.sdkAttachmentResolver = { [weak self] handle in
             guard let self else { throw HanlinHostError.staleContext }
-            let uiRunID = try self.requireAttachmentOrigin(identity: identity)
-            let registry = AuthorizedAttachmentRegistry.shared
-            let reference = try await registry.reference(forLegacyHandle: handle, session: identity,
-                requestID: uiRunID.uuidString)
-            guard try self.requireAttachmentOrigin(identity: identity) == uiRunID else { throw HanlinHostError.staleContext }
-            let attachments: any HanlinAttachmentStore = registry
-            let data = try await attachments.read(reference, session: identity)
-            guard try self.requireAttachmentOrigin(identity: identity) == uiRunID else { throw HanlinHostError.staleContext }
-            return data
+            let file = try await self.attachmentFileAccess(handle: handle, identity: identity)
+            return try await file.read()
         }
     }
 
@@ -529,6 +616,7 @@ final class HanlinAppAgentSessionOwner {
 
     private func releasePreparedRun(_ prepared: PreparedRun, request: Request) {
         guard activeUIRunID == request.uiRunID, session === prepared.session else { return }
+        finishAttachmentRequest(uiRunID: request.uiRunID)
         activeUIRunID = nil; activeReference = nil; activeUserOperation = nil
         childSessions = childSessions.filter { $0.value.isRunning }
         childCoordinators = childCoordinators.filter { !$0.value.runningDelegationIDs.isEmpty }
@@ -865,17 +953,8 @@ final class HanlinAppAgentSessionOwner {
         // No global lookup or synthetic handle can cross into another conversation.
         adapter?.sdkAttachmentResolver = { [weak self] handle in
             guard let self else { throw HanlinHostError.staleContext }
-            try self.requireDataAccess(access, request: request, modelContext: modelContext)
-            guard self.contextGeneration == generation, self.activeUIRunID == request.uiRunID else {
-                throw HanlinHostError.staleContext
-            }
-            let bytes = try await AuthorizedAttachmentRegistry.shared.resolve(handle: handle,
-                chatID: request.conversationID.uuidString, requestID: request.uiRunID.uuidString)
-            try self.requireDataAccess(access, request: request, modelContext: modelContext)
-            guard self.contextGeneration == generation, self.activeUIRunID == request.uiRunID else {
-                throw HanlinHostError.staleContext
-            }
-            return bytes
+            let file = try await self.attachmentFileAccess(handle: handle, identity: identity)
+            return try await file.read()
         }
         return child
     }
@@ -916,6 +995,7 @@ final class HanlinAppAgentSessionOwner {
         guard activeUIRunID == uiRunID, let completion, completion.session == session?.identity else { throw HanlinHostError.staleContext }
         guard case .completed = completion.outcome else { throw HanlinHostError.cancelled }
         presentation?.producerStreamDrained(runID: completion.runID)
+        finishAttachmentRequest(uiRunID: uiRunID)
         // Completed child sessions are durable in the original row; release only idle owners.
         childSessions = childSessions.filter { $0.value.isRunning }
         childCoordinators = childCoordinators.filter { !$0.value.runningDelegationIDs.isEmpty }
@@ -981,12 +1061,14 @@ final class HanlinAppAgentSessionOwner {
 
     /// Synchronous authority revocation precedes any asynchronous cancellation/host cleanup.
     func revoke() {
+        if let binding = dataAccessBinding { finishAttachmentRequest(uiRunID: binding.request.uiRunID) }
         dataAccessBinding = nil
         revokeSessionAuthority()
     }
 
     @discardableResult
     private func revokeSessionAuthority() -> UUID {
+        if let activeUIRunID { finishAttachmentRequest(uiRunID: activeUIRunID) }
         let generation = UUID()
         revocationGeneration = generation
         consent.revoke()
@@ -1010,7 +1092,10 @@ final class HanlinAppAgentSessionOwner {
         // Any external revoke/cancel still clears the lease synchronously, and stream
         // checks its exact epoch again after this suspension.
         let originalSession = session
-        if dataAccessBinding?.access != access { dataAccessBinding = nil }
+        if dataAccessBinding?.access != access {
+            if let binding = dataAccessBinding { finishAttachmentRequest(uiRunID: binding.request.uiRunID) }
+            dataAccessBinding = nil
+        }
         let preservesStartingRequest = preservingStart != nil
             && preservingStart == startingGeneration && startingGeneration == revocationGeneration
         let generation = revokeSessionAuthority()

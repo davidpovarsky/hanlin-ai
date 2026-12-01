@@ -17,6 +17,9 @@ struct DocumentPicker: UIViewControllerRepresentable {
 
     func makeUIViewController(context: Context) -> UIDocumentPickerViewController {
         let supportedTypes: [UTType] = [
+            UTType.data,                 // Original authorized file pipeline also accepts binary documents.
+            UTType.audio,
+            UTType.movie,
             UTType.pdf,
             UTType.commaSeparatedText,  // CSV
             UTType.pythonScript,        // .py

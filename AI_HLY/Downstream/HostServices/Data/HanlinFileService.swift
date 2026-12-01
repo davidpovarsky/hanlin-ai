@@ -166,6 +166,7 @@ enum HanlinFileService {
     nonisolated static func importFile(
         _ source: URL, virtualPath: String, area: HanlinMiniAppDataArea,
         context: HanlinHostCallContext,
+        admitSourceByteCount: @escaping @Sendable (Int) async throws -> Void = { _ in },
         validateAuthority: @escaping @Sendable () async throws -> Void = {}
     ) async throws -> HanlinFilePublicationReceipt {
         guard source.isFileURL else { throw HanlinHostServiceError.invalidRequest("Choose a local document URL.") }
@@ -179,6 +180,10 @@ enum HanlinFileService {
         guard stamp.byteCount >= 0, let count = Int(exactly: stamp.byteCount) else {
             throw HanlinHostServiceError.invalidRequest("The selected document is too large for this platform.")
         }
+        // The original registry reserves caller-selected physical budgets against the
+        // opened coordinated source, before copying any bytes. No product quota here.
+        try await admitSourceByteCount(count)
+        try await validateAuthority()
         let chunks = try readStream(handle: handle, byteCount: count, chunkSize: 65_536,
             requireUnchangedSource: true, validateAuthority: validateAuthority)
         return try await writeStream(chunks, virtualPath: virtualPath, area: area,
@@ -209,7 +214,120 @@ enum HanlinFileService {
         })
     }
 
-    private struct SourceStamp: Equatable, Sendable {
+    /// A descriptor-held original file snapshot. It is internal resource state,
+    /// never a serializable grant reconstructed from a reference or model input.
+    struct ReadSnapshot: Sendable {
+        let url: URL
+        let handle: FileHandle
+        fileprivate let virtualPath: String
+        fileprivate let area: HanlinMiniAppDataArea
+        fileprivate let context: HanlinHostCallContext
+        fileprivate let stamp: SourceStamp
+    }
+
+    #if compiler(>=6.2)
+    @concurrent
+    #endif
+    nonisolated static func openReadSnapshot(
+        virtualPath: String, area: HanlinMiniAppDataArea, context: HanlinHostCallContext,
+        expectedByteCount: Int, expectedSHA256: String,
+        validateAuthority: @escaping @Sendable () async throws -> Void = {}
+    ) async throws -> ReadSnapshot {
+        guard expectedByteCount >= 0 else { throw HanlinHostServiceError.invalidRequest("Invalid file length.") }
+        try await HanlinHostServicesBroker.shared.requireCapability("files", context: context)
+        try await validateAuthority()
+        try Task.checkCancellation()
+        let url = try await physicalURL(for: virtualPath, area: area, scope: context.storageScope, context: context)
+        let handle = try openReadHandle(url: url, virtualPath: virtualPath, context: context)
+        do {
+            let stamp = try SourceStamp(handle: handle)
+            guard stamp.byteCount == Int64(expectedByteCount) else {
+                throw HanlinHostServiceError.invalidRequest("Attachment length changed after registration.")
+            }
+            var hasher = SHA256(), count = 0
+            while let bytes = try handle.read(upToCount: 65_536), !bytes.isEmpty {
+                try Task.checkCancellation()
+                try await validateAuthority()
+                let next = count.addingReportingOverflow(bytes.count)
+                guard !next.overflow, next.partialValue <= expectedByteCount else {
+                    throw HanlinHostServiceError.invalidRequest("Attachment changed while reading.")
+                }
+                count = next.partialValue; hasher.update(data: bytes)
+            }
+            guard count == expectedByteCount,
+                  hasher.finalize().map({ String(format: "%02x", $0) }).joined() == expectedSHA256,
+                  try SourceStamp(handle: handle) == stamp else {
+                throw HanlinHostServiceError.invalidRequest("Attachment fingerprint changed after registration.")
+            }
+            try handle.seek(toOffset: 0)
+            let snapshot = ReadSnapshot(url: url, handle: handle, virtualPath: virtualPath,
+                area: area, context: context, stamp: stamp)
+            try await requireReadSnapshotCurrent(snapshot)
+            try await validateAuthority()
+            try Task.checkCancellation()
+            return snapshot
+        } catch { try? handle.close(); throw error }
+    }
+
+    #if compiler(>=6.2)
+    @concurrent
+    #endif
+    nonisolated static func requireReadSnapshotCurrent(_ snapshot: ReadSnapshot) async throws {
+        let url = try await physicalURL(for: snapshot.virtualPath, area: snapshot.area,
+            scope: snapshot.context.storageScope, context: snapshot.context)
+        guard url == snapshot.url, try SourceStamp(handle: snapshot.handle) == snapshot.stamp else {
+            throw HanlinHostServiceError.pathOutOfScope(snapshot.virtualPath)
+        }
+        let current = try openReadHandle(url: url, virtualPath: snapshot.virtualPath, context: snapshot.context)
+        defer { try? current.close() }
+        guard try SourceStamp(handle: current) == snapshot.stamp else {
+            throw HanlinHostServiceError.pathOutOfScope(snapshot.virtualPath)
+        }
+    }
+
+    nonisolated private static func openReadHandle(url: URL, virtualPath: String,
+                                                   context: HanlinHostCallContext) throws -> FileHandle {
+        let strictBase: Bool
+        if case .agent = context.storageScope { strictBase = context.agentWorkspace != nil }
+        else { strictBase = false }
+        let directory = try openPublicationDirectory(fileURL: url, virtualPath: virtualPath,
+            create: false, strictBase: strictBase)
+        defer { _ = Darwin.close(directory) }
+        let descriptor = url.lastPathComponent.withCString {
+            Darwin.openat(directory, $0, O_RDONLY | O_NOFOLLOW | O_CLOEXEC)
+        }
+        guard descriptor >= 0 else { throw posixError() }
+        let handle = FileHandle(fileDescriptor: descriptor, closeOnDealloc: true)
+        do { _ = try SourceStamp(handle: handle); return handle }
+        catch { try? handle.close(); throw error }
+    }
+
+    /// Resource cleanup stays inside the original directory policy and never follows
+    /// a replacement symlink. This takes the original stored path, not user input.
+    #if compiler(>=6.2)
+    @concurrent
+    #endif
+    nonisolated static func removeOwnedFile(virtualPath: String, area: HanlinMiniAppDataArea,
+                                           context: HanlinHostCallContext) async throws {
+        try await HanlinHostServicesBroker.shared.requireCapability("files", context: context)
+        let url = try await physicalURL(for: virtualPath, area: area, scope: context.storageScope, context: context)
+        let strictBase: Bool
+        if case .agent = context.storageScope { strictBase = context.agentWorkspace != nil }
+        else { strictBase = false }
+        let directory: Int32
+        do { directory = try openPublicationDirectory(fileURL: url, virtualPath: virtualPath, create: false, strictBase: strictBase) }
+        catch let error as NSError where error.domain == NSPOSIXErrorDomain && error.code == Int(ENOENT) { return }
+        defer { _ = Darwin.close(directory) }
+        var named = stat()
+        let status = url.lastPathComponent.withCString { Darwin.fstatat(directory, $0, &named, AT_SYMLINK_NOFOLLOW) }
+        if status != 0, errno == ENOENT { return }
+        guard status == 0 else { throw posixError() }
+        guard (named.st_mode & S_IFMT) == S_IFREG else { throw HanlinHostServiceError.pathOutOfScope(virtualPath) }
+        let removed = url.lastPathComponent.withCString { Darwin.unlinkat(directory, $0, 0) }
+        guard removed == 0 || errno == ENOENT else { throw posixError() }
+    }
+
+    fileprivate struct SourceStamp: Equatable, Sendable {
         let device: Int64
         let inode: UInt64
         let byteCount: Int64

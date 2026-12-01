@@ -14,8 +14,12 @@ import Testing
 private actor AppPartQueue {
     var parts: [HanlinChatStructuredPart]
     var receivedPrompts: [String] = []
-    init(_ parts: [HanlinChatStructuredPart]) { self.parts = parts }
-    func next(promptDescription: String) throws -> HanlinChatStructuredPart {
+    let beforeNext: @Sendable () async -> Void
+    init(_ parts: [HanlinChatStructuredPart], beforeNext: @escaping @Sendable () async -> Void = {}) {
+        self.parts = parts; self.beforeNext = beforeNext
+    }
+    func next(promptDescription: String) async throws -> HanlinChatStructuredPart {
+        await beforeNext()
         guard !parts.isEmpty else { throw HanlinHostError.invalidArguments }
         receivedPrompts.append(promptDescription)
         return parts.removeFirst()
@@ -2090,6 +2094,92 @@ private struct OwnerControlledTextModel: LanguageModelV3 {
             try HanlinConversationRunLease.acquire(container: container, conversationID: id)
         }
     }
+
+    @Test func originalUploadPreflightFeedsRealParentAndChildSessionsWithoutCrossTurnAuthority() async throws {
+        let container = try database(), context = container.mainContext
+        let conversation = ChatRecords(name: "Original binary input", type: "chat")
+        context.insert(conversation); try context.save()
+        let conversationID = try #require(conversation.id)
+        let owner = HanlinAppAgentSessionOwner(), manager = APIManager(context: context, agentSessionOwner: owner)
+        let request = HanlinAppAgentSessionOwner.Request(conversation: conversation, conversationID: conversationID,
+            sceneID: UUID(), rowID: UUID(), uiRunID: UUID(), temporary: false, interaction: nil)
+        let access = try manager.bindDataAccess(request: request, model: .init(provider: "fixture", modelID: "app-component-fixture"))
+        let source = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".pdf")
+        let bytes = Data("%PDF-1.7\nOriginal selected document transport\n%%EOF".utf8)
+        try bytes.write(to: source, options: .atomic)
+        defer { try? FileManager.default.removeItem(at: source) }
+        let input = [
+            RequestMessage(role: "user", text: "Read this selected original document", document: [source], modelName: "fixture", modelDisplayName: "Fixture"),
+            RequestMessage(role: "assistant", text: "Prior answer", modelName: "fixture", modelDisplayName: "Fixture")
+        ]
+        let prepared = try await manager.registerOriginalRequestAttachments(input, chatID: conversationID.uuidString, uiRunID: request.uiRunID)
+        #expect(prepared[1].text == input[1].text, "An attachment must remain associated with the actual source message")
+        let marker = "[Authorized attachment metadata for this message]\n"
+        let range = try #require(prepared[0].text.range(of: marker))
+        let metadata = try #require(JSONSerialization.jsonObject(with: Data(prepared[0].text[range.upperBound...].utf8)) as? [[String: Any]])
+        #expect(metadata.count == 1)
+        let handle = try #require(metadata.first?["handle"] as? String)
+        #expect(metadata.first?["mediaType"] as? String == "application/pdf")
+        #expect(metadata.first?["byteCount"] as? Int == bytes.count)
+        #expect(!prepared[0].text.contains(source.path), "The model receives an opaque handle, not native path authority")
+        try FileManager.default.removeItem(at: source)
+
+        let parentGate = AppHistoryWriteGate(), childGate = AppHistoryWriteGate()
+        defer { parentGate.release(); childGate.release(); owner.cancel() }
+        let parentQueue = AppPartQueue([try .init(messageID: request.rowID, partID: UUID(), sequence: 0, payload: .textDelta("Parent completed"))],
+            beforeNext: { await parentGate.pause() })
+        let config = configuration()
+        let parentStream = try await owner.stream(request: request, modelContext: context, configuration: config,
+            engineFactory: { factory(config, queue: parentQueue) }, toolAdapter: nil,
+            messages: [.init(role: .user, text: prepared[0].text)], systemPrompt: nil, dataAccess: access)
+        var parentIterator = parentStream.makeAsyncIterator()
+        while let event = try await parentIterator.next() {
+            try owner.receive(event, uiRunID: request.uiRunID)
+            if case .stepStarted = event.event { break }
+        }
+        await parentGate.waitUntilPaused()
+        let parent = try #require(owner.session)
+        let rootAccess = try await owner.attachmentFileAccess(handle: handle, identity: parent.identity)
+        #expect(try await rootAccess.read() == bytes)
+
+        let childID = UUID()
+        let childQueue = AppPartQueue([try .init(messageID: childID, partID: UUID(), sequence: 0, payload: .textDelta("Child completed"))],
+            beforeNext: { await childGate.pause() })
+        let adapter = HanlinAISDKToolAdapter(session: .init(chatID: conversationID.uuidString, isTemporaryChat: false),
+            preparedTools: .init(authority: try HanlinCanonicalToolAuthority.build(nativeSources: [], mcpTools: [])))
+        let child = try await owner.makeDelegatedSession(parent: parent, request: request, modelContext: context,
+            access: access, engine: factory(config, queue: childQueue), childConversationID: childID, adapter: adapter)
+        let childStream = try await child.stream(messages: [.init(role: .user, text: "Read the explicitly delegated attachment handle: " + handle)],
+            systemPrompt: nil, modelReference: .init(provider: "fixture", modelID: config.modelID))
+        var childIterator = childStream.makeAsyncIterator()
+        while let event = try await childIterator.next() { if case .stepStarted = event.event { break } }
+        await childGate.waitUntilPaused()
+        #expect(child.isRunning && child.identity.conversationID != parent.identity.conversationID)
+        let childAccess = try await owner.attachmentFileAccess(handle: handle, identity: child.identity)
+        #expect(try await childAccess.read() == bytes)
+        let resolver = try #require(adapter.sdkAttachmentResolver)
+        #expect(try await resolver(handle) == bytes, "The original child adapter must read an already parent-bound record")
+        let otherTurn = try await AuthorizedAttachmentRegistry.shared.register(data: Data([7]), mimeType: "audio/wav",
+            chatID: conversationID.uuidString, requestID: UUID().uuidString)
+        do { _ = try await resolver(otherTurn); Issue.record("A child borrowed another turn's attachment") } catch {}
+        await AuthorizedAttachmentRegistry.shared.revoke(handle: otherTurn)
+        childGate.release()
+        await child.invalidate()
+        #expect(child.isInvalidated)
+        do { _ = try await childAccess.read(); Issue.record("Invalidated child retained file authority") }
+        catch { #expect(error as? HanlinHostError == .staleContext) }
+        #expect(try await rootAccess.read() == bytes, "Child cancellation must not revoke the live parent's attachment")
+        parentGate.release()
+        while let event = try await parentIterator.next() { try owner.receive(event, uiRunID: request.uiRunID) }
+        try owner.producerStreamDrained(uiRunID: request.uiRunID)
+        let prompts = await parentQueue.receivedPrompts
+        #expect(prompts.count == 1 && prompts[0].contains(handle) && prompts[0].contains("application/pdf"))
+        do { _ = try await rootAccess.read(); Issue.record("Finished turn retained a readable file lease") }
+        catch { #expect(error as? HanlinHostError == .staleContext) }
+        await AuthorizedAttachmentRegistry.shared.clearRequest(chatID: conversationID.uuidString,
+            requestID: request.uiRunID.uuidString, namespace: access.namespace)
+    }
+
 
     @Test func originalTypedAttachmentStorePreservesBytesAndRejectsForeignSessionMetadataAndTurn() async throws {
         let registry = AuthorizedAttachmentRegistry(), attachments: any HanlinAttachmentStore = registry

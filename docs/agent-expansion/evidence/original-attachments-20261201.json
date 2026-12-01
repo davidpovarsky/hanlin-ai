@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-01T05:21:33.460573+00:00",
+  "baseCommit": "3ec4a2671594fde92ccbe3d518078c1548c1ddda",
+  "conversationID": "conv-7dd89e4f532d4df8a1ca4ee52f8a329d",
+  "agentID": "agent-5964d40c9687481f83c8cd957bc4313e",
+  "scope": "Original attachment registry, actual selected-document registration, real Session ownership, streamed FileService resources",
+  "files": {
+    "AI_HLY/Downstream/ChatCore/HanlinAppAgentSessionOwner.swift": "df8044ce0a050cc07baf93fa931db4aff079a5f4c892b12a75612274a6165ffa",
+    "AI_HLY/Downstream/HostServices/Data/HanlinFileService.swift": "2eae61ea41688f033ec5b3e84602facdca1c7470f6bdd8b188cdbcab3f58781a",
+    "AI_HLY/Downstream/TorahStudy/AuthorizedAttachmentRegistry.swift": "d576b04bc9124615ee896ec039ee4c0c2cd79c377062be4aa19b274118f99ab9",
+    "AI_HLY/Services/ChatServices/APIManager.swift": "25e385c5a90322a38d1c9eecde91e3e272478fbcc56d885f47010f7b58057464",
+    "AI_HLY/Services/ChatServices/FileContentExtraction.swift": "ae26f6d3b7c5fd7939a4497c8f1d8046b121414790c653fc5c9f8e5f03b82657",
+    "AI_HLY/Views/Components/DocumentPicker.swift": "9b784ffdef518a74555c0294203b26f632ad82d4a53f34f5eaf0e0e1be0ede95",
+    "AI_HLYTests/HanlinAppAgentSessionOwnerTests.swift": "2e2bf181d28a2cfdd7b3e767276b33f864162bcbe23949535c47004838000617",
+    "AI_HLYTests/HanlinAuthorizedAttachmentFileTests.swift": "15af92a9d7fa8ac3ccddeb0459d331cfed6bae35f1fcd105d7abb15f684659d6",
+    "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinAgentSession.swift": "5648d7243aeaba88998220175f410198b5cfef1d61d1e3e8fef03333ebd8afdf"
+  },
+  "checks": [
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "",
+      "kind": "source-audit"
+    },
+    {
+      "command": [
+        "python3",
+        "Scripts/Audit/audit_miniapp_reachability.py",
+        "--check"
+      ],
+      "exitCode": 0,
+      "stdout": "PASS: 100 unique source-backed reachability cells; no E2E pass inferred.",
+      "stderr": "",
+      "kind": "source-audit"
+    }
+  ],
+  "nativeTests": {
+    "status": "NOT_RUN",
+    "owner": "root native Mac lane",
+    "newTestDeclarations": 5,
+    "suites": [
+      "HanlinAuthorizedAttachmentFileTests",
+      "HanlinAppAgentSessionOwnerTests"
+    ],
+    "claims": [
+      "Actual source fixture covers original upload preflight through two original Session engines with deterministic provider gates.",
+      "Native compile, codec/service acceptance, UI device behavior and SDK consumer builds are not inferred from source audits."
+    ]
+  },
+  "adapterIntegration": "Root owns sdkAttachmentFileResolver and NativeTool file resource route; source callback is frozen here.",
+  "limitations": [
+    "Legacy Data read intentionally remains a whole-buffer compatibility operation. Native file consumers must use FileAccess.withAuthorizedFile or readStream.",
+    "Registry is the existing in-memory request authority; input-file lifetime ends with the original request. Persisted source document URLs keep their original host ownership.",
+    "File callback receipt is returned with authorityValidAfterAccess=false if authority expires after actual native completion; no automatic operation replay."
+  ]
+}

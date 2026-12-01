@@ -2516,6 +2516,54 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
     }
     
     // 远程模型处理：构造格式化消息、执行搜索与网页阅读任务、自动生成标题、构造请求并处理流式响应
+    /// Preserve the original message association. Only URLs carried by actual
+    /// ChatMessages/SDK requests enter this method; model/tool JSON never supplies them.
+    func registerOriginalRequestAttachments(_ messages: [RequestMessage], chatID: String,
+                                           uiRunID: UUID) async throws -> [RequestMessage] {
+        var result = messages
+        for index in messages.indices {
+            try Task.checkCancellation()
+            try RuntimeUserOperation.current?.checkInterruption()
+            var metadata: [AuthorizedAttachmentRegistry.Metadata] = []
+            for image in messages[index].images ?? [] {
+                let bytes: Data
+                let mediaType: String
+                if let jpeg = image.jpegData(compressionQuality: 0.9) { bytes = jpeg; mediaType = "image/jpeg" }
+                else if let png = image.pngData() { bytes = png; mediaType = "image/png" }
+                else { throw HanlinHostServiceError.invalidRequest("The selected image cannot be encoded.") }
+                if let access = dataAccess, let request = agentSDKRequest {
+                    guard request.uiRunID == uiRunID, request.conversationID.uuidString == chatID else { throw HanlinHostError.staleContext }
+                    metadata.append(try await agentSessionOwner.registerAttachmentData(bytes, mediaType: mediaType,
+                        access: access, uiRunID: uiRunID))
+                } else {
+                    // Original legacy image-only consumers retain their existing turn path.
+                    let handle = try await AuthorizedAttachmentRegistry.shared.register(data: bytes,
+                        mimeType: mediaType, chatID: chatID, requestID: uiRunID.uuidString)
+                    metadata.append(.init(handle: handle, mediaType: mediaType, byteCount: bytes.count, fileName: nil))
+                }
+            }
+            for source in messages[index].document ?? [] {
+                guard let access = dataAccess, let request = agentSDKRequest,
+                      request.uiRunID == uiRunID, request.conversationID.uuidString == chatID else {
+                    throw HanlinHostError.invalidContext
+                }
+                metadata.append(try await agentSessionOwner.registerAttachmentFile(source,
+                    access: access, uiRunID: uiRunID))
+            }
+            guard !metadata.isEmpty else { continue }
+            let entries: [[String: Any]] = metadata.map { attachment in
+                var value: [String: Any] = ["handle": attachment.handle,
+                    "mediaType": attachment.mediaType, "byteCount": attachment.byteCount]
+                if let fileName = attachment.fileName { value["fileName"] = fileName }
+                return value
+            }
+            let encoded = try JSONSerialization.data(withJSONObject: entries, options: [.sortedKeys])
+            result[index].text += "\n\n[Authorized attachment metadata for this message]\n" + String(decoding: encoded, as: UTF8.self)
+        }
+        return result
+    }
+
+
     private func processRemoteModel(messages: [RequestMessage],
                                     formattedMessages: [[String: Any]]? = nil,
                                     modelInfo: AllModels,
@@ -2589,6 +2637,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             let producerTask = RuntimeUserOperation.producerTask(operation: userOperation) {
                 defer {
                     if depth == 0 {
+                        self.agentSessionOwner.finishAttachmentRequest(uiRunID: currentRunID)
                         if self.userInitiated, let userOperation { RuntimeBackgroundContinuation.shared.end(userOperation) }
                         self.runLifecycle.finishRun(runID: currentRunID)
                     }
@@ -2602,39 +2651,8 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                 var diagnosticsUsage: AgentTokenUsage?
                 var diagnosticsFinishReason: String?
                 do {
-                    var updatedMessages = messages
-                    // Register authentic attachments inside the protected original operation.
-                    var registeredAttachmentHandles: [String] = []
-                    #if canImport(UIKit)
-                    for msg in messages {
-                        try userOperation?.checkInterruption()
-                        try Task.checkCancellation()
-                        if let imgs = msg.images {
-                            for img in imgs {
-                                if let data = img.jpegData(compressionQuality: 0.9) ?? img.pngData() {
-                                    if let handle = try? await AuthorizedAttachmentRegistry.shared.register(
-                                        data: data,
-                                        mimeType: "image/jpeg",
-                                        chatID: stableChatID,
-                                        requestID: currentRunID.uuidString
-                                    ) {
-                                        registeredAttachmentHandles.append(handle)
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    #endif
-
-                    // Provide model-visible opaque attachment handles for tool calls (such as torah_ocr_excerpt)
-                    if !registeredAttachmentHandles.isEmpty {
-                        let handleNotes = registeredAttachmentHandles.enumerated().map { idx, h in
-                            "[Image \(idx + 1) Attachment Handle: \(h)]"
-                        }.joined(separator: " ")
-                        if let lastIdx = updatedMessages.indices.last(where: { updatedMessages[$0].role == "user" }) {
-                            updatedMessages[lastIdx].text += "\n\n" + handleNotes
-                        }
-                    }
+                    var updatedMessages = try await self.registerOriginalRequestAttachments(messages,
+                        chatID: stableChatID, uiRunID: currentRunID)
                     try userOperation?.checkInterruption()
                     let currentLanguagePrefix = currentLanguage.hasPrefix("zh")
                     var tempFormattedMessages: [[String: Any]]
