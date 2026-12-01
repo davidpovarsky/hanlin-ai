@@ -8,14 +8,7 @@ import HanlinRichUI
 import HanlinScriptDeviceServices
 import SwiftData
 
-public struct HanlinAgentCreationResult: Sendable {
-    public let proposal: HanlinAgentCreationProposal
-    public let report: HanlinAgentAuthoringReport
-    public let source: HanlinAgentAuthoringSource
-    /// The actual response stays in its original conversation. No inferred test
-    /// success or automatically created/activated profile is part of this value.
-    public var canSave: Bool { report.canSave }
-}
+public typealias HanlinAgentCreationResult = HanlinGeneratedAgentDraftReview
 
 public extension HanlinApplicationContext {
     /// Reading original catalogs neither launches a MiniApp nor connects an MCP
@@ -76,7 +69,7 @@ public extension HanlinApplicationContext {
     /// conversation is the durable authoring transcript; the returned draft is
     /// never substituted with a template when generation or validation fails.
     func generateAgentProfile(goal: String, usingModel modelRecordID: UUID, inConversation conversationID: UUID,
-                              editingProfileID: UUID? = nil,
+                              editingProfileID: UUID? = nil, newProfileTemplate: HanlinAgentProfile? = nil,
                               onUpdate: (@MainActor (HanlinConversationUpdate) -> Void)? = nil) async throws -> HanlinAgentCreationResult {
         guard !goal.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { throw HanlinHostError.invalidArguments }
         try Task.checkCancellation()
@@ -86,8 +79,13 @@ public extension HanlinApplicationContext {
         }
         let requestedModel = HanlinModelReference(provider: row.company ?? "", modelID: restoreBaseModelName(from: row.name ?? ""))
         let original: HanlinAgentProfile
-        if let editingProfileID { original = try agentProfile(editingProfileID) }
-        else { original = .init(name: "New agent", model: requestedModel) }
+        if let editingProfileID {
+            guard newProfileTemplate == nil else { throw HanlinHostError.invalidArguments }
+            original = try agentProfile(editingProfileID)
+        } else if let newProfileTemplate {
+            guard newProfileTemplate.revision == 1 else { throw HanlinAgentProfileError.revisionConflict }
+            original = newProfileTemplate
+        } else { original = .init(name: "New agent", model: requestedModel) }
         let inventory = try await agentAuthoringInventory(excludingAgentID: original.id)
         let system = try HanlinAgentCreatorPrompt.system(template: original, inventory: inventory)
         try Task.checkCancellation()

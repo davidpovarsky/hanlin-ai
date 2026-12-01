@@ -4,12 +4,14 @@ import SwiftUI
 
 struct HanlinAgentCreationSection: View {
     let model: AllModels?
+    let profile: HanlinAgentProfile
+    let authoringConversation: () throws -> UUID
+    @Binding var goal: String
+    @Binding var result: HanlinAgentCreationResult?
     let useDraft: (HanlinAgentCreationResult) -> Void
 
     @Environment(\.modelContext) private var modelContext
-    @State private var goal = ""
     @State private var request: UUID?
-    @State private var result: HanlinAgentCreationResult?
     @State private var errorMessage: String?
 
     var body: some View {
@@ -48,20 +50,20 @@ struct HanlinAgentCreationSection: View {
                     useDraft(result)
                     self.result = nil
                 }
+                .disabled(request != nil)
             }
         }
         .task(id: request) {
             guard let active = request else { return }
             errorMessage = nil
-            result = nil
             defer { if active == request { request = nil } }
             do {
                 guard let model, let context = HanlinApplicationContextRegistry.context(for: modelContext.container) else {
                     throw HanlinAgentProfileError.invalid(HanlinAgentEditorText.string("Agent creation is unavailable in this workspace."))
                 }
                 try Task.checkCancellation()
-                let conversation = try context.createConversation(title: HanlinAgentEditorText.string("Create with AI"), modelID: model.id)
-                let draft = try await context.generateAgentProfile(goal: goal, usingModel: model.id, inConversation: conversation)
+                let conversation = try authoringConversation()
+                let draft = try await context.generateAgentProfile(goal: goal, usingModel: model.id, inConversation: conversation, newProfileTemplate: profile)
                 try Task.checkCancellation()
                 if request == active { result = draft }
             } catch {

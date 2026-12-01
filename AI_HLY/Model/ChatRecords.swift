@@ -24,6 +24,8 @@ public struct CanvasData: Codable, Hashable, Sendable {
 @Model
 class ChatRecords {
     var capabilityDraftData: Data? = nil
+    /// A new agent remains an editable draft on its original authoring conversation until explicitly saved.
+    var agentCreationDraftData: Data? = nil
     /// Conversation-specific versioned presentation. Nil keeps the original default.
     var presentationAssignmentData: Data? = nil
     var id: UUID? = UUID()

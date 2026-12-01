@@ -743,6 +743,17 @@ struct AddAgentView: View {
     @State private var autoFilling: Bool = false
     @State private var autoFilled: Bool = false
 
+    @Query(filter: #Predicate<ChatRecords> { $0.agentCreationDraftData != nil },
+           sort: \ChatRecords.lastEdited, order: .reverse) private var authoringRecords: [ChatRecords]
+    @SceneStorage("hanlin.new-agent.authoring-conversation") private var lastConversation = ""
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var draftHandle: HanlinNewAgentDrafts.Handle?
+    @State private var lastPersisted: HanlinNewAgentDrafts.Value?
+    @State private var authoringGoal = ""
+    @State private var pendingReview: HanlinAgentCreationResult?
+    @State private var unavailableModelID: UUID?
+    @State private var loaded = false
+    @State private var closed = false
     @State private var authoringSource: HanlinAgentAuthoringSource?
     @State private var generatedProfileID: UUID?
     @State private var saveRequest: UUID?
@@ -785,6 +796,18 @@ struct AddAgentView: View {
     var body: some View {
         NavigationStack {
             Form {
+                let available = authoringRecords.filter { record in
+                    record.id != draftHandle?.id && HanlinNewAgentDrafts.openDraftName(record) != nil
+                }
+                if !available.isEmpty {
+                    Section(HanlinAgentEditorText.string("Saved drafts")) {
+                        ForEach(available) { record in
+                            if let id = record.id, let name = HanlinNewAgentDrafts.openDraftName(record) {
+                                Button(name) { switchDraft(to: id) }
+                            }
+                        }
+                    }
+                }
                 // 头像区域
                 Section {
                     HStack {
@@ -934,14 +957,18 @@ struct AddAgentView: View {
                     }
                     if let model = selectedModel {
                         BaseModelCardView(model: model)
+                    } else if unavailableModelID != nil {
+                        Text(HanlinAgentEditorText.string("The saved base model is unavailable.")).foregroundStyle(.secondary)
                     }
                 }
                 
-                HanlinAgentCreationSection(model: selectedModel) { result in
+                HanlinAgentCreationSection(model: selectedModel, profile: agentProfileBinding.wrappedValue,
+                    authoringConversation: { try persistDraft().id }, goal: $authoringGoal, result: $pendingReview) { result in
                     agentProfileBinding.wrappedValue = result.proposal.profile
                     generatedProfileID = result.proposal.profile.id
                     authoringSource = result.source
                 }
+                .id(agentConfiguration.id)
 
                 Section {
                     NavigationLink {
@@ -957,14 +984,35 @@ struct AddAgentView: View {
                     Toggle(String(localized: "默认隐藏智能体", bundle: HanlinLocalization.bundle), isOn: $isHidden)
                 }
                 .tint(.hanlinHLBlue)
+                if draftHandle != nil {
+                    Button(HanlinAgentEditorText.string("Discard draft"), role: .destructive) { discardDraft() }
+                }
             }
+            .onAppear { restorePreviousDraft() }
+            .task(id: currentDraft) {
+                do {
+                    try await Task.sleep(for: .milliseconds(350))
+                    try persistChanges()
+                } catch {
+                    if !Task.isCancelled { showDraftError(error) }
+                }
+            }
+            .onChange(of: scenePhase) { _, phase in
+                if phase != .active { do { try persistChanges() } catch { showDraftError(error) } }
+            }
+            .onDisappear { do { try persistChanges() } catch { showDraftError(error) } }
+            .interactiveDismissDisabled(loaded && !closed && lastPersisted != currentDraft)
             .disabled(saveRequest != nil)
             .navigationTitle(String(localized: "添加智能体", bundle: HanlinLocalization.bundle))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
-                    Button(String(localized: "取消", bundle: HanlinLocalization.bundle)) {
-                        isPresented = false
+                    Button(HanlinAgentEditorText.string("Close")) {
+                        do {
+                            try persistChanges()
+                            closed = true
+                            isPresented = false
+                        } catch { showDraftError(error) }
                     }
                 }
                 ToolbarItem(placement: .navigationBarTrailing) {
@@ -1001,6 +1049,76 @@ struct AddAgentView: View {
         }
     }
     
+    private var currentDraft: HanlinNewAgentDrafts.Value {
+        let profile = agentProfileBinding.wrappedValue
+        return .init(profile: profile, selectedModelID: selectedModel?.id ?? unavailableModelID, hidden: isHidden,
+            goal: authoringGoal, review: pendingReview, source: generatedProfileID == profile.id ? authoringSource : nil)
+    }
+
+    private func persistDraft() throws -> HanlinNewAgentDrafts.Handle {
+        guard loaded, !closed else { throw HanlinAgentProfileError.revisionConflict }
+        let draft = currentDraft
+        if let draftHandle, draft == lastPersisted { return draftHandle }
+        let handle = try HanlinNewAgentDrafts.save(draft, replacing: draftHandle, in: modelContext.container)
+        draftHandle = handle
+        lastPersisted = draft
+        lastConversation = handle.id.uuidString
+        return handle
+    }
+
+    private func persistChanges() throws {
+        if loaded && !closed && lastPersisted != currentDraft { _ = try persistDraft() }
+    }
+
+    private func restorePreviousDraft() {
+        guard !loaded else { return }
+        lastPersisted = currentDraft
+        if let id = UUID(uuidString: lastConversation) {
+            do { try restoreDraft(id) } catch { lastConversation = ""; showDraftError(error) }
+        }
+        loaded = true
+    }
+
+    private func restoreDraft(_ id: UUID) throws {
+        guard let (handle, draft) = try HanlinNewAgentDrafts.load(id, in: modelContext.container) else {
+            lastConversation = ""
+            return
+        }
+        agentProfileBinding.wrappedValue = draft.profile
+        selectedModel = baseModel.first { $0.id == draft.selectedModelID && !$0.isDeleted }
+        unavailableModelID = selectedModel == nil ? draft.selectedModelID : nil
+        isHidden = draft.hidden
+        authoringGoal = draft.goal
+        pendingReview = draft.review
+        authoringSource = draft.source
+        generatedProfileID = draft.source == nil ? nil : draft.profile.id
+        draftHandle = handle
+        lastPersisted = currentDraft
+        lastConversation = id.uuidString
+    }
+
+    private func switchDraft(to id: UUID) {
+        do {
+            try persistChanges()
+            try restoreDraft(id)
+        } catch { showDraftError(error) }
+    }
+
+    private func discardDraft() {
+        guard let draftHandle else { return }
+        do {
+            try HanlinNewAgentDrafts.discard(draftHandle, in: modelContext.container)
+            closed = true
+            lastConversation = ""
+            isPresented = false
+        } catch { showDraftError(error) }
+    }
+
+    private func showDraftError(_ error: Error) {
+        alertMessage = error.localizedDescription
+        showAlert = true
+    }
+
     /// 获取当前最大 position 并 +1
     private var nextPosition: Int {
         return (allModels.map { $0.position ?? 999 }.max() ?? 0) + 1
@@ -1016,8 +1134,8 @@ struct AddAgentView: View {
         profile.name = profile.name.trimmingCharacters(in: .whitespacesAndNewlines)
         profile.instructions = profile.instructions.trimmingCharacters(in: .whitespacesAndNewlines)
         profile.icon = profile.icon.trimmingCharacters(in: .whitespacesAndNewlines)
-        var inserted: AllModels?
         do {
+            let handle = try persistDraft()
             let source = profile.id == generatedProfileID ? authoringSource : nil
             if source != nil {
                 guard let host = HanlinApplicationContextRegistry.context(for: modelContext.container) else {
@@ -1029,16 +1147,20 @@ struct AddAgentView: View {
                 }
             }
             try Task.checkCancellation()
-            let row = try HanlinAgentEditorPersistence.makeRow(
-                profile: profile, base: base, position: nextPosition, hidden: isHidden,
-                cachePolicyJSON: HanlinModelPromptCachePreferences.encode(base.promptCachePolicy),
-                source: source, context: modelContext)
-            modelContext.insert(row)
-            inserted = row
-            try modelContext.save()
+            try HanlinNewAgentDrafts.commit(handle, profile: profile, in: modelContext.container) { transaction in
+                let id = base.id
+                let matches = try transaction.fetch(FetchDescriptor<AllModels>(predicate: #Predicate { $0.id == id }))
+                guard matches.count == 1, let current = matches.first, current.identity == "model",
+                      !current.isDeleted else { throw HanlinAgentProfileError.revisionConflict }
+                return try HanlinAgentEditorPersistence.makeRow(profile: profile, base: current,
+                    position: nextPosition, hidden: isHidden,
+                    cachePolicyJSON: HanlinModelPromptCachePreferences.encode(current.promptCachePolicy),
+                    source: source, context: transaction)
+            }
+            closed = true
+            lastConversation = ""
             isPresented = false
         } catch {
-            if let inserted { modelContext.delete(inserted) }
             alertMessage = error.localizedDescription
             showAlert = true
         }

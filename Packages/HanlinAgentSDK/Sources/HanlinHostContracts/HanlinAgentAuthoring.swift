@@ -162,3 +162,87 @@ public struct HanlinAgentAuthoringReport: Codable, Hashable, Sendable {
     public var canSave: Bool { !findings.contains(where: \.blocksSave) }
     public init(checkedAt: Date = Date(), findings: [Finding]) { self.checkedAt = checkedAt; self.findings = findings }
 }
+
+public struct HanlinGeneratedAgentDraftReview: Codable, Equatable, Sendable {
+    public let proposal: HanlinAgentCreationProposal
+    public let report: HanlinAgentAuthoringReport
+    public let source: HanlinAgentAuthoringSource
+    public var canSave: Bool { report.canSave }
+    public init(proposal: HanlinAgentCreationProposal, report: HanlinAgentAuthoringReport, source: HanlinAgentAuthoringSource) {
+        self.proposal = proposal; self.report = report; self.source = source
+    }
+}
+
+/// Editor state on the authoring conversation. A review remains distinct from
+/// the configuration the user has explicitly applied to their form.
+public struct HanlinNewAgentDraftRecord: Codable, Equatable, Sendable {
+    public struct Value: Codable, Equatable, Sendable {
+        public var profile: HanlinAgentProfile
+        public var selectedModelID: UUID?
+        public var hidden: Bool
+        public var goal: String
+        public var review: HanlinGeneratedAgentDraftReview?
+        public var source: HanlinAgentAuthoringSource?
+        public init(profile: HanlinAgentProfile, selectedModelID: UUID?, hidden: Bool, goal: String,
+                    review: HanlinGeneratedAgentDraftReview? = nil, source: HanlinAgentAuthoringSource? = nil) {
+            self.profile = profile; self.selectedModelID = selectedModelID; self.hidden = hidden
+            self.goal = goal; self.review = review; self.source = source
+        }
+    }
+    public enum State: Codable, Equatable, Sendable {
+        case editing(Value), committed(UUID), discarded
+    }
+    public let schemaVersion: Int
+    public let conversationID: UUID
+    public private(set) var revision: UInt64
+    public private(set) var state: State
+
+    public init(conversationID: UUID, draft: Value) throws {
+        schemaVersion = 1; self.conversationID = conversationID; revision = 1; state = .editing(draft)
+        try validate(for: conversationID)
+    }
+
+    public func validate(for id: UUID) throws {
+        guard schemaVersion == 1 else { throw HanlinAgentProfileError.unsupportedSchema(schemaVersion) }
+        guard id == conversationID, revision > 0 else { throw HanlinAgentProfileError.identityMismatch }
+        if case .editing(let draft) = state {
+            guard draft.profile.revision == 1, draft.profile.schemaVersion == HanlinAgentProfile.currentSchemaVersion,
+                  draft.source.map({ $0.conversationID == id }) ?? true,
+                  draft.review.map({ $0.source.conversationID == id && $0.proposal.profile.id == draft.profile.id
+                      && $0.proposal.profile.revision == draft.profile.revision }) ?? true else {
+                throw HanlinAgentProfileError.identityMismatch
+            }
+        }
+    }
+
+    @discardableResult
+    public mutating func stage(_ draft: Value, expectedRevision: UInt64) throws -> Bool {
+        guard case .editing(let previous) = state, expectedRevision == revision else { throw HanlinAgentProfileError.revisionConflict }
+        guard previous.profile.id == draft.profile.id else { throw HanlinAgentProfileError.identityMismatch }
+        let next = try Self(conversationID: conversationID, draft: draft)
+        if state == next.state { return false }
+        return try replace(with: next.state)
+    }
+
+    /// False means an exact replay of an already successful transition.
+    @discardableResult
+    public mutating func finish(profileID: UUID, expectedRevision: UInt64) throws -> Bool {
+        if state == .committed(profileID), expectedRevision < UInt64.max, revision == expectedRevision + 1 { return false }
+        guard case .editing(let old) = state, old.profile.id == profileID, expectedRevision == revision else {
+            throw HanlinAgentProfileError.revisionConflict
+        }
+        return try replace(with: .committed(profileID))
+    }
+
+    @discardableResult
+    public mutating func discard(expectedRevision: UInt64) throws -> Bool {
+        if state == .discarded, expectedRevision < UInt64.max, revision == expectedRevision + 1 { return false }
+        guard case .editing = state, expectedRevision == revision else { throw HanlinAgentProfileError.revisionConflict }
+        return try replace(with: .discarded)
+    }
+
+    private mutating func replace(with newValue: State) throws -> Bool {
+        guard revision < UInt64.max else { throw HanlinAgentProfileError.revisionConflict }
+        revision += 1; state = newValue; return true
+    }
+}
