@@ -214,6 +214,18 @@ enum HanlinApplicationContextRegistry {
         }
     }
 
+    static func context(for container: ModelContainer) -> HanlinApplicationContext? {
+        guard let context = entries[ObjectIdentifier(container)]?.context,
+              context.modelContainer === container else { return nil }
+        return context
+    }
+
+    /// OS callbacks without an explicit host route must not guess among accounts.
+    static func soleContext() -> HanlinApplicationContext? {
+        let active = entries.values.compactMap(\.context)
+        return active.count == 1 ? active[0] : nil
+    }
+
     static func configuration(for container: ModelContainer) -> HanlinApplicationConfiguration {
         if let context = entries[ObjectIdentifier(container)]?.context,
            context.modelContainer === container { return context.configuration }

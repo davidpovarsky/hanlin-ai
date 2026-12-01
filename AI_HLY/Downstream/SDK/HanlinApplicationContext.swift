@@ -48,6 +48,18 @@ public final class HanlinApplicationContext {
         return id
     }
 
+    /// Host-only workflows keep the original agent/model selection and presentation while
+    /// deferring provider availability until an actual model/agent step is admitted.
+    @discardableResult
+    public func createAgentConversation(profileID: UUID, title: String? = nil,
+                                        requiresProvider: Bool = true) throws -> UUID {
+        dataManager.preloadDataIfNeeded()
+        let record = try HanlinConversationCreation.create(in: modelContainer.mainContext,
+            title: title, modelID: profileID, requiresProvider: requiresProvider)
+        guard let id = record.id else { throw HanlinApplicationError.invalidConversation }
+        return id
+    }
+
     public func conversation(_ id: UUID) throws -> HanlinConversationSummary {
         HanlinConversationSummary(try record(id))
     }
@@ -96,12 +108,22 @@ public struct HanlinConversationSummary: Identifiable, Hashable, Sendable {
 enum HanlinConversationCreation {
     static var defaultTitle: String { String(localized: "New chat", bundle: HanlinLocalization.bundle) }
 
-    static func create(in context: ModelContext, title: String? = nil, modelID: UUID? = nil) throws -> ChatRecords {
+    static func create(in context: ModelContext, title: String? = nil, modelID: UUID? = nil,
+                       requiresProvider: Bool = true) throws -> ChatRecords {
         let models = try context.fetch(FetchDescriptor<AllModels>(
             sortBy: [SortDescriptor(\AllModels.position, order: .forward)]))
         let providers = try context.fetch(FetchDescriptor<APIKeys>())
-        guard let selectedIndex = HanlinDefaultChatPolicy.creationModelIndex(
-            in: models, providers: providers, selectedModelID: modelID) else { throw HanlinApplicationError.noChatModelReady }
+        let selectedIndex: Int
+        if requiresProvider {
+            guard let index = HanlinDefaultChatPolicy.creationModelIndex(
+                in: models, providers: providers, selectedModelID: modelID) else { throw HanlinApplicationError.noChatModelReady }
+            selectedIndex = index
+        } else {
+            let indices = models.indices.filter { models[$0].id == modelID && models[$0].identity == "agent" && !models[$0].isHidden }
+            guard indices.count == 1, let index = indices.first,
+                  try models[index].agentProfileSnapshot() != nil else { throw HanlinApplicationError.noChatModelReady }
+            selectedIndex = index
+        }
         let suppliedTitle = title?.trimmingCharacters(in: .whitespacesAndNewlines)
         let hasCustomTitle = !(suppliedTitle?.isEmpty ?? true)
         let record = ChatRecords(name: hasCustomTitle ? suppliedTitle : defaultTitle,
