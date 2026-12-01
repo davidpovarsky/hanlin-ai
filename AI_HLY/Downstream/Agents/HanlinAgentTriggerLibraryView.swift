@@ -25,6 +25,15 @@ struct HanlinAgentTriggerLibraryView: View {
 
     var body: some View {
         List {
+            if agents.contains(where: { $0.id == profile.id && $0.modelContext != nil }) {
+                Section {
+                    NavigationLink {
+                        HanlinAgentTriggerDeliveriesView(profileID: profile.id)
+                    } label: {
+                        Label(HanlinTriggerDeliveryText.value("trigger.delivery.title"), systemImage: "clock.arrow.circlepath")
+                    }
+                }
+            }
             Section {
                 if profile.triggers.isEmpty {
                     ContentUnavailableView(text("trigger.empty"), systemImage: "bolt.badge.clock",

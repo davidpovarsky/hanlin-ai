@@ -218,7 +218,7 @@ private struct HanlinWorkflowStartView: View {
 }
 
 @MainActor
-private struct HanlinWorkflowOriginalApprovalView: View {
+struct HanlinWorkflowOriginalApprovalView: View {
     let owner: HanlinAppAgentSessionOwner
     let requestID: UUID
     var body: some View {

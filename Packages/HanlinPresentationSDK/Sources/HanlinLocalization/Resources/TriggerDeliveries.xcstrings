@@ -1,0 +1,934 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "trigger.delivery.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trigger deliveries"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מסירות של טריגרים"
+          }
+        }
+      }
+    },
+    "trigger.delivery.unavailable": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delivery history unavailable"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "היסטוריית המסירות אינה זמינה"
+          }
+        }
+      }
+    },
+    "trigger.delivery.savedRevision": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved agent revision"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גרסת הסוכן השמורה"
+          }
+        }
+      }
+    },
+    "trigger.delivery.testEvent": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Submit a test event"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שליחת אירוע בדיקה"
+          }
+        }
+      }
+    },
+    "trigger.delivery.testMatches": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Matched deliveries across saved agents"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מסירות תואמות בכל הסוכנים השמורים"
+          }
+        }
+      }
+    },
+    "trigger.delivery.savedFooter": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This history uses saved trigger definitions. Unsaved edits in the agent editor do not change these deliveries."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ההיסטוריה משתמשת בהגדרות טריגרים שמורות. שינויים שטרם נשמרו בעורך הסוכן אינם משנים את המסירות האלה."
+          }
+        }
+      }
+    },
+    "trigger.delivery.empty": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No recorded deliveries"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין מסירות מתועדות"
+          }
+        }
+      }
+    },
+    "trigger.delivery.emptyDetail": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Events admitted by saved triggers appear here with their original state and run receipts."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אירועים שהתקבלו בטריגרים שמורים יופיעו כאן עם מצבם המקורי וקבלות ההרצה שלהם."
+          }
+        }
+      }
+    },
+    "trigger.delivery.history": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorded deliveries"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מסירות מתועדות"
+          }
+        }
+      }
+    },
+    "trigger.delivery.rejections": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Events rejected during admission"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אירועים שנדחו בעת הקבלה"
+          }
+        }
+      }
+    },
+    "trigger.delivery.hostStatus": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trigger host status"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מצב מארח הטריגרים"
+          }
+        }
+      }
+    },
+    "trigger.delivery.refresh": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refresh"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רענון"
+          }
+        }
+      }
+    },
+    "trigger.delivery.requestFailed": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Request could not be completed"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן להשלים את הבקשה"
+          }
+        }
+      }
+    },
+    "trigger.delivery.ok": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אישור"
+          }
+        }
+      }
+    },
+    "trigger.delivery.live": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Original run is active"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ההרצה המקורית פעילה"
+          }
+        }
+      }
+    },
+    "trigger.delivery.stored": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stored receipt"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קבלה שמורה"
+          }
+        }
+      }
+    },
+    "trigger.delivery.test": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test event"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אירוע בדיקה"
+          }
+        }
+      }
+    },
+    "trigger.delivery.detail": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delivery details"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פרטי המסירה"
+          }
+        }
+      }
+    },
+    "trigger.delivery.triggerRevision": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frozen trigger revision"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גרסת הטריגר שנקבעה למסירה"
+          }
+        }
+      }
+    },
+    "trigger.delivery.targetRevision": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frozen target agent revision"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גרסת סוכן היעד שנקבעה למסירה"
+          }
+        }
+      }
+    },
+    "trigger.delivery.effects": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorded effect state"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מצב התוצאה המתועד"
+          }
+        }
+      }
+    },
+    "trigger.delivery.effect.notDispatched": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not dispatched"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טרם נשלח לביצוע"
+          }
+        }
+      }
+    },
+    "trigger.delivery.effect.confirmedNoEffect": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirmed no effect"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אומת שלא בוצע שינוי"
+          }
+        }
+      }
+    },
+    "trigger.delivery.effect.confirmedCommitted": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirmed committed"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הביצוע אושר"
+          }
+        }
+      }
+    },
+    "trigger.delivery.effect.uncertain": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outcome requires reconciliation"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נדרש בירור של תוצאת הביצוע"
+          }
+        }
+      }
+    },
+    "trigger.delivery.attempts": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorded attempts"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ניסיונות מתועדים"
+          }
+        }
+      }
+    },
+    "trigger.delivery.notBefore": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eligible from"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "זמינה החל מ־"
+          }
+        }
+      }
+    },
+    "trigger.delivery.reconcileRequired": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review the original run receipts and reconcile uncertain effects before retrying."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לבדוק את קבלות ההרצה המקוריות ולברר תוצאות לא ודאיות לפני ניסיון חוזר."
+          }
+        }
+      }
+    },
+    "trigger.delivery.run": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run this delivery"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הפעלת המסירה"
+          }
+        }
+      }
+    },
+    "trigger.delivery.cancel": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel this delivery"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ביטול המסירה"
+          }
+        }
+      }
+    },
+    "trigger.delivery.requestActive": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Request in progress"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הבקשה בטיפול"
+          }
+        }
+      }
+    },
+    "trigger.delivery.openConversation": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open original conversation"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתיחת השיחה המקורית"
+          }
+        }
+      }
+    },
+    "trigger.delivery.workflowHistory": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open original workflow history"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתיחת היסטוריית התהליך המקורי"
+          }
+        }
+      }
+    },
+    "trigger.delivery.controlFooter": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controls act on the original saved delivery. A queued state does not mean execution has started."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הפעולות מתבצעות על המסירה השמורה המקורית. מצב של המתנה בתור אינו מעיד שההרצה התחילה."
+          }
+        }
+      }
+    },
+    "trigger.delivery.hostRequest": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Existing host request"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בקשה קיימת של המארח"
+          }
+        }
+      }
+    },
+    "trigger.delivery.activity": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Original agent activity"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פעילות הסוכן המקורית"
+          }
+        }
+      }
+    },
+    "trigger.delivery.eventID": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Event ID"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מזהה האירוע"
+          }
+        }
+      }
+    },
+    "trigger.delivery.triggerID": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trigger ID"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מזהה הטריגר"
+          }
+        }
+      }
+    },
+    "trigger.delivery.sourceID": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source ID"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מזהה המקור"
+          }
+        }
+      }
+    },
+    "trigger.delivery.occurred": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Event time"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מועד האירוע"
+          }
+        }
+      }
+    },
+    "trigger.delivery.event": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stored event"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "האירוע השמור"
+          }
+        }
+      }
+    },
+    "trigger.delivery.mappedInputs": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapped inputs"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הקלטים שמופו"
+          }
+        }
+      }
+    },
+    "trigger.delivery.task": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Task"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "משימה"
+          }
+        }
+      }
+    },
+    "trigger.delivery.protectedTask": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protected task reference"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הפניה למשימה מוגנת"
+          }
+        }
+      }
+    },
+    "trigger.delivery.output": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorded output"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פלט מתועד"
+          }
+        }
+      }
+    },
+    "trigger.delivery.previousAttempts": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Previous attempt receipts"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קבלות מניסיונות קודמים"
+          }
+        }
+      }
+    },
+    "trigger.delivery.completeReceipt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Complete stored receipt"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הקבלה השמורה המלאה"
+          }
+        }
+      }
+    },
+    "trigger.delivery.export": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export stored receipt"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ייצוא הקבלה השמורה"
+          }
+        }
+      }
+    },
+    "trigger.delivery.deliveryID": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delivery ID"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מזהה המסירה"
+          }
+        }
+      }
+    },
+    "trigger.delivery.receiptFooter": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exports contain the original stored receipt. Protected values remain opaque references."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הייצוא כולל את הקבלה השמורה המקורית. ערכים מוגנים נשארים כהפניות אטומות."
+          }
+        }
+      }
+    },
+    "trigger.delivery.testScope": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The event is matched against all saved, enabled triggers in this application. This history panel shows the selected agent."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "האירוע נבדק מול כל הטריגרים השמורים והפעילים ביישום. מסך ההיסטוריה הזה מציג את הסוכן שנבחר."
+          }
+        }
+      }
+    },
+    "trigger.delivery.testWaits": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deliveries created for this test event wait for a manual Run action, including triggers configured for automatic execution."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מסירות שנוצרות מאירוע הבדיקה ממתינות לפעולת הפעלה ידנית, גם בטריגרים שהוגדרו להפעלה אוטומטית."
+          }
+        }
+      }
+    },
+    "trigger.delivery.newEventID": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Generate a new event ID"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יצירת מזהה אירוע חדש"
+          }
+        }
+      }
+    },
+    "trigger.delivery.eventKind": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Event kind"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סוג האירוע"
+          }
+        }
+      }
+    },
+    "trigger.delivery.correlation": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correlation ID (optional)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מזהה קישור בין אירועים (רשות)"
+          }
+        }
+      }
+    },
+    "trigger.delivery.payload": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Event payload"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תוכן האירוע"
+          }
+        }
+      }
+    },
+    "trigger.delivery.close": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סגירה"
+          }
+        }
+      }
+    },
+    "trigger.delivery.submitTest": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Submit test"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שליחת בדיקה"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
