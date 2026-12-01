@@ -109,8 +109,11 @@ final class HanlinExternalMiniAppSession {
             if let request, let mailbox = try? mailbox() {
                 let receipt = MiniAppResult(requestID: request.id, status: .error,
                     message: error.localizedDescription)
-                do { try mailbox.complete(receipt); result = receipt }
-                catch { self.error = error.localizedDescription }
+                do {
+                    try mailbox.complete(receipt)
+                    result = receipt
+                    await returnToSource()
+                } catch { self.error = error.localizedDescription }
             }
         }
     }

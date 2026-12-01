@@ -1923,6 +1923,7 @@
 				"Downstream/AgentDiagnostics/AgentDiagnosticsView.swift" ,
 				"Downstream/AgentDiagnostics/AgentRuntimeUIAcceptanceProvider.swift" ,
 				"Downstream/AgentDiagnostics/AgentTokenUsage.swift" ,
+				"Downstream/AgentDiagnostics/HanlinDynamicTypeAcceptanceProbe.swift" ,
 				"Downstream/AgentSkills/Analysis/BashSkillSyntaxAnalyzer.swift" ,
 				"Downstream/AgentSkills/Analysis/SkillSyntaxFindings.swift" ,
 				"Downstream/AgentSkills/AssistantCapabilitySession+AgentProfile.swift" ,
@@ -1958,9 +1959,12 @@
 				"Downstream/Agents/HanlinAgentEditorSupport.swift" ,
 				"Downstream/Agents/HanlinAgentHomeView.swift" ,
 				"Downstream/Agents/HanlinAgentPresentation.swift" ,
+				"Downstream/Agents/HanlinAgentPresentationPreview.swift" ,
+				"Downstream/Agents/HanlinAgentPresentationSection.swift" ,
 				"Downstream/Agents/HanlinAgentTeamHostAvailability.swift" ,
 				"Downstream/Agents/HanlinAgentTeamLibraryView.swift" ,
 				"Downstream/Agents/HanlinAgentTeamRunsView.swift" ,
+				"Downstream/Agents/HanlinAgentTestingLaunchView.swift" ,
 				"Downstream/Agents/HanlinAgentTriggerDeliveriesView.swift" ,
 				"Downstream/Agents/HanlinAgentTriggerLibraryView.swift" ,
 				"Downstream/Agents/HanlinAgentWorkflowLibraryView.swift" ,
@@ -2019,6 +2023,7 @@
 				"Downstream/ChatInput/HanlinDetachedCapabilityChips.swift" ,
 				"Downstream/ChatInput/HanlinDraftPersistence.swift" ,
 				"Downstream/ChatInput/HanlinFeedback.swift" ,
+				"Downstream/ChatInput/HanlinModelCatalogObserver.swift" ,
 				"Downstream/ChatInput/HanlinModelPickerPopover.swift" ,
 				"Downstream/ChatInput/HanlinModelZoomPopover.swift" ,
 				"Downstream/ChatInput/HanlinMorphComposer.swift" ,
@@ -2045,6 +2050,7 @@
 				"Downstream/ChatPresentation/AgentSDK/HanlinA2UIAgentPresentationAdapter.swift" ,
 				"Downstream/ChatPresentation/AgentSDK/HanlinA2UIAppPresentation.swift" ,
 				"Downstream/ChatPresentation/AgentSDK/HanlinA2UICompleteBatchValidator.swift" ,
+				"Downstream/ChatPresentation/AgentSDK/HanlinA2UIPresentationConsumer.swift" ,
 				"Downstream/ChatPresentation/AgentSDK/HanlinOfficialA2UIToolPayload.swift" ,
 				"Downstream/ChatPresentation/AgentSDK/HanlinToolConsentSheet.swift" ,
 				"Downstream/ChatPresentation/AgentSDK/HanlinToolPermissionsView.swift" ,
@@ -2106,7 +2112,12 @@
 				"Downstream/HostServices/Runtime/HanlinRuntimeBroker.swift" ,
 				"Downstream/HostServices/Runtime/HanlinRuntimeWireProtocol.swift" ,
 				"Downstream/HostServices/Runtime/RuntimeAvailabilityStore.swift" ,
+				"Downstream/HostServices/System/HanlinSystemServicesBroker+Health.swift" ,
+				"Downstream/HostServices/System/HanlinSystemServicesBroker+Media.swift" ,
 				"Downstream/HostServices/System/HanlinSystemServicesBroker.swift" ,
+				"Downstream/HostServices/Tools/AppleNativeTool+Health.swift" ,
+				"Downstream/HostServices/Tools/AppleNativeTool+Media.swift" ,
+				"Downstream/HostServices/Tools/AppleNativeTool+Motion.swift" ,
 				"Downstream/HostServices/Tools/AppleNativeTool.swift" ,
 				"Downstream/MCP/Core/MCPChatSelection.swift" ,
 				"Downstream/MCP/Core/MCPCompatibilityReport.swift" ,
@@ -2340,6 +2351,7 @@
 				"Downstream/SDK/HanlinAgentWorkspaceAccess.swift" ,
 				"Downstream/SDK/HanlinApplicationAgentAuthoring.swift" ,
 				"Downstream/SDK/HanlinApplicationAgentCreator.swift" ,
+				"Downstream/SDK/HanlinApplicationAgentTesting.swift" ,
 				"Downstream/SDK/HanlinApplicationComponents.swift" ,
 				"Downstream/SDK/HanlinApplicationConfiguration.swift" ,
 				"Downstream/SDK/HanlinApplicationContext.swift" ,
@@ -2550,6 +2562,7 @@
 				"Views/Components/ChatandFile.swift" ,
 				"Views/Components/DocumentPicker.swift" ,
 				"Views/Components/HanlinCalendarItemOpenButton.swift" ,
+				"Views/Components/HanlinCoreAIModelImportView.swift" ,
 				"Views/Components/HanlinHelpView.swift" ,
 				"Views/Components/ImagePicker.swift" ,
 				"Views/Components/KnowledgeWritingView.swift" ,
@@ -4735,7 +4748,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.itorah.chavrusachat.widgets;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PRODUCT_MODULE_NAME = HanlinScriptingWidgetsHost;
-				PROVISIONING_PROFILE_SPECIFIER = "ChavrusaChat Widgets App Store";
+				PROVISIONING_PROFILE_SPECIFIER = "Hanlin Widget App Store Wave 2 ca631021 20261125";
 				SKIP_INSTALL = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -4836,7 +4849,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.itorah.chavrusachat;
 				PRODUCT_NAME = AI_Hanlin;
 				PRODUCT_MODULE_NAME = HanlinApp;
-				PROVISIONING_PROFILE_SPECIFIER = "ChavrusaChat App Store";
+				PROVISIONING_PROFILE_SPECIFIER = "Hanlin ai App Store Mac 148901 85e374570dba";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES;

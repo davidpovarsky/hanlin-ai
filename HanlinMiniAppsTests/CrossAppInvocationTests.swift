@@ -116,6 +116,29 @@ final class CrossAppInvocationTests: XCTestCase {
         XCTAssertEqual(try store.pendingResults(sourceAppID: original.source.appID).map(\.text), ["retained"])
         XCTAssertNotNil(session.error)
         XCTAssertFalse(session.returning)
+
+        // A source also needs its error callback if the chosen catalog app
+        // disappears before the producer opens the request.
+        let unavailable = MiniAppInvocation(appID: "missing-" + UUID().uuidString,
+            source: original.source, callbacks: original.callbacks)
+        try store.enqueue(unavailable)
+        var errorCallbacks: [URL] = []
+        let failedLaunch = HanlinExternalMiniAppSession(requestID: unavailable.id, store: store) { url in
+            errorCallbacks.append(url)
+            XCTAssertEqual(try? store.result(id: unavailable.id)?.status, .error)
+            return false
+        }
+        await failedLaunch.load()
+        let savedError = try XCTUnwrap(try store.result(id: unavailable.id))
+        XCTAssertEqual(savedError.status, .error)
+        XCTAssertEqual(errorCallbacks, [try XCTUnwrap(unavailable.callbackURL(for: savedError))])
+        let cold = HanlinExternalMiniAppSession(requestID: unavailable.id, store: store) { _ in
+            XCTFail("Restoring a saved error must not automatically reopen its callback.")
+            return false
+        }
+        try cold.restoreRequest()
+        XCTAssertEqual(cold.result, savedError)
+        XCTAssertTrue(try store.pendingResults(sourceAppID: original.source.appID).contains(savedError))
     }
 
     func testTextStudioWindowsRestoreTheirOwnDrafts() throws {

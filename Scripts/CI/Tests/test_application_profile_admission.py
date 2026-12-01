@@ -64,25 +64,48 @@ class ProfilePreparerAdmissionTests(unittest.TestCase):
 
     def test_admitted_prepare_retains_original_config_and_libffi_after_source_gates(self):
         for optional in (False, True):
-            with self.subTest(optional=optional):
-                events = []
-                run = object.__new__(subject.Run)
-                run.profile_admission = {"identity": {"profile": "application-coreai27"}} if optional else None
+            for cache_ready in (False, True):
+                with self.subTest(optional=optional, cache_ready=cache_ready):
+                    events = []
+                    facts = {"fixture": "qualified-original-tooling"}
+                    run = object.__new__(subject.Run)
+                    run.profile_admission = {"identity": {"profile": "application-coreai27"}} if optional else None
+                    run.state = {}
+                    run.save = lambda: events.append("save-tooling")
 
-                def command(name, argv):
-                    events.append(name)
-                    if name == "libffi-artifacts":
-                        self.assertEqual(argv, ["node", "Scripts/ExpoNativeAPI/prepare-ios-dependencies.mjs", "--libffi-only"])
-                    if name == "resolve-packages":
-                        raise RuntimeError("stop before native resolution")
+                    def command(name, argv):
+                        events.append(name)
+                        if name == "nativescript-tooling":
+                            self.assertEqual(argv, ["npm", "ci", "--prefix", "Scripts/NativeScript",
+                                                   "--ignore-scripts", "--no-audit", "--no-fund"])
+                        if name == "nativescript-metadata-tool":
+                            self.assertEqual(argv, [sys.executable, "Scripts/NativeScript/build-metadata-tool.py"])
+                        if name == "libffi-artifacts":
+                            self.assertEqual(argv, ["node", "Scripts/ExpoNativeAPI/prepare-ios-dependencies.mjs", "--libffi-only"])
+                        if name == "resolve-packages":
+                            raise RuntimeError("stop before native resolution")
 
-                run.command = command
-                with mock.patch.object(subject, "ensure_original_config", side_effect=lambda: events.append("original-config")), \
-                        self.assertRaisesRegex(RuntimeError, "stop before native resolution"):
-                    run.prepare()
-                expected = [] if optional else ["manifest-check"]
-                self.assertEqual(events, expected + ["project-check", "original-config", "libffi-artifacts", "resolve-packages"])
-                self.assertFalse((self.root / "Config.xcconfig").exists())
+                    def inspect(name, value):
+                        def observed(root):
+                            self.assertEqual(root, self.root)
+                            events.append(name)
+                            return value
+                        return observed
+
+                    run.command = command
+                    with mock.patch.object(subject, "ensure_original_config", side_effect=lambda: events.append("original-config")), \
+                            mock.patch.object(subject, "inspect_package", side_effect=inspect("inspect-package", None)), \
+                            mock.patch.object(subject, "tool_cache_ready", side_effect=inspect("cache-ready", cache_ready)), \
+                            mock.patch.object(subject, "inspect_tooling", side_effect=inspect("inspect-tooling", facts)), \
+                            self.assertRaisesRegex(RuntimeError, "stop before native resolution"):
+                        run.prepare()
+                    expected = [] if optional else ["manifest-check"]
+                    expected += ["project-check", "original-config", "nativescript-tooling", "inspect-package", "cache-ready"]
+                    if not cache_ready:
+                        expected.append("nativescript-metadata-tool")
+                    self.assertEqual(events, expected + ["inspect-tooling", "save-tooling", "libffi-artifacts", "resolve-packages"])
+                    self.assertIs(run.state["nativeScriptMetadataInputs"], facts)
+                    self.assertFalse((self.root / "Config.xcconfig").exists())
 
     def test_changed_receipt_source_profile_or_cache_identity_blocks_test_before_descriptor_moves(self):
         identity = {"profile": "application-coreai27", "sourceSHA": "a" * 40,
@@ -102,11 +125,28 @@ class ProfilePreparerAdmissionTests(unittest.TestCase):
             run.command.assert_not_called()
             self.assertFalse(self.derived.exists())
 
+    def test_matching_profile_still_requires_original_native_tooling_evidence(self):
+        identity = {"profile": "application-coreai27", "sourceSHA": "a" * 40}
+        (self.evidence / "prepare").mkdir(parents=True)
+        (self.evidence / "prepare/receipt.json").write_text(json.dumps({
+            "status": "PREPARED", "derivedData": str(self.derived), "applicationProfile": identity}))
+        run = object.__new__(subject.Run)
+        run.evidence, run.derived = self.evidence, self.derived
+        run.profile_admission = {"identity": identity}
+        run.inventory = {"sourceFiles": {}}
+        run.command = mock.Mock(side_effect=AssertionError("No native command may execute"))
+        with self.assertRaisesRegex(RuntimeError, "lacks original NativeScript tooling evidence"):
+            run.test({"files": {}})
+        run.command.assert_not_called()
+        self.assertFalse(self.derived.exists())
+
     def test_canonical_provenance_is_a_preparation_input_and_lock_allowance_is_unchanged(self):
         name = "docs/agent-sdk/unified-package-manifest.json"
         self.assertNotEqual(subject.preparation_inputs({name: "old"}), subject.preparation_inputs({name: "new"}))
         for dependency in ("Scripts/ExpoNativeAPI/dependency-lock.json",
-                           "Scripts/ExpoNativeAPI/prepare-ios-dependencies.mjs"):
+                           "Scripts/ExpoNativeAPI/prepare-ios-dependencies.mjs",
+                           "Scripts/CI/IntegrationValidation/native_metadata_tooling.py",
+                           *subject.NATIVE_METADATA_SOURCE_INPUTS):
             with self.subTest(dependency=dependency):
                 self.assertNotEqual(subject.preparation_inputs({dependency: "old"}),
                                     subject.preparation_inputs({dependency: "new"}))

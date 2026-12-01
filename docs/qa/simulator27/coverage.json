@@ -3,24 +3,314 @@
   "cases": [
     {
       "selector": "AI_HLYUITests/HanlinSimulatorAcceptanceUITests/testEnglishDraftSurvivesPortraitLandscapeRoundTrip",
-      "device_families": ["iPhone", "iPad"],
-      "locales": ["en"],
-      "coverage_tags": ["rotation", "draft_retention"],
-      "fixture_paths": ["AI_HLY/Downstream/AgentDiagnostics/AgentRuntimeUIAcceptanceProvider.swift", "AI_HLY/AI_HLY.swift"]
+      "device_families": [
+        "iPhone",
+        "iPad"
+      ],
+      "locales": [
+        "en"
+      ],
+      "coverage_tags": [
+        "rotation",
+        "draft_retention"
+      ],
+      "fixture_paths": [
+        "AI_HLY/Downstream/AgentDiagnostics/AgentRuntimeUIAcceptanceProvider.swift",
+        "AI_HLY/AI_HLY.swift"
+      ]
     },
     {
       "selector": "AI_HLYUITests/HanlinSimulatorAcceptanceUITests/testHebrewLargeTextPanelRoundTripPreservesDraft",
-      "device_families": ["iPhone", "iPad"],
-      "locales": ["he"],
-      "coverage_tags": ["rtl", "draft_retention"],
-      "fixture_paths": ["AI_HLY/Downstream/AgentDiagnostics/AgentRuntimeUIAcceptanceProvider.swift", "AI_HLY/AI_HLY.swift"]
+      "device_families": [
+        "iPhone",
+        "iPad"
+      ],
+      "locales": [
+        "he"
+      ],
+      "coverage_tags": [
+        "rtl",
+        "draft_retention"
+      ],
+      "fixture_paths": [
+        "AI_HLY/Downstream/AgentDiagnostics/AgentRuntimeUIAcceptanceProvider.swift",
+        "AI_HLY/AI_HLY.swift"
+      ]
     },
     {
       "selector": "AI_HLYUITests/HanlinSimulatorAcceptanceUITests/testDraftSurvivesLeavingAndReturningToSeededChat",
-      "device_families": ["iPhone", "iPad"],
-      "locales": ["en"],
-      "coverage_tags": ["navigation", "draft_restore"],
-      "fixture_paths": ["AI_HLY/Downstream/AgentDiagnostics/AgentRuntimeUIAcceptanceProvider.swift", "AI_HLY/AI_HLY.swift"]
+      "device_families": [
+        "iPhone",
+        "iPad"
+      ],
+      "locales": [
+        "en"
+      ],
+      "coverage_tags": [
+        "navigation",
+        "draft_restore"
+      ],
+      "fixture_paths": [
+        "AI_HLY/Downstream/AgentDiagnostics/AgentRuntimeUIAcceptanceProvider.swift",
+        "AI_HLY/AI_HLY.swift",
+        "AI_HLY/MainTabView.swift",
+        "AI_HLYUITests/HanlinSidebarAcceptanceNavigation.swift",
+        "AI_HLY/SettingsView.swift"
+      ]
+    },
+    {
+      "selector": "AI_HLYUITests/HanlinPost149201NavigationUITests/testEnglishSidebarOwnsFullScreenDestinationsAndPreservesDraft",
+      "device_families": [
+        "iPhone",
+        "iPad"
+      ],
+      "locales": [
+        "en"
+      ],
+      "coverage_tags": [
+        "navigation",
+        "window_behavior",
+        "transitions"
+      ],
+      "fixture_paths": [
+        "AI_HLY/Downstream/AgentDiagnostics/AgentRuntimeUIAcceptanceProvider.swift",
+        "AI_HLY/AI_HLY.swift",
+        "AI_HLY/MainTabView.swift",
+        "AI_HLY/SettingsView.swift",
+        "AI_HLY/Downstream/ChatPresentation/HanlinPersonalLibraryView.swift"
+      ]
+    },
+    {
+      "selector": "AI_HLYUITests/HanlinPost149201NavigationUITests/testHebrewSidebarOwnsFullScreenDestinationsAndPreservesDraft",
+      "device_families": [
+        "iPhone",
+        "iPad"
+      ],
+      "locales": [
+        "he"
+      ],
+      "coverage_tags": [
+        "navigation",
+        "window_behavior",
+        "transitions"
+      ],
+      "fixture_paths": [
+        "AI_HLY/Downstream/AgentDiagnostics/AgentRuntimeUIAcceptanceProvider.swift",
+        "AI_HLY/AI_HLY.swift",
+        "AI_HLY/MainTabView.swift",
+        "AI_HLY/SettingsView.swift",
+        "AI_HLY/Downstream/ChatPresentation/HanlinPersonalLibraryView.swift"
+      ]
+    },
+    {
+      "selector": "AI_HLYUITests/AgentRuntimeConversationUITests/testUserBubbleLongPressKeepsNativeActionsAndOriginalMessage",
+      "device_families": [
+        "iPhone",
+        "iPad"
+      ],
+      "locales": [
+        "en"
+      ],
+      "coverage_tags": [
+        "gestures",
+        "transitions"
+      ],
+      "fixture_paths": [
+        "AI_HLY/Downstream/AgentDiagnostics/AgentRuntimeUIAcceptanceProvider.swift",
+        "AI_HLY/AI_HLY.swift",
+        "AI_HLY/MainTabView.swift"
+      ]
+    },
+    {
+      "selector": "AI_HLYUITests/AgentRuntimeConversationUITests/testHebrewNewChatAndNativeMessageActions",
+      "device_families": [
+        "iPhone",
+        "iPad"
+      ],
+      "locales": [
+        "he"
+      ],
+      "coverage_tags": [
+        "gestures",
+        "transitions"
+      ],
+      "fixture_paths": [
+        "AI_HLY/Downstream/AgentDiagnostics/AgentRuntimeUIAcceptanceProvider.swift",
+        "AI_HLY/AI_HLY.swift",
+        "AI_HLY/MainTabView.swift"
+      ]
+    },
+    {
+      "selector": "AI_HLYUITests/AgentRuntimeConversationUITests/testUI07StopAndRetryRecoveryWithoutDuplicateBubbles",
+      "device_families": [
+        "iPhone",
+        "iPad"
+      ],
+      "locales": [
+        "en"
+      ],
+      "coverage_tags": [
+        "errors_recovery"
+      ],
+      "fixture_paths": [
+        "AI_HLY/Downstream/AgentDiagnostics/AgentRuntimeUIAcceptanceProvider.swift",
+        "AI_HLY/AI_HLY.swift",
+        "AI_HLY/MainTabView.swift"
+      ]
+    },
+    {
+      "selector": "AI_HLYUITests/AgentRuntimeConversationUITests/testHebrewUI07StopAndRetryRecoveryWithoutDuplicateBubbles",
+      "device_families": [
+        "iPhone",
+        "iPad"
+      ],
+      "locales": [
+        "he"
+      ],
+      "coverage_tags": [
+        "errors_recovery"
+      ],
+      "fixture_paths": [
+        "AI_HLY/Downstream/AgentDiagnostics/AgentRuntimeUIAcceptanceProvider.swift",
+        "AI_HLY/AI_HLY.swift",
+        "AI_HLY/MainTabView.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings"
+      ]
+    },
+    {
+      "selector": "AI_HLYUITests/HanlinPost149201NavigationUITests/testIPadWindowedAppsKeepsEnglishSidebarAndDraftAcrossRealResize",
+      "device_families": [
+        "iPad"
+      ],
+      "locales": [
+        "en"
+      ],
+      "coverage_tags": [
+        "window_behavior",
+        "navigation"
+      ],
+      "fixture_paths": [
+        "AI_HLY/Downstream/AgentDiagnostics/AgentRuntimeUIAcceptanceProvider.swift",
+        "AI_HLY/AI_HLY.swift",
+        "AI_HLY/MainTabView.swift",
+        "AI_HLY/Downstream/ChatPresentation/HanlinPersonalLibraryView.swift"
+      ]
+    },
+    {
+      "selector": "AI_HLYUITests/HanlinPost149201NavigationUITests/testIPadWindowedAppsKeepsHebrewSidebarAndDraftAcrossRealResize",
+      "device_families": [
+        "iPad"
+      ],
+      "locales": [
+        "he"
+      ],
+      "coverage_tags": [
+        "window_behavior",
+        "navigation",
+        "rtl"
+      ],
+      "fixture_paths": [
+        "AI_HLY/Downstream/AgentDiagnostics/AgentRuntimeUIAcceptanceProvider.swift",
+        "AI_HLY/AI_HLY.swift",
+        "AI_HLY/MainTabView.swift",
+        "AI_HLY/Downstream/ChatPresentation/HanlinPersonalLibraryView.swift"
+      ]
+    },
+    {
+      "selector": "AI_HLYUITests/HanlinDynamicTypeAcceptanceUITests/testEnglishObservedLargeTextKeyboardAndRotationPreserveDraft",
+      "device_families": [
+        "iPhone",
+        "iPad"
+      ],
+      "locales": [
+        "en"
+      ],
+      "coverage_tags": [
+        "keyboard",
+        "dynamic_type",
+        "rotation",
+        "draft_retention"
+      ],
+      "fixture_paths": [
+        "AI_HLY/Downstream/AgentDiagnostics/AgentRuntimeUIAcceptanceProvider.swift",
+        "AI_HLY/AI_HLY.swift",
+        "AI_HLY/MainTabView.swift",
+        "AI_HLYUITests/HanlinSidebarAcceptanceNavigation.swift",
+        "AI_HLY/Downstream/AgentDiagnostics/HanlinDynamicTypeAcceptanceProbe.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/Composer/NativeMultilineTextEditor.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/Composer/HanlinMorphComposer.swift"
+      ]
+    },
+    {
+      "selector": "AI_HLYUITests/HanlinDynamicTypeAcceptanceUITests/testHebrewObservedLargeTextKeyboardAndRotationPreserveDraft",
+      "device_families": [
+        "iPhone",
+        "iPad"
+      ],
+      "locales": [
+        "he"
+      ],
+      "coverage_tags": [
+        "keyboard",
+        "dynamic_type",
+        "rotation",
+        "draft_retention"
+      ],
+      "fixture_paths": [
+        "AI_HLY/Downstream/AgentDiagnostics/AgentRuntimeUIAcceptanceProvider.swift",
+        "AI_HLY/AI_HLY.swift",
+        "AI_HLY/MainTabView.swift",
+        "AI_HLYUITests/HanlinSidebarAcceptanceNavigation.swift",
+        "AI_HLY/Downstream/AgentDiagnostics/HanlinDynamicTypeAcceptanceProbe.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/Composer/NativeMultilineTextEditor.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/Composer/HanlinMorphComposer.swift"
+      ]
+    },
+    {
+      "selector": "AI_HLYUITests/HanlinSkillCenterUITests/testEnglishInvalidSkillFormRecoversAndPersists",
+      "device_families": [
+        "iPhone",
+        "iPad"
+      ],
+      "locales": [
+        "en"
+      ],
+      "coverage_tags": [
+        "forms",
+        "errors_recovery"
+      ],
+      "fixture_paths": [
+        "AI_HLY/Downstream/AgentDiagnostics/AgentRuntimeUIAcceptanceProvider.swift",
+        "AI_HLY/AI_HLY.swift",
+        "AI_HLY/MainTabView.swift",
+        "AI_HLYUITests/HanlinSidebarAcceptanceNavigation.swift",
+        "AI_HLY/Downstream/AgentSkills/UI/SkillEditorView.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/SkillL10n.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings"
+      ]
+    },
+    {
+      "selector": "AI_HLYUITests/HanlinSkillCenterUITests/testHebrewInvalidSkillFormRecoversAndPersists",
+      "device_families": [
+        "iPhone",
+        "iPad"
+      ],
+      "locales": [
+        "he"
+      ],
+      "coverage_tags": [
+        "forms",
+        "errors_recovery"
+      ],
+      "fixture_paths": [
+        "AI_HLY/Downstream/AgentDiagnostics/AgentRuntimeUIAcceptanceProvider.swift",
+        "AI_HLY/AI_HLY.swift",
+        "AI_HLY/MainTabView.swift",
+        "AI_HLYUITests/HanlinSidebarAcceptanceNavigation.swift",
+        "AI_HLY/Downstream/AgentSkills/UI/SkillEditorView.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/SkillL10n.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings"
+      ]
     }
   ]
 }

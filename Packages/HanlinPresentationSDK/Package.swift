@@ -12,12 +12,14 @@ let package = Package(
         .library(name: "HanlinPresentationKit", targets: ["HanlinPresentationKit"]),
         .library(name: "HanlinRichUI", targets: ["HanlinRichUI"]),
         .library(name: "HanlinChatUI", targets: ["HanlinChatUI"]),
+        .library(name: "HanlinAgentTestingUI", targets: ["HanlinAgentTestingUI"]),
         .library(name: "HanlinChatPresentation", targets: ["HanlinChatPresentation"]),
         .library(name: "HanlinA2UI", targets: ["HanlinA2UI"]),
         .library(name: "HanlinMiniAppsUI", targets: ["HanlinMiniAppsUI"])
     ],
     dependencies: [
         .package(path: "../HanlinPlatform"),
+        .package(path: "../HanlinAgentSDK"),
         .package(url: "https://github.com/davidpovarsky/hanlin-streaming-markdown",
                  revision: "3ab0999269666f68b0721a90fe2a7996a359dd8f"),
         .package(url: "https://github.com/a2ui-project/a2ui",
@@ -40,6 +42,12 @@ let package = Package(
         ]),
         .target(name: "HanlinAgentActivityUI", dependencies: [
             "HanlinAgentActivityCore", "HanlinChatUI", "HanlinPresentationKit", "HanlinLocalization"
+        ]),
+        .target(name: "HanlinAgentTestingUI", dependencies: [
+            "HanlinChatUI", "HanlinLocalization",
+            .product(name: "HanlinAgentCore", package: "HanlinAgentSDK"),
+            .product(name: "HanlinHostContracts", package: "HanlinAgentSDK"),
+            .product(name: "HanlinPlatformContracts", package: "HanlinPlatform")
         ]),
         .target(name: "HanlinRichUI", dependencies: ["HanlinPresentationKit", "HanlinLocalization"],
                 resources: [.copy("Resources/OpenUI")]),
@@ -64,6 +72,12 @@ let package = Package(
         ]),
         .testTarget(name: "HanlinLocalizationTests", dependencies: ["HanlinLocalization"]),
         .testTarget(name: "HanlinChatUITests", dependencies: ["HanlinChatUI"]),
+        .testTarget(name: "HanlinAgentTestingUITests", dependencies: [
+            "HanlinAgentTestingUI",
+            .product(name: "HanlinAgentCore", package: "HanlinAgentSDK"),
+            .product(name: "HanlinHostContracts", package: "HanlinAgentSDK"),
+            .product(name: "HanlinPlatformContracts", package: "HanlinPlatform")
+        ]),
         .testTarget(name: "HanlinPresentationKitTests", dependencies: ["HanlinPresentationKit"]),
         .testTarget(name: "HanlinChatPresentationTests", dependencies: ["HanlinChatPresentation"])
     ],

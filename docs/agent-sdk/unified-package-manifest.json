@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "sourceOwnership": "one original source path per target",
   "applicationModule": "AI_Hanlin",
-  "applicationSourceCount": 600,
+  "applicationSourceCount": 613,
   "selectedProducts": null,
   "products": [
     "HanlinHostContracts",
@@ -44,6 +44,7 @@
     "HanlinPresentationKit",
     "HanlinRichUI",
     "HanlinChatUI",
+    "HanlinAgentTestingUI",
     "HanlinChatPresentation",
     "HanlinA2UI",
     "HanlinMiniAppsUI",
@@ -58,7 +59,7 @@
     "TorahLibraryKit",
     "HanlinApplication"
   ],
-  "targets": 121,
+  "targets": 123,
   "localPackageEdgesRemaining": 0,
   "inputs": {
     "Packages/HanlinAgentSDK/Package.swift": "16becff5f9e626f171d21f0277684c249c773f3169334fc9a63a37876c44a36e",
@@ -70,7 +71,7 @@
     "Packages/HanlinNativeScriptRuntime/Package.swift": "88a4926e884e6804246a7d077efed3837271886a9825585b1e561b4ce1576120",
     "Packages/HanlinParityMiniApp/Package.swift": "66025f0b1fb7db7db9b8a24426319b651858f3454295780ee807edd335cec90b",
     "Packages/HanlinPlatform/Package.swift": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82",
-    "Packages/HanlinPresentationSDK/Package.swift": "c0483af01bfe2336a657704fdd85e107e9479b7b33397944c7f6ff6c3a244594",
+    "Packages/HanlinPresentationSDK/Package.swift": "934258bf6413c4953763cd16f8bc14267e8f9ce8bdaea7db31d2d1faa50a1283",
     "Packages/HanlinProductSplit/Package.swift": "31234398119e82e9895391040f281e9c9895c2cc73f962c12f1b37489e7f5e3a",
     "Packages/HanlinQuickJS/Package.swift": "3b3e64732c71724b027fd28236f635073d02a3c208cbd9060fafaf802a47480e",
     "Packages/HanlinSefariaMiniApp/Package.swift": "7ac94c46688313d32e03c2ffa3bb74c1f1dc00fc8b0b8b7322ae1286b918d50c",
@@ -80,6 +81,6 @@
     "Packages/HanlinWikipediaMiniApp/Package.swift": "01b8cc014f8a5e853b644947fd6684df56b65b37feb08ef23f410fb56c902d8e",
     "Packages/IOSSystemLite/Package.swift": "06c6721c4b59328ba4f78997c9a8b23330357db12d3a619207dc1bac8cb76bab",
     "Packages/TorahLibraryKit/Package.swift": "4423074f870fe146b8914dc275db77aedef4cc1b6c0b856dfad844b65c3a21d6",
-    "Scripts/SDK/application_products.json": "75d508598ad67dbde717c31f88c96a0d53d9429796f4d2c5fe57321f322203ac"
+    "Scripts/SDK/application_products.json": "07eebc7047243bce4953ebac936863d3b570b5d843e97e34472941d21f042933"
   }
 }

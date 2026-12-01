@@ -162,11 +162,15 @@ class HostLinkOwnershipTests(unittest.TestCase):
                        and obj["productName"] == entry["product"]
                        and (entry["package"] == "HanlinSDK"
                             or objects[obj["package"]].get("repositoryURL", "").rstrip("/").removesuffix(".git").rsplit("/", 1)[-1] == entry["package"])]
-            if entry["product"] == "HanlinChatPresentation":
-                # A new internal SDK dependency is owned by AI_Hanlin. It must
-                # not acquire an unnecessary direct link edge in either host.
+            if entry["product"] in {"HanlinChatPresentation", "HanlinAgentTestingUI"}:
+                # Internal SDK dependencies are owned directly by AI_Hanlin.
+                # Neither product acquires a second link edge in the thin hosts.
                 self.assertEqual(entry["package"], "HanlinSDK")
-                self.assertIn("HanlinChatPresentation", closure[0])
+                self.assertIn(entry["product"], closure[0])
+                self.assertTrue(any(value[0] == entry["product"]
+                                    for dependency in app_target["dependencies"]
+                                    for kind, value in dependency.items()
+                                    if kind in {"target", "byName"}), entry)
                 self.assertFalse(matches)
             else:
                 self.assertTrue(matches, entry)
