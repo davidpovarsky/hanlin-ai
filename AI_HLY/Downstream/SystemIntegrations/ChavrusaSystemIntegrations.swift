@@ -1,6 +1,6 @@
 import HanlinWidgetUI
 import HanlinLocalization
-import AlarmKit
+import HanlinScriptDeviceServices
 import AppIntents
 import Foundation
 import UIKit
@@ -48,10 +48,6 @@ public struct EnableChavrusaNotificationsIntent: AppIntent {
     }
 }
 
-struct ChavrusaAlarmMetadata: AlarmMetadata {
-    let note: String
-}
-
 public struct ScheduleChavrusaAlarmIntent: AppIntent {
     public static let title = LocalizedStringResource("Schedule an Alarm with Hanlin", table: "HanlinAppIntents")
     public static let description = IntentDescription(LocalizedStringResource("Schedules a system alarm at the time you choose.", table: "HanlinAppIntents"))
@@ -69,26 +65,19 @@ public struct ScheduleChavrusaAlarmIntent: AppIntent {
     public init() {}
 
     public func perform() async throws -> some IntentResult & ProvidesDialog {
-        let authorization = try await AlarmManager.shared.requestAuthorization()
-        guard authorization == .authorized else {
-            return .result(dialog: IntentDialog(LocalizedStringResource("Alarm access wasn’t granted.", bundle: .atURL(HanlinLocalization.bundle.bundleURL))))
-        }
-
-        let time = Alarm.Schedule.Relative.Time(hour: hour, minute: minute)
-        let schedule: Alarm.Schedule = .relative(.init(time: time, repeats: .never))
         let enteredTitle = alarmTitle.trimmingCharacters(in: .whitespacesAndNewlines)
         let displayTitle = enteredTitle.isEmpty ? String(localized: "Alarm", bundle: HanlinLocalization.bundle) : enteredTitle
-        let alert = AlarmPresentation.Alert(title: "\(displayTitle)")
-        let attributes = AlarmAttributes(
-            presentation: AlarmPresentation(alert: alert),
-            metadata: ChavrusaAlarmMetadata(note: alarmTitle),
-            tintColor: .blue
-        )
-        let configuration = AlarmManager.AlarmConfiguration.alarm(
-            schedule: schedule,
-            attributes: attributes
-        )
-        try await AlarmManager.shared.schedule(id: UUID(), configuration: configuration)
+        do {
+            _ = try await HanlinAppleAlarmService.shared.execute(.init(
+                operation: .scheduleAlarm,
+                id: UUID(),
+                title: displayTitle,
+                schedule: .init(hour: hour, minute: minute),
+                localeIdentifier: Locale.current.identifier
+            ))
+        } catch HanlinAppleAlarmError.permissionDenied {
+            return .result(dialog: IntentDialog(LocalizedStringResource("Alarm access wasn’t granted.", bundle: .atURL(HanlinLocalization.bundle.bundleURL))))
+        }
         return .result(dialog: IntentDialog(LocalizedStringResource("The alarm was scheduled.", bundle: .atURL(HanlinLocalization.bundle.bundleURL))))
     }
 }
