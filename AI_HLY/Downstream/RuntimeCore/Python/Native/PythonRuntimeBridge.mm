@@ -3,6 +3,7 @@
 #include <Python/Python.h>
 #include "PythonCancellationContext.hpp"
 #include "PythonThreadOwnership.hpp"
+#include "PythonAppleContext.hpp"
 #include <mutex>
 #include <atomic>
 #include <memory>
@@ -147,10 +148,13 @@ char *HanlinPythonExecute(const char *requestJSON) {
     PyObject *globals = PyDict_New();
     PyObject *cancellationFunction = HanlinPythonCancellation::makeFunction(cancellation);
     PyObject *threadCounter = HanlinPythonThreads::makeCounter(threadOwner);
-    if (!globals || !cancellationFunction || !threadCounter ||
+    PyObject *appleFunction = HanlinPythonApple::makeFunction(executionID.UTF8String, cancellation);
+    if (!globals || !cancellationFunction || !threadCounter || !appleFunction ||
         PyDict_SetItemString(globals, "_hanlin_is_cancelled", cancellationFunction) != 0 ||
-        PyDict_SetItemString(globals, "_hanlin_owned_thread_count", threadCounter) != 0) {
+        PyDict_SetItemString(globals, "_hanlin_owned_thread_count", threadCounter) != 0 ||
+        PyDict_SetItemString(globals, "_hanlin_apple_json", appleFunction) != 0) {
         threadOwner->active.store(false);
+        Py_XDECREF(appleFunction);
         Py_XDECREF(threadCounter);
         Py_XDECREF(cancellationFunction);
         Py_XDECREF(globals);
@@ -158,6 +162,7 @@ char *HanlinPythonExecute(const char *requestJSON) {
         PyGILState_Release(gil);
         return CopyUTF8(@"{\"error\":\"Unable to allocate the Python job context.\"}");
     }
+    Py_DECREF(appleFunction);
     Py_DECREF(threadCounter);
     Py_DECREF(cancellationFunction);
     PyObject *requestString = PyUnicode_DecodeUTF8(requestJSON, strlen(requestJSON), "strict");

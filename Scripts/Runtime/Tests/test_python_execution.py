@@ -59,7 +59,7 @@ class PythonExecutionTests(unittest.TestCase):
         cls.addClassCleanup(lambda: sys.path.remove(str(root)))
         cls.native = importlib.import_module("_thread_owner_probe")
 
-    def execute(self, source, *, timeout=None, preview=1024, cancelled=lambda: False, environment=None, cli=False, stdin=None, files=None):
+    def execute(self, source, *, timeout=None, preview=1024, cancelled=lambda: False, environment=None, cli=False, stdin=None, files=None, apple_native=None):
         root = tempfile.TemporaryDirectory(prefix="hanlin-python-job-")
         self.addCleanup(root.cleanup)
         request = {"executionID": "fixture", "source": source, "workspace": root.name,
@@ -82,12 +82,67 @@ class PythonExecutionTests(unittest.TestCase):
         counter, close = self.native.make()
         try:
             namespace = runpy.run_path(str(RUNNER), init_globals={"__hanlin_request_json": json.dumps(request),
-                "_hanlin_is_cancelled": cancelled, "_hanlin_owned_thread_count": counter})
+                "_hanlin_is_cancelled": cancelled, "_hanlin_owned_thread_count": counter, "_hanlin_apple_json": apple_native})
         finally:
             close()
         result = json.loads(namespace["_hanlin_response_json"])
         self.assertNotIn("error", result, result)
         return result
+
+    def test_apple_language_transport_uses_original_callable_and_restores_module(self):
+        # This is a language/ownership transport fixture, not an Apple OS result.
+        import types
+        previous = sys.modules.get("hanlin")
+        sentinel = types.ModuleType("previous-hanlin-fixture")
+        sys.modules["hanlin"] = sentinel
+        calls = []
+        def native(operation, payload):
+            calls.append((operation, json.loads(payload)))
+            return json.dumps({"resultJSON": json.dumps({"fixture": "native-transport", "owner": "job-A"})})
+        try:
+            for cli in (False, True):
+                result = self.execute("from hanlin import apple\nprint(apple.invoke('fixture.operation', {'text':'שלום🙂'})['owner'])", cli=cli, apple_native=native)
+                self.assertEqual(result["exitCode"], 0, result)
+                self.assertEqual(result["stdout"].strip(), "job-A")
+                self.assertIs(sys.modules["hanlin"], sentinel)
+            self.assertEqual(len(calls), 2)
+            self.assertEqual(calls[0], ("apple.invoke", {"operationID": "fixture.operation", "parameters": {"text": "שלום🙂"}, "schemaRevision": 1}))
+        finally:
+            if previous is None:
+                sys.modules.pop("hanlin", None)
+            else:
+                sys.modules["hanlin"] = previous
+
+    def test_apple_language_transport_rejects_lossy_json_before_calling_native(self):
+        calls = []
+        def native(operation, payload):
+            calls.append((operation, payload))
+            raise AssertionError("Invalid JSON reached native transport")
+        for source in [
+            "apple.invoke('notifications.schedule', {'seconds':float('nan')})",
+            "apple.invoke('notifications.schedule', {'seconds':float('inf')})",
+            "apple.invoke('fixture.operation', {1:'not a string key'})",
+            "cycle=[]\ncycle.append(cycle)\napple.invoke('fixture.operation', {'cycle':cycle})",
+            "apple.invoke('fixture.operation', {'value':object()})",
+        ]:
+            result = self.execute(source, apple_native=native)
+            self.assertEqual(result["exitCode"], 1, result)
+        self.assertEqual(calls, [])
+
+    def test_apple_language_transport_preserves_native_failure_without_retry(self):
+        calls = []
+        def native(operation, payload):
+            calls.append((operation, payload))
+            return json.dumps({"error": "NATIVE_FIXTURE_FAILURE_AFTER_ACK_UNCERTAIN", "errorType": "fixture"})
+        result = self.execute("apple.invoke('fixture.operation')", apple_native=native, preview=8192)
+        self.assertEqual(result["exitCode"], 1, result)
+        self.assertIn("NATIVE_FIXTURE_FAILURE_AFTER_ACK_UNCERTAIN", result["stderr"])
+        self.assertEqual(len(calls), 1)
+
+    def test_unattached_python_apple_module_does_not_fabricate_a_result(self):
+        result = self.execute("from hanlin import apple\napple.catalog()")
+        self.assertEqual(result["exitCode"], 1, result)
+        self.assertIn("original live host execution context", result["stderr"])
 
     def test_missing_dependency_preserves_original_error_and_suggests_package_recovery(self):
         result = self.execute("print('before missing import')\nimport hanlin_dependency_missing_fixture_20261121\n", preview=8192)

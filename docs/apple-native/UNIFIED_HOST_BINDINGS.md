@@ -30,7 +30,8 @@ HanlinSystemServicesBroker, HanlinHostServicesBroker, adapters and tool catalog.
 | NativeScript | Existing session-bound @hanlin/host-services facade and native request callback |
 | Agent tools | Existing NativeToolCatalog, AppleNativeTool family projections, original manage_calendar |
 | Node / TypeScript free code | apple export from the original hanlin:runtime module and original durable command port |
-| Python / JavaScriptCore free code | Binding remains to be implemented; host discovery reports notExposed |
+| Python free code | Per-job native callable through original PythonRuntimeBridge; from hanlin import apple |
+| JavaScriptCore free code | Per-job synchronous apple facade in the original JavaScriptCore execution context |
 
 Node/TypeScript example using the installed execution context:
 
@@ -38,10 +39,30 @@ Node/TypeScript example using the installed execution context:
     const definitions = await apple.catalog({ family: 'contacts' });
     const result = await apple.invoke('contacts.search', { query: 'David', limit: 100 });
 
+Python uses the same native broker and native JSON contracts:
+
+    from hanlin import apple
+    definitions = apple.catalog({"family": "contacts"})
+    result = apple.invoke("contacts.search", {"query": "David"})
+
+JavaScriptCore exposes synchronous calls on its dedicated interpreter queue:
+
+    const definitions = apple.catalog({ family: "system" });
+    const result = apple.invoke("system.information");
+
+Its existing public-API cancellation limitation for running JavaScript remains
+explicit; an OS call can cooperate with cancellation, but arbitrary running
+JavaScript is not reported as forcibly terminated. Python releases its GIL while
+waiting for native OS work. Retained Python callbacks stay bound to their original
+job and fail after that job unregisters; they cannot adopt the next job's profile.
+
 Every job captures its own host context. A shared runtime process does not adopt
 the first launcher's profile for subsequent jobs. An observer of a submitted job
 does not replace or remove that job's owner context. Already acknowledged
 mutations are not replayed after observation failures or late cancellation.
+All embedded-language Apple calls retain their command intent and actual native
+response under the original job's commands directory. Interrupted or uncertain
+calls are reconciled from those receipts rather than implicitly resubmitted.
 
 ## Presentation and configuration
 
@@ -64,5 +85,14 @@ as explicit user values and validated before the native call.
   tests is explicitly a transport fixture, not a real OS permission or mutation.
 - NativeScript generated facade/declarations passed the original strict
   compiler and drift workflow after regeneration.
+- On the Mac, original Host production preparation at 8502a7773f and a74db6bea4:
+  195 tests passed, one long-duration test skipped, zero failures; the actual
+  packed archive passed its JITless fetch check. This is Host evidence, not Apple
+  permission or mutation evidence.
+- Python runner with the new adapter source: 20 tests passed, one long-duration
+  test skipped. It exercises original CPython/thread ownership and explicitly
+  labeled language-transport fixtures. The new actual embedded Python/JSC
+  native-broker tests are authored in HanlinEmbeddedAppleBindingTests and remain
+  to be run in the native application.
 - Full app compilation, real native mutations, cross-consumer acceptance,
   visual/device checks and release gates remain required for this slice.

@@ -58,16 +58,8 @@ struct RuntimeCommandDispatcher: Sendable {
                       let context = HanlinHostCallContext.current else {
                     throw RuntimeCoreError.invalidRequest("Apple API calls require their original, live host execution context.")
                 }
-                let output = try await HanlinHostServicesBroker.shared.invokeApple(
-                    operation: request.arguments[0], payloadJSON: request.arguments[1], context: context)
-                let stdout = directory.appending(path: "apple-stdout.json")
-                let stderr = directory.appending(path: "apple-stderr.log")
-                // A completed native mutation retains its actual reply even if
-                // cancellation arrives afterwards. This command is never retried.
-                try Data(output.utf8).write(to: stdout, options: .atomic)
-                try Data().write(to: stderr, options: .atomic)
-                try writeResponse(directory: directory, exitCode: 0,
-                    stdout: stdout.path, stderr: stderr.path, executionID: request.id)
+                _ = try await invokeApple(operation: request.arguments[0], payloadJSON: request.arguments[1],
+                    context: context, directory: directory, executionID: request.id)
                 return
             case "shell":
                 guard let shell else { throw RuntimeCoreError.runtimeUnavailable(.shell) }
@@ -84,15 +76,37 @@ struct RuntimeCommandDispatcher: Sendable {
         } catch {
             // Synchronous atomic receipt survives observation cancellation. The
             // Host consumes this file; losing an HTTP response never replays work.
-            let directory = try fileLayout.validatedDescendant(directory, of: fileLayout.root)
-            let stdout = directory.appending(path: "adapter-stdout.log")
-            let stderr = directory.appending(path: "adapter-stderr.log")
-            try Data().write(to: stdout, options: .atomic)
-            let cancelled = error is CancellationError
-            try Data((cancelled ? "Command cancelled.\n" : error.localizedDescription + "\n").utf8).write(to: stderr, options: .atomic)
-            try writeResponse(directory: directory, exitCode: cancelled ? 130 : 127,
-                stdout: stdout.path, stderr: stderr.path, executionID: nil)
+            try recordFailure(error, directory: directory)
         }
+    }
+
+    /// The same native command and durable response protocol serves all
+    /// embedded language adapters; only their calling conventions differ.
+    func invokeApple(operation: String, payloadJSON: String, context: HanlinHostCallContext,
+                     directory: URL, executionID: UUID) async throws -> String {
+        let directory = try fileLayout.validatedDescendant(directory, of: fileLayout.root)
+        try Task.checkCancellation()
+        let output = try await HanlinHostServicesBroker.shared.invokeApple(
+            operation: operation, payloadJSON: payloadJSON, context: context)
+        let stdout = directory.appending(path: "apple-stdout.json")
+        let stderr = directory.appending(path: "apple-stderr.log")
+        // No cancellation check after an acknowledged native mutation.
+        try Data(output.utf8).write(to: stdout, options: .atomic)
+        try Data().write(to: stderr, options: .atomic)
+        try writeResponse(directory: directory, exitCode: 0,
+            stdout: stdout.path, stderr: stderr.path, executionID: executionID)
+        return output
+    }
+
+    func recordFailure(_ error: any Error, directory: URL) throws {
+        let directory = try fileLayout.validatedDescendant(directory, of: fileLayout.root)
+        let stdout = directory.appending(path: "adapter-stdout.log")
+        let stderr = directory.appending(path: "adapter-stderr.log")
+        try Data().write(to: stdout, options: .atomic)
+        let cancelled = error is CancellationError
+        try Data((cancelled ? "Command cancelled.\n" : error.localizedDescription + "\n").utf8).write(to: stderr, options: .atomic)
+        try writeResponse(directory: directory, exitCode: cancelled ? 130 : 127,
+            stdout: stdout.path, stderr: stderr.path, executionID: nil)
     }
 
     private func writeResponse(directory: URL, exitCode: Int, stdout: String, stderr: String, executionID: UUID?) throws {

@@ -47,7 +47,9 @@ actor HanlinRuntimeBroker {
                 workspace: workspace, environment: environment,
                 limits: effectiveLimits
             )
-            return try await core.python.execute(request)
+            return try await HanlinHostCallContext.$current.withValue(context) {
+                try await core.python.execute(request)
+            }
 
         case .javaScriptCore:
             let request = RuntimeExecutionRequest(
@@ -55,7 +57,9 @@ actor HanlinRuntimeBroker {
                 workspace: workspace, environment: environment,
                 limits: effectiveLimits
             )
-            return try await core.javaScriptCore.execute(request)
+            return try await HanlinHostCallContext.$current.withValue(context) {
+                try await core.javaScriptCore.execute(request)
+            }
 
         case .typeScript:
             let tsResult = try await compileAndExecuteTypeScript(

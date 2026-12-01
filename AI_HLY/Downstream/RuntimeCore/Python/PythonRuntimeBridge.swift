@@ -23,25 +23,32 @@ private func HanlinPythonUnregisterExecution(_ executionID: UnsafePointer<CChar>
 
 enum PythonRuntimeBridge {
     private static let executionQueue = DispatchQueue(label: "hanlin.python.execution", qos: .userInitiated)
-    private static let pending = Mutex<[UUID: PythonQueuedExecution]>([:])
+    private struct Entry: Sendable {
+        let operation: PythonQueuedExecution
+        let apple: HanlinRuntimeAppleBinding?
+    }
+    private static let pending = Mutex<[UUID: Entry]>([:])
 
     nonisolated static func cancel(id: UUID) {
         id.uuidString.withCString(HanlinPythonCancelExecution)
-        pending.withLock { $0[id] }?.cancelBeforeStarting()
+        let entry = pending.withLock { $0[id] }
+        entry?.apple?.cancel()
+        entry?.operation.cancelBeforeStarting()
     }
 
-    static func register(id: UUID) {
+    static func register(id: UUID, apple: HanlinRuntimeAppleBinding? = nil) {
         id.uuidString.withCString(HanlinPythonRegisterExecution)
-        pending.withLock { $0[id] = PythonQueuedExecution() }
+        pending.withLock { $0[id] = Entry(operation: PythonQueuedExecution(), apple: apple) }
     }
     static func unregister(id: UUID) {
         id.uuidString.withCString(HanlinPythonUnregisterExecution)
-        _ = pending.withLock { $0.removeValue(forKey: id) }
+        pending.withLock { $0.removeValue(forKey: id) }?.apple?.cancel()
     }
 
     static func execute(requestJSON: String, id: UUID, onStart: @escaping @Sendable () -> Void) async throws -> Data {
         try Task.checkCancellation()
-        guard let operation = pending.withLock({ $0[id] }) else { throw RuntimeCoreError.invalidIdentifier }
+        guard let entry = pending.withLock({ $0[id] }) else { throw RuntimeCoreError.invalidIdentifier }
+        let operation = entry.operation
         return try await withTaskCancellationHandler {
             try await withCheckedThrowingContinuation { continuation in
                 guard operation.bind(continuation, input: requestJSON) else { return }
@@ -57,6 +64,13 @@ enum PythonRuntimeBridge {
             }
         } onCancel: { cancel(id: id) }
     }
+    nonisolated static func appleTransport(id: UUID, operation: String, payloadJSON: String) -> String {
+        guard let apple = pending.withLock({ $0[id]?.apple }) else {
+            return #"{"error":"The original Python host context is no longer available.","errorType":"invalidCallerContext"}"#
+        }
+        return apple.transport(operation: operation, payloadJSON: payloadJSON)
+    }
+
     static func version() throws -> String {
         HanlinApplicationResources.bundle.bundlePath.withCString(HanlinPythonSetResourceBundle)
         guard let pointer = HanlinPythonVersion() else { throw RuntimeCoreError.runtimeUnavailable(.localPython) }
@@ -70,4 +84,14 @@ enum PythonRuntimeBridge {
         defer { HanlinPythonFree(pointer) }
         return Data(String(cString: pointer).utf8)
     }
+}
+
+@_cdecl("HanlinPythonInvokeApple")
+nonisolated func hanlinPythonInvokeApple(_ executionID: UnsafePointer<CChar>?,
+                                         _ operation: UnsafePointer<CChar>?,
+                                         _ payloadJSON: UnsafePointer<CChar>?) -> UnsafeMutablePointer<CChar>? {
+    guard let executionID, let operation, let payloadJSON,
+          let id = UUID(uuidString: String(cString: executionID)) else { return nil }
+    return strdup(PythonRuntimeBridge.appleTransport(id: id, operation: String(cString: operation),
+                                                     payloadJSON: String(cString: payloadJSON)))
 }

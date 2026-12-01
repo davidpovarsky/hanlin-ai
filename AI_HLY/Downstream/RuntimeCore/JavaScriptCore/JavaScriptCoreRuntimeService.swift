@@ -6,11 +6,17 @@ actor JavaScriptCoreRuntimeService {
     private typealias Pending = RuntimeQueuedExecution<URL, RuntimeExecutionResult>
     private let environmentStore: RuntimeEnvironmentStore?
     private let jobs: RuntimeJobStore
-    private var active: [UUID: Pending] = [:]
+    private struct ActiveExecution: Sendable {
+        let pending: Pending
+        let apple: HanlinRuntimeAppleBinding
+    }
+    private let fileLayout: RuntimeFileLayout
+    private var active: [UUID: ActiveExecution] = [:]
     private var stopGeneration: UInt64 = 0
     private var stopRequested = false
     init(environment: RuntimeEnvironmentStore? = nil, fileLayout: RuntimeFileLayout = .default, jobs: RuntimeJobStore? = nil) {
         self.environmentStore = environment
+        self.fileLayout = fileLayout
         self.jobs = jobs ?? RuntimeJobStore(fileLayout: fileLayout)
     }
     private var snapshotValue = RuntimeSnapshot.stopped(.javaScriptCore)
@@ -40,7 +46,8 @@ actor JavaScriptCoreRuntimeService {
     }
 
     func cancel(id: UUID) async throws {
-        active[id]?.cancelBeforeStarting()
+        active[id]?.pending.cancelBeforeStarting()
+        active[id]?.apple.cancel()
         try await jobs.requestCancellation(id: id, kind: .javaScriptCore)
     }
 
@@ -59,10 +66,14 @@ actor JavaScriptCoreRuntimeService {
         try Task.checkCancellation()
         let initial = try await jobs.create(id: request.id, kind: .javaScriptCore)
         let pending = Pending()
-        active[request.id] = pending
+        let directory = jobs.directory(id: request.id, kind: .javaScriptCore)
+        let apple = HanlinRuntimeAppleBinding(context: HanlinHostCallContext.current,
+            owner: owner, request: request, directory: directory, fileLayout: fileLayout)
+        active[request.id] = .init(pending: pending, apple: apple)
         let jobs = self.jobs
         let interruption = owner?.registerInterruption { reason in
             pending.cancelBeforeStarting()
+            apple.cancel()
             Task { try? await jobs.requestInterruption(id: request.id, kind: .javaScriptCore, reason: reason) }
         }
         defer { if let interruption { owner?.unregisterInterruption(interruption) } }
@@ -71,6 +82,7 @@ actor JavaScriptCoreRuntimeService {
         snapshotValue.state = .executing
         snapshotValue.activeExecutionCount = active.count
         defer {
+            apple.cancel()
             active.removeValue(forKey: request.id)
             snapshotValue.activeExecutionCount = active.count
             if active.isEmpty { snapshotValue.state = stopRequested ? .stopped : .ready }
@@ -86,7 +98,6 @@ actor JavaScriptCoreRuntimeService {
         }
         defer { progress.cancel() }
         if let observer { await observer(initial) }
-        let directory = jobs.directory(id: request.id, kind: .javaScriptCore)
         do {
             let output = try await withTaskCancellationHandler {
                 try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<RuntimeExecutionResult, any Error>) in
@@ -96,12 +107,13 @@ actor JavaScriptCoreRuntimeService {
                         do {
                             try owner?.checkInterruption()
                             Task { try? await jobs.markRunning(id: request.id, kind: .javaScriptCore) }
-                            pending.complete(.success(try Self.evaluate(request, environment: environment, directory: directory)))
+                            pending.complete(.success(try Self.evaluate(request, environment: environment, directory: directory, apple: apple)))
                         } catch { pending.complete(.failure(error)) }
                     }
                 }
             } onCancel: {
                 pending.cancelBeforeStarting()
+                apple.cancel()
                 Task { try? await jobs.requestCancellation(id: request.id, kind: .javaScriptCore) }
             }
             let result = output.recordingCancellation(Task.isCancelled)
@@ -117,7 +129,8 @@ actor JavaScriptCoreRuntimeService {
 
     /// Contexts/callbacks stay on the synchronous execution queue. Public JSC
     /// APIs cannot safely kill running code; the actor stays responsive meanwhile.
-    private static func evaluate(_ request: RuntimeExecutionRequest, environment: [String: String], directory: URL) throws -> RuntimeExecutionResult {
+    private static func evaluate(_ request: RuntimeExecutionRequest, environment: [String: String], directory: URL,
+                                 apple: HanlinRuntimeAppleBinding) throws -> RuntimeExecutionResult {
         let started = ContinuousClock.now
         guard let context = JSContext() else { throw RuntimeCoreError.runtimeUnavailable(.javaScriptCore) }
         let capture = try JavaScriptCoreOutputCapture(directory: directory)
@@ -130,9 +143,15 @@ actor JavaScriptCoreRuntimeService {
             }
         }
         context.setObject(append, forKeyedSubscript: "__hanlinConsole" as NSString)
+        let invokeApple: @convention(block) (String, String) -> String = { operation, payload in
+            apple.transport(operation: operation, payloadJSON: payload)
+        }
+        context.setObject(invokeApple, forKeyedSubscript: "__hanlinApple" as NSString)
+        context.evaluateScript(appleBootstrap)
         defer {
             context.exceptionHandler = nil
             context.setObject(nil, forKeyedSubscript: "__hanlinConsole" as NSString)
+            context.setObject(nil, forKeyedSubscript: "__hanlinApple" as NSString)
         }
         context.evaluateScript("""
             globalThis.console = {
@@ -155,6 +174,49 @@ actor JavaScriptCoreRuntimeService {
         return try capture.result(id: request.id, value: jsonValue, exitCode: exception == nil ? 0 : 1,
             milliseconds: milliseconds, previewBytes: request.limits.maximumOutputBytes)
     }
+
+    /// JavaScriptCore has a synchronous public execution API. These thin calls
+    /// synchronously await the same native service on its dedicated queue; no
+    /// browser event loop, network transport or extra runtime is fabricated.
+    private static let appleBootstrap = """
+    (() => {
+      function validate(value, ancestors = new Set()) {
+        if (value === null || typeof value === 'string' || typeof value === 'boolean') return;
+        if (typeof value === 'number' && Number.isFinite(value)) return;
+        if (typeof value !== 'object' || ancestors.has(value)) throw new TypeError('Apple API parameters must be finite, acyclic JSON values.');
+        const prototype = Object.getPrototypeOf(value);
+        if (!Array.isArray(value) && prototype !== Object.prototype && prototype !== null) throw new TypeError('Apple API objects must be ordinary JSON objects.');
+        ancestors.add(value);
+        if (Array.isArray(value)) {
+          for (const item of value) validate(item, ancestors);
+        } else {
+          for (const key of Reflect.ownKeys(value)) {
+            if (typeof key !== 'string') throw new TypeError('Apple API keys must be strings.');
+            validate(value[key], ancestors);
+          }
+        }
+        ancestors.delete(value);
+      }
+      function call(operation, payload) {
+        validate(payload);
+        const response = JSON.parse(__hanlinApple(operation, JSON.stringify(payload)));
+        if (typeof response.error === 'string') {
+          const error = new Error(response.error); error.name = response.errorType || 'AppleAPIError'; throw error;
+        }
+        return JSON.parse(response.resultJSON);
+      }
+      Object.defineProperty(globalThis, 'apple', { value: Object.freeze({
+        invoke(operationID, parameters = {}, schemaRevision = 1) {
+          if (typeof operationID !== 'string' || !operationID.trim() || parameters === null || typeof parameters !== 'object' || Array.isArray(parameters) || !Number.isSafeInteger(schemaRevision) || schemaRevision < 1) throw new TypeError('Select an operationID, a parameters object and a positive schema revision.');
+          return call('apple.invoke', { operationID, parameters, schemaRevision });
+        },
+        catalog(query = {}) {
+          if (query === null || typeof query !== 'object' || Array.isArray(query)) throw new TypeError('Apple catalog query must be an object.');
+          return call('apple.catalog', query);
+        }
+      }), writable: false, configurable: false });
+    })();
+    """
 
     private static func convert(_ value: JSValue) -> RuntimeJSONValue? {
         if value.isUndefined || value.isNull { return .null }

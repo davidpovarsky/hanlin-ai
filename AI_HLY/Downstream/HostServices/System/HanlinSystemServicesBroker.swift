@@ -258,11 +258,9 @@ extension HanlinSystemServicesBroker {
                     entry.operationID.hasPrefix("alarms.") || entry.operationID.hasPrefix("location.") || entry.operationID.hasPrefix("weather.") || entry.operationID.hasPrefix("notifications.") || entry.operationID == "system.information"
                 if bound {
                     for consumer in ["agent", "expo", "nativescript"] { entry.exposure[consumer] = "exposed" }
-                    for consumer in ["agentFreeCode", "node", "typescript"] {
+                    for consumer in ["agentFreeCode", "node", "typescript", "python", "jsc"] {
                         entry.exposure[consumer] = context.allowsAppleFreeCode ? "exposed" : "notExposed"
                     }
-                    // These engines do not yet have an installed binding.
-                    for consumer in ["python", "jsc"] { entry.exposure[consumer] = "notExposed" }
                     if entry.family == "notifications" { entry.toolIDs = ["apple_notifications"] }
                     if entry.family == "contacts" { entry.toolIDs = ["apple_contacts"] }
                     if entry.family == "maps" { entry.toolIDs = ["apple_maps"] }

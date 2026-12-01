@@ -278,7 +278,10 @@ actor PythonRuntimeService {
         if let observer { await observer(initial) }
         do {
             guard generation == stopGeneration else { throw CancellationError() }
-            PythonRuntimeBridge.register(id: request.id)
+            let apple = HanlinRuntimeAppleBinding(context: HanlinHostCallContext.current,
+                owner: operation, request: request,
+                directory: jobs.directory(id: request.id, kind: .localPython), fileLayout: fileLayout)
+            PythonRuntimeBridge.register(id: request.id, apple: apple)
             activeIDs.insert(request.id)
             snapshotValue.state = .executing
             snapshotValue.activeExecutionCount = activeIDs.count

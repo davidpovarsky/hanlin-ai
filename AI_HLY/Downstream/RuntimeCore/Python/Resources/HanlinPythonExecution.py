@@ -7,6 +7,8 @@ import contextlib
 import hashlib
 import json
 import io
+import math
+import types
 import runpy
 import os
 import sys
@@ -23,7 +25,76 @@ class _HanlinDeadlineExceeded(TimeoutError):
     pass
 
 
-def _run(request, cancelled, owned_thread_count):
+class _HanlinApple:
+    """Synchronous calls into this execution's original native Swift services."""
+    def __init__(self, native):
+        self._native = native
+
+    @staticmethod
+    def _validate(value, ancestors=None):
+        if value is None or isinstance(value, (str, bool, int)):
+            return
+        if isinstance(value, float) and math.isfinite(value):
+            return
+        if not isinstance(value, (list, dict)):
+            raise TypeError("Apple API parameters must be finite JSON values.")
+        ancestors = set() if ancestors is None else ancestors
+        identity = id(value)
+        if identity in ancestors:
+            raise ValueError("Apple API parameters cannot contain cycles.")
+        ancestors.add(identity)
+        if isinstance(value, dict):
+            if not all(isinstance(key, str) for key in value):
+                raise TypeError("Apple API object keys must be strings.")
+            values = value.values()
+        else:
+            values = value
+        for item in values:
+            _HanlinApple._validate(item, ancestors)
+        ancestors.remove(identity)
+
+    def _call(self, operation, payload):
+        self._validate(payload)
+        if self._native is None:
+            raise RuntimeError("Apple API calls require the original live host execution context.")
+        response = json.loads(self._native(operation, json.dumps(payload, ensure_ascii=False, allow_nan=False)))
+        if isinstance(response.get("error"), str):
+            raise RuntimeError(response["error"])
+        return json.loads(response["resultJSON"])
+
+    def invoke(self, operation_id, parameters=None, schema_revision=1):
+        if not isinstance(operation_id, str) or not operation_id.strip():
+            raise ValueError("An Apple operation ID is required.")
+        if parameters is None:
+            parameters = {}
+        if not isinstance(parameters, dict) or not isinstance(schema_revision, int) or isinstance(schema_revision, bool) or schema_revision < 1:
+            raise TypeError("Provide a parameters object and a positive schema revision.")
+        return self._call("apple.invoke", {"operationID": operation_id, "parameters": parameters, "schemaRevision": schema_revision})
+
+    def catalog(self, query=None):
+        query = {} if query is None else query
+        if not isinstance(query, dict):
+            raise TypeError("The Apple catalog query must be an object.")
+        return self._call("apple.catalog", query)
+
+
+@contextlib.contextmanager
+def _apple_module(native):
+    missing = object()
+    previous = sys.modules.get("hanlin", missing)
+    module = types.ModuleType("hanlin")
+    module.apple = _HanlinApple(native)
+    sys.modules["hanlin"] = module
+    try:
+        yield module.apple
+    finally:
+        if previous is missing:
+            sys.modules.pop("hanlin", None)
+        else:
+            sys.modules["hanlin"] = previous
+
+
+def _run(request, cancelled, owned_thread_count, apple_native=None):
     output_directory = request["outputDirectory"]
     os.makedirs(output_directory, exist_ok=True)
     preview_limit = int(request.get("maximumOutputBytes", 1_048_576))
@@ -77,6 +148,7 @@ def _run(request, cancelled, owned_thread_count):
                 sys.path.insert(0, os.path.dirname(entry_point))
             namespace = {"__name__": "__main__", "__file__": "<hanlin>"}
             with contextlib.ExitStack() as resources, contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
+                namespace["apple"] = resources.enter_context(_apple_module(apple_native))
                 if request.get("standardInputPath"):
                     sys.stdin = resources.enter_context(open(request["standardInputPath"], "r", encoding="utf-8", errors="surrogateescape"))
                 elif entry_point:
@@ -85,7 +157,7 @@ def _run(request, cancelled, owned_thread_count):
                 threading.settrace(trace)
                 try:
                     if entry_point:
-                        runpy.run_path(entry_point, run_name="__main__")
+                        runpy.run_path(entry_point, init_globals={"apple": namespace["apple"]}, run_name="__main__")
                     else:
                         exec(compile(request["source"], "<hanlin>", "exec"), namespace, namespace)
                         value = namespace.get("__hanlin_result__")
@@ -177,7 +249,8 @@ def _run(request, cancelled, owned_thread_count):
 
 
 try:
-    _hanlin_response = _run(json.loads(__hanlin_request_json), _hanlin_is_cancelled, _hanlin_owned_thread_count)
+    _hanlin_response = _run(json.loads(__hanlin_request_json), _hanlin_is_cancelled,
+                            _hanlin_owned_thread_count, globals().get("_hanlin_apple_json"))
 except BaseException:
     _hanlin_response = {"error": traceback.format_exc()}
 _hanlin_response_json = json.dumps(_hanlin_response, ensure_ascii=False, allow_nan=False)
