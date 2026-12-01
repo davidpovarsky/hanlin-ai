@@ -7,7 +7,9 @@ import Testing
 @Suite @MainActor struct HanlinAgentVersionPersistenceTests {
     private func fixture() throws -> (ModelContainer, AllModels, HanlinAgentProfile) {
         let container = try ModelContainer(for: AllModels.self,
-            configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+            configurations: ModelConfiguration(
+                "HanlinAgentVersionPersistence-\(UUID().uuidString)",
+                isStoredInMemoryOnly: true, groupContainer: .none, cloudKitDatabase: .none))
         let context = container.mainContext; context.autosaveEnabled = false
         let base = AllModels(name: "base", displayName: "Base", position: 0, company: "fixture",
             price: 2, supportsSearch: true, supportsMultimodal: true, supportsReasoning: true,
@@ -141,7 +143,9 @@ import Testing
 
     @Test func exactPendingInsertCanBeConfiguredBeforeItsFirstSave() throws {
         let container = try ModelContainer(for: AllModels.self,
-            configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+            configurations: ModelConfiguration(
+                "HanlinAgentVersionPersistence-\(UUID().uuidString)",
+                isStoredInMemoryOnly: true, groupContainer: .none, cloudKitDatabase: .none))
         let context = container.mainContext; context.autosaveEnabled = false
         var profile = HanlinAgentProfile(name: "First", model: .init(provider: "fixture", modelID: "base"))
         let row = AllModels(id: profile.id, name: "base", displayName: "Legacy draft", identity: "agent",
