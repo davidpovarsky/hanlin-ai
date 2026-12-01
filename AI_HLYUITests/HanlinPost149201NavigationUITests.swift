@@ -310,6 +310,65 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         attachWindowState("ipad-restored-wide-native-sidebar-and-preserved-draft")
     }
 
+    /// English counterpart uses the same real Settings, physical drag and measured OS window.
+    func testIPadWindowedAppsKeepsEnglishSidebarAndDraftAcrossRealResize() throws {
+        XCTAssertEqual(UIDevice.current.userInterfaceIdiom, .pad, "Run this selector only on the owned iPad")
+        XCTAssertNil(ProcessInfo.processInfo.environment["HANLIN_SIMULATE_CONTAINER_WIDTH"])
+        XCTAssertNil(app.launchEnvironment["HANLIN_SIMULATE_CONTAINER_WIDTH"])
+        XCUIDevice.shared.orientation = .portrait
+        let settings = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
+        settings.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        settings.launch()
+        defer { settings.terminate() }
+        try tapOSSetting("Multitasking & Gestures", in: settings)
+        try tapOSSetting("Windowed Apps", in: settings)
+        attachWindowState("ipad-settings-windowed-apps-selected-en", application: settings)
+        settings.terminate()
+
+        launch(hebrew: false)
+        let originalFrame = app.windows.firstMatch.frame
+        XCTAssertGreaterThanOrEqual(originalFrame.width, 700)
+        let reveal = app.descendants(matching: .any)["hanlin-sidebar-reveal"].firstMatch
+        XCTAssertFalse(reveal.exists, "The initial wide iPad must use native split navigation")
+        resizeOSWindow(to: CGPoint(
+            x: originalFrame.minX + min(560, originalFrame.width * 0.6),
+            y: originalFrame.minY + originalFrame.height * 0.8),
+            compact: true, name: "ipad-english-wide-to-narrow")
+        XCTAssertTrue(reveal.waitForExistence(timeout: 10))
+
+        // The ordinary relaunch must retain the real OS window size.
+        // Reuse the original Settings/Library routes and exact draft assertions.
+        exerciseDestinations(hebrew: false)
+        XCTAssertLessThan(app.windows.firstMatch.frame.width, 700)
+        XCTAssertTrue(reveal.exists)
+        let draft = try XCTUnwrap(editor.value as? String)
+        XCTAssertFalse(draft.isEmpty)
+        openSidebar()
+        let library = app.descendants(matching: .any)["hanlin-compact-conversation-library"].firstMatch
+        XCTAssertTrue(library.waitForExistence(timeout: 10))
+        let narrowFrame = app.windows.firstMatch.frame
+        XCTAssertEqual(library.frame.minX, narrowFrame.minX, accuracy: 3,
+                       "The actual narrow English iPad must reveal history from the left")
+        XCTAssertLessThan(library.frame.width, narrowFrame.width * 0.9)
+        XCTAssertTrue(app.buttons["hanlin-sidebar-profile"].firstMatch.isHittable)
+        XCTAssertTrue(app.buttons["hanlin-settings-tab"].firstMatch.isHittable)
+        attachWindowState("ipad-narrow-english-sidebar-profile-and-settings")
+        tap("hanlin-history-done")
+        XCTAssertEqual(editor.value as? String, draft)
+
+        resizeOSWindow(to: CGPoint(x: originalFrame.maxX, y: originalFrame.maxY),
+                       compact: false, name: "ipad-english-narrow-to-original-wide")
+        XCTAssertTrue(reveal.waitForNonExistence(timeout: 10),
+                      "Wide iPad must restore native split navigation, without compact reveal")
+        openSidebar()
+        XCTAssertTrue(app.buttons["hanlin-sidebar-profile"].firstMatch.isHittable)
+        XCTAssertTrue(app.buttons["hanlin-settings-tab"].firstMatch.isHittable)
+        XCTAssertTrue(editor.waitForExistence(timeout: 10))
+        XCTAssertEqual(editor.value as? String, draft, "OS resizing must preserve the original conversation draft")
+        assertWindowFilled("hanlin-root-content")
+        attachWindowState("ipad-restored-wide-native-sidebar-and-preserved-draft-en")
+    }
+
     private func assertTemporaryMode(file: StaticString = #filePath, line: UInt = #line) {
         let toggle = app.buttons["hanlin-temporary-chat-toggle"].firstMatch
         XCTAssertTrue(toggle.waitForExistence(timeout: 10), file: file, line: line)
