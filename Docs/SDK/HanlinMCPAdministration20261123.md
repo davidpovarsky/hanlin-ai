@@ -44,6 +44,84 @@ A settings snapshot captures its installed package identity. The original regist
 
 Environment drafts use the original writer: new Keychain references are staged, the actual registry commits and is read back, and only unreachable old references are removed. An empty secret draft retains its current reference, matching the original editor. Duplicate normalized names are rejected before staging. Already-persisted duplicate environments produce a controlled runtime error instead of a `Dictionary(uniqueKeysWithValues:)` process trap.
 
+## Read original resources and prompts
+
+Import `MCP` when naming these result types. The facade returns the complete
+types from the pinned Swift MCP SDK, including their `_meta` fields, through
+the original client and embedded transport.
+
+| Public method on `HanlinApplicationMCP` | Original result |
+| --- | --- |
+| `capabilities(for serverID: UUID)` | `MCP.Server.Capabilities` |
+| `resources(for serverID: UUID, cursor: String? = nil)` | `MCP.ListResources.Result` |
+| `resourceTemplates(for serverID: UUID, cursor: String? = nil)` | `MCP.ListResourceTemplates.Result` |
+| `readResource(_ uri: String, from serverID: UUID)` | `MCP.ReadResource.Result` |
+| `prompts(for serverID: UUID, cursor: String? = nil)` | `MCP.ListPrompts.Result` |
+| `prompt(_ name: String, arguments: [String: String]? = nil, from serverID: UUID)` | `MCP.GetPrompt.Result` |
+
+All six methods are `@MainActor public async throws`. Each explicit call may
+lazily start its chosen installed server. They require the original persistent
+load, enabled feature and current globally enabled server, and use the same
+administration admission as other original lifecycle operations. Merely
+loading or observing the registry still does not start a server.
+
+~~~swift
+import AI_Hanlin
+import MCP
+
+let declaration = try await mcp.capabilities(for: server.id)
+if declaration.resources != nil {
+    let page: MCP.ListResources.Result = try await mcp.resources(for: server.id)
+    // Preserve page.nextCursor exactly if the host explicitly requests a next page.
+    if let cursor = page.nextCursor {
+        let next = try await mcp.resources(for: server.id, cursor: cursor)
+        // Present next.resources and its original metadata.
+        _ = next
+    }
+    // Read a resource only after the host has selected the intended original URI.
+    if let chosen = page.resources.first {
+        let content: MCP.ReadResource.Result =
+            try await mcp.readResource(chosen.uri, from: server.id)
+        // content.contents retains original text/blob fields and content metadata.
+        _ = content
+    }
+}
+if declaration.prompts != nil {
+    let page: MCP.ListPrompts.Result = try await mcp.prompts(for: server.id)
+    // After choosing an actual prompt and arguments:
+    if let chosen = page.prompts.first {
+        let result: MCP.GetPrompt.Result =
+            try await mcp.prompt(chosen.name, arguments: hostArguments, from: server.id)
+        // The host decides whether and where to use result.messages.
+        _ = result
+    }
+}
+~~~
+
+The host chooses when to request another page, read a listed URI or retrieve a
+prompt. List results preserve server order and opaque cursors; resource
+templates remain original URI-template strings. Read/get preserve original
+ordered text, image, audio, embedded resource and resource-link content as
+supported by the pinned SDK. Returned URIs are not followed and returned
+scripts are not executed. Prompt retrieval does not activate the prompt,
+dispatch tools or insert messages into a conversation.
+
+A server advertising only resources, only prompts or neither may initialize
+successfully with an empty tool catalog. Startup and explicit tool refresh
+send `tools/list` only when tools are advertised. Requesting an unadvertised
+content capability throws `MCP.MCPError.methodNotFound` before the content
+request; an actual server error remains its original typed error.
+
+Cancelling the calling task or its original `RuntimeUserOperation` uses the
+pinned client's request context and cancellation ID. Late responses cannot
+turn cancellation into successful content. The original controller also
+rejects a response from a stopped/replaced generation. No new content cache,
+registry or runtime is introduced.
+
+The complete capability value reports what the server declared. Subscription,
+resource-update and live list-change APIs are outside this content unit even
+when the declaration advertises those flags.
+
 ## Select servers for one actual conversation
 
 ~~~swift
@@ -63,7 +141,7 @@ An unreadable or duplicate-identity selection store no longer restores default M
 
 ## Administration ownership and cancellation
 
-One original provider admission covers installation/replacement, lifecycle-changing tool discovery, configuration, environment/settings changes and uninstall through their final recovery/readback. Overlapping administration throws `operationInProgress`; hosts can disable corresponding controls while `isPerformingAdministration` is true. This prevents a replacement from restoring an old, already-removed credential reference or resurrecting a concurrently uninstalled server.
+One original provider admission covers installation/replacement, lifecycle-changing tool and content discovery/retrieval, configuration, environment/settings changes and uninstall through their final recovery/readback. Overlapping administration throws `operationInProgress`; hosts can disable corresponding controls while `isPerformingAdministration` is true. This prevents a replacement from restoring an old, already-removed credential reference or resurrecting a concurrently uninstalled server.
 
 `cancelInstall()` stays outside that admission. A cancellation before the installer has reported its first operation ID is retained for the correct installation and prevents the first runtime action. Later original progress IDs receive that same cancellation. Late progress or cancellation from a completed installation cannot rewrite a newer one's state. Failures restoring the package, registry or previous server are returned as explicit recovery failures. A durable completed installation is not reported as rolled back because of a later cancellation.
 
@@ -76,3 +154,20 @@ The new public Foundation-only MCP models were type-checked together using Swift
 `HanlinMCPEmbeddingTests` contains ten focused native cases using the original isolated file stores/provider and controlled admission timing. They cover persisted/default/explicit-empty selection, foreign/deleted conversation acknowledgements, real read/write failures, stale package settings, disabled lifecycle, overlapping administration, early cancellation and duplicate identity/environment failures. These cases require their actual Apple execution; no native PASS is claimed by this source receipt.
 
 The existing actual transport test in `RuntimeAutonomyV3Tests` changes only to acknowledge the now-throwing original configuration constructor; its transport, large-result, renderer and persistence assertions are preserved. The full native gate must also retain its original source/runtime binding.
+
+### Resource/prompt source and execution boundary
+
+`MCPResourcePromptTests` adds ten methods with nineteen expanded native cases.
+The tests call the original public SDK facade, original temporary metadata
+stores/provider and real embedded MCP transport. Each server uses a unique
+owned UUID under the actual Host package root, and original request/Worker
+drain finishes before cleanup. The internal defaulted `serverFileLayout`
+initializer seam only chooses the existing controller's path resolver;
+production callers retain the original `fileLayout` default. Missing-layout
+and cross-root cases exercise the unchanged original path/Host validation.
+
+The suite covers capability-aware startup, full result metadata and opaque
+pages, text/blob and prompt content, original typed errors, in-flight and
+pre-admission task/user interruption, disabled/admission handling and stale
+generation rejection. Its Apple execution is a separate coordinated gate:
+source authoring or Linux syntax/fixture checks do not constitute native PASS.

@@ -1,4 +1,5 @@
 import Foundation
+import MCP
 import Observation
 import SwiftUI
 
@@ -51,9 +52,13 @@ final class MCPRuntimeProvider {
     private var installationCancellationRequested = false
     @ObservationIgnored private var foregroundPreloadID: UUID?
 
+    // Internal layout seam: metadata stores remain isolated while the existing
+    // controller can resolve a fixture under the actual process-owned Host root.
+    // Omitting serverFileLayout preserves the original production layout.
     init(
         runtime: NodeRuntimeService? = nil,
         fileLayout: MCPFileLayout = .default,
+        serverFileLayout: MCPFileLayout? = nil,
         runtimeEnvironment: RuntimeEnvironmentStore? = nil,
         selectionStore: MCPChatSelectionStore? = nil,
         selectionIntentAdmission: (@Sendable () async -> Void)? = nil,
@@ -70,7 +75,8 @@ final class MCPRuntimeProvider {
         configurationStore = MCPFeatureConfigurationStore(fileLayout: fileLayout)
         secretStore = secrets
         controller = MCPRuntimeController(runtime: runtime, registry: registry, secrets: secrets,
-            runtimeEnvironment: runtimeEnvironment ?? AppRuntimeCore.shared.environment, fileLayout: fileLayout)
+            runtimeEnvironment: runtimeEnvironment ?? AppRuntimeCore.shared.environment,
+            fileLayout: serverFileLayout ?? fileLayout)
         installService = MCPPackageInstallService(runtime: runtime, fileLayout: fileLayout)
     }
 
@@ -212,6 +218,42 @@ final class MCPRuntimeProvider {
         return try await reportOperation {
             guard configuration.isEnabled else { throw MCPError.featureDisabled }
             return try await controller.toolDescriptors(serverIDs: [server.id])
+        }
+    }
+
+
+    func capabilitiesReporting(for server: MCPServerDescriptor) async throws -> MCP.Server.Capabilities {
+        try await reportContentOperation { try await controller.capabilities(serverID: server.id) }
+    }
+
+    func resourcesReporting(for server: MCPServerDescriptor, cursor: String?) async throws -> MCP.ListResources.Result {
+        try await reportContentOperation { try await controller.resources(serverID: server.id, cursor: cursor) }
+    }
+
+    func resourceTemplatesReporting(for server: MCPServerDescriptor, cursor: String?) async throws -> MCP.ListResourceTemplates.Result {
+        try await reportContentOperation { try await controller.resourceTemplates(serverID: server.id, cursor: cursor) }
+    }
+
+    func readResourceReporting(_ uri: String, from server: MCPServerDescriptor) async throws -> MCP.ReadResource.Result {
+        try await reportContentOperation { try await controller.readResource(serverID: server.id, uri: uri) }
+    }
+
+    func promptsReporting(for server: MCPServerDescriptor, cursor: String?) async throws -> MCP.ListPrompts.Result {
+        try await reportContentOperation { try await controller.prompts(serverID: server.id, cursor: cursor) }
+    }
+
+    func promptReporting(_ name: String, arguments: [String: String]?, from server: MCPServerDescriptor) async throws -> MCP.GetPrompt.Result {
+        try await reportContentOperation { try await controller.prompt(serverID: server.id, name: name, arguments: arguments) }
+    }
+
+    private func reportContentOperation<Result>(
+        _ operation: @MainActor () async throws -> Result
+    ) async throws -> Result {
+        try requirePersistentStorage()
+        return try await reportOperation {
+            guard configuration.isEnabled else { throw MCPError.featureDisabled }
+            try Task.checkCancellation()
+            return try await operation()
         }
     }
 
