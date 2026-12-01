@@ -11,6 +11,9 @@ enum BuiltinAppsIndex {
         #if os(iOS) && !targetEnvironment(macCatalyst) && canImport(AlarmKit)
         modules.append(HanlinAppleAlarmsNativeAppModule())
         #endif
+        #if os(iOS) && !targetEnvironment(macCatalyst) && canImport(PhotosUI)
+        modules.append(HanlinApplePhotosNativeAppModule())
+        #endif
         return modules
     }
 }

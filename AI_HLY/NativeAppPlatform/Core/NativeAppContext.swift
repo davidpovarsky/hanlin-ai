@@ -22,7 +22,8 @@ struct NativeAppContext {
             appID: session?.appID,
             modelContext: modelContext,
             openURL: openURL,
-            capabilityRegistry: capabilityRegistry
+            capabilityRegistry: capabilityRegistry,
+            sessionID: session?.id
         )
     }
 

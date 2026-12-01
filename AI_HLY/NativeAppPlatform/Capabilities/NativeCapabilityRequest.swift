@@ -15,6 +15,7 @@ enum NativeCapabilityID: String, Codable, Hashable, CaseIterable {
     case location
     case notifications
     case alarms
+    case photos
     case healthRead
     case camera
     case microphone
@@ -35,6 +36,7 @@ enum NativeCapabilityID: String, Codable, Hashable, CaseIterable {
         case .location: return "Location"
         case .notifications: return "Notifications"
         case .alarms: return String(localized: "Alarms and timers", table: "AlarmNativeTools", bundle: HanlinLocalization.bundle)
+        case .photos: return String(localized: "photosNative.title", table: "PhotosNativeTools", bundle: HanlinLocalization.bundle)
         case .healthRead: return "Health"
         case .camera: return "Camera"
         case .microphone: return "Microphone"
@@ -106,6 +108,8 @@ struct NativeCapabilityRequest: Identifiable, Hashable, Codable {
             return .supported(NativeCapabilityRequest(.notifications, reason: reason, optional: optional))
         case "alarms", "alarms.read", "alarms.write":
             return .supported(NativeCapabilityRequest(.alarms, reason: reason, optional: optional))
+        case "photos", "photos.read":
+            return .supported(NativeCapabilityRequest(.photos, reason: reason, optional: optional))
         case "health.read", "health":
             return .supported(NativeCapabilityRequest(.healthRead, reason: reason, optional: optional))
         case "camera":

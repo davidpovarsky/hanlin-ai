@@ -18,7 +18,7 @@ struct NativeAppPlatformServices {
 
     static func `default`(
         appID: String?, modelContext: ModelContext?, openURL: NativeOpenURLAction?,
-        capabilityRegistry: NativeCapabilityRegistry
+        capabilityRegistry: NativeCapabilityRegistry, sessionID: UUID? = nil
     ) -> NativeAppPlatformServices {
         let router = NativeAppRouter()
         let storage = NativeAppStorageBroker(appID: appID)
@@ -30,7 +30,8 @@ struct NativeAppPlatformServices {
                                            capabilityRegistry: capabilityRegistry)
         let validAppID = (try? HanlinAppID(validating: appID ?? "hanlin.swift.app"))
             ?? (try! HanlinAppID(validating: "hanlin.swift.app"))
-        let hostServices = SwiftMiniAppHostServicesAdapter(appID: validAppID)
+        let hostServices = SwiftMiniAppHostServicesAdapter(appID: validAppID,
+            sessionID: try! HanlinAppSessionID(validating: (sessionID ?? UUID()).uuidString.lowercased()))
         return NativeAppPlatformServices(appID: appID, modelContext: modelContext,
                                          router: router, storage: storage,
                                          pasteboard: pasteboard, openURL: openURLBroker,

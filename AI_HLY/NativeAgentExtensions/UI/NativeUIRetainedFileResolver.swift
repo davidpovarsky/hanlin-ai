@@ -16,6 +16,7 @@ enum NativeUIRetainedFileResolver {
         case changedDuringRead
     }
 
+    @concurrent
     nonisolated static func resolve(_ reference: NativeUIFileReference,
                                     context: HanlinHostCallContext) async throws -> URL {
         try validateOwner(reference, context: context)

@@ -26,10 +26,13 @@ enum BuiltinCanonicalRegistrations {
         #if os(iOS) && !targetEnvironment(macCatalyst) && canImport(AlarmKit)
         registry.register(HanlinAppleAlarmsMiniAppProvider())
         #endif
+        #if os(iOS) && !targetEnvironment(macCatalyst) && canImport(PhotosUI)
+        registry.register(HanlinApplePhotosMiniAppProvider())
+        #endif
     }
 
     private static func isNativeBuiltin(_ id: String) -> Bool {
-        id.hasPrefix("nativeapp.") || id == HanlinAppleAlarmRoute.appID
+        id.hasPrefix("nativeapp.") || id == HanlinAppleAlarmRoute.appID || id == HanlinApplePhotosRoute.appID
     }
 
     static var all: [any HanlinStaticMiniAppRegistration] {
