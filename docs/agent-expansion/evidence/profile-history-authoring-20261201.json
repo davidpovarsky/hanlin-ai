@@ -1,0 +1,34 @@
+{
+  "milestone": "Original agent history, version metadata and saved editor drafts",
+  "base": "cb3ba4b22d1475b61d731b0df933bf4f7a00b2c7",
+  "sourceChecks": [
+    {
+      "command": "git diff --check",
+      "status": "PASS"
+    }
+  ],
+  "nativeTests": {
+    "status": "NOT_RUN",
+    "owner": "root",
+    "authoredDeclarations": 8,
+    "requiredSuites": [
+      "HanlinAgentProfileHistoryTests",
+      "HanlinAgentVersionPersistenceTests",
+      "HanlinAgentChildPersistenceTests",
+      "HanlinAgentTriggerPersistenceTests"
+    ]
+  },
+  "behavior": [
+    "Original agentProfileHistoryJSON accepts prior array and versioned envelope; no new store",
+    "Profile history snapshots remain immutable; status changes and drafts do not edit live profile",
+    "Fresh original-row CAS rejects stale contexts",
+    "Draft commit and version restore use original profile writer and monotonically advance configuration revision",
+    "Actual original base-model capability flags synchronize through shared writer"
+  ],
+  "openGates": [
+    "App compile",
+    "Native persistence reopen and concurrency tests",
+    "SDK consumer integration",
+    "Actual AI creator and provider testing are subsequent source work; this commit does not execute them"
+  ]
+}

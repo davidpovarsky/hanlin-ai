@@ -1,0 +1,105 @@
+import Foundation
+import HanlinHostContracts
+import SwiftData
+import Testing
+@testable import AI_Hanlin
+
+@Suite @MainActor struct HanlinAgentVersionPersistenceTests {
+    private func fixture() throws -> (ModelContainer, AllModels, HanlinAgentProfile) {
+        let container = try ModelContainer(for: AllModels.self,
+            configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+        let context = container.mainContext; context.autosaveEnabled = false
+        let base = AllModels(name: "base", displayName: "Base", position: 0, company: "fixture",
+            price: 2, supportsSearch: true, supportsMultimodal: true, supportsReasoning: true,
+            supportReasoningChange: true, supportsToolUse: true)
+        context.insert(base); try context.save()
+        let profile = HanlinAgentProfile(name: "Original", model: .init(provider: "fixture", modelID: "base"))
+        let row = AllModels(id: profile.id, name: "base_agent_" + profile.id.uuidString,
+            displayName: profile.name, identity: "agent", position: 1, company: "fixture")
+        try row.setAgentProfile(profile, in: context)
+        context.insert(row); try context.save()
+        return (container, row, profile)
+    }
+
+    @Test func draftSurvivesReopenAndCommitCreatesOneVersionInOriginalRow() throws {
+        let (container, row, original) = try fixture()
+        var draft = original; draft.instructions = "Edited but not live"
+        let before = try row.agentVersionHistory()
+        try row.updateAgentVersionHistory(expectedRevision: before.revision) { history, current in
+            history.draft = .init(baseProfileRevision: current.revision, profile: draft)
+        }
+        try container.mainContext.save()
+        #expect(try row.agentProfileSnapshot() == original)
+        let reopenedContext = ModelContext(container); reopenedContext.autosaveEnabled = false
+        let reopened = try #require(reopenedContext.fetch(FetchDescriptor<AllModels>()).first { $0.id == row.id })
+        let history = try reopened.agentVersionHistory()
+        #expect(history.draft?.profile == draft && history.snapshots.isEmpty)
+        try reopened.commitAgentProfileDraft(expectedHistoryRevision: history.revision, expectedDraftRevision: 1)
+        try reopenedContext.save()
+        #expect(try reopened.agentProfileSnapshot()?.revision == 2)
+        #expect(try reopened.agentProfileSnapshot()?.instructions == draft.instructions)
+        #expect(try reopened.agentVersionHistory().draft == nil)
+        #expect(try reopened.agentVersionHistory().snapshots == [original])
+        #expect(try reopenedContext.fetch(FetchDescriptor<AllModels>()).filter { $0.identity == "agent" }.count == 1)
+        #expect(reopened.supportsToolUse && reopened.supportsMultimodal && reopened.supportsReasoning && reopened.price == 2)
+    }
+
+    @Test func staleContextCannotOverwriteMetadataOrClearAnotherSavedDraft() throws {
+        let (container, row, original) = try fixture()
+        let other = ModelContext(container); other.autosaveEnabled = false
+        let stale = try #require(other.fetch(FetchDescriptor<AllModels>()).first { $0.id == row.id })
+        let expected = try stale.agentVersionHistory().revision
+        try row.updateAgentVersionHistory(expectedRevision: expected) { history, current in
+            history.draft = .init(baseProfileRevision: current.revision, profile: original)
+            try history.setState(.published, for: current.revision, current: current)
+        }
+        try container.mainContext.save()
+        let stored = row.agentProfileHistoryJSON
+        #expect(throws: HanlinHostError.storeConflict) {
+            try stale.updateAgentVersionHistory(expectedRevision: expected) { history, _ in history.draft = nil }
+        }
+        var edit = original; edit.name = "Stale overwrite"
+        #expect(throws: HanlinHostError.storeConflict) { try stale.setAgentProfile(edit) }
+        #expect(row.agentProfileHistoryJSON == stored)
+    }
+
+    @Test func archivedRestoreCreatesNewRevisionAndRetainsStaleDraftForComparison() throws {
+        let (container, row, original) = try fixture()
+        var draft = original; draft.summary = "Uncommitted review"
+        try row.updateAgentVersionHistory(expectedRevision: row.agentVersionHistory().revision) { history, current in
+            history.draft = .init(baseProfileRevision: current.revision, profile: draft)
+            try history.setState(.archived, for: current.revision, current: current)
+        }
+        try container.mainContext.save()
+        var next = original; next.instructions = "Second"
+        try row.setAgentProfile(next); try container.mainContext.save()
+        let before = try row.agentVersionHistory()
+        #expect(throws: HanlinAgentProfileError.revisionConflict) {
+            try row.commitAgentProfileDraft(expectedHistoryRevision: before.revision, expectedDraftRevision: 1)
+        }
+        try row.restoreAgentProfile(revision: 1); try container.mainContext.save()
+        let history = try row.agentVersionHistory()
+        #expect(try row.agentProfileSnapshot()?.revision == 3)
+        #expect(try row.agentProfileSnapshot()?.instructions == original.instructions)
+        #expect(history.metadata(for: 1)?.state == .archived)
+        #expect(history.snapshots.map(\.revision) == [1, 2] && history.draft?.profile == draft)
+    }
+
+    @Test func malformedHistoryAndAttemptedSnapshotMutationPreserveOriginalBytes() throws {
+        let (container, row, original) = try fixture()
+        var next = original; next.name = "Second"
+        try row.setAgentProfile(next); try container.mainContext.save()
+        let valid = row.agentProfileHistoryJSON
+        #expect(throws: (any Error).self) {
+            try row.updateAgentVersionHistory(expectedRevision: row.agentVersionHistory().revision) { history, _ in
+                history.snapshots[0].instructions = "Rewrite evidence"
+            }
+        }
+        #expect(row.agentProfileHistoryJSON == valid)
+        row.agentProfileHistoryJSON = "{\"schemaVersion\":99}"
+        try container.mainContext.save()
+        let profileBytes = row.agentProfileJSON
+        #expect(throws: (any Error).self) { try row.restoreAgentProfile(revision: 1) }
+        #expect(row.agentProfileJSON == profileBytes && row.agentProfileHistoryJSON == "{\"schemaVersion\":99}")
+    }
+}

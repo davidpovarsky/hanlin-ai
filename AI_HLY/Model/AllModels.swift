@@ -161,33 +161,63 @@ extension AllModels {
     }
 
     var agentProfileHistory: [HanlinAgentProfile] {
-        guard let data = agentProfileHistoryJSON?.data(using: .utf8) else { return [] }
-        return (try? JSONDecoder().decode([HanlinAgentProfile].self, from: data)) ?? []
+        (try? agentVersionHistory().snapshots) ?? []
+    }
+
+    /// Runtime/history consumers that need correctness use this throwing accessor.
+    /// The original optional column also accepts the legacy array-only history.
+    func agentVersionHistory() throws -> HanlinAgentProfileHistory {
+        guard let current = try agentProfileSnapshot() else { throw HanlinAgentProfileError.identityMismatch }
+        guard let raw = agentProfileHistoryJSON else { return .init() }
+        return try .imported(from: Data(raw.utf8), profileID: id, currentRevision: current.revision)
     }
 
     func setAgentProfile(_ requestedProfile: HanlinAgentProfile, in hostContext: ModelContext? = nil) throws {
+        try writeAgentProfile(requestedProfile, in: hostContext, consumingDraft: nil)
+    }
+
+    private func writeAgentProfile(_ requestedProfile: HanlinAgentProfile, in hostContext: ModelContext?,
+                                   consumingDraft: HanlinAgentProfileDraft?) throws {
         guard identity == "agent", requestedProfile.id == id else { throw HanlinAgentProfileError.identityMismatch }
         if let hostContext, let modelContext, hostContext !== modelContext { throw HanlinHostError.staleContext }
+        let current = agentProfileJSON == nil && modelContext == nil ? nil : try agentProfileSnapshot()
+        if let current, requestedProfile.revision != current.revision { throw HanlinAgentProfileError.revisionConflict }
+        var history = try agentProfileHistoryJSON.map {
+            try HanlinAgentProfileHistory.imported(from: Data($0.utf8), profileID: id,
+                currentRevision: current?.revision ?? requestedProfile.revision)
+        } ?? .init()
+        try requireOriginalProfileVersion(current: current, history: history)
+        if let consumingDraft {
+            guard history.draft == consumingDraft, consumingDraft.baseProfileRevision == current?.revision else {
+                throw HanlinAgentProfileError.revisionConflict
+            }
+            history.draft = nil
+        }
         let profile = try HanlinWorkflowProtectedInputs.protectProfile(requestedProfile, in: hostContext ?? modelContext)
         try HanlinAgentProfileExecutionValidation.validate(profile)
-        let current = agentProfileJSON == nil && modelContext == nil ? nil : try agentProfileSnapshot()
-        if let current, profile.revision != current.revision { throw HanlinAgentProfileError.revisionConflict }
         var updated = profile
-        var history: [HanlinAgentProfile] = []
-        if let raw = agentProfileHistoryJSON {
-            history = try JSONDecoder().decode([HanlinAgentProfile].self, from: Data(raw.utf8))
-                .map { try HanlinWorkflowProtectedInputs.protectProfile($0, in: hostContext ?? modelContext) }
+        history.snapshots = try history.snapshots.map { try HanlinWorkflowProtectedInputs.protectProfile($0, in: hostContext ?? modelContext) }
+        if var draft = history.draft {
+            draft.profile = try HanlinWorkflowProtectedInputs.protectProfile(draft.profile, in: hostContext ?? modelContext)
+            history.draft = draft
         }
         if let current, current != profile {
             guard current.revision < Int.max else { throw HanlinAgentProfileError.invalid("Agent revision cannot be advanced.") }
-            if !history.contains(where: { $0.revision == current.revision }) {
-                history.append(try HanlinWorkflowProtectedInputs.protectProfile(current, in: hostContext ?? modelContext))
+            if !history.snapshots.contains(where: { $0.revision == current.revision }) {
+                history.snapshots.append(try HanlinWorkflowProtectedInputs.protectProfile(current, in: hostContext ?? modelContext))
             }
             updated.revision = current.revision + 1
         }
+        history.recordSavedVersion(updated)
+        try history.advanceRevision()
+        try history.validate(profileID: id, currentRevision: updated.revision)
         // Encode everything before changing the original model, preserving atomic ModelContext save.
         let encoded = String(decoding: try updated.exportedData(), as: UTF8.self)
-        let encodedHistory = String(decoding: try JSONEncoder().encode(history), as: UTF8.self)
+        let encodedHistory = String(decoding: try history.encoded(), as: UTF8.self)
+        let baseModels = try (hostContext ?? modelContext)?.fetch(FetchDescriptor<AllModels>())
+            .filter { $0.identity == "model" && !$0.isDeleted && $0.company == updated.model.provider
+                && restoreBaseModelName(from: $0.name ?? "") == updated.model.modelID } ?? []
+        guard baseModels.count <= 1 else { throw HanlinAgentProfileError.invalid("The configured base model is ambiguous.") }
         let existingBase = (name ?? "").components(separatedBy: "_agent_").first ?? ""
         if existingBase != updated.model.modelID || name == nil {
             name = updated.model.modelID + "_agent_" + id.uuidString
@@ -200,16 +230,91 @@ extension AllModels {
         relatedKnowledge = updated.knowledgeReferences.joined(separator: "\n")
         agentProfileJSON = encoded
         agentProfileHistoryJSON = encodedHistory
+        if let base = baseModels.first {
+            price = base.price; supportsSearch = base.supportsSearch; supportsTextGen = base.supportsTextGen
+            supportsMultimodal = base.supportsMultimodal; supportsReasoning = base.supportsReasoning
+            supportReasoningChange = base.supportReasoningChange; supportsImageGen = base.supportsImageGen
+            supportsVoiceGen = base.supportsVoiceGen; supportsToolUse = base.supportsToolUse
+        }
     }
 
     func restoreAgentProfile(revision: Int) throws {
         guard let current = try agentProfileSnapshot() else { throw HanlinAgentProfileError.identityMismatch }
         if current.revision == revision { return }
-        guard var historical = agentProfileHistory.first(where: { $0.revision == revision }) else {
-            throw HanlinAgentProfileError.missingRevision(revision)
-        }
+        var historical = try agentVersionHistory().profile(revision: revision, current: current)
         historical.revision = current.revision
         try setAgentProfile(historical)
+    }
+
+    /// Fresh original-row CAS also protects metadata-only edits from stale contexts.
+    /// An in-memory legacy migration may encode the same profile; compare its value.
+    private func requireOriginalProfileVersion(current: HanlinAgentProfile?, history: HanlinAgentProfileHistory) throws {
+        guard let context = modelContext else { return }
+        guard !isDeleted else { throw HanlinHostError.staleContext }
+        let reader = ModelContext(context.container)
+        reader.autosaveEnabled = false
+        let identifier = id
+        let originals = try reader.fetch(FetchDescriptor<AllModels>(predicate: #Predicate { $0.id == identifier }))
+        guard originals.count == 1, try originals[0].agentProfileSnapshot() == current,
+              try originals[0].agentVersionHistory() == history else { throw HanlinHostError.storeConflict }
+    }
+
+    /// Metadata/drafts are serialized in the existing history field and do not edit
+    /// the active profile. The caller owns the original ModelContext save/rollback.
+    func updateAgentVersionHistory(expectedRevision: UInt64,
+                                   _ mutate: (inout HanlinAgentProfileHistory, HanlinAgentProfile) throws -> Void) throws {
+        guard let current = try agentProfileSnapshot() else { throw HanlinAgentProfileError.identityMismatch }
+        var history = try agentVersionHistory()
+        guard history.revision == expectedRevision else { throw HanlinAgentProfileError.revisionConflict }
+        try requireOriginalProfileVersion(current: current, history: history)
+        let originalSnapshots = history.snapshots
+        try mutate(&history, current)
+        guard history.snapshots == originalSnapshots else {
+            throw HanlinAgentProfileError.invalid("Saved configuration snapshots are immutable.")
+        }
+        if var draft = history.draft {
+            draft.profile = try HanlinWorkflowProtectedInputs.protectProfile(draft.profile, in: modelContext)
+            history.draft = draft
+        }
+        try history.advanceRevision()
+        try history.validate(profileID: id, currentRevision: current.revision)
+        let encoded = String(decoding: try history.encoded(), as: UTF8.self)
+        agentProfileHistoryJSON = encoded
+    }
+
+    func commitAgentProfileDraft(expectedHistoryRevision: UInt64, expectedDraftRevision: UInt64) throws {
+        let history = try agentVersionHistory()
+        guard history.revision == expectedHistoryRevision, let draft = history.draft,
+              draft.revision == expectedDraftRevision else { throw HanlinAgentProfileError.revisionConflict }
+        try writeAgentProfile(draft.profile, in: modelContext, consumingDraft: draft)
+    }
+
+    /// Transaction rollback for exactly the fields this original writer owns.
+    /// SDK callers never roll back unrelated pending host edits in ModelContext.
+    struct AgentProfileStorageSnapshot {
+        let profile: String?, history: String?, name: String?, company: String?, displayName: String?
+        let icon: String?, summary: String?, instructions: String?, knowledge: String?
+        let price: Int16
+        let search: Bool, text: Bool, multimodal: Bool, reasoning: Bool, reasoningChange: Bool
+        let image: Bool, voice: Bool, tools: Bool
+        init(_ row: AllModels) {
+            profile = row.agentProfileJSON; history = row.agentProfileHistoryJSON
+            name = row.name; company = row.company; displayName = row.displayName
+            icon = row.icon; summary = row.briefDescription; instructions = row.characterDesign
+            knowledge = row.relatedKnowledge; price = row.price
+            search = row.supportsSearch; text = row.supportsTextGen; multimodal = row.supportsMultimodal
+            reasoning = row.supportsReasoning; reasoningChange = row.supportReasoningChange
+            image = row.supportsImageGen; voice = row.supportsVoiceGen; tools = row.supportsToolUse
+        }
+        func restore(_ row: AllModels) {
+            row.agentProfileJSON = profile; row.agentProfileHistoryJSON = history
+            row.name = name; row.company = company; row.displayName = displayName
+            row.icon = icon; row.briefDescription = summary; row.characterDesign = instructions
+            row.relatedKnowledge = knowledge; row.price = price
+            row.supportsSearch = search; row.supportsTextGen = text; row.supportsMultimodal = multimodal
+            row.supportsReasoning = reasoning; row.supportReasoningChange = reasoningChange
+            row.supportsImageGen = image; row.supportsVoiceGen = voice; row.supportsToolUse = tools
+        }
     }
 }
 
