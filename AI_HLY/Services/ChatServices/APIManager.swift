@@ -4910,7 +4910,8 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                     telemetry: AgentDiagnosticsConfiguration.level == .off
                         ? nil : HanlinOpenTelemetryTracer.local.telemetrySettings())
             }, toolAdapter: toolAdapter, messages: sdkMessages, systemPrompt: baseSystemPrompt,
-            dataAccess: try requireDataAccess(), transport: turnTransport)
+            dataAccess: try requireDataAccess(), transport: turnTransport,
+            agentProfile: session.agentProfile)
 
         var currentStepID: UUID?
         var visibleFinalCharacters = 0
