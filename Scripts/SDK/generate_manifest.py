@@ -13,6 +13,29 @@ sys.path.insert(0, str(ROOT / "Scripts/CI/IntegrationValidation"))
 from project_graph import parse_project
 
 APPLICATION_PRODUCTS = ROOT / "Scripts/SDK/application_products.json"
+DEFAULT_PROFILE = "default"
+COREAI_APPLICATION_PROFILE = "application-coreai27"
+PROFILES = (DEFAULT_PROFILE, COREAI_APPLICATION_PROFILE)
+COREAI_URL = "https://github.com/apple/coreai-models"
+COREAI_REVISION = "d18e4ac0cd0f98ae086ad6d7294da8e14c7f235f"
+
+
+def validate_profile(profile, selected_products=None):
+    if profile not in PROFILES:
+        raise ValueError("Unknown application build profile: " + str(profile))
+    if profile != DEFAULT_PROFILE and selected_products is not None:
+        raise ValueError("The CoreAI application profile requires the complete original graph; --products is unsupported")
+
+
+def profile_definition(profile):
+    validate_profile(profile)
+    if profile == DEFAULT_PROFILE:
+        return None
+    return {"name": COREAI_APPLICATION_PROFILE,
+            "platforms": {"iOS": "27.0", "macOS": "27.0"},
+            "applicationTarget": "AI_Hanlin", "runtimeTarget": "HanlinCoreAI",
+            "dependency": {"url": COREAI_URL, "revision": COREAI_REVISION,
+                           "product": "CoreAILM", "module": "CoreAILanguageModels"}}
 
 def quoted(value):
     # Absolute package-directory arguments are evaluated at consumer location.
@@ -34,10 +57,16 @@ def condition(value):
     if value.get("traits"): args.append("traits: "+array(quoted(x) for x in value["traits"]))
     return ".when("+", ".join(args)+")"
 
-def get_manifests():
+def get_manifests(profile=DEFAULT_PROFILE):
+    validate_profile(profile)
     paths=sorted((ROOT/"Packages").glob("*/Package.swift"))
     # Keep the optional Apple 27 runtime outside shared macOS 26 product closures.
-    paths=[p for p in paths if p.parent.name not in {"HanlinSwiftUIBridgeGenerator", "HanlinCoreAI"}]
+    excluded = {"HanlinSwiftUIBridgeGenerator"}
+    if profile == DEFAULT_PROFILE:
+        excluded.add("HanlinCoreAI")
+    elif not (ROOT/"Packages/HanlinCoreAI/Package.swift").is_file():
+        raise ValueError("The optional CoreAI application manifest is missing")
+    paths=[p for p in paths if p.parent.name not in excluded]
     def read(path):
         run=subprocess.run(["swift","package","--package-path",str(path.parent),"dump-package"],
                            capture_output=True,text=True,check=True)
@@ -160,8 +189,9 @@ def application_external_packages():
     return result
 
 
-def generate(selected_products=None):
-    manifests=get_manifests()
+def generate(selected_products=None, *, profile=DEFAULT_PROFILE):
+    validate_profile(profile, selected_products)
+    manifests=get_manifests(profile)
     products={};local_products={};targets=[];deps={};product_targets={};target_edges={};target_remote={}
     for folder,manifest in manifests:
         local_products[manifest["name"].lower()]={p["name"]:p["targets"] for p in manifest["products"]}
@@ -197,6 +227,10 @@ def generate(selected_products=None):
         if identity not in deps:
             if not pin: raise ValueError("No original lock pin for "+identity)
             deps[identity]=(url,"revision: "+quoted(pin["state"]["revision"]))
+    if profile == COREAI_APPLICATION_PROFILE:
+        expected = (COREAI_URL, "revision: " + quoted(COREAI_REVISION))
+        if deps.get("coreai-models") != expected:
+            raise ValueError("CoreAI application profile requires the exact official CoreAILM URL and revision")
     all_target_names=set()
     for folder,manifest in manifests:
         for t in manifest["targets"]:
@@ -213,6 +247,11 @@ def generate(selected_products=None):
             target_remote[t["name"]]=remote
             targets.append(target(t,folder,local_products))
     app_deps=application_dependencies(local_products, deps)
+    if profile == COREAI_APPLICATION_PROFILE:
+        runtime = local_products.get("hanlincoreai", {}).get("HanlinCoreAI")
+        if runtime != ["HanlinCoreAI"] or not {"HanlinAgentCore", "HanlinChatCore"} <= set(target_edges.get("HanlinCoreAI", [])):
+            raise ValueError("CoreAI must use the original flattened AgentCore and ChatCore targets")
+        app_deps.append(quoted("HanlinCoreAI"))
     app_deps.extend([quoted("HanlinNodeBridge"),quoted("HanlinPythonBridge"),quoted("HanlinA2UI"),quoted("HanlinLocalization"),
                      quoted("HanlinAgentActivityCore"),quoted("HanlinAgentActivityUI"),quoted("HanlinExtensionContracts"),quoted("HanlinWidgetUI"),quoted("HanlinMiniAppsUI"),quoted("HanlinMiniAppsBridge"),quoted("HanlinMiniAppsPicker")])
     # Every original application Swift file remains a single authoritative
@@ -272,7 +311,8 @@ def generate(selected_products=None):
         deps={name:value for name,value in deps.items() if name.lower() in remote}
     dependency_text=[".package(url: "+quoted(url)+", "+rule+")" for _,(url,rule) in sorted(deps.items())]
     text="// swift-tools-version: 6.2\n// Generated by Scripts/SDK/generate_manifest.py. Source implementations are never copied.\nimport PackageDescription\n\n"
-    text+='let package = Package(\n    name: "HanlinSDK",\n    defaultLocalization: "zh-Hans",\n    platforms: [.iOS("27.0"), .macOS(.v26)],\n'
+    macos = '.macOS("27.0")' if profile == COREAI_APPLICATION_PROFILE else '.macOS(.v26)'
+    text+='let package = Package(\n    name: "HanlinSDK",\n    defaultLocalization: "zh-Hans",\n    platforms: [.iOS("27.0"), '+macos+'],\n'
     text+="    products: [\n        "+",\n        ".join(products.values())+"\n    ],\n"
     text+="    dependencies: [\n        "+",\n        ".join(dependency_text)+"\n    ],\n"
     text+="    targets: [\n        "+",\n        ".join(targets)+"\n    ],\n"
@@ -285,6 +325,8 @@ def generate(selected_products=None):
              "localPackageEdgesRemaining":0,
              "inputs":{**{folder+"/Package.swift":hashlib.sha256((ROOT/folder/"Package.swift").read_bytes()).hexdigest() for folder,_ in manifests},
                        APPLICATION_PRODUCTS.relative_to(ROOT).as_posix(): hashlib.sha256(APPLICATION_PRODUCTS.read_bytes()).hexdigest()}}
+    if profile != DEFAULT_PROFILE:
+        receipt["buildProfile"] = profile_definition(profile)
     return text,receipt
 
 def check_generated_outputs(text, receipt, root=None):
@@ -306,9 +348,11 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--check",action="store_true")
     parser.add_argument("--products",nargs="+",help="Install only these public product closures, retaining canonical sources")
+    parser.add_argument("--profile", choices=PROFILES, default=DEFAULT_PROFILE,
+                        help="Explicit application build graph; ordinary SDK installs retain default")
     args=parser.parse_args()
     selection=list(dict.fromkeys(part for item in args.products for part in item.split(","))) if args.products else None
-    text,receipt=generate(selection)
+    text,receipt=generate(selection, profile=args.profile)
     target=ROOT/"Package.swift"
     if args.check:
         check_generated_outputs(text, receipt)

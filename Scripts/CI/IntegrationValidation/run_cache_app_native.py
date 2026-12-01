@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import datetime
 import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -206,12 +207,42 @@ def preparation_inputs(files):
                         "Scripts/CI/stage_modular_headers.py", "Scripts/CI/stage_a2ui_schemas.py",
                         "Scripts/SDK/generate_manifest.py", "Scripts/SDK/update_project.py",
                         "Scripts/ExpoNativeAPI/dependency-lock.json",
-                        "Scripts/ExpoNativeAPI/prepare-ios-dependencies.mjs"}}
+                        "Scripts/ExpoNativeAPI/prepare-ios-dependencies.mjs",
+                        "Scripts/SDK/materialize_application_profile.py",
+                        "docs/agent-sdk/unified-package-manifest.json"}}
+
+
+def admit_application_profile(profile, receipt, source_sha, phase, evidence, derived):
+    """Validate optional graph identity before snapshots, configuration or Xcode."""
+    if profile == "default":
+        if receipt is not None or source_sha is not None:
+            raise ValueError("Profile receipt/source SHA arguments require application-coreai27")
+        return None
+    if profile != "application-coreai27" or receipt is None or source_sha is None:
+        raise ValueError("application-coreai27 requires --profile-receipt and exact --source-sha")
+    if (derived.is_relative_to(ROOT) or ROOT.is_relative_to(derived)
+            or evidence.is_relative_to(ROOT) or ROOT.is_relative_to(evidence)
+            or derived.is_relative_to(evidence) or evidence.is_relative_to(derived)):
+        raise ValueError("Optional profile source, DerivedData and evidence must be separate directories")
+    if phase == "prepare" and derived.exists() and (not derived.is_dir() or any(derived.iterdir())):
+        raise ValueError("Optional profile prepare requires genuinely fresh empty DerivedData")
+    path = ROOT / "Scripts/SDK/materialize_application_profile.py"
+    spec = importlib.util.spec_from_file_location("hanlin_application_profile", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    admission = module.validate_materialization(ROOT, receipt, source_sha, profile=profile)
+    if phase == "test":
+        prepared = json.loads((evidence / "prepare/receipt.json").read_text())
+        if (prepared.get("status") != "PREPARED" or prepared.get("derivedData") != str(derived)
+                or prepared.get("applicationProfile") != admission["identity"]):
+            raise ValueError("Prepared source/profile/receipt/cache identity differs; rematerialize and prepare again")
+    return admission
 
 
 class Run:
-    def __init__(self, phase, evidence, derived):
+    def __init__(self, phase, evidence, derived, profile_admission=None):
         self.phase, self.evidence, self.derived = phase, evidence, derived
+        self.profile_admission = profile_admission
         self.folder = evidence / phase
         self.folder.mkdir(parents=True, exist_ok=False)
         self.receipt = self.folder / "receipt.json"
@@ -229,6 +260,10 @@ class Run:
             "python": sys.executable, "developerDirectory": os.environ.get("DEVELOPER_DIR"),
             "executables": {name: shutil.which(name) for name in ("xcodebuild", "xcrun", "node", "npm")},
         }
+        if profile_admission is not None:
+            self.state["applicationProfile"] = profile_admission["identity"]
+            self.state["profileAdmission"] = profile_admission
+            self.state["cachePolicy"] = "Fresh dedicated DerivedData admitted for this exact source/profile/output digest"
         self.save()
 
     def save(self):
@@ -258,14 +293,17 @@ class Run:
         return result.returncode, output
 
     def prepare(self):
+        # The optional canonical check already ran during read-only admission.
+        # Check the original project before any configuration/dependency writes.
+        if self.profile_admission is None:
+            self.command("manifest-check", [sys.executable, "Scripts/SDK/generate_manifest.py", "--check"])
+        self.command("project-check", [sys.executable, "Scripts/SDK/update_project.py", "--check"])
         if ensure_original_config():
             config = ROOT / "Config.xcconfig"
             self.state["actions"].append({"created": "Config.xcconfig", "sha256": sha(config)})
             self.save()
         self.command("libffi-artifacts", ["node",
                      "Scripts/ExpoNativeAPI/prepare-ios-dependencies.mjs", "--libffi-only"])
-        self.command("manifest-check", [sys.executable, "Scripts/SDK/generate_manifest.py", "--check"])
-        self.command("project-check", [sys.executable, "Scripts/SDK/update_project.py", "--check"])
         packages = ROOT / "build/SourcePackages"
         self.command("resolve-packages", ["xcodebuild", "-project", "AI_HLY.xcodeproj",
                      "-scheme", "AI_HLY", "-resolvePackageDependencies",
@@ -286,6 +324,9 @@ class Run:
         prepared = json.loads((self.evidence / "prepare/receipt.json").read_text())
         if prepared["status"] != "PREPARED" or prepared["derivedData"] != str(self.derived):
             raise RuntimeError("Complete prepare for this DerivedData and evidence directory first")
+        expected_profile = self.profile_admission["identity"] if self.profile_admission else None
+        if prepared.get("applicationProfile") != expected_profile:
+            raise RuntimeError("Prepared source/profile/receipt/cache identity changed")
         previous = json.loads((self.evidence / "prepare/after-sources.json").read_text())
         if preparation_inputs(previous["files"]) != preparation_inputs(before["files"]):
             raise RuntimeError("Prepared graph, configuration or locks changed; run prepare with fresh evidence")
@@ -378,8 +419,13 @@ def main():
     parser.add_argument("--phase", choices=("configure-simulator", "prepare", "test"), required=True)
     parser.add_argument("--derived", type=Path)
     parser.add_argument("--evidence", type=Path)
+    parser.add_argument("--profile", choices=("default", "application-coreai27"), default="default")
+    parser.add_argument("--profile-receipt", type=Path)
+    parser.add_argument("--source-sha", help="Required immutable source identity for the optional application profile")
     args = parser.parse_args()
     if args.phase == "configure-simulator":
+        if args.profile != "default" or args.profile_receipt is not None or args.source_sha is not None:
+            parser.error("Optional application profile arguments apply only to prepare/test")
         if args.derived is not None or args.evidence is not None:
             parser.error("--derived and --evidence apply only to prepare/test")
         try:
@@ -403,7 +449,13 @@ def main():
     def interrupted(signum, _frame):
         raise KeyboardInterrupt("Interrupted by signal " + str(signum))
     signal.signal(signal.SIGTERM, interrupted)
-    run = Run(args.phase, evidence, derived)
+    try:
+        admission = admit_application_profile(args.profile, args.profile_receipt, args.source_sha,
+                                              args.phase, evidence, derived)
+    except (OSError, ValueError, KeyError) as error:
+        print(json.dumps({"status": "PROFILE_ADMISSION_FAILED", "error": str(error)}, indent=2))
+        return 1
+    run = Run(args.phase, evidence, derived, profile_admission=admission)
     before, error = None, None
     try:
         before = snapshot(run.folder, "before")
@@ -425,6 +477,8 @@ def main():
                 run.state["changedLockPaths"] = changed_locks
                 if unexpected:
                     error = error or "Source inputs changed during this phase"
+            if admission is not None and sha(Path(admission["receiptPath"])) != admission["identity"]["receiptSHA256"]:
+                error = error or "Application profile receipt changed during this phase"
         except Exception as caught:
             error = error or "Cannot retain final source evidence: " + str(caught)
         run.state.update(finishedAtUTC=utc(), status="FAILED" if error else (
