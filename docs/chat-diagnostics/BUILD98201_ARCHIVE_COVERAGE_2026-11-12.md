@@ -1,5 +1,7 @@
 # Build 98201 owner archive coverage
 
+Build 98201 was signed and delivered from `testflight/chat-ui-20261111` at app commit `4454566bb35e0a50770c63327868b36b241c5e91`. The release job logs confirm checkout of SwiftStreamingMarkdown fork `09f2e98200c230121f4693f104570f6ae72c1577` and cmark-gfm 0.9.0. The same renderer revision appears in the Xcode project requirement. [Release job](https://github.com/davidpovarsky/hanlin-ai/actions/runs/43024744014/job/130536494626) · [Project requirement](https://github.com/davidpovarsky/hanlin-ai/blob/4454566bb35e0a50770c63327868b36b241c5e91/AI_HLY.xcodeproj/project.pbxproj#L1709) · [Classic source and parity baseline](CLASSIC_CHAT_SOURCE_AND_PARITY_2026-12-01.md)
+
 The owner supplied two local ZIPs on 2026-11-12. They were inspected as diagnostic data only, without executing or following embedded content. Source archives remain unchanged and are not committed.
 
 | Archive | ZIP bytes | SHA-256 | Entries |
