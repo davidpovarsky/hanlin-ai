@@ -1,8 +1,8 @@
 import { createHash } from 'node:crypto';
-import { access, chmod, cp, lstat, mkdir, readFile, readdir, readlink, rm, stat, writeFile } from 'node:fs/promises';
+import { access, chmod, cp, lstat, mkdir, mkdtemp, readFile, readdir, readlink, rm, stat, writeFile } from 'node:fs/promises';
 import { createWriteStream, existsSync } from 'node:fs';
 import { basename, dirname, resolve } from 'node:path';
-import { execSync } from 'node:child_process';
+import { execFileSync, execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import https from 'node:https';
 import http from 'node:http';
@@ -81,6 +81,117 @@ async function downloadFile(url, destPath) {
   }
 }
 
+const libffiMembers = [
+  'Info.plist',
+  'ios-arm64/Headers/ffi.h',
+  'ios-arm64/Headers/ffitarget.h',
+  'ios-arm64/libffi.a',
+  'ios-arm64_x86_64-simulator/Headers/ffi.h',
+  'ios-arm64_x86_64-simulator/Headers/ffitarget.h',
+  'ios-arm64_x86_64-simulator/libffi.a',
+];
+
+async function existingStat(path) {
+  try {
+    return await lstat(path);
+  } catch (error) {
+    if (error.code === 'ENOENT') return null;
+    throw error;
+  }
+}
+
+async function checkLibffiDirectories(root, allowMissing) {
+  const directories = new Set(['.']);
+  for (const member of libffiMembers) {
+    let directory = dirname(member);
+    while (directory !== '.') {
+      directories.add(directory);
+      directory = dirname(directory);
+    }
+  }
+  for (const directory of directories) {
+    const path = resolve(root, directory);
+    const info = await existingStat(path);
+    if ((!info && !allowMissing) || (info && !info.isDirectory())) {
+      throw new Error(`[HanlinExpoNativeAPI] Libffi directory must be a real directory: ${path}`);
+    }
+  }
+}
+
+// A fresh checkout retains the plist/headers but excludes static libraries.
+// Validate the complete pinned input and every existing destination before
+// filling any gaps. Never replace an unknown local library or follow a link.
+export async function materializeLibffi(sourceRoot, destinationRoot) {
+  await checkLibffiDirectories(sourceRoot, false);
+  await checkLibffiDirectories(destinationRoot, true);
+  const planned = [];
+  for (const member of libffiMembers) {
+    const source = resolve(sourceRoot, member);
+    const input = await existingStat(source);
+    if (!input?.isFile() || input.size === 0) {
+      throw new Error(`[HanlinExpoNativeAPI] Missing or invalid canonical Libffi member: ${source}`);
+    }
+    const bytes = await readFile(source);
+    const destination = resolve(destinationRoot, member);
+    const existing = await existingStat(destination);
+    if (existing && (!existing.isFile() || !(await readFile(destination)).equals(bytes))) {
+      throw new Error(`[HanlinExpoNativeAPI] Preserving mismatched existing Libffi member: ${destination}`);
+    }
+    planned.push({ path: member, bytes, destination, retained: Boolean(existing) });
+  }
+  for (const member of planned) {
+    if (!member.retained) {
+      await mkdir(dirname(member.destination), { recursive: true });
+      await writeFile(member.destination, member.bytes, { flag: 'wx' });
+    }
+    if (!(await readFile(member.destination)).equals(member.bytes)) {
+      throw new Error(`[HanlinExpoNativeAPI] Libffi readback mismatch: ${member.destination}`);
+    }
+  }
+  return planned.map(({ path, bytes, retained }) => ({
+    path, bytes: bytes.length, sha256: sha256(bytes), action: retained ? 'retained' : 'created',
+  }));
+}
+
+async function verifiedNativeApiTarball(lock, tempDir) {
+  const nsTarPath = resolve(tempDir, 'nativescript-rn.tgz');
+  if (!existsSync(nsTarPath)) {
+    console.log(`[HanlinExpoNativeAPI] Downloading ${lock.nativeApi.package}@${lock.nativeApi.version}...`);
+    await downloadFile(lock.nativeApi.tarballUrl, nsTarPath);
+  }
+  const nsDigest = sha256(await readFile(nsTarPath));
+  if (nsDigest !== lock.nativeApi.sha256) {
+    throw new Error(`[HanlinExpoNativeAPI] Checksum mismatch for NativeScript RN: expected ${lock.nativeApi.sha256}, got ${nsDigest}`);
+  }
+  console.log(`[HanlinExpoNativeAPI] Verified NativeScript RN tarball SHA256: ${nsDigest}`);
+  return nsTarPath;
+}
+
+// Original app preparation needs the ignored binary slices, without regenerating
+// NativeScript source, authorization patches, Codegen, metadata, or Worklets.
+export async function prepareLibffiArtifacts() {
+  const lockBytes = await readFile(lockPath);
+  const lock = JSON.parse(lockBytes);
+  const tempDir = resolve(scriptRoot, '.scratch', 'prep-downloads');
+  await mkdir(tempDir, { recursive: true });
+  const tarball = await verifiedNativeApiTarball(lock, tempDir);
+  const extraction = await mkdtemp(resolve(tempDir, 'libffi-'));
+  try {
+    const member = 'package/ios/vendor/Libffi.xcframework';
+    execFileSync('tar', ['-zxf', tarball, '-C', extraction, member]);
+    const members = await materializeLibffi(
+      resolve(extraction, member),
+      resolve(targetPackageRoot, 'Artifacts', 'Libffi.xcframework'),
+    );
+    return {
+      package: lock.nativeApi.package, version: lock.nativeApi.version,
+      dependencyLockSHA256: sha256(lockBytes), tarballSHA256: lock.nativeApi.sha256, members,
+    };
+  } finally {
+    await rm(extraction, { recursive: true, force: true });
+  }
+}
+
 function applyStrictPatch(content, findExact, replaceWith, label) {
   const parts = content.split(findExact);
   if (parts.length !== 2) {
@@ -96,17 +207,7 @@ export async function prepareExpoNativeAPI() {
   await mkdir(tempDir, { recursive: true });
 
   // 1. Fetch & verify NativeScript RN 9.1.2 tarball
-  const nsTarPath = resolve(tempDir, 'nativescript-rn.tgz');
-  if (!existsSync(nsTarPath)) {
-    console.log(`[HanlinExpoNativeAPI] Downloading ${lock.nativeApi.package}@${lock.nativeApi.version}...`);
-    await downloadFile(lock.nativeApi.tarballUrl, nsTarPath);
-  }
-  const nsBytes = await readFile(nsTarPath);
-  const nsDigest = sha256(nsBytes);
-  if (nsDigest !== lock.nativeApi.sha256) {
-    throw new Error(`[HanlinExpoNativeAPI] Checksum mismatch for NativeScript RN: expected ${lock.nativeApi.sha256}, got ${nsDigest}`);
-  }
-  console.log(`[HanlinExpoNativeAPI] Verified NativeScript RN tarball SHA256: ${nsDigest}`);
+  const nsTarPath = await verifiedNativeApiTarball(lock, tempDir);
 
   // 2. Fetch & verify Worklets 0.13.1 tarball
   const wlTarPath = resolve(tempDir, 'worklets.tgz');
@@ -157,20 +258,7 @@ export async function prepareExpoNativeAPI() {
   // Libffi framework and static libraries
   const libffiSrc = resolve(nsPkgDir, 'ios', 'vendor', 'Libffi.xcframework');
   const libffiDst = resolve(artifactsDir, 'Libffi.xcframework');
-  if (existsSync(libffiSrc)) {
-    await rm(libffiDst, { recursive: true, force: true });
-    await cp(libffiSrc, libffiDst, { recursive: true, verbatimSymlinks: true });
-  }
-
-  // Ensure Libffi static library slices are present and non-empty
-  const libffiArm64 = resolve(libffiDst, 'ios-arm64', 'libffi.a');
-  const libffiSim = resolve(libffiDst, 'ios-arm64_x86_64-simulator', 'libffi.a');
-  if (!existsSync(libffiArm64) || (await stat(libffiArm64)).size === 0) {
-    throw new Error(`[HanlinExpoNativeAPI] Missing or empty libffi.a slice for arm64: ${libffiArm64}`);
-  }
-  if (!existsSync(libffiSim) || (await stat(libffiSim)).size === 0) {
-    throw new Error(`[HanlinExpoNativeAPI] Missing or empty libffi.a slice for simulator: ${libffiSim}`);
-  }
+  await materializeLibffi(libffiSrc, libffiDst);
   console.log('[HanlinExpoNativeAPI] Verified Libffi.xcframework static libraries (arm64 + sim).');
 
   // 5. Stage Worklets into Sources/HanlinExpoWorklets (Clang ARC target)
@@ -294,7 +382,10 @@ export default prepareExpoNativeAPI;
 
 const isMain = process.argv[1] && resolve(fileURLToPath(import.meta.url)) === resolve(process.argv[1]);
 if (isMain) {
-  prepareExpoNativeAPI().catch((err) => {
+  const prepare = process.argv.includes('--libffi-only')
+    ? prepareLibffiArtifacts().then((receipt) => console.log(JSON.stringify(receipt, null, 2)))
+    : prepareExpoNativeAPI();
+  prepare.catch((err) => {
     console.error(err);
     process.exit(1);
   });
