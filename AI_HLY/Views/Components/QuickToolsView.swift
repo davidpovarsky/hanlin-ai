@@ -8,6 +8,7 @@ import HanlinLocalization
 
 import SwiftUI
 import NaturalLanguage
+import HanlinScriptDeviceServices
 import SwiftData
 import MarkdownUI
 import Foundation
@@ -401,8 +402,8 @@ struct TranslationView: View {
         debounceTask?.cancel() // 取消上一个未完成的任务
         
         let task = DispatchWorkItem { [text] in
-            let recognizer = NLLanguageRecognizer()
-            recognizer.processString(text)
+            let detectedLanguage = HanlinAppleNaturalLanguageService.dominantLanguage(in: text)
+                .map(NLLanguage.init(rawValue:))
 
             let currentLanguage = Locale.preferredLanguages.first ?? "zh-Hans"
             let isChinese = currentLanguage.hasPrefix("zh")
@@ -429,7 +430,7 @@ struct TranslationView: View {
                 .vietnamese: ("越南语", "Vietnamese")
             ]
 
-            if let detectedLanguage = recognizer.dominantLanguage, let mapped = languageMapping[detectedLanguage] {
+            if let detectedLanguage, let mapped = languageMapping[detectedLanguage] {
                 DispatchQueue.main.async {
                     sourceLanguage = isChinese ? mapped.zh : mapped.en
                     targetLanguage = isChinese ? (mapped.zh.contains("中文") ? "英语" : "简体中文") : (mapped.en == "English" ? "Simplified Chinese" : "English")
