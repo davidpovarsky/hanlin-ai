@@ -50,6 +50,9 @@ struct NativeUIRetainedFileTests {
     @Test func serializedMetadataCannotSelectAnotherStorageOwnerOrNamespace() throws {
         let original = reference(Data())
         try NativeUIRetainedFileResolver.validateChatReference(original)
+        var exported = original
+        exported.virtualPath = exported.virtualPath.replacingOccurrences(of: "AppleOutputs/", with: "AgentArtifacts/")
+        try NativeUIRetainedFileResolver.validateChatReference(exported)
         for scope: NativeUIFileScope in [.app, .package, .shared, .system] {
             var file = original; file.scope = scope; file.ownerID = "another-owner"
             #expect(throws: NativeUIRetainedFileResolver.Failure.untrustedReference) {
@@ -67,7 +70,9 @@ struct NativeUIRetainedFileTests {
             try NativeUIRetainedFileResolver.validateChatReference(file)
         }
         for path in ["Knowledge/private.json", "AppleOutputs/not-a-generated-id/document.pdf",
-                     "AppleOutputs/12345678-1234-1234-1234-123456789ABC/../private.json"] {
+                     "AppleOutputs/12345678-1234-1234-1234-123456789ABC/../private.json",
+                     "AgentArtifacts/not-an-id/file.pdf",
+                     "AgentArtifacts/12345678-1234-1234-1234-123456789ABC/../private.json"] {
             file = original; file.virtualPath = path
             #expect(throws: NativeUIRetainedFileResolver.Failure.untrustedReference) {
                 try NativeUIRetainedFileResolver.validateChatReference(file)

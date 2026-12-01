@@ -51,14 +51,14 @@ enum NativeUIRetainedFileResolver {
 
     /// This renderer belongs to the original assistant chat. Serialized tool
     /// output is not an authority to select another app/package/shared scope.
-    /// Only the actual built-in artifact namespace is currently resolvable here.
+    /// Only the original managed tool-output and artifact-export prefixes resolve here.
     /// Other Host consumers must inject their original owner before supporting
     /// their own references; a checksum is integrity metadata, not authority.
     nonisolated static func validateChatReference(_ reference: NativeUIFileReference) throws {
         let parts = reference.virtualPath.split(separator: "/", omittingEmptySubsequences: false)
         guard reference.scope == .agent, reference.area == .documents,
               reference.ownerID == nil,
-              parts.count == 3, parts[0] == "AppleOutputs",
+              parts.count == 3, ["AppleOutputs", "AgentArtifacts"].contains(String(parts[0])),
               UUID(uuidString: String(parts[1])) != nil, !parts[2].isEmpty,
               parts[2] != ".", parts[2] != ".." else {
             throw Failure.untrustedReference
