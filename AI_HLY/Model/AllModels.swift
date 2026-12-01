@@ -174,11 +174,13 @@ extension AllModels {
         return try .imported(from: Data(raw.utf8), profileID: id, currentRevision: current.revision)
     }
 
+    @MainActor
     func setAgentProfile(_ requestedProfile: HanlinAgentProfile, in hostContext: ModelContext? = nil,
                          source: HanlinAgentAuthoringSource? = nil) throws {
         try writeAgentProfile(requestedProfile, in: hostContext, source: source)
     }
 
+    @MainActor
     private func writeAgentProfile(_ requestedProfile: HanlinAgentProfile, in hostContext: ModelContext?,
                                    consumingDraft: HanlinAgentProfileDraft? = nil,
                                    source: HanlinAgentAuthoringSource? = nil, restoredFromRevision: Int? = nil) throws {
@@ -246,6 +248,7 @@ extension AllModels {
         agentProfileWriteState = baseline.map { .init(baseline: $0, stagedProfile: updated, stagedHistory: history) }
     }
 
+    @MainActor
     func restoreAgentProfile(revision: Int) throws {
         guard let current = try agentProfileSnapshot() else { throw HanlinAgentProfileError.identityMismatch }
         if current.revision == revision { return }
@@ -303,6 +306,7 @@ extension AllModels {
 
     /// Metadata/drafts are serialized in the existing history field and do not edit
     /// the active profile. The caller owns the original ModelContext save/rollback.
+    @MainActor
     func updateAgentVersionHistory(expectedRevision: UInt64,
                                    _ mutate: (inout HanlinAgentProfileHistory, HanlinAgentProfile) throws -> Void) throws {
         guard let current = try agentProfileSnapshot() else { throw HanlinAgentProfileError.identityMismatch }
@@ -325,6 +329,7 @@ extension AllModels {
         agentProfileWriteState = baseline.map { .init(baseline: $0, stagedProfile: current, stagedHistory: history) }
     }
 
+    @MainActor
     func commitAgentProfileDraft(expectedHistoryRevision: UInt64, expectedDraftRevision: UInt64) throws {
         let history = try agentVersionHistory()
         guard history.revision == expectedHistoryRevision, let draft = history.draft,
@@ -334,6 +339,7 @@ extension AllModels {
 
     /// Applies a reviewed generation with one original-row mutation. An existing draft
     /// can only be consumed against the exact draft and history the editor observed.
+    @MainActor
     func applyGeneratedAgentProfile(_ profile: HanlinAgentProfile, source: HanlinAgentAuthoringSource?,
                                     expectedHistoryRevision: UInt64, expectedDraftRevision: UInt64?) throws {
         let history = try agentVersionHistory()
