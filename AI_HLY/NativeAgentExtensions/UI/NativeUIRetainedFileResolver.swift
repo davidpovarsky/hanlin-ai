@@ -16,28 +16,27 @@ enum NativeUIRetainedFileResolver {
         case changedDuringRead
     }
 
-    nonisolated static func resolve(_ reference: NativeUIFileReference) async throws -> URL {
+    nonisolated static func resolve(_ reference: NativeUIFileReference,
+                                    context: HanlinHostCallContext) async throws -> URL {
+        try validateOwner(reference, context: context)
         try validateChatReference(reference)
         try HanlinFileService.validatePath(reference.virtualPath)
         try validateMetadata(reference)
-        let context = HanlinHostCallContext(
-            subject: .provider(try HanlinProviderInstanceID(validating: "hanlin-result-file")),
-            origin: .nativeModule,
-            appID: nil, installedPackageID: nil,
-            appSessionID: try HanlinAppSessionID(validating: UUID().uuidString.lowercased()),
-            runtimeSessionID: try HanlinRuntimeSessionID(validating: UUID().uuidString.lowercased()),
-            effectiveCapabilities: ["files"],
-            storageScope: .agent,
-            runtimeWorkspaceIdentifier: "result-file-" + UUID().uuidString.lowercased(),
-            userGesturePresent: true,
-            canPresentUI: true
-        )
         try await HanlinHostServicesBroker.shared.requireCapability("files", context: context)
         let url = try await HanlinFileService.physicalURL(for: reference.virtualPath,
             area: .documents, scope: .agent, context: context)
         try verifyBytes(reference, at: url)
         try Task.checkCancellation()
         return url
+    }
+
+    /// The reference may only confirm the original UI/Session owner. A missing
+    /// workspace never falls back to legacy storage or another scope.
+    nonisolated static func validateOwner(_ reference: NativeUIFileReference,
+                                          context: HanlinHostCallContext) throws {
+        guard context.storageScope == .agent,
+              let owner = context.agentWorkspace, let recorded = reference.agentWorkspace,
+              owner.isSameWorkspace(as: recorded) else { throw Failure.untrustedReference }
     }
 
     nonisolated static func validateMetadata(_ reference: NativeUIFileReference) throws {

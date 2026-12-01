@@ -575,6 +575,23 @@ struct ChatView: View {
                 }
             }
         }
+        #if !HANLIN_A2UI_POC
+        .task(id: NativeUIFileHistoryScope(conversationID: effectiveChatSessionID, temporary: TemporaryRecord)) { @MainActor in
+            guard let originalID = chatRecord.id else { return }
+            do {
+                try await agentSessionOwner.restoreHistory(conversation: chatRecord,
+                    conversationID: originalID, sceneID: sessionScopeID,
+                    temporary: TemporaryRecord || sessionBridge?.isTemporaryChat(originalID) == true,
+                    modelContext: context)
+            } catch is CancellationError {
+                return
+            } catch let error as HanlinHostError where error == .staleContext || error == .cancelled {
+                return
+            } catch {
+                NativeToolTraceLogger.shared.log("native_file_history_unavailable", ["code": "unavailable"])
+            }
+        }
+        #endif
         #if HANLIN_A2UI_POC
         .environment(\.hanlinA2UIAppPresentation, a2uiPresentation)
         .environment(\.hanlinA2UIResultProjectionSource, a2uiPresentation?.toolSource)
@@ -1637,6 +1654,11 @@ struct ChatView: View {
             }
         )
         }
+        .environment(\.nativeUIRetainedFileAccess, NativeUIRetainedFileAccess.original(
+            owner: agentSessionOwner, conversation: chatRecord, conversationID: effectiveChatSessionID,
+            rowIDs: Set(groupIDs), uiRunID: activityRun?.id,
+            modelContext: context, temporary: TemporaryRecord || sessionBridge?.isTemporaryChat(effectiveChatSessionID) == true
+        ))
         .environment(\.hanlinRichMessageContext, richMessageContext(for: msg))
         .environment(\.chatExcerptSource, ChatExcerptSource(
             chatRecordID: chatRecord.id, messageID: msg.id, groupID: msg.groupID,

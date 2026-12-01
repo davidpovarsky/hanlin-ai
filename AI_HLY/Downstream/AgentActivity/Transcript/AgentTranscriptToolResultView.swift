@@ -9,7 +9,15 @@ struct AgentTranscriptToolResultView: View {
   var a2uiProjection: HanlinA2UIResultProjection? = nil
   #endif
 
+  @Environment(\.nativeUIRetainedFileAccess) private var fileAccess
+
   var body: some View {
+    resultBody.environment(\.nativeUIRetainedFileAccess,
+      fileAccess?.selecting(resultID: item.id, callID: item.callID))
+  }
+
+  @ViewBuilder
+  private var resultBody: some View {
     #if HANLIN_A2UI_POC
     if let projection = a2uiProjection, !projection.isClosed,
        case .tool = projection.key.origin,

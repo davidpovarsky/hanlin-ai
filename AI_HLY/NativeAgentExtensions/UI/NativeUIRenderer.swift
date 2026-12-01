@@ -549,6 +549,7 @@ struct NativeActionButton: View {
     let onLaunchRequest: ((NativeAppLaunchRequest) -> Void)?
 
     @Environment(\.openURL) private var openURL
+    @Environment(\.nativeUIRetainedFileAccess) private var fileAccess
     @State private var fileTask: Task<Void, Never>?
     @State private var resolvingFile = false
     @State private var previewFile: URL?
@@ -625,7 +626,8 @@ struct NativeActionButton: View {
             fileTask = Task {
                 defer { resolvingFile = false; fileTask = nil }
                 do {
-                    let url = try await NativeUIRetainedFileResolver.resolve(reference)
+                    guard let fileAccess else { throw NativeUIRetainedFileResolver.Failure.untrustedReference }
+                    let url = try await fileAccess.resolve(reference)
                     try Task.checkCancellation()
                     if action.type == .previewFile { previewFile = url }
                     else { sharingFile = NativeFileSharePayload(url: url) }

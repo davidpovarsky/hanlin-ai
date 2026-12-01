@@ -75,13 +75,9 @@ struct NativeUIRetainedFileTests {
         }
     }
 
-    @Test func originalPathPolicyRejectsTraversalBeforeResolvingTheArtifact() async throws {
+    @Test func originalPathPolicyRejectsTraversalBeforeResolvingTheArtifact() throws {
         for path in ["../outside.pdf", "AppleOutputs/../../outside.pdf", "/private/outside.pdf", "AppleOutputs/\0.pdf"] {
-            var metadata = reference(Data()); metadata.virtualPath = path
-            do {
-                _ = try await NativeUIRetainedFileResolver.resolve(metadata)
-                Issue.record("Out-of-scope path was accepted: \(path)")
-            } catch { }
+            #expect(throws: (any Error).self) { try HanlinFileService.validatePath(path) }
         }
     }
 
