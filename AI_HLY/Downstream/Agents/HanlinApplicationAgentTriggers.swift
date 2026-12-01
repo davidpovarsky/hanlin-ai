@@ -205,7 +205,7 @@ final class HanlinApplicationAgentTriggers {
         reschedule()
     }
 
-    func run(_ id: UUID, profileID: UUID) async throws {
+    func run(_ id: UUID, profileID: UUID, expectedDelivery: HanlinAgentTriggerDelivery? = nil) async throws {
         try prepare()
         let owner = try row(profileID)
         var queue = try owner.agentTriggerQueue()
@@ -213,6 +213,7 @@ final class HanlinApplicationAgentTriggers {
               queue.deliveries[index].isPending || queue.deliveries[index].state == .blocked,
               queue.deliveries[index].effectState == .notDispatched,
               queue.deliveries[index].canonicalRunID == nil else { throw HanlinHostError.staleContext }
+        if let expectedDelivery, queue.deliveries[index] != expectedDelivery { throw HanlinHostError.staleContext }
         queue.deliveries[index].state = .queued
         queue.deliveries[index].notBefore = .now
         queue.deliveries[index].updatedAt = .now
@@ -358,7 +359,8 @@ final class HanlinApplicationAgentTriggers {
                 let runID = UUID()
                 try update(id, ownerID: ownerID) { $0.workflowRunID = runID }
                 stream = try controller.sendWorkflow(.init(operation: .run,
-                    workflowID: delivery.trigger.workflowID, runID: runID, inputs: inputs,\n                    expectedRevision: delivery.profile.workflows.first { $0.id == delivery.trigger.workflowID }?.revision),
+                    workflowID: delivery.trigger.workflowID, runID: runID, inputs: inputs,
+                    expectedRevision: delivery.profile.workflows.first { $0.id == delivery.trigger.workflowID }?.revision),
                     profileID: delivery.profile.id, userInitiated: userInitiated, onAdmission: admitted)
             } else {
                 guard case .string(let task) = taskValue else { throw HanlinHostError.invalidArguments }
@@ -684,8 +686,9 @@ public extension HanlinApplicationContext {
         return ids
     }
 
-    func runAgentTriggerDelivery(_ id: UUID, profileID: UUID) async throws {
-        try await agentTriggers.run(id, profileID: profileID)
+    func runAgentTriggerDelivery(_ id: UUID, profileID: UUID,
+                                 expectedDelivery: HanlinAgentTriggerDelivery? = nil) async throws {
+        try await agentTriggers.run(id, profileID: profileID, expectedDelivery: expectedDelivery)
     }
 
     func cancelAgentTriggerDelivery(_ id: UUID, profileID: UUID) async throws {
