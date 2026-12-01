@@ -1,4 +1,6 @@
 import HanlinLocalization
+import Foundation
+import Observation
 import SwiftUI
 import HanlinPlatformContracts
 
@@ -20,13 +22,138 @@ enum SkillFilterSegment: Int, CaseIterable, Identifiable {
     }
 }
 
+/// Presentation of the existing per-action runtime plans; this does not assess
+/// compatibility, choose fallback engines, install packages, or authorize execution.
+@MainActor
+@Observable
+final class SkillCenterCompatibilityPresentation {
+    typealias C = SkillRuntimeContract
+
+    struct Action: Hashable, Identifiable, Sendable {
+        let path: String?
+        let engine: C.EngineID?
+        var id: String { (path ?? "instructions") + ":" + (engine?.rawValue ?? "") }
+    }
+
+    struct Entry: Identifiable, Sendable {
+        let action: Action
+        var plan: C.ExecutionPlan?
+        var errorMessage: String?
+        var id: String { action.id }
+
+        var status: String {
+            guard let plan else { return C.Readiness.unknown.rawValue }
+            if plan.action.kind == .instructions, plan.readiness == .verified {
+                return "PARSE_ONLY"
+            }
+            return plan.readiness.rawValue
+        }
+
+        var remediation: [C.RemediationHandle] { plan?.remediation ?? [] }
+    }
+
+    private(set) var entries: [Entry] = []
+    private(set) var installHints: [SkillRuntimeOpenClaw.InstallHint] = []
+    private(set) var isLoading = false
+    private(set) var isRechecking = false
+    private(set) var errorMessage: String?
+    private var request: UUID?
+
+    /// Counts preserve each original status instead of inventing a skill-wide
+    /// readiness. Instruction parsing never counts as a verified script run.
+    var statusSummary: String {
+        let scripts = entries.filter { $0.action.path != nil }
+        let displayed = scripts.isEmpty ? entries : scripts
+        guard !displayed.isEmpty else { return C.Readiness.unknown.rawValue }
+        let counts = Dictionary(grouping: displayed, by: \.status).mapValues(\.count)
+        return counts.keys.sorted().map { status in
+            let count = counts[status, default: 0]
+            return displayed.count == 1 ? status : "\(status) × \(count)"
+        }.joined(separator: " · ")
+    }
+
+    func invalidate() {
+        request = nil
+        entries = []
+        installHints = []
+        isLoading = false
+        isRechecking = false
+        errorMessage = nil
+    }
+
+    func refresh(
+        isEnabled: Bool,
+        discover: @MainActor () throws -> [Action],
+        recheck actionToRecheck: Action? = nil,
+        performRecheck: @MainActor (Action) async throws -> Void,
+        loadPlan: @MainActor (Action) async throws -> C.ExecutionPlan,
+        loadPolicy: @MainActor () async -> SkillRuntimeOpenClaw.Report?,
+        isCurrent: @MainActor () -> Bool
+    ) async {
+        guard !Task.isCancelled else { return }
+        let token = UUID()
+        request = token
+        entries = []
+        installHints = []
+        errorMessage = nil
+        isLoading = false
+        isRechecking = false
+        guard isEnabled, isCurrent() else { return }
+        isLoading = true
+        isRechecking = actionToRecheck != nil
+        defer {
+            if request == token {
+                isLoading = false
+                isRechecking = false
+            }
+        }
+        func acceptsResult() -> Bool { !Task.isCancelled && request == token && isCurrent() }
+        do {
+            let actions = try discover()
+            var loadedEntries = actions.map { Entry(action: $0) }
+            entries = loadedEntries
+            if let actionToRecheck {
+                // A menu opened before a source edit cannot recheck a removed action.
+                guard actions.contains(actionToRecheck), acceptsResult() else { return }
+                try await performRecheck(actionToRecheck)
+                guard acceptsResult() else { return }
+            }
+            for (index, action) in actions.enumerated() {
+                guard acceptsResult() else { return }
+                do {
+                    let plan = try await loadPlan(action)
+                    guard acceptsResult() else { return }
+                    loadedEntries[index].plan = plan
+                } catch {
+                    guard acceptsResult() else { return }
+                    loadedEntries[index].errorMessage = error.localizedDescription
+                }
+            }
+            let policy = await loadPolicy()
+            guard acceptsResult() else { return }
+            entries = loadedEntries
+            installHints = policy?.installHints ?? []
+        } catch {
+            guard acceptsResult() else { return }
+            errorMessage = error.localizedDescription
+        }
+    }
+
+    /// OpenClaw's node suggestion names the existing npm manager. Other upstream
+    /// installers (brew/go/uv/download) are not aliases for an iOS package manager.
+    static func manager(for hint: SkillRuntimeOpenClaw.InstallHint) -> C.RemediationHandle.Manager? {
+        guard hint.kind == "node", hint.package?.isEmpty == false else { return nil }
+        return .nodePackages
+    }
+}
+
 @MainActor
 struct SkillCenterView: View {
     @State private var filterSegment: SkillFilterSegment = .all
     @State private var searchQuery: String = ""
     @State private var customRecords: [StoredSkillRecord] = []
     @State private var allSkills: [HanlinSkillDescriptor] = []
-    @State private var disabledIDs: Set<String> = []
+    @State private var compatibilityRefreshID = UUID()
 
     @State private var showImporter: Bool = false
     @State private var showCreator: Bool = false
@@ -118,6 +245,10 @@ struct SkillCenterView: View {
         .onAppear {
             reloadData()
         }
+        .refreshable {
+            reloadData()
+            compatibilityRefreshID = UUID()
+        }
     }
 
     private var filterPickerSection: some View {
@@ -134,56 +265,16 @@ struct SkillCenterView: View {
 
     private func skillRow(descriptor: HanlinSkillDescriptor, isStored: Bool) -> some View {
         let skillID = descriptor.id
-        let isEnabled = !disabledIDs.contains(skillID.rawValue)
-        let isOverride = SkillStore.shared.hasOverride(for: skillID)
-
-        return HStack(spacing: 12) {
-            Image(systemName: iconName(for: skillID.rawValue))
-                .font(HanlinTypography.title2)
-                .foregroundColor(.accentColor)
-                .frame(width: 32)
-
-            NavigationLink(destination: SkillDetailView(skillID: skillID)) {
-                VStack(alignment: .leading, spacing: 2) {
-                    HStack(spacing: 6) {
-                        Text(descriptor.title.preferredValue())
-                            .font(HanlinTypography.headline)
-                        if isOverride {
-                            Text(SkillL10n.string("Overrides"))
-                                .font(HanlinTypography.caption2)
-                                .bold()
-                                .padding(.horizontal, 6)
-                                .padding(.vertical, 2)
-                                .background(Color.orange.opacity(0.15))
-                                .foregroundColor(.orange)
-                                .cornerRadius(4)
-                        }
-                    }
-
-                    Text(descriptor.summary.preferredValue())
-                        .font(HanlinTypography.caption)
-                        .foregroundColor(.secondary)
-                        .lineLimit(2)
-                    Label(SkillL10n.string("Compatibility unknown"), systemImage: "questionmark.circle")
-                        .font(HanlinTypography.caption2)
-                        .foregroundStyle(.secondary)
-                        .accessibilityIdentifier("hanlin-skill-center-compatibility-\(skillID.rawValue)")
-                }
-            }
-            .accessibilityIdentifier("hanlin-skill-center-skill-row-\(skillID.rawValue)")
-
-            Toggle(hanlin: "", isOn: Binding(
-                get: { isEnabled },
-                set: { newValue in
-                    SkillStore.shared.setSkillEnabled(id: skillID, enabled: newValue)
-                    reloadData()
-                }
-            ))
-            .labelsHidden()
-            .accessibilityLabel(SkillL10n.string("Enabled"))
-            .accessibilityIdentifier("hanlin-skill-center-toggle-\(skillID.rawValue)")
+        return SkillCenterSkillRow(
+            descriptor: descriptor,
+            isEnabled: SkillStore.shared.isSkillEnabled(id: skillID),
+            isOverride: SkillStore.shared.hasOverride(for: skillID),
+            iconName: iconName(for: skillID.rawValue),
+            refreshID: compatibilityRefreshID
+        ) { newValue in
+            SkillStore.shared.setSkillEnabled(id: skillID, enabled: newValue)
+            reloadData()
         }
-        .padding(.vertical, 2)
     }
 
     private var filteredCustomSkills: [StoredSkillRecord] {
@@ -250,6 +341,249 @@ struct SkillCenterView: View {
         let store = SkillStore.shared
         customRecords = store.allStoredRecords()
         allSkills = HanlinSkillCatalog.shared.allSkills()
-        disabledIDs = store.disabledSkillIDs().reduce(into: Set<String>()) { $0.insert($1.rawValue) }
+    }
+}
+
+@MainActor
+private struct SkillCenterSkillRow: View {
+    let descriptor: HanlinSkillDescriptor
+    let isEnabled: Bool
+    let isOverride: Bool
+    let iconName: String
+    let refreshID: UUID
+    let setEnabled: (Bool) -> Void
+
+    @State private var compatibility = SkillCenterCompatibilityPresentation()
+    @State private var localRefreshID = UUID()
+    @State private var operation: Task<Void, Never>?
+    @State private var remediation: RemediationDestination?
+    @Environment(\.scenePhase) private var scenePhase
+
+    private var skillID: HanlinSkillID { descriptor.id }
+    private var loadID: String {
+        skillID.rawValue + ":" + String(isEnabled) + ":" + String(SkillStore.shared.revision)
+            + ":" + refreshID.uuidString + ":" + localRefreshID.uuidString
+    }
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Image(systemName: iconName)
+                .font(HanlinTypography.title2)
+                .foregroundColor(.accentColor)
+                .frame(width: 32)
+
+            NavigationLink(destination: SkillDetailView(skillID: skillID)) {
+                VStack(alignment: .leading, spacing: 2) {
+                    HStack(spacing: 6) {
+                        Text(descriptor.title.preferredValue())
+                            .font(HanlinTypography.headline)
+                        if isOverride {
+                            Text(SkillL10n.string("Overrides"))
+                                .font(HanlinTypography.caption2)
+                                .bold()
+                                .padding(.horizontal, 6)
+                                .padding(.vertical, 2)
+                                .background(Color.orange.opacity(0.15))
+                                .foregroundColor(.orange)
+                                .cornerRadius(4)
+                        }
+                    }
+                    Text(descriptor.summary.preferredValue())
+                        .font(HanlinTypography.caption)
+                        .foregroundColor(.secondary)
+                        .lineLimit(2)
+                    Label(SkillL10n.string("Compatibility") + " · " + compatibility.statusSummary,
+                          systemImage: compatibility.entries.isEmpty ? "questionmark.circle" : "list.bullet")
+                        .font(HanlinTypography.caption2)
+                        .foregroundStyle(.secondary)
+                        .accessibilityLabel(SkillL10n.string("Compatibility"))
+                        .accessibilityValue(compatibility.statusSummary)
+                        .accessibilityIdentifier("hanlin-skill-center-compatibility-\(skillID.rawValue)")
+                    if let error = compatibility.errorMessage {
+                        Text(error)
+                            .font(HanlinTypography.caption2)
+                            .foregroundStyle(.red)
+                            .lineLimit(2)
+                            .accessibilityIdentifier("hanlin-skill-center-compatibility-error-\(skillID.rawValue)")
+                    }
+                }
+            }
+            .accessibilityIdentifier("hanlin-skill-center-skill-row-\(skillID.rawValue)")
+            .accessibilityValue(compatibility.statusSummary)
+
+            if compatibility.isRechecking {
+                Button {
+                    operation?.cancel()
+                    compatibility.invalidate()
+                    localRefreshID = UUID()
+                } label: {
+                    Label(SkillL10n.string("Cancel"), systemImage: "xmark.circle")
+                }
+                .labelStyle(.iconOnly)
+                .buttonStyle(.borderless)
+                .accessibilityIdentifier("hanlin-skill-center-cancel-recheck-\(skillID.rawValue)")
+            } else {
+                compatibilityMenu
+            }
+            if compatibility.isLoading {
+                ProgressView().controlSize(.mini)
+                    .accessibilityLabel(SkillL10n.string("Check compatibility"))
+            }
+            Toggle(hanlin: "", isOn: Binding(get: { isEnabled }, set: setEnabled))
+                .labelsHidden()
+                .accessibilityLabel(SkillL10n.string("Enabled") + " · " + descriptor.title.preferredValue())
+                .accessibilityIdentifier("hanlin-skill-center-toggle-\(skillID.rawValue)")
+        }
+        .padding(.vertical, 2)
+        .task(id: loadID) {
+            operation?.cancel()
+            await refreshCompatibility()
+        }
+        .onChange(of: isEnabled) { _, _ in
+            operation?.cancel()
+            compatibility.invalidate()
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { localRefreshID = UUID() }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: RuntimeAvailabilityStore.didChangeNotification)) { _ in
+            // A user-requested recheck already reloads all passive plans after startup.
+            if !compatibility.isRechecking { localRefreshID = UUID() }
+        }
+        .onDisappear {
+            operation?.cancel()
+            compatibility.invalidate()
+        }
+        .sheet(item: $remediation, onDismiss: { localRefreshID = UUID() }) { destination in
+            NavigationStack {
+                manager(for: destination.manager)
+                    .safeAreaInset(edge: .top) {
+                        LabeledContent(SkillL10n.string("Skill requirements"), value: destination.target)
+                            .textSelection(.enabled)
+                            .padding()
+                            .accessibilityValue(destination.target)
+                            .accessibilityIdentifier("hanlin-skill-remediation-target")
+                    }
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button(SkillL10n.string("Close")) { remediation = nil }
+                        }
+                    }
+            }
+        }
+    }
+
+    private var compatibilityMenu: some View {
+        Menu {
+            if let error = compatibility.errorMessage { Text(error) }
+            ForEach(compatibility.entries) { entry in
+                Menu {
+                    Text(SkillL10n.string("Status") + " · " + entry.status)
+                    if let engine = entry.action.engine {
+                        Text(SkillRuntimeRequirements.kind(engine)?.rawValue ?? engine.rawValue)
+                    }
+                    if let plan = entry.plan {
+                        Text(SkillL10n.string("Source") + " · " + String(plan.action.sourceFingerprint.prefix(12)))
+                    }
+                    let lastTest = entry.plan?.lastTest?.evidence.observedAt
+                    Text(SkillL10n.string("Last tested") + " · "
+                         + (lastTest?.formatted(date: .abbreviated, time: .shortened) ?? SkillL10n.string("Not recorded")))
+                    if let error = entry.errorMessage { Text(error) }
+                    ForEach(entry.plan?.missingRequirements ?? [], id: \.id) { requirement in
+                        Text(requirement.key.name)
+                    }
+                    Button(SkillL10n.string(entry.action.path == nil ? "Check compatibility" : "Start engine and recheck")) {
+                        operation?.cancel()
+                        operation = Task { @MainActor in await refreshCompatibility(recheck: entry.action) }
+                    }
+                    .accessibilityIdentifier("hanlin-skill-center-recheck-\(skillID.rawValue)-\(entry.action.path ?? "instructions")")
+                    ForEach(entry.remediation, id: \.self) { handle in
+                        Button {
+                            remediation = RemediationDestination(manager: handle.manager, target: handle.target)
+                        } label: {
+                            Label(managerTitle(handle.manager) + " · " + handle.target, systemImage: "shippingbox")
+                        }
+                        .accessibilityIdentifier("hanlin-skill-center-remediation-\(skillID.rawValue)-\(handle.requirementID)")
+                    }
+                } label: {
+                    Text(entry.action.path ?? SkillL10n.string("Instructions"))
+                }
+            }
+            if !compatibility.installHints.isEmpty {
+                Section(SkillL10n.string("Suggested installation")) {
+                    ForEach(Array(compatibility.installHints.enumerated()), id: \.offset) { index, hint in
+                        if let manager = SkillCenterCompatibilityPresentation.manager(for: hint) {
+                            Button {
+                                remediation = RemediationDestination(manager: manager, target: hint.target)
+                            } label: {
+                                Label(managerTitle(manager) + " · " + hint.target, systemImage: "shippingbox")
+                            }
+                            .accessibilityIdentifier("hanlin-skill-center-install-suggestion-\(skillID.rawValue)-\(hint.kind)-\(index)")
+                        } else {
+                            Text((hint.label ?? hint.kind) + " · " + hint.target)
+                        }
+                    }
+                }
+            }
+        } label: {
+            Label(SkillL10n.string("Check compatibility"), systemImage: "ellipsis.circle")
+        }
+        .labelStyle(.iconOnly)
+        .buttonStyle(.borderless)
+        .disabled(!isEnabled || compatibility.entries.isEmpty)
+        .accessibilityLabel(SkillL10n.string("Check compatibility") + " · " + descriptor.title.preferredValue())
+        .accessibilityIdentifier("hanlin-skill-center-compatibility-actions-\(skillID.rawValue)")
+    }
+
+    private func refreshCompatibility(recheck action: SkillCenterCompatibilityPresentation.Action? = nil) async {
+        let identity = loadID
+        let selectedSkillID = skillID
+        await compatibility.refresh(
+            isEnabled: isEnabled,
+            discover: {
+                let resources = try HanlinSkillCatalog.shared.sourceResourceURLs(for: selectedSkillID, store: .shared)
+                let scripts = resources.compactMap { path, _ -> SkillCenterCompatibilityPresentation.Action? in
+                    guard let engine = SkillRuntimeRequirements.suggestedEngine(path: path) else { return nil }
+                    return .init(path: path, engine: engine)
+                }
+                return [.init(path: nil, engine: nil)] + scripts
+            },
+            recheck: action,
+            performRecheck: { action in
+                _ = try await SkillRuntimeService.shared.recheck(skillID: selectedSkillID, path: action.path, engine: action.engine)
+            },
+            loadPlan: { action in
+                try await SkillRuntimeService.shared.plan(skillID: selectedSkillID, path: action.path, engine: action.engine)
+            },
+            loadPolicy: {
+                await SkillRuntimeService.shared.policyReport(skillID: selectedSkillID)
+            },
+            isCurrent: {
+                loadID == identity && SkillStore.shared.isSkillEnabled(id: selectedSkillID)
+            }
+        )
+    }
+
+    private struct RemediationDestination: Identifiable {
+        let manager: SkillRuntimeContract.RemediationHandle.Manager
+        let target: String
+        var id: String { manager.rawValue + ":" + target }
+    }
+
+    private func managerTitle(_ manager: SkillRuntimeContract.RemediationHandle.Manager) -> String {
+        switch manager {
+        case .nodePackages: RuntimeL10n.string("Node.js packages")
+        case .pythonPackages: RuntimeL10n.string("Python packages")
+        case .runtimeManager: RuntimeL10n.string("Runtime diagnostics")
+        }
+    }
+
+    @ViewBuilder
+    private func manager(for manager: SkillRuntimeContract.RemediationHandle.Manager) -> some View {
+        switch manager {
+        case .nodePackages: NodePackagesView()
+        case .pythonPackages: PythonPackagesView()
+        case .runtimeManager: RuntimeCenterView()
+        }
     }
 }

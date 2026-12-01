@@ -735,6 +735,103 @@ final class HanlinSkillCenterUITests: XCTestCase {
         tapElement(confirmDelete)
     }
 
+    func testSkillCenterRowShowsParseOnlyAndTracksDisabledState() throws {
+        openSkillCenter()
+        tapElement(app.buttons["hanlin-skill-center-import-button"].firstMatch)
+        tapElement(stageMarkdownFixture())
+        let row = app.descendants(matching: .any)["hanlin-skill-center-skill-row-\(markdownFixtureID)"].firstMatch
+        revealInSkillList(row, identifier: "hanlin-skill-center-list")
+        let parsed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == 'PARSE_ONLY'"), object: row)
+        XCTAssertEqual(XCTWaiter.wait(for: [parsed], timeout: 15), .completed,
+                       "Installing instructions must show parsing, not a verified execution")
+        let toggle = app.switches["hanlin-skill-center-toggle-\(markdownFixtureID)"].firstMatch
+        XCTAssertTrue(toggle.waitForExistence(timeout: 5))
+        XCTAssertTrue(isToggleOn(toggle))
+        tapToggle(toggle)
+        XCTAssertTrue(waitForToggle(toggle, toBe: false))
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "value == 'UNKNOWN'"), object: row)], timeout: 10), .completed)
+        let actions = app.buttons["hanlin-skill-center-compatibility-actions-\(markdownFixtureID)"].firstMatch
+        XCTAssertTrue(actions.waitForExistence(timeout: 5))
+        XCTAssertFalse(actions.isEnabled, "Disabled skills must not start a compatibility recheck")
+        tapToggle(toggle)
+        XCTAssertTrue(waitForToggle(toggle, toBe: true))
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "value == 'PARSE_ONLY'"), object: row)], timeout: 15), .completed)
+        XCTAssertFalse((row.value as? String ?? "").contains("VERIFIED"))
+        let screenshot = XCTAttachment(screenshot: app.screenshot())
+        screenshot.name = "skill-center-row-parse-only-enabled-state"
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
+
+        tapElement(row)
+        assertUnknownCompatibility(scope: "detail", expectedStatus: "PARSE_ONLY")
+        XCTAssertFalse(app.staticTexts["hanlin-skill-execution-receipt"].exists,
+                       "Passive catalog inspection must not create an execution receipt")
+        let delete = app.buttons["hanlin-skill-detail-delete-button"].firstMatch
+        revealInSkillList(delete, identifier: "hanlin-skill-detail-list")
+        tapElement(delete)
+        tapElement(app.buttons["Delete"].firstMatch)
+        XCTAssertTrue(row.waitForNonExistence(timeout: 5))
+    }
+
+    func testSkillCenterRecheckShowsReadinessAndOpensOriginalPackageManager() throws {
+        let fixtureID = "ui-exec-" + UUID().uuidString.lowercased()
+        app.terminate()
+        app.launchEnvironment["HANLIN_SKILL_ZIP_FIXTURE_ID"] = fixtureID
+        app.launchEnvironment["HANLIN_SKILL_OPENCLAW_FIXTURE"] = "1"
+        app.launch()
+        openSkillCenter()
+        tapElement(app.buttons["hanlin-skill-center-import-button"].firstMatch)
+        tapElement(app.buttons["hanlin-skill-import-tab-zip"].firstMatch)
+        tapElement(app.buttons["hanlin-skill-import-fixture-button"].firstMatch)
+        let install = app.buttons["hanlin-skill-import-install-button"].firstMatch
+        revealInSkillList(install, identifier: "hanlin-skill-import-preview-list")
+        tapElement(install)
+
+        let row = app.descendants(matching: .any)["hanlin-skill-center-skill-row-\(fixtureID)"].firstMatch
+        revealInSkillList(row, identifier: "hanlin-skill-center-list")
+        let actions = app.buttons["hanlin-skill-center-compatibility-actions-\(fixtureID)"].firstMatch
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "enabled == true"), object: actions)], timeout: 15), .completed)
+        tapElement(actions)
+        tapElement(app.buttons["scripts/run.py"].firstMatch)
+        let recheck = app.buttons["hanlin-skill-center-recheck-\(fixtureID)-scripts/run.py"].firstMatch
+        XCTAssertTrue(recheck.waitForExistence(timeout: 5))
+        tapElement(recheck)
+
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "value CONTAINS 'LIKELY'"), object: row)], timeout: 90), .completed,
+            "Explicit recheck must display the original Python action plan")
+        XCTAssertTrue((row.value as? String ?? "").contains("UNKNOWN"),
+                      "The unexamined Node action must retain its independent unknown status")
+        XCTAssertFalse((row.value as? String ?? "").contains("VERIFIED"),
+                       "Recheck and package suggestions are not an imported script execution test")
+        XCTAssertTrue(actions.waitForExistence(timeout: 10))
+        tapElement(actions)
+        let suggestion = app.buttons["hanlin-skill-center-install-suggestion-\(fixtureID)-node-0"].firstMatch
+        XCTAssertTrue(suggestion.waitForExistence(timeout: 10))
+        tapElement(suggestion)
+
+        let target = app.descendants(matching: .any)["hanlin-skill-remediation-target"].firstMatch
+        XCTAssertTrue(target.waitForExistence(timeout: 10))
+        XCTAssertEqual(target.value as? String, "@hanlin-fixture/policy@1.0.0")
+        XCTAssertTrue(app.textFields["hanlin-npm-package-name-field"].waitForExistence(timeout: 10),
+                      "Remediation must open the original Node package manager")
+        XCTAssertFalse(app.buttons["hanlin-npm-install-button"].isEnabled,
+                       "Opening a suggestion must not start or authorize package installation")
+        let managerScreenshot = XCTAttachment(screenshot: app.screenshot())
+        managerScreenshot.name = "skill-center-original-package-manager-suggestion"
+        managerScreenshot.lifetime = .keepAlways
+        add(managerScreenshot)
+        tapElement(app.navigationBars.buttons["Close"].firstMatch)
+
+        XCTAssertTrue(row.waitForExistence(timeout: 10))
+        tapElement(row)
+        XCTAssertFalse(app.staticTexts["hanlin-skill-execution-receipt"].exists,
+                       "Compatibility inspection and manager navigation must not execute imported code")
+    }
+
     /// The native List materializes rows only when visible. Scroll the front
     /// list explicitly: an import sheet also exposes the catalog behind it.
     private func revealInSkillList(_ target: XCUIElement, identifier: String,
