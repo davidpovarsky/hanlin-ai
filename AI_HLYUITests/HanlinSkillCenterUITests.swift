@@ -956,6 +956,182 @@ final class HanlinSkillCenterUITests: XCTestCase {
         XCTAssertTrue(allow.waitForNonExistence(timeout: 5))
     }
 
+    // MARK: - Original localized validation recovery
+
+    func testEnglishInvalidSkillFormRecoversAndPersists() throws {
+        verifyInvalidSkillFormRecoversAndPersists(language: "en", locale: "en_US")
+    }
+
+    func testHebrewInvalidSkillFormRecoversAndPersists() throws {
+        verifyInvalidSkillFormRecoversAndPersists(language: "he", locale: "he_IL")
+    }
+
+    private func verifyInvalidSkillFormRecoversAndPersists(language: String, locale: String) {
+        let isHebrew = language == "he"
+        let token = UUID().uuidString.lowercased()
+        let skillID = "ui-validation-\(language)-\(token)"
+        let title = isHebrew ? "Skill לבדיקת טופס \(token)" : "Validation Skill \(token)"
+        let summary = isHebrew ? "תיאור שנשמר בטופס המקורי" : "Description saved in the original form"
+        let instructions = isHebrew
+            ? "הוראות שנשמרו בטופס המקורי\nשורה שנייה \(token)"
+            : "Instructions saved in the original form\nSecond line \(token)"
+        let createTitle = isHebrew ? "יצירת Skill" : "Create Skill"
+        let editTitle = isHebrew ? "עריכת Skill" : "Edit Skill"
+        let saveLabel = isHebrew ? "שמירה" : "Save"
+        let cancelLabel = isHebrew ? "ביטול" : "Cancel"
+
+        let identity = XCTAttachment(string: "Task-owned Skill ID: \(skillID)\nLanguage: \(language)")
+        identity.name = "skill-validation-owned-record"
+        identity.lifetime = .keepAlways
+        add(identity)
+
+        // Use the real app language and original simulator acceptance route.
+        // Release reseeds its ordinary fixture storage; PRO03 runs this on a fresh
+        // disposable simulator. This case does not claim Phase2/cold-store isolation.
+        app.terminate()
+        app.launchArguments = ["-AppleLanguages", "(\(language))", "-AppleLocale", locale]
+        app.launch()
+        let navigation = HanlinSidebarAcceptanceNavigation(app: app)
+        _ = navigation.openSettings()
+        let centerLink = app.descendants(matching: .any)["hanlin-skill-center-link"].firstMatch
+        revealInSkillList(centerLink, identifier: "hanlin-settings-list")
+        tapElement(centerLink)
+        let center = app.descendants(matching: .any)["hanlin-skill-center-list"].firstMatch
+        XCTAssertTrue(center.waitForExistence(timeout: 10))
+
+        tapElement(app.buttons["hanlin-skill-center-create-button"].firstMatch)
+        tapElement(app.buttons["hanlin-skill-center-menu-new-skill"].firstMatch)
+
+        let formID = "hanlin-skill-editor-form"
+        let form = app.descendants(matching: .any)[formID].firstMatch
+        XCTAssertTrue(form.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.navigationBars[createTitle].waitForExistence(timeout: 5),
+                      "The actual editor title must use the launched language.")
+        let save = app.buttons["hanlin-skill-editor-save-button"].firstMatch
+        let cancel = app.buttons["hanlin-skill-editor-cancel-button"].firstMatch
+        XCTAssertTrue(save.waitForExistence(timeout: 5))
+        XCTAssertTrue(cancel.waitForExistence(timeout: 5))
+        XCTAssertEqual(save.label, saveLabel)
+        XCTAssertEqual(cancel.label, cancelLabel)
+        XCTAssertFalse(save.isEnabled, "The original empty form must reject Save.")
+
+        assertSkillValidationMessage("hanlin-skill-editor-id-error",
+                                     equals: isHebrew ? "נדרש מזהה." : "Identifier is required.")
+        assertSkillValidationMessage("hanlin-skill-editor-name-error",
+                                     equals: isHebrew ? "נדרשת כותרת." : "Title is required.")
+
+        let idInput = app.textFields["hanlin-skill-editor-id-input"].firstMatch
+        revealInSkillList(idInput, identifier: formID)
+        tapElement(idInput)
+        idInput.typeText(skillID + "!")
+        XCTAssertEqual(idInput.value as? String, skillID + "!")
+        assertSkillValidationMessage("hanlin-skill-editor-id-error", equals: isHebrew
+            ? "מזהה ה־Skill אינו תקין: יש להשתמש באותיות לטיניות קטנות, בספרות, במקפים ובקווים תחתונים."
+            : "Invalid Skill ID: use lowercase letters, numbers, hyphens, and underscores.")
+        XCTAssertFalse(save.isEnabled, "An invalid ID must keep the original Save action disabled.")
+        attachSkillValidationScreenshot("\(language)-invalid-original-skill-form")
+
+        // Correct the actual final character without replacing the form's state.
+        idInput.typeText(XCUIKeyboardKey.delete.rawValue)
+        XCTAssertEqual(idInput.value as? String, skillID)
+        XCTAssertTrue(app.staticTexts["hanlin-skill-editor-id-error"].firstMatch
+            .waitForNonExistence(timeout: 5))
+        XCTAssertFalse(save.isEnabled, "A valid ID must still require the original title.")
+
+        let nameInput = app.textFields["hanlin-skill-editor-name-input"].firstMatch
+        revealInSkillList(nameInput, identifier: formID)
+        tapElement(nameInput)
+        nameInput.typeText(title)
+        XCTAssertEqual(nameInput.value as? String, title)
+        XCTAssertTrue(app.staticTexts["hanlin-skill-editor-name-error"].firstMatch
+            .waitForNonExistence(timeout: 5))
+        let valid = XCTNSPredicateExpectation(predicate: NSPredicate(format: "enabled == true"), object: save)
+        XCTAssertEqual(XCTWaiter.wait(for: [valid], timeout: 5), .completed,
+                       "Correcting ID and title must enable Save; description and instructions stay optional.")
+
+        let descInput = app.descendants(matching: .any)["hanlin-skill-editor-desc-input"].firstMatch
+        revealInSkillList(descInput, identifier: formID)
+        tapElement(descInput)
+        descInput.typeText(summary)
+        XCTAssertEqual(descInput.value as? String, summary)
+        let bodyInput = app.textViews["hanlin-skill-editor-instructions-input"].firstMatch
+        revealInSkillList(bodyInput, identifier: formID)
+        tapElement(bodyInput)
+        bodyInput.typeText(instructions)
+        XCTAssertEqual(bodyInput.value as? String, instructions)
+        XCTAssertTrue(save.isEnabled)
+        attachSkillValidationScreenshot("\(language)-valid-original-skill-form")
+        tapElement(save)
+        XCTAssertTrue(form.waitForNonExistence(timeout: 10), "The original save must finish and dismiss.")
+        XCTAssertTrue(center.waitForExistence(timeout: 10))
+
+        // Filter the original catalog by the exact newly saved ID. No fixture or
+        // direct store mutation supplies the row or the values reopened below.
+        let search = app.searchFields.firstMatch
+        if !search.isHittable { center.swipeDown() }
+        tapElement(search)
+        search.typeText(skillID)
+        XCTAssertEqual(search.value as? String, skillID)
+        let row = app.descendants(matching: .any)["hanlin-skill-center-skill-row-" + skillID].firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 10))
+        tapElement(row)
+        let detail = app.descendants(matching: .any)["hanlin-skill-detail-list"].firstMatch
+        XCTAssertTrue(detail.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.navigationBars[title].waitForExistence(timeout: 5))
+        let edit = app.buttons["hanlin-skill-detail-edit-button"].firstMatch
+        revealInSkillList(edit, identifier: "hanlin-skill-detail-list")
+        tapElement(edit)
+
+        XCTAssertTrue(form.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.navigationBars[editTitle].waitForExistence(timeout: 5))
+        let storedID = app.staticTexts["hanlin-skill-editor-id-value"].firstMatch
+        revealInSkillList(storedID, identifier: formID)
+        XCTAssertEqual(storedID.label, skillID)
+        revealInSkillList(nameInput, identifier: formID)
+        XCTAssertEqual(nameInput.value as? String, title)
+        revealInSkillList(descInput, identifier: formID)
+        XCTAssertEqual(descInput.value as? String, summary)
+        revealInSkillList(bodyInput, identifier: formID)
+        XCTAssertEqual(bodyInput.value as? String, instructions)
+        XCTAssertEqual(save.label, saveLabel)
+        XCTAssertEqual(cancel.label, cancelLabel)
+        XCTAssertTrue(save.isEnabled)
+        attachSkillValidationScreenshot("\(language)-reopened-original-skill-values")
+        tapElement(cancel)
+        XCTAssertTrue(form.waitForNonExistence(timeout: 10))
+
+        // Cleanup is restricted to this test's UUID-named record through the
+        // original detail/confirmation actions. No built-in or other custom Skill changes.
+        XCTAssertTrue(app.navigationBars[title].waitForExistence(timeout: 5))
+        let delete = app.buttons["hanlin-skill-detail-delete-button"].firstMatch
+        revealInSkillList(delete, identifier: "hanlin-skill-detail-list")
+        tapElement(delete)
+        let confirmDelete = app.buttons["Delete"].firstMatch
+        XCTAssertTrue(confirmDelete.waitForExistence(timeout: 5))
+        tapElement(confirmDelete)
+        XCTAssertTrue(center.waitForExistence(timeout: 10))
+        XCTAssertEqual(search.value as? String, skillID, "The exact owned-record filter must remain active.")
+        XCTAssertTrue(row.waitForNonExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["No skills found"].firstMatch.waitForExistence(timeout: 5),
+                      "The original catalog must confirm the owned record was removed.")
+    }
+
+    private func assertSkillValidationMessage(_ identifier: String, equals expected: String,
+                                              file: StaticString = #filePath, line: UInt = #line) {
+        let error = app.staticTexts[identifier].firstMatch
+        revealInSkillList(error, identifier: "hanlin-skill-editor-form", file: file, line: line)
+        XCTAssertEqual(error.label, expected, file: file, line: line)
+        XCTAssertTrue(error.isHittable, "The localized validation must be visible in the actual form.",
+                      file: file, line: line)
+    }
+
+    private func attachSkillValidationScreenshot(_ name: String) {
+        let capture = XCTAttachment(screenshot: app.screenshot())
+        capture.name = name
+        capture.lifetime = .keepAlways
+        add(capture)
+    }
+
     // MARK: - Navigation Helpers
 
     private func openSkillCenter() {
