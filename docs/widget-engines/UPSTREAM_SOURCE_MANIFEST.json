@@ -2440,9 +2440,9 @@
       "upstream": "Shared/ScriptWidgetRuntime/Common/ScriptWidgetPackage.swift",
       "upstreamBlob": "1f1618805504f99bed277caef347aa1bd1247515",
       "local": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetPackage.swift",
-      "localSHA256": "d5d90696bbc885cfc07c5bbbcd69fa51d50d0c9e0522bc6682c0d79f9dbc9969",
+      "localSHA256": "ed53d29bcacb28363fecf58e829859218082fe6e6f3b6454b73496e361afb7af",
       "byteIdentical": false,
-      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Host adaptations configure product storage, native bundle resources, the existing ZIPFoundation archive backend, and externally prepared JavaScript sessions. Original OS providers and JSExport contracts are retained. Trailing-space normalization preserves native source behavior. Approved Hanlin integration 97f6adb621; local services, callbacks and caller-selected execution limits remain in the original implementation."
+      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Host adaptations configure product storage, native bundle resources, the existing ZIPFoundation archive backend, and externally prepared JavaScript sessions. Original OS providers and JSExport contracts are retained. Trailing-space normalization preserves native source behavior. Approved Hanlin integration 97f6adb621; local services, callbacks and caller-selected execution limits remain in the original implementation. Hanlin 9fafc46 restores the fixed 256 KiB metadata read bound."
     },
     {
       "repository": "everettjf/scriptwidget",
