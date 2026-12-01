@@ -154,11 +154,12 @@ struct HanlinApplePDFTests {
         let source = Self.textPDF()
         let service = HanlinApplePDFService()
         var bookmark = HanlinPDFOperationRequest(operation: .setBookmarks)
-        bookmark.bookmarks = [.init(title: "Start", pageNumber: 1, children: [.init(title: "Second", pageNumber: 2)])]
+        bookmark.bookmarks = [.init(title: "Start", pageNumber: 1, isOpen: true, children: [.init(title: "Second", pageNumber: 2)])]
         let bookmarked = try await service.execute(bookmark, inputs: [.data(source)])
         let bookmarkedData = try Self.pdfData(bookmarked)
         let tree = try await service.execute(.init(operation: .bookmarks), inputs: [.data(bookmarkedData)])
         #expect(tree.bookmarks.first?.pageNumber == 1)
+        #expect(tree.bookmarks.first?.isOpen == true)
         #expect(tree.bookmarks.first?.children.first?.pageNumber == 2)
         var split = HanlinPDFOperationRequest(operation: .split); split.pageGroups = [[2], [1, 2]]
         let pieces = try await service.execute(split, inputs: [.data(bookmarkedData)])
@@ -172,6 +173,12 @@ struct HanlinApplePDFTests {
         #expect(document.pageCount == 3)
         #expect(document.page(at: 0)?.string?.contains("SECOND PAGE") == true)
         #expect(document.page(at: 1)?.string?.contains("FIRST PAGE") == true)
+        let mergedTree = try await service.execute(.init(operation: .bookmarks), inputs: [.data(Self.pdfData(merged))])
+        #expect(mergedTree.bookmarks.count == 2)
+        #expect(mergedTree.bookmarks.first?.pageNumber == nil)
+        #expect(mergedTree.bookmarks.first?.children.first?.pageNumber == 1)
+        #expect(mergedTree.bookmarks.last?.pageNumber == 2)
+        #expect(mergedTree.bookmarks.last?.children.first?.pageNumber == 3)
     }
 
     @Test @MainActor

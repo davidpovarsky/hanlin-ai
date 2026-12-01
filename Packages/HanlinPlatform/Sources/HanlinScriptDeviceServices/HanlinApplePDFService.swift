@@ -455,18 +455,25 @@ public actor HanlinApplePDFService {
 
     private static func makeBookmarks(_ entries: [HanlinApplePDFBookmark], document: PDFDocument) throws -> PDFOutline {
         let root = PDFOutline()
+        document.outlineRoot = root
+        var openStates: [(PDFOutline, Bool)] = []
         var pending: [(HanlinApplePDFBookmark, PDFOutline)] = entries.reversed().map { ($0, root) }
         while let (entry, parent) = pending.popLast() {
             try Task.checkCancellation()
-            let node = PDFOutline(); node.label = entry.title; node.isOpen = entry.isOpen
+            let node = PDFOutline(); node.label = entry.title
+            // Unparented PDFOutline nodes are roots; native destination/action
+            // setters have no effect until the child belongs to its parent.
+            parent.insertChild(node, at: parent.numberOfChildren)
+            openStates.append((node, entry.isOpen))
             if let number = entry.pageNumber {
                 let page = try page(number, in: document)
                 let bounds = page.bounds(for: .cropBox)
                 node.destination = PDFDestination(page: page, at: CGPoint(x: entry.x ?? bounds.minX, y: entry.y ?? bounds.maxY))
             }
-            parent.insertChild(node, at: parent.numberOfChildren)
             pending.append(contentsOf: entry.children.reversed().map { ($0, node) })
         }
+        // Native isOpen also has no effect before children exist.
+        for (node, isOpen) in openStates.reversed() { node.isOpen = isOpen }
         return root
     }
 
@@ -474,22 +481,25 @@ public actor HanlinApplePDFService {
                                       pageMap: [ObjectIdentifier: PDFPage]) throws {
         guard let root else { return }
         var seen: Set<ObjectIdentifier> = [ObjectIdentifier(root)]
+        var openStates: [(PDFOutline, Bool)] = []
         var pending: [(PDFOutline, PDFOutline)] = (0..<root.numberOfChildren).reversed()
             .compactMap { root.child(at: $0).map { ($0, destination) } }
         while let (original, parent) = pending.popLast() {
             try Task.checkCancellation()
             guard seen.insert(ObjectIdentifier(original)).inserted else { throw HanlinApplePDFError.malformedOutline }
-            let node = PDFOutline(); node.label = original.label; node.isOpen = original.isOpen
+            let node = PDFOutline(); node.label = original.label
+            parent.insertChild(node, at: parent.numberOfChildren)
+            openStates.append((node, original.isOpen))
             if let oldDestination = original.destination, let oldPage = oldDestination.page,
                let newPage = pageMap[ObjectIdentifier(oldPage)] {
                 node.destination = PDFDestination(page: newPage, at: oldDestination.point)
                 node.destination?.zoom = oldDestination.zoom
             } else if original.destination == nil { node.action = original.action }
-            parent.insertChild(node, at: parent.numberOfChildren)
             pending.append(contentsOf: (0..<original.numberOfChildren).reversed().compactMap {
                 original.child(at: $0).map { ($0, node) }
             })
         }
+        for (node, isOpen) in openStates.reversed() { node.isOpen = isOpen }
     }
 }
 #endif
