@@ -735,6 +735,47 @@ final class HanlinSkillCenterUITests: XCTestCase {
         tapElement(confirmDelete)
     }
 
+    func testDisabledBuiltInSkillRemainsVisibleAfterColdRelaunch() throws {
+        openSkillCenter()
+        let row = app.descendants(matching: .any)["hanlin-skill-center-skill-row-code"].firstMatch
+        revealInSkillList(row, identifier: "hanlin-skill-center-list")
+        let toggle = app.switches["hanlin-skill-center-toggle-code"].firstMatch
+        XCTAssertTrue(toggle.waitForExistence(timeout: 5))
+        let initialState = try XCTUnwrap(toggleState(toggle), "The original built-in switch must expose its state.")
+        defer {
+            if toggle.exists, let current = toggleState(toggle), current != initialState {
+                tapToggle(toggle)
+                XCTAssertTrue(waitForToggle(toggle, toBe: initialState), "Restore the original Skill setting.")
+            }
+        }
+
+        if initialState {
+            tapToggle(toggle)
+            XCTAssertTrue(waitForToggle(toggle, toBe: false))
+        }
+        XCTAssertTrue(row.exists, "Disabling a Skill must not remove its installed metadata row.")
+        let actions = app.buttons["hanlin-skill-center-compatibility-actions-code"].firstMatch
+        XCTAssertTrue(actions.exists)
+        XCTAssertFalse(actions.isEnabled, "Discovery must not grant readiness or execution.")
+
+        app.terminate()
+        app.launch()
+        openSkillCenter()
+        revealInSkillList(row, identifier: "hanlin-skill-center-list")
+        XCTAssertTrue(row.exists, "A disabled built-in Skill must remain discoverable after cold launch.")
+        XCTAssertTrue(toggle.waitForExistence(timeout: 5))
+        XCTAssertTrue(waitForToggle(toggle, toBe: false), "Discovery must not enable the Skill.")
+        XCTAssertFalse(actions.isEnabled)
+        let screenshot = XCTAttachment(screenshot: app.screenshot())
+        screenshot.name = "disabled-built-in-skill-after-cold-launch"
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
+
+        tapToggle(toggle)
+        XCTAssertTrue(waitForToggle(toggle, toBe: true), "The discovered original row must support explicit re-enable.")
+        XCTAssertTrue(row.exists)
+    }
+
     func testSkillCenterRowShowsParseOnlyAndTracksDisabledState() throws {
         openSkillCenter()
         tapElement(app.buttons["hanlin-skill-center-import-button"].firstMatch)
