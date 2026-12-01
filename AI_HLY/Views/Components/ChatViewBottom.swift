@@ -297,6 +297,7 @@ struct ChatViewBottom: View {
 
     @State private var isViewLoaded = false
     @State private var canvasPresentation: HanlinCanvasPresentation?
+    @State private var toolsManagementDestination: HanlinToolsManagementDestination?
     @State private var inputExpanded = false
     @State private var showModelMenuSheet = false
     @State private var voiceExpanded = false
@@ -432,6 +433,10 @@ struct ChatViewBottom: View {
                     .offset(y: -(buttonHeight + 8))
             }
         }
+        // Morph can remove its measured pages during a viewport change.
+        .sheet(item: $toolsManagementDestination) { destination in
+            HanlinToolsManagementSheet(destination: destination)
+        }
         .sheet(item: $canvasPresentation) { presentation in
             AICanvasView(
                 canvas: Binding(
@@ -535,6 +540,7 @@ struct ChatViewBottom: View {
         .onChange(of: effectiveDockContextKey) { _, newKey in
             showShareInbox = false
             shareDraftContext = nil
+            toolsManagementDestination = nil
             editingCapabilityID = nil
             capabilityQuery = nil
             capabilitySelectionRequest = nil
@@ -1036,7 +1042,8 @@ struct ChatViewBottom: View {
             enabledCapabilities: detachedCapabilities,
             capabilityDraft: capabilityDraft,
             composerCapabilities: composerCapabilities,
-            onAttachCapability: { attachCapability($0, actionID: $1) }
+            onAttachCapability: { attachCapability($0, actionID: $1) },
+            onPresentManagement: { toolsManagementDestination = $0 }
         )
         .environment(\.hanlinCapabilityCustomPanelProvider, capabilityCustomPanels)
     }

@@ -5,7 +5,7 @@ import HanlinLocalization
 //
 //  Native anchored popovers for:
 //  1) General `+` Menu (`HanlinComposerGeneralActionsView`)
-//  2) Direct 1-Tap Tools / Skills / MCP / Runtime Menu (`HanlinComposerToolsRootView`)
+//  2) Direct 1-Tap Tools / Skills / MCP Menu (`HanlinComposerToolsRootView`)
 //  Both use the InteriorOrganizerV3_3 two-phase size expansion + zoom transition
 //  and preserve Hanlin's original delicate blue glass visual identity.
 //
@@ -1217,6 +1217,40 @@ final class HanlinMCPIntentFeedback {
     }
 }
 
+enum HanlinToolsManagementDestination: String, Identifiable {
+    case skills
+    case mcp
+
+    var id: String { rawValue }
+
+    @MainActor @ViewBuilder
+    var content: some View {
+        switch self {
+        case .skills: SkillCenterView()
+        case .mcp: MCPServersSettingsView()
+        }
+    }
+}
+
+struct HanlinToolsManagementSheet: View {
+    let destination: HanlinToolsManagementDestination
+
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            destination.content
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button(hanlin: "Done") { dismiss() }
+                            .accessibilityIdentifier("hanlin-tools-management-done")
+                    }
+                }
+        }
+        .accessibilityIdentifier("hanlin-tools-management-\(destination.rawValue)")
+    }
+}
+
 @MainActor
 struct HanlinComposerToolsRootView: View {
     static func applyServerSelection(
@@ -1256,11 +1290,6 @@ struct HanlinComposerToolsRootView: View {
         }
     }
 
-    private enum ManagementDestination: String, Identifiable {
-        case skills, mcp
-        var id: String { rawValue }
-    }
-
     @Bindable var coordinator: HanlinComposerPopupCoordinator
     let chatID: UUID
     let temporaryRecord: Bool
@@ -1272,6 +1301,7 @@ struct HanlinComposerToolsRootView: View {
     var capabilityDraft: HanlinComposerDraft? = nil
     var composerCapabilities: [HanlinComposerCapabilityDescriptor] = []
     var onAttachCapability: ((HanlinComposerCapabilityDescriptor, String?) -> Void)? = nil
+    let onPresentManagement: (HanlinToolsManagementDestination) -> Void
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Namespace private var zoomNamespace
@@ -1282,7 +1312,6 @@ struct HanlinComposerToolsRootView: View {
     @State private var selectionError: String?
     @State private var intentFeedback = HanlinMCPIntentFeedback()
     @State private var skillSearchText: String = ""
-    @State private var managementDestination: ManagementDestination?
 
     private typealias LiveContext = HanlinComposerRefreshContext
 
@@ -1351,20 +1380,6 @@ struct HanlinComposerToolsRootView: View {
             .background(Color.clear)
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("hanlin-composer-tools-popover")
-            .sheet(item: $managementDestination) { destination in
-                NavigationStack {
-                    managementView(destination)
-                        .toolbar {
-                            ToolbarItem(placement: .cancellationAction) {
-                                Button(String(localized: "Done", bundle: HanlinLocalization.bundle)) {
-                                    managementDestination = nil
-                                }
-                                .accessibilityIdentifier("hanlin-tools-management-done")
-                            }
-                        }
-                }
-                .accessibilityIdentifier("hanlin-tools-management-\(destination.rawValue)")
-            }
         } else {
             NavigationStack(path: $coordinator.toolsNavigationPath) {
                 toolsRootPage
@@ -1410,22 +1425,14 @@ struct HanlinComposerToolsRootView: View {
     // MARK: - Root Page
 
     @ViewBuilder
-    private func managementView(_ destination: ManagementDestination) -> some View {
-        switch destination {
-        case .skills: SkillCenterView()
-        case .mcp: MCPServersSettingsView()
-        }
-    }
-
-    @ViewBuilder
     private func managementLink<Label: View>(
-        _ destination: ManagementDestination,
+        _ destination: HanlinToolsManagementDestination,
         @ViewBuilder label: () -> Label
     ) -> some View {
         if embeddedInDrawer {
-            Button { managementDestination = destination } label: { label() }
+            Button { onPresentManagement(destination) } label: { label() }
         } else {
-            NavigationLink { managementView(destination) } label: { label() }
+            NavigationLink { destination.content } label: { label() }
         }
     }
 

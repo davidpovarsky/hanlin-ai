@@ -1764,55 +1764,132 @@ final class AgentRuntimeConversationUITests: XCTestCase {
     }
 
     func testCompactToolsManagementDestinationsPreserveDraft() throws {
-        try verifyToolsManagementDestinations(simulatedWidth: "390")
+        verifyToolsManagementDestinations(simulatedWidth: "390", expectCompact: true)
     }
 
     func testWideToolsManagementDestinationsPreserveDraft() throws {
-        try verifyToolsManagementDestinations(simulatedWidth: "1024")
+        verifyToolsManagementDestinations(simulatedWidth: "1024", expectCompact: false)
     }
 
-    private func verifyToolsManagementDestinations(simulatedWidth: String) throws {
+    func testNativeNarrowToolsManagementDestinationsPreserveDraft() throws {
+        verifyToolsManagementDestinations(simulatedWidth: nil, expectCompact: true)
+    }
+
+    func testRuntimePackagesRemainReachableInSettings() throws {
+        continueAfterFailure = false
+        let app = launchDockAcceptanceApp()
+        defer { app.terminate() }
+        openSettings(in: app)
+
+        let settings = app.descendants(matching: .any)["hanlin-settings-list"].firstMatch
+        let packages = settings.descendants(matching: .any)["hanlin-runtimes-packages-link"].firstMatch
+        for _ in 0..<6 where !packages.isHittable { settings.swipeUp() }
+        XCTAssertTrue(packages.isHittable)
+        packages.tap()
+        XCTAssertTrue(app.navigationBars["Packages & Tools"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Node.js packages"].firstMatch.isHittable)
+        XCTAssertTrue(app.staticTexts["Python packages"].firstMatch.isHittable)
+    }
+
+    private func verifyToolsManagementDestinations(simulatedWidth: String?, expectCompact: Bool) {
+        continueAfterFailure = false
         let app = launchDockAcceptanceApp(simulatedWidth: simulatedWidth)
         defer { app.terminate() }
         openChat(in: app)
+
+        let compactWorkspace = app.descendants(matching: .any)["hanlin-compact-chat-workspace"].firstMatch
+        XCTAssertEqual(compactWorkspace.exists, expectCompact)
+        if simulatedWidth == nil {
+            let window = app.windows.firstMatch
+            XCTAssertTrue(window.exists)
+            XCTAssertLessThan(window.frame.width, 640, "Run the native narrow selector on an actual narrow viewport")
+        }
+
         let draft = "Keep this draft while managing tools"
         let input = chatInputElement(in: app)
-        XCTAssertTrue(input.waitForExistence(timeout: 10))
-        tapElement(input)
+        XCTAssertTrue(input.waitForExistence(timeout: 10) && input.isHittable)
+        input.tap()
         input.typeText(draft)
+        XCTAssertEqual(input.value as? String, draft)
 
         let tools = app.buttons["hanlin-composer-tools-direct"].firstMatch
-        XCTAssertTrue(tools.waitForExistence(timeout: 5))
-        tapElement(tools)
+        XCTAssertTrue(tools.waitForExistence(timeout: 5) && tools.isHittable)
+        tools.tap()
         let routes = [
-            ("skills", "hanlin-tools-open-skills", "hanlin-tools-open-full-skill-center"),
-            ("mcp", "hanlin-tools-open-mcp", "hanlin-tools-open-full-mcp-settings")
+            ("skills", "hanlin-tools-open-skills", "hanlin-tools-skills-page", "hanlin-tools-open-full-skill-center"),
+            ("mcp", "hanlin-tools-open-mcp", "hanlin-tools-mcp-page", "hanlin-tools-open-full-mcp-settings")
         ]
         XCTAssertFalse(app.buttons["hanlin-tools-open-runtime"].exists)
         XCTAssertFalse(app.buttons["hanlin-tools-open-full-runtime-center"].exists)
-        for (destination, routeID, linkID) in routes {
+        for (destination, routeID, pageID, linkID) in routes {
             let route = app.buttons[routeID].firstMatch
-            XCTAssertTrue(route.waitForExistence(timeout: 5))
-            tapElement(route)
+            let drawer = app.scrollViews["hanlin-composer-page-scroll"].firstMatch
             let fullLink = app.buttons[linkID].firstMatch
-            XCTAssertTrue(fullLink.waitForExistence(timeout: 5))
-            if !fullLink.isHittable {
-                app.scrollViews["hanlin-composer-page-scroll"].firstMatch.swipeUp()
-            }
-            tapElement(fullLink)
+            let subpage = app.descendants(matching: .any)[pageID].firstMatch
+
+            XCTAssertTrue(drawer.waitForExistence(timeout: 5))
+            for _ in 0..<4 where !route.isHittable { drawer.swipeUp() }
+            XCTAssertTrue(route.isHittable)
+            route.tap()
+            XCTAssertTrue(subpage.waitForExistence(timeout: 5))
+            for _ in 0..<4 where !fullLink.isHittable { drawer.swipeUp() }
+            XCTAssertTrue(fullLink.isHittable)
+            fullLink.tap()
+
             let presented = app.descendants(matching: .any)["hanlin-tools-management-\(destination)"].firstMatch
             XCTAssertTrue(presented.waitForExistence(timeout: 10), "Full management screen must be presented")
+            attachScreenshot("Management_\(simulatedWidth ?? "native-narrow")_\(destination)", in: app)
+            if destination == "skills" {
+                verifySkillImporterOpensAndReturns(in: app)
+            } else {
+                verifyMCPInstallerOpensAndReturns(in: app)
+            }
+
             let done = app.buttons["hanlin-tools-management-done"].firstMatch
-            XCTAssertTrue(done.waitForExistence(timeout: 5))
-            attachScreenshot("Management_\(simulatedWidth)_\(destination)", in: app)
-            tapElement(done)
+            XCTAssertTrue(done.waitForExistence(timeout: 5) && done.isHittable)
+            done.tap()
             XCTAssertTrue(presented.waitForNonExistence(timeout: 5))
+            XCTAssertTrue(subpage.waitForExistence(timeout: 5), "Dismissal must return to the same Tools subpage")
             let back = app.buttons["hanlin-tools-subpage-back"].firstMatch
-            XCTAssertTrue(back.waitForExistence(timeout: 5))
-            tapElement(back)
+            XCTAssertTrue(back.waitForExistence(timeout: 5) && back.isHittable)
+            back.tap()
         }
-        tapElement(tools)
-        XCTAssertEqual(chatInputElement(in: app).value as? String, draft)
+        XCTAssertTrue(tools.isHittable)
+        tools.tap()
+        XCTAssertTrue(input.isHittable, "The original editor must be usable after dismissal")
+        XCTAssertEqual(input.value as? String, draft)
+    }
+
+    private func verifySkillImporterOpensAndReturns(in app: XCUIApplication) {
+        let skillList = app.descendants(matching: .any)["hanlin-skill-center-list"].firstMatch
+        let importButton = app.buttons["hanlin-skill-center-import-button"].firstMatch
+        XCTAssertTrue(skillList.waitForExistence(timeout: 5))
+        XCTAssertTrue(importButton.waitForExistence(timeout: 5) && importButton.isHittable)
+        importButton.tap()
+
+        let selectFile = app.buttons["hanlin-skill-import-select-file-button"].firstMatch
+        XCTAssertTrue(selectFile.waitForExistence(timeout: 5) && selectFile.isHittable)
+        let cancel = app.buttons["hanlin-skill-import-cancel-button"].firstMatch
+        XCTAssertTrue(cancel.waitForExistence(timeout: 5) && cancel.isHittable)
+        cancel.tap()
+        XCTAssertTrue(selectFile.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(importButton.isHittable, "Cancel must return to the full Skill Center")
+    }
+
+    private func verifyMCPInstallerOpensAndReturns(in app: XCUIApplication) {
+        let addServer = app.descendants(matching: .any)["hanlin-mcp-add-server-link"].firstMatch
+        XCTAssertTrue(addServer.waitForExistence(timeout: 5) && addServer.isHittable)
+        addServer.tap()
+        let packageInput = app.textFields["hanlin-mcp-package-input"].firstMatch
+        XCTAssertTrue(packageInput.waitForExistence(timeout: 5) && packageInput.isHittable)
+        let installerToolbar = app.navigationBars["Add MCP Server"].firstMatch
+        let back = installerToolbar.buttons.matching(NSPredicate(
+            format: "label == %@ OR label == %@", "MCP Servers", "Back"
+        )).firstMatch
+        XCTAssertTrue(back.waitForExistence(timeout: 5) && back.isHittable)
+        back.tap()
+        XCTAssertTrue(packageInput.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(addServer.isHittable, "Back must return to full MCP settings")
     }
 
     func testModelPopoverZoomExpandThenNavigate() throws {
