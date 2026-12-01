@@ -1,5 +1,6 @@
 import CryptoKit
 import Foundation
+import HanlinLocalization
 import HanlinPlatformContracts
 
 /// Projects existing registries into one picker. Reading this catalog does not
@@ -116,7 +117,9 @@ enum HanlinComposerCapabilities {
         for attachment in attachments {
             guard ids.insert(attachment.id).inserted,
                   identities.insert(attachment.selectionKey).inserted else {
-                throw HanlinComposerCapabilityError.invalid("The same capability is attached more than once.")
+                throw HanlinComposerCapabilityError.invalid(String(localized:
+                    "The same capability is attached more than once.",
+                    table: "ComposerCapabilityErrors", bundle: HanlinLocalization.bundle))
             }
             guard let descriptor = available.first(where: { $0.id == attachment.reference.id }) else {
                 throw HanlinComposerCapabilityError.unavailable(attachment.title)
@@ -181,9 +184,13 @@ enum HanlinComposerCapabilityError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .unavailable(let title): "The attached capability ‘\(title)’ is unavailable or changed. Select it again."
+        case .unavailable(let title): String(localized:
+            "The attached capability ‘\(title)’ is unavailable or changed. Select it again.",
+            table: "ComposerCapabilityErrors", bundle: HanlinLocalization.bundle)
         case .invalid(let reason): reason
-        case .toolsUnsupported: "Choose a model that supports tools to send these capability attachments."
+        case .toolsUnsupported: String(localized:
+            "Choose a model that supports tools to send these capability attachments.",
+            table: "ComposerCapabilityErrors", bundle: HanlinLocalization.bundle)
         }
     }
 }
