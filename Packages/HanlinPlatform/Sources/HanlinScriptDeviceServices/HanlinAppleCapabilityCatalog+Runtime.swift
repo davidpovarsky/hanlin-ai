@@ -135,6 +135,15 @@ extension HanlinAppleCapabilityCatalog {
                 #else
                 entry.runtimeAvailability = "unsupported"
                 #endif
+            case "sound_analysis":
+                #if canImport(SoundAnalysis) && canImport(AVFAudio)
+                entry.runtimeAvailability = "unknown"
+                requirements["nativeClassifier"] = "evaluatedPerRequest"
+                requirements["microphone"] = "notAcquiredBySuppliedAudioAPI"
+                notes.append("SoundAnalysis is present, but model construction/inference and authorized file or PCM availability are evaluated per request. Discovery never creates an audio engine or requests microphone permission.")
+                #else
+                entry.runtimeAvailability = "unsupported"
+                #endif
             case "translation":
                 #if canImport(Translation) && (os(iOS) || os(macOS))
                 entry.runtimeAvailability = entry.operationID == "translation.supported_languages" ? "available" : "unknown"
