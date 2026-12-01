@@ -131,6 +131,7 @@ struct HanlinAgentConfigurationView: View {
             }
         }
         .id(editGeneration)
+        .accessibilityIdentifier("hanlin-agent-configuration-form")
         .navigationTitle(text("Agent configuration"))
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden()
@@ -286,28 +287,9 @@ struct HanlinAgentConfigurationView: View {
     }
 
     private var presentationSection: some View {
-        Section {
-            Picker(text("Chat presentation"), selection: profileReference) {
-                Text(text("Host default")).tag("")
-                if let presentation {
-                    ForEach(presentation.availableProfiles, id: \.reference.key) { selected in
-                        Text(presentation.shells.first { $0.id == selected.shellID }?.title ?? selected.id)
-                            .tag(selected.reference.key)
-                    }
-                }
-                if let id = profile.presentationProfileID, let version = profile.presentationProfileVersion,
-                   presentation?.availableProfiles.contains(where: { $0.id == id && $0.version == version }) != true {
-                    Text(text("Unavailable on this device") + " · " + id)
-                        .tag(PresentationReference(id, version: version).key)
-                }
-            }
-            if let selected = presentation?.availableProfiles.first(where: { $0.reference.key == profileReference.wrappedValue }) {
-                ForEach(selected.catalogIDs) { catalog in
-                    LabeledContent(text("Component library"), value: catalog.key)
-                }
-            }
-        } header: { Text(text("Chat appearance")) }
-        footer: { Text(text("The selected presentation is pinned for new conversations. Existing messages keep their original presentation.")) }
+        HanlinAgentPresentationSection(
+            presentation: presentation,
+            profileReference: profileReference)
     }
 
     private var homeSection: some View {
