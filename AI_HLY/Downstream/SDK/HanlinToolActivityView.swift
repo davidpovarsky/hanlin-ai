@@ -1,5 +1,6 @@
 import Foundation
 import SwiftUI
+import HanlinAgentActivityUI
 
 /// The exact activity subtree rendered in Hanlin's original message bubble.
 /// It retains the original thinking/round/tool hierarchy, animation ownership,
@@ -33,6 +34,18 @@ public struct HanlinToolActivityView: View {
             disclosureExpanded: expansion.wrappedValue, isExpanded: expansion,
             isActive: isActive, hasAnswerText: hasAnswerText, toolApproval: approval)
             .equatable()
+            .environment(\.hanlinAgentDelegationControls, liveDelegationControls)
+    }
+
+    private var liveDelegationControls: HanlinAgentDelegationControls? {
+        guard isActive, let controller, controller.isRunning,
+              controller.projection?.groupBeginMessage.id == message.id,
+              let run = originalRun, run.status == .running || run.status == .pending else { return nil }
+        let owner = controller.sessionOwner
+        let runID = run.id
+        return .init(ownerRunID: runID) { id in
+            try await owner.cancelDelegation(id, uiRunID: runID)
+        }
     }
 
     private var originalRun: AgentRun? {

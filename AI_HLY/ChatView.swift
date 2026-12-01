@@ -8,6 +8,7 @@ import HanlinLocalization
 
 import SwiftUI
 import HanlinChatUI
+import HanlinAgentActivityUI
 import HanlinPresentationKit
 import HanlinRichUI
 import AVFoundation
@@ -518,10 +519,21 @@ struct ChatView: View {
             }
     }
 
+    private var liveDelegationControls: HanlinAgentDelegationControls? {
+        guard isResponding, let run = activeAgentRun,
+              run.status == .running || run.status == .pending else { return nil }
+        let owner = agentSessionOwner
+        let runID = run.id
+        return .init(ownerRunID: runID) { id in
+            try await owner.cancelDelegation(id, uiRunID: runID)
+        }
+    }
+
     // Opaque boundaries keep the original modifier order without adding layout containers.
     private var agentConnectedWorkspace: some View {
         chatWorkspaceStack
         .chatMotionPreferences()
+        .environment(\.hanlinAgentDelegationControls, liveDelegationControls)
         .toolbar {
             ToolbarItem(placement: .secondaryAction) {
                 Menu {

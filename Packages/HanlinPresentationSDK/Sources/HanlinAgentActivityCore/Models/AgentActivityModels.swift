@@ -225,7 +225,7 @@ public struct AgentActivityStep: Codable, Hashable, Identifiable {
   }
 }
 public struct AgentRun: Codable, Hashable, Identifiable {
-  public static let currentSchemaVersion = 4
+  public static let currentSchemaVersion = 5
 
   public var schemaVersion: Int
   public var id: UUID
@@ -239,6 +239,8 @@ public struct AgentRun: Codable, Hashable, Identifiable {
   public var transcriptItems: [AgentTranscriptItem]
   public var evidenceItems: [AgentEvidenceItem]
   public var finalAnswer: String?
+  /// Real independent child runs, scoped to their original invoking tool.
+  public var delegations: [AgentDelegationActivity] = []
   /// The actual start of text subsequently confirmed as the final answer.
   /// Kept separately so activity snapshots can omit every answer delta.
   public var finalAnswerStartedAt: Date? = nil
@@ -259,7 +261,8 @@ public struct AgentRun: Codable, Hashable, Identifiable {
     steps: [AgentActivityStep] = [],
     transcriptItems: [AgentTranscriptItem] = [],
     evidenceItems: [AgentEvidenceItem] = [],
-    finalAnswer: String? = nil
+    finalAnswer: String? = nil,
+    delegations: [AgentDelegationActivity] = []
   ) {
     self.schemaVersion = schemaVersion
     self.id = id
@@ -273,6 +276,7 @@ public struct AgentRun: Codable, Hashable, Identifiable {
     self.transcriptItems = transcriptItems
     self.evidenceItems = evidenceItems
     self.finalAnswer = finalAnswer
+    self.delegations = delegations
   }
 
   public var activityCompletedAt: Date? {
@@ -285,7 +289,7 @@ public struct AgentRun: Codable, Hashable, Identifiable {
 
   private enum CodingKeys: String, CodingKey {
     case schemaVersion, id, groupID, providerID, modelID, startedAt, completedAt
-    case status, steps, transcriptItems, evidenceItems, finalAnswer, finalAnswerStartedAt, approvals, pendingModelRequestID
+    case status, steps, transcriptItems, evidenceItems, finalAnswer, finalAnswerStartedAt, approvals, pendingModelRequestID, delegations
   }
 
   public init(from decoder: Decoder) throws {
@@ -310,6 +314,7 @@ public struct AgentRun: Codable, Hashable, Identifiable {
     )
     evidenceItems =
       try container.decodeIfPresent([AgentEvidenceItem].self, forKey: .evidenceItems) ?? []
+    delegations = try container.decodeIfPresent([AgentDelegationActivity].self, forKey: .delegations) ?? []
     approvals = try container.decodeIfPresent([AgentToolApproval].self, forKey: .approvals) ?? []
     pendingModelRequestID = try container.decodeIfPresent(String.self, forKey: .pendingModelRequestID)
     if status != .running && status != .pending { pendingModelRequestID = nil }

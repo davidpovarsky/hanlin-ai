@@ -58,6 +58,9 @@ struct AgentEventAccumulator {
     }
 
     switch event {
+    case .delegationUpdated(let ownerRunID, let snapshot):
+      guard ownerRunID == run.id else { return }
+      run.applyDelegation(snapshot)
     case .modelRequestStarted(let id):
       guard !id.isEmpty else { return }
       run.pendingModelRequestID = id

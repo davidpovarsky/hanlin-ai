@@ -141,6 +141,7 @@ enum AgentEvent: @unchecked Sendable {
   case answerSegmentEnded(id: String, disposition: AgentAnswerDisposition)
   case searchStarted(id: String, title: String, queries: [String], providerName: String?)
   case searchCompleted(id: String, sources: [AgentActivitySource], output: String?)
+  case delegationUpdated(ownerRunID: UUID, snapshot: AgentDelegationActivity)
   case runCompleted
   case runFailed(AgentSafeError)
   case runCancelled

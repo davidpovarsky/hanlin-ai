@@ -170,7 +170,7 @@ struct HanlinStreamEventAdapter: ProviderEventAdapter {
              .progressMessage, .toolCallStarted, .toolCallArgumentsDelta,
              .toolCallCompleted, .toolExecutionStarted, .toolExecutionProgress,
              .toolExecutionCompleted, .toolExecutionFailed, .toolApprovalChanged,
-             .searchStarted, .searchCompleted:
+             .searchStarted, .searchCompleted, .delegationUpdated:
             return true
         case .sourceObserved, .sourceCitations,
              .runStarted, .modelRoundStarted, .modelRequestStarted, .modelRequestEnded,

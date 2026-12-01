@@ -25,6 +25,12 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
     public let hasAnswerText: Bool
     public let toolApproval: ChatToolApprovalPresentation?
     public let messageState: MessageOpenUIStateStore?
+    public let delegation: AgentDelegationActivity?
+    public let hierarchyDepth: Int
+    public let ownerRunID: UUID?
+    @Environment(\.hanlinAgentDelegationControls) private var delegationControls
+    @State private var cancellationRequested = false
+    @State private var cancellationError: String?
     @State private var expandedActivityIDs: Set<String> = []
     @State private var localDisclosure: HanlinActivityDisclosureState?
     @State private var legacyRunID = UUID()
@@ -35,7 +41,8 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
     public init(run: AgentRun?, reasoning: String, reasoningTime: String?,
                 legacyToolContent: String, disclosureExpanded: Bool, isExpanded: Binding<Bool>,
                 isActive: Bool, hasAnswerText: Bool, toolApproval: ChatToolApprovalPresentation?,
-                messageState: MessageOpenUIStateStore? = nil) {
+                messageState: MessageOpenUIStateStore? = nil,
+                delegation: AgentDelegationActivity? = nil, hierarchyDepth: Int = 0, ownerRunID: UUID? = nil) {
         self.run = run
         self.reasoning = reasoning
         self.reasoningTime = reasoningTime
@@ -46,6 +53,9 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
         self.hasAnswerText = hasAnswerText
         self.toolApproval = toolApproval
         self.messageState = messageState
+        self.delegation = delegation
+        self.hierarchyDepth = hierarchyDepth
+        self.ownerRunID = ownerRunID
     }
 
     @MainActor
@@ -64,6 +74,8 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
             && lhs.legacyToolContent == rhs.legacyToolContent
             && lhs.disclosureExpanded == rhs.disclosureExpanded && lhs.isActive == rhs.isActive
             && lhs.hasAnswerText == rhs.hasAnswerText
+            && lhs.delegation == rhs.delegation && lhs.hierarchyDepth == rhs.hierarchyDepth
+            && lhs.ownerRunID == rhs.ownerRunID
             && lhs.toolApproval?.requestID == rhs.toolApproval?.requestID
             && lhs.toolApproval?.callID == rhs.toolApproval?.callID
             && lhs.toolApproval?.toolName == rhs.toolApproval?.toolName
@@ -79,7 +91,7 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
                 $0.disposition == .awaiting || $0.disposition == .providerRequired
             } == true,
             hasAnswerText: hasFinalAnswer,
-            hasActiveOperation: activities.contains {
+            hasActiveOperation: run?.delegations.contains { $0.status == .running } == true || activities.contains {
                 $0.status == .running && $0.kind != .reasoning && $0.kind != .narrative
                     && toolApproval?.callID != $0.id
                     && approvals[$0.id]?.disposition != .awaiting
@@ -123,7 +135,7 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
     }
 
     @MainActor
-    private var disclosureRunID: UUID { run?.id ?? messageState?.identity.messageID ?? legacyRunID }
+    private var disclosureRunID: UUID { run?.id ?? delegation?.id ?? messageState?.identity.messageID ?? legacyRunID }
 
     @MainActor
     private var disclosurePhase: HanlinActivityDisclosureState.Phase {
@@ -202,6 +214,7 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
             ? ProgressSummarySanitizer.sanitizeProviderReasoningDisplay(reasoning) ?? "" : ""
         let hasHistory = !activities.isEmpty || !legacyReasoning.isEmpty
             || (run == nil && !legacyToolContent.isEmpty) || toolApproval != nil
+            || run?.delegations.isEmpty == false || delegation != nil
         return Group {
             if hasHistory {
                 DisclosureGroup(isExpanded: Binding(
@@ -218,6 +231,9 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
                                     isCurrent: shimmerOwners.contains(.activity(activity.id)))
                             }
                         }
+                        ForEach(run.unassociatedDelegations(activities: activities)) { child in
+                            delegationBranch(child, depth: hierarchyDepth + 1)
+                        }
                     } else {
                         if !legacyReasoning.isEmpty {
                             ReasoningDisplayText(text: legacyReasoning)
@@ -233,19 +249,23 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
                             .disclosureGroupStyle(HanlinActivityDisclosureStyle())
                         }
                     }
+                    if let delegation { delegationDetails(delegation) }
                     if let pending = toolApproval,
                        !activities.contains(where: { $0.id == pending.callID }) {
                         approvalView(pending)
                     }
                 } label: {
-                    HanlinActivityHierarchyHeader(title: headerTitle(for: phase),
-                        symbol: "sparkles", isExpanded: hierarchyIsExpanded,
+                    HanlinActivityHierarchyHeader(title: delegation == nil ? headerTitle(for: phase) : activityHierarchyTitle,
+                        symbol: delegation == nil ? "sparkles" : "person.crop.circle", depth: hierarchyDepth,
+                        isExpanded: hierarchyIsExpanded,
                         isActive: shimmerOwners.contains(.root), isHistory: phase == .history)
-                        .accessibilityIdentifier("hanlin-reasoning-toggle")
+                        .accessibilityIdentifier(delegation.map { "hanlin-agent-title-" + $0.id.uuidString }
+                            ?? "hanlin-reasoning-toggle")
                 }
-                .disclosureGroupStyle(HanlinActivityDisclosureStyle(depth: 0))
+                .disclosureGroupStyle(HanlinActivityDisclosureStyle(depth: hierarchyDepth))
                 .accessibilityElement(children: .contain)
-                .accessibilityIdentifier("hanlin-agent-activity-toggle")
+                .accessibilityIdentifier(delegation.map { "hanlin-agent-delegation-" + $0.id.uuidString }
+                    ?? "hanlin-agent-activity-toggle")
             } else if hasLiveModelRequest {
                 // The same root status covers the admitted model request before
                 // its first output. It adds no synthetic stored activity or row.
@@ -338,6 +358,9 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
                     // target expansion flag. Closing must retain the same
                     // ScrollView subtree until the height reveal finishes.
                     AgentActivityDetailsView(activity: activity, run: run).equatable()
+                    ForEach(run?.delegations(for: activity) ?? []) { child in
+                        delegationBranch(child, depth: hierarchyDepth + 2)
+                    }
                 } label: {
                     HanlinToolActivityHeader(title: activityDisplayTitle(activity),
                         status: statusText(activity, approval: approval),
@@ -353,7 +376,7 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
                         startedAt: activity.startedAt, completedAt: activity.completedAt,
                         sources: Self.sourceReferences(for: activity), icons: activity.icons)
                 }
-                .disclosureGroupStyle(HanlinActivityDisclosureStyle(isTool: true))
+                .disclosureGroupStyle(HanlinActivityDisclosureStyle(depth: hierarchyDepth + 1, isTool: true))
             }
         }
         .accessibilityElement(children: .contain)
@@ -394,6 +417,112 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
                 }
                 ForEach(entries) { HanlinAgentActivityView.toolCallDetails($0) }
             }
+        }
+    }
+
+
+    @MainActor
+    private var activityHierarchyTitle: String {
+        guard let delegation else { return "" }
+        return delegation.agentName + " · " + delegationStatusText
+    }
+
+    @MainActor
+    private var delegationStatusText: String {
+        guard let delegation else { return "" }
+        switch delegation.status {
+        case .running:
+            return isActive ? String(localized: "Working", table: "AgentProfiles", bundle: HanlinLocalization.bundle)
+                : String(localized: "Interrupted", table: "AgentProfiles", bundle: HanlinLocalization.bundle)
+        case .completed: return String(localized: "Completed", table: "AgentProfiles", bundle: HanlinLocalization.bundle)
+        case .failed: return String(localized: "Failed", table: "AgentProfiles", bundle: HanlinLocalization.bundle)
+        case .cancelled: return String(localized: "Cancelled", table: "AgentProfiles", bundle: HanlinLocalization.bundle)
+        case .skipped: return String(localized: "Skipped", table: "AgentProfiles", bundle: HanlinLocalization.bundle)
+        }
+    }
+
+    @ViewBuilder
+    @MainActor
+    private func delegationDetails(_ receipt: AgentDelegationActivity) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            if !receipt.role.isEmpty {
+                Text(receipt.role).font(HanlinTypography.footnote).foregroundStyle(.secondary)
+                    .textSelection(.enabled)
+            }
+            Text([receipt.providerID, receipt.modelID].filter { !$0.isEmpty }.joined(separator: " · "))
+                .font(HanlinTypography.caption).foregroundStyle(.secondary)
+                .textSelection(.enabled)
+            let result = receipt.resultText ?? run?.transcriptItems.filter { $0.kind == .assistantText }
+                .compactMap(\.text).joined(separator: "\n") ?? ""
+            if result.contains(where: { !$0.isWhitespace }) {
+                #if canImport(UIKit)
+                HanlinMarkdownView(text: result)
+                #else
+                Text(result).font(HanlinTypography.footnote).textSelection(.enabled)
+                #endif
+            }
+            if let error = receipt.errorDescription, !error.isEmpty {
+                Text(AgentDiagnosticsRedactor.sanitize(error))
+                    .font(HanlinTypography.caption).foregroundStyle(.red).textSelection(.enabled)
+            }
+            if receipt.status == .running, isActive,
+               let controls = delegationControls,
+               controls.ownerRunID == (ownerRunID ?? run?.id) {
+                Button {
+                    guard !cancellationRequested else { return }
+                    cancellationRequested = true
+                    cancellationError = nil
+                    Task { @MainActor in
+                        do { try await controls.cancel(receipt.id) }
+                        catch {
+                            cancellationRequested = false
+                            cancellationError = AgentDiagnosticsRedactor.sanitize(error.localizedDescription)
+                        }
+                    }
+                } label: {
+                    Label(cancellationRequested
+                        ? String(localized: "Cancellation requested", table: "AgentProfiles", bundle: HanlinLocalization.bundle)
+                        : String(localized: "Cancel agent", table: "AgentProfiles", bundle: HanlinLocalization.bundle),
+                        systemImage: "stop.circle")
+                }
+                .buttonStyle(.borderless)
+                .disabled(cancellationRequested)
+                .accessibilityIdentifier("hanlin-agent-cancel-\(receipt.id.uuidString)")
+            }
+            if let cancellationError {
+                Text(cancellationError).font(HanlinTypography.caption).foregroundStyle(.red)
+                    .textSelection(.enabled)
+            }
+        }
+        .padding(.vertical, 6)
+        .accessibilityIdentifier("hanlin-agent-result-\(receipt.id.uuidString)")
+    }
+
+    @MainActor
+    private func delegationBranch(_ child: AgentDelegationActivity, depth: Int) -> some View {
+        // Type erasure is confined to the recursive boundary; every branch
+        // uses this same original renderer and disclosure implementation.
+        AnyView(DelegationBranch(receipt: child, parentIsActive: isActive,
+            depth: depth, ownerRunID: ownerRunID ?? run?.id))
+            .id(child.id)
+    }
+
+    nonisolated private struct DelegationBranch: View {
+        let receipt: AgentDelegationActivity
+        let parentIsActive: Bool
+        let depth: Int
+        let ownerRunID: UUID?
+        @State private var expanded = true
+
+        @MainActor
+        var body: some View {
+            HanlinAgentActivityView(run: receipt.run, reasoning: "", reasoningTime: nil,
+                legacyToolContent: "", disclosureExpanded: expanded, isExpanded: $expanded,
+                isActive: parentIsActive && receipt.status == .running,
+                hasAnswerText: receipt.resultText?.isEmpty == false,
+                toolApproval: nil, messageState: nil, delegation: receipt,
+                hierarchyDepth: depth, ownerRunID: ownerRunID)
+                .equatable()
         }
     }
 

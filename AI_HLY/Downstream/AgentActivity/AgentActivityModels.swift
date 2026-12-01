@@ -7,3 +7,4 @@ typealias ProgressSummarySource = HanlinAgentActivityCore.ProgressSummarySource
 typealias AgentActivitySource = HanlinAgentActivityCore.AgentActivitySource
 typealias AgentActivityStep = HanlinAgentActivityCore.AgentActivityStep
 typealias AgentRun = HanlinAgentActivityCore.AgentRun
+typealias AgentDelegationActivity = HanlinAgentActivityCore.AgentDelegationActivity
