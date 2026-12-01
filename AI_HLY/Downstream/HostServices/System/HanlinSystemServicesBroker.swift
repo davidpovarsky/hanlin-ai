@@ -248,7 +248,7 @@ extension HanlinSystemServicesBroker {
                 var entry = descriptor
                 let bound = entry.operationID.hasPrefix("calendar.") ||
                     entry.operationID.hasPrefix("contacts.") || entry.operationID.hasPrefix("maps.") ||
-                    entry.operationID.hasPrefix("natural_language.") || entry.operationID.hasPrefix("pdf.") || entry.operationID.hasPrefix("vision.") || entry.operationID.hasPrefix("alarms.") || entry.operationID.hasPrefix("location.") || entry.operationID.hasPrefix("weather.") || entry.operationID.hasPrefix("notifications.") || entry.operationID == "system.information"
+                    entry.operationID.hasPrefix("photos.") || entry.operationID.hasPrefix("natural_language.") || entry.operationID.hasPrefix("pdf.") || entry.operationID.hasPrefix("vision.") || entry.operationID.hasPrefix("alarms.") || entry.operationID.hasPrefix("location.") || entry.operationID.hasPrefix("weather.") || entry.operationID.hasPrefix("notifications.") || entry.operationID == "system.information"
                 if bound {
                     let allowed = context.allowsAppleAPI && (entry.operationID == "system.information"
                         || context.effectiveCapabilities.contains(entry.family)
@@ -268,6 +268,7 @@ extension HanlinSystemServicesBroker {
                     if entry.family == "vision" { entry.toolIDs = ["apple_vision"] }
                     if entry.family == "pdf" { entry.toolIDs = ["apple_pdf"] }
                     if entry.family == "natural_language" { entry.toolIDs = ["apple_natural_language"] }
+                    if entry.family == "photos" { entry.toolIDs = ["apple_photos"] }
                     if entry.operationID == "system.information" { entry.toolIDs = ["apple_system_information"] }
                     entry.exposure["builtinTool"] = allowed && !entry.toolIDs.isEmpty ? "exposed" : "notExposed"
                 }
@@ -362,6 +363,17 @@ extension HanlinSystemServicesBroker {
             }
             let service = await MainActor.run { HanlinAppleLocationService() }
             let result = try await service.execute(HanlinLocationOperationRequest.decode(json))
+            return try Self.appleJSON(result)
+        }
+        if operationID.hasPrefix("photos.") {
+            try requireCapability("photos", in: context)
+            let action = String(operationID.dropFirst("photos.".count))
+            if let supplied = parameters["operation"], supplied != .string(action) {
+                throw HanlinHostServiceError.invalidRequest("Photos operationID and operation parameter disagree.")
+            }
+            parameters["operation"] = .string(action)
+            let json = String(decoding: try HanlinJSONValue.object(parameters).canonicalJSONData(limits: .unbounded), as: UTF8.self)
+            let result = try await HanlinApplePhotosService().execute(HanlinPhotosOperationRequest.decode(json))
             return try Self.appleJSON(result)
         }
         if operationID.hasPrefix("natural_language.") {

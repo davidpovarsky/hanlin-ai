@@ -8,7 +8,7 @@ import HanlinScriptDeviceServices
 /// implementation and API schemas remain in HanlinScriptDeviceServices.
 @MainActor
 struct AppleNativeTool: NativeTool {
-    enum Kind: CaseIterable { case system, notifications, contacts, maps, location, weather, alarms, vision, pdf, naturalLanguage, catalog }
+    enum Kind: CaseIterable { case system, notifications, contacts, maps, location, weather, alarms, vision, pdf, naturalLanguage, photos, catalog }
     let kind: Kind
 
     var name: String {
@@ -23,6 +23,7 @@ struct AppleNativeTool: NativeTool {
         case .vision: "apple_vision"
         case .pdf: "apple_pdf"
         case .naturalLanguage: "apple_natural_language"
+        case .photos: "apple_photos"
         case .catalog: "apple_capabilities"
         }
     }
@@ -38,6 +39,7 @@ struct AppleNativeTool: NativeTool {
         case .vision: "Image analysis"
         case .pdf: "PDF documents"
         case .naturalLanguage: "Language analysis"
+        case .photos: "Photos and albums"
         case .catalog: "Apple API catalog"
         }
         return RuntimeL10n.string(key)
@@ -54,6 +56,7 @@ struct AppleNativeTool: NativeTool {
         case .vision: "viewfinder"
         case .pdf: "doc.richtext"
         case .naturalLanguage: "textformat.abc"
+        case .photos: "photo.on.rectangle.angled"
         case .catalog: "apple.terminal"
         }
     }
@@ -69,6 +72,7 @@ struct AppleNativeTool: NativeTool {
         case .vision: "vision"
         case .pdf: "pdf"
         case .naturalLanguage: "natural_language"
+        case .photos: "photos"
         case .catalog: nil
         }
     }
@@ -105,6 +109,8 @@ struct AppleNativeTool: NativeTool {
             "Schedule native AlarmKit alarms and countdown timers; inspect authorization and actual saved IDs/states; pause, resume, snooze, stop or cancel. Fixed dates preserve their instant; relative clock schedules use the device time zone. Provide a stable UUID for each new alarm. An OS acknowledgment means acceptance, not proof of delivery. Only this application’s alarms are accessible; never replace an existing UUID implicitly."
         case .naturalLanguage:
             "Analyze actual text locally with Apple NaturalLanguage: identify languages and hypotheses, tokenize and locate units, label syntax/names/lemmas/sentiment, compile/query gazetteers, inspect native embeddings, calculate vectors/distances/neighbors, discover contextual models, explicitly request system model assets, and return contextual token vectors. Text offsets are UTF-16 and validated against the original string. Models and assets report actual availability; no automatic downloads or invented vectors. Native contextual sequence limits are reported. Counts are caller-controlled."
+        case .photos:
+            "Query actual PhotoKit assets and albums with explicit filters, inspect native metadata/resources, render previews, export original image/video/resource bytes, create and edit assets/albums/membership/order, inspect authorization and persistent changes. Use real returned IDs and resource revisions. Asset creation accepts ordered scoped inputAttachments or parameters.inputsBase64 matching its resource descriptors. Read-write and add-only access are distinct; limited access never grants the entire library. Native commit receipts survive presentation failures; never automatically repeat a mutation. Original exports may retain metadata; rendered previews explicitly report stripping. Caller controls pagination, rendering and network access. Returned files support native preview and sharing."
         case .pdf:
             "Read, search, OCR, render, create, combine, split, reorder, rotate, bookmark, annotate, create/fill forms and export actual PDFs through native PDFKit and shared Vision. Supply ordered scoped inputAttachments or parameters.inputsBase64. Page numbers/ranges are one-based; PDF coordinates use points and bottom-left origin. Every edit returns a new document; source files remain unchanged. Native encryption and permissions are enforced; explicitly choose output encryption when needed. Passwords are write-only inputs and are masked in diagnostics. Actual output files can be previewed or shared through the original native UI; complete response bytes remain in the original result store."
         case .vision:
@@ -160,6 +166,10 @@ struct AppleNativeTool: NativeTool {
                 envelopeProperties["inputAttachments"] = NativeToolSchema.stringArray(
                     description: "Ordered existing attachment handles from this chat. Exactly one PDF except merge or create_from_images. Alternative to parameters.inputsBase64.")
             }
+            if kind == .photos {
+                envelopeProperties["inputAttachments"] = NativeToolSchema.stringArray(
+                    description: "Ordered authorized chat attachment handles for photos.create_asset. Each handle matches the resource descriptor at the same index. Alternative to parameters.inputsBase64; invalid contracts are rejected before reading any attachment.")
+            }
             var completeSchema = NativeToolSchema.object(properties: envelopeProperties, required: ["operationID"])
             if !definitions.isEmpty { completeSchema["$defs"] = definitions }
             parameters = completeSchema
@@ -179,7 +189,7 @@ struct AppleNativeTool: NativeTool {
             } else {
                 var allowedKeys: Set<String> = ["operationID", "parameters"]
                 if kind == .vision { allowedKeys.formUnion(["imageAttachment", "comparisonImageAttachment"]) }
-                if kind == .pdf { allowedKeys.insert("inputAttachments") }
+                if kind == .pdf || kind == .photos { allowedKeys.insert("inputAttachments") }
                 guard case let .object(arguments) = try HanlinJSONValue.decodeCanonicalJSON(Data(argumentsJSON.utf8), limits: .unbounded),
                       Set(arguments.keys).isSubset(of: allowedKeys),
                       case let .string(operationID)? = arguments["operationID"],
@@ -213,11 +223,11 @@ struct AppleNativeTool: NativeTool {
                         }
                     }
                 }
-                if kind == .pdf {
+                if kind == .pdf || kind == .photos {
                     var handles: [String] = []
                     if let input = arguments["inputAttachments"] {
                         guard case let .array(values) = input, !values.isEmpty else {
-                            throw HanlinHostServiceError.invalidRequest("Choose one or more existing PDF/image attachments.")
+                            throw HanlinHostServiceError.invalidRequest("Choose one or more existing attachments for this operation.")
                         }
                         handles = try values.map { value in
                             guard case let .string(handle) = value, !handle.isEmpty else {
@@ -227,14 +237,18 @@ struct AppleNativeTool: NativeTool {
                         }
                     }
                     var validation = parameters
-                    let operation = String(operationID.dropFirst("pdf.".count))
+                    let prefix = kind == .pdf ? "pdf." : "photos."
+                    let operation = String(operationID.dropFirst(prefix.count))
                     if let supplied = validation["operation"], supplied != .string(operation) {
-                        throw HanlinHostServiceError.invalidRequest("PDF operationID and operation parameter disagree.")
+                        throw HanlinHostServiceError.invalidRequest("Apple operationID and operation parameter disagree.")
                     }
                     validation["operation"] = .string(operation)
-                    _ = try HanlinPDFOperationRequest.decode(
-                        String(decoding: try HanlinJSONValue.object(validation).canonicalJSONData(limits: .unbounded), as: UTF8.self),
-                        externalInputCount: handles.count)
+                    let validationJSON = String(decoding: try HanlinJSONValue.object(validation).canonicalJSONData(limits: .unbounded), as: UTF8.self)
+                    if kind == .pdf {
+                        _ = try HanlinPDFOperationRequest.decode(validationJSON, externalInputCount: handles.count)
+                    } else {
+                        _ = try HanlinPhotosOperationRequest.decode(validationJSON, externalInputCount: handles.count)
+                    }
                     if !handles.isEmpty {
                         var inputs: [HanlinJSONValue] = []
                         for handle in handles {
@@ -388,6 +402,38 @@ struct AppleNativeTool: NativeTool {
                     ]),
                 .init(key: "maximumCount", title: RuntimeL10n.string("Requested result count"), kind: .number, minimum: 1)
             ])])
+        case .photos:
+            .init(panels: [.init(id: "photos-options", title: RuntimeL10n.string("Photos settings"), fields: [
+                .init(key: "mediaType", title: RuntimeL10n.string("Media type"), kind: .choice,
+                    defaultValue: .string("model"), options: [
+                        .init(id: "model", title: RuntimeL10n.string("From your message")),
+                        .init(id: "all", title: RuntimeL10n.string("All media")),
+                        .init(id: "image", title: RuntimeL10n.string("Photos")),
+                        .init(id: "video", title: RuntimeL10n.string("Videos")),
+                        .init(id: "audio", title: RuntimeL10n.string("Audio"))
+                    ]),
+                .init(key: "favoriteScope", title: RuntimeL10n.string("Favorites filter"), kind: .choice,
+                    defaultValue: .string("model"), options: [
+                        .init(id: "model", title: RuntimeL10n.string("From your message")),
+                        .init(id: "all", title: RuntimeL10n.string("All items")),
+                        .init(id: "favorites", title: RuntimeL10n.string("Favorites only")),
+                        .init(id: "nonFavorites", title: RuntimeL10n.string("Other items"))
+                    ]),
+                .init(key: "includeHidden", title: RuntimeL10n.string("Include hidden assets"), kind: .toggle),
+                .init(key: "limit", title: RuntimeL10n.string("Requested result count"), kind: .number, minimum: 1),
+                .init(key: "creationStart", title: RuntimeL10n.string("Created after"), kind: .dateTime),
+                .init(key: "creationEnd", title: RuntimeL10n.string("Created before"), kind: .dateTime),
+                .init(key: "version", title: RuntimeL10n.string("Image version"), kind: .choice,
+                    defaultValue: .string("model"), options: [
+                        .init(id: "model", title: RuntimeL10n.string("From your message")),
+                        .init(id: "current", title: RuntimeL10n.string("Current version")),
+                        .init(id: "original", title: RuntimeL10n.string("Original version")),
+                        .init(id: "unadjusted", title: RuntimeL10n.string("Without adjustments"))
+                    ]),
+                .init(key: "width", title: RuntimeL10n.string("Preview width"), kind: .number, minimum: 1),
+                .init(key: "height", title: RuntimeL10n.string("Preview height"), kind: .number, minimum: 1),
+                .init(key: "networkAccessAllowed", title: RuntimeL10n.string("Allow downloading from iCloud Photos"), kind: .toggle)
+            ])])
         case .system, .catalog: nil
         }
     }
@@ -399,6 +445,43 @@ struct AppleNativeTool: NativeTool {
             throw HanlinHostServiceError.invalidRequest("Invalid Apple tool composer configuration.")
         }
         guard case let .object(configuration) = value else { return }
+        if kind == .photos,
+           let operation = HanlinPhotosOperation(rawValue: String(operationID.dropFirst("photos.".count))) {
+            if operation == .queryAssets {
+                guard case var .object(query) = parameters["query"] ?? .object([:]) else {
+                    throw HanlinHostServiceError.invalidRequest("Photos query must be an object.")
+                }
+                if case let .string(type)? = configuration["mediaType"], type != "model" {
+                    query["mediaTypes"] = type == "all" ? nil : .array([.string(type)])
+                }
+                if case let .string(scope)? = configuration["favoriteScope"], scope != "model" {
+                    query["favorite"] = scope == "all" ? nil : .bool(scope == "favorites")
+                }
+                for key in ["includeHidden", "limit", "creationStart", "creationEnd"] {
+                    if let value = configuration[key] { query[key] = value }
+                }
+                parameters["query"] = .object(query)
+            }
+            if operation == .listAlbums, let limit = configuration["limit"] { parameters["limit"] = limit }
+            if [.image, .imageData].contains(operation) {
+                guard case var .object(options) = parameters["imageOptions"] ?? .object([:]) else {
+                    throw HanlinHostServiceError.invalidRequest("Photos imageOptions must be an object.")
+                }
+                if case let .string(version)? = configuration["version"], version != "model" {
+                    options["version"] = .string(version)
+                }
+                if let network = configuration["networkAccessAllowed"] { options["networkAccessAllowed"] = network }
+                if operation == .image {
+                    for key in ["width", "height"] {
+                        if let value = configuration[key] { options[key] = value }
+                    }
+                }
+                parameters["imageOptions"] = .object(options)
+            }
+            if operation == .readResource, let network = configuration["networkAccessAllowed"] {
+                parameters["networkAccessAllowed"] = network
+            }
+        }
         if kind == .contacts {
             if operationID == "contacts.search", let query = configuration["query"] { parameters["query"] = query }
             if ["contacts.search", "contacts.get"].contains(operationID), let image = configuration["includeImage"] {
@@ -730,6 +813,69 @@ struct AppleNativeTool: NativeTool {
                 systemImage: image, keyValues: values, actions: [copy], children: children,
                 preferredExpandedPresentation: .fullScreen, allowsExpansion: true)]
         }
+        if kind == .photos, let object = value as? [String: Any] {
+            var children: [NativeUIBlock] = []
+            let assets = object["assets"] as? [[String: Any]] ?? []
+            let albums = object["albums"] as? [[String: Any]] ?? []
+            var items: [NativeUIListItem] = (assets + albums).map { item in
+                let identifier = item["id"] as? String ?? ""
+                var details = scalarValues(item.filter { !["id", "caption", "originalFilename", "title"].contains($0.key) })
+                    .map { $0.key + ": " + $0.value }.joined(separator: "\n")
+                if let keywords = item["keywords"] as? [String], !keywords.isEmpty {
+                    details += "\n" + RuntimeL10n.string("Keywords") + ": " + keywords.joined(separator: ", ")
+                }
+                return .init(id: identifier, title: item["title"] as? String ?? item["originalFilename"] as? String
+                    ?? item["caption"] as? String ?? RuntimeL10n.string("Photo library item"),
+                    subtitle: identifier, body: details,
+                    actions: [.init(type: .copyText, title: RuntimeL10n.string("Copy identifier"),
+                        systemImage: "doc.on.doc", text: identifier)])
+            }
+            for resource in object["resources"] as? [[String: Any]] ?? [] {
+                let reference = resource["reference"] as? [String: Any] ?? [:]
+                items.append(.init(title: reference["filename"] as? String ?? RuntimeL10n.string("Photo resource"),
+                    subtitle: reference["assetID"] as? String,
+                    body: scalarValues(resource).map { $0.key + ": " + $0.value }.joined(separator: "\n")))
+            }
+            for (index, artifact) in (object["artifacts"] as? [[String: Any]] ?? []).enumerated() {
+                let mimeType = artifact["mimeType"] as? String
+                let isImage = mimeType?.hasPrefix("image/") == true
+                let retained = try await retainArtifact(artifact, fallbackFileName: "photo-resource-\(index + 1)")
+                children.append(.init(type: .card, title: artifact["filename"] as? String ?? RuntimeL10n.string("Photo resource"),
+                    subtitle: artifact["assetID"] as? String,
+                    embeddedImageBase64: isImage ? artifact["dataBase64"] as? String : nil,
+                    embeddedImageMIMEType: isImage ? mimeType : nil,
+                    keyValues: scalarValues(artifact.filter { $0.key != "dataBase64" }),
+                    preferredExpandedPresentation: .fullScreen, allowsExpansion: true, file: retained))
+            }
+            if let receipt = object["receipt"] as? [String: Any] {
+                var values = scalarValues(receipt)
+                if let ids = receipt["ids"] as? [String] {
+                    values.append(.init(key: RuntimeL10n.string("Affected identifiers"), value: ids.joined(separator: "\n")))
+                }
+                children.append(.init(type: .keyValueList, title: RuntimeL10n.string("System acknowledgment"),
+                    keyValues: values, allowsExpansion: true))
+            }
+            for change in object["changes"] as? [[String: Any]] ?? [] {
+                var values: [NativeUIKeyValue] = []
+                for key in ["insertedIDs", "updatedIDs", "deletedIDs"] {
+                    if let ids = change[key] as? [String] {
+                        values.append(.init(key: fieldTitle(key), value: ids.joined(separator: "\n")))
+                    }
+                }
+                children.append(.init(type: .keyValueList, title: change["objectType"] as? String,
+                    keyValues: values, allowsExpansion: true))
+            }
+            var values = scalarValues(object.filter { !["changeTokenBase64", "receipt"].contains($0.key) })
+            for key in ["inaccessibleAssetIDs", "inaccessibleAlbumIDs"] {
+                if let ids = object[key] as? [String], !ids.isEmpty {
+                    values.append(.init(key: fieldTitle(key), value: ids.joined(separator: "\n")))
+                }
+            }
+            return [.init(type: .card, title: title,
+                footnote: (object["warnings"] as? [String])?.joined(separator: "\n"), systemImage: image,
+                items: items, keyValues: values, actions: [copy], children: children,
+                compactItemLimit: 4, preferredExpandedPresentation: .fullScreen, allowsExpansion: true)]
+        }
         if kind == .pdf, let object = value as? [String: Any] {
             var children: [NativeUIBlock] = []
             for (index, document) in (object["inputDocuments"] as? [[String: Any]] ?? []).enumerated() {
@@ -879,7 +1025,7 @@ struct AppleNativeTool: NativeTool {
         guard let bytes = Data(base64Encoded: encoded) else {
             throw HanlinHostServiceError.invalidRequest("Native output contains invalid base64 bytes.")
         }
-        let fileName = output["fileName"] as? String ?? fallbackFileName
+        let fileName = output["fileName"] as? String ?? output["filename"] as? String ?? fallbackFileName
         guard !fileName.isEmpty, fileName != ".", fileName != "..",
               !fileName.contains("/"), !fileName.contains("\\"),
               !fileName.contains("\0") else {
@@ -892,7 +1038,8 @@ struct AppleNativeTool: NativeTool {
         return NativeUIFileReference(virtualPath: virtualPath, area: .documents, scope: .agent,
             fileName: fileName, mimeType: output["mimeType"] as? String ?? "application/octet-stream",
             byteCount: bytes.count,
-            sha256: SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined())
+            sha256: SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined(),
+            agentWorkspace: context.agentWorkspace)
     }
 
     private func scalarValues(_ object: [String: Any]) -> [NativeUIKeyValue] {
