@@ -1014,7 +1014,7 @@ struct PendingFirstTurnTests {
 
         let returnedID = bridge.beginHomeFirstTurn(availableModels: [model]) { selectedModelID in
             #expect(selectedModelID == model.id)
-            ChatRecords(id: createdChatID, name: "New Chat", type: "chat", lastEdited: Date())
+            return ChatRecords(id: createdChatID, name: "New Chat", type: "chat", lastEdited: Date())
         }
         #expect(returnedID == createdChatID)
         #expect(bridge.homeMessage.isEmpty)
@@ -1199,7 +1199,7 @@ struct PendingFirstTurnTests {
 
         _ = bridge.beginHomeFirstTurn(availableModels: [model]) { selectedModelID in
             #expect(selectedModelID == model.id)
-            ChatRecords(id: createdChatID, name: "New Chat", type: "chat", lastEdited: Date())
+            return ChatRecords(id: createdChatID, name: "New Chat", type: "chat", lastEdited: Date())
         }
         #expect(bridge.pendingFirstTurn?.isPendingHandoff == true)
 
@@ -1222,7 +1222,7 @@ struct PendingFirstTurnTests {
 
         let returnedID = bridge.beginHomeFirstTurn(availableModels: [model]) { selectedModelID in
             #expect(selectedModelID == model.id)
-            ChatRecords(id: createdChatID, name: "New Chat", type: "chat", lastEdited: Date())
+            return ChatRecords(id: createdChatID, name: "New Chat", type: "chat", lastEdited: Date())
         }
         #expect(returnedID == createdChatID)
         #expect(bridge.homeMessage.isEmpty)
@@ -1300,7 +1300,7 @@ struct PendingFirstTurnTests {
 
         let returnedID = bridge.beginHomeFirstTurn(availableModels: [model]) { selectedModelID in
             #expect(selectedModelID == model.id)
-            ChatRecords(id: UUID(), name: "New Chat", type: "chat", lastEdited: Date())
+            return ChatRecords(id: UUID(), name: "New Chat", type: "chat", lastEdited: Date())
         }
         #expect(returnedID == nil)
         #expect(bridge.homeMessage == "Should not silently switch model")
