@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { readdir, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { assertNativeEntrypointContract } from './native-entrypoint-contract.mjs';
 
 const repoRoot = resolve(import.meta.dirname, '..', '..', '..');
 
@@ -57,20 +58,8 @@ test('Packages/HanlinExpoNativeAPI has native authorization gate injected in all
 
   const content = await readFile(moduleMm, 'utf8');
   assert.ok(content.includes('HanlinExpoNativeAPIGate.h'), 'Must include HanlinExpoNativeAPIGate.h');
-  assert.ok(
-    content.includes('HanlinExpoNativeAPIGate isNativeAPIAuthorizedForRuntime'),
-    'Must check runtime authorization in JSI entrypoints'
-  );
-  assert.ok(
-    content.includes('HanlinExpoNativeAPIGate isNativeAPIAuthorizedForCurrentSession'),
-    'Must check session authorization in UIKit entrypoints'
-  );
-
-  // Check 4 entrypoint gates
-  assert.ok(content.includes('[HANLIN_EXPO_NATIVEAPI_DENIAL] NativeScriptNativeApiModule::install rejected'), 'install denial gate must exist');
-  assert.ok(content.includes('[HANLIN_EXPO_NATIVEAPI_DENIAL] NativeScriptNativeApiModule::installWorkletRuntime rejected'), 'installWorkletRuntime denial gate must exist');
-  assert.ok(content.includes('[HANLIN_EXPO_NATIVEAPI_DENIAL] NativeScriptCreateUIKitHost rejected'), 'NativeScriptCreateUIKitHost denial gate must exist');
-  assert.ok(content.includes('[HANLIN_EXPO_NATIVEAPI_DENIAL] NativeScriptRunUIKitHostLifecycle rejected'), 'NativeScriptRunUIKitHostLifecycle denial gate must exist');
+  const gateSource = await readFile(resolve(repoRoot, 'Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/bridge/HanlinExpoNativeAPIGate.mm'), 'utf8');
+  assertNativeEntrypointContract(content, gateSource);
 });
 
 test('NativeScript metadata .nsmd files exist in target Resources and Artifacts with valid magic headers', async () => {
