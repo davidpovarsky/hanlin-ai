@@ -286,6 +286,21 @@ def generate(selected_products=None):
                        APPLICATION_PRODUCTS.relative_to(ROOT).as_posix(): hashlib.sha256(APPLICATION_PRODUCTS.read_bytes()).hexdigest()}}
     return text,receipt
 
+def check_generated_outputs(text, receipt, root=None):
+    """Check both generated code and the provenance used by SDK consumers."""
+    root = ROOT if root is None else Path(root)
+    target = root / "Package.swift"
+    if not target.exists() or target.read_text() != text:
+        raise SystemExit("Unified SDK manifest is stale; run Scripts/SDK/generate_manifest.py")
+    output = root / "docs/agent-sdk/unified-package-manifest.json"
+    try:
+        recorded = json.loads(output.read_text())
+    except (OSError, ValueError):
+        raise SystemExit("Unified SDK provenance receipt is missing or invalid; run Scripts/SDK/generate_manifest.py") from None
+    if recorded != receipt:
+        raise SystemExit("Unified SDK provenance receipt is stale; run Scripts/SDK/generate_manifest.py")
+
+
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--check",action="store_true")
@@ -295,7 +310,7 @@ if __name__=="__main__":
     text,receipt=generate(selection)
     target=ROOT/"Package.swift"
     if args.check:
-        if not target.exists() or target.read_text()!=text: raise SystemExit("Unified SDK manifest is stale; run Scripts/SDK/generate_manifest.py")
+        check_generated_outputs(text, receipt)
     else:
         target.write_text(text)
         output=ROOT/"docs/agent-sdk/unified-package-manifest.json"
