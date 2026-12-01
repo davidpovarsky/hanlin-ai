@@ -65,7 +65,10 @@ struct HanlinAgentCreationSection: View {
                 let conversation = try authoringConversation()
                 let draft = try await context.generateAgentProfile(goal: goal, usingModel: model.id, inConversation: conversation, newProfileTemplate: profile)
                 try Task.checkCancellation()
-                if request == active { result = draft }
+                if request == active {
+                    guard try authoringConversation() == conversation else { throw HanlinAgentProfileError.revisionConflict }
+                    result = draft
+                }
             } catch {
                 if !Task.isCancelled && active == request { errorMessage = error.localizedDescription }
             }

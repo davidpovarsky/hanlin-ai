@@ -1058,7 +1058,12 @@ struct AddAgentView: View {
     private func persistDraft() throws -> HanlinNewAgentDrafts.Handle {
         guard loaded, !closed else { throw HanlinAgentProfileError.revisionConflict }
         let draft = currentDraft
-        if let draftHandle, draft == lastPersisted { return draftHandle }
+        if let draftHandle, draft == lastPersisted {
+            guard try HanlinNewAgentDrafts.load(draftHandle.id, in: modelContext.container)?.0 == draftHandle else {
+                throw HanlinAgentProfileError.revisionConflict
+            }
+            return draftHandle
+        }
         let handle = try HanlinNewAgentDrafts.save(draft, replacing: draftHandle, in: modelContext.container)
         draftHandle = handle
         lastPersisted = draft
