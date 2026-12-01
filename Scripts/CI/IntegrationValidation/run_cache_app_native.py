@@ -204,7 +204,9 @@ def preparation_inputs(files):
             or name.endswith(".xcscheme")
             or name in {str(WORKFLOW.relative_to(ROOT)),
                         "Scripts/CI/stage_modular_headers.py", "Scripts/CI/stage_a2ui_schemas.py",
-                        "Scripts/SDK/generate_manifest.py", "Scripts/SDK/update_project.py"}}
+                        "Scripts/SDK/generate_manifest.py", "Scripts/SDK/update_project.py",
+                        "Scripts/ExpoNativeAPI/dependency-lock.json",
+                        "Scripts/ExpoNativeAPI/prepare-ios-dependencies.mjs"}}
 
 
 class Run:
@@ -260,6 +262,8 @@ class Run:
             config = ROOT / "Config.xcconfig"
             self.state["actions"].append({"created": "Config.xcconfig", "sha256": sha(config)})
             self.save()
+        self.command("libffi-artifacts", ["node",
+                     "Scripts/ExpoNativeAPI/prepare-ios-dependencies.mjs", "--libffi-only"])
         self.command("manifest-check", [sys.executable, "Scripts/SDK/generate_manifest.py", "--check"])
         self.command("project-check", [sys.executable, "Scripts/SDK/update_project.py", "--check"])
         packages = ROOT / "build/SourcePackages"
