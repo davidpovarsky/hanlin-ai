@@ -244,8 +244,16 @@ public final class HanlinAgentTestRunner {
         var persistedTerminal = false
         if let runID = state.runID {
             do {
-                guard let saved = try await prepared.store.load(request.session.conversationID,
-                    namespace: request.session.context.namespace) else { throw HanlinAgentTestingError.receiptUnavailable }
+                // Reconciliation joins an uncancelled cleanup task so caller cancellation
+                // cannot suppress an already committed receipt. The same original store
+                // still enforces its namespace, revocation and persistence checks.
+                let receiptRead = Task { @MainActor in
+                    try await prepared.store.load(request.session.conversationID,
+                        namespace: request.session.context.namespace)
+                }
+                guard let saved = try await receiptRead.value else {
+                    throw HanlinAgentTestingError.receiptUnavailable
+                }
                 try saved.validate()
                 guard saved.namespace == request.session.context.namespace,
                       saved.conversationID == request.session.conversationID,
@@ -292,6 +300,9 @@ public final class HanlinAgentTestRunner {
         } else if let executionError {
             result.status = .failed
             result.failureCode = Self.safeCode(executionError, fallback: .executionFailed)
+        } else if state.invalidArtifact {
+            result.status = .failed
+            result.failureCode = HanlinAgentTestingError.invalidArtifact.rawValue
         } else if state.correlationFailed || !state.completed || !state.finished || !persistedTerminal {
             result.status = .failed
             result.failureCode = HanlinAgentTestingError.missingTerminalEvidence.rawValue
@@ -348,7 +359,7 @@ public final class HanlinAgentTestRunner {
                 (requirement.sha256.map { $0 == artifact.sha256 } ?? true)
             }
             // An inspector and the original result may mention the same artifact.
-            let count = Set(matches.map(\.reference)).count
+            let count = Set(matches.map { Data($0.reference.utf8) }).count
             checks.append(.init(name: "artifact[\(index)]", passed: count >= requirement.minimumCount,
                 detail: "Matched \(count) distinct references; required \(requirement.minimumCount)."))
         }
@@ -378,6 +389,7 @@ private final class ObservationState {
     var runID: UUID?
     var nextSequence: UInt64 = 0
     var correlationFailed = false
+    var invalidArtifact = false
     var finalText = ""
     var events: [HanlinAgentTestEventKind] = []
     var requestedTools: [String] = []
@@ -431,12 +443,14 @@ private final class ObservationState {
             for item in content {
                 switch item {
                 case .attachment(let handle, let mediaType, let byteCount):
-                    guard let count = Int(exactly: byteCount), count >= 0 else {
-                        correlationFailed = true; continue
+                    guard !handle.isEmpty, !mediaType.isEmpty,
+                          let count = Int(exactly: byteCount), count >= 0 else {
+                        invalidArtifact = true; continue
                     }
                     artifacts.append(.init(runID: event.call.runID, source: .hostAttachment,
                         reference: handle, mediaType: mediaType, byteCount: count))
                 case .resourceLink(let uri, _):
+                    guard !uri.isEmpty else { invalidArtifact = true; continue }
                     artifacts.append(.init(runID: event.call.runID, source: .hostResource, reference: uri))
                 default: break
                 }

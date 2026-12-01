@@ -59,15 +59,34 @@ private struct AgentTestScriptModel: LanguageModelV3 {
     }
 }
 
+enum AgentTestArtifactFault: CaseIterable, Sendable {
+    case emptyHandle, emptyResourceURI, emptyMediaType
+}
+
+private actor CancellationAwareAgentTestStore: HanlinConversationStore {
+    let original = HanlinInMemoryConversationStore()
+    func load(_ id: UUID, namespace: HanlinConversationNamespace) async throws -> HanlinConversationRecord? {
+        try Task.checkCancellation()
+        return try await original.load(id, namespace: namespace)
+    }
+    func save(_ record: HanlinConversationRecord, replacing revision: UInt64?) async throws {
+        try await original.save(record, replacing: revision)
+    }
+    func delete(_ id: UUID, namespace: HanlinConversationNamespace, replacing revision: UInt64) async throws {
+        try await original.delete(id, namespace: namespace, replacing: revision)
+    }
+}
+
 private actor AgentTestFixtureHost: HanlinHostIntegration {
     nonisolated let apiVersion = HanlinAPIVersion(major: 1, minor: 0)
     let base: SyntheticFixtureHost
     let afterCommit: TestRunGate?
     let artifact: (reference: String, count: Int64)?
+    let artifactFault: AgentTestArtifactFault?
 
     init(base: SyntheticFixtureHost, afterCommit: TestRunGate? = nil,
-         artifact: (reference: String, count: Int64)? = nil) {
-        self.base = base; self.afterCommit = afterCommit; self.artifact = artifact
+         artifact: (reference: String, count: Int64)? = nil, artifactFault: AgentTestArtifactFault? = nil) {
+        self.base = base; self.afterCommit = afterCommit; self.artifact = artifact; self.artifactFault = artifactFault
     }
     func context(for session: HanlinHostSession) async -> HanlinHostContext { await base.context(for: session) }
     func catalog(for context: HanlinHostContext) async throws -> HanlinHostCatalog { try await base.catalog(for: context) }
@@ -77,6 +96,17 @@ private actor AgentTestFixtureHost: HanlinHostIntegration {
         // This gate deliberately ignores cancellation after the original fixture effect.
         // The original dispatcher/session must retain its exact committed receipt.
         if let afterCommit { await afterCommit.hold() }
+        if let artifactFault {
+            let malformed: HanlinToolContent
+            switch artifactFault {
+            case .emptyHandle: malformed = .attachment(handle: "", mediaType: "application/octet-stream", byteCount: 1)
+            case .emptyResourceURI: malformed = .resourceLink(uri: "", title: nil)
+            case .emptyMediaType: malformed = .attachment(handle: "fixture:actual", mediaType: "", byteCount: 1)
+            }
+            return .init(result: .init(invocationID: original.result.invocationID,
+                logicalToolID: original.result.logicalToolID, outcome: .completed([malformed]),
+                completedAt: original.result.completedAt), effectState: original.effectState, context: original.context)
+        }
         guard let artifact, case .completed = original.result.outcome else { return original }
         return .init(result: .init(invocationID: original.result.invocationID,
             logicalToolID: original.result.logicalToolID,
@@ -93,7 +123,8 @@ private actor AgentTestFixtureHost: HanlinHostIntegration {
 
 @MainActor
 private final class AgentTestHarness {
-    let store = HanlinInMemoryConversationStore()
+    let store: any HanlinConversationStore
+    init(store: any HanlinConversationStore = HanlinInMemoryConversationStore()) { self.store = store }
     var requests: [HanlinAgentTestRunRequest] = []
     var sessions: [HanlinAgentSession] = []
     var hosts: [SyntheticFixtureHost] = []
@@ -103,6 +134,7 @@ private final class AgentTestHarness {
     var preparationGate: TestRunGate?
     var afterCommit: TestRunGate?
     var artifactURL: URL?
+    var artifactFault: AgentTestArtifactFault?
     var foreignArtifactRun = false
     var inspectorCalls = 0
     var originalCompletionCallbacks = 0
@@ -116,7 +148,7 @@ private final class AgentTestHarness {
         await base.setMode(mode)
         let reference = "fixture-artifact:" + request.observationID.uuidString
         let artifact = try artifactURL.map { (reference, Int64(try Data(contentsOf: $0).count)) }
-        let host = AgentTestFixtureHost(base: base, afterCommit: afterCommit, artifact: artifact)
+        let host = AgentTestFixtureHost(base: base, afterCommit: afterCommit, artifact: artifact, artifactFault: artifactFault)
         let configuration = HanlinChatModelConfiguration(modelID: request.variant.profile.model.modelID,
             endpoint: URL(filePath: "/fixture"), apiKey: "", supportsToolUse: callsTool)
         let engine = HanlinAISDKAgentEngine(configuration: configuration,
@@ -250,9 +282,10 @@ private final class AgentTestHarness {
         #expect(report.observations[0].runID == nil)
     }
 
-    @Test(.timeLimit(.minutes(1))) @MainActor
-    func cancellationAfterEffectWaitsForOriginalReceiptAndStopsEveryUnstartedRow() async throws {
-        let harness = AgentTestHarness(), runner = HanlinAgentTestRunner(), gate = TestRunGate()
+    @Test(.timeLimit(.minutes(1)), arguments: [false, true]) @MainActor
+    func cancellationAfterEffectWaitsForOriginalReceiptAndStopsEveryUnstartedRow(cancelCallerTask: Bool) async throws {
+        let harness = AgentTestHarness(store: CancellationAwareAgentTestStore())
+        let runner = HanlinAgentTestRunner(), gate = TestRunGate()
         harness.afterCommit = gate
         let suite = HanlinAgentTestSuite(name: "Cancellation", cases: [.init(name: "Entered write", prompt: "Run")])
         var returned = false
@@ -264,7 +297,7 @@ private final class AgentTestHarness {
         }
         defer { task.cancel(); Task { await gate.release() } }
         await gate.waitUntilEntered()
-        await runner.cancel()
+        if cancelCallerTask { task.cancel() } else { await runner.cancel() }
         await Task.yield()
         #expect(!returned)
         #expect(await harness.hosts[0].nativeWrites == 1)
@@ -317,6 +350,18 @@ private final class AgentTestHarness {
             #expect(report.observations[0].artifacts.contains { $0.sha256 == digest && $0.byteCount == bytes.count })
         }
         #expect(report.observations.allSatisfy { $0.evidence?.kind == .fixture })
+    }
+
+    @Test(.timeLimit(.minutes(1)), arguments: AgentTestArtifactFault.allCases) @MainActor
+    func emptyHostArtifactReferencesAndMediaTypesCannotSatisfyAnArtifactCheck(fault: AgentTestArtifactFault) async throws {
+        let harness = AgentTestHarness(), runner = HanlinAgentTestRunner()
+        harness.artifactFault = fault
+        let report = try await runner.run(suite: .init(name: "Malformed evidence", cases: [
+            .init(name: "Empty reference", prompt: "Run", expectations: .init(artifacts: [.init()]))]),
+            variants: [variant()], namespace: namespace(), factory: { try await harness.prepare($0) })
+        #expect(report.observations[0].status == .failed)
+        #expect(!report.allDeterministicAssertionsPassed)
+        #expect(report.observations[0].artifacts.isEmpty)
     }
 
     @Test(.timeLimit(.minutes(1))) @MainActor
