@@ -209,3 +209,40 @@ do not supply another client or execution path. All nineteen initial cases
 remain, giving fourteen methods and twenty-seven expanded cases, plus the
 existing original tool/transport/store acceptance gate. Actual Apple
 execution remains a separate coordinated requirement.
+
+### Original Host submission ordering after observer interruption
+
+The original Host can acknowledge a queued stdin operation before that job
+enters the server's stdin queue. A failed or interrupted Swift observer is
+therefore not a submission witness. The transport retains the exact original
+stdin operation UUID. After an ambiguous admitted send it joins one existing
+authenticated Host interruption request with the original owner reason, or
+one cancellation request when no owner reason is present.
+
+A required positive acknowledgement establishes controller cancellation,
+a durable never-started record, or prior entry into the original stdin queue.
+This is an ordering barrier, not proof that the full operation and output
+journal have drained. A false acknowledgement requires one status read with
+the same operation UUID, terminal state, completion time and matching original
+result. No request is reposted and no additional polling loop is introduced.
+
+Missing or malformed acknowledgement data, failed requests, HTTP 404,
+timeouts and incomplete receipts remain unresolved. The original request cause
+and confirmation cause are retained in a typed submission-ordering error,
+with the exact operation UUID in the transport diagnostic. The matching
+cancellation-notification waiter fails without sending an unordered frame.
+Local SDK cancellation may already have settled; that does not imply remote
+rollback or confirmed remote cancellation. This recovery affects only the
+exact stdin operation and does not stop the shared server or cancel siblings.
+
+The separate `mcp-cancellation-ordering.test.mjs` fixture controls actual
+original Host stdout-file creation after its POST header and before stdin
+entry. Its scheduling preload eventually calls each original filesystem
+operation and observes actual authenticated routes, journal publication and
+Worker stdin. Five Linux cases establish the old header-only ordering gap,
+positive cancel/interruption barriers with unaffected sibling and next
+requests, the false-acknowledgement terminal-receipt path, and an unknown
+status with failed cancellation persistence. These original Host checks do
+not execute the Swift client/transport. The existing fourteen native methods
+and twenty-seven expanded cases remain unchanged and still require their
+coordinated Apple execution.

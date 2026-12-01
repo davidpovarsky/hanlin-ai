@@ -156,7 +156,7 @@ actor EmbeddedNodeMCPTransport: MCP.Transport {
 
     private final class ManagedRequest {
         let ticket: MCPRequestCancellation
-        var submitted: Bool?
+        var submission: Result<Bool, Error>?
         var closed = false
         var waiters: [CheckedContinuation<Bool, Error>] = []
 
@@ -218,21 +218,23 @@ actor EmbeddedNodeMCPTransport: MCP.Transport {
         }
     }
 
-    private func finishSubmission(_ entry: ManagedRequest, submitted: Bool) {
-        entry.submitted = submitted
-        entry.ticket.didFinishSend(submitted: submitted)
+    private func finishSubmission(
+        _ entry: ManagedRequest, result: Result<Bool, Error>, entered: Bool
+    ) {
+        entry.submission = result
+        entry.ticket.didFinishSend(submitted: entered)
         let waiters = entry.waiters
         entry.waiters.removeAll()
         for waiter in waiters {
             if entry.closed { waiter.resume(throwing: CancellationError()) }
-            else { waiter.resume(returning: submitted) }
+            else { waiter.resume(with: result) }
         }
         retireManagedRequest(entry.ticket)
     }
 
     private func awaitSubmission(_ entry: ManagedRequest) async throws -> Bool {
         guard !entry.closed else { throw CancellationError() }
-        if let submitted = entry.submitted { return submitted }
+        if let submission = entry.submission { return try submission.get() }
         return try await withCheckedThrowingContinuation { continuation in
             entry.waiters.append(continuation)
             if let requestCheckpoint {
@@ -358,8 +360,60 @@ actor EmbeddedNodeMCPTransport: MCP.Transport {
         try await forwardOriginalFrame(data)
     }
 
+    /// A failed Host observer does not establish that its queued stdin job has
+    /// entered the server's stream. Keep this failure explicit when the original
+    /// exact-operation cancellation/status APIs cannot establish that ordering.
+    struct SubmissionOrderingError: LocalizedError, Sendable {
+        let executionID: UUID
+        let originalError: any Error
+        let confirmationError: any Error
+
+        var errorDescription: String? {
+            "MCP request/cancellation ordering remains unresolved for Host operation "
+                + executionID.uuidString.lowercased() + ". Original failure: "
+                + originalError.localizedDescription + ". Confirmation failure: "
+                + confirmationError.localizedDescription
+        }
+    }
+
+    enum SubmissionEvidence: Sendable {
+        case cancellationAcknowledged, interruptionAcknowledged, terminalReceipt
+    }
+
+    private struct CancellationAcknowledgement: Decodable { let cancelled: Bool }
+    private struct InterruptionAcknowledgement: Decodable { let interruptionRequested: Bool }
+
+    /// Join existing original control APIs once. Positive acknowledgement means
+    /// controller abort/never-started or prior synchronous stdin reservation; it
+    /// does not mean the asynchronous operation and output journal have drained.
+    nonisolated static func confirmSubmissionOrdering(
+        connection: RuntimeHostConnection, executionID: UUID, interruptionReason: String?
+    ) async throws -> SubmissionEvidence {
+        let route = "/v1/executions/\(executionID.uuidString.lowercased())"
+        if let interruptionReason {
+            let body = try JSONSerialization.data(withJSONObject: ["reason": interruptionReason])
+            let acknowledgement = try await connection.decode(InterruptionAcknowledgement.self,
+                path: route + "/interrupt", method: "POST", body: body, timeout: 5)
+            if acknowledgement.interruptionRequested { return .interruptionAcknowledged }
+        } else {
+            let acknowledgement = try await connection.decode(CancellationAcknowledgement.self,
+                path: route + "/cancel", method: "POST", body: Data("{}".utf8), timeout: 5)
+            if acknowledgement.cancelled { return .cancellationAcknowledged }
+        }
+        // False can mean the original job is already terminal. One matching
+        // completed journal result is evidence; a header, 404 or partial status
+        // is not. Never repost the original stdin request or start a polling loop.
+        let receipt = try await connection.decode(RuntimeJobSnapshot.self, path: route, timeout: 5)
+        guard receipt.executionID == executionID, receipt.state.isTerminal,
+              receipt.completedAt != nil, receipt.result?.executionID == executionID else {
+            throw MCPError.runtimeUnavailable("The original Host operation has no matching terminal receipt.")
+        }
+        return .terminalReceipt
+    }
+
     private func sendManagedFrame(_ data: Data, entry: ManagedRequest) async throws {
-        var submitted = false
+        var entered = false
+        var operationID: UUID?
         do {
             // The pinned Client calls transport.send only AFTER registering its
             // pending handler. A recorded earlier cancellation therefore throws
@@ -372,20 +426,48 @@ actor EmbeddedNodeMCPTransport: MCP.Transport {
             }
             guard !entry.closed, state == .connected else { throw CancellationError() }
             try entry.ticket.beginSubmission()
-            submitted = true
+            entered = true
             if let requestCheckpoint {
                 await requestCheckpoint(entry.ticket.requestID, .submissionEntered)
             }
             guard !entry.closed else { throw CancellationError() }
-            try await forwardOriginalFrame(data)
-            finishSubmission(entry, submitted: submitted)
+            let id = UUID()
+            operationID = id
+            try await forwardOriginalFrame(data, executionID: id)
+            finishSubmission(entry, result: .success(true), entered: entered)
         } catch {
-            finishSubmission(entry, submitted: submitted)
-            throw error
+            guard let operationID else {
+                finishSubmission(entry, result: .success(false), entered: entered)
+                throw error
+            }
+            let connection = connection
+            let reason = RuntimeUserOperation.current?.snapshot.reason
+            let confirmation = await Task.detached { () -> Result<SubmissionEvidence, Error> in
+                do {
+                    return .success(try await Self.confirmSubmissionOrdering(
+                        connection: connection, executionID: operationID, interruptionReason: reason))
+                } catch { return .failure(error) }
+            }.value
+            switch confirmation {
+            case .success:
+                // The original operation either cannot start, has already entered
+                // stdinTail, or has a matching terminal journal result.
+                finishSubmission(entry, result: .success(true), entered: entered)
+                throw error
+            case .failure(let confirmationError):
+                let unresolved = SubmissionOrderingError(executionID: operationID,
+                    originalError: error, confirmationError: confirmationError)
+                logger.error("MCP Host request/cancellation ordering is unresolved; retain the original operation journal.",
+                    metadata: ["executionID": .string(operationID.uuidString.lowercased())])
+                // Local SDK cancellation remains settled. Its notification path
+                // receives this explicit failure and cannot send an unordered frame.
+                finishSubmission(entry, result: .failure(unresolved), entered: entered)
+                throw unresolved
+            }
         }
     }
 
-    private func forwardOriginalFrame(_ data: Data) async throws {
+    private func forwardOriginalFrame(_ data: Data, executionID id: UUID = UUID()) async throws {
         guard state == .connected else {
             throw MCPError.runtimeUnavailable("The server transport is disconnected.")
         }
@@ -398,13 +480,13 @@ actor EmbeddedNodeMCPTransport: MCP.Transport {
         }
         var framed = data
         framed.append(0x0A)
-        let id = UUID()
         let body = try JSONSerialization.data(withJSONObject: ["data": framed.base64EncodedString(),
             "generation": generation, "executionID": id.uuidString.lowercased(), "detached": true])
-        _ = try await connection.performOperation(
+        let result = try await connection.performOperation(
             path: "/v1/servers/\(server.serverID.uuidString.lowercased())/stdin",
             id: id, body: body
         )
+        guard result.executionID == id else { throw MCPError.invalidHostResponse }
     }
 
     func receive() -> AsyncThrowingStream<Data, Swift.Error> { messageStream }
