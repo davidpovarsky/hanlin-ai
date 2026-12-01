@@ -585,8 +585,12 @@ extension HanlinApplePDFService {
         if type == PDFAnnotationSubtype.ink.hanlinTypeName { value.paths = annotation.paths?.map(pathElements) }
         if type == PDFAnnotationSubtype.stamp.hanlinTypeName { value.stampName = annotation.stampName }
         if type == PDFAnnotationSubtype.text.hanlinTypeName || type == PDFAnnotationSubtype.popup.hanlinTypeName { value.isOpen = annotation.isOpen }
-        if let url = (annotation.action as? PDFActionURL)?.url ?? annotation.url { value.url = url.absoluteString }
-        if let destination = (annotation.action as? PDFActionGoTo)?.destination ?? annotation.destination, let page = destination.page {
+        // On iOS27, merely materializing PDFAnnotation.action can install an
+        // invalid GoTo action when this same document is subsequently saved.
+        // The public convenience properties expose the values we need without
+        // that mutation (verified by the retained native V9 getter controls).
+        if let url = annotation.url { value.url = url.absoluteString }
+        if let destination = annotation.destination, let page = destination.page {
             let index = document.index(for: page)
             if index < document.pageCount { value.destination = .init(pageNumber: index + 1, x: destination.point.x, y: destination.point.y) }
         }
