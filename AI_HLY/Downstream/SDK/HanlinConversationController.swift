@@ -99,10 +99,65 @@ public struct HanlinConversationRunAdmission: Codable, Hashable, Sendable {
     public let profileID: UUID?
 }
 
+/// The selected value for the existing standalone Host admission. This carries
+/// no Session, store or execution authority; the owner revalidates the profile.
+@MainActor
+enum HanlinStandaloneAgentHostCommand: Sendable {
+    case workflow(HanlinAgentWorkflowCommand)
+    case team(id: UUID, revision: Int, inputs: HanlinJSONValue, assignments: [UUID: UUID])
+
+    var toolAlias: String {
+        switch self {
+        case .workflow: HanlinAgentWorkflowTools.managementName
+        case .team: HanlinAgentAssistantToolExports.delegationName
+        }
+    }
+    var teamAssignmentSource: HanlinAgentTeamAssignmentSource {
+        switch self { case .workflow: .parent; case .team: .user }
+    }
+    var workEventID: String {
+        switch self { case .workflow: "workflow:admitted"; case .team: "team:admitted" }
+    }
+    var cancellationDescription: String {
+        switch self {
+        case .workflow: "The workflow operation was cancelled."
+        case .team: "The team operation was cancelled."
+        }
+    }
+    func validate(profile: HanlinAgentProfile) throws {
+        if case .team(let id, let revision, let inputs, let assignments) = self {
+            guard revision > 0, case .object = inputs,
+                  let definition = profile.teams.first(where: { $0.id == id }),
+                  definition.revision == revision else { throw HanlinHostError.staleContext }
+            try definition.validate(ownerAgentID: profile.id)
+            try HanlinHostSchemaValidation(schemaJSON: definition.inputSchema.canonicalJSONData(limits: .unbounded))
+                .validate(argumentsJSON: inputs.canonicalJSONData(limits: .unbounded))
+            let candidates = Dictionary(uniqueKeysWithValues: definition.members.compactMap { member in
+                member.routing.map { (member.id, Set($0.candidates.map(\.agentID))) }
+            })
+            guard assignments.allSatisfy({ candidates[$0.key]?.contains($0.value) == true }) else {
+                throw HanlinHostError.invalidArguments
+            }
+        }
+    }
+    func arguments() throws -> HanlinJSONValue {
+        switch self {
+        case .workflow(let command): try HanlinAgentWorkflowTools.json(command)
+        case .team(let id, let revision, let inputs, let assignments):
+            .object(["operation": .string("run"), "team_id": .string(id.uuidString.lowercased()),
+                "expected_revision": .integer(Int64(revision)), "inputs": inputs,
+                "assignments": .array(assignments.sorted { $0.key.uuidString < $1.key.uuidString }.map { member in
+                    .object(["member_id": .string(member.key.uuidString.lowercased()),
+                             "agent_id": .string(member.value.uuidString.lowercased())]) })])
+        }
+    }
+}
+
 public enum HanlinConversationUpdate: Sendable {
     case state(HanlinConversationControllerState)
     case admitted(HanlinConversationRunAdmission)
     case workflowResult(HanlinJSONValue)
+    case teamResult(HanlinJSONValue)
     case message(HanlinConversationMessageSnapshot)
     case agentEvent(HanlinAgentEvent)
     case approval(HanlinConversationApproval?)
@@ -133,6 +188,7 @@ public final class HanlinConversationController {
     public private(set) var operationalDescription = ""
     public private(set) var lastAdmission: HanlinConversationRunAdmission?
     public private(set) var lastWorkflowResult: HanlinJSONValue?
+    public private(set) var lastTeamResult: HanlinJSONValue?
     public var isRunning: Bool { state == .preparing || state == .streaming }
 
     @ObservationIgnored let application: HanlinApplicationContext
@@ -180,7 +236,7 @@ public final class HanlinConversationController {
     public func send(_ request: HanlinConversationRequest,
                      onAdmission: (@MainActor (HanlinConversationRunAdmission) throws -> Void)? = nil) throws
         -> AsyncThrowingStream<HanlinConversationUpdate, Error> {
-        try begin(request, workflow: nil, onAdmission: onAdmission)
+        try begin(request, hostOperation: nil, onAdmission: onAdmission)
     }
 
     /// Executes the original workflow Host tool using the same owner, projection and rows.
@@ -190,10 +246,24 @@ public final class HanlinConversationController {
                              onAdmission: (@MainActor (HanlinConversationRunAdmission) throws -> Void)? = nil) throws
         -> AsyncThrowingStream<HanlinConversationUpdate, Error> {
         try begin(.init(text: "", modelRecordID: profileID, observation: true, userInitiated: userInitiated),
-                  workflow: command, onAdmission: onAdmission)
+                  hostOperation: .workflow(command), onAdmission: onAdmission)
     }
 
-    private func begin(_ request: HanlinConversationRequest, workflow: HanlinAgentWorkflowCommand?,
+    /// Starts the user's selected saved team through the existing Host tool. The
+    /// immutable assignment source belongs only to this standalone parent; each
+    /// real child keeps its separate model-origin capability session.
+    public func sendTeam(teamID: UUID, expectedRevision: Int, profileID: UUID,
+                         inputs: HanlinJSONValue = .object([:]), assignments: [UUID: UUID] = [:],
+                         userInitiated: Bool = true,
+                         onAdmission: (@MainActor (HanlinConversationRunAdmission) throws -> Void)? = nil) throws
+        -> AsyncThrowingStream<HanlinConversationUpdate, Error> {
+        guard expectedRevision > 0, case .object = inputs else { throw HanlinHostError.invalidArguments }
+        return try begin(.init(text: "", modelRecordID: profileID, observation: true, userInitiated: userInitiated),
+            hostOperation: .team(id: teamID, revision: expectedRevision, inputs: inputs, assignments: assignments),
+            onAdmission: onAdmission)
+    }
+
+    private func begin(_ request: HanlinConversationRequest, hostOperation: HanlinStandaloneAgentHostCommand?,
                        onAdmission: (@MainActor (HanlinConversationRunAdmission) throws -> Void)?) throws
         -> AsyncThrowingStream<HanlinConversationUpdate, Error> {
         guard !conversationWasDeleted else { throw HanlinApplicationError.conversationNotFound(conversationID) }
@@ -204,7 +274,7 @@ public final class HanlinConversationController {
         activeToken = token
         activeLease?.onRevoke { [weak self] in self?.stop(ifCurrent: token) }
         state = .preparing
-        lastAdmission = nil; lastWorkflowResult = nil
+        lastAdmission = nil; lastWorkflowResult = nil; lastTeamResult = nil
         return AsyncThrowingStream { continuation in
             self.continuation = continuation
             continuation.yield(.state(.preparing))
@@ -214,7 +284,7 @@ public final class HanlinConversationController {
                 }
             }
             activeTask = Task { [self] in
-                await perform(request, workflow: workflow, onAdmission: onAdmission, token: token, continuation: continuation)
+                await perform(request, hostOperation: hostOperation, onAdmission: onAdmission, token: token, continuation: continuation)
             }
         }
     }
@@ -290,7 +360,7 @@ public final class HanlinConversationController {
         Task { await manager?.completeAgentDiagnostics(status: "cancelled") }
     }
 
-    private func perform(_ request: HanlinConversationRequest, workflow: HanlinAgentWorkflowCommand?,
+    private func perform(_ request: HanlinConversationRequest, hostOperation: HanlinStandaloneAgentHostCommand?,
                          onAdmission: (@MainActor (HanlinConversationRunAdmission) throws -> Void)?, token: UUID,
                          continuation: AsyncThrowingStream<HanlinConversationUpdate, Error>.Continuation) async {
         defer {
@@ -401,13 +471,19 @@ public final class HanlinConversationController {
                 try onAdmission?(admission)
                 lastAdmission = admission
                 continuation.yield(.admitted(admission))
-                if let workflow {
+                if let hostOperation {
                     guard model.identity == "agent" else { throw HanlinHostError.invalidArguments }
-                    let value = try await manager.executeWorkflowCommand(workflow, profileID: model.id,
+                    let value = try await manager.executeStandaloneHostOperation(hostOperation, profileID: model.id,
                         request: originalRequest, onStreamData: { chunk in buffer.append(chunk) })
                     try requireCurrent(token)
-                    lastWorkflowResult = value
-                    continuation.yield(.workflowResult(value))
+                    switch hostOperation {
+                    case .workflow:
+                        lastWorkflowResult = value
+                        continuation.yield(.workflowResult(value))
+                    case .team:
+                        lastTeamResult = value
+                        continuation.yield(.teamResult(value))
+                    }
                 } else {
                     let stream = try await manager.sendStreamRequest(messages: input, modelName: modelName,
                         modelRecordID: model.id, groupID: groupID, runID: coordinator.runID,

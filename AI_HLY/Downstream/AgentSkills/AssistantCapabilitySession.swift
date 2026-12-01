@@ -24,6 +24,9 @@ public final class AssistantCapabilitySession {
     /// Immutable projection of existing agent rows used by this request's tools.
     let availableAgentProfiles: [HanlinAgentProfile]
     let agentAncestorIDs: [UUID]
+    /// Immutable authority supplied by the original Host admission, never model JSON.
+    /// Each independently created child/model capability session defaults to .parent.
+    let teamAssignmentSource: HanlinAgentTeamAssignmentSource
     var boundToolScope: AssistantToolRequestScope?
     var delegateAgents: (@MainActor ([HanlinAgentDelegationRequest]) async throws -> [HanlinAgentDelegationResult])?
     var workflowOperation: (@MainActor (HanlinAgentWorkflowCommand, HanlinAgentProfile?, String?) async throws -> HanlinJSONValue)?
@@ -59,7 +62,8 @@ public final class AssistantCapabilitySession {
         capabilityAttachments: [HanlinCapabilityAttachment] = [],
         agentProfile: HanlinAgentProfile? = nil,
         availableAgentProfiles: [HanlinAgentProfile] = [],
-        agentAncestorIDs: [UUID] = []
+        agentAncestorIDs: [UUID] = [],
+        teamAssignmentSource: HanlinAgentTeamAssignmentSource = .parent
     ) {
         self.id = id
         self.usesProvidedResultStore = resultStore != nil
@@ -69,6 +73,7 @@ public final class AssistantCapabilitySession {
         self.agentProfile = agentProfile
         self.availableAgentProfiles = availableAgentProfiles
         self.agentAncestorIDs = agentAncestorIDs
+        self.teamAssignmentSource = teamAssignmentSource
         let base = isTemporaryChat ? FileManager.default.temporaryDirectory
             : FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first ?? FileManager.default.temporaryDirectory
         let storageKey: String

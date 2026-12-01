@@ -232,7 +232,7 @@ private struct HanlinDelegateAgentsTool: NativeTool {
                     + HanlinAgentAssistantToolExports.descriptors(profiles: session.availableAgentProfiles)
                 let invocation = try HanlinAgentTeamInvocation(definition: team, parentProfile: parent,
                     availableProfiles: session.availableAgentProfiles, inputs: wire["inputs"] ?? .object([:]),
-                    assignments: assignments, assignmentSource: .parent, parentToolCallID: context.toolCallID,
+                    assignments: assignments, assignmentSource: session.teamAssignmentSource, parentToolCallID: context.toolCallID,
                     availability: { try HanlinAgentTeamHostAvailability.snapshot(profile: $0, context: modelContext, catalog: catalog) })
                 let values = try await delegate(invocation.requests)
                 return try result(values, payload: invocation.receiptPayload(results: values))

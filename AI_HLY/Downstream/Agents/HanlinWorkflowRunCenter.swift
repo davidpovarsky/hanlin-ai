@@ -281,7 +281,7 @@ final class HanlinWorkflowRunCenter {
                 refreshHistory()
             case .state(let state):
                 if state != .preparing { preparingRequests.remove(requestID) }
-            case .message, .agentEvent, .approval:
+            case .message, .agentEvent, .approval, .teamResult:
                 break // Original projection/owner already received these exact events.
             }
         }

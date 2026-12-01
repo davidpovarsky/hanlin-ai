@@ -3839,15 +3839,26 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
     func executeWorkflowCommand(_ command: HanlinAgentWorkflowCommand, profileID: UUID,
                                 request: HanlinAppAgentSessionOwner.Request,
                                 onStreamData: @escaping @MainActor @Sendable (StreamData) -> Void = { _ in }) async throws -> HanlinJSONValue {
+        try await executeStandaloneHostOperation(.workflow(command), profileID: profileID,
+            request: request, onStreamData: onStreamData)
+    }
+
+    /// One original standalone Host path for saved workflow or team operations.
+    /// Models are admitted only by real child sessions when the selected operation needs them.
+    func executeStandaloneHostOperation(_ command: HanlinStandaloneAgentHostCommand, profileID: UUID,
+                                        request: HanlinAppAgentSessionOwner.Request,
+                                        onStreamData: @escaping @MainActor @Sendable (StreamData) -> Void = { _ in }) async throws -> HanlinJSONValue {
         guard request.interaction == nil,
               let model = try context.fetch(FetchDescriptor<AllModels>()).first(where: { $0.id == profileID && $0.identity == "agent" }),
               let profile = try model.agentProfileSnapshot() else { throw HanlinHostError.invalidArguments }
         try profile.validate()
+        try command.validate(profile: profile)
         if let expectedAgentProfile, profile != expectedAgentProfile { throw HanlinHostError.staleContext }
         let admission = try await admitRequest(request, runID: request.uiRunID)
         let userOperation = RuntimeUserOperation(id: request.uiRunID)
         if userInitiated { RuntimeBackgroundContinuation.shared.begin(userOperation) }
-        userOperation.recordWorkEvent(id: "workflow:admitted")
+        userOperation.recordWorkEvent(id: command.workEventID)
+        let cancellationDescription = command.cancellationDescription
         return try await withTaskCancellationHandler {
             try await withCheckedThrowingContinuation { resultContinuation in
                 let producer = RuntimeUserOperation.producerTask(operation: userOperation) { [self] in
@@ -3866,7 +3877,8 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                         let access = try bindDataAccess(request: request, model: profile.model)
                         let profiles = try HanlinAgentAssistantToolExports.profiles(in: context)
                         let capabilities = AssistantCapabilitySession(chatID: request.conversationID.uuidString,
-                            isTemporaryChat: request.temporary, agentProfile: profile, availableAgentProfiles: profiles)
+                            isTemporaryChat: request.temporary, agentProfile: profile, availableAgentProfiles: profiles,
+                            teamAssignmentSource: command.teamAssignmentSource)
                         let scope = try HanlinComposerCapabilities.scope(.init(chatID: request.conversationID,
                             mcpServerIDs: [], mcpGloballyEnabled: MCPRuntimeProvider.shared.configuration.isEnabled,
                             isTemporaryChat: request.temporary), attachments: capabilities.catalogAttachments,
@@ -3879,15 +3891,15 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                             weatherEnabled: isWeatherEnabled(), canvasEnabled: isCanvasEnabled())
                         let prepared = try await AssistantToolBridge.prepare(scope: scope, legacySources: legacy,
                             legacyExecutor: { [weak self] name, json, toolContext in
-                                guard let self else { return .init(modelText: "The original workflow owner is no longer available.", outcome: .rejectedByAvailability) }
+                                guard let self else { return .init(modelText: "The original operation owner is no longer available.", outcome: .rejectedByAvailability) }
                                 do { _ = try self.requireDataAccess(expected: access) }
                                 catch { return .init(modelText: error.localizedDescription, outcome: .rejectedByAvailability) }
                                 return await self.executeLegacyTool(name: name, argumentsJSON: json,
                                     context: toolContext, continuation: nil)
                             }, agentProfiles: profiles)
                         try await capabilities.prepareExplicitSelections(using: prepared)
-                        guard capabilities.permitsToolAlias(HanlinAgentWorkflowTools.managementName),
-                              let route = prepared.authority.backendRoutes.first(where: { $0.route.alias == HanlinAgentWorkflowTools.managementName })?.route else {
+                        guard capabilities.permitsToolAlias(command.toolAlias),
+                              let route = prepared.authority.backendRoutes.first(where: { $0.route.alias == command.toolAlias })?.route else {
                             throw HanlinHostError.denied
                         }
                         let accepts: @MainActor @Sendable () -> Bool = { [weak self] in
@@ -3951,7 +3963,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                             lifecycleAdmission: admission.lifecycle)
                         let result = try await agentSessionOwner.executeHostOperation(request: request, modelContext: context,
                             toolAdapter: adapter, dataAccess: access, logicalToolID: route.logicalToolID,
-                            arguments: HanlinAgentWorkflowTools.json(command), invocationID: request.uiRunID, profile: profile)
+                            arguments: command.arguments(), invocationID: request.uiRunID, profile: profile)
                         let value = try HanlinJSONValue.decodeCanonicalJSON(Data(result.output.modelText.utf8), limits: .unbounded)
                         try? userOperation.markSucceeded()
                         resultContinuation.resume(returning: value)
@@ -3966,7 +3978,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                 runLifecycle.attachProducerTask(producer, for: request.uiRunID)
             }
         } onCancel: {
-            userOperation.interrupt(reason: "The workflow operation was cancelled.")
+            userOperation.interrupt(reason: cancellationDescription)
         }
     }
 
