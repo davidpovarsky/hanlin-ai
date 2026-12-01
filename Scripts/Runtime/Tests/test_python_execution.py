@@ -139,6 +139,21 @@ class PythonExecutionTests(unittest.TestCase):
         self.assertIn("NATIVE_FIXTURE_FAILURE_AFTER_ACK_UNCERTAIN", result["stderr"])
         self.assertEqual(len(calls), 1)
 
+    def test_apple_language_transport_keeps_actual_response_on_receipt_storage_error(self):
+        calls = []
+        def native(operation, payload):
+            calls.append((operation, payload))
+            return json.dumps({"error": "Native response exists; durable storage failed. Do not replay.",
+                               "errorType": "receiptPersistence", "requiresReconciliation": True,
+                               "nativeResponseJSON": json.dumps({"fixture": "native-transport", "acknowledged": True}),
+                               "commandID": "fixture-call"})
+        result = self.execute("try:\n apple.invoke('fixture.operation')\nexcept RuntimeError as error:\n __hanlin_result__ = {'response':error.native_result, 'reconcile':error.requires_reconciliation, 'command':error.command_id}\n",
+                              apple_native=native)
+        self.assertEqual(result["exitCode"], 0, result)
+        self.assertEqual(result["value"], {"response": {"fixture": "native-transport", "acknowledged": True},
+                                          "reconcile": True, "command": "fixture-call"})
+        self.assertEqual(len(calls), 1)
+
     def test_unattached_python_apple_module_does_not_fabricate_a_result(self):
         result = self.execute("from hanlin import apple\napple.catalog()")
         self.assertEqual(result["exitCode"], 1, result)

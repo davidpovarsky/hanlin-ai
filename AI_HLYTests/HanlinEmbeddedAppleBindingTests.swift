@@ -53,18 +53,55 @@ struct HanlinEmbeddedAppleBindingTests {
                 "import builtins\nsetattr(builtins, '\(key)', apple)\nprint('retained original owner')", workspace: root))
         }
         #expect(first.exitCode == 0)
+        let secondRoot = root.appending(path: "independent-store")
+        let secondLayout = RuntimeFileLayout(root: secondRoot)
+        try secondLayout.prepareIfNeeded()
+        let nextOwner = PythonRuntimeService(fileLayout: secondLayout)
         let second = try await HanlinHostCallContext.$current.withValue(.forAgent(isFreeCode: true)) {
-            try await python.execute(.init(source:
+            try await nextOwner.execute(.init(id: first.executionID, source:
                 """
                 import builtins
+                print(apple.catalog({'family':'system'})[0]['operationID'])
                 try:
                     getattr(builtins, '\(key)').catalog({'family':'system'})
                 finally:
                     delattr(builtins, '\(key)')
-                """, workspace: root))
+                """, workspace: secondRoot))
         }
         #expect(second.exitCode == 1)
-        #expect(second.stderr.contains("original Python host context is no longer available"))
+        #expect(second.stdout.contains("system.information"))
+        #expect(second.stderr.contains("original Python job was cancelled"))
+    }
+
+    @Test func duplicateLivePythonIdentityCannotReplaceAnExistingOwner() throws {
+        let id = UUID()
+        try PythonRuntimeBridge.register(id: id)
+        defer { PythonRuntimeBridge.unregister(id: id) }
+        #expect(throws: RuntimeCoreError.self) { try PythonRuntimeBridge.register(id: id) }
+    }
+
+    @Test func nativeResponseSurvivesFailureToPersistItsCommandReceipt() async throws {
+        let root = FileManager.default.temporaryDirectory.appending(path: "apple-receipt-failure-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: root) }
+        let layout = RuntimeFileLayout(root: root)
+        try layout.prepareIfNeeded()
+        let directory = root.appending(path: "receipt")
+        try FileManager.default.createDirectory(at: directory.appending(path: "apple-stdout.json"),
+                                                withIntermediateDirectories: true)
+        let id = UUID()
+        let dispatcher = RuntimeCommandDispatcher(fileLayout: layout, python: nil, shell: nil)
+        do {
+            _ = try await dispatcher.invokeApple(operation: "apple.invoke",
+                payloadJSON: #"{"operationID":"system.information","parameters":{},"schemaRevision":1}"#,
+                context: .forAgent(isFreeCode: true), directory: directory, executionID: id)
+            Issue.record("A native receipt unexpectedly replaced a directory.")
+        } catch let error as RuntimeNativeReceiptPersistenceError {
+            #expect(error.executionID == id)
+            #expect(error.receiptDirectory == directory.path)
+            #expect((try JSONSerialization.jsonObject(with: Data(error.nativeResponseJSON.utf8))) is [String: Any])
+            #expect(error.localizedDescription.contains("Do not repeat it automatically"))
+            #expect(error.localizedDescription.contains(error.nativeResponseJSON))
+        }
     }
 
     @Test func unattachedJSCAndPythonRejectNativeExecutionWithoutInventingAResult() async throws {

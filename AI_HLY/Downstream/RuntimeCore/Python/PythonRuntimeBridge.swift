@@ -15,7 +15,7 @@ private func HanlinPythonExecute(_ requestJSON: UnsafePointer<CChar>) -> UnsafeM
 private func HanlinPythonFree(_ value: UnsafeMutablePointer<CChar>)
 
 @_silgen_name("HanlinPythonRegisterExecution")
-private func HanlinPythonRegisterExecution(_ executionID: UnsafePointer<CChar>)
+private func HanlinPythonRegisterExecution(_ executionID: UnsafePointer<CChar>) -> Int32
 @_silgen_name("HanlinPythonCancelExecution")
 private func HanlinPythonCancelExecution(_ executionID: UnsafePointer<CChar>)
 @_silgen_name("HanlinPythonUnregisterExecution")
@@ -36,9 +36,16 @@ enum PythonRuntimeBridge {
         entry?.operation.cancelBeforeStarting()
     }
 
-    static func register(id: UUID, apple: HanlinRuntimeAppleBinding? = nil) {
-        id.uuidString.withCString(HanlinPythonRegisterExecution)
-        pending.withLock { $0[id] = Entry(operation: PythonQueuedExecution(), apple: apple) }
+    static func register(id: UUID, apple: HanlinRuntimeAppleBinding? = nil) throws {
+        try pending.withLock { value in
+            guard value[id] == nil else {
+                throw RuntimeCoreError.invalidRequest("This Python execution identity is already registered.")
+            }
+            guard id.uuidString.withCString(HanlinPythonRegisterExecution) == 1 else {
+                throw RuntimeCoreError.invalidRequest("The original Python execution identity could not be registered.")
+            }
+            value[id] = Entry(operation: PythonQueuedExecution(), apple: apple)
+        }
     }
     static func unregister(id: UUID) {
         id.uuidString.withCString(HanlinPythonUnregisterExecution)

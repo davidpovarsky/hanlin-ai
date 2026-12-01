@@ -59,7 +59,13 @@ class _HanlinApple:
             raise RuntimeError("Apple API calls require the original live host execution context.")
         response = json.loads(self._native(operation, json.dumps(payload, ensure_ascii=False, allow_nan=False)))
         if isinstance(response.get("error"), str):
-            raise RuntimeError(response["error"])
+            error = RuntimeError(response["error"])
+            if isinstance(response.get("nativeResponseJSON"), str):
+                error.native_result = json.loads(response["nativeResponseJSON"])
+            error.requires_reconciliation = response.get("requiresReconciliation") is True
+            error.command_id = response.get("commandID")
+            error.receipt_directory = response.get("receiptDirectory")
+            raise error
         return json.loads(response["resultJSON"])
 
     def invoke(self, operation_id, parameters=None, schema_revision=1):

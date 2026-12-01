@@ -1,5 +1,18 @@
 import Foundation
 
+/// The native response remains available even when durable storage fails after
+/// the OS returns. This is a persistence failure, never evidence of no effect.
+struct RuntimeNativeReceiptPersistenceError: LocalizedError, Sendable {
+    let executionID: UUID
+    let nativeResponseJSON: String
+    let receiptDirectory: String
+    let persistenceDescription: String
+    var errorDescription: String? {
+        "The native Apple operation returned a response, but its durable receipt could not be saved. Do not repeat it automatically. " +
+        persistenceDescription + "\nNative response: " + nativeResponseJSON
+    }
+}
+
 struct RuntimeCommandRequest: Decodable, Sendable {
     let id: UUID
     let parentExecutionID: UUID
@@ -91,10 +104,16 @@ struct RuntimeCommandDispatcher: Sendable {
         let stdout = directory.appending(path: "apple-stdout.json")
         let stderr = directory.appending(path: "apple-stderr.log")
         // No cancellation check after an acknowledged native mutation.
-        try Data(output.utf8).write(to: stdout, options: .atomic)
-        try Data().write(to: stderr, options: .atomic)
-        try writeResponse(directory: directory, exitCode: 0,
-            stdout: stdout.path, stderr: stderr.path, executionID: executionID)
+        do {
+            try Data(output.utf8).write(to: stdout, options: .atomic)
+            try Data().write(to: stderr, options: .atomic)
+            try writeResponse(directory: directory, exitCode: 0,
+                stdout: stdout.path, stderr: stderr.path, executionID: executionID)
+        } catch {
+            throw RuntimeNativeReceiptPersistenceError(executionID: executionID,
+                nativeResponseJSON: output, receiptDirectory: directory.path,
+                persistenceDescription: error.localizedDescription)
+        }
         return output
     }
 
@@ -102,11 +121,19 @@ struct RuntimeCommandDispatcher: Sendable {
         let directory = try fileLayout.validatedDescendant(directory, of: fileLayout.root)
         let stdout = directory.appending(path: "adapter-stdout.log")
         let stderr = directory.appending(path: "adapter-stderr.log")
-        try Data().write(to: stdout, options: .atomic)
-        let cancelled = error is CancellationError
-        try Data((cancelled ? "Command cancelled.\n" : error.localizedDescription + "\n").utf8).write(to: stderr, options: .atomic)
-        try writeResponse(directory: directory, exitCode: cancelled ? 130 : 127,
-            stdout: stdout.path, stderr: stderr.path, executionID: nil)
+        let retained = error as? RuntimeNativeReceiptPersistenceError
+        do {
+            try Data((retained?.nativeResponseJSON ?? "").utf8).write(to: stdout, options: .atomic)
+            let cancelled = error is CancellationError
+            try Data((cancelled ? "Command cancelled.\n" : error.localizedDescription + "\n").utf8).write(to: stderr, options: .atomic)
+            try writeResponse(directory: directory, exitCode: cancelled ? 130 : 127,
+                stdout: stdout.path, stderr: stderr.path, executionID: retained?.executionID)
+        } catch {
+            // Preserve the actual native response in the propagated error even
+            // when the filesystem cannot retain a second failure receipt.
+            if let retained { throw retained }
+            throw error
+        }
     }
 
     private func writeResponse(directory: URL, exitCode: Int, stdout: String, stderr: String, executionID: UUID?) throws {

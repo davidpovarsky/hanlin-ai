@@ -26,10 +26,12 @@ static NSBundle *HanlinPythonResources(void) {
 static std::mutex cancellationMutex;
 static std::unordered_map<std::string, std::shared_ptr<std::atomic<bool>>> cancellationFlags;
 
-void HanlinPythonRegisterExecution(const char *executionID) {
-    if (!executionID) return;
+int HanlinPythonRegisterExecution(const char *executionID) {
+    if (!executionID) return 0;
     std::lock_guard<std::mutex> guard(cancellationMutex);
-    cancellationFlags.emplace(executionID, std::make_shared<std::atomic<bool>>(false));
+    try {
+        return cancellationFlags.emplace(executionID, std::make_shared<std::atomic<bool>>(false)).second ? 1 : 0;
+    } catch (const std::bad_alloc &) { return -1; }
 }
 
 void HanlinPythonCancelExecution(const char *executionID) {
@@ -42,7 +44,13 @@ void HanlinPythonCancelExecution(const char *executionID) {
 void HanlinPythonUnregisterExecution(const char *executionID) {
     if (!executionID) return;
     std::lock_guard<std::mutex> guard(cancellationMutex);
-    cancellationFlags.erase(executionID);
+    auto found = cancellationFlags.find(executionID);
+    if (found != cancellationFlags.end()) {
+        // Retained Python callables own this same flag. Seal it before removing
+        // the lookup, even if a later independent job reuses the textual ID.
+        found->second->store(true);
+        cancellationFlags.erase(found);
+    }
 }
 
 static char *CopyUTF8(NSString *value) {

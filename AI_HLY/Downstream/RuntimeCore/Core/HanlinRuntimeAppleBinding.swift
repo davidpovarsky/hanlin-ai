@@ -37,6 +37,13 @@ final class HanlinRuntimeAppleBinding: Sendable {
         do {
             let value = try invoke(operation: operation, payloadJSON: payloadJSON)
             return Self.envelope(["resultJSON": value])
+        } catch let error as RuntimeNativeReceiptPersistenceError {
+            return Self.envelope(["error": error.localizedDescription,
+                                  "errorType": "receiptPersistence",
+                                  "nativeResponseJSON": error.nativeResponseJSON,
+                                  "receiptDirectory": error.receiptDirectory,
+                                  "commandID": error.executionID.uuidString.lowercased(),
+                                  "requiresReconciliation": true])
         } catch {
             return Self.envelope(["error": error.localizedDescription,
                                   "errorType": String(describing: type(of: error)),

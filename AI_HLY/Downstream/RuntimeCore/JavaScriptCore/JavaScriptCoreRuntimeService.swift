@@ -201,7 +201,12 @@ actor JavaScriptCoreRuntimeService {
         validate(payload);
         const response = JSON.parse(__hanlinApple(operation, JSON.stringify(payload)));
         if (typeof response.error === 'string') {
-          const error = new Error(response.error); error.name = response.errorType || 'AppleAPIError'; throw error;
+          const error = new Error(response.error);
+          error.name = response.errorType || 'AppleAPIError';
+          if (typeof response.nativeResponseJSON === 'string') error.nativeResult = JSON.parse(response.nativeResponseJSON);
+          error.requiresReconciliation = response.requiresReconciliation === true;
+          error.commandID = response.commandID; error.receiptDirectory = response.receiptDirectory;
+          throw error;
         }
         return JSON.parse(response.resultJSON);
       }

@@ -281,7 +281,7 @@ actor PythonRuntimeService {
             let apple = HanlinRuntimeAppleBinding(context: HanlinHostCallContext.current,
                 owner: operation, request: request,
                 directory: jobs.directory(id: request.id, kind: .localPython), fileLayout: fileLayout)
-            PythonRuntimeBridge.register(id: request.id, apple: apple)
+            try PythonRuntimeBridge.register(id: request.id, apple: apple)
             activeIDs.insert(request.id)
             snapshotValue.state = .executing
             snapshotValue.activeExecutionCount = activeIDs.count
