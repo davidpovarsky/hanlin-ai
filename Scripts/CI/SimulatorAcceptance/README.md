@@ -56,3 +56,49 @@ Artifact origin/digest checks use the
 Portable checks are `python -m unittest discover -s Scripts/CI/SimulatorAcceptance`
 and the scoped `test_verify_testflight_build.py` suite. Their records are synthetic
 validator/transport fixtures, never application UI execution or release approval.
+
+## Managed production application execution
+
+On the shared Mac, use the existing storage manager for the complete original
+runner. First freeze the exact candidate and complete coverage plan using the
+original gate. Supply a unique evidence directory and the centrally reserved
+build number. For example, after recording the actual measured disk need and
+margin in the queue:
+
+```sh
+BUILD_NUMBER=149202 UI_ACCEPTANCE_EVIDENCE=/absolute/owned/evidence \
+python3 Scripts/CI/SimulatorAcceptance/run_app.py \
+  --managed-storage /Users/m1/.local/bin/mac-storage \
+  --managed-profile xcode27-ios27-production-ui-release \
+  --managed-need-gib "$measured_incremental_gib" \
+  --managed-margin-gib "$measured_margin_gib"
+```
+
+The manager's original plan owns all three cache locations. Do not combine this
+mode with caller-supplied DerivedData, SourcePackages or package-cache paths.
+Every Xcode settings, build and test call uses the original manager's workspace
+lock and measured resource admission. The runner checks the exact plan prefix
+returned by each invocation. The dedicated production profile keeps the original
+Release application separate from regression products compiled with
+`HANLIN_TESTING` or enabled testability.
+
+The production invocation reuses the canonical eight importer compatibility
+settings and verifies effective settings from Xcode. It does not override the
+application's Swift compilation conditions. Source SHA, root manifest, unified
+receipt, Config hash and prepared native/runtime resources are bound before
+execution and compared afterward. Config values and configured credentials are
+not included in the public settings receipt.
+
+Each device/locale cohort records actual Simulator H.264 video after observing
+the recorder's startup confirmation. Video hashes, timestamps and stderr are
+retained alongside case-associated screenshots and xcresults. A recording is
+labelled `CAPTURED_REQUIRES_VISUAL_REVIEW`; capture never establishes a visual
+acceptance pass. Missing or invalid recordings block release.
+
+Original build/test deadlines remain 1,800/900 seconds. Each bounded subprocess
+owns a process group; a timeout terminates that group and retains an explicit
+timeout receipt and raw output. A killed manager may not have recorded its
+normal final lease status. The queue owner must reconcile the actual owned
+processes and lease before another run; a timeout is never a success or an
+automatic permission to retire a cache. This runner does not modify the coverage
+contract, reduce required cases or establish physical-device acceptance.
