@@ -50,6 +50,8 @@ let package = Package(
             .product(name: "HanlinScriptExtensions", package: "HanlinPlatform"),
             .product(name: "HanlinScriptUI", package: "HanlinPlatform"),
             .product(name: "HanlinChatCore", package: "HanlinPlatform"),
+            .product(name: "HanlinChatUI", package: "HanlinPresentationSDK"),
+            .product(name: "HanlinPresentationKit", package: "HanlinPresentationSDK"),
             .product(name: "HanlinLocalization", package: "HanlinPresentationSDK")
         ])
     ],
