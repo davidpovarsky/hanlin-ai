@@ -62,6 +62,12 @@ extension HanlinAppleCapabilityCatalog {
             permissions["contacts"] = ["contacts": HanlinAppleContactsService.authorizationStatus]
         }
         #endif
+        #if canImport(Photos)
+        if appBundle && families.contains("photos") {
+            permissions["photos"] = ["readWrite": HanlinApplePhotosService.authorizationStatus(for: .readWrite),
+                                     "addOnly": HanlinApplePhotosService.authorizationStatus(for: .addOnly)]
+        }
+        #endif
         try Task.checkCancellation()
         let observedAt = Date()
         for index in records.indices {
@@ -99,6 +105,28 @@ extension HanlinAppleCapabilityCatalog {
                 #if canImport(Vision)
                 entry.runtimeAvailability = ["vision.supported_languages", "vision.supported_symbologies"].contains(entry.operationID) ? "available" : "unknown"
                 notes.append("Vision analysis requires a valid authorized image and a supported native request/model. Discovery does not execute an image-analysis model.")
+                #else
+                entry.runtimeAvailability = "unsupported"
+                #endif
+            case "photos":
+                #if canImport(Photos)
+                requirements["NSPhotoLibraryUsageDescription"] = usageDescriptionPresent("NSPhotoLibraryUsageDescription") ? "present" : "missing"
+                requirements["NSPhotoLibraryAddUsageDescription"] = usageDescriptionPresent("NSPhotoLibraryAddUsageDescription") ? "present" : "missing"
+                if entry.operationID == "photos.authorization_status" {
+                    entry.runtimeAvailability = appBundle ? "available" : "unknown"
+                } else if entry.operationID == "photos.request_authorization" {
+                    let host = Bundle.main.bundleURL.pathExtension.lowercased() == "app"
+                    let description = usageDescriptionPresent("NSPhotoLibraryUsageDescription") || usageDescriptionPresent("NSPhotoLibraryAddUsageDescription")
+                    entry.runtimeAvailability = host && description ? "available" : "unavailable"
+                } else if let state = authorization["readWrite"] {
+                    entry.runtimeAvailability = permissionAvailability(state)
+                    if entry.operationID == "photos.create_asset", authorization["addOnly"] == "authorized",
+                       !["authorized", "limited"].contains(state) {
+                        entry.runtimeAvailability = "limited"
+                        notes.append("Only explicit accessLevel:addOnly asset creation is authorized; it cannot read created assets or add them to an existing album.")
+                    }
+                } else { entry.runtimeAvailability = "unknown" }
+                notes.append("Photos readWrite and addOnly authorization are independent. The selected access level determines which usage description is required. Limited library access does not grant all assets or albums.")
                 #else
                 entry.runtimeAvailability = "unsupported"
                 #endif
@@ -178,10 +206,10 @@ extension HanlinAppleCapabilityCatalog {
             default:
                 entry.runtimeAvailability = "unknown"
             }
-            if !appBundle && ["contacts", "calendar", "notifications", "location", "alarms"].contains(entry.family) {
+            if !appBundle && ["contacts", "calendar", "notifications", "location", "alarms", "photos"].contains(entry.family) {
                 notes.append("Permission probes requiring a host application were skipped outside an app/extension bundle.")
             }
-            if entry.mayRequestSystemPermission,
+            if entry.mayRequestSystemPermission, entry.family != "photos",
                entry.usageDescriptions.contains(where: { requirements[$0] == "missing" }),
                appBundle, entry.runtimeAvailability != "unsupported" {
                 entry.runtimeAvailability = "unavailable"

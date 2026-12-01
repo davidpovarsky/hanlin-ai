@@ -112,7 +112,7 @@ public struct HanlinApplePhotosService: Sendable {
 
     /// Synchronous metadata boundary reused by legacy widget providers. Native
     /// fetching and filtering live here once; callers run it off the main actor.
-    public static func queryAssets(_ query: HanlinPhotosQuery) throws -> HanlinPhotosAssetPage {
+    public static func queryAssets(_ query: HanlinPhotosQuery, cancellationCheck: @escaping @Sendable () -> Bool = { Task.isCancelled }) throws -> HanlinPhotosAssetPage {
         try query.validate(); try requireAuthorization(.readWrite)
         try Task.checkCancellation()
         let options = PHFetchOptions()
@@ -133,7 +133,7 @@ public struct HanlinApplePhotosService: Sendable {
         var cancelled = false
         func collect(_ fetch: PHFetchResult<PHAsset>) {
             fetch.enumerateObjects { asset, _, stop in
-                if Task.isCancelled { cancelled = true; stop.pointee = true; return }
+                if Task.isCancelled || cancellationCheck() { cancelled = true; stop.pointee = true; return }
                 let key = Data(asset.localIdentifier.utf8)
                 visibleIDs.insert(key)
                 found[key] = asset
@@ -146,7 +146,7 @@ public struct HanlinApplePhotosService: Sendable {
             if let ids = query.albumIDs, !ids.isEmpty {
                 let albums = PHAssetCollection.fetchAssetCollections(withLocalIdentifiers: ids, options: nil)
                 albums.enumerateObjects { album, _, stop in
-                    if Task.isCancelled { cancelled = true; stop.pointee = true; return }
+                    if Task.isCancelled || cancellationCheck() { cancelled = true; stop.pointee = true; return }
                     visibleAlbums.insert(Data(album.localIdentifier.utf8))
                     collect(PHAsset.fetchAssets(in: album, options: options))
                 }
@@ -156,7 +156,7 @@ public struct HanlinApplePhotosService: Sendable {
         } else {
             collect(PHAsset.fetchAssets(with: options))
         }
-        if cancelled { throw CancellationError() }
+        if cancelled || cancellationCheck() { throw CancellationError() }
         let creationStart = try query.creationStart.map(HanlinPhotosValidation.date)
         let creationEnd = try query.creationEnd.map(HanlinPhotosValidation.date)
         let modificationStart = try query.modificationStart.map(HanlinPhotosValidation.date)
@@ -199,6 +199,7 @@ public struct HanlinApplePhotosService: Sendable {
             return compareIDs(lhs.localIdentifier, rhs.localIdentifier) == .orderedAscending
         }
         try Task.checkCancellation()
+        if cancellationCheck() { throw CancellationError() }
         let offset = query.offset ?? 0
         let page = Array(filtered.dropFirst(offset).prefix(query.limit ?? filtered.count))
         return .init(assets: page.map { assetValue($0, extended: query.includeExtendedMetadata ?? false) },
@@ -351,7 +352,7 @@ public struct HanlinApplePhotosService: Sendable {
     public static func requestAuthorization(for level: HanlinPhotosAccessLevel = .readWrite) async throws -> String {
         throw HanlinApplePhotosError.unsupported("PhotoKit_framework_unavailable")
     }
-    public static func queryAssets(_ query: HanlinPhotosQuery) throws -> HanlinPhotosAssetPage {
+    public static func queryAssets(_ query: HanlinPhotosQuery, cancellationCheck: @escaping @Sendable () -> Bool = { Task.isCancelled }) throws -> HanlinPhotosAssetPage {
         throw HanlinApplePhotosError.unsupported("PhotoKit_framework_unavailable")
     }
     public func execute(_ request: HanlinPhotosOperationRequest, inputs: [HanlinAppleResourceInput] = [],
