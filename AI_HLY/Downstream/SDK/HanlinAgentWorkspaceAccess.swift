@@ -5,6 +5,17 @@ import HanlinHostContracts
 import HanlinPlatformContracts
 import SwiftData
 
+/// Display choices from actual original records. Selecting one does not grant access;
+/// the corresponding sealed handle revalidates the original host, row and lineage.
+public struct HanlinAgentWorkspaceRun: Identifiable, Hashable, Sendable {
+    public let id: UUID
+    public let conversationID: UUID
+    public let profileID: UUID?
+    public let profileName: String?
+    public let rowID: UUID?
+    public let isDelegated: Bool
+}
+
 public struct HanlinAgentArtifactExport: Codable, Hashable, Sendable {
     /// Actual bytes were saved once by the original Host file service.
     public let file: NativeUIFileReference
@@ -255,6 +266,15 @@ extension HanlinAgentWorkspaceAccess {
 }
 
 public extension HanlinApplicationContext {
+    func agentWorkspaceRuns(conversationID: UUID) throws -> [HanlinAgentWorkspaceRun] {
+        let row = try record(conversationID)
+        let namespace = try configuration.namespace(conversationID: conversationID, temporary: false)
+        let store = HanlinAppConversationStore(context: modelContainer.mainContext, conversation: row,
+            namespace: namespace, conversationID: conversationID, temporary: false)
+        guard let root = try store.canonicalHistorySnapshot() else { return [] }
+        return try HanlinAgentWorkspaceAccess.runChoices(root: root, children: store.childRecordSnapshots())
+    }
+
     /// Opens the exact original run's workspace, including an independently recorded
     /// child only when its canonical lineage reaches this conversation's actual root.
     /// Calling this method starts no model, Session, tool, or workflow.
@@ -281,41 +301,128 @@ public extension HanlinApplicationContext {
         let originalStore = HanlinAppConversationStore(context: modelContainer.mainContext, conversation: conversation,
             namespace: namespace, conversationID: conversationID, temporary: false)
         guard let root = try originalStore.canonicalHistorySnapshot() else { throw HanlinHostError.invalidRecord }
+        return try HanlinAgentWorkspaceAccess.originalContext(root: root,
+            children: originalStore.childRecordSnapshots(), runID: runID, temporary: false)
+    }
+}
+
+extension HanlinAgentWorkspaceAccess {
+    private struct OriginalRun {
+        let display: HanlinAgentWorkspaceRun
+        let session: HanlinHostSession
+    }
+
+    /// Resolves only identities already persisted by the original Session. This pure
+    /// projection is shared by the registered SDK context and the original transient owner.
+    static func originalContext(root: HanlinConversationRecord, children: [HanlinConversationRecord],
+                                runID: UUID, temporary: Bool) throws -> HanlinHostCallContext {
+        guard let selected = try originalRuns(root: root, children: children).first(where: { $0.display.id == runID }) else {
+            throw HanlinHostError.invalidRecord
+        }
+        return .forAgent(session: selected.session, profileID: selected.display.profileID, temporary: temporary)
+    }
+
+    static func runChoices(root: HanlinConversationRecord, children: [HanlinConversationRecord]) throws -> [HanlinAgentWorkspaceRun] {
+        try originalRuns(root: root, children: children).map(\.display)
+    }
+
+    private static func originalRuns(root: HanlinConversationRecord,
+                                     children: [HanlinConversationRecord]) throws -> [OriginalRun] {
+        try root.validate()
         let roots = try HanlinAppAgentSessionOwner.historicalBindings(in: root)
-        if let binding = roots.first(where: { $0.canonicalRunID == runID }) {
-            return .forAgent(session: binding.session, profileID: root.agentProfileSnapshots?[runID]?.id, temporary: false)
+        var admitted: [UUID: OriginalRun] = [:]
+        var ordered: [OriginalRun] = []
+        for binding in roots {
+            if let previous = admitted[binding.canonicalRunID] {
+                guard previous.session == binding.session else { throw HanlinHostError.invalidRecord }
+                continue
+            }
+            let profile = root.agentProfileSnapshots?[binding.canonicalRunID]
+            let run = OriginalRun(display: .init(id: binding.canonicalRunID,
+                conversationID: binding.session.conversationID, profileID: profile?.id,
+                profileName: profile?.name, rowID: binding.reference.rowID, isDelegated: false),
+                session: binding.session)
+            admitted[run.display.id] = run; ordered.append(run)
         }
 
-        let children = try originalStore.childRecordSnapshots()
         var identities: [UUID: HanlinHostSession] = [:]
         var records: [UUID: HanlinConversationRecord] = [:]
         for record in children {
+            try record.validate()
+            guard record.namespace == root.namespace else { throw HanlinHostError.invalidRecord }
             for entry in record.entries {
                 guard case .hostResultIdentity(_, let call) = entry.payload else { continue }
                 guard call.session.conversationID == record.conversationID,
                       call.session.context.namespace == record.namespace else { throw HanlinHostError.invalidRecord }
                 if let old = identities[call.runID], old != call.session { throw HanlinHostError.invalidRecord }
                 if let old = records[call.runID], old.conversationID != record.conversationID { throw HanlinHostError.invalidRecord }
+                guard admitted[call.runID] == nil else { throw HanlinHostError.invalidRecord }
                 identities[call.runID] = call.session; records[call.runID] = record
             }
         }
-        guard let selectedSession = identities[runID], let selectedRecord = records[runID] else {
+
+        var childrenByParent: [UUID: [UUID]] = [:]
+        for (runID, record) in records {
+            guard let lineage = record.agentRunLineage?[runID],
+                  lineage.delegationID == record.conversationID,
+                  identities[runID]?.conversationID == record.conversationID else { continue }
+            childrenByParent[lineage.parentRunID, default: []].append(runID)
+        }
+        // Traverse real parents once. Disconnected, cyclic and malformed lineage never
+        // becomes a selectable grant, and this walk has no arbitrary depth/agent cap.
+        var cursor = 0
+        while cursor < ordered.count {
+            let parent = ordered[cursor]; cursor += 1
+            for childID in (childrenByParent[parent.display.id] ?? []).sorted(by: { $0.uuidString < $1.uuidString }) {
+                guard admitted[childID] == nil, let record = records[childID],
+                      let session = identities[childID], let lineage = record.agentRunLineage?[childID],
+                      lineage.parentSessionID == parent.session.id else { continue }
+                let profile = record.agentProfileSnapshots?[childID]
+                let run = OriginalRun(display: .init(id: childID, conversationID: session.conversationID,
+                    profileID: profile?.id, profileName: profile?.name, rowID: nil, isDelegated: true), session: session)
+                admitted[childID] = run; ordered.append(run)
+            }
+        }
+        return ordered
+    }
+}
+
+extension HanlinAppAgentSessionOwner {
+    func agentWorkspaceRuns(conversation: ChatRecords, conversationID: UUID,
+                            modelContext: ModelContext, temporary: Bool) throws -> [HanlinAgentWorkspaceRun] {
+        guard let root = try canonicalPresentationSnapshot(conversation: conversation,
+            conversationID: conversationID, modelContext: modelContext, temporary: temporary) else { return [] }
+        return try HanlinAgentWorkspaceAccess.runChoices(root: root,
+            children: canonicalPresentationChildSnapshots(conversation: conversation,
+                conversationID: conversationID, modelContext: modelContext, temporary: temporary))
+    }
+
+    /// Reads this original owner's retained root/child records, including the private
+    /// transient root. It starts no Session and never persists a temporary conversation.
+    func agentWorkspace(conversation: ChatRecords, conversationID: UUID,
+                        modelContext: ModelContext, temporary: Bool, runID: UUID) throws -> HanlinAgentWorkspaceAccess {
+        let context = try originalWorkspaceContext(conversation: conversation, conversationID: conversationID,
+            modelContext: modelContext, temporary: temporary, runID: runID)
+        return try HanlinAgentWorkspaceAccess(context: context) { [weak self, weak conversation] in
+            guard let self, let conversation else { throw HanlinHostError.staleContext }
+            let current = try self.originalWorkspaceContext(conversation: conversation, conversationID: conversationID,
+                modelContext: modelContext, temporary: temporary, runID: runID)
+            guard current.appSessionID == context.appSessionID,
+                  current.agentWorkspace == context.agentWorkspace else { throw HanlinHostError.staleContext }
+            return current
+        }
+    }
+
+    private func originalWorkspaceContext(conversation: ChatRecords, conversationID: UUID,
+                                         modelContext: ModelContext, temporary: Bool,
+                                         runID: UUID) throws -> HanlinHostCallContext {
+        guard let root = try canonicalPresentationSnapshot(conversation: conversation,
+            conversationID: conversationID, modelContext: modelContext, temporary: temporary) else {
             throw HanlinHostError.invalidRecord
         }
-        var cursor = runID, visited = Set<UUID>()
-        while visited.insert(cursor).inserted {
-            guard let currentRecord = records[cursor], let currentSession = identities[cursor],
-                  let lineage = currentRecord.agentRunLineage?[cursor],
-                  lineage.delegationID == currentRecord.conversationID,
-                  currentSession.conversationID == currentRecord.conversationID else { throw HanlinHostError.invalidRecord }
-            if let parent = roots.first(where: { $0.canonicalRunID == lineage.parentRunID }) {
-                guard parent.session.id == lineage.parentSessionID else { throw HanlinHostError.denied }
-                return .forAgent(session: selectedSession,
-                    profileID: selectedRecord.agentProfileSnapshots?[runID]?.id, temporary: false)
-            }
-            guard identities[lineage.parentRunID]?.id == lineage.parentSessionID else { throw HanlinHostError.denied }
-            cursor = lineage.parentRunID
-        }
-        throw HanlinHostError.invalidRecord
+        let children = try canonicalPresentationChildSnapshots(conversation: conversation,
+            conversationID: conversationID, modelContext: modelContext, temporary: temporary)
+        return try HanlinAgentWorkspaceAccess.originalContext(root: root, children: children,
+            runID: runID, temporary: temporary)
     }
 }

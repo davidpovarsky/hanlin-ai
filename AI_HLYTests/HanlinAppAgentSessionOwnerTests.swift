@@ -2441,6 +2441,19 @@ private struct OwnerControlledTextModel: LanguageModelV3 {
             conversationID: id, modelContext: context, temporary: true)
         let snapshot = try #require(retainedSnapshot)
         #expect(snapshot.conversationID == id && !snapshot.entries.isEmpty)
+        let actualBinding = try #require(owner.bindings.first)
+        let choices = try owner.agentWorkspaceRuns(conversation: row, conversationID: id,
+            modelContext: context, temporary: true)
+        #expect(choices.map(\.id) == [actualBinding.canonicalRunID])
+        #expect(choices.first?.conversationID == id && choices.first?.isDelegated == false)
+        let workspace = try owner.agentWorkspace(conversation: row, conversationID: id,
+            modelContext: context, temporary: true, runID: actualBinding.canonicalRunID)
+        let workspaceStore = ToolResultStore(workspace: workspace.identity)
+        defer { try? FileManager.default.removeItem(at: workspaceStore.directory) }
+        let artifact = try workspace.create(Data("original transient artifact".utf8),
+            title: "Temporary artifact", mimeType: "text/plain")
+        #expect(workspace.identity.isTemporary)
+        #expect(try await workspace.read(reference: artifact.referenceID).data == Data("original transient artifact".utf8))
         let foreignRow = ChatRecords(name: "Different original transient owner", type: "chat")
         #expect(throws: HanlinHostError.staleContext) {
             _ = try owner.canonicalPresentationSnapshot(conversation: foreignRow,
@@ -2451,6 +2464,8 @@ private struct OwnerControlledTextModel: LanguageModelV3 {
         #expect(replacement.text == "Temporary history cleared")
         #expect(row.agentSDKRecordData == nil && row.modelContext == nil)
         #expect(owner.session == nil && owner.bindings.isEmpty)
+        do { _ = try workspace.artifacts(); Issue.record("Cleared transient history retained workspace authority") }
+        catch {}
         let previousReplays = recorder.replayed.count
         try await owner.restoreHistory(conversation: row, conversationID: id, sceneID: scene,
             temporary: true, modelContext: context)
