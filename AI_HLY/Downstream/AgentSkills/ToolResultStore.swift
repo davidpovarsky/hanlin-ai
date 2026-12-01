@@ -271,13 +271,47 @@ public final class ToolResultStore: @unchecked Sendable {
                               retention: HanlinAgentArtifactDescriptor.Retention = .durable,
                               dependencies: [HanlinAgentArtifactDescriptor.VersionReference] = [],
                               provenance: HanlinAgentArtifactDescriptor.Provenance = .init()) throws -> HanlinAgentArtifactDescriptor {
+        try commitArtifact(data, digest: Self.hash(data), title: title, mimeType: mimeType,
+            artifactID: artifactID, expectedLatestVersion: expectedLatestVersion, retention: retention,
+            dependencies: dependencies, provenance: provenance)
+    }
+
+    #if compiler(>=6.2)
+    @concurrent
+    #endif
+    func storeArtifact(_ data: Data, title: String, mimeType: String,
+                       artifactID: UUID? = nil, expectedLatestVersion: UInt64? = nil,
+                       retention: HanlinAgentArtifactDescriptor.Retention = .durable,
+                       dependencies: [HanlinAgentArtifactDescriptor.VersionReference] = [],
+                       provenance: HanlinAgentArtifactDescriptor.Provenance = .init(),
+                       validateAuthority: @escaping @Sendable () async throws -> Void) async throws -> HanlinAgentArtifactDescriptor {
+        var hasher = SHA256()
+        var position = data.startIndex
+        while position < data.endIndex {
+            try Task.checkCancellation()
+            let end = data.index(position, offsetBy: min(65_536, data.distance(from: position, to: data.endIndex)))
+            hasher.update(data: data[position..<end]); position = end
+        }
+        let digest = hasher.finalize().map { String(format: "%02x", $0) }.joined()
+        try await validateAuthority()
+        try Task.checkCancellation()
+        return try commitArtifact(data, digest: digest, title: title, mimeType: mimeType,
+            artifactID: artifactID, expectedLatestVersion: expectedLatestVersion, retention: retention,
+            dependencies: dependencies, provenance: provenance)
+    }
+
+    private func commitArtifact(_ data: Data, digest: String, title: String, mimeType: String,
+                                artifactID: UUID?, expectedLatestVersion: UInt64?,
+                                retention: HanlinAgentArtifactDescriptor.Retention,
+                                dependencies: [HanlinAgentArtifactDescriptor.VersionReference],
+                                provenance: HanlinAgentArtifactDescriptor.Provenance) throws -> HanlinAgentArtifactDescriptor {
         try withIndex {
             guard let owner = workspaceIdentity else { throw HanlinHostError.invalidContext }
             let (id, version) = try nextVersion(id: artifactID, expectedLatestVersion: expectedLatestVersion)
             try requireDependencies(dependencies)
             let reference = Self.newReference(), now = Date()
             let artifact = HanlinAgentArtifactDescriptor(id: id, version: version, referenceID: reference,
-                owner: owner, title: title, mimeType: mimeType, byteCount: data.count, sha256: Self.hash(data),
+                owner: owner, title: title, mimeType: mimeType, byteCount: data.count, sha256: digest,
                 createdAt: now, updatedAt: now, source: .toolResult(reference), provenance: provenance,
                 dependencies: dependencies, retention: retention)
             try artifact.validate()
@@ -289,15 +323,20 @@ public final class ToolResultStore: @unchecked Sendable {
 
     /// Verify the actual retained file through the original Host service, then register
     /// only its locator. No duplicate payload is created in this index.
+    #if compiler(>=6.2)
+    @concurrent
+    #endif
     public func registerRetainedFile(_ file: NativeUIFileReference, context: HanlinHostCallContext,
                                      title: String? = nil, artifactID: UUID? = nil,
                                      expectedLatestVersion: UInt64? = nil,
                                      retention: HanlinAgentArtifactDescriptor.Retention = .durable,
                                      dependencies: [HanlinAgentArtifactDescriptor.VersionReference] = [],
-                                     provenance: HanlinAgentArtifactDescriptor.Provenance = .init()) async throws -> HanlinAgentArtifactDescriptor {
+                                     provenance: HanlinAgentArtifactDescriptor.Provenance = .init(),
+                                     validateAuthority: @escaping @Sendable () async throws -> Void = {}) async throws -> HanlinAgentArtifactDescriptor {
         let url = try await retainedFileURL(file, context: context)
         let fingerprint = try Self.fingerprint(url)
         guard fingerprint.bytes == file.byteCount, fingerprint.sha256 == file.sha256 else { throw HanlinHostError.resultMismatch }
+        try await validateAuthority()
         try Task.checkCancellation()
         return try withIndex {
             guard let owner = workspaceIdentity else { throw HanlinHostError.invalidContext }
@@ -420,6 +459,9 @@ public final class ToolResultStore: @unchecked Sendable {
         }
     }
 
+    #if compiler(>=6.2)
+    @concurrent
+    #endif
     public func readArtifact(reference: String, offset: Int = 0, limit: Int = 65_536,
                              context: HanlinHostCallContext) async throws -> HanlinAgentArtifactDataSlice {
         guard offset >= 0, limit > 0 else { throw HanlinHostError.invalidArguments }
@@ -436,6 +478,9 @@ public final class ToolResultStore: @unchecked Sendable {
 
     /// Pull-driven streaming holds one original file handle and reads only when the
     /// consumer asks for the next chunk. There is no accumulating producer queue.
+    #if compiler(>=6.2)
+    @concurrent
+    #endif
     public func streamArtifact(reference: String, chunkSize: Int = 65_536,
                                context: HanlinHostCallContext,
                                validateAuthority: @escaping @Sendable () async throws -> Void = {}) async throws -> AsyncThrowingStream<Data, Error> {
@@ -445,7 +490,7 @@ public final class ToolResultStore: @unchecked Sendable {
         return AsyncThrowingStream(unfolding: {
             try await validateAuthority()
             try Task.checkCancellation()
-            let bytes = try reader.next()
+            let bytes = try await reader.next()
             try await validateAuthority()
             return bytes
         })
@@ -503,6 +548,7 @@ public final class ToolResultStore: @unchecked Sendable {
         try handle.seek(toOffset: 0)
         var hasher = SHA256(), count = 0
         while let bytes = try handle.read(upToCount: 65_536), !bytes.isEmpty {
+            try Task.checkCancellation()
             let sum = count.addingReportingOverflow(bytes.count)
             guard !sum.overflow else { throw HanlinHostError.storageLimitExceeded }
             count = sum.partialValue; hasher.update(data: bytes)
@@ -525,7 +571,11 @@ public final class ToolResultStore: @unchecked Sendable {
             self.handle = handle; remaining = byteCount; self.chunkSize = chunkSize
         }
         deinit { try? handle.close() }
-        func next() throws -> Data? {
+        #if compiler(>=6.2)
+        @concurrent
+        #endif
+        func next() async throws -> Data? { try readNext() }
+        private func readNext() throws -> Data? {
             lock.lock(); defer { lock.unlock() }
             guard remaining > 0 else { return nil }
             guard let data = try handle.read(upToCount: min(chunkSize, remaining)), !data.isEmpty else {

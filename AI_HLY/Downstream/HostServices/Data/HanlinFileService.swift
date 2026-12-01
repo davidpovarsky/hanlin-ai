@@ -1,11 +1,161 @@
 import Foundation
+import CryptoKit
+import Darwin
 import HanlinPlatformContracts
 import HanlinMiniAppCore
+
+struct HanlinFilePublicationReceipt: Sendable {
+    let byteCount: Int
+    let sha256: String
+    /// Directory fsync succeeded after atomic publication. False still means published.
+    let publicationDurable: Bool
+}
 
 /// Additional file service utilities for Mini App engines.
 /// The primary file operations are on `HanlinHostServicesBroker`; this
 /// provides path validation and physical URL resolution helpers.
 enum HanlinFileService {
+
+
+    // MARK: - Streamed atomic publication
+
+    /// Writes bounded chunks to a private staging file in the original authorized
+    /// directory. The destination is published atomically and is never overwritten.
+    /// A returned receipt means publication happened; later cancellation/directory-sync
+    /// failures cannot turn that acknowledgment into a request to repeat the operation.
+    #if compiler(>=6.2)
+    @concurrent
+    #endif
+    nonisolated static func writeStream(
+        _ chunks: AsyncThrowingStream<Data, Error>,
+        virtualPath: String,
+        area: HanlinMiniAppDataArea,
+        context: HanlinHostCallContext,
+        expectedByteCount: Int? = nil,
+        expectedSHA256: String? = nil,
+        validateAuthority: @escaping @Sendable () async throws -> Void = {}
+    ) async throws -> HanlinFilePublicationReceipt {
+        guard expectedByteCount.map({ $0 >= 0 }) ?? true,
+              expectedSHA256.map({ $0.count == 64 && $0.allSatisfy { "0123456789abcdef".contains($0) } }) ?? true else {
+            throw HanlinHostServiceError.invalidRequest("Invalid expected file fingerprint.")
+        }
+        try await HanlinHostServicesBroker.shared.requireCapability("files", context: context)
+        try await validateAuthority()
+        try Task.checkCancellation()
+        let url = try await physicalURL(for: virtualPath, area: area, scope: context.storageScope, context: context)
+        let scopedAgent: Bool
+        if case .agent = context.storageScope { scopedAgent = context.agentWorkspace != nil }
+        else { scopedAgent = false }
+        let directory = try openPublicationDirectory(fileURL: url, virtualPath: virtualPath,
+            create: true, strictBase: scopedAgent)
+        defer { _ = Darwin.close(directory) }
+        let temporaryName = ".hanlin-write-" + UUID().uuidString.lowercased()
+        let descriptor = temporaryName.withCString {
+            Darwin.openat(directory, $0, O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW | O_CLOEXEC, mode_t(0o600))
+        }
+        guard descriptor >= 0 else { throw posixError() }
+        let file = FileHandle(fileDescriptor: descriptor, closeOnDealloc: true)
+        defer {
+            try? file.close()
+            _ = temporaryName.withCString { Darwin.unlinkat(directory, $0, 0) }
+        }
+        var hasher = SHA256(), byteCount = 0
+        for try await chunk in chunks {
+            try Task.checkCancellation()
+            try await validateAuthority()
+            guard !chunk.isEmpty else { continue }
+            let total = byteCount.addingReportingOverflow(chunk.count)
+            guard !total.overflow, expectedByteCount.map({ total.partialValue <= $0 }) ?? true else {
+                throw HanlinHostServiceError.invalidRequest("The stream exceeds the declared source length.")
+            }
+            try file.write(contentsOf: chunk)
+            hasher.update(data: chunk); byteCount = total.partialValue
+        }
+        try Task.checkCancellation()
+        let sha256 = hasher.finalize().map { String(format: "%02x", $0) }.joined()
+        guard expectedByteCount.map({ byteCount == $0 }) ?? true,
+              expectedSHA256.map({ sha256 == $0 }) ?? true else {
+            throw HanlinHostServiceError.invalidRequest("The stream does not match the original source fingerprint.")
+        }
+        try file.synchronize()
+        // Resolve again under the original policy, then compare the open directory to
+        // a fresh no-symlink traversal. A replaced owner/path cannot choose a new target.
+        let currentURL = try await physicalURL(for: virtualPath, area: area, scope: context.storageScope, context: context)
+        guard currentURL == url else { throw HanlinHostServiceError.pathOutOfScope(virtualPath) }
+        try await validateAuthority()
+        try Task.checkCancellation()
+        let currentDirectory = try openPublicationDirectory(fileURL: currentURL, virtualPath: virtualPath,
+            create: false, strictBase: scopedAgent)
+        defer { _ = Darwin.close(currentDirectory) }
+        try requireSameFile(directory, currentDirectory, path: virtualPath)
+        var staged = stat(), named = stat()
+        guard Darwin.fstat(descriptor, &staged) == 0,
+              temporaryName.withCString({ Darwin.fstatat(directory, $0, &named, AT_SYMLINK_NOFOLLOW) }) == 0,
+              staged.st_dev == named.st_dev, staged.st_ino == named.st_ino,
+              (named.st_mode & S_IFMT) == S_IFREG else {
+            throw HanlinHostServiceError.pathOutOfScope(virtualPath)
+        }
+        try Task.checkCancellation()
+        let leaf = url.lastPathComponent
+        let published = temporaryName.withCString { source in
+            leaf.withCString { target in Darwin.linkat(directory, source, directory, target, 0) }
+        }
+        guard published == 0 else { throw posixError() }
+        // Atomic link publication is the effect boundary. Do not throw below it.
+        _ = temporaryName.withCString { Darwin.unlinkat(directory, $0, 0) }
+        let durable = Darwin.fsync(directory) == 0
+        return .init(byteCount: byteCount, sha256: sha256, publicationDurable: durable)
+    }
+
+    /// Opens the already-authorized base, then each relative directory by descriptor.
+    /// Only the original base may resolve normal OS aliases; virtual components never
+    /// follow symlinks, including dangling links and paths replaced during a write.
+    nonisolated private static func openPublicationDirectory(fileURL: URL, virtualPath: String,
+                                                              create: Bool, strictBase: Bool) throws -> Int32 {
+        let parts = virtualPath.split(separator: "/", omittingEmptySubsequences: true).map(String.init)
+        guard !parts.isEmpty else { throw HanlinHostServiceError.pathOutOfScope(virtualPath) }
+        var base = fileURL
+        for _ in parts { base.deleteLastPathComponent() }
+        // Scoped agent bases already have a canonical OS root from physicalURL.
+        // Walk every ancestor without following links so a namespace swap cannot
+        // be hidden by resolvingSymlinksInPath. Legacy bases retain their OS aliases.
+        let canonicalBase = strictBase ? base.standardizedFileURL : base.standardizedFileURL.resolvingSymlinksInPath()
+        var descriptor = Darwin.open("/", O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC)
+        guard descriptor >= 0 else { throw posixError() }
+        do {
+            for part in canonicalBase.pathComponents.dropFirst() {
+                let child = part.withCString { Darwin.openat(descriptor, $0, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC) }
+                guard child >= 0 else { throw posixError() }
+                _ = Darwin.close(descriptor); descriptor = child
+            }
+            for part in parts.dropLast() {
+                if create {
+                    let result = part.withCString { Darwin.mkdirat(descriptor, $0, mode_t(0o700)) }
+                    guard result == 0 || errno == EEXIST else { throw posixError() }
+                }
+                let child = part.withCString { Darwin.openat(descriptor, $0, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC) }
+                guard child >= 0 else { throw posixError() }
+                _ = Darwin.close(descriptor); descriptor = child
+            }
+            return descriptor
+        } catch {
+            _ = Darwin.close(descriptor)
+            throw error
+        }
+    }
+
+    nonisolated private static func requireSameFile(_ first: Int32, _ second: Int32, path: String) throws {
+        var a = stat(), b = stat()
+        guard Darwin.fstat(first, &a) == 0, Darwin.fstat(second, &b) == 0,
+              a.st_dev == b.st_dev, a.st_ino == b.st_ino,
+              (a.st_mode & S_IFMT) == S_IFDIR, (b.st_mode & S_IFMT) == S_IFDIR else {
+            throw HanlinHostServiceError.pathOutOfScope(path)
+        }
+    }
+
+    nonisolated private static func posixError() -> NSError {
+        NSError(domain: NSPOSIXErrorDomain, code: Int(errno))
+    }
 
     // MARK: - Path Validation
 

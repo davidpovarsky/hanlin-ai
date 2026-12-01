@@ -9,14 +9,17 @@ import HanlinPlatformContracts
 @MainActor
 private final class ArtifactAuthorityFixture {
     var active = true
-    var remainingResolutions: Int?
+    var revokeWhenPublishedUnder: URL?
+    var publishedLeaf: String?
     var context: HanlinHostCallContext
     init(_ context: HanlinHostCallContext) { self.context = context }
     func resolve() throws -> HanlinHostCallContext {
         guard active else { throw HanlinHostError.staleContext }
-        if let remaining = remainingResolutions {
-            guard remaining > 0 else { throw HanlinHostError.staleContext }
-            remainingResolutions = remaining - 1
+        if let root = revokeWhenPublishedUnder, let leaf = publishedLeaf,
+           let enumerator = FileManager.default.enumerator(at: root, includingPropertiesForKeys: nil) {
+            for case let url as URL in enumerator where url.lastPathComponent == leaf {
+                if FileManager.default.fileExists(atPath: url.path) { throw HanlinHostError.staleContext }
+            }
         }
         return context
     }
@@ -39,7 +42,7 @@ struct HanlinAgentWorkspaceAccessTests {
         let authority = ArtifactAuthorityFixture(context)
         let access = try HanlinAgentWorkspaceAccess(context: context, store: store) { try authority.resolve() }
         let source = Data("exact original workspace bytes".utf8)
-        let artifact = try access.create(source, title: "Original", mimeType: "text/plain")
+        let artifact = try await access.create(source, title: "Original", mimeType: "text/plain")
         let stream = try await access.stream(reference: artifact.referenceID, chunkSize: 5)
         var iterator = stream.makeAsyncIterator()
         let first = try await iterator.next()
@@ -61,7 +64,7 @@ struct HanlinAgentWorkspaceAccessTests {
         defer { try? FileManager.default.removeItem(at: store.directory) }
         let access = try HanlinAgentWorkspaceAccess(context: context, store: store) { context }
         let data = Data("column,value\nשלום,42\n".utf8)
-        let original = try access.create(data, title: "Table", mimeType: "text/csv")
+        let original = try await access.create(data, title: "Table", mimeType: "text/csv")
         let receipt = try await access.export(reference: original.referenceID, fileName: "table.csv")
         let url = try await HanlinFileService.physicalURL(for: receipt.file.virtualPath,
             area: .documents, scope: .agent, context: context)
@@ -81,7 +84,7 @@ struct HanlinAgentWorkspaceAccessTests {
         defer { try? FileManager.default.removeItem(at: store.directory) }
         let authority = ArtifactAuthorityFixture(context)
         let access = try HanlinAgentWorkspaceAccess(context: context, store: store) { try authority.resolve() }
-        let original = try access.create(Data("actual export bytes".utf8), title: "Original", mimeType: "text/plain")
+        let original = try await access.create(Data("actual export bytes".utf8), title: "Original", mimeType: "text/plain")
         do {
             _ = try await access.invokeWorkspace(payloadJSON: #"{"operation":"cleanup","owner":"foreign"}"#)
             Issue.record("Wire command accepted caller-invented authority")
@@ -90,9 +93,11 @@ struct HanlinAgentWorkspaceAccessTests {
         var command = HanlinAgentWorkspaceCommand(operation: .export)
         command.reference = original.referenceID; command.fileName = "actual.txt"
         let payload = String(decoding: try JSONEncoder().encode(command), as: UTF8.self)
-        // execute admission, artifact, read admission+completion and pre-write pass;
-        // the actual Host write completes before the next authority check is revoked.
-        authority.remainingResolutions = 5
+        // Revoke only after the real destination exists, independent of how many
+        // staging/chunk/authority checks the original writer performs.
+        authority.revokeWhenPublishedUnder = try await HanlinFileService.physicalURL(for: "AgentArtifacts",
+            area: .documents, scope: .agent, context: context)
+        authority.publishedLeaf = "actual.txt"
         let responseJSON = try await access.invokeWorkspace(payloadJSON: payload)
         let decoder = JSONDecoder(); decoder.dateDecodingStrategy = .iso8601
         let receipt = try decoder.decode(HanlinAgentWorkspaceResponse.self, from: Data(responseJSON.utf8))

@@ -1,5 +1,4 @@
 import Foundation
-import CryptoKit
 import HanlinAgentActivityCore
 import HanlinHostContracts
 import HanlinPlatformContracts
@@ -22,6 +21,9 @@ public struct HanlinAgentArtifactExport: Codable, Hashable, Sendable {
     public let artifact: HanlinAgentArtifactDescriptor?
     /// A metadata-only failure is not permission to repeat the completed export.
     public let registrationError: String?
+    /// True when directory fsync succeeded after publication; false is still a
+    /// completed publication. Nil preserves decoding of older export receipts.
+    public let publicationDurable: Bool?
 }
 
 /// An issued view of the original store, not another workspace engine or registry.
@@ -51,6 +53,13 @@ public final class HanlinAgentWorkspaceAccess: Sendable {
         return context
     }
 
+    private var validateAuthority: @Sendable () async throws -> Void {
+        { [weak self] in
+            guard let self else { throw HanlinHostError.staleContext }
+            _ = try await self.requireContext()
+        }
+    }
+
     public func artifacts(includeAllVersions: Bool = true, includeRemoved: Bool = false) throws -> [HanlinAgentArtifactDescriptor] {
         _ = try requireContext()
         return try store.artifacts(includeAllVersions: includeAllVersions, includeRemoved: includeRemoved)
@@ -68,10 +77,7 @@ public final class HanlinAgentWorkspaceAccess: Sendable {
     public func stream(reference: String, chunkSize: Int = 65_536) async throws -> AsyncThrowingStream<Data, Error> {
         let context = try requireContext()
         return try await store.streamArtifact(reference: reference, chunkSize: chunkSize, context: context,
-            validateAuthority: { [weak self] in
-                guard let self else { throw HanlinHostError.staleContext }
-                _ = try await self.requireContext()
-            })
+            validateAuthority: validateAuthority)
     }
 
     /// UI preview uses the original retained-file resolver with this handle's issued
@@ -86,11 +92,11 @@ public final class HanlinAgentWorkspaceAccess: Sendable {
     public func create(_ data: Data, title: String, mimeType: String, artifactID: UUID? = nil,
                        expectedLatestVersion: UInt64? = nil,
                        retention: HanlinAgentArtifactDescriptor.Retention = .durable,
-                       dependencies: [HanlinAgentArtifactDescriptor.VersionReference] = []) throws -> HanlinAgentArtifactDescriptor {
+                       dependencies: [HanlinAgentArtifactDescriptor.VersionReference] = []) async throws -> HanlinAgentArtifactDescriptor {
         _ = try requireContext()
-        return try store.storeArtifact(data, title: title, mimeType: mimeType, artifactID: artifactID,
+        return try await store.storeArtifact(data, title: title, mimeType: mimeType, artifactID: artifactID,
             expectedLatestVersion: expectedLatestVersion, retention: retention,
-            dependencies: dependencies, provenance: provenance)
+            dependencies: dependencies, provenance: provenance, validateAuthority: validateAuthority)
     }
 
     public func register(_ file: NativeUIFileReference, title: String? = nil, artifactID: UUID? = nil,
@@ -100,7 +106,7 @@ public final class HanlinAgentWorkspaceAccess: Sendable {
         let context = try requireContext()
         let value = try await store.registerRetainedFile(file, context: context, title: title,
             artifactID: artifactID, expectedLatestVersion: expectedLatestVersion, retention: retention,
-            dependencies: dependencies, provenance: provenance)
+            dependencies: dependencies, provenance: provenance, validateAuthority: validateAuthority)
         // The index has acknowledged a committed mutation. Retiring authority now
         // prevents future access; it must not discard this receipt or suggest replay.
         return value
@@ -126,20 +132,22 @@ public final class HanlinAgentWorkspaceAccess: Sendable {
         guard !fileName.isEmpty, fileName != ".", fileName != "..", !fileName.contains("/"),
               !fileName.contains("\\"), !fileName.contains("\0") else { throw HanlinHostError.invalidArguments }
         guard let artifact = try artifact(reference: reference) else { throw HanlinHostError.invalidRecord }
-        let data = try await read(reference: reference, limit: Int.max).data
+        let chunks = try await stream(reference: reference)
         let context = try requireContext()
         let path = "AgentArtifacts/" + UUID().uuidString.lowercased() + "/" + fileName
-        try await HanlinHostServicesBroker.shared.writeFile(virtualPath: path, area: .documents, data: data, context: context)
+        let publication = try await HanlinFileService.writeStream(chunks, virtualPath: path,
+            area: .documents, context: context, expectedByteCount: artifact.byteCount,
+            expectedSHA256: artifact.sha256, validateAuthority: validateAuthority)
         let file = NativeUIFileReference(virtualPath: path, fileName: fileName, mimeType: artifact.mimeType,
-            byteCount: data.count, sha256: SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined(),
-            agentWorkspace: context.agentWorkspace)
+            byteCount: publication.byteCount, sha256: publication.sha256, agentWorkspace: context.agentWorkspace)
         do {
             _ = try requireContext()
             let registered = try await store.registerRetainedFile(file, context: context,
-                dependencies: [artifact.versionReference], provenance: provenance)
-            return .init(file: file, artifact: registered, registrationError: nil)
+                dependencies: [artifact.versionReference], provenance: provenance, validateAuthority: validateAuthority)
+            return .init(file: file, artifact: registered, registrationError: nil, publicationDurable: publication.publicationDurable)
         } catch {
-            return .init(file: file, artifact: nil, registrationError: AgentDiagnosticsRedactor.sanitize(error.localizedDescription))
+            return .init(file: file, artifact: nil, registrationError: AgentDiagnosticsRedactor.sanitize(error.localizedDescription),
+                publicationDurable: publication.publicationDurable)
         }
     }
 }
@@ -205,7 +213,7 @@ extension HanlinAgentWorkspaceAccess {
             if let text = command.text { bytes = Data(text.utf8) }
             else if let encoded = command.dataBase64, let decoded = Data(base64Encoded: encoded) { bytes = decoded }
             else { throw HanlinHostError.invalidArguments }
-            let artifact = try self.create(bytes, title: title,
+            let artifact = try await self.create(bytes, title: title,
                 mimeType: command.mimeType ?? (command.text != nil ? "text/plain" : "application/octet-stream"),
                 artifactID: command.artifactID, expectedLatestVersion: command.expectedLatestVersion,
                 retention: command.retention ?? .durable, dependencies: command.dependencies ?? [])

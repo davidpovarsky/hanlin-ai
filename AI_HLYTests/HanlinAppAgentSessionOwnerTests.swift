@@ -2450,7 +2450,7 @@ private struct OwnerControlledTextModel: LanguageModelV3 {
             modelContext: context, temporary: true, runID: actualBinding.canonicalRunID)
         let workspaceStore = ToolResultStore(workspace: workspace.identity)
         defer { try? FileManager.default.removeItem(at: workspaceStore.directory) }
-        let artifact = try workspace.create(Data("original transient artifact".utf8),
+        let artifact = try await workspace.create(Data("original transient artifact".utf8),
             title: "Temporary artifact", mimeType: "text/plain")
         #expect(workspace.identity.isTemporary)
         #expect(try await workspace.read(reference: artifact.referenceID).data == Data("original transient artifact".utf8))
