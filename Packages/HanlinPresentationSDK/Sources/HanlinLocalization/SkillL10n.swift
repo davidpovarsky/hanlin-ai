@@ -92,6 +92,32 @@ public enum SkillL10n {
         "Installing or enabling a skill does not verify that its actions can run.": "התקנה או הפעלה אינן מאמתות שניתן להריץ את פעולות ה־Skill."
     ]
 
+    // Only the original editor's labels and validation messages use the canonical
+    // resource table. Existing Chinese overrides and other Skill lookups stay intact.
+    private static let editorCatalogKeys: Set<String> = [
+        "Identifier",
+        "Title",
+        "Description",
+        "Instructions",
+        "Preferred Canonical Tools",
+        "Cancel",
+        "Save",
+        "Create Skill",
+        "Edit Skill",
+        "Customize (Override)",
+        "Trigger Hints (comma-separated)",
+        "Keywords (comma-separated)",
+        "Tool Aliases (comma-separated)",
+        "No canonical tools registered.",
+        "Identifier is required.",
+        "Invalid Skill ID: use lowercase letters, numbers, hyphens, and underscores.",
+        "Skill '%@' already exists. Edit or override it instead.",
+        "Title is required.",
+        "Unknown canonical tool(s): %@. Please select or enter valid canonical tools.",
+        "Invalid Skill ID '%@'. Use lowercase alphanumeric, dashes or underscores.",
+        "Title cannot be empty."
+    ]
+
     public static func string(_ key: String) -> String {
         if (Locale.preferredLanguages.first ?? "").hasPrefix("he"), let he = heTranslations[key] {
             return he
@@ -100,7 +126,8 @@ public enum SkillL10n {
         if isZh, let zh = zhTranslations[key] {
             return zh
         }
-        return NSLocalizedString(key, tableName: "SkillLocalizable", bundle: HanlinLocalization.bundle, value: key, comment: "")
+        let tableName = editorCatalogKeys.contains(key) ? "Localizable" : "SkillLocalizable"
+        return NSLocalizedString(key, tableName: tableName, bundle: HanlinLocalization.bundle, value: key, comment: "")
     }
 
     public static func format(_ key: String, _ arguments: CVarArg...) -> String {

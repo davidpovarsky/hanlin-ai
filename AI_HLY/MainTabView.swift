@@ -57,6 +57,11 @@ struct MainTabView: View {
                 // Measure the scene independently of the keyboard; only this
                 // background probe extends underneath it. Chat keeps its avoidance.
                 .ignoresSafeArea(.all)
+            #if targetEnvironment(simulator)
+            if HanlinDynamicTypeAcceptanceProbe.isEnabled {
+                HanlinDynamicTypeAcceptanceProbe()
+            }
+            #endif
         }
         .fullScreenCover(item: $modal) { destination in
             switch destination {
