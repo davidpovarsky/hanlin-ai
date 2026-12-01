@@ -266,17 +266,21 @@ struct HanlinAppleVisionTests {
         #expect(abs(bounds.y - fullBounds.y) <= yTolerance)
         #expect(abs(bounds.width - fullBounds.width) <= 2 * xTolerance)
         #expect(abs(bounds.height - fullBounds.height) <= 2 * yTolerance)
-        // Direct native parity catches a second flip, ROI offset or rescale.
-        #expect(abs(bounds.x - nativeQR.boundingBox.minX) < 0.000001)
-        #expect(abs(bounds.y - (1 - nativeQR.boundingBox.maxY)) < 0.000001)
-        #expect(abs(bounds.width - nativeQR.boundingBox.width) < 0.000001)
-        #expect(abs(bounds.height - nativeQR.boundingBox.height) < 0.000001)
+        // Vision's independent conversion projects the request-local geometry
+        // into a unit-sized oriented image. The source-placement checks above
+        // verify the same contract against known pixels.
+        let nativeBounds = VNImageRectForNormalizedRectUsingRegionOfInterest(nativeQR.boundingBox, 1, 1, native.regionOfInterest)
+        #expect(abs(bounds.x - nativeBounds.minX) < 0.000001)
+        #expect(abs(bounds.y - (1 - nativeBounds.maxY)) < 0.000001)
+        #expect(abs(bounds.width - nativeBounds.width) < 0.000001)
+        #expect(abs(bounds.height - nativeBounds.height) < 0.000001)
         let nativeCorners = ["topLeft": nativeQR.topLeft, "topRight": nativeQR.topRight,
                              "bottomLeft": nativeQR.bottomLeft, "bottomRight": nativeQR.bottomRight]
         for (key, value) in nativeCorners {
             let point = try #require(row.corners?[key])
-            #expect(abs(point.x - value.x) < 0.000001)
-            #expect(abs(point.y - (1 - value.y)) < 0.000001)
+            let nativePoint = VNImagePointForNormalizedPointUsingRegionOfInterest(value, 1, 1, native.regionOfInterest)
+            #expect(abs(point.x - nativePoint.x) < 0.000001)
+            #expect(abs(point.y - (1 - nativePoint.y)) < 0.000001)
         }
         request.region = .init(x: 0.75, y: 0.75, width: 0.2, height: 0.2)
         let excluded = try await service.execute(request, input: .data(fixture.data))

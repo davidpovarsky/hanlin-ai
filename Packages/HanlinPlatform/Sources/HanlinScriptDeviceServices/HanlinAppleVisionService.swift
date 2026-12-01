@@ -96,7 +96,7 @@ public struct HanlinAppleVisionService: Sendable {
             result.requestRevision = detected.revision
             result.warnings.append(contentsOf: detected.warnings)
             result.observations = detected.observations.map { value in
-                var row = rectangle(value, kind: "barcode")
+                var row = rectangle(value, kind: "barcode", within: options.region)
                 row.symbology = value.symbology.rawValue; row.text = value.payloadStringValue
                 row.payloadBase64 = value.payloadData?.base64EncodedString()
                 row.supplementalText = value.supplementalPayloadString
@@ -500,11 +500,16 @@ public struct HanlinAppleVisionService: Sendable {
         .init(x: value.x, y: 1 - value.y)
     }
 
-    private static func rectangle(_ value: VNRectangleObservation, kind: String, confidence: Double? = nil) -> HanlinAppleVisionObservation {
+    private static func rectangle(_ value: VNRectangleObservation, kind: String, confidence: Double? = nil,
+                                  within region: HanlinAppleVisionRect? = nil) -> HanlinAppleVisionObservation {
+        // Barcode observations use coordinates relative to the oriented request region.
+        let toFullImage = region.map {
+            CGAffineTransform(a: $0.width, b: 0, c: 0, d: $0.height, tx: $0.x, ty: 1 - $0.y - $0.height)
+        } ?? .identity
         var row = HanlinAppleVisionObservation(id: value.uuid, kind: kind, confidence: confidence ?? Double(value.confidence))
-        row.bounds = rect(value.boundingBox)
-        row.corners = ["topLeft": point(value.topLeft), "topRight": point(value.topRight),
-                       "bottomLeft": point(value.bottomLeft), "bottomRight": point(value.bottomRight)]
+        row.bounds = rect(value.boundingBox.applying(toFullImage))
+        row.corners = ["topLeft": point(value.topLeft.applying(toFullImage)), "topRight": point(value.topRight.applying(toFullImage)),
+                       "bottomLeft": point(value.bottomLeft.applying(toFullImage)), "bottomRight": point(value.bottomRight.applying(toFullImage))]
         return row
     }
 
