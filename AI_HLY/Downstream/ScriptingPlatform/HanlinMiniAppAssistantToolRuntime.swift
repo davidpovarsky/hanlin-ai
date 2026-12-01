@@ -31,14 +31,17 @@ enum HanlinMiniAppAssistantToolRuntime {
         selection: HanlinMiniAppAssistantToolSelection,
         parameters: HanlinValue
     ) async throws -> HanlinValue {
-        try await HanlinScriptingPlatform.shared.withAssistantToolExecution {
-            try await executeAdmitted(selection: selection, parameters: parameters)
+        let workspaceAccess = HanlinHostCallContext.current?.agentWorkspaceAccess
+        return try await HanlinScriptingPlatform.shared.withAssistantToolExecution {
+            try await executeAdmitted(selection: selection, parameters: parameters,
+                workspaceAccess: workspaceAccess)
         }
     }
 
     private static func executeAdmitted(
         selection: HanlinMiniAppAssistantToolSelection,
-        parameters: HanlinValue
+        parameters: HanlinValue,
+        workspaceAccess: HanlinAgentWorkspaceAccess?
     ) async throws -> HanlinValue {
         let platform = HanlinScriptingPlatform.shared
         let package = try selection.currentPackage(in: await platform.assistantToolPackages())
@@ -52,10 +55,12 @@ enum HanlinMiniAppAssistantToolRuntime {
         switch selection.entrypoint.runtimeProfile {
         case .hanlinNativeScript:
             result = try await executeNativeScript(
-                selection: selection, package: package, sourceURL: sourceURL, parameters: parameters)
+                selection: selection, package: package, sourceURL: sourceURL, parameters: parameters,
+                workspaceAccess: workspaceAccess)
         case .hanlinExpo:
             result = try await executeExpo(
-                selection: selection, package: package, sourceURL: sourceURL, parameters: parameters)
+                selection: selection, package: package, sourceURL: sourceURL, parameters: parameters,
+                workspaceAccess: workspaceAccess)
         default:
             throw HanlinMiniAppAssistantToolError.invalidEntrypoint
         }
@@ -118,7 +123,8 @@ enum HanlinMiniAppAssistantToolRuntime {
         selection: HanlinMiniAppAssistantToolSelection,
         package: HanlinStoredPackageSnapshot,
         sourceURL: URL,
-        parameters: HanlinValue
+        parameters: HanlinValue,
+        workspaceAccess: HanlinAgentWorkspaceAccess?
     ) async throws -> HanlinValue {
         guard HanlinNativeScriptSession.activeSessionIdentifier == nil else {
             throw HanlinMiniAppAssistantToolError.nativeScriptBusy
@@ -131,7 +137,8 @@ enum HanlinMiniAppAssistantToolRuntime {
         let adapter = NativeScriptHostServicesAdapter(
             appID: current.appID, installedPackageID: current.record.installedPackageID,
             grantedCapabilities: Set(current.grantedCapabilities.map(\.rawValue)), sessionID: sessionID,
-            assistantServiceFactory: HanlinScriptingPlatform.shared.assistantServiceFactory)
+            assistantServiceFactory: HanlinScriptingPlatform.shared.assistantServiceFactory,
+            agentWorkspaceAccess: workspaceAccess)
         let session = try HanlinNativeScriptSession(
             applicationRoot: sourceURL.deletingLastPathComponent(), environment: [
                 "HANLIN_APP_ID": current.appID.rawValue,
@@ -161,13 +168,15 @@ enum HanlinMiniAppAssistantToolRuntime {
         selection: HanlinMiniAppAssistantToolSelection,
         package: HanlinStoredPackageSnapshot,
         sourceURL: URL,
-        parameters: HanlinValue
+        parameters: HanlinValue,
+        workspaceAccess: HanlinAgentWorkspaceAccess?
     ) async throws -> HanlinValue {
         let sessionID = UUID().uuidString.lowercased()
         let adapter = ExpoHostServicesAdapter(
             appID: package.appID, installedPackageID: package.record.installedPackageID,
             grantedCapabilities: Set(package.grantedCapabilities.map(\.rawValue)), sessionID: sessionID,
-            assistantServiceFactory: HanlinScriptingPlatform.shared.assistantServiceFactory)
+            assistantServiceFactory: HanlinScriptingPlatform.shared.assistantServiceFactory,
+            agentWorkspaceAccess: workspaceAccess)
         let session = try HanlinExpoSession(
             applicationRoot: sourceURL.deletingLastPathComponent(), sessionID: sessionID,
             packageID: package.record.packageID.rawValue,

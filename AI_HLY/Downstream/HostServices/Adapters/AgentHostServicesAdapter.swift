@@ -1,6 +1,7 @@
 import Foundation
 import HanlinPlatformContracts
 import HanlinMiniAppCore
+import HanlinScriptDeviceServices
 
 /// Bridge for agent tool execution through the unified host services layer.
 enum AgentHostServicesAdapter {
@@ -15,11 +16,14 @@ enum AgentHostServicesAdapter {
         parametersJSON: String = "{}",
         schemaRevision: Int = 1,
         context: HanlinHostCallContext? = nil,
+        inputs: [HanlinAppleResourceInput] = [],
+        comparisonInput: HanlinAppleResourceInput? = nil,
         progress: HanlinSystemServicesBroker.ProgressHandler? = nil
     ) async throws -> String {
         try await HanlinHostServicesBroker.shared.systemServices.executeApple(
             operationID: operationID, parametersJSON: parametersJSON,
-            schemaRevision: schemaRevision, context: context ?? .forAgent(), progress: progress)
+            schemaRevision: schemaRevision, context: context ?? .forAgent(),
+            inputs: inputs, comparisonInput: comparisonInput, progress: progress)
     }
 
     static func appleCapabilities(queryJSON: String = "{}", context: HanlinHostCallContext? = nil) async throws -> String {

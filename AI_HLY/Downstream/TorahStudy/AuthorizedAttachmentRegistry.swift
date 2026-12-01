@@ -54,6 +54,15 @@ public actor AuthorizedAttachmentRegistry: HanlinAttachmentStore {
         fileprivate let session: HanlinHostSession
         fileprivate let validateAuthority: @Sendable () async throws -> Void
 
+        /// Revalidate this same original lease before progress delivery or atomic
+        /// publication. This does not issue another handle or extend its lifetime.
+        public func requireCurrentAuthority() async throws {
+            try Task.checkCancellation()
+            try await validateAuthority()
+            _ = try await registry.validatedRecord(reference: reference, session: session)
+            try await validateAuthority()
+        }
+
         public func read() async throws -> Data {
             try await validateAuthority()
             let data = try await registry.read(reference, session: session)

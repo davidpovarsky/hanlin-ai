@@ -33,6 +33,8 @@ struct NativeToolExecutionContext {
     /// Immutable user settings selected before sending; distinct from model arguments.
     var composerConfiguration: HanlinJSONValue?
     var attachmentResolver: (@Sendable (String) async throws -> Data)?
+    /// Issued by the actual root or child Session owner; never reconstructed from JSON.
+    var attachmentFileResolver: (@Sendable (String) async throws -> AuthorizedAttachmentRegistry.FileAccess)?
     /// The original call's activity sink; absent for callers without a live UI.
     var progressHandler: (@MainActor @Sendable (String) -> Void)?
 
@@ -46,6 +48,7 @@ struct NativeToolExecutionContext {
         capabilitySession: AssistantCapabilitySession? = nil,
         composerConfiguration: HanlinJSONValue? = nil,
         attachmentResolver: (@Sendable (String) async throws -> Data)? = nil,
+        attachmentFileResolver: (@Sendable (String) async throws -> AuthorizedAttachmentRegistry.FileAccess)? = nil,
         progressHandler: (@MainActor @Sendable (String) -> Void)? = nil
     ) {
         self.localeIdentifier = localeIdentifier
@@ -57,6 +60,7 @@ struct NativeToolExecutionContext {
         self.capabilitySession = capabilitySession
         self.composerConfiguration = composerConfiguration
         self.attachmentResolver = attachmentResolver
+        self.attachmentFileResolver = attachmentFileResolver
         self.progressHandler = progressHandler
     }
 
@@ -82,6 +86,16 @@ struct NativeToolExecutionContext {
             chatID: validChatID,
             requestID: effectiveRequestID
         )
+    }
+
+    func resolveAttachmentFile(handle: String) async throws -> AuthorizedAttachmentRegistry.FileAccess? {
+        guard effectiveChatID != nil else {
+            throw HanlinHostServiceError.capabilityNotGranted("Attachment resolution requires the original chat scope.")
+        }
+        // An unavailable file resolver retains compatibility with the original byte
+        // route. A rejected lease never falls back to a broader legacy lookup.
+        guard let attachmentFileResolver else { return nil }
+        return try await attachmentFileResolver(handle)
     }
 
     var isHebrew: Bool { localeIdentifier.hasPrefix("he") }

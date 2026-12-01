@@ -88,6 +88,7 @@ final class HanlinAISDKToolAdapter {
     }
     /// Installed only by the original Session owner with its authentic HostSession.
     var sdkAttachmentResolver: (@MainActor @Sendable (String) async throws -> Data)?
+    var sdkAttachmentFileResolver: (@MainActor @Sendable (String) async throws -> AuthorizedAttachmentRegistry.FileAccess)?
     var currentStepIndex: Int = 0
     var completedCallIDs: Set<String> = []
     /// Transient observers on the existing execution path. They never execute a tool.
@@ -825,6 +826,12 @@ final class HanlinAISDKToolAdapter {
         let sessionChatID = session.chatID ?? session.id.uuidString
         let roundReqID = currentRoundID?.uuidString ?? callID
         let boundAttachmentResolver = sdkAttachmentResolver
+        let attachmentFileResolver: (@Sendable (String) async throws -> AuthorizedAttachmentRegistry.FileAccess)?
+        if let resolver = sdkAttachmentFileResolver {
+            attachmentFileResolver = { handle in try await resolver(handle) }
+        } else {
+            attachmentFileResolver = nil
+        }
         let nativeContext = NativeToolExecutionContext(
             localeIdentifier: currentLanguage,
             modelContext: modelContext,
@@ -841,6 +848,7 @@ final class HanlinAISDKToolAdapter {
                     requestID: roundReqID
                 )
             },
+            attachmentFileResolver: attachmentFileResolver,
             progressHandler: { [weak self] message in
                 guard let self, !self.completedCallIDs.contains(callID) else { return }
                 self.callbacks.onAgentEvent?(.toolExecutionProgress(id: "\(callID):execution", message: message))

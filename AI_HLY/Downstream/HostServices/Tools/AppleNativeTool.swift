@@ -204,6 +204,7 @@ struct AppleNativeTool: NativeTool {
     func execute(argumentsJSON: String, context: NativeToolExecutionContext) async -> NativeToolResult {
         var nativeResponse: String?
         var visionRequest: HanlinVisionOperationRequest?
+        var visionSourceFile: NativeUIFileReference?
         var translationRequest: HanlinTranslationRequest?
         do {
             let response: String
@@ -225,6 +226,7 @@ struct AppleNativeTool: NativeTool {
                     throw HanlinHostServiceError.invalidRequest("Select a supported operationID and provide a parameters object.")
                 }
                 try applyComposer(context.composerConfiguration, operationID: operationID, parameters: &parameters)
+                var attachmentHandles: [String] = []
                 if kind == .speech {
                     var validation = parameters
                     let operation = String(operationID.dropFirst("speech.".count))
@@ -240,7 +242,7 @@ struct AppleNativeTool: NativeTool {
                             throw HanlinHostServiceError.invalidRequest("Use exactly one authorized audio attachment or base64 audio.")
                         }
                         try Task.checkCancellation()
-                        parameters["audioBase64"] = .string(try await context.resolveAttachment(handle: handle).base64EncodedString())
+                        attachmentHandles.append(handle)
                     }
                 }
                 if kind == .soundAnalysis {
@@ -258,7 +260,7 @@ struct AppleNativeTool: NativeTool {
                             throw HanlinHostServiceError.invalidRequest("Use exactly one authorized audio attachment or base64 audio.")
                         }
                         try Task.checkCancellation()
-                        parameters["audioBase64"] = .string(try await context.resolveAttachment(handle: handle).base64EncodedString())
+                        attachmentHandles.append(handle)
                     }
                 }
                 if kind == .vision {
@@ -281,8 +283,7 @@ struct AppleNativeTool: NativeTool {
                                 throw HanlinHostServiceError.invalidRequest("Use exactly one authorized image attachment or base64 image per input.")
                             }
                             try Task.checkCancellation()
-                            let data = try await context.resolveAttachment(handle: handle)
-                            parameters[dataKey] = .string(data.base64EncodedString())
+                            attachmentHandles.append(handle)
                         }
                     }
                 }
@@ -312,22 +313,16 @@ struct AppleNativeTool: NativeTool {
                     } else {
                         _ = try HanlinPhotosOperationRequest.decode(validationJSON, externalInputCount: handles.count)
                     }
-                    if !handles.isEmpty {
-                        var inputs: [HanlinJSONValue] = []
-                        for handle in handles {
-                            try Task.checkCancellation()
-                            let data = try await context.resolveAttachment(handle: handle)
-                            inputs.append(.string(data.base64EncodedString()))
-                        }
-                        parameters["inputsBase64"] = .array(inputs)
-                    }
+                    attachmentHandles.append(contentsOf: handles)
                 }
                 let parametersJSON = String(decoding: try HanlinJSONValue.object(parameters).canonicalJSONData(limits: .unbounded), as: UTF8.self)
                 if kind == .vision {
                     var effective = parameters
                     effective["operation"] = .string(String(operationID.dropFirst("vision.".count)))
                     visionRequest = try HanlinVisionOperationRequest.decode(String(decoding:
-                        try HanlinJSONValue.object(effective).canonicalJSONData(limits: .unbounded), as: UTF8.self))
+                        try HanlinJSONValue.object(effective).canonicalJSONData(limits: .unbounded), as: UTF8.self),
+                        externalImageProvided: arguments["imageAttachment"] != nil,
+                        externalComparisonProvided: arguments["comparisonImageAttachment"] != nil)
                 }
                 if kind == .translation {
                     var effective = parameters
@@ -345,17 +340,59 @@ struct AppleNativeTool: NativeTool {
                 }
                 let sink = context.progressHandler
                 let selectedKind = kind
-                response = try await AgentHostServicesAdapter.invokeApple(
-                    operationID: operationID, parametersJSON: parametersJSON, progress: { encoded in
-                        guard let sink else { return }
-                        await Self.deliverNativeProgress(encoded, kind: selectedKind, sink: sink)
-                    })
+                let attachments = try await Self.resolveInputs(attachmentHandles, context: context)
+                let hasVisionImage = arguments["imageAttachment"] != nil
+                let hasVisionComparison = arguments["comparisonImageAttachment"] != nil
+                let hostContext = HanlinHostCallContext.forAgent()
+                let leased = try await Self.withAttachmentLeases(attachments) { resources in
+                    let inputs = selectedKind == .vision
+                        ? (hasVisionImage ? Array(resources.prefix(1)) : []) : resources
+                    let comparison = selectedKind == .vision && hasVisionComparison ? resources.last : nil
+                    let result = try await AgentHostServicesAdapter.invokeApple(
+                        operationID: operationID, parametersJSON: parametersJSON, context: hostContext,
+                        inputs: inputs, comparisonInput: comparison, progress: { encoded in
+                            guard let sink else { return }
+                            do { try await Self.requireCurrentAttachments(attachments) }
+                            catch { return }
+                            await Self.deliverNativeProgress(encoded, kind: selectedKind, sink: sink)
+                        })
+                    var output = LeasedNativeOutput(response: result)
+                    if selectedKind == .vision, hasVisionImage,
+                       let decoded = try? JSONDecoder().decode(HanlinVisionOperationResult.self, from: Data(result.utf8)),
+                       decoded.image != nil {
+                        do {
+                            output.visionSourceFile = try await Self.retainVisionSource(
+                                inputs[0], attachment: attachments[0], context: hostContext)
+                        } catch {
+                            output.presentationFailure = AgentDiagnosticsRedactor.sanitize(error.localizedDescription)
+                        }
+                    }
+                    return output
+                }
+                if !leased.authorityValidAfterAccess {
+                    // A real PhotoKit commit is an effect receipt, never a reason to
+                    // replay the mutation. Read/derived bytes are not delivered after
+                    // the original attachment authority has been revoked.
+                    if selectedKind == .photos,
+                       let result = try? JSONDecoder().decode(HanlinPhotosOperationResult.self,
+                            from: Data(leased.value.response.utf8)), result.receipt?.committed == true {
+                        nativeResponse = leased.value.response
+                    }
+                    throw HanlinHostServiceError.capabilityNotGranted("The original attachment scope ended during native processing.")
+                }
+                response = leased.value.response
+                visionSourceFile = leased.value.visionSourceFile
+                if let failure = leased.value.presentationFailure {
+                    nativeResponse = response
+                    throw HanlinHostServiceError.invalidRequest(failure)
+                }
             }
             // Keep the actual native acknowledgment even if presentation or file
             // retention subsequently fails. Never turn that ambiguity into a replay.
             nativeResponse = response
             let blocks = try await resultBlocks(json: response, context: context,
-                visionRequest: visionRequest, translationRequest: translationRequest)
+                visionRequest: visionRequest, visionSourceFile: visionSourceFile,
+                translationRequest: translationRequest)
             let partial = (kind == .translation &&
                 (try? JSONDecoder().decode(HanlinTranslationResult.self, from: Data(response.utf8)))?.completionStatus == "partial") ||
                 (kind == .soundAnalysis &&
@@ -398,6 +435,100 @@ struct AppleNativeTool: NativeTool {
             }
             return result
         }
+    }
+
+    private enum ResolvedInput: Sendable {
+        case file(AuthorizedAttachmentRegistry.FileAccess)
+        /// Compatibility for original callers that still supply authorized bytes.
+        case bytes(Data)
+    }
+
+    private struct LeasedNativeOutput: Sendable {
+        let response: String
+        var visionSourceFile: NativeUIFileReference?
+        var presentationFailure: String?
+    }
+
+    private struct LeasedValue<Value: Sendable>: Sendable {
+        let value: Value
+        let authorityValidAfterAccess: Bool
+    }
+
+    private static func resolveInputs(_ handles: [String], context: NativeToolExecutionContext) async throws -> [ResolvedInput] {
+        var inputs: [ResolvedInput] = []
+        for handle in handles {
+            try Task.checkCancellation()
+            if let file = try await context.resolveAttachmentFile(handle: handle) {
+                inputs.append(.file(file))
+            } else {
+                inputs.append(.bytes(try await context.resolveAttachment(handle: handle)))
+            }
+        }
+        return inputs
+    }
+
+    private static func requireCurrentAttachments(_ attachments: [ResolvedInput]) async throws {
+        try Task.checkCancellation()
+        for case let .file(file) in attachments { try await file.requireCurrentAuthority() }
+    }
+
+    /// Every descriptor stays leased until the one native service returns. Resource
+    /// URLs exist only in typed Swift arguments; no path becomes model authority.
+    private static func withAttachmentLeases<Value: Sendable>(
+        _ attachments: [ResolvedInput], index: Int = 0,
+        inputs: [HanlinAppleResourceInput] = [],
+        body: @escaping @MainActor @Sendable ([HanlinAppleResourceInput]) async throws -> Value
+    ) async throws -> LeasedValue<Value> {
+        guard index < attachments.count else {
+            return .init(value: try await body(inputs), authorityValidAfterAccess: true)
+        }
+        switch attachments[index] {
+        case .bytes(let data):
+            var next = inputs; next.append(.data(data))
+            return try await withAttachmentLeases(attachments, index: index + 1, inputs: next, body: body)
+        case .file(let file):
+            let leased = try await file.withAuthorizedFile { url, _, _ in
+                var next = inputs; next.append(.fileURL(url))
+                return try await withAttachmentLeases(attachments, index: index + 1, inputs: next, body: body)
+            }
+            return .init(value: leased.value.value,
+                authorityValidAfterAccess: leased.authorityValidAfterAccess && leased.value.authorityValidAfterAccess)
+        }
+    }
+
+    /// Preserve the actual image for overlay rendering using the original streamed
+    /// file writer. A large attachment is never base64-expanded for presentation.
+    private static func retainVisionSource(_ resource: HanlinAppleResourceInput,
+        attachment: ResolvedInput, context: HanlinHostCallContext) async throws -> NativeUIFileReference {
+        let source: CGImageSource?
+        switch resource {
+        case .data(let data): source = CGImageSourceCreateWithData(data as CFData, nil)
+        case .fileURL(let url): source = CGImageSourceCreateWithURL(url as CFURL, nil)
+        }
+        guard let source, let typeID = CGImageSourceGetType(source) else {
+            throw HanlinHostServiceError.invalidRequest("The native image source cannot be retained.")
+        }
+        let type = UTType(typeID as String)
+        let fileName = "vision-source." + (type?.preferredFilenameExtension ?? "image")
+        let virtualPath = "AppleOutputs/" + UUID().uuidString.lowercased() + "/" + fileName
+        let chunks: AsyncThrowingStream<Data, Error>
+        let count: Int
+        switch attachment {
+        case .file(let file):
+            chunks = try await file.readStream(); count = file.metadata.byteCount
+        case .bytes(let data):
+            chunks = AsyncThrowingStream { continuation in
+                continuation.yield(data); continuation.finish()
+            }
+            count = data.count
+        }
+        let receipt = try await HanlinFileService.writeStream(chunks, virtualPath: virtualPath,
+            area: .documents, context: context, expectedByteCount: count, validateAuthority: {
+                if case let .file(file) = attachment { try await file.requireCurrentAuthority() }
+            })
+        return .init(virtualPath: virtualPath, area: .documents, scope: .agent,
+            fileName: fileName, mimeType: type?.preferredMIMEType ?? "application/octet-stream",
+            byteCount: receipt.byteCount, sha256: receipt.sha256, agentWorkspace: context.agentWorkspace)
     }
 
     private var composer: HanlinComposerConfiguration? {
@@ -830,6 +961,7 @@ struct AppleNativeTool: NativeTool {
 
     private func resultBlocks(json: String, context: NativeToolExecutionContext,
                               visionRequest: HanlinVisionOperationRequest? = nil,
+                              visionSourceFile: NativeUIFileReference? = nil,
                               translationRequest: HanlinTranslationRequest? = nil) async throws -> [NativeUIBlock] {
         let value = try JSONSerialization.jsonObject(with: Data(json.utf8), options: [.fragmentsAllowed])
         let copy = NativeUIAction(type: .copyText, title: RuntimeL10n.string("Copy response"),
@@ -1216,8 +1348,8 @@ struct AppleNativeTool: NativeTool {
         }
         if kind == .vision, let object = value as? [String: Any] {
             let nativeResult = try JSONDecoder().decode(HanlinVisionOperationResult.self, from: Data(json.utf8))
-            var sourceFile: NativeUIFileReference?
-            if nativeResult.image != nil, let encoded = visionRequest?.imageBase64,
+            var sourceFile = visionSourceFile
+            if sourceFile == nil, nativeResult.image != nil, let encoded = visionRequest?.imageBase64,
                let bytes = Data(base64Encoded: encoded), let source = CGImageSourceCreateWithData(bytes as CFData, nil),
                let typeID = CGImageSourceGetType(source) {
                 let type = UTType(typeID as String)

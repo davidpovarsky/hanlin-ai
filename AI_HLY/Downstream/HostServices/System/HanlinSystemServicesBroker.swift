@@ -337,6 +337,8 @@ extension HanlinSystemServicesBroker {
         parametersJSON: String = "{}",
         schemaRevision: Int = 1,
         context: HanlinHostCallContext,
+        inputs: [HanlinAppleResourceInput] = [],
+        comparisonInput: HanlinAppleResourceInput? = nil,
         progress: ProgressHandler? = nil
     ) async throws -> String {
         guard schemaRevision == HanlinAppleCapabilityCatalog.schemaRevision else {
@@ -344,6 +346,12 @@ extension HanlinSystemServicesBroker {
         }
         try requireAppleOperation(operationID, context: context)
         try Task.checkCancellation()
+        let inputFamily = String(operationID.prefix { $0 != "." })
+        guard inputs.isEmpty || ["speech", "sound_analysis", "pdf", "photos", "vision"].contains(inputFamily),
+              comparisonInput == nil || inputFamily == "vision",
+              !["speech", "sound_analysis", "vision"].contains(inputFamily) || inputs.count <= 1 else {
+            throw HanlinHostServiceError.invalidRequest("Typed resources do not match the selected Apple operation.")
+        }
         let data = Data(parametersJSON.utf8)
         guard case var .object(parameters) = try HanlinJSONValue.decodeCanonicalJSON(data, limits: .unbounded) else {
             throw HanlinHostServiceError.invalidRequest("Apple API parameters must be a JSON object.")
@@ -402,7 +410,9 @@ extension HanlinSystemServicesBroker {
             parameters["operation"] = .string(action)
             let json = String(decoding: try HanlinJSONValue.object(parameters).canonicalJSONData(limits: .unbounded), as: UTF8.self)
             if family == "speech" {
-                let result = try await HanlinAppleSpeechService().execute(HanlinSpeechOperationRequest.decode(json), progress: { event in
+                let result = try await HanlinAppleSpeechService().execute(
+                    HanlinSpeechOperationRequest.decode(json, externalAudioProvided: !inputs.isEmpty),
+                    input: inputs.first, progress: { event in
                     if let progress, let encoded = try? Self.appleJSON(event) { await progress(encoded) }
                 })
                 return try Self.appleJSON(result)
@@ -422,7 +432,9 @@ extension HanlinSystemServicesBroker {
             }
             parameters["operation"] = .string(action)
             let json = String(decoding: try HanlinJSONValue.object(parameters).canonicalJSONData(limits: .unbounded), as: UTF8.self)
-            let result = try await HanlinAppleSoundAnalysisService().execute(HanlinSoundAnalysisRequest.decode(json), progress: { event in
+            let result = try await HanlinAppleSoundAnalysisService().execute(
+                HanlinSoundAnalysisRequest.decode(json, externalAudioProvided: !inputs.isEmpty),
+                input: inputs.first, progress: { event in
                 if let progress, let encoded = try? Self.appleJSON(event) { await progress(encoded) }
             })
             return try Self.appleJSON(result)
@@ -435,7 +447,8 @@ extension HanlinSystemServicesBroker {
             }
             parameters["operation"] = .string(action)
             let json = String(decoding: try HanlinJSONValue.object(parameters).canonicalJSONData(limits: .unbounded), as: UTF8.self)
-            let result = try await HanlinApplePhotosService().execute(HanlinPhotosOperationRequest.decode(json))
+            let result = try await HanlinApplePhotosService().execute(
+                HanlinPhotosOperationRequest.decode(json, externalInputCount: inputs.count), inputs: inputs)
             return try Self.appleJSON(result)
         }
         if operationID.hasPrefix("natural_language.") {
@@ -457,7 +470,8 @@ extension HanlinSystemServicesBroker {
             }
             parameters["operation"] = .string(action)
             let json = String(decoding: try HanlinJSONValue.object(parameters).canonicalJSONData(limits: .unbounded), as: UTF8.self)
-            let result = try await HanlinApplePDFService().execute(HanlinPDFOperationRequest.decode(json))
+            let result = try await HanlinApplePDFService().execute(
+                HanlinPDFOperationRequest.decode(json, externalInputCount: inputs.count), inputs: inputs)
             return try Self.appleJSON(result)
         }
         if operationID.hasPrefix("vision.") {
@@ -468,7 +482,10 @@ extension HanlinSystemServicesBroker {
             }
             parameters["operation"] = .string(action)
             let json = String(decoding: try HanlinJSONValue.object(parameters).canonicalJSONData(limits: .unbounded), as: UTF8.self)
-            let result = try await HanlinAppleVisionService().execute(HanlinVisionOperationRequest.decode(json))
+            let result = try await HanlinAppleVisionService().execute(
+                HanlinVisionOperationRequest.decode(json, externalImageProvided: !inputs.isEmpty,
+                    externalComparisonProvided: comparisonInput != nil),
+                input: inputs.first, comparisonInput: comparisonInput)
             return try Self.appleJSON(result)
         }
         if operationID.hasPrefix("alarms.") {

@@ -495,6 +495,10 @@ final class HanlinAppAgentSessionOwner {
     /// admitted by the owner supplies the turn, including a legitimate inline action on an
     /// older row. Diagnostics round IDs are never attachment authorization identities.
     private func bindAttachments(to adapter: HanlinAISDKToolAdapter?, identity: HanlinHostSession) {
+        adapter?.sdkAttachmentFileResolver = { [weak self] handle in
+            guard let self else { throw HanlinHostError.staleContext }
+            return try await self.attachmentFileAccess(handle: handle, identity: identity)
+        }
         adapter?.sdkAttachmentResolver = { [weak self] handle in
             guard let self else { throw HanlinHostError.staleContext }
             let file = try await self.attachmentFileAccess(handle: handle, identity: identity)
@@ -970,11 +974,7 @@ final class HanlinAppAgentSessionOwner {
         }
         // Existing opaque attachment authorization is delegated by the original owner.
         // No global lookup or synthetic handle can cross into another conversation.
-        adapter?.sdkAttachmentResolver = { [weak self] handle in
-            guard let self else { throw HanlinHostError.staleContext }
-            let file = try await self.attachmentFileAccess(handle: handle, identity: identity)
-            return try await file.read()
-        }
+        bindAttachments(to: adapter, identity: identity)
         return child
     }
 
@@ -986,7 +986,6 @@ final class HanlinAppAgentSessionOwner {
             guard existing.reference == reference else { throw HanlinHostError.resultMismatch }
             binding = existing
         } else {
-            guard bindings.count < 256 else { throw HanlinHostError.storageLimitExceeded }
             binding = .init(reference: reference, session: event.session, canonicalRunID: event.runID)
             bindings.append(binding)
         }
