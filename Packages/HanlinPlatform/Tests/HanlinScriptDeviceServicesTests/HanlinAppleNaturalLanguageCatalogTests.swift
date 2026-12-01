@@ -18,8 +18,8 @@ struct HanlinAppleNaturalLanguageCatalogTests {
         #expect(descriptor.verification["simulator"] == "NOT_RUN")
     }
 
-    @Test func generatedTypesIncludeRealNestedDTOs() {
-        let types = HanlinAppleCapabilityCatalog.typeScriptDeclarations()
+    @Test func generatedTypesIncludeRealNestedDTOs() throws {
+        let types = try HanlinAppleCapabilityCatalog.typeScriptDeclarations()
         for name in ["HanlinNaturalLanguageToken", "HanlinNaturalLanguageContextualModel",
                      "HanlinNaturalLanguageGazetteer", "HanlinNaturalLanguageRange"] {
             #expect(types.contains(name))
