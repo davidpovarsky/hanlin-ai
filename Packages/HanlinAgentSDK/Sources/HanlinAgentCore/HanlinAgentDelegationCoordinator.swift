@@ -119,6 +119,14 @@ public final class HanlinAgentDelegationCoordinator {
     private var sessions: [UUID: HanlinAgentSession] = [:]
     private var reservedIDs = Set<UUID>()
     private var usedSessionIDs = Set<UUID>()
+    private struct AdmissionWaiter {
+        let delegationID: UUID
+        let continuation: CheckedContinuation<Void, Error>
+    }
+    private var admittedIDs = Set<UUID>()
+    private var admissionWaiters: [AdmissionWaiter] = []
+    private var cancelledIDs = Set<UUID>()
+    private var cancellationRequested = false
     public private(set) var results: [UUID: HanlinAgentDelegationResult] = [:]
 
     public init(parent: HanlinHostSession, parentRunID: UUID, parentProfile: HanlinAgentProfile,
@@ -131,6 +139,7 @@ public final class HanlinAgentDelegationCoordinator {
 
     public func run(_ request: HanlinAgentDelegationRequest) async throws -> HanlinAgentDelegationResult {
         try Task.checkCancellation()
+        guard !cancellationRequested else { throw CancellationError() }
         try validate(request)
         guard reservedIDs.insert(request.id).inserted else { throw HanlinHostError.duplicateInvocation }
         return try await runReserved(request)
@@ -162,11 +171,20 @@ public final class HanlinAgentDelegationCoordinator {
     }
 
     public func cancel(_ delegationID: UUID) async {
+        guard reservedIDs.contains(delegationID) else { return }
+        cancelledIDs.insert(delegationID)
         tasks[delegationID]?.cancel()
+        cancelAdmissionWaiter(delegationID)
         await sessions[delegationID]?.invalidate()
     }
 
     public func cancelAll() async {
+        // Close admission before the first suspension. This coordinator belongs to one
+        // parent run; cancellation must also cover its queued and not-yet-started nodes.
+        cancellationRequested = true
+        let waiting = admissionWaiters
+        admissionWaiters.removeAll()
+        for waiter in waiting { waiter.continuation.resume(throwing: CancellationError()) }
         let active = Array(tasks.keys)
         for id in active { tasks[id]?.cancel() }
         for id in active { await sessions[id]?.invalidate() }
@@ -175,6 +193,8 @@ public final class HanlinAgentDelegationCoordinator {
     /// Dependencies produce actual completion receipts before dependents are admitted.
     /// Independent ready nodes run concurrently; the optional user setting bounds concurrency.
     public func runTeam(_ requests: [HanlinAgentDelegationRequest]) async throws -> [HanlinAgentDelegationResult] {
+        try Task.checkCancellation()
+        guard !cancellationRequested else { throw CancellationError() }
         let ids = Set(requests.map(\.id))
         guard ids.count == requests.count,
               requests.allSatisfy({ Set($0.dependencies).isSubset(of: ids) && !$0.dependencies.contains($0.id) }) else {
@@ -190,6 +210,16 @@ public final class HanlinAgentDelegationCoordinator {
         var finished: [UUID: HanlinAgentDelegationResult] = [:]
         while !pending.isEmpty {
             try Task.checkCancellation()
+            if cancellationRequested {
+                for request in requests where pending[request.id] != nil {
+                    let value = result(for: request, outcome: .cancelled, error: nil)
+                    finished[request.id] = value
+                    results[request.id] = value
+                    onEvent?(.finished(parentRunID: parentRunID, result: value))
+                }
+                pending.removeAll()
+                break
+            }
             let ready = pending.values.filter { request in request.dependencies.allSatisfy { finished[$0] != nil } }
                 .sorted { $0.id.uuidString < $1.id.uuidString }
             guard !ready.isEmpty else { throw HanlinAgentProfileError.invalid("The agent team contains a dependency cycle.") }
@@ -198,7 +228,12 @@ public final class HanlinAgentDelegationCoordinator {
             for request in batch { pending.removeValue(forKey: request.id) }
             let values = try await withThrowingTaskGroup(of: HanlinAgentDelegationResult.self) { group in
                 for request in batch {
-                    if request.dependencies.contains(where: { finished[$0]?.outcome != .completed }) {
+                    if cancelledIDs.contains(request.id) {
+                        let value = result(for: request, outcome: .cancelled, error: nil)
+                        finished[request.id] = value
+                        results[request.id] = value
+                        onEvent?(.finished(parentRunID: parentRunID, result: value))
+                    } else if request.dependencies.contains(where: { finished[$0]?.outcome != .completed }) {
                         let result = result(for: request, outcome: .skipped, error: "A required child did not complete.")
                         finished[request.id] = result
                         results[request.id] = result
@@ -260,6 +295,49 @@ public final class HanlinAgentDelegationCoordinator {
         }
     }
 
+    /// The user's limit belongs to this parent run, not to an individual caller or batch.
+    /// A slot covers factory preparation and streaming, and is released on every outcome.
+    private func acquireAdmission(_ delegationID: UUID) async throws {
+        try await withTaskCancellationHandler {
+            try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
+                guard !Task.isCancelled, !cancellationRequested, !cancelledIDs.contains(delegationID) else {
+                    continuation.resume(throwing: CancellationError())
+                    return
+                }
+                if let limit = parentProfile.runtime.maxConcurrentChildren, admittedIDs.count >= limit {
+                    admissionWaiters.append(.init(delegationID: delegationID, continuation: continuation))
+                } else {
+                    admittedIDs.insert(delegationID)
+                    continuation.resume()
+                }
+            }
+        } onCancel: {
+            Task { @MainActor [weak self] in self?.cancelAdmissionWaiter(delegationID) }
+        }
+    }
+
+    private func cancelAdmissionWaiter(_ delegationID: UUID) {
+        guard let index = admissionWaiters.firstIndex(where: { $0.delegationID == delegationID }) else { return }
+        let waiter = admissionWaiters.remove(at: index)
+        waiter.continuation.resume(throwing: CancellationError())
+    }
+
+    private func releaseAdmission(_ delegationID: UUID) {
+        guard admittedIDs.remove(delegationID) != nil, !cancellationRequested else { return }
+        while !admissionWaiters.isEmpty,
+              parentProfile.runtime.maxConcurrentChildren.map({ admittedIDs.count < $0 }) ?? true {
+            let waiter = admissionWaiters.removeFirst()
+            if cancelledIDs.contains(waiter.delegationID) {
+                waiter.continuation.resume(throwing: CancellationError())
+            } else {
+                // Reserve synchronously before waking the caller so another entrypoint
+                // cannot take the same capacity while the continuation is rescheduled.
+                admittedIDs.insert(waiter.delegationID)
+                waiter.continuation.resume()
+            }
+        }
+    }
+
     private func perform(_ request: HanlinAgentDelegationRequest) async -> HanlinAgentDelegationResult {
         var session: HanlinAgentSession?
         var runID: UUID?
@@ -267,8 +345,13 @@ public final class HanlinAgentDelegationCoordinator {
         var parts: [HanlinChatStructuredPart] = []
         var usage: HanlinChatTokenUsage?
         let deadline = DeadlineState()
+        var admitted = false
+        defer { if admitted { releaseAdmission(request.id) } }
         do {
+            try await acquireAdmission(request.id)
+            admitted = true
             try Task.checkCancellation()
+            guard !cancellationRequested, !cancelledIDs.contains(request.id) else { throw CancellationError() }
             let child = try await factory(request)
             session = child
             guard child.identity.id != parent.id, child.identity.conversationID != parent.conversationID,
@@ -337,7 +420,7 @@ public final class HanlinAgentDelegationCoordinator {
     }
 
     private func result(for request: HanlinAgentDelegationRequest, outcome: HanlinAgentDelegationResult.Outcome,
-                        error: String) -> HanlinAgentDelegationResult {
+                        error: String?) -> HanlinAgentDelegationResult {
         .init(delegationID: request.id, profile: request.profile, role: request.role, parentToolCallID: request.parentToolCallID,
               session: nil, runID: nil,
               outcome: outcome, text: "", structuredParts: [], usage: nil, error: error, teamBinding: request.teamBinding)
