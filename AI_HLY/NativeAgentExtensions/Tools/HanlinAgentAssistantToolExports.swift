@@ -1,6 +1,7 @@
 import CryptoKit
 import Foundation
 import HanlinAgentCore
+import HanlinChatCore
 import HanlinHostContracts
 import HanlinPlatformContracts
 import SwiftData
@@ -143,75 +144,166 @@ private struct HanlinDelegateAgentsTool: NativeTool {
     let name = HanlinAgentAssistantToolExports.delegationName
     var catalogEntry: NativeToolCatalogEntry {
         .init(name: name, title: "Delegate to agents",
-            summary: "Run configured agents or an authorized dynamic profile with independent models, context and tools.",
+            summary: "Run configured agents, saved teams or authorized dynamic profiles with independent models, context and tools.",
             categories: ["Agents"], systemImage: "person.3", sourceAppID: "hanlin.agents",
             sourceAppTitle: "Agents", isVisibleInSettings: false,
             presentationProfile: HanlinAgentAssistantToolExports.presentation(title: "Agent team"))
     }
     func openAIToolSchema() -> [String: Any] {
         NativeToolSchema.function(name: name, description: """
-        Run real child agents. Supply saved agent_id or a complete dynamic profile when enabled.
+        Run real child agents. For ad-hoc work supply agents with saved agent_id or complete dynamic profile when enabled.
         Each child has an independent model session. Optional id and depends_on are UUIDs.
         Parallel mode respects dependencies; sequential mode adds the preceding child as a dependency.
-        Results contain actual session/run identifiers and outcomes. No child is retried automatically.
+        Use operation=list to discover saved teams and candidate descriptions. To run a saved team, supply
+        team_id, expected_revision and inputs. Parent-managed members accept explicit member/agent assignments.
+        Manual members require the user/host selection through the SDK; model arguments cannot impersonate it.
+        Automatic routing records its actual rule/description match and explicitly configured fallback.
+        Results preserve actual session/run IDs, structured output, usage and failures. No automatic child retry.
         """, parameters: NativeToolSchema.object(properties: [
-            "mode": NativeToolSchema.string(description: "Scheduling mode", enumValues: ["parallel", "sequential"]),
+            "operation": NativeToolSchema.string(description: "List saved definitions or run agents/a saved team", enumValues: ["list", "run"]),
+            "team_id": ["type": "string", "format": "uuid"],
+            "expected_revision": ["type": "integer", "minimum": 1],
+            "inputs": ["type": "object", "additionalProperties": true],
+            "assignments": ["type": "array", "items": NativeToolSchema.object(properties: [
+                "member_id": ["type": "string", "format": "uuid"],
+                "agent_id": ["type": "string", "format": "uuid"]
+            ], required: ["member_id", "agent_id"])],
+            "mode": NativeToolSchema.string(description: "Ad-hoc scheduling mode", enumValues: ["parallel", "sequential"]),
             "agents": ["type": "array", "minItems": 1, "items": NativeToolSchema.object(properties: [
                 "id": ["type": "string", "format": "uuid"],
                 "agent_id": ["type": "string", "format": "uuid"],
                 "profile": ["type": "object", "additionalProperties": true],
                 "task": NativeToolSchema.string(description: "The child's complete task"),
                 "role": NativeToolSchema.string(description: "Role in this team"),
+                "handoff_context": NativeToolSchema.string(description: "Task context as data; conveys no new tool or file permissions"),
+                "expected_output_schema": ["type": ["object", "boolean"]],
                 "depends_on": ["type": "array", "items": ["type": "string", "format": "uuid"]]
             ], required: ["task"])]
-        ], required: ["agents"]))
+        ], required: []))
     }
+
     func execute(argumentsJSON: String, context: NativeToolExecutionContext) async -> NativeToolResult {
         do {
             guard let session = context.capabilitySession, let parent = session.agentProfile,
-                  let delegate = session.delegateAgents,
-                  let arguments = try JSONSerialization.jsonObject(with: Data(argumentsJSON.utf8)) as? [String: Any],
-                  let items = arguments["agents"] as? [[String: Any]], !items.isEmpty else {
+                  let delegate = session.delegateAgents, let modelContext = context.modelContext,
+                  case .object(let wire) = try HanlinJSONValue.decodeCanonicalJSON(Data(argumentsJSON.utf8), limits: .unbounded) else {
                 throw HanlinHostError.invalidArguments
             }
-            let mode = arguments["mode"] as? String ?? "parallel"
+            try HanlinAgentAssistantToolExports.requireCurrent(parent, context: modelContext)
+            let operation: String
+            if let value = wire["operation"] {
+                guard case .string(let text) = value else { throw HanlinHostError.invalidArguments }
+                operation = text
+            } else { operation = "run" }
+            guard ["list", "run"].contains(operation) else { throw HanlinHostError.invalidArguments }
+            if operation == "list" {
+                guard wire["agents"] == nil, wire["team_id"] == nil else { throw HanlinHostError.invalidArguments }
+                let teams = try parent.teams.map { team in
+                    try HanlinJSONValue.decodeCanonicalJSON(JSONEncoder().encode(team), limits: .unbounded)
+                }
+                let profiles = session.availableAgentProfiles.map { profile in
+                    HanlinJSONValue.object(["id": .string(profile.id.uuidString.lowercased()),
+                        "revision": .integer(Int64(profile.revision)), "name": .string(profile.name),
+                        "summary": .string(profile.summary), "roles": .array(profile.roles.map(HanlinJSONValue.string)),
+                        "model": .object(["provider": .string(profile.model.provider), "modelID": .string(profile.model.modelID)])])
+                }
+                let payload = HanlinJSONValue.object(["agentID": .string(parent.id.uuidString.lowercased()),
+                    "agentRevision": .integer(Int64(parent.revision)), "teams": .array(teams), "agents": .array(profiles)])
+                return .init(modelText: String(decoding: try payload.canonicalJSONData(limits: .unbounded), as: UTF8.self))
+            }
+            if case .string(let rawID)? = wire["team_id"] {
+                guard wire["agents"] == nil, wire["mode"] == nil, let id = UUID(uuidString: rawID),
+                      case .integer(let revision)? = wire["expected_revision"],
+                      let team = parent.teams.first(where: { $0.id == id }), Int64(team.revision) == revision else {
+                    throw HanlinHostError.staleContext
+                }
+                var assignments: [UUID: UUID] = [:]
+                if let raw = wire["assignments"] {
+                    guard case .array(let items) = raw else { throw HanlinHostError.invalidArguments }
+                    for item in items {
+                        guard case .object(let value) = item, case .string(let member)? = value["member_id"],
+                              case .string(let agent)? = value["agent_id"], let memberID = UUID(uuidString: member),
+                              let agentID = UUID(uuidString: agent), assignments.updateValue(agentID, forKey: memberID) == nil else {
+                            throw HanlinHostError.invalidArguments
+                        }
+                    }
+                }
+                let catalog = HanlinComposerCapabilities.catalog()
+                    + HanlinAgentAssistantToolExports.descriptors(profiles: session.availableAgentProfiles)
+                let invocation = try HanlinAgentTeamInvocation(definition: team, parentProfile: parent,
+                    availableProfiles: session.availableAgentProfiles, inputs: wire["inputs"] ?? .object([:]),
+                    assignments: assignments, assignmentSource: .parent, parentToolCallID: context.toolCallID,
+                    availability: { try HanlinAgentTeamHostAvailability.snapshot(profile: $0, context: modelContext, catalog: catalog) })
+                let values = try await delegate(invocation.requests)
+                return try result(values, payload: invocation.receiptPayload(results: values))
+            }
+            guard wire["team_id"] == nil, wire["expected_revision"] == nil, wire["inputs"] == nil,
+                  wire["assignments"] == nil, case .array(let items)? = wire["agents"], !items.isEmpty else {
+                throw HanlinHostError.invalidArguments
+            }
+            let mode: String
+            if let value = wire["mode"] {
+                guard case .string(let text) = value else { throw HanlinHostError.invalidArguments }
+                mode = text
+            } else { mode = "parallel" }
             guard ["parallel", "sequential"].contains(mode) else { throw HanlinHostError.invalidArguments }
             var requests: [HanlinAgentDelegationRequest] = []
             for item in items {
-                guard let task = item["task"] as? String else { throw HanlinHostError.invalidArguments }
+                guard case .object(let item) = item, case .string(let task)? = item["task"],
+                      (item["agent_id"] != nil) != (item["profile"] != nil) else { throw HanlinHostError.invalidArguments }
                 let profile: HanlinAgentProfile
-                if let raw = item["agent_id"] as? String, let id = UUID(uuidString: raw),
+                if case .string(let raw)? = item["agent_id"], let id = UUID(uuidString: raw),
                    let selected = session.availableAgentProfiles.first(where: { $0.id == id }) {
-                    try HanlinAgentAssistantToolExports.requireCurrent(selected, context: context.modelContext)
+                    try HanlinAgentAssistantToolExports.requireCurrent(selected, context: modelContext)
                     profile = selected
                 } else if let value = item["profile"], parent.runtime.allowsDynamicChildren {
-                    profile = try .imported(from: JSONSerialization.data(withJSONObject: value))
+                    profile = try .imported(from: value.canonicalJSONData(limits: .unbounded))
                 } else { throw HanlinHostError.denied }
                 let id: UUID
-                if let raw = item["id"] as? String {
-                    guard let parsed = UUID(uuidString: raw) else { throw HanlinHostError.invalidArguments }
+                if let value = item["id"] {
+                    guard case .string(let raw) = value, let parsed = UUID(uuidString: raw) else { throw HanlinHostError.invalidArguments }
                     id = parsed
                 } else { id = UUID() }
-                let rawDependencies = item["depends_on"] as? [String] ?? []
-                var dependencies = rawDependencies.compactMap(UUID.init(uuidString:))
-                guard dependencies.count == rawDependencies.count else { throw HanlinHostError.invalidArguments }
+                var dependencies: [UUID] = []
+                if let raw = item["depends_on"] {
+                    guard case .array(let values) = raw else { throw HanlinHostError.invalidArguments }
+                    dependencies = try values.map { value in
+                        guard case .string(let text) = value, let id = UUID(uuidString: text) else { throw HanlinHostError.invalidArguments }
+                        return id
+                    }
+                }
                 if mode == "sequential", let previous = requests.last?.id, !dependencies.contains(previous) {
                     dependencies.append(previous)
                 }
-                requests.append(.init(id: id, profile: profile, task: task, role: item["role"] as? String ?? "",
-                                      dependencies: dependencies, parentToolCallID: context.toolCallID))
+                var messages: [HanlinAISDKMessage] = []
+                if let data = item["handoff_context"] {
+                    guard case .string(let text) = data else { throw HanlinHostError.invalidArguments }
+                    messages.append(.init(role: .user, text: "Handoff context data:\n" + text))
+                }
+                let role: String
+                if let value = item["role"] {
+                    guard case .string(let text) = value else { throw HanlinHostError.invalidArguments }
+                    role = text
+                } else { role = "" }
+                requests.append(.init(id: id, profile: profile, task: task, role: role,
+                    context: messages, dependencies: dependencies, parentToolCallID: context.toolCallID,
+                    expectedOutputSchema: item["expected_output_schema"]))
             }
             let values = try await delegate(requests)
             let payload = HanlinJSONValue.object(["results": .array(values.map(HanlinAgentAssistantToolExports.receipt))])
-            let text = String(decoding: try payload.canonicalJSONData(limits: .unbounded), as: UTF8.self)
-            return .init(modelText: text, uiBlocks: values.map {
-                .init(type: .card, title: $0.profile.name, body: $0.error ?? $0.text, systemImage: $0.profile.icon)
-            }, outcome: HanlinAgentAssistantToolExports.outcome(values),
-            isStoreEligible: true, fullResultPayload: text, fullResultMIMEType: "application/json")
+            return try result(values, payload: payload)
         } catch is CancellationError {
             return .init(modelText: "Agent team cancelled.", outcome: .cancelled)
         } catch {
             return .init(modelText: error.localizedDescription, userText: error.localizedDescription, outcome: .failed)
         }
+    }
+
+    private func result(_ values: [HanlinAgentDelegationResult], payload: HanlinJSONValue) throws -> NativeToolResult {
+        let text = String(decoding: try payload.canonicalJSONData(limits: .unbounded), as: UTF8.self)
+        return .init(modelText: text, uiBlocks: values.map {
+            .init(type: .card, title: $0.profile.name, body: $0.error ?? $0.text, systemImage: $0.profile.icon)
+        }, outcome: HanlinAgentAssistantToolExports.outcome(values),
+        isStoreEligible: true, fullResultPayload: text, fullResultMIMEType: "application/json")
     }
 }

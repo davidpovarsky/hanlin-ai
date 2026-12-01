@@ -6,20 +6,55 @@ import HanlinPlatformContracts
 public struct HanlinAgentDelegationRequest: Sendable, Identifiable {
     public let id: UUID
     public let profile: HanlinAgentProfile
-    public let task: String
-    public let role: String
+    public private(set) var task: String
+    public private(set) var role: String
     public private(set) var context: [HanlinAISDKMessage]
     /// Only the original coordinator fills these with completed, declared dependencies.
     public private(set) var dependencyResults: [HanlinAgentDelegationResult] = []
     public let dependencies: [UUID]
-    public let ancestorAgentIDs: [UUID]
+    public private(set) var ancestorAgentIDs: [UUID]
     public let parentToolCallID: String?
+    public let expectedOutputSchema: HanlinJSONValue?
+    public private(set) var teamBinding: HanlinAgentTeamRunBinding?
+    private var boundTeamDefinition: HanlinAgentTeamDefinition?
+    private var boundTeamOwner: HanlinAgentProfile?
     public init(id: UUID = UUID(), profile: HanlinAgentProfile, task: String, role: String = "",
                 context: [HanlinAISDKMessage] = [], dependencies: [UUID] = [], ancestorAgentIDs: [UUID] = [],
-                parentToolCallID: String? = nil) {
+                parentToolCallID: String? = nil, expectedOutputSchema: HanlinJSONValue? = nil) {
         self.id = id; self.profile = profile; self.task = task; self.role = role
         self.context = context; self.dependencies = dependencies; self.ancestorAgentIDs = ancestorAgentIDs
-        self.parentToolCallID = parentToolCallID
+        self.parentToolCallID = parentToolCallID; self.expectedOutputSchema = expectedOutputSchema
+    }
+
+    /// Adds the host's original knowledge/lineage without discarding a validated team binding.
+    public func addingHostContext(_ prefix: [HanlinAISDKMessage], ancestorAgentIDs: [UUID],
+                                  taskPrefix: String = "", defaultRole: String = "") -> Self {
+        var copy = self
+        copy.context = prefix + context; copy.ancestorAgentIDs = ancestorAgentIDs
+        if !taskPrefix.isEmpty { copy.task = taskPrefix + "\n\n" + task }
+        if copy.role.isEmpty { copy.role = defaultRole }
+        return copy
+    }
+
+    /// Internal-only: model JSON/ad-hoc requests cannot manufacture saved-team authority.
+    func boundToTeam(_ definition: HanlinAgentTeamDefinition, owner: HanlinAgentProfile,
+                     invocationID: UUID, memberID: UUID) -> Self {
+        var copy = self
+        copy.teamBinding = .init(invocationID: invocationID, teamID: definition.id,
+            teamRevision: definition.revision, memberID: memberID)
+        copy.boundTeamDefinition = definition; copy.boundTeamOwner = owner
+        return copy
+    }
+
+    fileprivate func configuredTeamMember(owner: HanlinAgentProfile) throws -> HanlinAgentTeamMember? {
+        guard let binding = teamBinding else { return nil }
+        guard boundTeamOwner == owner, let definition = boundTeamDefinition,
+              owner.teams.contains(definition), binding.teamID == definition.id,
+              binding.teamRevision == definition.revision,
+              let member = definition.members.first(where: { $0.id == binding.memberID }) else {
+            throw HanlinHostError.staleContext
+        }
+        return member
     }
 
     fileprivate func resolvingDependencies(_ values: [HanlinAgentDelegationResult]) throws -> Self {
@@ -51,13 +86,14 @@ public struct HanlinAgentDelegationResult: Sendable {
     public let structuredParts: [HanlinChatStructuredPart]
     public let usage: HanlinChatTokenUsage?
     public let error: String?
+    public let teamBinding: HanlinAgentTeamRunBinding?
     public init(delegationID: UUID, profile: HanlinAgentProfile, role: String = "", parentToolCallID: String? = nil,
                 session: HanlinHostSession? = nil, runID: UUID? = nil, outcome: Outcome,
                 text: String = "", structuredParts: [HanlinChatStructuredPart] = [],
-                usage: HanlinChatTokenUsage? = nil, error: String? = nil) {
+                usage: HanlinChatTokenUsage? = nil, error: String? = nil, teamBinding: HanlinAgentTeamRunBinding? = nil) {
         self.delegationID = delegationID; self.profile = profile; self.role = role; self.parentToolCallID = parentToolCallID
         self.session = session; self.runID = runID; self.outcome = outcome; self.text = text
-        self.structuredParts = structuredParts; self.usage = usage; self.error = error
+        self.structuredParts = structuredParts; self.usage = usage; self.error = error; self.teamBinding = teamBinding
     }
 }
 
@@ -145,12 +181,7 @@ public final class HanlinAgentDelegationCoordinator {
             throw HanlinHostError.invalidArguments
         }
         for request in requests { try validate(request) }
-        var visited = Set<UUID>()
-        while visited.count < requests.count {
-            let ready = requests.filter { !visited.contains($0.id) && Set($0.dependencies).isSubset(of: visited) }
-            guard !ready.isEmpty else { throw HanlinAgentProfileError.invalid("The agent team contains a dependency cycle.") }
-            visited.formUnion(ready.map(\.id))
-        }
+        try HanlinAgentTeamDefinition.validateDependencies(Dictionary(uniqueKeysWithValues: requests.map { ($0.id, $0.dependencies) }))
         // Reserve the whole graph before the first suspension. Concurrent team calls
         // cannot partially execute a graph whose IDs were already admitted elsewhere.
         guard ids.isDisjoint(with: reservedIDs) else { throw HanlinHostError.duplicateInvocation }
@@ -190,6 +221,9 @@ public final class HanlinAgentDelegationCoordinator {
     private func validate(_ request: HanlinAgentDelegationRequest) throws {
         try parentProfile.validate()
         try request.profile.validate()
+        if let schema = request.expectedOutputSchema {
+            _ = try HanlinHostSchemaValidation(schemaJSON: schema.canonicalJSONData(limits: .unbounded))
+        }
         guard Set(request.dependencies).count == request.dependencies.count,
               !request.dependencies.contains(request.id) else { throw HanlinHostError.invalidArguments }
         guard !request.task.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
@@ -197,16 +231,18 @@ public final class HanlinAgentDelegationCoordinator {
               !request.ancestorAgentIDs.contains(request.profile.id) else {
             throw HanlinAgentProfileError.invalid("Delegation needs a task and cannot contain an agent cycle.")
         }
-        let configured = parentProfile.children.first { $0.agentID == request.profile.id }
-        guard configured != nil || authorizedToolAgentIDs.contains(request.profile.id) || parentProfile.runtime.allowsDynamicChildren else {
+        let teamMember = try request.configuredTeamMember(owner: parentProfile)
+        let configured = (parentProfile.children + (teamMember?.savedAgentReferences ?? []))
+            .filter { $0.agentID == request.profile.id }
+        guard !configured.isEmpty || authorizedToolAgentIDs.contains(request.profile.id) || parentProfile.runtime.allowsDynamicChildren else {
             throw HanlinAgentProfileError.invalid("This child is not configured and dynamic children are disabled.")
         }
-        if let revision = configured?.revision, revision != request.profile.revision {
-            throw HanlinAgentProfileError.missingRevision(revision)
+        if !configured.isEmpty, !configured.contains(where: { $0.revision == nil || $0.revision == request.profile.revision }) {
+            throw HanlinAgentProfileError.missingRevision(request.profile.revision)
         }
         // A host-resolved saved child has its own user-authored permissions. A dynamically
         // generated profile cannot expand its parent's tool or free-API authority.
-        if configured != nil || authorizedToolAgentIDs.contains(request.profile.id) { return }
+        if !configured.isEmpty || authorizedToolAgentIDs.contains(request.profile.id) { return }
         guard parentProfile.freeAPIAccess || !request.profile.freeAPIAccess else { throw HanlinHostError.denied }
         if let operations = parentProfile.appleOperationIDs, request.profile.freeAPIAccess {
             guard let childOperations = request.profile.appleOperationIDs,
@@ -241,7 +277,8 @@ public final class HanlinAgentDelegationCoordinator {
             sessions[request.id] = child
             try Task.checkCancellation()
             let lineage = HanlinAgentRunLineage(parentSessionID: parent.id, parentRunID: parentRunID,
-                delegationID: request.id, role: request.role, ancestorAgentIDs: request.ancestorAgentIDs + [parentProfile.id])
+                delegationID: request.id, role: request.role, ancestorAgentIDs: request.ancestorAgentIDs + [parentProfile.id],
+                team: request.teamBinding)
             let stream = try await child.stream(messages: request.context + [.init(role: .user, text: request.task)],
                 systemPrompt: request.profile.instructions, modelReference: request.profile.model,
                 maxSteps: request.profile.runtime.maxSteps, agentProfile: request.profile, lineage: lineage)
@@ -277,9 +314,17 @@ public final class HanlinAgentDelegationCoordinator {
             }
             if deadline.expired { throw HanlinHostError.deadlineExceeded }
             guard sawFinish else { throw HanlinHostError.invalidRecord }
+            if let schema = request.expectedOutputSchema {
+                do {
+                    try HanlinHostSchemaValidation(schemaJSON: schema.canonicalJSONData(limits: .unbounded))
+                        .validate(argumentsJSON: Data(text.utf8))
+                } catch {
+                    throw HanlinAgentProfileError.invalid("The child completed, but its output did not satisfy the team contract: " + error.localizedDescription)
+                }
+            }
             return .init(delegationID: request.id, profile: request.profile, role: request.role, parentToolCallID: request.parentToolCallID,
                 session: child.identity, runID: runID,
-                outcome: .completed, text: text, structuredParts: parts, usage: usage, error: nil)
+                outcome: .completed, text: text, structuredParts: parts, usage: usage, error: nil, teamBinding: request.teamBinding)
         } catch {
             if let session { await session.invalidate() }
             let failure: Error = deadline.expired ? HanlinHostError.deadlineExceeded : error
@@ -287,7 +332,7 @@ public final class HanlinAgentDelegationCoordinator {
             return .init(delegationID: request.id, profile: request.profile, role: request.role, parentToolCallID: request.parentToolCallID,
                 session: session?.identity, runID: runID,
                 outcome: cancelled ? .cancelled : .failed, text: text, structuredParts: parts, usage: usage,
-                error: cancelled ? nil : failure.localizedDescription)
+                error: cancelled ? nil : failure.localizedDescription, teamBinding: request.teamBinding)
         }
     }
 
@@ -295,6 +340,6 @@ public final class HanlinAgentDelegationCoordinator {
                         error: String) -> HanlinAgentDelegationResult {
         .init(delegationID: request.id, profile: request.profile, role: request.role, parentToolCallID: request.parentToolCallID,
               session: nil, runID: nil,
-              outcome: outcome, text: "", structuredParts: [], usage: nil, error: error)
+              outcome: outcome, text: "", structuredParts: [], usage: nil, error: error, teamBinding: request.teamBinding)
     }
 }

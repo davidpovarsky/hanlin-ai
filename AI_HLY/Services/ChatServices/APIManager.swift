@@ -4566,11 +4566,8 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         let bound = try requests.map { request in
             let configuration = parentProfile.children.first { $0.agentID == request.profile.id }
             let instructions = configuration?.instructions ?? ""
-            return HanlinAgentDelegationRequest(id: request.id, profile: request.profile,
-                task: instructions.isEmpty ? request.task : instructions + "\n\n" + request.task,
-                role: request.role.isEmpty ? (configuration?.role ?? "") : request.role,
-                context: try self.profileKnowledgeMessages(request.profile) + request.context, dependencies: request.dependencies,
-                ancestorAgentIDs: ancestors, parentToolCallID: request.parentToolCallID)
+            return request.addingHostContext(try self.profileKnowledgeMessages(request.profile),
+                ancestorAgentIDs: ancestors, taskPrefix: instructions, defaultRole: configuration?.role ?? "")
         }
         return try await coordinator.runTeam(bound)
     }
@@ -4586,7 +4583,8 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         if let saved = parentCapabilities.availableAgentProfiles.first(where: { $0.id == profile.id }) {
             guard saved == profile else { throw HanlinHostError.denied }
             try HanlinAgentAssistantToolExports.requireCurrent(saved, context: context)
-        } else if parentProfile.children.contains(where: { $0.agentID == profile.id }) {
+        } else if (parentProfile.children + parentProfile.teams.flatMap(\.savedAgentReferences))
+            .contains(where: { $0.agentID == profile.id }) {
             throw HanlinAgentProfileError.invalid("The configured child is no longer available.")
         }
         let matches = try context.fetch(FetchDescriptor<AllModels>()).filter {

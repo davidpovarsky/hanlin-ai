@@ -31,6 +31,11 @@ extension HanlinAgentDelegationResult {
                     "totalTokens": value.totalTokens.map { .integer(Int64($0)) } ?? .null
                 ])
             } ?? .null,
+            "team": teamBinding.map { binding in
+                .object(["invocationID": .string(binding.invocationID.uuidString.lowercased()),
+                    "teamID": .string(binding.teamID.uuidString.lowercased()), "teamRevision": .integer(Int64(binding.teamRevision)),
+                    "memberID": .string(binding.memberID.uuidString.lowercased())])
+            } ?? .null,
             "error": error.map(HanlinJSONValue.string) ?? .null
         ])
     }

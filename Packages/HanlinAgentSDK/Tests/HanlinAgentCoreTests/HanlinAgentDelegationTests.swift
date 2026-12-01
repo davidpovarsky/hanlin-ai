@@ -11,13 +11,14 @@ import Testing
 private actor DelegationModelSource {
     private(set) var requests: [[String]] = []
     private(set) var prompts: [[LanguageModelV3Message]] = []
+    private(set) var modelIDs: [String] = []
     private var streams: [AsyncThrowingStream<LanguageModelV3StreamPart, Error>.Continuation] = []
     private var waiters: [(Int, CheckedContinuation<Void, Never>)] = []
     let held: Bool
     let answer: String
     init(held: Bool = false, answer: String = "Independent result") { self.held = held; self.answer = answer }
-    func open(_ options: LanguageModelV3CallOptions) -> LanguageModelV3StreamResult {
-        prompts.append(options.prompt)
+    func open(_ options: LanguageModelV3CallOptions, modelID: String) -> LanguageModelV3StreamResult {
+        prompts.append(options.prompt); modelIDs.append(modelID)
         requests.append((options.tools ?? []).compactMap {
             guard case .function(let function) = $0 else { return nil }
             return function.name
@@ -45,13 +46,14 @@ private actor DelegationModelSource {
 }
 private struct DelegationScriptModel: LanguageModelV3 {
     let provider = "fixture"
-    let modelId = "delegation"
+    let modelId: String
     let source: DelegationModelSource
+    init(source: DelegationModelSource, modelID: String = "delegation") { self.source = source; self.modelId = modelID }
     func doGenerate(options: LanguageModelV3CallOptions) async throws -> LanguageModelV3GenerateResult {
         throw HanlinHostError.unsupportedProviderCapability
     }
     func doStream(options: LanguageModelV3CallOptions) async throws -> LanguageModelV3StreamResult {
-        await source.open(options)
+        await source.open(options, modelID: modelId)
     }
 }
 
@@ -64,11 +66,11 @@ private struct DelegationScriptModel: LanguageModelV3 {
         .init(name: name, model: .init(provider: "fixture", modelID: "delegation"))
     }
     @MainActor private func session(parent: HanlinHostSession, source: DelegationModelSource,
-                                   store: HanlinInMemoryConversationStore) -> HanlinAgentSession {
+                                   store: HanlinInMemoryConversationStore, modelID: String = "delegation") -> HanlinAgentSession {
         let identity = HanlinHostSession(conversationID: UUID(),
             context: .init(namespace: parent.context.namespace, sceneID: parent.context.sceneID, generation: UUID()))
-        let config = HanlinChatModelConfiguration(modelID: "fixture", endpoint: URL(filePath: "/fixture"), apiKey: "")
-        let engine = HanlinAISDKAgentEngine(configuration: config, model: .v3(DelegationScriptModel(source: source)))
+        let config = HanlinChatModelConfiguration(modelID: modelID, endpoint: URL(filePath: "/fixture"), apiKey: "")
+        let engine = HanlinAISDKAgentEngine(configuration: config, model: .v3(DelegationScriptModel(source: source, modelID: modelID)))
         return .init(identity: identity, host: SyntheticFixtureHost(context: identity.context), engine: engine, store: store)
     }
 
@@ -301,5 +303,218 @@ private struct DelegationScriptModel: LanguageModelV3 {
             Issue.record("Repeated dependency IDs must fail before any factory.")
         } catch {}
         #expect(factoryCount == 0)
+    }
+
+    @Test(.timeLimit(.minutes(1))) @MainActor
+    func savedTeamUsesOriginalParallelSessionsThenRoutesToItsDependentReviewer() async throws {
+        let parent = try identity(), store = HanlinInMemoryConversationStore()
+        var owner = profile("Team owner"), first = profile("Research A")
+        var second = profile("Weather specialist"), reviewer = profile("Reviewer")
+        first.model = .init(provider: "fixture", modelID: "research-model")
+        second.model = .init(provider: "fixture", modelID: "weather-model")
+        reviewer.model = .init(provider: "fixture", modelID: "review-model")
+        let firstMember = HanlinAgentTeamMember(title: "Research", roles: ["specialist"],
+            task: .template("Research ${/inputs/topic}"), agent: .init(agentID: first.id))
+        let rule = HanlinAgentRoutingRule(title: "Weather input",
+            condition: .equals(.reference("/inputs/topic"), .literal(.string("weather"))), agentID: second.id)
+        let secondMember = HanlinAgentTeamMember(title: "Domain research", roles: ["specialist", "analyst"],
+            task: .template("Inspect ${/inputs/topic}"), routing: .init(mode: .automatic,
+                candidates: [.init(agentID: first.id), .init(agentID: second.id)], rules: [rule],
+                requiredModelFeatures: [.text]))
+        let reviewMember = HanlinAgentTeamMember(title: "Review and merge", roles: ["reviewer"],
+            task: .literal(.string("Review both actual research results")),
+            agent: .init(agentID: reviewer.id), dependencies: [firstMember.id, secondMember.id],
+            outputSchema: .object(["type": .string("object"),
+                "properties": .object(["decision": .object(["type": .string("string")])]),
+                "required": .array([.string("decision")]), "additionalProperties": .bool(false)]))
+        let team = HanlinAgentTeamDefinition(title: "Research team", goal: "Review the requested topic",
+            members: [firstMember, secondMember, reviewMember], outputMemberIDs: [reviewMember.id])
+        owner.teams = [team]
+        let invocation = try HanlinAgentTeamInvocation(definition: team, parentProfile: owner,
+            availableProfiles: [first, second, reviewer], inputs: .object(["topic": .string("weather")]),
+            availability: { _ in .init(modelFeatures: [.text], declaredCapabilities: []) })
+        let sourceA = DelegationModelSource(held: true, answer: "ACTUAL_RESEARCH_A")
+        let sourceB = DelegationModelSource(held: true, answer: "ACTUAL_RESEARCH_B")
+        let sourceReview = DelegationModelSource(answer: #"{"decision":"approved"}"#)
+        let sources = [first.id: sourceA, second.id: sourceB, reviewer.id: sourceReview]
+        let coordinator = HanlinAgentDelegationCoordinator(parent: parent, parentRunID: UUID(), parentProfile: owner) { request in
+            guard let source = sources[request.profile.id] else { throw HanlinHostError.invalidRecord }
+            return self.session(parent: parent, source: source, store: store, modelID: request.profile.model.modelID)
+        }
+        let running = Task { @MainActor in try await coordinator.runTeam(invocation.requests) }
+        defer { running.cancel(); Task { await sourceA.release(); await sourceB.release() } }
+        await sourceA.waitForRequests(1); await sourceB.waitForRequests(1)
+        #expect(coordinator.runningDelegationIDs.count == 2)
+        #expect(await sourceReview.requests.isEmpty)
+        await sourceA.release(); await sourceB.release()
+        let values = try await running.value
+        #expect(values.count == 3 && values.allSatisfy { $0.outcome == .completed })
+        #expect(Set(values.compactMap { $0.session?.id }).count == 3)
+        #expect(await sourceA.modelIDs == ["research-model"])
+        #expect(await sourceB.modelIDs == ["weather-model"])
+        #expect(await sourceReview.modelIDs == ["review-model"])
+        let reviewPrompt = try #require(await sourceReview.prompts.first)
+        let reviewText = reviewPrompt.flatMap { message -> [String] in
+            guard case .user(let parts, _) = message else { return [] }
+            return parts.compactMap { if case .text(let value) = $0 { value.text } else { nil } }
+        }.joined(separator: "\n")
+        #expect(reviewText.contains("ACTUAL_RESEARCH_A") && reviewText.contains("ACTUAL_RESEARCH_B"))
+        #expect(invocation.routingDecisions[1].agentID == second.id)
+        #expect(invocation.routingDecisions[1].matchedRuleID == rule.id)
+        #expect(!invocation.routingDecisions[1].fallbackUsed)
+        let reviewed = try #require(values.first(where: { $0.profile.id == reviewer.id }))
+        guard case .object(let receipt) = invocation.receiptPayload(results: values) else { Issue.record("Missing team receipt"); return }
+        #expect(receipt["outputs"] == .array([reviewed.receiptPayload]))
+        guard case .array(let receipts)? = receipt["results"] else { Issue.record("Missing child receipts"); return }
+        #expect(receipts.count == 3)
+    }
+
+    @Test @MainActor
+    func automaticRouterRequiresAnUnambiguousCandidateOrExplicitAvailableFallback() throws {
+        var owner = profile("Owner")
+        let first = profile("Candidate"), second = profile("Candidate")
+        var member = HanlinAgentTeamMember(title: "Selection", task: .literal(.string("Unmatched work")),
+            routing: .init(mode: .automatic, candidates: [.init(agentID: first.id), .init(agentID: second.id)]))
+        var team = HanlinAgentTeamDefinition(title: "Router", goal: "Unique decision", members: [member])
+        owner.teams = [team]
+        do {
+            _ = try HanlinAgentTeamInvocation(definition: team, parentProfile: owner, availableProfiles: [first, second],
+                availability: { _ in .init(modelFeatures: [.text], declaredCapabilities: []) })
+            Issue.record("Ambiguous candidates must not silently choose by list or UUID order.")
+        } catch {}
+        member.routing?.fallbackAgentID = second.id
+        team.members = [member]; owner.teams = [team]
+        let invocation = try HanlinAgentTeamInvocation(definition: team, parentProfile: owner, availableProfiles: [first, second],
+            availability: { _ in .init(modelFeatures: [.text], declaredCapabilities: []) })
+        #expect(invocation.requests.first?.profile.id == second.id)
+        #expect(invocation.routingDecisions.first?.fallbackUsed == true)
+        do {
+            _ = try HanlinAgentTeamInvocation(definition: team, parentProfile: owner, availableProfiles: [first, second],
+                availability: { _ in .init(modelFeatures: [], declaredCapabilities: [], unavailabilityReason: "Actual host reports unavailable") })
+            Issue.record("The explicit fallback cannot bypass current host availability.")
+        } catch {}
+        member.routing?.mode = .parentManaged
+        team.members = [member]; owner.teams = [team]
+        do {
+            _ = try HanlinAgentTeamInvocation(definition: team, parentProfile: owner, availableProfiles: [first, second],
+                availability: { _ in .init(modelFeatures: [.text], declaredCapabilities: []) })
+            Issue.record("A parent-managed member requires the parent's actual assignment.")
+        } catch {}
+        let assigned = try HanlinAgentTeamInvocation(definition: team, parentProfile: owner, availableProfiles: [first, second],
+            assignments: [member.id: first.id], availability: { _ in .init(modelFeatures: [.text], declaredCapabilities: []) })
+        #expect(assigned.requests.first?.profile.id == first.id)
+        #expect(assigned.routingDecisions.first?.fallbackUsed == false)
+        member.routing?.mode = .manual
+        team.members = [member]; owner.teams = [team]
+        do {
+            _ = try HanlinAgentTeamInvocation(definition: team, parentProfile: owner, availableProfiles: [first, second],
+                assignments: [member.id: first.id], assignmentSource: .parent,
+                availability: { _ in .init(modelFeatures: [.text], declaredCapabilities: []) })
+            Issue.record("Model arguments must not impersonate a manual user assignment.")
+        } catch {}
+        let manual = try HanlinAgentTeamInvocation(definition: team, parentProfile: owner, availableProfiles: [first, second],
+            assignments: [member.id: first.id], assignmentSource: .user,
+            availability: { _ in .init(modelFeatures: [.text], declaredCapabilities: []) })
+        #expect(manual.routingDecisions.first?.assignmentSource == "user")
+    }
+
+    @Test(.timeLimit(.minutes(1))) @MainActor
+    func failedTeamOutputContractPreservesActualCompletionWithoutRetry() async throws {
+        let parent = try identity(), source = DelegationModelSource(answer: "Completed but not JSON")
+        let store = HanlinInMemoryConversationStore()
+        var owner = profile("Owner")
+        owner.runtime.allowsDynamicChildren = true
+        let coordinator = HanlinAgentDelegationCoordinator(parent: parent, parentRunID: UUID(), parentProfile: owner) { _ in
+            self.session(parent: parent, source: source, store: store)
+        }
+        let result = try await coordinator.run(.init(profile: profile(), task: "Return the required object",
+            expectedOutputSchema: .object(["type": .string("object")])))
+        #expect(result.outcome == .failed)
+        #expect(result.text == "Completed but not JSON")
+        #expect(result.error?.contains("output did not satisfy the team contract") == true)
+        #expect(await source.requests.count == 1)
+        let child = try #require(result.session), run = try #require(result.runID)
+        let record = try #require(await store.load(child.conversationID, namespace: parent.context.namespace))
+        #expect(record.entries.contains { entry in
+            guard entry.runID == run, case .finished = entry.payload else { return false }
+            return true
+        })
+        #expect(record.entries.contains { if case .text("Completed but not JSON") = $0.payload { true } else { false } })
+    }
+
+    @Test @MainActor
+    func dynamicTeamTemplatesGetFreshIdentitiesAndCannotExpandTheParentScope() async throws {
+        let parent = try identity()
+        var owner = profile("Owner"), template = profile("Temporary specialist")
+        owner.runtime.allowsDynamicChildren = true
+        owner.defaultToolExposure = .disabled
+        template.defaultToolExposure = .direct
+        let member = HanlinAgentTeamMember(title: "Temporary", task: .literal(.string("Inspect")),
+            dynamicProfile: template)
+        let team = HanlinAgentTeamDefinition(title: "Dynamic", goal: "Temporary child", members: [member])
+        owner.teams = [team]
+        let availability: @MainActor (HanlinAgentProfile) -> HanlinAgentRoutingAvailability = { _ in
+            .init(modelFeatures: [.text, .toolUse], declaredCapabilities: [])
+        }
+        let first = try HanlinAgentTeamInvocation(definition: team, parentProfile: owner, availableProfiles: [], availability: availability)
+        let second = try HanlinAgentTeamInvocation(definition: team, parentProfile: owner, availableProfiles: [], availability: availability)
+        #expect(first.requests.first?.profile.id != template.id)
+        #expect(first.requests.first?.profile.id != second.requests.first?.profile.id)
+        var factories = 0
+        let coordinator = HanlinAgentDelegationCoordinator(parent: parent, parentRunID: UUID(), parentProfile: owner) { _ in
+            factories += 1; throw HanlinHostError.invalidContext
+        }
+        do {
+            _ = try await coordinator.runTeam(first.requests)
+            Issue.record("A dynamic template cannot broaden the owner's disabled tool scope.")
+        } catch {
+            #expect(error as? HanlinHostError == .denied)
+        }
+        #expect(factories == 0)
+    }
+
+    @Test(.timeLimit(.minutes(1))) @MainActor
+    func teamCandidatesCannotBeAdmittedOutsideTheirOriginalDefinition() async throws {
+        let parent = try identity(), store = HanlinInMemoryConversationStore(), source = DelegationModelSource()
+        var owner = profile("Owner")
+        let child = profile("Team-only specialist")
+        let member = HanlinAgentTeamMember(title: "Specialist", task: .literal(.string("Allowed team task")),
+            agent: .init(agentID: child.id))
+        let team = HanlinAgentTeamDefinition(title: "Explicit team", goal: "Scoped assignment", members: [member])
+        owner.teams = [team]
+        let invocation = try HanlinAgentTeamInvocation(definition: team, parentProfile: owner, availableProfiles: [child],
+            availability: { _ in .init(modelFeatures: [.text], declaredCapabilities: []) })
+        var factories = 0
+        let coordinator = HanlinAgentDelegationCoordinator(parent: parent, parentRunID: UUID(), parentProfile: owner) { request in
+            factories += 1
+            return self.session(parent: parent, source: source, store: store)
+        }
+        do {
+            _ = try await coordinator.run(.init(profile: child, task: "Unbound ad-hoc assignment"))
+            Issue.record("A router candidate does not grant unrelated ad-hoc delegation.")
+        } catch {
+            #expect(error as? HanlinAgentProfileError == .invalid("This child is not configured and dynamic children are disabled."))
+        }
+        #expect(factories == 0)
+        let bound = invocation.requests.map {
+            $0.addingHostContext([.init(role: .user, text: "Original host knowledge")], ancestorAgentIDs: [])
+        }
+        let values = try await coordinator.runTeam(bound)
+        #expect(values.count == 1 && values[0].outcome == .completed)
+        #expect(factories == 1)
+        let result = try #require(values.first), identity = try #require(result.session), runID = try #require(result.runID)
+        let record = try #require(await store.load(identity.conversationID, namespace: parent.context.namespace))
+        #expect(record.agentRunLineage?[runID]?.team?.invocationID == invocation.id)
+        #expect(record.agentRunLineage?[runID]?.team?.memberID == member.id)
+        var changedOwner = owner
+        changedOwner.teams[0].goal = "A different definition without changing its claimed revision"
+        let stale = HanlinAgentDelegationCoordinator(parent: parent, parentRunID: UUID(), parentProfile: changedOwner) { _ in
+            factories += 1; throw HanlinHostError.invalidContext
+        }
+        do {
+            _ = try await stale.runTeam(invocation.requests)
+            Issue.record("An unchanged ID/revision cannot reuse a request bound to a different actual profile.")
+        } catch { #expect(error as? HanlinHostError == .staleContext) }
+        #expect(factories == 1)
     }
 }

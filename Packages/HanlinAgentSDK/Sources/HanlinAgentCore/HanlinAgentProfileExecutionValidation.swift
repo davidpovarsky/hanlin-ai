@@ -17,6 +17,15 @@ public enum HanlinAgentProfileExecutionValidation {
         for workflow in profile.workflows {
             _ = try HanlinHostSchemaValidation(schemaJSON: workflow.inputSchema.canonicalJSONData())
         }
+        for team in profile.teams {
+            _ = try HanlinHostSchemaValidation(schemaJSON: team.inputSchema.canonicalJSONData(limits: .unbounded))
+            for member in team.members {
+                if let schema = member.outputSchema {
+                    _ = try HanlinHostSchemaValidation(schemaJSON: schema.canonicalJSONData(limits: .unbounded))
+                }
+                if let dynamic = member.dynamicProfile { try validate(dynamic) }
+            }
+        }
         if let schema = profile.runtime.responseSchema {
             _ = try HanlinHostSchemaValidation(schemaJSON: schema.canonicalJSONData())
         }

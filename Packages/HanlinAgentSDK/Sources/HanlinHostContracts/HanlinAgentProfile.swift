@@ -121,6 +121,8 @@ public struct HanlinAgentProfile: Codable, Hashable, Sendable, Identifiable {
     public var presentationProfileVersion: Int?
     public var home: HanlinAgentHomeConfiguration
     public var children: [HanlinAgentChildReference]
+    public var roles: [String]
+    public var teams: [HanlinAgentTeamDefinition]
     public var runtime: HanlinAgentRuntimeConfiguration
     public var toolExports: [HanlinAgentToolExport]
     public var workflows: [HanlinAgentWorkflowDefinition]
@@ -134,7 +136,8 @@ public struct HanlinAgentProfile: Codable, Hashable, Sendable, Identifiable {
                 presentationProfileID: String? = nil, presentationProfileVersion: Int? = nil,
                 home: HanlinAgentHomeConfiguration = .init(), children: [HanlinAgentChildReference] = [],
                 runtime: HanlinAgentRuntimeConfiguration = .init(), toolExports: [HanlinAgentToolExport] = [],
-                workflows: [HanlinAgentWorkflowDefinition] = [], triggers: [HanlinAgentTriggerDefinition] = []) {
+                workflows: [HanlinAgentWorkflowDefinition] = [], triggers: [HanlinAgentTriggerDefinition] = [],
+                roles: [String] = [], teams: [HanlinAgentTeamDefinition] = []) {
         self.schemaVersion = Self.currentSchemaVersion; self.id = id; self.revision = revision
         self.name = name; self.icon = icon; self.summary = summary; self.instructions = instructions
         self.model = model; self.tools = tools; self.defaultToolExposure = defaultToolExposure
@@ -142,7 +145,7 @@ public struct HanlinAgentProfile: Codable, Hashable, Sendable, Identifiable {
         self.memoryScope = memoryScope; self.suggestedStarters = suggestedStarters
         self.presentationProfileID = presentationProfileID; self.presentationProfileVersion = presentationProfileVersion
         self.home = home; self.children = children; self.runtime = runtime; self.toolExports = toolExports
-        self.workflows = workflows; self.triggers = triggers
+        self.workflows = workflows; self.triggers = triggers; self.roles = roles; self.teams = teams
     }
 
     public func validate() throws {
@@ -189,6 +192,11 @@ public struct HanlinAgentProfile: Codable, Hashable, Sendable, Identifiable {
             if let output = action.outputSchema { try Self.validateSchemaRoot(output) }
         }
         if let schema = runtime.responseSchema { try Self.validateSchemaRoot(schema) }
+        guard roles.allSatisfy({ !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }),
+              Set(roles).count == roles.count, Set(teams.map(\.id)).count == teams.count else {
+            throw HanlinAgentProfileError.invalid("Agent roles and saved team identifiers must be distinct.")
+        }
+        for team in teams { try team.validate(ownerAgentID: id) }
         try HanlinAgentWorkflowDefinition.validateLibrary(workflows)
         guard Set(triggers.map(\.id)).count == triggers.count else { throw HanlinAgentProfileError.invalid("Trigger identifiers must be unique.") }
         for trigger in triggers {
@@ -256,7 +264,7 @@ public struct HanlinAgentProfile: Codable, Hashable, Sendable, Identifiable {
     private enum CodingKeys: String, CodingKey {
         case schemaVersion, id, revision, name, icon, summary, instructions, model, tools, defaultToolExposure
         case freeAPIAccess, appleOperationIDs, knowledgeReferences, memoryScope, suggestedStarters
-        case presentationProfileID, presentationProfileVersion, home, children, runtime, toolExports, workflows, triggers
+        case presentationProfileID, presentationProfileVersion, home, children, runtime, toolExports, workflows, triggers, roles, teams
     }
 
     public init(from decoder: Decoder) throws {
@@ -284,6 +292,8 @@ public struct HanlinAgentProfile: Codable, Hashable, Sendable, Identifiable {
         toolExports = try c.decodeIfPresent([HanlinAgentToolExport].self, forKey: .toolExports) ?? []
         workflows = try c.decodeIfPresent([HanlinAgentWorkflowDefinition].self, forKey: .workflows) ?? []
         triggers = try c.decodeIfPresent([HanlinAgentTriggerDefinition].self, forKey: .triggers) ?? []
+        roles = try c.decodeIfPresent([String].self, forKey: .roles) ?? []
+        teams = try c.decodeIfPresent([HanlinAgentTeamDefinition].self, forKey: .teams) ?? []
     }
 }
 
