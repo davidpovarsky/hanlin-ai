@@ -12,6 +12,8 @@ struct TorahEvidenceRecord: Codable, Hashable, Sendable {
     let requestID: String?
     let createdAt: Date
     let expiresAt: Date
+    // Only a host-issued source attachment can authorize a later delegated read.
+    var sourceWasLeased = false
 }
 
 actor TorahEvidenceStore {
@@ -44,6 +46,14 @@ actor TorahEvidenceStore {
         if let requestID, let recReqID = record.requestID, !requestID.isEmpty, requestID != "default_request" {
             guard recReqID == requestID else { return nil }
         }
+        return record
+    }
+
+    func retrieve(evidenceID: String, authorizedAttachment: AuthorizedAttachmentRegistry.FileAccess) async throws -> TorahEvidenceRecord? {
+        try await authorizedAttachment.requireCurrentAuthority()
+        cleanExpired()
+        guard let record = evidenceMap[evidenceID], record.sourceWasLeased,
+              record.attachmentHandle == authorizedAttachment.metadata.handle else { return nil }
         return record
     }
 
@@ -90,7 +100,7 @@ struct TorahOCRExcerptTool: NativeTool {
             description: "Extract OCR transcription and geometric lines from a photographed book excerpt. Does NOT identify or guess book title from memory.",
             parameters: NativeToolSchema.object(
                 properties: [
-                    "attachment_handle": NativeToolSchema.string(description: "Identifier of the image attachment in the current chat."),
+                    "attachment_handle": NativeToolSchema.string(description: "The image attachment handle authorized for this request, including an explicitly delegated attachment."),
                     "region": NativeToolSchema.object(
                         properties: [
                             "x": NativeToolSchema.number(description: "Normalized X coordinate (0-1)."),
@@ -134,8 +144,16 @@ struct TorahOCRExcerptTool: NativeTool {
                 )
             }
 
-            // Resolve real image data strictly via context attachment resolver / AuthorizedAttachmentRegistry
-            let imageData = try await context.resolveAttachment(handle: handle)
+            let file = try await context.resolveAttachmentFile(handle: handle)
+            let imageData: Data
+            if let file {
+                guard file.metadata.handle == handle else {
+                    throw HanlinHostServiceError.invalidRequest("Attachment handle does not match the original resource.")
+                }
+                imageData = try await file.read()
+            } else {
+                imageData = try await context.resolveAttachment(handle: handle)
+            }
 
             var regionTuple: (x: Double, y: Double, width: Double, height: Double)? = nil
             if let regionDict = arguments["region"] as? [String: Any],
@@ -184,9 +202,11 @@ struct TorahOCRExcerptTool: NativeTool {
                 chatID: validChatID,
                 requestID: context.effectiveRequestID,
                 createdAt: now,
-                expiresAt: expiresAt
+                expiresAt: expiresAt,
+                sourceWasLeased: file != nil
             )
 
+            try await file?.requireCurrentAuthority()
             await TorahEvidenceStore.shared.store(record: evidenceRecord)
 
             let modelText = """
@@ -245,7 +265,8 @@ struct TorahIdentifyExcerptTool: NativeTool {
             description: "Identify the work and canonical passage from OCR evidence or verified user text. Distinguishes between verified match, ambiguous text, quoted verses, and out-of-corpus works.",
             parameters: NativeToolSchema.object(
                 properties: [
-                    "evidence_id": NativeToolSchema.string(description: "Identifier of previously obtained OCREvidence."),
+                    "evidence_id": NativeToolSchema.string(description: "Full identifier of previously obtained OCR evidence."),
+                    "attachment_handle": NativeToolSchema.string(description: "With evidence_id, supply its original authorized image handle when using explicitly delegated evidence."),
                     "text": NativeToolSchema.string(description: "Explicit transcribed text to identify if evidence_id is not provided."),
                     "allow_remote": NativeToolSchema.boolean(description: "Whether to allow remote fallback (e.g. Sefaria) if local offline search does not identify the passage. Defaults to false.")
                 ]
@@ -257,25 +278,38 @@ struct TorahIdentifyExcerptTool: NativeTool {
         do {
             let arguments = try NativeToolJSON.validatedDictionary(
                 from: argumentsJSON,
-                allowedKeys: ["evidence_id", "text", "allow_remote"]
+                allowedKeys: ["evidence_id", "text", "allow_remote", "attachment_handle"]
             )
 
-            var rawText = ""
+            let rawText: String
+            let providerID: String
+            var sourceLease: AuthorizedAttachmentRegistry.FileAccess?
             if let evID = arguments["evidence_id"] as? String {
-                guard let validChatID = context.effectiveChatID,
-                      let stored = await TorahEvidenceStore.shared.retrieve(
-                          evidenceID: evID,
-                          chatID: validChatID,
-                          requestID: context.effectiveRequestID
-                      ) else {
+                let record: TorahEvidenceRecord?
+                if arguments["attachment_handle"] != nil {
+                    let handle = try NativeToolJSON.strictRequiredString(arguments, "attachment_handle")
+                    guard let file = try await context.resolveAttachmentFile(handle: handle),
+                          file.metadata.handle == handle else {
+                        throw HanlinHostServiceError.invalidRequest("An authorized original attachment is required for this evidence.")
+                    }
+                    record = try await TorahEvidenceStore.shared.retrieve(evidenceID: evID, authorizedAttachment: file)
+                    sourceLease = file
+                } else if let chatID = context.effectiveChatID {
+                    record = await TorahEvidenceStore.shared.retrieve(evidenceID: evID, chatID: chatID, requestID: context.effectiveRequestID)
+                } else {
+                    record = nil
+                }
+                guard let stored = record else {
                     return RuntimeToolSupport.failure(
                         HanlinHostServiceError.invalidRequest("Evidence ID '\(evID)' not found, expired, or belongs to another chat session."),
                         title: "Evidence Not Found"
                     )
                 }
                 rawText = stored.rawText
-            } else if let explicit = arguments["text"] as? String {
+                providerID = stored.providerID
+            } else if let explicit = arguments["text"] as? String, arguments["attachment_handle"] == nil {
                 rawText = explicit
+                providerID = "explicit_text"
             } else {
                 return RuntimeToolSupport.failure(
                     HanlinHostServiceError.invalidRequest("Either 'evidence_id' or 'text' must be provided."),
@@ -295,12 +329,12 @@ struct TorahIdentifyExcerptTool: NativeTool {
                 OCRLine(lineID: UUID().uuidString.prefix(6).description, rawText: $0, boundingBox: .full)
             }
             let ocrEvidence = OCREvidence(
-                evidenceID: (arguments["evidence_id"] as? String) ?? "ev_\(UUID().uuidString.prefix(8))",
+                evidenceID: (arguments["evidence_id"] as? String) ?? "ev_\(UUID().uuidString)",
                 imageHash: "img_\(UUID().uuidString.prefix(8))",
                 imageWidth: 1024,
                 imageHeight: 1400,
-                providerID: "apple_vision_local",
-                modelRevision: "v3",
+                providerID: providerID,
+                modelRevision: "unspecified",
                 rawText: rawText,
                 lines: evidenceLines
             )
@@ -308,6 +342,7 @@ struct TorahIdentifyExcerptTool: NativeTool {
             let allowRemote = (arguments["allow_remote"] as? Bool) ?? false
             let identification = await TorahLibraryCoordinator.shared.identifyExcerpt(evidence: ocrEvidence, allowRemoteFallback: allowRemote)
 
+            try await sourceLease?.requireCurrentAuthority()
             let statusStr = identification.status.rawValue
             if let top = identification.selectedCandidate {
                 let roleStr = top.sourceRole.rawValue
