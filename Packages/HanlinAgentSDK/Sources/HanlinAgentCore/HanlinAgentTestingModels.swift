@@ -220,9 +220,11 @@ public struct HanlinAgentTestReport: Codable, Hashable, Sendable, Identifiable {
     public let startedAt: Date
     public var completedAt: Date?
     public var observations: [HanlinAgentTestObservation]
+    /// Host-owned preparation rows without an admitted Session. Optional for old report JSON.
+    public var unpreparedObservations: [HanlinAgentTestUnpreparedObservation]? = nil
     /// No all-pass summary is synthesized for an empty, cancelled or unexecuted matrix.
     public var allDeterministicAssertionsPassed: Bool {
-        !observations.isEmpty && observations.allSatisfy {
+        (unpreparedObservations?.isEmpty ?? true) && !observations.isEmpty && observations.allSatisfy {
             $0.status == .passed || $0.status == .needsReview
         }
     }
