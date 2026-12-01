@@ -379,11 +379,11 @@ private struct HanlinAgentPreviewComposer: View {
 
     private var motionTitle: String {
         switch motion {
-        case .relaxed: String(localized: "Smooth and relaxed", bundle: HanlinLocalization.bundle)
-        case .heightReveal: String(localized: "Height reveal", bundle: HanlinLocalization.bundle)
-        case .gentleSqueeze: String(localized: "Gentle squeeze", bundle: HanlinLocalization.bundle)
-        case .quietFade: String(localized: "Quiet fade", bundle: HanlinLocalization.bundle)
-        case .none: String(localized: "No animations", bundle: HanlinLocalization.bundle)
+        case .relaxed: HanlinAgentPresentationText.string("Smooth and relaxed")
+        case .heightReveal: HanlinAgentPresentationText.string("Height reveal")
+        case .gentleSqueeze: HanlinAgentPresentationText.string("Gentle squeeze")
+        case .quietFade: HanlinAgentPresentationText.string("Quiet fade")
+        case .none: HanlinAgentPresentationText.string("No animations")
         }
     }
 }
