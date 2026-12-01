@@ -65,7 +65,7 @@ public final class HanlinAgentWorkflowCoordinator {
               try await store.load(run.id, namespace: namespace) == nil else { throw HanlinHostError.storeConflict }
         var run = run
         guard case .object(let supplied) = run.inputs else { throw HanlinHostError.invalidArguments }
-        run.inputs = .object(try .init(uniqueMembers: run.definition.defaultInputs.merging(supplied, uniquingKeysWith: { _, supplied in supplied }).map { ($0.key, $0.value) }))
+        run.inputs = .object(try .init(uniqueMembers: run.definition.defaultInputs.merging(supplied.map { ($0.key, $0.value) }, uniquingKeysWith: { _, supplied in supplied }).map { ($0.key, $0.value) }))
         try HanlinHostSchemaValidation(schemaJSON: run.definition.inputSchema.canonicalJSONData())
             .validate(argumentsJSON: run.inputs.canonicalJSONData())
         snapshot = run; revision = nil
