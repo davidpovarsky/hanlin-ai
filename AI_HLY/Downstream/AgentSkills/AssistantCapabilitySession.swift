@@ -3,6 +3,7 @@ import CryptoKit
 import HanlinPlatformContracts
 import HanlinHostContracts
 import HanlinAgentCore
+import SwiftData
 
 /// Request-scoped capability session tracking dynamically exposed tools,
 /// loaded skills, and large tool result storage for a single assistant turn/run.
@@ -17,6 +18,7 @@ public final class AssistantCapabilitySession {
     public let capabilityAttachments: [HanlinCapabilityAttachment]
     public private(set) var resultStore: ToolResultStore
     public private(set) var hostSession: HanlinHostSession?
+    var hostCallIdentities: [String: HanlinHostCallIdentity] = [:]
     private let usesProvidedResultStore: Bool
     public let agentProfile: HanlinAgentProfile?
     /// Immutable projection of existing agent rows used by this request's tools.
@@ -93,6 +95,47 @@ public final class AssistantCapabilitySession {
     func originalHostCallContext(isFreeCode: Bool = false) -> HanlinHostCallContext? {
         hostSession.map { .forAgent(session: $0, profileID: agentProfile?.id,
                                   temporary: isTemporaryChat, isFreeCode: isFreeCode) }
+    }
+
+    /// Issued only while the original Host owns this actual call. A descriptor or
+    /// selected profile cannot create a workspace authority for a runtime transport.
+    func workspaceAccess(toolCallID: String, modelContext: ModelContext?,
+                         requiresFreeAPI: Bool) throws -> HanlinAgentWorkspaceAccess {
+        guard let session = hostSession, let call = hostCallIdentities[toolCallID],
+              call.session == session, let context = originalHostCallContext() else {
+            throw HanlinHostError.staleContext
+        }
+        let validate: @MainActor @Sendable () throws -> HanlinHostCallContext = { [weak self] in
+            guard let self, self.hostSession == session, self.hostCallIdentities[toolCallID] == call else {
+                throw HanlinHostError.staleContext
+            }
+            if requiresFreeAPI {
+                guard self.agentProfile?.freeAPIAccess != false else { throw HanlinHostError.invalidContext }
+            } else {
+                guard self.permitsToolAlias(HanlinAgentWorkspaceTool.toolName) else { throw HanlinHostError.invalidContext }
+            }
+            if let profile = self.agentProfile {
+                try HanlinAgentAssistantToolExports.requireCurrent(profile, context: modelContext)
+            }
+            return context
+        }
+        _ = try validate()
+        return try HanlinAgentWorkspaceAccess(context: context, store: resultStore,
+            provenance: .init(call: call), resolveContext: validate)
+    }
+
+    /// The plain context is captured before attaching the handle, avoiding a context/
+    /// capability retain cycle. Both runtime and MiniApp code receive the same handle.
+    func originalHostCallContext(toolCallID: String?, modelContext: ModelContext?,
+                                 isFreeCode: Bool = false) throws -> HanlinHostCallContext? {
+        guard let session = hostSession else { return nil }
+        guard let toolCallID, hostCallIdentities[toolCallID]?.session == session else {
+            throw HanlinHostError.staleContext
+        }
+        let access = agentProfile?.freeAPIAccess == false ? nil
+            : try workspaceAccess(toolCallID: toolCallID, modelContext: modelContext, requiresFreeAPI: true)
+        return .forAgent(session: session, profileID: agentProfile?.id, temporary: isTemporaryChat,
+                         isFreeCode: isFreeCode, agentWorkspaceAccess: access)
     }
 
     func recordExplicitSkill(_ id: HanlinSkillID) {

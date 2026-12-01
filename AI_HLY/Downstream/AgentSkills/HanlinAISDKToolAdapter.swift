@@ -74,8 +74,6 @@ final class HanlinAISDKToolAdapter {
     var sdkProgressHandlers: [String: @MainActor @Sendable (String) -> Void] = [:]
     var sdkPreDispatchHandlers: [String: @MainActor @Sendable (String) throws -> Void] = [:]
     var sdkOutcomeHandlers: [String: @MainActor @Sendable (NativeToolExecutionOutcome) -> Void] = [:]
-    /// Exact original Host invocation provenance; populated and removed by that Host only.
-    var sdkCallIdentities: [String: HanlinHostCallIdentity] = [:]
     var maxActiveStepSchemaBytes: Int? = nil
 
     static func buildUnknownToolErrorMessage(
@@ -887,9 +885,9 @@ final class HanlinAISDKToolAdapter {
         let userText = result.userText ?? result.modelText
         var resultRef: String? = nil
         var embeddedPayload = result.embeddedPayload
-        let artifactProvenance = HanlinAgentArtifactDescriptor.Provenance(call: sdkCallIdentities[callID])
+        let artifactProvenance = HanlinAgentArtifactDescriptor.Provenance(call: session.hostCallIdentities[callID])
         var artifactIndexErrors: [String] = []
-        if let originalContext = session.originalHostCallContext() {
+        if result.isStoreEligible, let originalContext = session.originalHostCallContext() {
             var blocks = result.uiBlocks, files = Set<NativeUIFileReference>()
             while let block = blocks.popLast() {
                 blocks.append(contentsOf: block.children)

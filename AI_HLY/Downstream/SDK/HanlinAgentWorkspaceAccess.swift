@@ -1,0 +1,321 @@
+import Foundation
+import CryptoKit
+import HanlinAgentActivityCore
+import HanlinHostContracts
+import HanlinPlatformContracts
+import SwiftData
+
+public struct HanlinAgentArtifactExport: Codable, Hashable, Sendable {
+    /// Actual bytes were saved once by the original Host file service.
+    public let file: NativeUIFileReference
+    public let artifact: HanlinAgentArtifactDescriptor?
+    /// A metadata-only failure is not permission to repeat the completed export.
+    public let registrationError: String?
+}
+
+/// An issued view of the original store, not another workspace engine or registry.
+/// The retained authority closure rechecks its original host/row before every operation.
+@MainActor
+public final class HanlinAgentWorkspaceAccess: Sendable {
+    public let identity: HanlinAgentWorkspaceIdentity
+    private let store: ToolResultStore
+    private let provenance: HanlinAgentArtifactDescriptor.Provenance
+    private let resolveContext: @MainActor @Sendable () throws -> HanlinHostCallContext
+
+    init(context: HanlinHostCallContext, store: ToolResultStore? = nil,
+         provenance: HanlinAgentArtifactDescriptor.Provenance = .init(),
+         resolveContext: @escaping @MainActor @Sendable () throws -> HanlinHostCallContext) throws {
+        guard let identity = context.agentWorkspace else { throw HanlinHostError.invalidContext }
+        let selectedStore = store ?? ToolResultStore(workspace: identity)
+        guard selectedStore.workspaceIdentity?.isSameWorkspace(as: identity) == true else { throw HanlinHostError.invalidContext }
+        self.identity = identity; self.store = selectedStore; self.resolveContext = resolveContext
+        self.provenance = provenance
+    }
+
+    private func requireContext() throws -> HanlinHostCallContext {
+        try Task.checkCancellation()
+        let context = try resolveContext()
+        guard context.agentWorkspace?.isSameWorkspace(as: identity) == true,
+              case .agent = context.storageScope else { throw HanlinHostError.staleContext }
+        return context
+    }
+
+    public func artifacts(includeAllVersions: Bool = true, includeRemoved: Bool = false) throws -> [HanlinAgentArtifactDescriptor] {
+        _ = try requireContext()
+        return try store.artifacts(includeAllVersions: includeAllVersions, includeRemoved: includeRemoved)
+    }
+    public func artifact(reference: String) throws -> HanlinAgentArtifactDescriptor? {
+        _ = try requireContext()
+        return try store.artifact(reference: reference)
+    }
+    public func read(reference: String, offset: Int = 0, limit: Int = 65_536) async throws -> HanlinAgentArtifactDataSlice {
+        let context = try requireContext()
+        let value = try await store.readArtifact(reference: reference, offset: offset, limit: limit, context: context)
+        _ = try requireContext()
+        return value
+    }
+    public func stream(reference: String, chunkSize: Int = 65_536) async throws -> AsyncThrowingStream<Data, Error> {
+        let context = try requireContext()
+        return try await store.streamArtifact(reference: reference, chunkSize: chunkSize, context: context,
+            validateAuthority: { [weak self] in
+                guard let self else { throw HanlinHostError.staleContext }
+                _ = try await self.requireContext()
+            })
+    }
+
+    /// UI preview uses the original retained-file resolver with this handle's issued
+    /// authority. A serialized artifact never chooses or changes its Host owner.
+    public func resolvePreview(_ reference: NativeUIFileReference) async throws -> URL {
+        let context = try requireContext()
+        let url = try await NativeUIRetainedFileResolver.resolve(reference, context: context)
+        _ = try requireContext()
+        return url
+    }
+
+    public func create(_ data: Data, title: String, mimeType: String, artifactID: UUID? = nil,
+                       expectedLatestVersion: UInt64? = nil,
+                       retention: HanlinAgentArtifactDescriptor.Retention = .durable,
+                       dependencies: [HanlinAgentArtifactDescriptor.VersionReference] = []) throws -> HanlinAgentArtifactDescriptor {
+        _ = try requireContext()
+        return try store.storeArtifact(data, title: title, mimeType: mimeType, artifactID: artifactID,
+            expectedLatestVersion: expectedLatestVersion, retention: retention,
+            dependencies: dependencies, provenance: provenance)
+    }
+
+    public func register(_ file: NativeUIFileReference, title: String? = nil, artifactID: UUID? = nil,
+                         expectedLatestVersion: UInt64? = nil,
+                         retention: HanlinAgentArtifactDescriptor.Retention = .durable,
+                         dependencies: [HanlinAgentArtifactDescriptor.VersionReference] = []) async throws -> HanlinAgentArtifactDescriptor {
+        let context = try requireContext()
+        let value = try await store.registerRetainedFile(file, context: context, title: title,
+            artifactID: artifactID, expectedLatestVersion: expectedLatestVersion, retention: retention,
+            dependencies: dependencies, provenance: provenance)
+        // The index has acknowledged a committed mutation. Retiring authority now
+        // prevents future access; it must not discard this receipt or suggest replay.
+        return value
+    }
+    public func update(reference: String, expectedMetadataRevision: UInt64, title: String? = nil,
+                       retention: HanlinAgentArtifactDescriptor.Retention? = nil) throws -> HanlinAgentArtifactDescriptor {
+        _ = try requireContext()
+        return try store.updateArtifact(reference: reference, expectedMetadataRevision: expectedMetadataRevision,
+                                        title: title, retention: retention)
+    }
+    public func forget(reference: String, expectedMetadataRevision: UInt64) throws {
+        _ = try requireContext()
+        try store.removeArtifact(reference: reference, expectedMetadataRevision: expectedMetadataRevision)
+    }
+    public func cleanUpExpiredCache(at now: Date = .now) throws -> [String] {
+        _ = try requireContext()
+        return try store.cleanUpExpiredCache(at: now)
+    }
+
+    /// Explicit export copies the selected version once through the existing Host file
+    /// service. The receipt survives index failure; registration never repeats that write.
+    public func export(reference: String, fileName: String) async throws -> HanlinAgentArtifactExport {
+        guard !fileName.isEmpty, fileName != ".", fileName != "..", !fileName.contains("/"),
+              !fileName.contains("\\"), !fileName.contains("\0") else { throw HanlinHostError.invalidArguments }
+        guard let artifact = try artifact(reference: reference) else { throw HanlinHostError.invalidRecord }
+        let data = try await read(reference: reference, limit: Int.max).data
+        let context = try requireContext()
+        let path = "AgentArtifacts/" + UUID().uuidString.lowercased() + "/" + fileName
+        try await HanlinHostServicesBroker.shared.writeFile(virtualPath: path, area: .documents, data: data, context: context)
+        let file = NativeUIFileReference(virtualPath: path, fileName: fileName, mimeType: artifact.mimeType,
+            byteCount: data.count, sha256: SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined(),
+            agentWorkspace: context.agentWorkspace)
+        do {
+            _ = try requireContext()
+            let registered = try await store.registerRetainedFile(file, context: context,
+                dependencies: [artifact.versionReference], provenance: provenance)
+            return .init(file: file, artifact: registered, registrationError: nil)
+        } catch {
+            return .init(file: file, artifact: nil, registrationError: AgentDiagnosticsRedactor.sanitize(error.localizedDescription))
+        }
+    }
+}
+
+extension HanlinAgentWorkspaceAccess {
+    /// Shared wire entry used by the original Host broker, runtime transports, MiniApps
+    /// and the built-in tool. No transport supplies or reconstructs this handle's authority.
+    public func invokeWorkspace(payloadJSON: String) async throws -> String {
+        let value = try await executeWorkspace(payloadJSON: payloadJSON).response
+        let encoder = JSONEncoder(); encoder.dateEncodingStrategy = .iso8601
+        return String(decoding: try encoder.encode(value), as: UTF8.self)
+    }
+
+    func executeWorkspace(payloadJSON: String) async throws -> HanlinAgentWorkspaceInvocationOutput {
+        _ = try requireContext()
+        let original = try HanlinJSONValue.decodeCanonicalJSON(Data(payloadJSON.utf8), limits: .unbounded)
+        guard case .object(let object) = original else { throw HanlinHostError.invalidArguments }
+        let allowed: Set<String> = ["operation","reference","artifactID","expectedLatestVersion",
+            "expectedMetadataRevision","title","mimeType","text","dataBase64","file","fileName",
+            "retention","dependencies","includeAllVersions","includeRemoved","offset","limit","encoding"]
+        guard object.allSatisfy({ allowed.contains($0.key) }) else { throw HanlinHostError.invalidArguments }
+        let decoder = JSONDecoder(); decoder.dateDecodingStrategy = .iso8601
+        let command = try decoder.decode(HanlinAgentWorkspaceCommand.self,
+            from: original.canonicalJSONData(limits: .unbounded))
+        let value: HanlinJSONValue
+        var presentedArtifacts: [HanlinAgentArtifactDescriptor] = []
+        var file: NativeUIFileReference?
+        switch command.operation {
+        case .list:
+            let all = try artifacts(includeAllVersions: command.includeAllVersions ?? true, includeRemoved: command.includeRemoved ?? false)
+            let offset = command.offset ?? 0, limit = command.limit ?? 50
+            guard offset >= 0, limit > 0 else { throw HanlinHostError.invalidArguments }
+            let start = min(offset, all.count), count = min(limit, all.count - min(offset, all.count))
+            presentedArtifacts = Array(all[start..<(start + count)])
+            value = .object(["artifacts": try workspaceJSON(presentedArtifacts), "total": .integer(Int64(all.count)),
+                "offset": .integer(Int64(start)),
+                "nextOffset": start + count < all.count ? .integer(Int64(start + count)) : .null])
+        case .get:
+            let artifact = try requireArtifact(command)
+            presentedArtifacts = [artifact]; value = try workspaceJSON(artifact)
+        case .read:
+            let artifact = try requireArtifact(command)
+            let slice = try await self.read(reference: artifact.referenceID,
+                offset: command.offset ?? 0, limit: command.limit ?? 65_536)
+            let encoding = command.encoding ?? "text"
+            guard encoding == "text" || encoding == "base64" else { throw HanlinHostError.invalidArguments }
+            let content: String
+            if encoding == "base64" { content = slice.data.base64EncodedString() }
+            else {
+                guard let text = String(data: slice.data, encoding: .utf8) else {
+                    throw HanlinAgentProfileError.invalid("This byte range is not valid UTF-8. Read it as base64 or choose a valid text boundary.")
+                }
+                content = text
+            }
+            value = .object(["reference": .string(artifact.referenceID), "encoding": .string(encoding),
+                "content": .string(content), "offset": .integer(Int64(slice.offset)),
+                "bytes": .integer(Int64(slice.data.count)), "totalBytes": .integer(Int64(slice.totalBytes)),
+                "nextOffset": slice.hasMore ? .integer(Int64(slice.nextOffset)) : .null])
+        case .create:
+            guard let title = command.title, !title.isEmpty,
+                  (command.text == nil) != (command.dataBase64 == nil) else { throw HanlinHostError.invalidArguments }
+            let bytes: Data
+            if let text = command.text { bytes = Data(text.utf8) }
+            else if let encoded = command.dataBase64, let decoded = Data(base64Encoded: encoded) { bytes = decoded }
+            else { throw HanlinHostError.invalidArguments }
+            let artifact = try self.create(bytes, title: title,
+                mimeType: command.mimeType ?? (command.text != nil ? "text/plain" : "application/octet-stream"),
+                artifactID: command.artifactID, expectedLatestVersion: command.expectedLatestVersion,
+                retention: command.retention ?? .durable, dependencies: command.dependencies ?? [])
+            presentedArtifacts = [artifact]; value = try workspaceJSON(artifact)
+        case .register:
+            guard let selected = command.file else { throw HanlinHostError.invalidArguments }
+            let artifact = try await self.register(selected, title: command.title,
+                artifactID: command.artifactID, expectedLatestVersion: command.expectedLatestVersion,
+                retention: command.retention ?? .durable, dependencies: command.dependencies ?? [])
+            presentedArtifacts = [artifact]; value = try workspaceJSON(artifact)
+        case .update:
+            guard let reference = command.reference, let expected = command.expectedMetadataRevision else {
+                throw HanlinHostError.invalidArguments
+            }
+            let artifact = try self.update(reference: reference, expectedMetadataRevision: expected,
+                title: command.title, retention: command.retention)
+            presentedArtifacts = [artifact]; value = try workspaceJSON(artifact)
+        case .export:
+            guard let reference = command.reference, let fileName = command.fileName else { throw HanlinHostError.invalidArguments }
+            let receipt = try await self.export(reference: reference, fileName: fileName)
+            file = receipt.file; presentedArtifacts = receipt.artifact.map { [$0] } ?? []; value = try workspaceJSON(receipt)
+        case .forget:
+            guard let reference = command.reference, let expected = command.expectedMetadataRevision else {
+                throw HanlinHostError.invalidArguments
+            }
+            try self.forget(reference: reference, expectedMetadataRevision: expected)
+            value = .object(["forgottenReference": .string(reference), "canonicalEffectReceiptsPreserved": .bool(true)])
+        case .cleanup:
+            value = .object(["removedExpiredCacheReferences": try workspaceJSON(self.cleanUpExpiredCache())])
+        }
+        let effect: HanlinHostEffectState = switch command.operation {
+        case .list, .get, .read: .confirmedNoEffect
+        default: .confirmedCommitted
+        }
+        let authorityCurrent: Bool
+        do { _ = try requireContext(); authorityCurrent = true }
+        catch {
+            if effect == .confirmedNoEffect { throw error }
+            // A mutation has already returned its actual acknowledgment. A retired
+            // context blocks further access, not preservation of the original receipt.
+            authorityCurrent = false
+        }
+        return .init(response: .init(schemaRevision: 1, operation: command.operation,
+            effectState: effect, authorityCurrent: authorityCurrent, result: value),
+            artifacts: presentedArtifacts, file: file)
+    }
+
+    private func requireArtifact(_ command: HanlinAgentWorkspaceCommand) throws -> HanlinAgentArtifactDescriptor {
+        guard let reference = command.reference, let artifact = try artifact(reference: reference) else {
+            throw HanlinHostError.invalidArguments
+        }
+        return artifact
+    }
+    private func workspaceJSON<T: Encodable>(_ value: T) throws -> HanlinJSONValue {
+        let encoder = JSONEncoder(); encoder.dateEncodingStrategy = .iso8601
+        return try HanlinJSONValue.decodeCanonicalJSON(encoder.encode(value), limits: .unbounded)
+    }
+}
+
+public extension HanlinApplicationContext {
+    /// Opens the exact original run's workspace, including an independently recorded
+    /// child only when its canonical lineage reaches this conversation's actual root.
+    /// Calling this method starts no model, Session, tool, or workflow.
+    func agentWorkspace(conversationID: UUID, runID: UUID) throws -> HanlinAgentWorkspaceAccess {
+        let row = try record(conversationID)
+        let context = try originalArtifactContext(conversation: row, conversationID: conversationID, runID: runID)
+        let originalSessionID = context.appSessionID
+        return try HanlinAgentWorkspaceAccess(context: context) { [weak self, weak row] in
+            guard let self, let row,
+                  HanlinApplicationContextRegistry.context(for: self.modelContainer) === self,
+                  try self.record(conversationID) === row else { throw HanlinHostError.staleContext }
+            let actual = try self.originalArtifactContext(conversation: row,
+                conversationID: conversationID, runID: runID)
+            guard actual.appSessionID == originalSessionID, actual.agentWorkspace == context.agentWorkspace else {
+                throw HanlinHostError.staleContext
+            }
+            return actual
+        }
+    }
+
+    private func originalArtifactContext(conversation: ChatRecords, conversationID: UUID,
+                                         runID: UUID) throws -> HanlinHostCallContext {
+        let namespace = try configuration.namespace(conversationID: conversationID, temporary: false)
+        let originalStore = HanlinAppConversationStore(context: modelContainer.mainContext, conversation: conversation,
+            namespace: namespace, conversationID: conversationID, temporary: false)
+        guard let root = try originalStore.canonicalHistorySnapshot() else { throw HanlinHostError.invalidRecord }
+        let roots = try HanlinAppAgentSessionOwner.historicalBindings(in: root)
+        if let binding = roots.first(where: { $0.canonicalRunID == runID }) {
+            return .forAgent(session: binding.session, profileID: root.agentProfileSnapshots?[runID]?.id, temporary: false)
+        }
+
+        let children = try originalStore.childRecordSnapshots()
+        var identities: [UUID: HanlinHostSession] = [:]
+        var records: [UUID: HanlinConversationRecord] = [:]
+        for record in children {
+            for entry in record.entries {
+                guard case .hostResultIdentity(_, let call) = entry.payload else { continue }
+                guard call.session.conversationID == record.conversationID,
+                      call.session.context.namespace == record.namespace else { throw HanlinHostError.invalidRecord }
+                if let old = identities[call.runID], old != call.session { throw HanlinHostError.invalidRecord }
+                if let old = records[call.runID], old.conversationID != record.conversationID { throw HanlinHostError.invalidRecord }
+                identities[call.runID] = call.session; records[call.runID] = record
+            }
+        }
+        guard let selectedSession = identities[runID], let selectedRecord = records[runID] else {
+            throw HanlinHostError.invalidRecord
+        }
+        var cursor = runID, visited = Set<UUID>()
+        while visited.insert(cursor).inserted {
+            guard let currentRecord = records[cursor], let currentSession = identities[cursor],
+                  let lineage = currentRecord.agentRunLineage?[cursor],
+                  lineage.delegationID == currentRecord.conversationID,
+                  currentSession.conversationID == currentRecord.conversationID else { throw HanlinHostError.invalidRecord }
+            if let parent = roots.first(where: { $0.canonicalRunID == lineage.parentRunID }) {
+                guard parent.session.id == lineage.parentSessionID else { throw HanlinHostError.denied }
+                return .forAgent(session: selectedSession,
+                    profileID: selectedRecord.agentProfileSnapshots?[runID]?.id, temporary: false)
+            }
+            guard identities[lineage.parentRunID]?.id == lineage.parentSessionID else { throw HanlinHostError.denied }
+            cursor = lineage.parentRunID
+        }
+        throw HanlinHostError.invalidRecord
+    }
+}

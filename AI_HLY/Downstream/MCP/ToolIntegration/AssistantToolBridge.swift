@@ -397,7 +397,14 @@ enum AssistantToolBridge {
                                 outcome: .rejectedByAvailability)
       }
       return await HanlinAgentProfileContext.$current.withValue(context.capabilitySession?.agentProfile) {
-      let originalContext = context.capabilitySession?.originalHostCallContext()
+      let originalContext: HanlinHostCallContext?
+      do {
+        originalContext = try context.capabilitySession?.originalHostCallContext(
+          toolCallID: context.toolCallID, modelContext: context.modelContext)
+      } catch {
+        return NativeToolResult(modelText: "The original Host call is no longer active. No operation was dispatched.",
+                                outcome: .rejectedByAvailability)
+      }
       return await HanlinHostCallContext.$current.withValue(originalContext) {
       var result: NativeToolResult
       var executionContext = context

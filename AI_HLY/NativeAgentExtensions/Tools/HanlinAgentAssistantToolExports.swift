@@ -23,7 +23,7 @@ enum HanlinAgentAssistantToolExports {
     }
 
     static func descriptors(profiles: [HanlinAgentProfile]) -> [HanlinComposerCapabilityDescriptor] {
-        guard !profiles.isEmpty else { return [] }
+        guard !profiles.isEmpty else { return [HanlinAgentWorkspaceTool.descriptor] }
         var result: [HanlinComposerCapabilityDescriptor] = [
             .init(reference: .init(kind: .tool, sourceID: providerID, capabilityID: delegationName),
                   title: "Delegate to agents", summary: "Run independent agents in parallel or by dependencies.",
@@ -37,18 +37,18 @@ enum HanlinAgentAssistantToolExports {
                     title: action.title, summary: action.summary, systemImage: profile.icon))
             }
         }
-        return result + HanlinAgentWorkflowTools.descriptors(profiles: profiles)
+        return result + HanlinAgentWorkflowTools.descriptors(profiles: profiles) + [HanlinAgentWorkspaceTool.descriptor]
     }
 
     static func tools(profiles: [HanlinAgentProfile]) throws -> [NativeTool] {
-        guard !profiles.isEmpty else { return [] }
+        guard !profiles.isEmpty else { return [HanlinAgentWorkspaceTool()] }
         var result: [NativeTool] = [HanlinDelegateAgentsTool()]
         for profile in profiles {
             for action in profile.toolExports where action.exposure != .disabled {
                 result.append(try HanlinExportedAgentTool(profile: profile, action: action))
             }
         }
-        return result + (try HanlinAgentWorkflowTools.tools(profiles: profiles))
+        return result + (try HanlinAgentWorkflowTools.tools(profiles: profiles)) + [HanlinAgentWorkspaceTool()]
     }
 
     static func requireCurrent(_ profile: HanlinAgentProfile, context: ModelContext?) throws {

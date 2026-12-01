@@ -227,7 +227,7 @@ final class HanlinAppHostIntegration: HanlinHostIntegration, HanlinHostAgentProf
         let observation = ExecutionObservation()
         let callID = invocation.providerCallID
         let adapter = toolAdapter
-        adapter?.sdkCallIdentities[callID] = .init(session: invocation.session, runID: invocation.runID,
+        adapter?.session.hostCallIdentities[callID] = .init(session: invocation.session, runID: invocation.runID,
             step: invocation.step, providerCallID: callID, invocationID: invocation.request.id,
             logicalToolID: invocation.request.logicalToolID)
         adapter?.sdkOutcomeHandlers[callID] = { outcome in observation.outcome = outcome }
@@ -261,7 +261,7 @@ final class HanlinAppHostIntegration: HanlinHostIntegration, HanlinHostAgentProf
             }
         }
         defer {
-            adapter?.sdkCallIdentities[callID] = nil
+            adapter?.session.hostCallIdentities[callID] = nil
             adapter?.sdkOutcomeHandlers[callID] = nil
             adapter?.sdkProgressHandlers[callID] = nil
             adapter?.sdkPreDispatchHandlers[callID] = nil
