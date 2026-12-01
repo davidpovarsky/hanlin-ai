@@ -5,12 +5,13 @@ This versioned gate requires the actual `AI_Hanlin` Release application and
 asserted post-interaction results, raw xcresults and screenshots. A source review,
 component package, generic renderer, command exit or authored test is insufficient.
 
-QA owns `docs/qa/simulator27/coverage.json` and its whole UI test source. The
-integrator owns this runner, acceptance policy and existing workflow wiring.
+PRO-01 owns the original UI test and fixture source. PRO-03 owns
+`docs/qa/simulator27/coverage.json`, this runner, the acceptance policy and
+existing workflow wiring.
 Missing cases, skipped cases, gaps, unknown devices, bad provenance or changed
 inputs block release. Hebrew requires RTL coverage; English validates its LTR
-cohort. The current three QA cases map to six authored device/locale obligations
-and leave substantial required coverage open. Planning them with
+cohort. The reviewed fifteen methods map to twenty-eight device/locale obligations.
+Their actual execution and visual review remain required. Planning them with
 `--allow-incomplete-coverage` never makes their evidence release-eligible.
 
 The application acceptance fixture reseeds/deletes its local model data on every
