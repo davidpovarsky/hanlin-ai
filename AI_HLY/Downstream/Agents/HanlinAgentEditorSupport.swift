@@ -85,6 +85,7 @@ struct HanlinAgentOptionalNumberField: View {
     let key: String
     let integer: Bool
     let positive: Bool
+    let placeholder: String?
     @Binding var value: Double?
     let validity: (String, Bool) -> Void
     @State private var text: String
@@ -92,8 +93,8 @@ struct HanlinAgentOptionalNumberField: View {
     @Environment(\.locale) private var locale
 
     init(_ title: String, key: String, value: Binding<Double?>, integer: Bool = false,
-         positive: Bool = true, validity: @escaping (String, Bool) -> Void) {
-        self.title = title; self.key = key; self.integer = integer; self.positive = positive
+         positive: Bool = true, placeholder: String? = nil, validity: @escaping (String, Bool) -> Void) {
+        self.title = title; self.key = key; self.integer = integer; self.positive = positive; self.placeholder = placeholder
         self._value = value; self.validity = validity
         _text = State(initialValue: value.wrappedValue.map { $0.formatted(.number.grouping(.never).precision(.significantDigits(1...17))) } ?? "")
     }
@@ -114,13 +115,13 @@ struct HanlinAgentOptionalNumberField: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             LabeledContent(title) {
-                TextField(HanlinAgentEditorText.string("No user limit"), text: Binding(get: { text }, set: edit))
+                TextField(placeholder ?? HanlinAgentEditorText.string("No user limit"), text: Binding(get: { text }, set: edit))
                     .multilineTextAlignment(.trailing)
                     .keyboardType(.numbersAndPunctuation)
                     .accessibilityIdentifier("hanlin-agent-number-" + key)
             }
             if invalid {
-                Text(HanlinAgentEditorText.string(integer ? "Enter a positive whole number or leave empty." : "Enter a valid number or leave empty."))
+                Text(HanlinAgentEditorText.string(integer ? (positive ? "Enter a positive whole number or leave empty." : "Enter a whole number or leave empty.") : "Enter a valid number or leave empty."))
                     .font(.caption).foregroundStyle(.red)
             }
         }

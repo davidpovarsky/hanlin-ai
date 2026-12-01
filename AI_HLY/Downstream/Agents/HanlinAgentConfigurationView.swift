@@ -76,6 +76,13 @@ struct HanlinAgentConfigurationView: View {
             }
             Section {
                 NavigationLink {
+                    HanlinAgentTriggerLibraryView(profile: $profile, agents: models)
+                } label: {
+                    LabeledContent(HanlinTriggerText.value("trigger.title"), value: profile.triggers.count.formatted())
+                }
+            }
+            Section {
+                NavigationLink {
                     HanlinAppleDeveloperPlaygroundView(profile: profile)
                 } label: { Label(ApplePlaygroundText.value("playground.title"), systemImage: "hammer.circle") }
             }
@@ -139,8 +146,10 @@ struct HanlinAgentConfigurationView: View {
             } message: { Text(error ?? "") }
     }
 
-    private func replaceDraft(with source: HanlinAgentProfile) {
-        var replacement = source
+    private func replaceDraft(with source: HanlinAgentProfile, preservingTriggerIdentity: Bool = false) {
+        // Imported/template automation is a new disabled identity. Restoring this
+        // same agent's history is an explicit edit of its original definitions.
+        var replacement = preservingTriggerIdentity ? source : source.duplicated(id: profile.id)
         // Import/template/restore edits keep the current identity and revision.
         // The existing AllModels writer advances the revision only on Save.
         replacement.id = profile.id
@@ -374,7 +383,7 @@ struct HanlinAgentConfigurationView: View {
             Section(text("Version history")) {
                 ForEach(existingModel.agentProfileHistory.sorted { $0.revision > $1.revision }, id: \.revision) { revision in
                     Button {
-                        replaceDraft(with: revision)
+                        replaceDraft(with: revision, preservingTriggerIdentity: true)
                     } label: {
                         VStack(alignment: .leading) {
                             Text(text("Restore revision") + " \(revision.revision)")
