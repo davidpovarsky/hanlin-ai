@@ -108,12 +108,12 @@ struct NativeUIFilePresentationBindingTests {
         let parentBinding = binding(session: parent, runID: parentRun)
         let root = HanlinConversationRecord(namespace: parent.context.namespace,
             conversationID: parent.conversationID, revision: 0)
-        func childRecord(parentID: UUID, parentRunID: UUID) -> HanlinConversationRecord {
+        func childRecord(parentID: UUID, parentRunID: UUID, delegationID: UUID? = nil) -> HanlinConversationRecord {
             .init(namespace: child.context.namespace, conversationID: child.conversationID, revision: 0,
                 entries: [.init(runID: childRun, step: 0, sequence: 0,
                     payload: .hostResultIdentity(resultID: resultID, call: hostCall))],
                 agentProfileSnapshots: [childRun: profile],
-                agentRunLineage: [childRun: .init(parentSessionID: parentID, parentRunID: parentRunID, delegationID: UUID())])
+                agentRunLineage: [childRun: .init(parentSessionID: parentID, parentRunID: parentRunID, delegationID: delegationID ?? child.conversationID)])
         }
         let selection = NativeUIRetainedFileAccess.ResultSelection(resultID: resultID, callID: hostCall.providerCallID)
         let context = try NativeUIFilePresentationBinding.context(root: root,
@@ -128,6 +128,14 @@ struct NativeUIFilePresentationBindingTests {
             rowIDs: [parentBinding.reference.rowID], uiRunID: parentBinding.reference.uiRunID,
             selection: selection, temporary: false)
         #expect(disconnected.agentWorkspace?.conversationID == parent.conversationID)
+        let malformedLineage = try NativeUIFilePresentationBinding.context(root: root,
+            children: [childRecord(parentID: parent.id, parentRunID: parentRun, delegationID: UUID())],
+            bindings: [parentBinding], rowIDs: [parentBinding.reference.rowID],
+            uiRunID: parentBinding.reference.uiRunID, selection: selection, temporary: false)
+        #expect(malformedLineage.agentWorkspace?.conversationID == parent.conversationID)
+        #expect(throws: NativeUIRetainedFileResolver.Failure.untrustedReference) {
+            try NativeUIRetainedFileResolver.validateOwner(reference(owner: context.agentWorkspace), context: malformedLineage)
+        }
         #expect(throws: NativeUIRetainedFileResolver.Failure.untrustedReference) {
             try NativeUIRetainedFileResolver.validateOwner(reference(owner: context.agentWorkspace), context: disconnected)
         }

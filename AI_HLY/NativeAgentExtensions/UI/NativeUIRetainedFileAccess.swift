@@ -113,7 +113,9 @@ enum NativeUIFilePresentationBinding {
             // cannot grant access, and no product depth/concurrency limit is added.
             var descendants: [RunIdentity: Set<RunIdentity>] = [:]
             for candidate in candidates {
-                guard let lineage = candidate.record.agentRunLineage?[candidate.call.runID] else { continue }
+                guard let lineage = candidate.record.agentRunLineage?[candidate.call.runID],
+                      lineage.delegationID == candidate.record.conversationID,
+                      candidate.call.session.conversationID == candidate.record.conversationID else { continue }
                 let parent = RunIdentity(sessionID: lineage.parentSessionID, runID: lineage.parentRunID)
                 descendants[parent, default: []].insert(candidate.identity)
             }
