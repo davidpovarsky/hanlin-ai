@@ -1,78 +1,63 @@
 #if canImport(TranslationUIProvider)
+import HanlinChatUI
 import HanlinLocalization
-// TranslationProviderMiniChatView.swift
-// ChavrusaChatTranslationProvider
-
-import HanlinChatCore
-import HanlinPlatformContracts
-import HanlinScriptExtensions
-import HanlinScriptUI
 import SwiftUI
 
+/// Compact host for the same message, document and composer components used by Hanlin.
+@MainActor
 public struct TranslationProviderMiniChatView: View {
     @Bindable public var session: TranslationProviderSession
-    @State private var inputPrompt: String = ""
+    @State private var draft: HanlinComposerDraft
+    @Environment(\.hanlinChatAppearance) private var appearance
 
     public init(session: TranslationProviderSession) {
         self.session = session
+        _draft = State(initialValue: HanlinComposerDraft())
+    }
+
+    init(session: TranslationProviderSession, draft: HanlinComposerDraft) {
+        self.session = session
+        _draft = State(initialValue: draft)
     }
 
     public var body: some View {
-        VStack(spacing: 0) {
-            // Chat Messages Scroll
-            ScrollViewReader { proxy in
-                ScrollView {
-                    LazyVStack(alignment: .leading, spacing: 12) {
-                        ForEach(Array(session.chatMessages.enumerated()), id: \.offset) { index, msg in
-                            HanlinChatMessageBubble(
-                                message: msg,
-                                isStreaming: session.isChatStreaming && index == session.chatMessages.indices.last,
-                                presentationMode: .compact
-                            )
-                            .id(index)
-                        }
-
-                        if let error = session.chatError {
-                            HanlinChatErrorBanner(errorMessage: error)
-                        }
-                    }
-                    .padding(16)
+        GeometryReader { geometry in
+            HanlinTranslationChatTranscript(session: session)
+                .safeAreaInset(edge: .bottom, spacing: 0) {
+                    HanlinTranslationChatComposer(
+                        draft: draft,
+                        isStreaming: session.isChatStreaming,
+                        sourceText: session.sourceText,
+                        availableHeight: geometry.size.height,
+                        onSend: send,
+                        onStop: nil,
+                        onHome: { session.path = [] },
+                        onApps: { session.path.append(.apps) }
+                    )
                 }
-                .onChange(of: session.chatMessages.count) {
-                    if let lastIndex = session.chatMessages.indices.last {
-                        withAnimation {
-                            proxy.scrollTo(lastIndex, anchor: .bottom)
-                        }
-                    }
-                }
-            }
-
-            Divider()
-
-            // Composer
-            HanlinChatComposer(
-                text: $inputPrompt,
-                canSend: canSend,
-                isStreaming: session.isChatStreaming,
-                presentationMode: .compact,
-                placeholder: String(localized: "Ask Hanlin...", bundle: HanlinLocalization.bundle),
-                onSend: send
-            )
         }
+        .hanlinChatAppearance(compactAppearance)
         .navigationTitle(Text("Ask Hanlin", bundle: HanlinLocalization.bundle))
         .navigationBarTitleDisplayMode(.inline)
+        .accessibilityIdentifier("hanlin-translation-chat")
     }
 
-    private var canSend: Bool {
-        !inputPrompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !session.isChatStreaming
+    /// Honor a host's explicit overrides and otherwise retain its semantic tint.
+    /// TranslationUIProvider does not promise another app's brand color.
+    private var compactAppearance: HanlinChatAppearance {
+        var result = appearance
+        result.composerAccent = result.composerAccent ?? .accentColor
+        result.composerHighlight = result.composerHighlight ?? .accentColor
+        result.userMessageBackground = result.userMessageBackground ?? .accentColor
+        result.capabilityAccent = result.capabilityAccent ?? .accentColor
+        return result
     }
 
     private func send() {
-        let q = inputPrompt.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !q.isEmpty, !session.isChatStreaming else { return }
-        inputPrompt = ""
-        session.sendChatMessage(q)
+        let prompt = draft.text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !prompt.isEmpty, !session.isChatStreaming else { return }
+        session.sendChatMessage(prompt)
+        draft.text = ""
     }
 }
-
 #endif
