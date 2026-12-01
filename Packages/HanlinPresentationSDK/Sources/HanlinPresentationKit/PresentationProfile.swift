@@ -60,10 +60,80 @@ public struct ComponentCatalogDescriptor: Codable, Hashable, Sendable {
     public let renderTargets: Set<OpenUIRenderTarget>
     public let componentNames: [String]
     public let modelInstructions: String
+    /// Optional descriptive metadata; never an installation or action-authority grant.
+    public let componentDefinitions: [HanlinComponentDefinition]
+
     public init(reference: PresentationReference, renderTargets: Set<OpenUIRenderTarget>,
-                componentNames: [String], modelInstructions: String) {
+                componentNames: [String], modelInstructions: String,
+                componentDefinitions: [HanlinComponentDefinition] = []) {
         self.reference = reference; self.renderTargets = renderTargets
         self.componentNames = componentNames; self.modelInstructions = modelInstructions
+        self.componentDefinitions = componentDefinitions
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case reference, renderTargets, componentNames, modelInstructions, componentDefinitions
+    }
+
+    public init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        let reference = try container.decode(PresentationReference.self, forKey: .reference)
+        let targets = try container.decode(Set<OpenUIRenderTarget>.self, forKey: .renderTargets)
+        let names = try container.decode([String].self, forKey: .componentNames)
+        let instructions = try container.decode(String.self, forKey: .modelInstructions)
+        let definitions: [HanlinComponentDefinition]
+        if container.contains(.componentDefinitions) {
+            // A present null is malformed, not an alias for the old absent field.
+            definitions = try container.decode([HanlinComponentDefinition].self, forKey: .componentDefinitions)
+        } else {
+            definitions = []
+        }
+        self.init(reference: reference, renderTargets: targets, componentNames: names,
+                  modelInstructions: instructions, componentDefinitions: definitions)
+        try validateComponentDefinitions()
+    }
+
+    public func encode(to encoder: any Encoder) throws {
+        try validateComponentDefinitions()
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(reference, forKey: .reference)
+        try container.encode(renderTargets, forKey: .renderTargets)
+        try container.encode(componentNames, forKey: .componentNames)
+        try container.encode(modelInstructions, forKey: .modelInstructions)
+        if !componentDefinitions.isEmpty {
+            try container.encode(componentDefinitions, forKey: .componentDefinitions)
+        }
+    }
+
+    /// Checks only metadata/catalog consistency. The original protocol still owns
+    /// schema validation, installed implementations, state, effects and admission.
+    public func validateComponentDefinitions() throws {
+        guard !componentDefinitions.isEmpty else { return }
+        let names = Set(componentNames)
+        var mappings: Set<HanlinComponentProtocolMapping> = []
+        for definition in componentDefinitions {
+            try definition.validateMetadata()
+            guard definition.mapping.catalog == reference else {
+                throw HanlinComponentMetadataError.invalidDefinition(
+                    path: "mapping.catalog", reason: "mapping must name its containing catalog reference"
+                )
+            }
+            guard names.contains(definition.mapping.typeName) else {
+                throw HanlinComponentMetadataError.invalidDefinition(
+                    path: "mapping.typeName", reason: "mapping type must occur in the catalog's component names"
+                )
+            }
+            guard definition.requirements.renderTargets.isSubset(of: renderTargets) else {
+                throw HanlinComponentMetadataError.invalidDefinition(
+                    path: "requirements.renderTargets", reason: "component targets must be catalog targets"
+                )
+            }
+            guard mappings.insert(definition.mapping).inserted else {
+                throw HanlinComponentMetadataError.invalidDefinition(
+                    path: "componentDefinitions", reason: "a wire mapping may have only one metadata definition"
+                )
+            }
+        }
     }
 }
 
@@ -116,6 +186,7 @@ public struct ComponentCatalogRegistry: Sendable {
         for descriptor in descriptors { try register(descriptor) }
     }
     public mutating func register(_ descriptor: ComponentCatalogDescriptor) throws {
+        try descriptor.validateComponentDefinitions()
         if let old = catalogs[descriptor.reference], old != descriptor {
             throw PresentationResolutionError.duplicateRegistration(descriptor.reference.key)
         }
