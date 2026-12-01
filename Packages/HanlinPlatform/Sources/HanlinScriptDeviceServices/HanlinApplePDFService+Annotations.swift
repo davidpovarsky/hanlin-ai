@@ -199,6 +199,7 @@ extension HanlinApplePDFService {
                     try applyChoice(update, annotation: annotation)
                 }
             }
+            for (annotation, _, _) in targets { try preserveNativeDefaultAppearanceString(annotation) }
             changed.append(contentsOf: targets)
         }
         return changed.map { formField($0.0, reference: reference($0.0, page: $0.1, index: $0.2)) }
@@ -307,6 +308,20 @@ extension HanlinApplePDFService {
         #endif
     }
 
+    /// PDFKit on the verified iOS 27 runtime serializes a newly generated DA
+    /// beginning "/" as a PDF name. A leading PDF lexical whitespace preserves
+    /// the same native appearance program while writing the required string.
+    /// Reuse PDFKit's program; never reconstruct fonts or touch other entries.
+    private static func preserveNativeDefaultAppearanceString(_ annotation: PDFAnnotation) throws {
+        guard [PDFAnnotationSubtype.freeText.hanlinTypeName, PDFAnnotationSubtype.widget.hanlinTypeName,
+               PDFAnnotationSubtype.popup.hanlinTypeName].contains(annotation.type ?? ""),
+              let appearance = annotation.value(forAnnotationKey: .defaultAppearance) as? String,
+              appearance.hasPrefix("/") else { return }
+        guard annotation.setValue(" " + appearance, forAnnotationKey: .defaultAppearance) else {
+            throw HanlinApplePDFError.outputEncodingFailed
+        }
+    }
+
     private static func apply(_ properties: HanlinApplePDFAnnotationProperties, to annotation: PDFAnnotation,
                               document: PDFDocument) throws {
         try properties.validate()
@@ -404,6 +419,7 @@ extension HanlinApplePDFService {
         }
         if let value = properties.stampName { annotation.stampName = value }
         if let value = properties.isOpen { annotation.isOpen = value }
+        try preserveNativeDefaultAppearanceString(annotation)
     }
 
     private static func nativeLineEnding(_ value: HanlinApplePDFLineEnding) -> PDFLineStyle {

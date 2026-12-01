@@ -208,6 +208,72 @@ struct HanlinApplePDFAnnotationTests {
         #expect(original.page(at: 0)?.annotations.first { $0.fieldName == "name" }?.widgetStringValue != "Hanlin")
     }
 
+    @Test(arguments: ["Helvetica", "TimesNewRomanPSMT"]) @MainActor
+    func nativeDefaultAppearanceRemainsPDFStringAcrossEdits(fontName: String) async throws {
+        let service = HanlinApplePDFService()
+        var note = HanlinApplePDFAnnotationProperties()
+        note.bounds = .init(x: 30, y: 500, width: 250, height: 40)
+        note.contents = "Native appearance"; note.fontName = fontName; note.fontSize = 17.75
+        var field = note
+        field.bounds = .init(x: 30, y: 400, width: 250, height: 40)
+        field.contents = nil; field.fontSize = 21.25
+        let widget = HanlinApplePDFWidgetDefinition(type: .text, fieldName: "appearance-field")
+        var add = HanlinPDFOperationRequest(operation: .addAnnotations)
+        add.annotations = [
+            .init(pageNumber: 1, type: .freeText, properties: note, name: "appearance-note"),
+            .init(pageNumber: 1, type: .widget, properties: field, name: "appearance-widget", widget: widget)
+        ]
+        let result = try await service.execute(add, inputs: [.data(Self.document())])
+        let initialBytes = try Self.bytes(result)
+        try Self.requireAppearanceStrings(initialBytes, fontName: fontName, expectedSizes: [17.75, 21.25])
+        let read = try await service.execute(.init(operation: .annotations), inputs: [.data(initialBytes)])
+        let reference = try #require(read.annotations?.first { $0.reference.expectedName == "appearance-note" }?.reference)
+        var properties = HanlinApplePDFAnnotationProperties()
+        properties.contents = "Edited content, same font"
+        var update = HanlinPDFOperationRequest(operation: .updateAnnotations)
+        update.annotationUpdates = [.init(target: reference, properties: properties)]
+        let updated = try await service.execute(update, inputs: [.data(initialBytes)])
+        let updatedBytes = try Self.bytes(updated)
+        try Self.requireAppearanceStrings(updatedBytes, fontName: fontName, expectedSizes: [17.75, 21.25])
+        var form = HanlinApplePDFFormUpdate(fieldName: "appearance-field")
+        form.text = "Filled value"
+        var fill = HanlinPDFOperationRequest(operation: .fillForm); fill.formUpdates = [form]
+        let filled = try await service.execute(fill, inputs: [.data(updatedBytes)])
+        let filledBytes = try Self.bytes(filled)
+        try Self.requireAppearanceStrings(filledBytes, fontName: fontName, expectedSizes: [17.75, 21.25])
+    }
+
+    @MainActor
+    private static func requireAppearanceStrings(_ data: Data, fontName: String, expectedSizes: [CGFloat]) throws {
+        let document = try #require(PDFDocument(data: data))
+        let page = try #require(document.page(at: 0))
+        #expect(page.annotations.count == expectedSizes.count)
+        for (annotation, expectedSize) in zip(page.annotations, expectedSizes) {
+            #expect(annotation.font?.fontName == fontName)
+            #expect(annotation.font?.pointSize == expectedSize)
+        }
+        let provider = try #require(CGDataProvider(data: data as CFData))
+        let raw = try #require(CGPDFDocument(provider))
+        let rawPage = try #require(raw.page(at: 1))
+        let dictionary = try #require(rawPage.dictionary)
+        var annotations: CGPDFArrayRef?
+        #expect(CGPDFDictionaryGetArray(dictionary, "Annots", &annotations))
+        let values = try #require(annotations)
+        #expect(CGPDFArrayGetCount(values) == expectedSizes.count)
+        for index in 0..<CGPDFArrayGetCount(values) {
+            var annotation: CGPDFDictionaryRef?
+            #expect(CGPDFArrayGetDictionary(values, index, &annotation))
+            let value = try #require(annotation)
+            var appearance: CGPDFStringRef?
+            #expect(CGPDFDictionaryGetString(value, "DA", &appearance))
+            let string = try #require(appearance)
+            let text = try #require(CGPDFStringCopyTextString(string))
+            #expect((text as String).contains("/" + fontName + " "))
+            var name: UnsafePointer<CChar>?
+            #expect(!CGPDFDictionaryGetName(value, "DA", &name))
+        }
+    }
+
     @MainActor
     private static func document() -> Data {
         UIGraphicsPDFRenderer(bounds: CGRect(x: 0, y: 0, width: 612, height: 792)).pdfData { context in
