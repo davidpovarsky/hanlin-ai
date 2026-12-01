@@ -24,7 +24,7 @@ struct NativeOpenUINode: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
         Group {
-            if let custom = configuration.nativeComponent?(
+            if configuration.policy == .live, let custom = configuration.nativeComponent?(
                 .init(id: id, typeName: type, properties: props, isEnabled: enabled),
                 .init(write: { runtime.field(id, value: $0) }, trigger: { runtime.action(id) })) {
                 custom
@@ -180,8 +180,8 @@ struct NativeOpenUINode: View {
                 if !detail.isEmpty { Text(detail).font(HanlinTypography.subheadline).foregroundStyle(.secondary) }
             }
         case "Title": Text(text("text")).font(HanlinTypography.title2.weight(.semibold)).textSelection(.enabled)
-        case "Conclusion": Text(.init(text("text"))).font(HanlinTypography.body.weight(.medium)).textSelection(.enabled)
-        case "TextContent", "MarkDownRenderer", "Paragraph": Text(.init(text("text", fallback: text("textMarkdown")))).textSelection(.enabled)
+        case "Conclusion": markdown(text("text")).font(HanlinTypography.body.weight(.medium)).textSelection(.enabled)
+        case "TextContent", "MarkDownRenderer", "Paragraph": markdown(text("text", fallback: text("textMarkdown"))).textSelection(.enabled)
         case "Text", "BoldText":
             VStack(alignment: .leading) {
                 Text(text("value")).fontWeight(type == "BoldText" ? .semibold : .regular)
@@ -201,7 +201,7 @@ struct NativeOpenUINode: View {
                 .padding(12).background(.quaternary, in: RoundedRectangle(cornerRadius: 12))
         case "SourceQuote":
             VStack(alignment: .leading, spacing: 6) {
-                Text(.init(text("text"))).textSelection(.enabled)
+                markdown(text("text")).textSelection(.enabled)
                 if props["hasAction"] == .bool(true) {
                     Button(text("reference")) { runtime.action(id) }.font(HanlinTypography.caption).disabled(!enabled)
                 } else { Text(text("reference")).font(HanlinTypography.caption) }
@@ -248,7 +248,7 @@ struct NativeOpenUINode: View {
                     let p = item.object?["props"]?.object ?? [:]
                     if p["hasAction"] == .bool(true), let itemID = item.object?["id"]?.string {
                         Button { runtime.action(itemID) } label: { listRow(p, index: index) }
-                            .buttonStyle(.plain).disabled(!enabled)
+                            .buttonStyle(.plain).disabled(!enabled || item.object?["enabled"] != .bool(true))
                     } else { listRow(p, index: index) }
                 }
             }
@@ -385,11 +385,29 @@ struct NativeOpenUINode: View {
         } else if let value, value.object?["typeName"] != nil { AnyView(NativeOpenUINode(value: value, runtime: runtime, configuration: configuration)) }
         else if let value, value != .null { Text(value.displayText).textSelection(.enabled) }
     }
-    private func image(url: String, alt: String) -> some View {
-        AsyncImage(url: URL(string: url)) { phase in
-            if let image = phase.image { image.resizable().scaledToFit() }
-            else { Text(alt).foregroundStyle(.secondary) }
-        }.accessibilityLabel(alt)
+    private func markdown(_ source: String) -> Text {
+        guard configuration.policy == .localPreview else { return Text(.init(source)) }
+        return Text(Self.previewMarkdown(source))
+    }
+
+    static func previewMarkdown(_ source: String) -> AttributedString {
+        var result = (try? AttributedString(markdown: source,
+            options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace))) ?? AttributedString(source)
+        result.link = nil
+        result.imageURL = nil
+        return result
+    }
+
+    @ViewBuilder private func image(url: String, alt: String) -> some View {
+        if configuration.policy == .localPreview {
+            // No URL is resolved or loaded in preview, including local file URLs.
+            Text(alt).foregroundStyle(.secondary).accessibilityLabel(alt)
+        } else {
+            AsyncImage(url: URL(string: url)) { phase in
+                if let image = phase.image { image.resizable().scaledToFit() }
+                else { Text(alt).foregroundStyle(.secondary) }
+            }.accessibilityLabel(alt)
+        }
     }
 }
 #endif
