@@ -68,7 +68,9 @@ public actor HanlinPrivateConversationStore: HanlinConversationStore {
         try old.validate()
         guard old.namespace == namespace, revision < UInt64.max else { throw HanlinHostError.invalidRecord }
         try save(.init(namespace: namespace, conversationID: old.conversationID, revision: revision + 1,
-                       model: old.model, draft: old.draft, entries: old.entries), replacing: revision)
+                       model: old.model, draft: old.draft, entries: old.entries,
+                       agentProfileSnapshots: old.agentProfileSnapshots, agentRunLineage: old.agentRunLineage,
+                       workflowRun: old.workflowRun), replacing: revision)
     }
 
     /// Darwin exposes system directories through /var, /tmp and /etc aliases. Resolve

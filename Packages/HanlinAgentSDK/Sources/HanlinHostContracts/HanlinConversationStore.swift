@@ -11,6 +11,7 @@ public enum HanlinTranscriptPayload: Codable, Hashable, Sendable {
     case hostResultIdentity(resultID: UUID, call: HanlinHostCallIdentity)
     case structuredPart(HanlinChatStructuredPart, context: HanlinHostContext)
     case presentationReference(version: Int, opaqueReference: String)
+    case workflowEvent(HanlinWorkflowJournalEvent)
     case finished(reason: String)
     case cancelled
     case failed(code: HanlinHostError)
@@ -38,19 +39,28 @@ public struct HanlinConversationRecord: Codable, Hashable, Sendable {
     public let entries: [HanlinTranscriptEntry]
     public let agentProfileSnapshots: [UUID: HanlinAgentProfile]?
     public let agentRunLineage: [UUID: HanlinAgentRunLineage]?
+    public let workflowRun: HanlinAgentWorkflowRun?
     public init(formatVersion: Int = Self.currentFormat, namespace: HanlinConversationNamespace,
                 conversationID: UUID, revision: UInt64, model: HanlinModelReference? = nil,
                 draft: String = "", entries: [HanlinTranscriptEntry] = [],
                 agentProfileSnapshots: [UUID: HanlinAgentProfile]? = nil,
-                agentRunLineage: [UUID: HanlinAgentRunLineage]? = nil) {
+                agentRunLineage: [UUID: HanlinAgentRunLineage]? = nil,
+                workflowRun: HanlinAgentWorkflowRun? = nil) {
         self.formatVersion = formatVersion; self.namespace = namespace; self.conversationID = conversationID
         self.revision = revision; self.model = model; self.draft = draft; self.entries = entries
         self.agentProfileSnapshots = agentProfileSnapshots; self.agentRunLineage = agentRunLineage
+        self.workflowRun = workflowRun
     }
     public func validate() throws {
         // Read old metadata records without rewriting them. New saves use the explicit v2 format.
         guard (1...Self.currentFormat).contains(formatVersion) else { throw HanlinHostError.unsupportedVersion }
         for profile in agentProfileSnapshots?.values ?? Dictionary<UUID, HanlinAgentProfile>().values { try profile.validate() }
+        if let workflowRun {
+            try workflowRun.validate()
+            guard workflowRun.id == conversationID, workflowRun.parentSession.context.namespace == namespace else {
+                throw HanlinHostError.invalidRecord
+            }
+        }
         var last: UInt64?
         var structured = [UUID: HanlinChatStructuredPartSequence]()
         for entry in entries {

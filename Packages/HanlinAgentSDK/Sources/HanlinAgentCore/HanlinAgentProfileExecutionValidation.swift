@@ -14,6 +14,9 @@ public enum HanlinAgentProfileExecutionValidation {
                 _ = try HanlinHostSchemaValidation(schemaJSON: output.canonicalJSONData())
             }
         }
+        for workflow in profile.workflows {
+            _ = try HanlinHostSchemaValidation(schemaJSON: workflow.inputSchema.canonicalJSONData())
+        }
         if let schema = profile.runtime.responseSchema {
             _ = try HanlinHostSchemaValidation(schemaJSON: schema.canonicalJSONData())
         }

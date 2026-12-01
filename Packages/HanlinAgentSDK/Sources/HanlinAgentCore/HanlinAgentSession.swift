@@ -27,6 +27,22 @@ public struct HanlinAgentToolApproval: Sendable {
     public let deadline: Date
 }
 
+
+public struct HanlinAgentHostOperationResult: Sendable {
+    public let session: HanlinHostSession
+    public let runID: UUID
+    public let output: HanlinAISDKToolExecutionOutput
+    public let receipt: HanlinHostExecutionResult
+}
+public struct HanlinAgentHostOperationFailure: Error, LocalizedError, Sendable {
+    public let session: HanlinHostSession
+    public let runID: UUID
+    public let message: String
+    public let effectState: HanlinHostEffectState
+    public let receipt: HanlinHostExecutionResult?
+    public var errorDescription: String? { message }
+}
+
 /// A DI/persistence facade over ONE HanlinAISDKAgentEngine. No app singleton, SwiftData or renderer.
 @MainActor
 public final class HanlinAgentSession {
@@ -110,7 +126,10 @@ public final class HanlinAgentSession {
             try await requireCurrent(run: run)
             record = try await store.load(identity.conversationID, namespace: identity.context.namespace)
             try requireActive(run: run)
-            if let record { try record.validate() }
+            if let record {
+                try record.validate()
+                guard record.workflowRun == nil else { throw HanlinHostError.invalidRecord }
+            }
             entries = record?.entries ?? []
             profileSnapshots = record?.agentProfileSnapshots ?? [:]
             runLineage = record?.agentRunLineage ?? [:]
@@ -466,6 +485,94 @@ public final class HanlinAgentSession {
                 modelReference: modelReference, maxSteps: maxSteps ?? profile?.runtime.maxSteps, interactionOrigin: request.origin,
                 structuredResponse: structuredResponse, presentationReference: presentationReference, transport: transport)
         }
+    }
+
+
+    /// Executes one declared workflow/SDK host operation through the same definitions,
+    /// argument validation, dispatcher, receipts and CAS used by model tool calls.
+    /// There is no synthetic model response and no second execution implementation.
+    public func executeHostOperation(logicalToolID: HanlinLogicalToolID, arguments: HanlinJSONValue,
+                                     invocationID: UUID, profile: HanlinAgentProfile,
+                                     lineage: HanlinAgentRunLineage? = nil,
+                                     onStarted: (@MainActor @Sendable (HanlinAgentEvent) -> Void)? = nil) async throws -> HanlinAgentHostOperationResult {
+        try profile.validate()
+        guard !invalidated, !isRunning else { throw HanlinHostError.staleContext }
+        let run = UUID(), providerCallID = "workflow:" + invocationID.uuidString.lowercased()
+        activeRun = run
+        defer { if activeRun == run { activeRun = nil } }
+        return try await HanlinAgentProfileContext.$current.withValue(profile) {
+            do {
+                try await requireCurrent(run: run)
+                record = try await store.load(identity.conversationID, namespace: identity.context.namespace)
+                try requireActive(run: run)
+                if let record { try record.validate(); guard record.workflowRun == nil else { throw HanlinHostError.invalidRecord } }
+                entries = record?.entries ?? []
+                guard !entries.contains(where: {
+                    if case .toolCall(let previousID, _, _) = $0.payload { return previousID == providerCallID }
+                    return false
+                }) else { throw HanlinHostError.duplicateInvocation }
+                profileSnapshots = record?.agentProfileSnapshots ?? [:]; profileSnapshots[run] = profile
+                runLineage = record?.agentRunLineage ?? [:]
+                if let lineage { runLineage[run] = lineage }
+                var pending = Set<String>()
+                for entry in entries {
+                    switch entry.payload {
+                    case .toolCall(let id, _, _): pending.insert(entry.runID.uuidString + id)
+                    case .toolResult(let id, let result):
+                        if result.effectState != .uncertain { pending.remove(entry.runID.uuidString + id) }
+                    default: break
+                    }
+                }
+                guard pending.isEmpty, entries.last?.sequence != UInt64.max else { throw HanlinHostError.unresolvedWrite }
+                sequence = entries.last.map { $0.sequence + 1 } ?? 0
+                step = 0; preparationError = nil; persistenceTail = nil; associatedInvocations = [:]
+                let catalog = try await host.catalog(for: identity.context)
+                try await requireCurrent(run: run); try catalog.validate()
+                if let source = capabilities as? any HanlinHostAgentProfileSource {
+                    activeAgentScope = try await source.prepareAgentProfile(profile, session: identity)
+                } else { activeAgentScope = try HanlinAgentToolScope(profile: profile, catalog: catalog) }
+                try await requireCurrent(run: run)
+                let allowed = try scoped(catalog)
+                currentCatalog = allowed
+                guard let tool = allowed.tools.first(where: { $0.route.logicalToolID == logicalToolID }),
+                      let definition = try makeDefinitions(catalog: allowed, run: run, model: profile.model)
+                        .first(where: { $0.name == tool.route.alias }) else { throw HanlinHostError.unknownTool }
+                try await persist(model: profile.model)
+                onStarted?(.init(session: identity, interactionOrigin: nil, runID: run,
+                    step: 0, sequence: sequence, event: .runStarted))
+                let data = try arguments.canonicalJSONData()
+                let output = try await definition.execute(String(decoding: data, as: UTF8.self), providerCallID)
+                try await requireCurrent(run: run)
+                guard let receipt = operationReceipt(run: run, providerCallID: providerCallID) else { throw HanlinHostError.invalidRecord }
+                guard !output.isError else {
+                    throw HanlinAgentHostOperationFailure(session: identity, runID: run, message: output.modelText,
+                        effectState: receipt.effectState, receipt: receipt)
+                }
+                try append(.finished(reason: "hostOperation"), run: run)
+                try await persist(model: profile.model)
+                onRunCompletion?(.init(session: identity, runID: run, outcome: .completed))
+                return .init(session: identity, runID: run, output: output, receipt: receipt)
+            } catch {
+                let receipt = operationReceipt(run: run, providerCallID: providerCallID)
+                let entered = entries.contains {
+                    if case .toolCall(let callID, _, _) = $0.payload { return $0.runID == run && callID == providerCallID }
+                    return false
+                }
+                let state = receipt?.effectState ?? (entered ? .uncertain : .notDispatched)
+                let safe = (error as? HanlinHostError) ?? (Task.isCancelled ? .cancelled : .denied)
+                onRunCompletion?(.init(session: identity, runID: run, outcome: .failed(safe)))
+                throw HanlinAgentHostOperationFailure(session: identity, runID: run, message: error.localizedDescription,
+                    effectState: state, receipt: receipt)
+            }
+        }
+    }
+
+    private func operationReceipt(run: UUID, providerCallID: String) -> HanlinHostExecutionResult? {
+        entries.reversed().compactMap { entry -> HanlinHostExecutionResult? in
+            guard entry.runID == run, case .toolResult(let callID, let result) = entry.payload,
+                  callID == providerCallID else { return nil }
+            return result
+        }.first
     }
 
     /// Associates one bounded opaque host reference with an ACTUAL pending call before an

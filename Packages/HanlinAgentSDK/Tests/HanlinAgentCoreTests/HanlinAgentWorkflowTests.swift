@@ -1,0 +1,291 @@
+import AISDKProvider
+import Foundation
+import HanlinAgentCore
+import HanlinChatCore
+import HanlinHostContracts
+import HanlinPersistenceAdapters
+import HanlinPlatformContracts
+import HanlinSDKTestFixtures
+import Testing
+
+private actor WorkflowProviderProbe {
+    private(set) var calls = 0
+    func reject() throws {
+        calls += 1
+        throw HanlinHostError.unsupportedProviderCapability
+    }
+}
+/// A deterministic host operation must never manufacture a model request.
+private struct WorkflowUnusedModel: LanguageModelV3 {
+    let provider = "fixture"
+    let modelId = "workflow-unused"
+    let probe: WorkflowProviderProbe
+    func doGenerate(options: LanguageModelV3CallOptions) async throws -> LanguageModelV3GenerateResult {
+        try await probe.reject()
+        throw HanlinHostError.unsupportedProviderCapability
+    }
+    func doStream(options: LanguageModelV3CallOptions) async throws -> LanguageModelV3StreamResult {
+        try await probe.reject()
+        throw HanlinHostError.unsupportedProviderCapability
+    }
+}
+private actor WorkflowBarrier {
+    private var arrivals = 0
+    private var released = false
+    private var held: [CheckedContinuation<Void, Never>] = []
+    private var observers: [(Int, CheckedContinuation<Void, Never>)] = []
+    func enter() async {
+        arrivals += 1
+        let ready = observers.filter { arrivals >= $0.0 }
+        observers.removeAll { arrivals >= $0.0 }
+        for (_, observer) in ready { observer.resume() }
+        if !released { await withCheckedContinuation { held.append($0) } }
+    }
+    func waitForArrivals(_ count: Int) async {
+        if arrivals >= count { return }
+        await withCheckedContinuation { observers.append((count, $0)) }
+    }
+    func release() {
+        released = true
+        let pending = held; held = []
+        for continuation in pending { continuation.resume() }
+    }
+}
+private enum WorkflowFixtureFailure: Error { case deliveryLost }
+
+@MainActor private final class WorkflowActualHostHarness {
+    let parent: HanlinHostSession
+    let store: any HanlinConversationStore
+    let probe = WorkflowProviderProbe()
+    private(set) var hosts: [UUID: SyntheticFixtureHost] = [:]
+    private(set) var sessions: [UUID: HanlinAgentSession] = [:]
+    private(set) var submittedArguments: [HanlinJSONValue] = []
+
+    init(parent: HanlinHostSession, store: any HanlinConversationStore) {
+        self.parent = parent; self.store = store
+    }
+    func session(_ id: UUID) -> HanlinAgentSession {
+        if let session = sessions[id] { return session }
+        let identity = HanlinHostSession(conversationID: id, context: .init(namespace: parent.context.namespace,
+            sceneID: parent.context.sceneID, generation: UUID()))
+        let host = SyntheticFixtureHost(context: identity.context)
+        let engine = HanlinAISDKAgentEngine(configuration: .init(modelID: "fixture",
+            endpoint: URL(fileURLWithPath: "/fixture"), apiKey: ""),
+            model: .v3(WorkflowUnusedModel(probe: probe)))
+        let session = HanlinAgentSession(identity: identity, host: host, engine: engine, store: store)
+        hosts[id] = host; sessions[id] = session
+        return session
+    }
+    func perform(_ invocation: HanlinWorkflowStepInvocation) async throws -> HanlinWorkflowStepOutcome {
+        submittedArguments.append(invocation.arguments)
+        let child = session(invocation.invocationID)
+        let tool = try SyntheticFixtureHost.tool("fixture_create", risk: .write, guarantee: .independentObjectCreation)
+        let result = try await child.executeHostOperation(logicalToolID: tool.route.logicalToolID,
+            arguments: invocation.arguments, invocationID: invocation.invocationID, profile: invocation.profile)
+        return .init(output: .string(result.output.modelText), receipt: .init(invocationID: invocation.invocationID,
+            sessionID: result.session.id, runID: result.runID, reference: result.receipt.reconciliationReference,
+            effectState: result.receipt.effectState))
+    }
+    func writeCount() async -> Int {
+        var count = 0
+        for host in hosts.values { count += await host.nativeWrites }
+        return count
+    }
+    func recover(_ checkpoint: HanlinWorkflowStepCheckpoint,
+                 from recoveredStore: any HanlinConversationStore) async throws -> HanlinWorkflowStepOutcome {
+        let record = try #require(await recoveredStore.load(checkpoint.invocationID, namespace: parent.context.namespace))
+        let providerID = "workflow:" + checkpoint.invocationID.uuidString.lowercased()
+        for entry in record.entries.reversed() {
+            if case .toolResult(let callID, let result) = entry.payload, callID == providerID {
+                return .init(output: .string("Recovered actual fixture receipt"),
+                    receipt: .init(invocationID: checkpoint.invocationID, runID: entry.runID,
+                        reference: result.reconciliationReference, effectState: result.effectState))
+            }
+        }
+        throw HanlinHostError.unresolvedWrite
+    }
+}
+
+@Suite struct HanlinAgentWorkflowTests {
+    @MainActor private func parent() throws -> HanlinHostSession {
+        let namespace = try HanlinConversationNamespace(app: "workflow-tests", account: "a", workspace: "w", space: "s")
+        return .init(conversationID: UUID(), context: .init(namespace: namespace, sceneID: UUID(), generation: UUID()))
+    }
+    private func profile() -> HanlinAgentProfile {
+        .init(name: "Workflow fixture", model: .init(provider: "fixture", modelID: "workflow-unused"))
+    }
+    private func write(_ id: String, dependencies: [String] = [],
+                       text: HanlinWorkflowValue = .literal(.string("Fixture note"))) -> HanlinWorkflowStep {
+        .init(id: id, kind: .tool, dependencies: dependencies,
+            reference: .init(kind: .tool, sourceID: "fixture.host", capabilityID: "fixture_create"),
+            arguments: .object(["text": text]))
+    }
+    @MainActor private func coordinator(parent: HanlinHostSession, store: any HanlinConversationStore,
+                                       harness: WorkflowActualHostHarness) -> HanlinAgentWorkflowCoordinator {
+        .init(namespace: parent.context.namespace, store: store,
+            admission: { run in
+                guard run.parentSession.context.namespace == parent.context.namespace else { throw HanlinHostError.staleContext }
+            }, performer: { try await harness.perform($0) })
+    }
+
+    @Test(.timeLimit(.minutes(1))) @MainActor
+    func deterministicOperationUsesOriginalHostAndRejectsDuplicateInvocation() async throws {
+        let parent = try parent(), store = HanlinInMemoryConversationStore()
+        let harness = WorkflowActualHostHarness(parent: parent, store: store), invocationID = UUID()
+        let session = harness.session(invocationID)
+        let tool = try SyntheticFixtureHost.tool("fixture_create", risk: .write, guarantee: .independentObjectCreation)
+        let result = try await session.executeHostOperation(logicalToolID: tool.route.logicalToolID,
+            arguments: .object(["text": .string("Actual fixture dispatch")]), invocationID: invocationID, profile: profile())
+        #expect(result.receipt.effectState == .confirmedCommitted)
+        #expect(await harness.writeCount() == 1)
+        #expect(await harness.probe.calls == 0)
+        do {
+            _ = try await session.executeHostOperation(logicalToolID: tool.route.logicalToolID,
+                arguments: .object(["text": .string("Must not repeat")]), invocationID: invocationID, profile: profile())
+            Issue.record("The same durable invocation was executed twice.")
+        } catch let error as HanlinAgentHostOperationFailure { #expect(error.effectState == .notDispatched) }
+        #expect(await harness.writeCount() == 1)
+        let record = try #require(await store.load(invocationID, namespace: parent.context.namespace))
+        #expect(record.entries.contains { if case .hostResultIdentity = $0.payload { return true }; return false })
+    }
+
+    @Test(.timeLimit(.minutes(1))) @MainActor
+    func completedBranchAndLoopResumeWithoutRepeatingTheirActualHostWrites() async throws {
+        let parent = try parent(), store = HanlinInMemoryConversationStore()
+        let harness = WorkflowActualHostHarness(parent: parent, store: store)
+        let loop = HanlinWorkflowStep(id: "each", kind: .forEach, variable: "item",
+            value: .reference("/inputs/names"), steps: [write("create", text: .reference("/variables/item"))])
+        let branch = HanlinWorkflowStep(id: "choice", kind: .branch,
+            condition: .equals(.reference("/inputs/enabled"), .literal(.bool(true))), steps: [loop],
+            otherwise: [write("never")])
+        let definition = HanlinAgentWorkflowDefinition(title: "Conditional fixture writes", steps: [branch],
+            outputs: ["chosen": .reference("/steps/choice/output")])
+        let run = HanlinAgentWorkflowRun(definition: definition, profile: profile(), parentSession: parent,
+            parentRunID: UUID(), inputs: .object(["enabled": .bool(true), "names": .array([.string("A"), .string("B")])]))
+        let first = coordinator(parent: parent, store: store, harness: harness)
+        let finished = try await first.start(run)
+        #expect(finished.state == .completed && finished.output == .object(["chosen": .bool(true)]))
+        #expect(await harness.writeCount() == 2)
+        let reopened = coordinator(parent: parent, store: store, harness: harness)
+        #expect(try await reopened.resume(run.id).state == .completed)
+        #expect(await harness.writeCount() == 2)
+        #expect(await harness.probe.calls == 0)
+        let record = try #require(await store.load(run.id, namespace: parent.context.namespace))
+        let entered = record.entries.filter {
+            if case .workflowEvent(.checkpoint(let value)) = $0.payload { return value.state == .running }
+            return false
+        }
+        #expect(entered.count == 2)
+        #expect(finished.checkpoints["choice/then/each/0/create"]?.arguments == .object(["text": .string("A")]))
+    }
+
+    @Test(.timeLimit(.minutes(1))) @MainActor
+    func actualCommittedReceiptSurvivesDeliveryLossAndReopenWithoutReplay() async throws {
+        let directory = URL(fileURLWithPath: NSHomeDirectory(), isDirectory: true)
+            .appending(path: "HanlinWorkflowTest-" + UUID().uuidString, directoryHint: .isDirectory)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let parent = try parent(), store = try HanlinPrivateConversationStore(directory: directory)
+        let harness = WorkflowActualHostHarness(parent: parent, store: store)
+        let definition = HanlinAgentWorkflowDefinition(title: "Lost caller delivery", steps: [write("create")])
+        let run = HanlinAgentWorkflowRun(definition: definition, profile: profile(), parentSession: parent,
+            parentRunID: UUID(), inputs: .object([:]))
+        let first = HanlinAgentWorkflowCoordinator(namespace: parent.context.namespace, store: store,
+            admission: { _ in }, performer: { invocation in
+                _ = try await harness.perform(invocation)
+                throw WorkflowFixtureFailure.deliveryLost
+            })
+        do { _ = try await first.start(run); Issue.record("Lost delivery must remain uncertain.") }
+        catch { #expect(first.snapshot?.state == .needsReconciliation) }
+        #expect(await harness.writeCount() == 1)
+        let reopenedStore = try HanlinPrivateConversationStore(directory: directory)
+        let reopened = coordinator(parent: parent, store: reopenedStore, harness: harness)
+        do { _ = try await reopened.resume(run.id); Issue.record("An uncertain external effect was automatically retried.") }
+        catch { #expect(error as? HanlinHostError == .unresolvedWrite) }
+        #expect(await harness.writeCount() == 1)
+        try await reopened.reconcile(path: "create") { try await harness.recover($0, from: reopenedStore) }
+        let completed = try await reopened.resume(run.id)
+        #expect(completed.state == .completed)
+        #expect(completed.checkpoints["create"]?.receipt?.effectState == .confirmedCommitted)
+        #expect(await harness.writeCount() == 1)
+        #expect(await harness.probe.calls == 0)
+    }
+
+    @Test(.timeLimit(.minutes(1))) @MainActor
+    func pauseAndInterventionPreserveStartedArgumentsAndChangeTheNextStep() async throws {
+        let parent = try parent(), store = HanlinInMemoryConversationStore(), barrier = WorkflowBarrier()
+        let harness = WorkflowActualHostHarness(parent: parent, store: store)
+        let definition = HanlinAgentWorkflowDefinition(title: "Intervention", steps: [
+            write("first", text: .literal(.string("Already started"))),
+            write("second", dependencies: ["first"], text: .reference("/variables/nextText"))
+        ])
+        let run = HanlinAgentWorkflowRun(definition: definition, profile: profile(), parentSession: parent,
+            parentRunID: UUID(), inputs: .object([:]))
+        let coordinator = HanlinAgentWorkflowCoordinator(namespace: parent.context.namespace, store: store,
+            admission: { _ in }, performer: { invocation in
+                let result = try await harness.perform(invocation)
+                if invocation.step.id == "first" { await barrier.enter() }
+                return result
+            })
+        let pending = Task { @MainActor in try await coordinator.start(run) }
+        defer { pending.cancel(); Task { await barrier.release() } }
+        await barrier.waitForArrivals(1)
+        try await coordinator.requestPause()
+        try await coordinator.intervene(variables: ["nextText": .string("User updated")])
+        await barrier.release()
+        let paused = try await pending.value
+        #expect(paused.state == .paused && paused.checkpoints["second"] == nil)
+        #expect(paused.checkpoints["first"]?.arguments == .object(["text": .string("Already started")]))
+        let reopened = self.coordinator(parent: parent, store: store, harness: harness)
+        let finished = try await reopened.resume(run.id)
+        #expect(finished.state == .completed)
+        #expect(finished.checkpoints["second"]?.arguments == .object(["text": .string("User updated")]))
+        #expect(await harness.writeCount() == 2)
+    }
+
+    @Test(.timeLimit(.minutes(1))) @MainActor
+    func independentReadyStepsEnterActualHostCallsConcurrently() async throws {
+        let parent = try parent(), store = HanlinInMemoryConversationStore(), barrier = WorkflowBarrier()
+        let harness = WorkflowActualHostHarness(parent: parent, store: store)
+        let definition = HanlinAgentWorkflowDefinition(title: "Concurrent fixture writes", steps: [write("a"), write("b")])
+        let run = HanlinAgentWorkflowRun(definition: definition, profile: profile(), parentSession: parent,
+            parentRunID: UUID(), inputs: .object([:]))
+        let coordinator = HanlinAgentWorkflowCoordinator(namespace: parent.context.namespace, store: store,
+            admission: { _ in }, performer: { invocation in
+                let result = try await harness.perform(invocation)
+                await barrier.enter()
+                return result
+            })
+        let pending = Task { @MainActor in try await coordinator.start(run) }
+        defer { pending.cancel(); Task { await barrier.release() } }
+        await barrier.waitForArrivals(2)
+        #expect(await harness.writeCount() == 2)
+        #expect(coordinator.snapshot?.checkpoints.values.filter { $0.state == .running }.count == 2)
+        await barrier.release()
+        #expect(try await pending.value.state == .completed)
+    }
+
+    @Test @MainActor
+    func cyclicDefinitionFailsBeforeCreatingAnyChildOrPersistentRun() async throws {
+        let parent = try parent(), store = HanlinInMemoryConversationStore()
+        let harness = WorkflowActualHostHarness(parent: parent, store: store)
+        let definition = HanlinAgentWorkflowDefinition(title: "Invalid graph", steps: [
+            write("ready"), write("a", dependencies: ["b"]), write("b", dependencies: ["a"])
+        ])
+        let run = HanlinAgentWorkflowRun(definition: definition, profile: profile(), parentSession: parent,
+            parentRunID: UUID(), inputs: .object([:]))
+        let coordinator = coordinator(parent: parent, store: store, harness: harness)
+        do { _ = try await coordinator.start(run); Issue.record("A cyclic definition started.") } catch {}
+        #expect(harness.sessions.isEmpty)
+        #expect(await store.load(run.id, namespace: parent.context.namespace) == nil)
+    }
+
+    @Test func minimalImportedWorkflowUsesDocumentedDefaults() throws {
+        let data = Data(#"{"title":"Wait for input","steps":[{"id":"answer","kind":"waitForInput","variable":"answer"}]}"#.utf8)
+        let definition = try JSONDecoder().decode(HanlinAgentWorkflowDefinition.self, from: data)
+        try definition.validate()
+        #expect(definition.schemaVersion == 1 && definition.revision == 1)
+        #expect(definition.maximumParallelSteps == nil && definition.toolExposure == .disabled)
+        #expect(definition.steps[0].dependencies.isEmpty)
+        #expect(try JSONDecoder().decode(HanlinAgentWorkflowDefinition.self, from: JSONEncoder().encode(definition)) == definition)
+    }
+}
