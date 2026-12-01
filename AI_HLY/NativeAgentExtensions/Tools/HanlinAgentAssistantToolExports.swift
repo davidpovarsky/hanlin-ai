@@ -66,15 +66,7 @@ enum HanlinAgentAssistantToolExports {
     }
 
     static func receipt(_ result: HanlinAgentDelegationResult) -> HanlinJSONValue {
-        .object([
-            "delegationID": .string(result.delegationID.uuidString.lowercased()),
-            "agentID": .string(result.profile.id.uuidString.lowercased()),
-            "agentRevision": .integer(Int64(result.profile.revision)),
-            "sessionID": result.session.map { .string($0.id.uuidString.lowercased()) } ?? .null,
-            "runID": result.runID.map { .string($0.uuidString.lowercased()) } ?? .null,
-            "outcome": .string(result.outcome.rawValue), "text": .string(result.text),
-            "error": result.error.map(HanlinJSONValue.string) ?? .null
-        ])
+        result.receiptPayload
     }
 
     static func outcome(_ results: [HanlinAgentDelegationResult]) -> NativeToolExecutionOutcome {
@@ -211,7 +203,7 @@ private struct HanlinDelegateAgentsTool: NativeTool {
             }
             let values = try await delegate(requests)
             let payload = HanlinJSONValue.object(["results": .array(values.map(HanlinAgentAssistantToolExports.receipt))])
-            let text = String(decoding: try payload.canonicalJSONData(), as: UTF8.self)
+            let text = String(decoding: try payload.canonicalJSONData(limits: .unbounded), as: UTF8.self)
             return .init(modelText: text, uiBlocks: values.map {
                 .init(type: .card, title: $0.profile.name, body: $0.error ?? $0.text, systemImage: $0.profile.icon)
             }, outcome: HanlinAgentAssistantToolExports.outcome(values),
