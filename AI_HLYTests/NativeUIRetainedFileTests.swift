@@ -6,7 +6,7 @@ import Testing
 @Suite("Native result retained files and compatible card contracts")
 struct NativeUIRetainedFileTests {
     private func reference(_ data: Data) -> NativeUIFileReference {
-        .init(virtualPath: "AppleOutputs/test/document.pdf", fileName: "מסמך.pdf",
+        .init(virtualPath: "AppleOutputs/12345678-1234-1234-1234-123456789ABC/document.pdf", fileName: "מסמך.pdf",
               mimeType: "application/pdf", byteCount: data.count,
               sha256: SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined())
     }
@@ -47,19 +47,31 @@ struct NativeUIRetainedFileTests {
         }
     }
 
-    @Test func scopeRequiresTheActualOwnerWithoutFallbackToAgentStorage() throws {
-        var file = reference(Data())
-        file.scope = .app
-        #expect(throws: NativeUIRetainedFileResolver.Failure.missingOwner) {
-            try NativeUIRetainedFileResolver.storageScope(file)
+    @Test func serializedMetadataCannotSelectAnotherStorageOwnerOrNamespace() throws {
+        let original = reference(Data())
+        try NativeUIRetainedFileResolver.validateChatReference(original)
+        for scope: NativeUIFileScope in [.app, .package, .shared, .system] {
+            var file = original; file.scope = scope; file.ownerID = "another-owner"
+            #expect(throws: NativeUIRetainedFileResolver.Failure.untrustedReference) {
+                try NativeUIRetainedFileResolver.validateChatReference(file)
+            }
         }
-        file.scope = .package
-        #expect(throws: NativeUIRetainedFileResolver.Failure.missingOwner) {
-            try NativeUIRetainedFileResolver.storageScope(file)
+        for area: NativeUIFileArea in [.data, .state, .cache] {
+            var file = original; file.area = area
+            #expect(throws: NativeUIRetainedFileResolver.Failure.untrustedReference) {
+                try NativeUIRetainedFileResolver.validateChatReference(file)
+            }
         }
-        file.scope = .agent; file.ownerID = "other-owner"
-        #expect(throws: NativeUIRetainedFileResolver.Failure.unexpectedOwner) {
-            try NativeUIRetainedFileResolver.storageScope(file)
+        var file = original; file.ownerID = "spoofed"
+        #expect(throws: NativeUIRetainedFileResolver.Failure.untrustedReference) {
+            try NativeUIRetainedFileResolver.validateChatReference(file)
+        }
+        for path in ["Knowledge/private.json", "AppleOutputs/not-a-generated-id/document.pdf",
+                     "AppleOutputs/12345678-1234-1234-1234-123456789ABC/../private.json"] {
+            file = original; file.virtualPath = path
+            #expect(throws: NativeUIRetainedFileResolver.Failure.untrustedReference) {
+                try NativeUIRetainedFileResolver.validateChatReference(file)
+            }
         }
     }
 

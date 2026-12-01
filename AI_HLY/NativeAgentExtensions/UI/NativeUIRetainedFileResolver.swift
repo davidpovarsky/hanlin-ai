@@ -10,39 +10,31 @@ import HanlinLocalization
 enum NativeUIRetainedFileResolver {
     enum Failure: Error, Equatable {
         case invalidMetadata
-        case missingOwner
-        case unexpectedOwner
+        case untrustedReference
         case notRegularFile
         case metadataMismatch
         case changedDuringRead
     }
 
     nonisolated static func resolve(_ reference: NativeUIFileReference) async throws -> URL {
+        try validateChatReference(reference)
         try HanlinFileService.validatePath(reference.virtualPath)
         try validateMetadata(reference)
-        let scope = try storageScope(reference)
         let context = HanlinHostCallContext(
             subject: .provider(try HanlinProviderInstanceID(validating: "hanlin-result-file")),
             origin: .nativeModule,
-            appID: reference.scope == .app ? try HanlinAppID(validating: reference.ownerID ?? "") : nil,
-            installedPackageID: reference.scope == .package ? try HanlinInstalledPackageID(validating: reference.ownerID ?? "") : nil,
+            appID: nil, installedPackageID: nil,
             appSessionID: try HanlinAppSessionID(validating: UUID().uuidString.lowercased()),
             runtimeSessionID: try HanlinRuntimeSessionID(validating: UUID().uuidString.lowercased()),
             effectiveCapabilities: ["files"],
-            storageScope: scope,
+            storageScope: .agent,
             runtimeWorkspaceIdentifier: "result-file-" + UUID().uuidString.lowercased(),
             userGesturePresent: true,
             canPresentUI: true
         )
         try await HanlinHostServicesBroker.shared.requireCapability("files", context: context)
-        let area: HanlinMiniAppDataArea = switch reference.area {
-        case .data: .data
-        case .documents: .documents
-        case .state: .state
-        case .cache: .cache
-        }
         let url = try await HanlinFileService.physicalURL(for: reference.virtualPath,
-            area: area, scope: scope, context: context)
+            area: .documents, scope: .agent, context: context)
         try verifyBytes(reference, at: url)
         try Task.checkCancellation()
         return url
@@ -57,21 +49,19 @@ enum NativeUIRetainedFileResolver {
               }) else { throw Failure.invalidMetadata }
     }
 
-    nonisolated static func storageScope(_ reference: NativeUIFileReference) throws -> HanlinHostStorageScope {
-        switch reference.scope {
-        case .app:
-            guard let owner = reference.ownerID, !owner.isEmpty else { throw Failure.missingOwner }
-            return .app(try HanlinAppID(validating: owner))
-        case .package:
-            guard let owner = reference.ownerID, !owner.isEmpty else { throw Failure.missingOwner }
-            return .package(try HanlinInstalledPackageID(validating: owner))
-        case .agent, .system, .shared:
-            guard reference.ownerID == nil else { throw Failure.unexpectedOwner }
-            switch reference.scope {
-            case .agent: return .agent
-            case .system: return .system
-            default: return .shared
-            }
+    /// This renderer belongs to the original assistant chat. Serialized tool
+    /// output is not an authority to select another app/package/shared scope.
+    /// Only the actual built-in artifact namespace is currently resolvable here.
+    /// Other Host consumers must inject their original owner before supporting
+    /// their own references; a checksum is integrity metadata, not authority.
+    nonisolated static func validateChatReference(_ reference: NativeUIFileReference) throws {
+        let parts = reference.virtualPath.split(separator: "/", omittingEmptySubsequences: false)
+        guard reference.scope == .agent, reference.area == .documents,
+              reference.ownerID == nil,
+              parts.count == 3, parts[0] == "AppleOutputs",
+              UUID(uuidString: String(parts[1])) != nil, !parts[2].isEmpty,
+              parts[2] != ".", parts[2] != ".." else {
+            throw Failure.untrustedReference
         }
     }
 

@@ -626,7 +626,9 @@ struct NativeActionButton: View {
                 } catch is CancellationError {
                     // Dismissal cancels preparation; no success or system sheet is fabricated.
                 } catch {
-                    if error is NativeUIRetainedFileResolver.Failure {
+                    if error as? NativeUIRetainedFileResolver.Failure == .untrustedReference {
+                        fileError = NativeResultText.value("nativeResults.invalidReference")
+                    } else if error is NativeUIRetainedFileResolver.Failure {
                         fileError = NativeResultText.value("nativeResults.changedArtifact")
                     } else {
                         fileError = NativeResultText.value("nativeResults.cannotReadArtifact")
