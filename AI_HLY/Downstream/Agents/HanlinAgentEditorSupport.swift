@@ -172,6 +172,7 @@ struct HanlinAgentJSONField: View {
             TextEditor(text: Binding(get: { text }, set: edit))
                 .font(.system(.body, design: .monospaced))
                 .frame(minHeight: 100)
+                .environment(\.layoutDirection, .leftToRight)
                 .accessibilityLabel(title)
                 .accessibilityIdentifier("hanlin-agent-json-" + key)
             if invalid {

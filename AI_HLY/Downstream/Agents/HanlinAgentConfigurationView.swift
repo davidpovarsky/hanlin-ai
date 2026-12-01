@@ -64,6 +64,16 @@ struct HanlinAgentConfigurationView: View {
             presentationSection
             homeSection
             childSection
+            Section {
+                NavigationLink {
+                    HanlinAgentWorkflowLibraryView(workflows: $profile.workflows,
+                        capabilities: capabilities, agents: templates)
+                } label: {
+                    LabeledContent(text("Workflows"), value: profile.workflows.count.formatted())
+                }
+            } footer: {
+                Text(text("Create, edit and reuse workflows with variables, conditions and dependencies."))
+            }
             HanlinAgentRuntimeSection(runtime: $profile.runtime, models: models, validity: validity)
             HanlinAgentToolExportSection(exports: $profile.toolExports, agentName: profile.name, validity: validity)
             historySection

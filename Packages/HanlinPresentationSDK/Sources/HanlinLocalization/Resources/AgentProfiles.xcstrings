@@ -1720,6 +1720,1382 @@
           }
         }
       }
+    },
+    "The workflow revision cannot be advanced.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The workflow revision cannot be advanced."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן להתקדם לגרסה הבאה של התהליך."
+          }
+        }
+      }
+    },
+    "Call a capability": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Call a capability"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הפעלת יכולת"
+          }
+        }
+      }
+    },
+    "Call an Apple API": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Call an Apple API"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קריאה ל־API של Apple"
+          }
+        }
+      }
+    },
+    "Run an agent": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run an agent"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הרצת סוכן"
+          }
+        }
+      }
+    },
+    "Set a variable": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set a variable"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הגדרת משתנה"
+          }
+        }
+      }
+    },
+    "Condition": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Condition"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תנאי"
+          }
+        }
+      }
+    },
+    "For each item": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For each item"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עבור כל פריט"
+          }
+        }
+      }
+    },
+    "Run a reusable workflow": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run a reusable workflow"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הרצת תהליך שמור"
+          }
+        }
+      }
+    },
+    "Wait for input": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wait for input"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המתנה לקלט"
+          }
+        }
+      }
+    },
+    "New workflow": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New workflow"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תהליך חדש"
+          }
+        }
+      }
+    },
+    "Conditional greeting": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conditional greeting"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ברכה לפי תנאי"
+          }
+        }
+      }
+    },
+    "Process a list": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Process a list"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עיבוד רשימה"
+          }
+        }
+      }
+    },
+    "No workflows yet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No workflows yet"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין עדיין תהליכים"
+          }
+        }
+      }
+    },
+    "Create reusable steps for this agent.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create reusable steps for this agent."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אפשר ליצור צעדים לשימוש חוזר עבור הסוכן הזה."
+          }
+        }
+      }
+    },
+    "Duplicate workflow": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duplicate workflow"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שכפול תהליך"
+          }
+        }
+      }
+    },
+    "Export workflow": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export workflow"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ייצוא תהליך"
+          }
+        }
+      }
+    },
+    "Delete workflow": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete workflow"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מחיקת תהליך"
+          }
+        }
+      }
+    },
+    "Workflow changes are saved with the agent. Existing runs keep their original workflow revision.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Workflow changes are saved with the agent. Existing runs keep their original workflow revision."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "השינויים בתהליכים נשמרים עם הסוכן. הרצות קיימות שומרות על גרסת התהליך המקורית שלהן."
+          }
+        }
+      }
+    },
+    "Import workflow": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import workflow"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ייבוא תהליך"
+          }
+        }
+      }
+    },
+    "Expressions and conditions": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expressions and conditions"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ביטויים ותנאים"
+          }
+        }
+      }
+    },
+    "Workflows": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Workflows"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תהליכי עבודה"
+          }
+        }
+      }
+    },
+    "Could not update workflow": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not update workflow"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לעדכן את התהליך"
+          }
+        }
+      }
+    },
+    "Blank workflow": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blank workflow"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תהליך ריק"
+          }
+        }
+      }
+    },
+    "Create workflow": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create workflow"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יצירת תהליך"
+          }
+        }
+      }
+    },
+    "Concurrent workflow steps": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Concurrent workflow steps"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "צעדים במקביל"
+          }
+        }
+      }
+    },
+    "Leave parallelism empty to use supported capacity. Dependencies decide which steps can run together.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave parallelism empty to use supported capacity. Dependencies decide which steps can run together."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "השאירו את המקביליות ריקה כדי להשתמש בקיבולת הנתמכת. התלויות קובעות אילו צעדים יכולים לרוץ יחד."
+          }
+        }
+      }
+    },
+    "Workflow steps": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Workflow steps"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "צעדי התהליך"
+          }
+        }
+      }
+    },
+    "Edit steps": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit steps"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עריכת צעדים"
+          }
+        }
+      }
+    },
+    "Inputs and outputs": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inputs and outputs"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קלט ופלט"
+          }
+        }
+      }
+    },
+    "Default inputs": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Default inputs"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ערכי קלט ברירת מחדל"
+          }
+        }
+      }
+    },
+    "Output expressions": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Output expressions"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ביטויי פלט"
+          }
+        }
+      }
+    },
+    "Edit complete workflow JSON": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit complete workflow JSON"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עריכת הגדרת התהליך המלאה ב־JSON"
+          }
+        }
+      }
+    },
+    "Workflow definition": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Workflow definition"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הגדרת התהליך"
+          }
+        }
+      }
+    },
+    "Workflow ID": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Workflow ID"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מזהה תהליך"
+          }
+        }
+      }
+    },
+    "A changed saved definition advances its revision when applied. The agent must then be saved to keep the changes.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A changed saved definition advances its revision when applied. The agent must then be saved to keep the changes."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "החלת שינוי בהגדרה קיימת מקדמת את מספר הגרסה שלה. לאחר מכן יש לשמור את הסוכן כדי לשמור את השינויים."
+          }
+        }
+      }
+    },
+    "Complete the invalid fields before saving.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Complete the invalid fields before saving."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש להשלים את השדות הלא תקינים לפני השמירה."
+          }
+        }
+      }
+    },
+    "Edit workflow": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit workflow"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עריכת תהליך"
+          }
+        }
+      }
+    },
+    "Apply": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apply"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "החלה"
+          }
+        }
+      }
+    },
+    "Literal value": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Literal value"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ערך קבוע"
+          }
+        }
+      }
+    },
+    "Input reference": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Input reference"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הפניה לקלט"
+          }
+        }
+      }
+    },
+    "Variable reference": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Variable reference"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הפניה למשתנה"
+          }
+        }
+      }
+    },
+    "Step result reference": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step result reference"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הפניה לתוצאת צעד"
+          }
+        }
+      }
+    },
+    "Object expression": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Object expression"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ביטוי אובייקט"
+          }
+        }
+      }
+    },
+    "Array expression": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Array expression"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ביטוי מערך"
+          }
+        }
+      }
+    },
+    "Text template": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text template"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תבנית טקסט"
+          }
+        }
+      }
+    },
+    "Expressions read inputs, variables and completed step outputs through JSON pointers. Values keep their JSON types.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expressions read inputs, variables and completed step outputs through JSON pointers. Values keep their JSON types."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ביטויים קוראים קלט, משתנים ותוצאות של צעדים שהושלמו באמצעות מצביעי JSON. הערכים שומרים על טיפוסי ה־JSON שלהם."
+          }
+        }
+      }
+    },
+    "Use dependencies before reading another step's output. A loop exposes its item variable and a companion variable ending in Index.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use dependencies before reading another step's output. A loop exposes its item variable and a companion variable ending in Index."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש להגדיר תלות לפני קריאת פלט של צעד אחר. לולאה חושפת את משתנה הפריט שלה ומשתנה נוסף ששמו מסתיים ב־Index."
+          }
+        }
+      }
+    },
+    "Conditions support equals, exists, all, any and not. Nested workflows use the definitions saved in this agent.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conditions support equals, exists, all, any and not. Nested workflows use the definitions saved in this agent."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תנאים תומכים ב־equals, exists, all, any ו־not. תהליכים מקוננים משתמשים בהגדרות שנשמרו בסוכן הזה."
+          }
+        }
+      }
+    },
+    "After": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אחרי"
+          }
+        }
+      }
+    },
+    "Add step": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add step"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הוספת צעד"
+          }
+        }
+      }
+    },
+    "New steps follow the previous step. Edit dependencies to run independent steps in parallel. Reordering the list does not change dependencies.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New steps follow the previous step. Edit dependencies to run independent steps in parallel. Reordering the list does not change dependencies."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "צעדים חדשים מתווספים אחרי הצעד הקודם. אפשר לערוך תלויות כדי להריץ צעדים עצמאיים במקביל. שינוי סדר הרשימה אינו משנה תלויות."
+          }
+        }
+      }
+    },
+    "Step type": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step type"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סוג צעד"
+          }
+        }
+      }
+    },
+    "Step ID": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step ID"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מזהה צעד"
+          }
+        }
+      }
+    },
+    "Arguments": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arguments"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פרמטרים"
+          }
+        }
+      }
+    },
+    "Arguments expression": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arguments expression"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ביטוי פרמטרים"
+          }
+        }
+      }
+    },
+    "Branches": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Branches"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ענפים"
+          }
+        }
+      }
+    },
+    "When true": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When true"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כאשר התנאי מתקיים"
+          }
+        }
+      }
+    },
+    "Otherwise": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otherwise"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אחרת"
+          }
+        }
+      }
+    },
+    "Loop body": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loop body"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גוף הלולאה"
+          }
+        }
+      }
+    },
+    "Edit repeated steps": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit repeated steps"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עריכת הצעדים החוזרים"
+          }
+        }
+      }
+    },
+    "On failure": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On failure"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "במקרה של כשל"
+          }
+        }
+      }
+    },
+    "Failure steps run only after a confirmed failure. An uncertain external write requires reconciliation before it can be retried.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failure steps run only after a confirmed failure. An uncertain external write requires reconciliation before it can be retried."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "צעדי כשל פועלים רק לאחר כשל מאומת. כתיבה חיצונית שתוצאתה אינה ודאית דורשת בירור מצב לפני ניסיון חוזר."
+          }
+        }
+      }
+    },
+    "Choose capability": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose capability"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בחירת יכולת"
+          }
+        }
+      }
+    },
+    "Capability": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capability"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יכולת"
+          }
+        }
+      }
+    },
+    "Apple operation ID": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple operation ID"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מזהה פעולת Apple"
+          }
+        }
+      }
+    },
+    "Choose Apple operation": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose Apple operation"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בחירת פעולת Apple"
+          }
+        }
+      }
+    },
+    "Agent": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agent"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סוכן"
+          }
+        }
+      }
+    },
+    "Choose agent": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose agent"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בחירת סוכן"
+          }
+        }
+      }
+    },
+    "Task expression": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Task expression"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ביטוי המשימה"
+          }
+        }
+      }
+    },
+    "Variable name": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Variable name"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שם המשתנה"
+          }
+        }
+      }
+    },
+    "Value expression": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Value expression"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ביטוי ערך"
+          }
+        }
+      }
+    },
+    "Condition expression": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Condition expression"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ביטוי תנאי"
+          }
+        }
+      }
+    },
+    "Item variable": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Item variable"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "משתנה הפריט"
+          }
+        }
+      }
+    },
+    "Items expression": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Items expression"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ביטוי הפריטים"
+          }
+        }
+      }
+    },
+    "The items expression must produce an array. Repeated steps can read the item variable and its Index companion.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The items expression must produce an array. Repeated steps can read the item variable and its Index companion."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ביטוי הפריטים חייב להחזיר מערך. הצעדים החוזרים יכולים לקרוא את משתנה הפריט ואת משתנה ה־Index שלו."
+          }
+        }
+      }
+    },
+    "Reusable workflow": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reusable workflow"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תהליך לשימוש חוזר"
+          }
+        }
+      }
+    },
+    "Choose workflow": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose workflow"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בחירת תהליך"
+          }
+        }
+      }
+    },
+    "Input variable": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Input variable"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "משתנה קלט"
+          }
+        }
+      }
+    },
+    "The run waits until this variable is supplied through live intervention, then resumes from its saved checkpoint.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The run waits until this variable is supplied through live intervention, then resumes from its saved checkpoint."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ההרצה ממתינה עד להזנת המשתנה דרך התערבות בזמן העבודה, ואז ממשיכה מנקודת השמירה שלה."
+          }
+        }
+      }
+    },
+    "No other steps in this group": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No other steps in this group"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין צעדים נוספים בקבוצה"
+          }
+        }
+      }
+    },
+    "Missing dependency": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Missing dependency"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תלות חסרה"
+          }
+        }
+      }
+    },
+    "Wait for these steps": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wait for these steps"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המתנה לצעדים האלה"
+          }
+        }
+      }
+    },
+    "Every selected dependency must finish before this step starts. Dependencies stay inside the same group.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every selected dependency must finish before this step starts. Dependencies stay inside the same group."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כל תלות שנבחרה צריכה להסתיים לפני תחילת הצעד הזה. תלויות מוגדרות בתוך אותה קבוצה."
+          }
+        }
+      }
+    },
+    "Search Apple APIs": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search Apple APIs"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חיפוש ב־API של Apple"
+          }
+        }
+      }
+    },
+    "Create, edit and reuse workflows with variables, conditions and dependencies.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create, edit and reuse workflows with variables, conditions and dependencies."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יצירה, עריכה ושימוש חוזר בתהליכים עם משתנים, תנאים ותלויות."
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ביטול"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
