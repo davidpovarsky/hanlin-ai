@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "e18a95f1d31d479431c39f7bf392695b2ae97590",
+  "sourceCommit": "18c5a23c9977e62ddfea857b34a12a2d37755072",
   "uncommittedSourcePaths": [],
   "schemaVersion": 1,
   "auditParser": {
@@ -124,21 +124,21 @@
     "publicExports": [
       {
         "source": "Scripts/NativeScript/host-services.ts",
-        "line": 6,
+        "line": 9,
         "name": "HanlinRuntimeKind",
         "kind": "TypeAliasDeclaration",
         "type": "'node' | 'typeScript' | 'localPython' | 'javaScriptCore' | 'shell'"
       },
       {
         "source": "Scripts/NativeScript/host-services.ts",
-        "line": 7,
+        "line": 10,
         "name": "RuntimeJSONValue",
         "kind": "TypeAliasDeclaration",
         "type": "null | boolean | number | string | RuntimeJSONValue[] | { [key: string]: RuntimeJSONValue }"
       },
       {
         "source": "Scripts/NativeScript/host-services.ts",
-        "line": 8,
+        "line": 11,
         "name": "RuntimeExecutionLimits",
         "kind": "InterfaceDeclaration",
         "members": [
@@ -158,7 +158,7 @@
       },
       {
         "source": "Scripts/NativeScript/host-services.ts",
-        "line": 13,
+        "line": 16,
         "name": "RuntimeOutputArtifact",
         "kind": "InterfaceDeclaration",
         "members": [
@@ -184,7 +184,7 @@
       },
       {
         "source": "Scripts/NativeScript/host-services.ts",
-        "line": 14,
+        "line": 17,
         "name": "RuntimeExecutionResult",
         "kind": "InterfaceDeclaration",
         "members": [
@@ -252,7 +252,7 @@
       },
       {
         "source": "Scripts/NativeScript/host-services.ts",
-        "line": 26,
+        "line": 29,
         "name": "RuntimeExecutionOptions",
         "kind": "InterfaceDeclaration",
         "members": [
@@ -278,7 +278,7 @@
       },
       {
         "source": "Scripts/NativeScript/host-services.ts",
-        "line": 31,
+        "line": 34,
         "name": "RuntimeRequestHandle",
         "kind": "InterfaceDeclaration",
         "members": [
@@ -304,14 +304,14 @@
       },
       {
         "source": "Scripts/NativeScript/host-services.ts",
-        "line": 38,
+        "line": 41,
         "name": "MiniAppOperation",
         "kind": "TypeAliasDeclaration",
         "type": "'display' | 'insert' | 'replaceSelection' | 'replaceDocument' | 'custom'"
       },
       {
         "source": "Scripts/NativeScript/host-services.ts",
-        "line": 39,
+        "line": 42,
         "name": "MiniAppContent",
         "kind": "InterfaceDeclaration",
         "members": [
@@ -355,7 +355,7 @@
       },
       {
         "source": "Scripts/NativeScript/host-services.ts",
-        "line": 43,
+        "line": 46,
         "name": "MiniAppSharedContext",
         "kind": "InterfaceDeclaration",
         "members": [
@@ -405,7 +405,7 @@
       },
       {
         "source": "Scripts/NativeScript/host-services.ts",
-        "line": 53,
+        "line": 56,
         "name": "MiniAppOutput",
         "kind": "InterfaceDeclaration",
         "members": [
@@ -443,7 +443,7 @@
       },
       {
         "source": "Scripts/NativeScript/host-services.ts",
-        "line": 60,
+        "line": 63,
         "name": "MiniAppShortcutProgress",
         "kind": "InterfaceDeclaration",
         "members": [
@@ -469,7 +469,7 @@
       },
       {
         "source": "Scripts/NativeScript/host-services.ts",
-        "line": 65,
+        "line": 68,
         "name": "MiniAppSharing",
         "kind": "InterfaceDeclaration",
         "members": [
@@ -513,7 +513,7 @@
       },
       {
         "source": "Scripts/NativeScript/host-services.ts",
-        "line": 76,
+        "line": 79,
         "name": "MiniAppActionRequest",
         "kind": "InterfaceDeclaration",
         "members": [
@@ -533,14 +533,14 @@
       },
       {
         "source": "Scripts/NativeScript/host-services.ts",
-        "line": 80,
+        "line": 83,
         "name": "MiniAppActionHandler",
         "kind": "TypeAliasDeclaration",
         "type": "(request: MiniAppActionRequest) => RuntimeJSONValue | Promise<RuntimeJSONValue>"
       },
       {
         "source": "Scripts/NativeScript/host-services.ts",
-        "line": 82,
+        "line": 85,
         "name": "NativeRuntimeBridge",
         "kind": "InterfaceDeclaration",
         "members": [
@@ -572,13 +572,13 @@
       },
       {
         "source": "Scripts/NativeScript/host-services.ts",
-        "line": 95,
+        "line": 98,
         "name": "createHostServices",
         "kind": "FunctionDeclaration"
       },
       {
         "source": "Scripts/NativeScript/host-services.ts",
-        "line": 103,
+        "line": 106,
         "name": "createHostServicesForBridge",
         "kind": "FunctionDeclaration"
       }
@@ -1329,7 +1329,7 @@
       },
       "consumer": {
         "source": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedWidget.swift",
-        "sha256": "c6de1ead190c0228ea9cb9a842ecbe4d840c53f7bffaa69bf1770fef71d14115"
+        "sha256": "f6f68170461ccb3eb28a3135ec2c24faebcc58dd5b285fd4728d28f24d67bde9"
       },
       "status": "source authorities; installed JS/native/store/prepared-consumer execution is separate evidence",
       "osRendering": "not inferred from state commit or reload request"
@@ -1362,6 +1362,567 @@
         "name": "WORKLETS_VERSION",
         "kind": "variable",
         "literalValue": "0.13.0"
+      },
+      {
+        "source": "Packages/HanlinExpoUI/src/apple-services.ts",
+        "line": 2,
+        "name": "AppleJSON",
+        "kind": "TypeAliasDeclaration",
+        "type": "null | boolean | number | string | AppleJSON[] | {[key: string]: AppleJSON}"
+      },
+      {
+        "source": "Packages/HanlinExpoUI/src/apple-services.ts",
+        "line": 3,
+        "name": "AppleParameters",
+        "kind": "TypeAliasDeclaration",
+        "type": "{[key: string]: AppleJSON}"
+      },
+      {
+        "source": "Packages/HanlinExpoUI/src/apple-services.ts",
+        "line": 4,
+        "name": "AppleCapabilityQuery",
+        "kind": "InterfaceDeclaration",
+        "members": [
+          {
+            "name": "text",
+            "kind": "PropertySignature",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "name": "family",
+            "kind": "PropertySignature",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "name": "framework",
+            "kind": "PropertySignature",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "name": "consumer",
+            "kind": "PropertySignature",
+            "optional": true,
+            "type": "'swift' | 'sdk' | 'agent' | 'agentFreeCode' | 'node' | 'typescript' | 'python' | 'jsc' | 'expo' | 'nativescript' | 'builtinTool'"
+          },
+          {
+            "name": "implementedOnly",
+            "kind": "PropertySignature",
+            "optional": true,
+            "type": "boolean"
+          }
+        ]
+      },
+      {
+        "source": "Packages/HanlinExpoUI/src/apple-services.ts",
+        "line": 11,
+        "name": "AppleCapabilityDescriptor",
+        "kind": "InterfaceDeclaration",
+        "members": [
+          {
+            "name": "operationID",
+            "kind": "PropertySignature",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "frameworks",
+            "kind": "PropertySignature",
+            "optional": false,
+            "type": "string[]"
+          },
+          {
+            "name": "family",
+            "kind": "PropertySignature",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "requestSchemaJSON",
+            "kind": "PropertySignature",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "responseSchemaJSON",
+            "kind": "PropertySignature",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "exposure",
+            "kind": "PropertySignature",
+            "optional": false,
+            "type": "Record<string, string>"
+          }
+        ]
+      },
+      {
+        "source": "Packages/HanlinExpoUI/src/apple-services.ts",
+        "line": 20,
+        "name": "AppleInvocationOptions",
+        "kind": "InterfaceDeclaration",
+        "members": [
+          {
+            "name": "schemaRevision",
+            "kind": "PropertySignature",
+            "optional": true,
+            "type": "number"
+          }
+        ]
+      },
+      {
+        "source": "Packages/HanlinExpoUI/src/apple-services.ts",
+        "line": 21,
+        "name": "AppleNativeServices",
+        "kind": "InterfaceDeclaration",
+        "members": [
+          {
+            "name": "catalog",
+            "kind": "MethodSignature",
+            "optional": false,
+            "type": "Promise<AppleCapabilityDescriptor[]>"
+          },
+          {
+            "name": "invoke",
+            "kind": "MethodSignature",
+            "optional": false,
+            "type": "Promise<T>"
+          }
+        ]
+      },
+      {
+        "source": "Packages/HanlinExpoUI/src/apple-services.ts",
+        "line": 27,
+        "name": "AppleHostTransport",
+        "kind": "TypeAliasDeclaration",
+        "type": "<T>(operation: string, payload: unknown) => Promise<T>"
+      },
+      {
+        "source": "Packages/HanlinExpoUI/src/apple-services.ts",
+        "line": 29,
+        "name": "createAppleServices",
+        "kind": "FunctionDeclaration",
+        "type": "AppleNativeServices"
+      },
+      {
+        "source": "Packages/HanlinExpoUI/src/apple-services.ts",
+        "line": 70,
+        "name": "AgentWorkspaceJSON",
+        "kind": "TypeAliasDeclaration",
+        "type": "null | boolean | number | string | AgentWorkspaceJSON[] | {[key: string]: AgentWorkspaceJSON}"
+      },
+      {
+        "source": "Packages/HanlinExpoUI/src/apple-services.ts",
+        "line": 71,
+        "name": "AgentWorkspaceIdentity",
+        "kind": "InterfaceDeclaration",
+        "members": [
+          {
+            "name": "app",
+            "kind": "PropertySignature",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "account",
+            "kind": "PropertySignature",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "workspace",
+            "kind": "PropertySignature",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "space",
+            "kind": "PropertySignature",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "conversationID",
+            "kind": "PropertySignature",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "profileID",
+            "kind": "PropertySignature",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "name": "isTemporary",
+            "kind": "PropertySignature",
+            "optional": false,
+            "type": "boolean"
+          }
+        ]
+      },
+      {
+        "source": "Packages/HanlinExpoUI/src/apple-services.ts",
+        "line": 75,
+        "name": "AgentWorkspaceFileReference",
+        "kind": "InterfaceDeclaration",
+        "members": [
+          {
+            "name": "virtualPath",
+            "kind": "PropertySignature",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "area",
+            "kind": "PropertySignature",
+            "optional": false,
+            "type": "'data' | 'documents' | 'state' | 'cache'"
+          },
+          {
+            "name": "scope",
+            "kind": "PropertySignature",
+            "optional": false,
+            "type": "'app' | 'package' | 'agent' | 'system' | 'shared'"
+          },
+          {
+            "name": "ownerID",
+            "kind": "PropertySignature",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "name": "agentWorkspace",
+            "kind": "PropertySignature",
+            "optional": true,
+            "type": "AgentWorkspaceIdentity"
+          },
+          {
+            "name": "fileName",
+            "kind": "PropertySignature",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "mimeType",
+            "kind": "PropertySignature",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "byteCount",
+            "kind": "PropertySignature",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "sha256",
+            "kind": "PropertySignature",
+            "optional": false,
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "source": "Packages/HanlinExpoUI/src/apple-services.ts",
+        "line": 81,
+        "name": "AgentWorkspaceRetention",
+        "kind": "TypeAliasDeclaration",
+        "type": "{kind: 'durable'; expiresAt?: never} | {kind: 'cache'; expiresAt?: string}"
+      },
+      {
+        "source": "Packages/HanlinExpoUI/src/apple-services.ts",
+        "line": 82,
+        "name": "AgentWorkspaceVersionReference",
+        "kind": "InterfaceDeclaration",
+        "members": [
+          {
+            "name": "id",
+            "kind": "PropertySignature",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "version",
+            "kind": "PropertySignature",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "sha256",
+            "kind": "PropertySignature",
+            "optional": false,
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "source": "Packages/HanlinExpoUI/src/apple-services.ts",
+        "line": 83,
+        "name": "AgentWorkspaceArtifact",
+        "kind": "InterfaceDeclaration",
+        "members": [
+          {
+            "name": "id",
+            "kind": "PropertySignature",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "version",
+            "kind": "PropertySignature",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "metadataRevision",
+            "kind": "PropertySignature",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "referenceID",
+            "kind": "PropertySignature",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "owner",
+            "kind": "PropertySignature",
+            "optional": false,
+            "type": "AgentWorkspaceIdentity"
+          },
+          {
+            "name": "title",
+            "kind": "PropertySignature",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "mimeType",
+            "kind": "PropertySignature",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "byteCount",
+            "kind": "PropertySignature",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "sha256",
+            "kind": "PropertySignature",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "createdAt",
+            "kind": "PropertySignature",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "updatedAt",
+            "kind": "PropertySignature",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "name": "removedAt",
+            "kind": "PropertySignature",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "name": "source",
+            "kind": "PropertySignature",
+            "optional": false,
+            "type": "{kind: 'toolResult'; resultReference: string; file?: never}\n    | {kind: 'hostFile'; file: AgentWorkspaceFileReference; resultReference?: never}"
+          },
+          {
+            "name": "provenance",
+            "kind": "PropertySignature",
+            "optional": false,
+            "type": "{call?: Record<string, AgentWorkspaceJSON>; workflowRunID?: string; checkpointPath?: string}"
+          },
+          {
+            "name": "dependencies",
+            "kind": "PropertySignature",
+            "optional": false,
+            "type": "AgentWorkspaceVersionReference[]"
+          },
+          {
+            "name": "retention",
+            "kind": "PropertySignature",
+            "optional": false,
+            "type": "AgentWorkspaceRetention"
+          }
+        ]
+      },
+      {
+        "source": "Packages/HanlinExpoUI/src/apple-services.ts",
+        "line": 92,
+        "name": "AgentWorkspaceVersionOptions",
+        "kind": "InterfaceDeclaration",
+        "members": [
+          {
+            "name": "artifactID",
+            "kind": "PropertySignature",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "name": "expectedLatestVersion",
+            "kind": "PropertySignature",
+            "optional": true,
+            "type": "number"
+          },
+          {
+            "name": "retention",
+            "kind": "PropertySignature",
+            "optional": true,
+            "type": "AgentWorkspaceRetention"
+          },
+          {
+            "name": "dependencies",
+            "kind": "PropertySignature",
+            "optional": true,
+            "type": "AgentWorkspaceVersionReference[]"
+          }
+        ]
+      },
+      {
+        "source": "Packages/HanlinExpoUI/src/apple-services.ts",
+        "line": 96,
+        "name": "AgentWorkspaceCommand",
+        "kind": "TypeAliasDeclaration",
+        "type": "| {operation: 'list'; includeAllVersions?: boolean; includeRemoved?: boolean; offset?: number; limit?: number}\n  | {operation: 'get'; reference: string}\n  | {operation: 'read'; reference: string; offset?: number; limit?: number; encoding?: 'text' | 'base64'}\n  | ({operation: 'create'; title: string; mimeType?: string} & AgentWorkspaceVersionOptions\n      & ({text: string; dataBase64?: never} | {dataBase64: string; text?: never}))\n  | ({operation: 'register'; file: AgentWorkspaceFileReference; title?: string} & AgentWorkspaceVersionOptions)\n  | {operation: 'update'; reference: string; expectedMetadataRevision: number; title?: string; retention?: AgentWorkspaceRetention}\n  | {operation: 'export'; reference: string; fileName: string}\n  | {operation: 'forget'; reference: string; expectedMetadataRevision: number}\n  | {operation: 'cleanup'}"
+      },
+      {
+        "source": "Packages/HanlinExpoUI/src/apple-services.ts",
+        "line": 107,
+        "name": "AgentWorkspaceFileReceipt",
+        "kind": "InterfaceDeclaration",
+        "members": [
+          {
+            "name": "file",
+            "kind": "PropertySignature",
+            "optional": false,
+            "type": "AgentWorkspaceFileReference"
+          },
+          {
+            "name": "artifact",
+            "kind": "PropertySignature",
+            "optional": true,
+            "type": "AgentWorkspaceArtifact"
+          },
+          {
+            "name": "registrationError",
+            "kind": "PropertySignature",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "name": "publicationDurable",
+            "kind": "PropertySignature",
+            "optional": true,
+            "type": "boolean"
+          }
+        ]
+      },
+      {
+        "source": "Packages/HanlinExpoUI/src/apple-services.ts",
+        "line": 112,
+        "name": "AgentWorkspaceResults",
+        "kind": "InterfaceDeclaration",
+        "members": [
+          {
+            "name": "list",
+            "kind": "PropertySignature",
+            "optional": false,
+            "type": "{artifacts: AgentWorkspaceArtifact[]; total: number; offset: number; nextOffset: number | null}"
+          },
+          {
+            "name": "get",
+            "kind": "PropertySignature",
+            "optional": false,
+            "type": "AgentWorkspaceArtifact"
+          },
+          {
+            "name": "read",
+            "kind": "PropertySignature",
+            "optional": false,
+            "type": "{reference: string; encoding: 'text' | 'base64'; content: string; offset: number;\n    bytes: number; totalBytes: number; nextOffset: number | null}"
+          },
+          {
+            "name": "create",
+            "kind": "PropertySignature",
+            "optional": false,
+            "type": "AgentWorkspaceArtifact"
+          },
+          {
+            "name": "register",
+            "kind": "PropertySignature",
+            "optional": false,
+            "type": "AgentWorkspaceArtifact"
+          },
+          {
+            "name": "update",
+            "kind": "PropertySignature",
+            "optional": false,
+            "type": "AgentWorkspaceArtifact"
+          },
+          {
+            "name": "export",
+            "kind": "PropertySignature",
+            "optional": false,
+            "type": "AgentWorkspaceFileReceipt"
+          },
+          {
+            "name": "forget",
+            "kind": "PropertySignature",
+            "optional": false,
+            "type": "{forgottenReference: string; canonicalEffectReceiptsPreserved: true}"
+          },
+          {
+            "name": "cleanup",
+            "kind": "PropertySignature",
+            "optional": false,
+            "type": "{removedExpiredCacheReferences: string[]}"
+          }
+        ]
+      },
+      {
+        "source": "Packages/HanlinExpoUI/src/apple-services.ts",
+        "line": 122,
+        "name": "AgentWorkspaceResponse",
+        "kind": "TypeAliasDeclaration",
+        "type": "C extends AgentWorkspaceCommand ? {\n    schemaRevision: 1; operation: C['operation'];\n    effectState: C['operation'] extends 'list' | 'get' | 'read' ? 'confirmedNoEffect' : 'confirmedCommitted';\n    authorityCurrent: boolean; result: AgentWorkspaceResults[C['operation']];\n  } : never"
+      },
+      {
+        "source": "Packages/HanlinExpoUI/src/apple-services.ts",
+        "line": 128,
+        "name": "AgentWorkspaceServices",
+        "kind": "InterfaceDeclaration",
+        "members": [
+          {
+            "name": "invoke",
+            "kind": "MethodSignature",
+            "optional": false,
+            "type": "Promise<AgentWorkspaceResponse<C>>"
+          }
+        ]
+      },
+      {
+        "source": "Packages/HanlinExpoUI/src/apple-services.ts",
+        "line": 133,
+        "name": "createWorkspaceServices",
+        "kind": "FunctionDeclaration",
+        "type": "AgentWorkspaceServices"
       },
       {
         "source": "Packages/HanlinExpoUI/src/generated/bridge-manifest.ts",
@@ -5270,7 +5831,7 @@
       },
       {
         "source": "Packages/HanlinExpoUI/src/host-services.ts",
-        "line": 17,
+        "line": 20,
         "name": "HanlinExpoRootProps",
         "kind": "InterfaceDeclaration",
         "members": [
@@ -5284,21 +5845,21 @@
       },
       {
         "source": "Packages/HanlinExpoUI/src/host-services.ts",
-        "line": 29,
+        "line": 32,
         "name": "HanlinRuntimeKind",
         "kind": "TypeAliasDeclaration",
         "type": "'node' | 'typeScript' | 'localPython' | 'javaScriptCore' | 'shell'"
       },
       {
         "source": "Packages/HanlinExpoUI/src/host-services.ts",
-        "line": 30,
+        "line": 33,
         "name": "MiniAppOperation",
         "kind": "TypeAliasDeclaration",
         "type": "'display' | 'insert' | 'replaceSelection' | 'replaceDocument' | 'custom'"
       },
       {
         "source": "Packages/HanlinExpoUI/src/host-services.ts",
-        "line": 31,
+        "line": 34,
         "name": "MiniAppContent",
         "kind": "InterfaceDeclaration",
         "members": [
@@ -5342,7 +5903,7 @@
       },
       {
         "source": "Packages/HanlinExpoUI/src/host-services.ts",
-        "line": 35,
+        "line": 38,
         "name": "MiniAppSharedContext",
         "kind": "InterfaceDeclaration",
         "members": [
@@ -5392,7 +5953,7 @@
       },
       {
         "source": "Packages/HanlinExpoUI/src/host-services.ts",
-        "line": 45,
+        "line": 48,
         "name": "MiniAppOutput",
         "kind": "InterfaceDeclaration",
         "members": [
@@ -5430,7 +5991,7 @@
       },
       {
         "source": "Packages/HanlinExpoUI/src/host-services.ts",
-        "line": 52,
+        "line": 55,
         "name": "MiniAppShortcutProgress",
         "kind": "InterfaceDeclaration",
         "members": [
@@ -5456,7 +6017,7 @@
       },
       {
         "source": "Packages/HanlinExpoUI/src/host-services.ts",
-        "line": 57,
+        "line": 60,
         "name": "MiniAppSharing",
         "kind": "InterfaceDeclaration",
         "members": [
@@ -5500,14 +6061,14 @@
       },
       {
         "source": "Packages/HanlinExpoUI/src/host-services.ts",
-        "line": 67,
+        "line": 70,
         "name": "HanlinDataArea",
         "kind": "TypeAliasDeclaration",
         "type": "'data' | 'documents' | 'state' | 'cache'"
       },
       {
         "source": "Packages/HanlinExpoUI/src/host-services.ts",
-        "line": 69,
+        "line": 72,
         "name": "RuntimeExecutionLimits",
         "kind": "InterfaceDeclaration",
         "members": [
@@ -5527,7 +6088,7 @@
       },
       {
         "source": "Packages/HanlinExpoUI/src/host-services.ts",
-        "line": 76,
+        "line": 79,
         "name": "RuntimeOutputArtifact",
         "kind": "InterfaceDeclaration",
         "members": [
@@ -5553,7 +6114,7 @@
       },
       {
         "source": "Packages/HanlinExpoUI/src/host-services.ts",
-        "line": 82,
+        "line": 85,
         "name": "RuntimeExecutionResult",
         "kind": "InterfaceDeclaration",
         "members": [
@@ -5621,7 +6182,7 @@
       },
       {
         "source": "Packages/HanlinExpoUI/src/host-services.ts",
-        "line": 103,
+        "line": 106,
         "name": "ExpoWidgetPublicationRequest",
         "kind": "InterfaceDeclaration",
         "members": [
@@ -5653,7 +6214,7 @@
       },
       {
         "source": "Packages/HanlinExpoUI/src/host-services.ts",
-        "line": 112,
+        "line": 115,
         "name": "ExpoWidgetPublicationReceipt",
         "kind": "InterfaceDeclaration",
         "members": [
@@ -5763,7 +6324,7 @@
       },
       {
         "source": "Packages/HanlinExpoUI/src/host-services.ts",
-        "line": 133,
+        "line": 136,
         "name": "LegacyWidgetStorageReceipt",
         "kind": "InterfaceDeclaration",
         "members": [
@@ -5795,10 +6356,20 @@
       },
       {
         "source": "Packages/HanlinExpoUI/src/host-services.ts",
-        "line": 164,
+        "line": 167,
         "name": "hostServices",
         "kind": "variable",
         "members": [
+          {
+            "name": "apple",
+            "kind": "PropertyAssignment",
+            "optional": false
+          },
+          {
+            "name": "workspace",
+            "kind": "PropertyAssignment",
+            "optional": false
+          },
           {
             "name": "assistant",
             "kind": "PropertyAssignment",
@@ -7330,6 +7901,40 @@
       {
         "source": "Packages/HanlinExpoUI/src/host-services.ts",
         "line": 2,
+        "module": "./apple-services",
+        "names": [
+          "AgentWorkspaceJSON",
+          "AgentWorkspaceIdentity",
+          "AgentWorkspaceFileReference",
+          "AgentWorkspaceRetention",
+          "AgentWorkspaceVersionReference",
+          "AgentWorkspaceArtifact",
+          "AgentWorkspaceVersionOptions",
+          "AgentWorkspaceCommand",
+          "AgentWorkspaceFileReceipt",
+          "AgentWorkspaceResults",
+          "AgentWorkspaceResponse",
+          "AgentWorkspaceServices"
+        ],
+        "typeOnly": true
+      },
+      {
+        "source": "Packages/HanlinExpoUI/src/host-services.ts",
+        "line": 3,
+        "module": "./apple-services",
+        "names": [
+          "AppleJSON",
+          "AppleParameters",
+          "AppleCapabilityQuery",
+          "AppleCapabilityDescriptor",
+          "AppleNativeServices",
+          "AppleInvocationOptions"
+        ],
+        "typeOnly": true
+      },
+      {
+        "source": "Packages/HanlinExpoUI/src/host-services.ts",
+        "line": 5,
         "module": "./miniapp-assistant",
         "names": [
           "MiniAppAssistant",
@@ -7348,7 +7953,7 @@
       },
       {
         "source": "Packages/HanlinExpoUI/src/host-services.ts",
-        "line": 4,
+        "line": 7,
         "module": "./system-surfaces",
         "names": [
           "NativeSurfaceJSON",
@@ -7366,7 +7971,7 @@
       },
       {
         "source": "Packages/HanlinExpoUI/src/host-services.ts",
-        "line": 8,
+        "line": 11,
         "module": "./miniapp-actions",
         "names": [
           "MiniAppActionInvocation",
@@ -7463,6 +8068,40 @@
       {
         "source": "Scripts/NativeScript/host-services.ts",
         "line": 2,
+        "module": "../../Packages/HanlinExpoUI/src/apple-services",
+        "names": [
+          "AgentWorkspaceJSON",
+          "AgentWorkspaceIdentity",
+          "AgentWorkspaceFileReference",
+          "AgentWorkspaceRetention",
+          "AgentWorkspaceVersionReference",
+          "AgentWorkspaceArtifact",
+          "AgentWorkspaceVersionOptions",
+          "AgentWorkspaceCommand",
+          "AgentWorkspaceFileReceipt",
+          "AgentWorkspaceResults",
+          "AgentWorkspaceResponse",
+          "AgentWorkspaceServices"
+        ],
+        "typeOnly": true
+      },
+      {
+        "source": "Scripts/NativeScript/host-services.ts",
+        "line": 3,
+        "module": "../../Packages/HanlinExpoUI/src/apple-services",
+        "names": [
+          "AppleJSON",
+          "AppleParameters",
+          "AppleCapabilityQuery",
+          "AppleCapabilityDescriptor",
+          "AppleNativeServices",
+          "AppleInvocationOptions"
+        ],
+        "typeOnly": true
+      },
+      {
+        "source": "Scripts/NativeScript/host-services.ts",
+        "line": 5,
         "module": "../../Packages/HanlinExpoUI/src/miniapp-assistant",
         "names": [
           "MiniAppAssistant",
@@ -7481,7 +8120,7 @@
       },
       {
         "source": "Scripts/NativeScript/host-services.ts",
-        "line": 4,
+        "line": 7,
         "module": "../../Packages/HanlinExpoUI/src/system-surfaces",
         "names": [
           "NativeSurfaceJSON",
@@ -7561,8 +8200,8 @@
             },
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinWidgetCompiler/HanlinWidgetCompiler.swift",
-              "sha256": "84f13725a823e11c473b97c62a807858c6acb5fb03370ecb750f8bcab3a72dd2",
-              "line": 58
+              "sha256": "d0bfc83db099556185b8ce8eade9c78d881e97c489658c6dee7371f37aa7fe84",
+              "line": 59
             }
           ]
         },
@@ -8015,7 +8654,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinComposerConfiguration.swift",
-              "sha256": "5ce136bc896c30dd8b4a6f0cdbd5a51308d083d90cbdc4549e97418cf3ac2baa",
+              "sha256": "3693dca787f4c4baf6f3362073013845712ed59557b67eac3f45dbc682f0bf86",
               "line": 141,
               "symbol": "HanlinComposerOption.children"
             }
@@ -8031,7 +8670,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinComposerConfiguration.swift",
-              "sha256": "5ce136bc896c30dd8b4a6f0cdbd5a51308d083d90cbdc4549e97418cf3ac2baa",
+              "sha256": "3693dca787f4c4baf6f3362073013845712ed59557b67eac3f45dbc682f0bf86",
               "line": 139,
               "symbol": "HanlinComposerOption.id"
             }
@@ -8046,7 +8685,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinComposerConfiguration.swift",
-              "sha256": "5ce136bc896c30dd8b4a6f0cdbd5a51308d083d90cbdc4549e97418cf3ac2baa",
+              "sha256": "3693dca787f4c4baf6f3362073013845712ed59557b67eac3f45dbc682f0bf86",
               "line": 140,
               "symbol": "HanlinComposerOption.title"
             }
@@ -8061,7 +8700,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinComposerConfiguration.swift",
-              "sha256": "5ce136bc896c30dd8b4a6f0cdbd5a51308d083d90cbdc4549e97418cf3ac2baa",
+              "sha256": "3693dca787f4c4baf6f3362073013845712ed59557b67eac3f45dbc682f0bf86",
               "line": 8,
               "symbol": "HanlinComposerConfiguration.panels"
             }
@@ -8076,7 +8715,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinComposerConfiguration.swift",
-              "sha256": "5ce136bc896c30dd8b4a6f0cdbd5a51308d083d90cbdc4549e97418cf3ac2baa",
+              "sha256": "3693dca787f4c4baf6f3362073013845712ed59557b67eac3f45dbc682f0bf86",
               "line": 118,
               "symbol": "HanlinComposerPanel.customViewID"
             }
@@ -8091,7 +8730,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinComposerConfiguration.swift",
-              "sha256": "5ce136bc896c30dd8b4a6f0cdbd5a51308d083d90cbdc4549e97418cf3ac2baa",
+              "sha256": "3693dca787f4c4baf6f3362073013845712ed59557b67eac3f45dbc682f0bf86",
               "line": 115,
               "symbol": "HanlinComposerPanel.fields"
             }
@@ -8107,8 +8746,8 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinComposerConfiguration.swift",
-              "sha256": "5ce136bc896c30dd8b4a6f0cdbd5a51308d083d90cbdc4549e97418cf3ac2baa",
-              "line": 170,
+              "sha256": "3693dca787f4c4baf6f3362073013845712ed59557b67eac3f45dbc682f0bf86",
+              "line": 171,
               "symbol": "HanlinComposerField.defaultValue"
             }
           ]
@@ -8122,8 +8761,8 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinComposerConfiguration.swift",
-              "sha256": "5ce136bc896c30dd8b4a6f0cdbd5a51308d083d90cbdc4549e97418cf3ac2baa",
-              "line": 166,
+              "sha256": "3693dca787f4c4baf6f3362073013845712ed59557b67eac3f45dbc682f0bf86",
+              "line": 167,
               "symbol": "HanlinComposerField.key"
             }
           ]
@@ -8133,12 +8772,12 @@
           "type": "Kind",
           "required": true,
           "status": "supported",
-          "semantics": "text, toggle, number, choice, multiChoice, catalog, or location.",
+          "semantics": "text, toggle, number, choice, multiChoice, catalog, location, date, time, dateTime, dateRange, or duration.",
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinComposerConfiguration.swift",
-              "sha256": "5ce136bc896c30dd8b4a6f0cdbd5a51308d083d90cbdc4549e97418cf3ac2baa",
-              "line": 168,
+              "sha256": "3693dca787f4c4baf6f3362073013845712ed59557b67eac3f45dbc682f0bf86",
+              "line": 169,
               "symbol": "HanlinComposerField.kind"
             }
           ]
@@ -8152,8 +8791,8 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinComposerConfiguration.swift",
-              "sha256": "5ce136bc896c30dd8b4a6f0cdbd5a51308d083d90cbdc4549e97418cf3ac2baa",
-              "line": 173,
+              "sha256": "3693dca787f4c4baf6f3362073013845712ed59557b67eac3f45dbc682f0bf86",
+              "line": 174,
               "symbol": "HanlinComposerField.maximum"
             }
           ]
@@ -8167,8 +8806,8 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinComposerConfiguration.swift",
-              "sha256": "5ce136bc896c30dd8b4a6f0cdbd5a51308d083d90cbdc4549e97418cf3ac2baa",
-              "line": 172,
+              "sha256": "3693dca787f4c4baf6f3362073013845712ed59557b67eac3f45dbc682f0bf86",
+              "line": 173,
               "symbol": "HanlinComposerField.minimum"
             }
           ]
@@ -8182,8 +8821,8 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinComposerConfiguration.swift",
-              "sha256": "5ce136bc896c30dd8b4a6f0cdbd5a51308d083d90cbdc4549e97418cf3ac2baa",
-              "line": 171,
+              "sha256": "3693dca787f4c4baf6f3362073013845712ed59557b67eac3f45dbc682f0bf86",
+              "line": 172,
               "symbol": "HanlinComposerField.options"
             }
           ],
@@ -8198,8 +8837,8 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinComposerConfiguration.swift",
-              "sha256": "5ce136bc896c30dd8b4a6f0cdbd5a51308d083d90cbdc4549e97418cf3ac2baa",
-              "line": 174,
+              "sha256": "3693dca787f4c4baf6f3362073013845712ed59557b67eac3f45dbc682f0bf86",
+              "line": 175,
               "symbol": "HanlinComposerField.placeholder"
             }
           ]
@@ -8213,8 +8852,8 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinComposerConfiguration.swift",
-              "sha256": "5ce136bc896c30dd8b4a6f0cdbd5a51308d083d90cbdc4549e97418cf3ac2baa",
-              "line": 169,
+              "sha256": "3693dca787f4c4baf6f3362073013845712ed59557b67eac3f45dbc682f0bf86",
+              "line": 170,
               "symbol": "HanlinComposerField.required"
             }
           ],
@@ -8229,8 +8868,8 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinComposerConfiguration.swift",
-              "sha256": "5ce136bc896c30dd8b4a6f0cdbd5a51308d083d90cbdc4549e97418cf3ac2baa",
-              "line": 167,
+              "sha256": "3693dca787f4c4baf6f3362073013845712ed59557b67eac3f45dbc682f0bf86",
+              "line": 168,
               "symbol": "HanlinComposerField.title"
             }
           ]
@@ -8244,7 +8883,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinComposerConfiguration.swift",
-              "sha256": "5ce136bc896c30dd8b4a6f0cdbd5a51308d083d90cbdc4549e97418cf3ac2baa",
+              "sha256": "3693dca787f4c4baf6f3362073013845712ed59557b67eac3f45dbc682f0bf86",
               "line": 113,
               "symbol": "HanlinComposerPanel.id"
             }
@@ -8259,7 +8898,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinComposerConfiguration.swift",
-              "sha256": "5ce136bc896c30dd8b4a6f0cdbd5a51308d083d90cbdc4549e97418cf3ac2baa",
+              "sha256": "3693dca787f4c4baf6f3362073013845712ed59557b67eac3f45dbc682f0bf86",
               "line": 114,
               "symbol": "HanlinComposerPanel.title"
             }
@@ -8274,7 +8913,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinComposerConfiguration.swift",
-              "sha256": "5ce136bc896c30dd8b4a6f0cdbd5a51308d083d90cbdc4549e97418cf3ac2baa",
+              "sha256": "3693dca787f4c4baf6f3362073013845712ed59557b67eac3f45dbc682f0bf86",
               "line": 7,
               "symbol": "HanlinComposerConfiguration.schemaVersion"
             }
@@ -8425,8 +9064,8 @@
             },
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinWidgetCompiler/HanlinWidgetCompiler.swift",
-              "sha256": "84f13725a823e11c473b97c62a807858c6acb5fb03370ecb750f8bcab3a72dd2",
-              "line": 31
+              "sha256": "d0bfc83db099556185b8ce8eade9c78d881e97c489658c6dee7371f37aa7fe84",
+              "line": 32
             }
           ]
         },
@@ -8439,7 +9078,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinWidgetCompiler/HanlinWidgetCompiler.swift",
-              "sha256": "84f13725a823e11c473b97c62a807858c6acb5fb03370ecb750f8bcab3a72dd2",
+              "sha256": "d0bfc83db099556185b8ce8eade9c78d881e97c489658c6dee7371f37aa7fe84",
               "line": 12,
               "symbol": "HanlinWidgetPackageMetadata.abiVersion"
             }
@@ -8454,7 +9093,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinWidgetCompiler/HanlinWidgetCompiler.swift",
-              "sha256": "84f13725a823e11c473b97c62a807858c6acb5fb03370ecb750f8bcab3a72dd2",
+              "sha256": "d0bfc83db099556185b8ce8eade9c78d881e97c489658c6dee7371f37aa7fe84",
               "line": 14,
               "symbol": "HanlinWidgetPackageMetadata.actions"
             }
@@ -8589,7 +9228,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinWidgetCompiler/HanlinWidgetCompiler.swift",
-              "sha256": "84f13725a823e11c473b97c62a807858c6acb5fb03370ecb750f8bcab3a72dd2",
+              "sha256": "d0bfc83db099556185b8ce8eade9c78d881e97c489658c6dee7371f37aa7fe84",
               "line": 15,
               "symbol": "HanlinWidgetPackageMetadata.families"
             }
@@ -8604,7 +9243,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinWidgetCompiler/HanlinWidgetCompiler.swift",
-              "sha256": "84f13725a823e11c473b97c62a807858c6acb5fb03370ecb750f8bcab3a72dd2",
+              "sha256": "d0bfc83db099556185b8ce8eade9c78d881e97c489658c6dee7371f37aa7fe84",
               "line": 13,
               "symbol": "HanlinWidgetPackageMetadata.sourceFormat"
             }
@@ -9311,8 +9950,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "06fbe72f889da3befe00c2dfe9b286f062decd59a50c1df9c961df3bcb46b745",
-              "line": 743
+              "sha256": "90b55acad5dd6d6a52d038746985090574dddd63d9066a2bb745cb9e0358d141",
+              "line": 744
             }
           ]
         },
@@ -9503,8 +10142,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "06fbe72f889da3befe00c2dfe9b286f062decd59a50c1df9c961df3bcb46b745",
-              "line": 745
+              "sha256": "90b55acad5dd6d6a52d038746985090574dddd63d9066a2bb745cb9e0358d141",
+              "line": 746
             }
           ]
         }
@@ -9545,8 +10184,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "06fbe72f889da3befe00c2dfe9b286f062decd59a50c1df9c961df3bcb46b745",
-              "line": 857
+              "sha256": "90b55acad5dd6d6a52d038746985090574dddd63d9066a2bb745cb9e0358d141",
+              "line": 858
             }
           ]
         },
@@ -9676,8 +10315,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "06fbe72f889da3befe00c2dfe9b286f062decd59a50c1df9c961df3bcb46b745",
-              "line": 854
+              "sha256": "90b55acad5dd6d6a52d038746985090574dddd63d9066a2bb745cb9e0358d141",
+              "line": 855
             }
           ]
         },
@@ -9690,8 +10329,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "06fbe72f889da3befe00c2dfe9b286f062decd59a50c1df9c961df3bcb46b745",
-              "line": 854
+              "sha256": "90b55acad5dd6d6a52d038746985090574dddd63d9066a2bb745cb9e0358d141",
+              "line": 855
             }
           ]
         },
@@ -9704,8 +10343,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "06fbe72f889da3befe00c2dfe9b286f062decd59a50c1df9c961df3bcb46b745",
-              "line": 854
+              "sha256": "90b55acad5dd6d6a52d038746985090574dddd63d9066a2bb745cb9e0358d141",
+              "line": 855
             }
           ]
         },
@@ -9912,8 +10551,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-assistant-tools.mjs",
-              "sha256": "721ed8ccf94803776a8d0c2f9ea8e7bb9e9fb7bc9faa27cc216d6ec65512ebcf",
-              "line": 142
+              "sha256": "afde743e5675ce7ad35bb64a686ad599802efcd9ec26af607879cb43a9f19943",
+              "line": 187
             }
           ]
         },
@@ -9926,8 +10565,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "06fbe72f889da3befe00c2dfe9b286f062decd59a50c1df9c961df3bcb46b745",
-              "line": 177
+              "sha256": "90b55acad5dd6d6a52d038746985090574dddd63d9066a2bb745cb9e0358d141",
+              "line": 178
             }
           ]
         },
@@ -9940,8 +10579,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "06fbe72f889da3befe00c2dfe9b286f062decd59a50c1df9c961df3bcb46b745",
-              "line": 177
+              "sha256": "90b55acad5dd6d6a52d038746985090574dddd63d9066a2bb745cb9e0358d141",
+              "line": 178
             }
           ]
         },
@@ -9954,8 +10593,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "06fbe72f889da3befe00c2dfe9b286f062decd59a50c1df9c961df3bcb46b745",
-              "line": 134
+              "sha256": "90b55acad5dd6d6a52d038746985090574dddd63d9066a2bb745cb9e0358d141",
+              "line": 135
             }
           ]
         },
@@ -9968,8 +10607,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "06fbe72f889da3befe00c2dfe9b286f062decd59a50c1df9c961df3bcb46b745",
-              "line": 138
+              "sha256": "90b55acad5dd6d6a52d038746985090574dddd63d9066a2bb745cb9e0358d141",
+              "line": 139
             }
           ]
         },
@@ -9982,8 +10621,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "06fbe72f889da3befe00c2dfe9b286f062decd59a50c1df9c961df3bcb46b745",
-              "line": 542
+              "sha256": "90b55acad5dd6d6a52d038746985090574dddd63d9066a2bb745cb9e0358d141",
+              "line": 543
             }
           ]
         },
@@ -9996,8 +10635,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "06fbe72f889da3befe00c2dfe9b286f062decd59a50c1df9c961df3bcb46b745",
-              "line": 111
+              "sha256": "90b55acad5dd6d6a52d038746985090574dddd63d9066a2bb745cb9e0358d141",
+              "line": 112
             }
           ]
         },
@@ -10010,13 +10649,13 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "06fbe72f889da3befe00c2dfe9b286f062decd59a50c1df9c961df3bcb46b745",
-              "line": 975
+              "sha256": "90b55acad5dd6d6a52d038746985090574dddd63d9066a2bb745cb9e0358d141",
+              "line": 976
             },
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "06fbe72f889da3befe00c2dfe9b286f062decd59a50c1df9c961df3bcb46b745",
-              "line": 932
+              "sha256": "90b55acad5dd6d6a52d038746985090574dddd63d9066a2bb745cb9e0358d141",
+              "line": 933
             }
           ]
         },
@@ -10029,13 +10668,13 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "06fbe72f889da3befe00c2dfe9b286f062decd59a50c1df9c961df3bcb46b745",
-              "line": 975
+              "sha256": "90b55acad5dd6d6a52d038746985090574dddd63d9066a2bb745cb9e0358d141",
+              "line": 976
             },
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "06fbe72f889da3befe00c2dfe9b286f062decd59a50c1df9c961df3bcb46b745",
-              "line": 932
+              "sha256": "90b55acad5dd6d6a52d038746985090574dddd63d9066a2bb745cb9e0358d141",
+              "line": 933
             }
           ]
         },
@@ -10048,13 +10687,13 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "06fbe72f889da3befe00c2dfe9b286f062decd59a50c1df9c961df3bcb46b745",
-              "line": 975
+              "sha256": "90b55acad5dd6d6a52d038746985090574dddd63d9066a2bb745cb9e0358d141",
+              "line": 976
             },
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "06fbe72f889da3befe00c2dfe9b286f062decd59a50c1df9c961df3bcb46b745",
-              "line": 932
+              "sha256": "90b55acad5dd6d6a52d038746985090574dddd63d9066a2bb745cb9e0358d141",
+              "line": 933
             }
           ]
         },
@@ -10067,13 +10706,13 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "06fbe72f889da3befe00c2dfe9b286f062decd59a50c1df9c961df3bcb46b745",
-              "line": 975
+              "sha256": "90b55acad5dd6d6a52d038746985090574dddd63d9066a2bb745cb9e0358d141",
+              "line": 976
             },
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "06fbe72f889da3befe00c2dfe9b286f062decd59a50c1df9c961df3bcb46b745",
-              "line": 932
+              "sha256": "90b55acad5dd6d6a52d038746985090574dddd63d9066a2bb745cb9e0358d141",
+              "line": 933
             }
           ]
         },
@@ -10086,8 +10725,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "06fbe72f889da3befe00c2dfe9b286f062decd59a50c1df9c961df3bcb46b745",
-              "line": 176
+              "sha256": "90b55acad5dd6d6a52d038746985090574dddd63d9066a2bb745cb9e0358d141",
+              "line": 177
             }
           ]
         },
@@ -10100,8 +10739,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "06fbe72f889da3befe00c2dfe9b286f062decd59a50c1df9c961df3bcb46b745",
-              "line": 176
+              "sha256": "90b55acad5dd6d6a52d038746985090574dddd63d9066a2bb745cb9e0358d141",
+              "line": 177
             }
           ]
         },
@@ -10114,8 +10753,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "06fbe72f889da3befe00c2dfe9b286f062decd59a50c1df9c961df3bcb46b745",
-              "line": 112
+              "sha256": "90b55acad5dd6d6a52d038746985090574dddd63d9066a2bb745cb9e0358d141",
+              "line": 113
             }
           ]
         },
@@ -10128,8 +10767,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "06fbe72f889da3befe00c2dfe9b286f062decd59a50c1df9c961df3bcb46b745",
-              "line": 208
+              "sha256": "90b55acad5dd6d6a52d038746985090574dddd63d9066a2bb745cb9e0358d141",
+              "line": 209
             }
           ]
         }
@@ -10158,8 +10797,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "06fbe72f889da3befe00c2dfe9b286f062decd59a50c1df9c961df3bcb46b745",
-              "line": 655
+              "sha256": "90b55acad5dd6d6a52d038746985090574dddd63d9066a2bb745cb9e0358d141",
+              "line": 656
             }
           ]
         },
@@ -10172,8 +10811,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "06fbe72f889da3befe00c2dfe9b286f062decd59a50c1df9c961df3bcb46b745",
-              "line": 655
+              "sha256": "90b55acad5dd6d6a52d038746985090574dddd63d9066a2bb745cb9e0358d141",
+              "line": 656
             }
           ]
         },
@@ -10186,8 +10825,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "06fbe72f889da3befe00c2dfe9b286f062decd59a50c1df9c961df3bcb46b745",
-              "line": 648
+              "sha256": "90b55acad5dd6d6a52d038746985090574dddd63d9066a2bb745cb9e0358d141",
+              "line": 649
             }
           ]
         },
@@ -10200,8 +10839,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "06fbe72f889da3befe00c2dfe9b286f062decd59a50c1df9c961df3bcb46b745",
-              "line": 648
+              "sha256": "90b55acad5dd6d6a52d038746985090574dddd63d9066a2bb745cb9e0358d141",
+              "line": 649
             }
           ]
         },
@@ -10214,8 +10853,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "06fbe72f889da3befe00c2dfe9b286f062decd59a50c1df9c961df3bcb46b745",
-              "line": 648
+              "sha256": "90b55acad5dd6d6a52d038746985090574dddd63d9066a2bb745cb9e0358d141",
+              "line": 649
             }
           ]
         },
@@ -10228,8 +10867,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "06fbe72f889da3befe00c2dfe9b286f062decd59a50c1df9c961df3bcb46b745",
-              "line": 656
+              "sha256": "90b55acad5dd6d6a52d038746985090574dddd63d9066a2bb745cb9e0358d141",
+              "line": 657
             }
           ]
         },
@@ -10242,8 +10881,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "06fbe72f889da3befe00c2dfe9b286f062decd59a50c1df9c961df3bcb46b745",
-              "line": 656
+              "sha256": "90b55acad5dd6d6a52d038746985090574dddd63d9066a2bb745cb9e0358d141",
+              "line": 657
             }
           ]
         },
@@ -10256,8 +10895,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "06fbe72f889da3befe00c2dfe9b286f062decd59a50c1df9c961df3bcb46b745",
-              "line": 655
+              "sha256": "90b55acad5dd6d6a52d038746985090574dddd63d9066a2bb745cb9e0358d141",
+              "line": 656
             }
           ]
         },
@@ -10270,8 +10909,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "06fbe72f889da3befe00c2dfe9b286f062decd59a50c1df9c961df3bcb46b745",
-              "line": 655
+              "sha256": "90b55acad5dd6d6a52d038746985090574dddd63d9066a2bb745cb9e0358d141",
+              "line": 656
             }
           ]
         },
@@ -10284,8 +10923,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "06fbe72f889da3befe00c2dfe9b286f062decd59a50c1df9c961df3bcb46b745",
-              "line": 657
+              "sha256": "90b55acad5dd6d6a52d038746985090574dddd63d9066a2bb745cb9e0358d141",
+              "line": 658
             }
           ]
         },
@@ -10298,8 +10937,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "06fbe72f889da3befe00c2dfe9b286f062decd59a50c1df9c961df3bcb46b745",
-              "line": 658
+              "sha256": "90b55acad5dd6d6a52d038746985090574dddd63d9066a2bb745cb9e0358d141",
+              "line": 659
             }
           ]
         },
@@ -10312,8 +10951,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "06fbe72f889da3befe00c2dfe9b286f062decd59a50c1df9c961df3bcb46b745",
-              "line": 647
+              "sha256": "90b55acad5dd6d6a52d038746985090574dddd63d9066a2bb745cb9e0358d141",
+              "line": 648
             }
           ]
         }
@@ -10335,7 +10974,7 @@
       "upstream": {
         "runtimeVersion": "1.0",
         "nativeRuntimeVersion": "1.6",
-        "validationSHA256": "2ba51a3d9c899d0e0145a88030f358944a374622782d10a0d3e116e963a6c16d",
+        "validationSHA256": "034d6940bfaf2a7fac8f5de034e03f33c0525caea0b3d333f3b59b4f78a187ed",
         "sources": [
           {
             "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptMetadata.swift",
@@ -10347,13 +10986,13 @@
             "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetPackage.swift",
             "upstream": "Shared/ScriptWidgetRuntime/Common/ScriptWidgetPackage.swift",
             "commit": "4da256d58247bbafb9a5cd443a285250b97b3c4b",
-            "sha256": "3aa2274d41edd3e7e87edd91697a4a204489d0efc6a2efaa00ea82d517af16fd"
+            "sha256": "ed53d29bcacb28363fecf58e829859218082fe6e6f3b6454b73496e361afb7af"
           },
           {
             "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeFetch.swift",
             "upstream": "Shared/ScriptWidgetRuntime/Widget/API/ScriptWidgetRuntimeFetch.swift",
             "commit": "4da256d58247bbafb9a5cd443a285250b97b3c4b",
-            "sha256": "8a7bb65bffe0390ac719e33b0ece71e19b20e9be96841e422a3a4c37f09352b3"
+            "sha256": "e21e968750633829a31010cacc448387d2d975c241b46b13880e2e82725f2b80"
           }
         ]
       },
@@ -10367,7 +11006,7 @@
           "sources": [
             {
               "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-              "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2",
+              "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
               "jsonPointer": "#/$defs/WidgetPackageAction/properties/description"
             }
           ],
@@ -10393,7 +11032,7 @@
           "sources": [
             {
               "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-              "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2",
+              "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
               "jsonPointer": "#/$defs/WidgetPackageAction/properties/function"
             }
           ],
@@ -10412,7 +11051,7 @@
           "sources": [
             {
               "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-              "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2",
+              "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
               "jsonPointer": "#/$defs/WidgetPackageAction/properties/id"
             }
           ],
@@ -10431,7 +11070,7 @@
           "sources": [
             {
               "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-              "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2",
+              "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
               "jsonPointer": "#/$defs/WidgetPackageAction/properties/systemImage"
             }
           ],
@@ -10450,7 +11089,7 @@
           "sources": [
             {
               "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-              "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2",
+              "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
               "jsonPointer": "#/$defs/WidgetPackageAction/properties/title"
             }
           ],
@@ -10470,7 +11109,7 @@
           "sources": [
             {
               "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-              "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2",
+              "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
               "jsonPointer": "#/$defs/WidgetPackageAuthor/properties/name"
             }
           ],
@@ -10487,7 +11126,7 @@
           "sources": [
             {
               "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-              "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2",
+              "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
               "jsonPointer": "#/$defs/WidgetPackageAuthor/properties/url"
             }
           ],
@@ -10511,7 +11150,7 @@
           "sources": [
             {
               "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-              "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2",
+              "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
               "jsonPointer": "#/$defs/WidgetPackageControl/allOf/0/oneOf/0/properties/action"
             }
           ],
@@ -10528,7 +11167,7 @@
           "sources": [
             {
               "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-              "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2",
+              "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
               "jsonPointer": "#/$defs/WidgetPackageControl/allOf/0/oneOf/0/properties/actionID"
             }
           ],
@@ -10545,7 +11184,7 @@
           "sources": [
             {
               "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-              "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2",
+              "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
               "jsonPointer": "#/$defs/WidgetPackageControl/allOf/0/oneOf/1/properties/action"
             }
           ],
@@ -10562,7 +11201,7 @@
           "sources": [
             {
               "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-              "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2",
+              "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
               "jsonPointer": "#/$defs/WidgetPackageControl/allOf/0/oneOf/1/properties/actionID"
             }
           ],
@@ -10579,7 +11218,7 @@
           "sources": [
             {
               "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-              "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2",
+              "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
               "jsonPointer": "#/$defs/WidgetPackageControl/allOf/1/else/properties/stateKey"
             }
           ],
@@ -10596,7 +11235,7 @@
           "sources": [
             {
               "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-              "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2",
+              "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
               "jsonPointer": "#/$defs/WidgetPackageControl/allOf/1/if/properties/type"
             }
           ],
@@ -10613,7 +11252,7 @@
           "sources": [
             {
               "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-              "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2",
+              "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
               "jsonPointer": "#/$defs/WidgetPackageControl/allOf/1/then/properties/stateKey"
             }
           ],
@@ -10631,7 +11270,7 @@
           "sources": [
             {
               "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-              "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2",
+              "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
               "jsonPointer": "#/$defs/WidgetPackageControl/properties/action"
             }
           ],
@@ -10657,7 +11296,7 @@
           "sources": [
             {
               "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-              "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2",
+              "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
               "jsonPointer": "#/$defs/WidgetPackageControl/properties/actionID"
             }
           ],
@@ -10681,7 +11320,7 @@
           "sources": [
             {
               "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-              "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2",
+              "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
               "jsonPointer": "#/$defs/WidgetPackageControl/properties/id"
             }
           ],
@@ -10700,7 +11339,7 @@
           "sources": [
             {
               "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-              "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2",
+              "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
               "jsonPointer": "#/$defs/WidgetPackageControl/properties/stateKey"
             }
           ],
@@ -10724,7 +11363,7 @@
           "sources": [
             {
               "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-              "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2",
+              "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
               "jsonPointer": "#/$defs/WidgetPackageControl/properties/subtitle"
             }
           ],
@@ -10748,7 +11387,7 @@
           "sources": [
             {
               "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-              "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2",
+              "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
               "jsonPointer": "#/$defs/WidgetPackageControl/properties/systemImage"
             }
           ],
@@ -10767,7 +11406,7 @@
           "sources": [
             {
               "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-              "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2",
+              "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
               "jsonPointer": "#/$defs/WidgetPackageControl/properties/title"
             }
           ],
@@ -10787,7 +11426,7 @@
           "sources": [
             {
               "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-              "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2",
+              "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
               "jsonPointer": "#/$defs/WidgetPackageControl/properties/type"
             }
           ],
@@ -10804,7 +11443,7 @@
           "sources": [
             {
               "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-              "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2",
+              "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
               "jsonPointer": "#/$defs/WidgetPackageManifest/properties/actions"
             }
           ],
@@ -10833,7 +11472,7 @@
           "sources": [
             {
               "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-              "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2",
+              "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
               "jsonPointer": "#/$defs/WidgetPackageManifest/properties/author"
             }
           ],
@@ -10857,7 +11496,7 @@
           "sources": [
             {
               "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-              "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2",
+              "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
               "jsonPointer": "#/$defs/WidgetPackageManifest/properties/category"
             }
           ],
@@ -10881,7 +11520,7 @@
           "sources": [
             {
               "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-              "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2",
+              "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
               "jsonPointer": "#/$defs/WidgetPackageManifest/properties/controls"
             }
           ],
@@ -10910,7 +11549,7 @@
           "sources": [
             {
               "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-              "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2",
+              "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
               "jsonPointer": "#/$defs/WidgetPackageManifest/properties/description"
             }
           ],
@@ -10934,7 +11573,7 @@
           "sources": [
             {
               "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-              "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2",
+              "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
               "jsonPointer": "#/$defs/WidgetPackageManifest/properties/entry"
             }
           ],
@@ -10953,7 +11592,7 @@
           "sources": [
             {
               "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-              "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2",
+              "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
               "jsonPointer": "#/$defs/WidgetPackageManifest/properties/formatVersion"
             }
           ],
@@ -10972,7 +11611,7 @@
           "sources": [
             {
               "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-              "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2",
+              "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
               "jsonPointer": "#/$defs/WidgetPackageManifest/properties/icon"
             }
           ],
@@ -10996,7 +11635,7 @@
           "sources": [
             {
               "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-              "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2",
+              "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
               "jsonPointer": "#/$defs/WidgetPackageManifest/properties/id"
             }
           ],
@@ -11015,7 +11654,7 @@
           "sources": [
             {
               "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-              "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2",
+              "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
               "jsonPointer": "#/$defs/WidgetPackageManifest/properties/license"
             }
           ],
@@ -11039,7 +11678,7 @@
           "sources": [
             {
               "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-              "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2",
+              "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
               "jsonPointer": "#/$defs/WidgetPackageManifest/properties/minimumRuntimeVersion"
             }
           ],
@@ -11065,7 +11704,7 @@
           "sources": [
             {
               "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-              "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2",
+              "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
               "jsonPointer": "#/$defs/WidgetPackageManifest/properties/name"
             }
           ],
@@ -11082,7 +11721,7 @@
           "sources": [
             {
               "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-              "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2",
+              "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
               "jsonPointer": "#/$defs/WidgetPackageManifest/properties/networkDomains"
             }
           ],
@@ -11102,7 +11741,7 @@
           "sources": [
             {
               "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-              "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2",
+              "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
               "jsonPointer": "#/$defs/WidgetPackageManifest/properties/permissions"
             }
           ],
@@ -11124,7 +11763,7 @@
           "sources": [
             {
               "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-              "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2",
+              "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
               "jsonPointer": "#/$defs/WidgetPackageManifest/properties/plugins"
             }
           ],
@@ -11153,7 +11792,7 @@
           "sources": [
             {
               "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-              "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2",
+              "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
               "jsonPointer": "#/$defs/WidgetPackageManifest/properties/preview"
             }
           ],
@@ -11177,7 +11816,7 @@
           "sources": [
             {
               "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-              "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2",
+              "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
               "jsonPointer": "#/$defs/WidgetPackageManifest/properties/pushUpdates"
             }
           ],
@@ -11201,7 +11840,7 @@
           "sources": [
             {
               "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-              "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2",
+              "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
               "jsonPointer": "#/$defs/WidgetPackageManifest/properties/runtimeVersion"
             }
           ],
@@ -11220,7 +11859,7 @@
           "sources": [
             {
               "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-              "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2",
+              "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
               "jsonPointer": "#/$defs/WidgetPackageManifest/properties/supportedFamilies"
             }
           ],
@@ -11243,7 +11882,7 @@
           "sources": [
             {
               "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-              "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2",
+              "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
               "jsonPointer": "#/$defs/WidgetPackageManifest/properties/tags"
             }
           ],
@@ -11272,7 +11911,7 @@
           "sources": [
             {
               "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-              "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2",
+              "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
               "jsonPointer": "#/$defs/WidgetPackageManifest/properties/timeline"
             }
           ],
@@ -11296,7 +11935,7 @@
           "sources": [
             {
               "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-              "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2",
+              "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
               "jsonPointer": "#/$defs/WidgetPackageManifest/properties/version"
             }
           ],
@@ -11315,7 +11954,7 @@
           "sources": [
             {
               "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-              "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2",
+              "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
               "jsonPointer": "#/$defs/WidgetPackagePushUpdates/properties/channel"
             }
           ],
@@ -11334,7 +11973,7 @@
           "sources": [
             {
               "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-              "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2",
+              "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
               "jsonPointer": "#/$defs/WidgetPackagePushUpdates/properties/registrationURL"
             }
           ],
@@ -11351,7 +11990,7 @@
           "sources": [
             {
               "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-              "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2",
+              "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
               "jsonPointer": "#/$defs/WidgetPackageTimeline/properties/dailyTimes"
             }
           ],
@@ -11376,7 +12015,7 @@
           "sources": [
             {
               "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-              "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2",
+              "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
               "jsonPointer": "#/$defs/WidgetPackageTimeline/properties/timeZone"
             }
           ],
@@ -11488,12 +12127,12 @@
         },
         {
           "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetPackage.swift",
-          "sha256": "3aa2274d41edd3e7e87edd91697a4a204489d0efc6a2efaa00ea82d517af16fd",
-          "line": 1241
+          "sha256": "ed53d29bcacb28363fecf58e829859218082fe6e6f3b6454b73496e361afb7af",
+          "line": 1301
         },
         {
           "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeFetch.swift",
-          "sha256": "8a7bb65bffe0390ac719e33b0ece71e19b20e9be96841e422a3a4c37f09352b3",
+          "sha256": "e21e968750633829a31010cacc448387d2d975c241b46b13880e2e82725f2b80",
           "line": 184
         },
         {
@@ -11503,7 +12142,7 @@
         },
         {
           "path": "Scripts/MiniApps/scriptwidget/manifest-validation.mjs",
-          "sha256": "f84c8dfbe6c86a862c87c4bc6423b30003620fae4d1a7a826cd8c02ae4410289",
+          "sha256": "c03efaa9e68fda4e54cef6cdc056563299c46312c78b7e578dd5a0dd7fc86396",
           "line": 30
         }
       ],
@@ -11678,7 +12317,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/action/properties/capabilities"
             }
           ],
@@ -11698,7 +12337,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/action/properties/id"
             }
           ],
@@ -11715,7 +12354,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/action/properties/inputSchema"
             }
           ],
@@ -11732,7 +12371,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/action/properties/outputSchema"
             }
           ],
@@ -11749,7 +12388,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/action/properties/risk"
             }
           ],
@@ -11766,7 +12405,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/action/properties/title"
             }
           ],
@@ -11783,7 +12422,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/appearance/properties/accentHex"
             }
           ],
@@ -11801,7 +12440,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/appearance/properties/preferredColorScheme"
             }
           ],
@@ -11823,7 +12462,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/assistantToolAction/properties/embeddedResultID"
             }
           ],
@@ -11841,7 +12480,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/assistantToolAction/properties/exportedSymbol"
             }
           ],
@@ -11859,7 +12498,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/assistantToolAction/properties/id"
             }
           ],
@@ -11876,7 +12515,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/assistantToolAction/properties/inputSchema"
             }
           ],
@@ -11901,7 +12540,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/assistantToolAction/properties/inputSchema/properties/type"
             }
           ],
@@ -11918,7 +12557,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/assistantToolAction/properties/outputSchema"
             }
           ],
@@ -11935,7 +12574,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/assistantToolAction/properties/summary"
             }
           ],
@@ -11953,7 +12592,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/assistantToolAction/properties/title"
             }
           ],
@@ -11971,7 +12610,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/assistantToolDeclaration/properties/actions"
             }
           ],
@@ -11992,7 +12631,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/assistantToolDeclaration/properties/configuration"
             }
           ],
@@ -12009,7 +12648,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/assistantToolDeclaration/properties/summary"
             }
           ],
@@ -12027,7 +12666,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/assistantToolDeclaration/properties/title"
             }
           ],
@@ -12045,7 +12684,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/assistantToolEntrypoint/properties/assistantTool"
             }
           ],
@@ -12062,7 +12701,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/assistantToolEntrypoint/properties/id"
             }
           ],
@@ -12080,7 +12719,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/assistantToolEntrypoint/properties/kind"
             }
           ],
@@ -12097,7 +12736,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/assistantToolEntrypoint/properties/sourcePath"
             }
           ],
@@ -12115,7 +12754,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/author/properties/identifier"
             }
           ],
@@ -12132,7 +12771,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/author/properties/name"
             }
           ],
@@ -12150,7 +12789,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/author/properties/website"
             }
           ],
@@ -12168,7 +12807,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/capability/properties/constraints"
             }
           ],
@@ -12185,7 +12824,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/capability/properties/id"
             }
           ],
@@ -12202,7 +12841,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/capability/properties/optional"
             }
           ],
@@ -12219,7 +12858,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/capability/properties/reason"
             }
           ],
@@ -12236,7 +12875,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/composerConfiguration/properties/panels"
             }
           ],
@@ -12257,7 +12896,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/composerConfiguration/properties/schemaVersion"
             }
           ],
@@ -12275,7 +12914,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/composerField/properties/defaultValue"
             }
           ],
@@ -12290,7 +12929,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/composerField/properties/key"
             }
           ],
@@ -12308,7 +12947,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/composerField/properties/kind"
             }
           ],
@@ -12320,7 +12959,12 @@
               "choice",
               "multiChoice",
               "catalog",
-              "location"
+              "location",
+              "date",
+              "time",
+              "dateTime",
+              "dateRange",
+              "duration"
             ]
           }
         },
@@ -12333,7 +12977,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/composerField/properties/maximum"
             }
           ],
@@ -12350,7 +12994,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/composerField/properties/minimum"
             }
           ],
@@ -12367,7 +13011,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/composerField/properties/options"
             }
           ],
@@ -12387,7 +13031,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/composerField/properties/placeholder"
             }
           ],
@@ -12404,7 +13048,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/composerField/properties/required"
             }
           ],
@@ -12422,7 +13066,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/composerField/properties/title"
             }
           ],
@@ -12440,7 +13084,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/composerOption/properties/children"
             }
           ],
@@ -12460,7 +13104,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/composerOption/properties/id"
             }
           ],
@@ -12478,7 +13122,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/composerOption/properties/title"
             }
           ],
@@ -12496,7 +13140,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/composerPanel/anyOf/0/properties/fields"
             }
           ],
@@ -12513,7 +13157,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/composerPanel/properties/customViewID"
             }
           ],
@@ -12531,7 +13175,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/composerPanel/properties/fields"
             }
           ],
@@ -12551,7 +13195,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/composerPanel/properties/id"
             }
           ],
@@ -12569,7 +13213,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/composerPanel/properties/title"
             }
           ],
@@ -12587,7 +13231,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/dependency/properties/optional"
             }
           ],
@@ -12604,7 +13248,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/dependency/properties/packageID"
             }
           ],
@@ -12621,7 +13265,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/dependency/properties/versions"
             }
           ],
@@ -12638,7 +13282,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/distribution/properties/allowedModes"
             }
           ],
@@ -12666,7 +13310,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/distribution/properties/remoteUpdates"
             }
           ],
@@ -12683,7 +13327,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/distribution/properties/sourceEditable"
             }
           ],
@@ -12700,7 +13344,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/distribution/properties/sourceVisible"
             }
           ],
@@ -12717,7 +13361,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/entryPoint/properties/allowedContexts"
             }
           ],
@@ -12750,7 +13394,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/entryPoint/properties/assistantTool"
             }
           ],
@@ -12767,7 +13411,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/entryPoint/properties/handler"
             }
           ],
@@ -12785,7 +13429,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/entryPoint/properties/kind"
             }
           ],
@@ -12802,7 +13446,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/entryPoint/properties/runtimeProfile"
             }
           ],
@@ -12827,7 +13471,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/extension/properties/entryPoint"
             }
           ],
@@ -12845,7 +13489,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/extension/properties/kind"
             }
           ],
@@ -12862,7 +13506,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/extension/properties/requiredCapabilities"
             }
           ],
@@ -12882,7 +13526,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/icon/properties/type"
             }
           ],
@@ -12904,7 +13548,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/icon/properties/value"
             }
           ],
@@ -12922,7 +13566,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/implementation/oneOf/0/properties/moduleID"
             }
           ],
@@ -12939,7 +13583,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/implementation/oneOf/0/properties/type"
             }
           ],
@@ -12956,7 +13600,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/implementation/oneOf/1/properties/packageID"
             }
           ],
@@ -12973,7 +13617,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/implementation/oneOf/1/properties/type"
             }
           ],
@@ -12990,7 +13634,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/implementation/oneOf/2/properties/packageID"
             }
           ],
@@ -13007,7 +13651,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/implementation/oneOf/2/properties/type"
             }
           ],
@@ -13024,7 +13668,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/implementation/oneOf/3/properties/moduleID"
             }
           ],
@@ -13041,7 +13685,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/implementation/oneOf/3/properties/packageID"
             }
           ],
@@ -13058,7 +13702,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/implementation/oneOf/3/properties/type"
             }
           ],
@@ -13075,7 +13719,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/integrity/properties/algorithm"
             }
           ],
@@ -13092,7 +13736,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/integrity/properties/digest"
             }
           ],
@@ -13110,7 +13754,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/integrity/properties/signer"
             }
           ],
@@ -13127,7 +13771,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/localizedValue/properties/fallbackLocale"
             }
           ],
@@ -13145,7 +13789,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/localizedValue/properties/values"
             }
           ],
@@ -13167,7 +13811,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/route/properties/id"
             }
           ],
@@ -13184,7 +13828,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/route/properties/parameterSchema"
             }
           ],
@@ -13201,7 +13845,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/route/properties/requiredCapabilities"
             }
           ],
@@ -13221,7 +13865,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/route/properties/title"
             }
           ],
@@ -13238,7 +13882,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/schema/properties/additionalProperties"
             }
           ],
@@ -13255,7 +13899,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/schema/properties/items"
             }
           ],
@@ -13272,7 +13916,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/schema/properties/maxBytes"
             }
           ],
@@ -13290,7 +13934,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/schema/properties/maxItems"
             }
           ],
@@ -13308,7 +13952,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/schema/properties/maxLength"
             }
           ],
@@ -13326,7 +13970,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/schema/properties/maximum"
             }
           ],
@@ -13343,7 +13987,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/schema/properties/minItems"
             }
           ],
@@ -13361,7 +14005,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/schema/properties/minLength"
             }
           ],
@@ -13379,7 +14023,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/schema/properties/minimum"
             }
           ],
@@ -13396,7 +14040,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/schema/properties/pattern"
             }
           ],
@@ -13413,7 +14057,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/schema/properties/properties"
             }
           ],
@@ -13433,7 +14077,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/schema/properties/required"
             }
           ],
@@ -13454,7 +14098,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/schema/properties/schemas"
             }
           ],
@@ -13475,7 +14119,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/schema/properties/type"
             }
           ],
@@ -13505,7 +14149,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/schema/properties/values"
             }
           ],
@@ -13526,7 +14170,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/skill/properties/id"
             }
           ],
@@ -13543,7 +14187,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/skill/properties/instructions"
             }
           ],
@@ -13579,7 +14223,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/skill/properties/instructions/oneOf/1/properties/inline"
             }
           ],
@@ -13596,7 +14240,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/skill/properties/instructions/oneOf/1/properties/path"
             }
           ],
@@ -13613,7 +14257,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/skill/properties/instructions/oneOf/1/properties/resource"
             }
           ],
@@ -13630,7 +14274,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/skill/properties/keywords"
             }
           ],
@@ -13650,7 +14294,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/skill/properties/preferredToolIDs"
             }
           ],
@@ -13670,7 +14314,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/skill/properties/summary"
             }
           ],
@@ -13687,7 +14331,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/skill/properties/title"
             }
           ],
@@ -13704,7 +14348,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/skill/properties/triggerHints"
             }
           ],
@@ -13724,7 +14368,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/tool/properties/approval"
             }
           ],
@@ -13772,7 +14416,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/tool/properties/approval/properties/actionParameter"
             }
           ],
@@ -13791,7 +14435,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/tool/properties/approval/properties/nonSensitiveActions"
             }
           ],
@@ -13815,7 +14459,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/tool/properties/approval/properties/requiresApproval"
             }
           ],
@@ -13832,7 +14476,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/tool/properties/approval/properties/scopeParameters"
             }
           ],
@@ -13856,7 +14500,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/tool/properties/capabilities"
             }
           ],
@@ -13876,7 +14520,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/tool/properties/id"
             }
           ],
@@ -13893,7 +14537,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/tool/properties/inputSchema"
             }
           ],
@@ -13910,7 +14554,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/tool/properties/outputSchema"
             }
           ],
@@ -13927,7 +14571,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/tool/properties/owner"
             }
           ],
@@ -13944,7 +14588,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/tool/properties/presentation"
             }
           ],
@@ -14056,7 +14700,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/tool/properties/presentation/properties/compactStyle"
             }
           ],
@@ -14080,7 +14724,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/tool/properties/presentation/properties/embeddedPresentation"
             }
           ],
@@ -14144,7 +14788,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/tool/properties/presentation/properties/embeddedPresentation/properties/expansion"
             }
           ],
@@ -14178,7 +14822,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/tool/properties/presentation/properties/embeddedPresentation/properties/expansion/properties/expandedHandler"
             }
           ],
@@ -14195,7 +14839,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/tool/properties/presentation/properties/embeddedPresentation/properties/expansion/properties/supportedModes"
             }
           ],
@@ -14220,7 +14864,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/tool/properties/presentation/properties/embeddedPresentation/properties/handler"
             }
           ],
@@ -14237,7 +14881,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/tool/properties/presentation/properties/embeddedPresentation/properties/sizing"
             }
           ],
@@ -14272,7 +14916,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/tool/properties/presentation/properties/embeddedPresentation/properties/sizing/properties/preferredHeight"
             }
           ],
@@ -14289,7 +14933,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/tool/properties/presentation/properties/embeddedPresentation/properties/sizing/properties/preferredWidth"
             }
           ],
@@ -14306,7 +14950,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/tool/properties/presentation/properties/embeddedPresentation/properties/sizing/properties/preset"
             }
           ],
@@ -14329,7 +14973,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/tool/properties/presentation/properties/executionPresentation"
             }
           ],
@@ -14368,7 +15012,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/tool/properties/presentation/properties/executionPresentation/properties/animation"
             }
           ],
@@ -14390,7 +15034,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/tool/properties/presentation/properties/executionPresentation/properties/customHandler"
             }
           ],
@@ -14407,7 +15051,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/tool/properties/presentation/properties/executionPresentation/properties/familyID"
             }
           ],
@@ -14424,7 +15068,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/tool/properties/presentation/properties/executionPresentation/properties/systemImage"
             }
           ],
@@ -14443,7 +15087,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/tool/properties/presentation/properties/supportsExpandedPresentation"
             }
           ],
@@ -14460,7 +15104,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/tool/properties/risk"
             }
           ],
@@ -14477,7 +15121,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/tool/properties/summary"
             }
           ],
@@ -14494,7 +15138,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/tool/properties/title"
             }
           ],
@@ -14511,7 +15155,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/toolOwner/properties/identifier"
             }
           ],
@@ -14528,7 +15172,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/toolOwner/properties/type"
             }
           ],
@@ -14552,7 +15196,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/value/properties/type"
             }
           ],
@@ -14579,7 +15223,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/value/properties/value"
             }
           ],
@@ -14594,7 +15238,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/versionRange/properties/maximum"
             }
           ],
@@ -14611,7 +15255,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/$defs/versionRange/properties/minimum"
             }
           ],
@@ -14628,7 +15272,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/properties/actions"
             }
           ],
@@ -14648,7 +15292,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/properties/apiVersion"
             }
           ],
@@ -14665,7 +15309,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/properties/appearance"
             }
           ],
@@ -14682,7 +15326,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/properties/authors"
             }
           ],
@@ -14703,7 +15347,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/properties/capabilities"
             }
           ],
@@ -14723,7 +15367,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/properties/category"
             }
           ],
@@ -14752,7 +15396,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/properties/dependencies"
             }
           ],
@@ -14772,7 +15416,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/properties/description"
             }
           ],
@@ -14789,7 +15433,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/properties/distribution"
             }
           ],
@@ -14806,7 +15450,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/properties/entryPoints"
             }
           ],
@@ -14827,7 +15471,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/properties/extensions"
             }
           ],
@@ -14847,7 +15491,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/properties/icon"
             }
           ],
@@ -14864,7 +15508,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/properties/id"
             }
           ],
@@ -14881,7 +15525,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/properties/implementation"
             }
           ],
@@ -14898,7 +15542,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/properties/integrity"
             }
           ],
@@ -14915,7 +15559,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/properties/minimumHostVersion"
             }
           ],
@@ -14932,7 +15576,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/properties/name"
             }
           ],
@@ -14949,7 +15593,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/properties/routes"
             }
           ],
@@ -14969,7 +15613,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/properties/schemaVersion"
             }
           ],
@@ -14986,7 +15630,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/properties/skills"
             }
           ],
@@ -15006,7 +15650,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/properties/summary"
             }
           ],
@@ -15023,7 +15667,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/properties/supportedExposures"
             }
           ],
@@ -15043,7 +15687,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/properties/tools"
             }
           ],
@@ -15063,7 +15707,7 @@
           "sources": [
             {
               "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-              "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf",
+              "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
               "jsonPointer": "#/properties/version"
             }
           ],
@@ -15435,6 +16079,7 @@
       "requestMicrophoneAccess",
       "recognizeSpeech",
       "translateText",
+      "executeTranslation",
       "fetchWeather",
       "readKeychainItem",
       "authenticateUser",
@@ -15446,7 +16091,9 @@
       "requestReminderAccess",
       "requestHealthAccess",
       "requestLocationAccess",
-      "requestNotificationAccess"
+      "requestNotificationAccess",
+      "invokeApple",
+      "executeApple"
     ],
     "status": "declarations do not prove NS/Expo public bindings, iOS availability, OS permission or canPresentUI"
   },
@@ -15521,11 +16168,11 @@
   "sources": [
     {
       "path": "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
-      "sha256": "1348db7a36e8912faf5d4474299297cfde24d86729e51711abfc9c9195d77d71"
+      "sha256": "960fec8103bf0452804b740aeaa479efc0a751363eb9800afcd2cc0159a292b1"
     },
     {
       "path": "AI_HLY/Downstream/HostServices/Adapters/NativeScriptHostServicesAdapter.swift",
-      "sha256": "7bfcf804f4795147ebe1c308bcff4b82fc92a926cfdddeb7a9d237c4577e1617"
+      "sha256": "6b79965f3e39ee6caf34aa2c40fc134208f77488b6369500f72ed4e07678f91c"
     },
     {
       "path": "AI_HLY/Downstream/HostServices/Core/HanlinHostCallContext.swift",
@@ -15533,7 +16180,7 @@
     },
     {
       "path": "AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeBroker.swift",
-      "sha256": "5f24ed0174ff4378b28ea8f32b14de8b99dc73cf348b00008e101fdfd670631b"
+      "sha256": "21d1efbec005cf40a1aabfdaebbc942e669f070a8992d85d4ee15c093521e53c"
     },
     {
       "path": "AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeWireProtocol.swift",
@@ -15541,7 +16188,7 @@
     },
     {
       "path": "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker.swift",
-      "sha256": "575951b9056255d1708c414959464c24d2947b973426a5edd5005825fa5fd316"
+      "sha256": "994db7039407eebcc8a94734c635decfcd9ebef9e14fda1fea0b36f8584b2e7c"
     },
     {
       "path": "AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift",
@@ -15557,11 +16204,11 @@
     },
     {
       "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-assistant-tools.mjs",
-      "sha256": "721ed8ccf94803776a8d0c2f9ea8e7bb9e9fb7bc9faa27cc216d6ec65512ebcf"
+      "sha256": "afde743e5675ce7ad35bb64a686ad599802efcd9ec26af607879cb43a9f19943"
     },
     {
       "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-      "sha256": "06fbe72f889da3befe00c2dfe9b286f062decd59a50c1df9c961df3bcb46b745"
+      "sha256": "90b55acad5dd6d6a52d038746985090574dddd63d9066a2bb745cb9e0358d141"
     },
     {
       "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
@@ -15589,7 +16236,7 @@
     },
     {
       "path": "Package.swift",
-      "sha256": "e90a1d5608bc800c94c3eb9c912e317b3409618cc16c5d53fe5fc36fb2c4f2df"
+      "sha256": "7f7ee83c957bab81bac34a8d48bad5a01cba8e70d1e9da3597aececf81744314"
     },
     {
       "path": "Packages/HanlinExpoNativeAPI/Package.swift",
@@ -15648,6 +16295,10 @@
       "sha256": "18dbddebb3c641742ca5f83d0492cec1cbbc7bb1affbefe641477b7481110568"
     },
     {
+      "path": "Packages/HanlinExpoUI/src/apple-services.ts",
+      "sha256": "22898c8763bcc61187478e0c2d3bb996dcf7b6a26fc67bcefcb569144c02fbd6"
+    },
+    {
       "path": "Packages/HanlinExpoUI/src/generated/bridge-manifest.ts",
       "sha256": "a56c8a16334bfe76ebe6489fc1f018f25f28f7cadba6c1ef11a268e5336f3b37"
     },
@@ -15661,7 +16312,7 @@
     },
     {
       "path": "Packages/HanlinExpoUI/src/host-services.ts",
-      "sha256": "bb4a8d65fdeb6fe5b0780e856d126360e49f8bdbfc2cc61b6a101ad92653d518"
+      "sha256": "29c582bb987514a3040ab80bd26d6391ee52bfda79597f3998cd29c25f1cdf86"
     },
     {
       "path": "Packages/HanlinExpoUI/src/index.ts",
@@ -15721,11 +16372,11 @@
     },
     {
       "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts",
-      "sha256": "76aabf4b05e37f3ec2108c26a69f32aaaa2d96661a66057997fa1cb1e165611b"
+      "sha256": "6e42ba624c6f48a5e8f66319e171c314fe82e44648d89473869ade85245f8891"
     },
     {
       "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs",
-      "sha256": "39d17a945bfa173a7610b8a316e0552e232c4599018ef0813f651a5c8acecda8"
+      "sha256": "7ee99f0feb4394c39ce86ae0ee9c3be4f424b6d78eeaf65eb3d3bf28576f57e7"
     },
     {
       "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/package.json",
@@ -15741,7 +16392,7 @@
     },
     {
       "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinComposerConfiguration.swift",
-      "sha256": "5ce136bc896c30dd8b4a6f0cdbd5a51308d083d90cbdc4549e97418cf3ac2baa"
+      "sha256": "3693dca787f4c4baf6f3362073013845712ed59557b67eac3f45dbc682f0bf86"
     },
     {
       "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinPreparedRuntimeVersion.swift",
@@ -15753,7 +16404,7 @@
     },
     {
       "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
-      "sha256": "2fed91226c1e8ebe152bc7445d97306897f95c1bfb75ed125d50af7e7bb55aaf"
+      "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01"
     },
     {
       "path": "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinMiniAppHostVersions.swift",
@@ -15785,7 +16436,7 @@
     },
     {
       "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedWidget.swift",
-      "sha256": "c6de1ead190c0228ea9cb9a842ecbe4d840c53f7bffaa69bf1770fef71d14115"
+      "sha256": "f6f68170461ccb3eb28a3135ec2c24faebcc58dd5b285fd4728d28f24d67bde9"
     },
     {
       "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift",
@@ -15801,15 +16452,15 @@
     },
     {
       "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetPackage.swift",
-      "sha256": "3aa2274d41edd3e7e87edd91697a4a204489d0efc6a2efaa00ea82d517af16fd"
+      "sha256": "ed53d29bcacb28363fecf58e829859218082fe6e6f3b6454b73496e361afb7af"
     },
     {
       "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeFetch.swift",
-      "sha256": "8a7bb65bffe0390ac719e33b0ece71e19b20e9be96841e422a3a4c37f09352b3"
+      "sha256": "e21e968750633829a31010cacc448387d2d975c241b46b13880e2e82725f2b80"
     },
     {
       "path": "Packages/HanlinPlatform/Sources/HanlinWidgetCompiler/HanlinWidgetCompiler.swift",
-      "sha256": "84f13725a823e11c473b97c62a807858c6acb5fb03370ecb750f8bcab3a72dd2"
+      "sha256": "d0bfc83db099556185b8ce8eade9c78d881e97c489658c6dee7371f37aa7fe84"
     },
     {
       "path": "Packages/HanlinSwiftUIBridgeGenerator/Sources/HanlinSwiftUIBridgeCore/OutputGenerator.swift",
@@ -15825,7 +16476,7 @@
     },
     {
       "path": "Scripts/Audit/miniapp-manifest-contracts.mjs",
-      "sha256": "63a230ca13c7b7e1ae2c9c550dd575543439f41eed60807660e5311d8cd6cc6f"
+      "sha256": "1bdcb939698c11b9de7a3fc74d3e0a8e9e34a76b573e5c54b73883174ac05587"
     },
     {
       "path": "Scripts/Audit/miniapp-runtime-contract.mjs",
@@ -15869,11 +16520,11 @@
     },
     {
       "path": "Scripts/MiniApps/scriptwidget/manifest-validation.mjs",
-      "sha256": "f84c8dfbe6c86a862c87c4bc6423b30003620fae4d1a7a826cd8c02ae4410289"
+      "sha256": "c03efaa9e68fda4e54cef6cdc056563299c46312c78b7e578dd5a0dd7fc86396"
     },
     {
       "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
-      "sha256": "203b06a186dfc4f66397d16f2063449bee7676ae0fde4e151f79b8db58f78aa2"
+      "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e"
     },
     {
       "path": "Scripts/NativeScript/Fixtures/HostServices/invalid.ts",
@@ -15885,7 +16536,7 @@
     },
     {
       "path": "Scripts/NativeScript/build-host-services.mjs",
-      "sha256": "08de35198fbabf3821dd576e3ce1bfd26a19677ae255ac9da9ea4f7a70b78336"
+      "sha256": "0729f5a00263097e18de6f5cf6c5765f36b4f7209eb20d50f032204c7c70524f"
     },
     {
       "path": "Scripts/NativeScript/build-metadata-tool.py",
@@ -15901,11 +16552,11 @@
     },
     {
       "path": "Scripts/NativeScript/host-service-actions.test.mjs",
-      "sha256": "109cd96abc2e5e4705839b14d240f82f7da77e358f25f384ac258dc3ad90fcb4"
+      "sha256": "50aeb5deb5080898a3dbbac6dc248c18e89831aa31c16782de5ef12744d59538"
     },
     {
       "path": "Scripts/NativeScript/host-services.ts",
-      "sha256": "2c57e67d57ec7d77cfcfce39e2448497e3f998bdfbb39eacc7013ace0759936d"
+      "sha256": "9ec4371570c3ed4a7b1147b686c968e35358296d41522bae38bf3966c6c04104"
     },
     {
       "path": "Scripts/NativeScript/metadata_public_headers.py",
