@@ -24,6 +24,28 @@ struct HanlinAppleResourceSnapshot {
 /// Shared coordinated read primitive, not another file service or grant store.
 /// File snapshots stay on disk so PDF/ImageIO can parse large inputs lazily.
 enum HanlinAppleResourceAccess {
+    /// File-only Apple analyzers reuse the same authorized snapshot. Values
+    /// become a call-owned temporary file; original URLs retain coordinated IO.
+    static func fileSnapshot(_ input: HanlinAppleResourceInput,
+                             checkCancellation: () throws -> Void = {}) throws -> HanlinAppleResourceSnapshot {
+        let value = try snapshot(input, checkCancellation: checkCancellation)
+        switch value.input {
+        case .fileURL: return value
+        case .data(let data):
+            let url = FileManager.default.temporaryDirectory
+                .appendingPathComponent("hanlin-apple-snapshot-" + UUID().uuidString)
+            do {
+                try checkCancellation()
+                try data.write(to: url, options: .atomic)
+                try checkCancellation()
+                return .init(temporaryURL: url)
+            } catch {
+                try? FileManager.default.removeItem(at: url)
+                throw error
+            }
+        }
+    }
+
     static func snapshot(_ input: HanlinAppleResourceInput,
                          checkCancellation: () throws -> Void = {}) throws -> HanlinAppleResourceSnapshot {
         try checkCancellation()

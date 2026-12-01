@@ -201,17 +201,7 @@ public struct HanlinAppleSpeechService: Sendable {
         if let input { original = input }
         else if let value = request.audioBase64, let data = Data(base64Encoded: value), !data.isEmpty { original = .data(data) }
         else { throw HanlinSpeechOperationRequest.invalid("invalid_audio_base64") }
-        let snapshot = try HanlinAppleResourceAccess.snapshot(original, checkCancellation: { try Task.checkCancellation() })
-        switch snapshot.input {
-        case .fileURL: return snapshot
-        case .data(let data):
-            let url = FileManager.default.temporaryDirectory.appendingPathComponent("hanlin-speech-" + UUID().uuidString)
-            do {
-                try data.write(to: url, options: .atomic)
-                try Task.checkCancellation()
-                return .init(temporaryURL: url)
-            } catch { try? FileManager.default.removeItem(at: url); throw error }
-        }
+        return try HanlinAppleResourceAccess.fileSnapshot(original, checkCancellation: { try Task.checkCancellation() })
     }
 
     static func timeRange(_ value: CMTimeRange) -> HanlinAppleSpeechTimeRange? {
