@@ -158,6 +158,9 @@ struct HanlinApplePDFTests {
         let bookmarked = try await service.execute(bookmark, inputs: [.data(source)])
         let bookmarkedData = try Self.pdfData(bookmarked)
         let tree = try await service.execute(.init(operation: .bookmarks), inputs: [.data(bookmarkedData)])
+        if tree.bookmarks.first?.pageNumber != 1 || tree.bookmarks.first?.isOpen != true {
+            HanlinAppleNativeDiagnostics.outlines(source: source, serviceOutput: bookmarkedData)
+        }
         #expect(tree.bookmarks.first?.pageNumber == 1)
         #expect(tree.bookmarks.first?.isOpen == true)
         #expect(tree.bookmarks.first?.children.first?.pageNumber == 2)

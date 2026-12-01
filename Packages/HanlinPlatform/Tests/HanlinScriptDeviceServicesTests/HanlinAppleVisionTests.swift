@@ -137,6 +137,7 @@ struct HanlinAppleVisionTests {
         #expect(text.observations.contains { ($0.textCandidates?.first?.confidence ?? 0) > 0.5 })
         #expect(text.image?.pixelWidth == 1000)
         #expect(text.image?.pixelHeight == 220)
+        if codes.observations.isEmpty { await HanlinAppleNativeDiagnostics.barcodes(data: qr) }
         #expect(codes.observations.contains { $0.text == "hanlin-native-vision-fixture-20261201" })
         #expect(codes.observations.allSatisfy { $0.symbology == VNBarcodeSymbology.qr.rawValue })
         for observation in text.observations {
