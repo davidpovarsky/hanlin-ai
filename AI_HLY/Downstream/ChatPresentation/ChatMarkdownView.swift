@@ -14,6 +14,8 @@ struct ChatMarkdownView: View {
     var messageText: String? = nil
     var documentParts: [MarkdownDocumentPart]? = nil
     var embeddedBlockRenderer: MarkdownEmbeddedBlockRenderer? = nil
+    /// Exact aliases supplied by the composing host for historical leading OpenUI quotes.
+    var sourceBlockPrefixAliases: [String: String] = [:]
     var savePersonal: (@MainActor @Sendable (ChatTextQuote) -> Void)?
     var saveKnowledge: (@MainActor @Sendable (String) -> Void)?
     var onRendered: (@MainActor @Sendable () -> Void)?
@@ -112,10 +114,10 @@ struct ChatMarkdownView: View {
             guard documentSelectionMode else { return nil }
             blockID = String(storedBlockID.dropFirst(messagePrefix.count))
         } else if documentParts != nil {
-            // The structured parser already scoped every original block ID.
-            // Highlight lookup still requires exact ID, text and UTF-16 range;
-            // it never searches repeated words in a different model part.
-            blockID = storedBlockID
+            // The composing host may retain an exact old prefix for its leading
+            // OpenUI paragraph. Message, text and UTF-16 range validation remain
+            // unchanged; repeated words in another model part are never searched.
+            blockID = currentSourceBlockID(for: storedBlockID)
         } else if let selectionPartID {
             let prefix = "hanlin-part:\(selectionPartID.uuidString):"
             guard storedBlockID.hasPrefix(prefix) else { return nil }
@@ -125,6 +127,18 @@ struct ChatMarkdownView: View {
             blockID = storedBlockID
         }
         return MarkdownSelectionHighlight(sourceBlockID: blockID, renderedText: selection.renderedText, range: selection.range)
+    }
+
+    func currentSourceBlockID(for storedBlockID: String) -> String {
+        guard let documentParts else { return storedBlockID }
+        for (legacyPrefix, currentPrefix) in sourceBlockPrefixAliases.sorted(by: { $0.key.count > $1.key.count }) {
+            guard storedBlockID.hasPrefix(legacyPrefix), documentParts.contains(where: { part in
+                guard case .markdown = part.content else { return false }
+                return part.sourcePrefix == currentPrefix
+            }) else { continue }
+            return currentPrefix + String(storedBlockID.dropFirst(legacyPrefix.count))
+        }
+        return storedBlockID
     }
 
     private var scopedSavePersonal: (@MainActor @Sendable (ChatTextQuote) -> Void)? {
