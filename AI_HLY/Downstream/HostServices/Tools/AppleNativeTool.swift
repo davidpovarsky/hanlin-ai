@@ -7,7 +7,7 @@ import HanlinScriptDeviceServices
 /// implementation and API schemas remain in HanlinScriptDeviceServices.
 @MainActor
 struct AppleNativeTool: NativeTool {
-    enum Kind: CaseIterable { case system, notifications, contacts, maps, location, weather, alarms, catalog }
+    enum Kind: CaseIterable { case system, notifications, contacts, maps, location, weather, alarms, vision, catalog }
     let kind: Kind
 
     var name: String {
@@ -19,6 +19,7 @@ struct AppleNativeTool: NativeTool {
         case .location: "apple_location"
         case .weather: "apple_weather"
         case .alarms: "apple_alarms"
+        case .vision: "apple_vision"
         case .catalog: "apple_capabilities"
         }
     }
@@ -31,6 +32,7 @@ struct AppleNativeTool: NativeTool {
         case .location: "Location"
         case .weather: "Apple Weather"
         case .alarms: "Alarms and timers"
+        case .vision: "Image analysis"
         case .catalog: "Apple API catalog"
         }
         return RuntimeL10n.string(key)
@@ -44,6 +46,7 @@ struct AppleNativeTool: NativeTool {
         case .location: "location"
         case .weather: "cloud.sun"
         case .alarms: "alarm"
+        case .vision: "viewfinder"
         case .catalog: "apple.terminal"
         }
     }
@@ -56,6 +59,7 @@ struct AppleNativeTool: NativeTool {
         case .location: "location"
         case .weather: "weather"
         case .alarms: "alarms"
+        case .vision: "vision"
         case .catalog: nil
         }
     }
@@ -90,6 +94,8 @@ struct AppleNativeTool: NativeTool {
             "Read native WeatherKit current, hourly, daily and minute forecasts, alerts, availability, units, attribution and source metadata. Unavailable regional data remains absent with availability status. Retain the returned Apple Weather attribution and legal links."
         case .alarms:
             "Schedule native AlarmKit alarms and countdown timers; inspect authorization and actual saved IDs/states; pause, resume, snooze, stop or cancel. Fixed dates preserve their instant; relative clock schedules use the device time zone. Provide a stable UUID for each new alarm. An OS acknowledgment means acceptance, not proof of delivery. Only this application’s alarms are accessible; never replace an existing UUID implicitly."
+        case .vision:
+            "Analyze actual images with Apple Vision: OCR and text candidates, barcode payloads, rectangles, image classes, faces and landmarks, people, body/hand poses, saliency, foreground/background masks, segmentation and image similarity. Use a scoped imageAttachment handle from this chat or parameters.imageBase64; comparison accepts its own scoped handle or bytes. Coordinates are normalized in the oriented image with a top-left origin. Returned confidence and availability come from the installed Vision revision. Output images and full results are retained through the original result store."
         case .contacts:
             "Search, read, create, patch and delete real Contacts records; manage groups and membership; inspect containers; import/export vCard. Use actual returned identifiers. Omitted patch fields stay unchanged; empty arrays clear. Limited system access is respected. Never infer a committed change from a search or from an ID alone."
         }
@@ -126,11 +132,18 @@ struct AppleNativeTool: NativeTool {
             }
             var argumentSchema = NativeToolSchema.object(properties: properties)
             argumentSchema["description"] = operationNotes.joined(separator: "\n")
-            var completeSchema = NativeToolSchema.object(properties: [
+            var envelopeProperties: [String: Any] = [
                 "operationID": NativeToolSchema.string(description: "Exact native operation.",
                     enumValues: descriptors.map(\.operationID)),
                 "parameters": argumentSchema
-            ], required: ["operationID"])
+            ]
+            if kind == .vision {
+                envelopeProperties["imageAttachment"] = NativeToolSchema.string(
+                    description: "An existing image attachment handle authorized for this chat. Alternative to parameters.imageBase64; supply exactly one for image operations.")
+                envelopeProperties["comparisonImageAttachment"] = NativeToolSchema.string(
+                    description: "A second authorized image attachment for vision.compare_images. Alternative to parameters.comparisonImageBase64.")
+            }
+            var completeSchema = NativeToolSchema.object(properties: envelopeProperties, required: ["operationID"])
             if !definitions.isEmpty { completeSchema["$defs"] = definitions }
             parameters = completeSchema
         }
@@ -147,13 +160,28 @@ struct AppleNativeTool: NativeTool {
                 response = try await AgentHostServicesAdapter.invokeApple(operationID: "system.information")
             } else {
                 guard case let .object(arguments) = try HanlinJSONValue.decodeCanonicalJSON(Data(argumentsJSON.utf8), limits: .unbounded),
-                      Set(arguments.keys).isSubset(of: ["operationID", "parameters"]),
+                      Set(arguments.keys).isSubset(of: kind == .vision
+                        ? ["operationID", "parameters", "imageAttachment", "comparisonImageAttachment"]
+                        : ["operationID", "parameters"]),
                       case let .string(operationID)? = arguments["operationID"],
                       descriptors.contains(where: { $0.operationID == operationID }),
                       case var .object(parameters) = arguments["parameters"] ?? .object([:]) else {
                     throw HanlinHostServiceError.invalidRequest("Select a supported operationID and provide a parameters object.")
                 }
                 try applyComposer(context.composerConfiguration, operationID: operationID, parameters: &parameters)
+                if kind == .vision {
+                    for (handleKey, dataKey) in [("imageAttachment", "imageBase64"),
+                                                  ("comparisonImageAttachment", "comparisonImageBase64")] {
+                        if let value = arguments[handleKey] {
+                            guard case let .string(handle) = value, !handle.isEmpty, parameters[dataKey] == nil else {
+                                throw HanlinHostServiceError.invalidRequest("Use exactly one authorized image attachment or base64 image per input.")
+                            }
+                            try Task.checkCancellation()
+                            let data = try await context.resolveAttachment(handle: handle)
+                            parameters[dataKey] = .string(data.base64EncodedString())
+                        }
+                    }
+                }
                 response = try await AgentHostServicesAdapter.invokeApple(
                     operationID: operationID,
                     parametersJSON: String(decoding: try HanlinJSONValue.object(parameters).canonicalJSONData(limits: .unbounded), as: UTF8.self))
@@ -166,7 +194,8 @@ struct AppleNativeTool: NativeTool {
                     backendRoute: "host-services/system-broker", source: "native",
                     capabilityDecision: "allowed", availabilityDecision: "native-response",
                     modelResultByteCount: response.utf8.count,
-                    uiBlockTypes: blocks.map { $0.type.rawValue }, callerIdentity: "agent"))
+                    uiBlockTypes: blocks.map { $0.type.rawValue }, callerIdentity: "agent"),
+                isStoreEligible: true, fullResultMIMEType: "application/json")
         } catch {
             var result = RuntimeToolSupport.failure(error, title: title)
             result.diagnostics.backendRoute = "host-services/system-broker"
@@ -231,6 +260,19 @@ struct AppleNativeTool: NativeTool {
                 .init(key: "durationSeconds", title: RuntimeL10n.string("Timer duration"), kind: .duration, minimum: 0.001),
                 .init(key: "snoozeSeconds", title: RuntimeL10n.string("Snooze duration"), kind: .duration, minimum: 0.001)
             ])])
+        case .vision:
+            .init(panels: [.init(id: "vision-options", title: RuntimeL10n.string("Image analysis settings"), fields: [
+                .init(key: "recognitionLevel", title: RuntimeL10n.string("Text recognition"), kind: .choice,
+                    defaultValue: .string("model"), options: [
+                        .init(id: "model", title: RuntimeL10n.string("From your message")),
+                        .init(id: "accurate", title: RuntimeL10n.string("Accurate")),
+                        .init(id: "fast", title: RuntimeL10n.string("Fast"))
+                    ]),
+                .init(key: "recognitionLanguages", title: RuntimeL10n.string("Recognition languages"), kind: .text),
+                .init(key: "automaticallyDetectsLanguage", title: RuntimeL10n.string("Detect text language"), kind: .toggle),
+                .init(key: "maximumImageDimension", title: RuntimeL10n.string("Maximum image dimension"), kind: .number, minimum: 1),
+                .init(key: "minimumConfidence", title: RuntimeL10n.string("Minimum confidence"), kind: .number, minimum: 0, maximum: 1)
+            ])])
         case .system, .catalog: nil
         }
     }
@@ -273,6 +315,34 @@ struct AppleNativeTool: NativeTool {
                 parameters["coordinate"] = .object(["latitude": coordinate["latitude"]!, "longitude": coordinate["longitude"]!])
             }
             if let units = configuration["units"] { parameters["units"] = units }
+        }
+        if kind == .vision {
+            let action = String(operationID.dropFirst("vision.".count))
+            if let operation = HanlinVisionOperation(rawValue: action) {
+                if ![.supportedLanguages, .supportedSymbologies].contains(operation),
+                   let dimension = configuration["maximumImageDimension"] {
+                    parameters["maximumImageDimension"] = dimension
+                }
+                if [.recognizeText, .supportedLanguages].contains(operation),
+                   case let .string(level)? = configuration["recognitionLevel"], level != "model" {
+                    parameters["recognitionLevel"] = .string(level)
+                }
+                if operation == .recognizeText {
+                    if case let .string(languages)? = configuration["recognitionLanguages"] {
+                        let values = languages.split(whereSeparator: { $0 == "," || $0 == "\n" })
+                            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
+                        if !values.isEmpty { parameters["recognitionLanguages"] = .array(values.map(HanlinJSONValue.string)) }
+                    }
+                    if let automatic = configuration["automaticallyDetectsLanguage"] {
+                        parameters["automaticallyDetectsLanguage"] = automatic
+                    }
+                }
+                if [.recognizeText, .barcodes, .rectangles, .classifyImage, .faces, .faceLandmarks,
+                    .humanRectangles, .bodyPose, .handPose, .attentionSaliency, .objectSaliency].contains(operation),
+                   let confidence = configuration["minimumConfidence"] {
+                    parameters["minimumConfidence"] = confidence
+                }
+            }
         }
         if kind == .alarms {
             if operationID == "alarms.start_timer", let value = configuration["durationSeconds"] {
@@ -412,7 +482,10 @@ struct AppleNativeTool: NativeTool {
                 NativeUIListItem(id: alarm["id"] as? String ?? UUID().uuidString,
                     title: RuntimeL10n.string(alarm["state"] as? String ?? "Alarm"),
                     subtitle: alarm["id"] as? String,
-                    body: scalarValues(alarm).map { $0.key + ": " + $0.value }.joined(separator: "\n"))
+                    body: scalarValues(alarm).map { $0.key + ": " + $0.value }.joined(separator: "\n"),
+                    actions: [.init(type: .openAppRoute, title: RuntimeL10n.string("Open alarms"),
+                        systemImage: "alarm", route: HanlinAppleAlarmRoute.route(
+                            id: (alarm["id"] as? String).flatMap(UUID.init(uuidString:))))])
             }
             var children: [NativeUIBlock] = []
             if let receipt {
@@ -421,7 +494,9 @@ struct AppleNativeTool: NativeTool {
             }
             return [.init(type: .card, title: title, body: object["verificationWarning"] as? String,
                 systemImage: image, items: items, keyValues: scalarValues(object),
-                actions: [copy], children: children, compactItemLimit: 4, allowsExpansion: true)]
+                actions: [.init(type: .openAppRoute, title: RuntimeL10n.string("Open alarms"),
+                    systemImage: "alarm", route: HanlinAppleAlarmRoute.route()), copy],
+                children: children, compactItemLimit: 4, allowsExpansion: true)]
         }
         if kind == .location, let object = value as? [String: Any] {
             let children = ["authorization", "location"].compactMap { key -> NativeUIBlock? in
@@ -465,6 +540,54 @@ struct AppleNativeTool: NativeTool {
             return [.init(type: .card, title: title, footnote: attribution["legalAttributionText"] as? String,
                           systemImage: image, imageURL: attribution["squareMarkURL"] as? String,
                           actions: actions, children: children, allowsExpansion: true)]
+        }
+        if kind == .vision, let object = value as? [String: Any] {
+            var actions = [copy]
+            if let text = object["text"] as? String, !text.isEmpty {
+                actions.insert(.init(type: .copyText, title: RuntimeL10n.string("Copy recognized text"),
+                    systemImage: "doc.on.doc", text: text), at: 0)
+            }
+            var children: [NativeUIBlock] = []
+            for output in object["outputImages"] as? [[String: Any]] ?? [] {
+                children.append(.init(type: .card, title: output["kind"] as? String,
+                    embeddedImageBase64: output["dataBase64"] as? String,
+                    embeddedImageMIMEType: output["mimeType"] as? String,
+                    keyValues: scalarValues(output.filter { $0.key != "dataBase64" }),
+                    preferredExpandedPresentation: .fullScreen, allowsExpansion: true))
+            }
+            for observation in object["observations"] as? [[String: Any]] ?? [] {
+                let text = observation["text"] as? String
+                var details = scalarValues(observation.filter {
+                    !["text", "payloadBase64", "supplementalPayloadBase64"].contains($0.key)
+                })
+                for (index, candidate) in (observation["textCandidates"] as? [[String: Any]] ?? []).enumerated() {
+                    details.append(.init(key: "\(RuntimeL10n.string("Candidate")) \(index + 1)",
+                        value: "\(candidate["text"] as? String ?? "") · \(candidate["confidence"] ?? "")"))
+                }
+                children.append(.init(type: .card,
+                    title: observation["identifier"] as? String ?? observation["symbology"] as? String
+                        ?? observation["kind"] as? String,
+                    body: text, keyValues: details,
+                    actions: text.map { [.init(type: .copyText, title: RuntimeL10n.string("Copy"),
+                        systemImage: "doc.on.doc", text: $0)] } ?? [],
+                    allowsExpansion: true))
+            }
+            var values = scalarValues(object.filter {
+                !["text", "featurePrint"].contains($0.key)
+            })
+            for key in ["supportedLanguages", "effectiveLanguages", "supportedSymbologies", "instanceIDs"] {
+                if let items = object[key] as? [Any] {
+                    values.append(.init(key: fieldTitle(key), value: items.map { String(describing: $0) }.joined(separator: ", ")))
+                }
+            }
+            if let feature = object["featurePrint"] as? [String: Any] {
+                children.append(.init(type: .keyValueList, title: RuntimeL10n.string("Image feature print"),
+                    keyValues: scalarValues(feature.filter { $0.key != "dataBase64" }), allowsExpansion: true))
+            }
+            return [.init(type: .card, title: title, body: object["text"] as? String,
+                footnote: (object["warnings"] as? [String])?.joined(separator: "\n"), systemImage: image,
+                keyValues: values, actions: actions, children: children, compactLineLimit: 6,
+                preferredExpandedPresentation: .fullScreen, allowsExpansion: true)]
         }
         if let items = value as? [[String: Any]], kind == .notifications {
             return [.init(type: .card, title: title,
