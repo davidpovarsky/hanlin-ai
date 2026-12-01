@@ -3,7 +3,7 @@
 
 Use --phase configure-simulator to create only a missing blank CI Config.xcconfig.
 Use fresh --evidence for prepare, review/commit updated working locks, then test
-with the same evidence. No host-tool installation, PATH/Xcode change, lock restore,
+with the same evidence. No global tool installation, PATH/Xcode change, lock restore,
 fake CI identity, or smaller app is used. Original recipe:
 .github/workflows/build-ios26-unsigned-ipa.yml.
 """
@@ -24,6 +24,8 @@ import sys
 import textwrap
 import tempfile
 from verify_cache_app_tests import SUITES, source_inventory
+from native_metadata_tooling import SOURCE_INPUTS as NATIVE_METADATA_SOURCE_INPUTS
+from native_metadata_tooling import inspect_package, inspect_tooling, require_reuse, tool_cache_ready
 
 ROOT = Path(__file__).resolve().parents[3]
 WORKFLOW = ROOT / ".github/workflows/build-ios26-unsigned-ipa.yml"
@@ -202,6 +204,8 @@ def preparation_inputs(files):
             or Path(name).name in {"Package.swift", "project.pbxproj",
                                    "Config.xcconfig", "RuntimeDependencies.lock.json"}
             or name.endswith(".xcscheme")
+            or name in NATIVE_METADATA_SOURCE_INPUTS
+            or name == "Scripts/CI/IntegrationValidation/native_metadata_tooling.py"
             or name in {str(WORKFLOW.relative_to(ROOT)),
                         "Scripts/CI/stage_modular_headers.py", "Scripts/CI/stage_a2ui_schemas.py",
                         "Scripts/SDK/generate_manifest.py", "Scripts/SDK/update_project.py",
@@ -262,6 +266,14 @@ class Run:
             config = ROOT / "Config.xcconfig"
             self.state["actions"].append({"created": "Config.xcconfig", "sha256": sha(config)})
             self.save()
+        self.command("nativescript-tooling", ["npm", "ci", "--prefix", "Scripts/NativeScript",
+                     "--ignore-scripts", "--no-audit", "--no-fund"])
+        inspect_package(ROOT)
+        if not tool_cache_ready(ROOT):
+            self.command("nativescript-metadata-tool", [sys.executable,
+                         "Scripts/NativeScript/build-metadata-tool.py"])
+        self.state["nativeScriptMetadataInputs"] = inspect_tooling(ROOT)
+        self.save()
         self.command("libffi-artifacts", ["node",
                      "Scripts/ExpoNativeAPI/prepare-ios-dependencies.mjs", "--libffi-only"])
         self.command("manifest-check", [sys.executable, "Scripts/SDK/generate_manifest.py", "--check"])
@@ -286,6 +298,7 @@ class Run:
         prepared = json.loads((self.evidence / "prepare/receipt.json").read_text())
         if prepared["status"] != "PREPARED" or prepared["derivedData"] != str(self.derived):
             raise RuntimeError("Complete prepare for this DerivedData and evidence directory first")
+        require_reuse(ROOT, prepared.get("nativeScriptMetadataInputs"))
         previous = json.loads((self.evidence / "prepare/after-sources.json").read_text())
         if preparation_inputs(previous["files"]) != preparation_inputs(before["files"]):
             raise RuntimeError("Prepared graph, configuration or locks changed; run prepare with fresh evidence")
