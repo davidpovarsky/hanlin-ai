@@ -148,9 +148,11 @@ struct HanlinCoreAIModelImportStateTests {
         let secondTask = try #require(state.start(from: URL(filePath: "/second/export"),
                                                  displayName: nil, in: container.mainContext))
         await second.waitUntilStarted()
-        first.report(0.99)
         second.report(0.4)
         try await waitUntil { state.progress == 0.4 }
+        // Replay the retired callback only after the current value is visible;
+        // a valid later update must not hide an incorrectly accepted old value.
+        first.report(0.99)
         try await remainsStable { state.phase == .importing && state.progress == 0.4 }
         second.fail(ImportFailure.originalFailure)
         await secondTask.value
@@ -197,9 +199,11 @@ struct HanlinCoreAIModelImportStateTests {
                                            displayName: nil, in: container.mainContext))
         await gate.waitUntilStarted()
         gate.report(.nan)
+        try await remainsStable { state.phase == .importing && state.progress == nil }
         gate.report(-0.5)
         try await waitUntil { state.progress == 0 }
         gate.report(.infinity)
+        try await remainsStable { state.phase == .importing && state.progress == 0 }
         gate.report(1.5)
         try await waitUntil { state.progress == 1 }
         #expect(state.phase == .importing)
