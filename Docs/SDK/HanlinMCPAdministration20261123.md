@@ -157,7 +157,8 @@ The existing actual transport test in `RuntimeAutonomyV3Tests` changes only to a
 
 ### Resource/prompt source and execution boundary
 
-`MCPResourcePromptTests` adds ten methods with nineteen expanded native cases.
+The initial content unit added ten methods with nineteen expanded native cases
+to `MCPResourcePromptTests`.
 The tests call the original public SDK facade, original temporary metadata
 stores/provider and real embedded MCP transport. Each server uses a unique
 owned UUID under the actual Host package root, and original request/Worker
@@ -171,3 +172,40 @@ pages, text/blob and prompt content, original typed errors, in-flight and
 pre-admission task/user interruption, disabled/admission handling and stale
 generation rejection. Its Apple execution is a separate coordinated gate:
 source authoring or Linux syntax/fixture checks do not constitute native PASS.
+
+### Cancellation before SDK request registration
+
+The pinned client's `send` returns a request context before its nested task
+registers that request. The original transport now witnesses that registration
+and coordinates one request-local cancellation ticket. The ticket is armed
+before `send`, with the outer task cancellation handler already installed.
+
+Cancellation while registration is pending, or after registration but before
+submission, records the intent and rejects the unsent frame through the pinned
+SDK's original send-failure handler. That handler removes and resumes a pending
+continuation only when it still owns it. Once the original Host submission has
+begun, cancellation uses the original `cancelRequest` exactly once. The local
+context is settled by that original client; delivery of its cancellation
+notification waits for its own request's submission path so the notification
+cannot arrive first. An admitted send failure is not treated as proof that no
+bytes were delivered, and no request is replayed.
+
+Once a context exists, the session joins it even if the owner has just been
+interrupted. Active submission and cancellation delivery retain their own
+ticket until they terminate. Original disconnect releases only that
+connection's matching waiters and completes its original request/Worker drain.
+The same internal helper serves tools and content; tool arguments, optional
+strict capability checks, original parameter metadata and full result types
+retain their original behavior. No dependency, Host, permission, registry or
+public API is replaced.
+
+Four additional native methods contain eight expanded cases. A non-suspending
+test extension on the actual pinned `MCP.Client` creates the original context
+and synchronously cancels the ticket before the SDK's nested actor task can
+register. Further original-transport continuation gates cover cancellation
+after registration, sibling/next-request isolation and disconnect waiter
+drain. Gates are internal, per request and default to nil in production; they
+do not supply another client or execution path. All nineteen initial cases
+remain, giving fourteen methods and twenty-seven expanded cases, plus the
+existing original tool/transport/store acceptance gate. Actual Apple
+execution remains a separate coordinated requirement.

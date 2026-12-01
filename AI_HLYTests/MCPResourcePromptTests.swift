@@ -302,6 +302,267 @@ struct MCPResourcePromptTests {
         }
     }
 
+    @Test(.timeLimit(.minutes(2)), arguments: ["resource", "prompt", "tool"])
+    func cancellationBeforePinnedSDKRegistrationIsRetained(_ kind: String) async throws {
+        try await withFixture("mixed") { fixture in
+            switch kind {
+            case "resource":
+                try await checkBeforeRegistration(ReadResource.request(.init(uri: "fixture://blocked")), fixture: fixture)
+            case "prompt":
+                try await checkBeforeRegistration(GetPrompt.request(.init(name: "blocked")), fixture: fixture)
+            default:
+                try await checkBeforeRegistration(CallTool.request(.init(name: "fixture_echo", arguments: nil, meta: nil)), fixture: fixture)
+            }
+        }
+    }
+
+    @Test(.timeLimit(.minutes(2)), arguments: ["resource", "prompt", "tool"])
+    func cancellationAfterRegistrationBeforeSubmissionDoesNotSend(_ kind: String) async throws {
+        try await withFixture("mixed") { fixture in
+            switch kind {
+            case "resource":
+                try await checkRegisteredCancellation(ReadResource.request(.init(uri: "fixture://blocked")), fixture: fixture)
+            case "prompt":
+                try await checkRegisteredCancellation(GetPrompt.request(.init(name: "blocked")), fixture: fixture)
+            default:
+                try await checkRegisteredCancellation(CallTool.request(.init(name: "fixture_echo", arguments: nil, meta: nil)), fixture: fixture)
+            }
+        }
+    }
+
+    @Test(.timeLimit(.minutes(2)))
+    func cancelledRequestCannotCancelSiblingOrNextRequest() async throws {
+        try await withFixture("both") { fixture in
+            let transport = try await originalTransport(fixture)
+            let session = MCPClientSession(server: fixture.server, transport: transport)
+            _ = try await session.connect()
+            let cancelled = Task { try await session.readResource(uri: "fixture://blocked") }
+            let sibling = Task { try await session.prompt(name: "opaque/é", arguments: ["topic": "Independent"]) }
+            do {
+                let request = try await waitForRequest(fixture, method: "resources/read")
+                cancelled.cancel()
+                let prompt = try await sibling.value
+                #expect(prompt.messages.count == 5)
+                if case .success = await cancelled.result { Issue.record("Cancelled request returned content.") }
+                let cancellation = try await waitForRequest(fixture, method: "notifications/cancelled")
+                let parameters = try #require(cancellation["params"] as? [String: Any])
+                #expect(try JSONSerialization.data(withJSONObject: [try #require(request["id"])])
+                    == JSONSerialization.data(withJSONObject: [try #require(parameters["requestId"])]))
+                _ = try await session.readResource(uri: "fixture://release")
+                let next = try await session.readResource(uri: "fixture://document")
+                #expect(next.contents.count == 2)
+                await session.disconnect()
+                #expect(await transport.managedRequestCount == 0)
+            } catch {
+                cancelled.cancel()
+                sibling.cancel()
+                await session.disconnect()
+                _ = await cancelled.result
+                _ = await sibling.result
+                throw error
+            }
+        }
+    }
+
+    @Test(.timeLimit(.minutes(2)))
+    func disconnectReleasesManagedSubmissionWaiters() async throws {
+        try await withFixture("both") { fixture in
+            let request = ReadResource.request(.init(uri: "fixture://blocked"))
+            let submission = RequestGate()
+            let notification = RequestGate()
+            try await withOriginalClient(fixture, checkpoint: { id, point in
+                guard id == request.id else { return }
+                switch point {
+                case .submissionEntered: await submission.hold()
+                case .cancellationWaiting: await notification.signal()
+                case .disconnecting: await submission.release()
+                default: break
+                }
+            }, releaseGates: {
+                await submission.release()
+                await notification.release()
+            }) { client, transport in
+                try await withArmedRequest(request, client: client, transport: transport, releaseGates: {
+                    await submission.release()
+                    await notification.release()
+                }) { ticket, context in
+                    try #require(await submission.waitUntilEntered())
+                    ticket.cancel(reason: "Cancel an admitted request before disconnect")
+                    try #require(await notification.waitUntilEntered())
+                    try await expectCancellation(context)
+                }
+                // The caller is done, but the original submission/notification
+                // still owns this ticket until disconnect releases those paths.
+                #expect(await transport.managedRequestCount == 1)
+                await client.disconnect()
+                #expect(await transport.managedRequestCount == 0)
+                #expect(try requests(fixture).allSatisfy {
+                    ["initialize", "notifications/initialized"].contains($0["method"] as? String ?? "")
+                })
+            }
+            // A new original connection/generation remains usable after the old
+            // request and its exact waiters have fully drained.
+            try await withOriginalClient(fixture) { client, _ in
+                let next = try await client.send(ReadResource.request(.init(uri: "fixture://document")))
+                #expect(try await next.value.contents.count == 2)
+            }
+        }
+    }
+
+    private func checkBeforeRegistration<M: MCP.Method>(_ request: MCP.Request<M>, fixture: Fixture) async throws {
+        try await withOriginalClient(fixture) { client, transport in
+            try await withArmedRequest(request, client: client, transport: transport, beforeRegistration: true) { _, context in
+                try await expectCancellation(context)
+            }
+            #expect(await transport.managedRequestCount == 0)
+            #expect(try requests(fixture).allSatisfy {
+                ["initialize", "notifications/initialized"].contains($0["method"] as? String ?? "")
+            })
+            #expect(!FileManager.default.fileExists(atPath: fixture.package.appending(path: "executed.txt").path))
+            let next = try await client.send(ReadResource.request(.init(uri: "fixture://document")))
+            #expect(try await next.value.contents.count == 2)
+        }
+    }
+
+    private func checkRegisteredCancellation<M: MCP.Method>(_ request: MCP.Request<M>, fixture: Fixture) async throws {
+        let registration = RequestGate()
+        try await withOriginalClient(fixture, checkpoint: { id, point in
+            if id == request.id, point == .registered { await registration.hold() }
+        }, releaseGates: { await registration.release() }) { client, transport in
+            try await withArmedRequest(request, client: client, transport: transport,
+                                       releaseGates: { await registration.release() }) { ticket, context in
+                try #require(await registration.waitUntilEntered())
+                ticket.cancel(reason: "Cancel after registration, before Host submission")
+                await registration.release()
+                try await expectCancellation(context)
+            }
+            #expect(await transport.managedRequestCount == 0)
+            #expect(try requests(fixture).allSatisfy {
+                ["initialize", "notifications/initialized"].contains($0["method"] as? String ?? "")
+            })
+            #expect(!FileManager.default.fileExists(atPath: fixture.package.appending(path: "executed.txt").path))
+            let next = try await client.send(ReadResource.request(.init(uri: "fixture://document")))
+            #expect(try await next.value.contents.count == 2)
+        }
+    }
+
+    private func withArmedRequest<M: MCP.Method>(
+        _ request: MCP.Request<M>, client: MCP.Client, transport: EmbeddedNodeMCPTransport,
+        beforeRegistration: Bool = false,
+        releaseGates: @Sendable () async -> Void = {},
+        _ body: @MainActor (MCPRequestCancellation, MCP.RequestContext<M.Result>) async throws -> Void
+    ) async throws {
+        let ticket = MCPRequestCancellation(requestID: request.id, client: client, transport: transport)
+        var context: MCP.RequestContext<M.Result>?
+        do {
+            try await transport.armRequest(ticket)
+            let pending: MCP.RequestContext<M.Result>
+            if beforeRegistration {
+                pending = try await client.sendThenCancelBeforeRegistration(request, ticket: ticket)
+            } else {
+                pending = try await client.send(request)
+            }
+            context = pending
+            try await body(ticket, pending)
+            _ = try? await pending.value
+            await transport.finishRequest(ticket, contextCreated: true)
+        } catch {
+            ticket.cancel(reason: "Owned fixture request cleanup")
+            await releaseGates()
+            if let context { _ = try? await context.value }
+            await transport.finishRequest(ticket, contextCreated: context != nil)
+            throw error
+        }
+    }
+
+    private func expectCancellation<T: Sendable & Decodable>(_ context: MCP.RequestContext<T>) async throws {
+        do {
+            _ = try await context.value
+            Issue.record("A cancelled original context returned success.")
+        } catch {
+            #expect(error is CancellationError)
+        }
+    }
+
+    private func originalTransport(
+        _ fixture: Fixture,
+        checkpoint: (@Sendable (MCP.ID, EmbeddedNodeMCPTransport.RequestCheckpoint) async -> Void)? = nil
+    ) async throws -> EmbeddedNodeMCPTransport {
+        let paths = try MCPServerPathResolver().resolve(fixture.server)
+        let configuration = try MCPServerConfiguration.make(descriptor: fixture.server, resolvedPaths: paths)
+        let connection = try await AppRuntimeCore.shared.node.ensureRunning()
+        return EmbeddedNodeMCPTransport(server: configuration, connection: connection, requestCheckpoint: checkpoint)
+    }
+
+    private func withOriginalClient(
+        _ fixture: Fixture,
+        checkpoint: (@Sendable (MCP.ID, EmbeddedNodeMCPTransport.RequestCheckpoint) async -> Void)? = nil,
+        releaseGates: @escaping @Sendable () async -> Void = {},
+        _ body: @MainActor (MCP.Client, EmbeddedNodeMCPTransport) async throws -> Void
+    ) async throws {
+        let transport = try await originalTransport(fixture, checkpoint: checkpoint)
+        let client = MCP.Client(name: "Original registration fixture", version: "1")
+        var watchdog: Task<Void, Never>?
+        do {
+            _ = try await client.connect(transport: transport)
+            let guardTask = Task {
+                do {
+                    try await Task.sleep(for: .seconds(30))
+                    Issue.record("The original fixture request did not settle before its cleanup deadline.")
+                    await releaseGates()
+                    await client.disconnect()
+                } catch {}
+            }
+            watchdog = guardTask
+            try await body(client, transport)
+            await releaseGates()
+            guardTask.cancel()
+            await guardTask.value
+            await client.disconnect()
+            #expect(await transport.managedRequestCount == 0)
+        } catch {
+            await releaseGates()
+            watchdog?.cancel()
+            await client.disconnect()
+            if let watchdog { await watchdog.value }
+            throw error
+        }
+    }
+
+    private actor RequestGate {
+        private var entered = false
+        private var released = false
+        private var entryWaiters: [CheckedContinuation<Bool, Never>] = []
+        private var releaseWaiter: CheckedContinuation<Void, Never>?
+
+        func signal() {
+            entered = true
+            let waiters = entryWaiters
+            entryWaiters.removeAll()
+            for waiter in waiters { waiter.resume(returning: true) }
+        }
+
+        func hold() async {
+            signal()
+            if !released { await withCheckedContinuation { releaseWaiter = $0 } }
+        }
+
+        func waitUntilEntered() async -> Bool {
+            if entered { return true }
+            if released { return false }
+            return await withCheckedContinuation { entryWaiters.append($0) }
+        }
+
+        func release() {
+            released = true
+            releaseWaiter?.resume()
+            releaseWaiter = nil
+            let waiters = entryWaiters
+            entryWaiters.removeAll()
+            for waiter in waiters { waiter.resume(returning: entered) }
+        }
+    }
+
     private struct Fixture {
         let root: URL
         let package: URL
@@ -484,5 +745,18 @@ struct MCPResourcePromptTests {
           fail(request,'Unknown fixture method',-32601);
         });
         """#
+    }
+}
+
+
+private extension MCP.Client {
+    /// This non-suspending actor method cannot yield to the SDK's nested actor
+    /// task between creating its real context and recording the cancellation.
+    func sendThenCancelBeforeRegistration<M: MCP.Method>(
+        _ request: MCP.Request<M>, ticket: MCPRequestCancellation
+    ) throws -> MCP.RequestContext<M.Result> {
+        let context = try send(request)
+        ticket.cancel(reason: "Deterministic cancellation before SDK registration")
+        return context
     }
 }

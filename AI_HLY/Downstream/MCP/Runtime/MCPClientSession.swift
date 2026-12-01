@@ -75,29 +75,29 @@ actor MCPClientSession {
     func resources(cursor: String?) async throws -> MCP.ListResources.Result {
         try requireContentCapability(\.resources, "Resources")
         let parameters = cursor.map { ListResources.Parameters(cursor: $0) } ?? .init()
-        return try await contentRequest(ListResources.request(parameters))
+        return try await cancellableRequest(ListResources.request(parameters))
     }
 
     func resourceTemplates(cursor: String?) async throws -> MCP.ListResourceTemplates.Result {
         try requireContentCapability(\.resources, "Resources")
         let parameters = cursor.map { ListResourceTemplates.Parameters(cursor: $0) } ?? .init()
-        return try await contentRequest(ListResourceTemplates.request(parameters))
+        return try await cancellableRequest(ListResourceTemplates.request(parameters))
     }
 
     func readResource(uri: String) async throws -> MCP.ReadResource.Result {
         try requireContentCapability(\.resources, "Resources")
-        return try await contentRequest(ReadResource.request(.init(uri: uri)))
+        return try await cancellableRequest(ReadResource.request(.init(uri: uri)))
     }
 
     func prompts(cursor: String?) async throws -> MCP.ListPrompts.Result {
         try requireContentCapability(\.prompts, "Prompts")
         let parameters = cursor.map { ListPrompts.Parameters(cursor: $0) } ?? .init()
-        return try await contentRequest(ListPrompts.request(parameters))
+        return try await cancellableRequest(ListPrompts.request(parameters))
     }
 
     func prompt(name: String, arguments: [String: String]?) async throws -> MCP.GetPrompt.Result {
         try requireContentCapability(\.prompts, "Prompts")
-        return try await contentRequest(GetPrompt.request(.init(name: name, arguments: arguments)))
+        return try await cancellableRequest(GetPrompt.request(.init(name: name, arguments: arguments)))
     }
 
     private func requireContentCapability<T>(
@@ -108,29 +108,39 @@ actor MCPClientSession {
         }
     }
 
-    /// Keep the complete pinned SDK result, including result metadata. Its
-    /// tuple conveniences discard that metadata and do not expose a cancel ID.
-    /// Content remains data: this path never follows a URI or dispatches a tool.
-    private func contentRequest<M: Method>(_ request: Request<M>) async throws -> M.Result {
+    /// Keep the complete pinned SDK result and join the original context even
+    /// when cancellation arrives before its nested registration task executes.
+    private func cancellableRequest<M: Method>(_ request: Request<M>) async throws -> M.Result {
         let owner = RuntimeUserOperation.current
-        try owner?.checkInterruption()
-        try Task.checkCancellation()
-        let context = try await client.send(request)
-        let client = client
-        let interruption = owner?.registerInterruption { reason in
-            Task.detached { try? await client.cancelRequest(context.requestID, reason: reason) }
-        }
-        defer { if let interruption { owner?.unregisterInterruption(interruption) } }
+        let ticket = MCPRequestCancellation(requestID: request.id, client: client, transport: transport)
         return try await withTaskCancellationHandler {
-            try owner?.checkInterruption()
-            try Task.checkCancellation()
-            let result = try await context.value
-            try owner?.checkInterruption()
-            try Task.checkCancellation()
-            guard !disconnected, disconnectTask == nil else { throw CancellationError() }
-            return result
+            let interruption = owner?.registerInterruption { ticket.cancel(reason: $0) }
+            defer { if let interruption { owner?.unregisterInterruption(interruption) } }
+            var contextCreated = false
+            do {
+                try owner?.checkInterruption()
+                try Task.checkCancellation()
+                try await transport.armRequest(ticket)
+                try owner?.checkInterruption()
+                try Task.checkCancellation()
+                let context = try await client.send(request)
+                contextCreated = true
+                // No early throw here: a returned context can still be awaiting
+                // registration inside the SDK. The armed ticket settles that path.
+                let result = try await context.value
+                await transport.finishRequest(ticket, contextCreated: true)
+                try owner?.checkInterruption()
+                try Task.checkCancellation()
+                guard !disconnected, disconnectTask == nil else { throw CancellationError() }
+                return result
+            } catch {
+                await transport.finishRequest(ticket, contextCreated: contextCreated)
+                try owner?.checkInterruption()
+                try Task.checkCancellation()
+                throw error
+            }
         } onCancel: {
-            Task.detached { try? await client.cancelRequest(context.requestID, reason: "The owning operation was cancelled.") }
+            ticket.cancel(reason: owner?.snapshot.reason ?? "The owning operation was cancelled.")
         }
     }
 
@@ -150,27 +160,19 @@ actor MCPClientSession {
 
     func call(name: String, argumentsJSON: String) async throws -> MCPToolCallOutput {
         let arguments = try Self.checkedArguments(argumentsJSON)
-        // The pinned SDK's async convenience returns a tuple that discards
-        // structuredContent. Its public RequestContext preserves the full result.
-        let owner = RuntimeUserOperation.current
-        try owner?.checkInterruption()
-        try Task.checkCancellation()
-        let context: RequestContext<CallTool.Result> = try await client.callTool(name: name, arguments: arguments)
-        let client = client
-        let interruption = owner?.registerInterruption { reason in
-            Task.detached { try? await client.cancelRequest(context.requestID, reason: reason) }
+        // Match the pinned callTool convenience's optional strict capability
+        // check, parameters and nil metadata while knowing the original ID
+        // before its asynchronous pending-request registration begins.
+        if await client.configuration.strict {
+            guard let serverCapabilities else {
+                throw MCP.MCPError.methodNotFound("Server capabilities not initialized")
+            }
+            guard serverCapabilities.tools != nil else {
+                throw MCP.MCPError.methodNotFound("Tools is not supported by the server")
+            }
         }
-        defer { if let interruption { owner?.unregisterInterruption(interruption) } }
-        let response = try await withTaskCancellationHandler {
-            try owner?.checkInterruption()
-            try Task.checkCancellation()
-            let value = try await context.value
-            try owner?.checkInterruption()
-            try Task.checkCancellation()
-            return value
-        } onCancel: {
-            Task.detached { try? await client.cancelRequest(context.requestID, reason: "The owning operation was cancelled.") }
-        }
+        let request = CallTool.request(.init(name: name, arguments: arguments, meta: nil))
+        let response = try await cancellableRequest(request)
         return MCPToolCallOutput(content: response.content, isError: response.isError ?? false,
                                  structuredContent: response.structuredContent)
     }
