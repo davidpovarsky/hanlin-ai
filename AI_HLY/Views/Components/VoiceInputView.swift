@@ -11,6 +11,7 @@ import SwiftData
 @preconcurrency import Speech
 @preconcurrency import AVFoundation
 import Combine
+import HanlinScriptDeviceServices
 
 // MARK: - 语音输入界面
 struct VoiceInputView: View {
@@ -512,7 +513,7 @@ final class SpeechRecognizer: NSObject, ObservableObject, SFSpeechRecognizerDele
             engine?.stop()
         }
         self.recognitionTaskStarter = recognitionTaskStarter ?? { recognizer, request, handler in
-            recognizer.recognitionTask(with: request, resultHandler: handler)
+            HanlinAppleSpeechService.startNativeLegacyRecognition(recognizer: recognizer, request: request, resultHandler: handler)
         }
 
         super.init()
@@ -590,10 +591,7 @@ final class SpeechRecognizer: NSObject, ObservableObject, SFSpeechRecognizerDele
     }
 
     private func resolveRecognizer(for locale: Locale) -> SFSpeechRecognizer? {
-        if let r = SFSpeechRecognizer(locale: locale), r.isAvailable {
-            return r
-        }
-        return nil
+        try? HanlinAppleSpeechService.nativeLegacyRecognizer(locale: locale)
     }
 
     // MARK: - 视图与前后台生命周期
