@@ -26,6 +26,12 @@ extension HanlinAppleCapabilityCatalog {
         let families = Set(records.map(\.family))
         let appBundle = ["app", "appex"].contains(Bundle.main.bundleURL.pathExtension.lowercased())
         var permissions: [String: [String: String]] = [:]
+        let motionCapabilities = families.contains("motion") ? HanlinAppleMotionService.capabilities() : nil
+        if let motionCapabilities {
+            permissions["motion"] = Dictionary(uniqueKeysWithValues: motionCapabilities.sensors.map {
+                ($0.sensor.rawValue, $0.authorization.rawValue)
+            })
+        }
         #if os(iOS)
         if appBundle {
             if families.contains("calendar") {
@@ -89,6 +95,54 @@ extension HanlinAppleCapabilityCatalog {
             switch entry.family {
             case "system":
                 entry.runtimeAvailability = "available"
+            case "health":
+                #if os(iOS)
+                let health = HanlinAppleHealthService.capabilities()
+                requirements["healthDataAvailable"] = String(health.healthDataAvailable)
+                requirements["readAuthorization"] = "notDisclosed"
+                if ["health.capabilities", "health.types"].contains(entry.operationID) {
+                    entry.runtimeAvailability = "available"
+                } else if !health.healthDataAvailable {
+                    entry.runtimeAvailability = "unavailable"
+                } else if entry.operationID == "health.request_authorization" {
+                    entry.runtimeAvailability = health.applicationContext == "application" && health.readUsageDescriptionPresent ? "unknown" : "unavailable"
+                    requirements["foregroundApplication"] = "evaluatedPerRequest"
+                } else { entry.runtimeAvailability = "unknown" }
+                #else
+                entry.runtimeAvailability = "unsupported"
+                #endif
+                notes.append("This shared Health implementation targets iOS. Discovery does not query records or request permission. Read authorization is not disclosed; per-type review/sharing state and current Host context are evaluated by the requested operation. No Health writes, deletions or WorkoutKit scheduling are exposed by this read unit.")
+            case "motion":
+                if let motionCapabilities {
+                    requirements["platform"] = motionCapabilities.platform
+                    for sensor in motionCapabilities.sensors {
+                        requirements[sensor.sensor.rawValue + "Hardware"] = sensor.availability
+                    }
+                    if ["motion.capabilities", "motion.authorization_status"].contains(entry.operationID) {
+                        // Discovery itself works even when the data APIs are unsupported.
+                        entry.runtimeAvailability = "available"
+                    } else if motionCapabilities.sensors.allSatisfy({ $0.availability == "unsupportedByPlatform" }) {
+                        entry.runtimeAvailability = "unsupported"
+                    } else if !motionCapabilities.usageDescriptionPresent {
+                        entry.runtimeAvailability = "unavailable"
+                    } else if entry.operationID == "motion.query_pedometer",
+                              let pedometer = motionCapabilities.availability(for: .pedometer) {
+                        if pedometer.availability != "available" { entry.runtimeAvailability = "unavailable" }
+                        else {
+                            switch pedometer.authorization {
+                            case .authorized: entry.runtimeAvailability = "available"
+                            case .denied: entry.runtimeAvailability = "denied"
+                            case .restricted: entry.runtimeAvailability = "restricted"
+                            case .notDetermined: entry.runtimeAvailability = "permissionRequired"
+                            default: entry.runtimeAvailability = "unknown"
+                            }
+                        }
+                    } else {
+                        entry.runtimeAvailability = "unknown"
+                        requirements["selectedSensorAndReferenceFrame"] = "evaluatedPerRequest"
+                    }
+                }
+                notes.append("Motion discovery does not start sensors or request permission. Hardware, native authorization, host configuration and the selected sensor/frame remain separate. Raw sensor authorization has no public status getter; macOS device-sensor APIs are unsupported.")
             case "maps":
                 #if os(iOS)
                 entry.runtimeAvailability = ["maps.map_url", "maps.categories"].contains(entry.operationID) ? "available" : "unknown"

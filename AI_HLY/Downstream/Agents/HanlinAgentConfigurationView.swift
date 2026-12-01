@@ -25,6 +25,7 @@ struct HanlinAgentConfigurationView: View {
     @State private var editGeneration = UUID()
     @State private var previewPrompt = ""
     @State private var choosingIcon = false
+    @State private var showsAgentTesting = false
     @State private var importing = false
     @State private var exporting = false
     @State private var document: HanlinAgentProfileDocument?
@@ -118,6 +119,16 @@ struct HanlinAgentConfigurationView: View {
             historySection
 
             Section {
+                Button {
+                    showsAgentTesting = true
+                } label: {
+                    Label(HanlinAgentTestingAppText.string("Agent tests"), systemImage: "checklist")
+                }
+                .disabled(!invalidFields.isEmpty)
+                .accessibilityIdentifier("hanlin-agent-testing-open")
+            }
+
+            Section {
                 Button { importing = true } label: {
                     Label(text("Import agent"), systemImage: "square.and.arrow.down")
                 }
@@ -131,6 +142,7 @@ struct HanlinAgentConfigurationView: View {
             }
         }
         .id(editGeneration)
+        .accessibilityIdentifier("hanlin-agent-configuration-form")
         .navigationTitle(text("Agent configuration"))
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden()
@@ -151,6 +163,11 @@ struct HanlinAgentConfigurationView: View {
                 .compactMap { try? $0.agentProfileSnapshot() }
             capabilities = HanlinComposerCapabilities.catalog()
                 + HanlinAgentAssistantToolExports.descriptors(profiles: otherProfiles)
+        }
+        .sheet(isPresented: $showsAgentTesting) {
+            HanlinAgentTestingLaunchView(
+                profile: profile,
+                savedProfiles: existingModel?.agentProfileHistory ?? [])
         }
         .sheet(isPresented: $choosingIcon) {
             IconSelectionView(icons: getIconList(), selectedIcon: $profile.icon)
@@ -286,28 +303,9 @@ struct HanlinAgentConfigurationView: View {
     }
 
     private var presentationSection: some View {
-        Section {
-            Picker(text("Chat presentation"), selection: profileReference) {
-                Text(text("Host default")).tag("")
-                if let presentation {
-                    ForEach(presentation.availableProfiles, id: \.reference.key) { selected in
-                        Text(presentation.shells.first { $0.id == selected.shellID }?.title ?? selected.id)
-                            .tag(selected.reference.key)
-                    }
-                }
-                if let id = profile.presentationProfileID, let version = profile.presentationProfileVersion,
-                   presentation?.availableProfiles.contains(where: { $0.id == id && $0.version == version }) != true {
-                    Text(text("Unavailable on this device") + " · " + id)
-                        .tag(PresentationReference(id, version: version).key)
-                }
-            }
-            if let selected = presentation?.availableProfiles.first(where: { $0.reference.key == profileReference.wrappedValue }) {
-                ForEach(selected.catalogIDs) { catalog in
-                    LabeledContent(text("Component library"), value: catalog.key)
-                }
-            }
-        } header: { Text(text("Chat appearance")) }
-        footer: { Text(text("The selected presentation is pinned for new conversations. Existing messages keep their original presentation.")) }
+        HanlinAgentPresentationSection(
+            presentation: presentation,
+            profileReference: profileReference)
     }
 
     private var homeSection: some View {

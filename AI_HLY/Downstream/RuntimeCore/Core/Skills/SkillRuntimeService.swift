@@ -20,6 +20,13 @@ final class SkillRuntimeService {
     private let bash = BashSkillSyntaxAnalyzer()
     private var analyses: [String: SkillSyntaxReport] = [:]
     private var eligibility: [String: (SkillRuntimeOpenClaw.Report, String, Date)] = [:]
+    private struct NpmObservationKey: Hashable {
+        let skillID: HanlinSkillID
+        let path: String
+    }
+    private var npmObservations: [NpmObservationKey: (
+        observation: NodePackageRequirementObservation, source: String, signature: String
+    )] = [:]
 
     func policyEnvironmentSignature(store: SkillStore) async -> String {
         let values = await AppRuntimeCore.shared.snapshots().map {
@@ -112,17 +119,24 @@ final class SkillRuntimeService {
             path: path, bytes: bytes, engine: engine, arguments: arguments, environmentID: "skill/" + skillID.rawValue,
             syntax: combined, openClawReport: upstream?.0, packageFingerprint: packageFingerprint)
         let last = forExecution ? nil : try receipt(skillID: skillID, path: path, store: store)?.test
+        let npm = path.flatMap { npmObservations[.init(skillID: skillID, path: $0)] }
+            .flatMap { $0.source == packageFingerprint && $0.signature == signature ? $0.observation : nil }
         return await registry.plan(action: action, lastTest: last,
             freshness: .init(notBefore: .now.addingTimeInterval(-86_400), now: .now),
             evaluationTime: { .now }, supplement: { facts in
-                guard let upstream, upstream.0.known, let binding = facts.binding else { return [] }
-                return [.init(requirement: .init(kind: .capability, name: "openclaw.policy", versionConstraint: nil),
-                    binding: binding, status: upstream.0.rawUpstreamResult?.eligible == true ? .available : .unsupported,
-                    resolvedVersion: "847611dc/policy", resolvedPath: nil,
-                    evidence: .init(kind: .observed, producer: "OriginalOpenClawPolicy/NodeJob",
-                        producerVersion: "847611dc", sourceID: binding.engineID.rawValue,
-                        sourceVersion: binding.engineVersion, sourceFingerprint: binding.engineFingerprint,
-                        observedAt: upstream.2, artifactReference: nil))]
+                guard let binding = facts.binding else { return [] }
+                var observations = npm?.currentFacts(binding: binding, expectedRoot: RuntimeFileLayout.default.root,
+                    requirements: action.requirements) ?? []
+                if let upstream, upstream.0.known {
+                    observations.append(.init(requirement: .init(kind: .capability, name: "openclaw.policy", versionConstraint: nil),
+                        binding: binding, status: upstream.0.rawUpstreamResult?.eligible == true ? .available : .unsupported,
+                        resolvedVersion: "847611dc/policy", resolvedPath: nil,
+                        evidence: .init(kind: .observed, producer: "OriginalOpenClawPolicy/NodeJob",
+                            producerVersion: "847611dc", sourceID: binding.engineID.rawValue,
+                            sourceVersion: binding.engineVersion, sourceFingerprint: binding.engineFingerprint,
+                            observedAt: upstream.2, artifactReference: nil)))
+                }
+                return observations
             })
     }
 
@@ -161,6 +175,35 @@ final class SkillRuntimeService {
             analyses[analysisKey(path: manifest, bytes: bytes)] = facts
         }
         try await inspectPolicy(skillID: skillID, catalog: catalog, store: store)
+        try await inspectNpmPackages(skillID: skillID, path: path, bytes: bytes, syntax: report,
+            catalog: catalog, store: store)
+    }
+
+    /// The original AST helper already runs Node for these explicit analyses.
+    /// Installed-package facts do not erase independent inferred module facts.
+    private func inspectNpmPackages(skillID: HanlinSkillID, path: String, bytes: Data,
+                                    syntax: SkillSyntaxReport, catalog: HanlinSkillCatalog,
+                                    store: SkillStore) async throws {
+        guard let engine = SkillRuntimeRequirements.suggestedEngine(path: path),
+              engine == .node || engine == .typeScript,
+              let document = catalog.markdownDocument(for: skillID) else { return }
+        let source = try await sourceFingerprint(skillID: skillID, catalog: catalog, store: store)
+        let action = try SkillRuntimeRequirements.action(skillID: skillID.rawValue, document: document,
+            path: path, bytes: bytes, engine: engine, arguments: [], environmentID: "skill/" + skillID.rawValue,
+            syntax: syntax, packageFingerprint: source)
+        let requirements = action.requirements.filter { $0.key.kind == .npmPackage }
+        guard !requirements.isEmpty else { return }
+        let signature = await policyEnvironmentSignature(store: store)
+        let observation = try await AppRuntimeCore.shared.nodePackages.inspectRequirements(requirements.map {
+            .init(name: $0.key.name, versionConstraint: $0.key.versionConstraint)
+        })
+        try Task.checkCancellation()
+        guard catalog.markdownDocument(for: skillID)?.originalSource == document.originalSource,
+              source == (try await sourceFingerprint(skillID: skillID, catalog: catalog, store: store)),
+              signature == (await policyEnvironmentSignature(store: store)) else {
+            throw RuntimeCoreError.invalidRequest("Skill source or environment changed during package observation")
+        }
+        npmObservations[.init(skillID: skillID, path: path)] = (observation, source, signature)
     }
 
     private func inspectPolicy(skillID: HanlinSkillID, catalog: HanlinSkillCatalog, store: SkillStore) async throws {

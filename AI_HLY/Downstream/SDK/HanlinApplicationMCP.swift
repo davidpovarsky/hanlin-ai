@@ -1,4 +1,5 @@
 import Foundation
+import MCP
 
 /// Public access to the same MCP provider, registry, Keychain writer, installer
 /// and lifecycle used by the original Hanlin settings and conversation UI.
@@ -96,6 +97,47 @@ public final class HanlinApplicationMCP {
     public func tools(for serverID: UUID) async throws -> [MCPToolDescriptor] {
         try await load()
         return try await provider.toolsReporting(for: server(serverID))
+    }
+
+
+    /// Explicitly starts the selected original server when necessary and returns
+    /// its initialize declaration. Advertised subscriptions/live updates are not
+    /// additional client APIs; only the operations below are exposed here.
+    public func capabilities(for serverID: UUID) async throws -> MCP.Server.Capabilities {
+        try await load()
+        return try await provider.capabilitiesReporting(for: server(serverID))
+    }
+
+    /// One original protocol page. Pass nextCursor unchanged for the next page.
+    /// This preserves resource/result metadata and never reads listed resources.
+    public func resources(for serverID: UUID, cursor: String? = nil) async throws -> MCP.ListResources.Result {
+        try await load()
+        return try await provider.resourcesReporting(for: server(serverID), cursor: cursor)
+    }
+
+    /// Templates remain opaque URI templates; Hanlin does not expand/follow them.
+    public func resourceTemplates(for serverID: UUID, cursor: String? = nil) async throws -> MCP.ListResourceTemplates.Result {
+        try await load()
+        return try await provider.resourceTemplatesReporting(for: server(serverID), cursor: cursor)
+    }
+
+    /// Returns the original text/blob content and metadata as data. It does not
+    /// follow returned URIs, execute content, or insert it into a conversation.
+    public func readResource(_ uri: String, from serverID: UUID) async throws -> MCP.ReadResource.Result {
+        try await load()
+        return try await provider.readResourceReporting(uri, from: server(serverID))
+    }
+
+    public func prompts(for serverID: UUID, cursor: String? = nil) async throws -> MCP.ListPrompts.Result {
+        try await load()
+        return try await provider.promptsReporting(for: server(serverID), cursor: cursor)
+    }
+
+    /// Retrieves the server's prompt without activating it or dispatching tools.
+    /// The caller chooses whether and where to use the returned original messages.
+    public func prompt(_ name: String, arguments: [String: String]? = nil, from serverID: UUID) async throws -> MCP.GetPrompt.Result {
+        try await load()
+        return try await provider.promptReporting(name, arguments: arguments, from: server(serverID))
     }
 
     /// Edit the current installed row. Package identity and environment secrets

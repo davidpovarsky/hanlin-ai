@@ -226,17 +226,45 @@ public enum HanlinCompactAgentError: LocalizedError, Sendable {
 
 // MARK: - Compact Streaming Agent Client (Facade over HanlinChatEngine)
 
+/// One invocation of the original compact chat engine. The events have one
+/// consumer; use a separate invocation for a separate conversation turn.
+public struct HanlinCompactAgentRun: Sendable {
+    public let id: UUID
+    public let events: AsyncThrowingStream<HanlinChatStreamEvent, Error>
+    private let producer: Task<Void, Never>
+
+    init(id: UUID, events: AsyncThrowingStream<HanlinChatStreamEvent, Error>,
+         producer: Task<Void, Never>) {
+        self.id = id
+        self.events = events
+        self.producer = producer
+    }
+
+    /// Cancels only this invocation, including the original stream's transport.
+    public func cancel() {
+        producer.cancel()
+    }
+
+    /// Cancels and joins this facade's producer. Native transport cancellation
+    /// remains owned by the original engine; this does not assert an OS deadline.
+    public func cancelAndWait() async {
+        producer.cancel()
+        await producer.value
+    }
+}
+
 public actor HanlinCompactAgentClient {
     private let suppliedConfiguration: HanlinCompactAgentConfiguration?
     private let configurationLoader: (@Sendable () throws -> HanlinCompactAgentConfiguration?)?
     private let credentialResolver: (@Sendable (String) throws -> String)?
-    private let engine = HanlinChatEngine()
+    private let engine: HanlinChatEngine
 
     public init(configuration: HanlinCompactAgentConfiguration? = nil,
                 credentialResolver: (@Sendable (String) throws -> String)? = nil) {
         self.suppliedConfiguration = configuration
         self.configurationLoader = nil
         self.credentialResolver = credentialResolver
+        self.engine = HanlinChatEngine()
     }
 
     /// Read host-owned configuration on every request, retaining the original
@@ -246,13 +274,29 @@ public actor HanlinCompactAgentClient {
         self.suppliedConfiguration = nil
         self.configurationLoader = configurationLoader
         self.credentialResolver = credentialResolver
+        self.engine = HanlinChatEngine()
     }
 
-    public func stream(
+    /// Tests supply the original production engine with its normal URLSession
+    /// configuration. No replacement parser, dispatcher or credential store.
+    init(configurationLoader: @escaping @Sendable () throws -> HanlinCompactAgentConfiguration?,
+         credentialResolver: (@Sendable (String) throws -> String)? = nil,
+         engine: HanlinChatEngine) {
+        self.suppliedConfiguration = nil
+        self.configurationLoader = configurationLoader
+        self.credentialResolver = credentialResolver
+        self.engine = engine
+    }
+
+    /// Starts an independently cancellable producer and forwards the original
+    /// structured events unchanged. This compact route still has no tool Host.
+    public func start(
         messages: [HanlinCompactChatMessage],
         systemContext: String? = nil,
-        cacheScope: HanlinPromptCacheScope? = nil
-    ) throws -> AsyncThrowingStream<String, Error> {
+        cacheScope: HanlinPromptCacheScope? = nil,
+        runID: UUID = UUID()
+    ) throws -> HanlinCompactAgentRun {
+        if Task.isCancelled { throw HanlinCompactAgentError.cancelled }
         let activeConfig: HanlinCompactAgentConfiguration
         if let config = suppliedConfiguration {
             activeConfig = config
@@ -265,50 +309,78 @@ public actor HanlinCompactAgentClient {
             throw HanlinCompactAgentError.notConfigured
         }
 
-        // Re-read the shared configuration and resolve at each request. Do not
-        // retain a plaintext Keychain result across replacement or removal.
+        // Resolve once for this turn, then release with the producer. Never
+        // retain plaintext credentials across replacement or configuration reload.
         let chatConfig = try activeConfig.resolvedChatModelConfiguration(using: credentialResolver)
-        let (textStream, continuation) = AsyncThrowingStream<String, Error>.makeStream()
-
-        let task = Task.detached(priority: .userInitiated) { [engine] in
+        if Task.isCancelled { throw HanlinCompactAgentError.cancelled }
+        let (events, continuation) = AsyncThrowingStream<HanlinChatStreamEvent, Error>.makeStream()
+        let producer = Task.detached(priority: .userInitiated) { [engine] in
             do {
-                let stream = try await engine.stream(
+                try Task.checkCancellation()
+                let source = try await engine.stream(
                     messages: messages,
                     configuration: chatConfig,
                     systemContext: systemContext,
                     tools: nil,
                     cacheScope: cacheScope
                 )
-                for try await event in stream {
+                for try await event in source {
+                    try Task.checkCancellation()
+                    continuation.yield(event)
+                }
+                try Task.checkCancellation()
+                continuation.finish()
+            } catch {
+                continuation.finish(throwing: Self.normalizedError(error, cancelled: Task.isCancelled))
+            }
+        }
+        continuation.onTermination = { @Sendable _ in producer.cancel() }
+        return .init(id: runID, events: events, producer: producer)
+    }
+
+    /// Source-compatible text projection of one original structured invocation.
+    public func stream(
+        messages: [HanlinCompactChatMessage],
+        systemContext: String? = nil,
+        cacheScope: HanlinPromptCacheScope? = nil
+    ) throws -> AsyncThrowingStream<String, Error> {
+        let run = try start(messages: messages, systemContext: systemContext, cacheScope: cacheScope)
+        let (text, continuation) = AsyncThrowingStream<String, Error>.makeStream()
+        let projection = Task.detached(priority: .userInitiated) {
+            do {
+                for try await event in run.events {
+                    try Task.checkCancellation()
                     if let content = event.content, !content.isEmpty {
                         continuation.yield(content)
                     }
                 }
+                try Task.checkCancellation()
                 continuation.finish()
-            } catch is CancellationError {
-                continuation.finish(throwing: HanlinCompactAgentError.cancelled)
-            } catch let err as HanlinChatError {
-                switch err {
-                case .notConfigured:
-                    continuation.finish(throwing: HanlinCompactAgentError.notConfigured)
-                case .cancelled:
-                    continuation.finish(throwing: HanlinCompactAgentError.cancelled)
-                case let .serverError(code, msg):
-                    continuation.finish(throwing: HanlinCompactAgentError.serverError(statusCode: code, message: msg))
-                case let .networkFailure(msg):
-                    continuation.finish(throwing: HanlinCompactAgentError.networkFailure(msg))
-                default:
-                    continuation.finish(throwing: err)
-                }
             } catch {
-                continuation.finish(throwing: error)
+                continuation.finish(throwing: Self.normalizedError(error, cancelled: Task.isCancelled))
             }
         }
-
         continuation.onTermination = { @Sendable _ in
-            task.cancel()
+            run.cancel()
+            projection.cancel()
         }
+        return text
+    }
 
-        return textStream
+    private nonisolated static func normalizedError(_ error: any Error, cancelled: Bool) -> any Error {
+        if cancelled || error is CancellationError || (error as? URLError)?.code == .cancelled {
+            return HanlinCompactAgentError.cancelled
+        }
+        if let error = error as? HanlinChatError {
+            switch error {
+            case .notConfigured: return HanlinCompactAgentError.notConfigured
+            case .cancelled: return HanlinCompactAgentError.cancelled
+            case .serverError(let status, let message):
+                return HanlinCompactAgentError.serverError(statusCode: status, message: message)
+            case .networkFailure(let message): return HanlinCompactAgentError.networkFailure(message)
+            default: return error
+            }
+        }
+        return error
     }
 }

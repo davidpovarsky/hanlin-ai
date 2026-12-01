@@ -39,11 +39,11 @@ public struct HanlinAgentArtifactDescriptor: Codable, Hashable, Sendable, Identi
         public enum Kind: String, Codable, Sendable { case toolResult, hostFile }
         public let kind: Kind
         public let resultReference: String?
-        public let file: NativeUIFileReference?
+        public let file: HanlinAgentActivityCore.NativeUIFileReference?
         public static func toolResult(_ reference: String) -> Self {
             .init(kind: .toolResult, resultReference: reference, file: nil)
         }
-        public static func hostFile(_ file: NativeUIFileReference) -> Self {
+        public static func hostFile(_ file: HanlinAgentActivityCore.NativeUIFileReference) -> Self {
             .init(kind: .hostFile, resultReference: nil, file: file)
         }
     }

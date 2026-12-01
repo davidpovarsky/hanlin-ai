@@ -18,6 +18,9 @@ public struct HanlinAppleVisionService: Sendable {
                         comparisonInput: HanlinAppleVisionInput? = nil) async throws -> HanlinVisionOperationResult {
         try Task.checkCancellation()
         try request.validate(externalImageProvided: input != nil, externalComparisonProvided: comparisonInput != nil)
+        if request.operation == .recognizeDocument || request.operation == .documentCapabilities {
+            return try await executeDocument(request, input: input)
+        }
         let cancellation = HanlinAppleVisionCancellation()
         return try await withTaskCancellationHandler {
             try await withCheckedThrowingContinuation { continuation in
@@ -261,8 +264,8 @@ public struct HanlinAppleVisionService: Sendable {
                 try first.computeDistance(&distance, to: second)
                 result.distance = Double(distance)
             }
-        case .supportedLanguages, .supportedSymbologies:
-            preconditionFailure("Metadata operations return before image preparation")
+        case .supportedLanguages, .supportedSymbologies, .recognizeDocument, .documentCapabilities:
+            preconditionFailure("Metadata and document operations return before this Vision request path")
         }
         try cancellation.check()
         let filtered = result.observations.filter { $0.confidence >= (options.minimumConfidence ?? 0) }
@@ -425,13 +428,15 @@ public struct HanlinAppleVisionService: Sendable {
         return resolved
     }
 
-    private struct Prepared {
+    struct Prepared {
         let handler: VNImageRequestHandler
         let info: HanlinAppleVisionImageInfo
         let resource: HanlinAppleResourceSnapshot
+        let orientation: CGImagePropertyOrientation
+        let downsampledImage: CGImage?
     }
 
-    private static func prepare(input: HanlinAppleVisionInput?, base64: String?, orientation: Int?,
+    static func prepare(input: HanlinAppleVisionInput?, base64: String?, orientation: Int?,
                                 maximumDimension: Int?, cancellation: HanlinAppleVisionCancellation) throws -> Prepared {
         try cancellation.check()
         let originalInput: HanlinAppleResourceInput
@@ -465,6 +470,7 @@ public struct HanlinAppleVisionService: Sendable {
         }
         let handler: VNImageRequestHandler
         var processedWidth = width; var processedHeight = height
+        var downsampledImage: CGImage?
         if let maximumDimension {
             let options: [CFString: Any] = [
                 kCGImageSourceCreateThumbnailFromImageAlways: true,
@@ -476,6 +482,7 @@ public struct HanlinAppleVisionService: Sendable {
                 throw HanlinAppleDeviceServiceError.invalidRequest("vision_image_downsampling_failed")
             }
             processedWidth = image.width; processedHeight = image.height
+            downsampledImage = image
             handler = VNImageRequestHandler(cgImage: image, orientation: orientation, options: [:])
         } else {
             switch resource.input {
@@ -489,7 +496,8 @@ public struct HanlinAppleVisionService: Sendable {
             pixelWidth: rotated ? processedHeight : processedWidth,
             pixelHeight: rotated ? processedWidth : processedHeight,
             orientation: orientationNumber, originalPixelWidth: width, originalPixelHeight: height,
-            wasDownsampled: processedWidth < width || processedHeight < height), resource: resource)
+            wasDownsampled: processedWidth < width || processedHeight < height), resource: resource,
+            orientation: orientation, downsampledImage: downsampledImage)
     }
 
     static func rect(_ value: CGRect) -> HanlinAppleVisionRect {

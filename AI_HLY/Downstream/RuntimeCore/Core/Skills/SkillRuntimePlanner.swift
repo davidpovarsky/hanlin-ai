@@ -118,9 +118,18 @@ enum SkillRuntimePlanner {
             case .missing:
                 missing.append(requirement)
                 issue(.missingDependency, requirement)
-                if let manager = manager(for: requirement.key.kind, engine: engineID) {
-                    remediation.append(.init(manager: manager, engineID: engineID,
+                if requirement.key.kind == .engine {
+                    remediation.append(.init(manager: .runtimeManager, engineID: engineID,
                                              requirementID: requirement.id, target: requirement.key.name))
+                } else if requirement.key.kind == .npmPackage,
+                          engineID == .node || engineID == .typeScript,
+                          let target = fact.installationTarget,
+                          target.manager == .nodePackages,
+                          target.name == requirement.key.name,
+                          target.versionConstraint == requirement.key.versionConstraint {
+                    remediation.append(.init(manager: target.manager, engineID: engineID,
+                                             requirementID: requirement.id, target: target.name,
+                                             versionConstraint: target.versionConstraint))
                 }
             case .unsupported:
                 hasUnsupported = true
@@ -160,11 +169,4 @@ enum SkillRuntimePlanner {
         }
     }
 
-    private static func manager(for kind: C.RequirementKind, engine: C.EngineID) -> C.RemediationHandle.Manager? {
-        if kind == .engine { return .runtimeManager }
-        guard kind == .module else { return nil }
-        if engine == .node || engine == .typeScript { return .nodePackages }
-        if engine == .python { return .pythonPackages }
-        return nil
-    }
 }

@@ -38,6 +38,7 @@ public struct HanlinHostCapabilityMetadata: Sendable {
         .init(id: "calendar", displayName: "Calendar", risk: .sensitiveRead, requiresSystemAuthorization: true, systemAuthorizationDescription: "Access your calendar events"),
         .init(id: "reminders", displayName: "Reminders", risk: .write, requiresSystemAuthorization: true, systemAuthorizationDescription: "Access your reminders"),
         .init(id: "health", displayName: "Health Data", risk: .sensitiveRead, requiresSystemAuthorization: true, systemAuthorizationDescription: "Access your health data"),
+        .init(id: "motion", displayName: "Motion and Fitness", risk: .sensitiveRead, requiresSystemAuthorization: true, systemAuthorizationDescription: "Read device motion and pedestrian activity"),
         .init(id: "notifications", displayName: "Notifications", risk: .passive, requiresSystemAuthorization: true, systemAuthorizationDescription: "Send notifications"),
         .init(id: "photos", displayName: "Photos Library", risk: .sensitiveRead, requiresSystemAuthorization: true, systemAuthorizationDescription: "Access your photos"),
         .init(id: "camera", displayName: "Camera", risk: .sensitiveRead, requiresSystemAuthorization: true, systemAuthorizationDescription: "Access the camera"),

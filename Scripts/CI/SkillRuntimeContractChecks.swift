@@ -127,8 +127,66 @@ enum SkillRuntimeContractChecks {
                   plan(action(), facts(evidence: evidence(.inferred))).readiness == .partial)
         let missing = plan(action(), facts(module: .missing))
         try check("missing module is not executable", missing.readiness == .needsInstall && !missing.isExecutable)
-        try check("missing Node module refers to existing manager",
-                  missing.remediation.count == 1 && missing.remediation[0].manager == .nodePackages)
+        try check("missing import name never invents a package target", missing.remediation.isEmpty)
+        let npmRequirement = requirement("npm", .npmPackage, "example")
+        let npmRequirements = [requirements[0], npmRequirement]
+        func npmPlan(_ fact: C.CapabilityFact, alsoModule: Bool = false) -> C.ExecutionPlan {
+            plan(action(requirements: npmRequirements + (alsoModule ? [requirements[1]] : [])),
+                 .init(engineID: .node, binding: binding(), facts: [facts().facts[0], fact]))
+        }
+        func npmFact(status: C.FactStatus = .missing, target: C.InstallationTarget? = nil,
+                     evidence: C.SourceEvidence = Self.evidence()) -> C.CapabilityFact {
+            .init(requirement: npmRequirement.key, binding: binding(), status: status,
+                  resolvedVersion: status == .available ? "1.0.0" : nil, resolvedPath: nil,
+                  evidence: evidence, installationTarget: target)
+        }
+        let npmTarget = C.InstallationTarget(manager: .nodePackages, name: "example", versionConstraint: nil)
+        let observedNpm = npmPlan(npmFact(target: npmTarget))
+        try check("observed npm installation target retains original manager and exact name",
+                  observedNpm.readiness == .needsInstall && observedNpm.remediation.count == 1
+                    && observedNpm.remediation[0].manager == .nodePackages
+                    && observedNpm.remediation[0].target == "example"
+                    && observedNpm.remediation[0].versionConstraint == nil)
+        try check("missing package without observed installer target has no invented action",
+                  npmPlan(npmFact()).remediation.isEmpty)
+        try check("package target cannot select the wrong ecosystem",
+                  npmPlan(npmFact(target: .init(manager: .pythonPackages, name: "example", versionConstraint: nil))).remediation.isEmpty)
+        try check("package target must match the exact requirement name",
+                  npmPlan(npmFact(target: .init(manager: .nodePackages, name: "different", versionConstraint: nil))).remediation.isEmpty)
+        try check("package target cannot invent a version constraint",
+                  npmPlan(npmFact(target: .init(manager: .nodePackages, name: "example", versionConstraint: "^2"))).remediation.isEmpty)
+        try check("unknown package observation never emits installation",
+                  npmPlan(npmFact(status: .unknown, target: npmTarget)).remediation.isEmpty)
+        try check("stale package observation never emits installation",
+                  npmPlan(npmFact(target: npmTarget, evidence: evidence(date: Date(timeIntervalSince1970: 1_800)))).remediation.isEmpty)
+        try check("declared package suggestion is not an observed install target",
+                  npmPlan(npmFact(target: npmTarget, evidence: evidence(.declared))).remediation.isEmpty)
+        let installedWithUnknownImport = npmPlan(npmFact(status: .available), alsoModule: true)
+        try check("installed package metadata does not prove its independent module import",
+                  installedWithUnknownImport.readiness == .partial && !installedWithUnknownImport.isExecutable)
+        let pythonBinding = C.EngineBinding(engineID: .python, engineVersion: "3.14",
+            engineFingerprint: engineHash, environmentID: "group", environmentFingerprint: environmentHash)
+        let pythonRequirements = [requirement("engine", .engine, C.EngineID.python.rawValue),
+                                  requirement("module", .module, "PIL")]
+        let pythonEvidence = C.SourceEvidence(kind: .observed, producer: "original-python-adapter", producerVersion: "1",
+            sourceID: C.EngineID.python.rawValue, sourceVersion: "3.14", sourceFingerprint: engineHash,
+            observedAt: now, artifactReference: nil)
+        let pythonFacts = pythonRequirements.map {
+            C.CapabilityFact(requirement: $0.key, binding: pythonBinding,
+                status: $0.key.kind == .engine ? .available : .missing,
+                resolvedVersion: nil, resolvedPath: nil, evidence: pythonEvidence)
+        }
+        let missingPython = plan(action(engine: .python, requirements: pythonRequirements),
+            .init(engineID: .python, binding: pythonBinding, facts: pythonFacts))
+        try check("a Python import name never becomes a pip distribution",
+                  missingPython.readiness == .needsInstall && missingPython.remediation.isEmpty)
+        let legacyFact = try JSONDecoder().decode(C.CapabilityFact.self, from: JSONEncoder().encode(facts().facts[1]))
+        let legacyHandle = try JSONDecoder().decode(C.RemediationHandle.self, from: Data(
+            #"{"manager":"nodePackages","engineID":"hanlin.node","requirementID":"npm","target":"example"}"#.utf8))
+        try check("legacy facts and remediation decode without the additive fields",
+                  legacyFact.installationTarget == nil && legacyHandle.versionConstraint == nil)
+        let targetRoundtrip = try JSONDecoder().decode(C.CapabilityFact.self, from: JSONEncoder().encode(npmFact(target: npmTarget)))
+        try check("observed typed installation target survives wire roundtrip", targetRoundtrip.installationTarget == npmTarget)
         try check("unsupported dependency remains unsupported",
                   plan(action(), facts(module: .unsupported)).readiness == .unsupported)
         try check("ambiguous facts cannot establish readiness",

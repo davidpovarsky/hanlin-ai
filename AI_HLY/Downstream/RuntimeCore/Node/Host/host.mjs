@@ -196,6 +196,11 @@ const server = http.createServer(async (request, response) => {
       const {listGlobalPackages} = await import('./global-package-manager.mjs');
       return json(response, 200, { packages: await listGlobalPackages({ root }) });
     }
+    if (request.method === 'POST' && url.pathname === '/v1/packages/node/inspect') {
+      const body = await readJSON(request);
+      const {inspectGlobalPackageRequirements} = await import('./global-package-manager.mjs');
+      return json(response, 200, await inspectGlobalPackageRequirements({ root, requirements: body.requirements }));
+    }
     if (request.method === 'POST' && url.pathname === '/v1/packages/node/preview') {
       const body = await readJSON(request);
       const {previewGlobalPackage} = await import('./global-package-manager.mjs');

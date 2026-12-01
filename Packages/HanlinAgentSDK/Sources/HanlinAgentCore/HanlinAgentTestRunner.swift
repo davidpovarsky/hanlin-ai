@@ -23,18 +23,29 @@ public struct HanlinAgentTestPreparedSession: Sendable {
     public let configurationID: String
     public let evidence: HanlinAgentTestExecutionEvidence
     public let fixtureMessages: [HanlinAISDKMessage]
+    /// Original Host row correlation, when the application owns a presentation row.
+    public let presentationReference: String?
+    public let receiveEvent: @MainActor @Sendable (HanlinAgentEvent) throws -> Void
     /// Optional original artifact-registry inspection, after the original writer drains.
     /// A revoked scope must remain revoked. This callback does not acquire new authority.
     public let inspectArtifacts: @MainActor @Sendable (UUID) async throws -> [HanlinAgentTestArtifactObservation]
+    /// Release the admitted original owner only after its writer and receipt inspection drain.
+    /// Never called for a mismatched or otherwise unadmitted Session.
+    public let finish: @MainActor @Sendable () async -> Void
 
     public init(session: HanlinAgentSession, store: any HanlinConversationStore,
                 configuredModel: HanlinModelReference, configurationID: String,
                 evidence: HanlinAgentTestExecutionEvidence,
                 fixtureMessages: [HanlinAISDKMessage] = [],
+                presentationReference: String? = nil,
+                receiveEvent: @escaping @MainActor @Sendable (HanlinAgentEvent) throws -> Void = { _ in },
+                finish: @escaping @MainActor @Sendable () async -> Void = {},
                 inspectArtifacts: @escaping @MainActor @Sendable (UUID) async throws -> [HanlinAgentTestArtifactObservation] = { _ in [] }) {
         self.session = session; self.store = store; self.configuredModel = configuredModel
         self.configurationID = configurationID; self.evidence = evidence
         self.fixtureMessages = fixtureMessages; self.inspectArtifacts = inspectArtifacts
+        self.presentationReference = presentationReference; self.receiveEvent = receiveEvent
+        self.finish = finish
     }
 }
 
@@ -130,6 +141,93 @@ public final class HanlinAgentTestRunner {
         }
     }
 
+    /// Uses fresh original conversations allocated by an application. Unlike the fixed-
+    /// namespace factory above, identity and namespace are verified after host preparation.
+    public func run(suite: HanlinAgentTestSuite, variants: [HanlinAgentTestVariant],
+                    hostPreparation: HanlinAgentTestHostPreparation, repetitions: Int = 1,
+                    localeIdentifier: String = "en") async throws -> HanlinAgentTestReport {
+        guard !isRunning else { throw HanlinAgentTestingError.duplicateRun }
+        try suite.validate()
+        guard repetitions > 0, !variants.isEmpty,
+              Set(variants.map(\.id)).count == variants.count,
+              variants.allSatisfy({ !$0.id.isEmpty && !$0.configurationID.isEmpty }) else {
+            throw HanlinAgentTestingError.invalidDefinition
+        }
+        for variant in variants { try variant.profile.validate() }
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys]
+        let fingerprints = try Dictionary(uniqueKeysWithValues: suite.cases.map {
+            ($0.id, Self.digest(try encoder.encode($0)))
+        })
+        isRunning = true; cancellationRequested = false; haltCode = nil
+        defer { isRunning = false; activeSession = nil; preparation = nil; activeBatchID = nil }
+        var report = HanlinAgentTestReport(id: UUID(), suiteID: suite.id,
+            suiteRevision: suite.revision, startedAt: .now, completedAt: nil, observations: [])
+        let batchID = report.id
+        activeBatchID = batchID
+        var requests: [HanlinAgentTestHostPreparationRequest] = []
+        for variant in variants {
+            for testCase in suite.cases {
+                for iteration in 1...repetitions {
+                    requests.append(.init(batchID: batchID, observationID: UUID(), testCase: testCase,
+                        variant: variant, iteration: iteration, localeIdentifier: localeIdentifier))
+                }
+            }
+        }
+        var usedConversationIDs = Set<UUID>()
+        var unprepared: [HanlinAgentTestUnpreparedObservation] = []
+        return await withTaskCancellationHandler {
+            for row in requests {
+                var pending = HanlinAgentTestUnpreparedObservation(request: row,
+                    fingerprint: fingerprints[row.testCase.id]!)
+                if haltCode != nil || cancellationRequested || Task.isCancelled {
+                    pending.failureCode = haltCode ?? HanlinHostError.cancelled.rawValue
+                    unprepared.append(pending)
+                    continue
+                }
+                pending.startedAt = .now
+                let clock = ContinuousClock()
+                let started = clock.now
+                do {
+                    let task = Task { @MainActor in try await hostPreparation.prepare(row) }
+                    preparation = task
+                    let prepared = try await task.value
+                    preparation = nil
+                    let identity = prepared.session.identity
+                    guard identity.context.namespace == (try hostPreparation.namespaceForConversation(identity.conversationID)),
+                          usedConversationIDs.insert(identity.conversationID).inserted else {
+                        throw HanlinAgentTestingError.sessionMismatch
+                    }
+                    let request = HanlinAgentTestRunRequest(batchID: row.batchID,
+                        observationID: row.observationID, testCase: row.testCase, variant: row.variant,
+                        iteration: row.iteration, session: identity)
+                    try await validatePrepared(prepared, for: request)
+                    var observation = HanlinAgentTestObservation(id: row.observationID,
+                        testCase: row.testCase, fingerprint: pending.caseFingerprint, variant: row.variant,
+                        iteration: row.iteration, session: identity)
+                    observation.startedAt = pending.startedAt
+                    onProgress?(.started(request))
+                    let completed = await executePrepared(prepared, request: request,
+                        observation: observation, started: started)
+                    report.observations.append(completed)
+                    onProgress?(.completed(completed))
+                } catch {
+                    preparation = nil
+                    pending.status = cancellationRequested || Task.isCancelled || error is CancellationError ||
+                        (error as? HanlinHostError) == .cancelled ? .cancelled : .blocked
+                    pending.failureCode = Self.safeCode(error, fallback: .preparationFailed)
+                    pending.elapsedSeconds = Self.seconds(started.duration(to: clock.now))
+                    unprepared.append(pending)
+                }
+            }
+            report.unpreparedObservations = unprepared.isEmpty ? nil : unprepared
+            report.completedAt = .now
+            return report
+        } onCancel: {
+            Task { @MainActor in await self.cancel(batchID: batchID) }
+        }
+    }
+
     /// Compare the same test definition/configuration/environment across profile versions.
     /// Different fixture definitions or evidence scopes stay explicitly incomparable.
     public static func compare(_ before: HanlinAgentTestObservation,
@@ -165,29 +263,13 @@ public final class HanlinAgentTestRunner {
         result.startedAt = .now
         let clock = ContinuousClock()
         let start = clock.now
-        let state = ObservationState(identity: request.session)
         let prepared: HanlinAgentTestPreparedSession
         do {
             let task = Task { @MainActor in try await factory(request) }
             preparation = task
             prepared = try await task.value
             preparation = nil
-            // A mistaken factory must not invalidate or mutate somebody else's Session.
-            guard prepared.session.identity == request.session,
-                  !prepared.session.isRunning, !prepared.session.isInvalidated else {
-                throw HanlinAgentTestingError.sessionMismatch
-            }
-            guard prepared.configuredModel == request.variant.profile.model,
-                  prepared.configurationID == request.variant.configurationID,
-                  !prepared.evidence.sourceRevision.isEmpty,
-                  !prepared.evidence.environmentDescription.isEmpty,
-                  prepared.evidence.kind == .fixture || !prepared.evidence.evidenceReferences.isEmpty else {
-                throw HanlinAgentTestingError.mismatchedEvidence
-            }
-            guard try await prepared.store.load(request.session.conversationID,
-                                                namespace: request.session.context.namespace) == nil else {
-                throw HanlinAgentTestingError.existingConversation
-            }
+            try await validatePrepared(prepared, for: request)
         } catch {
             preparation = nil
             result.status = cancellationRequested || Task.isCancelled || error is CancellationError ||
@@ -196,6 +278,42 @@ public final class HanlinAgentTestRunner {
             result.elapsedSeconds = Self.seconds(start.duration(to: clock.now))
             return result
         }
+        return await executePrepared(prepared, request: request, observation: result, started: start)
+    }
+
+    private func validatePrepared(_ prepared: HanlinAgentTestPreparedSession,
+                                  for request: HanlinAgentTestRunRequest) async throws {
+        // A mistaken factory must not invalidate, finalize or mutate somebody else's Session.
+        guard prepared.session.identity == request.session,
+              !prepared.session.isRunning, !prepared.session.isInvalidated else {
+            throw HanlinAgentTestingError.sessionMismatch
+        }
+        guard prepared.configuredModel == request.variant.profile.model,
+              prepared.configurationID == request.variant.configurationID,
+              !prepared.evidence.sourceRevision.isEmpty,
+              !prepared.evidence.environmentDescription.isEmpty,
+              prepared.evidence.kind == .fixture || !prepared.evidence.evidenceReferences.isEmpty else {
+            throw HanlinAgentTestingError.mismatchedEvidence
+        }
+        // A cancellation after the factory returns cannot strand its fresh owned Session
+        // merely by cancelling this read. Rejoin the same store, then drain without starting.
+        let read = Task { @MainActor in
+            try await prepared.store.load(request.session.conversationID,
+                namespace: request.session.context.namespace)
+        }
+        guard try await read.value == nil else { throw HanlinAgentTestingError.existingConversation }
+        guard !prepared.session.isRunning, !prepared.session.isInvalidated else {
+            throw HanlinAgentTestingError.sessionMismatch
+        }
+    }
+
+    private func executePrepared(_ prepared: HanlinAgentTestPreparedSession,
+                                 request: HanlinAgentTestRunRequest,
+                                 observation: HanlinAgentTestObservation,
+                                 started start: ContinuousClock.Instant) async -> HanlinAgentTestObservation {
+        var result = observation
+        let clock = ContinuousClock()
+        let state = ObservationState(identity: request.session)
         result.evidence = prepared.evidence
         activeSession = prepared.session
         let session = prepared.session
@@ -221,11 +339,13 @@ public final class HanlinAgentTestRunner {
                 messages: prepared.fixtureMessages + [.init(role: .user, text: request.testCase.prompt)],
                 systemPrompt: request.variant.profile.instructions,
                 modelReference: request.variant.profile.model,
+                presentationReference: prepared.presentationReference,
                 agentProfile: request.variant.profile)
             for try await event in stream {
                 guard !cancellationRequested else { throw HanlinHostError.cancelled }
                 try Task.checkCancellation()
                 try state.receive(event)
+                try prepared.receiveEvent(event)
             }
         } catch { executionError = error }
         // Join the same producer/effect/CAS tasks, even when the caller's Task is cancelled.
@@ -289,17 +409,27 @@ public final class HanlinAgentTestRunner {
                 } catch { executionError = HanlinAgentTestingError.artifactInspectionFailed }
             }
         }
+        // This callback only belongs to the admitted Session and runs even after caller
+        // cancellation. It cannot authorize a new run or substitute a different store.
+        let cleanup = Task { @MainActor in await prepared.finish() }
+        await cleanup.value
         result.elapsedSeconds = Self.seconds(start.duration(to: clock.now))
         if let drainError {
             result.status = .failed
             result.failureCode = Self.safeCode(drainError, fallback: .receiptUnavailable)
             haltCode = result.failureCode // Do not admit more effects with an unresolved original writer.
-        } else if cancellationRequested || Task.isCancelled || state.cancelled {
+        } else if cancellationRequested || Task.isCancelled {
             result.status = .cancelled
             result.failureCode = HanlinHostError.cancelled.rawValue
         } else if let executionError {
-            result.status = .failed
-            result.failureCode = Self.safeCode(executionError, fallback: .executionFailed)
+            // Draining the owned Session can report cancellation after an observer
+            // failed. Preserve that original failure; cleanup is not its cause.
+            let code = Self.safeCode(executionError, fallback: .executionFailed)
+            result.status = code == HanlinHostError.cancelled.rawValue ? .cancelled : .failed
+            result.failureCode = code
+        } else if state.cancelled {
+            result.status = .cancelled
+            result.failureCode = HanlinHostError.cancelled.rawValue
         } else if state.invalidArtifact {
             result.status = .failed
             result.failureCode = HanlinAgentTestingError.invalidArtifact.rawValue
@@ -370,6 +500,9 @@ public final class HanlinAgentTestRunner {
         if let error = error as? HanlinAgentTestingError { return error.rawValue }
         if let error = error as? HanlinHostError { return error.rawValue }
         if error is CancellationError { return HanlinHostError.cancelled.rawValue }
+        if let error = error as? HanlinChatError, case .cancelled = error {
+            return HanlinHostError.cancelled.rawValue
+        }
         return fallback.rawValue
     }
 

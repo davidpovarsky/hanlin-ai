@@ -1,5 +1,6 @@
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import Arborist from '@npmcli/arborist';
 import pacote from 'pacote';
 import semver from 'semver';
@@ -112,8 +113,116 @@ export async function uninstallGlobalPackage({root,name}) {
   return {removed:name};
 }
 
+
+// The same bare-name grammar used by the original installer. A module subpath,
+// a version expression, a URL, or an import name in another ecosystem is not an
+// observed installation target.
+function validPackageName(name) {
+  return typeof name === 'string' && /^(@[a-z0-9._-]+\/)?[a-z0-9][a-z0-9._-]*$/i.test(name);
+}
+
+async function packageWitness(target) {
+  try {
+    const entry = await fs.lstat(target);
+    if (entry.isDirectory()) return {path:target,kind:'directory'};
+    if (entry.isFile()) {
+      const bytes = await fs.readFile(target);
+      return {path:target,kind:'file',sha256:createHash('sha256').update(bytes).digest('hex')};
+    }
+    throw new Error('Package observation requires a regular file or directory.');
+  } catch (error) {
+    if (error.code === 'ENOENT') return {path:target,kind:'absent'};
+    throw error;
+  }
+}
+
+async function witnessesMatch(witnesses) {
+  for (const witness of witnesses) {
+    try {
+      const current = await packageWitness(witness.path);
+      if (current.kind !== witness.kind || current.sha256 !== witness.sha256) return false;
+    } catch { return false; }
+  }
+  return true;
+}
+
+/** Read-only facts about explicit npm installation requirements. This uses the
+ * original published generation, never resolves/imports package code, starts
+ * an installer, creates an absent directory, or contacts a registry.
+ * Package installation is independent from JS module resolution/execution.
+ */
+export async function inspectGlobalPackageRequirements({root,requirements}) {
+  if (!Array.isArray(requirements) || requirements.some(item => !item
+      || typeof item.name !== 'string'
+      || (item.versionConstraint != null && typeof item.versionConstraint !== 'string'))) {
+    throw new Error('Invalid npm requirement observation request.');
+  }
+  root = path.resolve(root);
+  const report = {schemaVersion:1,scope:'node-global-packages',root,revision:null,
+    observedAt:Date.now(),identity:[],facts:requirements.map(item => ({
+      name:item.name,versionConstraint:item.versionConstraint ?? null,status:'unknown',
+      resolvedVersion:null,resolvedPath:null,reason:'globalStateUnknown',witnesses:[],installationTarget:null
+    }))};
+  let state;
+  try {
+    state = await currentGlobalState(root);
+    const identityPaths = [path.join(root,'packages','node-global-current.json'),state.directory,
+      path.join(state.directory,'package.json'),path.join(state.directory,'package-lock.json')];
+    if (state.revision !== 'legacy') identityPaths.push(path.join(state.directory,'.hanlin-package-published.json'));
+    report.identity = await Promise.all(identityPaths.map(packageWitness));
+    // Preserve the original metadata readers and their error semantics.
+    const manifest = await readManifest(state.directory),lock = await readLock(state.directory);
+    if (!manifest || typeof manifest !== 'object' || Array.isArray(manifest)
+        || !lock || typeof lock !== 'object' || Array.isArray(lock)) throw new Error('Invalid package metadata.');
+    report.revision = state.revision;
+  } catch { return report; }
+
+  for (const fact of report.facts) {
+    if (!validPackageName(fact.name)) { fact.reason = 'unsupportedPackageName'; continue; }
+    if (fact.versionConstraint != null) { fact.reason = 'versionConstraintNotObserved'; continue; }
+    const directory = path.join(state.directory,'node_modules',...fact.name.split('/'));
+    try {
+      const entry = await packageWitness(directory);
+      fact.witnesses.push(entry);
+      if (entry.kind === 'absent') {
+        fact.status = 'missing'; fact.reason = 'packageDirectoryAbsent';
+        fact.installationTarget = {manager:'nodePackages',name:fact.name,versionConstraint:null};
+        continue;
+      }
+      if (entry.kind !== 'directory') { fact.reason = 'packageDirectoryNotRegular'; continue; }
+      const metadata = path.join(directory,'package.json');
+      const witness = await packageWitness(metadata);
+      fact.witnesses.push(witness);
+      if (witness.kind !== 'file') { fact.reason = 'packageManifestMissing'; continue; }
+      const installed = JSON.parse(await fs.readFile(metadata,'utf8'));
+      if (installed.name !== fact.name) { fact.reason = 'packageNameMismatch'; continue; }
+      if (typeof installed.version !== 'string' || !semver.valid(installed.version)) {
+        fact.reason = 'packageVersionUnknown'; continue;
+      }
+      fact.status = 'available'; fact.reason = 'installedPackageMetadata';
+      fact.resolvedVersion = installed.version; fact.resolvedPath = directory;
+    } catch { fact.status = 'unknown'; fact.reason = 'packageMetadataUnreadable'; fact.installationTarget = null; }
+  }
+  // Reject a publication/file change during observation. A later passive
+  // consumer checks these exact witnesses again before admitting any fact.
+  if (!await witnessesMatch(report.identity)) {
+    report.revision = null;
+    for (const fact of report.facts) {
+      fact.status = 'unknown'; fact.reason = 'globalStateChanged'; fact.installationTarget = null;
+    }
+  } else {
+    for (const fact of report.facts) {
+      if (!await witnessesMatch(fact.witnesses)) {
+        fact.status = 'unknown'; fact.reason = 'packageMetadataChanged'; fact.installationTarget = null;
+      }
+    }
+  }
+  report.observedAt = Date.now();
+  return report;
+}
+
 async function resolve(name, requested, cache,registry) {
-  if (!/^(@[a-z0-9._-]+\/)?[a-z0-9][a-z0-9._-]*$/i.test(name)) throw new Error('Invalid npm package name.');
+  if (!validPackageName(name)) throw new Error('Invalid npm package name.');
   const packument = await pacote.packument(name, { cache,registry });
   let version = requested ? (packument['dist-tags']?.[requested] ?? requested) : packument['dist-tags']?.latest;
   if (!packument.versions?.[version] && semver.validRange(version)) version=semver.maxSatisfying(Object.keys(packument.versions??{}),version);

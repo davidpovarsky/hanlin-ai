@@ -598,6 +598,43 @@ final class HanlinAppAgentSessionOwner {
         let presentationReference: String
     }
 
+    /// Hands the runner the SAME owner-issued idle Session and store used by stream().
+    /// This is preparation only; the runner starts and joins the original Session once.
+    func prepareAgentTestingSession(request: Request, modelContext: ModelContext,
+                                    configuration: HanlinChatModelConfiguration,
+                                    engine: HanlinAISDKAgentEngine, toolAdapter: HanlinAISDKToolAdapter?,
+                                    dataAccess: DataAccess, profile: HanlinAgentProfile,
+                                    configurationID: String, evidence: HanlinAgentTestExecutionEvidence,
+                                    localeIdentifier: String, fixtureMessages: [HanlinAISDKMessage],
+                                    retainingProvider: @escaping @MainActor @Sendable () -> Void,
+                                    inspectArtifacts: @escaping @MainActor @Sendable (UUID) async throws -> [HanlinAgentTestArtifactObservation]) async throws -> HanlinAgentTestPreparedSession {
+        try profile.validate()
+        guard request.interaction == nil,
+              toolAdapter?.session.agentProfile == nil || toolAdapter?.session.agentProfile == profile else {
+            throw HanlinHostError.staleContext
+        }
+        let prepared = try await prepareRun(request: request, modelContext: modelContext,
+            configuration: configuration, engineFactory: { engine }, toolAdapter: toolAdapter,
+            dataAccess: dataAccess, localeIdentifier: localeIdentifier)
+        try requirePreparedRun(prepared, request: request, modelContext: modelContext, dataAccess: dataAccess)
+        guard let store, store.conversationID == prepared.session.identity.conversationID,
+              store.namespace == prepared.session.identity.context.namespace,
+              store.belongsTo(context: modelContext, conversation: request.conversation, temporary: request.temporary) else {
+            throw HanlinHostError.staleContext
+        }
+        let original = prepared.session
+        return .init(session: original, store: store, configuredModel: profile.model,
+            configurationID: configurationID, evidence: evidence, fixtureMessages: fixtureMessages,
+            presentationReference: prepared.presentationReference,
+            receiveEvent: { [self] event in try receive(event, uiRunID: request.uiRunID) },
+            finish: { [self] in
+                // Retain the original provider admission, including for a tool-free run.
+                defer { retainingProvider() }
+                guard session === original, activeUIRunID == request.uiRunID else { return }
+                await invalidate(uiRunID: request.uiRunID)
+            }, inspectArtifacts: inspectArtifacts)
+    }
+
     /// Admit an actual Host run without constructing a provider or submitting a model request.
     /// The original Session, Host, conditional store and row ownership remain shared.
     func executeHostOperation(request: Request, modelContext: ModelContext,
@@ -642,7 +679,8 @@ final class HanlinAppAgentSessionOwner {
     private func prepareRun(request: Request, modelContext: ModelContext,
                             configuration: HanlinChatModelConfiguration?,
                             engineFactory: (@MainActor () async throws -> HanlinAISDKAgentEngine)?,
-                            toolAdapter: HanlinAISDKToolAdapter?, dataAccess: DataAccess?) async throws -> PreparedRun {
+                            toolAdapter: HanlinAISDKToolAdapter?, dataAccess: DataAccess?,
+                            localeIdentifier: String? = nil) async throws -> PreparedRun {
         let userOperation = RuntimeUserOperation.current
         try Task.checkCancellation()
         guard !starting, activeUIRunID == nil else { throw HanlinHostError.duplicateInvocation }
@@ -690,7 +728,7 @@ final class HanlinAppAgentSessionOwner {
             let originalEngine = try await engineFactory?()
             guard !registration.isRevoked, contextGeneration == generation else { throw HanlinHostError.staleContext }
             let context = HanlinHostContext(namespace: namespace, sceneID: request.sceneID, generation: generation,
-                objectReference: request.conversationID.uuidString, localeIdentifier: Locale.current.identifier)
+                objectReference: request.conversationID.uuidString, localeIdentifier: localeIdentifier ?? Locale.current.identifier)
             let identity = HanlinHostSession(conversationID: request.conversationID, context: context)
             let originalStore: HanlinAppConversationStore
             if let store, store.namespace == namespace,

@@ -5,7 +5,8 @@ This downstream-only layer runs trusted JavaScript MCP servers locally inside Ha
 Installed is not the same as running. Opening the app or MCP settings loads
 metadata only. A selected server starts lazily when a chat requests its tool
 schemas or calls one of its tools. A server that is not selected is not
-started. “Preload when the app opens” is an optional first-use optimization;
+started by chat discovery. Explicit SDK content requests may also start their
+chosen installed server. “Preload when the app opens” is an optional first-use optimization;
 it is not required for chat use.
 
 Entering the background gracefully stops every starting, running, stopping,
@@ -16,7 +17,33 @@ host itself remains alive and is never relaunched inside the same app process.
 
 Server packages are never app resources. They are selected and installed after app installation into `Application Support/HanlinRuntime/v1/packages/mcp/<UUID>` through Pacote and Arborist APIs. Native addons and arbitrary external executables remain unsupported. Lifecycle scripts are structurally planned by RuntimeCore and require explicit approval before any supported action may run.
 
-Install preview exposes every supported package entry point when a package has multiple bins. Update and reinstall use a staging directory plus an atomic server-directory swap; the prior package remains as a temporary backup until the replacement completes MCP initialization and `tools/list`, and is restored automatically if that probe fails. Manual Start, Stop, Restart, tool refresh, logs, runtime generation, Node status, and preload are isolated in Advanced & Diagnostics.
+Install preview exposes every supported package entry point when a package has multiple bins. Update and reinstall use a staging directory plus an atomic server-directory swap; the prior package remains as a temporary backup until the replacement completes MCP initialization and, when the server advertises tools, `tools/list`, and is restored automatically if that probe fails. Manual Start, Stop, Restart, tool refresh, logs, runtime generation, Node status, and preload are isolated in Advanced & Diagnostics.
+
+## Original SDK resources and prompts
+
+`HanlinApplicationContext.mcp` exposes explicit capability discovery,
+`resources`, `resourceTemplates`, `readResource`, `prompts` and `prompt`.
+These use the same original provider, current installed registry, lifecycle
+slot, embedded transport and pinned Swift MCP client as tools. The global
+feature/server switches and original administration admission still apply.
+
+List methods return one original protocol page. Pass its opaque `nextCursor`
+unchanged; templates and returned URIs are not expanded or followed. Read/get
+methods preserve the complete pinned SDK result, including result/item
+metadata, ordered messages, text/blob and media content. Returned content is
+data: retrieval does not dispatch a tool, execute a script, activate a prompt
+or insert anything into a conversation. An unadvertised resource/prompt
+capability produces the original typed MCP error before that content RPC.
+
+Task and original user-operation interruption cancel the original request ID.
+A stopped/replaced session cannot publish content from its old generation.
+`capabilities(for:)` returns the server's original initialize declaration;
+advertised subscription or list-change flags do not imply that this facade
+implements subscriptions or live content updates. Those APIs are outside this
+bounded content unit. Registry `load()` remains passive.
+
+See [the public SDK contract](../../../Docs/SDK/HanlinMCPAdministration20261123.md)
+for declarations, paging and acceptance boundaries.
 
 ## Persistence and recovery
 
@@ -47,8 +74,9 @@ state instead of being started.
 Each server ID has one actor-isolated lifecycle slot, one generation, and one
 shared lifecycle task. Start, Stop, and Restart calls join or serialize behind
 that task; stale callbacks are ignored by generation. A server becomes
-`running` only after transport connection, MCP initialize, tools/list, and
-catalog registration. Stop keeps the slot in `stopping` until client,
+`running` only after transport connection, MCP initialize, advertised tool
+discovery, and catalog registration. Resource-only, prompt-only and empty-capability
+servers register an empty tool catalog without sending an unsupported `tools/list`. Stop keeps the slot in `stopping` until client,
 transport, event stream, Worker, and catalog cleanup complete.
 
 The Node host mirrors the state machine with one Worker per server ID,

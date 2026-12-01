@@ -4625,6 +4625,139 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         return try await coordinator.runTeam(bound)
     }
 
+    /// Shared original model/provider preparation for child agents and application test runs.
+    /// Local providers never enter the credential/HTTP branch.
+    private func makeProfileAgentEngine(profile: HanlinAgentProfile, model: AllModels,
+                                        access: HanlinAppAgentSessionOwner.DataAccess,
+                                        supportsTools: Bool) async throws
+        -> (configuration: HanlinChatModelConfiguration, engine: HanlinAISDKAgentEngine) {
+        if HanlinAppleModelCatalogAdapter.isNative(model) {
+            let configuration = try HanlinAppleModelCatalogAdapter.configuration(for: model,
+                temperature: profile.runtime.temperature ?? HanlinChatGenerationDefaults.temperature)
+            return (configuration, try HanlinAppleOnDeviceProvider.makeEngine(configuration: configuration))
+        }
+        if HanlinCoreAIModelCatalogAdapter.isNative(model) {
+            let configuration = try HanlinCoreAIModelCatalogAdapter.configuration(for: model,
+                temperature: profile.runtime.temperature ?? HanlinChatGenerationDefaults.temperature,
+                reasoningEffort: profile.runtime.reasoningEffort, supportsToolUse: supportsTools)
+            let engine = try await HanlinCoreAIModelCatalogAdapter.makeEngine(configuration: configuration)
+            try Task.checkCancellation()
+            _ = try requireDataAccess(expected: access)
+            return (configuration, engine)
+        }
+        let credential = try self.credential(for: profile.model, namespace: access.namespace)
+        guard let provider = getAPIConfiguration(for: profile.model.provider),
+              let address = provider.requestURL, let endpoint = URL(string: address) else {
+            throw HanlinHostError.denied
+        }
+        let admission = try makeProviderRequestAdmission(model: profile.model,
+            configuration: provider, credential: credential)
+        let configuration = HanlinChatModelConfiguration(modelID: profile.model.modelID, baseModelID: profile.model.modelID,
+            displayName: profile.name, company: profile.model.provider, apiType: provider.apiType.rawValue,
+            endpoint: endpoint, apiKey: credential,
+            temperature: profile.runtime.temperature ?? HanlinChatGenerationDefaults.temperature,
+            reasoningEffort: profile.runtime.reasoningEffort,
+            supportsToolUse: supportsTools, promptCachePolicy: model.promptCachePolicy)
+        let transport = chatEngineFactory()
+        let fetch = await transport.makeAISDKFetch(requestAdmission: admission)
+        _ = try requireDataAccess(expected: access)
+        return (configuration, try HanlinAISDKAgentEngine(configuration: configuration, fetch: fetch))
+    }
+
+    /// The application owns conversation allocation; this reuses the existing provider,
+    /// capability preparation and original owner without creating another executor/store.
+    func prepareAgentTestingSession(request: HanlinAppAgentSessionOwner.Request, model: AllModels,
+                                    profile: HanlinAgentProfile, configurationID: String,
+                                    evidence: HanlinAgentTestExecutionEvidence,
+                                    localeIdentifier: String) async throws -> HanlinAgentTestPreparedSession {
+        try Task.checkCancellation()
+        try profile.validate()
+        guard model.modelContext === context, !model.isDeleted, model.identity == "model",
+              model.company == profile.model.provider,
+              restoreBaseModelName(from: model.name ?? "") == profile.model.modelID,
+              expectedAgentProfile == nil || expectedAgentProfile == profile else { throw HanlinHostError.staleContext }
+        let admission = try agentSessionOwner.beginRequestAdmission(replacing: nil,
+            request: request, modelContext: context)
+        try await agentSessionOwner.drainRequestAdmission(admission)
+        let access = try bindDataAccess(request: request, model: profile.model)
+        let native = HanlinAppleModelCatalogAdapter.isNative(model)
+        let supportsTools = model.agentCapabilities.supportsNativeToolCalling && !native
+        guard supportsTools || (profile.defaultToolExposure != .direct &&
+            !profile.tools.contains(where: { $0.exposure != .disabled })) else {
+            throw HanlinComposerCapabilityError.toolsUnsupported
+        }
+        let progressSummaryRequired = model.agentCapabilities.supportsProgressSummaryField
+        let supportsReportProgress = model.agentCapabilities.supportsReportProgressTool
+        let runtime = try await makeProfileAgentEngine(profile: profile, model: model,
+            access: access, supportsTools: supportsTools)
+        try Task.checkCancellation()
+        _ = try requireDataAccess(expected: access)
+        let profiles = try HanlinAgentAssistantToolExports.profiles(in: context)
+        let capabilities = AssistantCapabilitySession(id: request.uiRunID,
+            chatID: request.conversationID.uuidString, isTemporaryChat: request.temporary,
+            agentProfile: profile, availableAgentProfiles: profiles)
+        let adapter: HanlinAISDKToolAdapter?
+        if supportsTools {
+            let catalog = HanlinComposerCapabilities.catalog()
+                + HanlinAgentAssistantToolExports.descriptors(profiles: profiles)
+            let scope = try HanlinComposerCapabilities.scope(.init(chatID: request.conversationID,
+                mcpServerIDs: [], mcpGloballyEnabled: MCPRuntimeProvider.shared.configuration.isEnabled,
+                isTemporaryChat: request.temporary), attachments: capabilities.catalogAttachments, catalog: catalog)
+            capabilities.boundToolScope = scope
+            let legacy = LegacyToolCanonicalAdapter.sources(
+                memoryEnabled: isMemoryEnabled() && profile.memoryScope != .off,
+                mapEnabled: isMapEnabled(), calendarEnabled: isCalendarEnabled(),
+                searchEnabled: isSearchEnabled(), knowledgeEnabled: isKnowledgeEnabled(),
+                codeEnabled: isCodeEnabled(), healthEnabled: isHealthEnabled(),
+                weatherEnabled: isWeatherEnabled(), canvasEnabled: isCanvasEnabled())
+            let prepared = try await AssistantToolBridge.prepare(scope: scope, legacySources: legacy,
+                legacyExecutor: { [weak self] name, json, call in
+                    guard let self else { return .init(modelText: "The original owner is unavailable.", outcome: .rejectedByAvailability) }
+                    do { _ = try self.requireDataAccess(expected: access) }
+                    catch { return .init(modelText: "The original request is no longer current.", outcome: .rejectedByAvailability) }
+                    return await self.executeLegacyTool(name: name, argumentsJSON: json, context: call, continuation: nil)
+                }, agentProfiles: profiles)
+            try await capabilities.prepareExplicitSelections(using: prepared)
+            let skills = await HanlinSkillCatalog.shared.modelVisibleSkills().filter { capabilities.permitsSkill($0.id) }
+            await capabilities.retainCurrentlyEligibleSkills(modelSkills: skills)
+            adapter = HanlinAISDKToolAdapter(session: capabilities, preparedTools: prepared, modelContext: context,
+                currentLanguage: localeIdentifier, progressSummaryRequired: progressSummaryRequired,
+                supportsReportProgress: supportsReportProgress, callbacks: .init(),
+                reportProgressController: ReportProgressController())
+        } else { adapter = nil }
+        capabilities.delegateAgents = { [weak self, weak capabilities] requests in
+            guard let self, let capabilities else { throw HanlinHostError.staleContext }
+            let parent = try self.agentSessionOwner.delegationParent(uiRunID: request.uiRunID)
+            return try await self.performAgentDelegations(requests, parent: parent, capabilitySession: capabilities)
+        }
+        capabilities.workflowOperation = { [weak self, weak capabilities] command, exported, toolCallID in
+            guard let self, let capabilities else { throw HanlinHostError.staleContext }
+            let parent = try self.agentSessionOwner.delegationParent(uiRunID: request.uiRunID)
+            return try await self.handleWorkflow(command, exportedProfile: exported, parent: parent,
+                capabilitySession: capabilities, parentToolCallID: toolCallID)
+        }
+        let knowledge = try profileKnowledgeMessages(profile)
+        try Task.checkCancellation()
+        _ = try requireDataAccess(expected: access)
+        return try await agentSessionOwner.prepareAgentTestingSession(request: request, modelContext: context,
+            configuration: runtime.configuration, engine: runtime.engine, toolAdapter: adapter, dataAccess: access,
+            profile: profile, configurationID: configurationID, evidence: evidence,
+            localeIdentifier: localeIdentifier, fixtureMessages: knowledge,
+            retainingProvider: { [self] in withExtendedLifetime(self) {} },
+            inspectArtifacts: { runID in
+                guard let identity = capabilities.hostSession else { return [] }
+                return try capabilities.resultStore.artifacts().compactMap { artifact in
+                    // Read only the original registry. Uncorrelated metadata is not proof
+                    // of an artifact produced by this actual Session run.
+                    guard artifact.provenance.call?.session == identity,
+                          artifact.provenance.call?.runID == runID else { return nil }
+                    try artifact.validate()
+                    return .init(runID: runID, source: .hostInspection, reference: artifact.referenceID,
+                        mediaType: artifact.mimeType, byteCount: artifact.byteCount, sha256: artifact.sha256)
+                }
+            })
+    }
+
     private func makeDelegatedAgentSession(_ delegation: HanlinAgentDelegationRequest,
                                            parent: HanlinAgentSession, parentProfile: HanlinAgentProfile,
                                            parentCapabilities: AssistantCapabilitySession,
@@ -4659,37 +4792,10 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         }
 
         let engine: HanlinAISDKAgentEngine?
-        if resolveHostOperation != nil {
-            engine = nil
-        } else if native {
-            let configuration = try HanlinAppleModelCatalogAdapter.configuration(for: model,
-                temperature: profile.runtime.temperature ?? HanlinChatGenerationDefaults.temperature)
-            engine = try HanlinAppleOnDeviceProvider.makeEngine(configuration: configuration)
-        } else if HanlinCoreAIModelCatalogAdapter.isNative(model) {
-            let configuration = try HanlinCoreAIModelCatalogAdapter.configuration(for: model,
-                temperature: profile.runtime.temperature ?? HanlinChatGenerationDefaults.temperature,
-                reasoningEffort: profile.runtime.reasoningEffort, supportsToolUse: supportsTools)
-            engine = try await HanlinCoreAIModelCatalogAdapter.makeEngine(configuration: configuration)
-            try Task.checkCancellation()
-            _ = try manager.requireDataAccess(expected: access)
-        } else {
-            let credential = try manager.credential(for: profile.model, namespace: access.namespace)
-            guard let provider = manager.getAPIConfiguration(for: profile.model.provider),
-                  let address = provider.requestURL, let endpoint = URL(string: address) else {
-                throw HanlinHostError.denied
-            }
-            let admission = try manager.makeProviderRequestAdmission(model: profile.model,
-                configuration: provider, credential: credential)
-            let configuration = HanlinChatModelConfiguration(modelID: profile.model.modelID, baseModelID: profile.model.modelID,
-                displayName: profile.name, company: profile.model.provider, apiType: provider.apiType.rawValue,
-                endpoint: endpoint, apiKey: credential,
-                temperature: profile.runtime.temperature ?? HanlinChatGenerationDefaults.temperature,
-                reasoningEffort: profile.runtime.reasoningEffort,
-                supportsToolUse: supportsTools, promptCachePolicy: model.promptCachePolicy)
-            let transport = manager.chatEngineFactory()
-            let fetch = await transport.makeAISDKFetch(requestAdmission: admission)
-            _ = try manager.requireDataAccess(expected: access)
-            engine = try HanlinAISDKAgentEngine(configuration: configuration, fetch: fetch)
+        if resolveHostOperation != nil { engine = nil }
+        else {
+            engine = try await manager.makeProfileAgentEngine(profile: profile, model: model,
+                access: access, supportsTools: supportsTools).engine
         }
 
         let capabilities = AssistantCapabilitySession(id: delegation.id,

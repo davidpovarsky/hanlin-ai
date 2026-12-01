@@ -1,4 +1,5 @@
 import Foundation
+import MCP
 
 actor MCPRuntimeController {
     private let runtime: NodeRuntimeService
@@ -263,6 +264,59 @@ actor MCPRuntimeController {
             name: descriptor.originalName,
             argumentsJSON: argumentsJSON
         )
+    }
+
+
+    func capabilities(serverID: UUID) async throws -> MCP.Server.Capabilities {
+        try await contentOperation(serverID: serverID) { try await $0.capabilities() }
+    }
+
+    func resources(serverID: UUID, cursor: String?) async throws -> MCP.ListResources.Result {
+        try await contentOperation(serverID: serverID) { try await $0.resources(cursor: cursor) }
+    }
+
+    func resourceTemplates(serverID: UUID, cursor: String?) async throws -> MCP.ListResourceTemplates.Result {
+        try await contentOperation(serverID: serverID) { try await $0.resourceTemplates(cursor: cursor) }
+    }
+
+    func readResource(serverID: UUID, uri: String) async throws -> MCP.ReadResource.Result {
+        try await contentOperation(serverID: serverID) { try await $0.readResource(uri: uri) }
+    }
+
+    func prompts(serverID: UUID, cursor: String?) async throws -> MCP.ListPrompts.Result {
+        try await contentOperation(serverID: serverID) { try await $0.prompts(cursor: cursor) }
+    }
+
+    func prompt(serverID: UUID, name: String, arguments: [String: String]?) async throws -> MCP.GetPrompt.Result {
+        try await contentOperation(serverID: serverID) { try await $0.prompt(name: name, arguments: arguments) }
+    }
+
+    /// Use the current installed descriptor and the existing lifecycle slot.
+    /// No content cache can publish a response from a stopped/replaced session.
+    private func contentOperation<Result: Sendable>(
+        serverID: UUID, _ operation: @Sendable (MCPClientSession) async throws -> Result
+    ) async throws -> Result {
+        let owner = RuntimeUserOperation.current
+        try owner?.checkInterruption()
+        try Task.checkCancellation()
+        guard let server = try await registry.load().first(where: { $0.id == serverID }),
+              server.isGloballyEnabled else { throw MCPError.serverNotFound }
+        let session = try await ensureRunning(server, reason: .diagnostics)
+        let generation = slots[serverID]?.generation
+        try owner?.checkInterruption()
+        try Task.checkCancellation()
+        guard slots[serverID]?.phase == .running, slots[serverID]?.session === session else {
+            throw MCPError.runtimeStartFailed("The MCP server changed before content retrieval.")
+        }
+        let result = try await operation(session)
+        try owner?.checkInterruption()
+        try Task.checkCancellation()
+        guard slots[serverID]?.phase == .running,
+              slots[serverID]?.generation == generation,
+              slots[serverID]?.session === session else {
+            throw MCPError.runtimeStartFailed("The MCP server changed during content retrieval.")
+        }
+        return result
     }
 
     private func beginStart(
