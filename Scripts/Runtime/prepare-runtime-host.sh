@@ -4,9 +4,17 @@ set -euo pipefail
 readonly SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 readonly REPOSITORY_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 readonly HOST_SOURCE="${REPOSITORY_ROOT}/AI_HLY/Downstream/RuntimeCore/Node/Host"
-readonly WORK_ROOT="${RUNNER_TEMP:-${TMPDIR:-/tmp}}/hanlin-runtime-host"
+readonly WORK_ROOT="$(mktemp -d "${RUNNER_TEMP:-${TMPDIR:-/tmp}}/hanlin-runtime-host.XXXXXXXX")"
 readonly OUTPUT_ROOT="${REPOSITORY_ROOT}/build/runtime-host"
 readonly GRAMMAR_TOOL_ROOT="${WORK_ROOT}-grammar-tools"
+
+# Each invocation owns its temporary inputs, including on failure. A different
+# workspace may prepare its Host concurrently; never remove its staging tree.
+cleanup_host_work() {
+  rm -rf "${WORK_ROOT}" "${GRAMMAR_TOOL_ROOT}"
+  if [[ -n "${VERIFY_ROOT:-}" ]]; then rm -rf "${VERIFY_ROOT}"; fi
+}
+trap cleanup_host_work EXIT
 
 # MiniApp authoring consumes the same original npm packages as the native host.
 # This is included with the tool implementation, not installed during an agent run.
@@ -67,9 +75,11 @@ readonly SOURCE_INPUTS_HASH="$(python3 "${SCRIPT_DIR}/runtime_host_archive.py" f
 
 # Validate the actual packed payload, not just the unarchived npm work tree.
 python3 "${SCRIPT_DIR}/runtime_host_archive.py" validate "${OUTPUT_ROOT}/RuntimeHostResources.zip" --source-root "${HOST_SOURCE}"
+# Tests and byte validation have finished. The independent packed-payload smoke
+# test does not need the npm staging tree or grammar compiler. Reclaim them
+# before extraction so verification needs one expanded Host, not two copies.
+rm -rf "${WORK_ROOT}" "${GRAMMAR_TOOL_ROOT}"
 readonly VERIFY_ROOT="$(mktemp -d)"
-cleanup_verify() { rm -rf "${VERIFY_ROOT}"; }
-trap cleanup_verify EXIT
 python3 -m zipfile -e "${OUTPUT_ROOT}/RuntimeHostResources.zip" "${VERIFY_ROOT}"
 mkdir -p "${VERIFY_ROOT}/Tests/Fixtures"
 cp "${HOST_SOURCE}/Tests/Fixtures/fetch-compatibility-probe.mjs" "${VERIFY_ROOT}/Tests/Fixtures/"
