@@ -637,8 +637,7 @@ enum ScriptWidgetMetadataFile {
         defer { close(descriptor) }
         var info = stat()
         guard fstat(descriptor, &info) == 0, (info.st_mode & S_IFMT) == S_IFREG,
-              info.st_size >= 0, Int(exactly: info.st_size) != nil,
-                  maximumBytes.map({ info.st_size <= $0 }) ?? true else { return nil }
+              info.st_size >= 0, info.st_size <= maximumBytes else { return nil }
         var data = Data()
         var buffer = [UInt8](repeating: 0, count: 8_192)
         while true {
@@ -648,8 +647,7 @@ enum ScriptWidgetMetadataFile {
                 return nil
             }
             if count == 0 { return data }
-            guard data.count <= Int.max - count,
-                      maximumBytes.map({ count <= $0 && data.count <= $0 - count }) ?? true else { return nil }
+            guard data.count <= maximumBytes - count else { return nil }
             data.append(contentsOf: buffer.prefix(count))
         }
     }
