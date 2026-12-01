@@ -39,6 +39,6 @@ struct HanlinAppleInputPrivacyTests {
         ]
         #expect(AgentDiagnosticsRedactor.credentials(in: wrapped) == ["one", "two"])
         let sanitized = AgentDiagnosticsRedactor.sanitizedJSONString(from: wrapped)
-        #expect(!sanitized.contains("\\"one\\"") && !sanitized.contains("\\"two\\""))
+        #expect(!sanitized.contains("\\\"one\\\"") && !sanitized.contains("\\\"two\\\""))
     }
 }
