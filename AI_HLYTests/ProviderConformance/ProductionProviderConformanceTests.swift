@@ -1,5 +1,6 @@
 import Foundation
 import HanlinChatCore
+import HanlinHostContracts
 import SwiftData
 import Testing
 @testable import AI_Hanlin
@@ -348,6 +349,60 @@ struct ProductionProviderConformanceTests {
             originalConversation: originalConversation
         )
         return (convResult, manager)
+    }
+
+    @Test("Primary agent settings reach the original plain-text HTTP request",
+        arguments: [false, true])
+    func primaryAgentRuntimeSettingsReachPlainRequest(overrides: Bool) async throws {
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [ProductionConformanceURLProtocol.self]
+        ProductionConformanceURLProtocol.configure(responses: [
+            ProductionConformanceFixtures.sseFinalAnswer("PROFILE_SETTINGS_ACCEPTED")
+        ])
+        let container = try ProductionConformanceFixtures.makeContainer()
+        let context = container.mainContext
+        let id = UUID()
+        let modelName = "conformance-model_agent_" + id.uuidString
+        let row = AllModels(id: id, name: modelName, displayName: "Settings",
+            identity: "agent", position: 0, company: "CONFORMANCE", supportsToolUse: false)
+        let profile = HanlinAgentProfile(id: id, name: "Settings",
+            model: .init(provider: "CONFORMANCE", modelID: "conformance-model"),
+            defaultToolExposure: .disabled,
+            runtime: .init(temperature: overrides ? 0.2 : nil,
+                reasoningEffort: overrides ? "high" : nil))
+        try row.setAgentProfile(profile)
+        context.insert(row)
+        context.insert(APIKeys(name: "Conformance", company: "CONFORMANCE", key: "fixture",
+            requestURL: ProductionConformanceFixtures.endpointURL, apiType: .openAI))
+        try context.save()
+        let original = try OriginalConversationRequestFixture(context: context)
+        let manager = APIManager(context: context,
+            chatEngineFactory: { HanlinChatEngine(sessionConfiguration: configuration) })
+        let groupID = UUID(), runID = UUID()
+        let request = try original.request(groupID: groupID, runID: runID)
+        let stream = try await manager.sendStreamRequest(
+            messages: [RequestMessage(role: "user", text: "Hello", modelName: modelName,
+                modelDisplayName: "Settings")],
+            modelName: modelName, groupID: groupID, runID: runID,
+            ifSearch: false, ifKnowledge: false, ifToolUse: false,
+            assistantToolScope: original.nativeOnlyScope, ifThink: false,
+            ifAudio: false, ifPlanning: false, thinkingLength: 0, isObservation: false,
+            temperature: 0.8, topP: 1, maxTokens: 32, canvasData: CanvasData(),
+            selectedURLs: nil, selectedPromptsContent: nil, systemMessage: "",
+            selectedImageSize: "1024x1024", imageReversePrompt: "", agentSDKRequest: request)
+        var answer = ""
+        for try await item in stream { answer += item.content ?? "" }
+        #expect(answer.contains("PROFILE_SETTINGS_ACCEPTED"))
+        let bodies = ProductionConformanceURLProtocol.allBodies()
+        #expect(bodies.count == 1)
+        let body = try #require(bodies.first)
+        let json = try #require(JSONSerialization.jsonObject(with: body) as? [String: Any])
+        #expect(json["model"] as? String == "conformance-model")
+        #expect(json["temperature"] as? Double == (overrides ? 0.2 : 0.8))
+        #expect((json["reasoning"] as? [String: String])?["effort"] == (overrides ? "high" : nil))
+        #expect(json["tools"] == nil)
+        let diagnostics = try #require(await manager.diagnosticsSnapshot())
+        #expect(diagnostics.agentEngineKind == "plain_text")
     }
 
     // MARK: - OpenAI Native Production Route Smoke Test

@@ -2789,21 +2789,50 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                         return
                     }
                     let access = try self.requireDataAccess()
-                    let selectedModel = HanlinModelReference(provider: modelInfo.company ?? "Unknown",
-                        modelID: modelInfo.name ?? "Unknown")
-                    let credentials: any HanlinCredentialResolver = self
-                    let apiKey = try await credentials.credential(for: selectedModel, namespace: access.namespace)
-                    _ = try self.requireDataAccess(expected: access)
-                    guard selectedModel == HanlinModelReference(provider: modelInfo.company ?? "Unknown",
-                        modelID: modelInfo.name ?? "Unknown") else { throw HanlinHostError.staleContext }
-                    guard let providerConfiguration = self.getAPIConfiguration(for: selectedModel.provider),
-                          try self.providerCredentials.matches(apiKey, for: providerConfiguration) else { throw HanlinHostError.staleContext }
-                    let requestAdmission = try self.makeProviderRequestAdmission(
-                        model: selectedModel, configuration: providerConfiguration, credential: apiKey)
-                    guard let requestURLString = providerConfiguration.requestURL,
-                          let requestURL = URL(string: requestURLString),
-                          !requestURLString.isEmpty else {
-                        throw NSError(domain: "URLConfigError", code: -1, userInfo: [NSLocalizedDescriptionKey: "无效的请求 URL"])
+                    let chatConfig: HanlinChatModelConfiguration
+                    let requestAdmission: HanlinChatRequestAdmission?
+                    if HanlinCoreAIModelCatalogAdapter.isNative(modelInfo) {
+                        chatConfig = try HanlinCoreAIModelCatalogAdapter.configuration(for: modelInfo,
+                            temperature: session.agentProfile?.runtime.temperature ?? temperature,
+                            topP: topP, maxTokens: maxTokens > 0 ? maxTokens : HanlinChatGenerationDefaults.maxTokens,
+                            reasoningEffort: session.agentProfile?.runtime.reasoningEffort,
+                            supportsToolUse: modelInfo.agentCapabilities.supportsNativeToolCalling && ifToolUse)
+                        requestAdmission = nil
+                    } else {
+                        let selectedModel = HanlinModelReference(provider: modelInfo.company ?? "Unknown",
+                            modelID: modelInfo.name ?? "Unknown")
+                        let credentials: any HanlinCredentialResolver = self
+                        let apiKey = try await credentials.credential(for: selectedModel, namespace: access.namespace)
+                        _ = try self.requireDataAccess(expected: access)
+                        guard selectedModel == HanlinModelReference(provider: modelInfo.company ?? "Unknown",
+                            modelID: modelInfo.name ?? "Unknown") else { throw HanlinHostError.staleContext }
+                        guard let providerConfiguration = self.getAPIConfiguration(for: selectedModel.provider),
+                              try self.providerCredentials.matches(apiKey, for: providerConfiguration) else { throw HanlinHostError.staleContext }
+                        requestAdmission = try self.makeProviderRequestAdmission(
+                            model: selectedModel, configuration: providerConfiguration, credential: apiKey)
+                        guard let requestURLString = providerConfiguration.requestURL,
+                              let requestURL = URL(string: requestURLString),
+                              !requestURLString.isEmpty else {
+                            throw NSError(domain: "URLConfigError", code: -1, userInfo: [NSLocalizedDescriptionKey: "无效的请求 URL"])
+                        }
+                        chatConfig = HanlinChatModelConfiguration(
+                            modelID: modelInfo.name ?? "Unknown",
+                            baseModelID: restoreBaseModelName(from: modelInfo.name ?? "Unknown"),
+                            displayName: modelInfo.displayName,
+                            company: modelInfo.company,
+                            apiType: providerConfiguration.apiType.rawValue,
+                            endpoint: requestURL,
+                            apiKey: apiKey,
+                            temperature: session.agentProfile?.runtime.temperature ?? temperature,
+                            topP: topP,
+                            maxTokens: maxTokens > 0 ? maxTokens : HanlinChatGenerationDefaults.maxTokens,
+                            supportsReasoning: modelInfo.supportsReasoning && ifThink,
+                            supportReasoningChange: modelInfo.supportReasoningChange,
+                            thinkingLength: thinkingLength,
+                            reasoningEffort: session.agentProfile?.runtime.reasoningEffort,
+                            supportsToolUse: modelInfo.agentCapabilities.supportsNativeToolCalling && ifToolUse,
+                            promptCachePolicy: modelInfo.promptCachePolicy
+                        )
                     }
 
                     if modelInfo.agentCapabilities.supportsNativeToolCalling && ifToolUse,
@@ -2903,29 +2932,12 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                         tools = visibleTools
                     }
 
-                    let chatConfig = HanlinChatModelConfiguration(
-                        modelID: modelInfo.name ?? "Unknown",
-                        baseModelID: restoreBaseModelName(from: modelInfo.name ?? "Unknown"),
-                        displayName: modelInfo.displayName,
-                        company: modelInfo.company,
-                        apiType: providerConfiguration.apiType.rawValue,
-                        endpoint: requestURL,
-                        apiKey: apiKey,
-                        temperature: session.agentProfile?.runtime.temperature ?? temperature,
-                        topP: topP,
-                        maxTokens: maxTokens > 0 ? maxTokens : HanlinChatGenerationDefaults.maxTokens,
-                        supportsReasoning: modelInfo.supportsReasoning && ifThink,
-                        supportReasoningChange: modelInfo.supportReasoningChange,
-                        thinkingLength: thinkingLength,
-                        reasoningEffort: session.agentProfile?.runtime.reasoningEffort,
-                        supportsToolUse: modelInfo.agentCapabilities.supportsNativeToolCalling && ifToolUse,
-                        promptCachePolicy: modelInfo.promptCachePolicy
-                    )
-
-                    if modelInfo.agentCapabilities.supportsNativeToolCalling
+                    if HanlinCoreAIProvider.isCoreAI(chatConfig)
+                        || modelInfo.agentCapabilities.supportsNativeToolCalling
                         || HanlinAISDKProviderFactory.descriptor(for: chatConfig).kind == .openAIResponses
                         || self.agentSessionOwner.canRequestNativeStructured(chatConfig) {
-                        await self.agentDiagnosticsRecorder?.setAgentEngineKind("swift_ai_sdk")
+                        await self.agentDiagnosticsRecorder?.setAgentEngineKind(
+                            HanlinCoreAIProvider.isCoreAI(chatConfig) ? "coreai_local" : "swift_ai_sdk")
                         try await self.processSDKAgentEngine(
                             runID: currentRunID,
                             formattedMessages: finalFormattedMessages,
@@ -3706,6 +3718,9 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
     ) -> ModelExecutionRoute {
         if company?.uppercased() == "LOCAL" {
             return .localText
+        }
+        if company?.uppercased() == HanlinCoreAIModelCatalogAdapter.company {
+            return .remoteText // Original common pipeline; CoreAI is intercepted before any HTTP configuration.
         }
         if supportsImageGen && (!supportsTextGen || prefersImageGeneration) {
             return .remoteImageGeneration
@@ -4650,6 +4665,13 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             let configuration = try HanlinAppleModelCatalogAdapter.configuration(for: model,
                 temperature: profile.runtime.temperature ?? HanlinChatGenerationDefaults.temperature)
             engine = try HanlinAppleOnDeviceProvider.makeEngine(configuration: configuration)
+        } else if HanlinCoreAIModelCatalogAdapter.isNative(model) {
+            let configuration = try HanlinCoreAIModelCatalogAdapter.configuration(for: model,
+                temperature: profile.runtime.temperature ?? HanlinChatGenerationDefaults.temperature,
+                reasoningEffort: profile.runtime.reasoningEffort, supportsToolUse: supportsTools)
+            engine = try await HanlinCoreAIModelCatalogAdapter.makeEngine(configuration: configuration)
+            try Task.checkCancellation()
+            _ = try manager.requireDataAccess(expected: access)
         } else {
             let credential = try manager.credential(for: profile.model, namespace: access.namespace)
             guard let provider = manager.getAPIConfiguration(for: profile.model.provider),
@@ -4845,7 +4867,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         }
         let sessionConfiguration = agentSessionOwner.configurationForPresentation(chatConfig)
         let turnTransport: HanlinAISDKTurnTransport?
-        if HanlinAppleModelCatalogAdapter.isNative(modelInfo) {
+        if HanlinAppleModelCatalogAdapter.isNative(modelInfo) || HanlinCoreAIProvider.isCoreAI(chatConfig) {
             turnTransport = nil
         } else {
             guard let requestAdmission else { throw HanlinHostError.staleContext }
@@ -4880,6 +4902,9 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                 if HanlinAppleModelCatalogAdapter.isNative(modelInfo) {
                     guard toolAdapter == nil else { throw HanlinAppleProviderError.unsupportedTools }
                     return try HanlinAppleOnDeviceProvider.makeEngine(configuration: sessionConfiguration)
+                }
+                if HanlinCoreAIProvider.isCoreAI(sessionConfiguration) {
+                    return try await HanlinCoreAIModelCatalogAdapter.makeEngine(configuration: sessionConfiguration)
                 }
                 return try HanlinAISDKAgentEngine(configuration: sessionConfiguration,
                     telemetry: AgentDiagnosticsConfiguration.level == .off
