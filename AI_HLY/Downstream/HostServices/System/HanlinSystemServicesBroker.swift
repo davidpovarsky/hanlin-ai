@@ -235,7 +235,7 @@ public actor HanlinSystemServicesBroker {
         guard HanlinAppleHealthService.isHealthDataAvailable else {
             throw HanlinHostServiceError.systemCapabilityUnavailable("HealthKit data is not available on this platform/device.")
         }
-        let service = HanlinAppleHealthService()
+        let service = HanlinAppleHealthService.shared
         try await service.requestReadAuthorization(for: [.steps, .walkingRunningDistance, .activeEnergy, .heartRate])
         return true
     }
@@ -280,7 +280,7 @@ extension HanlinSystemServicesBroker {
                 let bound = Self.mediaOperation(entry.operationID) != nil || entry.operationID.hasPrefix("calendar.") ||
                     entry.operationID.hasPrefix("contacts.") || entry.operationID.hasPrefix("maps.") ||
                     entry.operationID.hasPrefix("speech.") || entry.operationID.hasPrefix("translation.") ||
-                    entry.operationID.hasPrefix("sound_analysis.") || entry.operationID.hasPrefix("motion.") ||
+                    entry.operationID.hasPrefix("sound_analysis.") || entry.operationID.hasPrefix("motion.") || entry.operationID.hasPrefix("health.") ||
                     entry.operationID.hasPrefix("photos.") || entry.operationID.hasPrefix("natural_language.") || entry.operationID.hasPrefix("pdf.") || entry.operationID.hasPrefix("vision.") || entry.operationID.hasPrefix("alarms.") || entry.operationID.hasPrefix("location.") || entry.operationID.hasPrefix("weather.") || entry.operationID.hasPrefix("notifications.") || entry.operationID == "system.information"
                 if bound {
                     let allowed = context.allowsAppleAPI && (entry.operationID == "system.information"
@@ -308,6 +308,7 @@ extension HanlinSystemServicesBroker {
                     if entry.family == "translation" { entry.toolIDs = ["apple_translation"] }
                     if entry.family == "sound_analysis" { entry.toolIDs = ["apple_sound_analysis"] }
                     if entry.family == "motion" { entry.toolIDs = ["apple_motion"] }
+                    if entry.family == "health" { entry.toolIDs = ["apple_health"] }
                     if entry.family == "media" {
                         entry = Self.mediaHostDescriptor(entry)
                         entry.toolIDs = ["apple_media"]
@@ -367,6 +368,19 @@ extension HanlinSystemServicesBroker {
         let data = Data(parametersJSON.utf8)
         guard case var .object(parameters) = try HanlinJSONValue.decodeCanonicalJSON(data, limits: .unbounded) else {
             throw HanlinHostServiceError.invalidRequest("Apple API parameters must be a JSON object.")
+        }
+        if operationID.hasPrefix("health.") {
+            try requireCapability("health", in: context)
+            let action = String(operationID.dropFirst("health.".count))
+            if let supplied = parameters["operation"], supplied != .string(action) {
+                throw HanlinHostServiceError.invalidRequest("Health operationID and operation parameter disagree.")
+            }
+            parameters["operation"] = .string(action)
+            let json = String(decoding: try HanlinJSONValue.object(parameters).canonicalJSONData(limits: .unbounded), as: UTF8.self)
+            let result = try await executeHealthRequest(HanlinHealthRequest.decode(json), context: context, progress: { event in
+                if let progress, let encoded = try? Self.appleJSON(event) { await progress(encoded) }
+            })
+            return try Self.appleJSON(result)
         }
         if operationID.hasPrefix("motion.") {
             try requireCapability("motion", in: context)

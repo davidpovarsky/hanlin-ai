@@ -3,7 +3,9 @@ import Foundation
 import HealthKit
 
 public actor HanlinAppleHealthService {
-    private let store: HKHealthStore
+    public static let shared = HanlinAppleHealthService()
+    // Same actor's domain extensions share the original injected native store.
+    let store: HKHealthStore
 
     public nonisolated static var isHealthDataAvailable: Bool {
         HKHealthStore.isHealthDataAvailable()

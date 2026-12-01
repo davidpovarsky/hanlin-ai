@@ -95,6 +95,23 @@ extension HanlinAppleCapabilityCatalog {
             switch entry.family {
             case "system":
                 entry.runtimeAvailability = "available"
+            case "health":
+                #if os(iOS)
+                let health = HanlinAppleHealthService.capabilities()
+                requirements["healthDataAvailable"] = String(health.healthDataAvailable)
+                requirements["readAuthorization"] = "notDisclosed"
+                if ["health.capabilities", "health.types"].contains(entry.operationID) {
+                    entry.runtimeAvailability = "available"
+                } else if !health.healthDataAvailable {
+                    entry.runtimeAvailability = "unavailable"
+                } else if entry.operationID == "health.request_authorization" {
+                    entry.runtimeAvailability = health.applicationContext == "application" && health.readUsageDescriptionPresent ? "unknown" : "unavailable"
+                    requirements["foregroundApplication"] = "evaluatedPerRequest"
+                } else { entry.runtimeAvailability = "unknown" }
+                #else
+                entry.runtimeAvailability = "unsupported"
+                #endif
+                notes.append("This shared Health implementation targets iOS. Discovery does not query records or request permission. Read authorization is not disclosed; per-type review/sharing state and current Host context are evaluated by the requested operation. No Health writes, deletions or WorkoutKit scheduling are exposed by this read unit.")
             case "motion":
                 if let motionCapabilities {
                     requirements["platform"] = motionCapabilities.platform

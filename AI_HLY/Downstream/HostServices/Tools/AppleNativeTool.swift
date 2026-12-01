@@ -10,7 +10,7 @@ import HanlinScriptDeviceServices
 /// implementation and API schemas remain in HanlinScriptDeviceServices.
 @MainActor
 struct AppleNativeTool: NativeTool {
-    enum Kind: CaseIterable, Sendable { case system, notifications, contacts, maps, location, weather, alarms, vision, pdf, naturalLanguage, photos, speech, translation, soundAnalysis, media, motion, catalog }
+    enum Kind: CaseIterable, Sendable { case system, notifications, contacts, maps, location, weather, alarms, vision, pdf, naturalLanguage, photos, speech, translation, soundAnalysis, media, motion, health, catalog }
     let kind: Kind
 
     var name: String {
@@ -31,6 +31,7 @@ struct AppleNativeTool: NativeTool {
         case .soundAnalysis: "apple_sound_analysis"
         case .media: "apple_media"
         case .motion: "apple_motion"
+        case .health: "apple_health"
         case .catalog: "apple_capabilities"
         }
     }
@@ -52,6 +53,7 @@ struct AppleNativeTool: NativeTool {
         case .soundAnalysis: "Sound analysis"
         case .media: "Audio and video"
         case .motion: "Motion and fitness"
+        case .health: "Health"
         case .catalog: "Apple API catalog"
         }
         return RuntimeL10n.string(key)
@@ -74,6 +76,7 @@ struct AppleNativeTool: NativeTool {
         case .soundAnalysis: "waveform.path"
         case .media: "film.stack"
         case .motion: "sensor.fill"
+        case .health: "heart.text.square"
         case .catalog: "apple.terminal"
         }
     }
@@ -95,6 +98,7 @@ struct AppleNativeTool: NativeTool {
         case .soundAnalysis: "sound_analysis"
         case .media: "media"
         case .motion: "motion"
+        case .health: "health"
         case .catalog: nil
         }
     }
@@ -141,6 +145,8 @@ struct AppleNativeTool: NativeTool {
             Self.mediaToolDescription
         case .motion:
             Self.motionToolDescription
+        case .health:
+            Self.healthToolDescription
         case .photos:
             "Query actual PhotoKit assets and albums with explicit filters, inspect native metadata/resources, render previews, export original image/video/resource bytes, create and edit assets/albums/membership/order, inspect authorization and persistent changes. Use real returned IDs and resource revisions. Asset creation accepts ordered scoped inputAttachments or parameters.inputsBase64 matching its resource descriptors. Read-write and add-only access are distinct; limited access never grants the entire library. Native commit receipts survive presentation failures; never automatically repeat a mutation. Original exports may retain metadata; rendered previews explicitly report stripping. Caller controls pagination, rendering and network access. Returned files support native preview and sharing."
         case .pdf:
@@ -181,6 +187,7 @@ struct AppleNativeTool: NativeTool {
                         (required.isEmpty ? "" : "; requires " + required.joined(separator: ", ")))
                 }
             }
+            if kind == .health { properties["query"] = Self.healthToolQuerySchema }
             var argumentSchema = NativeToolSchema.object(properties: properties)
             argumentSchema["description"] = operationNotes.joined(separator: "\n")
             var envelopeProperties: [String: Any] = [
@@ -424,7 +431,8 @@ struct AppleNativeTool: NativeTool {
                 (try? JSONDecoder().decode(HanlinSoundAnalysisResult.self, from: Data(response.utf8)))?.completionStatus == "partial") ||
                 (kind == .media &&
                 (try? JSONDecoder().decode(HanlinMediaResult.self, from: Data(response.utf8)))?.completionStatus != "completed") ||
-                (kind == .motion && Self.motionResultIsIncomplete(response))
+                (kind == .motion && Self.motionResultIsIncomplete(response)) ||
+                (kind == .health && Self.healthResultIsIncomplete(response))
             return NativeToolResult(
                 modelText: response, userText: blocks.first?.body ?? title, uiBlocks: blocks,
                 outcome: partial ? .failed : .succeeded,
@@ -565,6 +573,8 @@ struct AppleNativeTool: NativeTool {
             nil // Native media request options are already available in the tool schema.
         case .motion:
             nil // Motion request options are available in the tool schema; dedicated composer UI has its own owner.
+        case .health:
+            nil // Functional query options are in the shared schema; dedicated Health UI has its own owner.
         case .soundAnalysis:
             .init(panels: [.init(id: "sound-analysis-options", title: RuntimeL10n.string("Sound analysis settings"), fields: [
                 .init(key: "windowDurationSeconds", title: RuntimeL10n.string("Analysis window in seconds"), kind: .number, minimum: 0),
@@ -997,6 +1007,7 @@ struct AppleNativeTool: NativeTool {
                               translationRequest: HanlinTranslationRequest? = nil) async throws -> [NativeUIBlock] {
         if kind == .media { return try Self.mediaResultBlocks(json: json) }
         if kind == .motion { return try Self.motionResultBlocks(json: json) }
+        if kind == .health { return try Self.healthResultBlocks(json: json) }
         let value = try JSONSerialization.jsonObject(with: Data(json.utf8), options: [.fragmentsAllowed])
         let copy = NativeUIAction(type: .copyText, title: RuntimeL10n.string("Copy response"),
                                   systemImage: "doc.on.doc", text: json)
@@ -1470,6 +1481,8 @@ struct AppleNativeTool: NativeTool {
             deliverMediaProgress(encoded, sink: sink)
         } else if kind == .motion {
             deliverMotionProgress(encoded, sink: sink)
+        } else if kind == .health {
+            deliverHealthProgress(encoded, sink: sink)
         } else if kind == .speech, let event = try? JSONDecoder().decode(HanlinAppleSpeechProgress.self, from: data) {
             if let transcript = event.transcript {
                 sink(RuntimeL10n.string(transcript.isFinal ? "Final transcript" : "Partial transcript") + ": " + transcript.text)
