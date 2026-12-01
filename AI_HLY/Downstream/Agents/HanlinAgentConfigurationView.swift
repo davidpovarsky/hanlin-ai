@@ -315,19 +315,22 @@ struct HanlinAgentConfigurationView: View {
                     Text(HanlinAgentEditorText.home($0)).tag($0)
                 }
             }
+            .accessibilityIdentifier("hanlin-agent-home-kind")
             HanlinAgentLineListField(title: text("Conversation starters"), values: $profile.suggestedStarters)
             NavigationLink(text("Preview home")) {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 16) {
-                        HanlinAgentHomeView(profile: profile, onDraft: { previewPrompt = $0 })
+                        HanlinAgentHomeView(profile: profile, mode: .preview, onDraft: { previewPrompt = $0 })
                         if !previewPrompt.isEmpty {
                             TextField(text("Start a conversation"), text: $previewPrompt, axis: .vertical)
                                 .textFieldStyle(.roundedBorder)
+                                .accessibilityIdentifier("hanlin-agent-home-preview-draft")
                         }
                     }.padding()
                 }
                 .navigationTitle(text("Preview home"))
             }
+            .accessibilityIdentifier("hanlin-agent-home-preview-open")
             if profile.home.kind == .openUI {
                 Picker(text("Component library"), selection: Binding(
                     get: { profile.home.catalogID ?? "" },
@@ -350,6 +353,7 @@ struct HanlinAgentConfigurationView: View {
                 }))
                 .font(.system(.body, design: .monospaced)).frame(minHeight: 140)
                 .accessibilityLabel(text("OpenUI page source"))
+                .accessibilityIdentifier("hanlin-agent-home-source")
             }
             if profile.home.kind == .miniApp {
                 Picker(text("MiniApp"), selection: Binding(
