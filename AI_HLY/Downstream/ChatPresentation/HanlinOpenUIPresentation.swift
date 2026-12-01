@@ -160,17 +160,20 @@ struct HanlinInlineMessageDocument: View {
         let document = compose(context: context)
         ChatMarkdownView(text: messageText, messageText: messageText,
             documentParts: document.parts, embeddedBlockRenderer: document.renderer,
+            sourceBlockPrefixAliases: document.legacySourcePrefixes,
             savePersonal: savePersonal, saveKnowledge: saveKnowledge)
     }
 
     struct Composition {
         let parts: [MarkdownDocumentPart]
         let renderer: MarkdownEmbeddedBlockRenderer
+        let legacySourcePrefixes: [String: String]
     }
 
     func compose(context: HanlinRichMessageContext?) -> Composition {
         var output: [MarkdownDocumentPart] = []
         var rich: [String: @MainActor @Sendable () -> AnyView] = [:]
+        var legacySourcePrefixes: [String: String] = [:]
         for part in parts {
             switch part.content {
             case .embedded(let render):
@@ -195,8 +198,19 @@ struct HanlinInlineMessageDocument: View {
                     let id = part.id + "/" + segment.id
                     switch segment.payload {
                     case .markdown(let text):
-                        output.append(MarkdownDocumentPart(id: id,
-                            sourcePrefix: sourcePrefix + "openui-segment:" + segment.id + ":", markdown: text))
+                        let segmentedPrefix = sourcePrefix + "openui-segment:" + segment.id + ":"
+                        if segment.streamOrder == 0 {
+                            // Prose already visible before a fence keeps its parser/cache
+                            // identity while the header arrives or becomes ordinary code.
+                            output.append(MarkdownDocumentPart(id: part.id,
+                                sourcePrefix: sourcePrefix, markdown: text))
+                            // Older finalized OpenUI messages saved this first paragraph
+                            // under the segment namespace. Resolve only that exact alias.
+                            legacySourcePrefixes[segmentedPrefix] = sourcePrefix
+                        } else {
+                            output.append(MarkdownDocumentPart(id: id,
+                                sourcePrefix: segmentedPrefix, markdown: text))
+                        }
                     case .openUI:
                         let scoped = MessageRichPart(id: id, identity: segment.identity,
                             streamOrder: segment.streamOrder, catalogVersions: segment.catalogVersions,
@@ -211,7 +225,8 @@ struct HanlinInlineMessageDocument: View {
             }
         }
         let renderers = rich
-        return Composition(parts: output, renderer: { id in renderers[id]?() })
+        return Composition(parts: output, renderer: { id in renderers[id]?() },
+            legacySourcePrefixes: legacySourcePrefixes)
     }
 
     private func openUIBlock(_ part: MessageRichPart, context: HanlinRichMessageContext) -> some View {
