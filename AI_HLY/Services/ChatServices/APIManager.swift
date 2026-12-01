@@ -4229,6 +4229,26 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                 && AgentRunLifecycleCoordinator.shared.isCurrentRun(runID)
         }
 
+        let delegationActivity = HanlinAgentDelegationActivityProjection(ownerRunID: runID) { event in
+            guard acceptsLiveCallback() else { return }
+            continuation.yield(StreamData(agentEvents: [event]))
+        }
+        agentSessionOwner.onDelegationEvent = { event in
+            guard acceptsLiveCallback() else { return }
+            delegationActivity.receive(event)
+        }
+        agentSessionOwner.onDelegationActivityEvents = { delegationID, events in
+            guard acceptsLiveCallback() else { return }
+            delegationActivity.receiveToolEvents(events, delegationID: delegationID)
+        }
+        defer {
+            // A retired request must not clear a newer request's projection.
+            if requestAdmissionEpoch == callbackEpoch {
+                agentSessionOwner.onDelegationEvent = nil
+                agentSessionOwner.onDelegationActivityEvents = nil
+            }
+        }
+
         let toolAdapter = preparedAssistantTools.map { prepared in HanlinAISDKToolAdapter(
             session: session,
             preparedTools: prepared,
