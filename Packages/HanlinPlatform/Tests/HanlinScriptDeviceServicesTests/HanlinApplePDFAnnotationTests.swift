@@ -180,6 +180,26 @@ struct HanlinApplePDFAnnotationTests {
         fill.formUpdates = [name, checkbox, radio, choices, secret]
         let filled = try await service.execute(fill, inputs: [.data(inputBytes)])
         let filledBytes = try Self.bytes(filled)
+        let provider = try #require(CGDataProvider(data: filledBytes as CFData))
+        let raw = try #require(CGPDFDocument(provider))
+        let dict = try #require(raw.page(at: 1)?.dictionary)
+        var annots: CGPDFArrayRef?
+        try #require(CGPDFDictionaryGetArray(dict, "Annots", &annots))
+        let all = try #require(annots)
+        var stored: [String] = []
+        for index in 0..<CGPDFArrayGetCount(all) {
+            var item: CGPDFDictionaryRef?, fieldName: CGPDFStringRef?, values: CGPDFArrayRef?
+            guard CGPDFArrayGetDictionary(all, index, &item), let item,
+                  CGPDFDictionaryGetString(item, "T", &fieldName), let fieldName,
+                  (CGPDFStringCopyTextString(fieldName) as String?) == "choices",
+                  CGPDFDictionaryGetArray(item, "V", &values), let values else { continue }
+            stored = (0..<CGPDFArrayGetCount(values)).compactMap { i in
+                var element: CGPDFStringRef?
+                guard CGPDFArrayGetString(values, i, &element), let element else { return nil }
+                return CGPDFStringCopyTextString(element) as String?
+            }
+        }
+        #expect(stored == ["A", "O"])
         let read = try await service.execute(.init(operation: .formFields), inputs: [.data(filledBytes)])
         let fields = try #require(read.formFields)
         #expect(fields.first { $0.fieldName == "name" }?.stringValue == "Hanlin")
@@ -192,6 +212,17 @@ struct HanlinApplePDFAnnotationTests {
         #expect(actualSecret.stringValue == nil)
         let native = try #require(PDFDocument(data: filledBytes))
         #expect(native.page(at: 0)?.annotations.first { $0.fieldName == "secret" }?.widgetStringValue == "hidden-value")
+        // Edit the same PDF a second time, including an existing multi-valued
+        // choice and a radio selection in the opposite direction.
+        radio.buttonValue = "low"
+        choices.choiceIndices = [1, 2]
+        fill.formUpdates = [radio, choices]
+        let refilled = try await service.execute(fill, inputs: [.data(filledBytes)])
+        let secondRead = try await service.execute(.init(operation: .formFields), inputs: [.data(Self.bytes(refilled))])
+        #expect(secondRead.formFields?.first { $0.fieldName == "choices" }?.selectedValues == ["B", "O"])
+        #expect(secondRead.formFields?.first { $0.fieldName == "priority" && $0.buttonOnValue == "low" }?.buttonState == "on")
+        #expect(secondRead.formFields?.first { $0.fieldName == "priority" && $0.buttonOnValue == "high" }?.buttonState == "off")
+        #expect(secondRead.formFields?.first { $0.fieldName == "secret" }?.valueRedacted == true)
         var tooLong = HanlinApplePDFFormUpdate(fieldName: "name"); tooLong.text = String(repeating: "x", count: 13)
         fill.formUpdates = [tooLong]
         do {
@@ -225,7 +256,7 @@ struct HanlinApplePDFAnnotationTests {
         ]
         let result = try await service.execute(add, inputs: [.data(Self.document())])
         let initialBytes = try Self.bytes(result)
-        try Self.requireAppearanceStrings(initialBytes, fontName: fontName, expectedSizes: [17.75, 21.25])
+        try await Self.requireAppearanceStrings(initialBytes, fontName: fontName, expectedSizes: [17.75, 21.25])
         let read = try await service.execute(.init(operation: .annotations), inputs: [.data(initialBytes)])
         let reference = try #require(read.annotations?.first { $0.reference.expectedName == "appearance-note" }?.reference)
         var properties = HanlinApplePDFAnnotationProperties()
@@ -234,13 +265,13 @@ struct HanlinApplePDFAnnotationTests {
         update.annotationUpdates = [.init(target: reference, properties: properties)]
         let updated = try await service.execute(update, inputs: [.data(initialBytes)])
         let updatedBytes = try Self.bytes(updated)
-        try Self.requireAppearanceStrings(updatedBytes, fontName: fontName, expectedSizes: [17.75, 21.25])
+        try await Self.requireAppearanceStrings(updatedBytes, fontName: fontName, expectedSizes: [17.75, 21.25])
         var form = HanlinApplePDFFormUpdate(fieldName: "appearance-field")
         form.text = "Filled value"
         var fill = HanlinPDFOperationRequest(operation: .fillForm); fill.formUpdates = [form]
         let filled = try await service.execute(fill, inputs: [.data(updatedBytes)])
         let filledBytes = try Self.bytes(filled)
-        try Self.requireAppearanceStrings(filledBytes, fontName: fontName, expectedSizes: [17.75, 21.25])
+        try await Self.requireAppearanceStrings(filledBytes, fontName: fontName, expectedSizes: [17.75, 21.25])
     }
 
 
@@ -280,6 +311,53 @@ struct HanlinApplePDFAnnotationTests {
         try Self.requireInternalLinkTarget(source)
     }
 
+    @Test @MainActor
+    func bookmarkEditsPreserveSourceObjectsAcrossRevisionsAndEncryption() async throws {
+        let original = try #require(PDFDocument(data: Self.internalLinkDocument()))
+        let date = Date(timeIntervalSince1970: 1_700_000_000)
+        original.documentAttributes = [PDFDocumentAttribute.titleAttribute: "Source title",
+                                       PDFDocumentAttribute.creationDateAttribute: date]
+        let first = try #require(original.page(at: 0))
+        let field = PDFAnnotation(bounds: CGRect(x: 40, y: 550, width: 180, height: 30),
+                                  forType: .widget, withProperties: nil)
+        field.widgetFieldType = .text
+        field.fieldName = "existing-field"
+        field.widgetStringValue = "existing value"
+        #expect(field.setValue("existing-annotation", forAnnotationKey: .name))
+        first.addAnnotation(field)
+        let bytes = try #require(original.dataRepresentation())
+        let service = HanlinApplePDFService()
+        var set = HanlinPDFOperationRequest(operation: .setBookmarks)
+        set.bookmarks = [.init(title: "ראשון", pageNumber: 2, x: 7, y: 31)]
+        let revised = try Self.bytes(try await service.execute(set, inputs: [.data(bytes)]))
+        #expect(revised.starts(with: bytes))
+        try Self.requireInternalLinkTarget(revised)
+        let pdf = try #require(PDFDocument(data: revised))
+        #expect(pdf.outlineRoot?.child(at: 0)?.label == "ראשון")
+        #expect(pdf.outlineRoot?.child(at: 0)?.destination?.point == CGPoint(x: 7, y: 31))
+        let widget = try #require(pdf.page(at: 0)?.annotations.first { $0.fieldName == "existing-field" })
+        #expect(widget.value(forAnnotationKey: .name) as? String == "existing-annotation")
+        #expect(widget.widgetStringValue == "existing value")
+        #expect(pdf.documentAttributes?[PDFDocumentAttribute.creationDateAttribute] as? Date == date)
+        set.bookmarks = []
+        let cleared = try Self.bytes(try await service.execute(set, inputs: [.data(revised)]))
+        #expect(cleared.starts(with: revised))
+        #expect(PDFDocument(data: cleared)?.outlineRoot == nil)
+        try Self.requireInternalLinkTarget(cleared)
+
+        set.bookmarks = [.init(title: "Secured", pageNumber: 2)]
+        set.outputOwnerPassword = "fixture-owner"
+        set.outputUserPassword = "fixture-reader"
+        set.outputPermissions = 255
+        let protected = try Self.bytes(try await service.execute(set, inputs: [.data(bytes)]))
+        let secured = try #require(PDFDocument(data: protected))
+        #expect(secured.isLocked && secured.isEncrypted)
+        try #require(secured.unlock(withPassword: "fixture-reader"))
+        let target = try #require(secured.outlineRoot?.child(at: 0)?.destination?.page)
+        #expect(secured.index(for: target) == 1)
+        #expect(secured.page(at: 0)?.annotations.first { $0.fieldName == "existing-field" }?.widgetStringValue == "existing value")
+    }
+
     @MainActor
     private static func internalLinkDocument() -> Data {
         UIGraphicsPDFRenderer(bounds: CGRect(x: 0, y: 0, width: 612, height: 792)).pdfData { context in
@@ -314,13 +392,20 @@ struct HanlinApplePDFAnnotationTests {
     }
 
     @MainActor
-    private static func requireAppearanceStrings(_ data: Data, fontName: String, expectedSizes: [CGFloat]) throws {
+    private static func requireAppearanceStrings(_ data: Data, fontName: String, expectedSizes: [CGFloat]) async throws {
         let document = try #require(PDFDocument(data: data))
         let page = try #require(document.page(at: 0))
         #expect(page.annotations.count == expectedSizes.count)
+        let inspected = try await HanlinApplePDFService().execute(.init(operation: .annotations), inputs: [.data(data)])
+        #expect(inspected.annotations?.compactMap { $0.properties.fontSize } == expectedSizes.map { Double($0) })
         for (annotation, expectedSize) in zip(page.annotations, expectedSizes) {
             #expect(annotation.font?.fontName == fontName)
-            #expect(annotation.font?.pointSize == expectedSize)
+            // iOS 27 synthesizes an integer-sized UIFont for a fractional stored Tf operand.
+            if ProcessInfo.processInfo.operatingSystemVersion.majorVersion == 27 {
+                #expect(annotation.font?.pointSize == expectedSize.rounded())
+            } else {
+                #expect(annotation.font?.pointSize == expectedSize)
+            }
         }
         let provider = try #require(CGDataProvider(data: data as CFData))
         let raw = try #require(CGPDFDocument(provider))
@@ -338,7 +423,11 @@ struct HanlinApplePDFAnnotationTests {
             #expect(CGPDFDictionaryGetString(value, "DA", &appearance))
             let string = try #require(appearance)
             let text = try #require(CGPDFStringCopyTextString(string))
-            #expect((text as String).contains("/" + fontName + " "))
+            let tokens = (text as String).split(whereSeparator: { $0.isWhitespace })
+            let tf = try #require(tokens.firstIndex(of: "Tf"))
+            try #require(tf >= 2)
+            #expect(tokens[tf - 2] == "/" + fontName)
+            #expect(Double(tokens[tf - 1]) == Double(expectedSizes[index]))
             var name: UnsafePointer<CChar>?
             #expect(!CGPDFDictionaryGetName(value, "DA", &name))
         }

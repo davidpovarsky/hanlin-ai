@@ -203,9 +203,10 @@ public actor HanlinApplePDFService {
             result.bookmarks = try Self.readBookmarks(document)
         case .setBookmarks:
             try Self.require(document.allowsDocumentChanges, "documentChanges")
-            document.outlineRoot = try Self.makeBookmarks(request.bookmarks!, document: document)
+            for entry in request.bookmarks! { try Self.validatePages(entry, document: document) }
             Self.applyMetadata(request.metadata, to: document)
-            result.artifacts = [try Self.artifact(document, name: "bookmarked.pdf", request: request, sourceEncrypted: document.isEncrypted)]
+            result.artifacts = [try Self.artifact(document, name: "bookmarked.pdf", request: request, sourceEncrypted: document.isEncrypted,
+                original: snapshots.first?.input)]
         case .export:
             if request.metadata != nil || request.burnInAnnotations == true || request.saveTextFromOCR == true ||
                 request.saveImagesAsJPEG == true || request.optimizeImagesForScreen == true {
@@ -231,12 +232,18 @@ public actor HanlinApplePDFService {
             result.annotations = try Self.addAnnotations(request.annotations!, to: document)
             result.affectedAnnotations = result.annotations?.count
             Self.applyMetadata(request.metadata, to: document)
-            result.artifacts = [try Self.artifact(document, name: "annotated.pdf", request: request, sourceEncrypted: document.isEncrypted)]
+            result.artifacts = [try Self.artifact(document, name: "annotated.pdf", request: request, sourceEncrypted: document.isEncrypted,
+                links: zip(result.annotations ?? [], request.annotations!).compactMap { row, input in
+                    input.properties.destination.map { (row.reference, $0) }
+                }, fields: (result.annotations ?? []).compactMap(\.formField))]
         case .updateAnnotations:
             result.annotations = try Self.updateAnnotations(request.annotationUpdates!, in: document)
             result.affectedAnnotations = result.annotations?.count
             Self.applyMetadata(request.metadata, to: document)
-            result.artifacts = [try Self.artifact(document, name: "annotations-updated.pdf", request: request, sourceEncrypted: document.isEncrypted)]
+            result.artifacts = [try Self.artifact(document, name: "annotations-updated.pdf", request: request, sourceEncrypted: document.isEncrypted,
+                links: zip(result.annotations ?? [], request.annotationUpdates!).compactMap { row, input in
+                    input.properties.destination.map { (row.reference, $0) }
+                })]
         case .removeAnnotations:
             result.affectedAnnotations = try Self.removeAnnotations(request.annotationTargets!, from: document)
             Self.applyMetadata(request.metadata, to: document)
@@ -254,7 +261,8 @@ public actor HanlinApplePDFService {
             result.formFields = try Self.fillForm(request.formUpdates!, in: document)
             result.affectedAnnotations = result.formFields?.count
             Self.applyMetadata(request.metadata, to: document)
-            result.artifacts = [try Self.artifact(document, name: "form-filled.pdf", request: request, sourceEncrypted: document.isEncrypted)]
+            result.artifacts = [try Self.artifact(document, name: "form-filled.pdf", request: request, sourceEncrypted: document.isEncrypted,
+                fields: result.formFields ?? [])]
         case .createFromImages:
             preconditionFailure("Image creation returns before PDF input parsing")
         }
@@ -438,7 +446,10 @@ public actor HanlinApplePDFService {
     }
 
     private static func artifact(_ document: PDFDocument, name: String,
-                                 request: HanlinPDFOperationRequest, sourceEncrypted: Bool) throws -> HanlinApplePDFArtifact {
+                                 request: HanlinPDFOperationRequest, sourceEncrypted: Bool,
+                                 original: HanlinAppleResourceInput? = nil,
+                                 links: [(HanlinApplePDFAnnotationReference, HanlinApplePDFDestination)] = [],
+                                 fields: [HanlinApplePDFFormField] = []) throws -> HanlinApplePDFArtifact {
         try Task.checkCancellation()
         var options: [PDFDocumentWriteOption: Any] = [:]
         if let value = request.outputOwnerPassword { options[.ownerPasswordOption] = value }
@@ -448,8 +459,50 @@ public actor HanlinApplePDFService {
         if let value = request.saveTextFromOCR { options[.saveTextFromOCROption] = value }
         if let value = request.saveImagesAsJPEG { options[.saveImagesAsJPEGOption] = value }
         if let value = request.optimizeImagesForScreen { options[.optimizeImagesForScreenOption] = value }
-        guard let data = document.dataRepresentation(options: options),
-              let verification = PDFDocument(data: data) else { throw HanlinApplePDFError.outputEncodingFailed }
+        let data: Data
+        let writeLinks = request.burnInAnnotations == true ? [] : links
+        let writeButtons = request.burnInAnnotations == true ? [] : fields.filter { $0.controlType == "checkBox" || $0.controlType == "radioButton" }
+        let multiSelections = request.burnInAnnotations == true ? [] : fields.filter { ($0.selectedValues?.count ?? 0) > 1 }
+        if request.operation == .setBookmarks || !writeLinks.isEmpty || !writeButtons.isEmpty || !multiSelections.isEmpty {
+            if sourceEncrypted && request.outputOwnerPassword == nil && request.allowUnencryptedOutput != true {
+                throw HanlinApplePDFError.explicitEncryptionChoiceRequired
+            }
+            let security = options.filter { [.ownerPasswordOption, .userPasswordOption, .accessPermissionsOption].contains($0.key) }
+            let transformations = options.filter { security[$0.key] == nil }
+            var writer: HanlinPDFNavigationWriter?
+            if let original, !sourceEncrypted, transformations.isEmpty, request.metadata == nil {
+                let bytes: Data
+                switch original {
+                case .data(let input): bytes = input
+                case .fileURL(let url): bytes = try Data(contentsOf: url, options: .mappedIfSafe)
+                }
+                do { writer = try HanlinPDFNavigationWriter(bytes, pageCount: document.pageCount) }
+                catch HanlinApplePDFError.outputEncodingFailed { /* Normalize unsupported xref encodings with PDFKit. */ }
+            }
+            if writer == nil {
+                guard let normalized = document.dataRepresentation(options: transformations) else { throw HanlinApplePDFError.outputEncodingFailed }
+                writer = try HanlinPDFNavigationWriter(normalized, pageCount: document.pageCount)
+            }
+            guard var navigation = writer else { throw HanlinApplePDFError.outputEncodingFailed }
+            if let bookmarks = request.bookmarks { try navigation.setBookmarks(bookmarks, document: document) }
+            for (target, destination) in writeLinks { try navigation.setLink(target, to: destination, document: document) }
+            // Sibling radio widgets can share their parent's V. Store the selected
+            // export value last, after the individual off-state appearances.
+            for group in [writeButtons.filter { $0.buttonState != "on" }, writeButtons.filter { $0.buttonState == "on" }] {
+                for field in group { try navigation.setButton(field, creating: request.operation == .addAnnotations) }
+            }
+            for field in multiSelections { try navigation.setMultipleSelection(field) }
+            let updated = try navigation.finish()
+            if security.isEmpty { data = updated }
+            else {
+                guard let secured = PDFDocument(data: updated)?.dataRepresentation(options: security) else { throw HanlinApplePDFError.outputEncodingFailed }
+                data = secured
+            }
+        } else {
+            guard let encoded = document.dataRepresentation(options: options) else { throw HanlinApplePDFError.outputEncodingFailed }
+            data = encoded
+        }
+        guard let verification = PDFDocument(data: data) else { throw HanlinApplePDFError.outputEncodingFailed }
         try Task.checkCancellation()
         if request.outputOwnerPassword != nil && !verification.isEncrypted {
             throw HanlinApplePDFError.outputEncodingFailed
@@ -495,28 +548,13 @@ public actor HanlinApplePDFService {
         return roots.compactMap { nodes[ObjectIdentifier($0)] }
     }
 
-    private static func makeBookmarks(_ entries: [HanlinApplePDFBookmark], document: PDFDocument) throws -> PDFOutline {
-        let root = PDFOutline()
-        document.outlineRoot = root
-        var openStates: [(PDFOutline, Bool)] = []
-        var pending: [(HanlinApplePDFBookmark, PDFOutline)] = entries.reversed().map { ($0, root) }
-        while let (entry, parent) = pending.popLast() {
+    private static func validatePages(_ entry: HanlinApplePDFBookmark, document: PDFDocument) throws {
+        var pending = [entry]
+        while let next = pending.popLast() {
             try Task.checkCancellation()
-            let node = PDFOutline(); node.label = entry.title
-            // Unparented PDFOutline nodes are roots; native destination/action
-            // setters have no effect until the child belongs to its parent.
-            parent.insertChild(node, at: parent.numberOfChildren)
-            openStates.append((node, entry.isOpen))
-            if let number = entry.pageNumber {
-                let page = try page(number, in: document)
-                let bounds = page.bounds(for: .cropBox)
-                node.destination = PDFDestination(page: page, at: CGPoint(x: entry.x ?? bounds.minX, y: entry.y ?? bounds.maxY))
-            }
-            pending.append(contentsOf: entry.children.reversed().map { ($0, node) })
+            if let number = next.pageNumber { _ = try page(number, in: document) }
+            pending.append(contentsOf: next.children)
         }
-        // Native isOpen also has no effect before children exist.
-        for (node, isOpen) in openStates.reversed() { node.isOpen = isOpen }
-        return root
     }
 
     private static func cloneOutlines(_ root: PDFOutline?, into destination: PDFOutline,

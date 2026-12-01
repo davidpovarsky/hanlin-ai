@@ -90,8 +90,10 @@ extension HanlinApplePDFService {
             try apply(entry.properties, to: annotation, document: document)
         }
         return try zip(entries, targets).map { entry, annotation in
-            try annotationResult(annotation, reference: reference(annotation, page: entry.target.pageNumber,
+            var result = try annotationResult(annotation, reference: reference(annotation, page: entry.target.pageNumber,
                 index: entry.target.annotationIndex - 1), document: document)
+            if let size = entry.properties.fontSize { result.properties.fontSize = size }
+            return result
         }
     }
 
@@ -152,6 +154,8 @@ extension HanlinApplePDFService {
         }
         var touched = Set<ObjectIdentifier>()
         var changed: [(PDFAnnotation, Int, Int)] = []
+        var buttonStates: [ObjectIdentifier: String] = [:]
+        var choices: [ObjectIdentifier: (indices: [Int], values: [String])] = [:]
         for update in updates {
             try Task.checkCancellation()
             let targets: [(PDFAnnotation, Int, Int)]
@@ -191,21 +195,33 @@ extension HanlinApplePDFService {
                     $0.0.widgetControlType == .radioButtonControl && !$0.0.allowsToggleToOff && $0.0.buttonWidgetState == .onState
                 }) { throw HanlinAppleDeviceServiceError.invalidRequest("pdf_radio_group_cannot_toggle_off") }
                 for (annotation, _, _) in targets {
-                    annotation.buttonWidgetState = annotation.buttonWidgetStateString == value ? .onState : .offState
+                    // Keep the original native state appearance streams available to the writer.
+                    buttonStates[ObjectIdentifier(annotation)] = annotation.buttonWidgetStateString == value ? "on" : "off"
                 }
             } else {
                 guard targets.allSatisfy({ $0.0.widgetFieldType == .choice }) else { throw HanlinAppleDeviceServiceError.invalidRequest("pdf_choice_value_requires_choice_field") }
                 for (annotation, _, _) in targets {
-                    try applyChoice(update, annotation: annotation)
+                    choices[ObjectIdentifier(annotation)] = try applyChoice(update, annotation: annotation)
                 }
             }
-            for (annotation, _, _) in targets { try preserveNativeDefaultAppearanceString(annotation) }
+            for (annotation, _, index) in targets where annotation.widgetFieldType != .button {
+                try preserveNativeDefaultAppearanceString(annotation, size: appearanceSize(storedAppearance(annotation, index: index)))
+            }
             changed.append(contentsOf: targets)
         }
-        return changed.map { formField($0.0, reference: reference($0.0, page: $0.1, index: $0.2)) }
+        return changed.map { annotation, page, index in
+            var field = formField(annotation, reference: reference(annotation, page: page, index: index))
+            if let state = buttonStates[ObjectIdentifier(annotation)] { field.buttonState = state }
+            if let selection = choices[ObjectIdentifier(annotation)] {
+                field.selectedIndices = selection.indices
+                field.selectedValues = selection.values
+                field.stringValue = selection.values.count == 1 ? selection.values[0] : nil
+            }
+            return field
+        }
     }
 
-    private static func applyChoice(_ update: HanlinApplePDFFormUpdate, annotation: PDFAnnotation) throws {
+    private static func applyChoice(_ update: HanlinApplePDFFormUpdate, annotation: PDFAnnotation) throws -> (indices: [Int], values: [String]) {
         let choices = nativeChoices(annotation)
         let flags = fieldFlags(annotation)
         let multiple = flags & (1 << 21) != 0 // ISO 32000-1 table 230: bit 22.
@@ -228,20 +244,20 @@ extension HanlinApplePDFService {
         }
         guard multiple || values.count <= 1 else { throw HanlinAppleDeviceServiceError.invalidRequest("pdf_field_does_not_allow_multiple_selection") }
         let indexKey = PDFAnnotationKey(rawValue: "/I")
-        if values.isEmpty {
-            annotation.removeValue(forAnnotationKey: .widgetValue)
-            annotation.removeValue(forAnnotationKey: indexKey)
-        } else if values.count == 1 {
-            annotation.widgetStringValue = values[0]
-            if indices.count == 1 {
-                guard annotation.setValue(indices.map(NSNumber.init(value:)), forAnnotationKey: indexKey) else { throw HanlinApplePDFError.outputEncodingFailed }
+        if let first = values.first {
+            // PDFKit's appearance renderer expects a scalar widgetStringValue. A
+            // multi-select /V array is installed in the encoded PDF after rendering.
+            annotation.widgetStringValue = first
+            if !indices.isEmpty {
+                guard annotation.setValue(indices.map(NSNumber.init(value:)), forAnnotationKey: indexKey) else {
+                    throw HanlinApplePDFError.outputEncodingFailed
+                }
             } else { annotation.removeValue(forAnnotationKey: indexKey) }
         } else {
-            guard annotation.setValue(values, forAnnotationKey: .widgetValue),
-                  annotation.setValue(indices.map(NSNumber.init(value:)), forAnnotationKey: indexKey) else {
-                throw HanlinApplePDFError.outputEncodingFailed
-            }
+            annotation.removeValue(forAnnotationKey: .widgetValue)
+            annotation.removeValue(forAnnotationKey: indexKey)
         }
+        return (indices, values)
     }
 
     private static func reference(_ annotation: PDFAnnotation, page: Int, index: Int) -> HanlinApplePDFAnnotationReference {
@@ -308,16 +324,73 @@ extension HanlinApplePDFService {
         #endif
     }
 
-    /// PDFKit on the verified iOS 27 runtime serializes a newly generated DA
-    /// beginning "/" as a PDF name. A leading PDF lexical whitespace preserves
-    /// the same native appearance program while writing the required string.
-    /// Reuse PDFKit's program; never reconstruct fonts or touch other entries.
-    private static func preserveNativeDefaultAppearanceString(_ annotation: PDFAnnotation) throws {
+    // PDFKit's synthesized DA and font getter round fractional sizes on iOS 27.
+    // Read the actual PDF string for an existing annotation, retaining its color operators.
+    private static func storedDictionary(_ annotation: PDFAnnotation, index knownIndex: Int? = nil) -> CGPDFDictionaryRef? {
+        guard let page = annotation.page, let dictionary = page.pageRef?.dictionary,
+              let index = knownIndex ?? page.annotations.firstIndex(where: { $0 === annotation }) else { return nil }
+        var list: CGPDFArrayRef?
+        var item: CGPDFDictionaryRef?
+        guard CGPDFDictionaryGetArray(dictionary, "Annots", &list), let list,
+              index < CGPDFArrayGetCount(list), CGPDFArrayGetDictionary(list, index, &item) else { return nil }
+        return item
+    }
+
+    private static func storedAppearance(_ annotation: PDFAnnotation, index: Int? = nil) -> String? {
+        var string: CGPDFStringRef?
+        guard let item = storedDictionary(annotation, index: index),
+              CGPDFDictionaryGetString(item, "DA", &string), let string,
+              let value = CGPDFStringCopyTextString(string) else { return nil }
+        return value as String
+    }
+
+    // PDFKit's scalar getter cannot represent a multi-select value. Resolve the
+    // standard field dictionary, including inherited /V on a parent field.
+    private static func storedChoiceValues(_ annotation: PDFAnnotation, index: Int) -> [String]? {
+        var item = storedDictionary(annotation, index: index)
+        var seen = Set<CGPDFDictionaryRef>()
+        while let field = item, seen.insert(field).inserted {
+            var values: CGPDFArrayRef?
+            if CGPDFDictionaryGetArray(field, "V", &values), let values {
+                return (0..<CGPDFArrayGetCount(values)).compactMap { i in
+                    var value: CGPDFStringRef?
+                    guard CGPDFArrayGetString(values, i, &value), let value,
+                          let text = CGPDFStringCopyTextString(value) else { return nil }
+                    return text as String
+                }
+            }
+            var local: CGPDFObjectRef?
+            if CGPDFDictionaryGetObject(field, "V", &local) { return nil }
+            var parent: CGPDFDictionaryRef?
+            guard CGPDFDictionaryGetDictionary(field, "Parent", &parent) else { return nil }
+            item = parent
+        }
+        return nil
+    }
+
+    private static func fontSizeRange(in appearance: String) -> Range<String.Index>? {
+        // Only the font-size operand of a PDFKit-generated leading font selection.
+        guard let prefix = appearance.range(of: #"^\s*/[^\s/]+\s+[-+]?(?:\d+(?:\.\d*)?|\.\d+)\s+Tf\b"#,
+                                            options: .regularExpression) else { return nil }
+        return appearance.range(of: #"[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?=\s+Tf\b)"#,
+                                options: .regularExpression, range: prefix)
+    }
+
+    private static func appearanceSize(_ appearance: String?) -> Double? {
+        guard let appearance, let range = fontSizeRange(in: appearance) else { return nil }
+        return Double(appearance[range])
+    }
+
+    private static func preserveNativeDefaultAppearanceString(_ annotation: PDFAnnotation, size: Double?) throws {
         guard [PDFAnnotationSubtype.freeText.hanlinTypeName, PDFAnnotationSubtype.widget.hanlinTypeName,
                PDFAnnotationSubtype.popup.hanlinTypeName].contains(annotation.type ?? ""),
-              let appearance = annotation.value(forAnnotationKey: .defaultAppearance) as? String,
-              appearance.hasPrefix("/") else { return }
-        guard annotation.setValue(" " + appearance, forAnnotationKey: .defaultAppearance) else {
+              var appearance = annotation.value(forAnnotationKey: .defaultAppearance) as? String else { return }
+        if let size, let range = fontSizeRange(in: appearance) {
+            let literal = NSDecimalNumber(value: size).stringValue
+            appearance.replaceSubrange(range, with: literal)
+        }
+        if appearance.hasPrefix("/") { appearance.insert(" ", at: appearance.startIndex) }
+        guard annotation.setValue(appearance, forAnnotationKey: .defaultAppearance) else {
             throw HanlinApplePDFError.outputEncodingFailed
         }
     }
@@ -325,6 +398,7 @@ extension HanlinApplePDFService {
     private static func apply(_ properties: HanlinApplePDFAnnotationProperties, to annotation: PDFAnnotation,
                               document: PDFDocument) throws {
         try properties.validate()
+        let size = properties.fontSize ?? appearanceSize(storedAppearance(annotation))
         let type = annotation.type ?? ""
         let textTypes = [PDFAnnotationSubtype.freeText.hanlinTypeName, PDFAnnotationSubtype.popup.hanlinTypeName, PDFAnnotationSubtype.widget.hanlinTypeName]
         if properties.fontName != nil || properties.fontSize != nil || properties.fontColor != nil || properties.alignment != nil {
@@ -415,11 +489,12 @@ extension HanlinApplePDFService {
             let page = try page(value.pageNumber, in: document)
             let bounds = page.bounds(for: .cropBox)
             annotation.url = nil
-            annotation.action = PDFActionGoTo(destination: PDFDestination(page: page, at: CGPoint(x: value.x ?? bounds.minX, y: value.y ?? bounds.maxY)))
+            annotation.action = nil
+            annotation.destination = PDFDestination(page: page, at: CGPoint(x: value.x ?? bounds.minX, y: value.y ?? bounds.maxY))
         }
         if let value = properties.stampName { annotation.stampName = value }
         if let value = properties.isOpen { annotation.isOpen = value }
-        try preserveNativeDefaultAppearanceString(annotation)
+        try preserveNativeDefaultAppearanceString(annotation, size: size)
     }
 
     private static func nativeLineEnding(_ value: HanlinApplePDFLineEnding) -> PDFLineStyle {
@@ -465,7 +540,6 @@ extension HanlinApplePDFService {
 
     private static func configureWidget(_ value: HanlinApplePDFWidgetDefinition, annotation: PDFAnnotation) throws {
         try value.validate()
-        annotation.fieldName = value.fieldName
         switch value.type {
         case .text: annotation.widgetFieldType = .text
         case .choice: annotation.widgetFieldType = .choice
@@ -473,6 +547,8 @@ extension HanlinApplePDFService {
         case .radioButton: annotation.widgetFieldType = .button; annotation.widgetControlType = .radioButtonControl
         case .pushButton: annotation.widgetFieldType = .button; annotation.widgetControlType = .pushButtonControl
         }
+        // Configuring the control type installs a default field name on iOS.
+        annotation.fieldName = value.fieldName
         if let label = value.accessibleLabel {
             guard annotation.setValue(label, forAnnotationKey: .widgetTextLabelUI) else { throw HanlinApplePDFError.outputEncodingFailed }
         }
@@ -525,9 +601,12 @@ extension HanlinApplePDFService {
             result.allowsMultipleSelection = flags & (1 << 21) != 0
             result.isEditableChoice = !annotation.isListChoice && flags & (1 << 18) != 0
             if include {
-                result.stringValue = annotation.widgetStringValue
-                result.selectedValues = annotation.value(forAnnotationKey: .widgetValue) as? [String]
-                    ?? annotation.widgetStringValue.map { [$0] } ?? []
+                if let values = storedChoiceValues(annotation, index: reference.annotationIndex - 1) ?? (annotation.value(forAnnotationKey: .widgetValue) as? [String]) {
+                    result.selectedValues = values
+                } else {
+                    result.stringValue = annotation.widgetStringValue
+                    result.selectedValues = result.stringValue.map { [$0] } ?? []
+                }
                 result.selectedIndices = (annotation.value(forAnnotationKey: PDFAnnotationKey(rawValue: "/I")) as? [NSNumber])?.map(\.intValue)
             }
         } else if annotation.widgetFieldType == .button {
@@ -571,7 +650,8 @@ extension HanlinApplePDFService {
             value.interiorColor = color(annotation.interiorColor)
         }
         if [PDFAnnotationSubtype.freeText.hanlinTypeName, PDFAnnotationSubtype.popup.hanlinTypeName, PDFAnnotationSubtype.widget.hanlinTypeName].contains(type) {
-            value.fontName = annotation.font?.fontName; value.fontSize = annotation.font.map { Double($0.pointSize) }
+            value.fontName = annotation.font?.fontName
+            value.fontSize = appearanceSize(storedAppearance(annotation, index: reference.annotationIndex - 1)) ?? annotation.font.map { Double($0.pointSize) }
             value.fontColor = color(annotation.fontColor)
             switch annotation.alignment { case .left: value.alignment = .left; case .center: value.alignment = .center; case .right: value.alignment = .right; default: break }
         }
