@@ -139,7 +139,9 @@ public final class HanlinAgentDelegationCoordinator {
                         results[request.id] = result
                         onEvent?(.finished(parentRunID: parentRunID, result: result))
                     } else {
-                        group.addTask { @MainActor in try await self.run(request) }
+                        group.addTask { [coordinator = self, request] in
+                            try await coordinator.run(request)
+                        }
                     }
                 }
                 var values: [HanlinAgentDelegationResult] = []
