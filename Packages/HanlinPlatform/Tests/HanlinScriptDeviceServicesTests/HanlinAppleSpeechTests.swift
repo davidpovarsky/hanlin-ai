@@ -166,3 +166,23 @@ struct HanlinAppleSpeechTests {
     }
     #endif
 }
+
+#if canImport(Speech) && canImport(AVFoundation)
+extension HanlinAppleSpeechTests {
+    @Test
+    func actualNativeRetentionAcknowledgmentSurvivesLateCancellation() async throws {
+        let task = Task {
+            let response = try await HanlinAppleSpeechService().execute(.init(operation: .endModelRetention), progress: { event in
+                if event.stage == "operationAcknowledged" {
+                    withUnsafeCurrentTask { $0?.cancel() }
+                }
+            })
+            return (response, Task.isCancelled)
+        }
+        let (response, cancelledAfterNativeReturn) = try await task.value
+        #expect(cancelledAfterNativeReturn)
+        #expect(response.operation == .endModelRetention)
+        #expect(response.warnings.contains { $0.contains("native request to end model retention completed") })
+    }
+}
+#endif

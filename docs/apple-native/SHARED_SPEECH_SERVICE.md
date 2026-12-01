@@ -69,3 +69,16 @@ These selectors require the actual en-US SpeechTranscriber assets and an install
 - https://developer.apple.com/documentation/speech/assetinstallationrequest/downloadandinstall()
 - https://developer.apple.com/documentation/speech/sfspeechrecognizer
 - https://developer.apple.com/videos/play/wwdc2025/277/
+
+## Acknowledged mutations and cancellation
+
+Native authorization, locale reservation/release, successful asset installation
+and completed retention requests retain their actual acknowledgment if Task
+cancellation arrives afterward. operationAcknowledged is emitted only after an
+actual successful native return (including an acknowledged no-op). Native
+mutation errors are retained even if the task is cancelled because partial
+system changes are possible; query the native state instead of assuming rollback.
+Analysis/transcription cancellation still stops native work and throws
+CancellationError. The authored native retention-boundary regression cancels the
+current task only after SpeechModels.endRetention actually returns; native run
+status remains pending the root-owned gate.

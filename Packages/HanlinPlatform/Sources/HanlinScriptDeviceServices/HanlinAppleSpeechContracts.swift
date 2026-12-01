@@ -8,6 +8,9 @@ public enum HanlinSpeechOperation: String, Codable, CaseIterable, Sendable {
     case transcribeFile = "transcribe_file", detectActivity = "detect_activity"
 
     public var requiresAudio: Bool { self == .transcribeFile || self == .detectActivity }
+    public var mayChangeSystemState: Bool {
+        [.requestAuthorization, .reserveLocale, .releaseLocale, .installAssets, .endModelRetention].contains(self)
+    }
     public var requestKeys: Set<String> {
         let analyzer = ["modelRetention", "priority", "ignoresResourceLimits", "audioTrackID"]
         let keys: [String]

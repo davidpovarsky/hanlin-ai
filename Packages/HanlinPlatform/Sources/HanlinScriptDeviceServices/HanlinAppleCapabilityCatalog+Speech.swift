@@ -124,7 +124,7 @@ extension HanlinAppleCapabilityCatalog {
                 ] as [[String: Any]]
             }
             let title = names[operation]!
-            let mutation = [.requestAuthorization, .reserveLocale, .releaseLocale, .installAssets, .endModelRetention].contains(operation)
+            let mutation = operation.mayChangeSystemState
             var entry = descriptor(operationID: "speech." + operation.rawValue, family: "speech", framework: "Speech",
                 english: title.0, hebrew: title.1, request: schema, response: response,
                 swiftSymbol: "HanlinAppleSpeechService.execute(_: HanlinSpeechOperationRequest, input: HanlinAppleResourceInput?, progress: ProgressHandler?) async throws -> HanlinSpeechOperationResult",
@@ -139,6 +139,7 @@ extension HanlinAppleCapabilityCatalog {
                     "The original chat UI remains the microphone/AVAudioEngine owner. This API analyzes a caller-authorized file; it does not start a hidden recording.",
                     "Analyzer final output contains only native final segments. Progress may include volatile segments that replace the same audio range; appending those as final text would duplicate words.",
                     "Offsets are UTF-16; timestamps are seconds. Analyzer word entries preserve native attributed runs and may include whitespace or multiple tokens; confidence is omitted when unavailable.",
+                    "Native permission/reservation/installation/retention acknowledgments survive late Task cancellation. A thrown native mutation error is retained because state may already have changed; query native status to reconcile.",
                     "File cancellation stops the native recognition task or SpeechAnalyzer and suppresses later results. Apple can continue/retry an asset installation after a cancelled initial attempt; query asset_status to reconcile.",
                     "OS27 AssetInputSequenceProvider supports media audio tracks; macOS26 uses the original AVAudioFile input API. audioTrackID and ignoresResourceLimits:true require OS27.",
                     "Legacy taskHint/punctuation/on-device/partial/voice-analytics options and Analyzer transcription/reporting/attribute/content/retention options are engine-specific; incompatible fields are rejected before resource access."
