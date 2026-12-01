@@ -135,6 +135,15 @@ extension HanlinAppleCapabilityCatalog {
                 #else
                 entry.runtimeAvailability = "unsupported"
                 #endif
+            case "translation":
+                #if canImport(Translation) && (os(iOS) || os(macOS))
+                entry.runtimeAvailability = entry.operationID == "translation.supported_languages" ? "available" : "unknown"
+                requirements["installedLanguagePair"] = "evaluatedPerRequest"
+                requirements["nativeDownloadUI"] = "requiredOnlyForExplicitInteractiveSession"
+                notes.append("Translation discovery does not download models or create UI. Actual language-pair installation and device support are read through the shared Translation service; interactive translation requires a system-supplied session.")
+                #else
+                entry.runtimeAvailability = "unsupported"
+                #endif
             case "speech":
                 #if canImport(Speech) && canImport(AVFoundation)
                 requirements["legacySpeechAuthorization"] = authorization["legacy"] ?? "notInspected"
