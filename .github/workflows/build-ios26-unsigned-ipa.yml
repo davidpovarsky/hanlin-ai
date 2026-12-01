@@ -119,7 +119,7 @@ on:
         default: ''
         type: string
       target_validation_group:
-        description: Targeted group; testflight_device_upload with testflight_upload=true archives and uploads without simulator tests
+        description: Targeted group; scaleway_release_ingest with testflight_upload=true verifies existing native proof without hosted Apple work; testflight_device_upload is unvalidated device preview
         required: false
         default: ''
         type: string
@@ -138,10 +138,91 @@ permissions:
 
 concurrency:
   # Independent explicit test obligations must not cancel one another while waiting for a native runner.
-  group: ${{ github.workflow }}-${{ github.ref }}-${{ (github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'agent_sdk_exact_source_proof' && inputs.exact_test_selector == 'HanlinPlatformOriginal79Generic5') && format('original-platform-run-{0}', github.run_id) || (github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'exact_test_selector') && format('exact-test-run-{0}', github.run_id) || (inputs.target_validation_group == 'phase2_app_with_motion') && 'phase2-combined-native' || (inputs.target_validation_group == 'exact_test_selector' && contains(inputs.exact_test_selector, 'AgentSkillsEmbeddedResultsUITests')) && 'embedded-result-acceptance' || (inputs.target_validation_group == 'exact_test_selector' && contains(inputs.exact_test_selector, 'HanlinMorphComposerUITests/testCompact')) && 'explicit-compact-composer' || (inputs.target_validation_group == 'exact_test_selector' && contains(inputs.exact_test_selector, 'testLiveGeminiPythonConsentAndColdReopen')) && 'live-provider-original-app' || (inputs.target_validation_group == 'chat_regression_native' || inputs.target_validation_group == 'simulator_environment_probe' || inputs.target_validation_group == 'device_build' || inputs.target_validation_group == 'project_packaging' || inputs.target_validation_group == 'chat_motion_product' || inputs.target_validation_group == 'a2ui_media_replay_ui' || inputs.target_validation_group == 'native_result_inspection' || inputs.target_validation_group == 'skill_format_app_resolve' || inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he' || inputs.target_validation_group == 'composer_metadata_only' || inputs.target_validation_group == 'composer_sdk_eligibility_diagnostic' || inputs.target_validation_group == 'composer_native_host_diagnostic') && inputs.target_validation_group || inputs.composer_validation_only && 'composer-isolated' || inputs.nativescript_metadata_validation_only && 'nativescript-metadata' || inputs.diagnostics_capture_validation_only && 'diagnostics-capture' || (inputs.code_fence_webkit_validation_only && 'code-fence-webkit' || (inputs.markdown_renderer_validation_only && 'markdown-renderer' || inputs.runtime_bundle_only && 'runtime-bundle' || (inputs.testflight_upload && 'testflight' || 'validation'))) }}
-  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ inputs.target_validation_group == 'scaleway_release_ingest' && 'scaleway-release' || (github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'agent_sdk_exact_source_proof' && inputs.exact_test_selector == 'HanlinPlatformOriginal79Generic5') && format('original-platform-run-{0}', github.run_id) || (github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'exact_test_selector') && format('exact-test-run-{0}', github.run_id) || (inputs.target_validation_group == 'phase2_app_with_motion') && 'phase2-combined-native' || (inputs.target_validation_group == 'exact_test_selector' && contains(inputs.exact_test_selector, 'AgentSkillsEmbeddedResultsUITests')) && 'embedded-result-acceptance' || (inputs.target_validation_group == 'exact_test_selector' && contains(inputs.exact_test_selector, 'HanlinMorphComposerUITests/testCompact')) && 'explicit-compact-composer' || (inputs.target_validation_group == 'exact_test_selector' && contains(inputs.exact_test_selector, 'testLiveGeminiPythonConsentAndColdReopen')) && 'live-provider-original-app' || (inputs.target_validation_group == 'chat_regression_native' || inputs.target_validation_group == 'simulator_environment_probe' || inputs.target_validation_group == 'device_build' || inputs.target_validation_group == 'project_packaging' || inputs.target_validation_group == 'chat_motion_product' || inputs.target_validation_group == 'a2ui_media_replay_ui' || inputs.target_validation_group == 'native_result_inspection' || inputs.target_validation_group == 'skill_format_app_resolve' || inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he' || inputs.target_validation_group == 'composer_metadata_only' || inputs.target_validation_group == 'composer_sdk_eligibility_diagnostic' || inputs.target_validation_group == 'composer_native_host_diagnostic') && inputs.target_validation_group || inputs.composer_validation_only && 'composer-isolated' || inputs.nativescript_metadata_validation_only && 'nativescript-metadata' || inputs.diagnostics_capture_validation_only && 'diagnostics-capture' || (inputs.code_fence_webkit_validation_only && 'code-fence-webkit' || (inputs.markdown_renderer_validation_only && 'markdown-renderer' || inputs.runtime_bundle_only && 'runtime-bundle' || (inputs.testflight_upload && 'testflight' || 'validation'))) }}
+  cancel-in-progress: ${{ inputs.target_validation_group != 'scaleway_release_ingest' }}
 
 jobs:
+  verify-scaleway-release:
+    name: Verify original Scaleway release provenance
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'scaleway_release_ingest' && inputs.testflight_upload }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    permissions:
+      actions: read
+      # GitHub exposes unpublished draft assets only to a principal with push access.
+      # This verifier uses GET only; it never publishes assets or source.
+      contents: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          clean: true
+          fetch-depth: 1
+      - name: Admit only the explicit native verification dispatch
+        env:
+          DISPATCH_INPUTS: ${{ toJSON(inputs) }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          values = json.loads(os.environ["DISPATCH_INPUTS"])
+          allowed = {"target_validation_group", "testflight_upload", "runtime_publish_release"}
+          if values.get("target_validation_group") != "scaleway_release_ingest" or values.get("testflight_upload") is not True:
+              raise SystemExit("Explicit Scaleway verification dispatch required")
+          if any(value not in (False, "", None) for key, value in values.items() if key not in allowed):
+              raise SystemExit("Native verification cannot be combined with other build/test/distribution flags")
+          PY
+      - name: Verify actual signed IPA and original raw UI proof before native upload
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 Scripts/CI/SimulatorAcceptance/scaleway_release.py admit \
+            --repository "$GITHUB_REPOSITORY" --source-sha "$GITHUB_SHA" \
+            --run-id "$GITHUB_RUN_ID" --run-attempt "$GITHUB_RUN_ATTEMPT" \
+            --output build/scaleway-release
+      - name: Publish genuine original-run admission
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: Hanlin-Scaleway-Admission-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/scaleway-release/admission.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Verify original native upload and actual ASC readback
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 Scripts/CI/SimulatorAcceptance/scaleway_release.py finalize \
+            --repository "$GITHUB_REPOSITORY" --source-sha "$GITHUB_SHA" \
+            --run-id "$GITHUB_RUN_ID" --run-attempt "$GITHUB_RUN_ATTEMPT" \
+            --output build/scaleway-release
+      - name: Read the verified exact build identity
+        id: identity
+        run: |
+          python3 - <<'PY'
+          import json, os
+          value = json.load(open("build/scaleway-release/admission.json"))["build_number"]
+          if not value.isdigit(): raise SystemExit("Invalid exact build")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output: output.write("build=" + value + "\n")
+          PY
+      - name: Retain original full app UI release proof
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: Hanlin-App-UI-${{ steps.identity.outputs.build }}
+          path: build/scaleway-release/final-ui
+          if-no-files-found: error
+          retention-days: 30
+      - name: Retain bounded provenance diagnostics
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: Hanlin-Scaleway-Provenance-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/scaleway-release/request.json
+            build/scaleway-release/admission.json
+            build/scaleway-release/final.json
+            build/scaleway-release/finalization.json
+            build/scaleway-release/rejection.json
+          if-no-files-found: warn
+          retention-days: 30
+
   chat-regression-native:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'chat_regression_native' && !inputs.testflight_upload }}
     name: Native chat regression before and after sources
@@ -3784,7 +3865,7 @@ jobs:
     secrets: inherit
 
   upload-chavrusachat-to-testflight:
-    if: ${{ inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (!(inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') && inputs.testflight_upload))) ) }}
+    if: ${{ inputs.target_validation_group != 'scaleway_release_ingest' && inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (!(inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') && inputs.testflight_upload))) ) }}
     uses: ./.github/workflows/testflight.yml
     with:
       upload_to_testflight: true

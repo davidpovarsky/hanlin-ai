@@ -5,6 +5,7 @@ import io
 import json
 from pathlib import Path
 import runpy
+import subprocess
 import sys
 import types
 import unittest
@@ -53,7 +54,8 @@ class TestFlightReadinessTests(unittest.TestCase):
 
         fake_jwt = types.SimpleNamespace(encode=lambda *args, **kwargs: "test-token")
         output = io.StringIO()
-        arguments = [str(SCRIPT), "91801"]
+        source_sha = subprocess.check_output(["git", "-C", str(SCRIPT.parents[2]), "rev-parse", "HEAD"], text=True).strip()
+        arguments = [str(SCRIPT), "91801", "--source-sha", source_sha]
         if audience:
             arguments += ["--reuse-internal-audience-from", audience]
         with patch.dict(sys.modules, jwt=fake_jwt), \
