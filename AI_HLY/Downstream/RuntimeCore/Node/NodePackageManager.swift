@@ -78,6 +78,113 @@ struct NodePackageDetails: Codable, Identifiable, Hashable, Sendable {
     }
 }
 
+struct NodePackageRequirementQuery: Codable, Hashable, Sendable {
+    let name: String
+    let versionConstraint: String?
+
+    init(name: String, versionConstraint: String? = nil) {
+        self.name = name; self.versionConstraint = versionConstraint
+    }
+}
+
+/// An original manager observation, never a second package registry. Passive
+/// consumers retain these witnesses only while the observed generation and
+/// metadata/absence still match. Reading them cannot start or install anything.
+struct NodePackageRequirementObservation: Codable, Sendable {
+    typealias C = SkillRuntimeContract
+
+    struct Witness: Codable, Sendable {
+        enum Kind: String, Codable, Sendable { case absent, directory, file }
+        let path: String
+        let kind: Kind
+        let sha256: String?
+
+        func matches(root: URL) -> Bool {
+            let url = URL(fileURLWithPath: path).standardizedFileURL.resolvingSymlinksInPath()
+            let base = root.standardizedFileURL.resolvingSymlinksInPath().path
+            guard url.path == base || url.path.hasPrefix(base + "/") else { return false }
+            do {
+                let attributes = try FileManager.default.attributesOfItem(atPath: path)
+                let type = attributes[.type] as? FileAttributeType
+                switch kind {
+                case .absent: return false
+                case .directory: return type == .typeDirectory && sha256 == nil
+                case .file:
+                    guard type == .typeRegular, let sha256,
+                          let bytes = try? Data(contentsOf: URL(fileURLWithPath: path)) else { return false }
+                    return SkillRuntimeRequirements.digest(bytes) == sha256
+                }
+            } catch {
+                let error = error as NSError
+                let absent = (error.domain == NSCocoaErrorDomain
+                    && [NSFileNoSuchFileError, NSFileReadNoSuchFileError].contains(error.code))
+                    || (error.domain == NSPOSIXErrorDomain && error.code == 2)
+                return kind == .absent && sha256 == nil && absent
+            }
+        }
+    }
+
+    struct Fact: Codable, Sendable {
+        let name: String
+        let versionConstraint: String?
+        let status: C.FactStatus
+        let resolvedVersion: String?
+        let resolvedPath: String?
+        let reason: String
+        let witnesses: [Witness]
+        let installationTarget: C.InstallationTarget?
+    }
+
+    let schemaVersion: Int
+    let scope: String
+    let root: String
+    let revision: String?
+    let observedAt: Double
+    let identity: [Witness]
+    let facts: [Fact]
+
+    func currentFacts(binding: C.EngineBinding, expectedRoot: URL,
+                      requirements: [C.SkillRequirement]) -> [C.CapabilityFact] {
+        guard schemaVersion == 1, scope == "node-global-packages",
+              binding.engineID == .node || binding.engineID == .typeScript,
+              URL(fileURLWithPath: root).standardizedFileURL.resolvingSymlinksInPath()
+                == expectedRoot.standardizedFileURL.resolvingSymlinksInPath(),
+              let revision, !revision.isEmpty, observedAt.isFinite,
+              !identity.isEmpty, identity.allSatisfy({ $0.matches(root: expectedRoot) }) else { return [] }
+        return requirements.compactMap { requirement in
+            guard requirement.key.kind == .npmPackage else { return nil }
+            let matching = facts.filter { $0.name == requirement.key.name
+                && $0.versionConstraint == requirement.key.versionConstraint }
+            guard matching.count == 1, let fact = matching.first,
+                  fact.witnesses.allSatisfy({ $0.matches(root: expectedRoot) }) else { return nil }
+            var status = fact.status
+            var target: C.InstallationTarget?
+            switch status {
+            case .available:
+                guard fact.witnesses.contains(where: { $0.kind == .file }),
+                      fact.resolvedVersion?.isEmpty == false, fact.resolvedPath != nil else { return nil }
+            case .missing:
+                guard fact.witnesses.first?.kind == .absent else { return nil }
+                if let observed = fact.installationTarget,
+                   observed.manager == .nodePackages, observed.name == fact.name,
+                   observed.versionConstraint == fact.versionConstraint {
+                    target = observed
+                }
+            case .unknown: break
+            case .unsupported: status = .unknown
+            }
+            return .init(requirement: requirement.key, binding: binding, status: status,
+                resolvedVersion: fact.resolvedVersion, resolvedPath: fact.resolvedPath,
+                evidence: .init(kind: .observed, producer: "OriginalNodeGlobalPackageManager.inspect",
+                    producerVersion: "schema1", sourceID: binding.engineID.rawValue,
+                    sourceVersion: binding.engineVersion, sourceFingerprint: binding.engineFingerprint,
+                    observedAt: Date(timeIntervalSince1970: observedAt / 1_000),
+                    artifactReference: "node-global/" + revision + "/" + fact.reason),
+                installationTarget: target)
+        }
+    }
+}
+
 private struct NodePackageInstallTransaction: Decodable, Sendable {
     let transactionID: String
     let packageRoot: String
@@ -98,6 +205,19 @@ actor NodePackageManager {
     func installed() async throws -> [NodePackageDetails] {
         let host = try await node.ensureRunning()
         return try await host.decode(PackageList.self, path: "/v1/packages/node").packages
+    }
+
+    /// Explicit compatibility analysis only. The host operation itself is
+    /// read-only; callers must not invoke this from passive plan rendering.
+    func inspectRequirements(_ requirements: [NodePackageRequirementQuery]) async throws -> NodePackageRequirementObservation {
+        try Task.checkCancellation()
+        let host = try await node.ensureRunning()
+        struct Request: Encodable { let requirements: [NodePackageRequirementQuery] }
+        let body = try JSONEncoder().encode(Request(requirements: requirements))
+        let report = try await host.decode(NodePackageRequirementObservation.self,
+            path: "/v1/packages/node/inspect", method: "POST", body: body)
+        try Task.checkCancellation()
+        return report
     }
 
     func preview(name: String, version: String? = nil) async throws -> NodePackageDetails {

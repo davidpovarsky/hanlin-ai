@@ -200,6 +200,170 @@ struct SkillRuntimeProductTests {
             syntax == "runtime" ? "typescript-runtime-missing" : "typescript-type-" + syntax)
     }
 
+    @Test func declaredNpmPackageFactsUseTheOriginalServiceWithoutInstalling() async throws {
+        try await importedSkillPlanExecuteAndReopen("npm-observation")
+    }
+
+    /// The package manager is real; its entire installation root and registry
+    /// belong to this fixture. This is not a replay of Swift's installer/probe.
+    @Test(.timeLimit(.minutes(3)))
+    func originalNpmPackageObservationsRetainPublishedAndMissingWitnesses() async throws {
+        typealias C = SkillRuntimeContract
+        let core = AppRuntimeCore.shared
+        _ = try await core.ensureStarted(.node)
+        let registryBefore = try npmRegistryIdentities()
+        let root = FileManager.default.temporaryDirectory.appending(path: "npm-observation-" + UUID().uuidString)
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let runtimeRoot = root.appending(path: "runtime")
+        let archive = try #require(HanlinApplicationResources.bundle.url(forResource: "RuntimeHostResources", withExtension: "zip"))
+        let host = RuntimeFileLayout.default.nodeRuntime.appending(
+            path: "host-" + SkillRuntimeRequirements.digest(try Data(contentsOf: archive)))
+        #expect(FileManager.default.fileExists(atPath: host.appending(path: "global-package-manager.mjs").path))
+        let name = "hanlin-npm-observation-" + UUID().uuidString.lowercased()
+        func literal(_ value: String) throws -> String {
+            String(decoding: try JSONEncoder().encode(value), as: UTF8.self)
+        }
+        let rootLiteral = try literal(root.path), hostLiteral = try literal(host.path), nameLiteral = try literal(name)
+        let setup = """
+        import {promises as fs} from 'node:fs';
+        import path from 'node:path';
+        import http from 'node:http';
+        import {createHash} from 'node:crypto';
+        import {createRequire} from 'node:module';
+        import {pathToFileURL} from 'node:url';
+        const owned= \(rootLiteral),host= \(hostLiteral),name= \(nameLiteral);
+        const manager=await import(pathToFileURL(path.join(host,'global-package-manager.mjs')).href);
+        const {c:createTar}=createRequire(path.join(host,'package.json'))('tar');
+        const root=path.join(owned,'runtime'),directory=path.join(owned,'source','package');
+        const manifest={name,version:'1.0.0',main:'index.cjs'};
+        await fs.mkdir(directory,{recursive:true});
+        await fs.writeFile(path.join(directory,'package.json'),JSON.stringify(manifest));
+        await fs.writeFile(path.join(directory,'index.cjs'),
+          'require("node:fs").writeFileSync('+JSON.stringify(path.join(owned,'executed.txt'))+',"unexpected");module.exports=17;');
+        const archive=path.join(owned,'fixture.tgz');
+        await createTar({gzip:true,cwd:path.dirname(directory),file:archive},['package']);
+        const bytes=await fs.readFile(archive);
+        let registry,requests=0;
+        const server=http.createServer((request,response)=>{
+          requests++;
+          if(request.url==='/fixture.tgz'){response.end(bytes);return;}
+          if(decodeURIComponent(request.url.slice(1))!==name){response.statusCode=404;response.end();return;}
+          response.setHeader('content-type','application/json');
+          response.end(JSON.stringify({name,'dist-tags':{latest:'1.0.0'},versions:{'1.0.0':{...manifest,
+            dist:{tarball:registry+'/fixture.tgz',integrity:'sha512-'+createHash('sha512').update(bytes).digest('base64')}}}}));
+        });
+        await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+        registry='http://127.0.0.1:'+server.address().port;
+        let result;
+        try {
+          const requirements=[{name}];
+          async function inspect(){
+            const previous=requests;
+            const observed=await manager.inspectGlobalPackageRequirements({root,requirements});
+            if(previous!==requests)throw Error('Inspection contacted the registry');
+            return observed;
+          }
+          const before=await inspect();
+          const transaction=await manager.stageGlobalPackage({root,name,version:'1.0.0',registry});
+          const staged=await inspect();
+          await manager.commitGlobalPackage({root,transactionID:transaction.transactionID});
+          const installed=await inspect();
+          result={before,staged,installed};
+        } finally { await new Promise(resolve=>{server.closeAllConnections();server.close(resolve);}); }
+        export default result;
+        """
+        let execution = try await core.node.executeJavaScript(.init(source: setup, workspace: root), moduleKind: "esm")
+        #expect(execution.exitCode == 0, execution.stderr)
+        struct Observations: Decodable {
+            let before: NodePackageRequirementObservation
+            let staged: NodePackageRequirementObservation
+            let installed: NodePackageRequirementObservation
+        }
+        let reports = try JSONDecoder().decode(Observations.self,
+            from: JSONEncoder().encode(try #require(execution.value)))
+        #expect(reports.before.facts.first?.status == .missing)
+        #expect(reports.staged.facts.first?.status == .missing)
+        #expect(!FileManager.default.fileExists(atPath: root.appending(path: "executed.txt").path))
+        let source = Data("import '\(name)'; console.log('not executed');".utf8)
+        let document = try SkillDocumentParser.parse(Data(
+            "---\nname: npm-observation\ndescription: Native package observation\nrequires:\n  npm: [\(name)]\n---\nObserve only\n".utf8))
+        let syntax = try await SkillRuntimeAnalysis.scan(path: "scripts/run.mjs", bytes: source)
+        let environment = "npm-observation/" + name
+        let action = try SkillRuntimeRequirements.action(skillID: name, document: document,
+            path: "scripts/run.mjs", bytes: source, engine: .node, arguments: [], environmentID: environment, syntax: syntax)
+        let originalFacts = await SkillRuntimeFactsProvider(engineID: .node).snapshot(environmentID: environment)
+        let binding = try #require(originalFacts.binding)
+        let installedFacts = reports.installed.currentFacts(binding: binding, expectedRoot: runtimeRoot,
+            requirements: action.requirements)
+        #expect(installedFacts.count == 1 && installedFacts[0].status == .available)
+        #expect(installedFacts[0].resolvedVersion == "1.0.0")
+        #expect(reports.before.currentFacts(binding: binding, expectedRoot: runtimeRoot, requirements: action.requirements).isEmpty,
+            "The newly published generation invalidates the old absence witness")
+        let installedPlan = SkillRuntimePlanner.evaluate(action: action,
+            engineFacts: .init(engineID: .node, binding: binding, facts: originalFacts.facts + installedFacts),
+            freshness: .init(notBefore: .now.addingTimeInterval(-60), now: .now))
+        #expect(installedPlan.readiness == .partial && !installedPlan.isExecutable && installedPlan.lastTest == nil,
+            "Installed npm metadata cannot prove the independent AST module import")
+
+        let package = URL(fileURLWithPath: try #require(installedFacts[0].resolvedPath))
+        let metadata = package.appending(path: "package.json")
+        let originalMetadata = try Data(contentsOf: metadata)
+        try Data("{broken".utf8).write(to: metadata)
+        #expect(reports.installed.currentFacts(binding: binding, expectedRoot: runtimeRoot,
+            requirements: action.requirements).isEmpty, "Mutated metadata invalidates a retained observation")
+        let runtimeLiteral = try literal(runtimeRoot.path)
+        func inspect(_ prefix: String = "") async throws -> NodePackageRequirementObservation {
+            let script = """
+            import path from 'node:path';import {pathToFileURL} from 'node:url';
+            const manager=await import(pathToFileURL(path.join(\(hostLiteral),'global-package-manager.mjs')).href);
+            const root= \(runtimeLiteral),name= \(nameLiteral);
+            \(prefix)
+            export default await manager.inspectGlobalPackageRequirements({root,requirements:[{name}]});
+            """
+            let result = try await core.node.executeJavaScript(.init(source: script, workspace: root), moduleKind: "esm")
+            #expect(result.exitCode == 0, result.stderr)
+            return try JSONDecoder().decode(NodePackageRequirementObservation.self,
+                from: JSONEncoder().encode(try #require(result.value)))
+        }
+        let unknown = try await inspect()
+        let unknownFacts = unknown.currentFacts(binding: binding, expectedRoot: runtimeRoot, requirements: action.requirements)
+        #expect(unknownFacts.count == 1 && unknownFacts[0].status == .unknown
+            && unknownFacts[0].installationTarget == nil)
+        try originalMetadata.write(to: metadata)
+        let removed = try await inspect("""
+            const transaction=await manager.stageUninstallGlobalPackage({root,name});
+            await manager.commitGlobalPackage({root,transactionID:transaction.transactionID});
+            """)
+        #expect(reports.installed.currentFacts(binding: binding, expectedRoot: runtimeRoot, requirements: action.requirements).isEmpty)
+        let removedFacts = removed.currentFacts(binding: binding, expectedRoot: runtimeRoot, requirements: action.requirements)
+        let removedPlan = SkillRuntimePlanner.evaluate(action: action,
+            engineFacts: .init(engineID: .node, binding: binding, facts: originalFacts.facts + removedFacts),
+            freshness: .init(notBefore: .now.addingTimeInterval(-180), now: .now))
+        #expect(removedPlan.readiness == .needsInstall && removedPlan.remediation.count == 1)
+        #expect(removedPlan.remediation.first?.manager == .nodePackages && removedPlan.remediation.first?.target == name)
+        #expect(removedPlan.remediation.first?.versionConstraint == nil)
+        #expect(!FileManager.default.fileExists(atPath: root.appending(path: "executed.txt").path))
+        #expect(try npmRegistryIdentities() == registryBefore, "The user's global package state must remain unchanged")
+        print("NPM_PACKAGE_OBSERVATION originalEmbeddedNode=true isolatedRoot=true localRegistry=true packageExecuted=false defaultRegistryUnchanged=true")
+    }
+
+    private func npmRegistryIdentities() throws -> [String: String] {
+        let layout = RuntimeFileLayout.default
+        return try Dictionary(uniqueKeysWithValues: [
+            layout.nodeGlobalPackagePointer, layout.nodeGlobalPackages.appending(path: "package.json"),
+            layout.nodeGlobalPackages.appending(path: "package-lock.json")
+        ].map { url in
+            do { return (url.path, SkillRuntimeRequirements.digest(try Data(contentsOf: url))) }
+            catch {
+                let error = error as NSError
+                guard error.domain == NSCocoaErrorDomain,
+                      [NSFileNoSuchFileError, NSFileReadNoSuchFileError].contains(error.code) else { throw error }
+                return (url.path, "absent")
+            }
+        })
+    }
+
     nonisolated static let fixtures = ["instructions", "node", "python", "typescript", "jsc", "argv", "unicode",
         "missing-module", "unknown-engine", "disabled", "denied", "wrong-engine", "failure",
         "cancel", "restart", "reinstall", "openclaw", "shell", "requirements", "toml", "package-manifest", "hidden-resource"]
@@ -238,12 +402,14 @@ struct SkillRuntimeProductTests {
             source = "type Context = import('\(typeModule)').TestContext;\nconst value: string = '\(nonce)'; console.log(value); export default value;"
         case "typescript-runtime-missing":
             source = "import 'hanlin_runtime_missing_\(nonce)';\nconsole.log('\(nonce)');"
+        case "npm-observation": source = "import 'hanlin-npm-\(nonce)'; console.log('\(nonce)');"
         case "argv": source = "if(JSON.stringify(process.argv.slice(2))!==JSON.stringify(['\(nonce)','עברית']))throw Error('argv changed'); console.log('\(nonce)');"
         case "failure": source = "throw new Error('EXPECTED_FAILURE_\(nonce)');"
         case "cancel": source = "console.log('STARTED_\(nonce)'); await new Promise(resolve=>setTimeout(resolve,30000)); console.log('UNEXPECTED_LATE_\(nonce)');"
         default: source = "console.log('\(nonce)');"
         }
         var metadata = ""
+        if fixture == "npm-observation" { metadata = "requires:\n  npm: [hanlin-npm-\(nonce)]\n" }
         if fixture == "missing-module" { metadata = "requires:\n  modules: [hanlin_missing_package_\(nonce)]\n" }
         if fixture == "typescript-type-declared" { metadata = "requires:\n  modules: [\(typeModule)]\n" }
         if fixture == "openclaw" { metadata = "metadata:\n  openclaw:\n    requires:\n      bins: [node]\n" }
@@ -278,6 +444,55 @@ struct SkillRuntimeProductTests {
             try await exerciseInstructionOnlySkill(id: id, catalog: catalog, store: store,
                 instructions: "Use the imported resource.", relativePath: "SKILL.md", expectedResource: name)
             print("SKILL_PRODUCT INSTRUCTIONS_LOADED \(fixture) \(id.rawValue)")
+            return
+        }
+        if fixture == "npm-observation" {
+            let registryBefore = try npmRegistryIdentities()
+            let before = await AppRuntimeCore.shared.snapshots()
+            let passive = InstructionRuntimeWorkWitness()
+            let initial = try await RuntimeJobProgress.$reporter.withValue({ job in
+                passive.executionIDs.insert(job.executionID)
+            }) {
+                try await service.plan(skillID: id, path: path, engine: .node, catalog: catalog, store: store)
+            }
+            #expect(initial.remediation.isEmpty && initial.lastTest == nil)
+            #expect(passive.executionIDs.isEmpty)
+            let after = await AppRuntimeCore.shared.snapshots()
+            #expect(before.map { $0.state.rawValue + ":" + ($0.version ?? "") }
+                == after.map { $0.state.rawValue + ":" + ($0.version ?? "") })
+            let plan = try await service.recheck(skillID: id, path: path, engine: .node, catalog: catalog, store: store)
+            #expect(plan.action.requirementsComplete && plan.readiness == .needsInstall && !plan.isExecutable)
+            #expect(plan.missingRequirements.count == 1 && plan.missingRequirements[0].key.kind == .npmPackage)
+            #expect(plan.remediation.count == 1 && plan.remediation[0].manager == .nodePackages)
+            #expect(plan.remediation[0].target == "hanlin-npm-" + nonce && plan.remediation[0].versionConstraint == nil)
+            #expect(plan.action.requirements.contains { $0.key.kind == .module && $0.key.name == "hanlin-npm-" + nonce })
+            #expect(plan.issues.contains { $0.code == .missingFact },
+                "The AST import remains independently unobserved")
+            let readySnapshots = await AppRuntimeCore.shared.snapshots()
+            let repeated = try await RuntimeJobProgress.$reporter.withValue({ job in
+                passive.executionIDs.insert(job.executionID)
+            }) {
+                try await service.plan(skillID: id, path: path, engine: .node, catalog: catalog, store: store)
+            }
+            #expect(repeated.readiness == .needsInstall && passive.executionIDs.isEmpty)
+            let finalSnapshots = await AppRuntimeCore.shared.snapshots()
+            #expect(readySnapshots.map { $0.state.rawValue } == finalSnapshots.map { $0.state.rawValue })
+            #expect(try npmRegistryIdentities() == registryBefore)
+            #expect(try service.receipt(skillID: id, path: path, store: store) == nil)
+            let resource = try #require(store.safeResourceURL(for: id, relativePath: path))
+            try Data((source + "\n// changed source\n").utf8).write(to: resource)
+            let stale = try await service.plan(skillID: id, path: path, engine: .node, catalog: catalog, store: store)
+            #expect(stale.remediation.isEmpty && stale.missingRequirements.isEmpty)
+            let reopened = SkillStore(rootDirectoryURL: store.rootDirectoryURL, onCatalogChange: {})
+            let original = try #require(reopened.allStoredRecords().first { $0.id == id })
+            let reopenedCatalog = HanlinSkillCatalog()
+            reopenedCatalog.register(descriptor: original.descriptor, markdownDocument: original.markdownDocument,
+                sourceDirectoryURL: original.directoryURL,
+                resourceResolver: { reopened.safeResourceURL(for: id, relativePath: $0) })
+            let cold = try await SkillRuntimeService().plan(skillID: id, path: path, engine: .node,
+                catalog: reopenedCatalog, store: reopened)
+            #expect(cold.remediation.isEmpty && cold.lastTest == nil)
+            print("NPM_SKILL_SERVICE missingObserved=true installerTargetTyped=true passiveJobs=0 install=false importedSourceExecuted=false")
             return
         }
         let engine: RuntimeKind = ["python", "unicode", "requirements", "toml"].contains(fixture) ? .localPython

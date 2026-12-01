@@ -41,7 +41,7 @@ enum SkillRuntimeContract {
     }
 
     enum RequirementKind: String, Codable, Sendable {
-        case engine, module, command, capability, unknown
+        case engine, module, npmPackage, command, capability, unknown
     }
 
     /// Version expressions retain their original semantics. Only an existing
@@ -72,6 +72,14 @@ enum SkillRuntimeContract {
         case available, missing, unsupported, unknown
     }
 
+    /// A package-manager target observed by the original adapter. An import
+    /// name is not a distribution/package name and cannot construct this value.
+    struct InstallationTarget: Codable, Hashable, Sendable {
+        let manager: RemediationHandle.Manager
+        let name: String
+        let versionConstraint: String?
+    }
+
     struct CapabilityFact: Codable, Hashable, Sendable {
         let requirement: RequirementKey
         let binding: EngineBinding
@@ -79,6 +87,15 @@ enum SkillRuntimeContract {
         let resolvedVersion: String?
         let resolvedPath: String?
         let evidence: SourceEvidence
+        let installationTarget: InstallationTarget?
+
+        init(requirement: RequirementKey, binding: EngineBinding, status: FactStatus,
+             resolvedVersion: String?, resolvedPath: String?, evidence: SourceEvidence,
+             installationTarget: InstallationTarget? = nil) {
+            self.requirement = requirement; self.binding = binding; self.status = status
+            self.resolvedVersion = resolvedVersion; self.resolvedPath = resolvedPath
+            self.evidence = evidence; self.installationTarget = installationTarget
+        }
     }
 
     enum Readiness: String, Codable, Sendable {
@@ -157,6 +174,14 @@ enum SkillRuntimeContract {
         let engineID: EngineID
         let requirementID: String
         let target: String
+        let versionConstraint: String?
+
+        init(manager: Manager, engineID: EngineID, requirementID: String, target: String,
+             versionConstraint: String? = nil) {
+            self.manager = manager; self.engineID = engineID
+            self.requirementID = requirementID; self.target = target
+            self.versionConstraint = versionConstraint
+        }
     }
 
     struct ExecutionPlan: Codable, Hashable, Sendable {

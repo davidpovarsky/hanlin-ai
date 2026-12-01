@@ -83,7 +83,8 @@ enum SkillRuntimeRequirements {
                 let kind: C.RequirementKind
                 switch name {
                 case "bins": kind = .command
-                case "npm", "python", "modules": kind = .module
+                case "npm": kind = .npmPackage
+                case "python", "modules": kind = .module
                 case "env", "config": kind = .capability
                 default: complete = false; continue
                 }
