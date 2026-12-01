@@ -10,7 +10,7 @@
   "nativeTests": {
     "status": "NOT_RUN",
     "owner": "root",
-    "authoredDeclarations": 8,
+    "authoredDeclarations": 12,
     "requiredSuites": [
       "HanlinAgentProfileHistoryTests",
       "HanlinAgentVersionPersistenceTests",
@@ -23,12 +23,18 @@
     "Profile history snapshots remain immutable; status changes and drafts do not edit live profile",
     "Fresh original-row CAS rejects stale contexts",
     "Draft commit and version restore use original profile writer and monotonically advance configuration revision",
-    "Actual original base-model capability flags synchronize through shared writer"
+    "Actual original base-model capability flags synchronize through shared writer",
+    "Exact original SwiftData pending insert is supported before first save; missing persisted rows alone grant no create authority",
+    "Transient baseline in the same original model supports repeated unsaved edits while fresh persistent original remains unchanged; external edits/deletes still reject"
   ],
   "openGates": [
     "App compile",
     "Native persistence reopen and concurrency tests",
     "SDK consumer integration",
     "Actual AI creator and provider testing are subsequent source work; this commit does not execute them"
+  ],
+  "sourceReferences": [
+    "https://developer.apple.com/documentation/swiftdata/modelcontext/insertedmodelsarray",
+    "https://developer.apple.com/documentation/swiftdata/modelcontext/deletedmodelsarray"
   ]
 }

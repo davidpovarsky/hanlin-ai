@@ -102,4 +102,81 @@ import Testing
         #expect(throws: (any Error).self) { try row.restoreAgentProfile(revision: 1) }
         #expect(row.agentProfileJSON == profileBytes && row.agentProfileHistoryJSON == "{\"schemaVersion\":99}")
     }
+
+    @Test func exactPendingInsertCanBeConfiguredBeforeItsFirstSave() throws {
+        let container = try ModelContainer(for: AllModels.self,
+            configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+        let context = container.mainContext; context.autosaveEnabled = false
+        var profile = HanlinAgentProfile(name: "First", model: .init(provider: "fixture", modelID: "base"))
+        let row = AllModels(id: profile.id, name: "base", displayName: "Legacy draft", identity: "agent",
+            position: 0, company: "fixture")
+        context.insert(row)
+        try row.setAgentProfile(profile)
+        #expect(try row.agentProfileSnapshot()?.revision == 1)
+        profile.name = "Second before save"
+        try row.setAgentProfile(profile)
+        try context.save()
+        let reader = ModelContext(container)
+        let originals = try reader.fetch(FetchDescriptor<AllModels>())
+        let actual = try #require(originals.first { $0.id == profile.id })
+        #expect(try actual.agentProfileSnapshot()?.revision == 2)
+        #expect(try actual.agentVersionHistory().snapshots.map(\.name) == ["First"])
+    }
+
+    @Test func repeatedUnsavedEditsKeepOneVerifiedOriginalBaseline() throws {
+        let (container, row, original) = try fixture()
+        var first = original; first.name = "Second"
+        try row.setAgentProfile(first)
+        let stage = try row.agentProfileSnapshot()
+        var second = try #require(stage); second.instructions = "Third"
+        try row.setAgentProfile(second)
+        try row.updateAgentVersionHistory(expectedRevision: row.agentVersionHistory().revision) { history, current in
+            try history.setState(.published, for: current.revision, current: current)
+        }
+        try container.mainContext.save()
+        let reader = ModelContext(container)
+        let originals = try reader.fetch(FetchDescriptor<AllModels>())
+        let actual = try #require(originals.first { $0.id == row.id })
+        #expect(try actual.agentProfileSnapshot()?.revision == 3)
+        #expect(try actual.agentVersionHistory().snapshots.map(\.revision) == [1, 2])
+        #expect(try actual.agentVersionHistory().latestPublishedRevision == 3)
+        var fourth = try #require(actual.agentProfileSnapshot()); fourth.summary = "After commit"
+        try actual.setAgentProfile(fourth); try reader.save()
+        #expect(try actual.agentProfileSnapshot()?.revision == 4)
+    }
+
+    @Test(arguments: [false, true])
+    func stagedEditsCannotAdoptAnExternalChangeOrDelete(deleted: Bool) throws {
+        let (container, row, original) = try fixture()
+        let other = ModelContext(container); other.autosaveEnabled = false
+        let originals = try other.fetch(FetchDescriptor<AllModels>())
+        let external = try #require(originals.first { $0.id == row.id })
+        var staged = original; staged.name = "Unsaved local"
+        try row.setAgentProfile(staged)
+        if deleted { other.delete(external) }
+        else {
+            var externalEdit = original; externalEdit.name = "Actual external save"
+            try external.setAgentProfile(externalEdit)
+        }
+        try other.save()
+        let localValue = try row.agentProfileSnapshot()
+        var next = try #require(localValue); next.instructions = "Must not overwrite"
+        #expect(throws: (any Error).self) { try row.setAgentProfile(next) }
+        let reader = ModelContext(container)
+        let actual = try reader.fetch(FetchDescriptor<AllModels>()).filter { $0.id == row.id }
+        if deleted { #expect(actual.isEmpty) }
+        else { #expect(try actual.first?.agentProfileSnapshot()?.name == "Actual external save") }
+    }
+
+    @Test func pendingDuplicateOrDeletedRowNeverGainsCreateAuthority() throws {
+        let (container, originalRow, profile) = try fixture()
+        let context = container.mainContext
+        let duplicate = AllModels(id: profile.id, name: "base", displayName: "Duplicate", identity: "agent",
+            position: 2, company: "fixture")
+        context.insert(duplicate)
+        #expect(throws: HanlinHostError.storeConflict) { try duplicate.setAgentProfile(profile) }
+        context.delete(duplicate)
+        context.delete(originalRow)
+        #expect(throws: (any Error).self) { try originalRow.setAgentProfile(profile) }
+    }
 }

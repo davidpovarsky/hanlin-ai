@@ -16,6 +16,8 @@ import SwiftData
 class AllModels {
     var agentProfileJSON: String? = nil
     var agentProfileHistoryJSON: String? = nil
+    /// Original-context transaction bookkeeping only; never a second persistent store.
+    @Transient private var agentProfileWriteState: AgentProfileWriteState? = nil
     /// Durable trigger receipts in the original agent row, never a second queue database.
     var agentTriggerQueueJSON: String? = nil
     var catalogMetadataJSON: String? = nil
@@ -179,14 +181,16 @@ extension AllModels {
     private func writeAgentProfile(_ requestedProfile: HanlinAgentProfile, in hostContext: ModelContext?,
                                    consumingDraft: HanlinAgentProfileDraft?) throws {
         guard identity == "agent", requestedProfile.id == id else { throw HanlinAgentProfileError.identityMismatch }
+        guard !isDeleted else { throw HanlinHostError.staleContext }
         if let hostContext, let modelContext, hostContext !== modelContext { throw HanlinHostError.staleContext }
-        let current = agentProfileJSON == nil && modelContext == nil ? nil : try agentProfileSnapshot()
+        let current = agentProfileJSON == nil && (modelContext == nil || isOriginalPendingInsert)
+            ? nil : try agentProfileSnapshot()
         if let current, requestedProfile.revision != current.revision { throw HanlinAgentProfileError.revisionConflict }
         var history = try agentProfileHistoryJSON.map {
             try HanlinAgentProfileHistory.imported(from: Data($0.utf8), profileID: id,
                 currentRevision: current?.revision ?? requestedProfile.revision)
         } ?? .init()
-        try requireOriginalProfileVersion(current: current, history: history)
+        let baseline = try requireOriginalProfileVersion(current: current, history: history)
         if let consumingDraft {
             guard history.draft == consumingDraft, consumingDraft.baseProfileRevision == current?.revision else {
                 throw HanlinAgentProfileError.revisionConflict
@@ -236,6 +240,7 @@ extension AllModels {
             supportReasoningChange = base.supportReasoningChange; supportsImageGen = base.supportsImageGen
             supportsVoiceGen = base.supportsVoiceGen; supportsToolUse = base.supportsToolUse
         }
+        agentProfileWriteState = baseline.map { .init(baseline: $0, stagedProfile: updated, stagedHistory: history) }
     }
 
     func restoreAgentProfile(revision: Int) throws {
@@ -246,17 +251,51 @@ extension AllModels {
         try setAgentProfile(historical)
     }
 
+    private struct AgentProfileWriteBaseline {
+        let contextID: ObjectIdentifier
+        let profile: HanlinAgentProfile?
+        let history: HanlinAgentProfileHistory
+    }
+    private struct AgentProfileWriteState {
+        let baseline: AgentProfileWriteBaseline
+        let stagedProfile: HanlinAgentProfile
+        let stagedHistory: HanlinAgentProfileHistory
+    }
+
+    private var isOriginalPendingInsert: Bool {
+        modelContext?.insertedModelsArray.contains { ($0 as? AllModels) === self } == true
+    }
+
     /// Fresh original-row CAS also protects metadata-only edits from stale contexts.
-    /// An in-memory legacy migration may encode the same profile; compare its value.
-    private func requireOriginalProfileVersion(current: HanlinAgentProfile?, history: HanlinAgentProfileHistory) throws {
-        guard let context = modelContext else { return }
-        guard !isDeleted else { throw HanlinHostError.staleContext }
+    /// An unsaved insert requires this exact instance in SwiftData's pending insert
+    /// set. Repeated local edits retain their verified committed baseline until save;
+    /// an external edit/delete never becomes a new insert or a new baseline.
+    private func requireOriginalProfileVersion(current: HanlinAgentProfile?, history: HanlinAgentProfileHistory) throws -> AgentProfileWriteBaseline? {
+        guard let context = modelContext else { return nil }
+        guard !isDeleted, !context.deletedModelsArray.contains(where: { ($0 as? AllModels) === self }) else {
+            throw HanlinHostError.staleContext
+        }
         let reader = ModelContext(context.container)
         reader.autosaveEnabled = false
         let identifier = id
         let originals = try reader.fetch(FetchDescriptor<AllModels>(predicate: #Predicate { $0.id == identifier }))
-        guard originals.count == 1, try originals[0].agentProfileSnapshot() == current,
-              try originals[0].agentVersionHistory() == history else { throw HanlinHostError.storeConflict }
+        let pending = context.insertedModelsArray.compactMap { $0 as? AllModels }.filter { $0.id == id }
+        if !pending.isEmpty {
+            guard pending.count == 1, pending[0] === self, originals.isEmpty else { throw HanlinHostError.storeConflict }
+            return .init(contextID: ObjectIdentifier(context), profile: nil, history: .init())
+        }
+        guard originals.count == 1 else { throw HanlinHostError.storeConflict }
+        let persistedProfile = try originals[0].agentProfileSnapshot()
+        let persistedHistory = try originals[0].agentVersionHistory()
+        if persistedProfile == current, persistedHistory == history {
+            return .init(contextID: ObjectIdentifier(context), profile: persistedProfile, history: persistedHistory)
+        }
+        guard let staged = agentProfileWriteState, staged.baseline.contextID == ObjectIdentifier(context),
+              staged.stagedProfile == current, staged.stagedHistory == history,
+              staged.baseline.profile == persistedProfile, staged.baseline.history == persistedHistory else {
+            throw HanlinHostError.storeConflict
+        }
+        return staged.baseline
     }
 
     /// Metadata/drafts are serialized in the existing history field and do not edit
@@ -266,7 +305,7 @@ extension AllModels {
         guard let current = try agentProfileSnapshot() else { throw HanlinAgentProfileError.identityMismatch }
         var history = try agentVersionHistory()
         guard history.revision == expectedRevision else { throw HanlinAgentProfileError.revisionConflict }
-        try requireOriginalProfileVersion(current: current, history: history)
+        let baseline = try requireOriginalProfileVersion(current: current, history: history)
         let originalSnapshots = history.snapshots
         try mutate(&history, current)
         guard history.snapshots == originalSnapshots else {
@@ -280,6 +319,7 @@ extension AllModels {
         try history.validate(profileID: id, currentRevision: current.revision)
         let encoded = String(decoding: try history.encoded(), as: UTF8.self)
         agentProfileHistoryJSON = encoded
+        agentProfileWriteState = baseline.map { .init(baseline: $0, stagedProfile: current, stagedHistory: history) }
     }
 
     func commitAgentProfileDraft(expectedHistoryRevision: UInt64, expectedDraftRevision: UInt64) throws {
@@ -292,12 +332,14 @@ extension AllModels {
     /// Transaction rollback for exactly the fields this original writer owns.
     /// SDK callers never roll back unrelated pending host edits in ModelContext.
     struct AgentProfileStorageSnapshot {
+        private let writeState: AgentProfileWriteState?
         let profile: String?, history: String?, name: String?, company: String?, displayName: String?
         let icon: String?, summary: String?, instructions: String?, knowledge: String?
         let price: Int16
         let search: Bool, text: Bool, multimodal: Bool, reasoning: Bool, reasoningChange: Bool
         let image: Bool, voice: Bool, tools: Bool
         init(_ row: AllModels) {
+            writeState = row.agentProfileWriteState
             profile = row.agentProfileJSON; history = row.agentProfileHistoryJSON
             name = row.name; company = row.company; displayName = row.displayName
             icon = row.icon; summary = row.briefDescription; instructions = row.characterDesign
@@ -307,6 +349,7 @@ extension AllModels {
             image = row.supportsImageGen; voice = row.supportsVoiceGen; tools = row.supportsToolUse
         }
         func restore(_ row: AllModels) {
+            row.agentProfileWriteState = writeState
             row.agentProfileJSON = profile; row.agentProfileHistoryJSON = history
             row.name = name; row.company = company; row.displayName = displayName
             row.icon = icon; row.briefDescription = summary; row.characterDesign = instructions
