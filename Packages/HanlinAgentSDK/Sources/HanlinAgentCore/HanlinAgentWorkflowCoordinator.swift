@@ -192,10 +192,18 @@ public final class HanlinAgentWorkflowCoordinator {
         } catch Boundary.paused { snapshot?.state = .paused }
         catch Boundary.waiting { snapshot?.state = .awaitingInput }
         catch is HanlinWorkflowInputUnavailable { snapshot?.state = .awaitingInput }
-        catch Boundary.cancelled { snapshot?.state = hasUncertainStep ? .needsReconciliation : .cancelled }
-        catch is CancellationError { snapshot?.state = hasUncertainStep ? .needsReconciliation : .cancelled }
+        catch Boundary.cancelled {
+            let nextState: HanlinAgentWorkflowRun.State = hasUncertainStep ? .needsReconciliation : .cancelled
+            snapshot?.state = nextState
+        }
+        catch is CancellationError {
+            let nextState: HanlinAgentWorkflowRun.State = hasUncertainStep ? .needsReconciliation : .cancelled
+            snapshot?.state = nextState
+        }
         catch {
-            snapshot?.state = hasUncertainStep ? .needsReconciliation : .failed
+            // End the read of snapshot before entering its optional-chained mutation.
+            let nextState: HanlinAgentWorkflowRun.State = hasUncertainStep ? .needsReconciliation : .failed
+            snapshot?.state = nextState
             try await persist()
             throw error
         }
