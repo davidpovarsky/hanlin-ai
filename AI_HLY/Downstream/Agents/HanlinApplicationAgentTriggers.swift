@@ -657,10 +657,10 @@ final class HanlinApplicationAgentTriggers {
         task.expirationHandler = { [weak self] in
             work.cancel()
             Task { @MainActor in
-                guard let self, backgroundOpportunity == opportunity else { return }
-                backgroundOpportunity = nil
-                for (id, controller) in controllers where opportunityByDelivery[id] == opportunity {
-                    controller.stop(); live[id]?.cancel()
+                guard let self, self.backgroundOpportunity == opportunity else { return }
+                self.backgroundOpportunity = nil
+                for (id, controller) in self.controllers where self.opportunityByDelivery[id] == opportunity {
+                    controller.stop(); self.live[id]?.cancel()
                 }
             }
         }

@@ -1,6 +1,7 @@
 import Foundation
 import CloudKit
 import HanlinHostContracts
+import HanlinPlatformContracts
 import HanlinScriptExtensions
 import OSLog
 import UIKit

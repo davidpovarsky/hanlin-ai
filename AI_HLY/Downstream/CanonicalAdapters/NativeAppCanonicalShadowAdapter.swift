@@ -181,6 +181,7 @@ enum NativeAppCanonicalShadowAdapter {
         case .location: "location.read"
         case .notifications: "notifications.post"
         case .alarms: "alarms"
+        case .photos: "photos"
         case .healthRead: "health.read"
         case .camera: "camera.capture"
         case .microphone: "microphone.capture"
