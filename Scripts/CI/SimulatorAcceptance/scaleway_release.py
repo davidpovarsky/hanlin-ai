@@ -423,19 +423,27 @@ def capture_process(argv, output, label, env=None, timeout=RELEASE_WINDOW_SECOND
                 process.wait(timeout=timeout)
             except subprocess.TimeoutExpired:
                 record["timed_out"] = True
-                # Reuse the original UI runner's bounded owned-group cleanup.
-                # altool may have Transporter descendants; killing only its
-                # direct child could leave an actual upload running untracked.
-                record["termination"] = finish_owned(process, signal.SIGKILL)
             except BaseException:
                 record["interrupted"] = True
-                record["termination"] = finish_owned(process, signal.SIGKILL)
                 raise
     finally:
-        record.update(exit_code=process.returncode if process is not None else None, finished_at=now())
-        for name, path in (("stdout", stdout), ("stderr", stderr)):
-            if path.is_file(): record[name + "_sha256"] = file_hash(path)
-        gate.write(output / (label + ".process.json"), record)
+        try:
+            if process is not None:
+                # Transporter descendants can outlive a successful leader too.
+                # Keep the original timeout/interruption signal and close the group.
+                try:
+                    record["termination"] = finish_owned(process, signal.SIGKILL
+                        if record["timed_out"] or record["interrupted"] else signal.SIGTERM)
+                except BaseException as error:
+                    record["termination"] = getattr(error, "termination", {
+                        "owned_process_group": process.pid, "owned_group_status": "UNRESOLVED",
+                        "owned_process_group_empty": False, "error": repr(error)})
+                    raise
+        finally:
+            record.update(exit_code=process.returncode if process is not None else None, finished_at=now())
+            for name, path in (("stdout", stdout), ("stderr", stderr)):
+                if path.is_file(): record[name + "_sha256"] = file_hash(path)
+            gate.write(output / (label + ".process.json"), record)
     gate.require(not record["timed_out"], "Original native command timed out: " + label)
     gate.require(record["exit_code"] == 0, "Original native command failed: " + label)
     return record
