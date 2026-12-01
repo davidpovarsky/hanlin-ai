@@ -14,8 +14,14 @@ enum HanlinDefaultChatPolicy {
     }
 
     static func defaultModelIndex(in models: [AllModels]) -> Int? {
+        defaultModelIndex(in: models, isEligible: { _ in true })
+    }
+
+    private static func defaultModelIndex(in models: [AllModels],
+                                          isEligible: (AllModels) -> Bool) -> Int? {
         models.enumerated()
-            .filter { !$0.element.isHidden && !HanlinAppleModelCatalogAdapter.isNative($0.element) }
+            .filter { !$0.element.isHidden && !HanlinAppleModelCatalogAdapter.isNative($0.element)
+                && isEligible($0.element) }
             .sorted {
                 let lhsPosition = $0.element.position ?? Int.max
                 let rhsPosition = $1.element.position ?? Int.max
@@ -33,11 +39,15 @@ enum HanlinDefaultChatPolicy {
     /// indices and explicit Composer selections are never rewritten by this policy.
     static func creationModelIndex(in models: [AllModels], providers: [APIKeys],
                                    nativeAvailable: Bool, downloadedLocalModels: Set<String>,
+                                   readyCoreAIModelIDs: Set<UUID> = [],
                                    selectedModelID: UUID? = nil) -> Int? {
         if let selectedModelID {
             guard let index = models.firstIndex(where: { $0.id == selectedModelID }),
                   !models[index].isHidden, models[index].supportsTextGen else { return nil }
             let model = models[index]
+            if HanlinCoreAIModelCatalogAdapter.isNative(model) {
+                return readyCoreAIModelIDs.contains(model.id) ? index : nil
+            }
             if HanlinAppleModelCatalogAdapter.isNative(model) { return nativeAvailable ? index : nil }
             let company = model.company?.uppercased()
             if company == "LOCAL" {
@@ -51,13 +61,22 @@ enum HanlinDefaultChatPolicy {
         }
         let remoteConfigured = providers.contains {
             $0.company?.uppercased() != "LOCAL" && $0.company?.uppercased() != "APPLE"
+                && $0.company?.uppercased() != HanlinCoreAIModelCatalogAdapter.company
                 && !$0.isHidden && !($0.resolvedKey ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         }
-        if remoteConfigured { return defaultModelIndex(in: models) }
+        if remoteConfigured {
+            return defaultModelIndex(in: models) { model in
+                !HanlinCoreAIModelCatalogAdapter.isNative(model)
+                    || (model.supportsTextGen && readyCoreAIModelIDs.contains(model.id))
+            }
+        }
         let localEnabled = providers.contains { $0.company?.uppercased() == "LOCAL" && !$0.isHidden }
         return models.indices.filter { index in
             let model = models[index]
             guard !model.isHidden, model.supportsTextGen else { return false }
+            if HanlinCoreAIModelCatalogAdapter.isNative(model) {
+                return readyCoreAIModelIDs.contains(model.id)
+            }
             if HanlinAppleModelCatalogAdapter.isNative(model) { return nativeAvailable }
             return localEnabled && model.company?.uppercased() == "LOCAL"
                 && downloadedLocalModels.contains(model.name ?? "")
@@ -78,9 +97,20 @@ enum HanlinDefaultChatPolicy {
             guard getLocalModelPath(for: name) != nil else { return nil }
             return name
         })
+        let readyCoreAIModelIDs: Set<UUID>
+        if HanlinCoreAIModelCatalogAdapter.runtimeAvailable {
+            // Reuse the original imported-resource checks before admitting a new conversation.
+            readyCoreAIModelIDs = Set(models.compactMap { model -> UUID? in
+                guard HanlinCoreAIModelCatalogAdapter.isNative(model), !model.isHidden,
+                      (try? HanlinCoreAIModelCatalogAdapter.configuration(for: model)) != nil else { return nil }
+                return model.id
+            })
+        } else {
+            readyCoreAIModelIDs = []
+        }
         return creationModelIndex(in: models, providers: providers,
             nativeAvailable: HanlinAppleModelCatalogAdapter.isAvailable, downloadedLocalModels: downloaded,
-            selectedModelID: selectedModelID)
+            readyCoreAIModelIDs: readyCoreAIModelIDs, selectedModelID: selectedModelID)
     }
 
     static let temperature = HanlinChatGenerationDefaults.temperature

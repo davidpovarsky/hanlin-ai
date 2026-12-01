@@ -323,6 +323,16 @@ struct HanlinCoreAIOriginalAppTests {
         let local = try HanlinCoreAIModelCatalogAdapter.configuration(for: row, temperature: 0, maxTokens: 32)
         #expect(local.endpoint == resources)
         #expect(try context.fetchCount(FetchDescriptor<APIKeys>()) == 0)
+        let catalog = try context.fetch(FetchDescriptor<AllModels>(
+            sortBy: [SortDescriptor(\AllModels.position, order: .forward)]))
+        let created = try HanlinConversationCreation.create(in: context,
+            title: "Core AI creation acceptance", modelID: row.id)
+        let agentCreated = try HanlinConversationCreation.create(in: context,
+            title: "Core AI agent creation acceptance", modelID: agent.id)
+        defer { context.delete(created); context.delete(agentCreated) }
+        #expect(catalog[try #require(created.useModel)].id == row.id)
+        #expect(catalog[try #require(agentCreated.useModel)].id == agent.id)
+        #expect(try context.fetchCount(FetchDescriptor<APIKeys>()) == 0)
         ProductionConformanceURLProtocol.configure(responses: [
             ProductionConformanceFixtures.sseFinalAnswer("NETWORK_FALLBACK_MUST_NOT_RUN")
         ])
