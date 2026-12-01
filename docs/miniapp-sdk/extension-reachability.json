@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "2707e4ecf47a5af17dacab906b1e8991e9881f59",
+  "sourceCommit": "37ae1316d34cba85cd38f190f4ff07a14249c161",
   "snapshotIdentity": "Base commit plus exact current hashes; uncommitted audit sources are listed separately",
   "uncommittedSourcePaths": [
-    "Scripts/Audit/audit_miniapp_reachability.py"
+    "AI_HLY.xcodeproj/project.pbxproj"
   ],
   "status": "IN_PROGRESS_SOURCE_AUDIT",
   "sdkAuthority": "source-inventory.json",
@@ -30,7 +30,7 @@
     },
     {
       "path": "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker.swift",
-      "sha256": "994db7039407eebcc8a94734c635decfcd9ebef9e14fda1fea0b36f8584b2e7c"
+      "sha256": "4669d8d10cc3efc3621caa1bf4a97b316964a773eda0a3974e1d1785f1377878"
     },
     {
       "path": "AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift",
@@ -78,7 +78,7 @@
     },
     {
       "path": "Package.swift",
-      "sha256": "7f7ee83c957bab81bac34a8d48bad5a01cba8e70d1e9da3597aececf81744314"
+      "sha256": "8390aef0c541b53a004308a9c699e54b4bd2488270697c3b89722049cf42935a"
     },
     {
       "path": "Packages/HanlinExpoNativeAPI/Package.swift",
@@ -1027,7 +1027,7 @@
       "file": "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker.swift",
       "line": 17,
       "anchor": "public actor HanlinSystemServicesBroker",
-      "sha256": "994db7039407eebcc8a94734c635decfcd9ebef9e14fda1fea0b36f8584b2e7c"
+      "sha256": "4669d8d10cc3efc3621caa1bf4a97b316964a773eda0a3974e1d1785f1377878"
     },
     "appBootstrap": {
       "file": "AI_HLY/AI_HLY.swift",
@@ -1037,9 +1037,9 @@
     },
     "projectTargets": {
       "file": "AI_HLY.xcodeproj/project.pbxproj",
-      "line": 3061,
+      "line": 3129,
       "anchor": "/* Begin PBXNativeTarget section */",
-      "sha256": "d1545319d516eadd1898c53590c7412d3335097ba65c81354efaa478bfc2e1d8"
+      "sha256": "990543676f51a36ff7b4921954969902855f0b46b7ae21fe70b4a955cffea67c"
     },
     "audit": {
       "file": "Scripts/Audit/audit_miniapp_reachability.py",
@@ -1211,15 +1211,15 @@
     },
     "shareSDKFacade": {
       "file": "AI_HLY/Downstream/SDK/HanlinApplicationComponents.swift",
-      "line": 179,
+      "line": 180,
       "anchor": "func prepareSharedDraft(",
-      "sha256": "8e914375249ee6cd950e7f4931a9324a95236efbf427fb5cd40e40afd093331f"
+      "sha256": "e8f0c4092819372b51f2e2d3c38d57d5b1f26a0552928c6169b24b4c32ddea39"
     },
     "shareComposer": {
       "file": "AI_HLY/Views/Components/ChatViewBottom.swift",
-      "line": 471,
+      "line": 501,
       "anchor": "ChavrusaShareInboxView(platform: .shared, useInChat:",
-      "sha256": "446e70acf9765900d7160f42b17f7e277486704f70e1e5218a55a6211dae18f7"
+      "sha256": "4b27ec12ff5b56ae4a0b4284a35873240f00c70de9c5005c440b78f107d2fc5e"
     },
     "hostControlButtonRegistration": {
       "file": "HanlinScriptingWidgets/HanlinScriptingWidgets.swift",
