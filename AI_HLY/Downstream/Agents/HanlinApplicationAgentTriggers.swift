@@ -490,7 +490,10 @@ final class HanlinApplicationAgentTriggers {
         let application = try app
         guard let group = application.configuration.systemIntegrations.shareAppGroupIdentifier,
               group == HanlinApplicationProcessRuntime.shared.systemIntegrations.shareAppGroupIdentifier else { return }
-        for batch in try await ChavrusaShareInbox.shared.pendingBatches() {
+        let scan = try await ChavrusaShareInbox.shared.pendingBatches()
+        // Only accepted metadata becomes an event. The original inbox retains both
+        // healthy and rejected batches; file bytes still require its owned-file API.
+        for batch in scan.batches {
             let payload = try HanlinAgentWorkflowTools.json(batch)
             _ = try receive(.init(id: "share:" + batch.id.uuidString, kind: .shareReceived,
                 sourceID: group, occurredAt: batch.createdAt, correlationID: batch.id.uuidString, payload: payload))

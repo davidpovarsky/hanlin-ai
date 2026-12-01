@@ -1,8 +1,11 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "b75b8d68a7d218c1ebb1117f64a0c474abc1d161",
+  "sourceCommit": "e18a95f1d31d479431c39f7bf392695b2ae97590",
   "snapshotIdentity": "Base commit plus exact current hashes; uncommitted audit sources are listed separately",
-  "uncommittedSourcePaths": [],
+  "uncommittedSourcePaths": [
+    "AI_HLY/Downstream/Agents/HanlinApplicationAgentTriggers.swift",
+    "Scripts/Audit/audit_miniapp_reachability.py"
+  ],
   "status": "IN_PROGRESS_SOURCE_AUDIT",
   "sdkAuthority": "source-inventory.json",
   "sdkSources": [
@@ -16,7 +19,7 @@
     },
     {
       "path": "AI_HLY/Downstream/HostServices/Core/HanlinHostCallContext.swift",
-      "sha256": "a221b4c516c1e3f717eeaca8b5dc8e3fb52a66294b161d12ae893902fdb20766"
+      "sha256": "1f75d9d7d74a607618f2fed648c987a31cdf90870d7e563359d461c787362efc"
     },
     {
       "path": "AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeBroker.swift",
@@ -693,6 +696,60 @@
       "anchor": "struct ChavrusaShareInboxView",
       "sha256": "2076706385d88f6a730b30aed2c38fb9db71937c4861f059eaef73f102dc106a"
     },
+    "shareScan": {
+      "file": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareInboxStore.swift",
+      "line": 127,
+      "anchor": "public func scan() throws",
+      "sha256": "da88d7abcdae5d35786c88acd499866e82506c3baeb8e458befe0b849aa27ab2"
+    },
+    "agentShareLifecycle": {
+      "file": "AI_HLY/Downstream/SDK/HanlinApplicationLifecycle.swift",
+      "line": 62,
+      "anchor": "await agentTriggers.setForeground(phase == .active)",
+      "sha256": "c048fc2fff8707940b105686bed6c95e21959d99d8af1862a8c3e0d5b6eaae32"
+    },
+    "agentShareForeground": {
+      "file": "AI_HLY/Downstream/Agents/HanlinApplicationAgentTriggers.swift",
+      "line": 193,
+      "anchor": "try await importShareEvents()",
+      "sha256": "6cfd8539feabf536dc783f5802be4bab84e9bd9c03d54600f142a6de80516f98"
+    },
+    "agentShareObserver": {
+      "file": "AI_HLY/Downstream/Agents/HanlinApplicationAgentTriggers.swift",
+      "line": 493,
+      "anchor": "let scan = try await ChavrusaShareInbox.shared.pendingBatches()",
+      "sha256": "6cfd8539feabf536dc783f5802be4bab84e9bd9c03d54600f142a6de80516f98"
+    },
+    "agentShareQueue": {
+      "file": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinAgentTrigger.swift",
+      "line": 301,
+      "anchor": "public mutating func ingest(",
+      "sha256": "6e81c88b902cffe86b7685754abfb9d7e59e357a135e10c0d902e8ace36397ba"
+    },
+    "agentSharePersistence": {
+      "file": "AI_HLY/Downstream/Agents/HanlinApplicationAgentTriggers.swift",
+      "line": 94,
+      "anchor": "try row.saveAgentTriggerQueue(safe, replacing: row.agentTriggerQueueJSON,",
+      "sha256": "6cfd8539feabf536dc783f5802be4bab84e9bd9c03d54600f142a6de80516f98"
+    },
+    "agentShareAdmission": {
+      "file": "AI_HLY/Downstream/Agents/HanlinApplicationAgentTriggers.swift",
+      "line": 272,
+      "anchor": "private func launch(_ id: UUID, ownerID: UUID, userInitiated: Bool) throws",
+      "sha256": "6cfd8539feabf536dc783f5802be4bab84e9bd9c03d54600f142a6de80516f98"
+    },
+    "agentShareWorkflow": {
+      "file": "AI_HLY/Downstream/Agents/HanlinApplicationAgentTriggers.swift",
+      "line": 361,
+      "anchor": "stream = try controller.sendWorkflow(",
+      "sha256": "6cfd8539feabf536dc783f5802be4bab84e9bd9c03d54600f142a6de80516f98"
+    },
+    "agentShareConversation": {
+      "file": "AI_HLY/Downstream/Agents/HanlinApplicationAgentTriggers.swift",
+      "line": 367,
+      "anchor": "stream = try controller.send(.init(text: task,",
+      "sha256": "6cfd8539feabf536dc783f5802be4bab84e9bd9c03d54600f142a6de80516f98"
+    },
     "shareSelection": {
       "file": "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareActionTarget.swift",
       "line": 17,
@@ -887,9 +944,9 @@
     },
     "notificationHostDelegate": {
       "file": "AI_HLY/Downstream/ScriptingPlatform/HanlinNotificationApplicationDelegate.swift",
-      "line": 11,
+      "line": 13,
       "anchor": "public final class HanlinNotificationApplicationDelegate",
-      "sha256": "c36fadd1099529226434fc11d258772556ecc82f71a594c3a81d4d6f2ac0e0d9"
+      "sha256": "957738863dfed211c7797fd060194c04f0ee94c2304378b26241b4cc7422aa0b"
     },
     "notificationForeground": {
       "file": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
@@ -959,9 +1016,9 @@
     },
     "callerContext": {
       "file": "AI_HLY/Downstream/HostServices/Core/HanlinHostCallContext.swift",
-      "line": 12,
+      "line": 13,
       "anchor": "public struct HanlinHostCallContext",
-      "sha256": "a221b4c516c1e3f717eeaca8b5dc8e3fb52a66294b161d12ae893902fdb20766"
+      "sha256": "1f75d9d7d74a607618f2fed648c987a31cdf90870d7e563359d461c787362efc"
     },
     "systemBroker": {
       "file": "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker.swift",
@@ -985,7 +1042,7 @@
       "file": "Scripts/Audit/audit_miniapp_reachability.py",
       "line": 2,
       "anchor": "Curated source-backed extension matrix",
-      "sha256": "bfc6409c565a0f06ae65d41d7bb0c2df893e743926c8a12aa374cad73959eb8a"
+      "sha256": "9434d7c75324053c9d046f380765a7315fd45bcc54ed2502988d850cd9a9cd8d"
     },
     "miniAppsBootstrap": {
       "file": "HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
@@ -5173,6 +5230,31 @@
       "sourceSupport": "A real UNNotificationContentExtension validates the published presentation identity/category and renders its original prepared program with extension-local mutable state. Matching installation/package/generation ties optional continuation to the existing notification event; the exact event is persisted before the system default action/response forwards to the foreground Host. A queued receipt is not execution completion. Ordinary notifications retain system content without a fabricated MiniApp.",
       "canonicalHostContinuationPath": "notification",
       "status": "source-wired",
+      "canonicalHostRuntimePassthroughEstablished": false,
+      "realSurfaceE2E": false,
+      "onDeviceProof": null
+    }
+  },
+  "hostShareObservers": {
+    "agentTriggers": {
+      "refs": [
+        "shareWrite",
+        "shareOwnedStore",
+        "shareScan",
+        "shareRead",
+        "agentShareLifecycle",
+        "agentShareForeground",
+        "agentShareObserver",
+        "agentShareQueue",
+        "agentSharePersistence",
+        "agentShareAdmission",
+        "agentShareWorkflow",
+        "agentShareConversation"
+      ],
+      "status": "source-wired",
+      "target": "Registered foreground HanlinApplicationContext",
+      "sourceSupport": "The existing lifecycle reads accepted pending-batch metadata only when the registered host's App Group matches the original process Share Inbox. Stable share:<batch> and file:<batch>:<item> event IDs enter the original per-agent trigger queue; saved trigger filters, profile snapshots, deduplication and original-row persistence run before original conversation/workflow controller admission. The observer does not consume batches, copy file bytes, verify file contents, or grant file access from metadata. Rejected batches stay in the original inbox.",
+      "runtimeBoundary": "This is a separate optional agent/workflow subscriber in the live Host. It adds no MiniApp handler, extension-hosted engine or canonical Host-runtime reachability cell. A queued event is not an executed agent, workflow, native effect or returned runtime receipt.",
       "canonicalHostRuntimePassthroughEstablished": false,
       "realSurfaceE2E": false,
       "onDeviceProof": null

@@ -93,6 +93,15 @@ def build() -> dict:
     ref("shareProviderCopy", "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareItemLoader.swift", "return provider.loadFileRepresentation(")
     ref("shareRead", "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInbox.swift", "func pendingBatches()")
     ref("shareReview", "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInboxView.swift", "struct ChavrusaShareInboxView")
+    ref("shareScan", "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareInboxStore.swift", "public func scan() throws")
+    ref("agentShareLifecycle", "AI_HLY/Downstream/SDK/HanlinApplicationLifecycle.swift", "await agentTriggers.setForeground(phase == .active)")
+    ref("agentShareForeground", "AI_HLY/Downstream/Agents/HanlinApplicationAgentTriggers.swift", "try await importShareEvents()")
+    ref("agentShareObserver", "AI_HLY/Downstream/Agents/HanlinApplicationAgentTriggers.swift", "let scan = try await ChavrusaShareInbox.shared.pendingBatches()")
+    ref("agentShareQueue", "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinAgentTrigger.swift", "public mutating func ingest(")
+    ref("agentSharePersistence", "AI_HLY/Downstream/Agents/HanlinApplicationAgentTriggers.swift", "try row.saveAgentTriggerQueue(safe, replacing: row.agentTriggerQueueJSON,")
+    ref("agentShareAdmission", "AI_HLY/Downstream/Agents/HanlinApplicationAgentTriggers.swift", "private func launch(_ id: UUID, ownerID: UUID, userInitiated: Bool) throws")
+    ref("agentShareWorkflow", "AI_HLY/Downstream/Agents/HanlinApplicationAgentTriggers.swift", "stream = try controller.sendWorkflow(")
+    ref("agentShareConversation", "AI_HLY/Downstream/Agents/HanlinApplicationAgentTriggers.swift", "stream = try controller.send(.init(text: task,")
     ref("shareSelection", "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareActionTarget.swift", "var shareActionTargets:")
     ref("translationSnapshot", "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/TranslationProviderMiniAppView.swift", "HanlinExtensionNodeView(")
     ref("extensionIntent", "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptAppIntentBridge.swift", "public func perform()")
@@ -224,6 +233,7 @@ def build() -> dict:
     swift = {p: sources.read_text(p) for p in tracked}
     share_references = [p for p in tracked if p.startswith("AI_HLY/") and "ChavrusaShareInbox" in swift[p]]
     if share_references != [
+        "AI_HLY/Downstream/Agents/HanlinApplicationAgentTriggers.swift",
         "AI_HLY/Downstream/SDK/HanlinApplicationComponents.swift",
         "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
         "AI_HLY/Downstream/ScriptingPlatform/ScriptingPackageCenterViews.swift",
@@ -349,6 +359,14 @@ def build() -> dict:
         "optionalSurfaceSymbolScanBoundary": "Symbol discovery only; the exact sourceRefs and explicit routes establish wiring, never runtime execution.",
         "sourceRefs": refs, "paths": paths, "matrix": rows, "originalLibrarySurfaces": original_surfaces,
         "localPresentationSurfaces": local_presentations,
+        "hostShareObservers": {"agentTriggers": {
+            "refs": ["shareWrite", "shareOwnedStore", "shareScan", "shareRead", "agentShareLifecycle",
+                     "agentShareForeground", "agentShareObserver", "agentShareQueue", "agentSharePersistence",
+                     "agentShareAdmission", "agentShareWorkflow", "agentShareConversation"],
+            "status": "source-wired", "target": "Registered foreground HanlinApplicationContext",
+            "sourceSupport": "The existing lifecycle reads accepted pending-batch metadata only when the registered host's App Group matches the original process Share Inbox. Stable share:<batch> and file:<batch>:<item> event IDs enter the original per-agent trigger queue; saved trigger filters, profile snapshots, deduplication and original-row persistence run before original conversation/workflow controller admission. The observer does not consume batches, copy file bytes, verify file contents, or grant file access from metadata. Rejected batches stay in the original inbox.",
+            "runtimeBoundary": "This is a separate optional agent/workflow subscriber in the live Host. It adds no MiniApp handler, extension-hosted engine or canonical Host-runtime reachability cell. A queued event is not an executed agent, workflow, native effect or returned runtime receipt.",
+            "canonicalHostRuntimePassthroughEstablished": False, "realSurfaceE2E": False, "onDeviceProof": None}},
         "matrixScope": "Ten ingress categories by two native app engines by five canonical Host runtimes (100 conditional source routes); original library rendering and keyboard/rich-notification presentation records are separate. Plain Spotlight app-open does not itself execute a runtime.",
         "sourceReadPolicy": "Current local bytes take precedence; only missing tracked files use exact HEAD blobs, including the Swift symbol scan.",
         "systemServices": {"authority": "source-inventory.json#/systemServices",
@@ -392,6 +410,13 @@ def markdown(value: dict) -> str:
         continuation = (f" Foreground continuation uses the existing **{route['canonicalHostContinuationPath']}** matrix route."
                         if route["canonicalHostContinuationPath"] else " No canonical Host-runtime route is inferred for this local presentation.")
         lines += [f"- **{surface}** ({route['target']}): {route['sourceSupport']}{continuation} Source support only; system UI, signed entitlement/profile and physical acceptance remain separate. Sources: " + ", ".join(links) + "."]
+    lines += ["", "## Existing Host share-event observers", ""]
+    for name, observer in value["hostShareObservers"].items():
+        links = []
+        for key in observer["refs"]:
+            ref = value["sourceRefs"][key]
+            links.append(f"[{key}](../../{ref['file']}#L{ref['line']})")
+        lines += [f"- **{name}** ({observer['target']}): {observer['sourceSupport']} {observer['runtimeBoundary']} Source support only; foreground/lifecycle, native compilation and physical execution remain separate gates. Sources: " + ", ".join(links) + "."]
     lines += ["", "## Identity, permissions and proof", "",
         "- App Group/other entitlements in JSON are source declarations. Exported signed entitlement/profile identity is NOT_VERIFIED here.",
         "- TestFlight93401 is the historical owner delivery at7fa8fe26. It does not prove this branch, current framework identity, or this matrix. No IPA is generated by this audit.",
