@@ -106,6 +106,19 @@ def metadata_flags(module_root: Path, module_map: Path, core_support_dir: Path) 
                        f"-fmodule-map-file={module_map}"])
 
 
+def metadata_resource_flags(tool_root: Path) -> str:
+    # The replacement tool keeps its pinned Clang 17 headers beside its binary.
+    # Upstream runs from its own npm directory, so a relative resource path
+    # cannot locate these installed headers after native artifact restoration.
+    resource_dir = (tool_root / "bin/lib/clang/17").resolve()
+    missing = [name for name in ["stdbool.h", "stddef.h", "stdarg.h"]
+               if not (resource_dir / "include" / name).is_file()]
+    if missing:
+        raise RuntimeError("Pinned metadata generator builtin headers missing: "
+                           + str(resource_dir) + ": " + ", ".join(missing))
+    return shlex.join(["-resource-dir", str(resource_dir)])
+
+
 def explicit_input_adapter(source: str) -> str:
     # Preserve upstream's Xcode flag/architecture handling. Only add the real
     # input umbrella before Xclang and select the separately verified tool.
@@ -226,6 +239,7 @@ def main() -> int:
         environment["HANLIN_METADATA_INPUT_UMBRELLA"] = str(umbrella)
         environment["CLANG_ENABLE_MODULES"] = "NO"
         extra_flags = metadata_flags(module_root, module_map, core_support_dir)
+        extra_flags += " " + metadata_resource_flags(tool_root)
         environment["OTHER_CFLAGS"] = f'{environment.get("OTHER_CFLAGS", "")} {extra_flags}'.strip()
         completed = subprocess.run(
             [sys.executable, str(adapter), arch],
