@@ -114,8 +114,22 @@ struct HanlinAppleWeatherConverter {
         .init(value: value.converted(to: units == .metric ? .celsius : .fahrenheit).value,
               unit: units == .metric ? "celsius" : "fahrenheit")
     }
+    // Foundation documents rounded predefined coefficients for km/h (0.277778)
+    // and knots (0.514444). Normalize those known units to their exact physical
+    // definitions before conversion; preserve custom units and their converters.
+    private static let exactKilometersPerHour = UnitSpeed(symbol: "km/h",
+        converter: UnitConverterLinear(coefficient: 1000.0 / 3600.0))
+    private static let exactKnots = UnitSpeed(symbol: "kn",
+        converter: UnitConverterLinear(coefficient: 1852.0 / 3600.0))
+
+    private func exactSpeed(_ value: Measurement<UnitSpeed>) -> Measurement<UnitSpeed> {
+        if value.unit == .kilometersPerHour { return .init(value: value.value, unit: Self.exactKilometersPerHour) }
+        if value.unit == .knots { return .init(value: value.value, unit: Self.exactKnots) }
+        return value
+    }
+
     func speed(_ value: Measurement<UnitSpeed>) -> HanlinAppleWeatherMeasurement {
-        .init(value: value.converted(to: units == .metric ? .kilometersPerHour : .milesPerHour).value,
+        .init(value: exactSpeed(value).converted(to: units == .metric ? Self.exactKilometersPerHour : .milesPerHour).value,
               unit: units == .metric ? "kilometersPerHour" : "milesPerHour")
     }
     func visibility(_ value: Measurement<UnitLength>) -> HanlinAppleWeatherMeasurement {
@@ -134,7 +148,7 @@ struct HanlinAppleWeatherConverter {
         // UnitSpeed uses m/s as its base. Rainfall is expressed as depth/hour.
         let unit = UnitSpeed(symbol: units == .metric ? "mm/h" : "in/h",
                              converter: UnitConverterLinear(coefficient: units == .metric ? 0.001 / 3600 : 0.0254 / 3600))
-        return .init(value: value.converted(to: unit).value, unit: units == .metric ? "millimetersPerHour" : "inchesPerHour")
+        return .init(value: exactSpeed(value).converted(to: unit).value, unit: units == .metric ? "millimetersPerHour" : "inchesPerHour")
     }
     func metadata(_ value: WeatherMetadata) -> HanlinAppleWeatherMetadata {
         .init(date: value.date, expirationDate: value.expirationDate,

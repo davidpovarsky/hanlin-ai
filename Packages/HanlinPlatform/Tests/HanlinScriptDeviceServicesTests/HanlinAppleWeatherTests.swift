@@ -46,6 +46,11 @@ struct HanlinAppleWeatherTests {
         #expect(abs(metric.speed(.init(value: 10, unit: .metersPerSecond)).value - 36) < 0.000_001)
         #expect(abs(metric.precipitationIntensity(.init(value: 0.000002, unit: .kilometersPerHour)).value - 2) < 0.000_001)
         #expect(abs(imperial.precipitationAmount(.init(value: 25.4, unit: .millimeters)).value - 1) < 0.000_001)
+        #expect(abs(metric.speed(.init(value: 1, unit: .knots)).value - 1.852) < 0.000_001)
+        #expect(abs(metric.speed(.init(value: 60, unit: .milesPerHour)).value - 96.56064) < 0.000_001)
+        #expect(abs(imperial.precipitationIntensity(.init(value: 0.0000254, unit: .kilometersPerHour)).value - 1) < 0.000_001)
+        let callerUnit = UnitSpeed(symbol: "custom", converter: UnitConverterLinear(coefficient: 2))
+        #expect(abs(metric.speed(.init(value: 5, unit: callerUnit)).value - 36) < 0.000_001)
     }
 
     @Test
