@@ -26,7 +26,7 @@ async function fixture(run) {
   const query = (source, position = source.length, extra = {}) => inspectMiniAppSource({
     projectRoot: project, engine: 'nativescript', file: 'index.ts', source, position, version: 7, ...extra
   }, {sdkRoot, compiler});
-  try { await run({query, project, root}); }
+  try { await run({query, project, root, sdkRoot}); }
   finally { await fs.rm(root, {recursive: true, force: true}); }
 }
 
@@ -63,4 +63,56 @@ test('editor refuses cursor and project path escapes, including symlinks', () =>
   await assert.rejects(query('x', 1, {file: '../outside.ts'}), /leaves/);
   await fs.symlink(path.join(root, 'outside.ts'), path.join(project, 'link.ts'));
   await assert.rejects(query('x', 1, {file: 'link.ts'}), /outside/);
+}));
+
+
+const appleDeclarationFixture = [
+  'export interface HanlinAppleOperationMap { "fixture.lookup": {parameters: {query: string}; result: {count: number; title: string}}; }',
+  'export type HanlinAppleOperationID = keyof HanlinAppleOperationMap;',
+  "export type HanlinAppleParameters<K extends HanlinAppleOperationID> = HanlinAppleOperationMap[K]['parameters'];",
+  "export type HanlinAppleResult<K extends HanlinAppleOperationID> = HanlinAppleOperationMap[K]['result'];",
+  'export interface HanlinAppleCapabilityQuery { text?: string; }',
+].join('\n');
+
+test('original runtime editor completes catalog operation IDs, parameters and results', () => fixture(async ({query, project}) => {
+  const prefix = "import {apple} from 'hanlin:runtime';\n";
+  const names = await query(prefix + "apple.invoke('", undefined,
+    {runtimeKind: 'typeScript', appleDeclarations: appleDeclarationFixture});
+  assert.ok(names.completions.some(value => value.name === 'fixture.lookup'), JSON.stringify(names));
+  const result = await query(prefix + "const value = await apple.invoke('fixture.lookup', {query: 'x'});\nvalue.", undefined,
+    {runtimeKind: 'typeScript', appleDeclarations: appleDeclarationFixture});
+  assert.ok(result.completions.some(value => value.name === 'count'));
+  assert.ok(result.completions.some(value => value.name === 'title'));
+  assert.equal(await fs.readFile(path.join(project, 'index.ts'), 'utf8'), 'export const saved = true;\n');
+  await assert.rejects(fs.stat(path.join(project, '.hanlin-authoring')), {code: 'ENOENT'});
+}));
+
+test('original MiniApp facade receives generated native parameter and result help', () => fixture(async ({query, sdkRoot}) => {
+  const pkg = path.join(sdkRoot, 'tooling/node_modules/@hanlin/host-services');
+  await fs.mkdir(pkg, {recursive: true});
+  await fs.writeFile(path.join(pkg, 'package.json'), JSON.stringify({name: '@hanlin/host-services', version: '1.0.0', types: 'index.d.ts'}));
+  await fs.writeFile(path.join(pkg, 'apple-services.d.ts'), 'export interface AppleNativeServices { invoke<T = unknown>(operationID: string, parameters?: Record<string, unknown>): Promise<T>; }');
+  await fs.writeFile(path.join(pkg, 'index.d.ts'), "import type {AppleNativeServices} from './apple-services'; export type {AppleNativeServices} from './apple-services'; export declare function createHostServices(): {apple: AppleNativeServices};");
+  const source = "import {createHostServices} from '@hanlin/host-services';\nconst value = await createHostServices().apple.invoke('fixture.lookup', {query: 'x'});\nvalue.";
+  const result = await query(source, undefined, {appleDeclarations: appleDeclarationFixture});
+  assert.ok(result.completions.some(value => value.name === 'count'), JSON.stringify(result));
+  assert.ok(result.completions.some(value => value.name === 'title'));
+}));
+
+test('same source revision receives fresh completions when native catalog bytes change', () => fixture(async ({query}) => {
+  const source = "import {apple} from 'hanlin:runtime';\nconst value = await apple.invoke('fixture.lookup', {query: 'x'});\nvalue.";
+  const first = await query(source, undefined, {runtimeKind: 'typeScript', appleDeclarations: appleDeclarationFixture});
+  const changed = await query(source, undefined, {runtimeKind: 'typeScript',
+    appleDeclarations: appleDeclarationFixture.replace('count: number', 'updatedCount: number')});
+  assert.notEqual(first.appleTypesSHA256, changed.appleTypesSHA256);
+  assert.ok(changed.completions.some(value => value.name === 'updatedCount'));
+  assert.ok(!changed.completions.some(value => value.name === 'count'));
+}));
+
+test('JavaScriptCore completion follows the existing synchronous Apple global', () => fixture(async ({query}) => {
+  const source = "const value = apple.invoke('fixture.lookup', {query: 'x'});\nvalue.";
+  const result = await query(source, undefined, {runtimeKind: 'javaScriptCore', appleDeclarations: appleDeclarationFixture});
+  assert.ok(result.completions.some(value => value.name === 'count'), JSON.stringify(result));
+  assert.ok(!result.completions.some(value => value.name === 'then'));
+  await assert.rejects(query(source, undefined, {runtimeKind: 'inventedRuntime'}), /original editor/);
 }));

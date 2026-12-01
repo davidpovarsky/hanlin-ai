@@ -1,6 +1,7 @@
 import CryptoKit
 import Foundation
 import HanlinPlatformContracts
+import HanlinScriptDeviceServices
 import Security
 import ZIPFoundation
 
@@ -627,7 +628,8 @@ actor NodeRuntimeService {
 
     func compileTypeScript(source: String, fileName: String = "main.ts", tsconfig: [String: RuntimeJSONValue]? = nil,
                            id: UUID = UUID()) async throws -> TypeScriptCompilationResult {
-        var body: [String: Any] = ["source": source, "fileName": fileName]
+        var body: [String: Any] = ["source": source, "fileName": fileName,
+            "appleDeclarations": try HanlinAppleCapabilityCatalog.typeScriptDeclarations()]
         if let tsconfig {
             let encoded = try JSONEncoder().encode(tsconfig)
             body["tsconfig"] = try JSONSerialization.jsonObject(with: encoded)
@@ -681,11 +683,14 @@ actor NodeRuntimeService {
     /// Original TypeScript completions, parameter help and documentation for an
     /// unsaved editor buffer. Uses the same SDK resolution as validate/build.
     func inspectMiniAppSource(project: URL, engine: String, file: String, source: String,
-                              position: Int, version: Int, completionName: String? = nil) async throws -> RuntimeJSONValue {
+                              position: Int, version: Int, completionName: String? = nil,
+                              runtimeKind: RuntimeKind? = nil) async throws -> RuntimeJSONValue {
         let workspace = try fileLayout.validatedWorkspace(project)
         var body: [String: Any] = ["operation": "editor", "engine": engine, "projectRoot": workspace.path,
-                                  "file": file, "source": source, "position": position, "version": version]
+                                  "file": file, "source": source, "position": position, "version": version,
+                                  "appleDeclarations": try HanlinAppleCapabilityCatalog.typeScriptDeclarations()]
         if let completionName { body["completionName"] = completionName }
+        if let runtimeKind { body["runtimeKind"] = runtimeKind.rawValue }
         return try await runMiniAppAuthoring(RuntimeJSONValue.self, body: body, workspace: workspace)
     }
 

@@ -5,6 +5,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import {assistantToolSourceEntries, assistantToolWrapper} from './miniapp-assistant-tools.mjs';
+import {appleTypeOverlays} from './apple-type-overlays.mjs';
 
 const engines = new Set(['expo', 'nativescript', 'scriptwidget']);
 const ignoredDirectories = new Set(['node_modules', '.git', '.hanlin-build', '.hanlin-authoring']);
@@ -997,7 +998,14 @@ export async function runMiniAppOperation(request, {sdkRoot, compiler} = {}) {
 
 /** The editor and builds share the same original TypeScript SDK resolution. */
 export async function inspectMiniAppSource(request, {sdkRoot, compiler} = {}) {
-  const input = await projectInput(request);
+  const runtimeKind = request.runtimeKind;
+  if (runtimeKind !== undefined && !['node', 'typeScript', 'javaScriptCore'].includes(runtimeKind))
+    throw new Error('This original editor inspects JavaScript or TypeScript runtimes.');
+  const runtimeRoot = runtimeKind === undefined ? undefined : await fs.realpath(path.resolve(String(request.projectRoot)));
+  const input = runtimeRoot ? {
+    project: runtimeRoot, sourceRoot: runtimeRoot, engine: 'nativescript',
+    entryFile: child(runtimeRoot, request.file), author: {}, assistantTools: []
+  } : await projectInput(request);
   const file = child(input.sourceRoot, request.file);
   const actual = await fs.realpath(file);
   if (!inside(input.sourceRoot, actual)) throw new Error('Editor file resolves outside its project.');
@@ -1011,15 +1019,34 @@ export async function inspectMiniAppSource(request, {sdkRoot, compiler} = {}) {
     ? (await import(pathToFileURL(child(sdk.sdkRoot, descriptor.typescriptPath)).href)).default
     : (await import('typescript')).default);
   if (!ts?.createLanguageService) throw new Error('The original TypeScript language service is unavailable.');
-  const parsed = await parseProject(ts, input, sdk.sdkRoot, descriptor, undefined, true, false);
+  const runtimeConfig = runtimeKind === undefined ? undefined : {
+    compilerOptions: {strict: true, allowJs: true, checkJs: true, target: 'ES2022',
+      lib: ['ES2022'], types: runtimeKind === 'javaScriptCore' ? [] : ['node']},
+    files: [request.file]
+  };
+  const parsed = await parseProject(ts, input, sdk.sdkRoot,
+    runtimeKind === undefined ? descriptor : {...descriptor, tsconfigPath: undefined},
+    runtimeConfig, runtimeKind === undefined, false);
+  const publicName = input.engine === 'expo' ? '@hanlin/expo-ui' : '@hanlin/host-services';
+  const publicModule = runtimeKind === undefined
+    ? parsed.compilerHost.resolveModuleNames([publicName], file)[0]?.resolvedFileName : undefined;
+  const appleModule = publicModule
+    ? parsed.compilerHost.resolveModuleNames(['./apple-services'], publicModule)[0]?.resolvedFileName : undefined;
+  const overlays = appleTypeOverlays({root: input.sourceRoot, declarations: request.appleDeclarations,
+    ...(appleModule ? {appleModule} : {}), synchronousGlobal: runtimeKind === 'javaScriptCore'});
+  const virtualTypes = new Map(overlays.map(value => [path.resolve(value.file), value]));
   const sameFile = name => path.resolve(name) === path.resolve(file);
   const host = {
     ...parsed.compilerHost,
+    fileExists: name => virtualTypes.has(path.resolve(name)) || parsed.compilerHost.fileExists(name),
+    readFile: name => virtualTypes.get(path.resolve(name))?.text ?? parsed.compilerHost.readFile(name),
     getCompilationSettings: () => parsed.options,
-    getScriptFileNames: () => [...new Set([...parsed.program.getRootFileNames(), file])],
-    getScriptVersion: name => sameFile(name) ? String(request.version ?? 0) : '0',
+    getScriptFileNames: () => [...new Set([...parsed.program.getRootFileNames(), file, ...overlays.map(value => value.file)])],
+    getScriptVersion: name => sameFile(name) ? String(request.version ?? 0)
+      : virtualTypes.get(path.resolve(name))?.version ?? '0',
     getScriptSnapshot: name => {
-      const text = sameFile(name) ? request.source : parsed.compilerHost.readFile(name);
+      const text = sameFile(name) ? request.source
+        : virtualTypes.get(path.resolve(name))?.text ?? parsed.compilerHost.readFile(name);
       return text === undefined ? undefined : ts.ScriptSnapshot.fromString(text);
     },
     getCurrentDirectory: () => input.sourceRoot,
@@ -1045,6 +1072,7 @@ export async function inspectMiniAppSource(request, {sdkRoot, compiler} = {}) {
     return {
       schemaVersion: 1, version: request.version ?? 0, file: request.file,
       compilerVersion: ts.version, manifestSHA256: sdk.manifestSHA256,
+      appleTypesSHA256: overlays[0].version,
       completions: (completions?.entries ?? []).map(entry => ({
         name: entry.name, kind: entry.kind, sortText: entry.sortText, insertText: entry.isSnippet ? entry.name : (entry.insertText ?? entry.name),
         ...(entry.replacementSpan ? {replacementStart: entry.replacementSpan.start, replacementLength: entry.replacementSpan.length} : {})
@@ -1055,7 +1083,8 @@ export async function inspectMiniAppSource(request, {sdkRoot, compiler} = {}) {
       argumentIndex: signatures?.argumentIndex ?? null,
       diagnostics: deduplicate([...service.getSyntacticDiagnostics(file), ...service.getSemanticDiagnostics(file)]
         .map(diagnostic => normalizedDiagnostic(ts, diagnostic, input.sourceRoot))),
-      documentationURL: input.engine === 'expo' ? 'https://docs.expo.dev/'
+      documentationURL: runtimeKind !== undefined ? 'https://www.typescriptlang.org/docs/'
+        : input.engine === 'expo' ? 'https://docs.expo.dev/'
         : input.engine === 'nativescript' ? 'https://docs.nativescript.org/' : 'https://scriptwidget.app/'
     };
   } finally {

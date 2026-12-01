@@ -5,6 +5,7 @@ import path from 'node:path';
 import * as nodeModule from 'node:module';
 import hostLock from './package-lock.json' with {type: 'json'};
 import {globalNodeModules} from './global-package-state.mjs';
+import {appleTypeOverlays} from './apple-type-overlays.mjs';
 
 export async function compileTypeScript(body, {root}) {
   const clientsRoot = path.join(root, 'clients');
@@ -40,6 +41,8 @@ export async function compileTypeScript(body, {root}) {
     true,
     requestedFileName.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
   );
+  const overlays = appleTypeOverlays({root: virtualRoot, declarations: body.appleDeclarations});
+  const virtualTypes = new Map(overlays.map(value => [path.resolve(value.file), value]));
   const compilerHost = ts.createCompilerHost(compilerOptions);
   const originalGetSourceFile = compilerHost.getSourceFile.bind(compilerHost);
   const originalFileExists = compilerHost.fileExists.bind(compilerHost);
@@ -47,20 +50,27 @@ export async function compileTypeScript(body, {root}) {
   let javaScript = null;
   let sourceMap = null;
   const isVirtual = fileName => path.resolve(fileName) === virtualFileName;
-  compilerHost.getSourceFile = (fileName, languageVersion, onError, shouldCreateNewSourceFile) =>
-    isVirtual(fileName)
-      ? sourceFile
+  compilerHost.getSourceFile = (fileName, languageVersion, onError, shouldCreateNewSourceFile) => {
+    if (isVirtual(fileName)) return sourceFile;
+    const overlay = virtualTypes.get(path.resolve(fileName));
+    return overlay ? ts.createSourceFile(fileName, overlay.text, languageVersion, true, ts.ScriptKind.TS)
       : originalGetSourceFile(fileName, languageVersion, onError, shouldCreateNewSourceFile);
-  compilerHost.fileExists = fileName => isVirtual(fileName) || originalFileExists(fileName);
-  compilerHost.readFile = fileName => isVirtual(fileName) ? body.source : originalReadFile(fileName);
+  };
+  compilerHost.fileExists = fileName => isVirtual(fileName) || virtualTypes.has(path.resolve(fileName)) || originalFileExists(fileName);
+  compilerHost.readFile = fileName => isVirtual(fileName) ? body.source
+    : virtualTypes.get(path.resolve(fileName))?.text ?? originalReadFile(fileName);
   compilerHost.writeFile = (fileName, data) => {
     if (fileName.endsWith('.js')) javaScript = data;
     else if (fileName.endsWith('.js.map')) sourceMap = data;
   };
-  const program = ts.createProgram([virtualFileName], compilerOptions, compilerHost);
+  const program = ts.createProgram([virtualFileName, ...overlays.map(value => value.file)], compilerOptions, compilerHost);
   const rawDiagnostics = [
     ...(converted.errors ?? []),
     ...ts.getPreEmitDiagnostics(program, sourceFile),
+    ...overlays.flatMap(value => {
+      const file = program.getSourceFile(value.file);
+      return file ? [...program.getSyntacticDiagnostics(file), ...program.getSemanticDiagnostics(file)] : [];
+    }),
     ...program.getSemanticDiagnostics(sourceFile),
     ...program.getSyntacticDiagnostics(sourceFile),
   ];
