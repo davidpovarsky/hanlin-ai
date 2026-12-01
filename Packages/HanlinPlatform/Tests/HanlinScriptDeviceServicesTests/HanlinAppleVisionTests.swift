@@ -7,6 +7,7 @@ import Vision
 #if canImport(UIKit)
 import UIKit
 import CoreImage
+import ImageIO
 #endif
 
 @Suite("Apple Vision contracts and native execution")
@@ -206,6 +207,101 @@ struct HanlinAppleVisionTests {
         #expect(!fromData.observations.isEmpty)
         #expect(fromData.observations.compactMap(\.text) == fromFile.observations.compactMap(\.text))
         #expect(fromData.image == fromFile.image)
+    }
+
+
+    @Test(arguments: [1, 6, 8]) @MainActor
+    func actualQRRegionCoordinatesStayInTheOrientedFullImage(orientation: Int) async throws {
+        let fixture = try Self.positionedQRFixture()
+        let raw = fixture.bounds
+        let expected: HanlinAppleVisionRect
+        switch orientation {
+        case 6: expected = .init(x: 1 - raw.y - raw.height, y: raw.x, width: raw.height, height: raw.width)
+        case 8: expected = .init(x: raw.y, y: 1 - raw.x - raw.width, width: raw.height, height: raw.width)
+        default: expected = raw
+        }
+        let region = HanlinAppleVisionRect(x: expected.x - 0.06, y: expected.y - 0.06,
+                                           width: expected.width + 0.12, height: expected.height + 0.12)
+        try region.validate()
+        let orientedWidth = orientation == 1 ? 1000 : 800
+        let orientedHeight = orientation == 1 ? 800 : 1000
+        // Two source QR modules cover the generator's quiet border and native
+        // detector edge quantization. This is a geometric fixture tolerance.
+        let xTolerance = 2 * fixture.modulePixels / Double(orientedWidth)
+        let yTolerance = 2 * fixture.modulePixels / Double(orientedHeight)
+        let nativeOrientation = try #require(CGImagePropertyOrientation(rawValue: UInt32(orientation)))
+        let native = VNDetectBarcodesRequest()
+        try #require(VNDetectBarcodesRequest.supportedRevisions.contains(2))
+        native.revision = 2; native.symbologies = [.qr]
+        native.regionOfInterest = CGRect(x: region.x, y: 1 - region.y - region.height, width: region.width, height: region.height)
+        #if targetEnvironment(simulator)
+        for (stage, devices) in try native.supportedComputeStageDevices {
+            if let cpu = devices.first(where: { if case .cpu = $0 { return true }; return false }) {
+                native.setComputeDevice(cpu, for: stage)
+            }
+        }
+        #endif
+        try VNImageRequestHandler(data: fixture.data, orientation: nativeOrientation, options: [:]).perform([native])
+        let nativeValues = try #require(native.results)
+        let nativeQR = try #require(nativeValues.first { $0.payloadStringValue == "hanlin-native-vision-roi-20261201" })
+
+        var request = HanlinVisionOperationRequest(operation: .barcodes)
+        request.orientation = orientation; request.revision = 2
+        request.symbologies = [VNBarcodeSymbology.qr.rawValue]
+        let service = HanlinAppleVisionService()
+        let full = try await service.execute(request, input: .data(fixture.data))
+        request.region = region
+        let cropped = try await service.execute(request, input: .data(fixture.data))
+        let fullRow = try #require(full.observations.first { $0.text == "hanlin-native-vision-roi-20261201" })
+        let row = try #require(cropped.observations.first { $0.text == "hanlin-native-vision-roi-20261201" })
+        let bounds = try #require(row.bounds), fullBounds = try #require(fullRow.bounds)
+        #expect(cropped.image?.pixelWidth == orientedWidth && cropped.image?.pixelHeight == orientedHeight)
+        // These expected values come from known source placement, not the
+        // service mapper. A crop-relative result would fail by a large margin.
+        #expect(abs(bounds.x - expected.x) <= xTolerance)
+        #expect(abs(bounds.y - expected.y) <= yTolerance)
+        #expect(abs(bounds.x + bounds.width - expected.x - expected.width) <= xTolerance)
+        #expect(abs(bounds.y + bounds.height - expected.y - expected.height) <= yTolerance)
+        #expect(abs(bounds.x - fullBounds.x) <= xTolerance)
+        #expect(abs(bounds.y - fullBounds.y) <= yTolerance)
+        #expect(abs(bounds.width - fullBounds.width) <= 2 * xTolerance)
+        #expect(abs(bounds.height - fullBounds.height) <= 2 * yTolerance)
+        // Direct native parity catches a second flip, ROI offset or rescale.
+        #expect(abs(bounds.x - nativeQR.boundingBox.minX) < 0.000001)
+        #expect(abs(bounds.y - (1 - nativeQR.boundingBox.maxY)) < 0.000001)
+        #expect(abs(bounds.width - nativeQR.boundingBox.width) < 0.000001)
+        #expect(abs(bounds.height - nativeQR.boundingBox.height) < 0.000001)
+        let nativeCorners = ["topLeft": nativeQR.topLeft, "topRight": nativeQR.topRight,
+                             "bottomLeft": nativeQR.bottomLeft, "bottomRight": nativeQR.bottomRight]
+        for (key, value) in nativeCorners {
+            let point = try #require(row.corners?[key])
+            #expect(abs(point.x - value.x) < 0.000001)
+            #expect(abs(point.y - (1 - value.y)) < 0.000001)
+        }
+        request.region = .init(x: 0.75, y: 0.75, width: 0.2, height: 0.2)
+        let excluded = try await service.execute(request, input: .data(fixture.data))
+        #expect(excluded.observations.isEmpty)
+    }
+
+    @MainActor
+    private static func positionedQRFixture() throws -> (data: Data, bounds: HanlinAppleVisionRect, modulePixels: Double) {
+        let filter = try #require(CIFilter(name: "CIQRCodeGenerator"))
+        filter.setValue(Data("hanlin-native-vision-roi-20261201".utf8), forKey: "inputMessage")
+        filter.setValue("M", forKey: "inputCorrectionLevel")
+        let original = try #require(filter.outputImage)
+        let modulePixels: CGFloat = 8
+        let code = original.transformed(by: .init(scaleX: modulePixels, y: modulePixels))
+        let cgImage = try #require(CIContext().createCGImage(code, from: code.extent))
+        let placement = CGRect(x: 100, y: 160, width: CGFloat(cgImage.width), height: CGFloat(cgImage.height))
+        let format = UIGraphicsImageRendererFormat(); format.scale = 1; format.opaque = true
+        let image = UIGraphicsImageRenderer(size: CGSize(width: 1000, height: 800), format: format).image { context in
+            UIColor.white.setFill(); context.fill(CGRect(x: 0, y: 0, width: 1000, height: 800))
+            context.cgContext.interpolationQuality = .none
+            UIImage(cgImage: cgImage).draw(in: placement)
+        }
+        let data = try #require(image.pngData())
+        return (data, .init(x: placement.minX / 1000, y: placement.minY / 800,
+                            width: placement.width / 1000, height: placement.height / 800), Double(modulePixels))
     }
 
     @MainActor
