@@ -14,14 +14,16 @@ import Testing
 private actor AppPartQueue {
     var parts: [HanlinChatStructuredPart]
     var receivedPrompts: [String] = []
+    var receivedToolCounts: [Int] = []
     let beforeNext: @Sendable () async -> Void
     init(_ parts: [HanlinChatStructuredPart], beforeNext: @escaping @Sendable () async -> Void = {}) {
         self.parts = parts; self.beforeNext = beforeNext
     }
-    func next(promptDescription: String) async throws -> HanlinChatStructuredPart {
+    func next(promptDescription: String, toolCount: Int) async throws -> HanlinChatStructuredPart {
         await beforeNext()
         guard !parts.isEmpty else { throw HanlinHostError.invalidArguments }
         receivedPrompts.append(promptDescription)
+        receivedToolCounts.append(toolCount)
         return parts.removeFirst()
     }
 }
@@ -34,11 +36,50 @@ private struct AppPartModel: LanguageModelV3 {
         throw HanlinHostError.unsupportedProviderCapability
     }
     func doStream(options: LanguageModelV3CallOptions) async throws -> LanguageModelV3StreamResult {
-        let content = try await queue.next(promptDescription: String(describing: options.prompt)).providerContent()
+        let content = try await queue.next(promptDescription: String(describing: options.prompt),
+            toolCount: options.tools?.count ?? 0).providerContent()
         return .init(stream: AsyncThrowingStream { c in
             c.yield(.custom(content))
             c.yield(.finish(finishReason: .init(unified: .stop), usage: .init(), providerMetadata: nil))
             c.finish()
+        })
+    }
+}
+
+/// The original producer may repair an unknown tool call in a subsequent step.
+/// No host tool is advertised or dispatched; the profile still bounds that loop.
+private actor AppProfileBudgetObservations {
+    private(set) var prompts: [String] = []
+    private(set) var toolCounts: [Int] = []
+    func next(_ options: LanguageModelV3CallOptions) throws -> Int {
+        guard prompts.count < 2 else { throw HanlinHostError.invalidArguments }
+        prompts.append(String(describing: options.prompt))
+        toolCounts.append(options.tools?.count ?? 0)
+        return prompts.count
+    }
+}
+
+private struct AppProfileBudgetModel: LanguageModelV3 {
+    let provider = "app-profile-budget-fixture"
+    let modelId = "app-profile-budget-fixture"
+    let observations: AppProfileBudgetObservations
+    func doGenerate(options: LanguageModelV3CallOptions) async throws -> LanguageModelV3GenerateResult {
+        throw HanlinHostError.unsupportedProviderCapability
+    }
+    func doStream(options: LanguageModelV3CallOptions) async throws -> LanguageModelV3StreamResult {
+        let step = try await observations.next(options)
+        return .init(stream: AsyncThrowingStream { continuation in
+            continuation.yield(.textStart(id: "answer", providerMetadata: nil))
+            continuation.yield(.textDelta(id: "answer",
+                delta: step == 1 ? "FIRST_BOUNDED_STEP" : "SECOND_REPAIR_STEP", providerMetadata: nil))
+            continuation.yield(.textEnd(id: "answer", providerMetadata: nil))
+            if step == 1 {
+                continuation.yield(.toolCall(.init(toolCallId: "unavailable-profile-call",
+                    toolName: "not_in_the_host_catalog", input: "{}")))
+            }
+            continuation.yield(.finish(finishReason: .init(unified: step == 1 ? .toolCalls : .stop),
+                usage: .init(), providerMetadata: nil))
+            continuation.finish()
         })
     }
 }
@@ -256,6 +297,117 @@ private struct OwnerControlledTextModel: LanguageModelV3 {
 }
 
 @Suite @MainActor struct HanlinAppAgentSessionOwnerTests {
+    @Test(.timeLimit(.minutes(1)), arguments: [1, 2])
+    func nilToolAdapterPreservesFrozenProfileAndActualStepBudget(maxSteps: Int) async throws {
+        let container = try database(), context = container.mainContext
+        let row = ChatRecords(name: "Profile without tools", type: "chat")
+        context.insert(row); try context.save()
+        let id = try #require(row.id), owner = HanlinAppAgentSessionOwner(), config = configuration()
+        let request = HanlinAppAgentSessionOwner.Request(conversation: row, conversationID: id,
+            sceneID: UUID(), rowID: UUID(), uiRunID: UUID(), temporary: false, interaction: nil)
+        var editableProfile = HanlinAgentProfile(name: "Frozen original agent",
+            instructions: "FROZEN_PROFILE_INSTRUCTIONS",
+            model: .init(provider: "fixture", modelID: config.modelID),
+            defaultToolExposure: .disabled, freeAPIAccess: false,
+            runtime: .init(maxSteps: maxSteps))
+        let frozenProfile = editableProfile
+        let observations = AppProfileBudgetObservations(), gate = AppHistoryWriteGate()
+        let preparing = Task { @MainActor in
+            try await owner.stream(request: request, modelContext: context, configuration: config,
+                engineFactory: {
+                    await gate.pause()
+                    return .init(configuration: config,
+                        model: .v3(AppProfileBudgetModel(observations: observations)))
+                }, toolAdapter: nil, messages: [.init(role: .user, text: "Respect the original bound")],
+                systemPrompt: frozenProfile.instructions, agentProfile: editableProfile)
+        }
+        defer { gate.release(); preparing.cancel(); owner.cancel() }
+        await gate.waitUntilPaused()
+        editableProfile.instructions = "LATER_EDITOR_CHANGE"
+        editableProfile.runtime.maxSteps = 99
+        gate.release()
+        let stream = try await preparing.value
+        var text = ""
+        for try await event in stream {
+            if case .textDelta(let delta) = event.event { text += delta }
+            try owner.receive(event, uiRunID: request.uiRunID)
+        }
+        try owner.producerStreamDrained(uiRunID: request.uiRunID)
+        let prompts = await observations.prompts
+        #expect(prompts.count == maxSteps)
+        #expect(prompts.allSatisfy { $0.contains("FROZEN_PROFILE_INSTRUCTIONS") && !$0.contains("LATER_EDITOR_CHANGE") })
+        #expect(await observations.toolCounts == Array(repeating: 0, count: maxSteps))
+        #expect(text.contains("FIRST_BOUNDED_STEP"))
+        #expect(text.contains("SECOND_REPAIR_STEP") == (maxSteps == 2))
+
+        let session = try #require(owner.session)
+        #expect(await session.dispatcher.receipts(for: session.identity).isEmpty)
+        let persistedContext = ModelContext(container)
+        let persistedRow = try #require(persistedContext.fetch(
+            FetchDescriptor<ChatRecords>(predicate: #Predicate { $0.id == id })).first)
+        let store = HanlinAppConversationStore(context: persistedContext, conversation: persistedRow,
+            namespace: session.identity.context.namespace, conversationID: id, temporary: false)
+        let record = try #require(try await store.load(id, namespace: session.identity.context.namespace))
+        let binding = try #require(owner.bindings.first { $0.reference.uiRunID == request.uiRunID })
+        #expect(record.agentProfileSnapshots?[binding.canonicalRunID] == frozenProfile)
+        #expect(record.agentProfileSnapshots?[binding.canonicalRunID]?.runtime.maxSteps == maxSteps)
+        #expect(record.agentProfileSnapshots?[binding.canonicalRunID]?.defaultToolExposure == .disabled)
+    }
+
+    @Test(.timeLimit(.minutes(1)), arguments: [0, 1, 2])
+    func adapterProfileFallbackAndConflictingExplicitProfile(mode: Int) async throws {
+        // 0: legacy adapter fallback; 1: matching explicit value; 2: conflict.
+        let conflicting = mode == 2
+        let container = try database(), context = container.mainContext
+        let row = ChatRecords(name: "Original profile selection", type: "chat")
+        context.insert(row); try context.save()
+        let id = try #require(row.id), owner = HanlinAppAgentSessionOwner(), config = configuration()
+        defer { owner.cancel() }
+        let request = HanlinAppAgentSessionOwner.Request(conversation: row, conversationID: id,
+            sceneID: UUID(), rowID: UUID(), uiRunID: UUID(), temporary: false, interaction: nil)
+        let profile = HanlinAgentProfile(name: "Adapter's frozen profile",
+            model: .init(provider: "fixture", modelID: config.modelID),
+            defaultToolExposure: .disabled, runtime: .init(maxSteps: 1))
+        var changed = profile
+        changed.defaultToolExposure = .direct
+        let authority = try HanlinCanonicalToolAuthority.build(nativeSources: [], mcpTools: [])
+        let executors = AssistantToolBridge.Executors(executeNative: { _, _, _, _ in
+            Issue.record("A profile-only fixture dispatched a native tool")
+            return NativeToolResult(modelText: "Unexpected native dispatch", outcome: .failed)
+        }, executeScripting: { _, _ in
+            Issue.record("A profile-only fixture dispatched a script")
+            return NativeToolResult(modelText: "Unexpected script dispatch", outcome: .failed)
+        })
+        let adapter = HanlinAISDKToolAdapter(
+            session: .init(chatID: id.uuidString, isTemporaryChat: false, agentProfile: profile),
+            preparedTools: .init(authority: authority, executors: executors), currentRoundID: UUID())
+        let queue = AppPartQueue([try .init(messageID: request.rowID, partID: UUID(),
+            sequence: 0, payload: .textDelta("Original adapter fallback"))])
+        var constructions = 0
+        do {
+            let stream = try await owner.stream(request: request, modelContext: context,
+                configuration: config, engineFactory: { constructions += 1; return factory(config, queue: queue) },
+                toolAdapter: adapter, messages: [.init(role: .user, text: "Original selection")],
+                systemPrompt: nil, agentProfile: mode == 0 ? nil : (conflicting ? changed : profile))
+            for try await event in stream { try owner.receive(event, uiRunID: request.uiRunID) }
+            try owner.producerStreamDrained(uiRunID: request.uiRunID)
+            #expect(!conflicting)
+        } catch {
+            #expect(conflicting && error as? HanlinHostError == .staleContext)
+        }
+        if conflicting {
+            #expect(constructions == 0 && owner.session == nil && owner.bindings.isEmpty)
+            #expect(row.agentSDKRecordData == nil)
+        } else {
+            #expect(constructions == 1)
+            let bytes = try #require(row.agentSDKRecordData)
+            let record = try JSONDecoder().decode(HanlinConversationRecord.self, from: bytes)
+            try record.validate()
+            #expect(record.agentProfileSnapshots?.values.first == profile)
+            #expect(await queue.receivedToolCounts == [0])
+        }
+    }
+
     @Test(.timeLimit(.minutes(1)))
     func thirdRequestSupersedesWaitingAdmissionWhileTheOriginalPreparationDrains() async throws {
         let container = try database(), context = container.mainContext
@@ -2770,6 +2922,10 @@ private struct OwnerControlledTextModel: LanguageModelV3 {
         let owner = HanlinAppAgentSessionOwner(), recorder = AppPresentationRecorder()
         owner.presentation = recorder
         let config = configuration()
+        let profile = HanlinAgentProfile(name: "Original interaction profile",
+            instructions: "PERSIST_BOTH_ORIGINAL_RUNS",
+            model: .init(provider: "fixture", modelID: config.modelID),
+            defaultToolExposure: .disabled, runtime: .init(maxSteps: 1))
         var constructions = 0
         for index in 0..<2 {
             let interaction: HanlinHostInteractionRequest?
@@ -2781,7 +2937,8 @@ private struct OwnerControlledTextModel: LanguageModelV3 {
                 sceneID: scene, rowID: rows[index], uiRunID: runs[index], temporary: false, interaction: interaction),
                 modelContext: context, configuration: config,
                 engineFactory: { constructions += 1; return factory(config, queue: queue) },
-                toolAdapter: nil, messages: [.init(role: .user, text: "Show the original form")], systemPrompt: nil)
+                toolAdapter: nil, messages: [.init(role: .user, text: "Show the original form")],
+                systemPrompt: profile.instructions, agentProfile: profile)
             for try await event in stream {
                 #expect(event.interactionOrigin == interaction?.origin)
                 try owner.receive(event, uiRunID: runs[index])
@@ -2796,6 +2953,18 @@ private struct OwnerControlledTextModel: LanguageModelV3 {
         #expect(prompts.count == 2)
         #expect(prompts[1].contains("phase2-tool-submit"))
         #expect(prompts[1].contains("Grace"))
+        #expect(prompts.allSatisfy { $0.contains(profile.instructions) })
+        #expect(await queue.receivedToolCounts == [0, 0])
+        let persistedContext = ModelContext(container)
+        let persistedRow = try #require(persistedContext.fetch(
+            FetchDescriptor<ChatRecords>(predicate: #Predicate { $0.id == id })).first)
+        let bytes = try #require(persistedRow.agentSDKRecordData)
+        let record = try JSONDecoder().decode(HanlinConversationRecord.self, from: bytes)
+        try record.validate()
+        #expect(record.agentProfileSnapshots?.count == 2)
+        for binding in recorder.live {
+            #expect(record.agentProfileSnapshots?[binding.canonicalRunID] == profile)
+        }
         await owner.invalidate()
         #expect(throws: HanlinHostError.staleContext) {
             try owner.inlineInteraction(rowID: rows[0], partID: "original-form",

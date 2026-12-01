@@ -540,7 +540,16 @@ final class HanlinAppAgentSessionOwner {
     func stream(request: Request, modelContext: ModelContext, configuration: HanlinChatModelConfiguration,
                 engineFactory: @escaping @MainActor () async throws -> HanlinAISDKAgentEngine, toolAdapter: HanlinAISDKToolAdapter?,
                 messages: [HanlinAISDKMessage], systemPrompt: String?, dataAccess: DataAccess? = nil,
-                transport: HanlinAISDKTurnTransport? = nil) async throws -> AsyncThrowingStream<HanlinAgentEvent, Error> {
+                transport: HanlinAISDKTurnTransport? = nil,
+                agentProfile: HanlinAgentProfile? = nil) async throws -> AsyncThrowingStream<HanlinAgentEvent, Error> {
+        // A profile belongs to the run even when no tools are selected. Freeze
+        // both inputs before admission can suspend; never broaden a mismatched scope.
+        let adapterProfile = toolAdapter?.session.agentProfile
+        if let agentProfile, let adapterProfile, agentProfile != adapterProfile {
+            throw HanlinHostError.staleContext
+        }
+        let selectedProfile = agentProfile ?? adapterProfile
+        try selectedProfile?.validate()
         let prepared = try await prepareRun(request: request, modelContext: modelContext,
             configuration: configuration, engineFactory: engineFactory, toolAdapter: toolAdapter, dataAccess: dataAccess)
         let session = prepared.session, reference = prepared.reference, referenceData = prepared.presentationReference
@@ -569,12 +578,12 @@ final class HanlinAppAgentSessionOwner {
                 return try await session.continueInteraction(interaction, messages: messages,
                     modelReference: .init(provider: descriptor.kind.rawValue, modelID: descriptor.modelID),
                     systemPrompt: effectiveSystemPrompt, structuredResponse: native, presentationReference: referenceData, transport: transport,
-                    agentProfile: toolAdapter?.session.agentProfile)
+                    agentProfile: selectedProfile)
             }
             return try await session.stream(messages: messages, systemPrompt: effectiveSystemPrompt,
                 modelReference: .init(provider: descriptor.kind.rawValue, modelID: descriptor.modelID),
                 structuredResponse: native, presentationReference: referenceData, transport: transport,
-                agentProfile: toolAdapter?.session.agentProfile)
+                agentProfile: selectedProfile)
         } catch {
             releasePreparedRun(prepared, request: request)
             throw error

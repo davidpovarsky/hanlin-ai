@@ -3,6 +3,7 @@ import Foundation
 import SwiftData
 import HanlinAgentCore
 import HanlinChatCore
+import HanlinHostContracts
 @testable import AI_Hanlin
 
 private final class MockFoundationBackend: AppleFoundationModelSessionBackend, @unchecked Sendable {
@@ -292,7 +293,7 @@ struct HanlinCoreAIModelCatalogTests {
     .enabled(if: ProcessInfo.processInfo.environment["HANLIN_COREAI_MODEL_DIR"] != nil))
 @MainActor
 struct HanlinCoreAIOriginalAppTests {
-    @Test("A real import generates through the original primary route and compatibility facade",
+    @Test("A real saved agent without tools persists its original profile and reuses CoreAI after callback stop",
         .timeLimit(.minutes(3)))
     func importedModelUsesPrimaryRouteAndCompatibilityWithoutHTTP() async throws {
         let source = URL(filePath: try #require(ProcessInfo.processInfo.environment["HANLIN_COREAI_MODEL_DIR"]))
@@ -306,6 +307,19 @@ struct HanlinCoreAIOriginalAppTests {
             try? context.save()
             try? FileManager.default.removeItem(at: resources)
         }
+        let baseName = try #require(row.name)
+        let profile = HanlinAgentProfile(name: "Core AI saved agent",
+            instructions: "Answer the request briefly.",
+            model: .init(provider: "COREAI", modelID: baseName),
+            defaultToolExposure: .disabled, freeAPIAccess: false,
+            runtime: .init(maxSteps: 1, temperature: 0))
+        let agent = try HanlinAgentEditorPersistence.makeRow(profile: profile, base: row,
+            position: (row.position ?? 0) + 1, context: context)
+        context.insert(agent)
+        defer { context.delete(agent) }
+        try context.save()
+        #expect(agent.identity == "agent" && !agent.supportsToolUse)
+        #expect(try agent.agentProfileSnapshot() == profile)
         let local = try HanlinCoreAIModelCatalogAdapter.configuration(for: row, temperature: 0, maxTokens: 32)
         #expect(local.endpoint == resources)
         #expect(try context.fetchCount(FetchDescriptor<APIKeys>()) == 0)
@@ -317,11 +331,11 @@ struct HanlinCoreAIOriginalAppTests {
         let manager = APIManager(context: context,
             chatEngineFactory: { HanlinChatEngine(sessionConfiguration: transport) })
         let original = try OriginalConversationRequestFixture(context: context)
-        let groupID = UUID(), runID = UUID(), modelName = try #require(row.name)
+        let groupID = UUID(), runID = UUID(), modelName = try #require(agent.name)
         let request = try original.request(groupID: groupID, runID: runID)
         let stream = try await manager.sendStreamRequest(
             messages: [RequestMessage(role: "user", text: "Name one color.", modelName: modelName,
-                modelDisplayName: row.displayName ?? "")],
+                modelDisplayName: agent.displayName ?? "")],
             modelName: modelName, groupID: groupID, runID: runID,
             ifSearch: false, ifKnowledge: false, ifToolUse: false,
             assistantToolScope: original.nativeOnlyScope, ifThink: false,
@@ -335,8 +349,21 @@ struct HanlinCoreAIOriginalAppTests {
         #expect(!answer.contains("NETWORK_FALLBACK_MUST_NOT_RUN"))
         #expect(ProductionConformanceURLProtocol.allBodies().isEmpty)
         #expect(try #require(await manager.diagnosticsSnapshot()).agentEngineKind == "coreai_local")
+        let persistedContext = ModelContext(container)
+        let conversationID = request.conversationID
+        let persistedConversation = try #require(persistedContext.fetch(
+            FetchDescriptor<ChatRecords>(predicate: #Predicate { $0.id == conversationID })).first)
+        let canonicalBytes = try #require(persistedConversation.agentSDKRecordData)
+        let canonical = try JSONDecoder().decode(HanlinConversationRecord.self, from: canonicalBytes)
+        try canonical.validate()
+        #expect(canonical.conversationID == request.conversationID)
+        #expect(canonical.agentProfileSnapshots?.count == 1)
+        let savedProfile = try #require(canonical.agentProfileSnapshots?.values.first)
+        #expect(savedProfile == profile)
+        #expect(savedProfile.runtime.maxSteps == 1 && savedProfile.defaultToolExposure == .disabled)
 
         let compatibility = CoreAILanguageModelProvider()
+        defer { compatibility.unload() }
         let descriptor = try await compatibility.loadAndSpecialize(modelURL: resources)
         #expect(descriptor.isSpecialized)
         let chunks = FirstChunkReceipt()
@@ -345,16 +372,42 @@ struct HanlinCoreAIOriginalAppTests {
             return false
         }
         #expect(chunks.count == 1)
-        compatibility.unload()
+        // This proves bounded complete reuse of the same loaded engine. Physical
+        // native executor drain needs separate instrumentation; callback return
+        // alone is not a drain receipt.
+        let resumedChunks = FirstChunkReceipt()
+        let resumedAt = ContinuousClock.now
+        let resumed = Task { @MainActor in
+            try await compatibility.generate(descriptor: descriptor, prompt: "Name one color.") {
+                resumedChunks.receive($0)
+                return true
+            }
+        }
+        let deadline = Task {
+            try await Task.sleep(for: .seconds(30))
+            resumed.cancel()
+        }
+        defer { deadline.cancel(); resumed.cancel() }
+        try await withTaskCancellationHandler {
+            try await resumed.value
+        } onCancel: {
+            resumed.cancel()
+        }
+        #expect(resumedAt.duration(to: .now) < .seconds(30))
+        #expect(!resumedChunks.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+        #expect(chunks.count == 1)
+        #expect(ProductionConformanceURLProtocol.allBodies().isEmpty)
     }
 
     private final class FirstChunkReceipt: @unchecked Sendable {
         private let lock = NSLock()
         private var value = 0
+        private var receivedText = ""
         var count: Int { lock.lock(); defer { lock.unlock() }; return value }
+        var text: String { lock.lock(); defer { lock.unlock() }; return receivedText }
         func receive(_ text: String) {
             lock.lock(); defer { lock.unlock() }
-            if !text.isEmpty { value += 1 }
+            if !text.isEmpty { value += 1; receivedText += text }
         }
     }
 }
