@@ -805,11 +805,24 @@ public final class MultilineInnerTextView: UITextView {
         }
 
         if let fileURL = pasteboard.url {
-            onPasteFile?(fileURL)
+            if let onPasteFile {
+                onPasteFile(fileURL)
+            } else {
+                // Compact hosts can accept URL text without importing files.
+                // Let UIKit preserve the native paste selection and delegate path.
+                super.paste(sender)
+            }
             return
         }
 
         if pasteboard.hasStrings {
+            super.paste(sender)
+            return
+        }
+
+        // Only a registered host can consume a staged file. Without one,
+        // retain UIKit's ordinary text paste behavior and create no temporary import.
+        guard onPasteFile != nil else {
             super.paste(sender)
             return
         }
