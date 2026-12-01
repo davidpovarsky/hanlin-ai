@@ -403,7 +403,9 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
                 }
                 ForEach(HanlinAgentActivityView.sourceReferences(for: activity)) { source in
                     if let url = source.url {
-                        Link(destination: url) { Label(source.title, systemImage: "link") }
+                        Link(destination: url) {
+                            Label { Text(source.title) } icon: { HanlinSourceIcon(url: source.iconURL) }
+                        }
                             .font(HanlinTypography.footnote)
                     }
                 }
@@ -579,6 +581,7 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
             }
         }
         if activity.kind == .map { return .map }
+        if activity.kind == .search { return .webSearch }
         if let animation = activity.executionPresentation?.animation {
             switch animation {
             case .search: return .webSearch

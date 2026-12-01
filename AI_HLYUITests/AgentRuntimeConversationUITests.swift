@@ -160,7 +160,7 @@ final class AgentRuntimeConversationUITests: XCTestCase {
     /// visibility is injected; every transition comes from native user actions.
     func testFollowLatestArrowTracksRealBottomAcrossScrollAndComposerChanges() throws {
         continueAfterFailure = false
-        executionTimeAllowance = 240
+        executionTimeAllowance = 420
         let app = XCUIApplication()
         XCUIDevice.shared.orientation = .portrait
         defer { app.terminate(); XCUIDevice.shared.orientation = .portrait }
@@ -175,17 +175,66 @@ final class AgentRuntimeConversationUITests: XCTestCase {
 
         let transcript = app.descendants(matching: .any)["hanlin-chat-transcript"].firstMatch
         let arrow = app.buttons["hanlin-chat-follow-latest"].firstMatch
-        let last = app.descendants(matching: .any).matching(NSPredicate(
-            format: "label == %@", "POST149101_SCROLL_LAST")).firstMatch
+        // The pinned markdown renderer exposes each paragraph as a native
+        // UITextView. Resolve its actual matches inside this transcript rather
+        // than an arbitrary first accessibility representation across the app.
+        let lastParagraphPredicate = NSPredicate(
+            format: "label == %@ OR value == %@", "POST149101_SCROLL_LAST", "POST149101_SCROLL_LAST")
+        let lastParagraphs = transcript.descendants(matching: .textView).matching(lastParagraphPredicate)
         if UIDevice.current.userInterfaceIdiom == .phone {
             XCTAssertTrue(app.descendants(matching: .any)["hanlin-compact-chat-workspace"].firstMatch.exists,
                           "The phone regression must exercise the persistent external composer")
         }
+        func hasUsableFrame(_ frame: CGRect) -> Bool {
+            frame.origin.x.isFinite && frame.origin.y.isFinite &&
+                frame.size.width.isFinite && frame.size.height.isFinite &&
+                frame.size.width > 0 && frame.size.height > 0
+        }
         func assertAtBottom(_ stage: String) {
             let settled = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
-                last.exists && last.isHittable && !arrow.exists
+                let viewport = transcript.frame
+                guard hasUsableFrame(viewport) else { return false }
+                let visibleLastParagraph = lastParagraphs.allElementsBoundByIndex.contains { paragraph in
+                    guard paragraph.exists else { return false }
+                    let frame = paragraph.frame
+                    guard hasUsableFrame(frame), !frame.intersection(viewport).isEmpty,
+                          !paragraph.descendants(matching: .textView)
+                            .matching(lastParagraphPredicate).firstMatch.exists else { return false }
+                    // The renderer can expose an outer TextView and its matching
+                    // native leaf. Only ask the leaf for an activation point.
+                    return paragraph.isHittable
+                }
+                return visibleLastParagraph && !arrow.exists
             }, object: nil)
-            XCTAssertEqual(XCTWaiter.wait(for: [settled], timeout: 12), .completed,
+            let result = XCTWaiter.wait(for: [settled], timeout: 12)
+            if result != .completed {
+                attachScreenshot("follow-latest-bottom-failure-" + stage, in: app)
+                let matches = lastParagraphs.allElementsBoundByIndex
+                let viewport = transcript.frame
+                let candidates = matches.enumerated().map { index, paragraph in
+                    let exists = paragraph.exists
+                    let frame = exists ? paragraph.frame : .zero
+                    let isLeaf = exists && !paragraph.descendants(matching: .textView)
+                        .matching(lastParagraphPredicate).firstMatch.exists
+                    let canQueryHittability = isLeaf && hasUsableFrame(frame) &&
+                        hasUsableFrame(viewport) && !frame.intersection(viewport).isEmpty
+                    let hittable = canQueryHittability ? String(paragraph.isHittable) : "not queried (not a visible leaf)"
+                    return "candidate=\(index) type=\(paragraph.elementType) id=\(paragraph.identifier) " +
+                    "label=\(paragraph.label) value=\(String(describing: paragraph.value)) " +
+                    "exists=\(exists) leaf=\(isLeaf) hittable=\(hittable) frame=\(frame)"
+                }.joined(separator: "\n")
+                let arrowExists = arrow.exists
+                let details = XCTAttachment(string:
+                    "stage=\(stage) candidates=\(matches.count) transcriptExists=\(transcript.exists) " +
+                    "viewport=\(viewport) arrowExists=\(arrowExists) " +
+                    "arrowHittable=\(arrowExists && arrow.isHittable) " +
+                    "arrowFrame=\(arrowExists ? arrow.frame : .zero)\n" +
+                    candidates + "\n" + transcript.debugDescription)
+                details.name = "follow-latest-bottom-accessibility-" + stage
+                details.lifetime = .keepAlways
+                add(details)
+            }
+            XCTAssertEqual(result, .completed,
                            "The final real message must be visible with no arrow at \(stage)")
         }
         XCTAssertTrue(transcript.waitForExistence(timeout: 15))
@@ -219,21 +268,69 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         input.tap(); input.typeText(draft)
         XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5))
         assertAtBottom("keyboard and composer growth")
-        XCUIDevice.shared.orientation = .landscapeLeft
-        let landscape = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+        if UIDevice.current.userInterfaceIdiom == .pad {
+            // The original iPad target supports landscape; the iPhone target
+            // supports portrait and exercises viewport changes via its keyboard.
+            XCUIDevice.shared.orientation = .landscapeLeft
+            let landscape = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+                let frame = app.windows.firstMatch.frame
+                return frame.width > frame.height
+            }, object: nil)
+            XCTAssertEqual(XCTWaiter.wait(for: [landscape], timeout: 10), .completed)
+            assertAtBottom("rotated keyboard viewport")
+        } else {
             let frame = app.windows.firstMatch.frame
-            return frame.width > frame.height
-        }, object: nil)
-        XCTAssertEqual(XCTWaiter.wait(for: [landscape], timeout: 10), .completed)
-        assertAtBottom("rotated keyboard viewport")
+            XCTAssertLessThan(frame.width, frame.height, "The original iPhone interface remains portrait")
+        }
         XCTAssertEqual(chatInputElement(in: app).value as? String, draft)
-        attachScreenshot("follow-latest-bottom-keyboard-landscape", in: app)
-        XCUIDevice.shared.orientation = .portrait
+        attachScreenshot(UIDevice.current.userInterfaceIdiom == .pad
+                         ? "follow-latest-bottom-keyboard-landscape"
+                         : "follow-latest-bottom-keyboard-portrait", in: app)
+        if UIDevice.current.userInterfaceIdiom == .pad {
+            XCUIDevice.shared.orientation = .portrait
+            let portrait = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+                let frame = app.windows.firstMatch.frame
+                return frame.width > 0 && frame.width < frame.height
+            }, object: nil)
+            XCTAssertEqual(XCTWaiter.wait(for: [portrait], timeout: 10), .completed,
+                           "Derive gesture coordinates only after the supported portrait viewport returns")
+        }
 
         // Leave an explicitly paused, long chat for an empty new one. An old
         // endpoint or invalidated layout cannot carry its arrow into that chat.
-        transcript.swipeDown()
-        transcript.swipeDown()
+        // With the keyboard open, the transcript AX frame extends behind the
+        // navigation bar. A default swipe can begin in that bar and never scroll.
+        for _ in 0..<2 {
+            let window = app.windows.firstMatch
+            let windowFrame = window.frame
+            let viewport = transcript.frame.intersection(windowFrame)
+            var top = viewport.minY
+            var bottom = viewport.maxY
+            for bar in app.navigationBars.allElementsBoundByIndex where bar.exists && bar.isHittable {
+                let overlap = viewport.intersection(bar.frame)
+                if !overlap.isEmpty { top = max(top, overlap.maxY) }
+            }
+            let composer = app.descendants(matching: .any)["hanlin-composer-surface"].firstMatch
+            for obstruction in [composer, app.keyboards.firstMatch] where obstruction.exists {
+                let overlap = viewport.intersection(obstruction.frame)
+                if !overlap.isEmpty { bottom = min(bottom, overlap.minY) }
+            }
+            top += 12
+            bottom -= 12
+            guard !viewport.isEmpty, viewport.width > 40, bottom - top >= 120 else {
+                XCTFail("No visible transcript area for a history drag: viewport=\(viewport) top=\(top) bottom=\(bottom)")
+                return
+            }
+            // Recompute after each real drag because it may dismiss the keyboard.
+            let origin = window.coordinate(withNormalizedOffset: .zero)
+            let start = origin.withOffset(CGVector(
+                dx: viewport.midX - windowFrame.minX,
+                dy: top + (bottom - top) * 0.2 - windowFrame.minY))
+            let end = origin.withOffset(CGVector(
+                dx: viewport.midX - windowFrame.minX,
+                dy: top + (bottom - top) * 0.8 - windowFrame.minY))
+            start.press(forDuration: 0.05, thenDragTo: end)
+        }
         XCTAssertTrue(arrow.waitForExistence(timeout: 8))
         let identity = app.staticTexts["hanlin-phase2-chat-id"].firstMatch
         XCTAssertTrue(identity.waitForExistence(timeout: 5))
@@ -655,8 +752,11 @@ final class AgentRuntimeConversationUITests: XCTestCase {
     // MARK: - P0 Source-First Classic Restoration & Full Agent Acceptance (UI-01 .. UI-08)
 
     func testUI01UnifiedHistoryPinSearchSwitchDraftPreservation() throws {
-        let app = launchAcceptanceApp()
+        let app = launchAcceptanceApp(isolatedStore: true)
         openChat(in: app)
+        let identity = app.staticTexts["hanlin-phase2-chat-id"].firstMatch
+        XCTAssertTrue(identity.waitForExistence(timeout: 10))
+        let originalChatID = try XCTUnwrap(UUID(uuidString: identity.label))
 
         let input = chatInputElement(in: app)
         XCTAssertTrue(input.waitForExistence(timeout: 20), "Chat input did not appear in Agent Acceptance Chat")
@@ -670,24 +770,25 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         tapElement(newChatButton)
 
         // A new conversation contains no synthetic welcome message and has an empty draft.
-        let freshInput = chatInputElement(in: app)
-        XCTAssertTrue(freshInput.waitForExistence(timeout: 10))
-        XCTAssertEqual(freshInput.value as? String ?? "", "")
+        assertEmptyComposer(in: app, conversationTitle: "New chat",
+                            fallbackPlaceholder: "Ask any questions.")
+        let newChatID = try XCTUnwrap(UUID(uuidString: identity.label))
+        XCTAssertNotEqual(newChatID, originalChatID, "New chat must create a different conversation")
         let infoBubble = app.descendants(matching: .any)["hanlin-info-bubble"].firstMatch
         XCTAssertFalse(infoBubble.exists, "New conversations must not insert a group welcome message")
         XCTAssertFalse(app.staticTexts["New Group Chat"].exists)
 
         // Switch back to Agent Acceptance Chat and verify the draft was preserved
         ensureChatListVisible(in: app)
-        selectChatRow(named: "Agent Acceptance Chat", in: app)
+        openChat(in: app)
+        XCTAssertEqual(try XCTUnwrap(UUID(uuidString: identity.label)), originalChatID,
+                       "Draft restoration must reopen the original conversation UUID")
 
         let restoredInput = chatInputElement(in: app)
         XCTAssertTrue(restoredInput.waitForExistence(timeout: 10))
         let draftValue = (restoredInput.value as? String) ?? ""
-        XCTAssertTrue(
-            draftValue.contains("Draft preserved across switch"),
-            "Expected draft 'Draft preserved across switch' to be preserved after switching chats, got: '\(draftValue)'"
-        )
+        XCTAssertEqual(draftValue, "Draft preserved across switch",
+                       "The original conversation must restore the complete, unchanged draft")
         attachScreenshot("UI-01_UnifiedHistoryPinSearchSwitchDraftPreservation", in: app)
     }
 
@@ -726,7 +827,9 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         sendPrompt(prompt, in: app)
         let final = app.descendants(matching: .any).matching(
             NSPredicate(format: "label CONTAINS 'UI02_CLASSIC_COMPLETE'")).firstMatch
-        XCTAssertTrue(final.waitForExistence(timeout: 30))
+        // This visual/action test waits for the exact completed response. On the
+        // shared native runner the observed response completed after 76 seconds.
+        XCTAssertTrue(final.waitForExistence(timeout: 120))
         let bubble = app.descendants(matching: .any)["hanlin-user-bubble"].firstMatch
         XCTAssertTrue(bubble.waitForExistence(timeout: 5))
         XCTAssertTrue(bubble.isHittable)
@@ -790,11 +893,9 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         XCTAssertTrue(done.waitForNonExistence(timeout: 10))
         let newChat = chatListToolbarButton("hanlin-new-chat-button", in: app)
         tapElement(newChat)
-        let input = chatInputElement(in: app)
-        XCTAssertTrue(input.waitForExistence(timeout: 10))
-        XCTAssertEqual(input.value as? String ?? "", "")
+        assertEmptyComposer(in: app, conversationTitle: "צ׳אט חדש",
+                            fallbackPlaceholder: "אפשר לשאול כל שאלה")
         XCTAssertFalse(app.descendants(matching: .any)["hanlin-info-bubble"].firstMatch.exists)
-        XCTAssertTrue(app.staticTexts["צ׳אט חדש"].firstMatch.waitForExistence(timeout: 10))
         XCTAssertFalse(app.staticTexts["New Group Chat"].exists)
         attachScreenshot("post149101-Hebrew-empty-chat-and-sidebar", in: app)
     }
@@ -981,6 +1082,253 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         }
     }
 
+
+    func testCanonicalWebSearchPreservesTwoRealCallsAndRendersSourceIcons() async throws {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        defer { app.terminate() }
+        XCUIDevice.shared.orientation = .portrait
+        app.launchArguments = ["-AppleLanguages", "(he)", "-AppleLocale", "he_IL"]
+        app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
+        app.launchEnvironment["HANLIN_AGENT_RUNTIME_UI_ACCEPTANCE"] = "1"
+        app.launchEnvironment["HANLIN_WEB_SEARCH_PRESENTATION_ACCEPTANCE"] = "1"
+        app.launchEnvironment["HANLIN_PHASE2_STORE_ID"] = UUID().uuidString
+        app.launch()
+        openChat(in: app)
+        sendPrompt("PROMPT_WEB_SEARCH_IDENTITY", in: app)
+
+        func capture(_ stage: String, screenCapture: XCUIScreenshot? = nil) {
+            let screenshot = XCTAttachment(screenshot: screenCapture ?? XCUIScreen.main.screenshot())
+            screenshot.name = "SearchIdentity_HE_" + stage
+            screenshot.lifetime = .keepAlways
+            add(screenshot)
+            let hierarchy = XCTAttachment(string: app.debugDescription)
+            hierarchy.name = "SearchIdentity_HE_" + stage + "_AX"
+            hierarchy.lifetime = .keepAlways
+            add(hierarchy)
+        }
+
+        let completion = app.textViews.matching(NSPredicate(
+            format: "label CONTAINS %@", "SEARCH_IDENTITY_COMPLETE")).firstMatch
+        XCTAssertTrue(completion.waitForExistence(timeout: 45),
+                      "Both original search executions must finish successfully")
+        let paragraph = app.textViews.matching(NSPredicate(
+            format: "label CONTAINS %@ AND label CONTAINS %@",
+            "YIVO Encyclopedia", "Hanlin Search Fixture Source")).firstMatch
+        XCTAssertTrue(paragraph.waitForExistence(timeout: 10),
+                      "The actual quoted paragraph must contain its returned inline citation")
+        XCTAssertTrue(app.buttons["hanlin-chat-stop"].firstMatch.waitForNonExistence(timeout: 10))
+        let transcript = app.descendants(matching: .any)["hanlin-chat-transcript"].firstMatch
+        XCTAssertTrue(transcript.waitForExistence(timeout: 10))
+        let toggle = app.buttons["hanlin-reasoning-toggle"].firstMatch
+        XCTAssertTrue(toggle.waitForExistence(timeout: 10))
+        let window = app.windows.firstMatch
+        func finiteFrame(_ frame: CGRect) -> Bool {
+            !frame.isEmpty && !frame.isNull && !frame.isInfinite
+                && [frame.minX, frame.minY, frame.width, frame.height].allSatisfy(\.isFinite)
+        }
+        func visibleTranscriptFrame() -> CGRect? {
+            let windowFrame = window.frame
+            let transcriptFrame = transcript.frame
+            guard finiteFrame(windowFrame), finiteFrame(transcriptFrame) else { return nil }
+            let viewport = transcriptFrame.intersection(windowFrame)
+            guard finiteFrame(viewport) else { return nil }
+            var top = viewport.minY, bottom = viewport.maxY
+            for bar in app.navigationBars.allElementsBoundByIndex where bar.exists {
+                let frame = bar.frame
+                guard finiteFrame(frame) else { continue }
+                let overlap = viewport.intersection(frame)
+                if !overlap.isEmpty { top = max(top, overlap.maxY) }
+            }
+            let composer = app.descendants(matching: .any)["hanlin-composer-surface"].firstMatch
+            for obstruction in [composer, app.keyboards.firstMatch] where obstruction.exists {
+                let frame = obstruction.frame
+                guard finiteFrame(frame) else { return nil }
+                let overlap = viewport.intersection(frame)
+                if !overlap.isEmpty { bottom = min(bottom, overlap.minY) }
+            }
+            guard viewport.width > 40, bottom - top >= 120 else { return nil }
+            return CGRect(x: viewport.minX + 12, y: top + 12,
+                          width: viewport.width - 24, height: bottom - top - 24)
+        }
+        func dragVisibleTranscript(down: Bool) -> Bool {
+            guard let viewport = visibleTranscriptFrame() else { return false }
+            let windowFrame = window.frame
+            let origin = window.coordinate(withNormalizedOffset: .zero)
+            let start = origin.withOffset(CGVector(dx: viewport.midX - windowFrame.minX,
+                dy: viewport.minY + viewport.height * (down ? 0.2 : 0.8) - windowFrame.minY))
+            let end = origin.withOffset(CGVector(dx: viewport.midX - windowFrame.minX,
+                dy: viewport.minY + viewport.height * (down ? 0.8 : 0.2) - windowFrame.minY))
+            start.press(forDuration: 0.05, thenDragTo: end)
+            return true
+        }
+        func historyButtonIsUnobscured(_ stage: String) -> Bool {
+            for _ in 0..<4 {
+                guard let viewport = visibleTranscriptFrame(), finiteFrame(toggle.frame) else { break }
+                let frame = toggle.frame
+                if viewport.contains(frame) { break }
+                // A vertical drag can reveal offscreen content, not repair an
+                // occluded control or an incorrectly positioned horizontal frame.
+                guard frame.minX >= viewport.minX, frame.maxX <= viewport.maxX else { break }
+                guard dragVisibleTranscript(down: frame.minY < viewport.minY) else { break }
+            }
+            let viewport = visibleTranscriptFrame()
+            let frame = toggle.frame
+            let enabled = toggle.isEnabled, hittable = toggle.isHittable
+            let geometry = XCTAttachment(string: "stage=\(stage)\nwindow=\(window.frame)\ntranscript=\(transcript.frame)\nvisible=\(String(describing: viewport))\nheader=\(frame)\nenabled=\(enabled)\nhittable=\(hittable)\nkeyboard=\(app.keyboards.firstMatch.exists)")
+            geometry.name = "SearchIdentity_HE_HistoryReadiness_" + stage
+            geometry.lifetime = .keepAlways
+            add(geometry)
+            return finiteFrame(frame) && viewport?.contains(frame) == true && enabled && hittable
+        }
+        if app.keyboards.firstMatch.exists {
+            XCTAssertTrue(dragVisibleTranscript(down: true),
+                          "Dismiss the keyboard through the actual visible transcript gesture")
+            XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5),
+                          "The keyboard must finish dismissing before locating the history button")
+        }
+        XCTAssertTrue(historyButtonIsUnobscured("BeforeOpening"),
+                      "The full history button must be inside unobscured transcript content before tapping")
+        let expandedValue = "מורחב"
+        let collapsedValue = "מכווץ"
+        let initialValue = toggle.value as? String ?? "<missing>"
+        let initialState = XCTAttachment(string: "value=\(initialValue)\n" + toggle.debugDescription)
+        initialState.name = "SearchIdentity_HE_InitialHistoryState"
+        initialState.lifetime = .keepAlways
+        add(initialState)
+        XCTAssertTrue([expandedValue, collapsedValue].contains(initialValue),
+                      "The native history button must expose its localized disclosure state")
+        func waitForHistoryValue(_ value: String) -> Bool {
+            let state = XCTNSPredicateExpectation(
+                predicate: NSPredicate(format: "value == %@", value), object: toggle)
+            return XCTWaiter.wait(for: [state], timeout: 10) == .completed
+        }
+        if initialValue == collapsedValue { toggle.tap() }
+        XCTAssertTrue(waitForHistoryValue(expandedValue),
+                      "History must be visibly expanded before counting its activities")
+
+        let callIDs = ["search-identity-one", "search-identity-two"]
+        for id in callIDs {
+            XCTAssertTrue(app.descendants(matching: .any)["hanlin-agent-activity-" + id]
+                .firstMatch.waitForExistence(timeout: 10))
+        }
+        let rows = app.descendants(matching: .any).matching(NSPredicate(
+            format: "identifier BEGINSWITH %@ AND identifier != %@",
+            "hanlin-agent-activity-", "hanlin-agent-activity-toggle"))
+        capture("TwoCanonicalRows")
+        XCTAssertEqual(rows.count, 2,
+                       "Canonical calls, their resource updates and the final snapshot must render only two activities")
+        XCTAssertEqual(Set(rows.allElementsBoundByIndex.map(\.identifier)),
+                       Set(callIDs.map { "hanlin-agent-activity-" + $0 }),
+                       "Equal queries and identical results must retain their distinct real call IDs")
+
+        for (index, id) in callIDs.enumerated() {
+            let row = app.descendants(matching: .any)["hanlin-agent-activity-" + id].firstMatch
+            let header = row.buttons.firstMatch
+            XCTAssertTrue(header.waitForExistence(timeout: 10) && header.isHittable)
+            header.tap()
+            capture("ExpandedSearch\(index + 1)BeforeLinkWitness")
+            let source = row.links.matching(NSPredicate(
+                format: "label == %@", "Hanlin Search Fixture Source")).firstMatch
+            XCTAssertTrue(source.waitForExistence(timeout: 10) && source.isHittable,
+                          "The expanded result must expose its actual, visible source Link")
+            var iconRendered = false
+            var sourceImage: UIImage?
+            var screenCapture: XCUIScreenshot?
+            var observedFrames = ""
+            let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+            let deadline = ProcessInfo.processInfo.systemUptime + 8
+            repeat {
+                let capture = XCUIScreen.main.screenshot()
+                let sourceFrame = source.frame
+                let headerFrame = header.frame
+                let screenFrame = springboard.frame
+                screenCapture = capture
+                observedFrames = "source=\(sourceFrame); header=\(headerFrame); screen=\(screenFrame)"
+                sourceImage = searchPresentationSourceImage(in: capture.image,
+                    sourceFrame: sourceFrame, headerFrame: headerFrame, screenFrame: screenFrame)
+                iconRendered = sourceImage.map { self.searchPresentationFaviconIsRendered(in: $0) } ?? false
+                if iconRendered { break }
+                try await Task.sleep(for: .milliseconds(200))
+            } while ProcessInfo.processInfo.systemUptime < deadline
+            capture("ExpandedSearch\(index + 1)AndFavicon", screenCapture: screenCapture)
+            let geometry = XCTAttachment(string: observedFrames + "\n" + source.debugDescription)
+            geometry.name = "SearchIdentity_HE_SourceLink\(index + 1)Geometry"
+            geometry.lifetime = .keepAlways
+            add(geometry)
+            if let sourceImage {
+                let image = XCTAttachment(image: sourceImage)
+                image.name = "SearchIdentity_HE_ActualSourceLink\(index + 1)"
+                image.lifetime = .keepAlways
+                add(image)
+            }
+            XCTAssertTrue(iconRendered, "The expanded source Link must display the PNG within its own frame; the header icon cannot satisfy this witness")
+            header.tap()
+        }
+
+        XCTAssertTrue(historyButtonIsUnobscured("BeforeClosing"),
+                      "The full history button must remain reachable before closing it")
+        XCTAssertEqual(toggle.value as? String, expandedValue,
+                       "History must stay open until both expanded source witnesses finish")
+        toggle.tap()
+        XCTAssertTrue(waitForHistoryValue(collapsedValue),
+                      "History must be collapsed before capturing the final cited answer")
+        let followLatest = app.buttons["hanlin-chat-follow-latest"].firstMatch
+        if followLatest.exists && followLatest.isHittable { followLatest.tap() }
+        for _ in 0..<4 where !paragraph.isHittable { transcript.swipeUp() }
+        XCTAssertTrue(paragraph.isHittable)
+        XCTAssertTrue(paragraph.label.contains("YIVO Encyclopedia"))
+        XCTAssertFalse(paragraph.label.contains("[source]"))
+        XCTAssertEqual(app.buttons.matching(identifier: "hanlin-all-sources").count, 1)
+        capture("FinalMixedQuotationAndCitation")
+        let citation = XCTAttachment(screenshot: paragraph.screenshot())
+        citation.name = "SearchIdentity_HE_ActualCitationParagraph"
+        citation.lifetime = .keepAlways
+        add(citation)
+    }
+
+    private func searchPresentationSourceImage(in image: UIImage, sourceFrame: CGRect,
+                                               headerFrame: CGRect, screenFrame: CGRect) -> UIImage? {
+        let coordinates = [sourceFrame.minX, sourceFrame.minY, sourceFrame.width, sourceFrame.height,
+                           headerFrame.minX, headerFrame.minY, headerFrame.width, headerFrame.height,
+                           screenFrame.minX, screenFrame.minY, screenFrame.width, screenFrame.height]
+        guard coordinates.allSatisfy({ $0.isFinite }), !sourceFrame.isEmpty, !screenFrame.isEmpty,
+              screenFrame.contains(sourceFrame), !sourceFrame.intersects(headerFrame),
+              let pixels = image.cgImage else { return nil }
+        // XCUIScreen is in screen coordinates even when an iPad app window has
+        // a nonzero origin. Measure the system screen, never app/row screenshots.
+        let scaleX = CGFloat(pixels.width) / screenFrame.width
+        let scaleY = CGFloat(pixels.height) / screenFrame.height
+        let rect = CGRect(x: (sourceFrame.minX - screenFrame.minX) * scaleX,
+                          y: (sourceFrame.minY - screenFrame.minY) * scaleY,
+                          width: sourceFrame.width * scaleX, height: sourceFrame.height * scaleY).integral
+        guard let crop = pixels.cropping(to: rect) else { return nil }
+        return UIImage(cgImage: crop)
+    }
+
+    private func searchPresentationFaviconIsRendered(in image: UIImage) -> Bool {
+        guard let image = image.cgImage else { return false }
+        let width = image.width, height = image.height
+        guard width > 0, height > 0, width * height <= 16_000_000,
+              let colorSpace = CGColorSpace(name: CGColorSpace.sRGB) else { return false }
+        var rgba = [UInt8](repeating: 0, count: width * height * 4)
+        return rgba.withUnsafeMutableBytes { storage in
+            guard let context = CGContext(data: storage.baseAddress, width: width, height: height,
+                bitsPerComponent: 8, bytesPerRow: width * 4, space: colorSpace,
+                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue | CGBitmapInfo.byteOrder32Big.rawValue) else {
+                return false
+            }
+            context.draw(image, in: CGRect(x: 0, y: 0, width: CGFloat(width), height: CGFloat(height)))
+            let pixels = storage.bindMemory(to: UInt8.self)
+            var magenta = 0, mint = 0
+            for offset in stride(from: 0, to: pixels.count, by: 4) {
+                let red = Int(pixels[offset]), green = Int(pixels[offset + 1]), blue = Int(pixels[offset + 2])
+                if abs(red - 221) < 16 && abs(green - 45) < 16 && abs(blue - 170) < 16 { magenta += 1 }
+                if abs(red - 43) < 16 && abs(green - 210) < 16 && abs(blue - 130) < 16 { mint += 1 }
+            }
+            return magenta >= 8 && mint >= 8
+        }
+    }
 
     // Regression for the real all-sources footer: both one and many sources
     // must use the shared native sheet at a usable width, with real scrolling.
@@ -1506,8 +1854,12 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         XCTAssertFalse(app.buttons["hanlin-tools-open-full-runtime-center"].exists)
         XCTAssertFalse(app.descendants(matching: .any)["hanlin-tools-runtime-page"].exists)
 
-        // Close Tools popover
-        tapElement(toolsDirect)
+        // The direct Tools shortcut opens its destination idempotently. Close
+        // the drawer through its existing native dismiss control.
+        let closeTools = app.buttons["composer-toolbar-close"].firstMatch
+        XCTAssertTrue(closeTools.waitForExistence(timeout: 5) && closeTools.isHittable,
+                      "The tools drawer's native close control must be reachable")
+        tapElement(closeTools)
         XCTAssertTrue(toolsPopover.waitForNonExistence(timeout: 5))
 
         attachScreenshot("UI-09_DirectToolsCatalogAndSkillsNavigation", in: app)
@@ -2250,6 +2602,34 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         return app.descendants(matching: .any)["hanlin-chat-input"].firstMatch
     }
 
+    private func assertEmptyComposer(in app: XCUIApplication, conversationTitle: String,
+                                     fallbackPlaceholder: String,
+                                     file: StaticString = #filePath, line: UInt = #line) {
+        // Home retains an editor too. Prove the intended destination before
+        // interpreting the native editor's accessibility value.
+        let title = app.navigationBars.descendants(matching: .any).matching(
+            NSPredicate(format: "label == %@", conversationTitle)).firstMatch
+        XCTAssertTrue(title.waitForExistence(timeout: 10),
+                      "The new conversation destination must be selected", file: file, line: line)
+        guard title.exists else { return }
+        let input = chatInputElement(in: app)
+        XCTAssertTrue(input.waitForExistence(timeout: 10), file: file, line: line)
+        guard input.exists else { return }
+        XCTAssertTrue(input.isEnabled && input.isHittable,
+                      "The selected conversation editor must be reachable", file: file, line: line)
+        // The original native editor displays its placeholder in UITextView.text
+        // while unfocused. XCTest may therefore expose that exact text as value.
+        let placeholder = input.placeholderValue.flatMap { $0.isEmpty ? nil : $0 }
+            ?? fallbackPlaceholder
+        guard let value = input.value as? String else {
+            XCTFail("The native editor must expose a readable text value", file: file, line: line)
+            return
+        }
+        XCTAssertTrue(value.isEmpty || value == placeholder,
+                      "Expected an empty composer or its exact placeholder, got: '\(value)'",
+                      file: file, line: line)
+    }
+
     private func sendPrompt(_ text: String, in app: XCUIApplication,
                             file: StaticString = #filePath, line: UInt = #line) {
         let input = chatInputElement(in: app)
@@ -2400,61 +2780,45 @@ final class AgentRuntimeConversationUITests: XCTestCase {
 
     private func ensureChatListVisible(in app: XCUIApplication,
                                        file: StaticString = #filePath, line: UInt = #line) {
-        let sidebar = app.navigationBars["Hanlin"].firstMatch
-        if sidebar.exists && sidebar.isHittable { return }
+        let profile = app.buttons["hanlin-sidebar-profile"].firstMatch
+        if profile.exists && profile.isHittable { return }
 
-        let sidebarToggle = app.navigationBars.buttons.matching(
-            NSPredicate(format: "identifier == 'ToggleSidebar' OR label == 'Show Sidebar'")
-        ).firstMatch
-        if sidebarToggle.exists && sidebarToggle.isHittable {
-            sidebarToggle.tap()
-            if sidebar.waitForExistence(timeout: 5) && sidebar.isHittable { return }
+        let history = app.buttons["hanlin-history-open"].firstMatch
+        if history.exists && history.isHittable {
+            history.tap()
+        } else {
+            let sidebarToggle = app.navigationBars.buttons.matching(NSPredicate(
+                format: "identifier == 'ToggleSidebar' OR label == 'Show Sidebar' OR label == 'הצגת סרגל הצד'"
+            )).firstMatch
+            if sidebarToggle.exists && sidebarToggle.isHittable { sidebarToggle.tap() }
         }
-
-        // A compact conversation returns through its real Back control. Never
-        // tap the first toolbar item: on iPad that item is the software guide.
-        let back = app.navigationBars.buttons.matching(
-            NSPredicate(format: "identifier == 'BackButton' OR label == 'Back'")
-        ).firstMatch
-        if back.exists && back.isHittable { back.tap() }
-        XCTAssertTrue(sidebar.waitForExistence(timeout: 5) && sidebar.isHittable,
-                      "The original chat list must be visible", file: file, line: line)
+        XCTAssertTrue(profile.waitForExistence(timeout: 5) && profile.isHittable,
+                      "The actual sidebar and its shared profile control must be visible", file: file, line: line)
     }
 
     private func chatListToolbarButton(_ identifier: String, in app: XCUIApplication,
                                        file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {
         ensureChatListVisible(in: app, file: file, line: line)
-        let button = app.buttons[identifier].firstMatch
-        if button.exists && button.isHittable { return button }
-        // The 320-point iPad sidebar puts New Chat and Saved Messages in its
-        // native overflow menu. The detail column has a different More button.
-        let overflow = app.navigationBars["Hanlin"].buttons["TopOverflowBarButtonItem"].firstMatch
-        XCTAssertTrue(overflow.waitForExistence(timeout: 5) && overflow.isHittable,
-                      "The sidebar's native overflow control must be reachable", file: file, line: line)
-        if overflow.exists && overflow.isHittable { overflow.tap() }
-        if button.waitForExistence(timeout: 2) && button.isHittable { return button }
-
-        // UIKit's native overflow creates menu buttons with their visible
-        // labels, without forwarding the original toolbar identifiers. Scope
-        // the fallback to the single opened sidebar menu, never a global label.
-        let actionTitle: String
-        switch identifier {
-        case "hanlin-saved-messages-open": actionTitle = "Saved messages"
-        case "hanlin-new-chat-button": actionTitle = "New chat"
-        default:
-            XCTFail("No scoped overflow action is defined for \(identifier)", file: file, line: line)
-            return button
+        if identifier == "hanlin-saved-messages-open" {
+            // Personal saved excerpts now live under the original profile menu's
+            // Library destination. Exercise that route rather than restoring a
+            // second toolbar shortcut just for the acceptance harness.
+            let profile = app.buttons["hanlin-sidebar-profile"].firstMatch
+            XCTAssertTrue(profile.isHittable, file: file, line: line)
+            if profile.isHittable { profile.tap() }
+            let library = app.buttons["hanlin-sidebar-library"].firstMatch
+            XCTAssertTrue(library.waitForExistence(timeout: 5) && library.isHittable, file: file, line: line)
+            if library.isHittable { library.tap() }
+            let saved = app.buttons["hanlin-library-saved"].firstMatch
+            XCTAssertTrue(saved.waitForExistence(timeout: 10) && saved.isHittable,
+                          "Saved messages must remain reachable through the personal library", file: file, line: line)
+            return saved
         }
-        let overflowMenus = app.collectionViews.containing(.button, identifier: "Saved messages")
-        XCTAssertTrue(overflowMenus.firstMatch.waitForExistence(timeout: 5),
-                      "The opened sidebar overflow must contain Saved messages", file: file, line: line)
-        XCTAssertEqual(overflowMenus.count, 1,
-                       "The sidebar overflow must resolve to one native menu", file: file, line: line)
-        guard overflowMenus.count == 1 else { return button }
-        let menuAction = overflowMenus.firstMatch.buttons[actionTitle].firstMatch
-        XCTAssertTrue(menuAction.waitForExistence(timeout: 5) && menuAction.isHittable,
-                      "Missing original chat-list action: \(identifier)", file: file, line: line)
-        return menuAction
+
+        let button = app.buttons[identifier].firstMatch
+        XCTAssertTrue(button.waitForExistence(timeout: 5) && button.isHittable,
+                      "The compact sidebar must expose its original new-chat action", file: file, line: line)
+        return button
     }
 
     private func selectChatRow(named name: String, in app: XCUIApplication) {
@@ -2478,72 +2842,45 @@ final class AgentRuntimeConversationUITests: XCTestCase {
     }
 
     private func selectTab(identifier: String, labels: [String] = [], in app: XCUIApplication) -> Bool {
-        // Profile is the owner's approved native sheet. Return through its
-        // real Done control before selecting a primary destination beneath it.
-        if identifier == "hanlin-home-tab" || identifier == "hanlin-library-tab" {
-            let done = app.buttons["hanlin-profile-done"].firstMatch
-            if done.exists {
-                XCTAssertTrue(done.isHittable, "The original Profile close control must be usable")
-                guard done.isHittable else { return false }
-                done.tap()
-                XCTAssertTrue(done.waitForNonExistence(timeout: 5), "Profile must actually dismiss before primary navigation")
-                guard !done.exists else { return false }
+        // These historical helper callers now use the actual sidebar routes.
+        // There is no top/bottom TabView in the product.
+        if identifier == "hanlin-home-tab" {
+            for closeID in ["hanlin-profile-done", "hanlin-library-done"] {
+                let done = app.buttons[closeID].firstMatch
+                if done.exists {
+                    XCTAssertTrue(done.isHittable, "The full-screen destination must dismiss through its real control")
+                    guard done.isHittable else { return false }
+                    done.tap()
+                    guard done.waitForNonExistence(timeout: 5) else { return false }
+                }
+            }
+            return app.descendants(matching: .any)["hanlin-root-content"].firstMatch.exists
+        }
+
+        guard identifier == "hanlin-settings-tab" else { return false }
+        let settings = app.buttons[identifier].firstMatch
+        if !(settings.exists && settings.isHittable) {
+            let history = app.buttons["hanlin-history-open"].firstMatch
+            if history.exists && history.isHittable {
+                history.tap()
+            } else {
+                let showSidebar = app.navigationBars.buttons.matching(NSPredicate(
+                    format: "label IN %@", ["Show Sidebar", "הצגת סרגל הצד"]
+                )).firstMatch
+                guard showSidebar.waitForExistence(timeout: 5) && showSidebar.isHittable else { return false }
+                showSidebar.tap()
             }
         }
-        var candidates: [XCUIElement] = [
-            app.tabBars.buttons[identifier].firstMatch,
-            app.buttons[identifier].firstMatch,
-            app.tabs[identifier].firstMatch
-        ]
-        for label in labels {
-            candidates.append(app.tabBars.buttons[label].firstMatch)
-            candidates.append(app.buttons[label].firstMatch)
-            candidates.append(app.tabs[label].firstMatch)
-        }
-
-        func findCandidate() -> Bool {
-            let primary = app.buttons[identifier].firstMatch
-            if primary.waitForExistence(timeout: 2) && primary.isHittable {
-                primary.tap()
-                return true
-            }
-            for candidate in candidates where candidate.exists && candidate.isHittable {
-                candidate.tap()
-                return true
-            }
-            return false
-        }
-
-        // 1. Try directly on current tab page
-        if findCandidate() { return true }
-
-        // 2. Try Previous Page (e.g. if we are on later tab page like Settings and want Home)
-        let prevPage = app.buttons["Previous Page"].firstMatch
-        if prevPage.waitForExistence(timeout: 2) && prevPage.isHittable {
-            prevPage.tap()
-            if findCandidate() { return true }
-        }
-
-        // 3. Try Next Page (e.g. if target tab is on subsequent page)
-        let nextPage = app.buttons["Next Page"].firstMatch
-        if nextPage.waitForExistence(timeout: 2) && nextPage.isHittable {
-            nextPage.tap()
-            if findCandidate() { return true }
-        }
-
-        // 4. Fallback to broad hierarchy predicate
-        let labelClauses = labels.map { "label CONTAINS '\($0)'" }
-        let format = (["identifier == '\(identifier)'"] + labelClauses).joined(separator: " OR ")
-        let fallback = app.descendants(matching: .any).matching(NSPredicate(format: format)).firstMatch
-        if fallback.waitForExistence(timeout: 3) && fallback.isHittable {
-            fallback.tap()
-            return true
-        }
-
-        return false
+        guard settings.waitForExistence(timeout: 10) else { return false }
+        let visible = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "hittable == true AND enabled == true"), object: settings)
+        guard XCTWaiter.wait(for: [visible], timeout: 10) == .completed else { return false }
+        settings.tap()
+        return app.descendants(matching: .any)["hanlin-settings-list"].firstMatch.waitForExistence(timeout: 10)
     }
 
     private func openSettings(in app: XCUIApplication) {
+        if app.descendants(matching: .any)["hanlin-settings-list"].firstMatch.exists { return }
         let settingsNav = app.navigationBars["设置"].firstMatch
         let settingsNavEn = app.navigationBars["Settings"].firstMatch
         if settingsNav.exists || settingsNavEn.exists { return }

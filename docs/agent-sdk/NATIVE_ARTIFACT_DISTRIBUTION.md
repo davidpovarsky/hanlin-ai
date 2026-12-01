@@ -2,7 +2,11 @@
 
 The canonical source remains in the Hanlin repository. Native runtime engines are reused from their accepted producer; this pipeline packages existing prepared bytes and never compiles an engine.
 
-## Current status
+## Current source catalog and installation status
+
+The machine-readable `docs/native-artifacts.json` is authoritative. It now records the original published 15-framework/five-support export qualified against app source `c96d2975a2fa80d60686d159b090e9e2bd74bfc8` in generation 17. All 16 declared preparation inputs match that source. The original publisher read back all public native/support assets, and the public catalog was independently read back byte-identically. See [the publication checkpoint and exact consumer-install handoff](POST149301_NATIVE_DISTRIBUTION.md) for the release, source/producer identities, original receipt hashes and subsequent tested distribution pin. The old release and producer receipts remain unchanged.
+
+## Historical initial checkpoint (2026-11-23)
 
 The frozen producer is GitHub Actions run [42926628418](https://github.com/davidpovarsky/hanlin-ai/actions/runs/42926628418), source commit 4784dd99c3e5892ef726e7a3cce6587eb7847997. Its aggregate RuntimeCore archive was downloaded and independently matched the locked SHA-256:
 
@@ -30,13 +34,14 @@ python3 Scripts/SDK/native_artifacts.py verify \
 
 Upload `build/sdk-native-prepared/` with the artifact name `hanlin-sdk-native-prepared`. Existing preparation must finish first. A missing framework, native slice, metadata tool, original wrapper or Python installer patch causes an explicit failure. The exporter does not insert placeholders or fall back to rebuilding.
 
-The full export includes ReactNativeHeaders, React, ReactNativeDependencies, hermesvm, ExpoModulesJSI, ExpoModulesCore, ExpoModulesWorklets, ExpoUI, ExpoBrownfield, Libffi, TNSWidgets, NSCWinterTC, NodeMobile and Python.
+The full export includes ReactNativeHeaders, React, ReactNativeDependencies, hermesvm, ExpoModulesJSI, ExpoModulesCore, ExpoModulesWorklets, ExpoUI, ExpoAsset, ExpoBrownfield, Libffi, TNSWidgets, NSCWinterTC, NodeMobile and Python.
 
 Shared support is split so a selected runtime does not pull unrelated support:
 
 | Archive | Original prepared files | Required by |
 | --- | --- | --- |
 | HanlinExpoHeaderSupport | ModularFrameworks, ReactModularHeaders | Expo and Native API targets |
+| HanlinExpoWidgetRuntimeSupport | Original ExpoWidgets.bundle and its producer receipt | ExpoUI, ExpoModulesCore, NodeMobile |
 | HanlinNativeScriptHostSupport | Core usage/closure, patched metadata compiler with builtin headers, original upstream and wrapper launchers | TNSWidgets, NSCWinterTC |
 | HanlinNodeHostSupport | AI_HLY/RuntimeHostResources.zip | NodeMobile |
 | HanlinPythonHostSupport | Vendor/Python/Python-VERSIONS | Python |
@@ -78,7 +83,7 @@ python3 Scripts/SDK/native_artifacts.py install \
   --targets NodeMobile
 ```
 
-This downloads NodeMobile and its original RuntimeHostResources archive, without Expo headers or Python. Pure source products skip native installation entirely. The installer verifies checksums, archive paths and actual native slice structure before placing managed generated files. It refuses to overwrite unmanaged files and retains a resumable receipt.
+This downloads NodeMobile and its required original Node Host and Expo Widget support, without Expo headers or Python. Pure source products skip native installation entirely. The installer verifies checksums, archive paths and actual native slice structure before placing managed generated files. It refuses to overwrite unmanaged files and retains a resumable receipt.
 
 Full hosts invoke the shared original build phases from Xcode, after native support is installed:
 
@@ -115,7 +120,7 @@ Evidence and limits are recorded in [native-distribution-2026-11-23](evidence/na
 ## Original Apple producer integration
 
 The original `.github/workflows/build-ios26-unsigned-ipa.yml` now exports the
-complete 14 XCFrameworks and four support archives after its existing Apple
+complete 15 XCFrameworks and five support archives after its existing Apple
 preparation steps. The simulator job owns `hanlin-sdk-native-prepared` when it
 is selected; the device job owns it otherwise. The artifact is retained for
 30 days with compression disabled because its contents are already ZIPs.

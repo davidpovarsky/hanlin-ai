@@ -122,7 +122,8 @@ public enum AgentActivityComposer {
     return AgentDisplayActivity(
       id: lifecycleKey(first),
       kind: kind,
-      systemImage: steps.compactMap(\.presentationProfile).first?.activity.systemImage,
+      systemImage: steps.compactMap(\.presentationProfile).first?.activity.systemImage
+        ?? (kind == .search ? "magnifyingglass" : nil),
       title: title,
       subtitle: nil,
       narrativeText: kind == .narrative ? title : nil,

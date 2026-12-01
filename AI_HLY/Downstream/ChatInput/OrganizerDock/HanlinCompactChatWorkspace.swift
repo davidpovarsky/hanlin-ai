@@ -41,7 +41,9 @@ struct HanlinCompactChatWorkspace: View {
     let onOpenProfile: () -> Void
     let onOpenMiniApps: () -> Void
     let onOpenVision: () -> Void
+    var onOpenLibrary: () -> Void = {}
     @State private var showsHistory = false
+    @State private var hasInitializedHomeModel = false
     @Query private var apiKeys: [APIKeys]
 
     @Namespace private var libraryZoom
@@ -139,8 +141,6 @@ struct HanlinCompactChatWorkspace: View {
             showsHistory = false
             isCompactComposerInputActive = false
             sessionBridge.expectedActiveSessionID = activeChatID
-            let isHidden = !newPath.isEmpty
-            NotificationCenter.default.post(name: .hideTabBar, object: isHidden)
 
             // If leaving a pending first-turn chat before handoff completed, cancel cleanly
             if let pendingTarget = sessionBridge.pendingFirstTurn?.targetChatID,
@@ -151,16 +151,20 @@ struct HanlinCompactChatWorkspace: View {
             _ = oldPath
         }
         .onAppear {
+            keyboardOwner.setHistoryPresented(showsHistory)
             sessionBridge.expectedActiveSessionID = activeChatID
-            if let defaultIndex = HanlinDefaultChatPolicy.creationModelIndex(in: allModels, providers: apiKeys) {
+            if !hasInitializedHomeModel,
+               let defaultIndex = HanlinDefaultChatPolicy.creationModelIndex(in: allModels, providers: apiKeys) {
                 sessionBridge.homeSelectedModelIndex = defaultIndex
+                hasInitializedHomeModel = true
             }
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("hanlin-compact-chat-workspace")
         .onDisappear {
+            // A full-screen sidebar destination can temporarily cover this
+            // workspace. Preserve its history/draft state for the return.
             keyboardOwner.setHistoryPresented(false)
-            showsHistory = false
         }
     }
 
@@ -211,16 +215,11 @@ struct HanlinCompactChatWorkspace: View {
                     }
                 }
                 .safeAreaInset(edge: .bottom, spacing: 0) {
-                    // The original contextual Profile route; no demo settings
-                    // or replacement product menu is introduced by the effect.
-                    Button(action: onOpenProfile) {
-                        Label(hanlin: "Profile", systemImage: "person.crop.circle")
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding()
-                    }
-                    .accessibilityIdentifier("hanlin-settings-tab")
-                    .background(.bar)
-                    .accessibilityHidden(true, isEnabled: !showsHistory)
+                    HanlinSidebarActions(onOpenProfile: onOpenProfile,
+                        onOpenLibrary: onOpenLibrary,
+                        onOpenMiniApps: onOpenMiniApps, onOpenVision: onOpenVision,
+                        onOpenGuide: onOpenSafariGuide)
+                        .accessibilityHidden(true, isEnabled: !showsHistory)
                 }
         }
     }
@@ -241,26 +240,13 @@ struct HanlinCompactChatWorkspace: View {
                 .navigationTitle(Text("Hanlin", bundle: HanlinLocalization.bundle))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
-                    HanlinWorkspaceActions(onOpenProfile: onOpenProfile,
-                        onOpenMiniApps: onOpenMiniApps, onOpenVision: onOpenVision)
                     ToolbarItem(placement: .topBarLeading) {
                         historyButton
                     }
-                    ToolbarItem(placement: .navigationBarLeading) {
-                        if loadHistoryMessages {
-                            HStack(spacing: 4) {
-                                ProgressView().font(HanlinTypography.caption)
-                                Text("正在加载...", bundle: HanlinLocalization.bundle).font(HanlinTypography.caption)
-                            }
-                        } else {
-                            Button(action: onOpenSafariGuide) {
-                                Label {
-                                    Text("软件指南", bundle: HanlinLocalization.bundle)
-                                        .font(HanlinTypography.caption)
-                                } icon: {
-                                    Image(systemName: "text.rectangle.page")
-                                }
-                            }
+                    if loadHistoryMessages {
+                        ToolbarItem(placement: .topBarTrailing) {
+                            ProgressView()
+                                .accessibilityLabel(Text("正在加载...", bundle: HanlinLocalization.bundle))
                         }
                     }
                     ToolbarItem(placement: .navigationBarTrailing) {

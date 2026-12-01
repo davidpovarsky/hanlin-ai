@@ -122,10 +122,17 @@ struct HanlinStreamEventAdapter: ProviderEventAdapter {
             }
         }
 
-        let searchQueries = providerSearchQueries(from: data)
-        if data.searchEngine != nil || !searchQueries.isEmpty || data.search_text != nil || data.resources != nil {
+        let searchQueries = data.searchActivityQueries ?? providerSearchQueries(from: data)
+        if !data.isSearchResourceSnapshot,
+           data.searchEngine != nil || !searchQueries.isEmpty || data.search_text != nil || data.resources != nil {
             endActiveAnswerSegment(as: .interim, into: &events)
-            if activeSearchID == nil {
+            if let callID = data.searchActivityCallID {
+                // The canonical call and its source metadata share one lifecycle.
+                // Equal queries from separate real calls retain separate IDs.
+                events.append(.searchStarted(id: callID,
+                    title: String(localized: "Searching the web", bundle: HanlinLocalization.bundle),
+                    queries: searchQueries, providerName: data.searchEngine))
+            } else if activeSearchID == nil {
                 searchSequence += 1
                 let id = "search:\(runID.uuidString):\(searchSequence)"
                 activeSearchID = id
@@ -143,13 +150,13 @@ struct HanlinStreamEventAdapter: ProviderEventAdapter {
                     providerName: data.searchEngine
                 ))
             }
-            if let id = activeSearchID {
-                let sources = (data.resources ?? []).map {
+            if let id = data.searchActivityCallID ?? activeSearchID {
+                let sources = (data.searchActivityResources ?? data.resources ?? []).map {
                     AgentActivitySource(title: $0.title, url: $0.link)
                 }
                 events.append(.searchCompleted(id: id, sources: sources, output: data.search_text))
             }
-            if data.resources != nil { activeSearchID = nil }
+            if data.searchActivityCallID == nil, data.resources != nil { activeSearchID = nil }
             lastSemanticEventKind = .search
         }
 

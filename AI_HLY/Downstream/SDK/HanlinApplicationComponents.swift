@@ -1,3 +1,4 @@
+import HanlinLocalization
 import SwiftData
 import SwiftUI
 
@@ -31,7 +32,7 @@ public extension View {
     }
 }
 
-/// The unchanged original tab workspace, including chat and personal library.
+/// The original application workspace, including chat and personal library.
 @MainActor
 public struct HanlinWorkspaceView: View {
     private let context: HanlinApplicationContext
@@ -184,5 +185,70 @@ public extension HanlinApplicationContext {
     /// Discard only an unaccepted prepared copy; original source batches are retained.
     func discardPreparedSharedDraft(_ draft: HanlinSharedDraft) async {
         await ChavrusaShareInbox.shared.discardPreparedDraft(draft)
+    }
+}
+
+/// The original Hanlin model picker, including its compact selection and full
+/// searchable provider catalog. The host owns presentation and a stable UUID
+/// binding; rows, icons, capability badges and selection UI are shared unchanged.
+@MainActor
+public struct HanlinModelPickerView: View {
+    private let context: HanlinApplicationContext
+    @Binding private var selection: UUID?
+    private let onSelect: (HanlinApplicationModel) -> Void
+
+    public init(context: HanlinApplicationContext, selection: Binding<UUID?>,
+                onSelect: @escaping (HanlinApplicationModel) -> Void = { _ in }) {
+        self.context = context
+        self._selection = selection
+        self.onSelect = onSelect
+    }
+
+    public var body: some View {
+        HanlinApplicationModelPickerContent(selection: $selection, onSelect: onSelect)
+            .hanlinApplicationContext(context)
+    }
+}
+
+@MainActor
+private struct HanlinApplicationModelPickerContent: View {
+    @Environment(\.modelContext) private var modelContext
+    @Query(sort: \AllModels.position, order: .forward) private var models: [AllModels]
+    @Binding var selection: UUID?
+    let onSelect: (HanlinApplicationModel) -> Void
+    @State private var coordinator = HanlinComposerPopupCoordinator()
+    @State private var selectionError: String?
+
+    private var selectedIndex: Binding<Int> {
+        Binding(get: {
+            guard let selection else { return -1 }
+            return models.firstIndex(where: { $0.id == selection }) ?? -1
+        }, set: { _ in
+            // The original picker commits through onSelectModel, after validation.
+        })
+    }
+
+    var body: some View {
+        HanlinModelPickerPopover(coordinator: coordinator, models: models,
+            selectedModelIndex: selectedIndex, onSelectModel: { index in
+                guard models.indices.contains(index) else { return }
+                do {
+                    let access = HanlinApplicationModelAccess(context: modelContext)
+                    let selected = try access.model(models[index].id)
+                    try access.requireSelectable(selected)
+                    selection = selected.id
+                    onSelect(.init(selected))
+                } catch { selectionError = error.localizedDescription }
+            }, temporaryRecord: false, ifToolUse: true, ifThink: false, ifAudio: false,
+            nativePopoverPresentation: false)
+            .onAppear { coordinator.open(.model) }
+            .alert(String(localized: "Error", bundle: HanlinLocalization.bundle),
+                isPresented: Binding(get: { selectionError != nil }, set: { if !$0 { selectionError = nil } })) {
+                Button(String(localized: "OK", bundle: HanlinLocalization.bundle), role: .cancel) {
+                    selectionError = nil
+                }
+            } message: {
+                Text(selectionError ?? "")
+            }
     }
 }

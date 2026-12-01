@@ -284,7 +284,12 @@ final class HanlinActiveComposerSessionBridge {
         endpoint.thinkingLength.wrappedValue = cached.thinkingLength
         endpoint.selectedImageSize.wrappedValue = cached.selectedImageSize
         endpoint.imageReversePrompt.wrappedValue = cached.imageReversePrompt
-        if endpoint.modelTemp.indices.contains(cached.selectedModelIndex) && !endpoint.modelTemp[cached.selectedModelIndex].isHidden {
+        // The mounted chat resolves an explicit UUID before registration, including
+        // an unavailable selection (-1). A stale draft index must not undo that.
+        // Index-only legacy conversations keep their existing draft restore policy.
+        if endpoint.chatRecord.selectedModelID == nil,
+           endpoint.modelTemp.indices.contains(cached.selectedModelIndex),
+           !endpoint.modelTemp[cached.selectedModelIndex].isHidden {
             endpoint.selectedModelIndex.wrappedValue = cached.selectedModelIndex
         }
     }
@@ -481,6 +486,7 @@ final class HanlinActiveComposerSessionBridge {
 
         // The canonical creator resolved the selected stable model ID against
         // its own ordered collection; never overwrite that index from this view.
+        createdRecord.selectedModelID = availableModels[validModelIndex].id
         submission.status = .awaitingEndpoint(targetChatID: targetID)
         pendingFirstTurn = submission
 

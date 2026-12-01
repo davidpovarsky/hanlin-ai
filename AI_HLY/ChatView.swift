@@ -84,6 +84,7 @@ struct ChatView: View {
     @State private var showModelSheet = false              // 控制模型列表的显示
     @State private var loadHistoryMessages = false         // 控制历史数据加载状态
     @State private var selectedModelIndex: Int = -1        // 当前选中的模型
+    @State private var modelSelectionError: String?
     @State private var showKnowledgeAlert = false          // 显示知识库的错误
     @State private var KnowledgeAlertMessgae: String = ""  // 错误信息
     @State private var showSearchAlert = false             // 显示搜索引擎未启用提示弹窗
@@ -108,6 +109,7 @@ struct ChatView: View {
     @State private var loadedMessageCount: Int = 0          // 当前加载的消息数量
     @State private var topVisibleMessageID: UUID? = nil     // 当前顶部可见消息的ID
     @State private var TemporaryRecord: Bool = false        // 是否为临时聊天
+    @State private var discardedTemporarySessionID: UUID?
     @State private var useSystemMessage: Bool = true        // 是否自定义系统消息
     @State private var systemMessage: String = ""           // 是否系统消息内容
     @State private var showSystemMessageSheet = false       // 打开系统消息设置
@@ -189,6 +191,19 @@ struct ChatView: View {
         NativeToolTraceLogger.shared.log(event, fields)
     })
     @State private var transcriptScrollView = ChatScrollViewHandle()
+    @State private var pendingNativeScrollIdle: UUID?
+    #if DEBUG || HANLIN_TESTING
+    // Reference counters do not invalidate the transcript they are measuring.
+    private final class ScrollGeometryDiagnostics {
+        var conversationID: UUID?
+        var initialSamples = 0
+        var significantSamples = 0
+        var boundarySamples = 0
+        var actionConversationID: UUID?
+        var actionSamples = 0
+    }
+    @State private var scrollGeometryDiagnostics = ScrollGeometryDiagnostics()
+    #endif
     @State private var measuredComposerHeight: CGFloat = 0
     @State private var chatContainerWidth: CGFloat = 0
 
@@ -226,6 +241,7 @@ struct ChatView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.hanlinExternalCompactComposerHost) private var isExternalCompactComposerHost
+    @Environment(\.hanlinFollowLatestHostedExternally) private var followLatestHostedExternally
     @Environment(\.hanlinExternalDockHeight) private var externalDockHeight
     @Environment(\.hanlinComposerSessionBridge) private var sessionBridge
 
@@ -287,12 +303,16 @@ struct ChatView: View {
         chatTitle = chatRecord.name ?? "Unknown"
         loadHistoryMessages = false
         outPutFeedBackEnabled = feedbackEnabled
-        selectedModelIndex = chatRecord.useModel ?? -1
-        if selectedModelIndex >= 0 && selectedModelIndex < modelTemp.count && modelTemp[selectedModelIndex].isHidden == false {
-            selectModel(at: selectedModelIndex)
+        if chatRecord.selectedModelID != nil {
+            synchronizeModelSelection()
         } else {
-            selectedModelIndex = firstVisibleModelIndex
-            selectModel(at: selectedModelIndex)
+            selectedModelIndex = chatRecord.useModel ?? -1
+            if selectedModelIndex >= 0 && selectedModelIndex < modelTemp.count && modelTemp[selectedModelIndex].isHidden == false {
+                selectModel(at: selectedModelIndex)
+            } else {
+                selectedModelIndex = firstVisibleModelIndex
+                selectModel(at: selectedModelIndex)
+            }
         }
         
         // 延时后通知模型选择区域滚动
@@ -487,23 +507,116 @@ struct ChatView: View {
         }
     }
 
+    private var floatingFollowLatestBottomInset: CGFloat {
+        // Compact workspaces give the transcript its own viewport (overlap 0).
+        // Overlaid composers and SDK hosts already provide their actual overlap.
+        let overlap = isExternalCompactComposerHost
+            ? (externalComposerBottomInset ?? externalDockHeight)
+            : measuredComposerHeight
+        return (overlap.isFinite ? max(0, overlap) : 0) + 8
+    }
+
+    private func floatingFollowLatestControl(using scrollViewProxy: ScrollViewProxy) -> some View {
+        Group {
+            if showScrollToBottomButton && chatRecord.canvas?.content.isEmpty != false && !isMultiSelectMode {
+                Group {
+                    if followLatestHostedExternally {
+                        externalFollowLatestAnchor(using: scrollViewProxy)
+                    } else {
+                        HanlinFollowLatestButton(isTemporaryRecord: TemporaryRecord) {
+                            // This is the native Button's action entry, before any policy
+                            // mutation. A current reader needs no State/onChange relay.
+                            traceAutoFollowPosition("button-entry", significant: true)
+                            resumeFollowingLatest(using: scrollViewProxy)
+                        }
+                    }
+                }
+                .padding(.trailing, 15)
+                .padding(.bottom, floatingFollowLatestBottomInset)
+            }
+        }
+        // Animate this overlay only; its visibility cannot resize the composer
+        // or animate the transcript's lazy content measurements.
+        .animation(.spring(response: 0.5, dampingFraction: 0.7), value: showScrollToBottomButton)
+    }
+
+    private func externalFollowLatestAnchor(using scrollViewProxy: ScrollViewProxy) -> some View {
+        let conversationID = effectiveChatSessionID
+        let ownerToken = composerRegistrationToken
+        let liveOwnerToken = $composerRegistrationToken
+        let liveMultiSelect = $isMultiSelectMode
+        return Color.clear
+            .frame(width: 36, height: 36)
+            .anchorPreference(key: HanlinFollowLatestOverlayPreferenceKey.self, value: .bounds) { bounds in
+                [HanlinFollowLatestOverlayRequest(
+                    conversationID: conversationID, ownerToken: ownerToken,
+                    bounds: bounds, isTemporaryRecord: TemporaryRecord
+                ) {
+                    // The exported reader belongs only to this mounted transcript.
+                    // Validate live State and the attached weak native viewport
+                    // BEFORE changing following mode or cancelling a source jump.
+                    traceFollowLatestActionBoundary("external-entry",
+                        conversationID: conversationID, ownerToken: ownerToken)
+                    guard liveOwnerToken.wrappedValue == ownerToken else {
+                        traceFollowLatestActionBoundary("rejected", conversationID: conversationID,
+                            ownerToken: ownerToken, reason: "owner-token")
+                        return
+                    }
+                    guard !liveMultiSelect.wrappedValue else {
+                        traceFollowLatestActionBoundary("rejected", conversationID: conversationID,
+                            ownerToken: ownerToken, reason: "multiselect")
+                        return
+                    }
+                    guard showScrollToBottomButton else {
+                        traceFollowLatestActionBoundary("rejected", conversationID: conversationID,
+                            ownerToken: ownerToken, reason: "arrow-not-visible")
+                        return
+                    }
+                    guard chatRecord.canvas?.content.isEmpty != false else {
+                        traceFollowLatestActionBoundary("rejected", conversationID: conversationID,
+                            ownerToken: ownerToken, reason: "canvas")
+                        return
+                    }
+                    guard effectiveChatSessionID == conversationID else {
+                        traceFollowLatestActionBoundary("rejected", conversationID: conversationID,
+                            ownerToken: ownerToken, reason: "conversation")
+                        return
+                    }
+                    guard transcriptScrollView.layout(conversationID: conversationID) != nil else {
+                        traceFollowLatestActionBoundary("rejected", conversationID: conversationID,
+                            ownerToken: ownerToken, reason: "native-layout-unavailable")
+                        return
+                    }
+                    traceAutoFollowPosition("button-entry", significant: true)
+                    resumeFollowingLatest(using: scrollViewProxy)
+                }]
+            }
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+    }
+
     private var canonicalChatWorkspace: some View {
         Group {
             if surface == .composer {
                 canonicalComposer
             } else {
-                HanlinChatView(shell: resolvedChatShell,
-                               showsComposerBackdrop: !isExternalCompactComposerHost) {
-                    ScrollViewReader { scrollViewProxy in
+                ScrollViewReader { scrollViewProxy in
+                    HanlinChatView(shell: resolvedChatShell,
+                                   showsComposerBackdrop: !isExternalCompactComposerHost) {
                         buildScrollContent(scrollViewProxy).padding(.bottom, 6)
+                    } composer: {
+                        canonicalComposer
                     }
-                    // A reader may retain a pending scroll context until its native
-                    // scroll view attaches. Never carry that context to another chat.
-                    // Keyboard, split-view resizing and activity updates keep this ID.
-                    .id(effectiveChatSessionID)
-                } composer: {
-                    canonicalComposer
+                    // Keep the floating control above the complete workspace,
+                    // including the overlaid composer used by wide layouts.
+                    .overlay(alignment: .bottomTrailing) {
+                        floatingFollowLatestControl(using: scrollViewProxy)
+                    }
                 }
+                // A reader may retain a pending scroll context until its native
+                // scroll view attaches. Never carry that context to another chat.
+                // Keyboard, split-view resizing and activity updates keep this ID.
+                .id(effectiveChatSessionID)
             }
         }
             .onGeometryChange(for: CGSize.self) { proxy in
@@ -708,6 +821,16 @@ struct ChatView: View {
                   change.originalRow == ObjectIdentifier(chatRecord) else { return }
             applyConversationChange(change)
         }
+        .onChange(of: chatRecord.selectedModelID) { _, _ in
+            synchronizeModelSelection()
+        }
+        .alert(Text("Select Model", bundle: HanlinLocalization.bundle),
+            isPresented: Binding(get: { modelSelectionError != nil },
+                set: { if !$0 { modelSelectionError = nil } })) {
+            Button(hanlin: "OK", role: .cancel) { modelSelectionError = nil }
+        } message: {
+            Text(modelSelectionError ?? "")
+        }
         .onChange(of: chatScenePhase) { _, phase in
             if phase != .active, !TemporaryRecord {
                 openHistory()
@@ -726,7 +849,10 @@ struct ChatView: View {
             transcriptScrollView.activate(conversationID: effectiveChatSessionID)
         }
         .onChange(of: sessionBridge?.expectedActiveSessionID) { _, current in
-            if sessionBridge != nil, current != effectiveChatSessionID { agentSessionOwner.cancel() }
+            if sessionBridge != nil, current != effectiveChatSessionID {
+                agentSessionOwner.cancel()
+                discardTemporaryConversationIfUnselected()
+            }
         }
         .onChange(of: composerBridgeSyncState) { _, _ in
             syncComposerEndpointWithBridge()
@@ -742,15 +868,7 @@ struct ChatView: View {
                 NotificationCenter.default.post(name: .hideTabBar, object: false) // 显示 TabBar
             }
             openHistory()
-            if TemporaryRecord && sessionBridge?.isTransitioningLayoutMode != true {
-                agentSessionOwner.cancel() // Revoke synchronously before deleting the original conversation.
-                sessionBridge?.clearCachedDraft(for: effectiveChatSessionID)
-                do {
-                    try HanlinConversationMutation.delete(chatRecord, in: context, temporary: true)
-                } catch {
-                    print("退出时删除临时聊天记录失败: \(error)")
-                }
-            }
+            discardTemporaryConversationIfUnselected()
         }
     }
 
@@ -763,6 +881,7 @@ struct ChatView: View {
                 if TemporaryRecord {
                     HStack {
                         Text(" 临 时 对 话 模 式 ", bundle: HanlinLocalization.bundle)
+                            .accessibilityIdentifier("hanlin-temporary-chat-mode")
                             .font(HanlinTypography.caption)
                             .padding(6)
                     }
@@ -834,6 +953,9 @@ struct ChatView: View {
                     }
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("hanlin-temporary-chat-toggle")
+                .accessibilityLabel(Text(" 临 时 对 话 模 式 ", bundle: HanlinLocalization.bundle))
+                .accessibilityValue(TemporaryRecord ? "on" : "off")
             }
             
             // 右侧按钮
@@ -1202,11 +1324,14 @@ struct ChatView: View {
                 }
                 .padding(.horizontal)
                 .frame(maxWidth: .infinity)
-                .chatScrollImmediateContentTouches { [transcriptScrollView, conversationID = effectiveChatSessionID] scrollView in
-                    transcriptScrollView.bind(scrollView, conversationID: conversationID)
+                .chatScrollImmediateContentTouches(onOwnedScrollViewChanged: {
+                    [transcriptScrollView, conversationID = effectiveChatSessionID] scrollView, producerID in
+                    guard transcriptScrollView.bind(scrollView, conversationID: conversationID,
+                                                    producerID: producerID) else { return }
                     traceAutoFollowBoundary(scrollView == nil ? "viewport-unbound" : "viewport-bound")
+                    scheduleNativePositionRead()
                     scheduleScrollWhenViewportReady(using: scrollViewProxy)
-                }
+                })
             }
             .hanlinFeedback(.success, trigger: isOutPut)
             // One measured policy owns positioning. A mutable default bottom
@@ -1218,9 +1343,9 @@ struct ChatView: View {
                 loadMoreMessages()
             }
             .onChange(of: needScrollToBottomButton) {
-                cancelSourceScroll()
-                autoFollowController.resumeFollowing()
-                scheduleAutoFollow(using: scrollViewProxy, animated: true, force: true)
+                // The canvas row retains the external composer's existing relay.
+                traceAutoFollowPosition("jump-request", significant: true)
+                resumeFollowingLatest(using: scrollViewProxy)
             }
             .task(id: sourceDestination?.id) {
                 revealMatchedSource(using: scrollViewProxy)
@@ -1287,9 +1412,15 @@ struct ChatView: View {
                         bottomInset: Double(geometry.contentInsets.bottom).rounded()),
                     contentOffsetY: Double(geometry.contentOffset.y).rounded())
             } action: { previous, position in
-                withAnimation(.easeOut(duration: 0.16)) {
-                    autoFollowController.updatePosition(position)
-                }
+                let wasNearBottom = autoFollowController.state.isNearBottom
+                // SwiftUI's early content measure admits growth, while the
+                // attached native viewport owns position and arrow visibility.
+                // Its contentSize can settle after the last scroll-idle event.
+                autoFollowController.updateLayout(position.layout)
+                scheduleNativePositionRead()
+                traceAutoFollowPosition("geometry", position: position,
+                    significant: previous.layout == position.layout ||
+                        wasNearBottom != autoFollowController.state.isNearBottom)
                 guard previous.layout != position.layout else { return }
                 scheduleSourceScroll(using: scrollViewProxy)
                 scheduleAutoFollow(using: scrollViewProxy, animated: false, measuredLayout: position.layout)
@@ -1297,11 +1428,15 @@ struct ChatView: View {
             .onScrollPhaseChange { _, newPhase in
                 switch newPhase {
                 case .tracking, .interacting, .decelerating:
+                    pendingNativeScrollIdle = nil
                     cancelSourceScroll()
                     autoFollowController.userInteractionBegan()
                 case .idle:
-                    refreshSettledScrollPosition()
-                    autoFollowController.userInteractionEnded()
+                    // Finish a manual gesture using the post-layout native
+                    // sample, not a transient lazy height at the idle callback.
+                    pendingNativeScrollIdle = autoFollowController.state.isUserInteracting
+                        ? effectiveChatSessionID : nil
+                    scheduleNativePositionRead()
                 case .animating:
                     break
                 @unknown default:
@@ -1309,17 +1444,20 @@ struct ChatView: View {
                 }
             }
             .onAppear {
+                pendingNativeScrollIdle = nil
                 transcriptScrollView.activate(conversationID: effectiveChatSessionID)
                 autoFollowController.invalidateLayout()
                 scheduleScrollWhenViewportReady(using: scrollViewProxy)
             }
             .task(id: effectiveChatSessionID) {
                 guard !Task.isCancelled else { return }
+                pendingNativeScrollIdle = nil
                 transcriptScrollView.activate(conversationID: effectiveChatSessionID)
                 scheduleScrollWhenViewportReady(using: scrollViewProxy)
             }
             .onDisappear {
                 guard transcriptScrollView.deactivate(conversationID: effectiveChatSessionID) else { return }
+                pendingNativeScrollIdle = nil
                 cancelSourceScroll()
                 autoFollowController.invalidateLayout()
             }
@@ -1327,7 +1465,10 @@ struct ChatView: View {
 
     private func scheduleScrollWhenViewportReady(using proxy: ScrollViewProxy) {
         let conversationID = effectiveChatSessionID
-        transcriptScrollView.whenReady(conversationID: conversationID) {
+        guard transcriptScrollView.layout(conversationID: conversationID) != nil else { return }
+        let bindingGeneration = transcriptScrollView.bindingGeneration
+        transcriptScrollView.whenReady(conversationID: conversationID,
+                                       expectedBindingGeneration: bindingGeneration) {
             guard effectiveChatSessionID == conversationID else { return }
             refreshSettledScrollPosition()
             scheduleSourceScroll(using: proxy)
@@ -1340,9 +1481,38 @@ struct ChatView: View {
             autoFollowController.invalidateLayout()
             return
         }
-        withAnimation(.easeOut(duration: 0.16)) {
-            autoFollowController.updatePosition(position)
+        autoFollowController.updatePosition(position)
+        traceAutoFollowPosition("native-settled", position: position, significant: true)
+    }
+
+    private func scheduleNativePositionRead() {
+        let conversationID = effectiveChatSessionID
+        guard transcriptScrollView.layout(conversationID: conversationID) != nil else { return }
+        let bindingGeneration = transcriptScrollView.bindingGeneration
+        transcriptScrollView.readPositionAfterLayout(conversationID: conversationID,
+                                                    expectedBindingGeneration: bindingGeneration) { position in
+            guard effectiveChatSessionID == conversationID,
+                  let isNearBottom = position.isNearBottom else { return }
+            let wasNearBottom = autoFollowController.state.isNearBottom
+            // Observe bottom truth without replacing a newer SwiftUI growth
+            // measurement that has already admitted a pending follow request.
+            autoFollowController.updateNearBottom(isNearBottom)
+            let finishesManualScroll = pendingNativeScrollIdle == conversationID
+            if finishesManualScroll {
+                pendingNativeScrollIdle = nil
+                autoFollowController.userInteractionEnded()
+            }
+            if finishesManualScroll || wasNearBottom != autoFollowController.state.isNearBottom {
+                traceAutoFollowPosition(finishesManualScroll ? "native-settled" : "native-layout",
+                                        position: position, significant: true)
+            }
         }
+    }
+
+    private func resumeFollowingLatest(using scrollViewProxy: ScrollViewProxy) {
+        cancelSourceScroll()
+        autoFollowController.resumeFollowing()
+        scheduleAutoFollow(using: scrollViewProxy, animated: true, force: true)
     }
 
     // 聊天时滚动到最底层
@@ -1380,18 +1550,102 @@ struct ChatView: View {
         let layout = measuredLayout ?? attachedLayout
         autoFollowController.updateLayout(layout)
         traceAutoFollowBoundary("request", layout: layout)
-        let viewportGeneration = transcriptScrollView.generation
+        // A resize must use fresh geometry without discarding the latest
+        // request. Ownership still excludes an outgoing producer/reader/window.
+        let bindingGeneration = transcriptScrollView.bindingGeneration
         autoFollowController.scheduleScroll(animated: animated, force: force) { animate in
             guard pendingSourceScroll == nil, force || nativeSelectionIDs.isEmpty,
                   effectiveChatSessionID == conversationID,
                   transcriptScrollView.layout(conversationID: conversationID,
-                      expectedGeneration: viewportGeneration)?.hasScrollableContent == true else {
+                      expectedBindingGeneration: bindingGeneration)?.hasScrollableContent == true else {
                 traceAutoFollowBoundary("execution-rejected")
                 return
             }
             traceAutoFollowBoundary("perform")
+            traceAutoFollowPosition("perform-before", significant: true)
             scrollToLastMessage(using: scrollViewProxy, animated: animate)
+            traceAutoFollowPosition("perform-after", significant: true)
+            // An admitted scroll can already be at its final offset and produce
+            // no new idle transition. Still reconcile the committed native size.
+            scheduleNativePositionRead()
         }
+    }
+
+    private func traceFollowLatestActionBoundary(_ stage: String, conversationID: UUID,
+                                                ownerToken: UUID, reason: String? = nil) {
+        #if DEBUG || HANLIN_TESTING
+        guard ProcessInfo.processInfo.environment["HANLIN_COMPOSER_EDIT_DIAGNOSTICS"] == "1" else { return }
+        let diagnostics = scrollGeometryDiagnostics
+        if diagnostics.actionConversationID != effectiveChatSessionID {
+            diagnostics.actionConversationID = effectiveChatSessionID
+            diagnostics.actionSamples = 0
+        }
+        guard diagnostics.actionSamples < 16 else { return }
+        diagnostics.actionSamples += 1
+        var fields: [String: Any] = [
+            "stage": stage, "requestConversationID": conversationID.uuidString,
+            "currentConversationID": effectiveChatSessionID.uuidString,
+            "requestOwnerToken": ownerToken.uuidString,
+            "currentOwnerToken": composerRegistrationToken.uuidString,
+            "multiselect": isMultiSelectMode, "arrowVisible": showScrollToBottomButton,
+            "canvasPresent": chatRecord.canvas?.content.isEmpty == false,
+            "viewportGeneration": transcriptScrollView.generation.uuidString,
+            "nativePositionAvailable": transcriptScrollView.peekPosition(conversationID: conversationID) != nil
+        ]
+        if let reason { fields["reason"] = reason }
+        NativeToolTraceLogger.shared.log("followLatestActionBoundary", fields,
+                                        conversationID: conversationID.uuidString)
+        #endif
+    }
+
+    private func traceAutoFollowPosition(_ source: String,
+                                         position: ChatAutoFollowPosition? = nil,
+                                         significant: Bool = false) {
+        #if DEBUG || HANLIN_TESTING
+        guard ProcessInfo.processInfo.environment["HANLIN_COMPOSER_EDIT_DIAGNOSTICS"] == "1" else { return }
+        let diagnostics = scrollGeometryDiagnostics
+        if diagnostics.conversationID != effectiveChatSessionID {
+            diagnostics.conversationID = effectiveChatSessionID
+            diagnostics.initialSamples = 0
+            diagnostics.significantSamples = 0
+            diagnostics.boundarySamples = 0
+        }
+        // Fast gesture samples must not consume the evidence for an actual
+        // button request, admitted scroll, or settled native position.
+        if source != "geometry" {
+            guard diagnostics.boundarySamples < 48 else { return }
+            diagnostics.boundarySamples += 1
+        } else if significant {
+            guard diagnostics.significantSamples < 64 else { return }
+            diagnostics.significantSamples += 1
+        } else {
+            guard diagnostics.initialSamples < 12 else { return }
+            diagnostics.initialSamples += 1
+        }
+        var fields: [String: Any] = [
+            "source": source,
+            "nearBottom": autoFollowController.state.isNearBottom,
+            "mode": autoFollowController.state.mode.rawValue,
+            "interacting": autoFollowController.state.isUserInteracting
+        ]
+        func include(_ sample: ChatAutoFollowPosition?, prefix: String) {
+            guard let sample else { return }
+            fields[prefix + "Content"] = sample.layout.contentHeight
+            fields[prefix + "Viewport"] = sample.layout.viewportHeight
+            fields[prefix + "TopInset"] = sample.layout.topInset
+            fields[prefix + "BottomInset"] = sample.layout.bottomInset
+            fields[prefix + "Offset"] = sample.contentOffsetY
+            if let range = sample.layout.validOffsetRange {
+                fields[prefix + "Minimum"] = range.lowerBound
+                fields[prefix + "Maximum"] = range.upperBound
+                fields[prefix + "Distance"] = range.upperBound - sample.contentOffsetY
+            }
+        }
+        include(position, prefix: "sample")
+        include(transcriptScrollView.peekPosition(conversationID: effectiveChatSessionID), prefix: "native")
+        NativeToolTraceLogger.shared.log("autoFollowPositionSample", fields,
+            conversationID: effectiveChatSessionID.uuidString)
+        #endif
     }
 
     private func traceAutoFollowBoundary(_ event: String, layout: ChatAutoFollowLayout? = nil) {
@@ -1740,6 +1994,30 @@ struct ChatView: View {
         })
     }
     
+    /// A full-screen sidebar destination covers this view without ending its
+    /// conversation. Only a real route departure may discard a temporary chat.
+    /// Observe selection as well as disappearance because Library can choose a
+    /// different conversation while this original view is already covered.
+    private func discardTemporaryConversationIfUnselected() {
+        guard TemporaryRecord, sessionBridge?.isTransitioningLayoutMode != true else { return }
+        if let sessionBridge, sessionBridge.expectedActiveSessionID == effectiveChatSessionID { return }
+        if discardedTemporarySessionID == effectiveChatSessionID {
+            // unregister may have taken its final snapshot after the route
+            // observer already discarded this conversation.
+            sessionBridge?.clearCachedDraft(for: effectiveChatSessionID)
+            return
+        }
+        discardedTemporarySessionID = effectiveChatSessionID
+        agentSessionOwner.cancel()
+        do {
+            try HanlinConversationMutation.delete(chatRecord, in: context, temporary: true)
+            sessionBridge?.clearCachedDraft(for: effectiveChatSessionID)
+        } catch {
+            discardedTemporarySessionID = nil
+            print("退出时删除临时聊天记录失败: \(error)")
+        }
+    }
+
     private func openHistory() {
         // A disappearing/deleted view must not mutate a detached original row.
         guard (try? HanlinConversationMutation.requireOriginal(chatRecord, in: context,
@@ -1839,7 +2117,24 @@ struct ChatView: View {
     // 处理消息发送
     private func handleMessageSending(ifObservingMode: Bool, continuationText: String? = nil, richInteraction: HanlinHostInteractionRequest? = nil) {
         guard !agentSessionOwner.inlineToolIsRunning else { return }
-        guard modelTemp.indices.contains(selectedModelIndex) else { return }
+        guard modelTemp.indices.contains(selectedModelIndex) else {
+            modelSelectionError = HanlinConversationControllerError.unavailableModel.localizedDescription
+            return
+        }
+        do {
+            let access = HanlinApplicationModelAccess(context: context)
+            let requestedID = chatRecord.selectedModelID ?? modelTemp[selectedModelIndex].id
+            let selected = try access.model(requestedID)
+            try access.requireSelectable(selected)
+            modelTemp = try access.orderedModels()
+            guard let index = modelTemp.firstIndex(where: { $0.id == requestedID }) else {
+                throw HanlinApplicationModelConfigurationError.modelNotFound(requestedID)
+            }
+            selectedModelIndex = index
+        } catch {
+            modelSelectionError = error.localizedDescription
+            return
+        }
         let requestModelName = modelTemp[selectedModelIndex].name ?? "Unknown"
         let requestModelID = modelTemp[selectedModelIndex].id
         let requestModelCompany = modelTemp[selectedModelIndex].company
@@ -2206,41 +2501,47 @@ struct ChatView: View {
     }
     
     private func selectModel(at index: Int) {
-        selectedModelIndex = index
-        chatRecord.useModel = index
+        guard modelTemp.indices.contains(index) else { return }
         do {
-            try context.save()
+            let access = HanlinApplicationModelAccess(context: context)
+            let selection = try access.selectModel(modelTemp[index].id, for: chatRecord, temporary: TemporaryRecord)
+            modelTemp = try access.orderedModels()
+            selectedModelIndex = selection.index
+            applyModelSelectionCapabilities(selection.model)
+            NotificationCenter.default.post(name: .scrollToModelIndex, object: selection.index)
         } catch {
-            print("Save Error")
-            return
+            modelSelectionError = error.localizedDescription
         }
-        
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [self] in
-            // 安全检查索引边界
-            guard selectedModelIndex >= 0,
-                  selectedModelIndex < modelTemp.count else { return }
-            
-            let model = modelTemp[selectedModelIndex]
-            if model.supportsReasoning {
-                ifPlanning = false
-                thinkingLength = 0
-                if model.supportReasoningChange {
-                    ifThink = false
-                } else {
-                    ifThink = true
-                }
-            } else {
-                ifThink = false
+    }
+
+    /// SDK selections and catalog reordering resolve the original UUID again;
+    /// never let a stale integer choose another provider after a deletion.
+    private func synchronizeModelSelection() {
+        do {
+            let access = HanlinApplicationModelAccess(context: context)
+            modelTemp = try access.orderedModels()
+            guard let selected = try access.selectedModel(for: chatRecord, temporary: TemporaryRecord),
+                  let index = modelTemp.firstIndex(where: { $0.id == selected.id }) else {
+                selectedModelIndex = -1
+                return
             }
-            if model.supportsVoiceGen {
-                ifAudio = true
-            } else {
-                ifAudio = false
-            }
+            selectedModelIndex = index
+            applyModelSelectionCapabilities(selected)
+        } catch {
+            selectedModelIndex = -1
+            modelSelectionError = error.localizedDescription
         }
-        
-        // 发布通知，附带选中的模型索引，触发滚动到对应位置
-        NotificationCenter.default.post(name: .scrollToModelIndex, object: index)
+    }
+
+    private func applyModelSelectionCapabilities(_ model: AllModels) {
+        if model.supportsReasoning {
+            ifPlanning = false
+            thinkingLength = 0
+            ifThink = !model.supportReasoningChange
+        } else {
+            ifThink = false
+        }
+        ifAudio = model.supportsVoiceGen
     }
     
     /// 生成导出文本，仅保留 role == "user" 和 "assistant" 的消息

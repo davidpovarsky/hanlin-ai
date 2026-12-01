@@ -833,6 +833,90 @@ struct ChatComposerSessionBridgeTests {
         #expect(restoredSearchA == true)
     }
 
+
+    @Test("Draft restoration preserves the UUID-resolved model after catalog reorder or deletion", arguments: [false, true])
+    func cachedDraftKeepsStableModelSelection(selectedModelWasDeleted: Bool) {
+        let bridge = HanlinActiveComposerSessionBridge()
+        let chatID = UUID()
+        let chosen = AllModels(name: "chosen", displayName: "Chosen model", position: 0, company: "OPENAI")
+        let other = AllModels(name: "other", displayName: "Other model", position: 1, company: "OPENAI")
+        let image = UIImage()
+        let document = URL(fileURLWithPath: "/tmp/stable-model-draft.txt")
+        var cachedEndpoint = Self.makeTestEndpoint(
+            sessionID: chatID, message: .constant("Original unsent draft"),
+            selectedImages: .constant([image]), selectedDocumentURLs: .constant([document]),
+            ifSearch: .constant(true), ifThink: .constant(true), thinkingLength: .constant(2048),
+            ifPlanning: .constant(true), ifAudio: .constant(true), ifToolUse: .constant(false)
+        )
+        cachedEndpoint.modelTemp = [chosen, other]
+        cachedEndpoint.chatRecord.selectedModelID = chosen.id
+        bridge.snapshotDraft(from: cachedEndpoint)
+        #expect(bridge.perChatDrafts[chatID]?.selectedModelIndex == 0)
+
+        // ChatView resolves UUID before registering its remounted endpoint.
+        // The old cached index remains valid, but now identifies the other model.
+        var selectedIndex = selectedModelWasDeleted ? -1 : 1
+        let resolvedIndex = selectedIndex
+        var restoredText = ""
+        var restoredImages: [UIImage] = []
+        var restoredDocuments: [URL] = []
+        var restoredSearch = false, restoredThink = false, restoredPlanning = false
+        var restoredAudio = false, restoredToolUse = true
+        var restoredThinkingLength = 0
+        var remounted = Self.makeTestEndpoint(
+            sessionID: chatID, message: Binding(get: { restoredText }, set: { restoredText = $0 }),
+            selectedImages: Binding(get: { restoredImages }, set: { restoredImages = $0 }),
+            selectedDocumentURLs: Binding(get: { restoredDocuments }, set: { restoredDocuments = $0 }),
+            ifSearch: Binding(get: { restoredSearch }, set: { restoredSearch = $0 }),
+            ifThink: Binding(get: { restoredThink }, set: { restoredThink = $0 }),
+            thinkingLength: Binding(get: { restoredThinkingLength }, set: { restoredThinkingLength = $0 }),
+            ifPlanning: Binding(get: { restoredPlanning }, set: { restoredPlanning = $0 }),
+            ifAudio: Binding(get: { restoredAudio }, set: { restoredAudio = $0 }),
+            ifToolUse: Binding(get: { restoredToolUse }, set: { restoredToolUse = $0 })
+        )
+        remounted.chatRecord = cachedEndpoint.chatRecord
+        remounted.modelTemp = selectedModelWasDeleted ? [other] : [other, chosen]
+        remounted.selectedModelIndex = Binding(get: { selectedIndex }, set: { selectedIndex = $0 })
+        bridge.register(endpoint: remounted)
+
+        #expect(selectedIndex == resolvedIndex)
+        #expect(bridge.activeEndpoint?.selectedModelIndex.wrappedValue == resolvedIndex)
+        #expect(bridge.perChatDrafts[chatID]?.selectedModelIndex == resolvedIndex)
+        #expect(remounted.chatRecord.selectedModelID == chosen.id)
+        #expect(restoredText == "Original unsent draft")
+        #expect(restoredImages.count == 1 && restoredImages.first === image)
+        #expect(restoredDocuments == [document])
+        #expect(restoredSearch && restoredThink && restoredPlanning && restoredAudio && !restoredToolUse)
+        #expect(restoredThinkingLength == 2048)
+    }
+
+    @Test("Legacy drafts without a UUID retain their cached model-index restoration")
+    func cachedDraftRetainsLegacyIndexRestoration() {
+        let bridge = HanlinActiveComposerSessionBridge()
+        let chatID = UUID()
+        let first = AllModels(name: "first", displayName: "First", position: 0, company: "OPENAI")
+        let second = AllModels(name: "second", displayName: "Second", position: 1, company: "OPENAI")
+        var original = Self.makeTestEndpoint(sessionID: chatID, message: .constant("Legacy unsent draft"))
+        original.modelTemp = [first, second]
+        original.selectedModelIndex = .constant(1)
+        #expect(original.chatRecord.selectedModelID == nil)
+        bridge.snapshotDraft(from: original)
+
+        var selectedIndex = 0
+        var restoredText = ""
+        var remounted = Self.makeTestEndpoint(
+            sessionID: chatID, message: Binding(get: { restoredText }, set: { restoredText = $0 })
+        )
+        remounted.modelTemp = [first, second]
+        remounted.selectedModelIndex = Binding(get: { selectedIndex }, set: { selectedIndex = $0 })
+        bridge.register(endpoint: remounted)
+
+        #expect(selectedIndex == 1)
+        #expect(bridge.perChatDrafts[chatID]?.selectedModelIndex == 1)
+        #expect(remounted.chatRecord.selectedModelID == nil)
+        #expect(restoredText == "Legacy unsent draft")
+    }
+
     @Test("Turning off the current chat's tool-use binding preserves another chat's setting")
     func toolUseBindingRemainsScopedToItsChat() {
         let bridge = HanlinActiveComposerSessionBridge()

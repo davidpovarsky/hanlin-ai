@@ -37,8 +37,35 @@ struct HanlinSidebarGestureTests {
         #expect(!configuration(hasBack: true).acceptsStart(at: CGPoint(x: 8, y: 300), velocity: rightward))
         #expect(configuration(hasBack: true).acceptsStart(at: CGPoint(x: 80, y: 300), velocity: rightward))
         let rtl = configuration(hasBack: true, direction: .rightToLeft)
-        #expect(!rtl.acceptsStart(at: CGPoint(x: 382, y: 300), velocity: rightward))
-        #expect(rtl.acceptsStart(at: CGPoint(x: 8, y: 300), velocity: rightward))
+        let leftward = CGPoint(x: -600, y: 0)
+        #expect(!rtl.acceptsStart(at: CGPoint(x: 382, y: 300), velocity: leftward))
+        #expect(rtl.acceptsStart(at: CGPoint(x: 300, y: 300), velocity: leftward))
+        #expect(!rtl.acceptsStart(at: CGPoint(x: 8, y: 300), velocity: rightward))
+    }
+
+    @Test("RTL opens from the right and closes rightward without stealing row gestures")
+    func rightToLeftPhysicalMotionAndSidebarOwnership() {
+        let point = CGPoint(x: 200, y: 300)
+        let closed = configuration(direction: .rightToLeft)
+        #expect(closed.acceptsStart(at: point, velocity: CGPoint(x: -600, y: 20)))
+        #expect(!closed.acceptsStart(at: point, velocity: CGPoint(x: 600, y: 20)))
+        let open = configuration(open: true, direction: .rightToLeft)
+        #expect(open.acceptsStart(at: point, velocity: CGPoint(x: 600, y: 20)))
+        #expect(!open.acceptsStart(at: point, velocity: CGPoint(x: -600, y: 20)))
+        #expect(open.containsSidebar(CGPoint(x: 380, y: 300)))
+        #expect(!open.containsSidebar(CGPoint(x: 30, y: 300)))
+        #expect(configuration(open: true).containsSidebar(CGPoint(x: 30, y: 300)))
+        #expect(!configuration(open: true).containsSidebar(CGPoint(x: 380, y: 300)))
+
+        // Convert real physical drags to the common progress coordinate once.
+        let openingDelta: CGFloat = -170 * closed.openingSign
+        #expect(HanlinSidebarDragPolicy.destination(
+            isPresented: false, translation: openingDelta, velocity: 0,
+            width: 300, cancelled: false))
+        let closingDelta: CGFloat = 170 * open.openingSign
+        #expect(!HanlinSidebarDragPolicy.destination(
+            isPresented: true, translation: closingDelta, velocity: 0,
+            width: 300, cancelled: false))
     }
 
     @Test("Text editing, row swipe actions and horizontal scrollers retain their gestures")

@@ -66,12 +66,4 @@ public struct HanlinSourcesList: View {
     }
 }
 
-private struct HanlinSourceIcon: View {
-    let url: URL?
-    var body: some View {
-        AsyncImage(url: url) { image in image.resizable().scaledToFit() }
-            placeholder: { Image(systemName: "globe").foregroundStyle(.secondary) }
-            .frame(width: 16, height: 16).accessibilityHidden(true)
-    }
-}
 #endif

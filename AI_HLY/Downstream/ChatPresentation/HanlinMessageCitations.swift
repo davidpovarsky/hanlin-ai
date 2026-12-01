@@ -8,11 +8,13 @@ struct HanlinMessageCitations: Sendable {
     let messageID: UUID
     let evidence: [AgentEvidenceItem]
     let segments: [String: String]
+    let isComplete: Bool
     private let resourceIconsByURL: [String: URL]
 
     init(messageID: UUID, evidence: [AgentEvidenceItem], transcript: [AgentTranscriptItem],
-         resources: [Resource] = []) {
+         resources: [Resource] = [], isComplete: Bool = false) {
         self.messageID = messageID
+        self.isComplete = isComplete
         self.evidence = AgentEvidenceAccumulator(items: evidence + LegacyResourcesEvidenceAdapter.items(
             from: resources, providerName: nil)).items
         resourceIconsByURL = resources.reduce(into: [:]) { icons, resource in
@@ -51,7 +53,8 @@ struct HanlinMessageCitations: Sendable {
         // Explicit provider links are durable provenance in the original
         // message itself. They support all providers, including tool-using
         // Chat Completions, without guessing from a message-level source list.
-        var anchors = HanlinCitationProjection.explicitSourceLinkAnchors(text: text, sources: references)
+        var anchors = HanlinCitationProjection.explicitSourceLinkAnchors(text: text, sources: references,
+            isComplete: isComplete)
         let matches = matchingSegments(for: text)
         var namespace = partID ?? "answer"
         if matches.count == 1, let match = matches.first {
@@ -70,7 +73,8 @@ struct HanlinMessageCitations: Sendable {
                 }
             }
         }
-        return .make(text: text, messageID: messageID, sources: references, anchors: anchors, namespace: namespace)
+        return .make(text: text, messageID: messageID, sources: references, anchors: anchors,
+            namespace: namespace, isComplete: isComplete)
     }
 
     private func matchingSegments(for text: String) -> [(id: String, text: String, range: NSRange)] {

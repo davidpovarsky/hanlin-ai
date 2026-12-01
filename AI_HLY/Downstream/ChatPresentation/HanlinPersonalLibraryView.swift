@@ -10,14 +10,21 @@ struct HanlinConversationSelection: Identifiable {
     var messageID: UUID?
 }
 
-struct HanlinWorkspaceActions: ToolbarContent {
+/// The same compact sidebar controls in narrow and wide workspaces.
+struct HanlinSidebarActions: View {
     let onOpenProfile: () -> Void
+    let onOpenLibrary: () -> Void
     let onOpenMiniApps: () -> Void
     let onOpenVision: () -> Void
+    let onOpenGuide: () -> Void
 
-    var body: some ToolbarContent {
-        ToolbarItem(placement: .topBarTrailing) {
+    var body: some View {
+        HStack {
             Menu {
+                Button(action: onOpenLibrary) {
+                    Label(hanlin: "Library", systemImage: "books.vertical")
+                }
+                .accessibilityIdentifier("hanlin-sidebar-library")
                 Button(action: onOpenMiniApps) {
                     Label(hanlin: "Open MiniApps", systemImage: "square.grid.2x2")
                 }
@@ -26,17 +33,26 @@ struct HanlinWorkspaceActions: ToolbarContent {
                     Label(String(localized: "视觉", bundle: HanlinLocalization.bundle), systemImage: "eye")
                 }
                 .accessibilityIdentifier("hanlin-vision-tab")
+                Button(action: onOpenGuide) {
+                    Label(hanlin: "软件指南", systemImage: "questionmark.circle")
+                }
             } label: {
-                Label(hanlin: "More", systemImage: "ellipsis")
-            }
-            .accessibilityIdentifier("hanlin-workspace-actions")
-        }
-        ToolbarItem(placement: .topBarTrailing) {
-            Button(action: onOpenProfile) {
                 Label(hanlin: "Profile", systemImage: "person.crop.circle")
+            }
+            .accessibilityIdentifier("hanlin-sidebar-profile")
+            Spacer(minLength: 12)
+            Button(action: onOpenProfile) {
+                Label(hanlin: "Settings", systemImage: "gearshape")
             }
             .accessibilityIdentifier("hanlin-settings-tab")
         }
+        .labelStyle(.iconOnly)
+        .font(.title2)
+        .foregroundStyle(.primary)
+        .buttonStyle(.glass)
+        .buttonBorderShape(.circle)
+        .padding(.horizontal, 16)
+        .padding(.vertical, 8)
     }
 }
 
@@ -45,6 +61,7 @@ struct HanlinPersonalLibraryView: View {
     let onOpenMiniApps: () -> Void
     let onOpenVision: () -> Void
     let onOpenConversation: (HanlinConversationSelection) -> Void
+    var onDone: (@MainActor @Sendable () -> Void)? = nil
     @State private var sheet: LibrarySheet?
 
     private enum LibrarySheet: String, Identifiable {
@@ -83,8 +100,12 @@ struct HanlinPersonalLibraryView: View {
             .navigationTitle(Text("Library", bundle: HanlinLocalization.bundle))
             .accessibilityIdentifier("hanlin-personal-library")
             .toolbar {
-                HanlinWorkspaceActions(onOpenProfile: onOpenProfile,
-                    onOpenMiniApps: onOpenMiniApps, onOpenVision: onOpenVision)
+                if let onDone {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button(hanlin: "Done", action: onDone)
+                            .accessibilityIdentifier("hanlin-library-done")
+                    }
+                }
             }
         }
         .sheet(item: $sheet) { destination in

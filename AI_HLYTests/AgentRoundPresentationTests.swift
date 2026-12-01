@@ -812,3 +812,94 @@ private actor ReservationRecorderCompletions {
     private(set) var count = 0
     func record() { count += 1 }
 }
+
+extension AgentRoundPresentationTests {
+    @Test func completedLegacyQuoteUsesReturnedSourceWithoutChangingStreamingText() {
+        let text = "1. **YIVO** — “Founded in 1815” [source](https://example.com/source)"
+        let resource = Resource(icon: "https://example.com/favicon.ico", title: "Returned page",
+            link: "https://example.com/source")
+        let streaming = HanlinMessageCitations(messageID: UUID(), evidence: [], transcript: [],
+            resources: [resource])
+        let complete = HanlinMessageCitations(messageID: UUID(), evidence: [], transcript: [],
+            resources: [resource], isComplete: true)
+        #expect(streaming.projection(for: text).markdown == text)
+        #expect(complete.projection(for: text).groups.count == 1)
+        #expect(!complete.projection(for: text).markdown.contains("[source]"))
+    }
+
+    @Test func legacySearchMetadataJoinsOnlyItsActualCallAndFinalSnapshotAddsNoActivity() throws {
+        let run = AgentRun(groupID: UUID(), providerID: "fixture", modelID: "fixture")
+        var adapter = HanlinStreamEventAdapter(runID: run.id)
+        var accumulator = AgentEventAccumulator(run: run)
+        let source = Resource(icon: "https://example.com/favicon.ico", title: "Returned page",
+            link: "https://example.com/source")
+        let call = AgentToolCall.parse(id: "actual-search", name: "search_online",
+            argumentsJSON: #"{"query":"Mir Yeshiva founded 1815"}"#)
+        let execution = AgentToolExecution(id: "actual-search:execution", callID: call.id,
+            name: call.name, startedAt: Date())
+        let packets = [
+            StreamData(agentEvents: [.toolCallStarted(call), .toolExecutionStarted(execution)]),
+            StreamData(searchEngine: "fixture", searchQueries: ["Mir Yeshiva founded 1815"],
+                searchActivityCallID: call.id),
+            StreamData(resources: [source], searchEngine: "fixture", searchActivityCallID: call.id,
+                searchActivityResources: [source]),
+            StreamData(agentEvents: [.toolExecutionCompleted(id: execution.id,
+                result: .init(modelText: "Returned page", userText: nil, richResultBlocks: [],
+                    hasLegacyPresentationPayload: true, isError: false, duration: 1))]),
+            StreamData(content: "A final answer."),
+            StreamData(resources: [source], searchEngine: "fixture",
+                searchQueries: ["Mir Yeshiva founded 1815"], isSearchResourceSnapshot: true),
+        ]
+        for packet in packets {
+            for event in adapter.events(from: packet) { accumulator.apply(event) }
+        }
+        for event in adapter.completionEvents() { accumulator.apply(event) }
+        let restored = try JSONDecoder().decode(AgentRun.self, from: JSONEncoder().encode(accumulator.run))
+        let activities = AgentActivityComposer.compose(restored).activities
+        #expect(activities.count == 1)
+        let activity = try #require(activities.first)
+        #expect(activity.id == call.id)
+        #expect(activity.sources.map(\.url) == [source.link])
+        #expect(activity.queries == ["Mir Yeshiva founded 1815"])
+        #expect(accumulator.run.finalAnswer == "A final answer.")
+        #expect(accumulator.run.transcriptItems.filter { $0.kind == .assistantText }.count == 1)
+    }
+
+    @Test func equalQueriesFromSeparateRealSearchesRemainSeparateWithTheirOwnSources() throws {
+        let run = AgentRun(groupID: UUID(), providerID: "fixture", modelID: "fixture")
+        var adapter = HanlinStreamEventAdapter(runID: run.id)
+        var accumulator = AgentEventAccumulator(run: run)
+        var allResources: [AI_Hanlin.Resource] = []
+        for id in ["search-one", "search-two", "search-three"] {
+            let resource = AI_Hanlin.Resource(icon: "", title: id, link: "https://example.com/\(id)")
+            allResources.append(resource)
+            for event in adapter.events(from: .init(resources: allResources, searchEngine: "fixture",
+                searchQueries: ["earlier unrelated query", "same exact query"], searchActivityCallID: id,
+                searchActivityQueries: ["same exact query"], searchActivityResources: [resource])) { accumulator.apply(event) }
+        }
+        let restored = try JSONDecoder().decode(AgentRun.self, from: JSONEncoder().encode(accumulator.run))
+        let activities = AgentActivityComposer.compose(restored).activities
+        #expect(activities.map(\.id) == ["search-one", "search-two", "search-three"])
+        #expect(activities.allSatisfy { $0.systemImage == "magnifyingglass" })
+        #expect(activities.allSatisfy { $0.queries == ["same exact query"] })
+        #expect(activities.map { $0.sources.compactMap(\.url) } == [
+            ["https://example.com/search-one"], ["https://example.com/search-two"],
+            ["https://example.com/search-three"],
+        ])
+    }
+
+    @Test func providerSearchesWithoutCallIDsKeepTheirSeparateLifecycles() {
+        var adapter = HanlinStreamEventAdapter(runID: UUID())
+        let resource = Resource(icon: "", title: "Source", link: "https://example.com/source")
+        func ids(_ events: [AgentEvent]) -> [String] {
+            events.compactMap { event in
+                if case .searchStarted(let id, _, _, _) = event { return id }
+                return nil
+            }
+        }
+        let first = ids(adapter.events(from: .init(resources: [resource], searchQueries: ["same"])))
+        let second = ids(adapter.events(from: .init(resources: [resource], searchQueries: ["same"])))
+        #expect(first.count == 1 && second.count == 1 && first != second)
+        #expect(adapter.events(from: .init(resources: [resource], isSearchResourceSnapshot: true)).isEmpty)
+    }
+}
