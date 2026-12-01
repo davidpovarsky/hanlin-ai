@@ -115,6 +115,12 @@ struct RuntimeCenterView: View {
             }
 
             Section(RuntimeL10n.string("Management")) {
+                NavigationLink {
+                    HanlinAppleDeveloperPlaygroundView()
+                } label: {
+                    Label(ApplePlaygroundText.value("playground.title"), systemImage: "hammer.circle")
+                }
+
                 Button(RuntimeL10n.string("Test Node HTTPS")) { Task { await model.testNodeHTTPS() } }
                     .disabled(model.isBusy)
                     .accessibilityIdentifier("hanlin-runtime-node-https-diagnostic")
@@ -295,7 +301,7 @@ private struct RuntimeToolsSettingsView: View {
     }
 }
 
-private extension RuntimeOperationalState {
+extension RuntimeOperationalState {
     var localizationKey: String {
         switch self {
         case .unavailable: "Unavailable"

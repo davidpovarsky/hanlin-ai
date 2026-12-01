@@ -2,41 +2,6 @@ import Foundation
 import HanlinPlatformContracts
 import Observation
 
-struct MiniAppsEditorInspection: Decodable, Sendable {
-    struct Completion: Decodable, Identifiable, Sendable {
-        let name: String
-        let kind: String
-        let insertText: String
-        let replacementStart: Int?
-        let replacementLength: Int?
-        var id: String { name }
-    }
-    let version: Int
-    let file: String
-    let compilerVersion: String
-    let completions: [Completion]
-    let display: String
-    let documentation: String
-    let signature: String
-    let argumentIndex: Int?
-    let diagnostics: [HanlinMiniAppAuthoringDiagnostic]
-    let documentationURL: URL
-
-    static func completionPrefixRange(in source: NSString, at position: Int) -> NSRange {
-        let prefix = source.substring(to: position) as NSString
-        let expression = try? NSRegularExpression(pattern: #"[$\p{L}\p{N}\p{M}_]+$"#)
-        return expression?.firstMatch(in: prefix as String, range: NSRange(location: 0, length: prefix.length))?.range
-            ?? NSRange(location: position, length: 0)
-    }
-
-    func matchingCompletions(in text: String, atUTF16Position position: Int) -> [Completion] {
-        let source = text as NSString
-        let range = Self.completionPrefixRange(in: source, at: min(position, source.length))
-        let prefix = source.substring(with: range)
-        return prefix.isEmpty ? completions : completions.filter { $0.name.hasPrefix(prefix) }
-    }
-}
-
 struct MiniAppsStudioSDK: Decodable, Sendable {
     struct Example: Decodable, Identifiable, Sendable {
         let id: String

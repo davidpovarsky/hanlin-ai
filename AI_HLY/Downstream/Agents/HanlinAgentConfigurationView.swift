@@ -74,6 +74,11 @@ struct HanlinAgentConfigurationView: View {
             } footer: {
                 Text(text("Create, edit and reuse workflows with variables, conditions and dependencies."))
             }
+            Section {
+                NavigationLink {
+                    HanlinAppleDeveloperPlaygroundView(profile: profile)
+                } label: { Label(ApplePlaygroundText.value("playground.title"), systemImage: "hammer.circle") }
+            }
             HanlinAgentRuntimeSection(runtime: $profile.runtime, models: models, validity: validity)
             HanlinAgentToolExportSection(exports: $profile.toolExports, agentName: profile.name, validity: validity)
             historySection

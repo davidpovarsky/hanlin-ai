@@ -20,6 +20,10 @@ struct MiniAppsDeveloperStudio: View {
                 }
                 Section("Tools") {
                     NavigationLink {
+                        HanlinAppleDeveloperPlaygroundView()
+                    } label: { Label(ApplePlaygroundText.value("playground.title"), systemImage: "hammer.circle") }
+
+                    NavigationLink {
                         MiniAppsStudioLogs()
                     } label: { Label("Live logs", systemImage: "terminal") }
                     NavigationLink {
@@ -352,7 +356,6 @@ private struct MiniAppsStudioProjectView: View {
     @AppStorage("miniapps.studio.fontName") private var fontName = "Menlo-Regular"
     @AppStorage("miniapps.studio.fontSize") private var fontSize = 15.0
     @AppStorage("miniapps.studio.theme") private var theme = MiniAppsEditorTheme.system.rawValue
-    @State private var caret = CGRect.zero
     @State private var showsFontPicker = false
     @State private var showsImport = false
     @State private var showsPathPrompt = false
@@ -386,39 +389,18 @@ private struct MiniAppsStudioProjectView: View {
                     }
                 }.padding().frame(maxWidth: .infinity, alignment: .leading).background(.orange.opacity(0.15))
             }
-            GeometryReader { geometry in
-                MiniAppsCodeTextView(text: Binding(get: { project.text }, set: {
-                    project.text = $0
-                    project.edited()
-                }), selection: $project.selection, fontName: fontName, fontSize: fontSize, caret: $caret)
-                    .accessibilityIdentifier("miniapps-studio-editor")
-                    .disabled(project.isBusy)
-                    .overlay(alignment: .topLeading) {
-                        if project.showsSuggestions, let inspection = project.inspection,
-                           inspection.version == project.version {
-                            let completions = inspection.matchingCompletions(in: project.text,
-                                atUTF16Position: project.selection.location)
-                            if !completions.isEmpty {
-                                completionList(completions)
-                                    .frame(width: min(320, max(100, geometry.size.width - 16)), height: min(150, geometry.size.height / 2))
-                                    .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 10))
-                                    .shadow(radius: 3)
-                                    .offset(x: min(max(8, caret.minX), max(8, geometry.size.width - 328)),
-                                            y: min(max(8, caret.maxY + 4), max(8, geometry.size.height - 160)))
-                            }
-                        }
-                    }
-            }
-            if let inspection = project.inspection,
-               !inspection.display.isEmpty || !inspection.signature.isEmpty || !inspection.documentation.isEmpty {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(inspection.signature.isEmpty ? inspection.display : inspection.signature)
-                        .font(.caption.monospaced()).textSelection(.enabled)
-                    if !inspection.documentation.isEmpty {
-                        Text(inspection.documentation).font(.caption).lineLimit(4).textSelection(.enabled)
-                    }
-                    Link("Open API reference", destination: inspection.documentationURL).font(.caption)
-                }.padding(10).frame(maxWidth: .infinity, alignment: .leading).background(.thinMaterial)
+            MiniAppsCodeEditor(text: Binding(get: { project.text }, set: {
+                project.text = $0; project.edited()
+            }), selection: $project.selection,
+                inspection: project.inspection?.version == project.version ? project.inspection : nil,
+                showsSuggestions: project.showsSuggestions,
+                fontName: fontName, fontSize: fontSize,
+                onApply: { project.apply($0) },
+                onDocumentation: { project.selectedCompletion = $0.name })
+                .accessibilityIdentifier("miniapps-studio-editor")
+                .disabled(project.isBusy)
+            if let inspection = project.inspection {
+                MiniAppsCodeInspectionView(inspection: inspection)
             }
             HStack {
                 if let report = project.report {
@@ -520,89 +502,11 @@ private struct MiniAppsStudioProjectView: View {
         do { try work() } catch { project.error = error.localizedDescription }
     }
 
-    private func completionList(_ completions: [MiniAppsEditorInspection.Completion]) -> some View {
-        ScrollView {
-            LazyVStack(alignment: .leading, spacing: 0) {
-                ForEach(completions) { completion in
-                    HStack {
-                        Button(completion.name) { project.apply(completion) }.font(.callout.monospaced())
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                        Button { project.selectedCompletion = completion.name } label: { Image(systemName: "info.circle") }
-                            .accessibilityLabel("Documentation for " + completion.name)
-                    }.padding(.horizontal, 10).padding(.vertical, 5)
-                }
-            }
-        }
-    }
-
     private var diagnostics: some View {
-        NavigationStack {
-            List(project.report?.diagnostics ?? project.inspection?.diagnostics ?? []) { diagnostic in
-                VStack(alignment: .leading, spacing: 5) {
-                    Text(diagnostic.message)
-                    Text([diagnostic.file, diagnostic.line.map { "line \($0)" }, diagnostic.code]
-                        .compactMap { $0 }.joined(separator: " · ")).font(.caption).foregroundStyle(.secondary)
-                }
-            }.navigationTitle("Diagnostics")
-                .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { showsDiagnostics = false } } }
-        }
+        MiniAppsCodeDiagnosticsView(diagnostics: project.report?.diagnostics ?? project.inspection?.diagnostics ?? [])
     }
 }
 
-private struct MiniAppsCodeTextView: UIViewRepresentable {
-    @Binding var text: String
-    @Binding var selection: NSRange
-    @Environment(\.isEnabled) private var isEnabled
-    let fontName: String
-    let fontSize: Double
-    @Binding var caret: CGRect
-
-    func makeUIView(context: Context) -> UITextView {
-        let view = UITextView()
-        view.delegate = context.coordinator
-        view.autocorrectionType = .no
-        view.autocapitalizationType = .none
-        view.smartQuotesType = .no
-        view.smartDashesType = .no
-        view.isFindInteractionEnabled = true
-        view.textContainerInset = UIEdgeInsets(top: 10, left: 8, bottom: 20, right: 8)
-        view.backgroundColor = .secondarySystemGroupedBackground
-        return view
-    }
-
-    func updateUIView(_ view: UITextView, context: Context) {
-        context.coordinator.parent = self
-        if view.isEditable != isEnabled { view.isEditable = isEnabled }
-        if view.text != text { view.text = text }
-        let font = UIFont(name: fontName, size: fontSize) ?? .monospacedSystemFont(ofSize: fontSize, weight: .regular)
-        if view.font != font { view.font = font }
-        if view.selectedRange != selection, NSMaxRange(selection) <= (view.text as NSString).length { view.selectedRange = selection }
-    }
-
-    func makeCoordinator() -> Coordinator { Coordinator(self) }
-
-    final class Coordinator: NSObject, UITextViewDelegate {
-        var parent: MiniAppsCodeTextView
-        init(_ parent: MiniAppsCodeTextView) { self.parent = parent }
-        func textViewDidChange(_ textView: UITextView) {
-            if parent.text != textView.text { parent.text = textView.text }
-            updateSelection(textView)
-        }
-        func textViewDidChangeSelection(_ textView: UITextView) { updateSelection(textView) }
-        func scrollViewDidScroll(_ scrollView: UIScrollView) {
-            if let text = scrollView as? UITextView { updateCaret(text) }
-        }
-        private func updateSelection(_ view: UITextView) {
-            if parent.selection != view.selectedRange { parent.selection = view.selectedRange }
-            updateCaret(view)
-        }
-        private func updateCaret(_ view: UITextView) {
-            guard let range = view.selectedTextRange else { return }
-            let rect = view.caretRect(for: range.end).offsetBy(dx: -view.contentOffset.x, dy: -view.contentOffset.y)
-            if parent.caret != rect { parent.caret = rect }
-        }
-    }
-}
 
 private struct MiniAppsStudioFontPicker: UIViewControllerRepresentable {
     @Binding var fontName: String
