@@ -1,9 +1,123 @@
+import Foundation
 import HanlinLocalization
 import HanlinPresentationKit
 import SwiftUI
 import PhotosUI
 import UniformTypeIdentifiers
 import TorahLibraryKit
+
+/// Presentation ownership for one photo or corrected transcription. The resolver
+/// remains the authority for identification; this state only controls current UI.
+struct TorahPhotoStudyPresentationState {
+    private(set) var requestID: UUID?
+    private(set) var isProcessing = false
+    private(set) var transcription = ""
+    private(set) var result: IdentificationResult?
+    private(set) var chosenCandidate: ExcerptCandidate?
+    private(set) var failureMessage: String?
+
+    mutating func begin(transcription: String = "") -> UUID {
+        let requestID = UUID()
+        self = Self()
+        self.requestID = requestID
+        self.transcription = transcription
+        isProcessing = true
+        return requestID
+    }
+
+    func isCurrent(_ requestID: UUID) -> Bool {
+        self.requestID == requestID && isProcessing
+    }
+
+    mutating func complete(_ result: IdentificationResult, transcription: String, for requestID: UUID) {
+        guard isCurrent(requestID) else { return }
+        self.result = result
+        self.transcription = transcription
+        chosenCandidate = nil
+        failureMessage = nil
+        isProcessing = false
+    }
+
+    mutating func fail(_ message: String, for requestID: UUID) {
+        guard isCurrent(requestID) else { return }
+        result = nil
+        chosenCandidate = nil
+        failureMessage = message
+        isProcessing = false
+    }
+
+    mutating func reset() {
+        self = Self()
+    }
+
+    mutating func cancelPending() {
+        guard isProcessing else { return }
+        reset()
+    }
+
+    mutating func choose(_ candidate: ExcerptCandidate, for requestID: UUID) {
+        guard self.requestID == requestID, !isProcessing,
+              let result, result.status == .ambiguous,
+              result.candidates.contains(candidate) else { return }
+        chosenCandidate = candidate
+    }
+
+    var sourceCandidate: ExcerptCandidate? {
+        guard !isProcessing, let result else { return nil }
+        let candidate: ExcerptCandidate?
+        switch result.status {
+        case .verified: candidate = result.selectedCandidate
+        case .ambiguous: candidate = chosenCandidate
+        default: return nil
+        }
+        guard let candidate, result.candidates.contains(candidate) else { return nil }
+        return candidate
+    }
+
+    var displayCandidate: ExcerptCandidate? {
+        guard !isProcessing, let result else { return nil }
+        switch result.status {
+        case .verified:
+            return sourceCandidate
+        case .ambiguous:
+            return chosenCandidate ?? result.candidates.first
+        default:
+            return nil
+        }
+    }
+
+    var sourceToOpen: TorahStudyDeepLink? {
+        guard let candidate = sourceCandidate, let result else { return nil }
+        return TorahStudyDeepLink(action: .open, locator: candidate.locator,
+            generation: candidate.locator.corpusGeneration, workTitle: candidate.workTitle,
+            highlightText: transcription, requestID: result.requestID)
+    }
+
+    var statusText: String? {
+        if let failureMessage { return failureMessage }
+        guard let result else { return nil }
+        switch result.status {
+        case .verified:
+            return sourceCandidate == nil
+                ? String(localized: "לא נמצא מקור מתאים בספריה", bundle: HanlinLocalization.bundle)
+                : String(localized: "מאומת", bundle: HanlinLocalization.bundle)
+        case .ambiguous:
+            return chosenCandidate == nil
+                ? String(localized: "הזיהוי אינו ודאי. בחר מקור מהרשימה כדי לפתוח אותו.", bundle: HanlinLocalization.bundle)
+                : String(localized: "מקור שנבחר על ידך — הזיהוי אינו מאומת", bundle: HanlinLocalization.bundle)
+        case .notFound:
+            return String(localized: "לא נמצא מקור מתאים בספריה", bundle: HanlinLocalization.bundle)
+        case .insufficientImage:
+            return String(localized: "לא ניתן לזהות מספיק טקסט בתמונה. נסה תמונה אחרת או תקן את התמלול.", bundle: HanlinLocalization.bundle)
+        case .corpusUnavailable:
+            return String(localized: "הספריה הדרושה אינה זמינה לחיפוש", bundle: HanlinLocalization.bundle)
+        case .cancelled:
+            return String(localized: "הזיהוי בוטל", bundle: HanlinLocalization.bundle)
+        case .failed:
+            return String(localized: "זיהוי המקור נכשל. נסה שוב.", bundle: HanlinLocalization.bundle)
+        }
+    }
+}
 
 public struct TorahPhotoStudyCaptureView: View {
     @Environment(\.dismiss) private var dismiss
@@ -13,15 +127,17 @@ public struct TorahPhotoStudyCaptureView: View {
     @State private var showCamera = false
     @State private var cropRect = CGRect(x: 0.1, y: 0.2, width: 0.8, height: 0.6)
 
-    @State private var isProcessing = false
-    @State private var ocrText: String = ""
-    @State private var identificationStatus: String?
-    @State private var lastIdentificationStatus: IdentificationStatus? = nil
-    @State private var identifiedBookTitle: String?
-    @State private var identifiedLocator: String?
+    @State private var presentation = TorahPhotoStudyPresentationState()
+    @State private var identificationTask: Task<Void, Never>?
     @State private var statusMessage: String?
     @State private var isEditingTranscription = false
     @State private var editedText: String = ""
+
+    private var isProcessing: Bool { presentation.isProcessing }
+    private var ocrText: String { presentation.transcription }
+    private var identificationStatus: String? { presentation.statusText }
+    private var lastIdentificationStatus: IdentificationStatus? { presentation.result?.status }
+    private var identifiedBookTitle: String? { presentation.displayCandidate?.workTitle }
 
     let presentsSourceReader: Bool
     @State private var localSource: TorahStudyDeepLink?
@@ -46,9 +162,19 @@ public struct TorahPhotoStudyCaptureView: View {
 
                 if let bookTitle = identifiedBookTitle {
                     resultCardView(title: bookTitle)
-                } else if presentsSourceReader, let identificationStatus {
-                    Text(identificationStatus)
-                        .foregroundStyle(.secondary)
+                } else if let identificationStatus {
+                    VStack(spacing: 8) {
+                        Text(identificationStatus)
+                            .foregroundStyle(.secondary)
+                            .accessibilityIdentifier("hanlin-torah-identification-status")
+                        if !ocrText.isEmpty {
+                            Button(String(localized: "תיקון תמלול", bundle: HanlinLocalization.bundle)) {
+                                editedText = ocrText
+                                isEditingTranscription = true
+                            }
+                            .accessibilityIdentifier("hanlin-torah-edit-transcription")
+                        }
+                    }
                 }
 
                 Spacer()
@@ -66,11 +192,11 @@ public struct TorahPhotoStudyCaptureView: View {
                 }
             }
             .sheet(isPresented: $showPhotoPicker) {
-                PhotoPicker(selectedImage: $selectedImage)
+                PhotoPicker(selectedImage: imageSelection)
             }
             .sheet(isPresented: $showCamera) {
                 #if canImport(UIKit)
-                CameraPicker(selectedImage: $selectedImage)
+                CameraPicker(selectedImage: imageSelection)
                 #endif
             }
             .sheet(isPresented: Binding(
@@ -92,6 +218,8 @@ public struct TorahPhotoStudyCaptureView: View {
             }
         }
         .environment(\.layoutDirection, .rightToLeft)
+        .accessibilityIdentifier("hanlin-torah-photo-study")
+        .onDisappear { cancelIdentification() }
     }
 
     private var placeholderView: some View {
@@ -178,7 +306,9 @@ public struct TorahPhotoStudyCaptureView: View {
                 Text(title)
                     .font(HanlinTypography.headline)
                 Spacer()
-                Text(identificationStatus ?? (lastIdentificationStatus == .verified ? "מאומת" : "זוהה"))
+                Text(lastIdentificationStatus == .verified
+                    ? String(localized: "מאומת", bundle: HanlinLocalization.bundle)
+                    : String(localized: "לא מאומת", bundle: HanlinLocalization.bundle))
                     .font(HanlinTypography.caption)
                     .padding(.horizontal, 8)
                     .padding(.vertical, 3)
@@ -187,6 +317,28 @@ public struct TorahPhotoStudyCaptureView: View {
                             .opacity(0.15)
                     )
                     .cornerRadius(6)
+                    .accessibilityIdentifier("hanlin-torah-result-status")
+            }
+
+            if let result = presentation.result, result.status == .ambiguous,
+               let requestID = presentation.requestID {
+                Text(identificationStatus ?? "")
+                    .font(HanlinTypography.caption)
+                    .foregroundStyle(.secondary)
+                    .accessibilityIdentifier("hanlin-torah-identification-status")
+                Menu {
+                    ForEach(Array(result.candidates.enumerated()), id: \.offset) { index, candidate in
+                        Button {
+                            presentation.choose(candidate, for: requestID)
+                        } label: {
+                            Text("\(candidate.workTitle) — \(candidate.locator.positionValue)")
+                        }
+                        .accessibilityIdentifier("hanlin-torah-candidate-\(index)")
+                    }
+                } label: {
+                    Label(String(localized: "בחירת מקור", bundle: HanlinLocalization.bundle), systemImage: "list.bullet")
+                }
+                .accessibilityIdentifier("hanlin-torah-choose-candidate")
             }
 
             if !ocrText.isEmpty {
@@ -203,11 +355,15 @@ public struct TorahPhotoStudyCaptureView: View {
                     Label(String(localized: "פתח כאן", bundle: HanlinLocalization.bundle), systemImage: "book")
                         .font(HanlinTypography.subheadline)
                 }
+                .disabled(presentation.sourceToOpen == nil)
+                .accessibilityIdentifier("hanlin-torah-open-source")
 
                 Button(action: openInMaktabah) {
                     Label(String(localized: "פתח ב-Maktabah", bundle: HanlinLocalization.bundle), systemImage: "arrow.up.forward.app")
                         .font(HanlinTypography.subheadline)
                 }
+                .disabled(presentation.sourceToOpen == nil)
+                .accessibilityIdentifier("hanlin-torah-open-maktabah")
 
                 Spacer()
 
@@ -217,6 +373,8 @@ public struct TorahPhotoStudyCaptureView: View {
                 }) {
                     Image(systemName: "pencil")
                 }
+                .accessibilityLabel(String(localized: "תיקון תמלול", bundle: HanlinLocalization.bundle))
+                .accessibilityIdentifier("hanlin-torah-edit-transcription")
             }
         }
         .padding()
@@ -255,7 +413,6 @@ public struct TorahPhotoStudyCaptureView: View {
                     .toolbar {
                         ToolbarItem(placement: .confirmationAction) {
                             Button(String(localized: "זהה מחדש", bundle: HanlinLocalization.bundle)) {
-                                ocrText = editedText
                                 isEditingTranscription = false
                                 processIdentificationWithText(editedText)
                             }
@@ -270,24 +427,46 @@ public struct TorahPhotoStudyCaptureView: View {
         }
     }
 
+    private var imageSelection: Binding<UIImage?> {
+        Binding(get: { selectedImage }, set: { image in
+            cancelIdentification()
+            presentation.reset()
+            statusMessage = nil
+            selectedImage = image
+        })
+    }
+
+    private func cancelIdentification() {
+        identificationTask?.cancel()
+        identificationTask = nil
+        presentation.cancelPending()
+    }
+
     private func processIdentification() {
         #if canImport(UIKit)
         guard let image = selectedImage else { return }
-        guard let imageData = image.jpegData(compressionQuality: 0.9) ?? image.pngData() else { return }
-        isProcessing = true
-        identificationStatus = nil
-        identifiedBookTitle = nil
-        identifiedLocator = nil
+        cancelIdentification()
+        statusMessage = nil
+        let requestID = presentation.begin()
+        guard let imageData = image.jpegData(compressionQuality: 0.9) ?? image.pngData() else {
+            presentation.fail(String(localized: "לא ניתן לקרוא את התמונה. בחר תמונה אחרת.", bundle: HanlinLocalization.bundle),
+                for: requestID)
+            return
+        }
+        let imageWidth = Double(image.size.width)
+        let imageHeight = Double(image.size.height)
+        let region = (
+            x: Double(cropRect.origin.x), y: Double(cropRect.origin.y),
+            width: Double(cropRect.size.width), height: Double(cropRect.size.height)
+        )
 
-        Task {
+        identificationTask = Task { @MainActor in
+            defer {
+                if presentation.requestID == requestID { identificationTask = nil }
+            }
             do {
-                let region = (
-                    x: Double(cropRect.origin.x),
-                    y: Double(cropRect.origin.y),
-                    width: Double(cropRect.size.width),
-                    height: Double(cropRect.size.height)
-                )
                 let ocrResult = try await TorahOCRService.performLocalOCR(imageData: imageData, region: region)
+                guard !Task.isCancelled, presentation.isCurrent(requestID) else { return }
                 let lines = ocrResult.lines.enumerated().map { (idx, item) in
                     OCRLine(
                         lineID: "l\(idx + 1)",
@@ -295,42 +474,23 @@ public struct TorahPhotoStudyCaptureView: View {
                         boundingBox: OCRBoundingBox(x: item.box.x, y: item.box.y, width: item.box.width, height: item.box.height)
                     )
                 }
-
                 let evidence = OCREvidence(
                     imageHash: "img_\(UUID().uuidString.prefix(8))",
-                    imageWidth: Double(image.size.width),
-                    imageHeight: Double(image.size.height),
+                    imageWidth: imageWidth,
+                    imageHeight: imageHeight,
                     providerID: "apple_vision_local",
                     modelRevision: "v3",
                     rawText: ocrResult.rawText,
                     lines: lines
                 )
-
                 let result = await TorahLibraryCoordinator.shared.identifyExcerpt(evidence: evidence, allowRemoteFallback: false)
-                await MainActor.run {
-                    ocrText = ocrResult.rawText
-                    self.lastIdentificationStatus = result.status
-                    if let top = result.selectedCandidate {
-                        identifiedBookTitle = top.workTitle
-                        identifiedLocator = top.locator.persistenceKey
-                        if result.status == .verified {
-                            identificationStatus = "מאומת"
-                        } else if result.status == .ambiguous {
-                            identificationStatus = "זוהה (סבירות נמוכה/חלופית)"
-                        } else {
-                            identificationStatus = "זוהה"
-                        }
-                    } else {
-                        identificationStatus = "לא נמצא מקור מתאים בספריה"
-                    }
-                    isProcessing = false
-                }
+                guard !Task.isCancelled else { return }
+                presentation.complete(result, transcription: ocrResult.rawText, for: requestID)
+            } catch is CancellationError {
+                if presentation.requestID == requestID { presentation.cancelPending() }
             } catch {
-                await MainActor.run {
-                    self.lastIdentificationStatus = nil
-                    identificationStatus = "שגיאה בפענוח: \(error.localizedDescription)"
-                    isProcessing = false
-                }
+                guard !Task.isCancelled else { return }
+                presentation.fail("שגיאה בפענוח: \(error.localizedDescription)", for: requestID)
             }
         }
         #endif
@@ -338,10 +498,18 @@ public struct TorahPhotoStudyCaptureView: View {
 
     private func processIdentificationWithText(_ text: String) {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else { return }
-        isProcessing = true
+        cancelIdentification()
+        statusMessage = nil
+        let requestID = presentation.begin(transcription: trimmed)
+        guard !trimmed.isEmpty else {
+            presentation.fail(String(localized: "לא הוזן טקסט לזיהוי", bundle: HanlinLocalization.bundle), for: requestID)
+            return
+        }
 
-        Task {
+        identificationTask = Task { @MainActor in
+            defer {
+                if presentation.requestID == requestID { identificationTask = nil }
+            }
             let lines = trimmed.components(separatedBy: "\n").filter { !$0.isEmpty }.enumerated().map { (idx, line) in
                 OCRLine(lineID: "l\(idx + 1)", rawText: line, boundingBox: .full)
             }
@@ -355,30 +523,13 @@ public struct TorahPhotoStudyCaptureView: View {
                 lines: lines
             )
             let result = await TorahLibraryCoordinator.shared.identifyExcerpt(evidence: evidence, allowRemoteFallback: false)
-            await MainActor.run {
-                self.lastIdentificationStatus = result.status
-                if let top = result.selectedCandidate {
-                    identifiedBookTitle = top.workTitle
-                    identifiedLocator = top.locator.persistenceKey
-                    if result.status == .verified {
-                        identificationStatus = "מאומת (לאחר תיקון)"
-                    } else if result.status == .ambiguous {
-                        identificationStatus = "זוהה (סבירות נמוכה - לאחר תיקון)"
-                    } else {
-                        identificationStatus = "זוהה (לאחר תיקון)"
-                    }
-                } else {
-                    identificationStatus = "לא נמצא מקור מתאים עבור הטקסט המתוקן"
-                }
-                isProcessing = false
-            }
+            guard !Task.isCancelled else { return }
+            presentation.complete(result, transcription: trimmed, for: requestID)
         }
     }
 
     private func openHere() {
-        guard let locStr = identifiedLocator,
-              let locator = SourceLocator.parse(persistenceKey: locStr) else { return }
-        let link = TorahStudyDeepLink(action: .open, locator: locator, workTitle: identifiedBookTitle, highlightText: ocrText)
+        guard let link = presentation.sourceToOpen else { return }
         if presentsSourceReader {
             localSource = link
         } else {
@@ -387,10 +538,8 @@ public struct TorahPhotoStudyCaptureView: View {
     }
 
     private func openInMaktabah() {
-        guard let locStr = identifiedLocator,
-              let locator = SourceLocator.parse(persistenceKey: locStr) else { return }
-        let link = TorahStudyDeepLink(action: .open, locator: locator, workTitle: identifiedBookTitle, highlightText: ocrText)
-        guard let url = link.url(scheme: "maktabah") else { return }
+        guard let link = presentation.sourceToOpen,
+              let url = link.url(scheme: "maktabah") else { return }
         #if canImport(UIKit)
         if UIApplication.shared.canOpenURL(url) {
             UIApplication.shared.open(url)
