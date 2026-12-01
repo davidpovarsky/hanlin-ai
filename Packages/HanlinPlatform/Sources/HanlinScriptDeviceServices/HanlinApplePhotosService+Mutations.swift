@@ -131,7 +131,7 @@ extension HanlinApplePhotosService {
                         for asset in assets {
                             let change = PHAssetChangeRequest(for: asset)
                             if #available(iOS 27.0, macOS 27.0, *), let choice = request.originalResourceChoice {
-                                change.revertAssetContentToOriginalResourceChoice(choice == "raw" ? .raw : .compressed)
+                                change.revertAssetContent(to: choice == "raw" ? .raw : .compressed)
                             } else { change.revertAssetContentToOriginal() }
                         }
                         state.setIDs(assets.map(\.localIdentifier))
