@@ -232,7 +232,29 @@ final class HanlinAgentPresentationPreviewUITests: XCTestCase {
     }
 
     private func openModels() {
-        tap(item("hanlin-settings-tab"))
+        let settingsList = item("hanlin-settings-list")
+        if !settingsList.exists {
+            let settings = app.buttons["hanlin-settings-tab"].firstMatch
+            let history = app.buttons["hanlin-history-open"].firstMatch
+            // Use the original native Show control; ToggleSidebar also matches Hide.
+            let showSidebar = app.navigationBars.buttons.matching(NSPredicate(
+                format: "label IN %@", ["Show Sidebar", "הצגת סרגל הצד"]
+            )).firstMatch
+            let route = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+                [settings, history, showSidebar].contains {
+                    $0.exists && $0.isEnabled && $0.isHittable
+                }
+            }, object: app)
+            let ready = XCTWaiter.wait(for: [route], timeout: 15)
+            XCTAssertEqual(ready, .completed, "The original Settings or sidebar reveal control must be reachable.")
+            guard ready == .completed else { return }
+            if !(settings.exists && settings.isHittable) {
+                if history.exists && history.isHittable { tap(history) }
+                else { tap(showSidebar) }
+            }
+            tap(settings)
+        }
+        XCTAssertTrue(settingsList.waitForExistence(timeout: 10))
         let models = item("hanlin-models-tab")
         reveal(models, in: "hanlin-settings-list")
         tap(models)
