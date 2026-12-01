@@ -246,6 +246,16 @@ final class HanlinAppAgentSessionOwner {
         return try store.canonicalHistorySnapshot()
     }
 
+    /// Read-only children from the same original store, including transient child rows.
+    /// Consumers must still verify the child's canonical lineage and actual call identity.
+    func canonicalPresentationChildSnapshots(conversation: ChatRecords, conversationID: UUID,
+                                            modelContext: ModelContext, temporary: Bool) throws -> [HanlinConversationRecord] {
+        _ = try canonicalPresentationSnapshot(conversation: conversation, conversationID: conversationID,
+            modelContext: modelContext, temporary: temporary)
+        guard let store else { return [] }
+        return try store.childRecordSnapshots()
+    }
+
     private static func namespace(conversationID: UUID, temporary: Bool,
                                   modelContext: ModelContext) throws -> HanlinConversationNamespace {
         try HanlinApplicationContextRegistry.configuration(for: modelContext.container)
