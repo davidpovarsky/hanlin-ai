@@ -9,6 +9,7 @@ struct SkillDetailView: View {
     @State private var descriptor: HanlinSkillDescriptor?
     @State private var record: StoredSkillRecord?
     @State private var instructionsText: String = ""
+    @State private var instructionLoadID = UUID()
     @State private var isEnabled: Bool = true
     @State private var isOverride: Bool = false
     @State private var isCustomOrImported: Bool = false
@@ -47,6 +48,13 @@ struct SkillDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
             loadSkillData()
+        }
+        .task(id: instructionLoadID) {
+            guard let descriptor else { return }
+            let loadID = instructionLoadID
+            let text = await HanlinSkillCatalog.shared.loadInstructions(for: descriptor)
+            guard !Task.isCancelled, instructionLoadID == loadID else { return }
+            instructionsText = text
         }
         .sheet(isPresented: $showEditor) {
             editorSheet
@@ -115,6 +123,7 @@ struct SkillDetailView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(descriptor?.title.preferredValue() ?? skillID.rawValue)
                             .font(HanlinTypography.headline)
+                            .accessibilityIdentifier("hanlin-skill-detail-title")
                         Text(skillID.rawValue)
                             .font(HanlinTypography.caption)
                             .foregroundColor(.secondary)
@@ -153,6 +162,7 @@ struct SkillDetailView: View {
         Section(header: Text(SkillL10n.string("Description"))) {
             Text(descriptor?.summary.preferredValue() ?? "")
                 .font(HanlinTypography.subheadline)
+                .accessibilityIdentifier("hanlin-skill-detail-description")
         }
     }
 
@@ -166,6 +176,7 @@ struct SkillDetailView: View {
                 Text(instructionsText)
                     .font(HanlinTypography.footnote.monospaced())
                     .frame(maxWidth: .infinity, alignment: .leading)
+                    .accessibilityIdentifier("hanlin-skill-detail-instructions")
             }
         }
     }
@@ -637,16 +648,13 @@ struct SkillDetailView: View {
         isCustomOrImported = (record != nil && !record!.isOverride)
 
         let catalog = HanlinSkillCatalog.shared
-        // Disabled Skills remain inspectable; the active execution catalog correctly omits them.
-        descriptor = catalog.resolve(id: skillID) ?? record?.descriptor
+        // Inspection uses installed metadata; execution and instruction/resource
+        // authority remain with the original catalog and runtime services.
+        descriptor = catalog.allInstalledSkills().first { $0.id == skillID } ?? record?.descriptor
 
         resources = store.listResources(for: skillID)
-
-        if let desc = descriptor {
-            Task {
-                instructionsText = await catalog.loadInstructions(for: desc)
-            }
-        }
+        instructionsText = ""
+        instructionLoadID = UUID()
     }
 
     private func resetOverride() {

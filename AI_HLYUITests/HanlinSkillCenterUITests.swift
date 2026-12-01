@@ -743,6 +743,10 @@ final class HanlinSkillCenterUITests: XCTestCase {
         XCTAssertTrue(toggle.waitForExistence(timeout: 5))
         let initialState = try XCTUnwrap(toggleState(toggle), "The original built-in switch must expose its state.")
         defer {
+            if app.descendants(matching: .any)["hanlin-skill-detail-list"].firstMatch.exists {
+                let back = app.navigationBars.buttons.firstMatch
+                if back.exists && back.isHittable { back.tap() }
+            }
             if toggle.exists, let current = toggleState(toggle), current != initialState {
                 tapToggle(toggle)
                 XCTAssertTrue(waitForToggle(toggle, toBe: initialState), "Restore the original Skill setting.")
@@ -770,6 +774,42 @@ final class HanlinSkillCenterUITests: XCTestCase {
         screenshot.name = "disabled-built-in-skill-after-cold-launch"
         screenshot.lifetime = .keepAlways
         add(screenshot)
+
+        tapElement(row)
+        let detailTitle = app.staticTexts["hanlin-skill-detail-title"].firstMatch
+        XCTAssertTrue(detailTitle.waitForExistence(timeout: 5))
+        XCTAssertEqual(detailTitle.label, "Code Execution & Runtime Tools",
+                       "Disabled built-ins must retain their canonical installed title.")
+        let detailToggle = skillDetailToggle()
+        XCTAssertTrue(waitForToggle(detailToggle, toBe: false),
+                      "Opening details must not enable the Skill.")
+        let status = app.descendants(matching: .any)["hanlin-skill-detail-compatibility-status"].firstMatch
+        revealInSkillList(status, identifier: "hanlin-skill-detail-list")
+        XCTAssertEqual(status.value as? String, "DISABLED",
+                       "Inspection must not confer readiness or start an engine.")
+
+        let description = app.staticTexts["hanlin-skill-detail-description"].firstMatch
+        revealInSkillList(description, identifier: "hanlin-skill-detail-list")
+        XCTAssertEqual(description.label,
+                       "Execute Python scripts, calculations, JavaScript/TypeScript, terminal shell commands, inspect runtime capabilities, manage Python/Node packages, and render interactive web views.")
+        let instructions = app.staticTexts["hanlin-skill-detail-instructions"].firstMatch
+        revealInSkillList(instructions, identifier: "hanlin-skill-detail-list")
+        XCTAssertTrue(instructions.label.hasPrefix("Code, scripting, and runtime workflow:"),
+                      "Disabled built-ins must retain the original inline instruction body.")
+        XCTAssertTrue(instructions.label.contains("Call `execute_skill_resource` to run bundled skill scripts."),
+                      "The displayed content must include the actual instruction text, not a title/summary fallback.")
+        XCTAssertFalse(app.buttons["hanlin-skill-cancel-execution"].firstMatch.exists,
+                       "Inspecting metadata must not start an execution.")
+        let detailScreenshot = XCTAttachment(screenshot: app.screenshot())
+        detailScreenshot.name = "disabled-built-in-skill-details-instructions"
+        detailScreenshot.lifetime = .keepAlways
+        add(detailScreenshot)
+
+        tapElement(app.navigationBars.buttons.firstMatch)
+        revealInSkillList(row, identifier: "hanlin-skill-center-list")
+        XCTAssertTrue(waitForToggle(toggle, toBe: false),
+                      "Returning from inspection must preserve the disabled setting.")
+        XCTAssertFalse(actions.isEnabled)
 
         tapToggle(toggle)
         XCTAssertTrue(waitForToggle(toggle, toBe: true), "The discovered original row must support explicit re-enable.")
