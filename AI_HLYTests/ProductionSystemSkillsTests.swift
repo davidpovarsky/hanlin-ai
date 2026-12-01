@@ -3,6 +3,7 @@ import Testing
 import HanlinPlatformContracts
 import HanlinMiniAppCore
 import HanlinScriptCompiler
+import HanlinScriptExtensions
 @testable import AI_Hanlin
 
 @MainActor
@@ -108,6 +109,8 @@ struct ProductionSystemSkillsTests {
         #expect(!skills.contains { $0.id.rawValue == "memory" })
         #expect(catalog.resolve(rawID: "code") == nil)
         #expect(catalog.resolve(rawID: "memory") == nil)
+        #expect(catalog.allInstalledSkills().contains { $0.id.rawValue == "code" })
+        #expect(catalog.allInstalledSkills().contains { $0.id.rawValue == "memory" })
 
         // Restore
         catalog.synchronizeProductionSkills(memoryEnabled: true, codeEnabled: true)
@@ -162,6 +165,7 @@ struct ProductionSystemSkillsTests {
         catalog.register(skill: fakeCustomDesc, tier: .userCustom, isExplicitOverride: false)
         let afterAttempt = try #require(catalog.resolve(rawID: "code"))
         #expect(afterAttempt.title.preferredValue() == originalTitle)
+        #expect(catalog.allInstalledSkills().first { $0.id.rawValue == "code" }?.title.preferredValue() == originalTitle)
 
         // Registering with tier .userOverride and isExplicitOverride: true DOES overwrite
         let overrideDesc = try HanlinSkillDescriptor(
@@ -173,6 +177,7 @@ struct ProductionSystemSkillsTests {
         catalog.register(skill: overrideDesc, tier: .userOverride, isExplicitOverride: true)
         let afterOverride = try #require(catalog.resolve(rawID: "code"))
         #expect(afterOverride.title.preferredValue() == "Legitimate Overridden Code Skill")
+        #expect(catalog.allInstalledSkills().first { $0.id.rawValue == "code" }?.title.preferredValue() == "Legitimate Overridden Code Skill")
 
         // Reset catalog
         catalog.synchronizeProductionSkills()
@@ -285,6 +290,7 @@ struct ProductionSystemSkillsTests {
         // 1. Skill resolves when package is installed and enabled (resource readable)
         let resolved = try #require(catalog.resolve(rawID: "lifecycle-skill"))
         #expect(resolved.id.rawValue == "lifecycle-skill")
+        #expect(catalog.allInstalledSkills().contains { $0.id == resolved.id })
         let resURL = try #require(catalog.resolveResourceURL(skillID: resolved.id, relativePath: "references/doc.md"))
         let content = try String(contentsOf: resURL, encoding: .utf8)
         #expect(content == "LIFECYCLE DOC CONTENT")
@@ -294,6 +300,19 @@ struct ProductionSystemSkillsTests {
         catalog.synchronizeProductionSkills(scriptingPlatform: platform)
         #expect(catalog.resolve(rawID: "lifecycle-skill") == nil)
         #expect(catalog.resolveResourceURL(skillID: resolved.id, relativePath: "references/doc.md") == nil)
+        #expect(catalog.allInstalledSkills().contains { $0.id == resolved.id })
+
+        // A fresh platform/catalog must discover the persisted disabled package
+        // without changing its enabled state or admitting execution/resources.
+        let reopenedPlatform = discoveryPlatform(root: platformRoot)
+        await reopenedPlatform.restore()
+        #expect(reopenedPlatform.installedPackages.first?.enabled == false)
+        let reopenedCatalog = HanlinSkillCatalog()
+        reopenedCatalog.synchronizeProductionSkills(scriptingPlatform: reopenedPlatform)
+        #expect(reopenedCatalog.allInstalledSkills().contains { $0.id == resolved.id })
+        #expect(reopenedCatalog.resolve(id: resolved.id) == nil)
+        #expect(reopenedCatalog.resolveResourceURL(skillID: resolved.id, relativePath: "references/doc.md") == nil)
+        #expect(reopenedPlatform.installedPackages.first?.enabled == false)
 
         // 3. Re-enable package -> skill reappears immediately in catalog (resource readable)
         await platform.setEnabled(true, for: installedID)
@@ -302,12 +321,15 @@ struct ProductionSystemSkillsTests {
         let reenabledURL = try #require(catalog.resolveResourceURL(skillID: resolved.id, relativePath: "references/doc.md"))
         let reenabledContent = try String(contentsOf: reenabledURL, encoding: .utf8)
         #expect(reenabledContent == "LIFECYCLE DOC CONTENT")
+        #expect(catalog.allInstalledSkills().contains { $0.id == resolved.id })
 
         // 4. Uninstall package -> skill disappears and resource resolver fails (resource unavailable)
         await platform.uninstall(installedID)
         catalog.synchronizeProductionSkills(scriptingPlatform: platform)
         #expect(catalog.resolve(rawID: "lifecycle-skill") == nil)
         #expect(catalog.resolveResourceURL(skillID: resolved.id, relativePath: "references/doc.md") == nil)
+
+        #expect(!catalog.allInstalledSkills().contains { $0.id == resolved.id })
 
         // Clean up
         catalog.synchronizeProductionSkills()
@@ -328,6 +350,7 @@ struct ProductionSystemSkillsTests {
         let sourceA = SkillSourceIdentity(kind: .installedPackage, identifier: "pkg-source-a")
         catalog.register(skill: descA, tier: .installedPackage, isExplicitOverride: false, sourceIdentity: sourceA)
         #expect(catalog.resolve(id: skillID)?.title.preferredValue() == "Source A Skill")
+        #expect(catalog.allInstalledSkills().first { $0.id == skillID }?.title.preferredValue() == "Source A Skill")
 
         // Unrelated source B tries to register same skill at same tier -> REJECTED
         let descB = try HanlinSkillDescriptor(
@@ -339,6 +362,7 @@ struct ProductionSystemSkillsTests {
         let sourceB = SkillSourceIdentity(kind: .installedPackage, identifier: "pkg-source-b")
         catalog.register(skill: descB, tier: .installedPackage, isExplicitOverride: false, sourceIdentity: sourceB)
         #expect(catalog.resolve(id: skillID)?.title.preferredValue() == "Source A Skill")
+        #expect(catalog.allInstalledSkills().first { $0.id == skillID }?.title.preferredValue() == "Source A Skill")
 
         // Same source A updates skill -> ACCEPTED
         let descAUpdated = try HanlinSkillDescriptor(
@@ -349,6 +373,7 @@ struct ProductionSystemSkillsTests {
         )
         catalog.register(skill: descAUpdated, tier: .installedPackage, isExplicitOverride: false, sourceIdentity: sourceA)
         #expect(catalog.resolve(id: skillID)?.title.preferredValue() == "Source A Updated Skill")
+        #expect(catalog.allInstalledSkills().first { $0.id == skillID }?.title.preferredValue() == "Source A Updated Skill")
 
         // Explicit override -> ACCEPTED
         let descOverride = try HanlinSkillDescriptor(
@@ -359,6 +384,7 @@ struct ProductionSystemSkillsTests {
         )
         catalog.register(skill: descOverride, tier: .installedPackage, isExplicitOverride: true, sourceIdentity: sourceB)
         #expect(catalog.resolve(id: skillID)?.title.preferredValue() == "Source B Explicit Override")
+        #expect(catalog.allInstalledSkills().first { $0.id == skillID }?.title.preferredValue() == "Source B Explicit Override")
 
         // Restore
         catalog.synchronizeProductionSkills()
@@ -378,4 +404,86 @@ struct ProductionSystemSkillsTests {
         catalog.synchronizeProductionSkills(codeEnabled: true)
         #expect(catalog.resolve(rawID: "code") != nil)
     }
+
+    @Test("Installed discovery survives disabled store reopen without enabling skills")
+    func installedDiscoverySurvivesDisabledStoreReopen() throws {
+        let root = FileManager.default.temporaryDirectory.appending(path: "InstalledSkills-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: root) }
+        let storeRoot = root.appending(path: "store")
+        let store = SkillStore(rootDirectoryURL: storeRoot, onCatalogChange: {})
+        let customID = try HanlinSkillID(validating: "installed-disabled-custom")
+        let weatherID = try HanlinSkillID(validating: "weather")
+        try store.saveCustomSkill(id: customID, title: "Installed custom", description: "Discovery test",
+                                  instructions: "These instructions must not run during discovery.")
+        for id in [customID, weatherID] { store.setSkillEnabled(id: id, enabled: false) }
+        let stateURL = storeRoot.appending(path: "state.json")
+        let persistedState = try Data(contentsOf: stateURL)
+        let platform = discoveryPlatform(root: root.appending(path: "platform"))
+        let configuration = HanlinSkillCatalog.SkillDomainConfiguration(mapEnabled: false, codeEnabled: false)
+
+        let catalog = HanlinSkillCatalog()
+        catalog.synchronizeProductionSkills(configuration: configuration, scriptingPlatform: platform, skillStore: store)
+        let reopenedStore = SkillStore(rootDirectoryURL: storeRoot, onCatalogChange: {})
+        let reopenedCatalog = HanlinSkillCatalog()
+        reopenedCatalog.synchronizeProductionSkills(configuration: configuration, scriptingPlatform: platform,
+                                                    skillStore: reopenedStore)
+        for current in [catalog, reopenedCatalog] {
+            let discovered = current.allInstalledSkills()
+            #expect(discovered.map(\.id.rawValue) == discovered.map(\.id.rawValue).sorted())
+            for id in [customID, weatherID] {
+                #expect(discovered.contains { $0.id == id })
+                #expect(!current.allSkills().contains { $0.id == id })
+                #expect(current.resolve(id: id) == nil)
+            }
+            #expect(discovered.contains { $0.id.rawValue == "code" })
+            #expect(current.resolve(rawID: "code") == nil)
+        }
+        #expect(!reopenedStore.isSkillEnabled(id: customID))
+        #expect(!reopenedStore.isSkillEnabled(id: weatherID))
+        #expect(reopenedStore.revision == 0)
+        #expect(try Data(contentsOf: stateURL) == persistedState)
+
+        // The original explicit enable operation restores the executable entry;
+        // active system descriptors still honor the configured disabled maps.
+        reopenedStore.setSkillEnabled(id: weatherID, enabled: true)
+        reopenedCatalog.synchronizeProductionSkills(configuration: configuration, scriptingPlatform: platform,
+                                                    skillStore: reopenedStore)
+        let weather = try #require(reopenedCatalog.resolve(id: weatherID))
+        #expect(weather.preferredToolIDs == ["query_weather"])
+        #expect(reopenedCatalog.allInstalledSkills().first { $0.id == weatherID }?.preferredToolIDs == ["query_weather"])
+        #expect(reopenedCatalog.resolve(id: customID) == nil)
+    }
+
+    @Test("Installed discovery reads compiled metadata without loading instructions and resets together")
+    func installedDiscoveryIsReadOnlyAndResetRemovesDescriptors() throws {
+        let catalog = HanlinSkillCatalog()
+        let descriptor = try HanlinSkillDescriptor(id: HanlinSkillID(validating: "compiled-discovery"),
+            title: "Compiled discovery", summary: "Metadata only", instructions: .resource("not-loaded.md"))
+        catalog.register(skill: descriptor, tier: .compiledMiniApp,
+            sourceIdentity: .init(kind: .compiledMiniApp, identifier: "fixture.compiled"),
+            instructionLoader: {
+                Issue.record("Installed metadata discovery loaded the skill instructions.")
+                return "unexpected"
+            },
+            resourceResolver: { _ in
+                Issue.record("Installed metadata discovery resolved a skill resource.")
+                return nil
+            })
+        #expect(catalog.allInstalledSkills().map(\.id) == [descriptor.id])
+        #expect(catalog.allSkills().map(\.id) == [descriptor.id])
+        catalog.reset()
+        #expect(catalog.allInstalledSkills().isEmpty)
+        #expect(catalog.allSkills().isEmpty)
+        #expect(catalog.resolve(id: descriptor.id) == nil)
+    }
+    private func discoveryPlatform(root: URL) -> HanlinScriptingPlatform {
+        // Cold restoration is explicit fixture setup. Its queue is isolated from
+        // user/App Group actions, and discovering descriptors never invokes restore.
+        HanlinScriptingPlatform(rootOverride: root, initialization: .init(
+            registerExpoDefines: {},
+            makeExtensionStore: { HanlinScriptExtensionStore(root: root.appending(path: "DiscoveryExtensions")) },
+            enqueuePublication: { work in work() }),
+            actionPresentationAllowed: false, registersForegroundContinuation: false)
+    }
+
 }

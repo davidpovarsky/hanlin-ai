@@ -84,6 +84,9 @@ public final class HanlinSkillCatalog {
     }
 
     private var skillEntries: [HanlinSkillID: SkillEntry] = [:]
+    // A metadata projection of the same registered sources. Execution continues
+    // to use skillEntries after source, store and domain filtering.
+    private var installedSkillEntries: [HanlinSkillID: SkillEntry] = [:]
     var invocationPolicyCache = SkillInvocationPolicyCache()
     var invocationPolicyError: String?
     public private(set) var currentDomainConfiguration: SkillDomainConfiguration = SkillDomainConfiguration()
@@ -105,24 +108,24 @@ public final class HanlinSkillCatalog {
         instructionLoader: (@MainActor @Sendable () async -> String)? = nil,
         resourceResolver: (@MainActor @Sendable (String) -> URL?)? = nil
     ) {
-        if let existing = skillEntries[skill.id] {
-            // Collision rule: userCustom cannot overwrite built-in or package skill without explicit override
-            if tier == .userCustom && existing.tier < .userCustom && !isExplicitOverride {
-                return
-            }
-            if tier < existing.tier {
-                return
-            }
-            // Same-tier collision check: unrelated sources at same tier cannot silently shadow
-            if tier == existing.tier && !isExplicitOverride {
-                if let existingSource = existing.sourceIdentity,
-                   let newSource = sourceIdentity,
-                   existingSource != newSource {
-                    return
-                }
-            }
-        }
-        skillEntries[skill.id] = SkillEntry(
+        register(skill: skill, sourceEnabled: true, tier: tier,
+                 isExplicitOverride: isExplicitOverride, sourceIdentity: sourceIdentity,
+                 markdownDocument: markdownDocument, sourceDirectoryURL: sourceDirectoryURL,
+                 instructionLoader: instructionLoader, resourceResolver: resourceResolver)
+    }
+
+    private func register(
+        skill: HanlinSkillDescriptor,
+        sourceEnabled: Bool,
+        tier: SkillPrecedenceTier,
+        isExplicitOverride: Bool = false,
+        sourceIdentity: SkillSourceIdentity? = nil,
+        markdownDocument: SkillMarkdownDocument? = nil,
+        sourceDirectoryURL: URL? = nil,
+        instructionLoader: (@MainActor @Sendable () async -> String)? = nil,
+        resourceResolver: (@MainActor @Sendable (String) -> URL?)? = nil
+    ) {
+        let entry = SkillEntry(
             descriptor: skill,
             tier: tier,
             isExplicitOverride: isExplicitOverride,
@@ -132,6 +135,27 @@ public final class HanlinSkillCatalog {
             loader: instructionLoader,
             resourceResolver: resourceResolver
         )
+        if canRegister(entry, replacing: installedSkillEntries[skill.id]) {
+            installedSkillEntries[skill.id] = entry
+        }
+        if sourceEnabled, canRegister(entry, replacing: skillEntries[skill.id]) {
+            skillEntries[skill.id] = entry
+        }
+    }
+
+    /// Both projections use the original precedence and same-source rules.
+    private func canRegister(_ entry: SkillEntry, replacing existing: SkillEntry?) -> Bool {
+        guard let existing else { return true }
+        if entry.tier == .userCustom && existing.tier < .userCustom && !entry.isExplicitOverride {
+            return false
+        }
+        if entry.tier < existing.tier { return false }
+        if entry.tier == existing.tier && !entry.isExplicitOverride,
+           let existingSource = existing.sourceIdentity,
+           let newSource = entry.sourceIdentity, existingSource != newSource {
+            return false
+        }
+        return true
     }
 
     /// Registers a skill descriptor (convenience alias).
@@ -166,9 +190,20 @@ public final class HanlinSkillCatalog {
     }
 
     /// Synchronizes skills with a given domain configuration.
-    func synchronizeProductionSkills(configuration: SkillDomainConfiguration, scriptingPlatform: HanlinScriptingPlatform? = nil) {
+    func synchronizeProductionSkills(configuration: SkillDomainConfiguration,
+                                     scriptingPlatform: HanlinScriptingPlatform? = nil,
+                                     skillStore: SkillStore? = nil) {
         self.currentDomainConfiguration = configuration
         skillEntries.removeAll()
+        installedSkillEntries.removeAll()
+
+        // Include disabled legacy domains in metadata discovery. Enabled domains
+        // below replace these descriptors with their configuration-sensitive tools
+        // and instructions, preserving the existing executable catalog exactly.
+        for skill in SystemSkillsProvider.systemSkills() {
+            register(skill: skill, sourceEnabled: false, tier: .system,
+                     sourceIdentity: SkillSourceIdentity(kind: .system, identifier: skill.id.rawValue))
+        }
 
         // 1. System Skills for enabled legacy domains
         let sysSkills = SystemSkillsProvider.systemSkills(
@@ -220,13 +255,14 @@ public final class HanlinSkillCatalog {
 
         // 3. Installed scripting packages (ScriptUI, NativeScript, Expo)
         let resolvedPlatform = scriptingPlatform ?? HanlinScriptingPlatform.shared
-        for package in resolvedPlatform.installedPackages where package.enabled {
+        for package in resolvedPlatform.installedPackages {
             guard let desc = try? package.appDescriptor() else { continue }
             let packageID = package.record.packageID
             let sourceID = SkillSourceIdentity(kind: .installedPackage, identifier: packageID.rawValue)
             for skill in desc.skills {
                 register(
                     skill: skill,
+                    sourceEnabled: package.enabled,
                     tier: .installedPackage,
                     sourceIdentity: sourceID,
                     instructionLoader: { [weak resolvedPlatform] in
@@ -281,7 +317,7 @@ public final class HanlinSkillCatalog {
 
         // 4. Custom Skills and User Overrides from SkillStore
         // Precedence: User Override (4) > Custom Installed (3) > Scripting Package (2) > Mini App (1) > System (0)
-        let store = SkillStore.shared
+        let store = skillStore ?? SkillStore.shared
         for skill in store.allCustomSkillDescriptors() {
             register(
                 skill: skill,
@@ -390,6 +426,7 @@ public final class HanlinSkillCatalog {
         invocationPolicyCache = .init()
         invocationPolicyError = nil
         skillEntries.removeAll()
+        installedSkillEntries.removeAll()
     }
 
     /// Explicitly refreshes the catalog after store changes, preserving current domain settings.
@@ -430,9 +467,18 @@ public final class HanlinSkillCatalog {
         return []
     }
 
-    /// All registered skills for catalog discovery.
+    /// All currently enabled registered skills for execution and model exposure.
     public func allSkills() -> [HanlinSkillDescriptor] {
         Array(skillEntries.values.map(\.descriptor).sorted(by: { $0.id.rawValue < $1.id.rawValue }))
+    }
+
+    /// Metadata for every installed source selected by the original precedence
+    /// rules, including disabled skills, packages and legacy domains. This read
+    /// performs no refresh, installation, engine start, or enable operation.
+    /// Presence here does not imply readiness or availability for execution;
+    /// executable callers continue to use allSkills(), resolve and invocation policy.
+    public func allInstalledSkills() -> [HanlinSkillDescriptor] {
+        installedSkillEntries.values.map(\.descriptor).sorted { $0.id.rawValue < $1.id.rawValue }
     }
 
     /// Resolves a skill descriptor by ID.
