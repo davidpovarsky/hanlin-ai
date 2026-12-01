@@ -2,6 +2,7 @@
 import SwiftUI
 import WebKit
 import Observation
+import HanlinLocalization
 import HanlinPresentationKit
 
 /// The React renderer and the native controls share the original local OpenUI
@@ -15,6 +16,7 @@ public struct OpenUIBlock: View {
     private let commitScope: OpenUICommitScope?
     private let validateState: (@MainActor (MessagePresentationSnapshot) throws -> Void)?
     @State private var runtime = OpenUIBridgeModel()
+    @Environment(\.openURL) private var inheritedOpenURL
 
     public init(part: MessageRichPart, state: MessageOpenUIStateStore,
                 configuration: OpenUIRendererConfiguration = .bundled,
@@ -33,23 +35,33 @@ public struct OpenUIBlock: View {
         if case .openUI(let program, let target) = part.payload,
            part.identity == state.identity, state.profile.renderTargets.contains(target),
            Set(part.catalogVersions).isSubset(of: Set(state.profile.catalogs.map(\.reference))) {
-            VStack(alignment: .leading, spacing: 8) {
-                if target == .swiftui, let tree = runtime.tree {
-                    NativeOpenUINode(value: tree, runtime: runtime, configuration: configuration)
+            if configuration.supports(target),
+               configuration.policy == .live || (commitScope == nil && validateState == nil) {
+                VStack(alignment: .leading, spacing: 8) {
+                    if target == .swiftui, let tree = runtime.tree {
+                        NativeOpenUINode(value: tree, runtime: runtime, configuration: configuration)
+                    }
+                    OpenUIWebRuntime(part: part, program: program, target: target,
+                        state: state, revision: state.revision, runtime: runtime, configuration: configuration,
+                        commitScope: commitScope, validateState: validateState, perform: perform)
+                        .id(configuration.resourceDirectory?.standardizedFileURL)
+                        .frame(height: target == .react ? max(1, runtime.height) : 1)
+                        .opacity(target == .react ? 1 : 0)
+                        .accessibilityHidden(target == .swiftui)
+                        .allowsHitTesting(target == .react)
+                    if let error = runtime.error {
+                        Text(error).font(HanlinTypography.caption).foregroundStyle(.secondary).textSelection(.enabled)
+                    }
                 }
-                OpenUIWebRuntime(part: part, program: program, target: target,
-                    state: state, revision: state.revision, runtime: runtime, configuration: configuration,
-                    commitScope: commitScope, validateState: validateState, perform: perform)
-                    .frame(height: target == .react ? max(1, runtime.height) : 1)
-                    .opacity(target == .react ? 1 : 0)
-                    .accessibilityHidden(target == .swiftui)
-                    .allowsHitTesting(target == .react)
-                if let error = runtime.error {
-                    Text(error).font(HanlinTypography.caption).foregroundStyle(.secondary).textSelection(.enabled)
-                }
+                .accessibilityElement(children: .contain)
+                .accessibilityIdentifier("hanlin-openui-\(target.rawValue)-\(part.streamOrder)")
+                .environment(\.openURL, configuration.policy == .localPreview
+                    ? OpenURLAction { _ in .discarded } : inheritedOpenURL)
+            } else {
+                Text(String(localized: "Preview unavailable", table: "AgentPresentation", bundle: HanlinLocalization.bundle))
+                    .font(HanlinTypography.caption).foregroundStyle(.secondary).textSelection(.enabled)
+                    .accessibilityIdentifier("hanlin-openui-preview-unavailable")
             }
-            .accessibilityElement(children: .contain)
-            .accessibilityIdentifier("hanlin-openui-\(target.rawValue)-\(part.streamOrder)")
         }
     }
 }
@@ -257,6 +269,8 @@ private struct OpenUIWebRuntime {
         var lastInput: Data?
         var sourcePart: MessageRichPart?
         var sourceState: ObjectIdentifier?
+        var sourcePolicy: OpenUIRendererPolicy?
+        var sourceAllowsPreviewAction: Bool?
         var updateSequence = 0
         var pending: [UUID: Task<Void, Never>] = [:]
         init(parent: OpenUIWebRuntime) { self.parent = parent }
@@ -270,10 +284,17 @@ private struct OpenUIWebRuntime {
 
         func update(_ view: WKWebView) {
             guard ready else { return }
-            if sourcePart != parent.part || sourceState != ObjectIdentifier(parent.state) {
+            let policyChanged = sourcePolicy != parent.configuration.policy ||
+                sourceAllowsPreviewAction != parent.configuration.allowsPreviewAction
+            if sourcePart != parent.part || sourceState != ObjectIdentifier(parent.state) || policyChanged {
                 let initialMount = sourcePart == nil && sourceState == nil
+                if !initialMount && policyChanged {
+                    for task in pending.values { task.cancel() }
+                }
                 sourcePart = parent.part
                 sourceState = ObjectIdentifier(parent.state)
+                sourcePolicy = parent.configuration.policy
+                sourceAllowsPreviewAction = parent.configuration.allowsPreviewAction
                 lastInput = nil
                 updateSequence = 0
                 parent.runtime.beginGeneration(initialMount: initialMount)
@@ -284,6 +305,8 @@ private struct OpenUIWebRuntime {
                 "catalogID": .string(parent.part.catalogVersions.last?.key ?? "openui.original@1"),
                 "direction": .string(parent.layoutDirection == .rightToLeft ? "rtl" : "ltr"),
                 "locale": .string(parent.locale.identifier),
+                "policy": .string(parent.configuration.policy.bridgeValue),
+                "allowsPreviewAction": .bool(parent.configuration.allowsPreviewAction),
                 "generation": .number(Double(parent.runtime.nativeInput.generation)),
                 "acknowledgedEditSequence": .number(Double(parent.runtime.nativeInput.acknowledgedEditSequence)),
             ]
@@ -361,6 +384,9 @@ private struct OpenUIWebRuntime {
                     let parameters = try PresentationValue.bridgeValue(body).object ?? [:]
                     let action = PresentationAction(identity: parent.part.identity, partID: parent.part.id,
                         name: kind, parameters: parameters)
+                    if parent.configuration.policy == .localPreview {
+                        try parent.configuration.validatePreviewAction(action)
+                    }
                     let id = UUID()
                     let generation = parent.runtime.nativeInput.generation
                     pending[id] = Task { @MainActor [weak self] in
@@ -375,10 +401,22 @@ private struct OpenUIWebRuntime {
                             // The callback itself must never await this scope.
                             try await parent.commitScope?.commitPendingChanges()
                             try Task.checkCancellation()
-                            guard generation == parent.runtime.nativeInput.generation else { throw OpenUICommitError.replaced }
+                            guard !invalidated, generation == parent.runtime.nativeInput.generation else { throw OpenUICommitError.replaced }
                             parent.runtime.hostActionCount += 1; performing = true
-                            let result = try await parent.perform(action)
+                            let result: PresentationValue
+                            if parent.configuration.policy == .localPreview {
+                                try parent.configuration.validatePreviewAction(action)
+                                guard action.identity == parent.state.identity,
+                                      let onPreviewAction = parent.configuration.onPreviewAction else {
+                                    throw OpenUILocalPreviewError.unavailable
+                                }
+                                try await onPreviewAction(action)
+                                result = .null
+                            } else {
+                                result = try await parent.perform(action)
+                            }
                             try Task.checkCancellation()
+                            guard !invalidated, generation == parent.runtime.nativeInput.generation else { throw OpenUICommitError.replaced }
                             replyHandler(result.bridgeObject, nil)
                         } catch { replyHandler(nil, error.localizedDescription) }
                     }
@@ -407,10 +445,20 @@ private struct OpenUIWebRuntime {
         func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction,
                      decisionHandler: @escaping @MainActor @Sendable (WKNavigationActionPolicy) -> Void) {
             if navigationAction.navigationType == .linkActivated, let url = navigationAction.request.url {
+                guard !invalidated, parent.configuration.policy == .live else {
+                    decisionHandler(.cancel); return
+                }
+                let generation = parent.runtime.nativeInput.generation
                 let action = PresentationAction(identity: parent.part.identity, partID: parent.part.id,
                     name: "action", parameters: ["event": .object(["type": .string("open_url"), "params": .object(["url": .string(url.absoluteString)])])])
                 Task { @MainActor in
-                    do { _ = try await parent.perform(action) } catch { parent.runtime.error = error.localizedDescription }
+                    guard !invalidated, generation == parent.runtime.nativeInput.generation,
+                          parent.configuration.policy == .live else { return }
+                    do { _ = try await parent.perform(action) }
+                    catch {
+                        if !invalidated, generation == parent.runtime.nativeInput.generation,
+                           parent.configuration.policy == .live { parent.runtime.error = error.localizedDescription }
+                    }
                 }
                 decisionHandler(.cancel)
             } else { decisionHandler(navigationAction.request.url?.isFileURL == true ? .allow : .cancel) }

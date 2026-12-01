@@ -13,7 +13,8 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
     private var savedOrientation: UIDeviceOrientation = .unknown
     private var draftToRestore: String?
 
-    override func setUpWithError() throws {
+    @MainActor
+    override func setUp() async throws {
         continueAfterFailure = false
         savedArguments = app.launchArguments
         savedEnvironment = app.launchEnvironment
@@ -22,7 +23,8 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
             .contains(savedOrientation), "The runner must expose the device's original orientation.")
     }
 
-    override func tearDownWithError() throws {
+    @MainActor
+    override func tearDown() async throws {
         capture("Final Dynamic Type application screen")
         attachRawRuntime(name: "Final actual Dynamic Type readback")
         // Normal completion restores the draft before each relaunch. If a UI

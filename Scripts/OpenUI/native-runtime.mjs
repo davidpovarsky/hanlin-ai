@@ -11,12 +11,16 @@ const unwrap = value => value && typeof value === 'object' && 'componentType' in
 const equal = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 export class NativeRuntime {
-  constructor({ library, toolProvider, onTree, onState, onAction, onError }) {
+  constructor({ library, toolProvider, onTree, onState, onAction, onError,
+    policy = 'live', allowsPreviewAction = false }) {
+    if (policy !== 'live' && policy !== 'localPreview') throw new Error('Unsupported OpenUI renderer policy');
+    this.localPreview = policy === 'localPreview';
+    this.allowsPreviewAction = allowsPreviewAction === true;
     this.library = library;
     this.schema = library.toJSONSchema();
     this.parser = createStreamingParser(this.schema, library.root);
     this.store = createStore();
-    this.queries = createQueryManager(toolProvider);
+    this.queries = createQueryManager(this.localPreview ? null : toolProvider);
     this.onTree = onTree; this.onState = onState; this.onAction = onAction; this.onError = onError;
     this.fields = new Map(); this.actions = new Map(); this.errors = new Map(); this.stream = true; this.hydrating = false;
     this.context = {
@@ -40,10 +44,11 @@ export class NativeRuntime {
       }),
       this.queries.subscribe(() => this.schedule()),
     ];
-    this.queries.activate();
+    if (!this.localPreview) this.queries.activate();
   }
 
   update(program, complete, state) {
+    if (this.disposed) return;
     this.stream = !complete;
     this.result = this.parser.set(program, complete);
     this.hydrating = true;
@@ -67,8 +72,8 @@ export class NativeRuntime {
   }
 
   render() {
-    if (!this.result) return;
-    if (!this.stream) {
+    if (this.disposed || !this.result) return;
+    if (!this.stream && !this.localPreview) {
       this.queries.registerMutations((this.result.mutationStatements ?? []).map(m => ({
         statementId: m.statementId, toolName: m.toolAST ? evaluate(m.toolAST, this.context) : '',
       })));
@@ -117,7 +122,9 @@ export class NativeRuntime {
           name => unwrap(this.store.get(name)), (name, next) => this.store.set(name, next));
         this.fields.set(id, field); props.open = field.value ?? false;
       }
-      return { id, typeName: el.typeName, props, partial: el.partial, enabled: !this.stream };
+      const entry = this.actions.get(id);
+      return { id, typeName: el.typeName, props, partial: el.partial,
+        enabled: !this.stream && (!entry || this.permitsAction(entry.action)) };
     }
     if (value instanceof Date) return value;
     if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, this.visit(v, `${path}/${k}`, formName)]));
@@ -125,7 +132,7 @@ export class NativeRuntime {
   }
 
   setField(id, value) {
-    if (this.stream) return;
+    if (this.disposed || this.stream) return;
     const field = this.fields.get(id);
     if (!field) return;
     field.setValue(value);
@@ -136,10 +143,32 @@ export class NativeRuntime {
     }
   }
 
+  // Classify the complete plan produced by the original evaluator before its
+  // first step. A mixed Set/OpenUrl or Set/Run plan must not partly mutate state.
+  permitsAction(action) {
+    if (!this.localPreview) return true;
+    // An unknown step may evaluate to null and be omitted by the upstream
+    // composer. Its original diagnostics must forbid the whole preview action.
+    if (this.result?.meta.errors?.length) return false;
+    if (action === undefined) return this.allowsPreviewAction;
+    if (!action || typeof action !== 'object') return false;
+    if (!('steps' in action)) {
+      return this.allowsPreviewAction && action.type === 'continue_conversation';
+    }
+    if (!Array.isArray(action.steps) || action.steps.length === 0) return false;
+    return action.steps.every(step => {
+      switch (step.type) {
+        case 'set': case 'reset': return true;
+        case 'continue_conversation': return this.allowsPreviewAction;
+        default: return false;
+      }
+    });
+  }
+
   async act(id) {
-    if (this.stream) return;
+    if (this.disposed || this.stream) return;
     const entry = this.actions.get(id);
-    if (!entry) return;
+    if (!entry || !this.permitsAction(entry.action)) return;
     const { action, label, formName } = entry;
     // Match the original Button's primary-submit policy and use the original
     // core validators. Local Set/Reset actions remain available to repair fields.
@@ -173,6 +202,7 @@ export class NativeRuntime {
       await emit(action?.type ?? 'continue_conversation', params, label); return;
     }
     for (const step of action.steps) {
+      if (this.disposed) return;
       switch (step.type) {
         case 'run':
           if (step.refType === 'mutation') {

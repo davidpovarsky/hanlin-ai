@@ -46,13 +46,17 @@ function reportNative(channel, message) {
 }
 function updateNative(input, key, library) {
   const { generation, updateSequence, acknowledgedEditSequence } = input;
+  const policy = input.policy ?? 'live';
+  const allowsPreviewAction = input.allowsPreviewAction === true;
   if (![generation, updateSequence, acknowledgedEditSequence].every(sequence)) {
     report('Invalid native bridge sequence'); return;
   }
   if (nativeChannel && generation < nativeChannel.generation) return;
-  if (!native || !nativeChannel || generation !== nativeChannel.generation || libraryKey !== key) {
+  if (!native || !nativeChannel || generation !== nativeChannel.generation || libraryKey !== key ||
+      nativeChannel.policy !== policy || nativeChannel.allowsPreviewAction !== allowsPreviewAction) {
     native?.dispose();
-    const channel = { generation, updateSequence: 0, editSequence: 0, eventSequence: 0, baseline: {} };
+    const channel = { generation, policy, allowsPreviewAction,
+      updateSequence: 0, editSequence: 0, eventSequence: 0, baseline: {} };
     nativeChannel = channel;
     const emit = body => {
       if (nativeChannel !== channel) return Promise.reject(new Error('Presentation replaced'));
@@ -69,7 +73,7 @@ function updateNative(input, key, library) {
       return Promise.resolve(null);
     };
     const { nativeToolProvider } = createHostToolProviders(emit);
-    native = new NativeRuntime({ library, toolProvider: nativeToolProvider,
+    native = new NativeRuntime({ library, toolProvider: nativeToolProvider, policy, allowsPreviewAction,
       onTree: tree => { if (nativeChannel === channel) emit({ kind: 'tree', tree: encodeState(tree) }).catch(error => reportNative(channel, error)); },
       onState: state => channel.state(state),
       onAction: async event => {
@@ -95,6 +99,18 @@ window.hanlinOpenUI = {
   update(input) {
     if (current && sequence(input.generation) && input.generation < current.generation) return;
     if (current?.generation !== input.generation) reactStateAcknowledgement = Promise.resolve();
+    const policy = input.policy ?? 'live';
+    if (policy !== 'live' && policy !== 'localPreview' ||
+        policy === 'localPreview' && input.target !== 'swiftui') {
+      native?.dispose(); native = undefined; nativeChannel = undefined;
+      mounted?.unmount(); mounted = undefined;
+      current = input;
+      report('Local preview supports the bundled native renderer only'); return;
+    }
+    if (current && (current.policy ?? 'live') !== policy) {
+      native?.dispose(); native = undefined; nativeChannel = undefined;
+      mounted?.unmount(); mounted = undefined;
+    }
     current = input;
     const key = input.catalogID ?? 'openui.original@1';
     const library = libraries[key];

@@ -6,30 +6,58 @@ import HanlinPresentationKit
 import HanlinRichUI
 import HanlinMiniAppCore
 import HanlinScriptStore
+import HanlinLocalization
 
 /// An empty-conversation surface composed from the original OpenUI renderer and
 /// MiniApp host. It creates no message rows and grants no tool authority.
 @MainActor
 struct HanlinAgentHomeView: View {
+    enum Mode: Hashable { case live, preview }
+
     let profile: HanlinAgentProfile
     var conversationID: UUID?
+    let mode: Mode
     let onDraft: (String) -> Void
     var onSend: ((String) -> Void)?
     @Environment(\.modelContext) private var modelContext
     @Environment(\.openURL) private var openURL
     @State private var openUI: HomeOpenUI?
     @State private var miniApp: AnyView?
-    @State private var provider = HanlinMiniAppsProvider()
+    @State private var provider: HanlinMiniAppsProvider?
     @State private var launchTask: Task<Void, Never>?
     @State private var ownedApplicationID: HanlinInstalledPackageID?
     @State private var error: String?
     @State private var launching = false
+
+    init(profile: HanlinAgentProfile, conversationID: UUID? = nil, mode: Mode = .live,
+         onDraft: @escaping (String) -> Void, onSend: ((String) -> Void)? = nil) {
+        self.profile = profile
+        self.conversationID = conversationID
+        self.mode = mode
+        self.onDraft = onDraft
+        self.onSend = onSend
+    }
+
+    private struct PreparationID: Hashable {
+        let profile: HanlinAgentProfile
+        let conversationID: UUID?
+        let mode: Mode
+    }
 
     private struct HomeOpenUI {
         let state: MessageOpenUIStateStore
         let part: MessageRichPart
     }
     private func text(_ key: String) -> String { HanlinAgentEditorText.string(key) }
+    private var previewNotice: String {
+        String(localized: "External actions are unavailable in preview.",
+               table: "AgentHomePreview", bundle: HanlinLocalization.bundle)
+    }
+    private var rendererConfiguration: OpenUIRendererConfiguration {
+        mode == .preview
+            ? .init(policy: .localPreview, onPreviewAction: performPreviewAction)
+            : .bundled
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -40,11 +68,21 @@ struct HanlinAgentHomeView: View {
             }
             .accessibilityAddTraits(.isHeader)
             if !profile.summary.isEmpty { Text(profile.summary).foregroundStyle(.secondary) }
+            if mode == .preview {
+                Label(previewNotice, systemImage: "info.circle")
+                    .font(.callout).foregroundStyle(.secondary)
+                    .accessibilityIdentifier("hanlin-agent-home-preview-notice")
+            }
             if let openUI {
-                OpenUIBlock(part: openUI.part, state: openUI.state, perform: perform)
+                OpenUIBlock(part: openUI.part, state: openUI.state,
+                            configuration: rendererConfiguration, perform: perform)
+                    // Native Markdown links use the SwiftUI environment, not
+                    // the OpenUI action callback. Preview discards that route too.
+                    .environment(\.openURL, mode == .preview
+                        ? OpenURLAction { _ in .discarded } : openURL)
             }
             if profile.home.kind == .miniApp {
-                if let miniApp {
+                if mode == .live, let miniApp {
                     miniApp.frame(minHeight: 320)
                 } else {
                     Button {
@@ -54,9 +92,9 @@ struct HanlinAgentHomeView: View {
                             .frame(minHeight: 44)
                     }
                     .buttonStyle(.glass)
-                    .disabled(launching)
+                    .disabled(mode == .preview || launching)
                     .accessibilityIdentifier("hanlin-agent-home-launch")
-                    if launching { ProgressView() }
+                    if mode == .live && launching { ProgressView() }
                 }
             }
             ForEach(Array(profile.suggestedStarters.enumerated()), id: \.offset) { index, starter in
@@ -75,11 +113,16 @@ struct HanlinAgentHomeView: View {
             }
             if !profile.workflows.isEmpty {
                 NavigationLink {
-                    HanlinAgentWorkflowRunsView(profileID: profile.id, conversationID: conversationID)
+                    if mode == .live {
+                        HanlinAgentWorkflowRunsView(profileID: profile.id, conversationID: conversationID)
+                    }
                 } label: {
                     Label(HanlinWorkflowRunText.value("workflow.run.savedDefinitions"), systemImage: "play.circle")
                         .frame(minHeight: 44)
-                }.buttonStyle(.bordered)
+                }
+                .buttonStyle(.bordered)
+                .disabled(mode == .preview)
+                .accessibilityIdentifier("hanlin-agent-home-workflows")
             }
             if let error {
                 Label(error, systemImage: "exclamationmark.circle")
@@ -89,7 +132,7 @@ struct HanlinAgentHomeView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("hanlin-agent-home")
-        .task(id: profile) { prepareOpenUI() }
+        .task(id: PreparationID(profile: profile, conversationID: conversationID, mode: mode)) { prepareOpenUI() }
         .onDisappear { closeMiniApp() }
     }
 
@@ -128,7 +171,27 @@ struct HanlinAgentHomeView: View {
         } catch { self.error = error.localizedDescription }
     }
 
+    /// The SDK admits only a canonical local continuation in preview. Preserve
+    /// the original message/part boundary and deliver solely to this preview's draft.
+    private func performPreviewAction(_ action: PresentationAction) async throws {
+        guard mode == .preview else {
+            throw HanlinAgentProfileError.invalid(text("This home action is not supported."))
+        }
+        guard let openUI, action.identity == openUI.state.identity,
+              action.partID == openUI.part.id else { throw PresentationResolutionError.conversationMismatch }
+        guard action.name == "action", let event = action.parameters["event"]?.object,
+              event["type"]?.string == "continue_conversation" else {
+            throw HanlinAgentProfileError.invalid(text("This home action is not supported."))
+        }
+        guard let prompt = event["humanFriendlyMessage"]?.string,
+              !prompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            throw HanlinAgentProfileError.invalid(text("The action has no message."))
+        }
+        onDraft(prompt)
+    }
+
     private func perform(_ action: PresentationAction) async throws -> PresentationValue {
+        guard mode == .live else { throw HanlinAgentProfileError.invalid(previewNotice) }
         guard let openUI, action.identity == openUI.state.identity,
               action.partID == openUI.part.id else { throw PresentationResolutionError.conversationMismatch }
         guard action.name == "action", let event = action.parameters["event"]?.object,
@@ -162,11 +225,21 @@ struct HanlinAgentHomeView: View {
     }
 
     private func launchMiniApp() {
+        guard mode == .live else { error = previewNotice; return }
         guard launchTask == nil else { return }
         launching = true; error = nil
         launchTask = Task { @MainActor in
-            defer { launchTask = nil; launching = false }
+            defer {
+                launchTask = nil
+                launching = false
+                if Task.isCancelled || miniApp == nil { provider = nil }
+            }
             do {
+                try Task.checkCancellation()
+                // Constructing this provider resolves shared production Hosts.
+                // Never create it merely to render a local preview.
+                let provider = self.provider ?? HanlinMiniAppsProvider()
+                self.provider = provider
                 provider.platform.configure(modelContext: modelContext)
                 let items = try await provider.catalog()
                 try Task.checkCancellation()
@@ -186,12 +259,15 @@ struct HanlinAgentHomeView: View {
                 miniApp = view
             } catch is CancellationError {
                 releaseOwnedApplication()
-            } catch { self.error = error.localizedDescription; releaseOwnedApplication() }
+            } catch {
+                if !Task.isCancelled { self.error = error.localizedDescription }
+                releaseOwnedApplication()
+            }
         }
     }
 
     private func releaseOwnedApplication() {
-        if let ownedApplicationID, provider.platform.activeApplicationID == ownedApplicationID {
+        if let ownedApplicationID, let provider, provider.platform.activeApplicationID == ownedApplicationID {
             provider.platform.dismissActiveApplication()
         }
         ownedApplicationID = nil
@@ -201,5 +277,8 @@ struct HanlinAgentHomeView: View {
     private func closeMiniApp() {
         launchTask?.cancel()
         releaseOwnedApplication()
+        // A cancelling launch retains its provider until it can release any
+        // application produced by the in-flight original launch.
+        if launchTask == nil { provider = nil }
     }
 }
