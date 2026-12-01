@@ -33,7 +33,8 @@ public final class ToolResultStore: @unchecked Sendable {
         let createdAt: Date
         let metadata: [String: String]
         let artifact: HanlinAgentArtifactDescriptor?
-        var hasPayload: Bool { artifact?.source.kind != .hostFile }
+        var isRemoved: Bool { artifact?.removedAt != nil }
+        var hasPayload: Bool { !isRemoved && artifact?.source.kind != .hostFile }
         var storedBytes: Int { hasPayload ? byteCount : 0 }
     }
 
@@ -77,12 +78,13 @@ public final class ToolResultStore: @unchecked Sendable {
             }
         } catch { storageError = error.localizedDescription }
     }
-    public convenience init(workspace: HanlinAgentWorkspaceIdentity) {
+    public convenience init(workspace: HanlinAgentWorkspaceIdentity,
+                            maxEntries: Int? = nil, maxTotalBytes: Int? = nil) {
         let base = workspace.isTemporary ? FileManager.default.temporaryDirectory
             : FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
                 ?? FileManager.default.temporaryDirectory
         let root = base.standardizedFileURL.resolvingSymlinksInPath()
-        self.init(maxEntries: nil, maxTotalBytes: nil,
+        self.init(maxEntries: maxEntries, maxTotalBytes: maxTotalBytes,
             directory: root.appending(path: "Hanlin/ToolResults/Scoped/\(workspace.storageIdentifier)",
                                       directoryHint: .isDirectory), scopedRoot: root, workspace: workspace)
     }
@@ -190,29 +192,56 @@ public final class ToolResultStore: @unchecked Sendable {
         guard entries[record.referenceID] == nil else { throw HanlinHostError.duplicateInvocation }
         if let maximum = maxTotalBytes, record.storedBytes > maximum { throw HanlinHostError.storageLimitExceeded }
         if let maximum = maxEntries, maximum < 1 { throw HanlinHostError.storageLimitExceeded }
+        let sum = totalBytes.addingReportingOverflow(record.storedBytes)
+        guard !sum.overflow else { throw HanlinHostError.storageLimitExceeded }
+        let active = entries.values.filter { !$0.isRemoved }
+        var projectedBytes = sum.partialValue, projectedCount = active.count + 1
+        var eligible = active.filter { $0.artifact == nil || $0.artifact?.retention.kind == .cache }
+            .sorted { $0.createdAt > $1.createdAt }
+        var evictions: [Record] = []
+        while (maxEntries.map { projectedCount > $0 } ?? false)
+            || (maxTotalBytes.map { projectedBytes > $0 } ?? false) {
+            // A user's optional budget never silently discards durable artifacts.
+            guard let oldest = eligible.popLast() else { throw HanlinHostError.storageLimitExceeded }
+            evictions.append(oldest); projectedCount -= 1; projectedBytes -= oldest.storedBytes
+        }
         if let data { try data.write(to: payloadURL(record.referenceID), options: .atomic) }
         do { try JSONEncoder().encode(record).write(to: metadataURL(record.referenceID), options: .atomic) }
         catch {
             if data != nil { try? FileManager.default.removeItem(at: payloadURL(record.referenceID)) }
             throw error
         }
-        // Only an explicit existing caller budget chooses eviction. Native retained files
-        // are merely unregistered here: their actual bytes stay in the original Host store.
-        while (maxEntries.map { entries.count >= $0 } ?? false)
-            || (maxTotalBytes.map { record.storedBytes > $0 - min(totalBytes, $0) } ?? false) {
-            guard let oldest = entries.values.min(by: { $0.createdAt < $1.createdAt }) else { break }
-            try removeRecord(oldest)
-        }
-        let sum = totalBytes.addingReportingOverflow(record.storedBytes)
-        guard !sum.overflow else { throw HanlinHostError.storageLimitExceeded }
-        entries[record.referenceID] = record; totalBytes = sum.partialValue
+        for old in evictions { try removeRecord(old) }
+        entries[record.referenceID] = record; totalBytes += record.storedBytes
     }
     private func removeRecord(_ record: Record) throws {
-        try FileManager.default.removeItem(at: metadataURL(record.referenceID))
-        if record.hasPayload, FileManager.default.fileExists(atPath: payloadURL(record.referenceID).path) {
-            try FileManager.default.removeItem(at: payloadURL(record.referenceID))
+        if let artifact = record.artifact {
+            if artifact.removedAt == nil {
+                guard artifact.metadataRevision < UInt64.max else { throw HanlinHostError.storeConflict }
+                let now = Date()
+                let tombstone = HanlinAgentArtifactDescriptor(id: artifact.id, version: artifact.version,
+                    metadataRevision: artifact.metadataRevision + 1, referenceID: artifact.referenceID,
+                    owner: artifact.owner, title: artifact.title, mimeType: artifact.mimeType,
+                    byteCount: artifact.byteCount, sha256: artifact.sha256, createdAt: artifact.createdAt,
+                    updatedAt: now, source: artifact.source, provenance: artifact.provenance,
+                    dependencies: artifact.dependencies, retention: artifact.retention, removedAt: now)
+                let next = Record(referenceID: record.referenceID, byteCount: record.byteCount,
+                    mimeType: record.mimeType, createdAt: record.createdAt, metadata: record.metadata, artifact: tombstone)
+                try JSONEncoder().encode(next).write(to: metadataURL(record.referenceID), options: .atomic)
+                entries[record.referenceID] = next; totalBytes -= record.storedBytes
+            }
+            // Preserve the immutable version/provenance tombstone even if payload deletion
+            // fails. A later explicit cleanup may finish only this owned-payload removal.
+            if artifact.source.kind == .toolResult, FileManager.default.fileExists(atPath: payloadURL(record.referenceID).path) {
+                try FileManager.default.removeItem(at: payloadURL(record.referenceID))
+            }
+        } else {
+            try FileManager.default.removeItem(at: metadataURL(record.referenceID))
+            if FileManager.default.fileExists(atPath: payloadURL(record.referenceID).path) {
+                try FileManager.default.removeItem(at: payloadURL(record.referenceID))
+            }
+            entries.removeValue(forKey: record.referenceID); totalBytes -= record.storedBytes
         }
-        entries.removeValue(forKey: record.referenceID); totalBytes -= record.storedBytes
     }
 
     @discardableResult
@@ -274,7 +303,7 @@ public final class ToolResultStore: @unchecked Sendable {
             guard let owner = workspaceIdentity else { throw HanlinHostError.invalidContext }
             if artifactID == nil, expectedLatestVersion == nil,
                let existing = entries.values.compactMap(\.artifact).first(where: {
-                   guard let original = $0.source.file else { return false }
+                   guard $0.removedAt == nil, let original = $0.source.file else { return false }
                    return original.scope == file.scope && original.area == file.area
                        && original.virtualPath.utf8.elementsEqual(file.virtualPath.utf8)
                        && original.sha256 == file.sha256 && original.byteCount == file.byteCount
@@ -294,9 +323,9 @@ public final class ToolResultStore: @unchecked Sendable {
         }
     }
 
-    public func artifacts(includeAllVersions: Bool = true) throws -> [HanlinAgentArtifactDescriptor] {
+    public func artifacts(includeAllVersions: Bool = true, includeRemoved: Bool = false) throws -> [HanlinAgentArtifactDescriptor] {
         try withIndex {
-            let all = entries.values.compactMap(\.artifact)
+            let all = entries.values.compactMap(\.artifact).filter { includeRemoved || $0.removedAt == nil }
             let selected = includeAllVersions ? all : Dictionary(grouping: all, by: \.id).values.compactMap {
                 $0.max { $0.version < $1.version }
             }
@@ -316,7 +345,7 @@ public final class ToolResultStore: @unchecked Sendable {
                                retention: HanlinAgentArtifactDescriptor.Retention? = nil) throws -> HanlinAgentArtifactDescriptor {
         try withIndex {
             guard let record = entries[reference], let old = record.artifact,
-                  old.metadataRevision == expectedMetadataRevision, old.metadataRevision < UInt64.max else {
+                  old.removedAt == nil, old.metadataRevision == expectedMetadataRevision, old.metadataRevision < UInt64.max else {
                 throw HanlinHostError.storeConflict
             }
             let updated = HanlinAgentArtifactDescriptor(id: old.id, version: old.version,
@@ -333,8 +362,9 @@ public final class ToolResultStore: @unchecked Sendable {
         }
     }
 
-    /// Explicit removal affects this index and its own payload only. Referenced native
-    /// files and original canonical run/effect receipts are preserved.
+    /// Explicit removal retires discoverability and its own payload while retaining a
+    /// monotonic version tombstone in the SAME original index. Referenced native files
+    /// and original canonical run/effect receipts are preserved.
     public func removeArtifact(reference: String, expectedMetadataRevision: UInt64) throws {
         try withIndex {
             guard let record = entries[reference], let artifact = record.artifact,
@@ -344,7 +374,7 @@ public final class ToolResultStore: @unchecked Sendable {
     }
     public func cleanUpExpiredCache(at now: Date = .now) throws -> [String] {
         try withIndex {
-            let expired = entries.values.filter { $0.artifact?.retention.canCleanUp(at: now) == true }
+            let expired = entries.values.filter { !$0.isRemoved && $0.artifact?.retention.canCleanUp(at: now) == true }
             for record in expired { try removeRecord(record) }
             return expired.map(\.referenceID)
         }
@@ -407,13 +437,17 @@ public final class ToolResultStore: @unchecked Sendable {
     /// Pull-driven streaming holds one original file handle and reads only when the
     /// consumer asks for the next chunk. There is no accumulating producer queue.
     public func streamArtifact(reference: String, chunkSize: Int = 65_536,
-                               context: HanlinHostCallContext) async throws -> AsyncThrowingStream<Data, Error> {
+                               context: HanlinHostCallContext,
+                               validateAuthority: @escaping @Sendable () async throws -> Void = {}) async throws -> AsyncThrowingStream<Data, Error> {
         guard chunkSize > 0 else { throw HanlinHostError.invalidArguments }
         let verified = try await verifiedArtifactFile(reference: reference, context: context)
         let reader = ArtifactReader(handle: verified.handle, byteCount: verified.artifact.byteCount, chunkSize: chunkSize)
         return AsyncThrowingStream(unfolding: {
+            try await validateAuthority()
             try Task.checkCancellation()
-            return try reader.next()
+            let bytes = try reader.next()
+            try await validateAuthority()
+            return bytes
         })
     }
 
@@ -421,7 +455,7 @@ public final class ToolResultStore: @unchecked Sendable {
         -> (handle: FileHandle, artifact: HanlinAgentArtifactDescriptor) {
         guard let owner = workspaceIdentity, context.agentWorkspace?.isSameWorkspace(as: owner) == true,
               case .agent = context.storageScope else { throw HanlinHostError.denied }
-        guard let artifact = try artifact(reference: reference) else { throw HanlinHostError.invalidRecord }
+        guard let artifact = try artifact(reference: reference), artifact.removedAt == nil else { throw HanlinHostError.invalidRecord }
         let url: URL
         switch artifact.source.kind {
         case .toolResult:

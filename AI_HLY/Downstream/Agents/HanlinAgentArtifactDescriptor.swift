@@ -60,6 +60,8 @@ public struct HanlinAgentArtifactDescriptor: Codable, Hashable, Sendable, Identi
     public let sha256: String
     public let createdAt: Date
     public let updatedAt: Date
+    /// Tombstone in the same original index: an allocated content version is never reused.
+    public let removedAt: Date?
     public let source: Source
     public let provenance: Provenance
     public let dependencies: [VersionReference]
@@ -69,11 +71,12 @@ public struct HanlinAgentArtifactDescriptor: Codable, Hashable, Sendable, Identi
                 owner: HanlinAgentWorkspaceIdentity, title: String, mimeType: String,
                 byteCount: Int, sha256: String, createdAt: Date = .now, updatedAt: Date = .now,
                 source: Source, provenance: Provenance = .init(),
-                dependencies: [VersionReference] = [], retention: Retention = .durable) {
+                dependencies: [VersionReference] = [], retention: Retention = .durable, removedAt: Date? = nil) {
         self.id = id; self.version = version; self.metadataRevision = metadataRevision
         self.referenceID = referenceID; self.owner = owner; self.title = title; self.mimeType = mimeType
         self.byteCount = byteCount; self.sha256 = sha256; self.createdAt = createdAt; self.updatedAt = updatedAt
         self.source = source; self.provenance = provenance; self.dependencies = dependencies; self.retention = retention
+        self.removedAt = removedAt
     }
 
     public var versionReference: VersionReference { .init(id: id, version: version, sha256: sha256) }

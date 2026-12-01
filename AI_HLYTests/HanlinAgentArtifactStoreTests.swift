@@ -42,6 +42,33 @@ struct HanlinAgentArtifactStoreTests {
         #expect(try reopened.artifacts(includeAllVersions: false).map(\.version) == [2])
     }
 
+    @Test func forgottenVersionsRemainMonotonicAndOptionalBudgetsNeverEvictDurableArtifacts() throws {
+        let context = try self.context(), owner = try #require(context.agentWorkspace)
+        let store = ToolResultStore(workspace: owner)
+        defer { try? FileManager.default.removeItem(at: store.directory) }
+        let first = try store.storeArtifact(Data("first".utf8), title: "First", mimeType: "text/plain")
+        let second = try store.storeArtifact(Data("second".utf8), title: "Second", mimeType: "text/plain",
+            artifactID: first.id, expectedLatestVersion: 1)
+        try store.removeArtifact(reference: second.referenceID, expectedMetadataRevision: 1)
+        let reopened = ToolResultStore(workspace: owner)
+        let retired = try reopened.artifact(reference: second.referenceID)
+        let tombstone = try #require(retired)
+        #expect(tombstone.removedAt != nil && tombstone.version == 2 && tombstone.sha256 == second.sha256)
+        #expect(try reopened.artifacts().map(\.version) == [1])
+        #expect(try reopened.artifacts(includeRemoved: true).map(\.version).sorted() == [1, 2])
+        let third = try reopened.storeArtifact(Data("third".utf8), title: "Third", mimeType: "text/plain",
+            artifactID: first.id, expectedLatestVersion: 2, dependencies: [second.versionReference])
+        #expect(third.version == 3 && third.dependencies == [second.versionReference])
+
+        let budgeted = ToolResultStore(workspace: owner, maxEntries: 2)
+        #expect(throws: HanlinHostError.storageLimitExceeded) {
+            _ = try budgeted.storeArtifact(Data("cannot displace durable".utf8), title: "Rejected", mimeType: "text/plain")
+        }
+        #expect(budgeted.fullPayload(for: first.referenceID) == "first")
+        #expect(budgeted.fullPayload(for: third.referenceID) == "third")
+        #expect(try budgeted.artifacts().count == 2)
+    }
+
     @Test func concurrentVersionWritersDoNotOverwriteEachOther() async throws {
         let context = try self.context(), owner = try #require(context.agentWorkspace)
         let first = ToolResultStore(workspace: owner), second = ToolResultStore(workspace: owner)
