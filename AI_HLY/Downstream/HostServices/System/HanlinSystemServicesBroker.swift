@@ -255,7 +255,7 @@ extension HanlinSystemServicesBroker {
                 var entry = descriptor
                 let bound = entry.operationID.hasPrefix("calendar.") ||
                     entry.operationID.hasPrefix("contacts.") || entry.operationID.hasPrefix("maps.") ||
-                    entry.operationID.hasPrefix("location.") || entry.operationID.hasPrefix("weather.") || entry.operationID.hasPrefix("notifications.") || entry.operationID == "system.information"
+                    entry.operationID.hasPrefix("alarms.") || entry.operationID.hasPrefix("location.") || entry.operationID.hasPrefix("weather.") || entry.operationID.hasPrefix("notifications.") || entry.operationID == "system.information"
                 if bound {
                     for consumer in ["agent", "expo", "nativescript"] { entry.exposure[consumer] = "exposed" }
                     for consumer in ["agentFreeCode", "node", "typescript"] {
@@ -268,6 +268,7 @@ extension HanlinSystemServicesBroker {
                     if entry.family == "maps" { entry.toolIDs = ["apple_maps"] }
                     if entry.family == "location" { entry.toolIDs = ["apple_location"] }
                     if entry.family == "weather" { entry.toolIDs = ["apple_weather"] }
+                    if entry.family == "alarms" { entry.toolIDs = ["apple_alarms"] }
                     if entry.operationID == "system.information" { entry.toolIDs = ["apple_system_information"] }
                     entry.exposure["builtinTool"] = entry.toolIDs.isEmpty ? "notExposed" : "exposed"
                 }
@@ -362,6 +363,18 @@ extension HanlinSystemServicesBroker {
             }
             let service = await MainActor.run { HanlinAppleLocationService() }
             let result = try await service.execute(HanlinLocationOperationRequest.decode(json))
+            return try Self.appleJSON(result)
+        }
+        if operationID.hasPrefix("alarms.") {
+            try requireCapability("alarms", in: context)
+            let action = String(operationID.dropFirst("alarms.".count))
+            if let supplied = parameters["operation"], supplied != .string(action) {
+                throw HanlinHostServiceError.invalidRequest("Alarm operationID and operation parameter disagree.")
+            }
+            parameters["operation"] = .string(action)
+            let json = String(decoding: try HanlinJSONValue.object(parameters).canonicalJSONData(limits: .unbounded), as: UTF8.self)
+            let request = try HanlinAlarmOperationRequest.decode(json)
+            let result = try await HanlinAppleAlarmService.shared.execute(request)
             return try Self.appleJSON(result)
         }
         if operationID.hasPrefix("weather.") {

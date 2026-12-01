@@ -7,7 +7,7 @@ import HanlinScriptDeviceServices
 /// implementation and API schemas remain in HanlinScriptDeviceServices.
 @MainActor
 struct AppleNativeTool: NativeTool {
-    enum Kind: CaseIterable { case system, notifications, contacts, maps, location, weather, catalog }
+    enum Kind: CaseIterable { case system, notifications, contacts, maps, location, weather, alarms, catalog }
     let kind: Kind
 
     var name: String {
@@ -18,6 +18,7 @@ struct AppleNativeTool: NativeTool {
         case .maps: "apple_maps"
         case .location: "apple_location"
         case .weather: "apple_weather"
+        case .alarms: "apple_alarms"
         case .catalog: "apple_capabilities"
         }
     }
@@ -29,6 +30,7 @@ struct AppleNativeTool: NativeTool {
         case .maps: "Apple Maps"
         case .location: "Location"
         case .weather: "Apple Weather"
+        case .alarms: "Alarms and timers"
         case .catalog: "Apple API catalog"
         }
         return RuntimeL10n.string(key)
@@ -41,6 +43,7 @@ struct AppleNativeTool: NativeTool {
         case .maps: "map"
         case .location: "location"
         case .weather: "cloud.sun"
+        case .alarms: "alarm"
         case .catalog: "apple.terminal"
         }
     }
@@ -52,6 +55,7 @@ struct AppleNativeTool: NativeTool {
         case .maps: "maps"
         case .location: "location"
         case .weather: "weather"
+        case .alarms: "alarms"
         case .catalog: nil
         }
     }
@@ -84,6 +88,8 @@ struct AppleNativeTool: NativeTool {
             "Inspect/request system location authorization, current location with caller-defined freshness and accuracy, forward/reverse geocoding and distance. An authorization request returns its actual outcome. Geocoding and location requests support cancellation."
         case .weather:
             "Read native WeatherKit current, hourly, daily and minute forecasts, alerts, availability, units, attribution and source metadata. Unavailable regional data remains absent with availability status. Retain the returned Apple Weather attribution and legal links."
+        case .alarms:
+            "Schedule native AlarmKit alarms and countdown timers; inspect authorization and actual saved IDs/states; pause, resume, snooze, stop or cancel. Fixed dates preserve their instant; relative clock schedules use the device time zone. Provide a stable UUID for each new alarm. An OS acknowledgment means acceptance, not proof of delivery. Only this application’s alarms are accessible; never replace an existing UUID implicitly."
         case .contacts:
             "Search, read, create, patch and delete real Contacts records; manage groups and membership; inspect containers; import/export vCard. Use actual returned identifiers. Omitted patch fields stay unchanged; empty arrays clear. Limited system access is respected. Never infer a committed change from a search or from an ID alone."
         }
@@ -107,10 +113,12 @@ struct AppleNativeTool: NativeTool {
             // required fields and validation are enforced by the native service.
             var properties: [String: Any] = [:]
             var operationNotes: [String] = []
+            var definitions: [String: Any] = [:]
             for entry in descriptors {
                 if let schema = try? JSONSerialization.jsonObject(with: Data(entry.requestSchemaJSON.utf8)) as? [String: Any],
                    let declared = schema["properties"] as? [String: Any] {
                     for (key, value) in declared where key != "operation" { properties[key] = value }
+                    for (key, value) in schema["$defs"] as? [String: Any] ?? [:] { definitions[key] = value }
                     let required = (schema["required"] as? [String] ?? []).filter { $0 != "operation" }
                     operationNotes.append(entry.operationID + ": " + (entry.summary["en"] ?? "") +
                         (required.isEmpty ? "" : "; requires " + required.joined(separator: ", ")))
@@ -118,11 +126,13 @@ struct AppleNativeTool: NativeTool {
             }
             var argumentSchema = NativeToolSchema.object(properties: properties)
             argumentSchema["description"] = operationNotes.joined(separator: "\n")
-            parameters = NativeToolSchema.object(properties: [
+            var completeSchema = NativeToolSchema.object(properties: [
                 "operationID": NativeToolSchema.string(description: "Exact native operation.",
                     enumValues: descriptors.map(\.operationID)),
                 "parameters": argumentSchema
             ], required: ["operationID"])
+            if !definitions.isEmpty { completeSchema["$defs"] = definitions }
+            parameters = completeSchema
         }
         return NativeToolSchema.function(name: name, description: toolDescription, parameters: parameters)
     }
@@ -208,6 +218,19 @@ struct AppleNativeTool: NativeTool {
                     .init(id: "imperial", title: RuntimeL10n.string("Imperial"))
                 ])
             ])])
+        case .alarms:
+            .init(panels: [.init(id: "alarm-options", title: RuntimeL10n.string("Alarm settings"), fields: [
+                .init(key: "scheduleMode", title: RuntimeL10n.string("Schedule"), kind: .choice,
+                    defaultValue: .string("model"), options: [
+                        .init(id: "model", title: RuntimeL10n.string("From your message")),
+                        .init(id: "relative", title: RuntimeL10n.string("Local clock time")),
+                        .init(id: "fixed", title: RuntimeL10n.string("At a date and time"))
+                    ]),
+                .init(key: "clockTime", title: RuntimeL10n.string("Alarm time"), kind: .time),
+                .init(key: "fixedDate", title: RuntimeL10n.string("Alarm date"), kind: .dateTime),
+                .init(key: "durationSeconds", title: RuntimeL10n.string("Timer duration"), kind: .duration, minimum: 0.001),
+                .init(key: "snoozeSeconds", title: RuntimeL10n.string("Snooze duration"), kind: .duration, minimum: 0.001)
+            ])])
         case .system, .catalog: nil
         }
     }
@@ -250,6 +273,42 @@ struct AppleNativeTool: NativeTool {
                 parameters["coordinate"] = .object(["latitude": coordinate["latitude"]!, "longitude": coordinate["longitude"]!])
             }
             if let units = configuration["units"] { parameters["units"] = units }
+        }
+        if kind == .alarms {
+            if operationID == "alarms.start_timer", let value = configuration["durationSeconds"] {
+                parameters["durationSeconds"] = value
+            }
+            if ["alarms.start_timer", "alarms.schedule_alarm"].contains(operationID),
+               let value = configuration["snoozeSeconds"] {
+                parameters["snoozeSeconds"] = value
+            }
+            if operationID == "alarms.schedule_alarm",
+               case let .string(mode)? = configuration["scheduleMode"], mode != "model" {
+                if mode == "fixed" {
+                    guard case let .string(raw)? = configuration["fixedDate"],
+                          HanlinComposerTemporalValue.dateTime(raw) != nil else {
+                        throw HanlinHostServiceError.invalidRequest("Choose a valid alarm date and time.")
+                    }
+                    parameters["schedule"] = .object(["kind": .string("fixed"), "fixedDate": .string(raw)])
+                } else if mode == "relative" {
+                    guard case let .string(raw)? = configuration["clockTime"],
+                          HanlinComposerTemporalValue.isValidTime(raw) else {
+                        throw HanlinHostServiceError.invalidRequest("Choose a valid alarm clock time.")
+                    }
+                    let parts = raw.split(separator: ":").compactMap { Int64($0) }
+                    guard parts[2] == 0 else {
+                        throw HanlinHostServiceError.invalidRequest("AlarmKit relative alarms support hours and minutes. Use an absolute date for second precision.")
+                    }
+                    var schedule: HanlinObject<HanlinJSONValue> = [
+                        "kind": .string("relative"), "hour": .integer(parts[0]), "minute": .integer(parts[1])
+                    ]
+                    // Preserve explicitly requested repeat days when the composer changes the time.
+                    if case let .object(existing)? = parameters["schedule"], let days = existing["weekdays"] {
+                        schedule["weekdays"] = days
+                    }
+                    parameters["schedule"] = .object(schedule)
+                }
+            }
         }
         guard operationID == "notifications.schedule" else { return }
         if let silent = configuration["silent"] { parameters["silent"] = silent }
@@ -346,6 +405,24 @@ struct AppleNativeTool: NativeTool {
                           keyValues: (object["eta"] as? [String: Any]).map(scalarValues) ?? scalarValues(object),
                           actions: actions, children: children, compactItemLimit: 4, allowsExpansion: true)]
         }
+        if kind == .alarms, let object = value as? [String: Any] {
+            let records = object["alarms"] as? [[String: Any]] ?? []
+            let receipt = object["receipt"] as? [String: Any]
+            let items = records.map { alarm in
+                NativeUIListItem(id: alarm["id"] as? String ?? UUID().uuidString,
+                    title: RuntimeL10n.string(alarm["state"] as? String ?? "Alarm"),
+                    subtitle: alarm["id"] as? String,
+                    body: scalarValues(alarm).map { $0.key + ": " + $0.value }.joined(separator: "\n"))
+            }
+            var children: [NativeUIBlock] = []
+            if let receipt {
+                children.append(.init(type: .keyValueList, title: RuntimeL10n.string("System acknowledgment"),
+                    keyValues: scalarValues(receipt), allowsExpansion: true))
+            }
+            return [.init(type: .card, title: title, body: object["verificationWarning"] as? String,
+                systemImage: image, items: items, keyValues: scalarValues(object),
+                actions: [copy], children: children, compactItemLimit: 4, allowsExpansion: true)]
+        }
         if kind == .location, let object = value as? [String: Any] {
             let children = ["authorization", "location"].compactMap { key -> NativeUIBlock? in
                 guard let values = object[key] as? [String: Any] else { return nil }
@@ -415,8 +492,11 @@ struct AppleNativeTool: NativeTool {
         object.keys.sorted().compactMap { key in
             guard let value = object[key], !(value is [Any]), !(value is NSNull) else { return nil }
             if let measurement = value as? [String: Any] {
-                guard let amount = measurement["value"], let unit = measurement["unit"] as? String else { return nil }
-                return .init(id: key, key: RuntimeL10n.string(key), value: "\(amount) \(unit)")
+                if let amount = measurement["value"], let unit = measurement["unit"] as? String {
+                    return .init(id: key, key: RuntimeL10n.string(key), value: "\(amount) \(unit)")
+                }
+                let details = scalarValues(measurement).map { $0.key + ": " + $0.value }.joined(separator: "\n")
+                return details.isEmpty ? nil : .init(id: key, key: RuntimeL10n.string(key), value: details)
             }
             if let number = value as? NSNumber, CFGetTypeID(number) == CFBooleanGetTypeID() {
                 return .init(id: key, key: RuntimeL10n.string(key), value: RuntimeL10n.string(number.boolValue ? "Yes" : "No"))
