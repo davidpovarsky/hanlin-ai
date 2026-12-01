@@ -44,7 +44,8 @@ struct HanlinAppleTranslationUITests {
         original.items = [.init(text: "A", clientIdentifier: "same"), .init(text: "B", clientIdentifier: "same")]
         let route = try HanlinAppleTranslationRoute.route(request: original)
         #expect(Set(route.payload.values.keys) == ["request"])
-        let decoded = try #require(HanlinAppleTranslationRoute.request(from: route))
+        let routeRequest = try HanlinAppleTranslationRoute.request(from: route)
+        let decoded = try #require(routeRequest)
         #expect(decoded.items == original.items && decoded.mode == .interactive)
         #expect(try HanlinAppleTranslationRoute.request(from: HanlinAppleTranslationRoute.route()) == nil)
         for invalid in [

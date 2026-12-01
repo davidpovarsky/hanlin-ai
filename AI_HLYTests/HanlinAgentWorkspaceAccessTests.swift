@@ -137,8 +137,9 @@ struct HanlinAgentWorkspaceAccessTests {
         let listed = await tool.execute(argumentsJSON: #"{"operation":"list","limit":1000}"#, context: execution)
         #expect(listed.outcome == .succeeded && !listed.isStoreEligible)
         #expect(try store.artifacts().count == 1)
-        let runtimeContext = try #require(capabilities.originalHostCallContext(
-            toolCallID: call.providerCallID, modelContext: nil, isFreeCode: true))
+        let originalContext = try capabilities.originalHostCallContext(
+            toolCallID: call.providerCallID, modelContext: nil, isFreeCode: true)
+        let runtimeContext = try #require(originalContext)
         let issued = try #require(runtimeContext.agentWorkspaceAccess)
         let wire = try await issued.invokeWorkspace(payloadJSON: #"{"operation":"list","includeRemoved":true}"#)
         let receipt = try JSONDecoder().decode(HanlinAgentWorkspaceResponse.self, from: Data(wire.utf8))

@@ -54,7 +54,8 @@ struct HanlinAgentEditorTests {
         let original = try HanlinAgentEditorPersistence.makeRow(profile: profile(first), base: first, position: 2, context: context)
         context.insert(first); context.insert(second); context.insert(original)
         try context.save()
-        var edited = try #require(original.agentProfileSnapshot())
+        let originalSnapshot = try original.agentProfileSnapshot()
+        var edited = try #require(originalSnapshot)
         edited.summary = "Changed summary"
         try HanlinAgentEditorPersistence.save(profile: edited, row: original, base: first,
             copyBase: nil, copyPosition: 3, cacheMutation: .preserve,
@@ -63,14 +64,16 @@ struct HanlinAgentEditorTests {
         #expect(original.agentProfile?.revision == 2)
         #expect(original.agentProfileHistory.map(\.revision) == [1])
 
-        let current = try #require(original.agentProfileSnapshot())
+        let currentSnapshot = try original.agentProfileSnapshot()
+        let current = try #require(currentSnapshot)
         try HanlinAgentEditorPersistence.save(profile: current, row: original, base: first,
             copyBase: second, copyPosition: 3, cacheMutation: .preserve,
             cachePolicyJSON: nil, copyCachePolicyJSON: nil, context: context)
         let copied = try #require(context.fetch(FetchDescriptor<AllModels>()).first {
             $0.identity == "agent" && $0.id != original.id
         })
-        let snapshot = try #require(copied.agentProfileSnapshot())
+        let copiedSnapshot = try copied.agentProfileSnapshot()
+        let snapshot = try #require(copiedSnapshot)
         #expect(snapshot.id != current.id && snapshot.revision == 1)
         #expect(snapshot.model == .init(provider: "OTHER_TEST", modelID: "other-model"))
         #expect(snapshot.tools == current.tools && snapshot.home == current.home)
@@ -115,7 +118,8 @@ struct HanlinAgentEditorTests {
         let ordered = try context.fetch(FetchDescriptor<AllModels>(sortBy: [SortDescriptor(\AllModels.position)]))
         #expect(ordered[try #require(first.useModel)].id == agent.id)
 
-        var updated = try #require(agent.agentProfileSnapshot())
+        let selectedSnapshot = try agent.agentProfileSnapshot()
+        var updated = try #require(selectedSnapshot)
         updated.presentationProfileID = "hanlin.standard"
         try agent.setAgentProfile(updated); try context.save()
         let second = try HanlinConversationCreation.create(in: context, modelID: agent.id)

@@ -50,15 +50,17 @@ struct HanlinEmbeddedResultSourceIdentityTests {
         let sourceID = UUID()
         var accumulator = AgentTranscriptAccumulator()
         let payload = HanlinEmbeddedResultPayload(ownerID: "fixture.embedded")
-        #expect(accumulator.insertUserVisibleResult(callID: "call", toolName: "fixture",
+        let inserted = accumulator.insertUserVisibleResult(callID: "call", toolName: "fixture",
             rendererKind: .modernNative, request: .card, blocks: [],
-            embeddedResultPayload: payload, sourceResultID: sourceID))
+            embeddedResultPayload: payload, sourceResultID: sourceID)
+        #expect(inserted)
         let first = try #require(accumulator.items.first)
         #expect(first.sourceResultID == sourceID)
         #expect(first.id != sourceID)
-        #expect(!accumulator.insertUserVisibleResult(callID: "call", toolName: "fixture",
+        let insertedDuplicate = accumulator.insertUserVisibleResult(callID: "call", toolName: "fixture",
             rendererKind: .modernNative, request: .card, blocks: [],
-            embeddedResultPayload: payload, sourceResultID: UUID()))
+            embeddedResultPayload: payload, sourceResultID: UUID())
+        #expect(!insertedDuplicate)
         #expect(accumulator.items.count == 1)
         #expect(accumulator.items.first?.id == first.id)
         #expect(accumulator.items.first?.sourceResultID == sourceID)

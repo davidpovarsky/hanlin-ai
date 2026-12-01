@@ -29,8 +29,8 @@ struct HanlinAppleSpeechToolTests {
         let (fileResult, bytesResult) = try await (file, bytes)
         for result in [fileResult, bytesResult] {
             let text = try #require(result.text?.lowercased())
-            #expect(text.contains("native") && text.contains("speech") && text.contains("test"), text)
-            #expect(text.contains("calendar") && text.contains("monday"), text)
+            #expect(text.contains("native") && text.contains("speech") && text.contains("test"), Testing.Comment(rawValue: text))
+            #expect(text.contains("calendar") && text.contains("monday"), Testing.Comment(rawValue: text))
             #expect(result.engine == .transcriber)
             #expect(result.requiresOnDeviceRecognition == true)
             #expect(!result.segments.isEmpty && result.segments.allSatisfy(\.isFinal))
