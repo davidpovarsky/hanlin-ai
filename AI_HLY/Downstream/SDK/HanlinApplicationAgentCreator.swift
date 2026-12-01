@@ -316,6 +316,16 @@ enum HanlinAgentCreatorPrivacy {
                     state: .invalid, explanation: "Supply this credential through the original protected input path; generated profiles must not contain secret values."))
             }
         }
+        let freeText = [("name", profile.name), ("instructions", profile.instructions), ("summary", profile.summary)]
+            + profile.roles.map { ("roles", $0) } + profile.suggestedStarters.map { ("suggestedStarters", $0) }
+            + profile.toolExports.map { ("toolExports.instructions", $0.instructions) }
+        for (field, text) in freeText {
+            let sanitized = AgentDiagnosticsRedactor.sanitize(text)
+            if sanitized != text, (sanitized.removingPercentEncoding ?? sanitized).contains("<redacted>") {
+                findings.append(.init(field: field, reference: profile.id.uuidString, source: "AgentDiagnosticsRedactor",
+                    state: .invalid, explanation: "Remove the credential from the profile text before saving."))
+            }
+        }
         let safe = try profileTemplate(profile)
         for (field, changed) in [("workflows", profile.workflows != safe.workflows),
                                  ("triggers", profile.triggers != safe.triggers),

@@ -58,6 +58,8 @@ import Testing
         let prompt = try HanlinAgentCreatorPrompt.system(template: profile, inventory: inventory)
         #expect(!prompt.contains(secret))
         #expect(prompt.contains(profile.id.uuidString) && profile.instructions.hasSuffix(secret))
+        profile.instructions = "Use Authorization: Bearer " + secret
+        #expect(try HanlinAgentCreatorPrivacy.credentialFindings(in: profile).contains { $0.field == "instructions" && $0.blocksSave })
     }
 
     @Test func promptUsesOriginalCodecAndCatalogWithoutPretendingToGenerateOrTest() throws {

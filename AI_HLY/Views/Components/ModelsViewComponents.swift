@@ -1147,6 +1147,7 @@ struct AddAgentView: View {
                 }
             }
             try Task.checkCancellation()
+            guard !closed, saveRequest != nil, draftHandle == handle else { throw CancellationError() }
             try HanlinNewAgentDrafts.commit(handle, profile: profile, in: modelContext.container) { transaction in
                 let id = base.id
                 let matches = try transaction.fetch(FetchDescriptor<AllModels>(predicate: #Predicate { $0.id == id }))
