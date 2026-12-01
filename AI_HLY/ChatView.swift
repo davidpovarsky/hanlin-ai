@@ -2512,6 +2512,11 @@ struct ChatView: View {
         HanlinModelCatalogSelection.refresh(models: &modelTemp,
             selectedModelIndex: &selectedModelIndex, selectedModelID: chatRecord.selectedModelID,
             from: catalog)
+        // Publish after the State writes return. Appending or reordering other
+        // rows may leave selectedModelIndex unchanged while the dock is mounted.
+        HanlinModelCatalogSelection.refreshMountedEndpoint(in: sessionBridge,
+            sessionID: effectiveChatSessionID, registrationToken: composerRegistrationToken,
+            catalog: modelTemp, isReadyToSend: !loadHistoryMessages && !modelTemp.isEmpty)
     }
 
     private func selectModel(at index: Int) {

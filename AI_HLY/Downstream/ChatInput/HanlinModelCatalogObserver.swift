@@ -39,4 +39,24 @@ enum HanlinModelCatalogSelection {
         models = catalog
         selectedModelIndex = nextIndex
     }
+
+    /// The compact composer consumes a value snapshot of the catalog. Refresh
+    /// that original endpoint even when the selected index did not move.
+    static func refreshMountedEndpoint(
+        in bridge: HanlinActiveComposerSessionBridge?,
+        sessionID: UUID,
+        registrationToken: UUID,
+        catalog: [AllModels],
+        isReadyToSend: Bool
+    ) {
+        guard let bridge,
+              bridge.expectedActiveSessionID == nil || bridge.expectedActiveSessionID == sessionID,
+              var endpoint = bridge.activeEndpoint,
+              endpoint.sessionID == sessionID,
+              endpoint.registrationToken == registrationToken else { return }
+        endpoint.modelTemp = catalog
+        endpoint.isReadyToSend = isReadyToSend
+        // Keep the same live draft/mode bindings, callbacks and registration.
+        bridge.update(endpoint: endpoint)
+    }
 }
