@@ -82,6 +82,15 @@ KEYS += (
     "Boolean List",
 )
 
+# Existing AlarmKit Live Activity intents use this same host-localized table.
+KEYS += (
+    "Pause alarm countdown",
+    "Resume alarm countdown",
+    "Stop alarm",
+    "Snooze alarm",
+    "Alarm ID",
+)
+
 def render():
     catalog = json.loads(SOURCE.read_text())
     selected = {}
