@@ -1,7 +1,7 @@
 import Foundation
 import SwiftData
 import Testing
-@testable import AI_HLY
+@testable import AI_Hanlin
 
 @Suite("Core AI import presentation lifetime", .serialized, .timeLimit(.minutes(1)))
 @MainActor
