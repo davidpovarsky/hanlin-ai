@@ -50,6 +50,15 @@ Apple consolidates model downloads and can retry them later. Cancellation of an 
 
 Focused tests include invalid/null/engine-incompatible input before effects, caller-selected options without product quotas, schema/native DTO parity, actual nonprompt discovery/reservation queries, native attributed timing and UTF-16 emoji offsets, unauthorized network input rejection, cancellation and one terminal callback owner.
 
+## Hosted acceptance fixtures
+
+The original hosted app test target contains HanlinAppleSpeechToolTests:
+
+- actualSynthesizedSpeechTranscribesFromFileAndBytesConcurrently generates a real WAV through AVSpeechSynthesizer.write, analyzes it concurrently through the shared file and Data entry points, asserts the actual spoken words/timing/confidence/final segments and verifies source preservation.
+- cancellationAfterActualNativeTranscriptSuppressesSuccessfulResult waits for a real native transcription event, cancels the owning task, releases the test progress barrier and requires CancellationError with no finished success event.
+
+These selectors require the actual en-US SpeechTranscriber assets and an installed English synthesis voice. The fixture does not install models, acquire a microphone, replace native results or skip missing prerequisites. It removes only its own UUID-named temporary WAV. Both selectors are authored but NOT_RUN at delivery.
+
 ## Primary references
 
 - https://developer.apple.com/documentation/speech/speechanalyzer

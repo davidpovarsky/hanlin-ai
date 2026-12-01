@@ -15,92 +15,97 @@ public struct HanlinAppleSpeechService: Sendable {
         try Task.checkCancellation()
         try request.validate(externalAudioProvided: input != nil)
         var result = HanlinSpeechOperationResult(operation: request.operation)
-        switch request.operation {
-        case .authorizationStatus:
-            result.engine = .legacy; result.authorizationStatus = Self.authorizationStatus()
-        case .requestAuthorization:
-            guard (Bundle.main.object(forInfoDictionaryKey: "NSSpeechRecognitionUsageDescription") as? String)?.isEmpty == false else {
-                throw HanlinAppleSpeechError.missingUsageDescription
-            }
-            let status = await withCheckedContinuation { continuation in
-                SFSpeechRecognizer.requestAuthorization { continuation.resume(returning: $0) }
-            }
-            result.engine = .legacy; result.authorizationStatus = Self.authorizationStatus(status)
-        case .supportedLocales:
-            result.engine = request.effectiveEngine
-            switch request.effectiveEngine {
-            case .legacy:
-                result.supportedLocales = SFSpeechRecognizer.supportedLocales().map(\.identifier).sorted()
-            case .transcriber:
-                result.supportedLocales = await SpeechTranscriber.supportedLocales.map(\.identifier).sorted()
-                result.installedLocales = await SpeechTranscriber.installedLocales.map(\.identifier).sorted()
-                result.isAvailable = SpeechTranscriber.isAvailable
-            case .dictation:
-                result.supportedLocales = await DictationTranscriber.supportedLocales.map(\.identifier).sorted()
-                result.installedLocales = await DictationTranscriber.installedLocales.map(\.identifier).sorted()
-            case .detector: throw HanlinSpeechOperationRequest.invalid("detector_has_no_locale")
-            }
-        case .availability:
-            result.engine = request.effectiveEngine
-            result.requestedLocale = request.locale
-            if request.effectiveEngine == .legacy {
-                let locale = Locale(identifier: request.locale ?? Locale.current.identifier)
-                let recognizer = SFSpeechRecognizer(locale: locale)
-                result.effectiveLocale = recognizer?.locale.identifier
-                result.isAvailable = recognizer?.isAvailable ?? false
-                result.supportsOnDeviceRecognition = recognizer?.supportsOnDeviceRecognition ?? false
-                result.authorizationStatus = Self.authorizationStatus()
-            } else {
-                do {
-                    let selected = try await Self.module(request)
-                    result.effectiveLocale = selected.locale
-                    result.isAvailable = true
-                    result.assetStatus = Self.assetStatus(await AssetInventory.status(forModules: [selected.native]))
-                } catch HanlinAppleSpeechError.unsupportedLocale(_, _) {
-                    result.isAvailable = false
-                } catch HanlinAppleSpeechError.unavailableEngine(_) {
-                    result.isAvailable = false
+        do {
+            switch request.operation {
+            case .authorizationStatus:
+                result.engine = .legacy; result.authorizationStatus = Self.authorizationStatus()
+            case .requestAuthorization:
+                guard (Bundle.main.object(forInfoDictionaryKey: "NSSpeechRecognitionUsageDescription") as? String)?.isEmpty == false else {
+                    throw HanlinAppleSpeechError.missingUsageDescription
+                }
+                let status = await withCheckedContinuation { continuation in
+                    SFSpeechRecognizer.requestAuthorization { continuation.resume(returning: $0) }
+                }
+                result.engine = .legacy; result.authorizationStatus = Self.authorizationStatus(status)
+            case .supportedLocales:
+                result.engine = request.effectiveEngine
+                switch request.effectiveEngine {
+                case .legacy:
+                    result.supportedLocales = SFSpeechRecognizer.supportedLocales().map(\.identifier).sorted()
+                case .transcriber:
+                    result.supportedLocales = await SpeechTranscriber.supportedLocales.map(\.identifier).sorted()
+                    result.installedLocales = await SpeechTranscriber.installedLocales.map(\.identifier).sorted()
+                    result.isAvailable = SpeechTranscriber.isAvailable
+                case .dictation:
+                    result.supportedLocales = await DictationTranscriber.supportedLocales.map(\.identifier).sorted()
+                    result.installedLocales = await DictationTranscriber.installedLocales.map(\.identifier).sorted()
+                case .detector: throw HanlinSpeechOperationRequest.invalid("detector_has_no_locale")
+                }
+            case .availability:
+                result.engine = request.effectiveEngine
+                result.requestedLocale = request.locale
+                if request.effectiveEngine == .legacy {
+                    let locale = Locale(identifier: request.locale ?? Locale.current.identifier)
+                    let recognizer = SFSpeechRecognizer(locale: locale)
+                    result.effectiveLocale = recognizer?.locale.identifier
+                    result.isAvailable = recognizer?.isAvailable ?? false
+                    result.supportsOnDeviceRecognition = recognizer?.supportsOnDeviceRecognition ?? false
+                    result.authorizationStatus = Self.authorizationStatus()
+                } else {
+                    do {
+                        let selected = try await Self.module(request)
+                        result.effectiveLocale = selected.locale
+                        result.isAvailable = true
+                        result.assetStatus = Self.assetStatus(await AssetInventory.status(forModules: [selected.native]))
+                    } catch HanlinAppleSpeechError.unsupportedLocale(_, _) {
+                        result.isAvailable = false
+                    } catch HanlinAppleSpeechError.unavailableEngine(_) {
+                        result.isAvailable = false
+                    }
+                }
+            case .reservedLocales:
+                result.reservedLocales = await AssetInventory.reservedLocales.map(\.identifier).sorted()
+                result.nativeMaximumReservedLocales = AssetInventory.maximumReservedLocales
+            case .reserveLocale, .releaseLocale:
+                let locale = Locale(identifier: request.locale!)
+                result.requestedLocale = request.locale; result.effectiveLocale = locale.identifier
+                if request.operation == .reserveLocale { result.changed = try await AssetInventory.reserve(locale: locale) }
+                else { result.changed = await AssetInventory.release(reservedLocale: locale) }
+                result.reservedLocales = await AssetInventory.reservedLocales.map(\.identifier).sorted()
+                result.nativeMaximumReservedLocales = AssetInventory.maximumReservedLocales
+            case .assetStatus, .installAssets:
+                let selected = try await Self.module(request)
+                result.engine = request.effectiveEngine; result.requestedLocale = request.locale
+                result.effectiveLocale = selected.locale
+                if request.operation == .installAssets {
+                    result.changed = try await Self.installAssets(for: selected.native, progress: progress)
+                    result.warnings.append("Apple consolidates asset downloads and may retry an interrupted download later. Query asset_status for the current installation state.")
+                }
+                result.assetStatus = Self.assetStatus(await AssetInventory.status(forModules: [selected.native]))
+                result.reservedLocales = await AssetInventory.reservedLocales.map(\.identifier).sorted()
+                result.nativeMaximumReservedLocales = AssetInventory.maximumReservedLocales
+            case .endModelRetention:
+                await SpeechModels.endRetention()
+                result.warnings.append("The native request to end model retention completed. Actual memory reclamation remains managed by Apple.")
+            case .transcribeFile, .detectActivity:
+                if request.effectiveEngine == .legacy {
+                    guard SFSpeechRecognizer.authorizationStatus() == .authorized else {
+                        throw HanlinAppleSpeechError.authorizationRequired(Self.authorizationStatus())
+                    }
+                }
+                await progress?(.init(stage: "preparingAudio"))
+                let resource = try Self.audioSnapshot(request, input: input)
+                defer { resource.cleanup() }
+                guard case .fileURL(let url) = resource.input else { throw HanlinAppleSpeechError.audioPreparationFailed }
+                if request.effectiveEngine == .legacy {
+                    result = try await Self.transcribeLegacy(request, audioURL: url, progress: progress)
+                } else {
+                    result = try await Self.analyze(request, audioURL: url, progress: progress)
                 }
             }
-        case .reservedLocales:
-            result.reservedLocales = await AssetInventory.reservedLocales.map(\.identifier).sorted()
-            result.nativeMaximumReservedLocales = AssetInventory.maximumReservedLocales
-        case .reserveLocale, .releaseLocale:
-            let locale = Locale(identifier: request.locale!)
-            result.requestedLocale = request.locale; result.effectiveLocale = locale.identifier
-            if request.operation == .reserveLocale { result.changed = try await AssetInventory.reserve(locale: locale) }
-            else { result.changed = await AssetInventory.release(reservedLocale: locale) }
-            result.reservedLocales = await AssetInventory.reservedLocales.map(\.identifier).sorted()
-            result.nativeMaximumReservedLocales = AssetInventory.maximumReservedLocales
-        case .assetStatus, .installAssets:
-            let selected = try await Self.module(request)
-            result.engine = request.effectiveEngine; result.requestedLocale = request.locale
-            result.effectiveLocale = selected.locale
-            if request.operation == .installAssets {
-                result.changed = try await Self.installAssets(for: selected.native, progress: progress)
-                result.warnings.append("Apple consolidates asset downloads and may retry an interrupted download later. Query asset_status for the current installation state.")
-            }
-            result.assetStatus = Self.assetStatus(await AssetInventory.status(forModules: [selected.native]))
-            result.reservedLocales = await AssetInventory.reservedLocales.map(\.identifier).sorted()
-            result.nativeMaximumReservedLocales = AssetInventory.maximumReservedLocales
-        case .endModelRetention:
-            await SpeechModels.endRetention()
-            result.warnings.append("The native request to end model retention completed. Actual memory reclamation remains managed by Apple.")
-        case .transcribeFile, .detectActivity:
-            if request.effectiveEngine == .legacy {
-                guard SFSpeechRecognizer.authorizationStatus() == .authorized else {
-                    throw HanlinAppleSpeechError.authorizationRequired(Self.authorizationStatus())
-                }
-            }
-            await progress?(.init(stage: "preparingAudio"))
-            let resource = try Self.audioSnapshot(request, input: input)
-            defer { resource.cleanup() }
-            guard case .fileURL(let url) = resource.input else { throw HanlinAppleSpeechError.audioPreparationFailed }
-            if request.effectiveEngine == .legacy {
-                result = try await Self.transcribeLegacy(request, audioURL: url, progress: progress)
-            } else {
-                result = try await Self.analyze(request, audioURL: url, progress: progress)
-            }
+        } catch {
+            try Task.checkCancellation()
+            throw error
         }
         try Task.checkCancellation()
         return result
