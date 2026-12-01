@@ -292,3 +292,113 @@ The forwarding API follows Apple's documented native types and initializers:
 [Section headers](https://developer.apple.com/documentation/SwiftUI/Section/init(content:header:)),
 [TextField labels](https://developer.apple.com/documentation/swiftui/textfield/init(text:prompt:label:)),
 and [ContentUnavailableView](https://developer.apple.com/documentation/swiftui/contentunavailableview/init(_:systemimage:description:)-4490a).
+
+
+## Durable rich task and reminder content
+
+`HanlinRichDocument` in `HanlinPresentationKit` persists ordinary mixed Markdown
+and original OpenUI source, a human-readable `plainText` fallback, and the existing
+`MessagePresentationSnapshot`. The format has one immutable host/container/item
+identity and schema version 1. It does not add another parser, component library,
+backend, task store, or task/reminder authority.
+
+```swift
+let document = try OpenUICatalogs.richDocument(
+    appID: "my-app", containerID: workspaceID, documentID: taskID,
+    source: existingDescription, plainText: existingDescription)
+
+HanlinRichDocumentView(document: document, onChange: saveThroughExistingTaskStore) { action in
+    // Check action.identity against this live item and allowlist the action ID.
+    // Route accepted actions through the existing task/reminder mutation path.
+    try await performOriginalHostAction(action)
+}
+
+// In the host's existing draft/save/undo flow:
+HanlinRichDocumentEditor(document: $draft, actions: [
+    .init(id: "complete", title: "Complete task")
+], perform: performOriginalHostAction)
+```
+
+The editor offers text, checklists, cards, editable tables, charts, forms, links,
+and host-approved action buttons. Table/chart rows and form/checklist fields are
+normal labeled controls; users do not write OpenUI or JSON. Original bound values
+remain editable inline and survive reopening. Text sections retain their position
+between rich blocks; content can be reordered and removed. Whole-document draft
+undo and the final transaction remain in the host's existing editor/store.
+
+The actual content is drawn by `HanlinMarkdownView` and `OpenUIBlock`. The original
+OpenUI interpreter, React components and local assets are used unchanged. Native
+controls use the same upstream evaluated tree. EditableTable selects the original
+React renderer because it has no native component mapping. OpenUIBlock now has
+UIKit and AppKit adapters to that same runtime, and passes the host's locale and
+layout direction to the bundled web content. On macOS, prose uses Foundation's
+Markdown attributed-string presentation because the original streaming Markdown
+implementation is UIKit-specific.
+
+Select `HanlinPresentationKit`, `HanlinRichUI` and `HanlinChatUI` through the
+original SDK installer, retaining the host's existing selected products. Do not
+copy these renderer sources into a consumer or replace its dependency resolver.
+
+Use `encodedJSON()` and `decodeJSON(_:expectedIdentity:)` at persistence/transport
+boundaries. Source and plain text are each bounded to 64 KiB, state to 64 KiB,
+the complete JSON document to 128 KiB, and the mixed document to 128 parts. Hosts
+may impose smaller combined envelope limits. Failed validation never truncates or
+rewrites source. Keep unsupported/future JSON untouched, display the existing
+plain description, and let a newer compatible application reopen it. Use
+`reidentified(to:)` when copying an item; a new item gets a new scoped identity
+and independent persisted state. Cross-host rebinding is rejected.
+
+`HanlinRichDocumentAction` uses the original `@ToAssistant` event with an explicit
+`hanlinDocumentAction` context field. `PresentationAction.richDocumentActionID`
+extracts that field and `richDocumentURL` extracts original link events. Saved
+button labels, state and capabilities never authorize an effect. Hosts validate
+the current item identity, resolve live state and their own permitted actions,
+and reject unhandled tool/query events. Rendering a block is not a task action.
+
+Cloud/MCP consumers use the original portable helper `Scripts/SDK/rich_document.mjs`
+and its pinned `Fixtures/RichDocument/catalog-template.json` from the same SDK
+revision. `createRichDocument` receives trusted host/item identities plus source
+and plain text, with optional validated same-item previous state; `decodeRichDocument`,
+`encodeRichDocument` and `reidentifyRichDocument` apply matching bounds and scope.
+The helper uses the original immutable catalog, never executes the DSL, and does
+not accept model-provided identities, profiles or permission grants. Consumer
+copies must be pinned and mechanically verified against this original source.
+
+The exact-source Foundation and original-runtime proof is recorded in
+`docs/agent-sdk/evidence/rich-documents-20261129`. Native consumer compilation,
+real UI acceptance and release evidence remain separate gates.
+
+
+### Human fallbacks after interactive edits
+
+`try document.updatingSnapshot(snapshot)` returns a complete normalized document.
+It keeps original source and typed field state intact, updates `plainText` with
+current human values, and preserves the original human summary as a prefix. An
+optional `plainTextBaseBytes` UTF-8 boundary identifies that prefix, so repeated
+edits and JSON reopening replace the generated suffix rather than accumulating
+old values. Technical field keys, component type tags and row IDs are omitted.
+The generated suffix is bounded by both the plain-text and complete-document byte
+limits; an ellipsis may shorten that summary while the full source/state remain
+unchanged. The decoder validates that the optional boundary ends on valid UTF-8.
+Older version-1 documents do not need this optional field.
+
+`HanlinRichDocumentView` performs this normalization for original field callbacks.
+The manual editor also normalizes insertion and prose edits. A host replacing
+source/summary through AI or MCP should normalize before deriving its existing
+plain description, search text, or opted-in notification content:
+
+```swift
+draft.source = newSource
+draft.plainText = newHumanSummary // Explicitly starts a new summary prefix.
+if resetState { draft.snapshot.values = [:] } // Only when explicitly requested.
+let normalized = try draft.updatingSnapshot(draft.snapshot)
+let richJSON = try normalized.encodedJSON()
+let fallback = normalized.plainText
+```
+
+`encodedJSON()` remains a validating codec; it does not silently mutate a host's
+draft. In the portable original SDK, `createRichDocument` normalizes retained
+state automatically and `projectRichDocumentState(document, values?)` handles
+explicit state updates. A requested reset passes no previous document to the
+factory, or reprojects after clearing its state. Normalizing a saved snapshot
+never invokes an action, query or tool.
