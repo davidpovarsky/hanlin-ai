@@ -41,6 +41,11 @@ extension HanlinAppleCapabilityCatalog {
                                            "accuracy": value.accuracyAuthorization,
                                            "servicesEnabled": String(value.locationServicesEnabled)]
             }
+            #if !targetEnvironment(macCatalyst) && canImport(AlarmKit)
+            if families.contains("alarms") {
+                permissions["alarms"] = ["alarms": HanlinAppleAlarmService.authorizationStatus]
+            }
+            #endif
             if families.contains("notifications") {
                 try Task.checkCancellation()
                 let value = await HanlinAppleNotificationService().authorizationStatus()
@@ -87,6 +92,16 @@ extension HanlinAppleCapabilityCatalog {
                 #if os(iOS)
                 entry.runtimeAvailability = "unknown"
                 notes.append("WeatherKit entitlement, provider authorization and regional availability require the real requested query; discovery does not query the weather provider.")
+                #else
+                entry.runtimeAvailability = "unsupported"
+                #endif
+            case "alarms":
+                #if os(iOS) && !targetEnvironment(macCatalyst) && canImport(AlarmKit)
+                if let state = authorization["alarms"] {
+                    entry.runtimeAvailability = ["alarms.authorization_status", "alarms.request_authorization"].contains(entry.operationID) ? "available" : permissionAvailability(state)
+                } else { entry.runtimeAvailability = "unknown" }
+                requirements["AlarmKitCountdownWidget"] = "hostIntegrationRequired"
+                notes.append("Countdown and snooze require the host's matching AlarmAttributes<HanlinAppleAlarmMetadata> Widget Extension configuration; this nonprompt probe does not verify rendered widgets.")
                 #else
                 entry.runtimeAvailability = "unsupported"
                 #endif
@@ -140,7 +155,7 @@ extension HanlinAppleCapabilityCatalog {
             default:
                 entry.runtimeAvailability = "unknown"
             }
-            if !appBundle && ["contacts", "calendar", "notifications", "location"].contains(entry.family) {
+            if !appBundle && ["contacts", "calendar", "notifications", "location", "alarms"].contains(entry.family) {
                 notes.append("Permission probes requiring a host application were skipped outside an app/extension bundle.")
             }
             if entry.mayRequestSystemPermission,

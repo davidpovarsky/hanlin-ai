@@ -239,6 +239,7 @@ let package = Package(
             name: "HanlinScriptWidgetOriginal",
             dependencies: [
                 "HanlinExtensionContracts",
+                "HanlinScriptDeviceServices",
                 .product(name: "ZIPFoundation", package: "ZIPFoundation")
             ],
             exclude: ["Original/LICENSE.txt", "Original/NOTICE.txt"],
