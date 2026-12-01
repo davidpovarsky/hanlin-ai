@@ -12,11 +12,26 @@ struct NativeUIRetainedFileAccess: Sendable {
         let callID: String?
     }
 
-    private let context: @MainActor @Sendable (ResultSelection?) throws -> HanlinHostCallContext
+    private enum Authority: Sendable {
+        case original(@MainActor @Sendable (ResultSelection?) throws -> HanlinHostCallContext)
+        case workspace(HanlinAgentWorkspaceAccess, artifactReference: String?)
+    }
+    private let authority: Authority
     private var selection: ResultSelection?
 
     private init(context: @escaping @MainActor @Sendable (ResultSelection?) throws -> HanlinHostCallContext) {
-        self.context = context
+        authority = .original(context)
+    }
+
+    private init(workspace: HanlinAgentWorkspaceAccess, artifactReference: String?) {
+        authority = .workspace(workspace, artifactReference: artifactReference)
+    }
+
+    /// Reuses the original preview/share renderer with an SDK-issued capability.
+    /// The index reference narrows a selected active artifact; it never grants ownership.
+    @MainActor
+    static func workspace(_ handle: HanlinAgentWorkspaceAccess, artifactReference: String? = nil) -> Self {
+        .init(workspace: handle, artifactReference: artifactReference)
     }
 
     func selecting(resultID: UUID, callID: String?) -> Self {
@@ -27,13 +42,30 @@ struct NativeUIRetainedFileAccess: Sendable {
 
     @MainActor
     func resolve(_ reference: NativeUIFileReference) async throws -> URL {
-        let original = try context(selection)
-        let url = try await NativeUIRetainedFileResolver.resolve(reference, context: original)
-        try Task.checkCancellation()
-        let current = try context(selection)
-        guard let expected = original.agentWorkspace, let actual = current.agentWorkspace,
-              expected == actual else { throw HanlinHostError.staleContext }
-        return url
+        switch authority {
+        case .original(let context):
+            let original = try context(selection)
+            let url = try await NativeUIRetainedFileResolver.resolve(reference, context: original)
+            try Task.checkCancellation()
+            let current = try context(selection)
+            guard let expected = original.agentWorkspace, let actual = current.agentWorkspace,
+                  expected == actual else { throw HanlinHostError.staleContext }
+            return url
+        case .workspace(let handle, let artifactReference):
+            try Self.requireActiveArtifact(handle, reference: artifactReference, file: reference)
+            let url = try await handle.resolvePreview(reference)
+            try Task.checkCancellation()
+            try Self.requireActiveArtifact(handle, reference: artifactReference, file: reference)
+            return url
+        }
+    }
+
+    @MainActor
+    private static func requireActiveArtifact(_ handle: HanlinAgentWorkspaceAccess, reference: String?,
+                                              file: NativeUIFileReference) throws {
+        guard let reference else { return } // A completed export may have no index receipt.
+        guard let artifact = try handle.artifact(reference: reference), artifact.removedAt == nil,
+              artifact.source.file == file else { throw HanlinHostError.staleContext }
     }
 
     @MainActor

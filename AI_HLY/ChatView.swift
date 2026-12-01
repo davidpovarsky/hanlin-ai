@@ -118,6 +118,7 @@ struct ChatView: View {
     @State private var richPresentation = HanlinAppRichPresentation()
     @State private var showsResearchSources = false
     @State private var workflowPanelProfileID: UUID?
+    @State private var showsAgentWorkspace = false
     @Environment(\.openURL) private var openRichURL
 
     #if HANLIN_A2UI_POC
@@ -543,6 +544,11 @@ struct ChatView: View {
         .environment(\.hanlinAgentDelegationControls, liveDelegationControls)
         .toolbar {
             ToolbarItem(placement: .secondaryAction) {
+                Button { showsAgentWorkspace = true } label: {
+                    Label(HanlinWorkspaceText.value("workspace.title"), systemImage: "folder")
+                }
+            }
+            ToolbarItem(placement: .secondaryAction) {
                 if let profileID = workflowProfileID {
                     Button { workflowPanelProfileID = profileID } label: {
                         Label(HanlinWorkflowRunText.value("workflow.run.title"), systemImage: "point.3.connected.trianglepath.dotted")
@@ -558,6 +564,18 @@ struct ChatView: View {
                     if resolvedChatShell.usesSourcesSidebar { Button(hanlin: "Sources") { showsResearchSources.toggle() } }
                 } label: { Label(hanlin: "Conversation presentation", systemImage: "rectangle.3.group") }
                 .disabled(isResponding)
+            }
+        }
+        .sheet(isPresented: $showsAgentWorkspace) {
+            NavigationStack {
+                HanlinAgentWorkspaceBrowserView(conversation: chatRecord, conversationID: effectiveChatSessionID,
+                    owner: agentSessionOwner, modelContext: context,
+                    temporary: TemporaryRecord || sessionBridge?.isTemporaryChat(effectiveChatSessionID) == true)
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button(HanlinWorkspaceText.value("workspace.close")) { showsAgentWorkspace = false }
+                        }
+                    }
             }
         }
         .sheet(isPresented: Binding(get: { workflowPanelProfileID != nil }, set: {

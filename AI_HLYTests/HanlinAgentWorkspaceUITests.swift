@@ -1,0 +1,138 @@
+import Foundation
+import CryptoKit
+import Testing
+import HanlinHostContracts
+import HanlinPlatformContracts
+@testable import AI_Hanlin
+
+@MainActor
+private final class WorkspaceUIAuthorityFixture {
+    let context: HanlinHostCallContext
+    var active = true
+    init(_ context: HanlinHostCallContext) { self.context = context }
+    func resolve() throws -> HanlinHostCallContext {
+        guard active else { throw HanlinHostError.staleContext }
+        return context
+    }
+}
+
+/// Real original-store unit fixtures, not OS/UI screenshot or provider execution evidence.
+@MainActor
+@Suite("Workspace UI preserves version identity and original handle authority")
+struct HanlinAgentWorkspaceUITests {
+    private func fixture() throws -> (HanlinHostCallContext, ToolResultStore, WorkspaceUIAuthorityFixture, HanlinWorkspaceArtifactCenter) {
+        let session = HanlinHostSession(conversationID: UUID(), context: .init(
+            namespace: try .init(app: "workspace-ui-tests", account: UUID().uuidString,
+                workspace: "test", space: UUID().uuidString), sceneID: UUID(), generation: UUID()))
+        let context = HanlinHostCallContext.forAgent(session: session, profileID: nil, temporary: true)
+        let store = ToolResultStore(workspace: try #require(context.agentWorkspace))
+        let authority = WorkspaceUIAuthorityFixture(context)
+        let handle = try HanlinAgentWorkspaceAccess(context: context, store: store) { try authority.resolve() }
+        return (context, store, authority, HanlinWorkspaceArtifactCenter(handle: handle))
+    }
+
+    private func descriptor(owner: HanlinAgentWorkspaceIdentity, id: UUID = UUID(), version: UInt64 = 1,
+                            reference: String = "ref_" + String(repeating: "a", count: 32),
+                            title: String = "Report", removedAt: Date? = nil,
+                            file: NativeUIFileReference? = nil) -> HanlinAgentArtifactDescriptor {
+        .init(id: id, version: version, referenceID: reference, owner: owner, title: title,
+            mimeType: file?.mimeType ?? "text/plain", byteCount: file?.byteCount ?? 0,
+            sha256: file?.sha256 ?? String(repeating: "0", count: 64),
+            source: file.map { .hostFile($0) } ?? .toolResult(reference), removedAt: removedAt)
+    }
+
+    @Test func versionsKeepDistinctReferencesAndRemovedAllocationOrder() throws {
+        let (context, store, _, _) = try fixture()
+        defer { try? FileManager.default.removeItem(at: store.directory) }
+        let owner = try #require(context.agentWorkspace), id = UUID()
+        let first = descriptor(owner: owner, id: id)
+        let second = descriptor(owner: owner, id: id, version: 2,
+            reference: "ref_" + String(repeating: "b", count: 32), removedAt: .now)
+        let groups = HanlinWorkspaceArtifactPresentation.groups([first, second])
+        #expect(groups.count == 1 && groups[0].latestAllocatedVersion == 2)
+        #expect(groups[0].versions.map(\.referenceID) == [second.referenceID, first.referenceID])
+        #expect(groups[0].versions.filter { $0.removedAt == nil }.map(\.version) == [1])
+    }
+
+    @Test func previewHintDoesNotExposeTombstonesOrUnmanagedPaths() throws {
+        let (context, store, _, _) = try fixture()
+        defer { try? FileManager.default.removeItem(at: store.directory) }
+        let owner = try #require(context.agentWorkspace)
+        let file = NativeUIFileReference(virtualPath: "AgentArtifacts/" + UUID().uuidString + "/report.txt",
+            fileName: "report.txt", mimeType: "text/plain", byteCount: 0,
+            sha256: String(repeating: "0", count: 64), agentWorkspace: owner)
+        #expect(HanlinWorkspaceArtifactPresentation.previewFile(descriptor(owner: owner, file: file)) == file)
+        #expect(HanlinWorkspaceArtifactPresentation.previewFile(descriptor(owner: owner, removedAt: .now, file: file)) == nil)
+        var unmanaged = file; unmanaged.virtualPath = "Other/report.txt"
+        #expect(HanlinWorkspaceArtifactPresentation.previewFile(descriptor(owner: owner, file: unmanaged)) == nil)
+        #expect(HanlinWorkspaceArtifactPresentation.previewFile(descriptor(owner: owner)) == nil)
+    }
+
+    @Test func suggestedExportNamesNeverSelectAnotherPath() throws {
+        let (context, store, _, _) = try fixture()
+        defer { try? FileManager.default.removeItem(at: store.directory) }
+        let owner = try #require(context.agentWorkspace)
+        for value in ["../outside", "/absolute", "dir\\file", "\0", ".", "..", ""] {
+            #expect(!HanlinWorkspaceArtifactPresentation.validFileName(value))
+            let suggested = HanlinWorkspaceArtifactPresentation.suggestedFileName(descriptor(owner: owner, title: value))
+            #expect(HanlinWorkspaceArtifactPresentation.validFileName(suggested))
+        }
+        #expect(HanlinWorkspaceArtifactPresentation.suggestedFileName(descriptor(owner: owner, title: "שלום.txt")) == "שלום.txt")
+    }
+
+    @Test func originalWriterEnforcesReviewedMetadataAndVersionCASAfterRemoval() async throws {
+        let (_, store, _, center) = try fixture()
+        defer { try? FileManager.default.removeItem(at: store.directory) }
+        try await center.create(Data("first".utf8), title: "Original", mimeType: "text/plain",
+            versionOf: nil, expectedLatestVersion: nil, retention: .durable)
+        let first = try #require(center.lastCreated)
+        try await center.create(Data("second".utf8), title: "Original", mimeType: "text/plain",
+            versionOf: first, expectedLatestVersion: 1, retention: .durable)
+        let second = try #require(center.lastCreated)
+        try center.update(first, title: "Renamed", retention: .durable)
+        #expect(throws: HanlinHostError.storeConflict) {
+            try center.update(first, title: "Stale edit", retention: .durable)
+        }
+        try center.forget(second)
+        #expect(center.artifact(second.referenceID)?.removedAt != nil)
+        #expect(center.latestVersion(first.id) == 2)
+        try await center.create(Data("third".utf8), title: "Original", mimeType: "text/plain",
+            versionOf: first, expectedLatestVersion: 2, retention: .durable)
+        #expect(center.lastCreated?.version == 3 && center.artifacts.count == 3)
+        #expect(store.fullPayload(for: first.referenceID) == "first")
+    }
+
+    @Test func originalPreviewBridgeRejectsForeignMetadataAndRevokedHandle() async throws {
+        let (context, store, authority, center) = try fixture()
+        defer { try? FileManager.default.removeItem(at: store.directory) }
+        let (other, otherStore, _, _) = try fixture()
+        defer { try? FileManager.default.removeItem(at: otherStore.directory) }
+        let access = NativeUIRetainedFileAccess.workspace(center.handle)
+        var file = NativeUIFileReference(virtualPath: "AgentArtifacts/" + UUID().uuidString + "/fixture.txt",
+            fileName: "fixture.txt", mimeType: "text/plain", byteCount: 0,
+            sha256: String(repeating: "0", count: 64), agentWorkspace: other.agentWorkspace)
+        do { _ = try await access.resolve(file); Issue.record("Foreign file metadata granted UI access") }
+        catch NativeUIRetainedFileResolver.Failure.untrustedReference { }
+        file.agentWorkspace = context.agentWorkspace
+        authority.active = false
+        do { _ = try await access.resolve(file); Issue.record("A revoked original handle granted preview access") }
+        catch HanlinHostError.staleContext { }
+    }
+
+    @Test func byteReaderReportsActualRangeAndRejectsRemovedVersion() async throws {
+        let (_, store, _, center) = try fixture()
+        defer { try? FileManager.default.removeItem(at: store.directory) }
+        let bytes = Data("שלום".utf8)
+        try await center.create(bytes, title: "Hebrew", mimeType: "text/plain",
+            versionOf: nil, expectedLatestVersion: nil, retention: .durable)
+        let artifact = try #require(center.lastCreated)
+        let partial = try await center.read(artifact, offset: 0, limit: 1)
+        #expect(partial.data == bytes.prefix(1) && partial.totalBytes == bytes.count && partial.hasMore)
+        #expect(String(data: partial.data, encoding: .utf8) == nil)
+        let whole = try await center.read(artifact, offset: 0, limit: Int.max)
+        #expect(String(data: whole.data, encoding: .utf8) == "שלום" && !whole.hasMore)
+        try center.forget(artifact)
+        do { _ = try await center.read(artifact, offset: 0, limit: 1); Issue.record("Removed version was read by UI") }
+        catch HanlinHostError.staleContext { }
+    }
+}

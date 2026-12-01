@@ -81,6 +81,11 @@ struct HanlinAgentConfigurationView: View {
                     } label: {
                         Label(HanlinWorkflowRunText.value("workflow.run.title"), systemImage: "clock.arrow.circlepath")
                     }
+                    NavigationLink {
+                        HanlinAgentWorkspaceBrowserView(profileID: existingModel.id)
+                    } label: {
+                        Label(HanlinWorkspaceText.value("workspace.title"), systemImage: "folder")
+                    }
                 } footer: { Text(HanlinWorkflowRunText.value("workflow.run.savedFooter")) }
             }
             Section {
