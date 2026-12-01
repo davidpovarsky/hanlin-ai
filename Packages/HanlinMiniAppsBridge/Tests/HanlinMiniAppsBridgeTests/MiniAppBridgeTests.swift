@@ -104,6 +104,48 @@ private func invocation(id: UUID = UUID(), text: String = "שלום 🙂") -> Mi
     #expect(try cold.preferences().orderedItems(catalog).map(\.id) == ["c", "a", "d", "b"])
 }
 
+@Test func filteredFavoriteReorderPreservesOtherSlotsAndConcurrentChanges() throws {
+    let (root, picker) = try fixture()
+    defer { try? FileManager.default.removeItem(at: root) }
+    try picker.updatePreferences {
+        $0.favorites = ["absent", "alpha", "incompatible", "beta", "gamma"]
+    }
+
+    // The picker dragged gamma ahead of alpha and beta in the filtered list.
+    let reordered = ["gamma", "alpha", "beta"]
+    let peer = try MiniAppBridgeStore(containerURL: root)
+    try peer.updatePreferences {
+        $0.setFavorite("alpha", false)
+        $0.setFavorite("new", true)
+    }
+    try picker.updatePreferences { $0.reorderFavorites(reordered) }
+    #expect(try peer.preferences().favorites == ["absent", "incompatible", "gamma", "beta", "new"])
+}
+
+@Test func cancelledEditSurvivesColdReturnWithoutChangingTheDocument() throws {
+    let (root, sender) = try fixture()
+    defer { try? FileManager.default.removeItem(at: root) }
+    let original = invocation()
+    let launch = try sender.enqueue(original)
+    let producer = try MiniAppBridgeStore(containerURL: root)
+    let requestID = try #require(MiniAppBridgeStore.requestID(from: launch))
+    let request = try #require(producer.request(id: requestID))
+    let cancelled = MiniAppResult(requestID: requestID, status: .cancelled, operation: .replaceDocument)
+    try producer.complete(cancelled)
+
+    let callback = try #require(request.callbackURL(for: cancelled))
+    #expect(callback.host == original.callbacks.cancel?.host)
+    #expect(MiniAppBridgeStore.requestID(from: callback) == requestID)
+    let reopened = try MiniAppBridgeStore(containerURL: root)
+    let pending = try reopened.pendingResults(sourceAppID: original.source.appID)
+    #expect(pending == [cancelled])
+    let returned = try #require(pending.first)
+    let text = try #require(original.source.documentText)
+    #expect(try MiniAppTextEditing.applying(returned, to: text, selection: original.source.selection) == text)
+    #expect(try reopened.acknowledgeResult(id: requestID, sourceAppID: original.source.appID))
+    #expect(try sender.pendingResults(sourceAppID: original.source.appID).isEmpty)
+}
+
 @Test func concurrentStoresDoNotLosePreferenceUpdates() async throws {
     let (root, store) = try fixture()
     defer { try? FileManager.default.removeItem(at: root) }
