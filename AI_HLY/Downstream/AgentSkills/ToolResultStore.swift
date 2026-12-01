@@ -326,7 +326,7 @@ public final class ToolResultStore: @unchecked Sendable {
     #if compiler(>=6.2)
     @concurrent
     #endif
-    public func registerRetainedFile(_ file: NativeUIFileReference, context: HanlinHostCallContext,
+    public func registerRetainedFile(_ file: HanlinAgentActivityCore.NativeUIFileReference, context: HanlinHostCallContext,
                                      title: String? = nil, artifactID: UUID? = nil,
                                      expectedLatestVersion: UInt64? = nil,
                                      retention: HanlinAgentArtifactDescriptor.Retention = .durable,

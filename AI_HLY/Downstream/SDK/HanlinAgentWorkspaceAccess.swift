@@ -19,7 +19,7 @@ public typealias HanlinAgentArtifactExport = HanlinAgentArtifactFileReceipt
 
 public struct HanlinAgentArtifactFileReceipt: Codable, Hashable, Sendable {
     /// Actual bytes were saved once by the original Host file service.
-    public let file: NativeUIFileReference
+    public let file: HanlinAgentActivityCore.NativeUIFileReference
     public let artifact: HanlinAgentArtifactDescriptor?
     /// A metadata-only failure is not permission to repeat the completed export.
     public let registrationError: String?
@@ -84,7 +84,7 @@ public final class HanlinAgentWorkspaceAccess: Sendable {
 
     /// UI preview uses the original retained-file resolver with this handle's issued
     /// authority. A serialized artifact never chooses or changes its Host owner.
-    public func resolvePreview(_ reference: NativeUIFileReference) async throws -> URL {
+    public func resolvePreview(_ reference: HanlinAgentActivityCore.NativeUIFileReference) async throws -> URL {
         let context = try requireContext()
         let url = try await NativeUIRetainedFileResolver.resolve(reference, context: context)
         _ = try requireContext()
@@ -101,7 +101,7 @@ public final class HanlinAgentWorkspaceAccess: Sendable {
             dependencies: dependencies, provenance: provenance, validateAuthority: validateAuthority)
     }
 
-    public func register(_ file: NativeUIFileReference, title: String? = nil, artifactID: UUID? = nil,
+    public func register(_ file: HanlinAgentActivityCore.NativeUIFileReference, title: String? = nil, artifactID: UUID? = nil,
                          expectedLatestVersion: UInt64? = nil,
                          retention: HanlinAgentArtifactDescriptor.Retention = .durable,
                          dependencies: [HanlinAgentArtifactDescriptor.VersionReference] = []) async throws -> HanlinAgentArtifactDescriptor {

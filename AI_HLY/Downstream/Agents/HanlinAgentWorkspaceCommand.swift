@@ -14,7 +14,7 @@ public struct HanlinAgentWorkspaceCommand: Codable, Sendable {
     public var mimeType: String? = nil
     public var text: String? = nil
     public var dataBase64: String? = nil
-    public var file: NativeUIFileReference? = nil
+    public var file: HanlinAgentActivityCore.NativeUIFileReference? = nil
     public var fileName: String? = nil
     public var retention: HanlinAgentArtifactDescriptor.Retention? = nil
     public var dependencies: [HanlinAgentArtifactDescriptor.VersionReference]? = nil
