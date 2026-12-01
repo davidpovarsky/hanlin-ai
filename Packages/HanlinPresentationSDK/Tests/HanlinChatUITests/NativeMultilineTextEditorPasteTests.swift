@@ -71,7 +71,9 @@ struct NativeMultilineTextEditorPasteTests {
 
     @Test("Registered image handlers still receive the image once without editing the draft")
     func registeredImageHandlerRemainsAuthoritative() async throws {
-        let image = UIGraphicsImageRenderer(size: CGSize(width: 3, height: 2)).image { context in
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        let image = UIGraphicsImageRenderer(size: CGSize(width: 3, height: 2), format: format).image { context in
             UIColor.systemBlue.setFill()
             context.fill(CGRect(x: 0, y: 0, width: 3, height: 2))
         }
