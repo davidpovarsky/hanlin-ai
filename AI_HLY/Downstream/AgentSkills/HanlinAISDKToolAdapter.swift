@@ -12,6 +12,26 @@ import HanlinHostContracts
 /// diagnostics, and presentation decisions.
 @MainActor
 final class HanlinAISDKToolAdapter {
+    /// Set only by the original Host integration around its real invocation.
+    /// Carry the full correlation so an inherited parent TaskLocal cannot label
+    /// a child/standalone callback which has no matching Host receipt.
+    @TaskLocal static var originalHostInvocation: HanlinHostInvocation?
+
+    static func originalSourceResultID(callID: String, session: HanlinHostSession?,
+                                       identity: HanlinHostCallIdentity?) -> UUID? {
+        guard let original = originalHostInvocation, original.providerCallID == callID,
+              original.session == session,
+              identity == HanlinHostCallIdentity(session: original.session, runID: original.runID,
+                step: original.step, providerCallID: callID, invocationID: original.request.id,
+                logicalToolID: original.request.logicalToolID) else { return nil }
+        return original.resultID
+    }
+
+    private func sourceResultID(for callID: String) -> UUID? {
+        Self.originalSourceResultID(callID: callID, session: session.hostSession,
+            identity: session.hostCallIdentities[callID])
+    }
+
     struct Callbacks {
         var onStreamData: ((StreamData) -> Void)?
         var onAgentEvent: ((AgentEvent) -> Void)?
@@ -401,7 +421,8 @@ final class HanlinAISDKToolAdapter {
                         isError: isError,
                         semanticOutcome: isError ? .invalidArguments : .succeeded,
                         duration: duration,
-                        embeddedResultPayload: nil
+                        embeddedResultPayload: nil,
+                        sourceResultID: self.sourceResultID(for: callID)
                     )
                 ))
                 self.callbacks.onStreamData?(StreamData(
@@ -482,7 +503,8 @@ final class HanlinAISDKToolAdapter {
                         isError: isError,
                         semanticOutcome: isError ? .invalidArguments : .succeeded,
                         duration: duration,
-                        embeddedResultPayload: nil
+                        embeddedResultPayload: nil,
+                        sourceResultID: self.sourceResultID(for: callID)
                     )
                 ))
                 self.callbacks.onStreamData?(StreamData(
@@ -566,7 +588,8 @@ final class HanlinAISDKToolAdapter {
                         isError: isError,
                         semanticOutcome: isError ? .invalidArguments : .succeeded,
                         duration: duration,
-                        embeddedResultPayload: nil
+                        embeddedResultPayload: nil,
+                        sourceResultID: self.sourceResultID(for: callID)
                     )
                 ))
                 self.callbacks.onStreamData?(StreamData(
@@ -645,7 +668,8 @@ final class HanlinAISDKToolAdapter {
                         isError: isError,
                         semanticOutcome: isError ? .invalidArguments : .succeeded,
                         duration: duration,
-                        embeddedResultPayload: nil
+                        embeddedResultPayload: nil,
+                        sourceResultID: self.sourceResultID(for: callID)
                     )
                 ))
                 self.callbacks.onStreamData?(StreamData(
@@ -990,7 +1014,8 @@ final class HanlinAISDKToolAdapter {
                     isError: !isSuccess,
                     semanticOutcome: result.outcome,
                     duration: executionDuration,
-                    embeddedResultPayload: embeddedPayload
+                    embeddedResultPayload: embeddedPayload,
+                    sourceResultID: self.sourceResultID(for: callID)
                 )
             ))
         } else {

@@ -320,7 +320,8 @@ struct AgentEventAccumulator {
             completedAt: Date(),
             canonicalExecutionPresentation: profile.canonicalExecutionPresentation,
             canonicalEmbeddedPresentation: profile.canonicalEmbeddedPresentation,
-            embeddedResultPayload: result.embeddedResultPayload
+            embeddedResultPayload: result.embeddedResultPayload,
+            sourceResultID: result.sourceResultID
           )
         }
       }

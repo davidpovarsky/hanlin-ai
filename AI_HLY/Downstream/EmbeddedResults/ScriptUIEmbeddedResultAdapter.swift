@@ -11,25 +11,10 @@ public enum ScriptUIEmbeddedResultAdapter {
         handler: String,
         payload: HanlinEmbeddedResultPayload?
     ) -> (any HanlinEmbeddedResultSession)? {
-        let platform = HanlinScriptingPlatform.shared
-        guard let package = platform.installedPackages.first(where: {
-            $0.record.packageID == packageID || $0.appID.rawValue == packageID.rawValue
-        }), package.enabled else {
-            return nil
-        }
-
-        // Strict declared handler match
-        guard let entrypoint = package.entrypoints.first(where: {
-            $0.id == handler && $0.runtimeProfile == .scriptingJSC
-        }) else {
-            return nil
-        }
-
-        guard let artifactRoot = platform.activeArtifactURL(for: package) else {
-            return nil
-        }
-
-        let compiledURL = artifactRoot.appending(path: entrypoint.sourcePath, directoryHint: .notDirectory)
+        guard let original = HanlinEmbeddedResultResolver.installedSelection(packageID: packageID,
+            handler: handler, payload: payload, runtime: .scriptingJSC) else { return nil }
+        let package = original.package, entrypoint = original.entrypoint
+        let artifactRoot = original.artifactRoot, compiledURL = original.entrypointURL
         guard FileManager.default.fileExists(atPath: compiledURL.path(percentEncoded: false)),
               let program = try? String(contentsOf: compiledURL, encoding: .utf8) else {
             return nil

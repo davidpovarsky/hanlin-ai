@@ -21,46 +21,28 @@ public enum ExpoEmbeddedResultAdapter {
     public static func resolve(
         packageID: HanlinPackageID,
         handler: String,
-        payload: HanlinEmbeddedResultPayload?
+        payload: HanlinEmbeddedResultPayload?,
+        agentWorkspaceAccess: HanlinAgentWorkspaceAccess? = nil
     ) -> (any HanlinEmbeddedResultSession)? {
         let platform = HanlinScriptingPlatform.shared
-        guard let package = platform.installedPackages.first(where: {
-            $0.record.packageID == packageID || $0.appID.rawValue == packageID.rawValue
-        }), package.enabled else {
-            return nil
-        }
-
-        // Tool results retain their installed generation. A package update must
-        // not silently reinterpret old output in a different renderer.
-        if let metadata = payload?.metadata,
-           metadata["installedPackageID"] != nil || metadata["generation"] != nil {
-            guard metadata["installedPackageID"] == package.record.installedPackageID.rawValue,
-                  metadata["generation"] == String(package.record.activeGeneration) else { return nil }
-        }
-
-        // Strict match: must correspond to a declared embedded-capable entrypoint
-        guard let entrypoint = package.entrypoints.first(where: {
-            $0.id == handler && $0.kind == .embeddedResult && $0.runtimeProfile == .hanlinExpo
-        }) else {
-            return nil
-        }
+        guard let original = HanlinEmbeddedResultResolver.installedSelection(packageID: packageID,
+            handler: handler, payload: payload, runtime: .hanlinExpo) else { return nil }
+        let package = original.package
 
         let sessionID = UUID().uuidString.lowercased()
         var ownedSession: HanlinExpoSession?
         var ownedActionChannel: HanlinMiniAppActionChannel?
         var ownedAdapter: ExpoHostServicesAdapter?
         do {
-            guard let artifactRoot = platform.activeArtifactURL(for: package) else {
-                return nil
-            }
-            let entrypointURL = artifactRoot.appending(path: entrypoint.sourcePath, directoryHint: .notDirectory)
+            let entrypointURL = original.entrypointURL
 
             let adapter = ExpoHostServicesAdapter(
                 appID: package.appID,
                 installedPackageID: package.record.installedPackageID,
                 grantedCapabilities: Set(package.grantedCapabilities.map(\.rawValue)),
                 sessionID: sessionID,
-                assistantServiceFactory: platform.assistantServiceFactory
+                assistantServiceFactory: platform.assistantServiceFactory,
+                agentWorkspaceAccess: agentWorkspaceAccess
             )
             ownedActionChannel = adapter.actionChannel
             ownedAdapter = adapter

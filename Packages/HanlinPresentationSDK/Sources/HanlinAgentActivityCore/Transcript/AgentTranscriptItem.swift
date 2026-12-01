@@ -21,6 +21,8 @@ public enum AgentTranscriptCompletionVisibility: String, Codable, Hashable, Send
 }
 public struct AgentTranscriptItem: Codable, Hashable, Identifiable {
   public var id: UUID
+  /// Actual canonical Host result identity, independent of this presentation item's UUID.
+  public var sourceResultID: UUID?
   public var externalID: String?
   public var sequence: Int
   public var kind: AgentTranscriptItemKind
@@ -65,9 +67,11 @@ public struct AgentTranscriptItem: Codable, Hashable, Identifiable {
     visibilityAfterCompletion: AgentTranscriptCompletionVisibility,
     canonicalExecutionPresentation: HanlinToolExecutionPresentationDescriptor? = nil,
     canonicalEmbeddedPresentation: HanlinEmbeddedPresentationDescriptor? = nil,
-    embeddedResultPayload: HanlinEmbeddedResultPayload? = nil
+    embeddedResultPayload: HanlinEmbeddedResultPayload? = nil,
+    sourceResultID: UUID? = nil
   ) {
     self.id = id
+    self.sourceResultID = sourceResultID
     self.externalID = externalID
     self.sequence = sequence
     self.kind = kind
@@ -90,7 +94,7 @@ public struct AgentTranscriptItem: Codable, Hashable, Identifiable {
   }
 
   private enum CodingKeys: String, CodingKey {
-    case id, externalID, sequence, kind, roundID, callID, toolName
+    case id, sourceResultID, externalID, sequence, kind, roundID, callID, toolName
     case resultRendererKind, resultPresentationRequest, activityStepID
     case startedAt, completedAt, status, text, nativeUIBlocks, textRole
     case visibilityAfterCompletion
@@ -101,6 +105,7 @@ public struct AgentTranscriptItem: Codable, Hashable, Identifiable {
   public init(from decoder: Decoder) throws {
     let container = try decoder.container(keyedBy: CodingKeys.self)
     id = try container.decodeIfPresent(UUID.self, forKey: .id) ?? UUID()
+    sourceResultID = try container.decodeIfPresent(UUID.self, forKey: .sourceResultID)
     externalID = try container.decodeIfPresent(String.self, forKey: .externalID)
     sequence = try container.decodeIfPresent(Int.self, forKey: .sequence) ?? 0
     kind = try container.decodeIfPresent(AgentTranscriptItemKind.self, forKey: .kind) ?? .progress

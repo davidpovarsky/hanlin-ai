@@ -20,7 +20,8 @@ public final class AnyEmbeddedResultSession: HanlinEmbeddedResultSession {
     public let engine: HanlinMiniAppEngine
     public let appID: HanlinAppID?
     private let _rootView: AnyView
-    private let onTearDown: (@MainActor () -> Void)?
+    private var onTearDown: (@MainActor () -> Void)?
+    private var isTornDown = false
 
     public var rootView: AnyView {
         _rootView
@@ -41,7 +42,11 @@ public final class AnyEmbeddedResultSession: HanlinEmbeddedResultSession {
     }
 
     public func tearDown() {
-        onTearDown?()
+        guard !isTornDown else { return }
+        isTornDown = true
+        let completion = onTearDown
+        onTearDown = nil
+        completion?()
     }
 
     deinit {

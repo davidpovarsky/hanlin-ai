@@ -7,23 +7,53 @@ import HanlinPlatformContracts
 /// A UI-owned, nonserializable capability. Result JSON contains comparison metadata
 /// only; the displayed original row and its canonical receipts supply the owner.
 struct NativeUIRetainedFileAccess: Sendable {
+    enum Identity: Hashable, Sendable {
+        case original(owner: ObjectIdentifier, context: ObjectIdentifier, conversationID: UUID,
+                      rowIDs: Set<UUID>, uiRunID: UUID?, temporary: Bool, namespace: HanlinConversationNamespace)
+        case workspace(ObjectIdentifier, artifactReference: String?)
+    }
+    let identity: Identity
+
+    struct WorkspaceReceipt: Hashable, Sendable {
+        let resultID: UUID
+        let runID: UUID
+        let sessionID: HanlinAppSessionID
+        let workspace: HanlinAgentWorkspaceIdentity
+    }
+    struct RefreshSignal: Hashable, Sendable {
+        let resultID: UUID?
+        let sessionID: UUID?
+        let boundRunIDs: Set<UUID>
+        let isCurrentRequest: Bool
+    }
+
     struct ResultSelection: Sendable {
         let resultID: UUID
         let callID: String?
+        var requiresExactResultIdentity = false
     }
 
     private enum Authority: Sendable {
-        case original(@MainActor @Sendable (ResultSelection?) throws -> HanlinHostCallContext)
+        case original(context: @MainActor @Sendable (ResultSelection?) throws -> HanlinHostCallContext,
+                      workspace: @MainActor @Sendable (ResultSelection?) throws -> HanlinAgentWorkspaceAccess,
+                      receipt: @MainActor @Sendable (ResultSelection?) throws -> WorkspaceReceipt,
+                      refresh: @MainActor @Sendable () -> RefreshSignal)
         case workspace(HanlinAgentWorkspaceAccess, artifactReference: String?)
     }
     private let authority: Authority
     private var selection: ResultSelection?
 
-    private init(context: @escaping @MainActor @Sendable (ResultSelection?) throws -> HanlinHostCallContext) {
-        authority = .original(context)
+    private init(identity: Identity,
+                 context: @escaping @MainActor @Sendable (ResultSelection?) throws -> HanlinHostCallContext,
+                 workspace: @escaping @MainActor @Sendable (ResultSelection?) throws -> HanlinAgentWorkspaceAccess,
+                 receipt: @escaping @MainActor @Sendable (ResultSelection?) throws -> WorkspaceReceipt,
+                 refresh: @escaping @MainActor @Sendable () -> RefreshSignal) {
+        self.identity = identity
+        authority = .original(context: context, workspace: workspace, receipt: receipt, refresh: refresh)
     }
 
     private init(workspace: HanlinAgentWorkspaceAccess, artifactReference: String?) {
+        identity = .workspace(ObjectIdentifier(workspace), artifactReference: artifactReference)
         authority = .workspace(workspace, artifactReference: artifactReference)
     }
 
@@ -34,16 +64,17 @@ struct NativeUIRetainedFileAccess: Sendable {
         .init(workspace: handle, artifactReference: artifactReference)
     }
 
-    func selecting(resultID: UUID, callID: String?) -> Self {
+    func selecting(resultID: UUID, callID: String?, sourceResultID: UUID? = nil) -> Self {
         var copy = self
-        copy.selection = .init(resultID: resultID, callID: callID)
+        copy.selection = .init(resultID: sourceResultID ?? resultID, callID: callID,
+            requiresExactResultIdentity: sourceResultID != nil)
         return copy
     }
 
     @MainActor
     func resolve(_ reference: NativeUIFileReference) async throws -> URL {
         switch authority {
-        case .original(let context):
+        case .original(let context, _, _, _):
             let original = try context(selection)
             let url = try await NativeUIRetainedFileResolver.resolve(reference, context: original)
             try Task.checkCancellation()
@@ -57,6 +88,33 @@ struct NativeUIRetainedFileAccess: Sendable {
             try Task.checkCancellation()
             try Self.requireActiveArtifact(handle, reference: artifactReference, file: reference)
             return url
+        }
+    }
+
+    /// Issues only from an actual canonical host receipt selected inside the
+    /// original displayed row. Neither payload.ownerID nor current agent selection
+    /// is an input. Each operation on the sealed SDK handle revalidates authority.
+    @MainActor
+    func agentWorkspaceAccess() throws -> HanlinAgentWorkspaceAccess {
+        switch authority {
+        case .original(_, let workspace, _, _): return try workspace(selection)
+        case .workspace(let handle, _): return handle
+        }
+    }
+
+    /// Only observed owner state is read by SwiftUI. Canonical receipt lookup and
+    /// SDK handle issuance stay in the mounted lifecycle task, outside body.
+    @MainActor
+    var refreshSignal: RefreshSignal? {
+        if case .original(_, _, _, let refresh) = authority { return refresh() }
+        return nil
+    }
+
+    @MainActor
+    func workspaceReceipt() throws -> WorkspaceReceipt? {
+        switch authority {
+        case .original(_, _, let receipt, _): return try receipt(selection)
+        case .workspace: return nil // Identity already names this fixed SDK handle.
         }
     }
 
@@ -76,7 +134,10 @@ struct NativeUIRetainedFileAccess: Sendable {
               let expectedNamespace = try? HanlinApplicationContextRegistry
                 .configuration(for: modelContext.container)
                 .namespace(conversationID: conversationID, temporary: temporary) else { return nil }
-        return Self { [weak owner, weak conversation] selection in
+        let snapshots: @MainActor @Sendable () throws -> (
+            root: HanlinConversationRecord, children: [HanlinConversationRecord],
+            bindings: [HanlinAppAgentRowBinding], rowIDs: Set<UUID>
+        ) = { [weak owner, weak conversation] in
             guard let owner, let conversation,
                   !rowIDs.isDisjoint(with: Set((conversation.messages ?? []).map(\.id))) else {
                 throw HanlinHostError.staleContext
@@ -92,10 +153,42 @@ struct NativeUIRetainedFileAccess: Sendable {
             let bindings = try HanlinAppAgentSessionOwner.historicalBindings(in: root)
             let children = try owner.canonicalPresentationChildSnapshots(conversation: conversation,
                 conversationID: conversationID, modelContext: modelContext, temporary: temporary)
-            return try NativeUIFilePresentationBinding.context(root: root, children: children,
-                bindings: bindings, rowIDs: liveRowIDs, uiRunID: uiRunID, selection: selection,
-                temporary: temporary)
+            return (root, children, bindings, liveRowIDs)
         }
+        let identity = Identity.original(owner: ObjectIdentifier(owner), context: ObjectIdentifier(modelContext),
+            conversationID: conversationID, rowIDs: rowIDs, uiRunID: uiRunID, temporary: temporary,
+            namespace: expectedNamespace)
+        let workspaceBinding: @MainActor @Sendable (ResultSelection?) throws -> NativeUIFilePresentationBinding.BoundRun = { selection in
+            let source = try snapshots()
+            return try NativeUIFilePresentationBinding.workspaceRun(root: source.root,
+                children: source.children, bindings: source.bindings, rowIDs: source.rowIDs,
+                uiRunID: uiRunID, selection: selection, temporary: temporary)
+        }
+        return Self(identity: identity, context: { selection in
+            let source = try snapshots()
+            return try NativeUIFilePresentationBinding.context(root: source.root, children: source.children,
+                bindings: source.bindings, rowIDs: source.rowIDs, uiRunID: uiRunID,
+                selection: selection, temporary: temporary)
+        }, workspace: { [weak owner, weak conversation] selection in
+            guard let owner, let conversation else { throw HanlinHostError.staleContext }
+            let original = try workspaceBinding(selection)
+            let handle = try owner.agentWorkspace(conversation: conversation,
+                conversationID: conversationID, modelContext: modelContext, temporary: temporary,
+                runID: original.runID)
+            guard handle.identity == original.context.agentWorkspace else { throw HanlinHostError.staleContext }
+            return handle
+        }, receipt: { selection in
+            let original = try workspaceBinding(selection)
+            guard let resultID = original.sourceResultID, let workspace = original.context.agentWorkspace else {
+                throw HanlinHostError.staleContext
+            }
+            return .init(resultID: resultID, runID: original.runID,
+                sessionID: original.context.appSessionID, workspace: workspace)
+        }, refresh: { [weak owner] in
+            .init(resultID: owner?.lastCommittedHostResultID, sessionID: owner?.session?.identity.id,
+                  boundRunIDs: Set(owner?.bindings.map(\.canonicalRunID) ?? []),
+                  isCurrentRequest: uiRunID.map { owner?.isCurrentRequest($0) == true } ?? false)
+        })
     }
 }
 
@@ -114,11 +207,42 @@ enum NativeUIFilePresentationBinding {
         var identity: RunIdentity { .init(sessionID: call.session.id, runID: call.runID) }
     }
 
+    struct BoundRun {
+        let context: HanlinHostCallContext
+        let runID: UUID
+        let sourceResultID: UUID?
+    }
+
     @MainActor
     static func context(root: HanlinConversationRecord, children: [HanlinConversationRecord],
                         bindings: [HanlinAppAgentRowBinding], rowIDs: Set<UUID>, uiRunID: UUID?,
                         selection: NativeUIRetainedFileAccess.ResultSelection?,
                         temporary: Bool) throws -> HanlinHostCallContext {
+        let values = try resolve(root: root, children: children, bindings: bindings, rowIDs: rowIDs,
+            uiRunID: uiRunID, selection: selection, temporary: temporary, requireReceipt: false)
+        return try uniqueContext(values.map(\.context))
+    }
+
+    @MainActor
+    static func workspaceRun(root: HanlinConversationRecord, children: [HanlinConversationRecord],
+                             bindings: [HanlinAppAgentRowBinding], rowIDs: Set<UUID>, uiRunID: UUID?,
+                             selection: NativeUIRetainedFileAccess.ResultSelection?, temporary: Bool) throws -> BoundRun {
+        let values = try resolve(root: root, children: children, bindings: bindings, rowIDs: rowIDs,
+            uiRunID: uiRunID, selection: selection, temporary: temporary, requireReceipt: true)
+        let context = try uniqueContext(values.map(\.context))
+        guard let first = values.first, let resultID = first.sourceResultID,
+              values.allSatisfy({ $0.runID == first.runID && $0.context.appSessionID == first.context.appSessionID
+                  && $0.sourceResultID == resultID }) else {
+            throw HanlinHostError.staleContext
+        }
+        return .init(context: context, runID: first.runID, sourceResultID: resultID)
+    }
+
+    @MainActor
+    private static func resolve(root: HanlinConversationRecord, children: [HanlinConversationRecord],
+                        bindings: [HanlinAppAgentRowBinding], rowIDs: Set<UUID>, uiRunID: UUID?,
+                        selection: NativeUIRetainedFileAccess.ResultSelection?,
+                        temporary: Bool, requireReceipt: Bool) throws -> [BoundRun] {
         try root.validate()
         let roots = bindings.filter {
             rowIDs.contains($0.reference.rowID)
@@ -162,11 +286,15 @@ enum NativeUIFilePresentationBinding {
                     && (selection.callID == nil || $0.call.providerCallID == selection.callID)
             }
             if !exact.isEmpty {
-                return try uniqueContext(exact.map {
-                    .forAgent(session: $0.call.session,
-                        profileID: $0.record.agentProfileSnapshots?[$0.call.runID]?.id, temporary: temporary)
-                })
+                return exact.map {
+                    .init(context: .forAgent(session: $0.call.session,
+                        profileID: $0.record.agentProfileSnapshots?[$0.call.runID]?.id, temporary: temporary),
+                        runID: $0.call.runID, sourceResultID: $0.resultID)
+                }
             }
+            // A new, explicitly carried canonical identity must match exactly;
+            // a mismatch never downgrades to the compatibility call-ID path.
+            guard !selection.requiresExactResultIdentity else { throw HanlinHostError.staleContext }
             // Older native UI projections assigned their own result UUID. A provider call
             // may narrow its original root row, but cannot select a child's workspace.
             if let callID = selection.callID {
@@ -177,17 +305,23 @@ enum NativeUIFilePresentationBinding {
                     roots.contains { $0.session == candidate.call.session && $0.canonicalRunID == candidate.call.runID }
                 }
                 if !matched.isEmpty {
-                    return try uniqueContext(matched.map {
-                        .forAgent(session: $0.call.session,
-                            profileID: root.agentProfileSnapshots?[$0.call.runID]?.id, temporary: temporary)
-                    })
+                    return matched.map {
+                        .init(context: .forAgent(session: $0.call.session,
+                            profileID: root.agentProfileSnapshots?[$0.call.runID]?.id, temporary: temporary),
+                            runID: $0.call.runID, sourceResultID: $0.resultID)
+                    }
                 }
             }
         }
-        return try uniqueContext(roots.map {
-            .forAgent(session: $0.session,
-                profileID: root.agentProfileSnapshots?[$0.canonicalRunID]?.id, temporary: temporary)
-        })
+        // File previews preserve their existing narrow row policy. Workspace
+        // reads and mutations need an actual selected host receipt and one run;
+        // an unknown result ID cannot borrow the root row's workspace.
+        guard !requireReceipt else { throw HanlinHostError.staleContext }
+        return roots.map {
+            .init(context: .forAgent(session: $0.session,
+                profileID: root.agentProfileSnapshots?[$0.canonicalRunID]?.id, temporary: temporary),
+                runID: $0.canonicalRunID, sourceResultID: nil)
+        }
     }
 
     private static func uniqueContext(_ contexts: [HanlinHostCallContext]) throws -> HanlinHostCallContext {

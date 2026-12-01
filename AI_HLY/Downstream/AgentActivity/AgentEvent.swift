@@ -110,6 +110,7 @@ struct AgentToolResult: @unchecked Sendable {
   var semanticOutcome: NativeToolExecutionOutcome = .succeeded
   var duration: TimeInterval
   var embeddedResultPayload: HanlinEmbeddedResultPayload? = nil
+  var sourceResultID: UUID? = nil
 }
 enum AgentAnswerDisposition: String, Codable, Hashable, Sendable {
   case provisional

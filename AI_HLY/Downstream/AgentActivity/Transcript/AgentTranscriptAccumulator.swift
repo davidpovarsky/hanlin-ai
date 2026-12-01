@@ -162,7 +162,8 @@ struct AgentTranscriptAccumulator {
     completedAt: Date = Date(),
     canonicalExecutionPresentation: HanlinToolExecutionPresentationDescriptor? = nil,
     canonicalEmbeddedPresentation: HanlinEmbeddedPresentationDescriptor? = nil,
-    embeddedResultPayload: HanlinEmbeddedResultPayload? = nil
+    embeddedResultPayload: HanlinEmbeddedResultPayload? = nil,
+    sourceResultID: UUID? = nil
   ) -> Bool {
     guard !blocks.isEmpty || rendererKind == .legacyExisting || embeddedResultPayload != nil else { return false }
     let key = Self.resultKey(callID: callID, rendererKind: rendererKind, blocks: blocks)
@@ -187,7 +188,8 @@ struct AgentTranscriptAccumulator {
       visibilityAfterCompletion: .remainInChat,
       canonicalExecutionPresentation: canonicalExecutionPresentation,
       canonicalEmbeddedPresentation: canonicalEmbeddedPresentation,
-      embeddedResultPayload: embeddedResultPayload
+      embeddedResultPayload: embeddedResultPayload,
+      sourceResultID: sourceResultID
     )
     items.append(item)
     itemIndexByExternalID[externalID] = items.count - 1

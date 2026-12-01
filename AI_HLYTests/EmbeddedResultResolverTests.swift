@@ -491,4 +491,98 @@ struct EmbeddedResultResolverTests {
 
         session.dispose()
     }
+
+
+    @MainActor
+    @Test("Capability probes never instantiate any renderer")
+    func readOnlyProbeDoesNotCallEngineFactories() {
+        let resolver = HanlinEmbeddedResultResolver()
+        var factories = 0, probes = 0
+        let factory: @MainActor (HanlinPackageID, String, HanlinEmbeddedResultPayload?) -> (any HanlinEmbeddedResultSession)? = { _, _, _ in
+            factories += 1
+            return AnyEmbeddedResultSession(engine: .expo, rootView: AnyView(Text("Fixture")))
+        }
+        resolver.customSwiftResolver = { _, _, _ in
+            factories += 1
+            return AnyEmbeddedResultSession(engine: .swift, rootView: AnyView(Text("Fixture")))
+        }
+        resolver.customScriptUIResolver = factory
+        resolver.customNativeScriptResolver = factory
+        resolver.customExpoResolver = factory
+        resolver.customCanResolve = { owner, handler, _ in
+            probes += 1
+            return owner == "fixture.embedded.probe" && handler == "expanded"
+        }
+        for _ in 0..<10 {
+            #expect(resolver.canResolve(handler: "expanded", ownerID: "fixture.embedded.probe"))
+        }
+        #expect(probes == 10)
+        #expect(factories == 0)
+        resolver.customCanResolve = nil
+        #expect(!resolver.canResolve(handler: "expanded", ownerID: "fixture.embedded.probe"))
+        #expect(factories == 0)
+    }
+
+    @MainActor
+    @Test("Mounted lifetime opens once and retires each real session once")
+    func lifecycleCreatesOnceAndReopensAfterDisappearance() {
+        let lifetime = HanlinEmbeddedResultLifetime()
+        var created = 0, retired = 0
+        let factory: @MainActor () -> (any HanlinEmbeddedResultSession)? = {
+            created += 1
+            return AnyEmbeddedResultSession(engine: .nativeScript, rootView: AnyView(Text("Fixture")),
+                onTearDown: { retired += 1 })
+        }
+        lifetime.open(resolve: factory)
+        let firstID = lifetime.session?.sessionID
+        for _ in 0..<10 { lifetime.open(resolve: factory) }
+        #expect(created == 1)
+        #expect(lifetime.isActive)
+        lifetime.close(keepingPresentation: true)
+        lifetime.close(keepingPresentation: true)
+        #expect(retired == 1)
+        #expect(!lifetime.isActive)
+        #expect(lifetime.session?.sessionID == firstID)
+        #expect(!lifetime.hasResolvedCurrentLifetime)
+        lifetime.open(resolve: factory)
+        #expect(created == 2)
+        #expect(lifetime.session?.sessionID != firstID)
+        lifetime.close()
+        #expect(retired == 2)
+        #expect(lifetime.session == nil)
+    }
+
+    @MainActor
+    @Test("Reentrant close during native initialization retires its returned session")
+    func reentrantCloseCannotInstallLateRenderer() {
+        let lifetime = HanlinEmbeddedResultLifetime()
+        var retired = 0
+        lifetime.open {
+            lifetime.close()
+            return AnyEmbeddedResultSession(engine: .expo, rootView: AnyView(Text("Late fixture")),
+                onTearDown: { retired += 1 })
+        }
+        #expect(retired == 1)
+        #expect(lifetime.session == nil)
+        #expect(!lifetime.isActive)
+        #expect(!lifetime.hasResolvedCurrentLifetime)
+    }
+
+    @MainActor
+    @Test("Unknown handler is resolved once per appearance and can recover on a new lifetime")
+    func unavailableRendererDoesNotRetryOnBodyEvaluation() {
+        let lifetime = HanlinEmbeddedResultLifetime()
+        var attempts = 0
+        let unavailable: @MainActor () -> (any HanlinEmbeddedResultSession)? = { attempts += 1; return nil }
+        lifetime.open(resolve: unavailable)
+        lifetime.open(resolve: unavailable)
+        #expect(attempts == 1)
+        #expect(lifetime.didResolve)
+        #expect(lifetime.hasResolvedCurrentLifetime)
+        #expect(!lifetime.isActive)
+        lifetime.close()
+        lifetime.open(resolve: unavailable)
+        #expect(attempts == 2)
+        lifetime.close()
+    }
 }

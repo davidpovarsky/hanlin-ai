@@ -12,7 +12,7 @@ public enum SwiftEmbeddedResultAdapter {
     ) -> (any HanlinEmbeddedResultSession)? {
         guard !HanlinScriptingPlatform.shared.isTransferringProductData else { return nil }
         BuiltinCanonicalRegistrations.ensureRegistered()
-        guard let provider = HanlinCompiledMiniAppRegistry.shared.provider(for: appID) else {
+        guard let embeddedProvider = HanlinEmbeddedResultResolver.compiledProvider(appID: appID, handler: handler) else {
             return nil
         }
 
@@ -36,8 +36,7 @@ public enum SwiftEmbeddedResultAdapter {
 
         // Strict resolution: Only render custom embedded view if declared and resolved.
         // Never embed the full foreground app UI (makeRootView) for an unhandled tool result.
-        guard let embeddedProvider = provider as? any HanlinCompiledEmbeddedResultProvider,
-              let customView = embeddedProvider.makeEmbeddedView(handler: handler, payload: safePayload, context: context) else {
+        guard let customView = embeddedProvider.makeEmbeddedView(handler: handler, payload: safePayload, context: context) else {
             return nil
         }
 

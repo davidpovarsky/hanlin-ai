@@ -278,7 +278,9 @@ final class HanlinAppHostIntegration: HanlinHostIntegration, HanlinHostAgentProf
             // is read-only. All general operations mark entry at the adapter's actual boundary.
             if entry.writeGuarantee == .readOnly { observation.enteredExecutor = true }
             return try await SkillRuntimeAuthorization.$approved.withValue(approvalScope != nil) {
-                try await definition.execute(arguments, callID)
+                try await HanlinAISDKToolAdapter.$originalHostInvocation.withValue(invocation) {
+                    try await definition.execute(arguments, callID)
+                }
             }
         }
         executions[invocation.request.id] = task

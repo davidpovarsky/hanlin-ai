@@ -20,6 +20,9 @@ final class HanlinAppAgentSessionOwner {
     private(set) var session: HanlinAgentSession?
     private(set) var bindings: [HanlinAppAgentRowBinding] = []
     private(set) var inlineToolIsRunning = false
+    /// Refresh signal only. Workspace access still requires the original stored
+    /// Host identity, exact row/run and lineage; this value never grants authority.
+    private(set) var lastCommittedHostResultID: UUID?
     @ObservationIgnored weak var presentation: (any HanlinAppAgentPresentationConsumer)? {
         didSet { if let session { presentation?.installed(session: session) } }
     }
@@ -731,6 +734,12 @@ final class HanlinAppAgentSessionOwner {
             let priorResult = originalSession.onHostResult
             originalSession.onHostResult = { [weak self] value in
                 priorResult?(value)
+                if let self, self.contextGeneration == generation,
+                   self.session?.identity == value.call.session,
+                   self.session?.currentRunID == value.call.runID,
+                   let uiRunID = self.activeUIRunID, self.activeReference?.uiRunID == uiRunID {
+                    self.lastCommittedHostResultID = value.resultID
+                }
                 self?.splitCoordinator.receiptCommitted(value)
                 self?.presentation?.hostResult(value)
                 services.onHostResult?(value)
@@ -941,7 +950,17 @@ final class HanlinAppAgentSessionOwner {
             return await self.consent.request(approval)
         }
         child.onHostProgress = { value in services.onHostProgress?(value) }
-        child.onHostResult = { value in services.onHostResult?(value) }
+        child.onHostResult = { [weak self, weak parent] value in
+            if let self, let parent, self.contextGeneration == generation,
+               self.activeUIRunID == request.uiRunID,
+               self.childSessions[identity.id]?.identity == value.call.session,
+               self.childSessions[identity.id]?.currentRunID == value.call.runID,
+               (try? self.requireDelegationParent(parent, request: request,
+                    modelContext: modelContext, access: access)) != nil {
+                self.lastCommittedHostResultID = value.resultID
+            }
+            services.onHostResult?(value)
+        }
         child.onRunCompletion = { value in services.onRunCompletion?(value) }
         child.onSessionInvalidated = { [weak self] value in
             services.onSessionInvalidated?(value)
@@ -1078,6 +1097,7 @@ final class HanlinAppAgentSessionOwner {
         if let id = activeInlineOperationID { finishInlineOperation(ifCurrent: id, revoke: true) }
         historyGeneration = nil
         contextGeneration = nil
+        lastCommittedHostResultID = nil
         if let session { splitCoordinator.invalidate(session: session.identity) }
         if let session { presentation?.invalidated(session.identity) }
         activeUIRunID = nil; activeReference = nil

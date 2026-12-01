@@ -154,4 +154,131 @@ struct NativeUIFilePresentationBindingTests {
                 rowIDs: [first.reference.rowID, second.reference.rowID], uiRunID: nil, selection: nil, temporary: false)
         }
     }
+
+
+    @Test func workspaceWaitsForActualRootReceiptThenUsesExactCanonicalRun() throws {
+        let original = try session(), run = UUID(), resultID = UUID()
+        let receipt = binding(session: original, runID: run)
+        let hostCall = try call(session: original, runID: run, providerCallID: "stored-root-call")
+        let pending = HanlinConversationRecord(namespace: original.context.namespace,
+            conversationID: original.conversationID, revision: 0)
+        let selection = NativeUIRetainedFileAccess.ResultSelection(resultID: resultID,
+            callID: hostCall.providerCallID, requiresExactResultIdentity: true)
+        #expect(throws: HanlinHostError.staleContext) {
+            try NativeUIFilePresentationBinding.workspaceRun(root: pending, children: [], bindings: [receipt],
+                rowIDs: [receipt.reference.rowID], uiRunID: receipt.reference.uiRunID,
+                selection: selection, temporary: false)
+        }
+        let root = HanlinConversationRecord(namespace: original.context.namespace,
+            conversationID: original.conversationID, revision: 1,
+            entries: [.init(runID: run, step: 0, sequence: 0,
+                payload: .hostResultIdentity(resultID: resultID, call: hostCall))])
+        let bound = try NativeUIFilePresentationBinding.workspaceRun(root: root, children: [], bindings: [receipt],
+            rowIDs: [receipt.reference.rowID], uiRunID: receipt.reference.uiRunID,
+            selection: selection, temporary: false)
+        #expect(bound.runID == run)
+        #expect(bound.sourceResultID == resultID)
+        #expect(bound.context.appSessionID.rawValue == original.id.uuidString.lowercased())
+        #expect(bound.context.agentWorkspace?.conversationID == original.conversationID)
+    }
+
+    @Test func explicitSourceMismatchCannotFallBackToMatchingLegacyCallID() throws {
+        let original = try session(), run = UUID(), resultID = UUID()
+        let receipt = binding(session: original, runID: run)
+        let hostCall = try call(session: original, runID: run, providerCallID: "same-call")
+        let root = HanlinConversationRecord(namespace: original.context.namespace,
+            conversationID: original.conversationID, revision: 0,
+            entries: [.init(runID: run, step: 0, sequence: 0,
+                payload: .hostResultIdentity(resultID: resultID, call: hostCall))])
+        let mismatched = NativeUIRetainedFileAccess.ResultSelection(resultID: UUID(),
+            callID: hostCall.providerCallID, requiresExactResultIdentity: true)
+        #expect(throws: HanlinHostError.staleContext) {
+            try NativeUIFilePresentationBinding.workspaceRun(root: root, children: [], bindings: [receipt],
+                rowIDs: [receipt.reference.rowID], uiRunID: receipt.reference.uiRunID,
+                selection: mismatched, temporary: false)
+        }
+        // Compatibility is explicit: an older UI result has no source UUID, but
+        // still needs one actual root receipt with the same original provider call.
+        let legacy = NativeUIRetainedFileAccess.ResultSelection(resultID: UUID(), callID: hostCall.providerCallID)
+        let bound = try NativeUIFilePresentationBinding.workspaceRun(root: root, children: [], bindings: [receipt],
+            rowIDs: [receipt.reference.rowID], uiRunID: receipt.reference.uiRunID,
+            selection: legacy, temporary: false)
+        #expect(bound.sourceResultID == resultID)
+    }
+
+    @Test func duplicateLegacyCallReceiptsDoNotChooseAnArbitraryWorkspaceResult() throws {
+        let original = try session(), run = UUID()
+        let receipt = binding(session: original, runID: run)
+        let firstCall = try call(session: original, runID: run, providerCallID: "reused-call")
+        let secondCall = try call(session: original, runID: run, providerCallID: "reused-call")
+        let root = HanlinConversationRecord(namespace: original.context.namespace,
+            conversationID: original.conversationID, revision: 0,
+            entries: [.init(runID: run, step: 0, sequence: 0,
+                          payload: .hostResultIdentity(resultID: UUID(), call: firstCall)),
+                      .init(runID: run, step: 0, sequence: 1,
+                          payload: .hostResultIdentity(resultID: UUID(), call: secondCall))])
+        #expect(throws: HanlinHostError.staleContext) {
+            try NativeUIFilePresentationBinding.workspaceRun(root: root, children: [], bindings: [receipt],
+                rowIDs: [receipt.reference.rowID], uiRunID: receipt.reference.uiRunID,
+                selection: .init(resultID: UUID(), callID: "reused-call"), temporary: false)
+        }
+    }
+
+    @Test func childWorkspaceRequiresExactReceiptAndConnectedCanonicalLineage() throws {
+        let parent = try session(), parentRun = UUID()
+        let child = try session(namespace: parent.context.namespace), childRun = UUID(), resultID = UUID()
+        let parentBinding = binding(session: parent, runID: parentRun)
+        let profile = HanlinAgentProfile(name: "Actual child", model: .init(provider: "fixture", modelID: "child"))
+        let childCall = try call(session: child, runID: childRun, providerCallID: "child-call")
+        let root = HanlinConversationRecord(namespace: parent.context.namespace,
+            conversationID: parent.conversationID, revision: 0)
+        func makeChild(parentSessionID: UUID, delegationID: UUID) -> HanlinConversationRecord {
+            .init(namespace: child.context.namespace, conversationID: child.conversationID, revision: 0,
+                entries: [.init(runID: childRun, step: 0, sequence: 0,
+                    payload: .hostResultIdentity(resultID: resultID, call: childCall))],
+                agentProfileSnapshots: [childRun: profile],
+                agentRunLineage: [childRun: .init(parentSessionID: parentSessionID,
+                    parentRunID: parentRun, delegationID: delegationID)])
+        }
+        let exact = NativeUIRetainedFileAccess.ResultSelection(resultID: resultID,
+            callID: childCall.providerCallID, requiresExactResultIdentity: true)
+        let childRecord = makeChild(parentSessionID: parent.id, delegationID: child.conversationID)
+        let bound = try NativeUIFilePresentationBinding.workspaceRun(root: root, children: [childRecord],
+            bindings: [parentBinding], rowIDs: [parentBinding.reference.rowID],
+            uiRunID: parentBinding.reference.uiRunID, selection: exact, temporary: false)
+        #expect(bound.runID == childRun)
+        #expect(bound.context.agentWorkspace?.profileID == profile.id)
+        #expect(bound.context.appSessionID.rawValue == child.id.uuidString.lowercased())
+        for invalid in [makeChild(parentSessionID: UUID(), delegationID: child.conversationID),
+                        makeChild(parentSessionID: parent.id, delegationID: UUID())] {
+            #expect(throws: HanlinHostError.staleContext) {
+                try NativeUIFilePresentationBinding.workspaceRun(root: root, children: [invalid],
+                    bindings: [parentBinding], rowIDs: [parentBinding.reference.rowID],
+                    uiRunID: parentBinding.reference.uiRunID, selection: exact, temporary: false)
+            }
+        }
+        // A UI UUID plus a child call ID cannot infer the missing child's receipt.
+        #expect(throws: HanlinHostError.staleContext) {
+            try NativeUIFilePresentationBinding.workspaceRun(root: root, children: [childRecord],
+                bindings: [parentBinding], rowIDs: [parentBinding.reference.rowID],
+                uiRunID: parentBinding.reference.uiRunID,
+                selection: .init(resultID: UUID(), callID: childCall.providerCallID), temporary: false)
+        }
+    }
+
+    @Test func legacyFileRowPolicyDoesNotGrantWorkspaceWithoutAHostReceipt() throws {
+        let original = try session(), run = UUID(), receipt = binding(session: original, runID: run)
+        let root = HanlinConversationRecord(namespace: original.context.namespace,
+            conversationID: original.conversationID, revision: 0)
+        let selection = NativeUIRetainedFileAccess.ResultSelection(resultID: UUID(), callID: "unknown")
+        let context = try NativeUIFilePresentationBinding.context(root: root, children: [], bindings: [receipt],
+            rowIDs: [receipt.reference.rowID], uiRunID: receipt.reference.uiRunID,
+            selection: selection, temporary: false)
+        #expect(context.agentWorkspace?.conversationID == original.conversationID)
+        #expect(throws: HanlinHostError.staleContext) {
+            try NativeUIFilePresentationBinding.workspaceRun(root: root, children: [], bindings: [receipt],
+                rowIDs: [receipt.reference.rowID], uiRunID: receipt.reference.uiRunID,
+                selection: selection, temporary: false)
+        }
+    }
 }
