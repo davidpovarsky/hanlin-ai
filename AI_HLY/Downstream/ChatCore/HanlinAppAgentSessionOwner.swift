@@ -28,7 +28,7 @@ final class HanlinAppAgentSessionOwner {
     @ObservationIgnored private var store: HanlinAppConversationStore?
     @ObservationIgnored private var modelConfiguration: HanlinChatModelConfiguration?
     @ObservationIgnored private var contextGeneration: UUID?
-    @ObservationIgnored private var activeUIRunID: UUID?
+    private var activeUIRunID: UUID?
     @ObservationIgnored private var activeReference: HanlinAppAgentRowReference?
     @ObservationIgnored private weak var activeUserOperation: RuntimeUserOperation?
     @ObservationIgnored private var pendingConsentOperation: (requestID: UUID, operation: RuntimeUserOperation)?
