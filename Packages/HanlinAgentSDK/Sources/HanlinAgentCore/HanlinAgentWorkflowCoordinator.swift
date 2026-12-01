@@ -206,8 +206,8 @@ public final class HanlinAgentWorkflowCoordinator {
             let batch = Array(ready.prefix(limit))
             try await withThrowingTaskGroup(of: String.self) { group in
                 for step in batch {
-                    group.addTask { @MainActor in
-                        try await self.executeStep(step, path: prefix + step.id, localVariables: localVariables,
+                    group.addTask { [coordinator = self, step, prefix, localVariables, inputs, workflowStack] in
+                        try await coordinator.executeStep(step, path: prefix + step.id, localVariables: localVariables,
                                                    inputs: inputs, workflowStack: workflowStack)
                         return step.id
                     }
