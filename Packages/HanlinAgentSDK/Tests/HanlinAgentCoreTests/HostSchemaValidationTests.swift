@@ -40,6 +40,61 @@ private actor RawBoundaryHost: HanlinHostIntegration {
         #expect(throws: (any Error).self) { try HanlinHostSchemaValidation.mcpToolSchemas(responseJSON: repeated) }
         #expect(try HanlinHostSchemaValidation.mcpToolSchemas(responseJSON: Data(#"{"method":"notifications/tools/list_changed"}"#.utf8)).isEmpty)
     }
+
+    @Test func originalMCPCatalogBeyond256RetainsEveryExactSchema() throws {
+        let tools = (0..<300).map { index in
+            #"{"name":"tool_\#(index)","inputSchema":{"const":1.234567890123456789}}"#
+        }.joined(separator: ",")
+        let response = Data(#"{"result":{"tools":[\#(tools)]}}"#.utf8)
+        let schemas = try HanlinHostSchemaValidation.mcpToolSchemas(responseJSON: response)
+        #expect(schemas.count == 300)
+        for index in 0..<300 {
+            let schema = try #require(schemas[Data("tool_\(index)".utf8).base64EncodedString()])
+            let plan = try HanlinHostSchemaValidation(schemaJSON: schema)
+            try plan.validate(argumentsJSON: Data("1.234567890123456789".utf8))
+            #expect(throws: HanlinHostSchemaValidation.Failure.invalidArguments) {
+                try plan.validate(argumentsJSON: Data("1.2345678901234567".utf8))
+            }
+        }
+    }
+
+    @Test func originalMCPCatalogAllowsAnAggregateLargerThanOneSchema() throws {
+        let description = String(repeating: "x", count: 40_000)
+        let tools = (0..<32).map { index in
+            #"{"name":"tool_\#(index)","description":"\#(description)","inputSchema":{"const":9007199254740993}}"#
+        }.joined(separator: ",")
+        let response = Data(#"{"result":{"tools":[\#(tools)]}}"#.utf8)
+        #expect(response.count > 1_048_576)
+        let schemas = try HanlinHostSchemaValidation.mcpToolSchemas(responseJSON: response)
+        #expect(schemas.count == 32)
+        for index in 0..<32 {
+            let schema = try #require(schemas[Data("tool_\(index)".utf8).base64EncodedString()])
+            let plan = try HanlinHostSchemaValidation(schemaJSON: schema)
+            try plan.validate(argumentsJSON: Data("9007199254740993".utf8))
+            #expect(throws: HanlinHostSchemaValidation.Failure.invalidArguments) {
+                try plan.validate(argumentsJSON: Data("9007199254740992".utf8))
+            }
+        }
+    }
+
+    @Test func originalMCPCatalogRetainsIndividualSchemaLimitsAndCancellation() async throws {
+        let oversized = String(repeating: "x", count: 1_048_577)
+        let response = Data(#"{"result":{"tools":[{"name":"large","inputSchema":{"const":"\#(oversized)"}}]}}"#.utf8)
+        #expect(throws: (any Error).self) {
+            try HanlinHostSchemaValidation.mcpToolSchemas(responseJSON: response)
+        }
+        let malformed = Data(#"{"result":{"tools":[{"name":"x","inputSchema":{"const":1,"const":2}}]}}"#.utf8)
+        #expect(throws: (any Error).self) {
+            try HanlinHostSchemaValidation.mcpToolSchemas(responseJSON: malformed)
+        }
+        let task = Task {
+            withUnsafeCurrentTask { $0?.cancel() }
+            return try HanlinHostSchemaValidation.mcpToolSchemas(responseJSON: Data(#"{"result":{"tools":[]}}"#.utf8))
+        }
+        do { _ = try await task.value; Issue.record("Cancelled catalog capture returned a value") }
+        catch { #expect(error is CancellationError) }
+    }
+
     private func bytes(_ value: String) -> Data { Data(value.utf8) }
     private func validator(_ schema: String) throws -> HanlinHostSchemaValidation { try .init(schemaJSON: bytes(schema)) }
 

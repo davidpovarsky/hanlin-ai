@@ -74,6 +74,9 @@ public final class HanlinAgentSession {
     private var preparationError: HanlinHostError?
     private var invalidated = false
     private var producerTask: Task<Void, Never>?
+    @MainActor private final class RunDeadline {
+        var expired = false
+    }
     // The stream consumer can finish before a cancelled, already-entered Host call.
     // Retain each real execution through its original metadata CAS, not only its consumer.
     private var toolExecutions: [UUID: Task<HanlinAISDKToolExecutionOutput, Error>] = [:]
@@ -126,6 +129,21 @@ public final class HanlinAgentSession {
         // Reserve before ANY store/host await. Concurrent starts cannot share a producer.
         let run = UUID()
         activeRun = run
+        let runtime = HanlinAgentProfileContext.current?.runtime
+        let deadline = RunDeadline()
+        // The profile's budget includes preparation, not only provider streaming.
+        // Expiry uses the original revocation and receipt-drain path.
+        let timeoutTask: Task<Void, Never>? = runtime?.timeoutSeconds.map { seconds in
+            Task { @MainActor [weak self] in
+                do {
+                    try await Task.sleep(for: .seconds(seconds))
+                    try Task.checkCancellation()
+                    guard let self, self.activeRun == run, !self.invalidated else { return }
+                    deadline.expired = true
+                    await self.invalidate()
+                } catch { /* Completion cancels only this run's deadline. */ }
+            }
+        }
         do {
             try await requireCurrent(run: run)
             record = try await store.load(identity.conversationID, namespace: identity.context.namespace)
@@ -176,6 +194,8 @@ public final class HanlinAgentSession {
             let definitions = try makeDefinitions(catalog: currentCatalog ?? catalog, run: run, model: modelReference)
             let source = try await engine.stream(messages: messages, baseSystemPrompt: systemPrompt, tools: definitions,
                 maxSteps: maxSteps,
+                temperature: runtime?.temperature,
+                reasoningEffort: runtime?.reasoningEffort,
                 dynamicTools: { [weak self] in
                     guard let self, !self.invalidated, self.activeRun == run else { return [] }
                     do {
@@ -197,7 +217,7 @@ public final class HanlinAgentSession {
                     }
                 },
                 structuredResponse: structuredResponse,
-                responseSchema: try HanlinAgentProfileContext.current?.runtime.responseSchema?.canonicalJSONData(),
+                responseSchema: try runtime?.responseSchema?.canonicalJSONData(),
                 requestApproval: { [weak self] request in
                     guard let self else { throw HanlinHostError.cancelled }
                     try await self.requireCurrent(run: run)
@@ -247,6 +267,7 @@ public final class HanlinAgentSession {
 
             return AsyncThrowingStream { continuation in
                 let task = Task { @MainActor in
+                    defer { timeoutTask?.cancel() }
                     var eventSequence: UInt64 = 0
                     var streamStep = 0
                     var wasCancelled = false
@@ -296,14 +317,15 @@ public final class HanlinAgentSession {
                     } catch {
                         self.revokeInteractions(run: run)
                         if let interactionOrigin { self.revokeInteraction(interactionOrigin) }
-                        let safe = (error as? HanlinHostError) ?? (Task.isCancelled ? .cancelled : .unsupportedProviderCapability)
+                        let failure: Error = deadline.expired ? HanlinHostError.deadlineExceeded : error
+                        let safe = (failure as? HanlinHostError) ?? (Task.isCancelled ? .cancelled : .unsupportedProviderCapability)
                         self.onRunCompletion?(.init(session: self.identity, runID: run, outcome: .failed(safe)))
                         do { try self.append(.failed(code: safe), run: run); try await self.persist(model: modelReference) }
                         catch { self.activeRun = nil; self.producerTask = nil; continuation.finish(throwing: error); return }
                         self.activeRun = nil
                         self.producerTask = nil
                         await self.diagnostics?.record(.init(kind: .hostFailure, runID: run))
-                        continuation.finish(throwing: error)
+                        continuation.finish(throwing: failure)
                     }
                 }
                 self.producerTask = task
@@ -315,7 +337,9 @@ public final class HanlinAgentSession {
                 }
             }
         } catch {
+            timeoutTask?.cancel()
             activeRun = nil
+            if deadline.expired { throw HanlinHostError.deadlineExceeded }
             throw error
         }
     }

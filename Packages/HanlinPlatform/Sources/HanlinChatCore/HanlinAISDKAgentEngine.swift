@@ -94,11 +94,14 @@ public actor HanlinAISDKAgentEngine {
         resolvedProvider.descriptor
     }
 
+    /// Generation overrides belong only to this turn; nil preserves existing engine/provider settings.
     public func stream(
         messages: [HanlinAISDKMessage],
         baseSystemPrompt: String?,
         tools definitions: [HanlinAISDKToolDefinition],
         maxSteps: Int? = nil,
+        temperature: Double? = nil,
+        reasoningEffort: String? = nil,
         dynamicTools: (@MainActor @Sendable () async -> [HanlinAISDKToolDefinition])? = nil,
         structuredResponse: HanlinNativeStructuredResponse? = nil,
         responseSchema: Data? = nil,
@@ -112,6 +115,8 @@ public actor HanlinAISDKAgentEngine {
             baseSystemPrompt: baseSystemPrompt,
             tools: definitions,
             maxSteps: maxSteps,
+            temperature: temperature,
+            reasoningEffort: reasoningEffort,
             dynamicTools: dynamicTools,
             structuredResponse: structuredResponse,
             responseSchema: responseSchema,
@@ -127,6 +132,8 @@ public actor HanlinAISDKAgentEngine {
         baseSystemPrompt: String?,
         tools definitions: [HanlinAISDKToolDefinition],
         maxSteps: Int? = nil,
+        temperature: Double? = nil,
+        reasoningEffort: String? = nil,
         dynamicTools: (@MainActor @Sendable () async -> [HanlinAISDKToolDefinition])? = nil,
         structuredResponse: HanlinNativeStructuredResponse? = nil,
         responseSchema: Data? = nil,
@@ -140,6 +147,8 @@ public actor HanlinAISDKAgentEngine {
             baseSystemPrompt: baseSystemPrompt,
             tools: definitions,
             maxSteps: maxSteps,
+            temperature: temperature,
+            reasoningEffort: reasoningEffort,
             dynamicTools: dynamicTools,
             structuredResponse: structuredResponse,
             responseSchema: responseSchema,
@@ -155,6 +164,8 @@ public actor HanlinAISDKAgentEngine {
         baseSystemPrompt: String?,
         tools definitions: [HanlinAISDKToolDefinition],
         maxSteps: Int? = nil,
+        temperature: Double? = nil,
+        reasoningEffort: String? = nil,
         dynamicTools: (@MainActor @Sendable () async -> [HanlinAISDKToolDefinition])? = nil,
         structuredResponse: HanlinNativeStructuredResponse? = nil,
         responseSchema: Data? = nil,
@@ -178,11 +189,15 @@ public actor HanlinAISDKAgentEngine {
         }
         let outputSpecification = try structuredResponse?.specification()
             ?? responseSchema.map { try HanlinAISDKJSONOutput.specification(schemaData: $0) }
-        let turnProviderOptions = try resolvesProviderFromConfiguration
+        let baseProviderOptions = try resolvesProviderFromConfiguration
             ? HanlinAISDKProviderFactory.providerOptions(
                 configuration: configuration, kind: resolvedProvider.descriptor.kind,
                 cacheScope: cacheScope, validateExplicitReference: true
             ) : resolvedProvider.providerOptions
+        let turnProviderOptions = HanlinAISDKProviderFactory.applyingReasoningEffort(
+            reasoningEffort, to: baseProviderOptions, configuration: configuration,
+            kind: resolvedProvider.descriptor.kind
+        )
         try HanlinAISDKProviderFactory.validateCachedContentContext(
             configuration: configuration, kind: resolvedProvider.descriptor.kind,
             hasSystemInstructions: !(baseSystemPrompt ?? "").isEmpty
@@ -233,11 +248,15 @@ public actor HanlinAISDKAgentEngine {
         // Ordinary API Responses retains its own inference settings.
         let usesChatGPTPlan = configuration.apiType?.lowercased() == "openai-chatgpt-plan"
         let initialTools = try Self.makeTools(definitions, providerKind: resolvedProvider.descriptor.kind)
+        guard temperature.map({ $0.isFinite }) ?? true else {
+            throw HanlinChatError.invalidRequest("A turn temperature must be finite.")
+        }
+        let turnTemperature = temperature ?? configuration.temperature
         let settings = CallSettings(
             maxOutputTokens: usesChatGPTPlan ? nil : configuration.maxTokens,
             temperature: usesChatGPTPlan ? nil :
-                (configuration.temperature == HanlinChatGenerationDefaults.temperature
-                    ? nil : configuration.temperature),
+                (turnTemperature == HanlinChatGenerationDefaults.temperature
+                    ? nil : turnTemperature),
             topP: usesChatGPTPlan ? nil :
                 (configuration.topP == HanlinChatGenerationDefaults.topP
                     ? nil : configuration.topP),
@@ -252,12 +271,17 @@ public actor HanlinAISDKAgentEngine {
             let stopper = StreamStopper()
             let cancellation = HanlinChatTransportCancellation()
             let streamSettings: CallSettings = {
-                guard resolvedProvider.descriptor.kind == .appleOnDevice else { return settings }
-                var nativeSettings = settings
-                // Producer stop() waits for a pending provider to finish. Give the native
-                // bridge this stream's existing stop state so it can cancel that request.
-                nativeSettings.abortSignal = { stopper.isCancellationRequested }
-                return nativeSettings
+                var requestSettings = settings
+                // The original SDK's stop() requests shutdown but deliberately waits
+                // for its provider stream to finish. Every provider, including an
+                // injected/local implementation, needs this request's cancellation
+                // signal to stop pending work cooperatively. HTTP transport
+                // cancellation and original Host receipt draining remain separate.
+                let inheritedSignal = settings.abortSignal
+                requestSettings.abortSignal = {
+                    stopper.isCancellationRequested || inheritedSignal?() == true
+                }
+                return requestSettings
             }()
             let task = HanlinChatTransportCancellation.$current.withValue(cancellation) { Task {
                 do {

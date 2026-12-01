@@ -42,13 +42,18 @@ public struct HanlinHostSchemaValidation: Sendable {
     /// or Foundation dictionaries can round numbers or coalesce Unicode keys.
     /// Keys are base64 UTF-8 tool names, preserving scalar spelling across Swift dictionaries.
     public static func mcpToolSchemas(responseJSON: Data) throws -> [String: Data] {
-        let root = try parse(responseJSON)
+        try Task.checkCancellation()
+        // A tools/list envelope contains independent schemas. Its aggregate byte count
+        // and tool count must not be mistaken for the per-schema validation budget.
+        // Reuse the finite input-derived MCP parser ledger, preserving structural limits.
+        let responseLimits = try mcpWireParseLimits(inputByteCount: responseJSON.count)
+        let root = try JSONParser(options: .init(limits: responseLimits)).parse(responseJSON)
         guard case .object(let envelope) = root,
               case .object(let result)? = envelope["result"],
               case .array(let tools)? = result["tools"] else { return [:] }
-        guard tools.count <= 256 else { throw Failure.inputTooLarge }
         var schemas: [String: Data] = [:]
         for item in tools {
+            try Task.checkCancellation()
             guard case .object(let tool) = item, case .string(let name)? = tool["name"],
                   !name.isEmpty, let schema = tool["inputSchema"] else { throw Failure.invalidArguments }
             let key = Data(name.utf8).base64EncodedString()
