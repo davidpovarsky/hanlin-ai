@@ -235,6 +235,12 @@ and `--upload-app`, and the original ASC verifier with explicit checked source.
 The ASC polling contract remains forty attempts at thirty-second intervals.
 Actual child exit codes, times, sanitized argument records, raw process logs,
 ASC readiness and the original `uploaded-build.json` are retained.
+Each command owns its process session/group. At an actual deadline or
+interruption, the original UI runner's bounded group cleanup terminates that
+owned process and its descendants; this prevents an altool/Transporter upload
+from continuing after an untracked direct-child timeout. The actual timeout,
+termination and raw logs are retained even on failure. A timed-out or interrupted
+process cannot satisfy signed verification or upload receipt acceptance.
 
 ### Final proof and successful original workflow
 

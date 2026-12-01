@@ -17,6 +17,7 @@ import platform
 import plistlib
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import time
@@ -27,6 +28,7 @@ import zipfile
 import gate
 import release_gate
 from run_app import snapshot
+from execution import finish_owned
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from verify_testflight_build import validated_source_sha
@@ -258,7 +260,7 @@ def verify_signed_receipt(repo, signed, ipa, proof, source, build):
     gate.require(receipt.get("schema_version") == 1 and receipt.get("kind") == "original-native-signed-verification", "Original signed verification receipt missing")
     gate.require(receipt.get("source_sha") == source and receipt.get("source_tree") == gate.git(repo, "rev-parse", source + "^{tree}") and receipt.get("build_number") == build, "Signed verification source/tree/build mismatch")
     process = receipt.get("process", {})
-    gate.require(process.get("runner_os") == "Darwin" and type(process.get("exit_code")) is int and process["exit_code"] == 0 and str(process.get("xcode_version", "")).startswith("Xcode 27."), "Actual original native validation did not succeed")
+    gate.require(process.get("runner_os") == "Darwin" and type(process.get("exit_code")) is int and process["exit_code"] == 0 and process.get("timed_out") is False and process.get("interrupted") is False and str(process.get("xcode_version", "")).startswith("Xcode 27."), "Actual original native validation did not succeed")
     gate.require(receipt.get("validator_sha256") == committed_hash(repo, source, HELPER), "Signed verification used another validator source")
     gate.require(receipt.get("producer_sha256") == committed_hash(repo, source, "Scripts/CI/SimulatorAcceptance/scaleway_release.py"), "Native receipt producer source differs")
     for name, expected in receipt.get("files_sha256", {}).items():
@@ -406,16 +408,36 @@ def capture_process(argv, output, label, env=None, timeout=RELEASE_WINDOW_SECOND
     """Record an actual child result, including failures; never accept a result argument."""
     started = now()
     stdout, stderr = output / (label + ".stdout.log"), output / (label + ".stderr.log")
-    with stdout.open("xb") as out, stderr.open("xb") as err:
-        result = subprocess.run([str(x) for x in argv], stdout=out, stderr=err, env=env, timeout=timeout)
     redacted = [str(x) for x in argv]
     for flag in ("--apiKey", "--apiIssuer"):
         if flag in redacted:
             redacted[redacted.index(flag) + 1] = "<existing-private-setting>"
-    record = {"argv": redacted, "exit_code": result.returncode, "started_at": started, "finished_at": now(),
-              "stdout": stdout.name, "stderr": stderr.name, "stdout_sha256": file_hash(stdout), "stderr_sha256": file_hash(stderr)}
-    gate.write(output / (label + ".process.json"), record)
-    gate.require(result.returncode == 0, "Original native command failed: " + label)
+    record = {"argv": redacted, "started_at": started, "timeout_seconds": timeout,
+              "timed_out": False, "interrupted": False, "stdout": stdout.name, "stderr": stderr.name}
+    process = None
+    try:
+        with stdout.open("xb") as out, stderr.open("xb") as err:
+            process = subprocess.Popen([str(x) for x in argv], stdout=out, stderr=err, env=env, start_new_session=True)
+            record["owned_process_group"] = process.pid
+            try:
+                process.wait(timeout=timeout)
+            except subprocess.TimeoutExpired:
+                record["timed_out"] = True
+                # Reuse the original UI runner's bounded owned-group cleanup.
+                # altool may have Transporter descendants; killing only its
+                # direct child could leave an actual upload running untracked.
+                record["termination"] = finish_owned(process, signal.SIGKILL)
+            except BaseException:
+                record["interrupted"] = True
+                record["termination"] = finish_owned(process, signal.SIGKILL)
+                raise
+    finally:
+        record.update(exit_code=process.returncode if process is not None else None, finished_at=now())
+        for name, path in (("stdout", stdout), ("stderr", stderr)):
+            if path.is_file(): record[name + "_sha256"] = file_hash(path)
+        gate.write(output / (label + ".process.json"), record)
+    gate.require(not record["timed_out"], "Original native command timed out: " + label)
+    gate.require(record["exit_code"] == 0, "Original native command failed: " + label)
     return record
 
 
@@ -534,7 +556,7 @@ def verify_upload_receipt(upload, admission, uploaded, admission_sha256):
     for label in ("validate", "upload", "readback"):
         process = receipt["processes"][label]
         gate.require(gate.read(upload / (label + ".process.json")) == process, "Stored actual Apple process differs")
-        gate.require(type(process.get("exit_code")) is int and process["exit_code"] == 0, "Original Apple operation failed")
+        gate.require(type(process.get("exit_code")) is int and process["exit_code"] == 0 and process.get("timed_out") is False and process.get("interrupted") is False, "Original Apple operation failed or timed out")
         start, finish = timestamp(process["started_at"]), timestamp(process["finished_at"])
         gate.require(previous <= start <= finish, "Replayed/out-of-order native upload execution")
         previous = finish

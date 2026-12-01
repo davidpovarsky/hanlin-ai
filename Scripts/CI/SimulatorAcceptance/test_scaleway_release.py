@@ -7,8 +7,10 @@ import os
 from pathlib import Path
 import plistlib
 import shutil
+import signal
 import subprocess
 import tempfile
+import time
 import unittest
 from unittest import mock
 import zipfile
@@ -139,6 +141,36 @@ class MetadataBoundaryTests(unittest.TestCase):
             self.assertEqual((output / "fixture.stdout.log").read_text(), "fixture child\n")
             self.assertNotIn("synthetic-private", json.dumps(record))
 
+    def test_timeout_retains_real_receipt_and_terminates_owned_descendant(self):
+        with tempfile.TemporaryDirectory() as folder:
+            output = Path(folder); pid_file = output / "owned-child.pid"
+            marker = "hanlin-synthetic-release-timeout-child"
+            script = "import pathlib,subprocess,time; p=subprocess.Popen(['/usr/bin/python3','-c','import time; time.sleep(60)'," + repr(marker) + "]); pathlib.Path(" + repr(str(pid_file)) + ").write_text(str(p.pid)); print('owned descendant started',flush=True); time.sleep(60)"
+            child = None
+            try:
+                with self.assertRaisesRegex(gate.GateError, "timed out"):
+                    native.capture_process(["/usr/bin/python3", "-c", script], output, "deadline", timeout=1)
+                record = gate.read(output / "deadline.process.json")
+                self.assertTrue(record["timed_out"])
+                self.assertLess(record["exit_code"], 0)
+                self.assertTrue(record["termination"]["signal_sent"])
+                self.assertIn("owned descendant started", (output / "deadline.stdout.log").read_text())
+                child = int(pid_file.read_text()); stat = Path("/proc") / str(child) / "stat"
+                def running():
+                    try: return stat.read_text().split()[2] != "Z"
+                    except FileNotFoundError: return False
+                for _ in range(50):
+                    if not running(): break
+                    time.sleep(0.02)
+                self.assertFalse(running(), "Owned upload descendant survived its deadline")
+            finally:
+                if child is None and pid_file.exists(): child = int(pid_file.read_text())
+                if child is not None:
+                    cmdline = Path("/proc") / str(child) / "cmdline"
+                    try:
+                        if marker.encode() in cmdline.read_bytes(): os.kill(child, signal.SIGKILL)
+                    except (FileNotFoundError, ProcessLookupError): pass
+
 
 class CompleteProofFixture:
     """Reuse the original adversarial gate fixture, without executing native tests."""
@@ -164,7 +196,7 @@ class CompleteProofFixture:
         gate.verify(self.ui, "123", self.source)
         self.ipa = self.root / "synthetic.ipa"; make_ipa(self.ipa)
         self.signed = self.root / "signed"; self.signed.mkdir()
-        process = {"argv": ["bash", str(self.repo / native.HELPER), "--source-sha", self.source], "exit_code": 0, "started_at": "2026-12-01T00:00:00+00:00", "finished_at": "2026-12-01T00:01:00+00:00", "stdout": "signed.stdout.log", "stderr": "signed.stderr.log"}
+        process = {"argv": ["bash", str(self.repo / native.HELPER), "--source-sha", self.source], "exit_code": 0, "timed_out": False, "interrupted": False, "started_at": "2026-12-01T00:00:00+00:00", "finished_at": "2026-12-01T00:01:00+00:00", "stdout": "signed.stdout.log", "stderr": "signed.stderr.log"}
         for key in ("stdout", "stderr"):
             path = self.signed / process[key]; path.write_text("SYNTHETIC NATIVE PROCESS FIXTURE ONLY\n")
             process[key + "_sha256"] = native.file_hash(path)
@@ -216,7 +248,7 @@ class CompleteProofFixture:
         for label in ("validate", "upload", "readback"):
             argv = ["xcrun", "altool", "--" + label + "-app", "-f", str(self.ipa), "--apiKey", "<existing-private-setting>", "--apiIssuer", "<existing-private-setting>"]
             if label == "readback": argv = ["python", str(self.repo / "Scripts/CI/verify_testflight_build.py"), "123", "--source-sha", self.source]
-            process = {"argv": argv, "exit_code": 0, "started_at": admission["admitted_at"], "finished_at": admission["admitted_at"]}
+            process = {"argv": argv, "exit_code": 0, "timed_out": False, "interrupted": False, "started_at": admission["admitted_at"], "finished_at": admission["admitted_at"]}
             for stream in ("stdout", "stderr"):
                 name = label + "." + stream + ".log"; (upload / name).write_text("SYNTHETIC APPLE RESPONSE FIXTURE ONLY\n")
                 process[stream] = name; process[stream + "_sha256"] = native.file_hash(upload / name)
@@ -276,7 +308,7 @@ class ProofBoundaryTests(unittest.TestCase):
 
     def test_signed_label_without_original_execution_or_actual_bytes_is_rejected(self):
         f = self.f; path = f.signed / "signed-verification.json"; original = gate.read(path)
-        for change in (lambda r: r.update(process={"exit_code": 0}), lambda r: r.update(validator_sha256="0" * 64), lambda r: r.update(files_sha256={}), lambda r: r["ipa"].update(ipa_sha256="0" * 64)):
+        for change in (lambda r: r.update(process={"exit_code": 0}), lambda r: r["process"].update(timed_out=True), lambda r: r.update(validator_sha256="0" * 64), lambda r: r.update(files_sha256={}), lambda r: r["ipa"].update(ipa_sha256="0" * 64)):
             record = copy.deepcopy(original); change(record); gate.write(path, record)
             with self.assertRaises(gate.GateError): native.verify_signed_receipt(f.repo, f.signed, f.ipa, f.ui, f.source, "123")
         gate.write(path, original)
@@ -319,7 +351,7 @@ class ProofBoundaryTests(unittest.TestCase):
             command = [str(x) for x in argv]
             for flag in ("--apiKey", "--apiIssuer"):
                 if flag in command: command[command.index(flag) + 1] = "<existing-private-setting>"
-            record = {"argv": command, "exit_code": 0, "started_at": native.now(), "finished_at": native.now()}
+            record = {"argv": command, "exit_code": 0, "timed_out": False, "interrupted": False, "started_at": native.now(), "finished_at": native.now()}
             for stream in ("stdout", "stderr"):
                 name = label + "." + stream + ".log"; (output / name).write_text("SIMULATED APPLE BOUNDARY\n")
                 record[stream] = name; record[stream + "_sha256"] = native.file_hash(output / name)
@@ -346,6 +378,10 @@ class ProofBoundaryTests(unittest.TestCase):
         for change in (lambda r: r.update(run_attempt=2), lambda r: r.update(admission_sha256="0" * 64), lambda r: r["processes"]["upload"].update(exit_code=1), lambda r: r.update(runner_os="Linux")):
             receipt = copy.deepcopy(original); change(receipt); gate.write(path, receipt)
             with self.assertRaises(gate.GateError): native.verify_upload_receipt(path.parent, admission, uploaded, digest)
+        receipt = copy.deepcopy(original); receipt["processes"]["upload"]["timed_out"] = True
+        gate.write(path, receipt); gate.write(path.parent / "upload.process.json", receipt["processes"]["upload"])
+        with self.assertRaisesRegex(gate.GateError, "failed or timed out"):
+            native.verify_upload_receipt(path.parent, admission, uploaded, digest)
 
     def test_missing_final_manifest_times_out_without_fabrication(self):
         f = self.f; f.admit(); current = [0]
