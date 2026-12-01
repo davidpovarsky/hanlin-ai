@@ -212,6 +212,7 @@ struct TorahOCRExcerptTool: NativeTool {
             let modelText = """
             Evidence ID: \(evidenceID)
             Provider: apple_vision_local (raw_transcription)
+            Recognition languages: \(ocrResult.recognitionLanguages.joined(separator: ", "))
             Raw Transcription:
             \(rawText)
             Lines: \(linesData.count)

@@ -31,11 +31,19 @@ public enum TorahOCRService {
     public static func performLocalOCR(
         imageData: Data,
         region: (x: Double, y: Double, width: Double, height: Double)? = nil
-    ) async throws -> (rawText: String, lines: [(text: String, box: (x: Double, y: Double, width: Double, height: Double), confidence: Double)]) {
+    ) async throws -> (rawText: String, lines: [(text: String, box: (x: Double, y: Double, width: Double, height: Double), confidence: Double)], recognitionLanguages: [String]) {
         #if canImport(Vision) && canImport(ImageIO) && canImport(CoreImage)
+        let vision = HanlinAppleVisionService()
+        var discovery = HanlinVisionOperationRequest(operation: .supportedLanguages)
+        discovery.recognitionLevel = .accurate
+        let supported = try await vision.execute(discovery).supportedLanguages ?? []
+        let preferred = ["he", "en"].compactMap { language in
+            supported.first { Locale(identifier: $0).language.languageCode?.identifier == language }
+        }
+
         var request = HanlinVisionOperationRequest(operation: .recognizeText)
         request.recognitionLevel = .accurate
-        request.recognitionLanguages = ["he-IL", "he", "en-US"]
+        if !preferred.isEmpty { request.recognitionLanguages = preferred }
         request.usesLanguageCorrection = false // Preserve rabbinic abbreviations.
         if let r = region {
             // Preserve the existing caller's top-left clipping convention.
@@ -45,12 +53,12 @@ public enum TorahOCRService {
             let height = max(0.0, min(1.0 - y, r.height))
             request.region = .init(x: x, y: y, width: width, height: height)
         }
-        let result = try await HanlinAppleVisionService().execute(request, input: .data(imageData))
+        let result = try await vision.execute(request, input: .data(imageData))
         let lines = result.observations.compactMap { observation -> (text: String, box: (x: Double, y: Double, width: Double, height: Double), confidence: Double)? in
             guard let text = observation.text, let box = observation.bounds else { return nil }
             return (text, (box.x, box.y, box.width, box.height), observation.confidence)
         }
-        return (result.text ?? "", lines)
+        return (result.text ?? "", lines, result.effectiveLanguages ?? [])
         #else
         throw ITorahSharedStorageError.directoryNotFound("Apple Vision framework is unavailable in this environment")
         #endif
