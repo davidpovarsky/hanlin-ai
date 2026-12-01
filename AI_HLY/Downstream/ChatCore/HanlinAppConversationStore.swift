@@ -246,7 +246,8 @@ final class HanlinAppConversationStore: HanlinConversationStore {
         }
         try await save(.init(namespace: namespace, conversationID: conversationID, revision: old.revision + 1,
             model: old.model, draft: old.draft, entries: entries,
-            agentProfileSnapshots: old.agentProfileSnapshots, agentRunLineage: old.agentRunLineage), replacing: old.revision)
+            agentProfileSnapshots: old.agentProfileSnapshots, agentRunLineage: old.agentRunLineage,
+            workflowRun: old.workflowRun), replacing: old.revision)
     }
 
 }

@@ -4191,7 +4191,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                     }), reportProgressController: ReportProgressController())
         } else { adapter = nil }
         let child = try await agentSessionOwner.makeDelegatedSession(parent: parent, request: original,
-            modelContext: context, access: access, engine: engine, adapter: adapter)
+            modelContext: context, access: access, engine: engine, childConversationID: delegation.id, adapter: adapter)
         let previousCompletion = child.onRunCompletion
         child.onRunCompletion = { [manager] completion in
             withExtendedLifetime(manager) { previousCompletion?(completion) }

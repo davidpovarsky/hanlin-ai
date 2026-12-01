@@ -617,15 +617,22 @@ final class HanlinAppAgentSessionOwner {
 
     func makeDelegatedSession(parent: HanlinAgentSession, request: Request, modelContext: ModelContext,
                               access: DataAccess, engine: HanlinAISDKAgentEngine,
-                              adapter: HanlinAISDKToolAdapter?) async throws -> HanlinAgentSession {
+                              childConversationID: UUID, adapter: HanlinAISDKToolAdapter?) async throws -> HanlinAgentSession {
         try requireDelegationParent(parent, request: request, modelContext: modelContext, access: access)
         let generation = contextGeneration
-        let identity = HanlinHostSession(conversationID: UUID(),
+        guard childConversationID != request.conversationID, childConversationID != parent.identity.conversationID else {
+            throw HanlinHostError.invalidContext
+        }
+        let identity = HanlinHostSession(conversationID: childConversationID,
             context: .init(namespace: access.namespace, sceneID: request.sceneID, generation: UUID(),
                            objectReference: parent.identity.context.objectReference))
         let childStore = HanlinAppConversationStore(context: modelContext, conversation: request.conversation,
             namespace: access.namespace, conversationID: request.conversationID, temporary: request.temporary,
             childConversationID: identity.conversationID)
+        guard try await childStore.load(identity.conversationID, namespace: access.namespace) == nil else {
+            throw HanlinHostError.duplicateInvocation
+        }
+        try requireDelegationParent(parent, request: request, modelContext: modelContext, access: access)
         let childHost = HanlinAppHostIntegration(identity: identity, store: childStore, isCurrent: { [weak self, weak parent] in
             guard let self, let parent, self.contextGeneration == generation,
                   self.activeUIRunID == request.uiRunID else { return false }
