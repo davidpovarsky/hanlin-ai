@@ -170,6 +170,18 @@ struct AppleNativeTool: NativeTool {
                 }
                 try applyComposer(context.composerConfiguration, operationID: operationID, parameters: &parameters)
                 if kind == .vision {
+                    // Validate the native contract before any authorized file is read.
+                    // Discovery and wrong-operation fields never consume attachment bytes.
+                    var validation = parameters
+                    let operation = String(operationID.dropFirst("vision.".count))
+                    if let supplied = validation["operation"], supplied != .string(operation) {
+                        throw HanlinHostServiceError.invalidRequest("Vision operationID and operation parameter disagree.")
+                    }
+                    validation["operation"] = .string(operation)
+                    _ = try HanlinVisionOperationRequest.decode(
+                        String(decoding: try HanlinJSONValue.object(validation).canonicalJSONData(limits: .unbounded), as: UTF8.self),
+                        externalImageProvided: arguments["imageAttachment"] != nil,
+                        externalComparisonProvided: arguments["comparisonImageAttachment"] != nil)
                     for (handleKey, dataKey) in [("imageAttachment", "imageBase64"),
                                                   ("comparisonImageAttachment", "comparisonImageBase64")] {
                         if let value = arguments[handleKey] {

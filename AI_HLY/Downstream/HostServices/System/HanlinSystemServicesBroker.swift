@@ -257,9 +257,14 @@ extension HanlinSystemServicesBroker {
                     entry.operationID.hasPrefix("contacts.") || entry.operationID.hasPrefix("maps.") ||
                     entry.operationID.hasPrefix("vision.") || entry.operationID.hasPrefix("alarms.") || entry.operationID.hasPrefix("location.") || entry.operationID.hasPrefix("weather.") || entry.operationID.hasPrefix("notifications.") || entry.operationID == "system.information"
                 if bound {
-                    for consumer in ["agent", "expo", "nativescript"] { entry.exposure[consumer] = "exposed" }
+                    let allowed = context.allowsAppleAPI && (entry.operationID == "system.information"
+                        || context.effectiveCapabilities.contains(entry.family)
+                        || context.effectiveCapabilities.contains("all"))
+                    for consumer in ["agent", "expo", "nativescript"] {
+                        entry.exposure[consumer] = allowed ? "exposed" : "notExposed"
+                    }
                     for consumer in ["agentFreeCode", "node", "typescript", "python", "jsc"] {
-                        entry.exposure[consumer] = context.allowsAppleFreeCode ? "exposed" : "notExposed"
+                        entry.exposure[consumer] = allowed && context.allowsAppleFreeCode ? "exposed" : "notExposed"
                     }
                     if entry.family == "notifications" { entry.toolIDs = ["apple_notifications"] }
                     if entry.family == "contacts" { entry.toolIDs = ["apple_contacts"] }
@@ -269,7 +274,7 @@ extension HanlinSystemServicesBroker {
                     if entry.family == "alarms" { entry.toolIDs = ["apple_alarms"] }
                     if entry.family == "vision" { entry.toolIDs = ["apple_vision"] }
                     if entry.operationID == "system.information" { entry.toolIDs = ["apple_system_information"] }
-                    entry.exposure["builtinTool"] = entry.toolIDs.isEmpty ? "notExposed" : "exposed"
+                    entry.exposure["builtinTool"] = allowed && !entry.toolIDs.isEmpty ? "exposed" : "notExposed"
                 }
                 return entry
             }.filter { entry in

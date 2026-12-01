@@ -75,6 +75,36 @@ struct HanlinAppleVisionToolTests {
         #expect(native.image == nil)
     }
 
+    @Test func invalidOperationInputsNeverReadAuthorizedAttachments() async {
+        for arguments in [
+            #"{"operationID":"vision.supported_languages","imageAttachment":"image"}"#,
+            #"{"operationID":"vision.recognize_text","imageAttachment":"image","comparisonImageAttachment":"comparison"}"#,
+            #"{"operationID":"vision.recognize_text","parameters":{"minimumConfidence":2},"imageAttachment":"image"}"#
+        ] {
+            let result = await AppleNativeTool(kind: .vision).execute(argumentsJSON: arguments,
+                context: .init(localeIdentifier: "en", chatID: "authenticated", requestID: UUID().uuidString,
+                    attachmentResolver: { _ in
+                        Issue.record("Native contract validation must precede attachment access.")
+                        return Data()
+                    }))
+            #expect(result.isError)
+        }
+    }
+
+    @Test func catalogReflectsTheSameContextThatWouldRejectInvocation() async throws {
+        let original = HanlinHostCallContext.forAgent(isFreeCode: true)
+        let denied = HanlinHostCallContext(subject: original.subject, origin: original.origin,
+            appID: original.appID, installedPackageID: original.installedPackageID,
+            appSessionID: original.appSessionID, runtimeSessionID: original.runtimeSessionID,
+            effectiveCapabilities: original.effectiveCapabilities, storageScope: original.storageScope,
+            runtimeWorkspaceIdentifier: original.runtimeWorkspaceIdentifier,
+            userGesturePresent: original.userGesturePresent, canPresentUI: original.canPresentUI,
+            allowsAppleAPI: false, allowsAppleFreeCode: false)
+        let json = try await HanlinSystemServicesBroker().invokeApple(operation: "apple.catalog",
+            payloadJSON: #"{"family":"vision","consumer":"agent"}"#, context: denied)
+        #expect(try JSONDecoder().decode([HanlinAppleCapabilityDescriptor].self, from: Data(json.utf8)).isEmpty)
+    }
+
     private func textImage() throws -> Data {
         let renderer = UIGraphicsImageRenderer(size: CGSize(width: 1200, height: 180))
         return try #require(renderer.image { context in
