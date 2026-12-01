@@ -80,7 +80,7 @@ struct HanlinAgentWorkflowAppTests {
         #expect(await second.beginRun(admission: secondAdmission, recorder: nil))
         #expect(first.isCurrentRun(firstID) && first.isCurrentAdmission(firstAdmission))
         #expect(second.isCurrentRun(secondID) && second.isCurrentAdmission(secondAdmission))
-        second.cancelRun(runID: secondID)
+        await second.cancelRun(runID: secondID)
         #expect(first.isCurrentRun(firstID))
         #expect(!second.isCurrentRun(secondID))
         first.finishRun(runID: firstID)

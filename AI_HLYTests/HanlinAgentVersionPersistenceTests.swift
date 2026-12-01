@@ -176,7 +176,8 @@ import Testing
         #expect(try actual.agentProfileSnapshot()?.revision == 3)
         #expect(try actual.agentVersionHistory().snapshots.map(\.revision) == [1, 2])
         #expect(try actual.agentVersionHistory().latestPublishedRevision == 3)
-        var fourth = try #require(actual.agentProfileSnapshot()); fourth.summary = "After commit"
+        let actualSnapshot = try actual.agentProfileSnapshot()
+        var fourth = try #require(actualSnapshot); fourth.summary = "After commit"
         try actual.setAgentProfile(fourth); try reader.save()
         #expect(try actual.agentProfileSnapshot()?.revision == 4)
     }

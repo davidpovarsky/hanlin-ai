@@ -24,7 +24,8 @@ struct NativeUIFilePresentationBindingTests {
     private func call(session: HanlinHostSession, runID: UUID, providerCallID: String) throws -> HanlinHostCallIdentity {
         .init(session: session, runID: runID, step: 0, providerCallID: providerCallID,
             invocationID: try .init(validating: UUID().uuidString.lowercased()),
-            logicalToolID: try .init(validating: "file-proof"))
+            logicalToolID: .init(providerInstanceID: try .init(validating: "file-ui-tests"),
+                localToolID: try .init(validating: "file-proof")))
     }
 
     private func binding(session: HanlinHostSession, runID: UUID,

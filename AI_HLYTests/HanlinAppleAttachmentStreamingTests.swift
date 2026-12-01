@@ -122,7 +122,8 @@ struct HanlinAppleAttachmentStreamingTests {
             await AppleNativeTool(kind: .vision).execute(argumentsJSON: json, context: context)
         }
         #expect(!result.isError)
-        let retained = try #require(result.uiBlocks.compactMap { $0.imageAnalysis?.sourceFile }.first)
+        let sourceFiles = result.uiBlocks.compactMap { $0.imageAnalysis?.sourceFile }
+        let retained = try #require(sourceFiles.first)
         let actual = try await HanlinHostServicesBroker.shared.readFile(virtualPath: retained.virtualPath,
             area: .documents, context: host)
         #expect(actual == bytes && retained.byteCount == bytes.count)
