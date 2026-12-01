@@ -73,6 +73,14 @@ struct HanlinAgentHomeView: View {
                 .buttonStyle(.bordered)
                 .accessibilityIdentifier("hanlin-agent-starter-\(index)")
             }
+            if !profile.workflows.isEmpty {
+                NavigationLink {
+                    HanlinAgentWorkflowRunsView(profileID: profile.id, conversationID: conversationID)
+                } label: {
+                    Label(HanlinWorkflowRunText.value("workflow.run.savedDefinitions"), systemImage: "play.circle")
+                        .frame(minHeight: 44)
+                }.buttonStyle(.bordered)
+            }
             if let error {
                 Label(error, systemImage: "exclamationmark.circle")
                     .font(.callout).foregroundStyle(.secondary)

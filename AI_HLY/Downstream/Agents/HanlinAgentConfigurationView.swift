@@ -74,6 +74,15 @@ struct HanlinAgentConfigurationView: View {
             } footer: {
                 Text(text("Create, edit and reuse workflows with variables, conditions and dependencies."))
             }
+            if let existingModel {
+                Section {
+                    NavigationLink {
+                        HanlinAgentWorkflowRunsView(profileID: existingModel.id)
+                    } label: {
+                        Label(HanlinWorkflowRunText.value("workflow.run.title"), systemImage: "clock.arrow.circlepath")
+                    }
+                } footer: { Text(HanlinWorkflowRunText.value("workflow.run.savedFooter")) }
+            }
             Section {
                 NavigationLink {
                     HanlinAgentTriggerLibraryView(profile: $profile, agents: models)

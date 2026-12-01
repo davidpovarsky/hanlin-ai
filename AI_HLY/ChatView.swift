@@ -117,6 +117,7 @@ struct ChatView: View {
     @State private var agentSessionOwner = HanlinAppAgentSessionOwner()
     @State private var richPresentation = HanlinAppRichPresentation()
     @State private var showsResearchSources = false
+    @State private var workflowPanelProfileID: UUID?
     @Environment(\.openURL) private var openRichURL
 
     #if HANLIN_A2UI_POC
@@ -529,12 +530,25 @@ struct ChatView: View {
         }
     }
 
+    private var workflowProfileID: UUID? {
+        guard modelTemp.indices.contains(selectedModelIndex),
+              modelTemp[selectedModelIndex].identity == "agent" else { return nil }
+        return modelTemp[selectedModelIndex].id
+    }
+
     // Opaque boundaries keep the original modifier order without adding layout containers.
     private var agentConnectedWorkspace: some View {
         chatWorkspaceStack
         .chatMotionPreferences()
         .environment(\.hanlinAgentDelegationControls, liveDelegationControls)
         .toolbar {
+            ToolbarItem(placement: .secondaryAction) {
+                if let profileID = workflowProfileID {
+                    Button { workflowPanelProfileID = profileID } label: {
+                        Label(HanlinWorkflowRunText.value("workflow.run.title"), systemImage: "point.3.connected.trianglepath.dotted")
+                    }
+                }
+            }
             ToolbarItem(placement: .secondaryAction) {
                 Menu {
                     Button(hanlin: "Standard conversation") { richPresentation.select("hanlin.standard", conversation: chatRecord,
@@ -544,6 +558,21 @@ struct ChatView: View {
                     if resolvedChatShell.usesSourcesSidebar { Button(hanlin: "Sources") { showsResearchSources.toggle() } }
                 } label: { Label(hanlin: "Conversation presentation", systemImage: "rectangle.3.group") }
                 .disabled(isResponding)
+            }
+        }
+        .sheet(isPresented: Binding(get: { workflowPanelProfileID != nil }, set: {
+            if !$0 { workflowPanelProfileID = nil }
+        })) {
+            if let profileID = workflowPanelProfileID {
+                NavigationStack {
+                    HanlinAgentWorkflowRunsView(profileID: profileID, conversationID: chatRecord.id,
+                        liveOwner: agentSessionOwner, temporary: TemporaryRecord)
+                        .toolbar {
+                            ToolbarItem(placement: .cancellationAction) {
+                                Button(HanlinAgentEditorText.string("Done")) { workflowPanelProfileID = nil }
+                            }
+                        }
+                }
             }
         }
         #if HANLIN_A2UI_POC
