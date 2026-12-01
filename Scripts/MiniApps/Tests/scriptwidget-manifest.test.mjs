@@ -114,6 +114,18 @@ test('installed network declarations preserve the generated wildcard and reject 
     .some(item => item.originalCode === 'missing_network_domains'));
 });
 
+test('deep original package paths preserve traversal and NAME_MAX boundaries', async () => {
+  const entry = Array.from({length: 40}, (_, index) => 'nested' + index).join('/') + '/main.jsx';
+  const manifest = {...original(), entry, preview: entry.replace('main.jsx', 'preview.png')};
+  const run = value => validateScriptWidgetManifest({text: JSON.stringify(value), entry: value.entry,
+    compiler: ts, schema, exists: async name => name === value.entry});
+  assert.deepEqual((await run(manifest)).diagnostics, []);
+  for (const invalid of [entry + '/../escape.jsx', '/' + entry, 'a//main.jsx',
+    'x'.repeat(256) + '/main.jsx', 'a/\\bad/main.jsx']) {
+    assert.ok((await run({...manifest, entry: invalid})).diagnostics.some(item => item.originalCode === 'invalid_entry'), invalid);
+  }
+});
+
 test('original semantic and JSON shape errors include precise manifest locations', async () => {
   const cases = [
     ['missing_control_action', m => { m.controls[0].actionID = 'missing'; }],

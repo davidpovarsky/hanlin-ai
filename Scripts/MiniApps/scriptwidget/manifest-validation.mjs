@@ -1,13 +1,13 @@
 // Authoring translation of the installed original ScriptWidget Package 2.0
 // validator. Generation verifies the source digest before publishing this mapping.
-export const originalManifestValidationSHA256 = '2ba51a3d9c899d0e0145a88030f358944a374622782d10a0d3e116e963a6c16d';
+export const originalManifestValidationSHA256 = '034d6940bfaf2a7fac8f5de034e03f33c0525caea0b3d333f3b59b4f78a187ed';
 const byteCount = value => new TextEncoder().encode(value).length;
 const graphemes = new Intl.Segmenter(undefined, {granularity: 'grapheme'});
 const characterCount = value => [...graphemes.segment(value)].length;
 const components = value => {
   if (typeof value !== 'string' || /^[A-Za-z]:/.test(value)) return null;
   const parts = value.split('/');
-  return parts.length >= 1 && parts.length <= 16 && parts.every(part =>
+  return parts.length >= 1 && parts.every(part =>
     part && part !== '.' && part !== '..' && !part.includes('\\') && byteCount(part) <= 255 &&
     !/[\p{Cc}\p{Cf}]/u.test(part.replace(/[\u200C\u200D]/g, ''))) ? parts : null;
 };
