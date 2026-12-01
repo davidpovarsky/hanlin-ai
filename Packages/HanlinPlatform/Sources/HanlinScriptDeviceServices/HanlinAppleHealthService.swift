@@ -12,11 +12,16 @@ public actor HanlinAppleHealthService {
     public init(store: HKHealthStore = .init()) { self.store = store }
 
     public func requestReadAuthorization(for metrics: Set<HanlinScriptHealthMetric>) async throws {
+        try Task.checkCancellation()
         guard HKHealthStore.isHealthDataAvailable() else {
             throw HanlinAppleDeviceServiceError.unavailable(.health)
         }
-        let types = try Set(metrics.map { try quantityType($0) })
+        let types = Set(metrics.map { quantityType($0) })
+        try Task.checkCancellation()
         try await store.requestAuthorization(toShare: [], read: Set(types))
+        // Completion means the system's authorization flow finished. It does
+        // not reveal which read permissions the person granted.
+        try Task.checkCancellation()
     }
 
     public func sum(
@@ -24,18 +29,25 @@ public actor HanlinAppleHealthService {
         from startDate: Date,
         to endDate: Date
     ) async throws -> HanlinScriptHealthQuantity {
-        guard startDate <= endDate else {
-            throw HanlinAppleDeviceServiceError.invalidRequest("health_date_range")
+        try Task.checkCancellation()
+        try HanlinAppleHealthQueryValidation.dates(from: startDate, to: endDate)
+        let type = quantityType(metric)
+        let unit = unit(for: metric)
+        let options = try HanlinAppleHealthQueryValidation.statisticsOptions(
+            [.cumulativeSum], for: type, unit: unit
+        )
+        guard HKHealthStore.isHealthDataAvailable() else {
+            throw HanlinAppleDeviceServiceError.unavailable(.health)
         }
-        let type = try quantityType(metric)
         let predicate = HKQuery.predicateForSamples(withStart: startDate, end: endDate)
         let samples = HKSamplePredicate.quantitySample(type: type, predicate: predicate)
+        try Task.checkCancellation()
         let statistics = try await HKStatisticsQueryDescriptor(
             predicate: samples,
-            options: .cumulativeSum
+            options: options
         ).result(for: store)
-        let unit = unit(for: metric)
-        let value = statistics?.sumQuantity()?.doubleValue(for: unit) ?? 0
+        try Task.checkCancellation()
+        let value = try HanlinAppleHealthQueryValidation.requiredQuantityValue(statistics?.sumQuantity(), in: unit)
         return .init(
             metric: metric,
             value: value,
@@ -51,26 +63,27 @@ public actor HanlinAppleHealthService {
         to endDate: Date,
         options: Set<HanlinScriptHealthStatisticsOption>
     ) async throws -> HanlinScriptHealthStatistics? {
-        guard startDate <= endDate else {
-            throw HanlinAppleDeviceServiceError.invalidRequest("health_date_range")
-        }
-        guard !options.isEmpty else {
-            throw HanlinAppleDeviceServiceError.invalidRequest("health_statistics_options")
-        }
+        try Task.checkCancellation()
+        try HanlinAppleHealthQueryValidation.dates(from: startDate, to: endDate)
+        let type = quantityType(metric)
+        let unit = unit(for: metric)
+        let nativeOptions = try HanlinAppleHealthQueryValidation.statisticsOptions(options, for: type, unit: unit)
         try await requestReadAuthorization(for: [metric])
-        let type = try quantityType(metric)
+        try Task.checkCancellation()
         let predicate = HKQuery.predicateForSamples(withStart: startDate, end: endDate)
         let samples = HKSamplePredicate.quantitySample(type: type, predicate: predicate)
-        var nativeOptions: HKStatisticsOptions = []
-        if options.contains(.cumulativeSum) { nativeOptions.insert(.cumulativeSum) }
-        if options.contains(.discreteAverage) { nativeOptions.insert(.discreteAverage) }
+        try Task.checkCancellation()
         let statistics = try await HKStatisticsQueryDescriptor(
             predicate: samples,
             options: nativeOptions
         ).result(for: store)
-        let unit = unit(for: metric)
-        let sum = statistics?.sumQuantity()?.doubleValue(for: unit)
-        let average = statistics?.averageQuantity()?.doubleValue(for: unit)
+        try Task.checkCancellation()
+        let sum = try HanlinAppleHealthQueryValidation.quantityValue(
+            options.contains(.cumulativeSum) ? statistics?.sumQuantity() : nil, in: unit
+        )
+        let average = try HanlinAppleHealthQueryValidation.quantityValue(
+            options.contains(.discreteAverage) ? statistics?.averageQuantity() : nil, in: unit
+        )
         guard sum != nil || average != nil else { return nil }
         return .init(
             metric: metric,
@@ -86,23 +99,26 @@ public actor HanlinAppleHealthService {
         from startComponents: DateComponents,
         to endComponents: DateComponents
     ) async throws -> [HanlinScriptHealthActivitySummary] {
+        try Task.checkCancellation()
+        let calendar = Calendar.current
+        let days = try HanlinAppleHealthQueryValidation.activitySummaryDays(
+            from: startComponents, to: endComponents, defaultCalendar: calendar
+        )
         guard HKHealthStore.isHealthDataAvailable() else {
             throw HanlinAppleDeviceServiceError.unavailable(.health)
         }
+        try Task.checkCancellation()
         try await store.requestAuthorization(toShare: [], read: [HKObjectType.activitySummaryType()])
-        let calendar = Calendar.current
-        guard let inclusiveEnd = calendar.date(from: endComponents),
-              let exclusiveEnd = calendar.date(byAdding: .day, value: 1, to: inclusiveEnd) else {
-            throw HanlinAppleDeviceServiceError.invalidRequest("health_activity_summary_range")
-        }
-        var exclusiveEndComponents = calendar.dateComponents([.era, .year, .month, .day], from: exclusiveEnd)
-        exclusiveEndComponents.calendar = calendar
+        try Task.checkCancellation()
         let predicate = HKQuery.predicate(
-            forActivitySummariesBetweenStart: startComponents,
-            end: exclusiveEndComponents
+            forActivitySummariesBetweenStart: days.start,
+            end: days.end
         )
+        try Task.checkCancellation()
         let summaries = try await HKActivitySummaryQueryDescriptor(predicate: predicate).result(for: store)
-        return summaries.map { summary in
+        try Task.checkCancellation()
+        return try summaries.map { summary in
+            try Task.checkCancellation()
             let components = summary.dateComponents(for: calendar)
             var dateComponents: [String: Int] = [:]
             if let era = components.era { dateComponents["era"] = era }
@@ -112,14 +128,14 @@ public actor HanlinAppleHealthService {
             return .init(
                 dateComponents: dateComponents,
                 activityMoveMode: summary.activityMoveMode.rawValue,
-                activeEnergyBurned: summary.activeEnergyBurned.doubleValue(for: .kilocalorie()),
-                activeEnergyBurnedGoal: summary.activeEnergyBurnedGoal.doubleValue(for: .kilocalorie()),
-                appleMoveTime: summary.appleMoveTime.doubleValue(for: .minute()),
-                appleMoveTimeGoal: summary.appleMoveTimeGoal.doubleValue(for: .minute()),
-                appleExerciseTime: summary.appleExerciseTime.doubleValue(for: .minute()),
-                appleExerciseTimeGoal: summary.appleExerciseTimeGoal.doubleValue(for: .minute()),
-                appleStandHours: summary.appleStandHours.doubleValue(for: .count()),
-                appleStandHoursGoal: summary.appleStandHoursGoal.doubleValue(for: .count())
+                activeEnergyBurned: try HanlinAppleHealthQueryValidation.requiredQuantityValue(summary.activeEnergyBurned, in: .kilocalorie()),
+                activeEnergyBurnedGoal: try HanlinAppleHealthQueryValidation.requiredQuantityValue(summary.activeEnergyBurnedGoal, in: .kilocalorie()),
+                appleMoveTime: try HanlinAppleHealthQueryValidation.requiredQuantityValue(summary.appleMoveTime, in: .minute()),
+                appleMoveTimeGoal: try HanlinAppleHealthQueryValidation.requiredQuantityValue(summary.appleMoveTimeGoal, in: .minute()),
+                appleExerciseTime: try HanlinAppleHealthQueryValidation.requiredQuantityValue(summary.appleExerciseTime, in: .minute()),
+                appleExerciseTimeGoal: try HanlinAppleHealthQueryValidation.requiredQuantityValue(summary.appleExerciseTimeGoal, in: .minute()),
+                appleStandHours: try HanlinAppleHealthQueryValidation.requiredQuantityValue(summary.appleStandHours, in: .count()),
+                appleStandHoursGoal: try HanlinAppleHealthQueryValidation.requiredQuantityValue(summary.appleStandHoursGoal, in: .count())
             )
         }
     }
@@ -130,28 +146,33 @@ public actor HanlinAppleHealthService {
         limit: Int,
         reversed: Bool
     ) async throws -> [HanlinScriptHealthWorkout] {
-        guard startDate <= endDate, (1 ... 500).contains(limit) else {
-            throw HanlinAppleDeviceServiceError.invalidRequest("health_workout_query")
-        }
+        try Task.checkCancellation()
+        try HanlinAppleHealthQueryValidation.dates(from: startDate, to: endDate, field: "health_workout_query")
+        let nativeLimit = try HanlinAppleHealthQueryValidation.workoutLimit(limit)
         guard HKHealthStore.isHealthDataAvailable() else {
             throw HanlinAppleDeviceServiceError.unavailable(.health)
         }
         let workoutType = HKWorkoutType.workoutType()
+        try Task.checkCancellation()
         try await store.requestAuthorization(toShare: [], read: [workoutType])
+        try Task.checkCancellation()
         let predicate = HKQuery.predicateForSamples(withStart: startDate, end: endDate)
         let order: SortOrder = reversed ? .reverse : .forward
         let descriptor = HKSampleQueryDescriptor(
             predicates: [.workout(predicate)],
             sortDescriptors: [SortDescriptor(\HKWorkout.startDate, order: order)],
-            limit: limit
+            limit: nativeLimit
         )
+        try Task.checkCancellation()
         let values: [HKWorkout] = try await descriptor.result(for: store)
-        return values.map { workout in
+        try Task.checkCancellation()
+        return try values.map { workout in
+            try Task.checkCancellation()
             var statistics: [HanlinScriptHealthMetric: HanlinScriptHealthStatistics] = [:]
             for metric in HanlinScriptHealthMetric.allCases {
-                guard let native = try? quantityType(metric),
-                      let value = workout.statistics(for: native),
-                      let result = healthStatistics(value, metric: metric) else { continue }
+                let native = quantityType(metric)
+                guard let value = workout.statistics(for: native),
+                      let result = try healthStatistics(value, metric: metric) else { continue }
                 statistics[metric] = result
             }
             return .init(
@@ -168,10 +189,11 @@ public actor HanlinAppleHealthService {
     private func healthStatistics(
         _ statistics: HKStatistics,
         metric: HanlinScriptHealthMetric
-    ) -> HanlinScriptHealthStatistics? {
+    ) throws -> HanlinScriptHealthStatistics? {
         let unit = unit(for: metric)
-        let sum = statistics.sumQuantity()?.doubleValue(for: unit)
-        let average = statistics.averageQuantity()?.doubleValue(for: unit)
+        try HanlinAppleHealthQueryValidation.quantityUnit(unit, for: statistics.quantityType)
+        let sum = try HanlinAppleHealthQueryValidation.quantityValue(statistics.sumQuantity(), in: unit)
+        let average = try HanlinAppleHealthQueryValidation.quantityValue(statistics.averageQuantity(), in: unit)
         guard sum != nil || average != nil else { return nil }
         return .init(
             metric: metric,
@@ -183,17 +205,14 @@ public actor HanlinAppleHealthService {
         )
     }
 
-    private func quantityType(_ metric: HanlinScriptHealthMetric) throws -> HKQuantityType {
+    private func quantityType(_ metric: HanlinScriptHealthMetric) -> HKQuantityType {
         let identifier: HKQuantityTypeIdentifier = switch metric {
         case .steps: .stepCount
         case .walkingRunningDistance: .distanceWalkingRunning
         case .activeEnergy: .activeEnergyBurned
         case .heartRate: .heartRate
         }
-        guard let type = HKQuantityType.quantityType(forIdentifier: identifier) else {
-            throw HanlinAppleDeviceServiceError.unavailable(.health)
-        }
-        return type
+        return HKQuantityType(identifier)
     }
 
     private func unit(for metric: HanlinScriptHealthMetric) -> HKUnit {
