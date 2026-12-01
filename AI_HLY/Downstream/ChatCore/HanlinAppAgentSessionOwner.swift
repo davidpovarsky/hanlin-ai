@@ -231,6 +231,21 @@ final class HanlinAppAgentSessionOwner {
         bindings = restored
     }
 
+    /// Reads the same store, including its private transient root record, without
+    /// constructing another Session or restoring execution authority.
+    func canonicalPresentationSnapshot(conversation: ChatRecords, conversationID: UUID,
+                                       modelContext: ModelContext, temporary: Bool) throws -> HanlinConversationRecord? {
+        let namespace = try Self.namespace(conversationID: conversationID, temporary: temporary, modelContext: modelContext)
+        _ = try HanlinAppConversationStore.requireOriginalConversation(context: modelContext,
+            conversation: conversation, conversationID: conversationID, temporary: temporary)
+        guard let store else { return nil }
+        guard store.namespace == namespace, store.conversationID == conversationID,
+              store.belongsTo(context: modelContext, conversation: conversation, temporary: temporary) else {
+            throw HanlinHostError.staleContext
+        }
+        return try store.canonicalHistorySnapshot()
+    }
+
     private static func namespace(conversationID: UUID, temporary: Bool,
                                   modelContext: ModelContext) throws -> HanlinConversationNamespace {
         try HanlinApplicationContextRegistry.configuration(for: modelContext.container)
@@ -637,6 +652,7 @@ final class HanlinAppAgentSessionOwner {
         }
         guard let session, let host, contextGeneration == session.identity.context.generation else { throw HanlinHostError.staleContext }
         if let dataAccess { try requireDataAccess(dataAccess, request: request, modelContext: modelContext) }
+        try toolAdapter?.session.bindHostSession(session.identity)
         host.toolAdapter = toolAdapter
         bindAttachments(to: toolAdapter, identity: session.identity)
         let reference = HanlinAppAgentRowReference(rowID: request.rowID, uiRunID: request.uiRunID, messageID: request.rowID)
@@ -809,6 +825,7 @@ final class HanlinAppAgentSessionOwner {
                   self.activeUIRunID == request.uiRunID else { return false }
             return (try? self.requireDelegationParent(parent, request: request, modelContext: modelContext, access: access)) != nil
         })
+        try adapter?.session.bindHostSession(identity)
         childHost.toolAdapter = adapter
         childHost.confirmInvocation = { [weak self] invocation, scope in
             guard let self, self.contextGeneration == generation else { return false }

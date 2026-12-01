@@ -1,4 +1,5 @@
 import Foundation
+import HanlinPlatformContracts
 
 public typealias BoundedToolResultStore = ToolResultStore
 
@@ -76,6 +77,16 @@ public final class ToolResultStore: @unchecked Sendable {
                 } catch { storageError = error.localizedDescription }
             }
         } catch { storageError = error.localizedDescription }
+    }
+
+    /// Uses the existing result store with the original full Session namespace.
+    /// No current profile/account lookup and no fallback into another owner's legacy cache.
+    public convenience init(workspace: HanlinAgentWorkspaceIdentity) {
+        let base = workspace.isTemporary ? FileManager.default.temporaryDirectory
+            : FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
+                ?? FileManager.default.temporaryDirectory
+        self.init(directory: base.appending(path: "Hanlin/ToolResults/Scoped/\(workspace.storageIdentifier)",
+                                           directoryHint: .isDirectory))
     }
 
     public convenience init(maxStoredBytes: Int) {

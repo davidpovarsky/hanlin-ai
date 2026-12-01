@@ -2437,6 +2437,15 @@ private struct OwnerControlledTextModel: LanguageModelV3 {
         for try await event in stream { try owner.receive(event, uiRunID: uiRun) }
         try owner.producerStreamDrained(uiRunID: uiRun)
         #expect(!owner.bindings.isEmpty)
+        let retainedSnapshot = try owner.canonicalPresentationSnapshot(conversation: row,
+            conversationID: id, modelContext: context, temporary: true)
+        let snapshot = try #require(retainedSnapshot)
+        #expect(snapshot.conversationID == id && !snapshot.entries.isEmpty)
+        let foreignRow = ChatRecords(name: "Different original transient owner", type: "chat")
+        #expect(throws: HanlinHostError.staleContext) {
+            _ = try owner.canonicalPresentationSnapshot(conversation: foreignRow,
+                conversationID: try #require(foreignRow.id), modelContext: context, temporary: true)
+        }
         let replacement = try owner.clearHistory(conversation: row, conversationID: id,
             modelContext: context, temporary: true, replacementText: "Temporary history cleared")
         #expect(replacement.text == "Temporary history cleared")

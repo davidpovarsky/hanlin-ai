@@ -78,10 +78,25 @@ enum HanlinFileService {
 
         case .agent:
             let areaName = area.rawValue.capitalized
-            baseDirectory = appSupport
-                .appending(path: "HanlinAgent", directoryHint: .isDirectory)
-                .appending(path: areaName, directoryHint: .isDirectory)
-            try fm.createDirectory(at: baseDirectory, withIntermediateDirectories: true)
+            if let owner = context?.agentWorkspace {
+                let storageRoot = owner.isTemporary ? fm.temporaryDirectory : appSupport
+                let root = storageRoot.standardizedFileURL.resolvingSymlinksInPath()
+                let scoped = root.appending(path: "HanlinAgent/Scoped", directoryHint: .isDirectory)
+                    .appending(path: owner.storageIdentifier, directoryHint: .isDirectory)
+                    .appending(path: areaName, directoryHint: .isDirectory)
+                // Inspect the namespace directories before creating anything through them.
+                try rejectSymbolicLinks(from: root, to: scoped)
+                try fm.createDirectory(at: scoped, withIntermediateDirectories: true)
+                try rejectSymbolicLinks(from: root, to: scoped)
+                baseDirectory = scoped
+            } else {
+                // Legacy callers retain their original policy. A scoped caller never
+                // probes or falls back into these unscoped historical files.
+                baseDirectory = appSupport
+                    .appending(path: "HanlinAgent", directoryHint: .isDirectory)
+                    .appending(path: areaName, directoryHint: .isDirectory)
+                try fm.createDirectory(at: baseDirectory, withIntermediateDirectories: true)
+            }
 
         case .shared:
             if let context {
@@ -124,6 +139,21 @@ enum HanlinFileService {
         }
 
         return resolved
+    }
+
+    private static func rejectSymbolicLinks(from root: URL, to candidate: URL) throws {
+        let rootParts = root.standardizedFileURL.pathComponents
+        let parts = candidate.standardizedFileURL.pathComponents
+        guard parts.starts(with: rootParts) else { throw HanlinHostServiceError.pathOutOfScope(candidate.path) }
+        var current = root
+        for part in parts.dropFirst(rootParts.count) {
+            current.append(path: part)
+            // Query attributes even for a dangling symlink; fileExists follows it.
+            if let attributes = try? FileManager.default.attributesOfItem(atPath: current.path),
+               attributes[.type] as? FileAttributeType == .typeSymbolicLink {
+                throw HanlinHostServiceError.pathOutOfScope(candidate.path)
+            }
+        }
     }
 
     /// Backward-compatible helper for appID scope.

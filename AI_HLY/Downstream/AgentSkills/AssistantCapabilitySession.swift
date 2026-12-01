@@ -15,7 +15,9 @@ public final class AssistantCapabilitySession {
     public let chatID: String?
     public let isTemporaryChat: Bool
     public let capabilityAttachments: [HanlinCapabilityAttachment]
-    public let resultStore: ToolResultStore
+    public private(set) var resultStore: ToolResultStore
+    public private(set) var hostSession: HanlinHostSession?
+    private let usesProvidedResultStore: Bool
     public let agentProfile: HanlinAgentProfile?
     /// Immutable projection of existing agent rows used by this request's tools.
     let availableAgentProfiles: [HanlinAgentProfile]
@@ -58,6 +60,7 @@ public final class AssistantCapabilitySession {
         agentAncestorIDs: [UUID] = []
     ) {
         self.id = id
+        self.usesProvidedResultStore = resultStore != nil
         self.chatID = chatID
         self.isTemporaryChat = isTemporaryChat
         self.capabilityAttachments = capabilityAttachments
@@ -72,6 +75,24 @@ public final class AssistantCapabilitySession {
         } else { storageKey = "session-" + id.uuidString }
         self.resultStore = resultStore ?? ToolResultStore(directory: base.appending(path: "Hanlin/ToolResults/\(storageKey)", directoryHint: .isDirectory))
         self.exposedToolAliases = initialExposedAliases
+    }
+
+    /// Installed exactly once by the original Session owner before dispatch. Catalog
+    /// selection/preparation cannot turn a selected profile into filesystem authority.
+    func bindHostSession(_ identity: HanlinHostSession) throws {
+        if let hostSession {
+            guard hostSession == identity else { throw HanlinHostError.staleContext }
+            return
+        }
+        let owner = HanlinHostCallContext.forAgent(session: identity,
+            profileID: agentProfile?.id, temporary: isTemporaryChat).agentWorkspace!
+        if !usesProvidedResultStore { resultStore = ToolResultStore(workspace: owner) }
+        hostSession = identity
+    }
+
+    func originalHostCallContext(isFreeCode: Bool = false) -> HanlinHostCallContext? {
+        hostSession.map { .forAgent(session: $0, profileID: agentProfile?.id,
+                                  temporary: isTemporaryChat, isFreeCode: isFreeCode) }
     }
 
     func recordExplicitSkill(_ id: HanlinSkillID) {

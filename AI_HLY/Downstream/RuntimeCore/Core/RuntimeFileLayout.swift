@@ -1,4 +1,5 @@
 import Foundation
+import HanlinPlatformContracts
 
 struct RuntimeFileLayout: Sendable {
     enum Client: String, CaseIterable, Sendable {
@@ -65,6 +66,18 @@ struct RuntimeFileLayout: Sendable {
         let workspace = clientRoot.appending(path: identifier, directoryHint: .isDirectory)
         try FileManager.default.createDirectory(at: workspace, withIntermediateDirectories: true)
         return try validatedDescendant(workspace, of: clientRoot, allowRoot: false)
+    }
+
+    /// Stable agent workspace within this original runtime layout. The supplied
+    /// identity must come from the caller's captured Host context, never a file handle.
+    func agentWorkspace(_ identity: HanlinAgentWorkspaceIdentity) throws -> URL {
+        if identity.isTemporary {
+            let allowed = temporary.appending(path: "agent-workspaces", directoryHint: .isDirectory)
+            let result = allowed.appending(path: identity.storageIdentifier, directoryHint: .isDirectory)
+            try FileManager.default.createDirectory(at: result, withIntermediateDirectories: true)
+            return try validatedDescendant(result, of: allowed)
+        }
+        return try workspace(client: .agents, identifier: identity.storageIdentifier)
     }
 
     /// Explicitly selected CLI inputs may live anywhere the app can actually

@@ -397,6 +397,8 @@ enum AssistantToolBridge {
                                 outcome: .rejectedByAvailability)
       }
       return await HanlinAgentProfileContext.$current.withValue(context.capabilitySession?.agentProfile) {
+      let originalContext = context.capabilitySession?.originalHostCallContext()
+      return await HanlinHostCallContext.$current.withValue(originalContext) {
       var result: NativeToolResult
       var executionContext = context
       executionContext.composerConfiguration = context.capabilitySession?.composerConfiguration(for: alias)
@@ -427,6 +429,7 @@ enum AssistantToolBridge {
       result.diagnostics.backendRoute = backendRouteDescription(resolution.backend)
       result.diagnostics.source = backendSource(resolution.backend)
       return result
+      }
       }
     }
 

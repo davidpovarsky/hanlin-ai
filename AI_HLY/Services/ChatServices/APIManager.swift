@@ -4449,7 +4449,8 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                     receipt: .init(invocationID: invocation.invocationID, effectState: .uncertain))
             }
             let result = try await HanlinAgentProfileContext.$current.withValue(invocation.profile) {
-                let callContext = HanlinHostCallContext.forAgent(isFreeCode: true)
+                let callContext = HanlinHostCallContext.forAgent(session: parent.identity,
+                    profileID: invocation.profile.id, temporary: original.temporary, isFreeCode: true)
                 let envelope = HanlinJSONValue.object(["operationID": .string(operationID),
                     "parameters": invocation.arguments, "schemaRevision": .integer(1)])
                 return try await HanlinHostServicesBroker.shared.invokeApple(operation: "apple.invoke",
@@ -4507,8 +4508,18 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                     throw HanlinHostError.unresolvedWrite
                 }
                 guard case .completed = result.result.outcome else { throw HanlinHostError.unresolvedWrite }
-                let results = AssistantCapabilitySession(id: checkpoint.invocationID,
-                    chatID: checkpoint.invocationID.uuidString, isTemporaryChat: original.temporary).resultStore
+                let calls = record.entries.compactMap { candidate -> HanlinHostCallIdentity? in
+                    guard case .hostResultIdentity(_, let call) = candidate.payload,
+                          call.runID == entry.runID, call.providerCallID == callID,
+                          call.invocationID == result.result.invocationID else { return nil }
+                    return call
+                }
+                guard calls.count == 1, let call = calls.first,
+                      call.session.context == result.context else { throw HanlinHostError.invalidRecord }
+                let workspace = HanlinHostCallContext.forAgent(session: call.session,
+                    profileID: record.agentProfileSnapshots?[entry.runID]?.id,
+                    temporary: original.temporary).agentWorkspace!
+                let results = ToolResultStore(workspace: workspace)
                 guard let reference = result.reconciliationReference, let retained = results.fullPayload(for: reference) else {
                     throw HanlinAgentProfileError.invalid("The native effect is acknowledged, but its original output was not retained. Recover the actual result before resuming dependent steps.")
                 }
