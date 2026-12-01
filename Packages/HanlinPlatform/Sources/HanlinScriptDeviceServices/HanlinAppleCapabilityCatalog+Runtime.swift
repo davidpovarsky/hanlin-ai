@@ -102,6 +102,15 @@ extension HanlinAppleCapabilityCatalog {
                 #else
                 entry.runtimeAvailability = "unsupported"
                 #endif
+            case "natural_language":
+                #if canImport(NaturalLanguage)
+                let discoveryOrLocal = ["detect_language", "tokenize", "token_range", "available_tag_schemes", "embedding_info", "contextual_models", "gazetteer_compile", "gazetteer_lookup"]
+                entry.runtimeAvailability = discoveryOrLocal.contains(String(entry.operationID.dropFirst("natural_language.".count))) ? "available" : "unknown"
+                requirements["systemAuthorization"] = "notRequired"
+                notes.append("Native model assets and language support are determined per request. Discovery does not download models or compute embeddings.")
+                #else
+                entry.runtimeAvailability = "unsupported"
+                #endif
             case "weather":
                 #if os(iOS)
                 entry.runtimeAvailability = "unknown"
