@@ -58,6 +58,7 @@ final class SkillCenterCompatibilityPresentation {
     private(set) var isRechecking = false
     private(set) var errorMessage: String?
     private var request: UUID?
+    private var runtimeRefreshPending = false
 
     /// Counts preserve each original status instead of inventing a skill-wide
     /// readiness. Instruction parsing never counts as a verified script run.
@@ -72,8 +73,19 @@ final class SkillCenterCompatibilityPresentation {
         }.joined(separator: " · ")
     }
 
+    /// Runtime startup can emit several notifications during an explicit recheck.
+    /// Coalesce them without cancelling startup, then reload once its owner ends.
+    func runtimeAvailabilityDidChange() -> Bool {
+        if isRechecking {
+            runtimeRefreshPending = true
+            return false
+        }
+        return true
+    }
+
     func invalidate() {
         request = nil
+        runtimeRefreshPending = false
         entries = []
         installHints = []
         isLoading = false
@@ -88,11 +100,13 @@ final class SkillCenterCompatibilityPresentation {
         performRecheck: @MainActor (Action) async throws -> Void,
         loadPlan: @MainActor (Action) async throws -> C.ExecutionPlan,
         loadPolicy: @MainActor () async -> SkillRuntimeOpenClaw.Report?,
-        isCurrent: @MainActor () -> Bool
+        isCurrent: @MainActor () -> Bool,
+        requestPassiveRefresh: @MainActor () -> Void = {}
     ) async {
         guard !Task.isCancelled else { return }
         let token = UUID()
         request = token
+        runtimeRefreshPending = false
         entries = []
         installHints = []
         errorMessage = nil
@@ -103,8 +117,12 @@ final class SkillCenterCompatibilityPresentation {
         isRechecking = actionToRecheck != nil
         defer {
             if request == token {
+                let needsRefresh = runtimeRefreshPending && actionToRecheck != nil
+                    && !Task.isCancelled && isCurrent()
+                runtimeRefreshPending = false
                 isLoading = false
                 isRechecking = false
+                if needsRefresh { requestPassiveRefresh() }
             }
         }
         func acceptsResult() -> Bool { !Task.isCancelled && request == token && isCurrent() }
@@ -443,9 +461,9 @@ private struct SkillCenterSkillRow: View {
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { localRefreshID = UUID() }
         }
-        .onReceive(NotificationCenter.default.publisher(for: RuntimeAvailabilityStore.didChangeNotification)) { _ in
-            // A user-requested recheck already reloads all passive plans after startup.
-            if !compatibility.isRechecking { localRefreshID = UUID() }
+        .onReceive(NotificationCenter.default.publisher(for: RuntimeAvailabilityStore.didChangeNotification)
+            .receive(on: DispatchQueue.main)) { _ in
+            if compatibility.runtimeAvailabilityDidChange() { localRefreshID = UUID() }
         }
         .onDisappear {
             operation?.cancel()
@@ -557,7 +575,8 @@ private struct SkillCenterSkillRow: View {
             },
             isCurrent: {
                 loadID == identity && SkillStore.shared.isSkillEnabled(id: selectedSkillID)
-            }
+            },
+            requestPassiveRefresh: { localRefreshID = UUID() }
         )
     }
 

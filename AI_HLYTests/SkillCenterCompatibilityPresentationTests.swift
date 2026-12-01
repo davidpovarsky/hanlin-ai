@@ -80,6 +80,118 @@ struct SkillCenterCompatibilityPresentationTests {
         #expect(!presentation.isRechecking)
     }
 
+    @Test("Runtime changes during later plan or policy reads schedule one passive refresh without restarting")
+    func runtimeChangesDuringRecheckCoalesceIntoPassiveRefresh() async {
+        for suspendPolicy in [false, true] {
+            let first = Action(path: "scripts/first.mjs", engine: .node)
+            let selected = Action(path: "scripts/selected.py", engine: .python)
+            let actions = [first, selected]
+            let suspended = SuspendedValue<Void>()
+            let presentation = Presentation()
+            var runtimeChanged = false
+            var rechecks = 0
+            var planReads = 0
+            var passiveRequests = 0
+            var passiveTask: Task<Void, Never>?
+            let request = Task { @MainActor in
+                await presentation.refresh(isEnabled: true, discover: { actions }, recheck: selected,
+                    performRecheck: { _ in rechecks += 1 },
+                    loadPlan: { action in
+                        planReads += 1
+                        // Sample before the notification, as an earlier engine plan does.
+                        let sampled = makePlan(action, readiness: runtimeChanged ? .unknown : .likely)
+                        if !suspendPolicy && action == selected { await suspended.value() }
+                        return sampled
+                    },
+                    loadPolicy: {
+                        if suspendPolicy { await suspended.value() }
+                        return nil
+                    }, isCurrent: { true },
+                    requestPassiveRefresh: {
+                        passiveRequests += 1
+                        passiveTask = Task { @MainActor in
+                            await refresh(presentation, actions: actions) { action in
+                                planReads += 1
+                                return makePlan(action, readiness: runtimeChanged ? .unknown : .likely)
+                            }
+                        }
+                    })
+            }
+            await suspended.waitUntilSuspended()
+            #expect(presentation.isRechecking)
+            #expect(rechecks == 1)
+            #expect(planReads == 2)
+            runtimeChanged = true
+            #expect(!presentation.runtimeAvailabilityDidChange())
+            #expect(!presentation.runtimeAvailabilityDidChange())
+            #expect(passiveRequests == 0)
+            #expect(!request.isCancelled)
+            suspended.resume(returning: ())
+            await request.value
+            await passiveTask?.value
+            #expect(passiveRequests == 1)
+            #expect(rechecks == 1)
+            #expect(planReads == 4)
+            #expect(presentation.entries.map(\.status) == ["UNKNOWN", "UNKNOWN"])
+            #expect(!presentation.isLoading)
+            #expect(!presentation.isRechecking)
+            #expect(presentation.runtimeAvailabilityDidChange())
+        }
+    }
+
+    @Test("A replaced recheck cannot use a queued notification to refresh its successor")
+    func retiredRecheckDoesNotRefreshNewSelection() async {
+        let old = Action(path: "scripts/old.mjs", engine: .node)
+        let current = Action(path: "scripts/current.py", engine: .python)
+        let suspended = SuspendedValue<SkillRuntimeOpenClaw.Report?>()
+        let presentation = Presentation()
+        var passiveRequests = 0
+        let request = Task { @MainActor in
+            await presentation.refresh(isEnabled: true, discover: { [old] }, recheck: old,
+                performRecheck: { _ in },
+                loadPlan: { action in makePlan(action, readiness: .likely) },
+                loadPolicy: { await suspended.value() }, isCurrent: { true },
+                requestPassiveRefresh: { passiveRequests += 1 })
+        }
+        await suspended.waitUntilSuspended()
+        #expect(!presentation.runtimeAvailabilityDidChange())
+        await refresh(presentation, actions: [current]) { action in makePlan(action, readiness: .unknown) }
+        suspended.resume(returning: nil)
+        await request.value
+        #expect(passiveRequests == 0)
+        #expect(presentation.entries.map(\.action) == [current])
+        #expect(presentation.statusSummary == "UNKNOWN")
+        #expect(!presentation.isRechecking)
+    }
+
+    @Test("A disabled or invalidated row discards runtime notifications queued during recheck")
+    func retiredRowDoesNotRestartAfterRuntimeChange() async {
+        for invalidate in [false, true] {
+            let action = Action(path: "scripts/run.mjs", engine: .node)
+            let suspended = SuspendedValue<SkillRuntimeOpenClaw.Report?>()
+            let presentation = Presentation()
+            var current = true
+            var passiveRequests = 0
+            let request = Task { @MainActor in
+                await presentation.refresh(isEnabled: true, discover: { [action] }, recheck: action,
+                    performRecheck: { _ in },
+                    loadPlan: { action in makePlan(action, readiness: .likely) },
+                    loadPolicy: { await suspended.value() }, isCurrent: { current },
+                    requestPassiveRefresh: { passiveRequests += 1 })
+            }
+            await suspended.waitUntilSuspended()
+            #expect(!presentation.runtimeAvailabilityDidChange())
+            current = false
+            if invalidate { presentation.invalidate() }
+            suspended.resume(returning: nil)
+            await request.value
+            #expect(passiveRequests == 0)
+            #expect(presentation.entries.allSatisfy { $0.plan == nil })
+            #expect(!presentation.isLoading)
+            #expect(!presentation.isRechecking)
+        }
+    }
+
     @Test("Disabled rows and actions removed after opening the menu cannot request runtime work")
     func disabledOrRemovedActionsCannotRecheck() async {
         let action = Action(path: "scripts/removed.mjs", engine: .node)
@@ -164,18 +276,22 @@ struct SkillCenterCompatibilityPresentationTests {
         let suspended = SuspendedValue<Void>()
         let presentation = Presentation()
         var planReads = 0
+        var passiveRequests = 0
         let request = Task { @MainActor in
             await presentation.refresh(isEnabled: true, discover: { [action] }, recheck: action,
                 performRecheck: { _ in await suspended.value() },
                 loadPlan: { action in planReads += 1; return makePlan(action, readiness: .verified) },
-                loadPolicy: { nil }, isCurrent: { true })
+                loadPolicy: { nil }, isCurrent: { true },
+                requestPassiveRefresh: { passiveRequests += 1 })
         }
         await suspended.waitUntilSuspended()
         #expect(presentation.isRechecking)
+        #expect(!presentation.runtimeAvailabilityDidChange())
         request.cancel()
         suspended.resume(returning: ())
         await request.value
         #expect(planReads == 0)
+        #expect(passiveRequests == 0)
         #expect(presentation.entries.allSatisfy { $0.plan == nil })
         #expect(presentation.statusSummary == "UNKNOWN")
         #expect(!presentation.isRechecking)
