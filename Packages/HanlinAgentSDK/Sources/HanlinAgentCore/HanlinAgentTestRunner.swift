@@ -418,12 +418,18 @@ public final class HanlinAgentTestRunner {
             result.status = .failed
             result.failureCode = Self.safeCode(drainError, fallback: .receiptUnavailable)
             haltCode = result.failureCode // Do not admit more effects with an unresolved original writer.
-        } else if cancellationRequested || Task.isCancelled || state.cancelled {
+        } else if cancellationRequested || Task.isCancelled {
             result.status = .cancelled
             result.failureCode = HanlinHostError.cancelled.rawValue
         } else if let executionError {
-            result.status = .failed
-            result.failureCode = Self.safeCode(executionError, fallback: .executionFailed)
+            // Draining the owned Session can report cancellation after an observer
+            // failed. Preserve that original failure; cleanup is not its cause.
+            let code = Self.safeCode(executionError, fallback: .executionFailed)
+            result.status = code == HanlinHostError.cancelled.rawValue ? .cancelled : .failed
+            result.failureCode = code
+        } else if state.cancelled {
+            result.status = .cancelled
+            result.failureCode = HanlinHostError.cancelled.rawValue
         } else if state.invalidArtifact {
             result.status = .failed
             result.failureCode = HanlinAgentTestingError.invalidArtifact.rawValue
@@ -494,6 +500,9 @@ public final class HanlinAgentTestRunner {
         if let error = error as? HanlinAgentTestingError { return error.rawValue }
         if let error = error as? HanlinHostError { return error.rawValue }
         if error is CancellationError { return HanlinHostError.cancelled.rawValue }
+        if let error = error as? HanlinChatError, case .cancelled = error {
+            return HanlinHostError.cancelled.rawValue
+        }
         return fallback.rawValue
     }
 
