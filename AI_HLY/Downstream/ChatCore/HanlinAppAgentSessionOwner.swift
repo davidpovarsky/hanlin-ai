@@ -52,7 +52,25 @@ final class HanlinAppAgentSessionOwner {
     @ObservationIgnored var onDelegationActivityEvents: ((UUID, [AgentEvent]) -> Void)?
     @ObservationIgnored private var childSessions: [UUID: HanlinAgentSession] = [:]
     @ObservationIgnored private var childCoordinators: [UUID: HanlinAgentDelegationCoordinator] = [:]
-    @ObservationIgnored private var workflowCoordinators: [UUID: HanlinAgentWorkflowCoordinator] = [:]
+    private struct WorkflowCoordinatorKey: Equatable, Sendable {
+        let parent: HanlinHostSession
+        let parentRunID: UUID
+        let access: DataAccess
+        let uiRunID: UUID
+        let rowID: UUID
+        let sceneID: UUID
+        let conversationID: UUID
+        let temporary: Bool
+        let modelContext: ObjectIdentifier
+        let conversation: ObjectIdentifier
+        let generation: UUID?
+        let revocationGeneration: UUID
+    }
+    private struct WorkflowCoordinatorBinding {
+        let key: WorkflowCoordinatorKey
+        let coordinator: HanlinAgentWorkflowCoordinator
+    }
+    @ObservationIgnored private var workflowCoordinators: [UUID: WorkflowCoordinatorBinding] = [:]
     @ObservationIgnored var workflowCommandHandler: ((HanlinAgentWorkflowCommand) async throws -> HanlinJSONValue)?
     private(set) var workflowRunSnapshots: [UUID: HanlinAgentWorkflowRun] = [:]
 
@@ -489,7 +507,7 @@ final class HanlinAppAgentSessionOwner {
         activeUIRunID = nil; activeReference = nil; activeUserOperation = nil
         childSessions = childSessions.filter { $0.value.isRunning }
         childCoordinators = childCoordinators.filter { !$0.value.runningDelegationIDs.isEmpty }
-        workflowCoordinators = workflowCoordinators.filter { $0.value.isRunning }
+        workflowCoordinators = workflowCoordinators.filter { $0.value.coordinator.isRunning }
     }
 
     private func prepareRun(request: Request, modelContext: ModelContext,
@@ -499,7 +517,9 @@ final class HanlinAppAgentSessionOwner {
         let userOperation = RuntimeUserOperation.current
         try Task.checkCancellation()
         guard !starting, activeUIRunID == nil else { throw HanlinHostError.duplicateInvocation }
-        guard childSessions.values.allSatisfy({ !$0.isRunning }) else { throw HanlinHostError.unresolvedWrite }
+        guard childSessions.values.allSatisfy({ !$0.isRunning }),
+              workflowCoordinators.values.allSatisfy({ !$0.coordinator.isRunning }) else { throw HanlinHostError.unresolvedWrite }
+        workflowRunSnapshots.removeAll()
         starting = true
         defer { starting = false; startingGeneration = nil }
         let admissionGeneration = revocationGeneration
@@ -637,7 +657,7 @@ final class HanlinAppAgentSessionOwner {
     func isCurrentDelegation(_ id: UUID, uiRunID: UUID) -> Bool {
         guard (try? delegationParent(uiRunID: uiRunID)) != nil else { return false }
         return childCoordinators.values.contains { $0.runningDelegationIDs.contains(id) }
-            || workflowCoordinators.values.contains { $0.snapshot?.checkpoints.values.contains { $0.invocationID == id && $0.state == .running } == true }
+            || workflowCoordinators.values.contains { $0.coordinator.snapshot?.checkpoints.values.contains { $0.invocationID == id && $0.state == .running } == true }
     }
 
     func cancelDelegation(_ id: UUID, uiRunID: UUID) async throws {
@@ -716,7 +736,17 @@ final class HanlinAppAgentSessionOwner {
                              valueProtection: HanlinWorkflowValueProtection? = nil,
                              performer: @escaping HanlinAgentWorkflowCoordinator.Performer) throws -> HanlinAgentWorkflowCoordinator {
         try requireDelegationParent(parent, request: request, modelContext: modelContext, access: access)
-        if let existing = workflowCoordinators[id] { return existing }
+        guard let parentRunID = parent.currentRunID else { throw HanlinHostError.staleContext }
+        let key = WorkflowCoordinatorKey(parent: parent.identity, parentRunID: parentRunID, access: access,
+            uiRunID: request.uiRunID, rowID: request.rowID, sceneID: request.sceneID,
+            conversationID: request.conversationID, temporary: request.temporary,
+            modelContext: ObjectIdentifier(modelContext), conversation: ObjectIdentifier(request.conversation),
+            generation: contextGeneration, revocationGeneration: revocationGeneration)
+        if let existing = workflowCoordinators[id] {
+            if existing.key == key { return existing.coordinator }
+            guard !existing.coordinator.isRunning else { throw HanlinHostError.unresolvedWrite }
+            workflowCoordinators.removeValue(forKey: id)
+        }
         let store = try workflowStore(id: id, parent: parent, request: request, modelContext: modelContext, access: access)
         let value = HanlinAgentWorkflowCoordinator(namespace: access.namespace, store: store,
             admission: { [weak self, weak parent] _ in
@@ -725,11 +755,27 @@ final class HanlinAppAgentSessionOwner {
             }, performer: performer, valueProtection: valueProtection)
         let generation = contextGeneration
         value.onChange = { [weak self] snapshot in
-            guard let self, self.contextGeneration == generation, self.activeUIRunID == request.uiRunID else { return }
+            guard let self, self.contextGeneration == generation, self.activeUIRunID == request.uiRunID,
+                  self.workflowCoordinators[id]?.key == key else { return }
             self.workflowRunSnapshots[snapshot.id] = snapshot
         }
-        workflowCoordinators[id] = value
+        workflowCoordinators[id] = .init(key: key, coordinator: value)
         return value
+    }
+
+    /// Live controls follow the actual coordinator/request binding, never the presence
+    /// of a historical snapshot under a different parent run.
+    func isCurrentWorkflow(_ id: UUID, uiRunID: UUID) -> Bool {
+        guard activeUIRunID == uiRunID, let binding = workflowCoordinators[id],
+              binding.key.uiRunID == uiRunID, binding.key.generation == contextGeneration,
+              binding.key.revocationGeneration == revocationGeneration,
+              binding.key.access == dataAccessBinding?.access else { return false }
+        let parent = session?.identity.id == binding.key.parent.id ? session : childSessions[binding.key.parent.id]
+        return parent?.identity == binding.key.parent && parent?.currentRunID == binding.key.parentRunID
+    }
+
+    func isWorkflowExecuting(_ id: UUID, uiRunID: UUID) -> Bool {
+        isCurrentWorkflow(id, uiRunID: uiRunID) && workflowCoordinators[id]?.coordinator.isRunning == true
     }
 
     func workflowRuns(parent: HanlinAgentSession, request: Request,
@@ -846,7 +892,7 @@ final class HanlinAppAgentSessionOwner {
         // Completed child sessions are durable in the original row; release only idle owners.
         childSessions = childSessions.filter { $0.value.isRunning }
         childCoordinators = childCoordinators.filter { !$0.value.runningDelegationIDs.isEmpty }
-        workflowCoordinators = workflowCoordinators.filter { $0.value.isRunning }
+        workflowCoordinators = workflowCoordinators.filter { $0.value.coordinator.isRunning }
         activeUIRunID = nil; activeReference = nil
         activeUserOperation = nil
     }
@@ -954,7 +1000,7 @@ final class HanlinAppAgentSessionOwner {
     private func enqueueInvalidation(_ originalSession: HanlinAgentSession?) {
         let children = Array(childSessions.values)
         let coordinators = Array(childCoordinators.values)
-        let workflows = Array(workflowCoordinators.values)
+        let workflows = workflowCoordinators.values.map(\.coordinator)
         childSessions.removeAll(); childCoordinators.removeAll(); workflowCoordinators.removeAll()
         guard originalSession != nil || !children.isEmpty || !workflows.isEmpty else { return }
         let previous = pendingInvalidation
