@@ -30,7 +30,7 @@ public struct TranslationProviderMiniChatView: View {
                         sourceText: session.sourceText,
                         availableHeight: geometry.size.height,
                         onSend: send,
-                        onStop: nil,
+                        onStop: session.cancelChat,
                         onHome: { session.path = [] },
                         onApps: { session.path.append(.apps) }
                     )
