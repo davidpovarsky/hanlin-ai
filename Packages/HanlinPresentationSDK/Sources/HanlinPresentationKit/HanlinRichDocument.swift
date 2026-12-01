@@ -22,6 +22,41 @@ public struct HanlinRichDocument: Codable, Hashable, Sendable {
     public private(set) var plainTextBaseBytes: Int? = nil
     public var snapshot: MessagePresentationSnapshot
 
+    // Presentation provenance is deliberately transient. A host may retain this
+    // value across SwiftUI updates while its durable JSON contract stays exactly
+    // the same. Exact encoded equality also detects host mutations of a copy.
+    private struct PresentationEmission: Sendable {
+        let origin: UUID
+        let sequence: UInt64
+        let encodedValue: String
+    }
+    private var presentationEmission: PresentationEmission?
+
+    private enum CodingKeys: String, CodingKey {
+        case schemaVersion, source, plainText, plainTextBaseBytes, snapshot
+    }
+
+    public static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.schemaVersion == rhs.schemaVersion && lhs.source == rhs.source
+            && lhs.plainText == rhs.plainText && lhs.plainTextBaseBytes == rhs.plainTextBaseBytes
+            && lhs.snapshot == rhs.snapshot
+    }
+
+    public func hash(into hasher: inout Hasher) {
+        hasher.combine(schemaVersion); hasher.combine(source); hasher.combine(plainText)
+        hasher.combine(plainTextBaseBytes); hasher.combine(snapshot)
+    }
+
+    package mutating func recordPresentationEmission(origin: UUID, sequence: UInt64, encodedValue: String) {
+        presentationEmission = .init(origin: origin, sequence: sequence, encodedValue: encodedValue)
+    }
+
+    package func isUnchangedPresentationEmission(origin: UUID, through sequence: UInt64,
+                                                encodedValue: String) -> Bool {
+        guard let emission = presentationEmission else { return false }
+        return emission.origin == origin && emission.sequence <= sequence && emission.encodedValue == encodedValue
+    }
+
     public init(source: String, snapshot: MessagePresentationSnapshot, plainText: String = "") {
         schemaVersion = Self.currentSchemaVersion
         self.source = source

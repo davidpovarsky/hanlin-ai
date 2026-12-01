@@ -61,6 +61,24 @@ public final class MessageOpenUIStateStore {
     /// not roll back a more recent edit in another block. $variables are atomic;
     /// ordinary form maps merge their independently changed fields.
     public func mergeRendererState(_ next: [String: PresentationValue], previous: [String: PresentationValue]) {
+        merge(rendererUpdates(next, previous: previous))
+    }
+
+    /// A persistent document validates the full candidate before acknowledging
+    /// a renderer. Rejected input stays in that renderer's editable draft, not
+    /// in shared sibling state. Returning to the old valid baseline can recover
+    /// even when the renderer reports no delta against its last acknowledgement.
+    package func mergeRendererState(_ next: [String: PresentationValue], previous: [String: PresentationValue],
+                                    validating validate: (MessagePresentationSnapshot) throws -> Void) throws {
+        let merged = values.merging(rendererUpdates(next, previous: previous)) { _, new in new }
+        var candidate = snapshot
+        candidate.values = merged
+        try validate(candidate)
+        guard merged != values else { return }
+        values = merged; changed()
+    }
+
+    private func rendererUpdates(_ next: [String: PresentationValue], previous: [String: PresentationValue]) -> [String: PresentationValue] {
         var updates: [String: PresentationValue] = [:]
         for (key, value) in next where value != previous[key] {
             if !key.hasPrefix("$"), let fields = value.object, fields["componentType"] == nil {
@@ -72,7 +90,7 @@ public final class MessageOpenUIStateStore {
                 updates[key] = .object(currentFields)
             } else { updates[key] = value }
         }
-        merge(updates)
+        return updates
     }
     public func setExpanded(_ expanded: Bool, activityID: String) {
         let wasExpanded = expandedActivityIDs.contains(activityID)

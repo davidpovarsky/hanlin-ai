@@ -1,5 +1,6 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
+import { flushSync } from 'react-dom';
 import { Renderer } from '@openuidev/react-lang';
 import { ThemeProvider } from '@openuidev/react-ui';
 import { libraries } from './catalogs.jsx';
@@ -15,15 +16,24 @@ let mounted, native, libraryKey;
 let previousState = {};
 let current;
 let nativeChannel;
+let reactStateAcknowledgement = Promise.resolve();
 // UI arguments remain normalized JSON; the original Host provenance checks apply.
 const plainJSON = value => JSON.parse(JSON.stringify(value));
 const { reactToolProvider } = createHostToolProviders(post);
-function stateChanged(state, previous = previousState) {
+function stateChanged(state, generation, previous = previousState) {
+  if (current?.generation !== generation) return;
   const before = encodeState(previous); previousState = state;
   const encoded = encodeState(state);
-  if (JSON.stringify(before) !== JSON.stringify(encoded)) post({ kind: 'state', state: encoded, previous: before }).catch(report);
+  if (JSON.stringify(before) !== JSON.stringify(encoded)) {
+    reactStateAcknowledgement = post({ kind: 'state', generation, state: encoded, previous: before });
+    reactStateAcknowledgement.catch(error => { if (current?.generation === generation) report(error); });
+  }
 }
-function action(event) { return post({ kind: 'action', event: plainJSON(event) }); }
+async function action(event, generation) {
+  await reactStateAcknowledgement;
+  if (current?.generation !== generation) return Promise.reject(new Error('Presentation replaced'));
+  return post({ kind: 'action', generation, event: plainJSON(event) });
+}
 
 // A host snapshot is an acknowledgement of native edits, not permission to
 // restore a prefix while newer keystrokes are still crossing the WK bridge.
@@ -49,17 +59,24 @@ function updateNative(input, key, library) {
       return post({ ...body, generation, editSequence: channel.editSequence, eventSequence: ++channel.eventSequence });
     };
     channel.state = (state, force = false) => {
-      if (nativeChannel !== channel) return;
+      if (nativeChannel !== channel) return Promise.reject(new Error('Presentation replaced'));
       const encoded = encodeState(state);
       if (force || JSON.stringify(encoded) !== JSON.stringify(channel.baseline)) {
-        emit({ kind: 'state', state: encoded, previous: channel.baseline }).catch(error => reportNative(channel, error));
+        const acknowledgement = emit({ kind: 'state', state: encoded, previous: channel.baseline });
+        acknowledgement.catch(error => reportNative(channel, error));
+        return acknowledgement;
       }
+      return Promise.resolve(null);
     };
     const { nativeToolProvider } = createHostToolProviders(emit);
     native = new NativeRuntime({ library, toolProvider: nativeToolProvider,
       onTree: tree => { if (nativeChannel === channel) emit({ kind: 'tree', tree: encodeState(tree) }).catch(error => reportNative(channel, error)); },
       onState: state => channel.state(state),
-      onAction: event => emit({ kind: 'action', event: plainJSON(event) }),
+      onAction: async event => {
+        await channel.state(native.lastState, true);
+        if (nativeChannel !== channel) throw new Error('Presentation replaced');
+        return emit({ kind: 'action', event: plainJSON(event) });
+      },
       onError: message => reportNative(channel, message) });
     libraryKey = key;
   }
@@ -76,6 +93,8 @@ function updateNative(input, key, library) {
 
 window.hanlinOpenUI = {
   update(input) {
+    if (current && sequence(input.generation) && input.generation < current.generation) return;
+    if (current?.generation !== input.generation) reactStateAcknowledgement = Promise.resolve();
     current = input;
     const key = input.catalogID ?? 'openui.original@1';
     const library = libraries[key];
@@ -87,7 +106,8 @@ window.hanlinOpenUI = {
       previousState = restoredState;
       mounted ??= createRoot(document.getElementById('root'));
       mounted.render(<ThemeProvider><Renderer library={library} response={input.program} isStreaming={!input.complete}
-        initialState={restoredState} onStateUpdate={stateChanged} onAction={action}
+        initialState={restoredState} onStateUpdate={state => stateChanged(state, input.generation)}
+        onAction={event => action(event, input.generation)}
         toolProvider={reactToolProvider} publishObservability={false} /></ThemeProvider>);
     }
   },
@@ -107,7 +127,28 @@ window.hanlinOpenUI = {
     const channel = nativeChannel;
     if (channel?.generation === generation) native?.act(id).catch(error => reportNative(channel, error));
   },
-  dispose() { native?.dispose(); native = undefined; nativeChannel = undefined; mounted?.unmount(); },
+  async commit(generation, editSequence) {
+    if (!current || current.generation !== generation) throw new Error('Presentation replaced');
+    if (current.target === 'swiftui') {
+      const channel = nativeChannel;
+      if (!native || !channel || channel.generation !== generation) throw new Error('Presentation replaced');
+      if (channel.editSequence !== editSequence) throw new Error('Native input changed during commit');
+      // The reply resolves only after the native state store and the document's
+      // synchronous onChange have accepted the full original-interpreter value.
+      await channel.state(native.lastState, true);
+      if (nativeChannel !== channel) throw new Error('Presentation replaced');
+      if (channel.editSequence !== editSequence) throw new Error('Native input changed during commit');
+    } else {
+      // An explicit external save boundary is a supported React integration
+      // point. Blur uses the original component's editing behavior; no action
+      // button, canonical mutation or second table implementation is invoked.
+      flushSync(() => document.activeElement?.blur());
+      await reactStateAcknowledgement;
+    }
+    if (!current || current.generation !== generation) throw new Error('Presentation replaced');
+    return { generation, editSequence };
+  },
+  dispose() { native?.dispose(); native = undefined; nativeChannel = undefined; current = undefined; mounted?.unmount(); },
 };
 new ResizeObserver(() => {
   if (current?.target !== 'swiftui') post({ kind: 'height', height: Math.ceil(document.getElementById('root').getBoundingClientRect().height) }).catch(report);
