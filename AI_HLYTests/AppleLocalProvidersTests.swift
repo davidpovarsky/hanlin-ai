@@ -1,5 +1,8 @@
 import Testing
 import Foundation
+import SwiftData
+import HanlinAgentCore
+import HanlinChatCore
 @testable import AI_Hanlin
 
 private final class MockFoundationBackend: AppleFoundationModelSessionBackend, @unchecked Sendable {
@@ -189,26 +192,169 @@ struct AppleLocalProvidersTests {
         }
     }
 
-    @Test("CoreAI provider requires official dependency and reports blockedDependency on valid container")
-    func testCoreAIGenerateThrowsBlockedDependency() async throws {
+    @Test("CoreAI provider rejects nonempty weights without their original export metadata")
+    func testCoreAIIncompleteBundleRejected() async throws {
         let provider = await CoreAILanguageModelProvider.shared
         let tempDir = FileManager.default.temporaryDirectory
-        let validModel = tempDir.appending(path: "valid_\(UUID().uuidString).aimodel")
+        let validModel = tempDir.appending(path: "incomplete_\(UUID().uuidString).aimodel")
         try Data("mock-coreai-weights".utf8).write(to: validModel)
         defer { try? FileManager.default.removeItem(at: validModel) }
 
         do {
             _ = try await provider.loadAndSpecialize(modelURL: validModel)
-            Issue.record("Expected blockedDependency error on host")
+            Issue.record("An isolated weights file must not be treated as a valid model bundle.")
         } catch let error as CoreAIModelError {
             switch error {
-            case .blockedDependency:
-                #expect(true)
+            case .specializationFailed(let reason):
+                #expect(reason.contains("metadata.json"))
             default:
                 Issue.record("Unexpected error: \(error)")
             }
         } catch {
             Issue.record("Unexpected error: \(error)")
+        }
+    }
+}
+
+@Suite("Core AI original app catalog", .serialized)
+@MainActor
+struct HanlinCoreAIModelCatalogTests {
+    @Test("CoreAI rows cannot advertise unsupported structured and incremental argument output")
+    func capabilityProjectionIsAccurate() {
+        let local = AllModels(name: "coreai-fixture", displayName: "Local", position: 0,
+            company: "COREAI", supportsToolUse: true)
+        #expect(local.agentCapabilities.supportsNativeToolCalling)
+        #expect(!local.agentCapabilities.supportsStructuredOutput)
+        #expect(!local.agentCapabilities.supportsStreamingToolArguments)
+        let cloud = AllModels(name: "cloud", displayName: "Cloud", position: 1,
+            company: "CONFORMANCE", supportsToolUse: true)
+        #expect(cloud.agentCapabilities.supportsStructuredOutput)
+        #expect(cloud.agentCapabilities.supportsStreamingToolArguments)
+    }
+
+    @Test("A malformed local row cannot become a remote image or text request")
+    func malformedIdentityRemainsInLocalAdmission() throws {
+        let row = AllModels(name: "../../unrelated", displayName: "Invalid", position: 0,
+            company: "COREAI", supportsImageGen: true)
+        #expect(HanlinCoreAIModelCatalogAdapter.isNative(row))
+        #expect(APIManager.resolveModelExecutionRoute(company: row.company, modelName: row.name,
+            supportsTextGen: false, supportsImageGen: true) == .remoteText)
+        #expect(throws: HanlinAISDKError.self) {
+            try HanlinCoreAIModelCatalogAdapter.configuration(for: row)
+        }
+    }
+
+    @Test("A failed import leaves original rows, source files and model-directory entries intact")
+    func failedImportCannotPublishPartialModel() async throws {
+        let source = FileManager.default.temporaryDirectory
+            .appending(path: "IncompleteCoreAI-\(UUID().uuidString)", directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: source, withIntermediateDirectories: true)
+        let weights = source.appending(path: "model.aimodel")
+        try Data("not-a-complete-export".utf8).write(to: weights)
+        defer { try? FileManager.default.removeItem(at: source) }
+        let container = try ModelContainer(for: AllModels.self,
+            configurations: ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none))
+        let context = container.mainContext
+        let original = AllModels(name: "existing", displayName: "Existing", position: 7, company: "LOCAL")
+        context.insert(original)
+        try context.save()
+        let parent = HanlinCoreAIModelCatalogAdapter.resourceURL(UUID()).deletingLastPathComponent()
+        let before = Set((try? FileManager.default.contentsOfDirectory(atPath: parent.path)) ?? [])
+        do {
+            _ = try await HanlinCoreAIModelCatalogAdapter.importAndRegister(from: weights, in: context)
+            Issue.record("An incomplete original export was published.")
+        } catch HanlinCoreAIProviderError.missingResources { }
+        let rows = try context.fetch(FetchDescriptor<AllModels>())
+        #expect(rows.count == 1 && rows.first?.id == original.id)
+        #expect(original.position == 7)
+        #expect(FileManager.default.fileExists(atPath: weights.path))
+        #expect(Set((try? FileManager.default.contentsOfDirectory(atPath: parent.path)) ?? []) == before)
+    }
+
+    @Test("Cancellation before import leaves the original catalog empty")
+    func cancelledImportHasNoCatalogWrite() async throws {
+        let container = try ModelContainer(for: AllModels.self,
+            configurations: ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none))
+        let task = Task { @MainActor in
+            withUnsafeCurrentTask { $0?.cancel() }
+            _ = try await HanlinCoreAIModelCatalogAdapter.importAndRegister(
+                from: URL(filePath: "/missing/model"), in: container.mainContext)
+        }
+        do {
+            try await task.value
+            Issue.record("Expected cancellation before importing.")
+        } catch is CancellationError { }
+        #expect(try container.mainContext.fetchCount(FetchDescriptor<AllModels>()) == 0)
+    }
+}
+
+@Suite("Core AI original app real model acceptance", .serialized,
+    .enabled(if: ProcessInfo.processInfo.environment["HANLIN_COREAI_MODEL_DIR"] != nil))
+@MainActor
+struct HanlinCoreAIOriginalAppTests {
+    @Test("A real import generates through the original primary route and compatibility facade",
+        .timeLimit(.minutes(3)))
+    func importedModelUsesPrimaryRouteAndCompatibilityWithoutHTTP() async throws {
+        let source = URL(filePath: try #require(ProcessInfo.processInfo.environment["HANLIN_COREAI_MODEL_DIR"]))
+        let container = try ProductionConformanceFixtures.makeContainer()
+        let context = container.mainContext
+        let row = try await HanlinCoreAIModelCatalogAdapter.importAndRegister(
+            from: source, displayName: "Core AI acceptance", in: context)
+        let resources = HanlinCoreAIModelCatalogAdapter.resourceURL(row.id)
+        defer {
+            context.delete(row)
+            try? context.save()
+            try? FileManager.default.removeItem(at: resources)
+        }
+        let local = try HanlinCoreAIModelCatalogAdapter.configuration(for: row, temperature: 0, maxTokens: 32)
+        #expect(local.endpoint == resources)
+        #expect(try context.fetchCount(FetchDescriptor<APIKeys>()) == 0)
+        ProductionConformanceURLProtocol.configure(responses: [
+            ProductionConformanceFixtures.sseFinalAnswer("NETWORK_FALLBACK_MUST_NOT_RUN")
+        ])
+        let transport = URLSessionConfiguration.ephemeral
+        transport.protocolClasses = [ProductionConformanceURLProtocol.self]
+        let manager = APIManager(context: context,
+            chatEngineFactory: { HanlinChatEngine(sessionConfiguration: transport) })
+        let original = try OriginalConversationRequestFixture(context: context)
+        let groupID = UUID(), runID = UUID(), modelName = try #require(row.name)
+        let request = try original.request(groupID: groupID, runID: runID)
+        let stream = try await manager.sendStreamRequest(
+            messages: [RequestMessage(role: "user", text: "Name one color.", modelName: modelName,
+                modelDisplayName: row.displayName ?? "")],
+            modelName: modelName, groupID: groupID, runID: runID,
+            ifSearch: false, ifKnowledge: false, ifToolUse: false,
+            assistantToolScope: original.nativeOnlyScope, ifThink: false,
+            ifAudio: false, ifPlanning: false, thinkingLength: 0, isObservation: false,
+            temperature: 0, topP: 1, maxTokens: 32, canvasData: CanvasData(),
+            selectedURLs: nil, selectedPromptsContent: nil, systemMessage: "",
+            selectedImageSize: "1024x1024", imageReversePrompt: "", agentSDKRequest: request)
+        var answer = ""
+        for try await item in stream { answer += item.content ?? "" }
+        #expect(!answer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+        #expect(!answer.contains("NETWORK_FALLBACK_MUST_NOT_RUN"))
+        #expect(ProductionConformanceURLProtocol.allBodies().isEmpty)
+        #expect(try #require(await manager.diagnosticsSnapshot()).agentEngineKind == "coreai_local")
+
+        let compatibility = CoreAILanguageModelProvider()
+        let descriptor = try await compatibility.loadAndSpecialize(modelURL: resources)
+        #expect(descriptor.isSpecialized)
+        let chunks = FirstChunkReceipt()
+        try await compatibility.generate(descriptor: descriptor, prompt: "Count from one to one hundred.") {
+            chunks.receive($0)
+            return false
+        }
+        #expect(chunks.count == 1)
+        compatibility.unload()
+    }
+
+    private final class FirstChunkReceipt: @unchecked Sendable {
+        private let lock = NSLock()
+        private var value = 0
+        var count: Int { lock.lock(); defer { lock.unlock() }; return value }
+        func receive(_ text: String) {
+            lock.lock(); defer { lock.unlock() }
+            if !text.isEmpty { value += 1 }
         }
     }
 }
