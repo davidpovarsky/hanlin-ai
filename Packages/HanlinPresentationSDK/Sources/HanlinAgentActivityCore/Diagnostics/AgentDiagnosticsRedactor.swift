@@ -6,14 +6,25 @@ public enum AgentDiagnosticsRedactor {
     /// the provider echoes them in a different, ordinary text field.
     public static func credentials(in value: Any) -> Set<String> {
         var found: Set<String> = []
+        func collectSensitiveValue(_ value: Any) {
+            if let text = value as? String, !text.isEmpty {
+                found.insert(text)
+                if text.lowercased().hasPrefix("bearer "),
+                   let token = text.split(whereSeparator: \.isWhitespace).last, !token.isEmpty {
+                    found.insert(String(token))
+                }
+            } else if let values = value as? [Any] {
+                values.forEach(collectSensitiveValue)
+            } else if let object = value as? [String: Any] {
+                object.values.forEach(collectSensitiveValue)
+            }
+        }
         func visit(_ value: Any) {
             if let object = value as? [String: Any] {
                 for (name, value) in object {
-                    if isSecretKey(normalizedKey(name)), let text = value as? String, !text.isEmpty {
-                        found.insert(text)
-                        if text.lowercased().hasPrefix("bearer "), let token = text.split(whereSeparator: \.isWhitespace).last,
-                           !token.isEmpty { found.insert(String(token)) }
-                        if normalizedKey(name).hasSuffix("cookie") {
+                    if isSecretKey(normalizedKey(name)) {
+                        collectSensitiveValue(value)
+                        if normalizedKey(name).hasSuffix("cookie"), let text = value as? String {
                             for part in text.split(separator: ";") {
                                 let pair = part.split(separator: "=", maxSplits: 1)
                                 guard pair.count == 2 else { continue }
@@ -68,7 +79,7 @@ public enum AgentDiagnosticsRedactor {
     private static let secretKeyNames: Set<String> = [
         "access_token", "accesstoken", "refresh_token", "refreshtoken",
         "api_key", "apikey", "x_api_key", "authorization", "proxy_authorization",
-        "cookie", "set_cookie", "password", "secret", "client_secret", "clientsecret",
+        "cookie", "set_cookie", "password", "passwords", "secret", "client_secret", "clientsecret",
         "private_key", "privatekey", "credential", "github_token", "githubtoken",
         "mcp_auth", "mcpauth", "auth_token", "bearer_token", "token", "signature", "sig"
     ]
@@ -98,10 +109,17 @@ public enum AgentDiagnosticsRedactor {
         return value
     }
 
+    /// Shared field classification for diagnostics and protected-input storage.
+    /// Callers retain sensitive values in the existing credential store, never
+    /// by persisting the textual diagnostic replacement as an executable input.
+    public static func isSensitiveField(_ rawKey: String) -> Bool {
+        isSecretKey(normalizedKey(rawKey))
+    }
+
     private static func isSecretKey(_ normalizedKey: String) -> Bool {
         secretKeyNames.contains(normalizedKey)
             || secretKeySuffixes.contains(where: normalizedKey.hasSuffix)
-            || ["_token", "_secret", "_password", "_credential", "_cookie", "_authorization"].contains(where: normalizedKey.hasSuffix)
+            || ["_token", "_secret", "_password", "_passwords", "_credential", "_cookie", "_authorization"].contains(where: normalizedKey.hasSuffix)
             || ["authorization_", "proxy_authorization_", "access_token_", "refresh_token_", "auth_token_", "bearer_token_"].contains(where: normalizedKey.hasPrefix)
     }
 

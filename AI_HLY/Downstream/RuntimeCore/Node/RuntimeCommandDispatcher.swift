@@ -99,6 +99,16 @@ struct RuntimeCommandDispatcher: Sendable {
                      directory: URL, executionID: UUID) async throws -> String {
         let directory = try fileLayout.validatedDescendant(directory, of: fileLayout.root)
         try Task.checkCancellation()
+        // The original Node command port transfers arguments through this file.
+        // Once consumed, retain only a sanitized intent; live parameters remain
+        // in this call, and unfinished work is never replayed from diagnostics.
+        let intentURL = directory.appending(path: "request.json")
+        if FileManager.default.fileExists(atPath: intentURL.path) {
+            let intent = try JSONSerialization.jsonObject(with: Data(contentsOf: intentURL))
+            let sanitized = AgentDiagnosticsRedactor.sanitizeJSONObject(intent)
+            try JSONSerialization.data(withJSONObject: sanitized, options: .sortedKeys)
+                .write(to: intentURL, options: .atomic)
+        }
         let output = try await HanlinHostServicesBroker.shared.invokeApple(
             operation: operation, payloadJSON: payloadJSON, context: context)
         let stdout = directory.appending(path: "apple-stdout.json")

@@ -82,7 +82,7 @@ final class HanlinRuntimeAppleBinding: Sendable {
                         "id": callID.uuidString.lowercased(),
                         "parentExecutionID": request.id.uuidString.lowercased(),
                         "command": "hanlin-apple", "engine": "apple-service",
-                        "arguments": [operation, payloadJSON],
+                        "arguments": [operation, AgentDiagnosticsRedactor.sanitize(payloadJSON)],
                         "cwd": request.workspace.path, "environment": [:],
                         "standardInputPath": commandDirectory.appending(path: "stdin").path,
                         "cancellationRequested": false
