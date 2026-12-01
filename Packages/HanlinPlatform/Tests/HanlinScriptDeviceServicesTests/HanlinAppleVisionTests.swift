@@ -128,7 +128,6 @@ struct HanlinAppleVisionTests {
         textRequest.usesLanguageCorrection = false
         var barcodeRequest = HanlinVisionOperationRequest(operation: .barcodes)
         barcodeRequest.symbologies = [VNBarcodeSymbology.qr.rawValue]
-        barcodeRequest.revision = VNDetectBarcodesRequest.currentRevision
         let service = HanlinAppleVisionService()
         async let textWork = service.execute(textRequest, input: .data(textImage))
         async let barcodeWork = service.execute(barcodeRequest, input: .data(qr))
@@ -140,11 +139,59 @@ struct HanlinAppleVisionTests {
         if codes.observations.isEmpty { await HanlinAppleNativeDiagnostics.barcodes(data: qr) }
         #expect(codes.observations.contains { $0.text == "hanlin-native-vision-fixture-20261201" })
         #expect(codes.observations.allSatisfy { $0.symbology == VNBarcodeSymbology.qr.rawValue })
+        let effectiveRevision = try #require(codes.requestRevision)
+        #expect(VNDetectBarcodesRequest.supportedRevisions.contains(effectiveRevision))
+        if effectiveRevision != VNDetectBarcodesRequest().revision {
+            #expect(codes.warnings.contains { $0.contains("Native barcode revision fallback:") })
+        }
         for observation in text.observations {
             let bounds = try #require(observation.bounds)
             #expect(bounds.width > 0 && bounds.height > 0)
             #expect(bounds.x >= 0 && bounds.y >= 0)
         }
+    }
+
+
+    @Test @MainActor
+    func pinnedBarcodeRevisionsRetainNativeResultsAndNeverFallBack() async throws {
+        let data = try Self.qrFixture()
+        let service = HanlinAppleVisionService()
+        for revision in VNDetectBarcodesRequest.supportedRevisions {
+            var request = HanlinVisionOperationRequest(operation: .barcodes)
+            request.revision = revision
+            request.symbologies = [VNBarcodeSymbology.qr.rawValue]
+            let native = VNDetectBarcodesRequest()
+            native.revision = revision
+            native.symbologies = [.qr]
+            #if targetEnvironment(simulator)
+            for (stage, devices) in try native.supportedComputeStageDevices {
+                if let cpu = devices.first(where: { if case .cpu = $0 { return true }; return false }) {
+                    native.setComputeDevice(cpu, for: stage)
+                }
+            }
+            #endif
+            try VNImageRequestHandler(data: data, orientation: .up, options: [:]).perform([native])
+            let nativeObservations = try #require(native.results)
+            let actual = try await service.execute(request, input: .data(data))
+            #expect(actual.requestRevision == revision)
+            #expect(actual.observations.compactMap(\.text) == nativeObservations.compactMap(\.payloadStringValue))
+            #expect(!actual.warnings.contains { $0.contains("barcode revision fallback:") })
+            // These installed native revisions decode the fixture in the real
+            // iOS27 probe. Keep a real payload assertion in addition to parity.
+            if revision == 1 || revision == 2 {
+                #expect(actual.observations.contains { $0.text == "hanlin-native-vision-fixture-20261201" })
+            }
+        }
+    }
+
+    @Test @MainActor
+    func barcodeRetryDoesNotWidenExplicitSymbologies() async throws {
+        let data = try Self.qrFixture()
+        var request = HanlinVisionOperationRequest(operation: .barcodes)
+        request.symbologies = [VNBarcodeSymbology.ean13.rawValue]
+        let result = try await HanlinAppleVisionService().execute(request, input: .data(data))
+        #expect(result.observations.isEmpty)
+        #expect(result.requestRevision == VNDetectBarcodesRequest().revision)
     }
 
     @Test @MainActor

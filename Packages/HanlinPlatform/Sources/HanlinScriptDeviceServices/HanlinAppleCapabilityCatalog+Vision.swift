@@ -59,7 +59,7 @@ extension HanlinAppleCapabilityCatalog {
             "region": object(["x": normalized, "y": normalized, "width": ["type": "number", "exclusiveMinimum": 0, "maximum": 1], "height": ["type": "number", "exclusiveMinimum": 0, "maximum": 1]],
                               required: ["x", "y", "width", "height"]),
             "revision": ["type": "integer", "minimum": 1,
-                         "description": "Must belong to the native request's supportedRevisions."],
+                         "description": "An explicit revision is exact and must belong to the native request's supportedRevisions. For unpinned barcode requests only, an empty/failed model is retried with earlier supported revisions that retain every explicitly requested symbology. requestRevision and warnings report the native algorithm used."],
             "recognitionLevel": ["type": "string", "enum": HanlinAppleVisionRecognitionLevel.allCases.map(\.rawValue), "default": "accurate"],
             "recognitionLanguages": ["type": "array", "minItems": 1, "uniqueItems": true, "items": nonempty],
             "automaticallyDetectsLanguage": boolean, "usesLanguageCorrection": boolean,
@@ -125,6 +125,9 @@ extension HanlinAppleCapabilityCatalog {
                     "Face/pose outputs do not identify a person. Classifier labels are native technical identifiers; similarity distance is not an identity or verification decision.",
                     "PNG mask/cutout outputs preserve the source. The host stores/shares them through its existing artifact service; no source-app deep link is fabricated."
                 ])
+            if operation == .barcodes {
+                record.limitations.append("Without a caller-selected revision, Vision barcode detection retries earlier installed revisions after an empty/failed native result. Every explicit symbology must be supported by the retry; an explicit revision is never changed. Results and warnings identify the actual native revision, including known model differences on simulators.")
+            }
             record.frameworks = ["Vision", "ImageIO", "CoreImage"]
             record.allowedContexts = ["mainApplication", "appIntent", "backgroundTask"]
             record.presentation = [

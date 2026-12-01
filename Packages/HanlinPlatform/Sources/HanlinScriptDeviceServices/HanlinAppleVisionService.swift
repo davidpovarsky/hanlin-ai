@@ -92,20 +92,10 @@ public struct HanlinAppleVisionService: Sendable {
                 return row
             }
         case .barcodes:
-            let request = VNDetectBarcodesRequest()
-            try configure(request, options: options)
-            if let names = options.symbologies {
-                let supported = try request.supportedSymbologies()
-                request.symbologies = try names.map { name in
-                    guard let value = supported.first(where: { $0.rawValue == name }) else {
-                        throw HanlinAppleDeviceServiceError.invalidRequest("unsupported_vision_barcode_symbology:\(name)")
-                    }
-                    return value
-                }
-            }
-            if let value = options.coalesceCompositeSymbologies { request.coalesceCompositeSymbologies = value }
-            try run(request)
-            result.observations = (request.results ?? []).map { value in
+            let detected = try detectBarcodes(options: options, handler: handler, cancellation: cancellation)
+            result.requestRevision = detected.revision
+            result.warnings.append(contentsOf: detected.warnings)
+            result.observations = detected.observations.map { value in
                 var row = rectangle(value, kind: "barcode")
                 row.symbology = value.symbology.rawValue; row.text = value.payloadStringValue
                 row.payloadBase64 = value.payloadData?.base64EncodedString()
@@ -281,6 +271,105 @@ public struct HanlinAppleVisionService: Sendable {
         result.truncated = result.observations.count < filtered.count
         if options.operation == .recognizeText { result.text = result.observations.compactMap(\.text).joined(separator: "\n") }
         return result
+    }
+
+
+    /// A caller-selected revision is exact. When no revision was selected, an
+    /// empty/failed native model may be retried with earlier revisions advertised
+    /// by this SDK. Each retry still uses Vision, the same immutable image, ROI,
+    /// requested symbologies and cancellation owner. No confidence is fabricated.
+    private static func detectBarcodes(
+        options: HanlinVisionOperationRequest,
+        handler: VNImageRequestHandler,
+        cancellation: HanlinAppleVisionCancellation
+    ) throws -> (revision: Int, observations: [VNBarcodeObservation], warnings: [String]) {
+        let initial = VNDetectBarcodesRequest()
+        try configure(initial, options: options)
+        let initialRevision = initial.revision
+
+        func selectSymbologies(_ request: VNDetectBarcodesRequest, isInitial: Bool) throws -> Bool {
+            // Setting revision resets symbologies; this always runs afterwards.
+            if let names = options.symbologies {
+                let supported = try request.supportedSymbologies()
+                var selected: [VNBarcodeSymbology] = []
+                for name in names {
+                    guard let value = supported.first(where: { $0.rawValue == name }) else {
+                        if !isInitial { return false }
+                        throw HanlinAppleDeviceServiceError.invalidRequest("unsupported_vision_barcode_symbology:\(name)")
+                    }
+                    selected.append(value)
+                }
+                request.symbologies = selected
+            }
+            if let value = options.coalesceCompositeSymbologies {
+                request.coalesceCompositeSymbologies = value
+            }
+            return true
+        }
+
+        _ = try selectSymbologies(initial, isInitial: true)
+        var warnings: [String] = []
+        var attempted: [Int] = []
+        func run(_ request: VNDetectBarcodesRequest) throws -> [VNBarcodeObservation] {
+            try cancellation.check()
+            attempted.append(request.revision)
+            for warning in try configureSimulatorComputeDevices(request) where !warnings.contains(warning) {
+                warnings.append(warning)
+            }
+            try cancellation.bind(request)
+            try handler.perform([request])
+            try cancellation.check()
+            guard let observations = request.results else {
+                throw HanlinAppleDeviceServiceError.invalidRequest("vision_barcode_results_unavailable")
+            }
+            return observations
+        }
+        func recordFailure(_ error: Error, revision: Int) throws {
+            try cancellation.check()
+            if error is CancellationError { throw error }
+            let native = error as NSError
+            warnings.append("Native barcode revision \(revision) failed (\(native.domain):\(native.code)).")
+        }
+
+        var successfulEmptyRevision: Int?
+        var initialFailure: Error?
+        do {
+            let observations = try run(initial)
+            if options.revision != nil || !observations.isEmpty {
+                return (initialRevision, observations, warnings)
+            }
+            successfulEmptyRevision = initialRevision
+        } catch {
+            if options.revision != nil { throw error }
+            try recordFailure(error, revision: initialRevision)
+            initialFailure = error
+        }
+
+        for revision in VNDetectBarcodesRequest.supportedRevisions.sorted(by: >) where revision < initialRevision {
+            try cancellation.check()
+            let candidate = VNDetectBarcodesRequest()
+            candidate.revision = revision
+            try configure(candidate, options: options) // no revision override; preserves the same ROI
+            do {
+                // Never silently remove a caller-requested barcode format.
+                guard try selectSymbologies(candidate, isInitial: false) else { continue }
+                let observations = try run(candidate)
+                if !observations.isEmpty {
+                    warnings.append("Native barcode revision fallback: \(initialRevision) -> \(revision). requestRevision identifies the algorithm that produced these observations.")
+                    return (revision, observations, warnings)
+                }
+                if successfulEmptyRevision == nil { successfulEmptyRevision = revision }
+            } catch {
+                try recordFailure(error, revision: revision)
+            }
+        }
+        if let revision = successfulEmptyRevision {
+            if attempted.count > 1 {
+                warnings.append("Native barcode revisions attempted with no detections: \(attempted.map(String.init).joined(separator: ", ")). requestRevision identifies the first successful empty native result.")
+            }
+            return (revision, [], warnings)
+        }
+        throw initialFailure ?? HanlinAppleDeviceServiceError.invalidRequest("vision_barcode_results_unavailable")
     }
 
     private static func configure(_ request: VNImageBasedRequest, options: HanlinVisionOperationRequest) throws {
