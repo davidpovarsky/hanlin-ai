@@ -42,7 +42,7 @@ public struct HanlinConversationRequest: Sendable {
                 maxTokens: Int? = nil, historyLimit: Int? = nil, systemMessage: String? = nil,
                 imageSize: String = "square", imageReversePrompt: String = "",
                 observation: Bool = false, interaction: HanlinHostInteractionRequest? = nil,
-                capabilityAttachments: [HanlinCapabilityAttachment] = []) {
+                capabilityAttachments: [HanlinCapabilityAttachment] = [], userInitiated: Bool = true) {
         self.text = text
         self.modelRecordID = modelRecordID
         self.images = images
