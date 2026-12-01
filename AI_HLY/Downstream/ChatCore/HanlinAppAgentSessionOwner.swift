@@ -713,6 +713,7 @@ final class HanlinAppAgentSessionOwner {
 
     func workflowCoordinator(id: UUID, parent: HanlinAgentSession, request: Request,
                              modelContext: ModelContext, access: DataAccess,
+                             valueProtection: HanlinWorkflowValueProtection? = nil,
                              performer: @escaping HanlinAgentWorkflowCoordinator.Performer) throws -> HanlinAgentWorkflowCoordinator {
         try requireDelegationParent(parent, request: request, modelContext: modelContext, access: access)
         if let existing = workflowCoordinators[id] { return existing }
@@ -721,7 +722,7 @@ final class HanlinAppAgentSessionOwner {
             admission: { [weak self, weak parent] _ in
                 guard let self, let parent else { throw HanlinHostError.staleContext }
                 try self.requireDelegationParent(parent, request: request, modelContext: modelContext, access: access)
-            }, performer: performer)
+            }, performer: performer, valueProtection: valueProtection)
         let generation = contextGeneration
         value.onChange = { [weak self] snapshot in
             guard let self, self.contextGeneration == generation, self.activeUIRunID == request.uiRunID else { return }

@@ -177,6 +177,7 @@ final class HanlinAppConversationStore: HanlinConversationStore {
             row.infoDescription = replacementText
             transientRecord = cleared
             row.agentTransientChildSDKRecordsData = nil
+            row.agentTransientWorkflowSecrets = [:]
             row.agentChildSDKRecordsData = nil
             row.agentChildStorageGeneration = UUID()
             return replacement
@@ -197,6 +198,7 @@ final class HanlinAppConversationStore: HanlinConversationStore {
             row.agentChildStorageGeneration = UUID()
             try context.save()
             row.agentTransientChildSDKRecordsData = nil
+            row.agentTransientWorkflowSecrets = [:]
             if temporary { transientRecord = cleared }
             return replacement
         } catch {

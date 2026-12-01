@@ -4224,6 +4224,15 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         guard let row = try context.fetch(FetchDescriptor<AllModels>()).first(where: { $0.identity == "agent" && $0.id == selected.id }),
               !row.isDeleted, var current = try row.agentProfileSnapshot() else { throw HanlinHostError.staleContext }
 
+        let protectedInputs = try HanlinWorkflowProtectedInputs(profileID: selected.id, namespace: access.namespace,
+            keychain: providerCredentials.toolValueStore(in: context),
+            temporaryConversation: original.temporary ? original.conversation : nil,
+            inputSchema: capabilitySession.workflowInputSchema, requireAuthority: { [weak self] in
+                guard let self else { throw HanlinHostError.staleContext }
+                _ = try self.requireDataAccess(expected: access)
+                try HanlinAgentAssistantToolExports.requireCurrent(selected, context: self.context)
+            })
+
         switch command.operation {
         case .list: return try HanlinAgentWorkflowTools.json(current.workflows)
         case .show:
@@ -4278,10 +4287,11 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         if command.operation == .run { runID = command.runID ?? UUID() }
         else { guard let id = command.runID else { throw HanlinHostError.invalidArguments }; runID = id }
         let coordinator = try agentSessionOwner.workflowCoordinator(id: runID, parent: parent, request: original,
-            modelContext: context, access: access, performer: { [weak self, weak parent, weak capabilitySession] invocation in
+            modelContext: context, access: access, valueProtection: protectedInputs.policy,
+            performer: { [weak self, weak parent, weak capabilitySession] invocation in
                 guard let self, let parent, let capabilitySession else { throw HanlinHostError.staleContext }
                 return try await self.performWorkflowStep(invocation, parent: parent, capabilitySession: capabilitySession,
-                    parentToolCallID: parentToolCallID)
+                    parentToolCallID: parentToolCallID, protectedInputs: protectedInputs)
             })
         if command.operation == .run {
             try HanlinAgentAssistantToolExports.requireCurrent(selected, context: context)
@@ -4322,7 +4332,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
 
     private func performWorkflowStep(_ invocation: HanlinWorkflowStepInvocation, parent: HanlinAgentSession,
                                      capabilitySession: AssistantCapabilitySession,
-                                     parentToolCallID: String?) async throws -> HanlinWorkflowStepOutcome {
+                                     parentToolCallID: String?, protectedInputs: HanlinWorkflowProtectedInputs) async throws -> HanlinWorkflowStepOutcome {
         let access: HanlinAppAgentSessionOwner.DataAccess
         let original: HanlinAppAgentSessionOwner.Request
         let parentRunID: UUID
@@ -4347,7 +4357,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                 child = try await makeDelegatedAgentSession(request, parent: parent,
                     parentProfile: invocation.profile, parentCapabilities: capabilitySession,
                     resolveHostOperation: { childCapabilities, prepared in
-                        let attachment = HanlinCapabilityAttachment(reference: reference, actionID: invocation.step.actionID)
+                        let attachment = HanlinCapabilityAttachment(reference: reference, title: invocation.step.title.isEmpty ? reference.capabilityID : invocation.step.title, actionID: invocation.step.actionID)
                         let aliases = childCapabilities.resolvedAliases(for: attachment, using: prepared)
                         guard aliases.count == 1, let alias = aliases.first, childCapabilities.permitsToolAlias(alias),
                               let route = prepared.authority.backendRoutes.first(where: { $0.route.alias == alias })?.route else {
@@ -4370,6 +4380,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                     lineage: .init(parentSessionID: parent.identity.id, parentRunID: parentRunID,
                         delegationID: invocation.invocationID, role: invocation.step.title,
                         ancestorAgentIDs: capabilitySession.agentAncestorIDs),
+                    protectOutput: { try protectedInputs.protect($0) },
                     onStarted: { [weak owner = agentSessionOwner] event in
                         owner?.onDelegationEvent?(.progress(delegationID: invocation.invocationID,
                             parentRunID: parentRunID, event: event))
@@ -4434,7 +4445,8 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             let outcome = try HanlinWorkflowAppleReceiptAdapter.outcome(operationID: operationID,
                 resultJSON: result, invocationID: invocation.invocationID)
             let receipt = HanlinWorkflowHostReceipt(invocationID: invocation.invocationID, operationID: operationID,
-                session: parent.identity, runID: parentRunID, output: outcome.output, effectState: outcome.receipt.effectState)
+                session: parent.identity, runID: parentRunID, output: try protectedInputs.protect(outcome.output),
+                effectState: outcome.receipt.effectState)
             // Keep the actual acknowledgment even if live delivery was revoked while the native call ran.
             try await receiptStore.save(.init(namespace: access.namespace, conversationID: invocation.invocationID,
                 revision: 0, model: invocation.profile.model, entries: [.init(runID: parentRunID, step: 0, sequence: 0,

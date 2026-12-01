@@ -47,6 +47,12 @@ struct HanlinAppProviderCredentials: Sendable {
         configuredKeychain ?? HanlinApplicationCredentialRegistry.shared.credentials(for: container).store
     }
 
+    /// Workflow values use the same host-selected immutable Keychain mechanism, with tool kind.
+    @MainActor
+    func toolValueStore(in context: ModelContext) -> HanlinKeychainCredentialStore {
+        keychain(for: context.container)
+    }
+
     func resolve<Record: HanlinProviderCredentialRecord>(_ record: Record) throws -> String? {
         try keychain(for: record.modelContext?.container).resolve(record.storedCredential, kind: Record.credentialKind)
     }

@@ -1,5 +1,6 @@
 import Foundation
 import HanlinPlatformContracts
+import HanlinHostContracts
 
 extension AssistantCapabilitySession {
     /// Resolve provider identities once per request and refresh the same snapshot
@@ -10,6 +11,15 @@ extension AssistantCapabilitySession {
                                    store: SkillStore = .shared,
                                    capabilityCatalog: [HanlinComposerCapabilityDescriptor]? = nil) async throws {
         try await prepareAgentProfile(using: prepared, catalog: catalog, store: store, capabilityCatalog: capabilityCatalog)
+        workflowInputSchema = { [weak self] step in
+            guard let self, let reference = step.reference else { return nil }
+            let aliases = self.resolvedAliases(for: .init(reference: reference, title: step.title.isEmpty ? reference.capabilityID : step.title, actionID: step.actionID), using: prepared)
+            guard aliases.count == 1, let alias = aliases.first,
+                  let wrapper = prepared.authority.schemasByAlias[alias],
+                  let function = wrapper["function"] as? [String: Any],
+                  let parameters = function["parameters"] as? [String: Any] else { return nil }
+            return try HanlinJSONValue.decodeCanonicalJSON(JSONSerialization.data(withJSONObject: parameters), limits: .unbounded)
+        }
         guard !capabilityAttachments.isEmpty else { return }
         try HanlinComposerCapabilities.validate(capabilityAttachments, catalog: capabilityCatalog ?? prepared.capabilityCatalog)
         var aliasesByAttachment: [UUID: [String]] = [:]

@@ -110,6 +110,8 @@ private struct HanlinManageWorkflowsTool: NativeTool {
             let command = try JSONDecoder().decode(HanlinAgentWorkflowCommand.self, from: Data(argumentsJSON.utf8))
             let value = try await operation(command, nil, context.toolCallID)
             return try HanlinAgentWorkflowTools.result(value, title: "Agent workflow")
+        } catch let error as HanlinWorkflowInputUnavailable {
+            return .init(modelText: error.localizedDescription, userText: error.localizedDescription, outcome: .rejectedByAvailability)
         } catch is CancellationError { return .init(modelText: "Workflow cancelled.", outcome: .cancelled) }
         catch { return .init(modelText: error.localizedDescription, userText: error.localizedDescription, outcome: .failed) }
     }
@@ -145,6 +147,8 @@ private struct HanlinExportedWorkflowTool: NativeTool {
             let inputs = try HanlinJSONValue.decodeCanonicalJSON(Data(argumentsJSON.utf8), limits: .unbounded)
             let value = try await operation(.init(operation: .run, workflowID: workflow.id, inputs: inputs), profile, context.toolCallID)
             return try HanlinAgentWorkflowTools.result(value, title: workflow.title)
+        } catch let error as HanlinWorkflowInputUnavailable {
+            return .init(modelText: error.localizedDescription, userText: error.localizedDescription, outcome: .rejectedByAvailability)
         } catch is CancellationError { return .init(modelText: "Workflow cancelled.", outcome: .cancelled) }
         catch { return .init(modelText: error.localizedDescription, userText: error.localizedDescription, outcome: .failed) }
     }

@@ -52,6 +52,7 @@ class ChatRecords {
     var agentChildSDKRecordsData: Data? = nil
     /// Temporary child runs survive a turn while this original conversation is alive, without disk storage.
     @Transient var agentTransientChildSDKRecordsData: Data? = nil
+    @Transient var agentTransientWorkflowSecrets: [String: Data] = [:]
     /// Clearing history revokes even children that have not made their first CAS write.
     var agentChildStorageGeneration: UUID? = nil
     @Relationship(deleteRule: .cascade)

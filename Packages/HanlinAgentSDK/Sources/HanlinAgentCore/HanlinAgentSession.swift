@@ -391,7 +391,8 @@ public final class HanlinAgentSession {
     /// No second agent loop or permission broker is introduced.
     public func executePresentationTool(_ request: HanlinHostInteractionRequest,
                                         alias: String, argumentsJSON: String,
-                                        presentationReference: String? = nil,
+                                        protectOutput: (@MainActor @Sendable (HanlinJSONValue) throws -> HanlinJSONValue)? = nil,
+                                     presentationReference: String? = nil,
                                         onStarted: (@MainActor @Sendable (HanlinAgentEvent) throws -> Void)? = nil) async throws -> HanlinAISDKToolExecutionOutput {
         guard interactionRequests.insert(request.requestID).inserted else { throw HanlinHostError.duplicateInvocation }
         try await requireInteraction(request.origin)
@@ -496,6 +497,7 @@ public final class HanlinAgentSession {
     public func executeHostOperation(logicalToolID: HanlinLogicalToolID, arguments: HanlinJSONValue,
                                      invocationID: UUID, profile: HanlinAgentProfile,
                                      lineage: HanlinAgentRunLineage? = nil,
+                                     protectOutput: (@MainActor @Sendable (HanlinJSONValue) throws -> HanlinJSONValue)? = nil,
                                      presentationReference: String? = nil,
                                      onStarted: (@MainActor @Sendable (HanlinAgentEvent) throws -> Void)? = nil) async throws -> HanlinAgentHostOperationResult {
         try profile.validate()
@@ -559,7 +561,7 @@ public final class HanlinAgentSession {
                     ?? .string(output.modelText)
                 try append(.workflowHostReceipt(.init(invocationID: invocationID,
                     operationID: logicalToolID.providerInstanceID.rawValue + ":" + logicalToolID.localToolID.rawValue,
-                    session: identity, runID: run, output: outputValue, effectState: receipt.effectState)), run: run)
+                    session: identity, runID: run, output: try protectOutput?(outputValue) ?? outputValue, effectState: receipt.effectState)), run: run)
                 try append(.finished(reason: "hostOperation"), run: run)
                 try await persist(model: profile.model)
                 onRunCompletion?(.init(session: identity, runID: run, outcome: .completed))

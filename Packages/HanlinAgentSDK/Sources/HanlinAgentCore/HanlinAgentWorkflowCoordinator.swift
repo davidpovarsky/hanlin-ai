@@ -29,6 +29,24 @@ public struct HanlinWorkflowStepFailure: Error, LocalizedError, Sendable {
     }
 }
 
+
+public struct HanlinWorkflowInputUnavailable: Error, LocalizedError, Sendable {
+    public let message: String
+    public var errorDescription: String? { message }
+    public init(message: String) { self.message = message }
+}
+
+/// Hosts protect sensitive values with their existing credential store. The coordinator
+/// persists only the protected snapshot and resolves values transiently at execution boundaries.
+public struct HanlinWorkflowValueProtection: Sendable {
+    public let protectSnapshot: @MainActor @Sendable (HanlinAgentWorkflowRun) throws -> HanlinAgentWorkflowRun
+    public let resolveValue: @MainActor @Sendable (HanlinJSONValue) throws -> HanlinJSONValue
+    public init(protectSnapshot: @escaping @MainActor @Sendable (HanlinAgentWorkflowRun) throws -> HanlinAgentWorkflowRun,
+                resolveValue: @escaping @MainActor @Sendable (HanlinJSONValue) throws -> HanlinJSONValue) {
+        self.protectSnapshot = protectSnapshot; self.resolveValue = resolveValue
+    }
+}
+
 /// Durable scheduling around the original host/agent execution paths. This does not
 /// evaluate scripts, dispatch host tools or implement a model engine of its own.
 @MainActor
@@ -42,6 +60,7 @@ public final class HanlinAgentWorkflowCoordinator {
     private let namespace: HanlinConversationNamespace
     private let performer: Performer
     private let admission: Admission
+    private let valueProtection: HanlinWorkflowValueProtection?
     private var admitting = false
     private var revision: UInt64?
     private var journal: [HanlinTranscriptEntry] = []
@@ -53,8 +72,10 @@ public final class HanlinAgentWorkflowCoordinator {
     private enum Boundary: Error { case paused, waiting, cancelled }
 
     public init(namespace: HanlinConversationNamespace, store: any HanlinConversationStore,
-                admission: @escaping Admission, performer: @escaping Performer) {
+                admission: @escaping Admission, performer: @escaping Performer,
+                valueProtection: HanlinWorkflowValueProtection? = nil) {
         self.namespace = namespace; self.store = store; self.admission = admission; self.performer = performer
+        self.valueProtection = valueProtection
     }
 
     public func start(_ run: HanlinAgentWorkflowRun) async throws -> HanlinAgentWorkflowRun {
@@ -67,7 +88,8 @@ public final class HanlinAgentWorkflowCoordinator {
         guard case .object(let supplied) = run.inputs else { throw HanlinHostError.invalidArguments }
         run.inputs = .object(try .init(uniqueMembers: run.definition.defaultInputs.merging(supplied.map { ($0.key, $0.value) }, uniquingKeysWith: { _, supplied in supplied }).map { ($0.key, $0.value) }))
         try HanlinHostSchemaValidation(schemaJSON: run.definition.inputSchema.canonicalJSONData())
-            .validate(argumentsJSON: run.inputs.canonicalJSONData())
+            .validate(argumentsJSON: resolved(run.inputs).canonicalJSONData())
+        if let valueProtection { run = try valueProtection.protectSnapshot(run) }
         snapshot = run; revision = nil
         try await persist()
         return try await execute()
@@ -169,6 +191,7 @@ public final class HanlinAgentWorkflowCoordinator {
             snapshot?.state = .completed
         } catch Boundary.paused { snapshot?.state = .paused }
         catch Boundary.waiting { snapshot?.state = .awaitingInput }
+        catch is HanlinWorkflowInputUnavailable { snapshot?.state = .awaitingInput }
         catch Boundary.cancelled { snapshot?.state = hasUncertainStep ? .needsReconciliation : .cancelled }
         catch is CancellationError { snapshot?.state = hasUncertainStep ? .needsReconciliation : .cancelled }
         catch {
@@ -240,8 +263,8 @@ public final class HanlinAgentWorkflowCoordinator {
             let outcome: HanlinWorkflowStepOutcome
             switch step.kind {
             case .tool, .appleAPI, .agent:
-                let arguments = try initial.arguments ?? step.arguments.resolve(in: root)
-                let value = try initial.value ?? step.value?.resolve(in: root)
+                let arguments = try resolved(initial.arguments ?? step.arguments.resolve(in: root))
+                let value = try (initial.value ?? step.value?.resolve(in: root)).map(resolved)
                 snapshot?.checkpoints[path]?.arguments = arguments
                 snapshot?.checkpoints[path]?.value = value
                 let call = HanlinWorkflowStepInvocation(workflowRunID: run.id, checkpointPath: path,
@@ -276,7 +299,7 @@ public final class HanlinAgentWorkflowCoordinator {
                 outcome = .init(output: .bool(chosen), receipt: .init(invocationID: invocationID))
             case .forEach:
                 guard let variable = step.variable, let resolved = try initial.value ?? step.value?.resolve(in: root),
-                      case .array(let items) = resolved else {
+                      case .array(let items) = try self.resolved(resolved) else {
                     throw HanlinHostError.invalidArguments
                 }
                 snapshot?.checkpoints[path]?.value = .array(items)
@@ -292,7 +315,7 @@ public final class HanlinAgentWorkflowCoordinator {
                       let definition = run.profile.workflows.first(where: { $0.id == id }) else {
                     throw HanlinHostError.invalidArguments
                 }
-                let subinputs = try initial.arguments ?? step.arguments.resolve(in: root)
+                let subinputs = try resolved(initial.arguments ?? step.arguments.resolve(in: root))
                 snapshot?.checkpoints[path]?.arguments = subinputs
                 try await persist()
                 try HanlinHostSchemaValidation(schemaJSON: definition.inputSchema.canonicalJSONData())
@@ -347,19 +370,31 @@ public final class HanlinAgentWorkflowCoordinator {
                 if !local.contains("/") { checkpoints[local] = checkpoint }
             }
         }
-        return .object([
+        return try resolved(.object([
             "inputs": inputs,
             "variables": .object(try .init(uniqueMembers: (snapshot?.variables ?? [:])
                 .merging(localVariables, uniquingKeysWith: { _, local in local }).map { ($0.key, $0.value) })),
             "steps": .object(try .init(uniqueMembers: checkpoints.map {
                 ($0.key, .object(["state": .string($0.value.state.rawValue), "output": $0.value.output ?? .null]))
             }))
-        ])
+        ]))
+    }
+
+    private func resolved(_ value: HanlinJSONValue) throws -> HanlinJSONValue {
+        try valueProtection?.resolveValue(value) ?? value
     }
 
     private func persist() async throws {
         guard var run = snapshot else { throw HanlinHostError.invalidRecord }
-        run.updatedAt = .now; snapshot = run
+        run.updatedAt = .now
+        do {
+            if let valueProtection { run = try valueProtection.protectSnapshot(run) }
+        } catch {
+            // A vault failure must not expose a newly introduced secret through live state.
+            snapshot = lastSnapshot
+            throw error
+        }
+        snapshot = run
         try run.validate()
         let old = revision
         guard old != UInt64.max else { throw HanlinHostError.storageLimitExceeded }

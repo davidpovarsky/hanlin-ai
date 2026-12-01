@@ -163,8 +163,10 @@ extension AllModels {
         return (try? JSONDecoder().decode([HanlinAgentProfile].self, from: data)) ?? []
     }
 
-    func setAgentProfile(_ profile: HanlinAgentProfile) throws {
-        guard identity == "agent", profile.id == id else { throw HanlinAgentProfileError.identityMismatch }
+    func setAgentProfile(_ requestedProfile: HanlinAgentProfile, in hostContext: ModelContext? = nil) throws {
+        guard identity == "agent", requestedProfile.id == id else { throw HanlinAgentProfileError.identityMismatch }
+        if let hostContext, let modelContext, hostContext !== modelContext { throw HanlinHostError.staleContext }
+        let profile = try HanlinWorkflowProtectedInputs.protectProfile(requestedProfile, in: hostContext ?? modelContext)
         try HanlinAgentProfileExecutionValidation.validate(profile)
         let current = agentProfileJSON == nil && modelContext == nil ? nil : try agentProfileSnapshot()
         if let current, profile.revision != current.revision { throw HanlinAgentProfileError.revisionConflict }
@@ -172,10 +174,13 @@ extension AllModels {
         var history: [HanlinAgentProfile] = []
         if let raw = agentProfileHistoryJSON {
             history = try JSONDecoder().decode([HanlinAgentProfile].self, from: Data(raw.utf8))
+                .map { try HanlinWorkflowProtectedInputs.protectProfile($0, in: hostContext ?? modelContext) }
         }
         if let current, current != profile {
             guard current.revision < Int.max else { throw HanlinAgentProfileError.invalid("Agent revision cannot be advanced.") }
-            if !history.contains(where: { $0.revision == current.revision }) { history.append(current) }
+            if !history.contains(where: { $0.revision == current.revision }) {
+                history.append(try HanlinWorkflowProtectedInputs.protectProfile(current, in: hostContext ?? modelContext))
+            }
             updated.revision = current.revision + 1
         }
         // Encode everything before changing the original model, preserving atomic ModelContext save.

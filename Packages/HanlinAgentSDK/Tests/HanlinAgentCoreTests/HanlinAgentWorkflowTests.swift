@@ -106,6 +106,47 @@ private enum WorkflowFixtureFailure: Error { case deliveryLost }
     }
 }
 
+
+@MainActor private final class WorkflowProtectedValueFixture {
+    let secret = "fixture-sensitive-value-" + UUID().uuidString
+    let reference: HanlinJSONValue = .object(["fixtureProtectedReference": .string("owned")])
+    var available = false
+    func protect(_ value: HanlinJSONValue) throws -> HanlinJSONValue {
+        if value == .string(secret) { return reference }
+        switch value {
+        case .object(let values): return .object(try values.mapValues(protect))
+        case .array(let values): return .array(try values.map(protect))
+        default: return value
+        }
+    }
+    func resolve(_ value: HanlinJSONValue) throws -> HanlinJSONValue {
+        if value == reference {
+            guard available else { throw HanlinWorkflowInputUnavailable(message: "Fixture input is unavailable.") }
+            return .string(secret)
+        }
+        switch value {
+        case .object(let values): return .object(try values.mapValues(resolve))
+        case .array(let values): return .array(try values.map(resolve))
+        default: return value
+        }
+    }
+    var policy: HanlinWorkflowValueProtection {
+        .init(protectSnapshot: { [self] run in
+            var protected = run
+            protected.inputs = try protect(run.inputs)
+            protected.variables = try run.variables.mapValues(protect)
+            protected.output = try run.output.map(protect)
+            for (path, checkpoint) in run.checkpoints {
+                var item = checkpoint
+                item.arguments = try item.arguments.map(protect); item.value = try item.value.map(protect)
+                item.output = try item.output.map(protect)
+                protected.checkpoints[path] = item
+            }
+            return protected
+        }, resolveValue: { [self] in try resolve($0) })
+    }
+}
+
 @Suite struct HanlinAgentWorkflowTests {
     @MainActor private func parent() throws -> HanlinHostSession {
         let namespace = try HanlinConversationNamespace(app: "workflow-tests", account: "a", workspace: "w", space: "s")
@@ -128,6 +169,32 @@ private enum WorkflowFixtureFailure: Error { case deliveryLost }
             }, performer: { try await harness.perform($0) })
     }
 
+
+
+    @Test(.timeLimit(.minutes(1))) @MainActor
+    func missingProtectedInputPausesBeforeDispatchAndResumesUsingOriginalReceipt() async throws {
+        let parent = try parent(), store = HanlinInMemoryConversationStore()
+        let harness = WorkflowActualHostHarness(parent: parent, store: store), protected = WorkflowProtectedValueFixture()
+        let definition = HanlinAgentWorkflowDefinition(title: "Protected input",
+            steps: [write("write", text: .reference("/inputs/password"))])
+        let coordinator = HanlinAgentWorkflowCoordinator(namespace: parent.context.namespace, store: store,
+            admission: { _ in }, performer: { try await harness.perform($0) }, valueProtection: protected.policy)
+        let run = HanlinAgentWorkflowRun(definition: definition, profile: profile(), parentSession: parent,
+            parentRunID: UUID(), inputs: .object(["password": .string(protected.secret)]))
+        let waiting = try await coordinator.start(run)
+        #expect(waiting.state == .awaitingInput)
+        #expect(await harness.writeCount() == 0)
+        let pendingRecord = try #require(await store.load(run.id, namespace: parent.context.namespace))
+        #expect(!String(decoding: try JSONEncoder().encode(pendingRecord), as: UTF8.self).contains(protected.secret))
+        protected.available = true
+        let completed = try await coordinator.resume(run.id)
+        #expect(completed.state == .completed && harness.submittedArguments == [.object(["text": .string(protected.secret)])])
+        #expect(await harness.writeCount() == 1)
+        let record = try #require(await store.load(run.id, namespace: parent.context.namespace))
+        #expect(!String(decoding: try JSONEncoder().encode(record), as: UTF8.self).contains(protected.secret))
+        _ = try await coordinator.resume(run.id)
+        #expect(await harness.writeCount() == 1)
+    }
 
     @Test(.timeLimit(.minutes(1))) @MainActor
     func hostOnlySessionRequiresNoModelEngineAndPreservesOriginalPresentationReference() async throws {
