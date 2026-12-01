@@ -104,13 +104,13 @@ struct SkillEditorView: View {
 
     private var idValidationError: String? {
         let trimmed = rawID.trimmingCharacters(in: .whitespacesAndNewlines)
-        if trimmed.isEmpty { return "Identifier is required." }
+        if trimmed.isEmpty { return SkillL10n.string("Identifier is required.") }
         guard (try? HanlinSkillID(validating: trimmed)) != nil else {
-            return "Invalid Skill ID: use lowercase letters, numbers, hyphens, and underscores."
+            return SkillL10n.string("Invalid Skill ID: use lowercase letters, numbers, hyphens, and underscores.")
         }
         if case .create = mode {
             if HanlinSkillCatalog.shared.resolve(rawID: trimmed) != nil {
-                return "Skill '\(trimmed)' already exists. Edit or override it instead."
+                return SkillL10n.format("Skill '%@' already exists. Edit or override it instead.", trimmed)
             }
         }
         return nil
@@ -118,7 +118,7 @@ struct SkillEditorView: View {
 
     private var titleValidationError: String? {
         if title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            return "Title is required."
+            return SkillL10n.string("Title is required.")
         }
         return nil
     }
@@ -156,7 +156,7 @@ struct SkillEditorView: View {
     private var toolValidationError: String? {
         let unknown = unknownToolAliases
         if !unknown.isEmpty {
-            return "Unknown canonical tool(s): \(unknown.joined(separator: ", ")). Please select or enter valid canonical tools."
+            return SkillL10n.format("Unknown canonical tool(s): %@. Please select or enter valid canonical tools.", unknown.joined(separator: ", "))
         }
         return nil
     }
@@ -173,6 +173,7 @@ struct SkillEditorView: View {
                         Text(error)
                             .foregroundColor(.red)
                             .font(HanlinTypography.footnote)
+                            .accessibilityIdentifier("hanlin-skill-editor-save-error")
                     }
                 }
 
@@ -186,10 +187,12 @@ struct SkillEditorView: View {
                             Text(err)
                                 .foregroundColor(.red)
                                 .font(HanlinTypography.caption)
+                                .accessibilityIdentifier("hanlin-skill-editor-id-error")
                         }
                     } else {
                         Text(rawID)
                             .foregroundColor(.secondary)
+                            .accessibilityIdentifier("hanlin-skill-editor-id-value")
                     }
                 }
 
@@ -200,6 +203,7 @@ struct SkillEditorView: View {
                         Text(err)
                             .foregroundColor(.red)
                             .font(HanlinTypography.caption)
+                            .accessibilityIdentifier("hanlin-skill-editor-name-error")
                     }
                 }
 
@@ -219,7 +223,7 @@ struct SkillEditorView: View {
                 Section(header: Text(SkillL10n.string("Preferred Canonical Tools"))) {
                     let entries = availableCanonicalTools
                     if entries.isEmpty {
-                        Text("No canonical tools registered.", bundle: HanlinLocalization.bundle)
+                        Text(SkillL10n.string("No canonical tools registered."))
                             .font(HanlinTypography.footnote)
                             .foregroundColor(.secondary)
                     } else {
@@ -249,7 +253,7 @@ struct SkillEditorView: View {
                     }
 
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("Tool Aliases (comma-separated)", bundle: HanlinLocalization.bundle)
+                        Text(SkillL10n.string("Tool Aliases (comma-separated)"))
                             .font(HanlinTypography.caption)
                             .foregroundColor(.secondary)
                         TextField(hanlin: "tool_a, tool_b", text: $preferredToolsText)
@@ -276,6 +280,7 @@ struct SkillEditorView: View {
                     TextField(hanlin: "keyword1, keyword2", text: $keywordsText)
                 }
             }
+            .accessibilityIdentifier("hanlin-skill-editor-form")
             .navigationTitle(navTitle)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -330,18 +335,18 @@ struct SkillEditorView: View {
         }
         let trimmedID = rawID.trimmingCharacters(in: .whitespacesAndNewlines)
         guard let skillID = try? HanlinSkillID(validating: trimmedID) else {
-            errorMessage = "Invalid Skill ID '\(trimmedID)'. Use lowercase alphanumeric, dashes or underscores."
+            errorMessage = SkillL10n.format("Invalid Skill ID '%@'. Use lowercase alphanumeric, dashes or underscores.", trimmedID)
             return
         }
 
         let trimmedTitle = title.trimmingCharacters(in: .whitespacesAndNewlines)
         if trimmedTitle.isEmpty {
-            errorMessage = "Title cannot be empty."
+            errorMessage = SkillL10n.string("Title cannot be empty.")
             return
         }
 
         if case .create = mode, HanlinSkillCatalog.shared.resolve(rawID: trimmedID) != nil {
-            errorMessage = "Skill '\(trimmedID)' already exists. Edit or override it instead."
+            errorMessage = SkillL10n.format("Skill '%@' already exists. Edit or override it instead.", trimmedID)
             return
         }
 
