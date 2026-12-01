@@ -2778,7 +2778,8 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                     // 获取与模型厂商匹配的完整 Provider 配置。
                     if HanlinAppleModelCatalogAdapter.isNative(modelInfo) {
                         let nativeConfiguration = try HanlinAppleModelCatalogAdapter.configuration(
-                            for: modelInfo, temperature: temperature, topP: topP, maxTokens: maxTokens)
+                            for: modelInfo, temperature: session.agentProfile?.runtime.temperature ?? temperature,
+                            topP: topP, maxTokens: maxTokens)
                         await self.agentDiagnosticsRecorder?.setAgentEngineKind("apple_on_device")
                         try await self.processSDKAgentEngine(runID: currentRunID,
                             formattedMessages: finalFormattedMessages, modelInfo: modelInfo,
@@ -2910,12 +2911,13 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                         apiType: providerConfiguration.apiType.rawValue,
                         endpoint: requestURL,
                         apiKey: apiKey,
-                        temperature: temperature,
+                        temperature: session.agentProfile?.runtime.temperature ?? temperature,
                         topP: topP,
                         maxTokens: maxTokens > 0 ? maxTokens : HanlinChatGenerationDefaults.maxTokens,
                         supportsReasoning: modelInfo.supportsReasoning && ifThink,
                         supportReasoningChange: modelInfo.supportReasoningChange,
                         thinkingLength: thinkingLength,
+                        reasoningEffort: session.agentProfile?.runtime.reasoningEffort,
                         supportsToolUse: modelInfo.agentCapabilities.supportsNativeToolCalling && ifToolUse,
                         promptCachePolicy: modelInfo.promptCachePolicy
                     )
