@@ -110,9 +110,11 @@ struct ModelsView: View {
                     Picker(String(localized: "身份选择", bundle: HanlinLocalization.bundle), selection: $selectedIdentity) {
                         Text(String(localized: "模型", bundle: HanlinLocalization.bundle)).tag("model")
                         Text(String(localized: "智能体", bundle: HanlinLocalization.bundle)).tag("agent")
+                            .accessibilityIdentifier("hanlin-models-identity-agent")
                     }
                     .pickerStyle(SegmentedPickerStyle())
                     .frame(width: 200)
+                    .accessibilityIdentifier("hanlin-models-identity-picker")
                 }
                 // 右侧编辑按钮
                 ToolbarItem(placement: .navigationBarTrailing) {
@@ -145,12 +147,14 @@ struct ModelsView: View {
                             } label: {
                                 Label(String(localized: "添加新智能体", bundle: HanlinLocalization.bundle), systemImage: "person.badge.plus")
                             }
+                            .accessibilityIdentifier("hanlin-models-add-agent")
                             NavigationLink(destination: APIKeysView()) {
                                 Label(String(localized: "模型厂商设置", bundle: HanlinLocalization.bundle), systemImage: "key.2.on.ring")
                             }
                         } label: {
                             Image(systemName: "plus")
                         }
+                        .accessibilityIdentifier("hanlin-models-add-menu")
                     }
                 }
             }
@@ -477,6 +481,7 @@ struct ModelRowView: View {
             .tint(.hanlinHLBlue)
         }
         .padding(5)
+        .accessibilityIdentifier("hanlin-model-row-\(model.id.uuidString.lowercased())")
         // 左滑编辑和右滑删除操作
         .swipeActions(edge: .trailing) {
             if model.systemProvision == false {
@@ -496,6 +501,7 @@ struct ModelRowView: View {
                 Label(String(localized: "编辑", bundle: HanlinLocalization.bundle), systemImage: "square.and.pencil")
             }
             .tint(Color(.hanlinHLBlue))
+            .accessibilityIdentifier("hanlin-model-edit-\(model.id.uuidString.lowercased())")
         }
         // 本行独立的编辑 sheet
         .sheet(isPresented: $showEditSheet) {

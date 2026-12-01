@@ -4,6 +4,7 @@ import notify
 #endif
 import Foundation
 import HanlinChatCore
+import HanlinHostContracts
 import HanlinMiniAppCore
 import HanlinPlatformContracts
 import SWCompression
@@ -53,6 +54,14 @@ enum AgentRuntimeUIAcceptanceProvider {
 #endif
     }
 
+    private static var isPresentationPreviewEnabled: Bool {
+#if (DEBUG || HANLIN_TESTING) && targetEnvironment(simulator)
+        ProcessInfo.processInfo.environment["HANLIN_AGENT_PRESENTATION_PREVIEW_ACCEPTANCE"] == "1"
+#else
+        false
+#endif
+    }
+
     /// A separate opt-in simulator account seed. It never enables the HTTP
     /// acceptance protocol: the canonical SDK contacts the actual Google service.
     static var isLiveProviderEnabled: Bool {
@@ -67,11 +76,73 @@ enum AgentRuntimeUIAcceptanceProvider {
     /// Shipping storage and legacy fixture resets retain their existing behavior.
     static var phase2StoreID: UUID? {
 #if (DEBUG || HANLIN_TESTING) && targetEnvironment(simulator)
+        if isPresentationPreviewEnabled {
+            guard !isEnabled, !isLiveProviderEnabled,
+                  let value = ProcessInfo.processInfo.environment["HANLIN_PHASE2_STORE_ID"],
+                  let identifier = UUID(uuidString: value) else {
+                preconditionFailure("Presentation preview acceptance requires its own isolated store and no provider fixture.")
+            }
+            return identifier
+        }
         guard isEnabled || isLiveProviderEnabled,
               let value = ProcessInfo.processInfo.environment["HANLIN_PHASE2_STORE_ID"] else { return nil }
         return UUID(uuidString: value)
 #else
         nil
+#endif
+    }
+
+    /// Seeds only ordinary model/agent metadata in the existing isolated UI store.
+    /// Preview interactions use the original screens and never require an AI provider.
+    @MainActor
+    private static func configurePresentationPreviewIfRequested(context: ModelContext) {
+#if (DEBUG || HANLIN_TESTING) && targetEnvironment(simulator)
+        guard isPresentationPreviewEnabled, let identifier = phase2StoreID else { return }
+        do {
+            let existingModels = try context.fetch(FetchDescriptor<AllModels>())
+            if existingModels.contains(where: { $0.id == identifier }) { return }
+            guard existingModels.isEmpty else {
+                preconditionFailure("Presentation preview acceptance must use a fresh task-owned store.")
+            }
+
+            let base = AllModels(
+                name: "gpt-4o",
+                displayName: "Presentation Preview Base",
+                position: 0,
+                company: "OPENAI",
+                supportsTextGen: true
+            )
+            context.insert(base)
+            context.insert(UserInfo(
+                optimizationTextModel: "gpt-4o",
+                optimizationVisualModel: "gpt-4o"
+            ))
+            // The Models screen groups visible rows by existing account metadata.
+            // Empty credentials/URL and no auto-probe do not configure a provider.
+            context.insert(APIKeys(
+                name: "Presentation Preview Metadata",
+                company: "OPENAI",
+                key: "",
+                requestURL: "",
+                isHidden: false,
+                apiType: .openAI,
+                autoProbeCapabilities: false
+            ))
+            var profile = HanlinAgentProfile(
+                name: "Presentation Preview Agent",
+                model: .init(provider: "OPENAI", modelID: "gpt-4o")
+            )
+            profile.id = identifier
+            profile.summary = "Task-owned presentation preview fixture."
+            profile.instructions = "Inspect the original chat presentation locally."
+            let agent = try HanlinAgentEditorPersistence.makeRow(
+                profile: profile, base: base, position: 1, context: context
+            )
+            context.insert(agent)
+            try context.save()
+        } catch {
+            preconditionFailure("Presentation preview metadata fixture failed: \(error.localizedDescription)")
+        }
 #endif
     }
 
@@ -145,6 +216,10 @@ enum AgentRuntimeUIAcceptanceProvider {
     @MainActor
     static func configureIfRequested(context: ModelContext) {
 #if (DEBUG || HANLIN_TESTING) && targetEnvironment(simulator)
+        if isPresentationPreviewEnabled {
+            configurePresentationPreviewIfRequested(context: context)
+            return
+        }
         if isLiveProviderEnabled {
             configureLiveProviderIfRequested(context: context)
             return
