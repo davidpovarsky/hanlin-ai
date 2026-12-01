@@ -4,7 +4,7 @@ import HanlinLocalization
 
 enum HanlinVisionImageText {
     static func value(_ key: String) -> String {
-        String(localized: String.LocalizationValue(key), bundle: HanlinLocalization.bundle)
+        String(localized: String.LocalizationValue(key), table: "VisionImagePresentation", bundle: HanlinLocalization.bundle)
     }
     static func kind(_ kind: String) -> String {
         switch kind {
