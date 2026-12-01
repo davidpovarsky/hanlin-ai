@@ -19,6 +19,7 @@ actor MCPClientSession {
     private(set) var tools: [MCPToolDescriptor] = []
     private var serverIcons: [MCP.Icon]?
     private var disconnectTask: Task<Void, Never>?
+    private var toolLoadTask: Task<[MCPToolDescriptor], Error>?
     private var disconnected = false
 
     init(server: MCPServerDescriptor, transport: EmbeddedNodeMCPTransport) {
@@ -109,6 +110,23 @@ actor MCPClientSession {
     }
 
     private func loadTools() async throws -> [MCPToolDescriptor] {
+        // Actor reentrancy allows refresh notifications and explicit refreshes to
+        // overlap. Share one complete observation so pages cannot clear each other.
+        try Task.checkCancellation()
+        if let toolLoadTask {
+            let result = try await toolLoadTask.value
+            try Task.checkCancellation()
+            return result
+        }
+        let task = Task { try await self.performLoadTools() }
+        toolLoadTask = task
+        defer { toolLoadTask = nil }
+        let result = try await task.value
+        try Task.checkCancellation()
+        return result
+    }
+
+    private func performLoadTools() async throws -> [MCPToolDescriptor] {
         await transport.beginSchemaObservation()
         var result: [Tool] = []
         var cursor: String?
@@ -118,6 +136,7 @@ actor MCPClientSession {
             cursor = page.nextCursor
         } while cursor != nil
 
+        let originalSchemas = try await transport.finishSchemaObservation()
         var descriptors: [MCPToolDescriptor] = []
         for tool in result {
             let exposed = MCPToolNameCodec.exposedName(
@@ -125,7 +144,9 @@ actor MCPClientSession {
                 toolName: tool.name,
                 discriminator: "\(server.id.uuidString):\(tool.name)"
             )
-            let originalSchema = await transport.originalSchema(toolName: tool.name)
+            guard let originalSchema = originalSchemas[Data(tool.name.utf8).base64EncodedString()] else {
+                throw HanlinHostSchemaValidation.Failure.invalidArguments
+            }
             // Read declared annotations/_meta, without interpreting tool names as policy.
             let encodedTool = try JSONSerialization.jsonObject(with: JSONEncoder().encode(tool)) as? [String: Any]
             let annotations = encodedTool?["annotations"] as? [String: Any]
@@ -143,8 +164,8 @@ actor MCPClientSession {
                 exposedName: exposed,
                 title: tool.title,
                 summary: tool.description,
-                inputSchemaJSON: try originalSchema ?? JSONEncoder().encode(tool.inputSchema),
-                originalInputSchemaVerified: originalSchema != nil,
+                inputSchemaJSON: originalSchema,
+                originalInputSchemaVerified: true,
                 readOnlyHint: annotations?["readOnlyHint"] as? Bool,
                 destructiveHint: annotations?["destructiveHint"] as? Bool,
                 requiresApproval: metadata["requiresApproval"] as? Bool,

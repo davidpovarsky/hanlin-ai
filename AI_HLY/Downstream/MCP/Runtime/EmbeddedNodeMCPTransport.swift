@@ -16,6 +16,17 @@ actor EmbeddedNodeMCPTransport: MCP.Transport {
         case finished
     }
 
+    enum SchemaObservationError: LocalizedError {
+        case invalidResponse(underlying: any Error)
+
+        var errorDescription: String? {
+            switch self {
+            case .invalidResponse(let underlying):
+                return "The MCP tools/list response could not preserve its original schemas: " + underlying.localizedDescription
+            }
+        }
+    }
+
     nonisolated let logger: Logger
     nonisolated let unexpectedTerminations: AsyncStream<MCPTransportTermination>
 
@@ -35,11 +46,22 @@ actor EmbeddedNodeMCPTransport: MCP.Transport {
     private var terminationFinished = false
     private var originalSchemas: [String: Data] = [:]
     private var schemaRequestIDs: Set<Data> = []
+    private var schemaObservationError: (any Error)?
 
-    func beginSchemaObservation() { originalSchemas.removeAll(); schemaRequestIDs.removeAll() }
+    func beginSchemaObservation() {
+        originalSchemas.removeAll()
+        schemaRequestIDs.removeAll()
+        schemaObservationError = nil
+    }
 
-    func originalSchema(toolName: String) -> Data? {
-        originalSchemas[Data(toolName.utf8).base64EncodedString()]
+    func finishSchemaObservation() throws -> [String: Data] {
+        defer {
+            originalSchemas.removeAll()
+            schemaRequestIDs.removeAll()
+            schemaObservationError = nil
+        }
+        if let schemaObservationError { throw schemaObservationError }
+        return originalSchemas
     }
 
     init(server: MCPServerConfiguration, connection: RuntimeHostConnection) {
@@ -227,10 +249,21 @@ actor EmbeddedNodeMCPTransport: MCP.Transport {
                     if let object = try? JSONSerialization.jsonObject(with: message) as? [String: Any],
                        let id = object["id"],
                        let key = try? JSONSerialization.data(withJSONObject: ["id": id], options: [.sortedKeys]),
-                       schemaRequestIDs.remove(key) != nil,
-                       let schemas = try? HanlinHostSchemaValidation.mcpToolSchemas(responseJSON: message) {
-                        for (name, schema) in schemas {
-                            if originalSchemas.count < 256 || originalSchemas[name] != nil { originalSchemas[name] = schema }
+                       schemaRequestIDs.remove(key) != nil {
+                        do {
+                            let schemas = try HanlinHostSchemaValidation.mcpToolSchemas(responseJSON: message)
+                            for (name, schema) in schemas {
+                                // A repeated name across pages is ambiguous, just as it is
+                                // within one page. Never replace an earlier exact schema.
+                                guard originalSchemas[name] == nil else {
+                                    throw HanlinHostSchemaValidation.Failure.invalidArguments
+                                }
+                                originalSchemas[name] = schema
+                            }
+                        } catch {
+                            // Still deliver the response to the original SDK so its request
+                            // completes, then fail this catalog observation explicitly.
+                            schemaObservationError = schemaObservationError ?? SchemaObservationError.invalidResponse(underlying: error)
                         }
                     }
                     continuation.yield(message)
