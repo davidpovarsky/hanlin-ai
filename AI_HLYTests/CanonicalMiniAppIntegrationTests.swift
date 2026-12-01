@@ -350,19 +350,23 @@ struct CanonicalMiniAppIntegrationTests {
     }
 
     @MainActor
-    @Test("All 4 compiled mini app providers are registered and provide canonical descriptors")
+    @Test("All original compiled mini app providers are registered and provide canonical descriptors")
     func allCompiledProvidersRegistered() throws {
         BuiltinCanonicalRegistrations.ensureRegistered()
         let registry = HanlinCompiledMiniAppRegistry.shared
         let providers = registry.allProviders()
         #expect(providers.count >= 4)
 
-        let expectedIDs = [
+        var expectedIDs = [
             "hanlin.demo.swift-parity",
             "nativeapp.sefaria",
             "nativeapp.wikipedia",
             "nativeapp.textstudio"
         ]
+        #if os(iOS) && !targetEnvironment(macCatalyst) && canImport(AlarmKit)
+        expectedIDs.append(HanlinAppleAlarmRoute.appID)
+        #endif
+        #expect(providers.count >= expectedIDs.count)
 
         for idStr in expectedIDs {
             let appID = try HanlinAppID(validating: idStr)

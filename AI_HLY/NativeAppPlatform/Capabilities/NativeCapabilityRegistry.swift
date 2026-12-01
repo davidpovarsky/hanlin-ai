@@ -1,4 +1,7 @@
 import Foundation
+#if os(iOS) && !targetEnvironment(macCatalyst) && canImport(AlarmKit)
+import HanlinScriptDeviceServices
+#endif
 
 @MainActor
 final class NativeCapabilityRegistry {
@@ -10,6 +13,17 @@ final class NativeCapabilityRegistry {
         switch request.capability {
         case .network, .pasteboardRead, .pasteboardWrite, .translation:
             return .available
+        case .alarms:
+            #if os(iOS) && !targetEnvironment(macCatalyst) && canImport(AlarmKit)
+            switch HanlinAppleAlarmService.authorizationStatus {
+            case "authorized": return .allowed
+            case "denied": return .denied
+            case "notDetermined": return .notRequested
+            default: return .unavailable
+            }
+            #else
+            return .unavailable
+            #endif
         default:
             return .notRequested
         }

@@ -79,23 +79,34 @@ struct CanonicalAdapterTests {
     @MainActor
     @Test("Built-in canonical registrations validate cleanly and discover")
     func builtinCanonicalRegistrations() async throws {
-        #expect(BuiltinCanonicalRegistrations.all.count == 3)
+        var expected = Set(["nativeapp.sefaria", "nativeapp.wikipedia", "nativeapp.textstudio"])
+        #if os(iOS) && !targetEnvironment(macCatalyst) && canImport(AlarmKit)
+        expected.insert(HanlinAppleAlarmRoute.appID)
+        #endif
+        #expect(Set(BuiltinCanonicalRegistrations.all.map { $0.appID.rawValue }) == expected)
 
         for registration in BuiltinCanonicalRegistrations.all {
             let descriptor = try registration.appDescriptor()
             try descriptor.validate()
-            #expect(descriptor.id.rawValue.hasPrefix("nativeapp."))
-            #expect(descriptor.entryPoints.contains { $0.kind == .embeddedResult })
             #expect(descriptor.entryPoints.contains { $0.kind == .app })
-            #expect(descriptor.entryPoints.contains { $0.kind == .assistantTool })
+            if descriptor.id.rawValue == HanlinAppleAlarmRoute.appID {
+                // The manager reuses the existing built-in Apple tools; it does
+                // not advertise another set of tools or embedded renderers.
+                #expect(descriptor.entryPoints.map(\.kind) == [.app])
+                #expect(descriptor.tools.isEmpty)
+            } else {
+                #expect(descriptor.id.rawValue.hasPrefix("nativeapp."))
+                #expect(descriptor.entryPoints.contains { $0.kind == .embeddedResult })
+                #expect(descriptor.entryPoints.contains { $0.kind == .assistantTool })
+            }
         }
 
         let discovery = BuiltinMiniAppDiscovery()
         let registrations = try await discovery.registrations()
-        #expect(registrations.count == 3)
+        #expect(Set(registrations.map { $0.appID.rawValue }) == expected)
 
         let snapshot = try await discovery.catalogSnapshot(revision: .init(1))
-        #expect(snapshot.apps.count == 3)
+        #expect(Set(snapshot.apps.map { $0.id.rawValue }) == expected)
     }
 
     @MainActor

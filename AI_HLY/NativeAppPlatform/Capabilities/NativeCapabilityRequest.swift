@@ -1,4 +1,5 @@
 import Foundation
+import HanlinLocalization
 import HanlinPlatformContracts
 
 enum NativeCapabilityID: String, Codable, Hashable, CaseIterable {
@@ -13,6 +14,7 @@ enum NativeCapabilityID: String, Codable, Hashable, CaseIterable {
     case filesWrite
     case location
     case notifications
+    case alarms
     case healthRead
     case camera
     case microphone
@@ -32,6 +34,7 @@ enum NativeCapabilityID: String, Codable, Hashable, CaseIterable {
         case .filesWrite: return "Write Files"
         case .location: return "Location"
         case .notifications: return "Notifications"
+        case .alarms: return String(localized: "Alarms and timers", table: "AlarmNativeTools", bundle: HanlinLocalization.bundle)
         case .healthRead: return "Health"
         case .camera: return "Camera"
         case .microphone: return "Microphone"
@@ -101,6 +104,8 @@ struct NativeCapabilityRequest: Identifiable, Hashable, Codable {
             return .supported(NativeCapabilityRequest(.location, reason: reason, optional: optional))
         case "notifications":
             return .supported(NativeCapabilityRequest(.notifications, reason: reason, optional: optional))
+        case "alarms", "alarms.read", "alarms.write":
+            return .supported(NativeCapabilityRequest(.alarms, reason: reason, optional: optional))
         case "health.read", "health":
             return .supported(NativeCapabilityRequest(.healthRead, reason: reason, optional: optional))
         case "camera":

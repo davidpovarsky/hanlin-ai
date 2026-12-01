@@ -180,6 +180,7 @@ enum NativeAppCanonicalShadowAdapter {
         case .filesWrite: "files.write"
         case .location: "location.read"
         case .notifications: "notifications.post"
+        case .alarms: "alarms"
         case .healthRead: "health.read"
         case .camera: "camera.capture"
         case .microphone: "microphone.capture"
@@ -195,7 +196,7 @@ enum NativeAppCanonicalShadowAdapter {
             reason: try localized(request.reason),
             constraints: constraints,
             optional: request.optional,
-            risk: request.capability == .network ? .read : .sensitiveRead,
+            risk: request.capability == .network ? .read : request.capability == .alarms ? .write : .sensitiveRead,
             requiresSystemAuthorization: request.capability != .network
         )
     }

@@ -23,12 +23,19 @@ enum BuiltinCanonicalRegistrations {
         registry.register(SefariaMiniAppProvider())
         registry.register(WikipediaMiniAppProvider())
         registry.register(TextStudioMiniAppProvider())
+        #if os(iOS) && !targetEnvironment(macCatalyst) && canImport(AlarmKit)
+        registry.register(HanlinAppleAlarmsMiniAppProvider())
+        #endif
+    }
+
+    private static func isNativeBuiltin(_ id: String) -> Bool {
+        id.hasPrefix("nativeapp.") || id == HanlinAppleAlarmRoute.appID
     }
 
     static var all: [any HanlinStaticMiniAppRegistration] {
         ensureRegistered()
         return HanlinCompiledMiniAppRegistry.shared.allProviders()
-            .filter { $0.appID.rawValue.hasPrefix("nativeapp.") }
+            .filter { isNativeBuiltin($0.appID.rawValue) }
             .map(\.registration)
     }
 
@@ -36,7 +43,7 @@ enum BuiltinCanonicalRegistrations {
         for appID: HanlinAppID
     ) -> (any HanlinStaticMiniAppRegistration)? {
         ensureRegistered()
-        guard appID.rawValue.hasPrefix("nativeapp.") else { return nil }
+        guard isNativeBuiltin(appID.rawValue) else { return nil }
         return HanlinCompiledMiniAppRegistry.shared.provider(for: appID)?.registration
     }
 }
