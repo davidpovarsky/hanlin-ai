@@ -117,6 +117,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
     private var context: ModelContext
     private let runLifecycle: AgentRunLifecycleCoordinator
     private let userInitiated: Bool
+    private let expectedAgentProfile: HanlinAgentProfile?
     private let providerCredentials: HanlinAppProviderCredentials
     private let chatEngineFactory: () -> HanlinChatEngine
     private var currentTask: URLSessionDataTask? // 当前流式请求任务
@@ -134,12 +135,14 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         agentSessionOwner: HanlinAppAgentSessionOwner? = nil,
         providerCredentials: HanlinAppProviderCredentials = .shared,
         runLifecycle: AgentRunLifecycleCoordinator = .shared,
-        userInitiated: Bool = true
+        userInitiated: Bool = true,
+        expectedAgentProfile: HanlinAgentProfile? = nil
     ) {
         self.context = context
         self.providerCredentials = providerCredentials
         self.runLifecycle = runLifecycle
         self.userInitiated = userInitiated
+        self.expectedAgentProfile = expectedAgentProfile
         self.agentSessionOwner = agentSessionOwner ?? HanlinAppAgentSessionOwner()
         self.chatEngineFactory = chatEngineFactory ?? {
             if HanlinNativeA2UIAcceptanceProvider.isEnabled { return HanlinNativeA2UIAcceptanceProvider.makeChatEngine() }
@@ -2543,7 +2546,11 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         let stableChatID = assistantToolScope.chatID?.uuidString ?? groupID.uuidString
         let frozenProfile: HanlinAgentProfile?
         if let capabilitySession { frozenProfile = capabilitySession.agentProfile }
-        else { frozenProfile = try modelInfo.agentProfileSnapshot() }
+        else {
+            let current = try modelInfo.agentProfileSnapshot()
+            if let expectedAgentProfile, current != expectedAgentProfile { throw HanlinHostError.staleContext }
+            frozenProfile = expectedAgentProfile ?? current
+        }
         try modelInfo.persistAgentProfileMigration()
         if frozenProfile?.tools.contains(where: { $0.exposure == .direct }) == true,
            !modelInfo.agentCapabilities.supportsNativeToolCalling || !ifToolUse {
@@ -3818,6 +3825,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
               let model = try context.fetch(FetchDescriptor<AllModels>()).first(where: { $0.id == profileID && $0.identity == "agent" }),
               let profile = try model.agentProfileSnapshot() else { throw HanlinHostError.invalidArguments }
         try profile.validate()
+        if let expectedAgentProfile, profile != expectedAgentProfile { throw HanlinHostError.staleContext }
         let admission = try await admitRequest(request, runID: request.uiRunID)
         let userOperation = RuntimeUserOperation(id: request.uiRunID)
         if userInitiated { RuntimeBackgroundContinuation.shared.begin(userOperation) }
@@ -4301,6 +4309,9 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             guard let definition = selected.workflows.first(where: { $0.id == command.workflowID }) else {
                 throw HanlinAgentProfileError.invalid("The workflow is not in this request's saved profile revision. Use its current profile for the next run.")
             }
+            guard command.expectedRevision.map({ $0 == definition.revision }) ?? true else {
+                throw HanlinAgentProfileError.revisionConflict
+            }
             let run = HanlinAgentWorkflowRun(id: runID, definition: definition, profile: selected,
                 parentSession: parent.identity, parentRunID: parentRunID, inputs: command.inputs ?? .object([:]))
             return try HanlinAgentWorkflowTools.json(await coordinator.start(run))
@@ -4575,7 +4586,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             throw HanlinAgentProfileError.invalid("The child's configured base model is unavailable or ambiguous.")
         }
         let manager = APIManager(context: context, chatEngineFactory: chatEngineFactory,
-            agentSessionOwner: agentSessionOwner, providerCredentials: providerCredentials, runLifecycle: runLifecycle, userInitiated: userInitiated)
+            agentSessionOwner: agentSessionOwner, providerCredentials: providerCredentials, runLifecycle: runLifecycle, userInitiated: userInitiated, expectedAgentProfile: profile)
         // Reuse the immutable, still-current lease; creating another lease would revoke the parent.
         try agentSessionOwner.requireDataAccess(access, request: original, modelContext: context)
         manager.agentSDKRequest = original; manager.dataAccess = access; manager.dataModel = profile.model

@@ -328,6 +328,7 @@ public final class HanlinConversationController {
                 model = models[index]
             }
             guard let modelName = model.name else { throw HanlinConversationControllerError.unavailableModel }
+            let admittedProfile = try model.agentProfileSnapshot()
             try HanlinComposerCapabilities.validate(request.capabilityAttachments)
             if !request.capabilityAttachments.isEmpty && !model.supportsToolUse {
                 throw HanlinComposerCapabilityError.toolsUnsupported
@@ -368,7 +369,7 @@ public final class HanlinConversationController {
                 messages: rows, assistant: assistant, coordinator: coordinator, lease: activeLease)
             self.projection = projection
             let manager = APIManager(context: context, agentSessionOwner: sessionOwner,
-                runLifecycle: runLifecycle, userInitiated: request.userInitiated)
+                runLifecycle: runLifecycle, userInitiated: request.userInitiated, expectedAgentProfile: admittedProfile)
             manager.presentationInstructions = richPresentation.instructions(
                 conversation: record, conversationID: conversationID)
             _ = richPresentation.state(for: assistant, conversation: record,
