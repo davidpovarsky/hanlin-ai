@@ -243,6 +243,76 @@ struct HanlinApplePDFAnnotationTests {
         try Self.requireAppearanceStrings(filledBytes, fontName: fontName, expectedSizes: [17.75, 21.25])
     }
 
+
+    @Test @MainActor
+    func nativeInternalLinkSurvivesInspectionAndUnrelatedAnnotationEdit() async throws {
+        let source = Self.internalLinkDocument()
+        try Self.requireInternalLinkTarget(source)
+        let document = try #require(PDFDocument(data: source))
+        let values = try HanlinApplePDFService.annotationResults(document, pages: [1, 2])
+        #expect(values.count == 1)
+        #expect(values.first?.properties.destination?.pageNumber == 2)
+        // The same native document is serialized after reading our descriptor.
+        // Reading PDFAnnotation.action here used to install a malformed GoTo
+        // action on iOS27, even though the underlying /Dest stayed intact.
+        let inspectedBytes = try #require(document.dataRepresentation())
+        try Self.requireInternalLinkTarget(inspectedBytes)
+
+        let service = HanlinApplePDFService()
+        let read = try await service.execute(.init(operation: .annotations), inputs: [.data(source)])
+        let reference = try #require(read.annotations?.first?.reference)
+        var properties = HanlinApplePDFAnnotationProperties()
+        properties.contents = "Preserve internal navigation"
+        var update = HanlinPDFOperationRequest(operation: .updateAnnotations)
+        update.annotationUpdates = [.init(target: reference, properties: properties)]
+        let result = try await service.execute(update, inputs: [.data(source)])
+        #expect(result.annotations?.first?.properties.destination?.pageNumber == 2)
+        let updatedBytes = try Self.bytes(result)
+        try Self.requireInternalLinkTarget(updatedBytes)
+        // A second edit must preserve the same destination as well.
+        let reopened = try await service.execute(.init(operation: .annotations), inputs: [.data(updatedBytes)])
+        let nextReference = try #require(reopened.annotations?.first?.reference)
+        properties.contents = "Second edit, same destination"
+        update.annotationUpdates = [.init(target: nextReference, properties: properties)]
+        let secondResult = try await service.execute(update, inputs: [.data(updatedBytes)])
+        let secondBytes = try Self.bytes(secondResult)
+        try Self.requireInternalLinkTarget(secondBytes)
+        try Self.requireInternalLinkTarget(source)
+    }
+
+    @MainActor
+    private static func internalLinkDocument() -> Data {
+        UIGraphicsPDFRenderer(bounds: CGRect(x: 0, y: 0, width: 612, height: 792)).pdfData { context in
+            context.beginPage()
+            ("LINK TO SECOND PAGE" as NSString).draw(at: CGPoint(x: 40, y: 40),
+                withAttributes: [.font: UIFont.systemFont(ofSize: 20)])
+            context.cgContext.setDestination("HanlinRegressionTarget" as CFString,
+                for: CGRect(x: 40, y: 320, width: 220, height: 35))
+            context.beginPage()
+            ("SECOND PAGE" as NSString).draw(at: CGPoint(x: 40, y: 40),
+                withAttributes: [.font: UIFont.systemFont(ofSize: 20)])
+            context.cgContext.addDestination("HanlinRegressionTarget" as CFString,
+                at: CGPoint(x: 22, y: 733))
+        }
+    }
+
+    @MainActor
+    private static func requireInternalLinkTarget(_ data: Data) throws {
+        let document = try #require(PDFDocument(data: data))
+        let first = try #require(document.page(at: 0))
+        let second = try #require(document.page(at: 1))
+        let annotation = try #require(first.annotations.first { $0.type == "Link" })
+        let destination = try #require(annotation.destination)
+        #expect(destination.page === second)
+        #expect(destination.point == CGPoint(x: 22, y: 733))
+        // This independent verification document is never written. Inspecting
+        // the effective action here also rejects a malformed /A overriding /Dest.
+        let action = try #require(annotation.action as? PDFActionGoTo)
+        let target = try #require(action.destination.page)
+        #expect(document.index(for: target) == 1)
+        #expect(action.destination.point == CGPoint(x: 22, y: 733))
+    }
+
     @MainActor
     private static func requireAppearanceStrings(_ data: Data, fontName: String, expectedSizes: [CGFloat]) throws {
         let document = try #require(PDFDocument(data: data))

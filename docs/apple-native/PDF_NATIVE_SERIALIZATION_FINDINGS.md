@@ -30,3 +30,26 @@ Further diagnostics must start with a valid, untouched source link and preserve 
 - Apple PDFAnnotation.setValue: https://developer.apple.com/documentation/pdfkit/pdfannotation/setvalue(_:forannotationkey:)
 - Apple CGContext.setDestination: https://developer.apple.com/documentation/coregraphics/cgcontext/setdestination(_:for:)
 - Apple CGContext.addDestination: https://developer.apple.com/documentation/coregraphics/cgcontext/adddestination(_:at:)
+
+
+## Native getter mutation — iOS27 diagnostic V9
+
+The retained pdf-outline-native-fidelity-v9-ssh.log isolates a second SDK behavior:
+serializing a CoreGraphics-created internal link preserves its destination after
+no read, page enumeration, annotation enumeration, destination access, name
+assignment, or native file write. Reading PDFAnnotation.action before the write
+creates an invalid effective GoTo action; the original /Dest can still be present,
+so checking that raw field alone is insufficient.
+
+The shared annotation descriptor now reads the documented url and destination
+properties directly. It never materializes action while preparing mutation
+results on a document that will be serialized. The new regression constructs an
+actual CoreGraphics named link, invokes the descriptor on the same document that
+is saved, and performs two public annotation edits. Its verification reads both
+the destination and effective GoTo action only on an independent document that is
+never saved. The native regression has been authored; it has not yet run.
+
+This correction does not enable the outline-copy fallback. V10 isolates pass-one
+inspection from the document used by pass two and retains all metadata, annotation
+identity, links, forms, rendering, security, permissions and catalog checks. V9
+still showed fidelity differences, so no full outline acceptance is claimed.
