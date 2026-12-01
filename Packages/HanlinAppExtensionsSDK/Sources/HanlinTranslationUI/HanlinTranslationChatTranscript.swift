@@ -119,7 +119,11 @@ private struct HanlinTranslationMessageRow: View {
     let containerWidth: CGFloat
     let onRendered: @MainActor @Sendable () -> Void
     let onSelectionBegan: @MainActor () -> Void
-    @State private var isSelecting = false
+    private struct SelectionSnapshot: Identifiable {
+        let id = UUID()
+        let text: String
+    }
+    @State private var selection: SelectionSnapshot? = nil
     @Environment(\.locale) private var locale
     @Environment(\.layoutDirection) private var direction
     @Environment(\.colorScheme) private var colorScheme
@@ -158,8 +162,8 @@ private struct HanlinTranslationMessageRow: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
-        .sheet(isPresented: $isSelecting) {
-            HanlinTranslationMessageSelection(text: message.content)
+        .sheet(item: $selection) { snapshot in
+            HanlinTranslationMessageSelection(text: snapshot.text)
         }
     }
 
@@ -168,7 +172,7 @@ private struct HanlinTranslationMessageRow: View {
             copy: { UIPasteboard.general.string = message.content },
             select: {
                 onSelectionBegan()
-                isSelecting = true
+                selection = SelectionSnapshot(text: message.content)
             }
         )
         return message.role == "user"
