@@ -4,6 +4,7 @@ import SwiftUI
 struct NativeToolErrorCard: View {
     let block: NativeUIBlock
     let onLaunchRequest: ((NativeAppLaunchRequest) -> Void)?
+    let onViewAll: () -> Void
 
     var body: some View {
         NativeToolResultCardContainer(
@@ -12,7 +13,7 @@ struct NativeToolErrorCard: View {
             systemImage: block.systemImage ?? "exclamationmark.triangle",
             actions: block.actions,
             onLaunchRequest: onLaunchRequest,
-            onViewAll: nil
+            onViewAll: hasMoreContent ? onViewAll : nil
         ) {
             if let body = block.body, !body.isEmpty {
                 Text(body)
@@ -23,5 +24,15 @@ struct NativeToolErrorCard: View {
             }
         }
         .tint(.orange)
+    }
+
+    private var hasMoreContent: Bool {
+        // Error cards show only a short body inline; even a single metadata
+        // field or nested retained output needs the original expanded renderer.
+        block.allowsExpansion == true
+            || block.hasExpandableContent
+            || !block.keyValues.isEmpty
+            || block.subtitle?.isEmpty == false
+            || block.footnote?.isEmpty == false
     }
 }

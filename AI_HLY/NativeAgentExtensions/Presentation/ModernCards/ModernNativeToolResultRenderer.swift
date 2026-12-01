@@ -18,7 +18,11 @@ struct ModernNativeToolResultRenderer: View {
                         onViewAll: { expandedBlock = block }
                     )
                 case .error:
-                    NativeToolErrorCard(block: block, onLaunchRequest: onLaunchRequest)
+                    NativeToolErrorCard(
+                        block: block,
+                        onLaunchRequest: onLaunchRequest,
+                        onViewAll: { expandedBlock = block }
+                    )
                 case .text, .markdown, .card, .source, .wikipediaSummary, .calculation, .keyValueList:
                     NativeToolEntityCard(
                         block: block,

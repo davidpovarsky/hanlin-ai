@@ -250,6 +250,43 @@ enum AgentRuntimeUIAcceptanceProvider {
                     transcriptItems: [item], finalAnswer: message.text)
                 context.insert(message)
             }
+            if ProcessInfo.processInfo.environment["HANLIN_NATIVE_MEDIA_RESULT_FIXTURE"] == "1" {
+                // Historical presentation only: no native media execution, committed
+                // artifact or file authority is manufactured. Explicit Preview/Share
+                // must reject this unbound reference through the original file access.
+                let file = NativeUIFileReference(
+                    virtualPath: "AppleOutputs/\(UUID().uuidString)/historical-partial-frame.png",
+                    fileName: "historical-partial-frame.png", mimeType: "image/png",
+                    byteCount: 128, sha256: String(repeating: "0", count: 64))
+                let output = NativeUIBlock(type: .card, title: file.fileName,
+                    body: "MEDIA_REGISTRATION_WARNING: The retained output was not added to the artifact index.",
+                    systemImage: "photo",
+                    keyValues: [.init(key: "MIME", value: file.mimeType)],
+                    actions: [
+                        .init(type: .previewFile, title: "Preview", systemImage: "doc.text.magnifyingglass", file: file),
+                        .init(type: .shareFile, title: "Share", systemImage: "square.and.arrow.up", file: file)
+                    ], allowsExpansion: true, file: file)
+                let failedFrame = NativeUIBlock(type: .error, title: "Failed frames",
+                    body: "Request index 2: MEDIA_FRAME_FAILURE",
+                    systemImage: "exclamationmark.triangle", allowsExpansion: true)
+                let partial = NativeUIBlock(type: .error, title: "Historical partial media",
+                    body: "MEDIA_PARTIAL_RESULT: Extraction completed partially.",
+                    systemImage: "film.stack",
+                    keyValues: [.init(key: "Status", value: "partial")],
+                    actions: [.init(type: .copyText, title: "Copy response",
+                        systemImage: "doc.on.doc", text: "HISTORICAL_PARTIAL_MEDIA_FIXTURE")],
+                    children: [output, failedFrame], allowsExpansion: true)
+                let groupID = UUID()
+                let item = AgentTranscriptItem(sequence: 0, kind: .userVisibleToolResult,
+                    callID: "historical-partial-media-result", toolName: "apple_media",
+                    resultRendererKind: .modernNative, completedAt: now, status: .completed,
+                    nativeUIBlocks: [partial], visibilityAfterCompletion: .remainInChat)
+                let message = ChatMessages(role: "assistant", text: "HISTORICAL_PARTIAL_MEDIA_RESULT",
+                    modelDisplayName: "Historical rendering fixture", groupID: groupID, record: acceptanceChat)
+                message.agentRun = AgentRun(groupID: groupID, completedAt: now, status: .completed,
+                    transcriptItems: [item], finalAnswer: message.text)
+                context.insert(message)
+            }
             if ProcessInfo.processInfo.environment["HANLIN_CONTEXTUAL_TEXT_ACCEPTANCE"] == "1" {
                 context.insert(ChatMessages(role: "assistant", text: "CONTEXT_TEXT_ORIGINAL_428: The selected message stays in its original conversation.",
                     modelDisplayName: "Agent Acceptance", record: acceptanceChat))
