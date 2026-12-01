@@ -455,7 +455,8 @@ enum MetadataRequirementFailure: CaseIterable, Sendable {
 }
 
 private func jsonObject(_ data: Data) throws -> [String: Any] {
-    try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
+    let decoded = try JSONSerialization.jsonObject(with: data)
+    return try #require(decoded as? [String: Any])
 }
 
 private func capturedError(_ operation: () throws -> Void) -> (any Error)? {
@@ -470,14 +471,14 @@ private func capturedError(_ operation: () throws -> Void) -> (any Error)? {
 private func expectMetadataFailure(at path: String, _ operation: () throws -> Void) {
     do {
         try operation()
-        Issue.record("Expected metadata validation failure at " + path)
+        Issue.record(Testing.Comment(rawValue: "Expected metadata validation failure at " + path))
     } catch let error as HanlinComponentMetadataError {
         switch error {
         case let .invalidDefinition(actualPath, _):
             #expect(actualPath == path)
         }
     } catch {
-        Issue.record("Expected metadata error, received " + String(reflecting: error))
+        Issue.record(Testing.Comment(rawValue: "Expected metadata error, received " + String(reflecting: error)))
     }
 }
 
