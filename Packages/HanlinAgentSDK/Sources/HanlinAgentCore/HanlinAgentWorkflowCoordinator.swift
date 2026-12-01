@@ -65,7 +65,7 @@ public final class HanlinAgentWorkflowCoordinator {
               try await store.load(run.id, namespace: namespace) == nil else { throw HanlinHostError.storeConflict }
         var run = run
         guard case .object(let supplied) = run.inputs else { throw HanlinHostError.invalidArguments }
-        run.inputs = .object(run.definition.defaultInputs.merging(supplied, uniquingKeysWith: { _, supplied in supplied }))
+        run.inputs = .object(try .init(uniqueMembers: run.definition.defaultInputs.merging(supplied, uniquingKeysWith: { _, supplied in supplied }).map { ($0.key, $0.value) }))
         try HanlinHostSchemaValidation(schemaJSON: run.definition.inputSchema.canonicalJSONData())
             .validate(argumentsJSON: run.inputs.canonicalJSONData())
         snapshot = run; revision = nil
@@ -164,8 +164,8 @@ public final class HanlinAgentWorkflowCoordinator {
             try await executeGraph(value.definition.steps, prefix: "", localVariables: [:],
                                    inputs: value.inputs, workflowStack: [value.definition.id])
             try boundary()
-            let root = environment(localVariables: [:], inputs: value.inputs)
-            snapshot?.output = .object(try value.definition.outputs.mapValues { try $0.resolve(in: root) })
+            let root = try environment(localVariables: [:], inputs: value.inputs)
+            snapshot?.output = .object(try .init(uniqueMembers: value.definition.outputs.map { ($0.key, try $0.value.resolve(in: root)) }))
             snapshot?.state = .completed
         } catch Boundary.paused { snapshot?.state = .paused }
         catch Boundary.waiting { snapshot?.state = .awaitingInput }
@@ -228,7 +228,7 @@ public final class HanlinAgentWorkflowCoordinator {
         if let checkpoint = run.checkpoints[path],
            checkpoint.state == .running || checkpoint.state == .uncertain { throw HanlinHostError.unresolvedWrite }
         let prefix = String(path.dropLast(step.id.count))
-        let root = environment(localVariables: localVariables, inputs: inputs, stepPrefix: prefix)
+        let root = try environment(localVariables: localVariables, inputs: inputs, stepPrefix: prefix)
         let invocationID = run.checkpoints[path]?.invocationID ?? UUID()
         let isExternal = [.tool, .appleAPI, .agent].contains(step.kind)
         var initial = run.checkpoints[path] ?? .init(path: path, invocationID: invocationID, startedAt: .now)
@@ -299,9 +299,9 @@ public final class HanlinAgentWorkflowCoordinator {
                     .validate(argumentsJSON: subinputs.canonicalJSONData())
                 try await executeGraph(definition.steps, prefix: path + "/workflow/", localVariables: localVariables,
                                        inputs: subinputs, workflowStack: workflowStack + [id])
-                outcome = .init(output: .object(try definition.outputs.mapValues {
-                    try $0.resolve(in: environment(localVariables: localVariables, inputs: subinputs, stepPrefix: path + "/workflow/"))
-                }), receipt: .init(invocationID: invocationID))
+                outcome = .init(output: .object(try .init(uniqueMembers: definition.outputs.map {
+                    ($0.key, try $0.value.resolve(in: environment(localVariables: localVariables, inputs: subinputs, stepPrefix: path + "/workflow/")))
+                })), receipt: .init(invocationID: invocationID))
             case .waitForInput:
                 guard let key = step.variable else { throw HanlinHostError.invalidArguments }
                 guard let value = snapshot?.variables[key] else {
@@ -339,7 +339,7 @@ public final class HanlinAgentWorkflowCoordinator {
     }
 
     private func environment(localVariables: [String: HanlinJSONValue], inputs: HanlinJSONValue,
-                             stepPrefix: String = "") -> HanlinJSONValue {
+                             stepPrefix: String = "") throws -> HanlinJSONValue {
         var checkpoints = snapshot?.checkpoints ?? [:]
         if !stepPrefix.isEmpty {
             for (path, checkpoint) in snapshot?.checkpoints ?? [:] where path.hasPrefix(stepPrefix) {
@@ -349,10 +349,11 @@ public final class HanlinAgentWorkflowCoordinator {
         }
         return .object([
             "inputs": inputs,
-            "variables": .object((snapshot?.variables ?? [:]).merging(localVariables, uniquingKeysWith: { _, local in local })),
-            "steps": .object(checkpoints.mapValues {
-                .object(["state": .string($0.state.rawValue), "output": $0.output ?? .null])
-            })
+            "variables": .object(try .init(uniqueMembers: (snapshot?.variables ?? [:])
+                .merging(localVariables, uniquingKeysWith: { _, local in local }).map { ($0.key, $0.value) })),
+            "steps": .object(try .init(uniqueMembers: checkpoints.map {
+                ($0.key, .object(["state": .string($0.value.state.rawValue), "output": $0.value.output ?? .null]))
+            }))
         ])
     }
 

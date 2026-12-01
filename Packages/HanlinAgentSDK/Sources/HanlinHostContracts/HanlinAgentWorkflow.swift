@@ -35,7 +35,7 @@ public indirect enum HanlinWorkflowValue: Codable, Hashable, Sendable {
         switch self {
         case .literal(let value): return value
         case .reference(let pointer): return try Self.lookup(pointer, in: root)
-        case .object(let values): return .object(try values.mapValues { try $0.resolve(in: root) })
+        case .object(let values): return .object(try .init(uniqueMembers: values.map { ($0.key, try $0.value.resolve(in: root)) }))
         case .array(let values): return .array(try values.map { try $0.resolve(in: root) })
         case .template(let text):
             var remaining = text[...], result = ""
