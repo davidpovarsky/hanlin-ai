@@ -1,0 +1,37 @@
+{
+  "milestone": "Actual provider agent creator and original-catalog validation",
+  "base": "18b1961a3ff28a794ebd76d281f6a435c0a3512b",
+  "sourceChecks": [
+    {
+      "command": "git diff --cached --check",
+      "status": "PASS"
+    }
+  ],
+  "nativeTests": {
+    "status": "NOT_RUN",
+    "owner": "root",
+    "authoredDeclarations": 10,
+    "requiredSuites": [
+      "HanlinAgentAuthoringValidationTests",
+      "HanlinAgentCreatorPrivacyTests"
+    ]
+  },
+  "providerAcceptance": "NOT_RUN",
+  "behavior": [
+    "generateAgentProfile consumes the real original HanlinConversationController stream with tools disabled for the creation request",
+    "Strict full-response original Codable profile parsing; malformed or identity/version-mismatched provider output is never replaced with a template",
+    "References/configuration/model capabilities checked against actual original catalogs after generation and again before explicit save",
+    "Actual Composer tools/Skills/MCP/MiniApps, native Apple capability contracts, OpenUI profiles/components, original model rows and knowledge record IDs; no alternate registry",
+    "Missing components are proposals without execution authority",
+    "Existing shared redactor receives natural configuration/workflow JSON before prompt serialization; credential defaults are omitted",
+    "No profile is created or activated by generation alone"
+  ],
+  "openGates": [
+    "Native compile",
+    "Native source/persistence/privacy tests",
+    "Actual provider end-to-end generation",
+    "Creator UI and new-draft reopen flow",
+    "Device/RTL/LTR acceptance",
+    "Historical version provider admission and reusable test suites are subsequent implementation"
+  ]
+}
