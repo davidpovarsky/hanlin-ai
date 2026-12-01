@@ -187,9 +187,9 @@
       "upstream": "Shared/ScriptWidgetRuntime/Widget/Component/Elements/ScriptWidgetElementTagButton.swift",
       "upstreamBlob": "25322f0747ef96cd4179775d2552aa30e43f1dc0",
       "local": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagButton.swift",
-      "localSHA256": "56cebddb8dd3177b2671b41812a7860bc45ce2d28d49edab3560bfb99d9f0dbf",
+      "localSHA256": "10232dbffaca843c9ea2c4c013aa888c9b1d58044c1e167e7daf906b77486c8c",
       "byteIdentical": false,
-      "adaptation": "Swift 6 MainActor annotations and trailing-space normalization. Renderer context, Button/Toggle intents, dynamic color and bounded image transport are Hanlin adapters; see source diff. Native presentation action transport, local source-module compilation, and frozen dynamic-island/presentation effects preserve original engine components and APIs."
+      "adaptation": "Swift 6 MainActor annotations and trailing-space normalization. Renderer context, Button/Toggle intents, dynamic color and bounded image transport are Hanlin adapters; see source diff. Native presentation action transport, local source-module compilation, and frozen dynamic-island/presentation effects preserve original engine components and APIs. Approved Hanlin integration 4d65907322; local services, callbacks and caller-selected execution limits remain in the original implementation."
     },
     {
       "repository": "everettjf/scriptwidget",
@@ -317,9 +317,9 @@
       "upstream": "Shared/ScriptWidgetRuntime/Widget/Component/Elements/ScriptWidgetElementTagToggle.swift",
       "upstreamBlob": "0c33188263deb182ba10c58a2187ca8eff8a318d",
       "local": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagToggle.swift",
-      "localSHA256": "3917c9cc44009b788c8ecbfe7096e3b49e9483d9fb8ad1b61778e2cc45f29027",
+      "localSHA256": "74087e81c5fd3c5cac536c945410b668c72112a58f05e37708524200aea456b8",
       "byteIdentical": false,
-      "adaptation": "Swift 6 MainActor annotations and trailing-space normalization. Renderer context, Button/Toggle intents, dynamic color and bounded image transport are Hanlin adapters; see source diff. Native presentation action transport, local source-module compilation, and frozen dynamic-island/presentation effects preserve original engine components and APIs."
+      "adaptation": "Swift 6 MainActor annotations and trailing-space normalization. Renderer context, Button/Toggle intents, dynamic color and bounded image transport are Hanlin adapters; see source diff. Native presentation action transport, local source-module compilation, and frozen dynamic-island/presentation effects preserve original engine components and APIs. Approved Hanlin integration 4d65907322; local services, callbacks and caller-selected execution limits remain in the original implementation."
     },
     {
       "repository": "everettjf/scriptwidget",
@@ -347,9 +347,9 @@
       "upstream": "Shared/ScriptWidgetRuntime/Widget/Component/ScriptWidgetRuntimeElement.swift",
       "upstreamBlob": "85d2ef8f65503aa3fc3d3c43c224509c8fcf3a41",
       "local": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/ScriptWidgetRuntimeElement.swift",
-      "localSHA256": "be05cea780d55eac944292b825f7a4ce2515e75ef5106c318f8df34bb26e85fc",
+      "localSHA256": "01700ef51410fbb254fe2d44267c15e1c0e1bd19cbeea6be55807504f722de87",
       "byteIdentical": false,
-      "adaptation": "Swift 6 MainActor annotations and trailing-space normalization. Renderer context, Button/Toggle intents, dynamic color and bounded image transport are Hanlin adapters; see source diff."
+      "adaptation": "Swift 6 MainActor annotations and trailing-space normalization. Renderer context, Button/Toggle intents, dynamic color and bounded image transport are Hanlin adapters; see source diff. Approved Hanlin integration 97f6adb621; local services, callbacks and caller-selected execution limits remain in the original implementation."
     },
     {
       "repository": "everettjf/scriptwidget",
@@ -709,9 +709,9 @@
       "upstream": "Shared/ScriptWidgetRuntime/Widget/Runtime/ScriptWidgetRuntime.swift",
       "upstreamBlob": "d87cddf8b6b23e07b08948a2941ba7d4ef222e49",
       "local": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift",
-      "localSHA256": "fa62de1025c7ae06406794e9c397e3f64ed0e32a8fb0fc3584e43fa2e28bd066",
+      "localSHA256": "a056b0f95a33dc962c4cf0843369aa599b9351499a2a8206679347a9295a926d",
       "byteIdentical": false,
-      "adaptation": "Source-derived original JSExport/util/custom-component lifecycle; Hanlin one-shot VM owner, verified files, typed transactional storage and prepared Sendable tree. Source/prepared-JavaScript, element-count/depth/props and cooperative deadlines are read from the installed original ScriptWidget runtime contract. Scalar children and nested child arrays do not consume additional element/depth allowances; each Dynamic Island region is validated separately. No additional host material-byte, frozen-JSON or scalar-node authoring quota. Element/array cycles, invalid JSON and original runtime errors remain failures. Not a byte-identical copy or hard VM-memory/preemption guarantee. Native presentation action transport, local source-module compilation, and frozen dynamic-island/presentation effects preserve original engine components and APIs. Original Control actions can complete with storage values and no rendered root; rendered widget/presentation paths retain their native tree contract. Single-element root Fragments normalize at the original unchanged depth before node/property validation; non-root Fragments retain their original counting behavior.",
+      "adaptation": "Source-derived original JSExport/util/custom-component lifecycle; Hanlin one-shot VM owner, verified files, typed transactional storage and prepared Sendable tree. Source/prepared-JavaScript, element-count/depth/props and cooperative deadlines are read from the installed original ScriptWidget runtime contract. Scalar children and nested child arrays do not consume additional element/depth allowances; each Dynamic Island region is validated separately. No additional host material-byte, frozen-JSON or scalar-node authoring quota. Element/array cycles, invalid JSON and original runtime errors remain failures. Not a byte-identical copy or hard VM-memory/preemption guarantee. Native presentation action transport, local source-module compilation, and frozen dynamic-island/presentation effects preserve original engine components and APIs. Original Control actions can complete with storage values and no rendered root; rendered widget/presentation paths retain their native tree contract. Single-element root Fragments normalize at the original unchanged depth before node/property validation; non-root Fragments retain their original counting behavior. Approved Hanlin integration 97f6adb621; local services, callbacks and caller-selected execution limits remain in the original implementation.",
       "sourceRole": "host-adapter",
       "latestUpstreamContract": {
         "local": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift",
@@ -2060,9 +2060,9 @@
       "upstream": "Shared/ScriptWidgetRuntime/Widget/API/ScriptWidgetServiceAuthorization.swift",
       "upstreamBlob": "e9ab0ca87de9b5536cd266233bb916a7d3269e03",
       "local": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetServiceAuthorization.swift",
-      "localSHA256": "19f0fbe63f278b0c610ff904a8c1ad7adebbcc400bc575f732f52fbd91d6674a",
-      "byteIdentical": true,
-      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Host adaptations configure product storage, native bundle resources, the existing ZIPFoundation archive backend, and externally prepared JavaScript sessions. Original OS providers and JSExport contracts are retained."
+      "localSHA256": "006adc7048ebc1de0432e38dc4c58cda206280457513fd4c3c3ff2576c39c21f",
+      "byteIdentical": false,
+      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Host adaptations configure product storage, native bundle resources, the existing ZIPFoundation archive backend, and externally prepared JavaScript sessions. Original OS providers and JSExport contracts are retained. Approved Hanlin integration bedb0d9247; local services, callbacks and caller-selected execution limits remain in the original implementation."
     },
     {
       "repository": "everettjf/scriptwidget",
@@ -2090,9 +2090,9 @@
       "upstream": "Shared/ScriptWidgetRuntime/Widget/API/ScriptWidgetRuntimeWeather.swift",
       "upstreamBlob": "33f167d1166966aec9831f42464888bd0904fef2",
       "local": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeWeather.swift",
-      "localSHA256": "beb2d479aadf532c827b31eacd1ec68d80586d409133acedaa1616384fc7aae8",
-      "byteIdentical": true,
-      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Host adaptations configure product storage, native bundle resources, the existing ZIPFoundation archive backend, and externally prepared JavaScript sessions. Original OS providers and JSExport contracts are retained."
+      "localSHA256": "23bfcef1ede4b6464eb29d9095bc53696876ac0981bcbadd5b0ec75d4ad79749",
+      "byteIdentical": false,
+      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Host adaptations configure product storage, native bundle resources, the existing ZIPFoundation archive backend, and externally prepared JavaScript sessions. Original OS providers and JSExport contracts are retained. Approved Hanlin integration bedb0d9247; local services, callbacks and caller-selected execution limits remain in the original implementation."
     },
     {
       "repository": "everettjf/scriptwidget",
@@ -2100,9 +2100,9 @@
       "upstream": "Shared/ScriptWidgetRuntime/Widget/API/ScriptWidgetRuntimeSystemServices.swift",
       "upstreamBlob": "a5edcec339ce584fbc8b4dcf309c204291108a3c",
       "local": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeSystemServices.swift",
-      "localSHA256": "028a336864a6f0fbd9e30e5864eddf5b13aafcd3e87f49c622ee7233bc327f58",
-      "byteIdentical": true,
-      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Host adaptations configure product storage, native bundle resources, the existing ZIPFoundation archive backend, and externally prepared JavaScript sessions. Original OS providers and JSExport contracts are retained."
+      "localSHA256": "f2760139fa976eb6d6b5a9f22926a32dea1b4b36eec8ff28b283019d5f4e34b8",
+      "byteIdentical": false,
+      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Host adaptations configure product storage, native bundle resources, the existing ZIPFoundation archive backend, and externally prepared JavaScript sessions. Original OS providers and JSExport contracts are retained. Approved Hanlin integration bedb0d9247; local services, callbacks and caller-selected execution limits remain in the original implementation."
     },
     {
       "repository": "everettjf/scriptwidget",
@@ -2130,9 +2130,9 @@
       "upstream": "Shared/ScriptWidgetRuntime/Widget/API/ScriptWidgetRuntimeServices.swift",
       "upstreamBlob": "ba0c5fc6a5d61f8604d4e49ce4d1fb5fd0fc5b67",
       "local": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeServices.swift",
-      "localSHA256": "68458d34ed1ba2c72dac0792f53cd871ac1f6c81731b62fc41738d2dcf54e661",
-      "byteIdentical": true,
-      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Host adaptations configure product storage, native bundle resources, the existing ZIPFoundation archive backend, and externally prepared JavaScript sessions. Original OS providers and JSExport contracts are retained."
+      "localSHA256": "d72e6e4fe457bb3f628f7dd14f03f3681c2f7d9765e3bf59527109523e2901ec",
+      "byteIdentical": false,
+      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Host adaptations configure product storage, native bundle resources, the existing ZIPFoundation archive backend, and externally prepared JavaScript sessions. Original OS providers and JSExport contracts are retained. Approved Hanlin integration bedb0d9247; local services, callbacks and caller-selected execution limits remain in the original implementation."
     },
     {
       "repository": "everettjf/scriptwidget",
@@ -2140,9 +2140,9 @@
       "upstream": "Shared/ScriptWidgetRuntime/Widget/API/ScriptWidgetRuntimeReminders.swift",
       "upstreamBlob": "6902f1aa53da93057ea660f7bb42b38bf1fd4cc2",
       "local": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeReminders.swift",
-      "localSHA256": "d7d060b0bd004126ca34f977a3aa5e8bf0e2be314de3d37a9caafee6fadb56eb",
+      "localSHA256": "bdfb9e12d7b13337767071b5ef3812e9f3be0462d779348bf30bf25c2164c75c",
       "byteIdentical": false,
-      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Host adaptations configure product storage, native bundle resources, the existing ZIPFoundation archive backend, and externally prepared JavaScript sessions. Original OS providers and JSExport contracts are retained. Trailing-space normalization preserves native source behavior."
+      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Host adaptations configure product storage, native bundle resources, the existing ZIPFoundation archive backend, and externally prepared JavaScript sessions. Original OS providers and JSExport contracts are retained. Trailing-space normalization preserves native source behavior. Approved Hanlin integration bedb0d9247; local services, callbacks and caller-selected execution limits remain in the original implementation."
     },
     {
       "repository": "everettjf/scriptwidget",
@@ -2160,9 +2160,9 @@
       "upstream": "Shared/ScriptWidgetRuntime/Widget/API/ScriptWidgetRuntimePhotos.swift",
       "upstreamBlob": "52d8827c68dbdaa8e8bf7fd5177642157e9d406d",
       "local": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimePhotos.swift",
-      "localSHA256": "7d9a6ffb098f225af83dde31e1e7d73ad23a01a505b76b8f0a72f93a44c96ce8",
+      "localSHA256": "088b38e8f72fcdc632aa9ee5d9c6b223fb8ba6551275e81b06728e99c81f6db7",
       "byteIdentical": false,
-      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Host adaptations configure product storage, native bundle resources, the existing ZIPFoundation archive backend, and externally prepared JavaScript sessions. Original OS providers and JSExport contracts are retained. Trailing-space normalization preserves native source behavior."
+      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Host adaptations configure product storage, native bundle resources, the existing ZIPFoundation archive backend, and externally prepared JavaScript sessions. Original OS providers and JSExport contracts are retained. Trailing-space normalization preserves native source behavior. Approved Hanlin integration bedb0d9247; local services, callbacks and caller-selected execution limits remain in the original implementation."
     },
     {
       "repository": "everettjf/scriptwidget",
@@ -2180,9 +2180,9 @@
       "upstream": "Shared/ScriptWidgetRuntime/Widget/API/ScriptWidgetRuntimeMusic.swift",
       "upstreamBlob": "ff268bbe4a4df14aa7b1124fb97c490b42cd87db",
       "local": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeMusic.swift",
-      "localSHA256": "bc973eb825a8bfced7832000f114ea298ea15af53001a211cda5883a082a9268",
+      "localSHA256": "7c9e2d5bf78419506e68136880e3ea831007748ad235052c20fb73bcf34230c0",
       "byteIdentical": false,
-      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Host adaptations configure product storage, native bundle resources, the existing ZIPFoundation archive backend, and externally prepared JavaScript sessions. Original OS providers and JSExport contracts are retained. Trailing-space normalization preserves native source behavior."
+      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Host adaptations configure product storage, native bundle resources, the existing ZIPFoundation archive backend, and externally prepared JavaScript sessions. Original OS providers and JSExport contracts are retained. Trailing-space normalization preserves native source behavior. Approved Hanlin integration bedb0d9247; local services, callbacks and caller-selected execution limits remain in the original implementation."
     },
     {
       "repository": "everettjf/scriptwidget",
@@ -2200,9 +2200,9 @@
       "upstream": "Shared/ScriptWidgetRuntime/Widget/API/ScriptWidgetRuntimeLocation.swift",
       "upstreamBlob": "15a6a5eb7ebd7aae219b337e1ab13c3e25304950",
       "local": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeLocation.swift",
-      "localSHA256": "b002544a5a6946725e07e2a715dce3e994f59637ddd47eafdbad3f6fa007dbe1",
+      "localSHA256": "e3556666cd01f25800a60586baf8f5b4048e47aface72cfc3e0a4ecf96296c8f",
       "byteIdentical": false,
-      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Host adaptations configure product storage, native bundle resources, the existing ZIPFoundation archive backend, and externally prepared JavaScript sessions. Original OS providers and JSExport contracts are retained. Trailing-space normalization preserves native source behavior."
+      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Host adaptations configure product storage, native bundle resources, the existing ZIPFoundation archive backend, and externally prepared JavaScript sessions. Original OS providers and JSExport contracts are retained. Trailing-space normalization preserves native source behavior. Approved Hanlin integration bedb0d9247; local services, callbacks and caller-selected execution limits remain in the original implementation."
     },
     {
       "repository": "everettjf/scriptwidget",
@@ -2230,9 +2230,9 @@
       "upstream": "Shared/ScriptWidgetRuntime/Widget/API/ScriptWidgetRuntimeHealth.swift",
       "upstreamBlob": "8faee4cdb1fea6ce260ed54f6d0f13127793f80b",
       "local": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeHealth.swift",
-      "localSHA256": "6b5d764332e693654dc3d51a15089d4fd4ee73660d3c00e759a258559de04750",
+      "localSHA256": "7c9c2cde82ce9eeb8736ad09cc13de9eb647b9d05fffd631372f9379c6d6b72c",
       "byteIdentical": false,
-      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Host adaptations configure product storage, native bundle resources, the existing ZIPFoundation archive backend, and externally prepared JavaScript sessions. Original OS providers and JSExport contracts are retained. Trailing-space normalization preserves native source behavior."
+      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Host adaptations configure product storage, native bundle resources, the existing ZIPFoundation archive backend, and externally prepared JavaScript sessions. Original OS providers and JSExport contracts are retained. Trailing-space normalization preserves native source behavior. Approved Hanlin integration bedb0d9247; local services, callbacks and caller-selected execution limits remain in the original implementation."
     },
     {
       "repository": "everettjf/scriptwidget",
@@ -2270,9 +2270,9 @@
       "upstream": "Shared/ScriptWidgetRuntime/Widget/API/ScriptWidgetRuntimeFetch.swift",
       "upstreamBlob": "11ffed05806d33e487fb0ebd1d09cf1c03a592d8",
       "local": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeFetch.swift",
-      "localSHA256": "8a7bb65bffe0390ac719e33b0ece71e19b20e9be96841e422a3a4c37f09352b3",
+      "localSHA256": "e21e968750633829a31010cacc448387d2d975c241b46b13880e2e82725f2b80",
       "byteIdentical": false,
-      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Host adaptations configure product storage, native bundle resources, the existing ZIPFoundation archive backend, and externally prepared JavaScript sessions. Original OS providers and JSExport contracts are retained. Trailing-space normalization preserves native source behavior."
+      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Host adaptations configure product storage, native bundle resources, the existing ZIPFoundation archive backend, and externally prepared JavaScript sessions. Original OS providers and JSExport contracts are retained. Trailing-space normalization preserves native source behavior. Approved Hanlin integration bedb0d9247; local services, callbacks and caller-selected execution limits remain in the original implementation."
     },
     {
       "repository": "everettjf/scriptwidget",
@@ -2290,9 +2290,9 @@
       "upstream": "Shared/ScriptWidgetRuntime/Widget/API/ScriptWidgetRuntimeCloudJSON.swift",
       "upstreamBlob": "4db5d21a96262f0357ddae3d9d0242cf36c61a94",
       "local": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeCloudJSON.swift",
-      "localSHA256": "e9361b1dbae78436e78c11f05ebc3f9b5660f0448e75324eddda2faf05a170dd",
-      "byteIdentical": true,
-      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Host adaptations configure product storage, native bundle resources, the existing ZIPFoundation archive backend, and externally prepared JavaScript sessions. Original OS providers and JSExport contracts are retained."
+      "localSHA256": "cd07d173ac02b52475dc81cb722ee3be39626fad110c935abab2300ee6be3a37",
+      "byteIdentical": false,
+      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Host adaptations configure product storage, native bundle resources, the existing ZIPFoundation archive backend, and externally prepared JavaScript sessions. Original OS providers and JSExport contracts are retained. Approved Hanlin integration bedb0d9247; local services, callbacks and caller-selected execution limits remain in the original implementation."
     },
     {
       "repository": "everettjf/scriptwidget",
@@ -2310,9 +2310,9 @@
       "upstream": "Shared/ScriptWidgetRuntime/Widget/API/ScriptWidgetRuntimeCalendar.swift",
       "upstreamBlob": "8f5cc4d807269bc463a0b3558d1a27c7c69c33cd",
       "local": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeCalendar.swift",
-      "localSHA256": "5a355f79b06e2e8085ee7668e5f836559048e6b42ad28abd523cbdd855164615",
+      "localSHA256": "3d53255e67ac372be584b57fe9d3c2b9720bc90d1f88ccc507d9eaf1b242058c",
       "byteIdentical": false,
-      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Host adaptations configure product storage, native bundle resources, the existing ZIPFoundation archive backend, and externally prepared JavaScript sessions. Original OS providers and JSExport contracts are retained. Trailing-space normalization preserves native source behavior."
+      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Host adaptations configure product storage, native bundle resources, the existing ZIPFoundation archive backend, and externally prepared JavaScript sessions. Original OS providers and JSExport contracts are retained. Trailing-space normalization preserves native source behavior. Approved Hanlin integration bedb0d9247; local services, callbacks and caller-selected execution limits remain in the original implementation."
     },
     {
       "repository": "everettjf/scriptwidget",
@@ -2330,9 +2330,9 @@
       "upstream": "Shared/ScriptWidgetRuntime/Widget/API/ScriptWidgetRuntimeAlarms.swift",
       "upstreamBlob": "f6331dcb4598bd8aaec09374dc9b6ac331f3eb17",
       "local": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeAlarms.swift",
-      "localSHA256": "1e018a1f256ea16774cef9241e21c181783e92d17e19d96353aca95520e82245",
-      "byteIdentical": true,
-      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Host adaptations configure product storage, native bundle resources, the existing ZIPFoundation archive backend, and externally prepared JavaScript sessions. Original OS providers and JSExport contracts are retained."
+      "localSHA256": "9cec76b2b03a9baeab08098b958e4929b70a38bb6c016acb7c6ce788f21e3a5f",
+      "byteIdentical": false,
+      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Host adaptations configure product storage, native bundle resources, the existing ZIPFoundation archive backend, and externally prepared JavaScript sessions. Original OS providers and JSExport contracts are retained. Approved Hanlin integration 496fa76daa; local services, callbacks and caller-selected execution limits remain in the original implementation."
     },
     {
       "repository": "everettjf/scriptwidget",
@@ -2350,9 +2350,9 @@
       "upstream": "Shared/ScriptWidgetRuntime/Widget/Runtime/ScriptWidgetRunningState.swift",
       "upstreamBlob": "9bceec3b5b0c059afaf4c8601dcf5147516b1f3d",
       "local": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetRunningState.swift",
-      "localSHA256": "eab1f759ee1a5cb7b72af88883154225891a424cbab7ccbdc5a9c8f618544142",
+      "localSHA256": "7bab2b8325e10629442f54f770b7fdceb622fa54cab886417dd66ca651cb6eb1",
       "byteIdentical": false,
-      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Host adaptations configure product storage, native bundle resources, the existing ZIPFoundation archive backend, and externally prepared JavaScript sessions. Original OS providers and JSExport contracts are retained. Trailing-space normalization preserves native source behavior."
+      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Host adaptations configure product storage, native bundle resources, the existing ZIPFoundation archive backend, and externally prepared JavaScript sessions. Original OS providers and JSExport contracts are retained. Trailing-space normalization preserves native source behavior. Approved Hanlin integration 97f6adb621; local services, callbacks and caller-selected execution limits remain in the original implementation."
     },
     {
       "repository": "everettjf/scriptwidget",
@@ -2380,9 +2380,9 @@
       "upstream": "Shared/ScriptWidgetRuntime/Widget/Runtime/ScriptWidgetRuntimeDelivery.swift",
       "upstreamBlob": "1b63d9c127da25f715a13c3cbdb0afa6d4c4bf2c",
       "local": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetRuntimeDelivery.swift",
-      "localSHA256": "b7d5f4238764f0fc84327ac40efc307982726dadd4beee06d2495da3964792f4",
+      "localSHA256": "88fa1a39808ddec1f3336b284ab773dfcfb9838ad004da6f1467ae4b4a63839f",
       "byteIdentical": false,
-      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Host adaptations configure product storage, native bundle resources, the existing ZIPFoundation archive backend, and externally prepared JavaScript sessions. Original OS providers and JSExport contracts are retained."
+      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Host adaptations configure product storage, native bundle resources, the existing ZIPFoundation archive backend, and externally prepared JavaScript sessions. Original OS providers and JSExport contracts are retained. Approved Hanlin integration 97f6adb621; local services, callbacks and caller-selected execution limits remain in the original implementation."
     },
     {
       "repository": "everettjf/scriptwidget",
@@ -2390,9 +2390,9 @@
       "upstream": "Shared/ScriptWidgetRuntime/Widget/Runtime/ScriptWidgetRuntime.swift",
       "upstreamBlob": "1504079272e64447a0cba422492ab6a8313c80c9",
       "local": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetRuntime.swift",
-      "localSHA256": "15a60ffc1a6171dde86fa442a7a51764fd073eee4f615e329b6593dc5cf9b34a",
+      "localSHA256": "d60e840bb8bfa5f8ed637eaaacb8d881167b440aa1b8b4ff11a5bdf115ef6e2f",
       "byteIdentical": false,
-      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Host adaptations configure product storage, native bundle resources, the existing ZIPFoundation archive backend, and externally prepared JavaScript sessions. Original OS providers and JSExport contracts are retained. Trailing-space normalization preserves native source behavior."
+      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Host adaptations configure product storage, native bundle resources, the existing ZIPFoundation archive backend, and externally prepared JavaScript sessions. Original OS providers and JSExport contracts are retained. Trailing-space normalization preserves native source behavior. Approved Hanlin integration 97f6adb621; local services, callbacks and caller-selected execution limits remain in the original implementation."
     },
     {
       "repository": "everettjf/scriptwidget",
@@ -2400,9 +2400,9 @@
       "upstream": "Shared/ScriptWidgetRuntime/Widget/Component/ScriptWidgetRuntimeElement.swift",
       "upstreamBlob": "85d2ef8f65503aa3fc3d3c43c224509c8fcf3a41",
       "local": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Component/ScriptWidgetRuntimeElement.swift",
-      "localSHA256": "be05cea780d55eac944292b825f7a4ce2515e75ef5106c318f8df34bb26e85fc",
+      "localSHA256": "0b8175587580d14f71e3dd6b0b6d540cb92e637b5d4c111ac2100370f2ef0090",
       "byteIdentical": false,
-      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Host adaptations configure product storage, native bundle resources, the existing ZIPFoundation archive backend, and externally prepared JavaScript sessions. Original OS providers and JSExport contracts are retained. Trailing-space normalization preserves native source behavior."
+      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Host adaptations configure product storage, native bundle resources, the existing ZIPFoundation archive backend, and externally prepared JavaScript sessions. Original OS providers and JSExport contracts are retained. Trailing-space normalization preserves native source behavior. Approved Hanlin integration 97f6adb621; local services, callbacks and caller-selected execution limits remain in the original implementation."
     },
     {
       "repository": "everettjf/scriptwidget",
@@ -2410,9 +2410,9 @@
       "upstream": "Shared/ScriptWidgetRuntime/Common/ScriptManager.swift",
       "upstreamBlob": "1f5c8257450a152370d9296b8de15dcb5fcf850a",
       "local": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptManager.swift",
-      "localSHA256": "facae6f7b15611a71869ab87fe077c542be22ce58b4c09b280fb7e29236bbe7f",
+      "localSHA256": "3f02e5259e3deb5c41858ba9a4f0392ef640827b251f90de206a4e19bd7aa277",
       "byteIdentical": false,
-      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Host adaptations configure product storage, native bundle resources, the existing ZIPFoundation archive backend, and externally prepared JavaScript sessions. Original OS providers and JSExport contracts are retained. Trailing-space normalization preserves native source behavior."
+      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Host adaptations configure product storage, native bundle resources, the existing ZIPFoundation archive backend, and externally prepared JavaScript sessions. Original OS providers and JSExport contracts are retained. Trailing-space normalization preserves native source behavior. Approved Hanlin integration 97f6adb621; local services, callbacks and caller-selected execution limits remain in the original implementation."
     },
     {
       "repository": "everettjf/scriptwidget",
@@ -2440,9 +2440,9 @@
       "upstream": "Shared/ScriptWidgetRuntime/Common/ScriptWidgetPackage.swift",
       "upstreamBlob": "1f1618805504f99bed277caef347aa1bd1247515",
       "local": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetPackage.swift",
-      "localSHA256": "3aa2274d41edd3e7e87edd91697a4a204489d0efc6a2efaa00ea82d517af16fd",
+      "localSHA256": "d5d90696bbc885cfc07c5bbbcd69fa51d50d0c9e0522bc6682c0d79f9dbc9969",
       "byteIdentical": false,
-      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Host adaptations configure product storage, native bundle resources, the existing ZIPFoundation archive backend, and externally prepared JavaScript sessions. Original OS providers and JSExport contracts are retained. Trailing-space normalization preserves native source behavior."
+      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Host adaptations configure product storage, native bundle resources, the existing ZIPFoundation archive backend, and externally prepared JavaScript sessions. Original OS providers and JSExport contracts are retained. Trailing-space normalization preserves native source behavior. Approved Hanlin integration 97f6adb621; local services, callbacks and caller-selected execution limits remain in the original implementation."
     },
     {
       "repository": "everettjf/scriptwidget",
@@ -2500,9 +2500,9 @@
       "upstream": "Shared/ScriptWidgetRuntime/Plugin/ScriptWidgetDataSources.swift",
       "upstreamBlob": "b5cc9e581aa49b7e6f1cc13d04efe6144edc68bd",
       "local": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Plugin/ScriptWidgetDataSources.swift",
-      "localSHA256": "6d5a062de80aeae763087c66b0f31910af63190821942d55d39f782f62095607",
+      "localSHA256": "66dbe4636679810bf67e58f1ee65003832e5e5136f8d7db6981976e794c57f21",
       "byteIdentical": false,
-      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Host adaptations configure product storage, native bundle resources, the existing ZIPFoundation archive backend, and externally prepared JavaScript sessions. Original OS providers and JSExport contracts are retained. Trailing-space normalization preserves native source behavior."
+      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Host adaptations configure product storage, native bundle resources, the existing ZIPFoundation archive backend, and externally prepared JavaScript sessions. Original OS providers and JSExport contracts are retained. Trailing-space normalization preserves native source behavior. Approved Hanlin integration bedb0d9247; local services, callbacks and caller-selected execution limits remain in the original implementation."
     },
     {
       "repository": "everettjf/scriptwidget",
