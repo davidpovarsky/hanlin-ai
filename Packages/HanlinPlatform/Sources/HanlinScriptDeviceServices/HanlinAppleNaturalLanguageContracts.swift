@@ -65,8 +65,23 @@ public struct HanlinNaturalLanguageRange: Codable, Equatable, Sendable {
     /// All wire offsets are UTF-16, matching Foundation/Apple text APIs. A valid
     /// boundary must also be representable in the original Swift String.
     public func range(in text: String) throws -> Range<String.Index> {
+        let units = text.utf16
+        let count = units.count
         guard location >= 0, length >= 0,
-              location <= text.utf16.count, length <= text.utf16.count - location,
+              location <= count, length <= count - location else {
+            throw HanlinAppleDeviceServiceError.invalidRequest("invalid_utf16_range")
+        }
+        // Foundation can preserve a UTF-16 interior index when the String is
+        // backed by NSString (including JSON-decoded strings). Representability
+        // alone does not prove that an offset avoids splitting a surrogate pair.
+        func scalarBoundary(_ offset: Int) -> Bool {
+            guard offset > 0, offset < count else { return true }
+            let index = units.index(units.startIndex, offsetBy: offset)
+            let current = units[index]
+            let previous = units[units.index(before: index)]
+            return !((0xD800...0xDBFF).contains(previous) && (0xDC00...0xDFFF).contains(current))
+        }
+        guard scalarBoundary(location), scalarBoundary(location + length),
               let range = Range(NSRange(location: location, length: length), in: text) else {
             throw HanlinAppleDeviceServiceError.invalidRequest("invalid_utf16_range")
         }

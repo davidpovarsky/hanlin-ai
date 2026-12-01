@@ -165,3 +165,37 @@ struct HanlinAppleNaturalLanguageTests {
     }
     #endif
 }
+
+@Suite("UTF-16 scalar boundaries survive Foundation bridging")
+struct HanlinNaturalLanguageUTF16BoundaryTests {
+    @Test func surrogateInteriorsAreRejectedForNativeBridgedAndJSONStrings() throws {
+        for (source, interior) in [("🌍", 1), ("A😀B", 2), ("אָב🌍Z", 4)] {
+            let decoded = try JSONDecoder().decode(String.self, from: JSONEncoder().encode(source))
+            for text in [source, (source as NSString) as String, decoded] {
+                for range in [
+                    HanlinNaturalLanguageRange(location: interior, length: 0),
+                    HanlinNaturalLanguageRange(location: interior, length: 1),
+                    HanlinNaturalLanguageRange(location: interior - 1, length: 1)
+                ] {
+                    #expect(throws: (any Error).self) { try range.range(in: text) }
+                }
+                let full = try HanlinNaturalLanguageRange(location: interior - 1, length: 2).range(in: text)
+                #expect(String(text[full]).unicodeScalars.count == 1)
+                #expect(String(text[full]).utf16.count == 2)
+                let end = try HanlinNaturalLanguageRange(location: text.utf16.count, length: 0).range(in: text)
+                #expect(end.lowerBound == text.endIndex && end.upperBound == text.endIndex)
+            }
+        }
+    }
+
+    @Test func overflowingOffsetsAreRejectedBeforeIndexArithmetic() {
+        for range in [
+            HanlinNaturalLanguageRange(location: Int.max, length: 1),
+            HanlinNaturalLanguageRange(location: 1, length: Int.max),
+            HanlinNaturalLanguageRange(location: -1, length: 1),
+            HanlinNaturalLanguageRange(location: 0, length: -1)
+        ] {
+            #expect(throws: (any Error).self) { try range.range(in: "🌍") }
+        }
+    }
+}
