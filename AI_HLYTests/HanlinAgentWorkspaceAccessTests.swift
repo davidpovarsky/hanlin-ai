@@ -152,4 +152,34 @@ struct HanlinAgentWorkspaceAccessTests {
         let currentOwner = try #require(capabilities.originalHostCallContext()?.agentWorkspace)
         #expect(host.agentWorkspace?.isSameWorkspace(as: currentOwner) == true)
     }
+    @Test func nativeImportUsesCurrentSourceAndPreservesPublishedFileOnVersionConflict() async throws {
+        let (_, context, store) = try fixture()
+        defer { try? FileManager.default.removeItem(at: store.directory) }
+        let access = try HanlinAgentWorkspaceAccess(context: context, store: store) { context }
+        let source = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString + ".txt")
+        defer { try? FileManager.default.removeItem(at: source) }
+        try Data("selection-time bytes".utf8).write(to: source)
+        let latest = Data("actual save-time bytes".utf8)
+        try latest.write(to: source, options: .atomic)
+        let first = try await access.importFile(source, title: "Imported original", mimeType: "text/plain")
+        let firstURL = try await HanlinFileService.physicalURL(for: first.file.virtualPath,
+            area: .documents, scope: .agent, context: context)
+        defer { try? FileManager.default.removeItem(at: firstURL.deletingLastPathComponent()) }
+        let initial = try #require(first.artifact)
+        #expect(first.registrationError == nil)
+        #expect(try Data(contentsOf: firstURL) == latest)
+        #expect(initial.source.kind == .hostFile && store.fullPayload(for: initial.referenceID) == nil)
+        let second = try await access.create(Data("newer retained version".utf8), title: "Version two",
+            mimeType: "text/plain", artifactID: initial.id, expectedLatestVersion: 1)
+        let conflict = try await access.importFile(source, title: "Reviewed old version", mimeType: "text/plain",
+            artifactID: initial.id, expectedLatestVersion: 1, dependencies: [initial.versionReference])
+        let conflictURL = try await HanlinFileService.physicalURL(for: conflict.file.virtualPath,
+            area: .documents, scope: .agent, context: context)
+        defer { try? FileManager.default.removeItem(at: conflictURL.deletingLastPathComponent()) }
+        #expect(conflict.artifact == nil && conflict.registrationError != nil)
+        #expect(try Data(contentsOf: conflictURL) == latest)
+        #expect(try access.artifacts().count == 2 && second.version == 2)
+        #expect(try Data(contentsOf: source) == latest)
+    }
+
 }

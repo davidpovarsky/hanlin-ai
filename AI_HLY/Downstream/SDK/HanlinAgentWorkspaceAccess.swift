@@ -15,7 +15,9 @@ public struct HanlinAgentWorkspaceRun: Identifiable, Hashable, Sendable {
     public let isDelegated: Bool
 }
 
-public struct HanlinAgentArtifactExport: Codable, Hashable, Sendable {
+public typealias HanlinAgentArtifactExport = HanlinAgentArtifactFileReceipt
+
+public struct HanlinAgentArtifactFileReceipt: Codable, Hashable, Sendable {
     /// Actual bytes were saved once by the original Host file service.
     public let file: NativeUIFileReference
     public let artifact: HanlinAgentArtifactDescriptor?
@@ -126,6 +128,47 @@ public final class HanlinAgentWorkspaceAccess: Sendable {
         return try store.cleanUpExpiredCache(at: now)
     }
 
+    /// Imports an explicitly supplied native document URL. No serialized workspace
+    /// command can manufacture this source grant or change the destination owner.
+    public func importFile(_ source: URL, title: String, mimeType: String, artifactID: UUID? = nil,
+                           expectedLatestVersion: UInt64? = nil,
+                           retention: HanlinAgentArtifactDescriptor.Retention = .durable,
+                           dependencies: [HanlinAgentArtifactDescriptor.VersionReference] = []) async throws -> HanlinAgentArtifactFileReceipt {
+        let context = try requireContext()
+        let fileName = source.lastPathComponent
+        guard !title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, !mimeType.isEmpty,
+              !fileName.isEmpty, fileName != ".", fileName != "..", !fileName.contains("/"),
+              !fileName.contains("\\"), !fileName.contains("\0") else { throw HanlinHostError.invalidArguments }
+        let path = "AgentArtifacts/" + UUID().uuidString.lowercased() + "/" + fileName
+        let publication = try await HanlinFileService.importFile(source, virtualPath: path,
+            area: .documents, context: context, validateAuthority: validateAuthority)
+        return await registerPublication(publication, path: path, fileName: fileName, mimeType: mimeType,
+            context: context, title: title, artifactID: artifactID, expectedLatestVersion: expectedLatestVersion,
+            retention: retention, dependencies: dependencies)
+    }
+
+    /// Index failure, an edited version, or retired authority after publication cannot
+    /// erase a file receipt or authorize replay of the completed native write.
+    private func registerPublication(_ publication: HanlinFilePublicationReceipt, path: String,
+                                     fileName: String, mimeType: String, context: HanlinHostCallContext,
+                                     title: String? = nil, artifactID: UUID? = nil,
+                                     expectedLatestVersion: UInt64? = nil,
+                                     retention: HanlinAgentArtifactDescriptor.Retention = .durable,
+                                     dependencies: [HanlinAgentArtifactDescriptor.VersionReference]) async -> HanlinAgentArtifactFileReceipt {
+        let file = NativeUIFileReference(virtualPath: path, fileName: fileName, mimeType: mimeType,
+            byteCount: publication.byteCount, sha256: publication.sha256, agentWorkspace: context.agentWorkspace)
+        do {
+            _ = try requireContext()
+            let registered = try await store.registerRetainedFile(file, context: context, title: title,
+                artifactID: artifactID, expectedLatestVersion: expectedLatestVersion, retention: retention,
+                dependencies: dependencies, provenance: provenance, validateAuthority: validateAuthority)
+            return .init(file: file, artifact: registered, registrationError: nil, publicationDurable: publication.publicationDurable)
+        } catch {
+            return .init(file: file, artifact: nil, registrationError: AgentDiagnosticsRedactor.sanitize(error.localizedDescription),
+                publicationDurable: publication.publicationDurable)
+        }
+    }
+
     /// Explicit export copies the selected version once through the existing Host file
     /// service. The receipt survives index failure; registration never repeats that write.
     public func export(reference: String, fileName: String) async throws -> HanlinAgentArtifactExport {
@@ -138,17 +181,8 @@ public final class HanlinAgentWorkspaceAccess: Sendable {
         let publication = try await HanlinFileService.writeStream(chunks, virtualPath: path,
             area: .documents, context: context, expectedByteCount: artifact.byteCount,
             expectedSHA256: artifact.sha256, validateAuthority: validateAuthority)
-        let file = NativeUIFileReference(virtualPath: path, fileName: fileName, mimeType: artifact.mimeType,
-            byteCount: publication.byteCount, sha256: publication.sha256, agentWorkspace: context.agentWorkspace)
-        do {
-            _ = try requireContext()
-            let registered = try await store.registerRetainedFile(file, context: context,
-                dependencies: [artifact.versionReference], provenance: provenance, validateAuthority: validateAuthority)
-            return .init(file: file, artifact: registered, registrationError: nil, publicationDurable: publication.publicationDurable)
-        } catch {
-            return .init(file: file, artifact: nil, registrationError: AgentDiagnosticsRedactor.sanitize(error.localizedDescription),
-                publicationDurable: publication.publicationDurable)
-        }
+        return await registerPublication(publication, path: path, fileName: fileName,
+            mimeType: artifact.mimeType, context: context, dependencies: [artifact.versionReference])
     }
 }
 

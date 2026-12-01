@@ -22,6 +22,31 @@ private actor FilePublicationChunks {
     }
 }
 
+
+private actor FileImportMutation {
+    let source: URL
+    let targetDirectory: URL
+    private(set) var changed = false
+    init(source: URL, targetDirectory: URL) {
+        self.source = source; self.targetDirectory = targetDirectory
+    }
+    func inspectStagingAndChangeSource() throws {
+        guard !changed,
+              let files = try? FileManager.default.contentsOfDirectory(at: targetDirectory,
+                includingPropertiesForKeys: [.fileSizeKey]) else { return }
+        guard files.contains(where: { url in
+            url.lastPathComponent.hasPrefix(".hanlin-write-")
+                && ((try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0) >= 65_536
+        }) else { return }
+        let file = try FileHandle(forWritingTo: source)
+        defer { try? file.close() }
+        _ = try file.seekToEnd()
+        try file.write(contentsOf: Data([0x7F]))
+        try file.synchronize()
+        changed = true
+    }
+}
+
 @MainActor
 struct HanlinFileServiceStreamTests {
     private func context() throws -> HanlinHostCallContext {
@@ -151,4 +176,28 @@ struct HanlinFileServiceStreamTests {
         #expect(try Data(contentsOf: bURL) == original)
         #expect(!FileManager.default.fileExists(atPath: bURL.deletingLastPathComponent().appending(path: "a.bin").path))
     }
+    @Test func importDetectsRealSourceChangeBeforeAtomicPublication() async throws {
+        let owner = try context()
+        let source = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString + ".bin")
+        defer { try? FileManager.default.removeItem(at: source) }
+        #expect(FileManager.default.createFile(atPath: source.path, contents: nil))
+        let writer = try FileHandle(forWritingTo: source)
+        let chunk = Data(repeating: 0x23, count: 65_536)
+        for _ in 0..<64 { try writer.write(contentsOf: chunk) }
+        try writer.close()
+        let path = "AgentArtifacts/" + UUID().uuidString.lowercased() + "/changed.bin"
+        let destination = try await HanlinFileService.physicalURL(for: path, area: .documents, scope: .agent, context: owner)
+        defer { try? FileManager.default.removeItem(at: destination.deletingLastPathComponent()) }
+        let mutation = FileImportMutation(source: source, targetDirectory: destination.deletingLastPathComponent())
+        do {
+            _ = try await HanlinFileService.importFile(source, virtualPath: path, area: .documents, context: owner,
+                validateAuthority: { try await mutation.inspectStagingAndChangeSource() })
+            Issue.record("A document changed during import but the mixed/stale copy was published")
+        } catch HanlinHostServiceError.invalidRequest(_) {}
+        #expect(await mutation.changed)
+        #expect(!FileManager.default.fileExists(atPath: destination.path))
+        #expect(try FileManager.default.contentsOfDirectory(atPath: destination.deletingLastPathComponent().path).isEmpty)
+        #expect(try source.resourceValues(forKeys: [.fileSizeKey]).fileSize == 64 * chunk.count + 1)
+    }
+
 }

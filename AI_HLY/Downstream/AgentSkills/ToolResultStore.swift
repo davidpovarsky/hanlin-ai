@@ -486,14 +486,8 @@ public final class ToolResultStore: @unchecked Sendable {
                                validateAuthority: @escaping @Sendable () async throws -> Void = {}) async throws -> AsyncThrowingStream<Data, Error> {
         guard chunkSize > 0 else { throw HanlinHostError.invalidArguments }
         let verified = try await verifiedArtifactFile(reference: reference, context: context)
-        let reader = ArtifactReader(handle: verified.handle, byteCount: verified.artifact.byteCount, chunkSize: chunkSize)
-        return AsyncThrowingStream(unfolding: {
-            try await validateAuthority()
-            try Task.checkCancellation()
-            let bytes = try await reader.next()
-            try await validateAuthority()
-            return bytes
-        })
+        return try HanlinFileService.readStream(handle: verified.handle,
+            byteCount: verified.artifact.byteCount, chunkSize: chunkSize, validateAuthority: validateAuthority)
     }
 
     private func verifiedArtifactFile(reference: String, context: HanlinHostCallContext) async throws
@@ -562,27 +556,4 @@ public final class ToolResultStore: @unchecked Sendable {
         }
     }
 
-    private final class ArtifactReader: @unchecked Sendable {
-        private let handle: FileHandle
-        private let lock = NSLock()
-        private let chunkSize: Int
-        private var remaining: Int
-        init(handle: FileHandle, byteCount: Int, chunkSize: Int) {
-            self.handle = handle; remaining = byteCount; self.chunkSize = chunkSize
-        }
-        deinit { try? handle.close() }
-        #if compiler(>=6.2)
-        @concurrent
-        #endif
-        func next() async throws -> Data? { try readNext() }
-        private func readNext() throws -> Data? {
-            lock.lock(); defer { lock.unlock() }
-            guard remaining > 0 else { return nil }
-            guard let data = try handle.read(upToCount: min(chunkSize, remaining)), !data.isEmpty else {
-                throw HanlinHostError.resultMismatch
-            }
-            remaining -= data.count
-            return data
-        }
-    }
 }

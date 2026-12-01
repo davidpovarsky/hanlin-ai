@@ -157,6 +157,147 @@ enum HanlinFileService {
         NSError(domain: NSPOSIXErrorDomain, code: Int(errno))
     }
 
+
+    /// Opens a native importer URL while its security-scoped grant is held for the
+    /// entire transfer. Only the existing stream writer publishes destination bytes.
+    #if compiler(>=6.2)
+    @concurrent
+    #endif
+    nonisolated static func importFile(
+        _ source: URL, virtualPath: String, area: HanlinMiniAppDataArea,
+        context: HanlinHostCallContext,
+        validateAuthority: @escaping @Sendable () async throws -> Void = {}
+    ) async throws -> HanlinFilePublicationReceipt {
+        guard source.isFileURL else { throw HanlinHostServiceError.invalidRequest("Choose a local document URL.") }
+        try await validateAuthority()
+        try Task.checkCancellation()
+        let scoped = source.startAccessingSecurityScopedResource()
+        defer { if scoped { source.stopAccessingSecurityScopedResource() } }
+        let handle = try coordinatedReadHandle(source)
+        defer { try? handle.close() }
+        let stamp = try SourceStamp(handle: handle)
+        guard stamp.byteCount >= 0, let count = Int(exactly: stamp.byteCount) else {
+            throw HanlinHostServiceError.invalidRequest("The selected document is too large for this platform.")
+        }
+        let chunks = try readStream(handle: handle, byteCount: count, chunkSize: 65_536,
+            requireUnchangedSource: true, validateAuthority: validateAuthority)
+        return try await writeStream(chunks, virtualPath: virtualPath, area: area,
+            context: context, expectedByteCount: count, validateAuthority: validateAuthority)
+    }
+
+    /// The original store and native importer share one pull-driven file reader.
+    /// On successful construction it owns the handle until completion/cancellation.
+    nonisolated static func readStream(
+        handle: FileHandle, byteCount: Int, chunkSize: Int,
+        requireUnchangedSource: Bool = false,
+        validateAuthority: @escaping @Sendable () async throws -> Void = {}
+    ) throws -> AsyncThrowingStream<Data, Error> {
+        guard byteCount >= 0, chunkSize > 0 else { throw HanlinHostServiceError.invalidRequest("Invalid stream range.") }
+        let reader = try FileStreamReader(handle: handle, byteCount: byteCount,
+            chunkSize: chunkSize, requireUnchangedSource: requireUnchangedSource)
+        return AsyncThrowingStream(unfolding: {
+            do {
+                try await validateAuthority()
+                try Task.checkCancellation()
+                let bytes = try await reader.next()
+                try await validateAuthority()
+                return bytes
+            } catch {
+                reader.close()
+                throw error
+            }
+        })
+    }
+
+    private struct SourceStamp: Equatable, Sendable {
+        let device: Int64
+        let inode: UInt64
+        let byteCount: Int64
+        let modifiedSeconds: Int64
+        let modifiedNanoseconds: Int64
+        let changedSeconds: Int64
+        let changedNanoseconds: Int64
+        init(handle: FileHandle) throws {
+            var value = stat()
+            guard Darwin.fstat(handle.fileDescriptor, &value) == 0 else { throw posixError() }
+            guard (value.st_mode & S_IFMT) == S_IFREG else {
+                throw HanlinHostServiceError.invalidRequest("Choose a regular file.")
+            }
+            device = Int64(value.st_dev); inode = UInt64(value.st_ino); byteCount = Int64(value.st_size)
+            modifiedSeconds = Int64(value.st_mtimespec.tv_sec); modifiedNanoseconds = Int64(value.st_mtimespec.tv_nsec)
+            changedSeconds = Int64(value.st_ctimespec.tv_sec); changedNanoseconds = Int64(value.st_ctimespec.tv_nsec)
+        }
+    }
+
+    private final class CoordinatedRead: @unchecked Sendable {
+        private let lock = NSLock()
+        private var result: Result<FileHandle, Error>?
+        func set(_ value: Result<FileHandle, Error>) { lock.withLock { result = value } }
+        func take() throws -> FileHandle {
+            try lock.withLock {
+                guard let result else { throw HanlinHostServiceError.invalidRequest("The document provider supplied no readable file.") }
+                return try result.get()
+            }
+        }
+    }
+
+    nonisolated private static func coordinatedReadHandle(_ source: URL) throws -> FileHandle {
+        let captured = CoordinatedRead()
+        var coordinationError: NSError?
+        NSFileCoordinator().coordinate(readingItemAt: source, options: .withoutChanges, error: &coordinationError) { url in
+            captured.set(Result {
+                let descriptor = url.path.withCString { Darwin.open($0, O_RDONLY | O_NOFOLLOW | O_CLOEXEC) }
+                guard descriptor >= 0 else { throw posixError() }
+                let handle = FileHandle(fileDescriptor: descriptor, closeOnDealloc: true)
+                _ = try SourceStamp(handle: handle)
+                return handle
+            })
+        }
+        if let coordinationError { throw coordinationError }
+        return try captured.take()
+    }
+
+    private final class FileStreamReader: @unchecked Sendable {
+        private let handle: FileHandle
+        private let lock = NSLock()
+        private let chunkSize: Int
+        private let originalStamp: SourceStamp?
+        private var remaining: Int
+        private var closed = false
+        init(handle: FileHandle, byteCount: Int, chunkSize: Int, requireUnchangedSource: Bool) throws {
+            self.handle = handle; remaining = byteCount; self.chunkSize = chunkSize
+            originalStamp = requireUnchangedSource ? try SourceStamp(handle: handle) : nil
+        }
+        deinit { try? handle.close() }
+        #if compiler(>=6.2)
+        @concurrent
+        #endif
+        func next() async throws -> Data? { try readNext() }
+        private func readNext() throws -> Data? {
+            try lock.withLock {
+                guard !closed else { return nil }
+                guard remaining > 0 else {
+                    if let originalStamp, try SourceStamp(handle: handle) != originalStamp {
+                        throw HanlinHostServiceError.invalidRequest("The selected document changed during import.")
+                    }
+                    try handle.close(); closed = true
+                    return nil
+                }
+                guard let bytes = try handle.read(upToCount: min(chunkSize, remaining)), !bytes.isEmpty else {
+                    throw HanlinHostServiceError.invalidRequest("The selected source ended before its declared length.")
+                }
+                remaining -= bytes.count
+                return bytes
+            }
+        }
+        func close() {
+            lock.withLock {
+                guard !closed else { return }
+                try? handle.close(); closed = true
+            }
+        }
+    }
+
     // MARK: - Path Validation
 
     /// Validate that a virtual path is safe (no traversal, no symlinks).
