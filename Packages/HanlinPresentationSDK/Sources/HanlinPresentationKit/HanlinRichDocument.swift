@@ -14,7 +14,12 @@ public struct HanlinRichDocument: Codable, Hashable, Sendable {
     public var source: String
     /// Human-readable equivalent for search, notifications and unavailable views.
     /// Hosts retain their existing legacy description beside the optional document.
-    public var plainText: String
+    public var plainText: String {
+        // Explicit host/author edits establish a fresh human summary. Only the
+        // SDK's state projection records an appended generated-value boundary.
+        didSet { plainTextBaseBytes = nil }
+    }
+    public private(set) var plainTextBaseBytes: Int? = nil
     public var snapshot: MessagePresentationSnapshot
 
     public init(source: String, snapshot: MessagePresentationSnapshot, plainText: String = "") {
@@ -25,6 +30,10 @@ public struct HanlinRichDocument: Codable, Hashable, Sendable {
     }
 
     public var identity: PresentationMessageIdentity { snapshot.identity }
+    public var plainTextBase: String {
+        guard let count = plainTextBaseBytes, count >= 0 else { return plainText }
+        return String(bytes: plainText.utf8.prefix(count), encoding: .utf8) ?? plainText
+    }
     public var parts: [MessageRichPart] {
         OpenUIInlineParts.split(source, identity: identity,
             catalogs: snapshot.profile.catalogs.map(\.reference), isStreaming: false)
@@ -32,7 +41,7 @@ public struct HanlinRichDocument: Codable, Hashable, Sendable {
 
     public enum ValidationError: Error, Equatable, Sendable, LocalizedError {
         case unsupportedVersion(Int), sourceTooLarge, stateTooLarge, documentTooLarge
-        case tooManyParts, identityMismatch, unavailableCatalog
+        case tooManyParts, identityMismatch, unavailableCatalog, invalidFallback
         public var errorDescription: String? {
             switch self {
             case .unsupportedVersion: "This content requires a newer version of the app."
@@ -40,6 +49,7 @@ public struct HanlinRichDocument: Codable, Hashable, Sendable {
                 "This content is too large to save. Your original content has been kept."
             case .identityMismatch: "This content belongs to another item."
             case .unavailableCatalog: "The component catalog for this content is unavailable."
+            case .invalidFallback: "The text summary for this content could not be read."
             }
         }
     }
@@ -50,6 +60,12 @@ public struct HanlinRichDocument: Codable, Hashable, Sendable {
         }
         guard source.utf8.count <= Self.maximumSourceBytes,
               plainText.utf8.count <= Self.maximumSourceBytes else { throw ValidationError.sourceTooLarge }
+        if let count = plainTextBaseBytes {
+            guard count >= 0, count <= plainText.utf8.count,
+                  String(bytes: plainText.utf8.prefix(count), encoding: .utf8) != nil else {
+                throw ValidationError.invalidFallback
+            }
+        }
         guard identity.appID == snapshot.profile.appID,
               !identity.appID.isEmpty,
               expectedIdentity == nil || expectedIdentity == identity else { throw ValidationError.identityMismatch }
@@ -64,7 +80,9 @@ public struct HanlinRichDocument: Codable, Hashable, Sendable {
             if case .openUI(_, let target) = part.payload,
                !snapshot.profile.renderTargets.contains(target) { throw ValidationError.unavailableCatalog }
         }
-        guard try JSONEncoder().encode(snapshot.values).count <= Self.maximumStateBytes else {
+        struct StateBudget: Encodable { let values: [String: PresentationValue]; let expandedActivityIDs: Set<String> }
+        guard try JSONEncoder().encode(StateBudget(values: snapshot.values,
+            expandedActivityIDs: snapshot.expandedActivityIDs)).count <= Self.maximumStateBytes else {
             throw ValidationError.stateTooLarge
         }
     }
@@ -103,6 +121,93 @@ public struct HanlinRichDocument: Codable, Hashable, Sendable {
         copy.snapshot = .init(identity: identity, profile: snapshot.profile, values: snapshot.values,
             expandedActivityIDs: snapshot.expandedActivityIDs, activityDisclosure: snapshot.activityDisclosure)
         return copy
+    }
+
+    /// Persists original interaction state and a bounded, human-readable fallback.
+    /// It projects typed field values, not source code or a second renderer tree.
+    /// The original summary remains a prefix; only the current-value suffix is
+    /// replaced, including after JSON reopening. Source and state are never cut.
+    public func updatingSnapshot(_ snapshot: MessagePresentationSnapshot) throws -> Self {
+        try validate()
+        guard snapshot.identity == identity else { throw ValidationError.identityMismatch }
+        var next = self
+        next.snapshot = snapshot
+        let base = plainTextBase
+        next.plainText = base
+        next.plainTextBaseBytes = base.utf8.count
+        try next.validate()
+        let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
+        let baseSize = try encoder.encode(next).count
+        if baseSize > Self.maximumDocumentBytes {
+            // The optional boundary must not make an otherwise valid full
+            // document impossible to save at its exact transport boundary.
+            next.plainTextBaseBytes = nil
+            _ = try next.encodedJSON()
+            return next
+        }
+        var rawRemaining = Self.maximumSourceBytes - base.utf8.count
+        var jsonRemaining = Self.maximumDocumentBytes - baseSize
+        var text = base
+        var seen = Set<String>()
+        for fragment in Self.humanValues(snapshot.values).prefix(256) {
+            guard !fragment.isEmpty, seen.insert(fragment).inserted, !base.contains(fragment) else { continue }
+            let separator = text.isEmpty ? "" : "\n"
+            let fitted = Self.fittingText(fragment,
+                rawBytes: rawRemaining - separator.utf8.count,
+                jsonBytes: jsonRemaining - (separator.isEmpty ? 0 : 2))
+            guard !fitted.isEmpty else { break }
+            let addition = separator + fitted
+            text += addition
+            rawRemaining -= addition.utf8.count
+            jsonRemaining -= (try encoder.encode(addition).count) - 2
+            if fitted != fragment { break }
+        }
+        next.plainText = text
+        next.plainTextBaseBytes = base.utf8.count
+        _ = try next.encodedJSON()
+        return next
+    }
+
+    private static func humanValues(_ values: [String: PresentationValue]) -> [String] {
+        func human(_ value: PresentationValue, depth: Int = 0) -> String {
+            guard depth < 12 else { return "" }
+            switch value {
+            case .string(let text): return text.trimmingCharacters(in: .whitespacesAndNewlines)
+            case .number:
+                return (try? String(decoding: JSONEncoder().encode(value), as: UTF8.self)) ?? ""
+            case .bool, .null: return ""
+            case .array(let items):
+                return items.prefix(256).map { human($0, depth: depth + 1) }.filter { !$0.isEmpty }.joined(separator: " · ")
+            case .object(let object):
+                if object["componentType"] != nil, let value = object["value"] { return human(value, depth: depth + 1) }
+                if let date = object["__hanlinOpenUIDate"]?.string { return date }
+                return object.keys.sorted().filter { $0 != "id" && $0 != "componentType" && !$0.hasPrefix("__hanlin") }
+                    .prefix(256).compactMap { object[$0] }.map { human($0, depth: depth + 1) }
+                    .filter { !$0.isEmpty }.joined(separator: " · ")
+            }
+        }
+        return values.keys.sorted().prefix(256).compactMap { values[$0] }.map { human($0) }
+    }
+
+    private static func fittingText(_ value: String, rawBytes: Int, jsonBytes: Int) -> String {
+        guard rawBytes > 0, jsonBytes > 0 else { return "" }
+        let encoder = JSONEncoder(); encoder.outputFormatting = [.withoutEscapingSlashes]
+        let encoded = ((try? encoder.encode(value).count) ?? Int.max) - 2
+        if value.utf8.count <= rawBytes && encoded <= jsonBytes { return value }
+        guard rawBytes >= 3, jsonBytes >= 3 else { return "" }
+        var result = "", rawCount = 0, jsonCount = 0
+        for scalar in value.unicodeScalars {
+            let raw = String(scalar).utf8.count
+            let json: Int
+            switch scalar.value {
+            case 8, 9, 10, 12, 13, 34, 92: json = 2
+            case 0..<32: json = 6
+            default: json = raw
+            }
+            guard rawCount + raw + 3 <= rawBytes, jsonCount + json + 3 <= jsonBytes else { break }
+            result.unicodeScalars.append(scalar); rawCount += raw; jsonCount += json
+        }
+        return result + "…"
     }
 }
 

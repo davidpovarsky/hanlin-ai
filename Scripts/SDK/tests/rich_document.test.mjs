@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {createRichDocument, decodeRichDocument, encodeRichDocument, richDocumentLimits, reidentifyRichDocument} from '../rich_document.mjs';
+import {createRichDocument, decodeRichDocument, encodeRichDocument, richDocumentLimits, reidentifyRichDocument, projectRichDocumentState} from '../rich_document.mjs';
 
 const identity = {appID: 'lorvex', conversationID: '00000000-0000-7000-8000-000000000001', messageID: '00000000-0000-7000-8000-000000000002'};
 const source = 'הכנות\n\n```openui-lang renderTarget=swiftui\n$packing = {}\nroot = Stack([CheckBoxGroup("packing", [CheckBoxItem("מסמכים", "", "documents")], null, $packing)])\n```';
@@ -64,3 +64,43 @@ test('explicit same-app recurrence copy receives a separate identity and indepen
   assert.equal(previous.snapshot.values.checked, true);
   assert.throws(() => reidentifyRichDocument(previous, {...next, appID:'gsd'}), /identity_mismatch/);
 });
+
+
+test('human fallback replaces current-value suffix across edits and reopening without technical IDs', () => {
+  const first = create({plainText: 'רשימה'});
+  const values = {$name:'משה', grid:{componentType:'EditableTable',value:[{id:'internal_row_01',values:['Passport','2']} ]}};
+  const projected = projectRichDocumentState(first, values);
+  assert.equal(projected.plainText, 'רשימה\nמשה\nPassport · 2');
+  assert.equal(projected.plainText.includes('internal_row_01'), false);
+  assert.equal(projected.plainText.includes('EditableTable'), false);
+  const reopened = decodeRichDocument(encodeRichDocument(projected));
+  const updated = projectRichDocumentState(reopened, {...values,$name:'דוד'});
+  assert.equal(updated.plainText, 'רשימה\nדוד\nPassport · 2');
+  assert.deepEqual(updated.snapshot.values, {...values,$name:'דוד'});
+  assert.equal(updated.source, first.source);
+  assert.deepEqual(projectRichDocumentState(updated), updated);
+  assert.throws(() => projectRichDocumentState({schemaVersion:99}), /unsupported_schema_version/);
+});
+test('fallback truncation is Unicode-safe while full source and state stay intact', () => {
+  const initial = create({source:'x'.repeat(10000),plainText:'Notes'});
+  const value = 'אב"'.repeat(9000);
+  const projected = projectRichDocumentState(initial, {$long:value});
+  assert.ok(projected.plainText.endsWith('…'));
+  assert.ok(Buffer.byteLength(projected.plainText)<=richDocumentLimits.plainTextBytes);
+  assert.ok(Buffer.byteLength(encodeRichDocument(projected))<=richDocumentLimits.documentBytes);
+  assert.equal(projected.snapshot.values.$long,value);
+  assert.equal(projected.source,initial.source);
+  assert.equal(projected.plainText.includes('�'),false);
+});
+test('fallback UTF8 boundaries reject damaged projections', () => {
+  const doc=create({plainText:'שלום'});doc.plainTextBaseBytes=1;
+  assert.throws(()=>encodeRichDocument(doc),/invalid_plain_text_boundary/);
+});
+if (process.env.HANLIN_RICH_PROJECTION_OUTPUT) {
+  test('actual Swift projected document reopens through the original portable helper unchanged',()=>{
+    const raw=readFileSync(process.env.HANLIN_RICH_PROJECTION_OUTPUT,'utf8');
+    const document=decodeRichDocument(raw);
+    assert.equal(document.plainText,'רשימה\nדוד\nPassport · 2');
+    assert.deepEqual(projectRichDocumentState(document),document);
+  });
+}

@@ -158,3 +158,60 @@ private func richDocumentFixture() throws -> HanlinRichDocument {
     }
     #expect(fixtures.count == 7)
 }
+
+
+@Test func richDocumentFallbackReflectsEditedValuesWithoutAccumulationOrTechnicalIDs() throws {
+    var document = try richDocumentFixture()
+    document.plainText = "רשימה"
+    var snapshot = document.snapshot
+    let row: PresentationValue = .object(["id": .string("internal_row_01"),
+        "values": .array([.string("Passport"), .string("2")])])
+    snapshot.values = ["$name": .string("משה"), "grid": .object([
+        "componentType": .string("EditableTable"), "value": .array([row])])]
+    document = try document.updatingSnapshot(snapshot)
+    #expect(document.plainText == "רשימה\nמשה\nPassport · 2")
+    #expect(document.plainTextBase == "רשימה")
+    #expect(!document.plainText.contains("internal_row_01"))
+    #expect(!document.plainText.contains("EditableTable"))
+    document = try HanlinRichDocument.decodeJSON(document.encodedJSON())
+    snapshot = document.snapshot; snapshot.values["$name"] = .string("דוד")
+    let updated = try document.updatingSnapshot(snapshot)
+    #expect(updated.plainText == "רשימה\nדוד\nPassport · 2")
+    #expect(updated.plainTextBase == "רשימה")
+    #expect(updated.source == document.source)
+    #expect(updated.snapshot.values == snapshot.values)
+    #expect(try updated.updatingSnapshot(updated.snapshot) == updated)
+    if let path = ProcessInfo.processInfo.environment["HANLIN_RICH_PROJECTION_OUTPUT"] {
+        try Data(updated.encodedJSON().utf8).write(to: URL(fileURLWithPath: path), options: .atomic)
+    }
+    document = updated; document.plainText = "A revised summary"
+    #expect(document.plainTextBaseBytes == nil)
+    #expect(try document.updatingSnapshot(document.snapshot).plainText.hasPrefix("A revised summary\n"))
+}
+
+@Test func richDocumentFallbackBudgetsRetainFullStateAndValidUnicode() throws {
+    var document = try richDocumentFixture()
+    document.source = String(repeating: "x", count: 10_000)
+    document.plainText = "Notes"
+    var snapshot = document.snapshot
+    let value = String(repeating: "אב\"", count: 9_000)
+    snapshot.values = ["$long": .string(value)]
+    let updated = try document.updatingSnapshot(snapshot)
+    #expect(updated.plainText.hasSuffix("…"))
+    #expect(updated.plainText.utf8.count <= HanlinRichDocument.maximumSourceBytes)
+    #expect(try updated.encodedJSON().utf8.count <= HanlinRichDocument.maximumDocumentBytes)
+    #expect(updated.snapshot.values["$long"] == .string(value))
+    #expect(updated.source == document.source)
+    #expect(!updated.plainText.contains("�"))
+    #expect(try HanlinRichDocument.decodeJSON(updated.encodedJSON()) == updated)
+}
+
+@Test func richDocumentRejectsInvalidUnicodeFallbackBoundaryAndCountsDisclosureState() throws {
+    var document = try richDocumentFixture(); document.plainText = "שלום"
+    var object = try JSONSerialization.jsonObject(with: Data(document.encodedJSON().utf8)) as! [String: Any]
+    object["plainTextBaseBytes"] = 1
+    let raw = String(decoding: try JSONSerialization.data(withJSONObject: object), as: UTF8.self)
+    #expect(throws: HanlinRichDocument.ValidationError.invalidFallback) { try HanlinRichDocument.decodeJSON(raw) }
+    document.snapshot.expandedActivityIDs = Set((0..<10_000).map { "activity-\($0)" })
+    #expect(throws: HanlinRichDocument.ValidationError.stateTooLarge) { try document.encodedJSON() }
+}

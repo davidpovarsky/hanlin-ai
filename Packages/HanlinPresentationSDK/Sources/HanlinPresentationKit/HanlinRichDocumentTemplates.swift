@@ -53,7 +53,9 @@ public enum HanlinRichDocumentAuthoring {
         next.source += (next.source.isEmpty ? "" : "\n\n") + block
         let fallback = [input.title, input.content, input.action?.title ?? ""]
             .filter { !$0.isEmpty }.joined(separator: "\n")
-        next.plainText += (next.plainText.isEmpty || fallback.isEmpty ? "" : "\n\n") + fallback
+        next.plainText = document.plainTextBase
+            + (document.plainTextBase.isEmpty || fallback.isEmpty ? "" : "\n\n") + fallback
+        next = try next.updatingSnapshot(next.snapshot)
         // Validate the complete envelope before replacing the editor's draft.
         _ = try next.encodedJSON()
         return next
