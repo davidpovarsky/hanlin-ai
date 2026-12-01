@@ -97,7 +97,7 @@ struct HanlinWorkflowEditorTests {
         let first = HanlinWorkflowEditing.conditionExample()
         var profile = HanlinAgentProfile(name: "תהליכי עבודה",
             model: .init(provider: "FIXTURE", modelID: "workflow-editor-fixture"), workflows: [first])
-        let row = try HanlinAgentEditorPersistence.makeRow(profile: profile, base: base, position: 1)
+        let row = try HanlinAgentEditorPersistence.makeRow(profile: profile, base: base, position: 1, context: context)
         context.insert(row); try context.save()
         var changed = first; changed.summary = "Versioned workflow"
         profile.workflows = try HanlinWorkflowEditing.upserting(changed, replacing: first, in: profile.workflows)

@@ -9,11 +9,11 @@ import HanlinHostContracts
 enum HanlinAgentEditorPersistence {
     static func makeRow(profile: HanlinAgentProfile, base: AllModels,
                         position: Int, hidden: Bool = false,
-                        cachePolicyJSON: String? = nil) throws -> AllModels {
+                        cachePolicyJSON: String? = nil, context: ModelContext) throws -> AllModels {
         var profile = profile
         profile.model = .init(provider: base.company ?? "", modelID: base.name ?? "")
         try profile.validate()
-        try validateKnownCapabilities(profile, context: base.modelContext)
+        try validateKnownCapabilities(profile, context: context)
         let row = AllModels(id: profile.id,
             name: profile.model.modelID + "_agent_" + profile.id.uuidString,
             displayName: profile.name, identity: "agent", position: position,
@@ -22,7 +22,7 @@ enum HanlinAgentEditorPersistence {
         row.promptCachePolicyJSON = cachePolicyJSON
         // A fresh unattached row retains revision 1. Inserting it first would
         // correctly make the writer treat it as an existing legacy agent.
-        try row.setAgentProfile(profile)
+        try row.setAgentProfile(profile, in: context)
         return row
     }
 
@@ -48,7 +48,7 @@ enum HanlinAgentEditorPersistence {
             if let copyBase {
                 let duplicate = candidate.duplicated(name: candidate.name + " · " + HanlinAgentEditorText.string("Copy"))
                 let created = try makeRow(profile: duplicate, base: copyBase, position: copyPosition,
-                    hidden: row.isHidden, cachePolicyJSON: copyCachePolicyJSON)
+                    hidden: row.isHidden, cachePolicyJSON: copyCachePolicyJSON, context: context)
                 copy = created
                 context.insert(created)
             }

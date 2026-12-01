@@ -1003,7 +1003,8 @@ struct AddAgentView: View {
         do {
             let row = try HanlinAgentEditorPersistence.makeRow(
                 profile: profile, base: base, position: nextPosition, hidden: isHidden,
-                cachePolicyJSON: HanlinModelPromptCachePreferences.encode(base.promptCachePolicy))
+                cachePolicyJSON: HanlinModelPromptCachePreferences.encode(base.promptCachePolicy),
+                context: modelContext)
             modelContext.insert(row)
             inserted = row
             try modelContext.save()

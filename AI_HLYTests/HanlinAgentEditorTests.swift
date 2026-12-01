@@ -36,7 +36,7 @@ struct HanlinAgentEditorTests {
     @Test func freshRowKeepsFirstRevisionAndTheEntireProfile() throws {
         let container = try database(), context = container.mainContext
         let base = base(), profile = profile(base)
-        let row = try HanlinAgentEditorPersistence.makeRow(profile: profile, base: base, position: 1)
+        let row = try HanlinAgentEditorPersistence.makeRow(profile: profile, base: base, position: 1, context: context)
         #expect(row.modelContext == nil)
         #expect(try row.agentProfileSnapshot() == profile)
         #expect(row.agentProfileHistory.isEmpty)
@@ -51,7 +51,7 @@ struct HanlinAgentEditorTests {
     @Test func editingDoesNotImplicitlyDuplicateAndExplicitCopyPreservesConfiguration() throws {
         let container = try database(), context = container.mainContext
         let first = base(), second = base("other-model", company: "OTHER_TEST", position: 1)
-        let original = try HanlinAgentEditorPersistence.makeRow(profile: profile(first), base: first, position: 2)
+        let original = try HanlinAgentEditorPersistence.makeRow(profile: profile(first), base: first, position: 2, context: context)
         context.insert(first); context.insert(second); context.insert(original)
         try context.save()
         var edited = try #require(original.agentProfileSnapshot())
@@ -82,7 +82,7 @@ struct HanlinAgentEditorTests {
     @Test func staleEditPreservesLatestProfileAndUnrelatedPendingEdits() throws {
         let container = try database(), context = container.mainContext
         let base = base(), originalProfile = profile(base)
-        let row = try HanlinAgentEditorPersistence.makeRow(profile: originalProfile, base: base, position: 1)
+        let row = try HanlinAgentEditorPersistence.makeRow(profile: originalProfile, base: base, position: 1, context: context)
         let unrelated = self.base("unrelated", position: 2)
         context.insert(row); context.insert(unrelated); try context.save()
         var latest = originalProfile; latest.summary = "Latest saved content"
@@ -102,7 +102,7 @@ struct HanlinAgentEditorTests {
     @Test func explicitAgentSelectionPinsNewShellAndDoesNotRewriteHistory() throws {
         let container = try database(), context = container.mainContext
         let defaultModel = base("first-model"), selectedBase = base("selected-model", position: 1)
-        let agent = try HanlinAgentEditorPersistence.makeRow(profile: profile(selectedBase), base: selectedBase, position: 2)
+        let agent = try HanlinAgentEditorPersistence.makeRow(profile: profile(selectedBase), base: selectedBase, position: 2, context: context)
         context.insert(defaultModel); context.insert(selectedBase); context.insert(agent)
         context.insert(APIKeys(company: "EDITOR_TEST", key: "unit-test-noncredential", isHidden: false, from: .custom))
         try context.save()
