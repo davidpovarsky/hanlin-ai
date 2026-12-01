@@ -19,7 +19,7 @@ let package = Package(
     dependencies: [
         .package(path: "../HanlinPlatform"),
         .package(url: "https://github.com/davidpovarsky/hanlin-streaming-markdown",
-                 revision: "2747a9e11fb992604eb116cb61c16d752f4dd944"),
+                 revision: "3ab0999269666f68b0721a90fe2a7996a359dd8f"),
         .package(url: "https://github.com/a2ui-project/a2ui",
                  revision: "3ed9601862ecc78027e20ac80ad8b1b98a5d9079"),
         .package(url: "https://github.com/scinfu/SwiftSoup",
