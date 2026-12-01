@@ -14,6 +14,9 @@ enum BuiltinAppsIndex {
         #if os(iOS) && !targetEnvironment(macCatalyst) && canImport(PhotosUI)
         modules.append(HanlinApplePhotosNativeAppModule())
         #endif
+        #if os(iOS) && !targetEnvironment(macCatalyst) && canImport(Translation)
+        modules.append(HanlinAppleTranslationNativeAppModule())
+        #endif
         return modules
     }
 }

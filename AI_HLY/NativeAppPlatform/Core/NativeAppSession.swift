@@ -33,6 +33,11 @@ final class NativeAppSession: ObservableObject, Identifiable {
         return token
     }
 
+    /// Releases a completed operation without cancelling its successful task.
+    func finishTask(_ token: UUID) {
+        activeTasks[token] = nil
+    }
+
     func cancelTask(_ token: UUID) {
         activeTasks[token]?.cancel()
         activeTasks[token] = nil
