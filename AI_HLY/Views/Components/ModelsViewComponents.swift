@@ -743,6 +743,9 @@ struct AddAgentView: View {
     @State private var autoFilling: Bool = false
     @State private var autoFilled: Bool = false
 
+    @State private var authoringSource: HanlinAgentAuthoringSource?
+    @State private var generatedProfileID: UUID?
+    @State private var saveRequest: UUID?
     @State private var agentConfiguration = HanlinAgentProfile(
         name: "", model: .init(provider: "", modelID: ""))
 
@@ -753,7 +756,7 @@ struct AddAgentView: View {
             result.icon = icon
             result.instructions = characterDesign
             if let selectedModel {
-                result.model = .init(provider: selectedModel.company ?? "", modelID: selectedModel.name ?? "")
+                result.model = .init(provider: selectedModel.company ?? "", modelID: restoreBaseModelName(from: selectedModel.name ?? ""))
             }
             return result
         }, set: { updated in
@@ -761,7 +764,9 @@ struct AddAgentView: View {
             displayName = updated.name
             icon = updated.icon
             characterDesign = updated.instructions
-            selectedModel = baseModel.first { $0.company == updated.model.provider && $0.name == updated.model.modelID }
+            selectedModel = baseModel.first {
+                $0.company == updated.model.provider && restoreBaseModelName(from: $0.name ?? "") == updated.model.modelID
+            }
         })
     }
 
@@ -932,6 +937,12 @@ struct AddAgentView: View {
                     }
                 }
                 
+                HanlinAgentCreationSection(model: selectedModel) { result in
+                    agentProfileBinding.wrappedValue = result.proposal.profile
+                    generatedProfileID = result.proposal.profile.id
+                    authoringSource = result.source
+                }
+
                 Section {
                     NavigationLink {
                         HanlinAgentConfigurationView(profile: agentProfileBinding)
@@ -947,6 +958,7 @@ struct AddAgentView: View {
                 }
                 .tint(.hanlinHLBlue)
             }
+            .disabled(saveRequest != nil)
             .navigationTitle(String(localized: "添加智能体", bundle: HanlinLocalization.bundle))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -957,9 +969,14 @@ struct AddAgentView: View {
                 }
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button(String(localized: "保存", bundle: HanlinLocalization.bundle)) {
-                        saveModel()
+                        if saveRequest == nil { saveRequest = UUID() }
                     }
                 }
+            }
+            .task(id: saveRequest) {
+                guard saveRequest != nil else { return }
+                await saveModel()
+                saveRequest = nil
             }
             .alert(String(localized: "错误", bundle: HanlinLocalization.bundle), isPresented: $showAlert) {
                 Button(String(localized: "确定", bundle: HanlinLocalization.bundle), role: .cancel) { }
@@ -989,7 +1006,7 @@ struct AddAgentView: View {
         return (allModels.map { $0.position ?? 999 }.max() ?? 0) + 1
     }
     
-    private func saveModel() {
+    private func saveModel() async {
         guard let base = selectedModel else {
             alertMessage = HanlinAgentEditorText.string("Choose a base model.")
             showAlert = true
@@ -1001,10 +1018,21 @@ struct AddAgentView: View {
         profile.icon = profile.icon.trimmingCharacters(in: .whitespacesAndNewlines)
         var inserted: AllModels?
         do {
+            let source = profile.id == generatedProfileID ? authoringSource : nil
+            if source != nil {
+                guard let host = HanlinApplicationContextRegistry.context(for: modelContext.container) else {
+                    throw HanlinAgentProfileError.invalid(HanlinAgentEditorText.string("Agent creation is unavailable in this workspace."))
+                }
+                let report = try await host.validateAgentDraft(profile)
+                guard report.canSave else {
+                    throw HanlinAgentProfileError.invalid(report.findings.filter(\.blocksSave).map(\.explanation).joined(separator: "\n"))
+                }
+            }
+            try Task.checkCancellation()
             let row = try HanlinAgentEditorPersistence.makeRow(
                 profile: profile, base: base, position: nextPosition, hidden: isHidden,
                 cachePolicyJSON: HanlinModelPromptCachePreferences.encode(base.promptCachePolicy),
-                context: modelContext)
+                source: source, context: modelContext)
             modelContext.insert(row)
             inserted = row
             try modelContext.save()
