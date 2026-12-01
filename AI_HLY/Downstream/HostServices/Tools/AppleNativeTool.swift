@@ -817,6 +817,7 @@ struct AppleNativeTool: NativeTool {
             var children: [NativeUIBlock] = []
             let assets = object["assets"] as? [[String: Any]] ?? []
             let albums = object["albums"] as? [[String: Any]] ?? []
+            let assetIDs = Set(assets.compactMap { $0["id"] as? String })
             var items: [NativeUIListItem] = (assets + albums).map { item in
                 let identifier = item["id"] as? String ?? ""
                 var details = scalarValues(item.filter { !["id", "caption", "originalFilename", "title"].contains($0.key) })
@@ -827,7 +828,8 @@ struct AppleNativeTool: NativeTool {
                 return .init(id: identifier, title: item["title"] as? String ?? item["originalFilename"] as? String
                     ?? item["caption"] as? String ?? RuntimeL10n.string("Photo library item"),
                     subtitle: identifier, body: details,
-                    actions: [.init(type: .copyText, title: RuntimeL10n.string("Copy identifier"),
+                    actions: photoPreviewActions(assetID: assetIDs.contains(identifier) ? identifier : nil) + [
+                        .init(type: .copyText, title: RuntimeL10n.string("Copy identifier"),
                         systemImage: "doc.on.doc", text: identifier)])
             }
             for resource in object["resources"] as? [[String: Any]] ?? [] {
@@ -845,6 +847,7 @@ struct AppleNativeTool: NativeTool {
                     embeddedImageBase64: isImage ? artifact["dataBase64"] as? String : nil,
                     embeddedImageMIMEType: isImage ? mimeType : nil,
                     keyValues: scalarValues(artifact.filter { $0.key != "dataBase64" }),
+                    actions: photoPreviewActions(assetID: artifact["assetID"] as? String),
                     preferredExpandedPresentation: .fullScreen, allowsExpansion: true, file: retained))
             }
             if let receipt = object["receipt"] as? [String: Any] {
@@ -1011,6 +1014,17 @@ struct AppleNativeTool: NativeTool {
         return [.init(type: .keyValueList, title: title, body: acknowledgment,
                       systemImage: image, keyValues: object.map(scalarValues) ?? [.init(key: title, value: String(describing: value))],
                       actions: kind == .notifications ? [settings, copy] : [copy], allowsExpansion: true)]
+    }
+
+    private func photoPreviewActions(assetID: String?) -> [NativeUIAction] {
+        #if os(iOS) && !targetEnvironment(macCatalyst)
+        guard let assetID, !assetID.isEmpty else { return [] }
+        return [.init(type: .openAppRoute,
+                      title: HanlinApplePhotosText.string("photosNative.preview"),
+                      systemImage: "photo", route: HanlinApplePhotosRoute.route(assetID: assetID))]
+        #else
+        return []
+        #endif
     }
 
     private func fieldTitle(_ key: String) -> String {
