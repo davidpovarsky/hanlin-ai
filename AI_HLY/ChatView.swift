@@ -249,9 +249,11 @@ struct ChatView: View {
     @State private var measuredWorkspaceSize: CGSize = .zero
     @State private var chatTemps: [ChatMessages] = []
     @State private var modelTemp: [AllModels] = []
+    @State private var hasLoadedModelCatalog = false
     @Query private var userInfos: [UserInfo]
     
     private func handleOnAppear() {
+        hasLoadedModelCatalog = false
         loadHistoryMessages = true
         
         // 直接在主线程内读取 SwiftData 数据（View 已标记 @MainActor）
@@ -315,6 +317,8 @@ struct ChatView: View {
             }
         }
         
+        hasLoadedModelCatalog = true
+
         // 延时后通知模型选择区域滚动
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
             withAnimation(.spring(response: 0.5, dampingFraction: 0.7)) {
@@ -798,6 +802,7 @@ struct ChatView: View {
             // Observe typing below the transcript. Neither the workspace nor
             // its SwiftData conversation changes for every native keystroke.
             HanlinDraftPersistence(draft: composerDraft, record: chatRecord, temporary: TemporaryRecord)
+            HanlinModelCatalogObserver(onChange: refreshModelCatalog)
         }
         .onAppear {
             #if HANLIN_A2UI_POC
@@ -1270,8 +1275,8 @@ struct ChatView: View {
             showPhotoSourceOptions: showPhotoSourceOptions,
             isInputActive: isInputActive,
             showModelSuggestions: showModelSuggestions,
-            showVisualSuggestion: selectedModelIndex >= 0 && !modelTemp[selectedModelIndex].supportsMultimodal && modelTemp[selectedModelIndex].company != "LOCAL",
-            showImageSize: selectedModelIndex >= 0 && modelTemp[selectedModelIndex].supportsImageGen
+            showVisualSuggestion: modelTemp.indices.contains(selectedModelIndex) && !modelTemp[selectedModelIndex].supportsMultimodal && modelTemp[selectedModelIndex].company != "LOCAL",
+            showImageSize: modelTemp.indices.contains(selectedModelIndex) && modelTemp[selectedModelIndex].supportsImageGen
         )
     }
 
@@ -2500,6 +2505,15 @@ struct ChatView: View {
         isRetry = false
     }
     
+    /// Catalog imports/reordering update only the cache and its selected index.
+    /// They must not reset the draft, attachments, manual modes or current run.
+    private func refreshModelCatalog(_ catalog: [AllModels]) {
+        guard hasLoadedModelCatalog else { return }
+        HanlinModelCatalogSelection.refresh(models: &modelTemp,
+            selectedModelIndex: &selectedModelIndex, selectedModelID: chatRecord.selectedModelID,
+            from: catalog)
+    }
+
     private func selectModel(at index: Int) {
         guard modelTemp.indices.contains(index) else { return }
         do {
