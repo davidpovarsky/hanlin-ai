@@ -63,7 +63,8 @@ final class ChatSavedExcerpt {
             guard found.location != NSNotFound else { break }
             // Advance one UTF-16 unit so overlapping occurrences count too.
             offset = found.location + 1
-            guard let candidate = Range(found, in: source),
+            guard sourceText.rangeOfComposedCharacterSequences(for: found) == found,
+                  let candidate = Range(found, in: source),
                   source[..<candidate.lowerBound].utf16.suffix(prefix.utf16.count).elementsEqual(prefix.utf16),
                   source[candidate.upperBound...].utf16.prefix(suffix.utf16.count).elementsEqual(suffix.utf16) else { continue }
             guard match == nil else { return nil }
@@ -125,8 +126,11 @@ struct ChatTextQuote: Sendable, Equatable {
     let sourceBlockID: String?
 
     var isExactRenderedRange: Bool {
-        guard !text.isEmpty, let selected = Range(range, in: renderedText) else { return false }
-        return renderedText[selected].utf16.elementsEqual(text.utf16)
+        let rendered = renderedText as NSString
+        guard !text.isEmpty, range.location >= 0, range.length > 0, range.location <= rendered.length,
+              range.length <= rendered.length - range.location,
+              rendered.rangeOfComposedCharacterSequences(for: range) == range else { return false }
+        return rendered.substring(with: range).utf16.elementsEqual(text.utf16)
     }
 }
 
