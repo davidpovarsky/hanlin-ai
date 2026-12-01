@@ -37,7 +37,7 @@ enum HanlinAgentAssistantToolExports {
                     title: action.title, summary: action.summary, systemImage: profile.icon))
             }
         }
-        return result
+        return result + HanlinAgentWorkflowTools.descriptors(profiles: profiles)
     }
 
     static func tools(profiles: [HanlinAgentProfile]) throws -> [NativeTool] {
@@ -48,7 +48,7 @@ enum HanlinAgentAssistantToolExports {
                 result.append(try HanlinExportedAgentTool(profile: profile, action: action))
             }
         }
-        return result
+        return result + (try HanlinAgentWorkflowTools.tools(profiles: profiles))
     }
 
     static func requireCurrent(_ profile: HanlinAgentProfile, context: ModelContext?) throws {

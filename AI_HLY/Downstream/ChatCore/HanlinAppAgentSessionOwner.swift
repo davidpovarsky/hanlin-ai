@@ -52,6 +52,7 @@ final class HanlinAppAgentSessionOwner {
     @ObservationIgnored var onDelegationActivityEvents: ((UUID, [AgentEvent]) -> Void)?
     @ObservationIgnored private var childSessions: [UUID: HanlinAgentSession] = [:]
     @ObservationIgnored private var childCoordinators: [UUID: HanlinAgentDelegationCoordinator] = [:]
+    @ObservationIgnored private var workflowCoordinators: [UUID: HanlinAgentWorkflowCoordinator] = [:]
 
     var pendingApprovalRowID: UUID? {
         consent.pending == nil ? nil : inlineToolRowID ?? activeReference?.messageID
@@ -572,13 +573,17 @@ final class HanlinAppAgentSessionOwner {
     func isCurrentDelegation(_ id: UUID, uiRunID: UUID) -> Bool {
         guard (try? delegationParent(uiRunID: uiRunID)) != nil else { return false }
         return childCoordinators.values.contains { $0.runningDelegationIDs.contains(id) }
+            || workflowCoordinators.values.contains { $0.snapshot?.checkpoints.values.contains { $0.invocationID == id && $0.state == .running } == true }
     }
 
     func cancelDelegation(_ id: UUID, uiRunID: UUID) async throws {
         _ = try delegationParent(uiRunID: uiRunID)
         let owners = childCoordinators.values.filter { $0.runningDelegationIDs.contains(id) }
-        guard owners.count == 1, let owner = owners.first else { throw HanlinHostError.invalidArguments }
-        await owner.cancel(id)
+        if owners.count == 1, let owner = owners.first { await owner.cancel(id); return }
+        let workflowChildren = childSessions.values.filter { $0.identity.conversationID == id && $0.isRunning }
+        guard owners.isEmpty, isCurrentDelegation(id, uiRunID: uiRunID), workflowChildren.count == 1,
+              let child = workflowChildren.first else { throw HanlinHostError.invalidArguments }
+        await child.invalidate()
     }
 
     /// Resolves the already admitted parent; a child never borrows the mutable parent engine.
@@ -599,20 +604,53 @@ final class HanlinAppAgentSessionOwner {
     }
 
     func delegationCoordinator(parent: HanlinAgentSession, profile: HanlinAgentProfile,
-                               authorizedToolAgentIDs: Set<UUID>,
+                               authorizedToolAgentIDs: Set<UUID>, coordinationID: UUID? = nil,
                                request: Request, modelContext: ModelContext, access: DataAccess,
                                factory: @escaping HanlinAgentDelegationCoordinator.SessionFactory) throws -> HanlinAgentDelegationCoordinator {
         try requireDelegationParent(parent, request: request, modelContext: modelContext, access: access)
         guard let runID = parent.currentRunID else { throw HanlinHostError.staleContext }
-        if let existing = childCoordinators[runID] {
+        let coordinationKey = coordinationID ?? runID
+        if let existing = childCoordinators[coordinationKey] {
             guard existing.parent == parent.identity, existing.parentProfile == profile else { throw HanlinHostError.staleContext }
             return existing
         }
         let value = HanlinAgentDelegationCoordinator(parent: parent.identity, parentRunID: runID,
             parentProfile: profile, authorizedToolAgentIDs: authorizedToolAgentIDs, factory: factory)
         value.onEvent = { [weak self] event in self?.onDelegationEvent?(event) }
-        childCoordinators[runID] = value
+        childCoordinators[coordinationKey] = value
         return value
+    }
+
+    func workflowStore(id: UUID, parent: HanlinAgentSession, request: Request,
+                       modelContext: ModelContext, access: DataAccess) throws -> HanlinAppConversationStore {
+        try requireDelegationParent(parent, request: request, modelContext: modelContext, access: access)
+        guard id != request.conversationID, id != parent.identity.conversationID else { throw HanlinHostError.invalidContext }
+        return HanlinAppConversationStore(context: modelContext, conversation: request.conversation,
+            namespace: access.namespace, conversationID: request.conversationID, temporary: request.temporary,
+            childConversationID: id)
+    }
+
+    func workflowCoordinator(id: UUID, parent: HanlinAgentSession, request: Request,
+                             modelContext: ModelContext, access: DataAccess,
+                             performer: @escaping HanlinAgentWorkflowCoordinator.Performer) throws -> HanlinAgentWorkflowCoordinator {
+        try requireDelegationParent(parent, request: request, modelContext: modelContext, access: access)
+        if let existing = workflowCoordinators[id] { return existing }
+        let store = try workflowStore(id: id, parent: parent, request: request, modelContext: modelContext, access: access)
+        let value = HanlinAgentWorkflowCoordinator(namespace: access.namespace, store: store,
+            admission: { [weak self, weak parent] _ in
+                guard let self, let parent else { throw HanlinHostError.staleContext }
+                try self.requireDelegationParent(parent, request: request, modelContext: modelContext, access: access)
+            }, performer: performer)
+        workflowCoordinators[id] = value
+        return value
+    }
+
+    func workflowRuns(parent: HanlinAgentSession, request: Request,
+                      modelContext: ModelContext, access: DataAccess) throws -> [HanlinAgentWorkflowRun] {
+        try requireDelegationParent(parent, request: request, modelContext: modelContext, access: access)
+        let store = HanlinAppConversationStore(context: modelContext, conversation: request.conversation,
+            namespace: access.namespace, conversationID: request.conversationID, temporary: request.temporary)
+        return try store.childRecordSnapshots().compactMap(\.workflowRun).sorted { $0.updatedAt > $1.updatedAt }
     }
 
     func makeDelegatedSession(parent: HanlinAgentSession, request: Request, modelContext: ModelContext,
@@ -721,6 +759,7 @@ final class HanlinAppAgentSessionOwner {
         // Completed child sessions are durable in the original row; release only idle owners.
         childSessions = childSessions.filter { $0.value.isRunning }
         childCoordinators = childCoordinators.filter { !$0.value.runningDelegationIDs.isEmpty }
+        workflowCoordinators = workflowCoordinators.filter { $0.value.isRunning }
         activeUIRunID = nil; activeReference = nil
         activeUserOperation = nil
     }
@@ -827,12 +866,17 @@ final class HanlinAppAgentSessionOwner {
     private func enqueueInvalidation(_ originalSession: HanlinAgentSession?) {
         let children = Array(childSessions.values)
         let coordinators = Array(childCoordinators.values)
-        childSessions.removeAll(); childCoordinators.removeAll()
-        guard originalSession != nil || !children.isEmpty else { return }
+        let workflows = Array(workflowCoordinators.values)
+        childSessions.removeAll(); childCoordinators.removeAll(); workflowCoordinators.removeAll()
+        guard originalSession != nil || !children.isEmpty || !workflows.isEmpty else { return }
         let previous = pendingInvalidation
         pendingInvalidation = Task { @MainActor in
             let previousResult = await previous?.result
             var failure: Error?
+            for workflow in workflows {
+                do { try await workflow.cancel() }
+                catch { if failure == nil { failure = error } }
+            }
             for coordinator in coordinators { await coordinator.cancelAll() }
             for child in children {
                 do { try await child.invalidateAndDrain() }

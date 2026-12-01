@@ -22,6 +22,7 @@ public final class AssistantCapabilitySession {
     let agentAncestorIDs: [UUID]
     var boundToolScope: AssistantToolRequestScope?
     var delegateAgents: (@MainActor ([HanlinAgentDelegationRequest]) async throws -> [HanlinAgentDelegationResult])?
+    var workflowOperation: (@MainActor (HanlinAgentWorkflowCommand, HanlinAgentProfile?, String?) async throws -> HanlinJSONValue)?
     var profileAllowedToolAliases: Set<String>?
     var profileDirectToolAliases: Set<String> = []
     var profileComposerConfigurations: [String: HanlinJSONValue] = [:]

@@ -4057,26 +4057,323 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             + "Cite their source IDs when using their content.\n" + String(decoding: data, as: UTF8.self))]
     }
 
+    private func handleWorkflow(_ command: HanlinAgentWorkflowCommand, exportedProfile: HanlinAgentProfile?,
+                                parent: HanlinAgentSession, capabilitySession: AssistantCapabilitySession,
+                                parentToolCallID: String?) async throws -> HanlinJSONValue {
+        let access = try requireDataAccess()
+        guard let original = agentSDKRequest, let selected = exportedProfile ?? capabilitySession.agentProfile,
+              let parentRunID = parent.currentRunID else { throw HanlinHostError.staleContext }
+        try agentSessionOwner.requireDataAccess(access, request: original, modelContext: context)
+        if let exportedProfile {
+            guard let id = command.workflowID, command.operation == .run,
+                  capabilitySession.permitsToolAlias(HanlinAgentWorkflowTools.toolName(profileID: exportedProfile.id, workflowID: id)),
+                  capabilitySession.availableAgentProfiles.contains(exportedProfile) else { throw HanlinHostError.denied }
+        }
+        guard let row = try context.fetch(FetchDescriptor<AllModels>()).first(where: { $0.identity == "agent" && $0.id == selected.id }),
+              !row.isDeleted, var current = try row.agentProfileSnapshot() else { throw HanlinHostError.staleContext }
+
+        switch command.operation {
+        case .list: return try HanlinAgentWorkflowTools.json(current.workflows)
+        case .show:
+            guard let definition = current.workflows.first(where: { $0.id == command.workflowID }) else { throw HanlinHostError.invalidArguments }
+            return try HanlinAgentWorkflowTools.json(definition)
+        case .save, .delete, .duplicate:
+            let definition: HanlinAgentWorkflowDefinition?
+            if command.operation == .save {
+                guard var requested = command.definition else { throw HanlinHostError.invalidArguments }
+                if let index = current.workflows.firstIndex(where: { $0.id == requested.id }) {
+                    let old = current.workflows[index]
+                    guard requested.revision == old.revision,
+                          command.expectedRevision.map({ $0 == old.revision }) ?? true,
+                          old.revision < Int.max else { throw HanlinAgentProfileError.revisionConflict }
+                    if requested != old { requested.revision = old.revision + 1 }
+                    current.workflows[index] = requested
+                } else {
+                    guard requested.revision == 1 else { throw HanlinAgentProfileError.revisionConflict }
+                    current.workflows.append(requested)
+                }
+                definition = requested
+            } else {
+                guard let index = current.workflows.firstIndex(where: { $0.id == command.workflowID }) else { throw HanlinHostError.invalidArguments }
+                let old = current.workflows[index]
+                guard command.expectedRevision.map({ $0 == old.revision }) ?? true else { throw HanlinAgentProfileError.revisionConflict }
+                if command.operation == .delete {
+                    current.workflows.remove(at: index); definition = nil
+                } else {
+                    let copy = old.duplicated(title: old.title + " — Copy")
+                    current.workflows.append(copy); definition = copy
+                }
+            }
+            let oldProfile = row.agentProfileJSON, oldHistory = row.agentProfileHistoryJSON
+            let oldName = row.name, oldCompany = row.company, oldDisplayName = row.displayName, oldIcon = row.icon
+            let oldSummary = row.briefDescription, oldInstructions = row.characterDesign, oldKnowledge = row.relatedKnowledge
+            do { try row.setAgentProfile(current); try context.save() }
+            catch {
+                row.agentProfileJSON = oldProfile; row.agentProfileHistoryJSON = oldHistory
+                row.name = oldName; row.company = oldCompany; row.displayName = oldDisplayName; row.icon = oldIcon
+                row.briefDescription = oldSummary; row.characterDesign = oldInstructions; row.relatedKnowledge = oldKnowledge
+                throw error
+            }
+            return .object(["profileRevision": .integer(Int64(try row.agentProfileSnapshot()?.revision ?? current.revision)),
+                "workflow": try definition.map(HanlinAgentWorkflowTools.json) ?? .null])
+        case .runs:
+            return try HanlinAgentWorkflowTools.json(agentSessionOwner.workflowRuns(parent: parent, request: original,
+                modelContext: context, access: access).filter { $0.profile.id == selected.id })
+        default: break
+        }
+
+        let runID: UUID
+        if command.operation == .run { runID = command.runID ?? UUID() }
+        else { guard let id = command.runID else { throw HanlinHostError.invalidArguments }; runID = id }
+        let coordinator = try agentSessionOwner.workflowCoordinator(id: runID, parent: parent, request: original,
+            modelContext: context, access: access, performer: { [weak self, weak parent, weak capabilitySession] invocation in
+                guard let self, let parent, let capabilitySession else { throw HanlinHostError.staleContext }
+                return try await self.performWorkflowStep(invocation, parent: parent, capabilitySession: capabilitySession,
+                    parentToolCallID: parentToolCallID)
+            })
+        if command.operation == .run {
+            try HanlinAgentAssistantToolExports.requireCurrent(selected, context: context)
+            guard let definition = selected.workflows.first(where: { $0.id == command.workflowID }) else {
+                throw HanlinAgentProfileError.invalid("The workflow is not in this request's saved profile revision. Use its current profile for the next run.")
+            }
+            let run = HanlinAgentWorkflowRun(id: runID, definition: definition, profile: selected,
+                parentSession: parent.identity, parentRunID: parentRunID, inputs: command.inputs ?? .object([:]))
+            return try HanlinAgentWorkflowTools.json(await coordinator.start(run))
+        }
+
+        let snapshot: HanlinAgentWorkflowRun
+        if let existing = coordinator.snapshot { snapshot = existing }
+        else { snapshot = try await coordinator.inspect(runID) }
+        guard snapshot.id == runID, snapshot.profile.id == selected.id else { throw HanlinHostError.denied }
+        switch command.operation {
+        case .status: return try HanlinAgentWorkflowTools.json(snapshot)
+        case .pause: try await coordinator.requestPause()
+        case .cancel: try await coordinator.cancel()
+        case .intervene: try await coordinator.intervene(variables: command.variables ?? [:])
+        case .retry:
+            guard let path = command.checkpointPath else { throw HanlinHostError.invalidArguments }
+            try await coordinator.retryFailed(path: path)
+        case .reconcile:
+            guard let path = command.checkpointPath else { throw HanlinHostError.invalidArguments }
+            try await coordinator.reconcile(path: path) { [weak self, weak parent] checkpoint in
+                guard let self, let parent else { throw HanlinHostError.staleContext }
+                return try await self.reconcileWorkflowStep(checkpoint, parent: parent, original: original, access: access)
+            }
+        case .resume:
+            try HanlinAgentAssistantToolExports.requireCurrent(snapshot.profile, context: context)
+            return try HanlinAgentWorkflowTools.json(await coordinator.resume(runID))
+        default: throw HanlinHostError.invalidArguments
+        }
+        guard let updated = coordinator.snapshot else { throw HanlinHostError.invalidRecord }
+        return try HanlinAgentWorkflowTools.json(updated)
+    }
+
+    private func performWorkflowStep(_ invocation: HanlinWorkflowStepInvocation, parent: HanlinAgentSession,
+                                     capabilitySession: AssistantCapabilitySession,
+                                     parentToolCallID: String?) async throws -> HanlinWorkflowStepOutcome {
+        let access: HanlinAppAgentSessionOwner.DataAccess
+        let original: HanlinAppAgentSessionOwner.Request
+        let parentRunID: UUID
+        do {
+            access = try requireDataAccess()
+            guard let request = agentSDKRequest, let actualRun = parent.currentRunID else { throw HanlinHostError.staleContext }
+            original = request; parentRunID = actualRun
+            try agentSessionOwner.requireDataAccess(access, request: original, modelContext: context)
+            try HanlinAgentAssistantToolExports.requireCurrent(invocation.profile, context: context)
+        } catch {
+            throw HanlinWorkflowStepFailure(message: error.localizedDescription,
+                receipt: .init(invocationID: invocation.invocationID, effectState: .notDispatched))
+        }
+        switch invocation.step.kind {
+        case .tool:
+            guard let reference = invocation.step.reference else { throw HanlinHostError.invalidArguments }
+            var logicalID: HanlinLogicalToolID?
+            let request = HanlinAgentDelegationRequest(id: invocation.invocationID, profile: invocation.profile,
+                task: "Workflow host operation", role: invocation.step.title, parentToolCallID: parentToolCallID)
+            let child: HanlinAgentSession
+            do {
+                child = try await makeDelegatedAgentSession(request, parent: parent,
+                    parentProfile: invocation.profile, parentCapabilities: capabilitySession,
+                    resolveHostOperation: { childCapabilities, prepared in
+                        let attachment = HanlinCapabilityAttachment(reference: reference, actionID: invocation.step.actionID)
+                        let aliases = childCapabilities.resolvedAliases(for: attachment, using: prepared)
+                        guard aliases.count == 1, let alias = aliases.first, childCapabilities.permitsToolAlias(alias),
+                              let route = prepared.authority.backendRoutes.first(where: { $0.route.alias == alias })?.route else {
+                            throw HanlinHostError.unknownTool
+                        }
+                        logicalID = route.logicalToolID
+                    })
+            } catch {
+                let repeated = error as? HanlinHostError == .duplicateInvocation || error as? HanlinHostError == .storeConflict
+                throw HanlinWorkflowStepFailure(message: error.localizedDescription,
+                    receipt: .init(invocationID: invocation.invocationID, effectState: repeated ? .uncertain : .notDispatched))
+            }
+            guard let logicalID else { throw HanlinHostError.unknownTool }
+            agentSessionOwner.onDelegationEvent?(.started(delegationID: invocation.invocationID,
+                parentRunID: parentRunID, profile: invocation.profile, role: invocation.step.title,
+                session: child.identity, parentToolCallID: parentToolCallID))
+            do {
+                let result = try await child.executeHostOperation(logicalToolID: logicalID,
+                    arguments: invocation.arguments, invocationID: invocation.invocationID, profile: invocation.profile,
+                    lineage: .init(parentSessionID: parent.identity.id, parentRunID: parentRunID,
+                        delegationID: invocation.invocationID, role: invocation.step.title,
+                        ancestorAgentIDs: capabilitySession.agentAncestorIDs),
+                    onStarted: { [weak owner = agentSessionOwner] event in
+                        owner?.onDelegationEvent?(.progress(delegationID: invocation.invocationID,
+                            parentRunID: parentRunID, event: event))
+                    })
+                agentSessionOwner.onDelegationEvent?(.finished(parentRunID: parentRunID,
+                    result: .init(delegationID: invocation.invocationID, profile: invocation.profile,
+                        role: invocation.step.title, parentToolCallID: parentToolCallID,
+                        session: result.session, runID: result.runID, outcome: .completed, text: result.output.modelText)))
+                let output = (try? HanlinJSONValue.decodeCanonicalJSON(Data(result.output.modelText.utf8), limits: .unbounded))
+                    ?? .string(result.output.modelText)
+                return .init(output: output, receipt: .init(invocationID: invocation.invocationID,
+                    sessionID: result.session.id, runID: result.runID,
+                    reference: result.receipt.reconciliationReference, effectState: result.receipt.effectState))
+            } catch {
+                let failure = error as? HanlinAgentHostOperationFailure
+                agentSessionOwner.onDelegationEvent?(.finished(parentRunID: parentRunID,
+                    result: .init(delegationID: invocation.invocationID, profile: invocation.profile,
+                        role: invocation.step.title, parentToolCallID: parentToolCallID,
+                        session: child.identity, runID: failure?.runID, outcome: Task.isCancelled ? .cancelled : .failed,
+                        error: error.localizedDescription)))
+                throw HanlinWorkflowStepFailure(message: error.localizedDescription,
+                    receipt: .init(invocationID: invocation.invocationID, sessionID: child.identity.id,
+                        runID: failure?.runID, reference: failure?.receipt?.reconciliationReference,
+                        effectState: failure?.effectState ?? .uncertain))
+            }
+        case .agent:
+            guard let reference = invocation.step.agent,
+                  let childProfile = capabilitySession.availableAgentProfiles.first(where: { $0.id == reference.agentID }),
+                  reference.revision.map({ $0 == childProfile.revision }) ?? true,
+                  case .string(let task)? = invocation.value else { throw HanlinHostError.invalidArguments }
+            let results = try await performAgentDelegations([.init(id: invocation.invocationID, profile: childProfile,
+                task: reference.instructions.isEmpty ? task : reference.instructions + "\n\n" + task,
+                role: reference.role, parentToolCallID: parentToolCallID)], parent: parent, capabilitySession: capabilitySession,
+                parentProfileOverride: invocation.profile, coordinationID: invocation.workflowRunID)
+            guard let result = results.first, results.count == 1 else { throw HanlinHostError.invalidRecord }
+            let recordStore = try agentSessionOwner.workflowStore(id: invocation.invocationID, parent: parent,
+                request: original, modelContext: context, access: access)
+            let record = try await recordStore.load(invocation.invocationID, namespace: access.namespace)
+            let effect = Self.workflowEffects(in: record, wasStarted: result.session != nil)
+            let receipt = HanlinWorkflowExecutionReceipt(invocationID: invocation.invocationID,
+                sessionID: result.session?.id, runID: result.runID, effectState: effect)
+            guard result.outcome == .completed else {
+                throw HanlinWorkflowStepFailure(message: result.error ?? "The workflow agent did not complete.", receipt: receipt)
+            }
+            return .init(output: HanlinAgentAssistantToolExports.receipt(result), receipt: receipt)
+        case .appleAPI:
+            guard let operationID = invocation.step.appleOperationID else { throw HanlinHostError.invalidArguments }
+            let receiptStore = try agentSessionOwner.workflowStore(id: invocation.invocationID, parent: parent,
+                request: original, modelContext: context, access: access)
+            guard try await receiptStore.load(invocation.invocationID, namespace: access.namespace) == nil else {
+                throw HanlinWorkflowStepFailure(message: HanlinHostError.duplicateInvocation.localizedDescription,
+                    receipt: .init(invocationID: invocation.invocationID, effectState: .uncertain))
+            }
+            let result = try await HanlinAgentProfileContext.$current.withValue(invocation.profile) {
+                let callContext = HanlinHostCallContext.forAgent(isFreeCode: true)
+                let envelope = HanlinJSONValue.object(["operationID": .string(operationID),
+                    "parameters": invocation.arguments, "schemaRevision": .integer(1)])
+                return try await HanlinHostServicesBroker.shared.invokeApple(operation: "apple.invoke",
+                    payloadJSON: String(decoding: try envelope.canonicalJSONData(limits: .unbounded), as: UTF8.self),
+                    context: callContext)
+            }
+            let outcome = try HanlinWorkflowAppleReceiptAdapter.outcome(operationID: operationID,
+                resultJSON: result, invocationID: invocation.invocationID)
+            let receipt = HanlinWorkflowHostReceipt(invocationID: invocation.invocationID, operationID: operationID,
+                session: parent.identity, runID: parentRunID, output: outcome.output, effectState: outcome.receipt.effectState)
+            // Keep the actual acknowledgment even if live delivery was revoked while the native call ran.
+            try await receiptStore.save(.init(namespace: access.namespace, conversationID: invocation.invocationID,
+                revision: 0, model: invocation.profile.model, entries: [.init(runID: parentRunID, step: 0, sequence: 0,
+                    payload: .workflowHostReceipt(receipt))]), replacing: nil)
+            return outcome
+        default: throw HanlinHostError.invalidArguments
+        }
+    }
+
+    private static func workflowEffects(in record: HanlinConversationRecord?, wasStarted: Bool) -> HanlinHostEffectState {
+        guard let record else { return wasStarted ? .uncertain : .notDispatched }
+        var pending = Set<String>(), committed = false
+        for entry in record.entries {
+            switch entry.payload {
+            case .toolCall(let callID, _, _): pending.insert(entry.runID.uuidString + callID)
+            case .toolResult(let callID, let result):
+                if result.effectState != .uncertain { pending.remove(entry.runID.uuidString + callID) }
+                if result.effectState == .confirmedCommitted { committed = true }
+            default: break
+            }
+        }
+        return pending.isEmpty ? (committed ? .confirmedCommitted : .confirmedNoEffect) : .uncertain
+    }
+
+    private func reconcileWorkflowStep(_ checkpoint: HanlinWorkflowStepCheckpoint, parent: HanlinAgentSession,
+                                       original: HanlinAppAgentSessionOwner.Request,
+                                       access: HanlinAppAgentSessionOwner.DataAccess) async throws -> HanlinWorkflowStepOutcome {
+        _ = try requireDataAccess(expected: access)
+        let store = try agentSessionOwner.workflowStore(id: checkpoint.invocationID, parent: parent,
+            request: original, modelContext: context, access: access)
+        guard let record = try await store.load(checkpoint.invocationID, namespace: access.namespace) else {
+            throw HanlinHostError.unresolvedWrite
+        }
+        for entry in record.entries.reversed() {
+            if case .workflowHostReceipt(let native) = entry.payload, native.invocationID == checkpoint.invocationID {
+                return .init(output: native.output, receipt: .init(invocationID: checkpoint.invocationID,
+                    sessionID: native.session.id, runID: native.runID, effectState: native.effectState))
+            }
+        }
+        let providerID = "workflow:" + checkpoint.invocationID.uuidString.lowercased()
+        for entry in record.entries.reversed() {
+            if case .toolResult(let callID, let result) = entry.payload, callID == providerID {
+                guard result.effectState == .confirmedCommitted || result.effectState == .confirmedNoEffect else {
+                    throw HanlinHostError.unresolvedWrite
+                }
+                guard case .completed = result.result.outcome else { throw HanlinHostError.unresolvedWrite }
+                let results = AssistantCapabilitySession(id: checkpoint.invocationID,
+                    chatID: checkpoint.invocationID.uuidString, isTemporaryChat: original.temporary).resultStore
+                guard let reference = result.reconciliationReference, let retained = results.fullPayload(for: reference) else {
+                    throw HanlinAgentProfileError.invalid("The native effect is acknowledged, but its original output was not retained. Recover the actual result before resuming dependent steps.")
+                }
+                let output = (try? HanlinJSONValue.decodeCanonicalJSON(Data(retained.utf8), limits: .unbounded)) ?? .string(retained)
+                return .init(output: output, receipt: .init(invocationID: checkpoint.invocationID, runID: entry.runID,
+                    reference: reference, effectState: result.effectState))
+            }
+        }
+        guard let last = record.entries.last, case .finished = last.payload else { throw HanlinHostError.unresolvedWrite }
+        let effect = Self.workflowEffects(in: record, wasStarted: true)
+        guard effect != .uncertain else { throw HanlinHostError.unresolvedWrite }
+        let text = record.entries.compactMap { entry -> String? in
+            if case .text(let text) = entry.payload { return text }; return nil
+        }.joined()
+        return .init(output: .object(["text": .string(text), "reconciled": .bool(true)]),
+            receipt: .init(invocationID: checkpoint.invocationID, runID: last.runID, effectState: effect))
+    }
+
     private func performAgentDelegations(_ requests: [HanlinAgentDelegationRequest],
                                          parent: HanlinAgentSession,
-                                         capabilitySession: AssistantCapabilitySession) async throws -> [HanlinAgentDelegationResult] {
+                                         capabilitySession: AssistantCapabilitySession,
+                                         parentProfileOverride: HanlinAgentProfile? = nil, coordinationID: UUID? = nil) async throws -> [HanlinAgentDelegationResult] {
         let access = try requireDataAccess()
         guard let original = agentSDKRequest, let dataModel else { throw HanlinHostError.staleContext }
-        let parentProfile = capabilitySession.agentProfile ?? HanlinAgentProfile(id: capabilitySession.id,
+        let parentProfile = parentProfileOverride ?? capabilitySession.agentProfile ?? HanlinAgentProfile(id: capabilitySession.id,
             name: "Assistant", model: dataModel)
         let authorizedToolAgents = Set(capabilitySession.availableAgentProfiles.filter { profile in
             profile.toolExports.contains { action in
-                action.exposure != .disabled && capabilitySession.permitsToolAlias(
-                    HanlinAgentAssistantToolExports.toolName(profileID: profile.id, actionID: action.id))
+                let alias = HanlinAgentAssistantToolExports.toolName(profileID: profile.id, actionID: action.id)
+                let permitted = parentProfileOverride == nil ? capabilitySession.permitsToolAlias(alias) :
+                    parentProfile.exposure(for: .init(kind: .tool, sourceID: HanlinAgentAssistantToolExports.providerID, capabilityID: alias)) != .disabled
+                return action.exposure != .disabled && permitted
             }
         }.map(\.id))
         let coordinator = try agentSessionOwner.delegationCoordinator(parent: parent, profile: parentProfile,
-            authorizedToolAgentIDs: authorizedToolAgents, request: original, modelContext: context, access: access,
+            authorizedToolAgentIDs: authorizedToolAgents, coordinationID: coordinationID, request: original, modelContext: context, access: access,
             factory: { [weak self, weak parent, weak capabilitySession] request in
                 guard let self, let parent, let capabilitySession else { throw HanlinHostError.staleContext }
                 return try await self.makeDelegatedAgentSession(request, parent: parent,
                     parentProfile: parentProfile, parentCapabilities: capabilitySession)
             })
+        var ancestors = capabilitySession.agentAncestorIDs
+        if let caller = capabilitySession.agentProfile?.id, caller != parentProfile.id, !ancestors.contains(caller) { ancestors.append(caller) }
         let bound = try requests.map { request in
             let configuration = parentProfile.children.first { $0.agentID == request.profile.id }
             let instructions = configuration?.instructions ?? ""
@@ -4084,14 +4381,15 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                 task: instructions.isEmpty ? request.task : instructions + "\n\n" + request.task,
                 role: request.role.isEmpty ? (configuration?.role ?? "") : request.role,
                 context: try self.profileKnowledgeMessages(request.profile) + request.context, dependencies: request.dependencies,
-                ancestorAgentIDs: capabilitySession.agentAncestorIDs, parentToolCallID: request.parentToolCallID)
+                ancestorAgentIDs: ancestors, parentToolCallID: request.parentToolCallID)
         }
         return try await coordinator.runTeam(bound)
     }
 
     private func makeDelegatedAgentSession(_ delegation: HanlinAgentDelegationRequest,
                                            parent: HanlinAgentSession, parentProfile: HanlinAgentProfile,
-                                           parentCapabilities: AssistantCapabilitySession) async throws -> HanlinAgentSession {
+                                           parentCapabilities: AssistantCapabilitySession,
+                                           resolveHostOperation: ((AssistantCapabilitySession, AssistantToolBridge.PreparedTools) throws -> Void)? = nil) async throws -> HanlinAgentSession {
         let access = try requireDataAccess()
         guard let original = agentSDKRequest else { throw HanlinHostError.staleContext }
         let profile = delegation.profile
@@ -4120,6 +4418,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             throw HanlinComposerCapabilityError.toolsUnsupported
         }
 
+        if resolveHostOperation != nil && !supportsTools { throw HanlinComposerCapabilityError.toolsUnsupported }
         let configuration: HanlinChatModelConfiguration
         let engine: HanlinAISDKAgentEngine
         if native {
@@ -4172,6 +4471,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                         context: context, continuation: nil)
                 }, agentProfiles: capabilities.availableAgentProfiles)
             try await capabilities.prepareExplicitSelections(using: prepared)
+            try resolveHostOperation?(capabilities, prepared)
             adapter = HanlinAISDKToolAdapter(session: capabilities, preparedTools: prepared, modelContext: context,
                 currentLanguage: Locale.current.identifier,
                 progressSummaryRequired: model.agentCapabilities.supportsProgressSummaryField,
@@ -4199,6 +4499,11 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         capabilities.delegateAgents = { [manager, weak child, weak capabilities] requests in
             guard let child, let capabilities else { throw HanlinHostError.staleContext }
             return try await manager.performAgentDelegations(requests, parent: child, capabilitySession: capabilities)
+        }
+        capabilities.workflowOperation = { [manager, weak child, weak capabilities] command, exportedProfile, toolCallID in
+            guard let child, let capabilities else { throw HanlinHostError.staleContext }
+            return try await manager.handleWorkflow(command, exportedProfile: exportedProfile, parent: child,
+                capabilitySession: capabilities, parentToolCallID: toolCallID)
         }
         return child
     }
@@ -4301,6 +4606,12 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             guard let self, let session else { throw HanlinHostError.staleContext }
             let parent = try self.agentSessionOwner.delegationParent(uiRunID: runID)
             return try await self.performAgentDelegations(requests, parent: parent, capabilitySession: session)
+        }
+        session.workflowOperation = { [weak self, weak session] command, exportedProfile, toolCallID in
+            guard let self, let session else { throw HanlinHostError.staleContext }
+            let parent = try self.agentSessionOwner.delegationParent(uiRunID: runID)
+            return try await self.handleWorkflow(command, exportedProfile: exportedProfile, parent: parent,
+                capabilitySession: session, parentToolCallID: toolCallID)
         }
         let sessionConfiguration = agentSessionOwner.configurationForPresentation(chatConfig)
         let turnTransport: HanlinAISDKTurnTransport?

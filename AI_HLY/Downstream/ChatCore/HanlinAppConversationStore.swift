@@ -72,8 +72,8 @@ final class HanlinAppConversationStore: HanlinConversationStore {
         guard id == conversationID, namespace == self.namespace else { throw HanlinHostError.staleContext }
         let row = try requireOriginalConversation()
         let record: HanlinConversationRecord?
-        if temporary { record = transientRecord }
-        else if isChild { record = try childRecords(in: row)[id] }
+        if isChild { record = try childRecords(in: row)[id] }
+        else if temporary { record = transientRecord }
         else if let bytes = row.agentSDKRecordData {
             guard bytes.count <= 4 * 1_048_576 else { throw HanlinHostError.storageLimitExceeded }
             record = try JSONDecoder().decode(HanlinConversationRecord.self, from: bytes)
@@ -95,7 +95,13 @@ final class HanlinAppConversationStore: HanlinConversationStore {
         let row = try requireOriginalConversation()
         let bytes = try JSONEncoder().encode(record)
         guard bytes.count <= 4 * 1_048_576 else { throw HanlinHostError.storageLimitExceeded }
-        if temporary { transientRecord = record; return }
+        if temporary {
+            if isChild {
+                var children = try childRecords(in: row); children[conversationID] = record
+                row.agentTransientChildSDKRecordsData = try JSONEncoder().encode(children)
+            } else { transientRecord = record }
+            return
+        }
         if isChild {
             var children = try childRecords(in: row)
             children[conversationID] = record
@@ -114,7 +120,13 @@ final class HanlinAppConversationStore: HanlinConversationStore {
     func delete(_ id: UUID, namespace: HanlinConversationNamespace, replacing revision: UInt64) async throws {
         guard try readOriginalRecord(id, namespace: namespace)?.revision == revision else { throw HanlinHostError.storeConflict }
         let row = try requireOriginalConversation()
-        if temporary { transientRecord = nil; return }
+        if temporary {
+            if isChild {
+                var children = try childRecords(in: row); children.removeValue(forKey: conversationID)
+                row.agentTransientChildSDKRecordsData = try JSONEncoder().encode(children)
+            } else { transientRecord = nil }
+            return
+        }
         if isChild {
             var children = try childRecords(in: row)
             children.removeValue(forKey: conversationID)
@@ -129,8 +141,12 @@ final class HanlinAppConversationStore: HanlinConversationStore {
             catch { row.agentSDKRecordData = original; throw error }
         }
     }
+    func childRecordSnapshots() throws -> [HanlinConversationRecord] {
+        Array(try childRecords(in: requireOriginalConversation()).values)
+    }
+
     private func childRecords(in row: ChatRecords) throws -> [UUID: HanlinConversationRecord] {
-        guard let bytes = row.agentChildSDKRecordsData else { return [:] }
+        guard let bytes = temporary ? row.agentTransientChildSDKRecordsData : row.agentChildSDKRecordsData else { return [:] }
         let records = try JSONDecoder().decode([UUID: HanlinConversationRecord].self, from: bytes)
         for (id, record) in records {
             try record.validate()
@@ -160,6 +176,7 @@ final class HanlinAppConversationStore: HanlinConversationStore {
             row.messages = [replacement]
             row.infoDescription = replacementText
             transientRecord = cleared
+            row.agentTransientChildSDKRecordsData = nil
             row.agentChildSDKRecordsData = nil
             row.agentChildStorageGeneration = UUID()
             return replacement
@@ -179,6 +196,7 @@ final class HanlinAppConversationStore: HanlinConversationStore {
             row.agentChildSDKRecordsData = nil
             row.agentChildStorageGeneration = UUID()
             try context.save()
+            row.agentTransientChildSDKRecordsData = nil
             if temporary { transientRecord = cleared }
             return replacement
         } catch {
