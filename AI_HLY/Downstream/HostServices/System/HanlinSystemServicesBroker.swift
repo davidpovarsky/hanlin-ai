@@ -186,17 +186,10 @@ public actor HanlinSystemServicesBroker {
     
     public func recognizeTextInDocument(pdfURL: URL, context: HanlinHostCallContext) async throws -> String {
         try requireCapability("document-utilities", in: context)
-        guard let document = PDFDocument(url: pdfURL) else {
-            throw HanlinHostServiceError.invalidRequest("Invalid PDF document")
-        }
-        
-        var fullText = ""
-        for i in 0..<document.pageCount {
-            if let page = document.page(at: i) {
-                fullText += page.string ?? ""
-            }
-        }
-        return fullText
+        var request = HanlinPDFOperationRequest(operation: .extractText)
+        request.ocrMode = .never
+        let result = try await HanlinApplePDFService().execute(request, inputs: [.fileURL(pdfURL)])
+        return result.text ?? ""
     }
     
     // MARK: - 12. Routing to Real Device Services
@@ -255,7 +248,7 @@ extension HanlinSystemServicesBroker {
                 var entry = descriptor
                 let bound = entry.operationID.hasPrefix("calendar.") ||
                     entry.operationID.hasPrefix("contacts.") || entry.operationID.hasPrefix("maps.") ||
-                    entry.operationID.hasPrefix("vision.") || entry.operationID.hasPrefix("alarms.") || entry.operationID.hasPrefix("location.") || entry.operationID.hasPrefix("weather.") || entry.operationID.hasPrefix("notifications.") || entry.operationID == "system.information"
+                    entry.operationID.hasPrefix("pdf.") || entry.operationID.hasPrefix("vision.") || entry.operationID.hasPrefix("alarms.") || entry.operationID.hasPrefix("location.") || entry.operationID.hasPrefix("weather.") || entry.operationID.hasPrefix("notifications.") || entry.operationID == "system.information"
                 if bound {
                     let allowed = context.allowsAppleAPI && (entry.operationID == "system.information"
                         || context.effectiveCapabilities.contains(entry.family)
@@ -273,6 +266,7 @@ extension HanlinSystemServicesBroker {
                     if entry.family == "weather" { entry.toolIDs = ["apple_weather"] }
                     if entry.family == "alarms" { entry.toolIDs = ["apple_alarms"] }
                     if entry.family == "vision" { entry.toolIDs = ["apple_vision"] }
+                    if entry.family == "pdf" { entry.toolIDs = ["apple_pdf"] }
                     if entry.operationID == "system.information" { entry.toolIDs = ["apple_system_information"] }
                     entry.exposure["builtinTool"] = allowed && !entry.toolIDs.isEmpty ? "exposed" : "notExposed"
                 }
@@ -367,6 +361,17 @@ extension HanlinSystemServicesBroker {
             }
             let service = await MainActor.run { HanlinAppleLocationService() }
             let result = try await service.execute(HanlinLocationOperationRequest.decode(json))
+            return try Self.appleJSON(result)
+        }
+        if operationID.hasPrefix("pdf.") {
+            try requireCapability("pdf", in: context)
+            let action = String(operationID.dropFirst("pdf.".count))
+            if let supplied = parameters["operation"], supplied != .string(action) {
+                throw HanlinHostServiceError.invalidRequest("PDF operationID and operation parameter disagree.")
+            }
+            parameters["operation"] = .string(action)
+            let json = String(decoding: try HanlinJSONValue.object(parameters).canonicalJSONData(limits: .unbounded), as: UTF8.self)
+            let result = try await HanlinApplePDFService().execute(HanlinPDFOperationRequest.decode(json))
             return try Self.appleJSON(result)
         }
         if operationID.hasPrefix("vision.") {

@@ -1,4 +1,5 @@
 import Foundation
+import CryptoKit
 import UIKit
 import HanlinPlatformContracts
 import HanlinScriptDeviceServices
@@ -7,7 +8,7 @@ import HanlinScriptDeviceServices
 /// implementation and API schemas remain in HanlinScriptDeviceServices.
 @MainActor
 struct AppleNativeTool: NativeTool {
-    enum Kind: CaseIterable { case system, notifications, contacts, maps, location, weather, alarms, vision, catalog }
+    enum Kind: CaseIterable { case system, notifications, contacts, maps, location, weather, alarms, vision, pdf, catalog }
     let kind: Kind
 
     var name: String {
@@ -20,6 +21,7 @@ struct AppleNativeTool: NativeTool {
         case .weather: "apple_weather"
         case .alarms: "apple_alarms"
         case .vision: "apple_vision"
+        case .pdf: "apple_pdf"
         case .catalog: "apple_capabilities"
         }
     }
@@ -33,6 +35,7 @@ struct AppleNativeTool: NativeTool {
         case .weather: "Apple Weather"
         case .alarms: "Alarms and timers"
         case .vision: "Image analysis"
+        case .pdf: "PDF documents"
         case .catalog: "Apple API catalog"
         }
         return RuntimeL10n.string(key)
@@ -47,6 +50,7 @@ struct AppleNativeTool: NativeTool {
         case .weather: "cloud.sun"
         case .alarms: "alarm"
         case .vision: "viewfinder"
+        case .pdf: "doc.richtext"
         case .catalog: "apple.terminal"
         }
     }
@@ -60,6 +64,7 @@ struct AppleNativeTool: NativeTool {
         case .weather: "weather"
         case .alarms: "alarms"
         case .vision: "vision"
+        case .pdf: "pdf"
         case .catalog: nil
         }
     }
@@ -94,6 +99,8 @@ struct AppleNativeTool: NativeTool {
             "Read native WeatherKit current, hourly, daily and minute forecasts, alerts, availability, units, attribution and source metadata. Unavailable regional data remains absent with availability status. Retain the returned Apple Weather attribution and legal links."
         case .alarms:
             "Schedule native AlarmKit alarms and countdown timers; inspect authorization and actual saved IDs/states; pause, resume, snooze, stop or cancel. Fixed dates preserve their instant; relative clock schedules use the device time zone. Provide a stable UUID for each new alarm. An OS acknowledgment means acceptance, not proof of delivery. Only this application’s alarms are accessible; never replace an existing UUID implicitly."
+        case .pdf:
+            "Read, search, OCR, render, create, combine, split, reorder, rotate, bookmark, annotate, create/fill forms and export actual PDFs through native PDFKit and shared Vision. Supply ordered scoped inputAttachments or parameters.inputsBase64. Page numbers/ranges are one-based; PDF coordinates use points and bottom-left origin. Every edit returns a new document; source files remain unchanged. Native encryption and permissions are enforced; explicitly choose output encryption when needed. Passwords are write-only inputs and are masked in diagnostics. Actual output files can be previewed or shared through the original native UI; complete response bytes remain in the original result store."
         case .vision:
             "Analyze actual images with Apple Vision: OCR and text candidates, barcode payloads, rectangles, image classes, faces and landmarks, people, body/hand poses, saliency, foreground/background masks, segmentation and image similarity. Use a scoped imageAttachment handle from this chat or parameters.imageBase64; comparison accepts its own scoped handle or bytes. Coordinates are normalized in the oriented image with a top-left origin. Returned confidence and availability come from the installed Vision revision. Output images and full results are retained through the original result store."
         case .contacts:
@@ -143,6 +150,10 @@ struct AppleNativeTool: NativeTool {
                 envelopeProperties["comparisonImageAttachment"] = NativeToolSchema.string(
                     description: "A second authorized image attachment for vision.compare_images. Alternative to parameters.comparisonImageBase64.")
             }
+            if kind == .pdf {
+                envelopeProperties["inputAttachments"] = NativeToolSchema.stringArray(
+                    description: "Ordered existing attachment handles from this chat. Exactly one PDF except merge or create_from_images. Alternative to parameters.inputsBase64.")
+            }
             var completeSchema = NativeToolSchema.object(properties: envelopeProperties, required: ["operationID"])
             if !definitions.isEmpty { completeSchema["$defs"] = definitions }
             parameters = completeSchema
@@ -151,6 +162,7 @@ struct AppleNativeTool: NativeTool {
     }
 
     func execute(argumentsJSON: String, context: NativeToolExecutionContext) async -> NativeToolResult {
+        var nativeResponse: String?
         do {
             let response: String
             if kind == .catalog {
@@ -159,10 +171,11 @@ struct AppleNativeTool: NativeTool {
                 _ = try NativeToolJSON.validatedDictionary(from: argumentsJSON, allowedKeys: [])
                 response = try await AgentHostServicesAdapter.invokeApple(operationID: "system.information")
             } else {
+                var allowedKeys: Set<String> = ["operationID", "parameters"]
+                if kind == .vision { allowedKeys.formUnion(["imageAttachment", "comparisonImageAttachment"]) }
+                if kind == .pdf { allowedKeys.insert("inputAttachments") }
                 guard case let .object(arguments) = try HanlinJSONValue.decodeCanonicalJSON(Data(argumentsJSON.utf8), limits: .unbounded),
-                      Set(arguments.keys).isSubset(of: kind == .vision
-                        ? ["operationID", "parameters", "imageAttachment", "comparisonImageAttachment"]
-                        : ["operationID", "parameters"]),
+                      Set(arguments.keys).isSubset(of: allowedKeys),
                       case let .string(operationID)? = arguments["operationID"],
                       descriptors.contains(where: { $0.operationID == operationID }),
                       case var .object(parameters) = arguments["parameters"] ?? .object([:]) else {
@@ -194,11 +207,46 @@ struct AppleNativeTool: NativeTool {
                         }
                     }
                 }
+                if kind == .pdf {
+                    var handles: [String] = []
+                    if let input = arguments["inputAttachments"] {
+                        guard case let .array(values) = input, !values.isEmpty else {
+                            throw HanlinHostServiceError.invalidRequest("Choose one or more existing PDF/image attachments.")
+                        }
+                        handles = try values.map { value in
+                            guard case let .string(handle) = value, !handle.isEmpty else {
+                                throw HanlinHostServiceError.invalidRequest("Attachment handles must be nonempty strings.")
+                            }
+                            return handle
+                        }
+                    }
+                    var validation = parameters
+                    let operation = String(operationID.dropFirst("pdf.".count))
+                    if let supplied = validation["operation"], supplied != .string(operation) {
+                        throw HanlinHostServiceError.invalidRequest("PDF operationID and operation parameter disagree.")
+                    }
+                    validation["operation"] = .string(operation)
+                    _ = try HanlinPDFOperationRequest.decode(
+                        String(decoding: try HanlinJSONValue.object(validation).canonicalJSONData(limits: .unbounded), as: UTF8.self),
+                        externalInputCount: handles.count)
+                    if !handles.isEmpty {
+                        var inputs: [HanlinJSONValue] = []
+                        for handle in handles {
+                            try Task.checkCancellation()
+                            let data = try await context.resolveAttachment(handle: handle)
+                            inputs.append(.string(data.base64EncodedString()))
+                        }
+                        parameters["inputsBase64"] = .array(inputs)
+                    }
+                }
                 response = try await AgentHostServicesAdapter.invokeApple(
                     operationID: operationID,
                     parametersJSON: String(decoding: try HanlinJSONValue.object(parameters).canonicalJSONData(limits: .unbounded), as: UTF8.self))
             }
-            let blocks = try resultBlocks(json: response, context: context)
+            // Keep the actual native acknowledgment even if presentation or file
+            // retention subsequently fails. Never turn that ambiguity into a replay.
+            nativeResponse = response
+            let blocks = try await resultBlocks(json: response, context: context)
             return NativeToolResult(
                 modelText: response, userText: blocks.first?.body ?? title, uiBlocks: blocks,
                 outcome: .succeeded,
@@ -211,6 +259,29 @@ struct AppleNativeTool: NativeTool {
         } catch {
             var result = RuntimeToolSupport.failure(error, title: title)
             result.diagnostics.backendRoute = "host-services/system-broker"
+            if let nativeResponse {
+                let actual = (try? HanlinJSONValue.decodeCanonicalJSON(
+                    Data(nativeResponse.utf8), limits: .unbounded)) ?? .string(nativeResponse)
+                let envelope = HanlinJSONValue.object([
+                    "nativeOperationResult": actual,
+                    "presentationFailure": .string(AgentDiagnosticsRedactor.sanitize(error.localizedDescription)),
+                    "automaticRetryAllowed": .bool(false)
+                ])
+                result.modelText = (try? envelope.canonicalJSONData(limits: .unbounded))
+                    .map { String(decoding: $0, as: UTF8.self) } ?? nativeResponse
+                result.userText = RuntimeL10n.string("The native operation finished, but its result could not be displayed or saved. Its original response is included. Do not repeat the operation automatically.")
+                result.uiBlocks = [.init(type: .error, title: title, body: result.userText,
+                    actions: [.init(type: .copyText, title: RuntimeL10n.string("Copy response"),
+                        systemImage: "doc.on.doc", text: nativeResponse)], allowsExpansion: true)]
+                result.fullResultPayload = nativeResponse
+                result.fullResultMIMEType = "application/json"
+                result.isStoreEligible = true
+                result.diagnostics.failureCategory = "native-result-presentation"
+                result.diagnostics.availabilityDecision = "native-response-received"
+                result.diagnostics.modelResultByteCount = result.modelText.utf8.count
+                result.diagnostics.userResultByteCount = result.userText?.utf8.count ?? 0
+                result.diagnostics.uiBlockTypes = result.uiBlocks.map { $0.type.rawValue }
+            }
             return result
         }
     }
@@ -285,6 +356,19 @@ struct AppleNativeTool: NativeTool {
                 .init(key: "maximumImageDimension", title: RuntimeL10n.string("Maximum image dimension"), kind: .number, minimum: 1),
                 .init(key: "minimumConfidence", title: RuntimeL10n.string("Minimum confidence"), kind: .number, minimum: 0, maximum: 1)
             ])])
+        case .pdf:
+            .init(panels: [.init(id: "pdf-options", title: RuntimeL10n.string("PDF settings"), fields: [
+                .init(key: "pageSelection", title: RuntimeL10n.string("Page numbers"), kind: .text),
+                .init(key: "ocrMode", title: RuntimeL10n.string("PDF text recognition"), kind: .choice,
+                    defaultValue: .string("model"), options: [
+                        .init(id: "model", title: RuntimeL10n.string("From your message")),
+                        .init(id: "never", title: RuntimeL10n.string("Embedded text only")),
+                        .init(id: "ifNeeded", title: RuntimeL10n.string("Recognize scanned pages")),
+                        .init(id: "always", title: RuntimeL10n.string("Recognize every page"))
+                    ]),
+                .init(key: "dpi", title: RuntimeL10n.string("Resolution in DPI"), kind: .number, minimum: 0.001),
+                .init(key: "maximumPixelDimension", title: RuntimeL10n.string("Maximum image dimension"), kind: .number, minimum: 1)
+            ])])
         case .system, .catalog: nil
         }
     }
@@ -327,6 +411,32 @@ struct AppleNativeTool: NativeTool {
                 parameters["coordinate"] = .object(["latitude": coordinate["latitude"]!, "longitude": coordinate["longitude"]!])
             }
             if let units = configuration["units"] { parameters["units"] = units }
+        }
+        if kind == .pdf {
+            if ["pdf.info", "pdf.extract_text", "pdf.search", "pdf.render_pages",
+                "pdf.split", "pdf.reorder_pages", "pdf.rotate_pages", "pdf.annotations",
+                "pdf.form_fields", "pdf.highlight_text"].contains(operationID),
+               case let .string(raw)? = configuration["pageSelection"], !raw.isEmpty {
+                let tokens = raw.split(separator: ",", omittingEmptySubsequences: false)
+                let pages = try tokens.map { token -> HanlinJSONValue in
+                    guard let page = Int64(token.trimmingCharacters(in: .whitespacesAndNewlines)), page >= 1 else {
+                        throw HanlinHostServiceError.invalidRequest("Use positive page numbers separated by commas.")
+                    }
+                    return .integer(page)
+                }
+                parameters["pageNumbers"] = .array(pages)
+                parameters["pageRange"] = nil
+                parameters["pageGroups"] = nil
+            }
+            if operationID == "pdf.extract_text",
+               case let .string(mode)? = configuration["ocrMode"], mode != "model" {
+                parameters["ocrMode"] = .string(mode)
+            }
+            if ["pdf.extract_text", "pdf.render_pages"].contains(operationID) {
+                for key in ["dpi", "maximumPixelDimension"] {
+                    if let value = configuration[key] { parameters[key] = value }
+                }
+            }
         }
         if kind == .vision {
             let action = String(operationID.dropFirst("vision.".count))
@@ -422,7 +532,7 @@ struct AppleNativeTool: NativeTool {
         }
     }
 
-    private func resultBlocks(json: String, context: NativeToolExecutionContext) throws -> [NativeUIBlock] {
+    private func resultBlocks(json: String, context: NativeToolExecutionContext) async throws -> [NativeUIBlock] {
         let value = try JSONSerialization.jsonObject(with: Data(json.utf8), options: [.fragmentsAllowed])
         let copy = NativeUIAction(type: .copyText, title: RuntimeL10n.string("Copy response"),
                                   systemImage: "doc.on.doc", text: json)
@@ -553,6 +663,72 @@ struct AppleNativeTool: NativeTool {
                           systemImage: image, imageURL: attribution["squareMarkURL"] as? String,
                           actions: actions, children: children, allowsExpansion: true)]
         }
+        if kind == .pdf, let object = value as? [String: Any] {
+            var children: [NativeUIBlock] = []
+            for (index, document) in (object["inputDocuments"] as? [[String: Any]] ?? []).enumerated() {
+                children.append(.init(type: .keyValueList,
+                    title: "\(RuntimeL10n.string("Document")) \(index + 1)",
+                    keyValues: scalarValues(document), allowsExpansion: true))
+            }
+            for page in object["pages"] as? [[String: Any]] ?? [] {
+                let preview = page["image"] as? [String: Any]
+                let retained: NativeUIFileReference?
+                if let preview {
+                    retained = try await retainArtifact(preview,
+                        fallbackFileName: "page-\(page["pageNumber"] ?? "image").png")
+                } else { retained = nil }
+                children.append(.init(type: .card,
+                    title: "\(RuntimeL10n.string("Page")) \(page["pageNumber"] ?? "")",
+                    subtitle: page["textSource"] as? String, body: page["text"] as? String,
+                    embeddedImageBase64: preview?["dataBase64"] as? String,
+                    embeddedImageMIMEType: preview?["mimeType"] as? String,
+                    keyValues: scalarValues(page.filter { !["text", "image"].contains($0.key) }),
+                    compactLineLimit: 5, preferredExpandedPresentation: .fullScreen,
+                    allowsExpansion: true, file: retained))
+            }
+            for artifact in object["artifacts"] as? [[String: Any]] ?? [] {
+                let isImage = (artifact["mimeType"] as? String)?.hasPrefix("image/") == true
+                let retained = try await retainArtifact(artifact, fallbackFileName: "document.pdf")
+                children.append(.init(type: .card, title: artifact["fileName"] as? String,
+                    embeddedImageBase64: isImage ? artifact["dataBase64"] as? String : nil,
+                    embeddedImageMIMEType: isImage ? artifact["mimeType"] as? String : nil,
+                    keyValues: scalarValues(artifact.filter { $0.key != "dataBase64" }),
+                    allowsExpansion: true, file: retained))
+            }
+            var items: [NativeUIListItem] = (object["matches"] as? [[String: Any]] ?? []).map { match in
+                .init(title: match["text"] as? String ?? "",
+                    body: (match["locations"] as? [[String: Any]] ?? []).map {
+                        scalarValues($0).map { $0.key + ": " + $0.value }.joined(separator: "\n")
+                    }.joined(separator: "\n\n"))
+            }
+            for key in ["annotations", "formFields"] {
+                let records = object[key] as? [[String: Any]] ?? []
+                if !records.isEmpty {
+                    children.append(.init(type: .card, title: fieldTitle(key),
+                        items: records.map { record in
+                            .init(title: record["fieldName"] as? String ?? record["type"] as? String ?? "",
+                                subtitle: record["contents"] as? String,
+                                body: scalarValues(record).map { $0.key + ": " + $0.value }.joined(separator: "\n"))
+                        }, compactItemLimit: 4, allowsExpansion: true))
+                }
+            }
+            var pending = Array((object["bookmarks"] as? [[String: Any]] ?? []).reversed())
+            while let bookmark = pending.popLast() {
+                items.append(.init(title: bookmark["title"] as? String ?? "",
+                    body: scalarValues(bookmark).map { $0.key + ": " + $0.value }.joined(separator: "\n")))
+                pending.append(contentsOf: (bookmark["children"] as? [[String: Any]] ?? []).reversed())
+            }
+            var actions = [copy]
+            if let text = object["text"] as? String, !text.isEmpty {
+                actions.insert(.init(type: .copyText, title: RuntimeL10n.string("Copy document text"),
+                    systemImage: "doc.on.doc", text: text), at: 0)
+            }
+            return [.init(type: .card, title: title,
+                footnote: (object["warnings"] as? [String])?.joined(separator: "\n"), systemImage: image,
+                items: items, keyValues: scalarValues(object.filter { $0.key != "text" }),
+                actions: actions, children: children, compactItemLimit: 3,
+                preferredExpandedPresentation: .fullScreen, allowsExpansion: true)]
+        }
         if kind == .vision, let object = value as? [String: Any] {
             var actions = [copy]
             if let text = object["text"] as? String, !text.isEmpty {
@@ -560,12 +736,13 @@ struct AppleNativeTool: NativeTool {
                     systemImage: "doc.on.doc", text: text), at: 0)
             }
             var children: [NativeUIBlock] = []
-            for output in object["outputImages"] as? [[String: Any]] ?? [] {
+            for (index, output) in (object["outputImages"] as? [[String: Any]] ?? []).enumerated() {
+                let retained = try await retainArtifact(output, fallbackFileName: "vision-\(index + 1).png")
                 children.append(.init(type: .card, title: output["kind"] as? String,
                     embeddedImageBase64: output["dataBase64"] as? String,
                     embeddedImageMIMEType: output["mimeType"] as? String,
                     keyValues: scalarValues(output.filter { $0.key != "dataBase64" }),
-                    preferredExpandedPresentation: .fullScreen, allowsExpansion: true))
+                    preferredExpandedPresentation: .fullScreen, allowsExpansion: true, file: retained))
             }
             for observation in object["observations"] as? [[String: Any]] ?? [] {
                 let text = observation["text"] as? String
@@ -625,6 +802,30 @@ struct AppleNativeTool: NativeTool {
 
     private func fieldTitle(_ key: String) -> String {
         RuntimeL10n.string(key == "location" ? "Location" : key)
+    }
+
+    /// Writes the actual output bytes through the existing scoped Host file service.
+    /// This transports the native artifact; no PDF/image processing is duplicated.
+    private func retainArtifact(_ output: [String: Any],
+                                fallbackFileName: String) async throws -> NativeUIFileReference? {
+        guard let encoded = output["dataBase64"] as? String else { return nil }
+        guard let bytes = Data(base64Encoded: encoded) else {
+            throw HanlinHostServiceError.invalidRequest("Native output contains invalid base64 bytes.")
+        }
+        let fileName = output["fileName"] as? String ?? fallbackFileName
+        guard !fileName.isEmpty, fileName != ".", fileName != "..",
+              !fileName.contains("/"), !fileName.contains("\\"),
+              !fileName.contains("\0") else {
+            throw HanlinHostServiceError.invalidRequest("Native output filename must be a single path component.")
+        }
+        let virtualPath = "AppleOutputs/" + UUID().uuidString.lowercased() + "/" + fileName
+        let context = HanlinHostCallContext.forAgent()
+        try await HanlinHostServicesBroker.shared.writeFile(
+            virtualPath: virtualPath, area: .documents, data: bytes, context: context)
+        return NativeUIFileReference(virtualPath: virtualPath, area: .documents, scope: .agent,
+            fileName: fileName, mimeType: output["mimeType"] as? String ?? "application/octet-stream",
+            byteCount: bytes.count,
+            sha256: SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined())
     }
 
     private func scalarValues(_ object: [String: Any]) -> [NativeUIKeyValue] {
