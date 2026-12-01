@@ -274,6 +274,7 @@ extension HanlinSystemServicesBroker {
                 let bound = entry.operationID.hasPrefix("calendar.") ||
                     entry.operationID.hasPrefix("contacts.") || entry.operationID.hasPrefix("maps.") ||
                     entry.operationID.hasPrefix("speech.") || entry.operationID.hasPrefix("translation.") ||
+                    entry.operationID.hasPrefix("sound_analysis.") ||
                     entry.operationID.hasPrefix("photos.") || entry.operationID.hasPrefix("natural_language.") || entry.operationID.hasPrefix("pdf.") || entry.operationID.hasPrefix("vision.") || entry.operationID.hasPrefix("alarms.") || entry.operationID.hasPrefix("location.") || entry.operationID.hasPrefix("weather.") || entry.operationID.hasPrefix("notifications.") || entry.operationID == "system.information"
                 if bound {
                     let allowed = context.allowsAppleAPI && (entry.operationID == "system.information"
@@ -299,6 +300,7 @@ extension HanlinSystemServicesBroker {
                     if entry.family == "photos" { entry.toolIDs = ["apple_photos"] }
                     if entry.family == "speech" { entry.toolIDs = ["apple_speech"] }
                     if entry.family == "translation" { entry.toolIDs = ["apple_translation"] }
+                    if entry.family == "sound_analysis" { entry.toolIDs = ["apple_sound_analysis"] }
                     if entry.operationID == "system.information" { entry.toolIDs = ["apple_system_information"] }
                     entry.exposure["builtinTool"] = allowed && !entry.toolIDs.isEmpty ? "exposed" : "notExposed"
                 }
@@ -408,6 +410,19 @@ extension HanlinSystemServicesBroker {
             // Interactive sessions are supplied by executeTranslation on the
             // existing NativeApp host; this headless route never opens a window.
             let result = try await HanlinAppleTranslationService().execute(HanlinTranslationRequest.decode(json), progress: { event in
+                if let progress, let encoded = try? Self.appleJSON(event) { await progress(encoded) }
+            })
+            return try Self.appleJSON(result)
+        }
+        if operationID.hasPrefix("sound_analysis.") {
+            try requireCapability("sound_analysis", in: context)
+            let action = String(operationID.dropFirst("sound_analysis.".count))
+            if let supplied = parameters["operation"], supplied != .string(action) {
+                throw HanlinHostServiceError.invalidRequest("SoundAnalysis operationID and operation parameter disagree.")
+            }
+            parameters["operation"] = .string(action)
+            let json = String(decoding: try HanlinJSONValue.object(parameters).canonicalJSONData(limits: .unbounded), as: UTF8.self)
+            let result = try await HanlinAppleSoundAnalysisService().execute(HanlinSoundAnalysisRequest.decode(json), progress: { event in
                 if let progress, let encoded = try? Self.appleJSON(event) { await progress(encoded) }
             })
             return try Self.appleJSON(result)

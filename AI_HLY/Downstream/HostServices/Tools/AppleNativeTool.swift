@@ -10,7 +10,7 @@ import HanlinScriptDeviceServices
 /// implementation and API schemas remain in HanlinScriptDeviceServices.
 @MainActor
 struct AppleNativeTool: NativeTool {
-    enum Kind: CaseIterable, Sendable { case system, notifications, contacts, maps, location, weather, alarms, vision, pdf, naturalLanguage, photos, speech, translation, catalog }
+    enum Kind: CaseIterable, Sendable { case system, notifications, contacts, maps, location, weather, alarms, vision, pdf, naturalLanguage, photos, speech, translation, soundAnalysis, catalog }
     let kind: Kind
 
     var name: String {
@@ -28,6 +28,7 @@ struct AppleNativeTool: NativeTool {
         case .photos: "apple_photos"
         case .speech: "apple_speech"
         case .translation: "apple_translation"
+        case .soundAnalysis: "apple_sound_analysis"
         case .catalog: "apple_capabilities"
         }
     }
@@ -46,6 +47,7 @@ struct AppleNativeTool: NativeTool {
         case .photos: "Photos and albums"
         case .speech: "Speech recognition"
         case .translation: "Apple translation"
+        case .soundAnalysis: "Sound analysis"
         case .catalog: "Apple API catalog"
         }
         return RuntimeL10n.string(key)
@@ -65,6 +67,7 @@ struct AppleNativeTool: NativeTool {
         case .photos: "photo.on.rectangle.angled"
         case .speech: "waveform"
         case .translation: "character.bubble"
+        case .soundAnalysis: "waveform.path"
         case .catalog: "apple.terminal"
         }
     }
@@ -83,6 +86,7 @@ struct AppleNativeTool: NativeTool {
         case .photos: "photos"
         case .speech: "speech"
         case .translation: "translation"
+        case .soundAnalysis: "sound_analysis"
         case .catalog: nil
         }
     }
@@ -123,6 +127,8 @@ struct AppleNativeTool: NativeTool {
             "Use Apple's shared native Speech service to inspect authorization, supported and installed locales, recognition availability and asset status; explicitly reserve, release, install or end model retention; transcribe actual audio or detect speech activity. Choose the real legacy, transcriber or dictation engine and locale. Use parameters.audioBase64 or a scoped audioAttachment supplied by this caller. No arbitrary path or URL is accepted. Partial transcripts and asset progress are actual native events. No model download, microphone capture or cloud fallback occurs implicitly. Native asset/permission acknowledgments survive late cancellation; do not automatically repeat them."
         case .translation:
             "Discover actual Apple Translation languages, pair availability and installed-session readiness; translate one text or an ordered streaming batch, with caller identifiers and UTF-16 formatting spans. Installed mode requires sourceLanguage and uses installed native models without a download prompt. Interactive operations, including explicit prepare_languages, require an active system-supplied TranslationSession in the original native translation screen. A returned open-screen action is not an executed translation or model download. Partial batches contain only actual completed native responses and must not be described as fully completed."
+        case .soundAnalysis:
+            "Inspect Apple's actual sound classifier labels and native window constraints; analyze an authorized audio file or caller-owned PCM buffers using SoundAnalysis. Choose window duration, overlap, identifiers, confidence and result counts. Exact native window times and frame positions are preserved; progress contains only observed classifications. Use audioAttachment or parameters.audioBase64 for a file. PCM supports finite chunks; the same Swift service supports AsyncSequence input. No microphone or recording session starts implicitly. includeWindows:false streams observations without retaining every window in the final result. Partial failure retains actual native observations and is not a complete success."
         case .photos:
             "Query actual PhotoKit assets and albums with explicit filters, inspect native metadata/resources, render previews, export original image/video/resource bytes, create and edit assets/albums/membership/order, inspect authorization and persistent changes. Use real returned IDs and resource revisions. Asset creation accepts ordered scoped inputAttachments or parameters.inputsBase64 matching its resource descriptors. Read-write and add-only access are distinct; limited access never grants the entire library. Native commit receipts survive presentation failures; never automatically repeat a mutation. Original exports may retain metadata; rendered previews explicitly report stripping. Caller controls pagination, rendering and network access. Returned files support native preview and sharing."
         case .pdf:
@@ -184,9 +190,9 @@ struct AppleNativeTool: NativeTool {
                 envelopeProperties["inputAttachments"] = NativeToolSchema.stringArray(
                     description: "Ordered authorized chat attachment handles for photos.create_asset. Each handle matches the resource descriptor at the same index. Alternative to parameters.inputsBase64; invalid contracts are rejected before reading any attachment.")
             }
-            if kind == .speech {
+            if kind == .speech || kind == .soundAnalysis {
                 envelopeProperties["audioAttachment"] = NativeToolSchema.string(
-                    description: "An existing audio attachment handle authorized by the original caller. Alternative to parameters.audioBase64; only for transcription or activity detection.")
+                    description: "An existing audio attachment handle authorized by the original caller. Alternative to parameters.audioBase64; only for native operations that accept an audio file.")
             }
             var completeSchema = NativeToolSchema.object(properties: envelopeProperties, required: ["operationID"])
             if !definitions.isEmpty { completeSchema["$defs"] = definitions }
@@ -210,7 +216,7 @@ struct AppleNativeTool: NativeTool {
                 var allowedKeys: Set<String> = ["operationID", "parameters"]
                 if kind == .vision { allowedKeys.formUnion(["imageAttachment", "comparisonImageAttachment"]) }
                 if kind == .pdf || kind == .photos { allowedKeys.insert("inputAttachments") }
-                if kind == .speech { allowedKeys.insert("audioAttachment") }
+                if kind == .speech || kind == .soundAnalysis { allowedKeys.insert("audioAttachment") }
                 guard case let .object(arguments) = try HanlinJSONValue.decodeCanonicalJSON(Data(argumentsJSON.utf8), limits: .unbounded),
                       Set(arguments.keys).isSubset(of: allowedKeys),
                       case let .string(operationID)? = arguments["operationID"],
@@ -227,6 +233,24 @@ struct AppleNativeTool: NativeTool {
                     }
                     validation["operation"] = .string(operation)
                     _ = try HanlinSpeechOperationRequest.decode(
+                        String(decoding: try HanlinJSONValue.object(validation).canonicalJSONData(limits: .unbounded), as: UTF8.self),
+                        externalAudioProvided: arguments["audioAttachment"] != nil)
+                    if let value = arguments["audioAttachment"] {
+                        guard case let .string(handle) = value, !handle.isEmpty, parameters["audioBase64"] == nil else {
+                            throw HanlinHostServiceError.invalidRequest("Use exactly one authorized audio attachment or base64 audio.")
+                        }
+                        try Task.checkCancellation()
+                        parameters["audioBase64"] = .string(try await context.resolveAttachment(handle: handle).base64EncodedString())
+                    }
+                }
+                if kind == .soundAnalysis {
+                    var validation = parameters
+                    let operation = String(operationID.dropFirst("sound_analysis.".count))
+                    if let supplied = validation["operation"], supplied != .string(operation) {
+                        throw HanlinHostServiceError.invalidRequest("SoundAnalysis operationID and operation parameter disagree.")
+                    }
+                    validation["operation"] = .string(operation)
+                    _ = try HanlinSoundAnalysisRequest.decode(
                         String(decoding: try HanlinJSONValue.object(validation).canonicalJSONData(limits: .unbounded), as: UTF8.self),
                         externalAudioProvided: arguments["audioAttachment"] != nil)
                     if let value = arguments["audioAttachment"] {
@@ -332,8 +356,10 @@ struct AppleNativeTool: NativeTool {
             nativeResponse = response
             let blocks = try await resultBlocks(json: response, context: context,
                 visionRequest: visionRequest, translationRequest: translationRequest)
-            let partial = kind == .translation &&
-                (try? JSONDecoder().decode(HanlinTranslationResult.self, from: Data(response.utf8)))?.completionStatus == "partial"
+            let partial = (kind == .translation &&
+                (try? JSONDecoder().decode(HanlinTranslationResult.self, from: Data(response.utf8)))?.completionStatus == "partial") ||
+                (kind == .soundAnalysis &&
+                (try? JSONDecoder().decode(HanlinSoundAnalysisResult.self, from: Data(response.utf8)))?.completionStatus == "partial")
             return NativeToolResult(
                 modelText: response, userText: blocks.first?.body ?? title, uiBlocks: blocks,
                 outcome: partial ? .failed : .succeeded,
@@ -376,6 +402,14 @@ struct AppleNativeTool: NativeTool {
 
     private var composer: HanlinComposerConfiguration? {
         switch kind {
+        case .soundAnalysis:
+            .init(panels: [.init(id: "sound-analysis-options", title: RuntimeL10n.string("Sound analysis settings"), fields: [
+                .init(key: "windowDurationSeconds", title: RuntimeL10n.string("Analysis window in seconds"), kind: .number, minimum: 0),
+                .init(key: "overlapFactor", title: RuntimeL10n.string("Window overlap"), kind: .number, minimum: 0, maximum: 1),
+                .init(key: "minimumConfidence", title: RuntimeL10n.string("Minimum confidence"), kind: .number, minimum: 0, maximum: 1),
+                .init(key: "maximumClassificationsPerWindow", title: RuntimeL10n.string("Classifications per window"), kind: .number, minimum: 0),
+                .init(key: "includeWindows", title: RuntimeL10n.string("Keep analyzed windows in the result"), kind: .toggle)
+            ])])
         case .speech:
             .init(panels: [.init(id: "speech-options", title: RuntimeL10n.string("Speech settings"), fields: [
                 .init(key: "locale", title: RuntimeL10n.string("Recognition locale"), kind: .text),
@@ -557,6 +591,12 @@ struct AppleNativeTool: NativeTool {
             throw HanlinHostServiceError.invalidRequest("Invalid Apple tool composer configuration.")
         }
         guard case let .object(configuration) = value else { return }
+        if kind == .soundAnalysis,
+           let operation = HanlinSoundAnalysisOperation(rawValue: String(operationID.dropFirst("sound_analysis.".count))) {
+            for key in ["windowDurationSeconds", "overlapFactor", "minimumConfidence", "maximumClassificationsPerWindow", "includeWindows"] where operation.requestKeys.contains(key) {
+                if let value = configuration[key] { parameters[key] = value }
+            }
+        }
         if kind == .speech,
            let operation = HanlinSpeechOperation(rawValue: String(operationID.dropFirst("speech.".count))) {
             for key in ["engine", "locale", "modelRetention", "sensitivity"] where operation.requestKeys.contains(key) {
@@ -808,6 +848,29 @@ struct AppleNativeTool: NativeTool {
                               .init(type: .openURL, title: RuntimeL10n.string("Apple documentation"), systemImage: "book", url: $0)
                           })
                 }, actions: [copy], compactItemLimit: 4, allowsExpansion: true)]
+        }
+        if kind == .soundAnalysis, let object = value as? [String: Any] {
+            let result = try JSONDecoder().decode(HanlinSoundAnalysisResult.self, from: Data(json.utf8))
+            let windows = result.windows.enumerated().map { index, window in
+                NativeUIListItem(id: String(index),
+                    title: RuntimeL10n.format("Audio from %.3f to %.3f seconds", window.timeRange.start.seconds,
+                        window.timeRange.start.seconds + window.timeRange.duration.seconds),
+                    body: window.classifications.map {
+                        $0.identifier + ": " + $0.confidence.formatted(.percent.precision(.fractionLength(1)))
+                    }.joined(separator: "\n"))
+            }
+            var children: [NativeUIBlock] = []
+            if let info = result.classifierInfo {
+                children.append(.init(type: .card, title: RuntimeL10n.string("Supported sound classifications"),
+                    items: info.knownClassifications.map { .init(id: $0, title: $0) },
+                    compactItemLimit: 4, allowsExpansion: true))
+            }
+            return [.init(type: .card, title: title,
+                body: result.completionStatus == "partial" ? RuntimeL10n.string("Sound analysis stopped after partial results.") :
+                    RuntimeL10n.format("Analyzed %lld audio windows", Int64(result.observedWindowCount)),
+                footnote: (result.warnings + [result.failure?.description].compactMap { $0 }).joined(separator: "\n"),
+                systemImage: image, items: windows, keyValues: scalarValues(object), actions: [copy], children: children,
+                compactItemLimit: 4, preferredExpandedPresentation: .fullScreen, allowsExpansion: true)]
         }
         if kind == .speech, let object = value as? [String: Any] {
             let result = try JSONDecoder().decode(HanlinSpeechOperationResult.self, from: Data(json.utf8))
@@ -1254,6 +1317,13 @@ struct AppleNativeTool: NativeTool {
                 default: key = "Analyzing speech"
                 }
                 sink(RuntimeL10n.string(key))
+            }
+        } else if kind == .soundAnalysis,
+                  let event = try? JSONDecoder().decode(HanlinAppleSoundProgress.self, from: data) {
+            if let count = event.observedWindowCount {
+                sink(RuntimeL10n.format("Analyzed %lld audio windows", Int64(count)))
+            } else {
+                sink(RuntimeL10n.string(event.stage == "preparingAudio" ? "Preparing audio" : "Analyzing sounds"))
             }
         } else if kind == .translation,
                   let event = try? JSONDecoder().decode(HanlinAppleTranslationProgress.self, from: data) {

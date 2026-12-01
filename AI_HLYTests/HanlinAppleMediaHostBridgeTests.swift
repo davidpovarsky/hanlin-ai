@@ -1,5 +1,6 @@
 import Foundation
 import Speech
+import SoundAnalysis
 import Testing
 import HanlinHostContracts
 import HanlinPlatformContracts
@@ -14,6 +15,40 @@ private actor MediaAttachmentReadProbe {
 @Suite("Original Apple media tool and host bindings", .serialized)
 @MainActor
 struct HanlinAppleMediaHostBridgeTests {
+    @Test func invalidSoundInputsNeverReadAnAttachment() async throws {
+        let reads = MediaAttachmentReadProbe()
+        let context = NativeToolExecutionContext(localeIdentifier: "en", chatID: UUID().uuidString,
+            requestID: UUID().uuidString, attachmentResolver: { _ in await reads.read() })
+        let tool = AppleNativeTool(kind: .soundAnalysis)
+        for input in [
+            #"{"operationID":"sound_analysis.classifier_info","audioAttachment":"owned-audio"}"#,
+            #"{"operationID":"sound_analysis.analyze_file","parameters":{"overlapFactor":1},"audioAttachment":"owned-audio"}"#,
+            #"{"operationID":"sound_analysis.analyze_file","parameters":{"audioBase64":"AQID"},"audioAttachment":"owned-audio"}"#,
+            #"{"operationID":"sound_analysis.analyze_file","parameters":{"minimumConfidence":null},"audioAttachment":"owned-audio"}"#,
+            #"{"operationID":"sound_analysis.analyze_pcm","parameters":{"pcmFormat":{"sampleRate":48000,"channelCount":1,"commonFormat":"float32","interleaved":false},"chunks":[]},"audioAttachment":"owned-audio"}"#
+        ] {
+            let result = await tool.execute(argumentsJSON: input, context: context)
+            #expect(result.isError)
+        }
+        #expect(await reads.count == 0)
+    }
+
+    @Test func originalBrokerReportsTheActualAppleSoundClassifier() async throws {
+        let session = HanlinHostSession(conversationID: UUID(), context: .init(
+            namespace: try .init(app: "native-sound-host-tests", account: UUID().uuidString,
+                workspace: "media", space: UUID().uuidString), sceneID: UUID(), generation: UUID()))
+        let context = HanlinHostCallContext.forAgent(session: session, profileID: nil, temporary: true)
+        let response = try await HanlinHostServicesBroker.shared.systemServices.executeApple(
+            operationID: "sound_analysis.classifier_info", context: context)
+        let result = try JSONDecoder().decode(HanlinSoundAnalysisResult.self, from: Data(response.utf8))
+        let info = try #require(result.classifierInfo)
+        let native = try SNClassifySoundRequest(classifierIdentifier: .version1)
+        #expect(!info.knownClassifications.isEmpty)
+        #expect(info.knownClassifications == native.knownClassifications)
+        #expect(info.overlapFactor == native.overlapFactor)
+        #expect(result.operation == .classifierInfo && result.completionStatus == "completed")
+    }
+
     @Test func invalidSpeechInputsDoNotConsumeAttachmentsOrRequestPermission() async throws {
         let before = SFSpeechRecognizer.authorizationStatus()
         let reads = MediaAttachmentReadProbe()
@@ -45,7 +80,8 @@ struct HanlinAppleMediaHostBridgeTests {
         #expect(actual.operation == .authorizationStatus)
         #expect(actual.authorizationStatus != nil)
         #expect(SFSpeechRecognizer.authorizationStatus() == before)
-        for (family, toolID) in [("speech", "apple_speech"), ("translation", "apple_translation")] {
+        for (family, toolID) in [("speech", "apple_speech"), ("translation", "apple_translation"),
+                                 ("sound_analysis", "apple_sound_analysis")] {
             let query = try JSONEncoder().encode(HanlinAppleCapabilityQuery(family: family))
             let catalog = try await broker.invokeApple(operation: "apple.catalog",
                 payloadJSON: String(decoding: query, as: UTF8.self), context: context)
