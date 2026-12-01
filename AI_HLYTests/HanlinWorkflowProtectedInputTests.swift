@@ -49,6 +49,29 @@ struct HanlinWorkflowProtectedInputTests {
         #expect(try vault.resolve(protectedProfile.workflows[0].defaultInputs["password"]!) == .string(secret))
     }
 
+    @Test func triggerReceiptsAndDerivedTaskRetainOnlyOriginalVaultReferences() throws {
+        let service = "com.hanlin.tests.trigger." + UUID().uuidString, profileID = UUID()
+        defer { removeTestService(service) }
+        let vault = try HanlinWorkflowProtectedInputs(profileID: profileID, namespace: namespace(),
+            keychain: keychain(service: service), requireAuthority: {})
+        let secret = "event-password-" + UUID().uuidString
+        let trigger = HanlinAgentTriggerDefinition(title: "Protected event", enabled: true, eventKind: .dataChanged,
+            target: .agent, task: .reference("/event/payload/password"))
+        let profile = HanlinAgentProfile(id: profileID, name: "Owner",
+            model: .init(provider: "fixture", modelID: "base"), triggers: [trigger])
+        let event = HanlinAgentTriggerEvent(id: "actual-event", kind: .dataChanged, sourceID: "original-host",
+            payload: .object(["password": .string(secret)]))
+        let delivery = try HanlinAgentTriggerDelivery(trigger: trigger, ownerProfileID: profileID,
+            profile: profile, event: event)
+        let protected = try vault.protect(delivery)
+        let encoded = try JSONEncoder().encode(protected)
+        #expect(!String(decoding: encoded, as: UTF8.self).contains(secret))
+        #expect(protected.task == nil && protected.protectedTask != nil)
+        let task = try #require(protected.protectedTask)
+        #expect(try vault.resolve(task) == .string(secret))
+        #expect(try vault.resolve(protected.inputs) == event.payload)
+    }
+
     @Test func referencesStayBoundToAgentHostAndCurrentExecutionAuthority() throws {
         let service = "com.hanlin.tests.workflow." + UUID().uuidString, profileID = UUID()
         defer { removeTestService(service) }

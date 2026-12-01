@@ -1,6 +1,7 @@
 import Combine
 import Foundation
 import HanlinExpoRuntime
+import HanlinHostContracts
 import SwiftData
 import SwiftUI
 
@@ -9,6 +10,8 @@ final class HanlinApplicationLifecycleState {
     var preparationTask: Task<Void, Never>?
     var systemIntegrationTask: Task<Void, Never>?
     var saveObserver: AnyCancellable?
+    var agentTriggers: HanlinApplicationAgentTriggers?
+    var lastAgentScenePhase: ScenePhase?
 }
 
 extension HanlinApplicationContext {
@@ -36,10 +39,13 @@ extension HanlinApplicationContext {
             }
             await HanlinScriptingPlatform.shared.publishCompactAgentConfig()
             await RuntimeLifecycleBridge.prepareApplication()
+            do { try agentTriggers.prepare() }
+            catch { print("Agent trigger recovery unavailable: " + AgentDiagnosticsRedactor.sanitize(error.localizedDescription)) }
             applicationLifecycle.saveObserver = NotificationCenter.default.publisher(for: ModelContext.didSave)
                 .sink { [weak self] _ in
                     Task { @MainActor [weak self] in
-                        guard self != nil else { return }
+                        guard let self else { return }
+                        self.agentTriggers.savedOriginalData()
                         await HanlinScriptingPlatform.shared.publishCompactAgentConfig()
                     }
                 }
@@ -53,6 +59,14 @@ extension HanlinApplicationContext {
         guard !HanlinNativeA2UIAcceptanceProvider.isEnabled else { return }
         await prepareApplication()
         await RuntimeLifecycleBridge.handleScenePhase(phase)
+        await agentTriggers.setForeground(phase == .active)
+        if applicationLifecycle.lastAgentScenePhase != phase {
+            applicationLifecycle.lastAgentScenePhase = phase
+            let name = phase == .active ? "active" : phase == .background ? "background" : "inactive"
+            _ = try? await receiveAgentTriggerEvent(.init(id: "lifecycle:" + UUID().uuidString,
+                kind: .appLifecycle, sourceID: configuration.appIdentifier,
+                payload: .object(["phase": .string(name)])))
+        }
         if phase == .active {
             await HanlinScriptingPlatform.shared.resumePendingInvocations(recoverDeliveredNotifications: true)
             await HanlinScriptingPlatform.shared.publishCompactAgentConfig()

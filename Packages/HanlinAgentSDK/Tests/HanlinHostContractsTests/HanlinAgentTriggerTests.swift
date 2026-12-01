@@ -83,6 +83,17 @@ import Testing
         #expect(throws: (any Error).self) { try HanlinAgentSchedule(kind: .interval, startAt: start, intervalSeconds: 0).validate() }
     }
 
+    @Test func latestRecoveryUsesActualIntervalWithoutEnumeratingMissedRuns() throws {
+        let start = Date(timeIntervalSince1970: 1_800_000_000)
+        let schedule = HanlinAgentSchedule(kind: .interval, startAt: start, intervalSeconds: 0.25)
+        let latest = try schedule.latest(onOrBefore: start.addingTimeInterval(25_000_000.11))
+        #expect(latest == start.addingTimeInterval(25_000_000))
+        let before = try schedule.latest(onOrBefore: start.addingTimeInterval(-1))
+        #expect(before == nil)
+        let once = try HanlinAgentSchedule(kind: .once, startAt: start).latest(onOrBefore: start)
+        #expect(once == start)
+    }
+
     @Test func profileCopyDisablesAutomationAndAssignsNewTriggerIdentities() throws {
         var (profile, trigger) = configured()
         trigger.agentID = profile.id; trigger.agentRevision = profile.revision

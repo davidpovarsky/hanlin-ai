@@ -47,7 +47,7 @@ final class HanlinWorkflowProtectedInputs {
         // Without a host container, ordinary profiles remain editable. A secret cannot be
         // silently staged in whichever unrelated SDK host happened to mount most recently.
         guard let context else {
-            let data = try JSONEncoder().encode(value.workflows)
+            let data = try JSONEncoder().encode(value)
             let object = try JSONSerialization.jsonObject(with: data)
             guard AgentDiagnosticsRedactor.credentials(in: object).isEmpty else {
                 throw HanlinAgentProfileError.invalid("Save protected workflow inputs in the original host context.")
@@ -65,6 +65,32 @@ final class HanlinWorkflowProtectedInputs {
         guard profile.id == profileID else { throw HanlinHostError.denied }
         var value = profile
         value.workflows = try profile.workflows.map(protect)
+        value.triggers = try profile.triggers.map(protect)
+        return value
+    }
+
+    func protect(_ trigger: HanlinAgentTriggerDefinition) throws -> HanlinAgentTriggerDefinition {
+        var value = trigger
+        value.inputs = try protectExpression(trigger.inputs)
+        value.task = try trigger.task.map { try protectExpression($0) }
+        return value
+    }
+
+    func protect(_ delivery: HanlinAgentTriggerDelivery) throws -> HanlinAgentTriggerDelivery {
+        guard delivery.profile.id == profileID else { throw HanlinHostError.denied }
+        var value = delivery
+        value.profile = try protect(delivery.profile)
+        value.trigger = try protect(delivery.trigger)
+        value.event.payload = try protect(delivery.event.payload)
+        let schema = delivery.profile.workflows.first { $0.id == delivery.trigger.workflowID }?.inputSchema
+        value.inputs = try protect(delivery.inputs, schema: schema)
+        if let task = delivery.task {
+            let protected = try protect(.string(task))
+            if case .string = protected { value.task = task }
+            else { value.protectedTask = protected; value.task = nil }
+        }
+        value.output = try delivery.output.map { try protect($0) }
+        value.error = delivery.error.map(safeError)
         return value
     }
 

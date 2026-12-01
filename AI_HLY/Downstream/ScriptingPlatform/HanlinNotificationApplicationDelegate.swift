@@ -1,4 +1,6 @@
 import Foundation
+import CloudKit
+import HanlinHostContracts
 import HanlinScriptExtensions
 import OSLog
 import UIKit
@@ -19,7 +21,22 @@ public final class HanlinNotificationApplicationDelegate: NSObject, UIApplicatio
         let delegate = HanlinNotificationCenterDelegate(previous: center.delegate)
         notificationDelegate = delegate
         center.delegate = delegate
+        _ = HanlinApplicationContext.registerAgentTriggerBackgroundTaskFromHost()
         return true
+    }
+    public func application(_ application: UIApplication, didReceiveRemoteNotification userInfo: [AnyHashable: Any],
+                            fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
+        // Decode before crossing a task boundary; no credential/payload is written to diagnostics.
+        let event = HanlinAgentNotificationIngress.push(userInfo)
+        Task { @MainActor in
+            guard let context = HanlinApplicationContextRegistry.soleContext() else {
+                completionHandler(.noData); return
+            }
+            do {
+                let ids = try await context.receiveAgentTriggerEvent(event)
+                completionHandler(ids.isEmpty ? .noData : .newData)
+            } catch { completionHandler(.failed) }
+        }
     }
 }
 
@@ -37,6 +54,7 @@ private final class HanlinNotificationCenterDelegate: NSObject, UNUserNotificati
     func userNotificationCenter(_ center: UNUserNotificationCenter,
                                 willPresent notification: UNNotification) async -> Int {
         await receive(notification.request.content.userInfo)
+        await HanlinAgentNotificationIngress.deliver(HanlinAgentNotificationIngress.notification(notification, actionID: nil))
         // No original delegate meant no foreground presentation. Preserve that
         // behavior and any installed delegate's actual presentation decision.
         guard let previous,
@@ -55,6 +73,9 @@ private final class HanlinNotificationCenterDelegate: NSObject, UNUserNotificati
         if response.actionIdentifier != UNNotificationDismissActionIdentifier {
             await receive(response.notification.request.content.userInfo)
         }
+        await HanlinAgentNotificationIngress.deliver(HanlinAgentNotificationIngress.notification(
+            response.notification, actionID: response.actionIdentifier,
+            responseText: (response as? UNTextInputNotificationResponse)?.userText))
         guard let previous,
               previous.responds(to: #selector(UNUserNotificationCenterDelegate.userNotificationCenter(_:didReceive:withCompletionHandler:))) else { return }
         await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
@@ -77,5 +98,57 @@ private final class HanlinNotificationCenterDelegate: NSObject, UNUserNotificati
             // Do not log notification text or fabricate a completed action.
             Self.logger.error("notification_event_not_enqueued")
         }
+    }
+}
+
+
+/// The original delegate reports received notifications. This does not claim that a
+/// scheduled request was delivered, or route one account's event into every SDK host.
+private enum HanlinAgentNotificationIngress {
+    static func notification(_ notification: UNNotification, actionID: String?, responseText: String? = nil) -> HanlinAgentTriggerEvent {
+        let content = notification.request.content
+        return .init(id: "notification:" + notification.request.identifier + ":"
+            + String(notification.date.timeIntervalSince1970.bitPattern) + ":" + (actionID ?? "delivered"),
+            kind: actionID == nil ? .notificationDelivered : .notificationAction,
+            sourceID: "apple.notifications", occurredAt: notification.date,
+            correlationID: notification.request.identifier,
+            payload: .object(["notificationID": .string(notification.request.identifier),
+                "actionID": actionID.map(HanlinJSONValue.string) ?? .null,
+                "responseText": responseText.map(HanlinJSONValue.string) ?? .null,
+                "categoryID": .string(content.categoryIdentifier), "title": .string(content.title),
+                "body": .string(content.body), "userInfo": payload(content.userInfo)]))
+    }
+
+    static func push(_ userInfo: [AnyHashable: Any]) -> HanlinAgentTriggerEvent {
+        let cloud = CKNotification(fromRemoteNotificationDictionary: userInfo)
+        // APNs does not guarantee an application-visible stable delivery identifier.
+        // A host-supplied identifier deduplicates redelivery; otherwise this UUID identifies
+        // the actual received callback and makes no exactly-once claim.
+        let suppliedID = userInfo["hanlinEventID"] as? String
+        let notificationIdentity = cloud?.notificationID
+        let notificationArchive = notificationIdentity.flatMap {
+            try? NSKeyedArchiver.archivedData(withRootObject: $0, requiringSecureCoding: true).base64EncodedString()
+        }
+        let subscriptionID = cloud?.subscriptionID
+        let containerID = cloud?.containerIdentifier
+        let id = suppliedID ?? UUID().uuidString
+        return .init(id: "push:" + id, kind: cloud == nil ? .pushReceived : .cloudKitChanged,
+            sourceID: subscriptionID ?? "apple.push", correlationID: subscriptionID,
+            payload: .object(["notificationIdentityArchive": notificationArchive.map(HanlinJSONValue.string) ?? .null,
+                "subscriptionID": subscriptionID.map(HanlinJSONValue.string) ?? .null,
+                "containerID": containerID.map(HanlinJSONValue.string) ?? .null,
+                "payload": payload(userInfo)]))
+    }
+
+    static func payload(_ value: [AnyHashable: Any]) -> HanlinJSONValue {
+        guard JSONSerialization.isValidJSONObject(value),
+              let data = try? JSONSerialization.data(withJSONObject: value),
+              let decoded = try? HanlinJSONValue.decodeCanonicalJSON(data, limits: .unbounded) else { return .null }
+        return decoded
+    }
+
+    static func deliver(_ event: HanlinAgentTriggerEvent) async {
+        guard let context = await HanlinApplicationContextRegistry.soleContext() else { return }
+        _ = try? await context.receiveAgentTriggerEvent(event)
     }
 }

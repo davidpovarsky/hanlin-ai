@@ -109,6 +109,28 @@ public struct HanlinAgentSchedule: Codable, Hashable, Sendable {
                 repeatedTimePolicy: repeatedTimePolicy == .first ? .first : .last, direction: .forward)
         }
     }
+    /// Efficient latest/skip recovery does not enumerate every missed interval.
+    public func latest(onOrBefore cursor: Date) throws -> Date? {
+        try validate()
+        guard cursor >= startAt else { return nil }
+        switch kind {
+        case .once: return startAt
+        case .interval:
+            guard let intervalSeconds else { throw HanlinHostError.invalidArguments }
+            let count = floor(cursor.timeIntervalSince(startAt) / intervalSeconds)
+            let offset = count * intervalSeconds
+            guard count.isFinite, offset.isFinite else { throw HanlinHostError.invalidArguments }
+            return startAt.addingTimeInterval(offset)
+        case .calendar:
+            guard let components, let zone = TimeZone(identifier: timeZoneIdentifier) else { throw HanlinHostError.invalidArguments }
+            var calendar = Calendar(identifier: .gregorian); calendar.timeZone = zone
+            let inclusive = Date(timeIntervalSinceReferenceDate: cursor.timeIntervalSinceReferenceDate.nextUp)
+            guard let value = calendar.nextDate(after: inclusive, matching: components.dateComponents,
+                matchingPolicy: .nextTime, repeatedTimePolicy: repeatedTimePolicy == .first ? .first : .last,
+                direction: .backward), value >= startAt, value <= cursor else { return nil }
+            return value
+        }
+    }
 }
 
 public struct HanlinAgentTriggerDefinition: Codable, Hashable, Sendable, Identifiable {
@@ -189,6 +211,36 @@ public struct HanlinAgentTriggerDefinition: Codable, Hashable, Sendable, Identif
     }
 }
 
+public struct HanlinAgentTriggerAttempt: Codable, Hashable, Sendable {
+    public var number: Int
+    public var conversationID: UUID?
+    public var responseRowID: UUID?
+    public var uiRunID: UUID?
+    public var canonicalRunID: UUID?
+    public var workflowRunID: UUID?
+    public var effectState: HanlinHostEffectState
+    public var state: HanlinAgentTriggerDelivery.State
+    public var completedAt: Date
+    public init(delivery: HanlinAgentTriggerDelivery, completedAt: Date = .now) {
+        number = delivery.attempts; conversationID = delivery.conversationID
+        responseRowID = delivery.responseRowID; uiRunID = delivery.uiRunID
+        canonicalRunID = delivery.canonicalRunID; workflowRunID = delivery.workflowRunID
+        effectState = delivery.effectState; state = delivery.state; self.completedAt = completedAt
+    }
+}
+
+public struct HanlinAgentTriggerRejection: Codable, Hashable, Sendable, Identifiable {
+    public var id: UUID
+    public var triggerID: UUID
+    public var eventID: String
+    public var occurredAt: Date
+    public var message: String
+    public init(id: UUID = UUID(), triggerID: UUID, eventID: String, occurredAt: Date = .now, message: String) {
+        self.id = id; self.triggerID = triggerID; self.eventID = eventID
+        self.occurredAt = occurredAt; self.message = message
+    }
+}
+
 /// Queue state is a value persisted by the host's ORIGINAL store before dispatch.
 /// It provides durable at-least-once deduplication; native effects may still require reconciliation.
 public struct HanlinAgentTriggerDelivery: Codable, Hashable, Sendable, Identifiable {
@@ -203,9 +255,12 @@ public struct HanlinAgentTriggerDelivery: Codable, Hashable, Sendable, Identifia
     public var eventIDs: [String]
     public var inputs: HanlinJSONValue
     public var task: String?
+    /// An optional opaque host-protected task; raw task text is absent from durable receipts.
+    public var protectedTask: HanlinJSONValue?
     public var state: State
     public var notBefore: Date
     public var attempts: Int
+    public var attemptHistory: [HanlinAgentTriggerAttempt]?
     public var conversationID: UUID?
     public var responseRowID: UUID?
     public var uiRunID: UUID?
@@ -237,6 +292,7 @@ public struct HanlinAgentTriggerQueue: Codable, Hashable, Sendable {
     public var revision: UInt64 = 0
     public var deliveries: [HanlinAgentTriggerDelivery] = []
     public var scheduleCursors: [UUID: Date] = [:]
+    public var rejections: [HanlinAgentTriggerRejection]?
     public init() {}
 
     /// Return nil for an event already durably seen by this same stable trigger identity.
@@ -255,6 +311,7 @@ public struct HanlinAgentTriggerQueue: Codable, Hashable, Sendable {
         }) {
             deliveries[index].eventIDs.append(event.id); deliveries[index].event = event
             deliveries[index].inputs = candidate.inputs; deliveries[index].task = candidate.task
+            deliveries[index].protectedTask = candidate.protectedTask
             deliveries[index].notBefore = candidate.notBefore; deliveries[index].updatedAt = now
             return deliveries[index].id
         }
@@ -268,6 +325,11 @@ public struct HanlinAgentTriggerQueue: Codable, Hashable, Sendable {
             deliveries[index].effectState = .uncertain
             deliveries[index].error = "The previous process ended after admission. Inspect the original run receipts before continuing."
             deliveries[index].updatedAt = now
+            var history = deliveries[index].attemptHistory ?? []
+            if !history.contains(where: { $0.number == deliveries[index].attempts }) {
+                history.append(.init(delivery: deliveries[index], completedAt: now))
+            }
+            deliveries[index].attemptHistory = history
         }
     }
 
@@ -281,6 +343,9 @@ public struct HanlinAgentTriggerQueue: Codable, Hashable, Sendable {
         deliveries[index].state = effectState == .uncertain ? .needsReconciliation : state
         deliveries[index].effectState = effectState; deliveries[index].output = output
         deliveries[index].error = error; deliveries[index].updatedAt = now
+        var history = deliveries[index].attemptHistory ?? []
+        history.append(.init(delivery: deliveries[index], completedAt: now))
+        deliveries[index].attemptHistory = history
         if state == .failed, [.confirmedNoEffect, .notDispatched].contains(effectState),
            let retry = deliveries[index].trigger.readOnlyRetry, deliveries[index].attempts < retry.maximumAttempts {
             deliveries[index].state = .queued

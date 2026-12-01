@@ -16,6 +16,8 @@ import SwiftData
 class AllModels {
     var agentProfileJSON: String? = nil
     var agentProfileHistoryJSON: String? = nil
+    /// Durable trigger receipts in the original agent row, never a second queue database.
+    var agentTriggerQueueJSON: String? = nil
     var catalogMetadataJSON: String? = nil
     /// Optional original SwiftData column; existing model rows keep automatic caching.
     var promptCachePolicyJSON: String? = nil
@@ -208,5 +210,46 @@ extension AllModels {
         }
         historical.revision = current.revision
         try setAgentProfile(historical)
+    }
+}
+
+extension AllModels {
+    func agentTriggerQueue() throws -> HanlinAgentTriggerQueue {
+        guard identity == "agent", !isDeleted else { throw HanlinHostError.staleContext }
+        guard let raw = agentTriggerQueueJSON else { return .init() }
+        let queue = try JSONDecoder().decode(HanlinAgentTriggerQueue.self, from: Data(raw.utf8))
+        guard queue.schemaVersion == 1, Set(queue.deliveries.map(\.id)).count == queue.deliveries.count,
+              queue.deliveries.allSatisfy({ $0.ownerProfileID == id && !$0.eventIDs.isEmpty }) else {
+            throw HanlinHostError.invalidRecord
+        }
+        return queue
+    }
+
+    /// The existing ModelContext serializes this original row; a fresh reader rejects
+    /// obsolete durable revisions from another context before dispatch.
+    func saveAgentTriggerQueue(_ value: HanlinAgentTriggerQueue, replacing expected: String?,
+                               in context: ModelContext) throws {
+        guard modelContext === context, !isDeleted, identity == "agent",
+              agentTriggerQueueJSON == expected else { throw HanlinHostError.storeConflict }
+        let current = try agentTriggerQueue()
+        guard value.schemaVersion == 1, value.revision == current.revision,
+              value.deliveries.allSatisfy({ $0.ownerProfileID == id }),
+              current.revision < UInt64.max else { throw HanlinHostError.storeConflict }
+        let reader = ModelContext(context.container)
+        reader.autosaveEnabled = false
+        let identifier = id
+        let originals = try reader.fetch(FetchDescriptor<AllModels>(predicate: #Predicate { $0.id == identifier }))
+        guard originals.count == 1, originals[0].agentTriggerQueueJSON == expected else {
+            throw HanlinHostError.storeConflict
+        }
+        var next = value
+        next.revision += 1
+        let encoded = String(decoding: try JSONEncoder().encode(next), as: UTF8.self)
+        agentTriggerQueueJSON = encoded
+        do { try context.save() }
+        catch {
+            if agentTriggerQueueJSON == encoded { agentTriggerQueueJSON = expected }
+            throw error
+        }
     }
 }
