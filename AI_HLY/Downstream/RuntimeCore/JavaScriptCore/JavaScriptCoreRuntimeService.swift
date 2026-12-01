@@ -220,6 +220,13 @@ actor JavaScriptCoreRuntimeService {
           return call('apple.catalog', query);
         }
       }), writable: false, configurable: false });
+      Object.defineProperty(globalThis, 'workspace', { value: Object.freeze({
+        invoke(command) {
+          if (command === null || typeof command !== 'object' || Array.isArray(command))
+            throw new TypeError('Workspace command must be a JSON object.');
+          return call('agent.workspace', command);
+        }
+      }), writable: false, configurable: false });
     })();
     """
 

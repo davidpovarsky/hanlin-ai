@@ -9,7 +9,8 @@ public final class SwiftMiniAppHostServicesAdapter: NSObject, @unchecked Sendabl
     public init(
         appID: HanlinAppID,
         capabilities: Set<String> = [],
-        sessionID: HanlinAppSessionID = try! HanlinAppSessionID(validating: UUID().uuidString.lowercased())
+        sessionID: HanlinAppSessionID = try! HanlinAppSessionID(validating: UUID().uuidString.lowercased()),
+        agentWorkspaceAccess: HanlinAgentWorkspaceAccess? = nil
     ) {
         self.context = HanlinHostCallContext.forMiniApp(
             appID: appID,
@@ -17,7 +18,8 @@ public final class SwiftMiniAppHostServicesAdapter: NSObject, @unchecked Sendabl
             origin: .system,
             capabilities: capabilities,
             sessionID: sessionID,
-            canPresentUI: true
+            canPresentUI: true,
+            agentWorkspaceAccess: agentWorkspaceAccess
         )
         super.init()
     }
@@ -32,6 +34,12 @@ public final class SwiftMiniAppHostServicesAdapter: NSObject, @unchecked Sendabl
     public func appleCapabilities(queryJSON: String = "{}") async throws -> String {
         try await HanlinHostServicesBroker.shared.invokeApple(
             operation: "apple.catalog", payloadJSON: queryJSON, context: context)
+    }
+
+    /// Uses an explicitly issued original SDK handle supplied at this MiniApp's creation.
+    public func invokeWorkspace(payloadJSON: String) async throws -> String {
+        try await HanlinHostServicesBroker.shared.invokeHost(
+            operation: "agent.workspace", payloadJSON: payloadJSON, context: context)
     }
 
     // Provides runtime, file, sqlite, and network services to compiled Swift mini apps

@@ -55,8 +55,8 @@ final class HanlinRuntimeAppleBinding: Sendable {
         guard !Thread.isMainThread else {
             throw RuntimeCoreError.invalidRequest("A synchronous Apple adapter must run on its embedded runtime execution queue.")
         }
-        guard let context, ["apple.invoke", "apple.catalog"].contains(operation) else {
-            throw RuntimeCoreError.invalidRequest("Apple API calls require the original live host execution context.")
+        guard let context, ["apple.invoke", "apple.catalog", "agent.workspace"].contains(operation) else {
+            throw RuntimeCoreError.invalidRequest("Host API calls require the original live host execution context.")
         }
         try owner?.checkInterruption()
         let callID = UUID()
@@ -81,7 +81,8 @@ final class HanlinRuntimeAppleBinding: Sendable {
                     let intent: [String: Any] = [
                         "id": callID.uuidString.lowercased(),
                         "parentExecutionID": request.id.uuidString.lowercased(),
-                        "command": "hanlin-apple", "engine": "apple-service",
+                        "command": operation.hasPrefix("apple.") ? "hanlin-apple" : "hanlin-host",
+                        "engine": operation.hasPrefix("apple.") ? "apple-service" : "host-service",
                         "arguments": [operation, AgentDiagnosticsRedactor.sanitize(payloadJSON)],
                         "cwd": request.workspace.path, "environment": [:],
                         "standardInputPath": commandDirectory.appending(path: "stdin").path,
@@ -92,7 +93,7 @@ final class HanlinRuntimeAppleBinding: Sendable {
                         .write(to: commandDirectory.appending(path: "request.json"), options: .atomic)
                     let response = try await RuntimeUserOperation.$current.withValue(owner) {
                         try await HanlinHostCallContext.$current.withValue(context) {
-                            try await dispatcher.invokeApple(
+                            try await dispatcher.invokeHost(
                                 operation: operation, payloadJSON: payloadJSON, context: context,
                                 directory: commandDirectory, executionID: callID)
                         }

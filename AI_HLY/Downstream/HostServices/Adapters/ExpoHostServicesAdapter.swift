@@ -25,7 +25,8 @@ public final class ExpoHostServicesAdapter: NSObject, @unchecked Sendable, Hanli
         canPresentUI: Bool = true,
         externalMiniAppOperation: HanlinMiniAppExternalOperation? = nil,
         assistantServiceFactory: HanlinMiniAppAssistantServiceFactory? = nil,
-        preparedWidgetPublisher: PreparedWidgetPublisher? = nil
+        preparedWidgetPublisher: PreparedWidgetPublisher? = nil,
+        agentWorkspaceAccess: HanlinAgentWorkspaceAccess? = nil
     ) {
         let validatedSessionID = (try? HanlinAppSessionID(validating: sessionID))
             ?? (try! HanlinAppSessionID(validating: UUID().uuidString.lowercased()))
@@ -38,7 +39,8 @@ public final class ExpoHostServicesAdapter: NSObject, @unchecked Sendable, Hanli
             origin: .scriptPackage,
             capabilities: grantedCapabilities,
             sessionID: validatedSessionID,
-            canPresentUI: canPresentUI
+            canPresentUI: canPresentUI,
+            agentWorkspaceAccess: agentWorkspaceAccess
         )
         self.assistantService = assistantServiceFactory?(self.context)
         super.init()
@@ -72,8 +74,8 @@ public final class ExpoHostServicesAdapter: NSObject, @unchecked Sendable, Hanli
     }
 
     public func invoke(operation: String, payloadJSON: String) async throws -> String {
-        if operation.hasPrefix("apple.") {
-            return try await HanlinHostServicesBroker.shared.invokeApple(
+        if operation.hasPrefix("apple.") || operation == "agent.workspace" {
+            return try await HanlinHostServicesBroker.shared.invokeHost(
                 operation: operation, payloadJSON: payloadJSON, context: context)
         }
         if operation.hasPrefix("assistant.") {

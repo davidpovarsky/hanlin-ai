@@ -8,7 +8,7 @@ struct RuntimeNativeReceiptPersistenceError: LocalizedError, Sendable {
     let receiptDirectory: String
     let persistenceDescription: String
     var errorDescription: String? {
-        "The native Apple operation returned a response, but its durable receipt could not be saved. Do not repeat it automatically. " +
+        "The native Host operation returned a response, but its durable receipt could not be saved. Do not repeat it automatically. " +
         persistenceDescription + "\nNative response: " + nativeResponseJSON
     }
 }
@@ -65,13 +65,15 @@ struct RuntimeCommandDispatcher: Sendable {
                         result = try await python.executeCLI(entryPoint: entry, arguments: arguments, workspace: workspace, environment: environment, standardInput: input)
                     } else { throw RuntimeCoreError.runtimeUnavailable(.localPython) }
                 }
-            case "apple-service":
-                guard request.command == "hanlin-apple", request.arguments.count == 2,
-                      ["apple.invoke", "apple.catalog"].contains(request.arguments[0]),
+            case "apple-service", "host-service":
+                guard ((request.command == "hanlin-apple" && engine == "apple-service")
+                       || (request.command == "hanlin-host" && engine == "host-service")),
+                      request.arguments.count == 2,
+                      ["apple.invoke", "apple.catalog", "agent.workspace"].contains(request.arguments[0]),
                       let context = HanlinHostCallContext.current else {
-                    throw RuntimeCoreError.invalidRequest("Apple API calls require their original, live host execution context.")
+                    throw RuntimeCoreError.invalidRequest("Host API calls require their original, live host execution context.")
                 }
-                _ = try await invokeApple(operation: request.arguments[0], payloadJSON: request.arguments[1],
+                _ = try await invokeHost(operation: request.arguments[0], payloadJSON: request.arguments[1],
                     context: context, directory: directory, executionID: request.id)
                 return
             case "shell":
@@ -95,7 +97,7 @@ struct RuntimeCommandDispatcher: Sendable {
 
     /// The same native command and durable response protocol serves all
     /// embedded language adapters; only their calling conventions differ.
-    func invokeApple(operation: String, payloadJSON: String, context: HanlinHostCallContext,
+    func invokeHost(operation: String, payloadJSON: String, context: HanlinHostCallContext,
                      directory: URL, executionID: UUID) async throws -> String {
         let directory = try fileLayout.validatedDescendant(directory, of: fileLayout.root)
         try Task.checkCancellation()
@@ -109,10 +111,11 @@ struct RuntimeCommandDispatcher: Sendable {
             try JSONSerialization.data(withJSONObject: sanitized, options: .sortedKeys)
                 .write(to: intentURL, options: .atomic)
         }
-        let output = try await HanlinHostServicesBroker.shared.invokeApple(
+        let output = try await HanlinHostServicesBroker.shared.invokeHost(
             operation: operation, payloadJSON: payloadJSON, context: context)
-        let stdout = directory.appending(path: "apple-stdout.json")
-        let stderr = directory.appending(path: "apple-stderr.log")
+        let prefix = operation.hasPrefix("apple.") ? "apple" : "host"
+        let stdout = directory.appending(path: "\(prefix)-stdout.json")
+        let stderr = directory.appending(path: "\(prefix)-stderr.log")
         // No cancellation check after an acknowledged native mutation.
         do {
             try Data(output.utf8).write(to: stdout, options: .atomic)
@@ -137,7 +140,8 @@ struct RuntimeCommandDispatcher: Sendable {
             let cancelled = error is CancellationError
             try Data((cancelled ? "Command cancelled.\n" : error.localizedDescription + "\n").utf8).write(to: stderr, options: .atomic)
             try writeResponse(directory: directory, exitCode: cancelled ? 130 : 127,
-                stdout: stdout.path, stderr: stderr.path, executionID: retained?.executionID)
+                stdout: stdout.path, stderr: stderr.path, executionID: retained?.executionID,
+                requiresReconciliation: retained != nil)
         } catch {
             // Preserve the actual native response in the propagated error even
             // when the filesystem cannot retain a second failure receipt.
@@ -146,9 +150,11 @@ struct RuntimeCommandDispatcher: Sendable {
         }
     }
 
-    private func writeResponse(directory: URL, exitCode: Int, stdout: String, stderr: String, executionID: UUID?) throws {
+    private func writeResponse(directory: URL, exitCode: Int, stdout: String, stderr: String,
+                               executionID: UUID?, requiresReconciliation: Bool = false) throws {
         var response: [String: Any] = ["exitCode": exitCode, "stdoutPath": stdout, "stderrPath": stderr]
         if let executionID { response["executionID"] = executionID.uuidString.lowercased() }
+        if requiresReconciliation { response["requiresReconciliation"] = true }
         try JSONSerialization.data(withJSONObject: response).write(to: directory.appending(path: "response.json"), options: .atomic)
     }
 }

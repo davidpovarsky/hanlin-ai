@@ -84,12 +84,23 @@ class _HanlinApple:
         return self._call("apple.catalog", query)
 
 
+class _HanlinWorkspace:
+    def __init__(self, transport):
+        self._transport = transport
+
+    def invoke(self, command):
+        if not isinstance(command, dict):
+            raise TypeError("Workspace command must be a JSON object.")
+        return self._transport._call("agent.workspace", command)
+
+
 @contextlib.contextmanager
 def _apple_module(native):
     missing = object()
     previous = sys.modules.get("hanlin", missing)
     module = types.ModuleType("hanlin")
     module.apple = _HanlinApple(native)
+    module.workspace = _HanlinWorkspace(module.apple)
     sys.modules["hanlin"] = module
     try:
         yield module.apple
@@ -155,6 +166,7 @@ def _run(request, cancelled, owned_thread_count, apple_native=None):
             namespace = {"__name__": "__main__", "__file__": "<hanlin>"}
             with contextlib.ExitStack() as resources, contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
                 namespace["apple"] = resources.enter_context(_apple_module(apple_native))
+                namespace["workspace"] = sys.modules["hanlin"].workspace
                 if request.get("standardInputPath"):
                     sys.stdin = resources.enter_context(open(request["standardInputPath"], "r", encoding="utf-8", errors="surrogateescape"))
                 elif entry_point:
@@ -163,7 +175,7 @@ def _run(request, cancelled, owned_thread_count, apple_native=None):
                 threading.settrace(trace)
                 try:
                     if entry_point:
-                        runpy.run_path(entry_point, init_globals={"apple": namespace["apple"]}, run_name="__main__")
+                        runpy.run_path(entry_point, init_globals={"apple": namespace["apple"], "workspace": namespace["workspace"]}, run_name="__main__")
                     else:
                         exec(compile(request["source"], "<hanlin>", "exec"), namespace, namespace)
                         value = namespace.get("__hanlin_result__")

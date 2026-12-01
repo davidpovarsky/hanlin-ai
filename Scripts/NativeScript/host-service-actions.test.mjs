@@ -12,6 +12,27 @@ function provider() {
     },
   };
 }
+
+test('workspace facade retains its native provider and does not retry an acknowledged publication', async () => {
+  const calls = [];
+  const fixture = owner => ({
+    sendRequestActionCapabilityPayloadJSONCompletion(target, operation, capability, payload, completion) {
+      calls.push({owner, target, operation, capability, payload: JSON.parse(payload)});
+      completion(JSON.stringify({schemaRevision: 1, operation: 'export', effectState: 'confirmedCommitted',
+        authorityCurrent: false, result: {fixture: true, owner, publicationDurable: false, registrationError: 'Retired after publication'}}), null);
+    },
+  });
+  const first = createHostServicesForBridge(fixture('first'));
+  const second = createHostServicesForBridge(fixture('second'));
+  const command = {operation: 'export', reference: 'ref_fixture', fileName: 'report.txt'};
+  const values = await Promise.all([first.workspace.invoke(command), second.workspace.invoke(command)]);
+  assert.deepEqual(values.map(v => v.result.owner), ['first', 'second']);
+  assert.ok(values.every(v => v.effectState === 'confirmedCommitted' && v.authorityCurrent === false));
+  assert.equal(calls.length, 2);
+  assert.ok(calls.every(c => c.target === 'hanlin.host-services' && c.operation === 'agent.workspace' && c.capability === 'agent.workspace'));
+  await assert.rejects(first.workspace.invoke({operation: 'read', offset: Infinity}), /finite JSON/);
+  assert.equal(calls.length, 2);
+});
 function invoke(provider, action, parameters) {
   const entry = provider.handlers.get(action);
   assert.ok(entry);

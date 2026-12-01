@@ -159,6 +159,56 @@ class PythonExecutionTests(unittest.TestCase):
         self.assertEqual(result["exitCode"], 1, result)
         self.assertIn("original live host execution context", result["stderr"])
 
+    def test_workspace_uses_original_transport_and_restores_previous_module(self):
+        import types
+        previous = sys.modules.get("hanlin")
+        sentinel = types.ModuleType("previous-workspace-fixture")
+        sys.modules["hanlin"] = sentinel
+        calls = []
+        def native(operation, payload):
+            calls.append((operation, json.loads(payload)))
+            return json.dumps({"resultJSON": json.dumps({"fixture": True, "effectState": "confirmedCommitted"})})
+        try:
+            for cli in (False, True):
+                source = "from hanlin import workspace\nprint(workspace.invoke({'operation':'create','title':'שלום','text':'🙂'})['effectState'])"
+                result = self.execute(source, cli=cli, apple_native=native)
+                self.assertEqual(result["exitCode"], 0, result)
+                self.assertEqual(result["stdout"].strip(), "confirmedCommitted")
+                self.assertIs(sys.modules["hanlin"], sentinel)
+            self.assertEqual(calls, [("agent.workspace", {"operation": "create", "title": "שלום", "text": "🙂"})] * 2)
+        finally:
+            if previous is None:
+                sys.modules.pop("hanlin", None)
+            else:
+                sys.modules["hanlin"] = previous
+
+    def test_workspace_keeps_acknowledgment_on_receipt_failure_without_replay(self):
+        calls = []
+        def native(operation, payload):
+            calls.append(operation)
+            return json.dumps({"error": "Native publication acknowledged; receipt persistence failed.",
+                "requiresReconciliation": True, "nativeResponseJSON": json.dumps({"effectState": "confirmedCommitted"}),
+                "commandID": "fixture-workspace-call"})
+        source = "try:\n workspace.invoke({'operation':'export','reference':'ref_fixture','fileName':'report.txt'})\nexcept RuntimeError as error:\n __hanlin_result__={'response':error.native_result,'reconcile':error.requires_reconciliation,'command':error.command_id}\n"
+        result = self.execute(source, apple_native=native)
+        self.assertEqual(result["exitCode"], 0, result)
+        self.assertEqual(result["value"], {"response": {"effectState": "confirmedCommitted"}, "reconcile": True,
+            "command": "fixture-workspace-call"})
+        self.assertEqual(calls, ["agent.workspace"])
+
+    def test_workspace_without_original_owner_fails_and_invalid_json_never_reaches_native(self):
+        unattached = self.execute("from hanlin import workspace\nworkspace.invoke({'operation':'list'})")
+        self.assertEqual(unattached["exitCode"], 1)
+        self.assertIn("original live host execution context", unattached["stderr"])
+        calls = []
+        def native(operation, payload):
+            calls.append(operation)
+            raise AssertionError("Invalid JSON reached native")
+        for source in ["workspace.invoke([])", "workspace.invoke({'operation':'read','offset':float('inf')})"]:
+            result = self.execute(source, apple_native=native)
+            self.assertEqual(result["exitCode"], 1)
+        self.assertEqual(calls, [])
+
     def test_missing_dependency_preserves_original_error_and_suggests_package_recovery(self):
         result = self.execute("print('before missing import')\nimport hanlin_dependency_missing_fixture_20261121\n", preview=8192)
         self.assertEqual(result["exitCode"], 1)

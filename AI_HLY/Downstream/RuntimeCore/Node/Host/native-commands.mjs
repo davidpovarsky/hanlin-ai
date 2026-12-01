@@ -70,27 +70,46 @@ export const apple = Object.freeze({
     const schemaRevision = options.schemaRevision ?? 1;
     if (!Number.isSafeInteger(schemaRevision) || schemaRevision < 1)
       throw new TypeError('Apple schemaRevision must be a positive integer.');
-    return invokeAppleTransport('apple.invoke', {operationID, parameters, schemaRevision});
+    return invokeHostTransport('apple.invoke', {operationID, parameters, schemaRevision});
   },
   async catalog(query = {}) {
     if (!query || typeof query !== 'object' || Array.isArray(query))
       throw new TypeError('Apple catalog query must be an object.');
-    return invokeAppleTransport('apple.catalog', query);
+    return invokeHostTransport('apple.catalog', query);
   },
 });
 
-async function invokeAppleTransport(operation, payload) {
+/** Access is issued to the original execution by its Session; JSON cannot choose an owner. */
+export const workspace = Object.freeze({
+  async invoke(command) {
+    if (!command || typeof command !== 'object' || Array.isArray(command))
+      throw new TypeError('Workspace command must be a JSON object.');
+    return invokeHostTransport('agent.workspace', command);
+  },
+});
+
+async function invokeHostTransport(operation, payload) {
   validateAppleJSON(payload);
   const encoded = JSON.stringify(payload);
-  const receipt = await runCommand('hanlin-apple', [operation, encoded]);
+  const isApple = operation.startsWith('apple.');
+  const receipt = await runCommand(isApple ? 'hanlin-apple' : 'hanlin-host', [operation, encoded]);
   if (receipt.exitCode !== 0) {
-    const detail = receipt.stderrPath ? await fs.readFile(receipt.stderrPath, 'utf8') : 'No native error receipt.';
-    throw Object.assign(new Error(detail.trim()), {
-      code: 'HANLIN_APPLE_API_FAILED', commandID: receipt.commandID,
+    const detail = receipt.stderrPath ? await fs.readFile(receipt.stderrPath, 'utf8').catch(() => 'Native error receipt is unavailable.') : 'No native error receipt.';
+    const failure = Object.assign(new Error(detail.trim()), {
+      code: isApple ? 'HANLIN_APPLE_API_FAILED' : 'HANLIN_HOST_API_FAILED', commandID: receipt.commandID,
       parentExecutionID: receipt.parentExecutionID, exitCode: receipt.exitCode,
+      requiresReconciliation: receipt.requiresReconciliation === true,
+      stdoutPath: receipt.stdoutPath, stderrPath: receipt.stderrPath,
     });
+    if (failure.requiresReconciliation && typeof receipt.stdoutPath === 'string') {
+      // A native effect was acknowledged before its durable receipt failed.
+      // Keep the response (or its unavailable path); never replay the command.
+      try { failure.nativeResult = JSON.parse(await fs.readFile(receipt.stdoutPath, 'utf8')); }
+      catch (error) { failure.nativeResultReadError = String(error); }
+    }
+    throw failure;
   }
-  if (typeof receipt.stdoutPath !== 'string') throw new Error('Apple API returned no native result artifact.');
+  if (typeof receipt.stdoutPath !== 'string') throw new Error('Host API returned no native result artifact.');
   return JSON.parse(await fs.readFile(receipt.stdoutPath, 'utf8'));
 }
 

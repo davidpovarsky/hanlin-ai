@@ -39,7 +39,7 @@ export class RuntimeCommandBroker {
         || !message.arguments.every(item => typeof item === 'string') || typeof message.cwd !== 'string'
         || !message.environment || typeof message.environment !== 'object' || Array.isArray(message.environment)
         || !Object.entries(message.environment).every(([name,value])=>name.length>0 && !name.includes('=') && !name.includes('\0') && typeof value==='string' && !value.includes('\0'))
-        || (message.engine != null && !['node','python','shell','apple-service'].includes(message.engine))
+        || (message.engine != null && !['node','python','shell','apple-service','host-service'].includes(message.engine))
         || (message.entryPoint != null && (typeof message.entryPoint!=='string' || message.entryPoint.includes('\0')))) {
       throw new Error('Malformed runtime command request.');
     }

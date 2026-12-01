@@ -5,7 +5,7 @@ import path from 'node:path';
 import os from 'node:os';
 import {randomUUID,createHash} from 'node:crypto';
 import {ExecutionJobs} from '../execution-jobs.mjs';
-import {runCommand,capabilities,apple} from '../native-commands.mjs';
+import {runCommand,capabilities,apple,workspace} from '../native-commands.mjs';
 import {runtimeCapabilities} from '../runtime-capabilities.mjs';
 import {Worker} from 'node:worker_threads';
 import {once} from 'node:events';
@@ -206,4 +206,71 @@ test('Apple wire rejects nonfinite values before enqueue so invalid schedules ca
   await assert.rejects(apple.invoke('notifications.schedule', {trigger: undefined}), /plain JSON/);
   const cycle = {}; cycle.self = cycle;
   await assert.rejects(apple.invoke('system.information', cycle), /JSON cycle/);
+});
+
+for (const moduleKind of ['esm', 'commonjs']) {
+  test(`workspace ${moduleKind} uses owned command ports and preserves an acknowledged result after receipt failure`, async t => {
+    // This exercises real worker/port/file lifecycle. The responder is a wire
+    // fixture; native workspace authorization has its separate hosted tests.
+    const root = await fs.mkdtemp(path.join(os.tmpdir(), 'hanlin-workspace-transport-'));
+    t.after(() => fs.rm(root, {recursive: true, force: true}));
+    const jobs = new ExecutionJobs({root: path.join(root, 'jobs'), workerURL: new URL('../execution-worker.mjs', import.meta.url)});
+    await jobs.initialize();
+    const parents = [];
+    for (const title of ['שלום', 'retained-ack']) {
+      const body = `try { return {value: await workspace.invoke({operation:'create',title:${JSON.stringify(title)},text:'תוכן 🙂'})}; }
+        catch(error) { return {code:error.code,reconcile:error.requiresReconciliation,result:error.nativeResult,
+          parent:error.parentExecutionID,stdoutPath:error.stdoutPath,message:error.message}; }`;
+      const source = moduleKind === 'esm'
+        ? `import {workspace} from 'hanlin:runtime'; export default await (async()=>{${body}})();`
+        : `const {workspace}=require('hanlin:runtime'); module.exports=(async()=>{${body}})();`;
+      parents.push(await jobs.start({source, moduleKind, workspace: root}));
+    }
+    const served = new Set();
+    const deadline = performance.now() + 20000;
+    while (parents.some(parent => !jobs.snapshot(parent.executionID).completedAt)) {
+      assert.ok(performance.now() < deadline, 'Workspace transport did not finish');
+      for (const parent of parents) for (const command of await jobs.commandRequests(parent.executionID)) {
+        if (served.has(command.id)) continue;
+        served.add(command.id);
+        assert.equal(command.command, 'hanlin-host');
+        assert.equal(command.engine, 'host-service');
+        assert.equal(command.arguments[0], 'agent.workspace');
+        const payload = JSON.parse(command.arguments[1]);
+        assert.equal(payload.operation, 'create');
+        assert.equal(payload.text, 'תוכן 🙂');
+        assert.equal(payload.owner, undefined);
+        const acknowledged = {fixture: true, parent: parent.executionID, title: payload.title, effectState: 'confirmedCommitted'};
+        const directory = path.dirname(command.standardInputPath);
+        const stdoutPath = path.join(directory, 'workspace-result.json');
+        const stderrPath = path.join(directory, 'workspace-error.log');
+        const failed = payload.title === 'retained-ack';
+        await fs.writeFile(stdoutPath, JSON.stringify(acknowledged));
+        await fs.writeFile(stderrPath, failed ? 'Native operation acknowledged; original durable receipt failed. Do not replay.' : '');
+        const response = {executionID: command.id, exitCode: failed ? 127 : 0, stdoutPath, stderrPath,
+          ...(failed ? {requiresReconciliation: true} : {})};
+        const file = path.join(directory, 'response.json');
+        await fs.writeFile(file + '.tmp', JSON.stringify(response)); await fs.rename(file + '.tmp', file);
+      }
+      await new Promise(resolve => setTimeout(resolve, 10));
+    }
+    assert.equal(served.size, 2, 'Expected one owned publication per worker: ' + JSON.stringify(parents.map(parent => jobs.snapshot(parent.executionID))));
+    for (let index = 0; index < parents.length; index++) {
+      const ended = await jobs.wait(parents[index].executionID);
+      assert.equal(ended.state, 'completed', JSON.stringify(ended));
+      const result = ended.result.value;
+      if (index === 0) {
+        assert.equal(result.value.title, 'שלום'); assert.equal(result.value.parent, parents[index].executionID);
+      } else {
+        assert.equal(result.code, 'HANLIN_HOST_API_FAILED'); assert.equal(result.reconcile, true);
+        assert.equal(result.result.parent, parents[index].executionID); assert.equal(result.parent, parents[index].executionID);
+        assert.equal(result.result.effectState, 'confirmedCommitted'); assert.ok(path.isAbsolute(result.stdoutPath));
+      }
+    }
+  });
+}
+test('workspace rejects lossy JSON and has no ambient owner outside an original execution', async () => {
+  await assert.rejects(workspace.invoke(null), /JSON object/);
+  await assert.rejects(workspace.invoke({operation: 'read', offset: Infinity}), /finite JSON/);
+  await assert.rejects(workspace.invoke({operation: 'list'}), error => error.code === 'HANLIN_NATIVE_COMMAND_ADAPTER_UNAVAILABLE');
 });

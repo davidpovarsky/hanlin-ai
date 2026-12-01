@@ -39,7 +39,8 @@ public final class NativeScriptHostServicesAdapter: NSObject, @unchecked Sendabl
         isolatesWindowStorage: Bool = false,
         canPresentUI: Bool = true,
         externalMiniAppOperation: HanlinMiniAppExternalOperation? = nil,
-        assistantServiceFactory: HanlinMiniAppAssistantServiceFactory? = nil
+        assistantServiceFactory: HanlinMiniAppAssistantServiceFactory? = nil,
+        agentWorkspaceAccess: HanlinAgentWorkspaceAccess? = nil
     ) {
         self.isolatesWindowStorage = isolatesWindowStorage
         self.sessionID = sessionID
@@ -51,7 +52,8 @@ public final class NativeScriptHostServicesAdapter: NSObject, @unchecked Sendabl
             origin: .nativeModule,
             capabilities: grantedCapabilities,
             sessionID: appSession,
-            canPresentUI: canPresentUI
+            canPresentUI: canPresentUI,
+            agentWorkspaceAccess: agentWorkspaceAccess
         )
         self.assistantService = assistantServiceFactory?(self.context)
         super.init()
@@ -354,7 +356,7 @@ public final class NativeScriptHostServicesAdapter: NSObject, @unchecked Sendabl
         completion: @escaping (String?, String?) -> Void
     ) {
         nonisolated(unsafe) let safeCompletion = completion
-        if targetID == "hanlin.host-services", action.hasPrefix("apple.") {
+        if targetID == "hanlin.host-services", action.hasPrefix("apple.") || action == "agent.workspace" {
             let ctx = context
             let requestID = UUID().uuidString.lowercased()
             let accepted = lock.withLock {
@@ -364,7 +366,7 @@ public final class NativeScriptHostServicesAdapter: NSObject, @unchecked Sendabl
                     defer { _ = self.lock.withLock { self.runtimeRequests.removeValue(forKey: requestID) } }
                     do {
                         try Task.checkCancellation()
-                        let response = try await HanlinHostServicesBroker.shared.invokeApple(
+                        let response = try await HanlinHostServicesBroker.shared.invokeHost(
                             operation: action, payloadJSON: payloadJSON, context: ctx)
                         guard self.lock.withLock({ !self.runtimeRequestsInvalidated }) else { return }
                         safeCompletion(response, nil)

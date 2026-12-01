@@ -3,6 +3,7 @@
 // never registers or executes a service.
 import path from 'node:path';
 import {createHash} from 'node:crypto';
+import {workspaceTypeDeclarations} from './workspace-types.mjs';
 
 const digest = value => createHash('sha256').update(value).digest('hex');
 const fallback = [
@@ -20,12 +21,14 @@ export function appleTypeOverlays({root, declarations, appleModule, synchronousG
   const runtime = [
     'declare module "hanlin:runtime" {',
     types,
+    workspaceTypeDeclarations,
     'export interface HanlinAppleDiscoveryRecord { operationID: string; family: string; frameworks: string[]; requestSchemaJSON: string; responseSchemaJSON: string; exposure: Record<string, string>; [key: string]: unknown; }',
     'export interface HanlinAppleRuntimeServices {',
     '  invoke<K extends HanlinAppleOperationID>(operationID: K, ...args: {} extends HanlinAppleParameters<K> ? [parameters?: HanlinAppleParameters<K>, options?: {schemaRevision?: number}] : [parameters: HanlinAppleParameters<K>, options?: {schemaRevision?: number}]): Promise<HanlinAppleResult<K>>;',
     '  catalog(query?: HanlinAppleCapabilityQuery): Promise<HanlinAppleDiscoveryRecord[]>;',
     '}',
     'export const apple: HanlinAppleRuntimeServices;',
+    'export const workspace: AgentWorkspaceServices;',
     '}',
     '',
   ].join('\n');
@@ -50,6 +53,7 @@ export function appleTypeOverlays({root, declarations, appleModule, synchronousG
       '  invoke<K extends import("hanlin:runtime").HanlinAppleOperationID>(operationID: K, ...args: {} extends import("hanlin:runtime").HanlinAppleParameters<K> ? [parameters?: import("hanlin:runtime").HanlinAppleParameters<K>, schemaRevision?: number] : [parameters: import("hanlin:runtime").HanlinAppleParameters<K>, schemaRevision?: number]): import("hanlin:runtime").HanlinAppleResult<K>;',
       '  catalog(query?: import("hanlin:runtime").HanlinAppleCapabilityQuery): import("hanlin:runtime").HanlinAppleDiscoveryRecord[];',
       '};',
+      'declare const workspace: { invoke<C extends import("hanlin:runtime").AgentWorkspaceCommand>(command: C): import("hanlin:runtime").AgentWorkspaceResponse<C>; };',
       'declare const console: { log(...values: unknown[]): void; warn(...values: unknown[]): void; error(...values: unknown[]): void; };',
       '',
     ].join('\n')]);

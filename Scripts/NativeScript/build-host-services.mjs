@@ -20,13 +20,16 @@ const diagnostics = ts.getPreEmitDiagnostics(program);
 if (diagnostics.length) throw new Error(ts.formatDiagnosticsWithColorAndContext(diagnostics, {
   getCanonicalFileName: p => p, getCurrentDirectory: () => root, getNewLine: () => '\n'}));
 const fixture = name => path.join(import.meta.dirname, 'Fixtures/HostServices', name + '.ts');
-const valid = ts.getPreEmitDiagnostics(ts.createProgram([fixture('valid'), fixture('live-activities'), fixture('assistant')], {...options, noEmit: true}));
+const valid = ts.getPreEmitDiagnostics(ts.createProgram([fixture('valid'), fixture('live-activities'), fixture('assistant'), fixture('workspace')], {...options, noEmit: true}));
 if (valid.length) throw new Error('The public NativeScript runtime facade example does not typecheck.');
 const invalid = ts.getPreEmitDiagnostics(ts.createProgram([fixture('invalid')], {...options, noEmit: true}));
 const expectedCodes = [2322, 2345, 2353, 7006];
 if (JSON.stringify(invalid.map(d => d.code).sort((a, b) => a - b)) !== JSON.stringify(expectedCodes)) {
   throw new Error(`NativeScript negative fixture diagnostics drifted: ${invalid.map(d => d.code).join(',')}`);
 }
+const invalidWorkspace = ts.getPreEmitDiagnostics(ts.createProgram([fixture('workspace-invalid')], {...options, noEmit: true}));
+if (JSON.stringify(invalidWorkspace.map(d => d.code).sort((a, b) => a - b)) !== JSON.stringify([2322, 2322, 2345, 2353]))
+  throw new Error(`Workspace negative fixture diagnostics drifted: ${invalidWorkspace.map(d => d.code).join(',')}`);
 const hash = createHash('sha256').update(await readFile(input))
   .update(await readFile(path.join(root, 'Packages/HanlinExpoUI/src/system-surfaces.ts')))
   .update(await readFile(path.join(root, 'Packages/HanlinExpoUI/src/miniapp-assistant.ts')))
@@ -47,13 +50,21 @@ const emitted = program.emit(undefined, (file, text) => {
   files.set(stem + (file.endsWith('.d.ts') ? '.d.ts' : '.mjs'), banner + relocated.replaceAll('\r\n', '\n'));
 });
 if (emitted.emitSkipped || files.size !== 8) throw new Error('NativeScript Host Services did not emit both JS and declarations.');
+// The original generator also projects the same canonical workspace types into
+// Node/TypeScript and JSC authoring. This asset registers no service or execution.
+const workspaceTypes = files.get('apple-services.d.ts').match(/export type AgentWorkspaceJSON[\s\S]*?(?=export declare function createWorkspaceServices)/)?.[0]?.trim();
+if (!workspaceTypes) throw new Error('The original workspace declarations were not emitted.');
+const runtimeTypesFile = path.join(root, 'AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs');
+const runtimeTypes = banner + 'export const workspaceTypeDeclarations = ' + JSON.stringify(workspaceTypes) + ';\n';
 files.set('package.json', JSON.stringify({name: '@hanlin/host-services', version: '1.0.0', private: true,
   type: 'module', main: 'index.mjs', types: 'index.d.ts'}, null, 2) + '\n');
 if (process.argv.includes('--write')) {
   await mkdir(output, {recursive: true});
   for (const [name, bytes] of files) await writeFile(path.join(output, name), bytes);
+  await writeFile(runtimeTypesFile, runtimeTypes);
 } else if (process.argv.includes('--check')) {
   for (const [name, bytes] of files) if (await readFile(path.join(output, name), 'utf8') !== bytes) throw new Error(`Generated NativeScript Host Services drift: ${name}`);
+  if (await readFile(runtimeTypesFile, 'utf8') !== runtimeTypes) throw new Error('Generated workspace runtime declarations drift.');
 } else throw new Error('Use --write after reviewing source changes, or --check for read-only compiler/drift verification.');
 // Resolve the actual package.json/types entry after emission and relocation,
 // rather than testing only imports of the TypeScript source module.

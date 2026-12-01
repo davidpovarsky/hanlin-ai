@@ -91,7 +91,7 @@ struct HanlinEmbeddedAppleBindingTests {
         let id = UUID()
         let dispatcher = RuntimeCommandDispatcher(fileLayout: layout, python: nil, shell: nil)
         do {
-            _ = try await dispatcher.invokeApple(operation: "apple.invoke",
+            _ = try await dispatcher.invokeHost(operation: "apple.invoke",
                 payloadJSON: #"{"operationID":"system.information","parameters":{},"schemaRevision":1}"#,
                 context: .forAgent(isFreeCode: true), directory: directory, executionID: id)
             Issue.record("A native receipt unexpectedly replaced a directory.")

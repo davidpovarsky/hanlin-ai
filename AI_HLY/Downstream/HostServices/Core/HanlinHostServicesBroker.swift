@@ -17,6 +17,24 @@ actor HanlinHostServicesBroker {
         try await systemServices.invokeApple(operation: operation, payloadJSON: payloadJSON, context: context)
     }
 
+    /// Extends the original facade. Wire data never selects or reconstructs a workspace owner.
+    func invokeHost(operation: String, payloadJSON: String, context: HanlinHostCallContext) async throws -> String {
+        switch operation {
+        case "apple.invoke", "apple.catalog":
+            return try await invokeApple(operation: operation, payloadJSON: payloadJSON, context: context)
+        case "agent.workspace":
+            guard let access = context.agentWorkspaceAccess else {
+                throw HanlinHostServiceError.invalidRequest("Workspace access requires an original SDK or active Session handle.")
+            }
+            if let owner = context.agentWorkspace, !owner.isSameWorkspace(as: access.identity) {
+                throw HanlinHostServiceError.invalidRequest("The issued workspace handle belongs to another original execution.")
+            }
+            return try await access.invokeWorkspace(payloadJSON: payloadJSON)
+        default:
+            throw HanlinHostServiceError.invalidRequest("The requested Host operation is not supported.")
+        }
+    }
+
     private init() {}
 
     // MARK: - Capability Checks

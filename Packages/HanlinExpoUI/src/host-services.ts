@@ -1,4 +1,5 @@
-import { createAppleServices } from './apple-services';
+import { createAppleServices, createWorkspaceServices } from './apple-services';
+export type { AgentWorkspaceJSON, AgentWorkspaceIdentity, AgentWorkspaceFileReference, AgentWorkspaceRetention, AgentWorkspaceVersionReference, AgentWorkspaceArtifact, AgentWorkspaceVersionOptions, AgentWorkspaceCommand, AgentWorkspaceFileReceipt, AgentWorkspaceResults, AgentWorkspaceResponse, AgentWorkspaceServices } from './apple-services';
 export type { AppleJSON, AppleParameters, AppleCapabilityQuery, AppleCapabilityDescriptor, AppleNativeServices, AppleInvocationOptions } from './apple-services';
 import { createMiniAppAssistant } from './miniapp-assistant';
 export type { MiniAppAssistant, MiniAppAssistantRequest, MiniAppAssistantPart, MiniAppAssistantModel, MiniAppAssistantEvent, MiniAppAssistantUsage, MiniAppAssistantRun, MiniAppAssistantResult, MiniAppAssistantOptions, MiniAppAssistantAbortSignal, MiniAppAssistantJSON } from './miniapp-assistant';
@@ -165,6 +166,7 @@ function publishWidget(request: ExpoWidgetPublicationRequest | string, family?: 
 
 export const hostServices = {
   apple: createAppleServices(invoke),
+  workspace: createWorkspaceServices(invoke),
   assistant: createMiniAppAssistant(invoke),
   actions: {
     /** Call once after loading the complete action table. Runs until session teardown. */
