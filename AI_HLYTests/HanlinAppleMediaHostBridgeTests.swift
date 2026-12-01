@@ -39,7 +39,8 @@ struct HanlinAppleMediaHostBridgeTests {
         let catalog = try await broker.invokeApple(operation: "apple.catalog",
             payloadJSON: #"{"family":"media","consumer":"agent"}"#, context: context)
         let entries = try JSONDecoder().decode([HanlinAppleCapabilityDescriptor].self, from: Data(catalog.utf8))
-        #expect(Set(entries.map(\.operationID)) == ["media.inspect_asset", "media.list_tracks", "media.read_metadata", "media.export_capabilities"])
+        #expect(Set(entries.map(\.operationID)) == Set(HanlinMediaOperation.allCases.map { "media." + $0.rawValue }))
+        #expect(entries.allSatisfy { $0.toolIDs == ["apple_media"] && $0.exposure["builtinTool"] == "exposed" })
         let inspected = try await broker.executeApple(operationID: "media.inspect_asset", context: context, inputs: [.fileURL(url)])
         let asset = try #require(JSONDecoder().decode(HanlinMediaResult.self, from: Data(inspected.utf8)).asset)
         #expect(asset.duration.seconds == 0.25)

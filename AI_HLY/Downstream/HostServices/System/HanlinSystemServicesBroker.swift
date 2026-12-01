@@ -257,13 +257,10 @@ public actor HanlinSystemServicesBroker {
 // MARK: - Unified Apple API transport
 
 extension HanlinSystemServicesBroker {
-    private nonisolated static func mediaInspection(_ operationID: String) -> HanlinMediaOperation? {
+    private nonisolated static func mediaOperation(_ operationID: String) -> HanlinMediaOperation? {
         guard operationID.hasPrefix("media."),
               let operation = HanlinMediaOperation(rawValue: String(operationID.dropFirst("media.".count))) else { return nil }
-        switch operation {
-        case .inspectAsset, .readMetadata, .listTracks, .exportCapabilities: return operation
-        case .exportAsset, .extractAudio, .extractFrames, .compose: return nil
-        }
+        return operation
     }
 
     /// Metadata reads never invoke a service or request an OS permission.
@@ -280,7 +277,7 @@ extension HanlinSystemServicesBroker {
                 context.appleOperationIDs?.contains($0.operationID) ?? true
             }.map { descriptor in
                 var entry = descriptor
-                let bound = Self.mediaInspection(entry.operationID) != nil || entry.operationID.hasPrefix("calendar.") ||
+                let bound = Self.mediaOperation(entry.operationID) != nil || entry.operationID.hasPrefix("calendar.") ||
                     entry.operationID.hasPrefix("contacts.") || entry.operationID.hasPrefix("maps.") ||
                     entry.operationID.hasPrefix("speech.") || entry.operationID.hasPrefix("translation.") ||
                     entry.operationID.hasPrefix("sound_analysis.") ||
@@ -310,6 +307,10 @@ extension HanlinSystemServicesBroker {
                     if entry.family == "speech" { entry.toolIDs = ["apple_speech"] }
                     if entry.family == "translation" { entry.toolIDs = ["apple_translation"] }
                     if entry.family == "sound_analysis" { entry.toolIDs = ["apple_sound_analysis"] }
+                    if entry.family == "media" {
+                        entry = Self.mediaHostDescriptor(entry)
+                        entry.toolIDs = ["apple_media"]
+                    }
                     if entry.operationID == "system.information" { entry.toolIDs = ["apple_system_information"] }
                     entry.exposure["builtinTool"] = allowed && !entry.toolIDs.isEmpty ? "exposed" : "notExposed"
                 }
@@ -356,8 +357,8 @@ extension HanlinSystemServicesBroker {
         try requireAppleOperation(operationID, context: context)
         try Task.checkCancellation()
         let inputFamily = String(operationID.prefix { $0 != "." })
-        let mediaInspection = Self.mediaInspection(operationID)
-        guard inputs.isEmpty || mediaInspection != nil || ["speech", "sound_analysis", "pdf", "photos", "vision"].contains(inputFamily),
+        let mediaOperation = Self.mediaOperation(operationID)
+        guard inputs.isEmpty || mediaOperation != nil || ["speech", "sound_analysis", "pdf", "photos", "vision"].contains(inputFamily),
               comparisonInput == nil || inputFamily == "vision",
               !["speech", "sound_analysis", "vision"].contains(inputFamily) || inputs.count <= 1 else {
             throw HanlinHostServiceError.invalidRequest("Typed resources do not match the selected Apple operation.")
@@ -366,7 +367,7 @@ extension HanlinSystemServicesBroker {
         guard case var .object(parameters) = try HanlinJSONValue.decodeCanonicalJSON(data, limits: .unbounded) else {
             throw HanlinHostServiceError.invalidRequest("Apple API parameters must be a JSON object.")
         }
-        if let operation = mediaInspection {
+        if let operation = mediaOperation {
             try requireCapability("media", in: context)
             if let supplied = parameters["operation"], supplied != .string(operation.rawValue) {
                 throw HanlinHostServiceError.invalidRequest("Media operationID and operation parameter disagree.")
@@ -374,10 +375,7 @@ extension HanlinSystemServicesBroker {
             parameters["operation"] = .string(operation.rawValue)
             let json = String(decoding: try HanlinJSONValue.object(parameters).canonicalJSONData(limits: .unbounded), as: UTF8.self)
             let request = try HanlinMediaRequest.decode(json, externalInputCount: inputs.isEmpty ? nil : inputs.count)
-            let result = try await HanlinAppleMediaService().execute(request, inputs: inputs) { event in
-                if let progress, let encoded = try? Self.appleJSON(event) { await progress(encoded) }
-            }
-            return try Self.appleJSON(result)
+            return try await executeMediaRequest(request, inputs: inputs, context: context, progress: progress)
         }
         if operationID.hasPrefix("calendar.") {
             try requireCapability("calendar", in: context)
