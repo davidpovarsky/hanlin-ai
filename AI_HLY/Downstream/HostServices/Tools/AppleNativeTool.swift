@@ -8,7 +8,7 @@ import HanlinScriptDeviceServices
 /// implementation and API schemas remain in HanlinScriptDeviceServices.
 @MainActor
 struct AppleNativeTool: NativeTool {
-    enum Kind: CaseIterable { case system, notifications, contacts, maps, location, weather, alarms, vision, pdf, catalog }
+    enum Kind: CaseIterable { case system, notifications, contacts, maps, location, weather, alarms, vision, pdf, naturalLanguage, catalog }
     let kind: Kind
 
     var name: String {
@@ -22,6 +22,7 @@ struct AppleNativeTool: NativeTool {
         case .alarms: "apple_alarms"
         case .vision: "apple_vision"
         case .pdf: "apple_pdf"
+        case .naturalLanguage: "apple_natural_language"
         case .catalog: "apple_capabilities"
         }
     }
@@ -36,6 +37,7 @@ struct AppleNativeTool: NativeTool {
         case .alarms: "Alarms and timers"
         case .vision: "Image analysis"
         case .pdf: "PDF documents"
+        case .naturalLanguage: "Language analysis"
         case .catalog: "Apple API catalog"
         }
         return RuntimeL10n.string(key)
@@ -51,6 +53,7 @@ struct AppleNativeTool: NativeTool {
         case .alarms: "alarm"
         case .vision: "viewfinder"
         case .pdf: "doc.richtext"
+        case .naturalLanguage: "textformat.abc"
         case .catalog: "apple.terminal"
         }
     }
@@ -65,6 +68,7 @@ struct AppleNativeTool: NativeTool {
         case .alarms: "alarms"
         case .vision: "vision"
         case .pdf: "pdf"
+        case .naturalLanguage: "natural_language"
         case .catalog: nil
         }
     }
@@ -99,6 +103,8 @@ struct AppleNativeTool: NativeTool {
             "Read native WeatherKit current, hourly, daily and minute forecasts, alerts, availability, units, attribution and source metadata. Unavailable regional data remains absent with availability status. Retain the returned Apple Weather attribution and legal links."
         case .alarms:
             "Schedule native AlarmKit alarms and countdown timers; inspect authorization and actual saved IDs/states; pause, resume, snooze, stop or cancel. Fixed dates preserve their instant; relative clock schedules use the device time zone. Provide a stable UUID for each new alarm. An OS acknowledgment means acceptance, not proof of delivery. Only this application’s alarms are accessible; never replace an existing UUID implicitly."
+        case .naturalLanguage:
+            "Analyze actual text locally with Apple NaturalLanguage: identify languages and hypotheses, tokenize and locate units, label syntax/names/lemmas/sentiment, compile/query gazetteers, inspect native embeddings, calculate vectors/distances/neighbors, discover contextual models, explicitly request system model assets, and return contextual token vectors. Text offsets are UTF-16 and validated against the original string. Models and assets report actual availability; no automatic downloads or invented vectors. Native contextual sequence limits are reported. Counts are caller-controlled."
         case .pdf:
             "Read, search, OCR, render, create, combine, split, reorder, rotate, bookmark, annotate, create/fill forms and export actual PDFs through native PDFKit and shared Vision. Supply ordered scoped inputAttachments or parameters.inputsBase64. Page numbers/ranges are one-based; PDF coordinates use points and bottom-left origin. Every edit returns a new document; source files remain unchanged. Native encryption and permissions are enforced; explicitly choose output encryption when needed. Passwords are write-only inputs and are masked in diagnostics. Actual output files can be previewed or shared through the original native UI; complete response bytes remain in the original result store."
         case .vision:
@@ -369,6 +375,19 @@ struct AppleNativeTool: NativeTool {
                 .init(key: "dpi", title: RuntimeL10n.string("Resolution in DPI"), kind: .number, minimum: 0.001),
                 .init(key: "maximumPixelDimension", title: RuntimeL10n.string("Maximum image dimension"), kind: .number, minimum: 1)
             ])])
+        case .naturalLanguage:
+            .init(panels: [.init(id: "language-options", title: RuntimeL10n.string("Language analysis settings"), fields: [
+                .init(key: "language", title: RuntimeL10n.string("Language code"), kind: .text),
+                .init(key: "unit", title: RuntimeL10n.string("Text unit"), kind: .choice,
+                    defaultValue: .string("model"), options: [
+                        .init(id: "model", title: RuntimeL10n.string("From your message")),
+                        .init(id: "word", title: RuntimeL10n.string("Words")),
+                        .init(id: "sentence", title: RuntimeL10n.string("Sentences")),
+                        .init(id: "paragraph", title: RuntimeL10n.string("Paragraphs")),
+                        .init(id: "document", title: RuntimeL10n.string("Whole document"))
+                    ]),
+                .init(key: "maximumCount", title: RuntimeL10n.string("Requested result count"), kind: .number, minimum: 1)
+            ])])
         case .system, .catalog: nil
         }
     }
@@ -411,6 +430,16 @@ struct AppleNativeTool: NativeTool {
                 parameters["coordinate"] = .object(["latitude": coordinate["latitude"]!, "longitude": coordinate["longitude"]!])
             }
             if let units = configuration["units"] { parameters["units"] = units }
+        }
+        if kind == .naturalLanguage,
+           let operation = HanlinNaturalLanguageOperation(rawValue:
+                String(operationID.dropFirst("natural_language.".count))) {
+            for key in ["language", "unit", "maximumCount"] where operation.requestKeys.contains(key) {
+                if let value = configuration[key] {
+                    if case let .string(text) = value, text.isEmpty || text == "model" { continue }
+                    parameters[key] = value
+                }
+            }
         }
         if kind == .pdf {
             if ["pdf.info", "pdf.extract_text", "pdf.search", "pdf.render_pages",
@@ -662,6 +691,44 @@ struct AppleNativeTool: NativeTool {
             return [.init(type: .card, title: title, footnote: attribution["legalAttributionText"] as? String,
                           systemImage: image, imageURL: attribution["squareMarkURL"] as? String,
                           actions: actions, children: children, allowsExpansion: true)]
+        }
+        if kind == .naturalLanguage, let object = value as? [String: Any] {
+            var children: [NativeUIBlock] = []
+            for key in ["languageHypotheses", "embedding"] {
+                if let values = object[key] as? [String: Any] {
+                    children.append(.init(type: .keyValueList, title: fieldTitle(key),
+                        keyValues: scalarValues(values), allowsExpansion: true))
+                }
+            }
+            for key in ["tokens", "neighbors", "contextualModels"] {
+                let records = object[key] as? [[String: Any]] ?? []
+                if !records.isEmpty {
+                    children.append(.init(type: .card, title: fieldTitle(key),
+                        items: records.map { record in
+                            var details = scalarValues(record)
+                            if let vector = record["vector"] as? [Double] {
+                                details.append(.init(key: RuntimeL10n.string("Vector dimensions"),
+                                    value: String(vector.count)))
+                            }
+                            return .init(title: record["text"] as? String ?? record["modelIdentifier"] as? String ?? "",
+                                subtitle: record["tag"] as? String ?? record["scheme"] as? String,
+                                body: details.map { $0.key + ": " + $0.value }.joined(separator: "\n"))
+                        }, compactItemLimit: 5, preferredExpandedPresentation: .fullScreen, allowsExpansion: true))
+                }
+            }
+            var values = scalarValues(object.filter { $0.key != "gazetteerDataBase64" })
+            if let vector = object["vector"] as? [Double] {
+                values.append(.init(key: RuntimeL10n.string("Vector dimensions"), value: String(vector.count)))
+            }
+            for key in ["availableSchemes", "unavailableSchemes"] {
+                if let list = object[key] as? [String] {
+                    values.append(.init(key: fieldTitle(key), value: list.joined(separator: ", ")))
+                }
+            }
+            return [.init(type: .card, title: title,
+                footnote: (object["warnings"] as? [String])?.joined(separator: "\n"),
+                systemImage: image, keyValues: values, actions: [copy], children: children,
+                preferredExpandedPresentation: .fullScreen, allowsExpansion: true)]
         }
         if kind == .pdf, let object = value as? [String: Any] {
             var children: [NativeUIBlock] = []

@@ -121,17 +121,18 @@ public struct HanlinNaturalLanguageRequest: Codable, Sendable {
         guard let object = try JSONSerialization.jsonObject(with: bytes) as? [String: Any],
               let raw = object["operation"] as? String,
               let operation = HanlinNaturalLanguageOperation(rawValue: raw),
-              Set(object.keys).isSubset(of: operation.requestKeys) else {
+              Set(object.keys).isSubset(of: operation.requestKeys),
+              !object.values.contains(where: { $0 is NSNull }) else {
             throw HanlinAppleDeviceServiceError.invalidRequest("invalid_natural_language_operation_or_fields")
         }
         // Reject unknown nested fields instead of silently changing a caller's intent.
         if let range = object["rangeUTF16"] as? [String: Any],
-           !Set(range.keys).isSubset(of: ["location", "length"]) {
+           (!Set(range.keys).isSubset(of: ["location", "length"]) || range.values.contains(where: { $0 is NSNull })) {
             throw HanlinAppleDeviceServiceError.invalidRequest("unknown_utf16_range_field")
         }
         let gazetteers = (object["gazetteers"] as? [[String: Any]] ?? []) +
             ((object["gazetteer"] as? [String: Any]).map { [$0] } ?? [])
-        guard gazetteers.allSatisfy({ Set($0.keys).isSubset(of: ["entries", "language", "scheme"]) }) else {
+        guard gazetteers.allSatisfy({ Set($0.keys).isSubset(of: ["entries", "language", "scheme"]) && !$0.values.contains(where: { $0 is NSNull }) }) else {
             throw HanlinAppleDeviceServiceError.invalidRequest("unknown_gazetteer_field")
         }
         let request = try JSONDecoder().decode(Self.self, from: bytes)
@@ -142,8 +143,8 @@ public struct HanlinNaturalLanguageRequest: Codable, Sendable {
     public func validate() throws {
         // The direct Swift surface enforces the same field ownership as JSON.
         let encoded = try JSONEncoder().encode(self)
-        let fields = try JSONSerialization.jsonObject(with: encoded) as! [String: Any]
-        guard Set(fields.keys).isSubset(of: operation.requestKeys) else { throw invalid("fields_do_not_belong_to_operation") }
+        guard let fields = try JSONSerialization.jsonObject(with: encoded) as? [String: Any],
+              Set(fields.keys).isSubset(of: operation.requestKeys) else { throw invalid("fields_do_not_belong_to_operation") }
         for value in [language, modelIdentifier, script].compactMap({ $0 }) {
             guard !value.isEmpty, !value.contains("\0") else { throw invalid("empty_or_invalid_identifier") }
         }
