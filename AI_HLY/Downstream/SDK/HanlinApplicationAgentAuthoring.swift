@@ -164,7 +164,7 @@ extension HanlinApplicationContext {
         return row
     }
 
-    private func saveAuthoringMutation<Value>(_ row: AllModels, _ mutation: () throws -> Value) throws -> Value {
+    func saveAuthoringMutation<Value>(_ row: AllModels, _ mutation: () throws -> Value) throws -> Value {
         let before = AllModels.AgentProfileStorageSnapshot(row)
         do {
             let value = try mutation()

@@ -29,6 +29,7 @@ import Testing
         let projected = try HanlinAgentCreatorPrivacy.profileTemplate(profile)
         #expect(!String(decoding: try JSONEncoder().encode(projected), as: UTF8.self).contains(secret))
         #expect(profile.workflows[0].defaultInputs["password"] == .string(secret))
+        #expect(try HanlinAgentCreatorPrivacy.credentialFindings(in: profile).contains { $0.field == "workflows" && $0.blocksSave })
     }
 
     @Test func currentCapabilityDefaultsAreProjectedWithoutSecretValuesOrChangedReferences() throws {
@@ -44,6 +45,19 @@ import Testing
         #expect(safe.configuration?.panels[0].fields[0].defaultValue == nil)
         #expect(safe.configuration?.panels[0].fields[1].defaultValue == .bool(true))
         #expect(descriptor.configuration?.panels[0].fields[0].defaultValue == .string("private-value"))
+    }
+
+    @Test func wholePromptScrubsCredentialEchoesAcrossTextAndCatalogProjections() throws {
+        let secret = "private-fixture-value"
+        var profile = HanlinAgentProfile(name: "Original", model: .init(provider: "fixture", modelID: "actual"))
+        profile.instructions = "Stored echo: " + secret
+        profile.home.content = .object(["password": .string(secret)])
+        let inventory = HanlinAgentAuthoringInventory(models: [
+            .init(id: UUID(), reference: profile.model, title: secret, features: [.text])
+        ], capabilities: [])
+        let prompt = try HanlinAgentCreatorPrompt.system(template: profile, inventory: inventory)
+        #expect(!prompt.contains(secret))
+        #expect(prompt.contains(profile.id.uuidString) && profile.instructions.hasSuffix(secret))
     }
 
     @Test func promptUsesOriginalCodecAndCatalogWithoutPretendingToGenerateOrTest() throws {

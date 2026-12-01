@@ -207,7 +207,7 @@ extension AllModels {
             draft.profile = try HanlinWorkflowProtectedInputs.protectProfile(draft.profile, in: hostContext ?? modelContext)
             history.draft = draft
         }
-        let authoringSource = consumingDraft?.source ?? source
+        let authoringSource = source ?? consumingDraft?.source
         if let current, current != profile || restoredFromRevision != nil || authoringSource != nil {
             guard current.revision < Int.max else { throw HanlinAgentProfileError.invalid("Agent revision cannot be advanced.") }
             if !history.snapshots.contains(where: { $0.revision == current.revision }) {
@@ -330,6 +330,16 @@ extension AllModels {
         guard history.revision == expectedHistoryRevision, let draft = history.draft,
               draft.revision == expectedDraftRevision else { throw HanlinAgentProfileError.revisionConflict }
         try writeAgentProfile(draft.profile, in: modelContext, consumingDraft: draft)
+    }
+
+    /// Applies a reviewed generation with one original-row mutation. An existing draft
+    /// can only be consumed against the exact draft and history the editor observed.
+    func applyGeneratedAgentProfile(_ profile: HanlinAgentProfile, source: HanlinAgentAuthoringSource?,
+                                    expectedHistoryRevision: UInt64, expectedDraftRevision: UInt64?) throws {
+        let history = try agentVersionHistory()
+        guard history.revision == expectedHistoryRevision,
+              history.draft?.revision == expectedDraftRevision else { throw HanlinAgentProfileError.revisionConflict }
+        try writeAgentProfile(profile, in: modelContext, consumingDraft: history.draft, source: source)
     }
 
     /// Transaction rollback for exactly the fields this original writer owns.

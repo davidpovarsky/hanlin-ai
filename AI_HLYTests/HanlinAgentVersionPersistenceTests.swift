@@ -64,6 +64,22 @@ import Testing
         #expect(history.metadata(for: 1)?.source == nil && history.metadata(for: 3)?.source == nil)
     }
 
+    @Test func invalidReviewedGenerationLeavesPriorDraftAndHistoryIntact() throws {
+        let (container, row, original) = try fixture()
+        var prior = original; prior.instructions = "Original draft"
+        try row.updateAgentVersionHistory(expectedRevision: row.agentVersionHistory().revision) { history, current in
+            history.draft = .init(baseProfileRevision: current.revision, profile: prior)
+        }
+        try container.mainContext.save()
+        let before = try row.agentVersionHistory()
+        var invalid = original; invalid.name = ""
+        #expect(throws: (any Error).self) {
+            try row.applyGeneratedAgentProfile(invalid, source: nil,
+                expectedHistoryRevision: before.revision, expectedDraftRevision: before.draft?.revision)
+        }
+        #expect(try row.agentVersionHistory() == before && row.agentProfileSnapshot() == original)
+    }
+
     @Test func staleContextCannotOverwriteMetadataOrClearAnotherSavedDraft() throws {
         let (container, row, original) = try fixture()
         let other = ModelContext(container); other.autosaveEnabled = false

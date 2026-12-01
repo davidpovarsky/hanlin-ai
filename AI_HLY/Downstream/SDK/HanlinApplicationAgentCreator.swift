@@ -89,8 +89,7 @@ public extension HanlinApplicationContext {
         if let editingProfileID { original = try agentProfile(editingProfileID) }
         else { original = .init(name: "New agent", model: requestedModel) }
         let inventory = try await agentAuthoringInventory(excludingAgentID: original.id)
-        let template = try HanlinAgentCreatorPrivacy.profileTemplate(original)
-        let system = try HanlinAgentCreatorPrompt.system(template: template, inventory: inventory)
+        let system = try HanlinAgentCreatorPrompt.system(template: original, inventory: inventory)
         try Task.checkCancellation()
         let controller = try conversationController(conversationID)
         let stream = try controller.send(.init(text: goal, modelRecordID: modelRecordID, tools: false,
@@ -109,6 +108,8 @@ public extension HanlinApplicationContext {
             case .message(let message):
                 if message.role == "assistant", message.id == admission?.responseRowID { finalMessage = message }
             case .state(.completed): completed = true
+            case .state(.cancelled): throw CancellationError()
+            case .state(.failed(let reason)): throw HanlinAgentProfileError.invalid(AgentDiagnosticsRedactor.sanitize(reason))
             default: break
             }
             onUpdate?(update)
@@ -140,20 +141,30 @@ public extension HanlinApplicationContext {
             return try createAgentProfile(proposal.profile, source: source)
         }
         guard originals.count == 1, let expectedHistoryRevision else { throw HanlinAgentProfileError.revisionConflict }
-        let draft = try saveAgentDraft(proposal.profile, expectedHistoryRevision: expectedHistoryRevision,
-            expectedDraftRevision: expectedDraftRevision, source: source)
-        let history = try agentVersionHistory(proposal.profile.id)
-        return try commitAgentDraft(profileID: proposal.profile.id, expectedHistoryRevision: history.revision,
-            expectedDraftRevision: draft.revision)
+        let row = try authoringAgentRow(proposal.profile.id)
+        return try saveAuthoringMutation(row) {
+            try row.applyGeneratedAgentProfile(proposal.profile, source: source,
+                expectedHistoryRevision: expectedHistoryRevision, expectedDraftRevision: expectedDraftRevision)
+            guard let profile = try row.agentProfileSnapshot() else { throw HanlinHostError.invalidRecord }
+            return profile
+        }
     }
 }
 
 @MainActor
 enum HanlinAgentCreatorPrompt {
     static func system(template: HanlinAgentProfile, inventory: HanlinAgentAuthoringInventory) throws -> String {
-        let encoder = JSONEncoder(); encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
-        let example = String(decoding: try encoder.encode(HanlinAgentCreationProposal(profile: template)), as: UTF8.self)
-        let catalog = String(decoding: try encoder.encode(inventory), as: UTF8.self)
+        let safeTemplate = try HanlinAgentCreatorPrivacy.profileTemplate(template)
+        let credentials = try HanlinAgentCreatorPrivacy.configurationCredentials(in: template)
+        func projection<Value: Encodable>(_ value: Value) throws -> String {
+            let object = try JSONSerialization.jsonObject(with: JSONEncoder().encode(value))
+            let safe = AgentDiagnosticsRedactor.redactKnownCredentials(in: AgentDiagnosticsRedactor.sanitizeJSONObject(object),
+                credentials: credentials.union(AgentDiagnosticsRedactor.credentials(in: object)))
+            return String(decoding: try JSONSerialization.data(withJSONObject: safe,
+                options: [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]), as: UTF8.self)
+        }
+        let example = try projection(HanlinAgentCreationProposal(profile: safeTemplate))
+        let catalog = try projection(inventory)
         return """
         Create a Hanlin agent configuration for the user's goal. Return exactly one JSON object matching the ORIGINAL Codable proposal below; do not return markdown fences or prose outside it. Produce the actual complete draft, not just advice.
         Preserve the template profile.id, profile.revision and schemaVersion exactly. Choose models and stable tool/Skill/MCP/MiniApp/child/knowledge/presentation references only from the supplied current inventory. Invent no installed IDs, permission state, completed installation, test success or provider readiness. Put useful missing components only in missingComponents; do not reference them as available profile capabilities.
@@ -179,6 +190,8 @@ enum HanlinAgentCreatorPrivacy {
                 for field in configuration.panels[panel].fields.indices {
                     if AgentDiagnosticsRedactor.isSensitiveField(configuration.panels[panel].fields[field].key) {
                         configuration.panels[panel].fields[field].defaultValue = nil
+                    } else if let value = configuration.panels[panel].fields[field].defaultValue {
+                        configuration.panels[panel].fields[field].defaultValue = try? safeValue(value)
                     }
                 }
             }
@@ -188,8 +201,12 @@ enum HanlinAgentCreatorPrivacy {
     }
 
     static func safeValue(_ value: HanlinJSONValue) throws -> HanlinJSONValue {
-        let json = String(decoding: try value.canonicalJSONData(limits: .unbounded), as: UTF8.self)
-        return try .decodeCanonicalJSON(Data(AgentDiagnosticsRedactor.sanitize(json).utf8), limits: .unbounded)
+        let input = try value.canonicalJSONData(limits: .unbounded)
+        let natural = try JSONSerialization.jsonObject(with: input, options: [.fragmentsAllowed])
+        let safe = AgentDiagnosticsRedactor.sanitizeJSONObject(natural)
+        if let original = natural as? NSObject, original.isEqual(safe) { return value }
+        let bytes = try JSONSerialization.data(withJSONObject: safe, options: [.fragmentsAllowed, .sortedKeys])
+        return try .decodeCanonicalJSON(bytes, limits: .unbounded)
     }
     static func profileTemplate(_ profile: HanlinAgentProfile) throws -> HanlinAgentProfile {
         var value = profile
@@ -276,6 +293,20 @@ enum HanlinAgentCreatorPrivacy {
         value.onFailure = try value.onFailure.map(safeStep)
         return value
     }
+    static func configurationCredentials(in profile: HanlinAgentProfile) throws -> Set<String> {
+        var credentials = Set<String>()
+        for value in profile.tools.map({ $0.attachment.configuration }) + [profile.home.content] {
+            let object = try JSONSerialization.jsonObject(with: value.canonicalJSONData(limits: .unbounded), options: [.fragmentsAllowed])
+            credentials.formUnion(AgentDiagnosticsRedactor.credentials(in: object))
+        }
+        for team in profile.teams {
+            for member in team.members {
+                if let dynamic = member.dynamicProfile { credentials.formUnion(try configurationCredentials(in: dynamic)) }
+            }
+        }
+        return credentials
+    }
+
     static func credentialFindings(in profile: HanlinAgentProfile) throws -> [HanlinAgentAuthoringReport.Finding] {
         var findings: [HanlinAgentAuthoringReport.Finding] = []
         let values = profile.tools.enumerated().map { ("tools[\($0.offset)].configuration", $0.element.attachment.configuration) }
@@ -286,6 +317,13 @@ enum HanlinAgentCreatorPrivacy {
                 findings.append(.init(field: field, reference: profile.id.uuidString, source: "AgentDiagnosticsRedactor",
                     state: .invalid, explanation: "Supply this credential through the original protected input path; generated profiles must not contain secret values."))
             }
+        }
+        let safe = try profileTemplate(profile)
+        for (field, changed) in [("workflows", profile.workflows != safe.workflows),
+                                 ("triggers", profile.triggers != safe.triggers),
+                                 ("teams", profile.teams != safe.teams)] where changed {
+            findings.append(.init(field: field, reference: profile.id.uuidString, source: "AgentDiagnosticsRedactor",
+                state: .invalid, explanation: "Replace the embedded credential with a protected input reference."))
         }
         return findings
     }
