@@ -247,7 +247,7 @@ public struct HanlinAppleTranslationService: Sendable {
     }
 
     @available(iOS 26.4, macOS 26.4, *)
-    static func makeAttributedText(_ input: HanlinAppleTranslationInput) throws -> AttributedString {
+    public static func makeAttributedText(_ input: HanlinAppleTranslationInput) throws -> AttributedString {
         try input.validate()
         var result = AttributedString(input.text)
         for span in input.spans ?? [] {
@@ -270,7 +270,7 @@ public struct HanlinAppleTranslationService: Sendable {
     }
 
     @available(iOS 26.4, macOS 26.4, *)
-    static func spanValues(_ text: AttributedString) -> [HanlinAppleTranslationSpan] {
+    public static func spanValues(_ text: AttributedString) -> [HanlinAppleTranslationSpan] {
         var offset = 0
         var spans: [HanlinAppleTranslationSpan] = []
         for run in text.runs {

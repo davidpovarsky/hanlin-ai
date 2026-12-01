@@ -66,7 +66,10 @@ installed or supported without the native availability result.
 ## Text, formatting, batching and cancellation
 
 The wire contract supports inline presentation intents, links and
-skipsTranslation using UTF-16 spans. Surrogate halves and out-of-bounds ranges
+skipsTranslation using UTF-16 spans. Public OS26.4 value helpers
+HanlinAppleTranslationService.makeAttributedText(_:) and spanValues(_:) let the
+existing UI/SDK render or encode those spans through the same implementation.
+They do not create sessions or perform translation. Surrogate halves and out-of-bounds ranges
 are rejected before native work. Mixed RTL/LTR, emoji and combining marks are
 retained. Overlapping inline intents merge; later explicit link/skip values take
 precedence. Apple aligns formatting in the translated AttributedString. The
