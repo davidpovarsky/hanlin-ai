@@ -76,9 +76,9 @@ private struct DelegationScriptModel: LanguageModelV3 {
         var profile = profile()
         profile.tools = [
             .init(attachment: .init(reference: .init(kind: .tool, sourceID: "fixture.host",
-                capabilityID: "fixture_read")), exposure: .direct),
+                capabilityID: "fixture_read"), title: "Fixture read"), exposure: .direct),
             .init(attachment: .init(reference: .init(kind: .tool, sourceID: "fixture.host",
-                capabilityID: "fixture_create")), exposure: .disabled)
+                capabilityID: "fixture_create"), title: "Fixture create"), exposure: .disabled)
         ]
         let stream = try await session.stream(messages: [.init(role: .user, text: "Read")],
             modelReference: profile.model, agentProfile: profile)
