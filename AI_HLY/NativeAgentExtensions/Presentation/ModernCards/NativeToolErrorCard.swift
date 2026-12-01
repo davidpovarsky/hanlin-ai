@@ -24,6 +24,7 @@ struct NativeToolErrorCard: View {
             }
         }
         .tint(.orange)
+        .accessibilityIdentifier("hanlin-native-error-card-" + block.id)
     }
 
     private var hasMoreContent: Bool {

@@ -6,6 +6,7 @@ import XCTest
 @MainActor
 final class HanlinNativeToolResultUITests: XCTestCase {
     private let resultTitle = "Historical partial media"
+    private let resultBlockID = "historical-partial-media"
     private let fileName = "historical-partial-frame.png"
     private let retainedFileID = "hanlin-retained-file-" + String(repeating: "0", count: 64)
 
@@ -14,39 +15,37 @@ final class HanlinNativeToolResultUITests: XCTestCase {
         let app = launchHistoricalMediaApp()
         defer { app.terminate() }
         openOriginalChat(in: app)
+        let card = partialErrorCard(in: app)
 
-        let partial = text(containing: "MEDIA_PARTIAL_RESULT", in: app)
-        XCTAssertTrue(partial.waitForExistence(timeout: 15), "The original partial result must remain an error card")
-        XCTAssertFalse(app.staticTexts[fileName].exists, "Nested output stays compact until explicitly expanded")
-        XCTAssertFalse(app.buttons["Preview"].exists)
-        XCTAssertFalse(app.buttons["Share"].exists)
+        let partial = text(containing: "MEDIA_PARTIAL_RESULT", in: card)
+        XCTAssertTrue(partial.exists, "The original partial result must remain an error card")
+        XCTAssertFalse(card.staticTexts[fileName].exists, "Nested output stays compact until explicitly expanded")
+        XCTAssertFalse(card.buttons["Preview"].exists)
+        XCTAssertFalse(card.buttons["Share"].exists)
         XCTAssertFalse(app.alerts["File unavailable"].exists, "Displaying a result must not resolve its file")
 
-        let expand = app.buttons["View all"].firstMatch
-        XCTAssertTrue(expand.waitForExistence(timeout: 15))
-        reveal(expand, in: app)
+        let expand = viewAll(in: card, app: app)
         XCTAssertTrue(expand.isHittable, "The partial error must expose the same expansion as other native cards")
         attachScreenshot("partial-native-error-before-expansion", in: app)
         expand.tap()
 
-        XCTAssertTrue(app.navigationBars[resultTitle].waitForExistence(timeout: 10))
-        XCTAssertTrue(app.staticTexts.matching(NSPredicate(
-            format: "label CONTAINS %@", "MEDIA_PARTIAL_RESULT"
-        )).allElementsBoundByIndex.contains(where: { $0.isHittable }),
-                      "The expanded result must preserve its partial-result explanation")
-        let registrationWarning = text(containing: "MEDIA_REGISTRATION_WARNING", in: app)
-        reveal(registrationWarning, in: app)
+        let expanded = expandedResult(in: app)
+        let expandedPartial = text(containing: "MEDIA_PARTIAL_RESULT", in: expanded)
+        reveal(expandedPartial, byScrolling: expanded, in: app)
+        XCTAssertTrue(expandedPartial.isHittable, "The expanded result must preserve its partial-result explanation")
+        let registrationWarning = text(containing: "MEDIA_REGISTRATION_WARNING", in: expanded)
+        reveal(registrationWarning, byScrolling: expanded, in: app)
         XCTAssertTrue(registrationWarning.isHittable, "The original registration failure must be visible")
 
-        let retainedFile = app.descendants(matching: .any)[retainedFileID].firstMatch
-        reveal(retainedFile, in: app)
-        XCTAssertTrue(app.staticTexts[fileName].firstMatch.exists)
+        let retainedFile = expanded.descendants(matching: .any)[retainedFileID].firstMatch
+        reveal(retainedFile, byScrolling: expanded, in: app)
+        XCTAssertTrue(expanded.staticTexts[fileName].firstMatch.exists)
         XCTAssertTrue(retainedFile.buttons["Preview file"].exists)
         XCTAssertTrue(retainedFile.buttons["Share or save file"].exists)
         XCTAssertFalse(app.alerts["File unavailable"].exists, "Expansion must not automatically open or share an output")
 
-        let failedFrame = text(containing: "Request index 2: MEDIA_FRAME_FAILURE", in: app)
-        reveal(failedFrame, in: app)
+        let failedFrame = text(containing: "Request index 2: MEDIA_FRAME_FAILURE", in: expanded)
+        reveal(failedFrame, byScrolling: expanded, in: app)
         XCTAssertTrue(failedFrame.isHittable, "Expansion must retain the actual failed request index")
         attachScreenshot("partial-native-error-retains-output-and-failures", in: app)
     }
@@ -56,17 +55,16 @@ final class HanlinNativeToolResultUITests: XCTestCase {
         let app = launchHistoricalMediaApp()
         defer { app.terminate() }
         openOriginalChat(in: app)
+        let card = partialErrorCard(in: app)
 
-        let expand = app.buttons["View all"].firstMatch
-        XCTAssertTrue(expand.waitForExistence(timeout: 15))
-        reveal(expand, in: app)
+        let expand = viewAll(in: card, app: app)
         expand.tap()
-        XCTAssertTrue(app.navigationBars[resultTitle].waitForExistence(timeout: 10))
+        let expanded = expandedResult(in: app)
 
-        let retainedFile = app.descendants(matching: .any)[retainedFileID].firstMatch
+        let retainedFile = expanded.descendants(matching: .any)[retainedFileID].firstMatch
         for (actionName, actionID) in [("Preview file", "preview"), ("Share or save file", "share")] {
             let action = retainedFile.buttons[actionName].firstMatch
-            reveal(action, in: app)
+            reveal(action, byScrolling: expanded, in: app)
             XCTAssertTrue(action.isEnabled)
             action.tap()
 
@@ -115,14 +113,63 @@ final class HanlinNativeToolResultUITests: XCTestCase {
                        "The test must use the original native chat and Composer")
     }
 
-    private func text(containing value: String, in app: XCUIApplication) -> XCUIElement {
-        app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", value)).firstMatch
+    private func partialErrorCard(in app: XCUIApplication) -> XCUIElement {
+        let matches = app.descendants(matching: .any)
+            .matching(identifier: "hanlin-native-error-card-" + resultBlockID)
+        let card = matches.firstMatch
+        XCTAssertTrue(card.waitForExistence(timeout: 15))
+        XCTAssertEqual(matches.count, 1, "The assertion must bind the exact historical error card")
+        let transcript = app.descendants(matching: .any)["hanlin-chat-transcript"].firstMatch
+        XCTAssertTrue(transcript.waitForExistence(timeout: 10))
+        reveal(card, byScrolling: transcript, in: app)
+        XCTAssertTrue(card.staticTexts[resultTitle].exists)
+        return card
     }
 
-    private func reveal(_ element: XCUIElement, in app: XCUIApplication) {
-        for _ in 0..<5 {
+    private func viewAll(in card: XCUIElement, app: XCUIApplication) -> XCUIElement {
+        let button = card.buttons["View all"].firstMatch
+        XCTAssertTrue(button.waitForExistence(timeout: 10), "Expand only this error card, not another native result")
+        let actions = card.scrollViews.containing(.button, identifier: "View all").firstMatch
+        XCTAssertTrue(actions.exists)
+        let transcript = app.descendants(matching: .any)["hanlin-chat-transcript"].firstMatch
+        reveal(actions, byScrolling: transcript, in: app)
+        // The existing action strip scrolls horizontally on compact layouts.
+        // Keep the gesture inside that strip instead of moving the transcript.
+        for _ in 0..<3 {
+            if button.isHittable { return button }
+            actions.swipeLeft()
+        }
+        XCTAssertTrue(button.isHittable, "This card's expansion control must be reachable")
+        return button
+    }
+
+    private func expandedResult(in app: XCUIApplication) -> XCUIElement {
+        XCTAssertTrue(app.navigationBars[resultTitle].waitForExistence(timeout: 10))
+        let expanded = app.descendants(matching: .any)
+            .matching(identifier: "hanlin-native-expanded-result-" + resultBlockID).firstMatch
+        XCTAssertTrue(expanded.waitForExistence(timeout: 10))
+        return expanded
+    }
+
+    private func text(containing value: String, in container: XCUIElement) -> XCUIElement {
+        container.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", value)).firstMatch
+    }
+
+    private func reveal(_ element: XCUIElement, byScrolling surface: XCUIElement, in app: XCUIApplication) {
+        for attempt in 0..<8 {
             if element.exists && element.isHittable { return }
-            app.swipeUp()
+            if element.exists && !element.frame.isEmpty {
+                // A previous assertion may have scrolled past this element.
+                if element.frame.midY < surface.frame.midY {
+                    surface.swipeDown()
+                } else {
+                    surface.swipeUp()
+                }
+            } else if attempt < 3 {
+                surface.swipeUp()
+            } else {
+                surface.swipeDown()
+            }
         }
         let hierarchy = XCTAttachment(string: app.debugDescription)
         hierarchy.name = "partial-native-error-unreachable-control"

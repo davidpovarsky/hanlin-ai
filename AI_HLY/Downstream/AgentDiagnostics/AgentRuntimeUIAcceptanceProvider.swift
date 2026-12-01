@@ -269,7 +269,7 @@ enum AgentRuntimeUIAcceptanceProvider {
                 let failedFrame = NativeUIBlock(type: .error, title: "Failed frames",
                     body: "Request index 2: MEDIA_FRAME_FAILURE",
                     systemImage: "exclamationmark.triangle", allowsExpansion: true)
-                let partial = NativeUIBlock(type: .error, title: "Historical partial media",
+                let partial = NativeUIBlock(id: "historical-partial-media", type: .error, title: "Historical partial media",
                     body: "MEDIA_PARTIAL_RESULT: Extraction completed partially.",
                     systemImage: "film.stack",
                     keyValues: [.init(key: "Status", value: "partial")],

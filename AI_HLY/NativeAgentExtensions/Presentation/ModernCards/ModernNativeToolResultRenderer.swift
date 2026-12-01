@@ -43,6 +43,7 @@ struct ModernNativeToolResultRenderer: View {
                     )
                     .padding()
                 }
+                .accessibilityIdentifier("hanlin-native-expanded-result-" + block.id)
                 .navigationTitle(block.title ?? String(localized: "Result card", bundle: HanlinLocalization.bundle))
                 .navigationBarTitleDisplayMode(.inline)
                 .presentationDragIndicator(.visible)
