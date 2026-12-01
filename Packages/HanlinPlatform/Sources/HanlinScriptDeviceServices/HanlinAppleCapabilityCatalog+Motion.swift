@@ -33,10 +33,12 @@ extension HanlinAppleCapabilityCatalog {
             "absoluteAltitudeMeters": number, "accuracyMeters": number, "precisionMeters": number
         ])
         let pedometer = object([
-            "startDate": date, "endDate": date, "numberOfSteps": count, "distanceMeters": number,
+            "startDate": date, "endDate": date,
+            "startTimestampSecondsSince1970": number, "endTimestampSecondsSince1970": number,
+            "numberOfSteps": count, "distanceMeters": number,
             "floorsAscended": count, "floorsDescended": count, "currentPaceSecondsPerMeter": number,
             "currentCadenceStepsPerSecond": number, "averageActivePaceSecondsPerMeter": number
-        ], required: ["startDate", "endDate", "numberOfSteps"])
+        ], required: ["startDate", "endDate", "startTimestampSecondsSince1970", "endTimestampSecondsSince1970", "numberOfSteps"])
         let sample = object([
             "sensor": sensor, "observedAt": date,
             "timestampSecondsSinceBoot": ["type": "number", "description": "Unmodified CMLogItem timestamp. Pedometer uses startDate/endDate and omits this field."],

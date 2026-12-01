@@ -280,7 +280,7 @@ extension HanlinSystemServicesBroker {
                 let bound = Self.mediaOperation(entry.operationID) != nil || entry.operationID.hasPrefix("calendar.") ||
                     entry.operationID.hasPrefix("contacts.") || entry.operationID.hasPrefix("maps.") ||
                     entry.operationID.hasPrefix("speech.") || entry.operationID.hasPrefix("translation.") ||
-                    entry.operationID.hasPrefix("sound_analysis.") ||
+                    entry.operationID.hasPrefix("sound_analysis.") || entry.operationID.hasPrefix("motion.") ||
                     entry.operationID.hasPrefix("photos.") || entry.operationID.hasPrefix("natural_language.") || entry.operationID.hasPrefix("pdf.") || entry.operationID.hasPrefix("vision.") || entry.operationID.hasPrefix("alarms.") || entry.operationID.hasPrefix("location.") || entry.operationID.hasPrefix("weather.") || entry.operationID.hasPrefix("notifications.") || entry.operationID == "system.information"
                 if bound {
                     let allowed = context.allowsAppleAPI && (entry.operationID == "system.information"
@@ -307,6 +307,7 @@ extension HanlinSystemServicesBroker {
                     if entry.family == "speech" { entry.toolIDs = ["apple_speech"] }
                     if entry.family == "translation" { entry.toolIDs = ["apple_translation"] }
                     if entry.family == "sound_analysis" { entry.toolIDs = ["apple_sound_analysis"] }
+                    if entry.family == "motion" { entry.toolIDs = ["apple_motion"] }
                     if entry.family == "media" {
                         entry = Self.mediaHostDescriptor(entry)
                         entry.toolIDs = ["apple_media"]
@@ -366,6 +367,19 @@ extension HanlinSystemServicesBroker {
         let data = Data(parametersJSON.utf8)
         guard case var .object(parameters) = try HanlinJSONValue.decodeCanonicalJSON(data, limits: .unbounded) else {
             throw HanlinHostServiceError.invalidRequest("Apple API parameters must be a JSON object.")
+        }
+        if operationID.hasPrefix("motion.") {
+            try requireCapability("motion", in: context)
+            let action = String(operationID.dropFirst("motion.".count))
+            if let supplied = parameters["operation"], supplied != .string(action) {
+                throw HanlinHostServiceError.invalidRequest("Motion operationID and operation parameter disagree.")
+            }
+            parameters["operation"] = .string(action)
+            let json = String(decoding: try HanlinJSONValue.object(parameters).canonicalJSONData(limits: .unbounded), as: UTF8.self)
+            let result = try await HanlinAppleMotionService().execute(HanlinMotionRequest.decode(json), progress: { event in
+                if let progress, let encoded = try? Self.appleJSON(event) { await progress(encoded) }
+            })
+            return try Self.appleJSON(result)
         }
         if let operation = mediaOperation {
             try requireCapability("media", in: context)

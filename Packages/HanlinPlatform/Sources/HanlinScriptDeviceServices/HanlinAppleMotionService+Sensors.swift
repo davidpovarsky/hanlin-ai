@@ -249,7 +249,9 @@ enum HanlinMotionNativeValues {
         return sample
     }
     static func pedometer(_ value: CMPedometerData) -> HanlinMotionPedometerValue {
-        .init(startDate: value.startDate, endDate: value.endDate, numberOfSteps: value.numberOfSteps.stringValue,
+        .init(startDate: value.startDate, endDate: value.endDate,
+            startTimestampSecondsSince1970: value.startDate.timeIntervalSince1970,
+            endTimestampSecondsSince1970: value.endDate.timeIntervalSince1970, numberOfSteps: value.numberOfSteps.stringValue,
             distanceMeters: value.distance?.doubleValue, floorsAscended: value.floorsAscended?.stringValue,
             floorsDescended: value.floorsDescended?.stringValue, currentPaceSecondsPerMeter: value.currentPace?.doubleValue,
             currentCadenceStepsPerSecond: value.currentCadence?.doubleValue,

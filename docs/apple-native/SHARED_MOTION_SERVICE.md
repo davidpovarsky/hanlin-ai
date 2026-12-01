@@ -132,7 +132,9 @@ altitude meters, pressure kilopascals, pace seconds/meter and cadence steps/seco
 Native negative heading/accuracy sentinels are preserved and documented as invalid.
 
 Sensor time is the unchanged `CMLogItem.timestamp`. Pedometer values retain the
-actual native date interval. `observedAt` is separate wall-clock receipt time.
+actual native date interval and numeric start/end timestamps in seconds since
+1970 so an ISO8601 second-resolution host encoder cannot erase subsecond data.
+`observedAt` is separate wall-clock receipt time.
 Statistics report configured native intervals separately from observed native
 timestamp cadence. Pedometer/altimeter native delivery cadence is controlled by
 Apple, not by the observation interval. `nativeStopRequested` records that the

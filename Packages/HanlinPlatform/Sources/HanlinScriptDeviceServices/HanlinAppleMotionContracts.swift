@@ -182,6 +182,9 @@ public struct HanlinMotionAltitudeValue: Codable, Sendable, Equatable {
 public struct HanlinMotionPedometerValue: Codable, Sendable, Equatable {
     public let startDate: Date
     public let endDate: Date
+    /// Numeric native instants retain subsecond precision even when a host uses ISO8601 second-resolution date encoding.
+    public let startTimestampSecondsSince1970: Double
+    public let endTimestampSecondsSince1970: Double
     /// Native integer counts use decimal strings to avoid JavaScript precision loss.
     public let numberOfSteps: String
     public let distanceMeters: Double?
@@ -205,7 +208,7 @@ public struct HanlinMotionSample: Codable, Sendable, Equatable {
     public var altitude: HanlinMotionAltitudeValue?
     public var pedometer: HanlinMotionPedometerValue?
 
-    var measurementTime: Double? { timestampSecondsSinceBoot ?? pedometer?.endDate.timeIntervalSince1970 }
+    var measurementTime: Double? { timestampSecondsSinceBoot ?? pedometer?.endTimestampSecondsSince1970 }
 }
 
 public struct HanlinMotionNativeFailure: Codable, Sendable, Equatable {

@@ -10,7 +10,7 @@ import HanlinScriptDeviceServices
 /// implementation and API schemas remain in HanlinScriptDeviceServices.
 @MainActor
 struct AppleNativeTool: NativeTool {
-    enum Kind: CaseIterable, Sendable { case system, notifications, contacts, maps, location, weather, alarms, vision, pdf, naturalLanguage, photos, speech, translation, soundAnalysis, media, catalog }
+    enum Kind: CaseIterable, Sendable { case system, notifications, contacts, maps, location, weather, alarms, vision, pdf, naturalLanguage, photos, speech, translation, soundAnalysis, media, motion, catalog }
     let kind: Kind
 
     var name: String {
@@ -30,6 +30,7 @@ struct AppleNativeTool: NativeTool {
         case .translation: "apple_translation"
         case .soundAnalysis: "apple_sound_analysis"
         case .media: "apple_media"
+        case .motion: "apple_motion"
         case .catalog: "apple_capabilities"
         }
     }
@@ -50,6 +51,7 @@ struct AppleNativeTool: NativeTool {
         case .translation: "Apple translation"
         case .soundAnalysis: "Sound analysis"
         case .media: "Audio and video"
+        case .motion: "Motion and fitness"
         case .catalog: "Apple API catalog"
         }
         return RuntimeL10n.string(key)
@@ -71,6 +73,7 @@ struct AppleNativeTool: NativeTool {
         case .translation: "character.bubble"
         case .soundAnalysis: "waveform.path"
         case .media: "film.stack"
+        case .motion: "sensor.fill"
         case .catalog: "apple.terminal"
         }
     }
@@ -91,6 +94,7 @@ struct AppleNativeTool: NativeTool {
         case .translation: "translation"
         case .soundAnalysis: "sound_analysis"
         case .media: "media"
+        case .motion: "motion"
         case .catalog: nil
         }
     }
@@ -135,6 +139,8 @@ struct AppleNativeTool: NativeTool {
             "Inspect Apple's actual sound classifier labels and native window constraints; analyze an authorized audio file or caller-owned PCM buffers using SoundAnalysis. Choose window duration, overlap, identifiers, confidence and result counts. Exact native window times and frame positions are preserved; progress contains only observed classifications. Use audioAttachment or parameters.audioBase64 for a file. PCM supports finite chunks; the same Swift service supports AsyncSequence input. No microphone or recording session starts implicitly. includeWindows:false streams observations without retaining every window in the final result. Partial failure retains actual native observations and is not a complete success."
         case .media:
             Self.mediaToolDescription
+        case .motion:
+            Self.motionToolDescription
         case .photos:
             "Query actual PhotoKit assets and albums with explicit filters, inspect native metadata/resources, render previews, export original image/video/resource bytes, create and edit assets/albums/membership/order, inspect authorization and persistent changes. Use real returned IDs and resource revisions. Asset creation accepts ordered scoped inputAttachments or parameters.inputsBase64 matching its resource descriptors. Read-write and add-only access are distinct; limited access never grants the entire library. Native commit receipts survive presentation failures; never automatically repeat a mutation. Original exports may retain metadata; rendered previews explicitly report stripping. Caller controls pagination, rendering and network access. Returned files support native preview and sharing."
         case .pdf:
@@ -417,7 +423,8 @@ struct AppleNativeTool: NativeTool {
                 (kind == .soundAnalysis &&
                 (try? JSONDecoder().decode(HanlinSoundAnalysisResult.self, from: Data(response.utf8)))?.completionStatus == "partial") ||
                 (kind == .media &&
-                (try? JSONDecoder().decode(HanlinMediaResult.self, from: Data(response.utf8)))?.completionStatus != "completed")
+                (try? JSONDecoder().decode(HanlinMediaResult.self, from: Data(response.utf8)))?.completionStatus != "completed") ||
+                (kind == .motion && Self.motionResultIsIncomplete(response))
             return NativeToolResult(
                 modelText: response, userText: blocks.first?.body ?? title, uiBlocks: blocks,
                 outcome: partial ? .failed : .succeeded,
@@ -556,6 +563,8 @@ struct AppleNativeTool: NativeTool {
         switch kind {
         case .media:
             nil // Native media request options are already available in the tool schema.
+        case .motion:
+            nil // Motion request options are available in the tool schema; dedicated composer UI has its own owner.
         case .soundAnalysis:
             .init(panels: [.init(id: "sound-analysis-options", title: RuntimeL10n.string("Sound analysis settings"), fields: [
                 .init(key: "windowDurationSeconds", title: RuntimeL10n.string("Analysis window in seconds"), kind: .number, minimum: 0),
@@ -987,6 +996,7 @@ struct AppleNativeTool: NativeTool {
                               visionSourceFile: NativeUIFileReference? = nil,
                               translationRequest: HanlinTranslationRequest? = nil) async throws -> [NativeUIBlock] {
         if kind == .media { return try Self.mediaResultBlocks(json: json) }
+        if kind == .motion { return try Self.motionResultBlocks(json: json) }
         let value = try JSONSerialization.jsonObject(with: Data(json.utf8), options: [.fragmentsAllowed])
         let copy = NativeUIAction(type: .copyText, title: RuntimeL10n.string("Copy response"),
                                   systemImage: "doc.on.doc", text: json)
@@ -1458,6 +1468,8 @@ struct AppleNativeTool: NativeTool {
         let data = Data(encoded.utf8)
         if kind == .media {
             deliverMediaProgress(encoded, sink: sink)
+        } else if kind == .motion {
+            deliverMotionProgress(encoded, sink: sink)
         } else if kind == .speech, let event = try? JSONDecoder().decode(HanlinAppleSpeechProgress.self, from: data) {
             if let transcript = event.transcript {
                 sink(RuntimeL10n.string(transcript.isFinal ? "Final transcript" : "Partial transcript") + ": " + transcript.text)
