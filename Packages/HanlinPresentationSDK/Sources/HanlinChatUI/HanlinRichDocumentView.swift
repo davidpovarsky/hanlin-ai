@@ -86,8 +86,8 @@ private final class HanlinRichDocumentSession {
     private func observeState() {
         state.onChange = { [weak self] snapshot in
             guard let self else { return }
-            var next = document; next.snapshot = snapshot
             do {
+                let next = try document.updatingSnapshot(snapshot)
                 _ = try next.encodedJSON()
                 document = next; error = nil; onChange?(next)
             } catch {
@@ -198,6 +198,7 @@ public struct HanlinRichDocumentEditor: View {
                         Button {
                             do {
                                 var next = document
+                                next.plainText = document.plainTextBase
                                 // Preserve rich programs, field state and the original
                                 // chronology of prose between interactive sections.
                                 let sections = document.parts.map { part -> String in
@@ -214,6 +215,7 @@ public struct HanlinRichDocumentEditor: View {
                                     }
                                 }
                                 next.source = sections.joined(separator: "\n")
+                                next = try next.updatingSnapshot(next.snapshot)
                                 _ = try next.encodedJSON(); document = next; editingText = false; error = nil
                             } catch { self.error = error.localizedDescription }
                         } label: { localized("Save") }

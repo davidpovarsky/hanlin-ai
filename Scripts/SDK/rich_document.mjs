@@ -80,6 +80,12 @@ function validate(document, expectedIdentity) {
     require(typeof document[field] === 'string', 'invalid_' + field);
     require(bytes(document[field]) <= limit, field + '_too_large');
   }
+  if (document.plainTextBaseBytes !== undefined && document.plainTextBaseBytes !== null) {
+    const boundary = document.plainTextBaseBytes, buffer = Buffer.from(document.plainText, 'utf8');
+    require(Number.isInteger(boundary) && boundary >= 0 && boundary <= buffer.length, 'invalid_plain_text_boundary');
+    const prefix = buffer.subarray(0, boundary), decoded = prefix.toString('utf8');
+    require(Buffer.compare(Buffer.from(decoded, 'utf8'), prefix) === 0, 'invalid_plain_text_boundary');
+  }
   const snapshot = document.snapshot;
   require(object(snapshot) && object(snapshot.identity) && object(snapshot.profile), 'invalid_snapshot');
   const identity = richDocumentIdentity(snapshot.identity);
@@ -138,5 +144,65 @@ export function createRichDocument({appID, conversationID, messageID, source, pl
     identity, profile, values: clone(prior?.snapshot.values ?? {}),
     expandedActivityIDs: clone(prior?.snapshot.expandedActivityIDs ?? [])
   }};
-  return validate(document, identity);
+  return projectRichDocumentState(validate(document, identity));
+}
+
+
+// A bounded fallback from original typed field state, not a DSL interpreter or
+// another component renderer. The generated suffix is replaced after reopening.
+function humanValue(value, depth = 0) {
+  if (depth >= 12 || value === null || typeof value === 'boolean') return '';
+  if (typeof value === 'string') return value.trim();
+  if (typeof value === 'number') return Number.isFinite(value) ? JSON.stringify(value) : '';
+  if (Array.isArray(value)) return value.slice(0, 256).map(v => humanValue(v, depth + 1)).filter(Boolean).join(' · ');
+  if (!object(value)) return '';
+  if (value.componentType !== undefined && Object.hasOwn(value, 'value')) return humanValue(value.value, depth + 1);
+  if (typeof value.__hanlinOpenUIDate === 'string') return value.__hanlinOpenUIDate;
+  return Object.keys(value).sort().filter(k => k !== 'id' && k !== 'componentType' && !k.startsWith('__hanlin'))
+    .slice(0, 256).map(k => humanValue(value[k], depth + 1)).filter(Boolean).join(' · ');
+}
+function fittingText(value, rawBudget, jsonBudget) {
+  if (rawBudget <= 0 || jsonBudget <= 0) return '';
+  if (bytes(value) <= rawBudget && bytes(JSON.stringify(value)) - 2 <= jsonBudget) return value;
+  if (rawBudget < 3 || jsonBudget < 3) return '';
+  let result = '', raw = 0, encoded = 0;
+  for (const scalar of value) {
+    const nextRaw = bytes(scalar), nextJSON = bytes(JSON.stringify(scalar)) - 2;
+    if (raw + nextRaw + 3 > rawBudget || encoded + nextJSON + 3 > jsonBudget) break;
+    result += scalar; raw += nextRaw; encoded += nextJSON;
+  }
+  return result + '…';
+}
+export function projectRichDocumentState(document, values) {
+  validate(document);
+  const next = clone(document);
+  next.snapshot.values = clone(values === undefined ? document.snapshot.values : values);
+  const base = document.plainTextBaseBytes == null ? document.plainText
+    : Buffer.from(document.plainText, 'utf8').subarray(0, document.plainTextBaseBytes).toString('utf8');
+  next.plainText = base;
+  delete next.plainTextBaseBytes;
+  // Validate source/state before projection. They are never trimmed for a summary.
+  validate(next);
+  next.plainTextBaseBytes = bytes(base);
+  const baseSize = bytes(JSON.stringify(next));
+  if (baseSize > richDocumentLimits.documentBytes) {
+    delete next.plainTextBaseBytes;
+    return validate(next);
+  }
+  let rawBudget = richDocumentLimits.plainTextBytes - bytes(base);
+  let jsonBudget = richDocumentLimits.documentBytes - baseSize;
+  const seen = new Set();
+  for (const key of Object.keys(next.snapshot.values).sort().slice(0, 256)) {
+    const fragment = humanValue(next.snapshot.values[key]);
+    if (!fragment || seen.has(fragment) || base.includes(fragment)) continue;
+    seen.add(fragment);
+    const separator = next.plainText ? '\n' : '';
+    const fitted = fittingText(fragment, rawBudget - bytes(separator), jsonBudget - (separator ? 2 : 0));
+    if (!fitted) break;
+    const addition = separator + fitted;
+    next.plainText += addition;
+    rawBudget -= bytes(addition); jsonBudget -= bytes(JSON.stringify(addition)) - 2;
+    if (fitted !== fragment) break;
+  }
+  return validate(next);
 }
