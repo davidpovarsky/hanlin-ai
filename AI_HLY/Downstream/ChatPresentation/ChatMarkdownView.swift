@@ -300,13 +300,17 @@ final class ChatWebBrowser: NSObject, @MainActor SFSafariViewControllerDelegate 
         let identifier: String
         let title: String
         let symbol: String
+        private let opener: Opener
 
+        @MainActor
         init(destination: URL, identifier: String, title: String, symbol: String) {
             self.destination = destination
             self.identifier = identifier
             self.title = title
             self.symbol = symbol
+            opener = Opener()
             super.init()
+            opener.activity = self
         }
 
         override var activityType: UIActivity.ActivityType? { .init("hanlin.browser." + identifier) }
@@ -315,9 +319,22 @@ final class ChatWebBrowser: NSObject, @MainActor SFSafariViewControllerDelegate 
         override func canPerform(withActivityItems activityItems: [Any]) -> Bool { true }
 
         override func perform() {
+            let destination = destination
+            let opener = opener
             MainActor.assumeIsolated {
+                opener.open(destination)
+            }
+        }
+
+        // UIActivity.perform is nonisolated; keep its escaping completion on MainActor.
+        @MainActor
+        private final class Opener {
+            weak var activity: UIActivity?
+
+            func open(_ destination: URL) {
+                guard let activity else { return }
                 UIApplication.shared.open(destination, options: [:]) { opened in
-                    self.activityDidFinish(opened)
+                    activity.activityDidFinish(opened)
                 }
             }
         }
