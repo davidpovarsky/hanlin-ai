@@ -20,13 +20,14 @@ struct ProviderCapabilities: Sendable {
     init(model: AllModels) {
         let provider = (model.company ?? "").uppercased()
         let isLocal = provider == "LOCAL"
+        let isCoreAI = provider == "COREAI"
         let hasTools = model.supportsToolUse && !isLocal
 
         supportsStreaming = true
         supportsNativeToolCalling = hasTools
-        supportsStreamingToolArguments = hasTools
+        supportsStreamingToolArguments = hasTools && !isCoreAI
         supportsParallelToolCalls = hasTools
-        supportsStructuredOutput = hasTools
+        supportsStructuredOutput = hasTools && !isCoreAI
         supportsReasoningSummary = model.supportsReasoning
         supportsVisibleThinking = model.supportsReasoning
         supportsToolCallIDs = hasTools

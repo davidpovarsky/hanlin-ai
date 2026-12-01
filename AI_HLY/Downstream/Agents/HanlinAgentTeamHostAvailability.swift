@@ -19,6 +19,7 @@ enum HanlinAgentTeamHostAvailability {
                 unavailabilityReason: "The configured base model is unavailable or ambiguous.")
         }
         let native = HanlinAppleModelCatalogAdapter.isNative(model)
+        let coreAI = HanlinCoreAIModelCatalogAdapter.isNative(model)
         var features = Set<HanlinAgentModelFeature>()
         if model.supportsTextGen { features.insert(.text) }
         if model.supportsMultimodal { features.insert(.imageInput) }
@@ -35,6 +36,9 @@ enum HanlinAgentTeamHostAvailability {
             reason = "The configured model does not support this agent's text run."
         } else if native && !HanlinAppleModelCatalogAdapter.isAvailable {
             reason = "The Apple on-device model is not available on this device."
+        } else if coreAI && (!HanlinCoreAIModelCatalogAdapter.runtimeAvailable
+            || (try? HanlinCoreAIModelCatalogAdapter.configuration(for: model)) == nil) {
+            reason = "The local Core AI model resources or runtime are unavailable on this device."
         } else if !features.contains(.toolUse)
             && (profile.defaultToolExposure == .direct || profile.tools.contains { $0.exposure == .direct }) {
             reason = "The configured model cannot receive the agent's directly exposed tools."

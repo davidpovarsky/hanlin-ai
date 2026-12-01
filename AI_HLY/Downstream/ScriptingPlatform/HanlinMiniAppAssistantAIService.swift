@@ -375,6 +375,7 @@ final class HanlinMiniAppAssistantModelResolver {
     func models() throws -> [HanlinMiniAppAssistantModel] {
         try eligibleModels().map { model in
             let native = HanlinAppleModelCatalogAdapter.isNative(model)
+                || HanlinCoreAIModelCatalogAdapter.isNative(model)
             return .init(id: model.id, modelID: model.name ?? "", displayName: model.presentationName,
                 provider: model.company ?? "", imageInput: model.supportsMultimodal && !native,
                 structuredOutput: !native, onDevice: native)
@@ -387,6 +388,10 @@ final class HanlinMiniAppAssistantModelResolver {
         return HanlinDefaultChatPolicy.orderedModels(try context.fetch(FetchDescriptor<AllModels>())).filter { model in
             guard !model.isHidden, model.supportsTextGen, !(model.name ?? "").isEmpty else { return false }
             if HanlinAppleModelCatalogAdapter.isNative(model) { return HanlinAppleModelCatalogAdapter.isAvailable }
+            if HanlinCoreAIModelCatalogAdapter.isNative(model) {
+                return HanlinCoreAIModelCatalogAdapter.runtimeAvailable
+                    && (try? HanlinCoreAIModelCatalogAdapter.configuration(for: model, supportsToolUse: false)) != nil
+            }
             guard let rows = groups[model.company ?? ""], rows.count == 1, let row = rows.first,
                   !row.isHidden, model.company?.uppercased() != "LOCAL",
                   let credential = try? HanlinAppProviderCredentials.shared.resolve(row), !credential.isEmpty else { return false }
@@ -405,7 +410,8 @@ final class HanlinMiniAppAssistantModelResolver {
             selected = matches.first
         } else {
             selected = HanlinDefaultChatPolicy.defaultModel(in: eligible)
-                ?? eligible.first(where: { HanlinAppleModelCatalogAdapter.isNative($0) })
+                ?? eligible.first(where: { HanlinAppleModelCatalogAdapter.isNative($0)
+                    || HanlinCoreAIModelCatalogAdapter.isNative($0) })
         }
         guard let model = selected else { throw HanlinMiniAppAssistantError.unavailable }
         let messages = try request.sdkMessages()
@@ -422,6 +428,23 @@ final class HanlinMiniAppAssistantModelResolver {
                 HanlinAppleModelCatalogAdapter.configuration(for: model,
                     temperature: request.temperature ?? HanlinDefaultChatPolicy.temperature,
                     maxTokens: request.maxOutputTokens ?? HanlinDefaultChatPolicy.maxTokens))
+        } else if HanlinCoreAIModelCatalogAdapter.isNative(model) {
+            guard request.responseSchemaJSON == nil, !containsImage, request.reasoning != true else {
+                throw HanlinMiniAppAssistantError.unsupportedContent
+            }
+            let configuration = try HanlinCoreAIModelCatalogAdapter.configuration(for: model,
+                temperature: request.temperature ?? HanlinDefaultChatPolicy.temperature,
+                maxTokens: request.maxOutputTokens ?? HanlinDefaultChatPolicy.maxTokens,
+                supportsToolUse: false)
+            engine = try await HanlinCoreAIModelCatalogAdapter.makeEngine(configuration: configuration)
+            try lease.requireActive()
+            let live = try eligibleModels().filter { $0.id == model.id }
+            guard live.count == 1, let current = live.first,
+                  try HanlinCoreAIModelCatalogAdapter.configuration(for: current,
+                    supportsToolUse: false).endpoint == configuration.endpoint,
+                  current.name == configuration.modelID else {
+                throw HanlinMiniAppAssistantError.staleConfiguration
+            }
         } else {
             let provider = try HanlinApplicationModelAccess(context: context).provider(model.company ?? "")
             guard !provider.isHidden, let key = try HanlinAppProviderCredentials.shared.resolve(provider),

@@ -1014,6 +1014,10 @@ class SystemOptimizer {
         if HanlinAppleModelCatalogAdapter.isNative(model) {
             return .sdk(try HanlinAppleModelCatalogAdapter.configuration(for: model, maxTokens: 2048))
         }
+        if HanlinCoreAIModelCatalogAdapter.isNative(model) {
+            return .sdk(try HanlinCoreAIModelCatalogAdapter.configuration(for: model,
+                maxTokens: 2048, supportsToolUse: false))
+        }
         if company.uppercased() == "LOCAL" {
             guard let path = getLocalModelPath(for: name) else { throw HanlinChatError.notConfigured }
             return .local(modelID: name, modelURL: URL(fileURLWithPath: path))
@@ -1045,7 +1049,9 @@ class SystemOptimizer {
         switch target {
         case .sdk(let configuration):
             let engine: HanlinAISDKAgentEngine
-            if HanlinAISDKProviderFactory.descriptor(for: configuration).kind == .appleOnDevice {
+            if HanlinCoreAIProvider.isCoreAI(configuration) {
+                engine = try await HanlinCoreAIModelCatalogAdapter.makeEngine(configuration: configuration)
+            } else if HanlinAISDKProviderFactory.descriptor(for: configuration).kind == .appleOnDevice {
                 engine = try HanlinAppleOnDeviceProvider.makeEngine(configuration: configuration)
             } else {
                 let session = URLSessionConfiguration.ephemeral

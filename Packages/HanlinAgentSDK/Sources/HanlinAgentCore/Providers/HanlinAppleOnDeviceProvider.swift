@@ -52,15 +52,25 @@ import FoundationModels
 /// fail before generation instead of quietly executing through another authority.
 public struct HanlinAppleLanguageModel: LanguageModelV3 {
     public let provider = "apple-on-device"
-    public let modelId = HanlinAppleOnDeviceProvider.modelID
+    public let modelId: String
     private let toolBridge: (@Sendable (LanguageModelV3CallOptions) async throws -> LanguageModelV3StreamResult)?
-    public init() { toolBridge = nil }
+    public init() { modelId = HanlinAppleOnDeviceProvider.modelID; toolBridge = nil }
 
     #if canImport(FoundationModels)
-    /// Internal acceptance seam in the original provider. The public factory and all
-    /// shipping capability gates remain text-only until actual Apple acceptance passes.
+    /// Adapts an explicitly loaded native language model to the original engine.
+    /// The caller retains model selection/loading; this does not change the Apple
+    /// System factory's text-only gate or authorize any host tool effects.
     @available(iOS 27.0, macOS 27.0, *)
-    init<Model: FoundationModels.LanguageModel>(toolBridgeModel: Model) {
+    public init<Model: FoundationModels.LanguageModel>(localModel: Model, modelID: String) {
+        self.init(toolBridgeModel: localModel, modelID: modelID)
+    }
+
+    /// Reuses the original native bridge for an explicitly loaded local model.
+    /// The public Apple System factory retains its separate text-only capability gate.
+    @available(iOS 27.0, macOS 27.0, *)
+    init<Model: FoundationModels.LanguageModel>(toolBridgeModel: Model,
+        modelID: String = HanlinAppleOnDeviceProvider.modelID) {
+        self.modelId = modelID
         toolBridge = { options in
             try await HanlinAppleToolSessionBridge.stream(options: options, model: toolBridgeModel)
         }
