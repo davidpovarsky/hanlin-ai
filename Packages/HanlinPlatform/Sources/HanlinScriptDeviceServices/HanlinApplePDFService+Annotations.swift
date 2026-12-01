@@ -36,7 +36,7 @@ extension HanlinApplePDFService {
         for number in pages {
             try Task.checkCancellation()
             for (index, annotation) in try page(number, in: document).annotations.enumerated() {
-                guard annotation.type == PDFAnnotationSubtype.widget.rawValue else { continue }
+                guard annotation.type == PDFAnnotationSubtype.widget.hanlinTypeName else { continue }
                 if let names, !names.contains(annotation.fieldName ?? "") { continue }
                 fields.append(formField(annotation, reference: reference(annotation, page: number, index: index),
                                         includeValues: includeValues))
@@ -85,8 +85,8 @@ extension HanlinApplePDFService {
         }
         for (entry, annotation) in zip(entries, targets) {
             try Task.checkCancellation()
-            try require(annotation.type == PDFAnnotationSubtype.widget.rawValue ? document.allowsDocumentChanges : document.allowsCommenting,
-                        annotation.type == PDFAnnotationSubtype.widget.rawValue ? "documentChanges" : "commenting")
+            try require(annotation.type == PDFAnnotationSubtype.widget.hanlinTypeName ? document.allowsDocumentChanges : document.allowsCommenting,
+                        annotation.type == PDFAnnotationSubtype.widget.hanlinTypeName ? "documentChanges" : "commenting")
             try apply(entry.properties, to: annotation, document: document)
         }
         return try zip(entries, targets).map { entry, annotation in
@@ -101,8 +101,8 @@ extension HanlinApplePDFService {
             throw HanlinAppleDeviceServiceError.invalidRequest("duplicate_pdf_annotation_target")
         }
         for annotation in annotations {
-            try require(annotation.type == PDFAnnotationSubtype.widget.rawValue ? document.allowsDocumentChanges : document.allowsCommenting,
-                        annotation.type == PDFAnnotationSubtype.widget.rawValue ? "documentChanges" : "commenting")
+            try require(annotation.type == PDFAnnotationSubtype.widget.hanlinTypeName ? document.allowsDocumentChanges : document.allowsCommenting,
+                        annotation.type == PDFAnnotationSubtype.widget.hanlinTypeName ? "documentChanges" : "commenting")
         }
         for annotation in annotations { try Task.checkCancellation(); annotation.page?.removeAnnotation(annotation) }
         return annotations.count
@@ -147,7 +147,7 @@ extension HanlinApplePDFService {
         try require(document.allowsFormFieldEntry, "formFieldEntry")
         let all: [(PDFAnnotation, Int, Int)] = try (0..<document.pageCount).flatMap { index in
             try page(index + 1, in: document).annotations.enumerated().compactMap { offset, annotation in
-                annotation.type == PDFAnnotationSubtype.widget.rawValue ? (annotation, index + 1, offset) : nil
+                annotation.type == PDFAnnotationSubtype.widget.hanlinTypeName ? (annotation, index + 1, offset) : nil
             }
         }
         var touched = Set<ObjectIdentifier>()
@@ -159,7 +159,7 @@ extension HanlinApplePDFService {
                 targets = all.filter { $0.0.fieldName == name }
             } else if let target = update.target {
                 let annotation = try resolve(target, in: document)
-                guard annotation.type == PDFAnnotationSubtype.widget.rawValue else {
+                guard annotation.type == PDFAnnotationSubtype.widget.hanlinTypeName else {
                     throw HanlinAppleDeviceServiceError.invalidRequest("pdf_target_is_not_form_field")
                 }
                 if annotation.widgetFieldType == .button, annotation.widgetControlType == .radioButtonControl,
@@ -311,28 +311,28 @@ extension HanlinApplePDFService {
                               document: PDFDocument) throws {
         try properties.validate()
         let type = annotation.type ?? ""
-        let textTypes = [PDFAnnotationSubtype.freeText.rawValue, PDFAnnotationSubtype.popup.rawValue, PDFAnnotationSubtype.widget.rawValue]
+        let textTypes = [PDFAnnotationSubtype.freeText.hanlinTypeName, PDFAnnotationSubtype.popup.hanlinTypeName, PDFAnnotationSubtype.widget.hanlinTypeName]
         if properties.fontName != nil || properties.fontSize != nil || properties.fontColor != nil || properties.alignment != nil {
             guard textTypes.contains(type) else { throw HanlinAppleDeviceServiceError.invalidRequest("pdf_font_properties_require_text_annotation") }
         }
         if properties.startPoint != nil || properties.endPoint != nil || properties.startLineStyle != nil || properties.endLineStyle != nil {
-            guard type == PDFAnnotationSubtype.line.rawValue else { throw HanlinAppleDeviceServiceError.invalidRequest("pdf_line_properties_require_line_annotation") }
+            guard type == PDFAnnotationSubtype.line.hanlinTypeName else { throw HanlinAppleDeviceServiceError.invalidRequest("pdf_line_properties_require_line_annotation") }
         }
-        if properties.interiorColor != nil, ![PDFAnnotationSubtype.square.rawValue, PDFAnnotationSubtype.circle.rawValue, PDFAnnotationSubtype.line.rawValue].contains(type) {
+        if properties.interiorColor != nil, ![PDFAnnotationSubtype.square.hanlinTypeName, PDFAnnotationSubtype.circle.hanlinTypeName, PDFAnnotationSubtype.line.hanlinTypeName].contains(type) {
             throw HanlinAppleDeviceServiceError.invalidRequest("pdf_fill_color_requires_shape_annotation")
         }
-        if properties.paths != nil, type != PDFAnnotationSubtype.ink.rawValue { throw HanlinAppleDeviceServiceError.invalidRequest("pdf_paths_require_ink_annotation") }
-        if properties.quadrilateralPoints != nil, ![PDFAnnotationSubtype.highlight.rawValue, PDFAnnotationSubtype.underline.rawValue, PDFAnnotationSubtype.strikeOut.rawValue].contains(type) {
+        if properties.paths != nil, type != PDFAnnotationSubtype.ink.hanlinTypeName { throw HanlinAppleDeviceServiceError.invalidRequest("pdf_paths_require_ink_annotation") }
+        if properties.quadrilateralPoints != nil, ![PDFAnnotationSubtype.highlight.hanlinTypeName, PDFAnnotationSubtype.underline.hanlinTypeName, PDFAnnotationSubtype.strikeOut.hanlinTypeName].contains(type) {
             throw HanlinAppleDeviceServiceError.invalidRequest("pdf_quadrilaterals_require_markup_annotation")
         }
         if properties.url != nil || properties.destination != nil {
-            guard type == PDFAnnotationSubtype.link.rawValue || (type == PDFAnnotationSubtype.widget.rawValue && annotation.widgetControlType == .pushButtonControl) else {
+            guard type == PDFAnnotationSubtype.link.hanlinTypeName || (type == PDFAnnotationSubtype.widget.hanlinTypeName && annotation.widgetControlType == .pushButtonControl) else {
                 throw HanlinAppleDeviceServiceError.invalidRequest("pdf_destination_requires_link_or_push_button")
             }
         }
-        if properties.stampName != nil, type != PDFAnnotationSubtype.stamp.rawValue { throw HanlinAppleDeviceServiceError.invalidRequest("pdf_stamp_name_requires_stamp_annotation") }
-        if properties.icon != nil, type != PDFAnnotationSubtype.text.rawValue { throw HanlinAppleDeviceServiceError.invalidRequest("pdf_icon_requires_text_note") }
-        if properties.isOpen != nil, ![PDFAnnotationSubtype.text.rawValue, PDFAnnotationSubtype.popup.rawValue].contains(type) {
+        if properties.stampName != nil, type != PDFAnnotationSubtype.stamp.hanlinTypeName { throw HanlinAppleDeviceServiceError.invalidRequest("pdf_stamp_name_requires_stamp_annotation") }
+        if properties.icon != nil, type != PDFAnnotationSubtype.text.hanlinTypeName { throw HanlinAppleDeviceServiceError.invalidRequest("pdf_icon_requires_text_note") }
+        if properties.isOpen != nil, ![PDFAnnotationSubtype.text.hanlinTypeName, PDFAnnotationSubtype.popup.hanlinTypeName].contains(type) {
             throw HanlinAppleDeviceServiceError.invalidRequest("pdf_open_state_requires_note_or_popup")
         }
         for field in properties.clearFields ?? [] {
@@ -551,31 +551,40 @@ extension HanlinApplePDFService {
             }
             value.border = .init(style: style, width: border.lineWidth, dashPattern: (border.dashPattern as? [NSNumber])?.map(\.doubleValue))
         }
-        if [PDFAnnotationSubtype.square.rawValue, PDFAnnotationSubtype.circle.rawValue, PDFAnnotationSubtype.line.rawValue].contains(type) {
+        if [PDFAnnotationSubtype.square.hanlinTypeName, PDFAnnotationSubtype.circle.hanlinTypeName, PDFAnnotationSubtype.line.hanlinTypeName].contains(type) {
             value.interiorColor = color(annotation.interiorColor)
         }
-        if [PDFAnnotationSubtype.freeText.rawValue, PDFAnnotationSubtype.popup.rawValue, PDFAnnotationSubtype.widget.rawValue].contains(type) {
+        if [PDFAnnotationSubtype.freeText.hanlinTypeName, PDFAnnotationSubtype.popup.hanlinTypeName, PDFAnnotationSubtype.widget.hanlinTypeName].contains(type) {
             value.fontName = annotation.font?.fontName; value.fontSize = annotation.font.map { Double($0.pointSize) }
             value.fontColor = color(annotation.fontColor)
             switch annotation.alignment { case .left: value.alignment = .left; case .center: value.alignment = .center; case .right: value.alignment = .right; default: break }
         }
-        if type == PDFAnnotationSubtype.line.rawValue {
+        if type == PDFAnnotationSubtype.line.hanlinTypeName {
             value.startPoint = point(annotation.startPoint); value.endPoint = point(annotation.endPoint)
             value.startLineStyle = lineEnding(annotation.startLineStyle); value.endLineStyle = lineEnding(annotation.endLineStyle)
         }
-        if [PDFAnnotationSubtype.highlight.rawValue, PDFAnnotationSubtype.underline.rawValue, PDFAnnotationSubtype.strikeOut.rawValue].contains(type) {
+        if [PDFAnnotationSubtype.highlight.hanlinTypeName, PDFAnnotationSubtype.underline.hanlinTypeName, PDFAnnotationSubtype.strikeOut.hanlinTypeName].contains(type) {
             value.quadrilateralPoints = annotation.quadrilateralPoints?.map(pointValue)
         }
-        if type == PDFAnnotationSubtype.ink.rawValue { value.paths = annotation.paths?.map(pathElements) }
-        if type == PDFAnnotationSubtype.stamp.rawValue { value.stampName = annotation.stampName }
-        if type == PDFAnnotationSubtype.text.rawValue || type == PDFAnnotationSubtype.popup.rawValue { value.isOpen = annotation.isOpen }
+        if type == PDFAnnotationSubtype.ink.hanlinTypeName { value.paths = annotation.paths?.map(pathElements) }
+        if type == PDFAnnotationSubtype.stamp.hanlinTypeName { value.stampName = annotation.stampName }
+        if type == PDFAnnotationSubtype.text.hanlinTypeName || type == PDFAnnotationSubtype.popup.hanlinTypeName { value.isOpen = annotation.isOpen }
         if let url = (annotation.action as? PDFActionURL)?.url ?? annotation.url { value.url = url.absoluteString }
         if let destination = (annotation.action as? PDFActionGoTo)?.destination ?? annotation.destination, let page = destination.page {
             let index = document.index(for: page)
             if index < document.pageCount { value.destination = .init(pageNumber: index + 1, x: destination.point.x, y: destination.point.y) }
         }
-        let field = type == PDFAnnotationSubtype.widget.rawValue ? formField(annotation, reference: reference, includeValues: includeFormValues) : nil
+        let field = type == PDFAnnotationSubtype.widget.hanlinTypeName ? formField(annotation, reference: reference, includeValues: includeFormValues) : nil
         return .init(reference: reference, type: type, properties: value, hasAppearanceStream: annotation.hasAppearanceStream, formField: field)
+    }
+}
+
+private extension PDFAnnotationSubtype {
+    /// PDFAnnotation.type uses a name such as "FreeText". The public subtype
+    /// constant represents the PDF name token "/FreeText" instead. Compare like
+    /// representations without changing the native name exposed in our results.
+    var hanlinTypeName: String {
+        rawValue.hasPrefix("/") ? String(rawValue.dropFirst()) : rawValue
     }
 }
 #endif

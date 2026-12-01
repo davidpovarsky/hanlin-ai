@@ -89,7 +89,11 @@ struct HanlinApplePDFAnnotationTests {
         #expect(annotations.count == 4)
         let actualCircle = try #require(annotations.first { $0.reference.expectedName == "circle" })
         #expect(actualCircle.properties.bounds == circle.bounds)
-        #expect(annotations.first { $0.reference.expectedName == "note" }?.properties.contents == "שלום Hanlin")
+        let actualNote = try #require(annotations.first { $0.reference.expectedName == "note" })
+        #expect(actualNote.type == "FreeText")
+        #expect(actualNote.properties.contents == "שלום Hanlin")
+        #expect(actualNote.properties.fontSize == 18)
+        #expect(actualNote.properties.alignment == .right)
         #expect(annotations.first { $0.reference.expectedName == "ink" }?.properties.paths?.isEmpty == false)
         #expect(annotations.first { $0.reference.expectedName == "link" }?.properties.destination?.pageNumber == 2)
         var patch = HanlinApplePDFAnnotationProperties()
@@ -132,7 +136,12 @@ struct HanlinApplePDFAnnotationTests {
         #expect((annotation.properties.bounds?.width ?? 0) > 0)
         let output = try #require(PDFDocument(data: Self.bytes(result)))
         #expect(output.page(at: 0)?.string?.contains("HANLIN") == true)
-        #expect(output.page(at: 0)?.annotations.contains { $0.type == PDFAnnotationSubtype.underline.rawValue } == true)
+        #expect(annotation.type == "Underline")
+        let persisted = try #require(output.page(at: 0)?.annotations.first { $0.type == "Underline" })
+        #expect(persisted.value(forAnnotationKey: .subtype) as? String == PDFAnnotationSubtype.underline.rawValue)
+        #expect(persisted.quadrilateralPoints?.count == 4)
+        let reopened = try await service.execute(.init(operation: .annotations), inputs: [.data(Self.bytes(result))])
+        #expect(reopened.annotations?.first?.properties.quadrilateralPoints == annotation.properties.quadrilateralPoints)
     }
 
     @Test @MainActor
