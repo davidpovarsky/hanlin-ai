@@ -90,7 +90,7 @@ struct HanlinWorkspaceArtifactDetailView: View {
             let receipts = center.exports.filter { $0.originalReference == artifact.referenceID }
             if !receipts.isEmpty {
                 Section(text("workspace.exportReceipts")) {
-                    ForEach(receipts) { HanlinWorkspaceExportReceiptView(value: $0, handle: center.handle) }
+                    ForEach(receipts) { HanlinWorkspaceFileReceiptView(receipt: $0.receipt, handle: center.handle) }
                 }
             }
 

@@ -135,4 +135,77 @@ struct HanlinAgentWorkspaceUITests {
         do { _ = try await center.read(artifact, offset: 0, limit: 1); Issue.record("Removed version was read by UI") }
         catch HanlinHostError.staleContext { }
     }
+
+    @Test func importedDraftReadsMetadataAndCopiesCurrentBytesOnlyOnSave() async throws {
+        let (context, store, _, center) = try fixture()
+        defer { try? FileManager.default.removeItem(at: store.directory) }
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let source = directory.appendingPathComponent("שלום.txt")
+        try Data("old".utf8).write(to: source)
+        let selected = try await HanlinWorkspaceImportedFile.metadata(source)
+        #expect(selected.url == source && selected.byteCount == 3)
+        #expect(center.imports.isEmpty && center.artifacts.isEmpty)
+        let current = Data("actual bytes at Save".utf8)
+        try current.write(to: source)
+        let receipt = try await center.importFile(selected, title: "Current", mimeType: "text/plain",
+            versionOf: nil, expectedLatestVersion: nil, retention: .durable)
+        let published = try await HanlinFileService.physicalURL(for: receipt.file.virtualPath,
+            area: .documents, scope: .agent, context: context)
+        defer { try? FileManager.default.removeItem(at: published.deletingLastPathComponent()) }
+        let artifact = try #require(receipt.artifact)
+        #expect(receipt.registrationError == nil && receipt.file.byteCount == current.count)
+        #expect(center.imports == [receipt] && center.lastCreated == artifact)
+        let read = try await center.read(artifact, offset: 0, limit: Int.max)
+        #expect(read.data == current)
+    }
+
+    @Test func fileRemovedAfterSelectionDoesNotCreateAnImportReceiptFromCachedBytes() async throws {
+        let (_, store, _, center) = try fixture()
+        defer { try? FileManager.default.removeItem(at: store.directory) }
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let source = directory.appendingPathComponent("removed.txt")
+        try Data("do not cache this payload".utf8).write(to: source)
+        let selected = try await HanlinWorkspaceImportedFile.metadata(source)
+        try FileManager.default.removeItem(at: source)
+        do {
+            _ = try await center.importFile(selected, title: "Removed", mimeType: "text/plain",
+                versionOf: nil, expectedLatestVersion: nil, retention: .durable)
+            Issue.record("Import used cached data after its selected source disappeared")
+        } catch { }
+        #expect(center.imports.isEmpty && center.artifacts.isEmpty && center.lastCreated == nil)
+    }
+
+    @Test func publishedImportSurvivesVersionConflictWithoutPhantomVersionOrReplay() async throws {
+        let (context, store, _, center) = try fixture()
+        defer { try? FileManager.default.removeItem(at: store.directory) }
+        try await center.create(Data("one".utf8), title: "Versioned", mimeType: "text/plain",
+            versionOf: nil, expectedLatestVersion: nil, retention: .durable)
+        let first = try #require(center.lastCreated)
+        try await center.create(Data("two".utf8), title: "Versioned", mimeType: "text/plain",
+            versionOf: first, expectedLatestVersion: 1, retention: .durable)
+        let second = try #require(center.lastCreated)
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let source = directory.appendingPathComponent("conflicted.txt")
+        let bytes = Data("published despite the concurrent version".utf8)
+        try bytes.write(to: source)
+        let selected = try await HanlinWorkspaceImportedFile.metadata(source)
+        let receipt = try await center.importFile(selected, title: "Conflicted", mimeType: "text/plain",
+            versionOf: first, expectedLatestVersion: 1, retention: .durable)
+        let published = try await HanlinFileService.physicalURL(for: receipt.file.virtualPath,
+            area: .documents, scope: .agent, context: context)
+        defer { try? FileManager.default.removeItem(at: published.deletingLastPathComponent()) }
+        #expect(receipt.artifact == nil && receipt.registrationError != nil)
+        #expect(center.imports == [receipt] && center.lastCreated == second && center.artifacts.count == 2)
+        #expect(try Data(contentsOf: published) == bytes)
+        let preview = try await NativeUIRetainedFileAccess.workspace(center.handle).resolve(receipt.file)
+        #expect(preview == published)
+        center.refresh()
+        #expect(center.imports == [receipt] && center.latestVersion(first.id) == 2)
+    }
 }

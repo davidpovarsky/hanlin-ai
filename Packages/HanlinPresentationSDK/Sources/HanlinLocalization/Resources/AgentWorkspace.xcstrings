@@ -1776,6 +1776,57 @@
           }
         }
       }
+    },
+    "workspace.importOnSave": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The selected file will be copied in chunks when you save."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הקובץ שנבחר יועתק בחלקים בעת השמירה."
+          }
+        }
+      }
+    },
+    "workspace.importReceipts": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imported files"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קבצים שיובאו"
+          }
+        }
+      }
+    },
+    "workspace.fileIndexWarning": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file was saved, but its artifact entry could not be recorded. The file below is the completed result."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הקובץ נשמר, אך רישומו באינדקס התוצרים נכשל. הקובץ שלהלן הוא התוצאה שנשמרה."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

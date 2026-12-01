@@ -141,6 +141,7 @@ final class HanlinWorkspaceArtifactCenter {
     let handle: HanlinAgentWorkspaceAccess
     private(set) var artifacts: [HanlinAgentArtifactDescriptor] = []
     private(set) var exports: [HanlinWorkspaceExportReceipt] = []
+    private(set) var imports: [HanlinAgentArtifactFileReceipt] = []
     private(set) var pendingExports = Set<String>()
     private(set) var lastCreated: HanlinAgentArtifactDescriptor?
     private(set) var lastForgotten: String?
@@ -195,6 +196,21 @@ final class HanlinWorkspaceArtifactCenter {
         refresh()
     }
 
+    @discardableResult
+    func importFile(_ selected: HanlinWorkspaceImportedFile, title: String, mimeType: String,
+                    versionOf: HanlinAgentArtifactDescriptor?, expectedLatestVersion: UInt64?,
+                    retention: HanlinAgentArtifactDescriptor.Retention) async throws -> HanlinAgentArtifactFileReceipt {
+        let receipt = try await handle.importFile(selected.url, title: title, mimeType: mimeType,
+            artifactID: versionOf?.id, expectedLatestVersion: expectedLatestVersion,
+            retention: retention, dependencies: versionOf.map { [$0.versionReference] } ?? [])
+        // Publication is an effect receipt even when the index CAS fails afterwards.
+        // Keep the actual file/ACK, never retry the copy or pretend a version was saved.
+        imports.append(receipt)
+        if let artifact = receipt.artifact { lastCreated = artifact }
+        refresh()
+        return receipt
+    }
+
     func update(_ reviewed: HanlinAgentArtifactDescriptor, title: String,
                 retention: HanlinAgentArtifactDescriptor.Retention) throws {
         _ = try handle.update(reference: reviewed.referenceID, expectedMetadataRevision: reviewed.metadataRevision,
@@ -215,21 +231,22 @@ final class HanlinWorkspaceArtifactCenter {
 }
 
 struct HanlinWorkspaceImportedFile: Sendable {
-    let data: Data
+    let url: URL
     let name: String
     let mimeType: String
+    let byteCount: Int?
 
     /// This URL comes only from the native file importer. Store ownership is
     /// supplied later by the already issued workspace handle, never by this URL.
-    @concurrent static func read(_ url: URL) async throws -> Self {
+    @concurrent static func metadata(_ url: URL) async throws -> Self {
         let granted = url.startAccessingSecurityScopedResource()
         defer { if granted { url.stopAccessingSecurityScopedResource() } }
         try Task.checkCancellation()
-        let values = try url.resourceValues(forKeys: [.isRegularFileKey, .contentTypeKey])
+        let values = try url.resourceValues(forKeys: [.isRegularFileKey, .contentTypeKey, .fileSizeKey])
         guard values.isRegularFile == true else { throw HanlinHostError.invalidArguments }
-        let data = try Data(contentsOf: url)
         try Task.checkCancellation()
-        return .init(data: data, name: url.lastPathComponent,
-            mimeType: values.contentType?.preferredMIMEType ?? "application/octet-stream")
+        return .init(url: url, name: url.lastPathComponent,
+            mimeType: values.contentType?.preferredMIMEType ?? "application/octet-stream",
+            byteCount: values.fileSize)
     }
 }

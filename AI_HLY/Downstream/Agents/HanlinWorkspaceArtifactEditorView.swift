@@ -85,8 +85,11 @@ struct HanlinWorkspaceArtifactEditorView: View {
                         Button(text("workspace.chooseFile")) { importing = true }
                         if let imported {
                             Label(imported.name, systemImage: "doc")
-                            Text(ByteCountFormatter.string(fromByteCount: Int64(imported.data.count), countStyle: .file))
-                                .font(.caption).foregroundStyle(.secondary)
+                            if let byteCount = imported.byteCount {
+                                Text(ByteCountFormatter.string(fromByteCount: Int64(byteCount), countStyle: .file))
+                                    .font(.caption).foregroundStyle(.secondary)
+                            }
+                            Text(text("workspace.importOnSave")).font(.caption).foregroundStyle(.secondary)
                         }
                         if importID != nil {
                             HStack {
@@ -141,11 +144,9 @@ struct HanlinWorkspaceArtifactEditorView: View {
     private func save() {
         let retention = HanlinAgentArtifactDescriptor.Retention(kind: retentionKind,
             expiresAt: retentionKind == .cache && expires ? expiresAt : nil)
-        let bytes: Data
-        if usesFile && !mode.isMetadata {
-            guard let imported else { return }
-            bytes = imported.data
-        } else { bytes = Data(textContent.utf8) }
+        let selectedFile = usesFile && !mode.isMetadata ? imported : nil
+        if usesFile && !mode.isMetadata && selectedFile == nil { return }
+        let bytes = selectedFile == nil && !mode.isMetadata ? Data(textContent.utf8) : Data()
         let selectedTitle = title, selectedMIME = mimeType, selectedMode = mode
         let originalPresentation = presentationID
         submitting = true
@@ -156,11 +157,21 @@ struct HanlinWorkspaceArtifactEditorView: View {
                 case .metadata(let reviewed):
                     try center.update(reviewed, title: selectedTitle, retention: retention)
                 case .create:
-                    try await center.create(bytes, title: selectedTitle, mimeType: selectedMIME, versionOf: nil,
-                        expectedLatestVersion: nil, retention: retention)
+                    if let selectedFile {
+                        try await center.importFile(selectedFile, title: selectedTitle, mimeType: selectedMIME,
+                            versionOf: nil, expectedLatestVersion: nil, retention: retention)
+                    } else {
+                        try await center.create(bytes, title: selectedTitle, mimeType: selectedMIME, versionOf: nil,
+                            expectedLatestVersion: nil, retention: retention)
+                    }
                 case .version(let artifact, let expected):
-                    try await center.create(bytes, title: selectedTitle, mimeType: selectedMIME, versionOf: artifact,
-                        expectedLatestVersion: expected, retention: retention)
+                    if let selectedFile {
+                        try await center.importFile(selectedFile, title: selectedTitle, mimeType: selectedMIME,
+                            versionOf: artifact, expectedLatestVersion: expected, retention: retention)
+                    } else {
+                        try await center.create(bytes, title: selectedTitle, mimeType: selectedMIME, versionOf: artifact,
+                            expectedLatestVersion: expected, retention: retention)
+                    }
                 }
                 if presentationID == originalPresentation {
                     textContent = ""; imported = nil; dismiss()
@@ -179,7 +190,7 @@ struct HanlinWorkspaceArtifactEditorView: View {
         importTask = Task { @MainActor in
             defer { if importID == id { importID = nil; importTask = nil } }
             do {
-                let selected = try await HanlinWorkspaceImportedFile.read(url)
+                let selected = try await HanlinWorkspaceImportedFile.metadata(url)
                 try Task.checkCancellation()
                 guard importID == id else { return }
                 imported = selected; mimeType = selected.mimeType

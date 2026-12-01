@@ -193,7 +193,14 @@ private struct HanlinWorkspaceArtifactGallery: View {
             }
             if !center.exports.isEmpty {
                 Section(text("workspace.exportReceipts")) {
-                    ForEach(center.exports) { HanlinWorkspaceExportReceiptView(value: $0, handle: center.handle) }
+                    ForEach(center.exports) { HanlinWorkspaceFileReceiptView(receipt: $0.receipt, handle: center.handle) }
+                }
+            }
+            if !center.imports.isEmpty {
+                Section(text("workspace.importReceipts")) {
+                    ForEach(center.imports, id: \.file.virtualPath) {
+                        HanlinWorkspaceFileReceiptView(receipt: $0, handle: center.handle)
+                    }
                 }
             }
         }
@@ -253,19 +260,19 @@ struct HanlinWorkspaceIdentityView: View {
 }
 
 @MainActor
-struct HanlinWorkspaceExportReceiptView: View {
-    let value: HanlinWorkspaceExportReceipt
+struct HanlinWorkspaceFileReceiptView: View {
+    let receipt: HanlinAgentArtifactFileReceipt
     let handle: HanlinAgentWorkspaceAccess
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            NativeRetainedFileRow(reference: value.receipt.file, onLaunchRequest: nil)
+            NativeRetainedFileRow(reference: receipt.file, onLaunchRequest: nil)
                 .environment(\.nativeUIRetainedFileAccess, .workspace(handle))
-            if value.receipt.publicationDurable == false {
+            if receipt.publicationDurable == false {
                 Text(HanlinWorkspaceText.value("workspace.exportDurabilityNote"))
                     .font(.callout).foregroundStyle(.secondary)
             }
-            if let error = value.receipt.registrationError {
-                Text(HanlinWorkspaceText.value("workspace.exportIndexWarning"))
+            if let error = receipt.registrationError {
+                Text(HanlinWorkspaceText.value("workspace.fileIndexWarning"))
                     .font(.callout).foregroundStyle(.secondary)
                 Text(error).font(.caption).textSelection(.enabled)
             }
