@@ -26,6 +26,7 @@ TEST_SCOPE = os.environ.get('SPLIT_NATIVE_TEST_SCOPE', 'baseline')
 UI_PLANS = {
     'cross_app': (['HanlinMiniAppsTests/CrossAppInvocationTests',
                   'HanlinMiniAppsUITests/MiniAppsCrossAppPreferencesUITests',
+                  'HanlinMiniAppsUITests/MiniAppsPreferencesInteractionUITests/testNativeFavoriteDragRemovalAndVisibilityPersistAfterColdRelaunch',
                   'HanlinMiniAppsUITests/MiniAppsExternalModalLifetimeUITests',
                   'HanlinMiniAppsTests/NativeScriptWindowOwnershipTests',
                   'HanlinMiniAppsTests/NativeScriptHostServicesLifetimeTests',
@@ -39,6 +40,7 @@ UI_PLANS = {
     'production_runtimes': ([
         'HanlinMiniAppsTests/CrossAppInvocationTests',
         'HanlinMiniAppsUITests/MiniAppsCrossAppPreferencesUITests',
+        'HanlinMiniAppsUITests/MiniAppsPreferencesInteractionUITests/testNativeFavoriteDragRemovalAndVisibilityPersistAfterColdRelaunch',
         'HanlinMiniAppsUITests/MiniAppsExternalModalLifetimeUITests',
         'HanlinMiniAppsTests/NativeScriptWindowOwnershipTests',
         'HanlinMiniAppsTests/NativeScriptHostServicesLifetimeTests',
@@ -50,7 +52,8 @@ UI_PLANS = {
         'HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testOriginalNotificationAuthorizationAndOSDeliveryToBothEngines'], 1),
 }
 
-# Same original 25 cases; only this explicit scope admits live image observation.
+# The original 24 cases plus the existing explicit preferences interaction follow-up.
+# Only this explicit scope admits live image observation.
 UI_PLANS['production_runtimes_with_origin'] = UI_PLANS['production_runtimes']
 
 
