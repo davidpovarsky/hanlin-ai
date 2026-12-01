@@ -7,6 +7,9 @@ typealias NativeUIActionType = HanlinAgentActivityCore.NativeUIActionType
 typealias NativeUIAction = HanlinAgentActivityCore.NativeUIAction
 typealias NativeUIListItem = HanlinAgentActivityCore.NativeUIListItem
 typealias NativeUIKeyValue = HanlinAgentActivityCore.NativeUIKeyValue
+typealias NativeUIFileReference = HanlinAgentActivityCore.NativeUIFileReference
+typealias NativeUIFileArea = HanlinAgentActivityCore.NativeUIFileArea
+typealias NativeUIFileScope = HanlinAgentActivityCore.NativeUIFileScope
 typealias NativeUIBlock = HanlinAgentActivityCore.NativeUIBlock
 //
 //  NativeUIBlock.swift

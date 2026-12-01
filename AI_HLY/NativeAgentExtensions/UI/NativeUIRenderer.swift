@@ -7,6 +7,7 @@ import HanlinLocalization
 //
 
 import SwiftUI
+import QuickLook
 import UIKit
 
 enum NativeUIPresentationMode: String {
@@ -270,14 +271,21 @@ private struct NativeCardView: View {
                         .scaledToFit()
                         .accessibilityLabel(block.title ?? String(localized: "Image", bundle: HanlinLocalization.bundle))
                 }
+                if let file = block.file {
+                    NativeRetainedFileRow(reference: file, onLaunchRequest: onLaunchRequest)
+                }
                 if !block.keyValues.isEmpty {
                     NativeKeyValueRows(block: block, presentationMode: presentationMode)
+                }
+                if !block.items.isEmpty {
+                    NativeUIItemRows(block: block, presentationMode: presentationMode,
+                        onLaunchRequest: onLaunchRequest)
                 }
                 NativeActionControlGroup(actions: block.actions, onLaunchRequest: onLaunchRequest)
                 if !block.children.isEmpty {
                     NativeUIRenderer(
                         blocks: presentationMode == .compact
-                            ? Array(block.children.prefix(block.compactItemLimit ?? 4))
+                            ? Array(block.children.prefix(max(0, block.compactItemLimit ?? 4)))
                             : block.children,
                         presentationMode: presentationMode,
                         onLaunchRequest: onLaunchRequest
@@ -325,12 +333,6 @@ private struct NativeSearchResultsView: View {
     let presentationMode: NativeUIPresentationMode
     let onLaunchRequest: ((NativeAppLaunchRequest) -> Void)?
 
-    private var visibleItems: [NativeUIListItem] {
-        presentationMode == .compact
-            ? Array(block.items.prefix(block.compactItemLimit ?? 4))
-            : block.items
-    }
-
     var body: some View {
         GroupBox {
             VStack(alignment: .leading, spacing: 10) {
@@ -341,24 +343,8 @@ private struct NativeSearchResultsView: View {
                         .lineLimit(presentationMode == .compact ? 1 : nil)
                 }
 
-                ForEach(visibleItems) { item in
-                    if presentationMode == .compact {
-                        compactItem(item)
-                    } else {
-                        expandedItem(item)
-                    }
-                }
-
-                if presentationMode == .compact, block.items.count > visibleItems.count {
-                    Text(
-                        String(
-                            format: String(localized: "%lld more results", bundle: HanlinLocalization.bundle),
-                            Int64(block.items.count - visibleItems.count)
-                        )
-                    )
-                    .font(HanlinTypography.caption)
-                    .foregroundStyle(.secondary)
-                }
+                NativeUIItemRows(block: block, presentationMode: presentationMode,
+                    onLaunchRequest: onLaunchRequest)
 
                 NativeActionControlGroup(actions: block.actions, onLaunchRequest: onLaunchRequest)
             }
@@ -367,6 +353,36 @@ private struct NativeSearchResultsView: View {
                 block.title ?? String(localized: "Search Results", bundle: HanlinLocalization.bundle),
                 systemImage: block.systemImage ?? "magnifyingglass"
             )
+        }
+    }
+}
+
+private struct NativeUIItemRows: View {
+    let block: NativeUIBlock
+    let presentationMode: NativeUIPresentationMode
+    let onLaunchRequest: ((NativeAppLaunchRequest) -> Void)?
+
+    private var visibleItems: [NativeUIListItem] {
+        presentationMode == .compact
+            ? Array(block.items.prefix(max(0, block.compactItemLimit ?? 4)))
+            : block.items
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            ForEach(visibleItems) { item in
+                if presentationMode == .compact {
+                    compactItem(item)
+                } else {
+                    expandedItem(item)
+                }
+            }
+            if presentationMode == .compact, block.items.count > visibleItems.count {
+                Text(String(format: String(localized: "%lld more results", bundle: HanlinLocalization.bundle),
+                    Int64(block.items.count - visibleItems.count)))
+                    .font(HanlinTypography.caption)
+                    .foregroundStyle(.secondary)
+            }
         }
     }
 
@@ -456,7 +472,7 @@ private struct NativeKeyValueRows: View {
 
     private var values: [NativeUIKeyValue] {
         presentationMode == .compact
-            ? Array(block.keyValues.prefix(block.compactItemLimit ?? 4))
+            ? Array(block.keyValues.prefix(max(0, block.compactItemLimit ?? 4)))
             : block.keyValues
     }
 
@@ -492,18 +508,66 @@ struct NativeActionControlGroup: View {
     }
 }
 
+private struct NativeRetainedFileRow: View {
+    let reference: NativeUIFileReference
+    let onLaunchRequest: ((NativeAppLaunchRequest) -> Void)?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Label(reference.fileName, systemImage: "doc")
+                .font(HanlinTypography.headline)
+                .textSelection(.enabled)
+            Text(reference.mimeType + " · " + ByteCountFormatter.string(
+                fromByteCount: Int64(reference.byteCount), countStyle: .file))
+                .font(HanlinTypography.caption)
+                .foregroundStyle(.secondary)
+            NativeActionControlGroup(actions: [
+                NativeUIAction(id: "preview-" + reference.sha256, type: .previewFile,
+                    title: NativeResultText.value("nativeResults.previewFile"), file: reference),
+                NativeUIAction(id: "share-" + reference.sha256, type: .shareFile,
+                    title: NativeResultText.value("nativeResults.shareFile"), file: reference)
+            ], onLaunchRequest: onLaunchRequest)
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("hanlin-retained-file-" + reference.sha256)
+    }
+}
+
+private struct NativeFileSharePayload: Identifiable {
+    let id = UUID()
+    let url: URL
+}
+
 struct NativeActionButton: View {
     let action: NativeUIAction
     let onLaunchRequest: ((NativeAppLaunchRequest) -> Void)?
 
     @Environment(\.openURL) private var openURL
+    @State private var fileTask: Task<Void, Never>?
+    @State private var resolvingFile = false
+    @State private var previewFile: URL?
+    @State private var sharingFile: NativeFileSharePayload?
+    @State private var fileError = ""
+    @State private var showsFileError = false
 
     var body: some View {
         Button {
             perform(action)
         } label: {
-            Label(action.title, systemImage: action.systemImage ?? defaultSystemImage)
+            HStack(spacing: 6) {
+                if resolvingFile { ProgressView().controlSize(.mini) }
+                Label(action.title, systemImage: action.systemImage ?? defaultSystemImage)
+            }
         }
+        .disabled(resolvingFile)
+        .quickLookPreview($previewFile)
+        .sheet(item: $sharingFile) { payload in
+            ActivityViewController(activityItems: [payload.url])
+        }
+        .alert(Text(NativeResultText.value("nativeResults.fileUnavailable")), isPresented: $showsFileError) {
+            Button(String(localized: "OK", bundle: HanlinLocalization.bundle), role: .cancel) {}
+        } message: { Text(fileError) }
+        .onDisappear { fileTask?.cancel() }
     }
 
     private var defaultSystemImage: String {
@@ -511,6 +575,8 @@ struct NativeActionButton: View {
         case .openURL: return "arrow.up.right.square"
         case .copyText: return "doc.on.doc"
         case .nativeAppAction, .openAppRoute: return "arrow.up.forward.app"
+        case .previewFile: return "doc.text.magnifyingglass"
+        case .shareFile: return "square.and.arrow.up"
         }
     }
 
@@ -540,6 +606,32 @@ struct NativeActionButton: View {
                 )
                 if case .launchRequested(let request) = await platform.actionBus.perform(nativeAction) {
                     onLaunchRequest?(request)
+                }
+            }
+        case .previewFile, .shareFile:
+            guard let reference = action.file else {
+                fileError = NativeResultText.value("nativeResults.invalidReference")
+                showsFileError = true
+                return
+            }
+            resolvingFile = true
+            fileTask?.cancel()
+            fileTask = Task {
+                defer { resolvingFile = false; fileTask = nil }
+                do {
+                    let url = try await NativeUIRetainedFileResolver.resolve(reference)
+                    try Task.checkCancellation()
+                    if action.type == .previewFile { previewFile = url }
+                    else { sharingFile = NativeFileSharePayload(url: url) }
+                } catch is CancellationError {
+                    // Dismissal cancels preparation; no success or system sheet is fabricated.
+                } catch {
+                    if error is NativeUIRetainedFileResolver.Failure {
+                        fileError = NativeResultText.value("nativeResults.changedArtifact")
+                    } else {
+                        fileError = NativeResultText.value("nativeResults.cannotReadArtifact")
+                    }
+                    showsFileError = true
                 }
             }
         }
@@ -593,6 +685,7 @@ private extension NativeUIBlock {
             || keyValues.count > itemLimit
             || !children.isEmpty
             || (body?.count ?? 0) > lineLimit * 24
-            || type == .searchResults && !items.isEmpty
+            || !items.isEmpty
+            || file != nil
     }
 }

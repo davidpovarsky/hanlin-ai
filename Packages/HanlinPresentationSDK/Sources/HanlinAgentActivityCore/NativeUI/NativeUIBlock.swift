@@ -23,6 +23,41 @@ public enum NativeUIActionType: String, Codable, Hashable {
     case copyText
     case nativeAppAction
     case openAppRoute
+    case previewFile
+    case shareFile
+}
+
+
+/// A durable reference to bytes retained by the original Host file service.
+/// No absolute sandbox URL is persisted: app container paths can change after restore.
+public enum NativeUIFileArea: String, Codable, Hashable, Sendable {
+    case data, documents, state, cache
+}
+public enum NativeUIFileScope: String, Codable, Hashable, Sendable {
+    case app, package, agent, system, shared
+}
+public struct NativeUIFileReference: Codable, Hashable, Sendable {
+    public var virtualPath: String
+    public var area: NativeUIFileArea
+    public var scope: NativeUIFileScope
+    public var ownerID: String?
+    public var fileName: String
+    public var mimeType: String
+    public var byteCount: Int
+    public var sha256: String
+
+    public init(virtualPath: String, area: NativeUIFileArea = .documents,
+                scope: NativeUIFileScope = .agent, ownerID: String? = nil,
+                fileName: String, mimeType: String, byteCount: Int, sha256: String) {
+        self.virtualPath = virtualPath
+        self.area = area
+        self.scope = scope
+        self.ownerID = ownerID
+        self.fileName = fileName
+        self.mimeType = mimeType
+        self.byteCount = byteCount
+        self.sha256 = sha256
+    }
 }
 
 public struct NativeUIAction: Codable, Identifiable, Hashable {
@@ -35,6 +70,7 @@ public struct NativeUIAction: Codable, Identifiable, Hashable {
     public var nativeAction: NativeAppAction?
     public var route: NativeAppRoute?
     public var presentationStyle: NativeAppPresentationStyle?
+    public var file: NativeUIFileReference?
 
     public init(
         id: String = UUID().uuidString,
@@ -45,7 +81,8 @@ public struct NativeUIAction: Codable, Identifiable, Hashable {
         text: String? = nil,
         nativeAction: NativeAppAction? = nil,
         route: NativeAppRoute? = nil,
-        presentationStyle: NativeAppPresentationStyle? = nil
+        presentationStyle: NativeAppPresentationStyle? = nil,
+        file: NativeUIFileReference? = nil
     ) {
         self.id = id
         self.type = type
@@ -56,6 +93,7 @@ public struct NativeUIAction: Codable, Identifiable, Hashable {
         self.nativeAction = nativeAction
         self.route = route
         self.presentationStyle = presentationStyle
+        self.file = file
     }
 }
 
@@ -119,6 +157,7 @@ public struct NativeUIBlock: Codable, Identifiable, Hashable, @unchecked Sendabl
     public var compactItemLimit: Int?
     public var preferredExpandedPresentation: NativeUIExpandedPresentation?
     public var allowsExpansion: Bool?
+    public var file: NativeUIFileReference?
 
     public init(
         id: String = UUID().uuidString,
@@ -139,7 +178,8 @@ public struct NativeUIBlock: Codable, Identifiable, Hashable, @unchecked Sendabl
         compactLineLimit: Int? = nil,
         compactItemLimit: Int? = nil,
         preferredExpandedPresentation: NativeUIExpandedPresentation? = nil,
-        allowsExpansion: Bool? = nil
+        allowsExpansion: Bool? = nil,
+        file: NativeUIFileReference? = nil
     ) {
         self.id = id
         self.type = type
@@ -160,5 +200,6 @@ public struct NativeUIBlock: Codable, Identifiable, Hashable, @unchecked Sendabl
         self.compactItemLimit = compactItemLimit
         self.preferredExpandedPresentation = preferredExpandedPresentation
         self.allowsExpansion = allowsExpansion
+        self.file = file
     }
 }

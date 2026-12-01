@@ -1,0 +1,108 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "nativeResults.previewFile": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preview file"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תצוגה מקדימה"
+          }
+        }
+      }
+    },
+    "nativeResults.shareFile": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share or save file"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שיתוף או שמירת קובץ"
+          }
+        }
+      }
+    },
+    "nativeResults.fileUnavailable": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File unavailable"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הקובץ אינו זמין"
+          }
+        }
+      }
+    },
+    "nativeResults.invalidReference": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This result does not contain a valid retained file reference."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תוצאה זו אינה כוללת הפניה תקינה לקובץ שמור."
+          }
+        }
+      }
+    },
+    "nativeResults.changedArtifact": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The saved file no longer matches this result. Its original record was kept; open the current artifact from its owning workspace."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הקובץ השמור אינו תואם עוד לתוצאה הזו. הרשומה המקורית נשמרה; ניתן לפתוח את התוצר העדכני מסביבת העבודה שלו."
+          }
+        }
+      }
+    },
+    "nativeResults.cannotReadArtifact": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The saved file could not be read. It may have been moved or removed. The original result was kept."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לקרוא את הקובץ השמור. ייתכן שהוא הועבר או הוסר. התוצאה המקורית נשמרה."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
