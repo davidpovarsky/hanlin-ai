@@ -786,6 +786,7 @@ struct AddAgentView: View {
     var filteredBaseModel: [AllModels] {
         let visibleCompanies = Set(apiKeys.filter { !$0.isHidden }.compactMap { $0.company })
         return baseModel.filter { model in
+            if HanlinCoreAIModelCatalogAdapter.isNative(model) { return true }
             if let company = model.company {
                 return visibleCompanies.contains(company)
             }
@@ -840,6 +841,7 @@ struct AddAgentView: View {
                 // 智能体名称
                 Section(header: Text(String(localized: "智能体名称", bundle: HanlinLocalization.bundle))) {
                     TextField(String(localized: "输入名称", bundle: HanlinLocalization.bundle), text: $displayName)
+                        .accessibilityIdentifier("hanlin-agent-editor-name")
                 }
                 
                 // 智能体名称与人物设定
@@ -955,6 +957,7 @@ struct AddAgentView: View {
                                 .tag(model as AllModels?)
                         }
                     }
+                    .accessibilityIdentifier("hanlin-agent-base-model-picker")
                     if let model = selectedModel {
                         BaseModelCardView(model: model)
                     } else if unavailableModelID != nil {
@@ -986,8 +989,10 @@ struct AddAgentView: View {
                 .tint(.hanlinHLBlue)
                 if draftHandle != nil {
                     Button(HanlinAgentEditorText.string("Discard draft"), role: .destructive) { discardDraft() }
+                        .accessibilityIdentifier("hanlin-agent-add-discard-draft")
                 }
             }
+            .accessibilityIdentifier("hanlin-agent-add-form")
             .onAppear { restorePreviousDraft() }
             .task(id: currentDraft) {
                 do {
@@ -1281,6 +1286,7 @@ struct EditModelSheetView: View {
     private var filteredBaseModels: [AllModels] {
         let visibleCompanies = Set(apiKeys.filter { !$0.isHidden }.compactMap { $0.company })
         return baseModels.filter { model in
+            if HanlinCoreAIModelCatalogAdapter.isNative(model) { return true }
             if let company = model.company {
                 return visibleCompanies.contains(company)
             }
@@ -1367,6 +1373,7 @@ struct EditModelSheetView: View {
                                     .tag(model as AllModels?)
                             }
                         }
+                        .accessibilityIdentifier("hanlin-agent-edit-base-model-picker")
 
                         if let model = selectedBaseModel {
                             BaseModelCardView(model: model)
@@ -1404,10 +1411,12 @@ struct EditModelSheetView: View {
                 }
                 
             }
+            .accessibilityIdentifier("hanlin-agent-edit-form")
             .navigationTitle(model.identity == "agent" ? String(localized: "编辑智能体", bundle: HanlinLocalization.bundle) : String(localized: "编辑模型", bundle: HanlinLocalization.bundle))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(String(localized: "取消", bundle: HanlinLocalization.bundle)) { dismiss() }
+                        .accessibilityIdentifier("hanlin-agent-edit-cancel")
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(String(localized: "保存", bundle: HanlinLocalization.bundle)) {
@@ -1755,11 +1764,21 @@ private extension View {
 struct BaseModelCardView: View {
     let model: AllModels
 
+    private var isCoreAI: Bool { HanlinCoreAIModelCatalogAdapter.isNative(model) }
+
     var body: some View {
         HStack {
-            Image(hanlinAsset: getCompanyIcon(for: model.company ?? "UNKNOWN"))
-                .resizable()
-                .frame(width: 30, height: 30)
+            if isCoreAI {
+                Image(systemName: "cpu")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 30, height: 30)
+                    .accessibilityHidden(true)
+            } else {
+                Image(hanlinAsset: getCompanyIcon(for: model.company ?? "UNKNOWN"))
+                    .resizable()
+                    .frame(width: 30, height: 30)
+            }
 
             VStack(alignment: .leading) {
                 ScrollView(.horizontal, showsIndicators: false) {
@@ -1796,8 +1815,10 @@ struct BaseModelCardView: View {
                             .font(HanlinTypography.caption)
                             .foregroundColor(.hanlinHLPurple)
                     }
-                    if model.company?.uppercased() == "LOCAL" {
-                        Text(String(localized: "本地", bundle: HanlinLocalization.bundle))
+                    if isCoreAI || model.company?.uppercased() == "LOCAL" {
+                        Text(isCoreAI
+                             ? String(localized: "On-Device", table: "CoreAIModelSelection", bundle: HanlinLocalization.bundle)
+                             : String(localized: "本地", bundle: HanlinLocalization.bundle))
                             .font(HanlinTypography.caption)
                             .foregroundColor(.hanlinHLOrange)
                     }
@@ -1805,6 +1826,13 @@ struct BaseModelCardView: View {
                     Text(priceText(for: model.price))
                         .font(HanlinTypography.caption)
                         .foregroundColor(priceColor(for: model.price))
+                }
+                if isCoreAI && !HanlinCoreAIModelCatalogAdapter.runtimeAvailable {
+                    Text(String(localized: "CoreAI is unavailable on this device.",
+                                table: "CoreAIModelSelection", bundle: HanlinLocalization.bundle))
+                        .font(HanlinTypography.caption)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
             Spacer()

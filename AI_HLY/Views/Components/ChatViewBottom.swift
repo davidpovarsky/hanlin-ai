@@ -1347,8 +1347,9 @@ struct ChatViewBottom: View {
 
     // MARK: - 链接预览区域
     private var linkPreviewSection: some View {
-        Group {
-            if !selectedURLs.isEmpty, modelTemp[selectedModelIndex].company != "LOCAL" {
+        let model = modelTemp.indices.contains(selectedModelIndex) ? modelTemp[selectedModelIndex] : nil
+        return Group {
+            if !selectedURLs.isEmpty, model?.company != "LOCAL" {
                 HStack {
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack {
@@ -1782,11 +1783,18 @@ struct ChatViewBottom: View {
         HStack(spacing: 5) {
             if let model {
                 if model.identity == "model" {
-                    Image(hanlinAsset: getCompanyIcon(for: model.company ?? "Unknown"))
-                        .renderingMode(.original)
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 16, height: 16)
+                    if HanlinCoreAIModelCatalogAdapter.isNative(model) {
+                        Image(systemName: "cpu")
+                            .font(HanlinTypography.fixed(size: 13, weight: .semibold))
+                            .foregroundStyle(accent)
+                            .frame(width: 16, height: 16)
+                    } else {
+                        Image(hanlinAsset: getCompanyIcon(for: model.company ?? "Unknown"))
+                            .renderingMode(.original)
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 16, height: 16)
+                    }
                 } else {
                     Image(systemName: model.icon ?? "circle.dotted.circle")
                         .font(HanlinTypography.fixed(size: 13, weight: .semibold))

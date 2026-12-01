@@ -1770,6 +1770,44 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         attachScreenshot("UI-07_StopAndRetryRecoveryWithoutDuplicateBubbles", in: app)
     }
 
+    /// Same original fail-once provider and recovery path in the real Hebrew app.
+    func testHebrewUI07StopAndRetryRecoveryWithoutDuplicateBubbles() throws {
+        continueAfterFailure = false
+        let app = launchAcceptanceApp(language: "he", locale: "he_IL")
+        defer { app.terminate() }
+        openChat(in: app)
+
+        sendPrompt("PROMPT_UI07_FAIL_ONCE", in: app)
+
+        let errorBubble = app.descendants(matching: .any)["hanlin-error-bubble"].firstMatch
+        XCTAssertTrue(errorBubble.waitForExistence(timeout: 20), "Error bubble did not appear on original fail-once HTTP 400 fixture")
+
+        let retryButton = app.buttons["hanlin-error-retry-button"].firstMatch
+        XCTAssertTrue(retryButton.waitForExistence(timeout: 10), "Retry button inside error bubble did not appear")
+        XCTAssertEqual(retryButton.label, "ניסיון חוזר",
+                       "The real recovery action must use the Hebrew resource, not English fallback")
+        tapElement(retryButton)
+
+        let assistantBubbles = app.otherElements.matching(identifier: "hanlin-assistant-bubble")
+        // Count canonical assistant rows containing the actual native paragraph.
+        // UITextView exposes both an outer and an inner accessibility text node;
+        // neither node duplication nor the sidebar preview is a second message.
+        let recoveredAnswers = assistantBubbles.containing(
+            .textView, identifier: "UI07_RETRY_RECOVERY_COMPLETE"
+        )
+        XCTAssertTrue(recoveredAnswers.firstMatch.waitForExistence(timeout: 30), "Retry did not recover with UI07_RETRY_RECOVERY_COMPLETE")
+
+        XCTAssertFalse(errorBubble.exists, "Stale error bubble must be removed on retry")
+        XCTAssertEqual(assistantBubbles.count, 1, "Assistant bubble must exist exactly once after retry")
+        XCTAssertEqual(recoveredAnswers.count, 1, "Retry must produce exactly 1 assistant bubble without duplicates")
+        let userPrompts = app.descendants(matching: .any).matching(
+            NSPredicate(format: "label CONTAINS 'PROMPT_UI07_FAIL_ONCE'")
+        )
+        XCTAssertEqual(userPrompts.count, 1, "Retry must not duplicate the user prompt bubble")
+
+        attachScreenshot("UI-07_HebrewStopAndRetryRecoveryWithoutDuplicateBubbles", in: app)
+    }
+
     func testUI08ConversationalMCPLifecycleAndSecondTurnReuse() throws {
         let app = launchAcceptanceApp(isolatedStore: true)
         openChat(in: app)

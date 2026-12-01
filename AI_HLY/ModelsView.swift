@@ -21,6 +21,7 @@ struct ModelsView: View {
     
     @State private var isEditing: Bool = false
     @State private var showLocalModelDownloadView = false
+    @State private var showCoreAIModelImportView = false
     @State private var showAddAgentView = false
     @State private var showOnlineModelView = false
     @State private var modelToDelete: AllModels?
@@ -43,6 +44,7 @@ struct ModelsView: View {
         // 1. 根据 API Key 可见性筛选
         let visibleCompanies = Set(apiKeys.filter { !$0.isHidden }.compactMap { $0.company })
         var filtered = models.filter { model in
+            if HanlinCoreAIModelCatalogAdapter.isNative(model) { return true }
             if let company = model.company {
                 return visibleCompanies.contains(company)
             }
@@ -110,9 +112,11 @@ struct ModelsView: View {
                     Picker(String(localized: "身份选择", bundle: HanlinLocalization.bundle), selection: $selectedIdentity) {
                         Text(String(localized: "模型", bundle: HanlinLocalization.bundle)).tag("model")
                         Text(String(localized: "智能体", bundle: HanlinLocalization.bundle)).tag("agent")
+                            .accessibilityIdentifier("hanlin-models-identity-agent")
                     }
                     .pickerStyle(SegmentedPickerStyle())
                     .frame(width: 200)
+                    .accessibilityIdentifier("hanlin-models-identity-picker")
                 }
                 // 右侧编辑按钮
                 ToolbarItem(placement: .navigationBarTrailing) {
@@ -140,17 +144,26 @@ struct ModelsView: View {
                             } label: {
                                 Label(String(localized: "添加本地模型", bundle: HanlinLocalization.bundle), systemImage: "externaldrive.badge.plus")
                             }
+                            .accessibilityIdentifier("hanlin-models-add-local-model")
+                            Button {
+                                showCoreAIModelImportView = true
+                            } label: {
+                                Label(HanlinCoreAIModelImportText.string("Import Core AI model"), systemImage: "cpu")
+                            }
+                            .accessibilityIdentifier("hanlin-models-import-coreai")
                             Button {
                                 showAddAgentView = true
                             } label: {
                                 Label(String(localized: "添加新智能体", bundle: HanlinLocalization.bundle), systemImage: "person.badge.plus")
                             }
+                            .accessibilityIdentifier("hanlin-models-add-agent")
                             NavigationLink(destination: APIKeysView()) {
                                 Label(String(localized: "模型厂商设置", bundle: HanlinLocalization.bundle), systemImage: "key.2.on.ring")
                             }
                         } label: {
                             Image(systemName: "plus")
                         }
+                        .accessibilityIdentifier("hanlin-models-add-menu")
                     }
                 }
             }
@@ -168,6 +181,9 @@ struct ModelsView: View {
             }
             .sheet(isPresented: $showLocalModelDownloadView) {
                 LocalModelDownloadView()
+            }
+            .sheet(isPresented: $showCoreAIModelImportView) {
+                HanlinCoreAIModelImportView()
             }
             .sheet(isPresented: $showAddAgentView) {
                 AddAgentView(isPresented: $showAddAgentView)
@@ -311,6 +327,10 @@ struct ModelsView: View {
     
     // MARK: - 辅助方法
     private func hasValidAPIKey(for model: AllModels) -> Bool {
+        if HanlinCoreAIModelCatalogAdapter.isNative(model) {
+            // Credential-free visibility only; the producer owns runtime/resource admission.
+            return true
+        }
         if model.company?.uppercased() == "LOCAL" {
             return true // 本地模型无需 API Key
         }
@@ -375,12 +395,22 @@ struct ModelRowView: View {
     @State private var showEditSheet = false
     @State private var isFeedBack: Bool = false
 
+    private var isCoreAI: Bool { HanlinCoreAIModelCatalogAdapter.isNative(model) }
+
     var body: some View {
         HStack {
             if model.identity == "model" {
-                Image(hanlinAsset: getCompanyIcon(for: model.company ?? "Unknown"))
-                    .resizable()
-                    .frame(width: size_30, height: size_30)
+                if isCoreAI {
+                    Image(systemName: "cpu")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: size_30, height: size_30)
+                        .accessibilityHidden(true)
+                } else {
+                    Image(hanlinAsset: getCompanyIcon(for: model.company ?? "Unknown"))
+                        .resizable()
+                        .frame(width: size_30, height: size_30)
+                }
             } else {
                 Image(systemName: model.icon ?? "circle.dotted.circle")
                     .resizable()
@@ -448,8 +478,10 @@ struct ModelRowView: View {
                             .foregroundColor(.hanlinHLPurple)
                     }
                     
-                    if model.company?.uppercased() == "LOCAL" {
-                        Text(String(localized: "本地", bundle: HanlinLocalization.bundle))
+                    if isCoreAI || model.company?.uppercased() == "LOCAL" {
+                        Text(isCoreAI
+                             ? String(localized: "On-Device", table: "CoreAIModelSelection", bundle: HanlinLocalization.bundle)
+                             : String(localized: "本地", bundle: HanlinLocalization.bundle))
                             .font(HanlinTypography.caption)
                             .foregroundColor(.hanlinHLOrange)
                     }
@@ -457,6 +489,13 @@ struct ModelRowView: View {
                     Text(model.catalogPriceDescription ?? priceText(model.catalogPriceTier))
                         .font(HanlinTypography.caption)
                         .foregroundColor(priceColor(model.catalogPriceTier))
+                }
+                if isCoreAI && !HanlinCoreAIModelCatalogAdapter.runtimeAvailable {
+                    Text(String(localized: "CoreAI is unavailable on this device.",
+                                table: "CoreAIModelSelection", bundle: HanlinLocalization.bundle))
+                        .font(HanlinTypography.caption)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
             Spacer()
@@ -477,6 +516,7 @@ struct ModelRowView: View {
             .tint(.hanlinHLBlue)
         }
         .padding(5)
+        .accessibilityIdentifier("hanlin-model-row-\(model.id.uuidString.lowercased())")
         // 左滑编辑和右滑删除操作
         .swipeActions(edge: .trailing) {
             if model.systemProvision == false {
@@ -496,6 +536,7 @@ struct ModelRowView: View {
                 Label(String(localized: "编辑", bundle: HanlinLocalization.bundle), systemImage: "square.and.pencil")
             }
             .tint(Color(.hanlinHLBlue))
+            .accessibilityIdentifier("hanlin-model-edit-\(model.id.uuidString.lowercased())")
         }
         // 本行独立的编辑 sheet
         .sheet(isPresented: $showEditSheet) {

@@ -249,9 +249,11 @@ struct ChatView: View {
     @State private var measuredWorkspaceSize: CGSize = .zero
     @State private var chatTemps: [ChatMessages] = []
     @State private var modelTemp: [AllModels] = []
+    @State private var hasLoadedModelCatalog = false
     @Query private var userInfos: [UserInfo]
     
     private func handleOnAppear() {
+        hasLoadedModelCatalog = false
         loadHistoryMessages = true
         
         // 直接在主线程内读取 SwiftData 数据（View 已标记 @MainActor）
@@ -315,6 +317,8 @@ struct ChatView: View {
             }
         }
         
+        hasLoadedModelCatalog = true
+
         // 延时后通知模型选择区域滚动
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
             withAnimation(.spring(response: 0.5, dampingFraction: 0.7)) {
@@ -422,7 +426,8 @@ struct ChatView: View {
                 isResponding || chatTemps.contains(where: { $0.role == "user" })
             },
             readCurrentMessageState: { [composerDraft] in composerDraft.snapshot },
-            capabilityDraft: composerDraft
+            capabilityDraft: composerDraft,
+            presentationProfile: currentPresentationStyle.profile
         )
     }
 
@@ -442,6 +447,7 @@ struct ChatView: View {
         var ifThink: Bool
         var ifAudio: Bool
         var ifPlanning: Bool
+        var presentationProfile: PresentationProfile?
     }
 
     private var agentBusyBinding: Binding<Bool> {
@@ -464,7 +470,8 @@ struct ChatView: View {
             ifToolUse: ifToolUse,
             ifThink: ifThink,
             ifAudio: ifAudio,
-            ifPlanning: ifPlanning
+            ifPlanning: ifPlanning,
+            presentationProfile: currentPresentationStyle.profile
         )
     }
 
@@ -473,10 +480,12 @@ struct ChatView: View {
         sessionBridge.update(endpoint: makeExternalComposerEndpoint())
     }
 
-    private var resolvedChatShell: ShellDescriptor {
-        (try? richPresentation.profile(for: chatRecord, conversationID: effectiveChatSessionID).shell)
-            ?? .init(id: "hanlin.standard", title: "Hanlin")
+    private var currentPresentationStyle: HanlinConversationProfileStyle {
+        .current(conversation: chatRecord, conversationID: effectiveChatSessionID,
+                 presentation: richPresentation)
     }
+
+    private var resolvedChatShell: ShellDescriptor { currentPresentationStyle.shell }
 
     @ViewBuilder
     private var chatWorkspaceStack: some View {
@@ -655,7 +664,10 @@ struct ChatView: View {
     private var agentConnectedWorkspace: some View {
         chatWorkspaceStack
         .background { richLinkBrowser.presentationAnchor }
-        .chatMotionPreferences()
+        .hanlinPresentationProfileStyle(currentPresentationStyle.profile)
+        .safeAreaInset(edge: .top, spacing: 0) {
+            HanlinPresentationProfileStyleNotice(issues: currentPresentationStyle.issues)
+        }
         .environment(\.hanlinAgentDelegationControls, liveDelegationControls)
         .toolbar {
             ToolbarItem(placement: .secondaryAction) {
@@ -791,13 +803,14 @@ struct ChatView: View {
         agentConnectedWorkspace
         .toolbar((horizontalSizeClass == .compact || isExternalCompactComposerHost) ? .hidden : .visible, for: .tabBar)
         .background(Color(.systemBackground))
-        .alert(String(localized: "Attached capability", bundle: HanlinLocalization.bundle), isPresented: $showsCapabilitySendError) {
+        .alert(String(localized: "Attached capability", table: "ComposerCapabilityErrors", bundle: HanlinLocalization.bundle), isPresented: $showsCapabilitySendError) {
             Button(String(localized: "OK", bundle: HanlinLocalization.bundle), role: .cancel) { }
         } message: { Text(capabilitySendError) }
         .background {
             // Observe typing below the transcript. Neither the workspace nor
             // its SwiftData conversation changes for every native keystroke.
             HanlinDraftPersistence(draft: composerDraft, record: chatRecord, temporary: TemporaryRecord)
+            HanlinModelCatalogObserver(onChange: refreshModelCatalog)
         }
         .onAppear {
             #if HANLIN_A2UI_POC
@@ -1270,8 +1283,8 @@ struct ChatView: View {
             showPhotoSourceOptions: showPhotoSourceOptions,
             isInputActive: isInputActive,
             showModelSuggestions: showModelSuggestions,
-            showVisualSuggestion: selectedModelIndex >= 0 && !modelTemp[selectedModelIndex].supportsMultimodal && modelTemp[selectedModelIndex].company != "LOCAL",
-            showImageSize: selectedModelIndex >= 0 && modelTemp[selectedModelIndex].supportsImageGen
+            showVisualSuggestion: modelTemp.indices.contains(selectedModelIndex) && !modelTemp[selectedModelIndex].supportsMultimodal && modelTemp[selectedModelIndex].company != "LOCAL",
+            showImageSize: modelTemp.indices.contains(selectedModelIndex) && modelTemp[selectedModelIndex].supportsImageGen
         )
     }
 
@@ -1848,8 +1861,12 @@ struct ChatView: View {
             }
         }()
 
+        let richContext = richMessageContext(for: msg)
+        let rowStyle = HanlinConversationProfileStyle.row(msg, context: richContext,
+                                                        current: currentPresentationStyle)
         // 1. 构造基础气泡
         let bubble = VStack(alignment: .leading, spacing: 8) {
+        HanlinPresentationProfileStyleNotice(issues: rowStyle.issues)
         if msg.role == "user", !msg.capabilityAttachments.isEmpty {
             HanlinCapabilityAttachmentSummary(attachments: msg.capabilityAttachments)
         }
@@ -1931,7 +1948,8 @@ struct ChatView: View {
             rowIDs: Set(groupIDs), uiRunID: activityRun?.id,
             modelContext: context, temporary: TemporaryRecord || sessionBridge?.isTemporaryChat(effectiveChatSessionID) == true
         ))
-        .environment(\.hanlinRichMessageContext, richMessageContext(for: msg))
+        .environment(\.hanlinRichMessageContext, richContext)
+        .hanlinPresentationProfileStyle(rowStyle.profile)
         .environment(\.chatExcerptSource, ChatExcerptSource(
             chatRecordID: chatRecord.id, messageID: msg.id, groupID: msg.groupID,
             runID: activityRun?.id, title: chatRecord.name ?? String(localized: "Conversation", bundle: HanlinLocalization.bundle)
@@ -2500,6 +2518,20 @@ struct ChatView: View {
         isRetry = false
     }
     
+    /// Catalog imports/reordering update only the cache and its selected index.
+    /// They must not reset the draft, attachments, manual modes or current run.
+    private func refreshModelCatalog(_ catalog: [AllModels]) {
+        guard hasLoadedModelCatalog else { return }
+        HanlinModelCatalogSelection.refresh(models: &modelTemp,
+            selectedModelIndex: &selectedModelIndex, selectedModelID: chatRecord.selectedModelID,
+            from: catalog)
+        // Publish after the State writes return. Appending or reordering other
+        // rows may leave selectedModelIndex unchanged while the dock is mounted.
+        HanlinModelCatalogSelection.refreshMountedEndpoint(in: sessionBridge,
+            sessionID: effectiveChatSessionID, registrationToken: composerRegistrationToken,
+            catalog: modelTemp, isReadyToSend: !loadHistoryMessages && !modelTemp.isEmpty)
+    }
+
     private func selectModel(at index: Int) {
         guard modelTemp.indices.contains(index) else { return }
         do {
@@ -2790,5 +2822,53 @@ enum ChatTurnStateOperations {
         }
         chatTemps.removeSubrange(groupStart..<chatTemps.count)
         return true
+    }
+}
+
+
+/// Selects presentation metadata from the existing owners. It does not create a
+/// profile, change an assignment, or reinterpret a historical message snapshot.
+@MainActor
+struct HanlinConversationProfileStyle {
+    let profile: PresentationProfile?
+    let shell: ShellDescriptor
+    let issues: [HanlinPresentationProfileStyleIssue]
+
+    private init(profile: PresentationProfile?, shell: ShellDescriptor,
+                 issues: [HanlinPresentationProfileStyleIssue]? = nil) {
+        self.profile = profile
+        self.shell = shell
+        self.issues = issues ?? HanlinPresentationProfileStyleResolution(profile: profile).issues
+    }
+
+    static func current(conversation: ChatRecords, conversationID: UUID,
+                        presentation: HanlinAppRichPresentation) -> Self {
+        do {
+            let resolved = try presentation.profile(for: conversation, conversationID: conversationID)
+            return Self(profile: resolved.profile, shell: resolved.shell)
+        } catch {
+            let reference = conversation.presentationAssignmentData.flatMap {
+                try? JSONDecoder().decode(ConversationPresentationAssignment.self, from: $0)
+            }?.profile
+            // Retain the original readable layout/recovery controls, while
+            // explicitly reporting that the selected presentation was not applied.
+            return Self(profile: nil, shell: .init(id: "hanlin.standard", title: "Hanlin"),
+                        issues: [.profileUnavailable(reference)])
+        }
+    }
+
+    static func row(_ row: ChatMessages, context: HanlinRichMessageContext?,
+                    current: Self) -> Self {
+        guard row.role == "assistant" else {
+            // Current unavailable status is already shown by the workspace.
+            return Self(profile: current.profile, shell: current.shell, issues: [])
+        }
+        guard let context else {
+            return Self(profile: nil, shell: current.shell,
+                        issues: [.profileUnavailable(nil)])
+        }
+        // MessageOpenUIStateStore holds the original restored snapshot profile.
+        // Reuse the exact context passed to rich rendering; do not repin history.
+        return Self(profile: context.state.profile.profile, shell: context.state.profile.shell)
     }
 }

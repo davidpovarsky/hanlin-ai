@@ -20,6 +20,7 @@ public struct TranslationProviderHomeView: View {
         Form {
             Section(hanlin: "Selected text") {
                 Text(session.sourceText.isEmpty ? String(localized: "No text selected", bundle: HanlinLocalization.bundle) : session.sourceText)
+                    .accessibilityIdentifier("hanlin-translation-home-source")
             }
 
             Section(hanlin: "Translation") {
@@ -32,6 +33,13 @@ public struct TranslationProviderHomeView: View {
             }
 
             Section(hanlin: "Ask Hanlin") {
+                Button {
+                    session.path.append(.chat)
+                } label: {
+                    Label(String(localized: "Open chat", table: "TranslationChat",
+                        bundle: HanlinLocalization.bundle), systemImage: "bubble.left.and.bubble.right")
+                }
+                .accessibilityIdentifier("hanlin-translation-open-chat")
                 HStack(spacing: 8) {
                     TextField(hanlin: "Ask about this text...", text: $session.quickQuery)
                         .onSubmit {
@@ -44,7 +52,7 @@ public struct TranslationProviderHomeView: View {
                         Image(systemName: "arrow.up.circle.fill")
                             .font(.title2)
                     }
-                    .disabled(session.quickQuery.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                    .disabled(session.quickQuery.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || session.isChatStreaming)
                 }
             }
         }
@@ -76,7 +84,7 @@ public struct TranslationProviderHomeView: View {
 
     private func submitQuickQuery() {
         let q = session.quickQuery.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !q.isEmpty else { return }
+        guard !q.isEmpty, !session.isChatStreaming else { return }
         session.quickQuery = ""
         session.path.append(.chat)
         session.sendChatMessage(q)

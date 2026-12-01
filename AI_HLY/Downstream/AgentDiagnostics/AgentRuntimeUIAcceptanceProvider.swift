@@ -4,6 +4,7 @@ import notify
 #endif
 import Foundation
 import HanlinChatCore
+import HanlinHostContracts
 import HanlinMiniAppCore
 import HanlinPlatformContracts
 import SWCompression
@@ -53,6 +54,14 @@ enum AgentRuntimeUIAcceptanceProvider {
 #endif
     }
 
+    private static var isPresentationPreviewEnabled: Bool {
+#if (DEBUG || HANLIN_TESTING) && targetEnvironment(simulator)
+        ProcessInfo.processInfo.environment["HANLIN_AGENT_PRESENTATION_PREVIEW_ACCEPTANCE"] == "1"
+#else
+        false
+#endif
+    }
+
     /// A separate opt-in simulator account seed. It never enables the HTTP
     /// acceptance protocol: the canonical SDK contacts the actual Google service.
     static var isLiveProviderEnabled: Bool {
@@ -67,11 +76,73 @@ enum AgentRuntimeUIAcceptanceProvider {
     /// Shipping storage and legacy fixture resets retain their existing behavior.
     static var phase2StoreID: UUID? {
 #if (DEBUG || HANLIN_TESTING) && targetEnvironment(simulator)
+        if isPresentationPreviewEnabled {
+            guard !isEnabled, !isLiveProviderEnabled,
+                  let value = ProcessInfo.processInfo.environment["HANLIN_PHASE2_STORE_ID"],
+                  let identifier = UUID(uuidString: value) else {
+                preconditionFailure("Presentation preview acceptance requires its own isolated store and no provider fixture.")
+            }
+            return identifier
+        }
         guard isEnabled || isLiveProviderEnabled,
               let value = ProcessInfo.processInfo.environment["HANLIN_PHASE2_STORE_ID"] else { return nil }
         return UUID(uuidString: value)
 #else
         nil
+#endif
+    }
+
+    /// Seeds only ordinary model/agent metadata in the existing isolated UI store.
+    /// Preview interactions use the original screens and never require an AI provider.
+    @MainActor
+    private static func configurePresentationPreviewIfRequested(context: ModelContext) {
+#if (DEBUG || HANLIN_TESTING) && targetEnvironment(simulator)
+        guard isPresentationPreviewEnabled, let identifier = phase2StoreID else { return }
+        do {
+            let existingModels = try context.fetch(FetchDescriptor<AllModels>())
+            if existingModels.contains(where: { $0.id == identifier }) { return }
+            guard existingModels.isEmpty else {
+                preconditionFailure("Presentation preview acceptance must use a fresh task-owned store.")
+            }
+
+            let base = AllModels(
+                name: "gpt-4o",
+                displayName: "Presentation Preview Base",
+                position: 0,
+                company: "OPENAI",
+                supportsTextGen: true
+            )
+            context.insert(base)
+            context.insert(UserInfo(
+                optimizationTextModel: "gpt-4o",
+                optimizationVisualModel: "gpt-4o"
+            ))
+            // The Models screen groups visible rows by existing account metadata.
+            // Empty credentials/URL and no auto-probe do not configure a provider.
+            context.insert(APIKeys(
+                name: "Presentation Preview Metadata",
+                company: "OPENAI",
+                key: "",
+                requestURL: "",
+                isHidden: false,
+                apiType: .openAI,
+                autoProbeCapabilities: false
+            ))
+            var profile = HanlinAgentProfile(
+                name: "Presentation Preview Agent",
+                model: .init(provider: "OPENAI", modelID: "gpt-4o")
+            )
+            profile.id = identifier
+            profile.summary = "Task-owned presentation preview fixture."
+            profile.instructions = "Inspect the original chat presentation locally."
+            let agent = try HanlinAgentEditorPersistence.makeRow(
+                profile: profile, base: base, position: 1, context: context
+            )
+            context.insert(agent)
+            try context.save()
+        } catch {
+            preconditionFailure("Presentation preview metadata fixture failed: \(error.localizedDescription)")
+        }
 #endif
     }
 
@@ -145,6 +216,10 @@ enum AgentRuntimeUIAcceptanceProvider {
     @MainActor
     static func configureIfRequested(context: ModelContext) {
 #if (DEBUG || HANLIN_TESTING) && targetEnvironment(simulator)
+        if isPresentationPreviewEnabled {
+            configurePresentationPreviewIfRequested(context: context)
+            return
+        }
         if isLiveProviderEnabled {
             configureLiveProviderIfRequested(context: context)
             return
@@ -245,6 +320,43 @@ enum AgentRuntimeUIAcceptanceProvider {
                             expandedHandler: "hanlin.acceptance.missing:expanded")),
                     embeddedResultPayload: HanlinEmbeddedResultPayload(ownerID: "hanlin.acceptance.missing"))
                 let message = ChatMessages(role: "assistant", text: "UNRESOLVED_RESULT_ORIGINAL_MESSAGE",
+                    modelDisplayName: "Historical rendering fixture", groupID: groupID, record: acceptanceChat)
+                message.agentRun = AgentRun(groupID: groupID, completedAt: now, status: .completed,
+                    transcriptItems: [item], finalAnswer: message.text)
+                context.insert(message)
+            }
+            if ProcessInfo.processInfo.environment["HANLIN_NATIVE_MEDIA_RESULT_FIXTURE"] == "1" {
+                // Historical presentation only: no native media execution, committed
+                // artifact or file authority is manufactured. Explicit Preview/Share
+                // must reject this unbound reference through the original file access.
+                let file = NativeUIFileReference(
+                    virtualPath: "AppleOutputs/\(UUID().uuidString)/historical-partial-frame.png",
+                    fileName: "historical-partial-frame.png", mimeType: "image/png",
+                    byteCount: 128, sha256: String(repeating: "0", count: 64))
+                let output = NativeUIBlock(type: .card, title: file.fileName,
+                    body: "MEDIA_REGISTRATION_WARNING: The retained output was not added to the artifact index.",
+                    systemImage: "photo",
+                    keyValues: [.init(key: "MIME", value: file.mimeType)],
+                    actions: [
+                        .init(type: .previewFile, title: "Preview", systemImage: "doc.text.magnifyingglass", file: file),
+                        .init(type: .shareFile, title: "Share", systemImage: "square.and.arrow.up", file: file)
+                    ], allowsExpansion: true, file: file)
+                let failedFrame = NativeUIBlock(type: .error, title: "Failed frames",
+                    body: "Request index 2: MEDIA_FRAME_FAILURE",
+                    systemImage: "exclamationmark.triangle", allowsExpansion: true)
+                let partial = NativeUIBlock(id: "historical-partial-media", type: .error, title: "Historical partial media",
+                    body: "MEDIA_PARTIAL_RESULT: Extraction completed partially.",
+                    systemImage: "film.stack",
+                    keyValues: [.init(key: "Status", value: "partial")],
+                    actions: [.init(type: .copyText, title: "Copy response",
+                        systemImage: "doc.on.doc", text: "HISTORICAL_PARTIAL_MEDIA_FIXTURE")],
+                    children: [output, failedFrame], allowsExpansion: true)
+                let groupID = UUID()
+                let item = AgentTranscriptItem(sequence: 0, kind: .userVisibleToolResult,
+                    callID: "historical-partial-media-result", toolName: "apple_media",
+                    resultRendererKind: .modernNative, completedAt: now, status: .completed,
+                    nativeUIBlocks: [partial], visibilityAfterCompletion: .remainInChat)
+                let message = ChatMessages(role: "assistant", text: "HISTORICAL_PARTIAL_MEDIA_RESULT",
                     modelDisplayName: "Historical rendering fixture", groupID: groupID, record: acceptanceChat)
                 message.agentRun = AgentRun(groupID: groupID, completedAt: now, status: .completed,
                     transcriptItems: [item], finalAnswer: message.text)

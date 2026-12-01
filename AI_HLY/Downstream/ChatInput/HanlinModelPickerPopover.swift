@@ -64,6 +64,8 @@ struct HanlinModelPickerPopover: View {
             let model = models[index]
             guard !model.isHidden else { return false }
             guard let nativeID, model.id == nativeID else {
+                // Native CoreAI resources do not have a network APIKeys row.
+                if HanlinCoreAIModelCatalogAdapter.isNative(model) { return true }
                 guard let providers else { return true }
                 let matching = providers.filter { $0.company == model.company }
                 return matching.count == 1 && !matching[0].isHidden
@@ -72,6 +74,12 @@ struct HanlinModelPickerPopover: View {
             includedNative = true
             return true
         }.sorted { (models[$0].position ?? 0) < (models[$1].position ?? 0) }
+    }
+
+    /// Runtime presence is only a local UI gate. Original model admission still
+    /// validates the selected row; this does not claim resource readiness.
+    static func coreAISelectionIsEnabled(for model: AllModels, runtimeAvailable: Bool) -> Bool {
+        !HanlinCoreAIModelCatalogAdapter.isNative(model) || runtimeAvailable
     }
 
     private var visibleIndices: [Int] {
@@ -333,7 +341,11 @@ struct HanlinModelPickerPopover: View {
     @ViewBuilder
     private func modelRowButton(model: AllModels, index: Int, compact: Bool) -> some View {
         let isSelected = (index == selectedModelIndex)
+        let coreAIEnabled = Self.coreAISelectionIsEnabled(
+            for: model, runtimeAvailable: HanlinCoreAIModelCatalogAdapter.runtimeAvailable)
         Button {
+            guard Self.coreAISelectionIsEnabled(for: model,
+                runtimeAvailable: HanlinCoreAIModelCatalogAdapter.runtimeAvailable) else { return }
             if model.id == Self.nativeCatalogID {
                 let available = Self.nativeModelIsAvailable()
                 appleOnDeviceAvailable = available
@@ -373,6 +385,9 @@ struct HanlinModelPickerPopover: View {
             .contentShape(.rect(cornerRadius: HanlinControlMetrics.rowCornerRadius))
         }
         .buttonStyle(.plain)
+        .disabled(!coreAIEnabled)
+        .accessibilityHint(coreAIEnabled ? "" : String(localized: "CoreAI is unavailable on this device.",
+            table: "CoreAIModelSelection", bundle: HanlinLocalization.bundle))
         .accessibilityIdentifier("hanlin-model-picker-option-\(index)")
     }
 
@@ -383,10 +398,16 @@ struct HanlinModelPickerPopover: View {
                 .font(HanlinTypography.title3)
                 .foregroundStyle(accentColor)
         } else if model.identity == "model" {
-            Image(hanlinAsset: getCompanyIcon(for: model.company ?? "Unknown"))
-                .resizable()
-                .scaledToFit()
-                .frame(width: 22, height: 22)
+            if HanlinCoreAIModelCatalogAdapter.isNative(model) {
+                Image(systemName: "cpu")
+                    .font(HanlinTypography.title3)
+                    .foregroundStyle(accentColor)
+            } else {
+                Image(hanlinAsset: getCompanyIcon(for: model.company ?? "Unknown"))
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 22, height: 22)
+            }
         } else {
             Image(systemName: model.icon ?? "circle.dotted.circle")
                 .resizable()
@@ -414,7 +435,14 @@ struct HanlinModelPickerPopover: View {
             if model.supportsVoiceGen {
                 badgePill(String(localized: "Voice", bundle: HanlinLocalization.bundle), color: ifAudio ? .hanlinHLPink : .secondary)
             }
-            if model.company?.uppercased() == "LOCAL" {
+            if HanlinCoreAIModelCatalogAdapter.isNative(model) {
+                badgePill(String(localized: "On-Device", table: "CoreAIModelSelection",
+                    bundle: HanlinLocalization.bundle), color: .hanlinHLOrange)
+                if !HanlinCoreAIModelCatalogAdapter.runtimeAvailable {
+                    badgePill(String(localized: "Unavailable", table: "CoreAIModelSelection",
+                        bundle: HanlinLocalization.bundle), color: .secondary)
+                }
+            } else if model.company?.uppercased() == "LOCAL" {
                 badgePill(String(localized: "On-Device", bundle: HanlinLocalization.bundle), color: .hanlinHLOrange)
             }
             if model.catalogPriceTier == 0 {

@@ -358,7 +358,8 @@ struct SkillCenterView: View {
     private func reloadData() {
         let store = SkillStore.shared
         customRecords = store.allStoredRecords()
-        allSkills = HanlinSkillCatalog.shared.allSkills()
+        // Installed metadata includes disabled entries; execution still uses the catalog's executable view.
+        allSkills = HanlinSkillCatalog.shared.allInstalledSkills()
     }
 }
 

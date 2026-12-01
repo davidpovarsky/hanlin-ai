@@ -18,7 +18,11 @@ struct ModernNativeToolResultRenderer: View {
                         onViewAll: { expandedBlock = block }
                     )
                 case .error:
-                    NativeToolErrorCard(block: block, onLaunchRequest: onLaunchRequest)
+                    NativeToolErrorCard(
+                        block: block,
+                        onLaunchRequest: onLaunchRequest,
+                        onViewAll: { expandedBlock = block }
+                    )
                 case .text, .markdown, .card, .source, .wikipediaSummary, .calculation, .keyValueList:
                     NativeToolEntityCard(
                         block: block,
@@ -39,6 +43,7 @@ struct ModernNativeToolResultRenderer: View {
                     )
                     .padding()
                 }
+                .accessibilityIdentifier("hanlin-native-expanded-result-" + block.id)
                 .navigationTitle(block.title ?? String(localized: "Result card", bundle: HanlinLocalization.bundle))
                 .navigationBarTitleDisplayMode(.inline)
                 .presentationDragIndicator(.visible)

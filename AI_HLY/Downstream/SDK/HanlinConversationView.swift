@@ -79,8 +79,10 @@ struct HanlinResolvedConversationView: View {
         } else {
             ContentUnavailableView(hanlin: "Conversation unavailable", systemImage: "bubble.left",
                 description: Text(records.isEmpty
-                    ? "This conversation is no longer available in this application context."
-                    : "More than one stored conversation has this identifier."))
+                    ? String(localized: "This conversation is no longer available in this application context.",
+                        table: "ConversationUIErrors", bundle: HanlinLocalization.bundle)
+                    : String(localized: "More than one stored conversation has this identifier.",
+                        table: "ConversationUIErrors", bundle: HanlinLocalization.bundle)))
         }
     }
 }

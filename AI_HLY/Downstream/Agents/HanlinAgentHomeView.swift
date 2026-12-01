@@ -137,12 +137,15 @@ struct HanlinAgentHomeView: View {
         }
         let parameters = event["params"]?.object ?? [:]
         switch type {
-        case "draft_message", "send_message":
-            guard let prompt = parameters["text"]?.string ?? parameters["message"]?.string,
+        case "draft_message", "send_message", "continue_conversation":
+            let prompt = type == "continue_conversation"
+                ? event["humanFriendlyMessage"]?.string
+                : (parameters["text"]?.string ?? parameters["message"]?.string)
+            guard let prompt,
                   !prompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
                 throw HanlinAgentProfileError.invalid(text("The action has no message."))
             }
-            if type == "send_message", let onSend { onSend(prompt) } else { onDraft(prompt) }
+            if type != "draft_message", let onSend { onSend(prompt) } else { onDraft(prompt) }
             return .null
         case "open_url":
             guard let raw = parameters["url"]?.string, let url = URL(string: raw), url.scheme != nil else {

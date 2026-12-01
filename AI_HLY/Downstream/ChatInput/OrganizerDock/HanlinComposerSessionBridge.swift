@@ -1,5 +1,6 @@
 import HanlinLocalization
 import HanlinChatUI
+import HanlinPresentationKit
 import HanlinPlatformContracts
 //
 //  HanlinComposerSessionBridge.swift
@@ -149,6 +150,8 @@ final class HanlinActiveComposerSessionBridge {
         // owner synchronously; it does not keep a second copy of the text.
         var readCurrentMessageState: (() -> NativeMultilineTextEditor.TextState?)? = nil
         var capabilityDraft: HanlinComposerDraft? = nil
+        // Presentation-only value; the original endpoint retains all live ownership.
+        var presentationProfile: PresentationProfile? = nil
 
         var currentMessage: String {
             readCurrentMessageState?()?.text ?? message.wrappedValue
