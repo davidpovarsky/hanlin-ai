@@ -4,6 +4,8 @@ import HanlinRichUI
 import Testing
 import UIKit
 import WebKit
+import SwiftStreamingMarkdown
+@testable import AI_Hanlin
 
 /// Uses the shipping local bundle and original React/lang-core interpreters.
 /// The injected tool reply is a boundary fixture, not live Host acceptance.
@@ -116,5 +118,71 @@ private final class OpenUIHostWireFixture: NSObject, WKScriptMessageHandlerWithR
             errors.append(String(describing: error))
             replyHandler(nil, String(describing: error))
         }
+    }
+}
+
+
+/// Exercises the same document composition called by the shipping chat bubble.
+@MainActor
+@Suite("Original OpenUI inline document")
+struct HanlinOpenUIInlineDocumentTests {
+    @Test(arguments: ["```", "```o", "```openui-", "``` openui-lang renderTarget=swi"])
+    func streamingHeaderDoesNotLeakIntoAuthoredText(header: String) throws {
+        let context = try makeContext(streaming: true)
+        let input = "Before שלום 👋\n" + header
+        let document = makeDocument(input).compose(context: context)
+        #expect(document.parts.map(\.content) == [.markdown("Before שלום 👋\n")])
+
+        let completed = makeDocument("Before שלום 👋\n``` openui-lang renderTarget=swiftui\nroot = TextContent(\"Hi\");\n```")
+            .compose(context: context)
+        #expect(document.parts.first?.id == completed.parts.first?.id)
+        #expect(document.parts.first?.sourcePrefix == completed.parts.first?.sourcePrefix)
+    }
+
+    @Test(arguments: ["react", "swiftui"])
+    func spacedHeaderUsesEmbeddedDocumentPart(target: String) throws {
+        let input = "Before\n``` openui-lang renderTarget=\(target)\nroot = TextContent(\"Hi\");\n```\nAfter"
+        let document = makeDocument(input).compose(context: try makeContext(streaming: false))
+        #expect(document.parts.map(\.content) == [
+            .markdown("Before\n"), .embedded(selectionText: ""), .markdown("After"),
+        ])
+        #expect(Set(document.parts.map(\.id)).count == 3)
+        let embedded = try #require(document.parts.dropFirst().first)
+        #expect(document.renderer(embedded.id) != nil)
+        #expect(document.renderer("unowned-part") == nil)
+    }
+
+    @Test(arguments: ["Plain שלום 👋", "```swift\nlet value = 1\n```",
+                      "``` openui-", "    ``` openui-lang\nroot = TextContent(\"literal\");"])
+    func ordinaryAndFinalizedPartialMarkdownKeepOriginalCoordinates(input: String) throws {
+        let document = makeDocument(input).compose(context: try makeContext(streaming: false))
+        #expect(document.parts == [.init(id: "original-text", sourcePrefix: "original-source:", markdown: input)])
+    }
+
+    @Test func richSyntaxWithoutMessageContextRemainsLiteral() {
+        let input = "``` openui-lang\nroot = TextContent(\"literal\");\n```"
+        let document = makeDocument(input).compose(context: nil)
+        #expect(document.parts == [.init(id: "original-text", sourcePrefix: "original-source:", markdown: input)])
+        #expect(document.renderer("original-text") == nil)
+    }
+
+    private func makeDocument(_ text: String) -> HanlinInlineMessageDocument {
+        .init(parts: [.init(id: "original-text", content: .markdown(text: text, sourcePrefix: "original-source:"))],
+              messageText: text)
+    }
+
+    private func makeContext(streaming: Bool) throws -> HanlinRichMessageContext {
+        let identity = PresentationMessageIdentity(appID: "hanlin", conversationID: UUID(), messageID: UUID())
+        let catalog = ComponentCatalogDescriptor(reference: .init("test.catalog"),
+            renderTargets: [.react, .swiftui], componentNames: ["TextContent"], modelInstructions: "")
+        let profile = PresentationProfile(id: "standard", version: 1, shellID: "standard",
+            catalogIDs: [catalog.reference], capabilities: [])
+        let host = HostPresentationDescriptor(appID: identity.appID, defaultProfile: profile.reference,
+            availableProfiles: [profile], catalogProviders: [catalog],
+            shells: [.init(id: "standard", title: "Standard")], hostCapabilities: [],
+            renderTargets: [.react, .swiftui])
+        let resolved = try ProfileResolver.resolve(host: host, conversationID: identity.conversationID)
+        let state = MessageOpenUIStateStore(snapshot: .init(identity: identity, profile: resolved))
+        return .init(state: state, isStreaming: streaming, perform: { _ in .null })
     }
 }
