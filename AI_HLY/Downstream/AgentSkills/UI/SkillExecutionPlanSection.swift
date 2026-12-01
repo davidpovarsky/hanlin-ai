@@ -3,6 +3,49 @@ import Foundation
 import HanlinPlatformContracts
 import SwiftUI
 
+/// Keeps passive plan/policy results within the lifetime of the selected action.
+/// Lookups may finish after cancellation, so publication is checked after each await.
+@MainActor
+enum SkillExecutionPlanSelection {
+    static func refresh<Plan, Policy>(
+        loadPlan: @MainActor () async throws -> Plan,
+        loadPolicy: @MainActor () async -> Policy,
+        isCurrent: @MainActor () -> Bool,
+        publish: @MainActor (Plan, Policy) throws -> Void
+    ) async throws {
+        guard !Task.isCancelled, isCurrent() else { return }
+        do {
+            let plan = try await loadPlan()
+            guard !Task.isCancelled, isCurrent() else { return }
+            let policy = await loadPolicy()
+            guard !Task.isCancelled, isCurrent() else { return }
+            try publish(plan, policy)
+        } catch {
+            guard !Task.isCancelled, isCurrent() else { return }
+            throw error
+        }
+    }
+
+    /// A cancelled job still needs current engine facts to recognize its receipt.
+    /// This refresh is passive, independent of the cancelled observer, and still
+    /// cannot publish after another selection or operation takes ownership.
+    static func refreshCancelledPlan<Plan: Sendable>(
+        loadPlan: @escaping @MainActor () async throws -> Plan,
+        isCurrent: @MainActor () -> Bool,
+        publish: @MainActor (Plan) -> Void
+    ) async throws {
+        guard isCurrent() else { return }
+        do {
+            let plan = try await Task { @MainActor in try await loadPlan() }.value
+            guard isCurrent() else { return }
+            publish(plan)
+        } catch {
+            guard isCurrent() else { return }
+            throw error
+        }
+    }
+}
+
 /// Native controls over Runtime05 and the same execution tool used by chat.
 @MainActor
 struct SkillExecutionPlanSection: View {
@@ -119,24 +162,35 @@ struct SkillExecutionPlanSection: View {
                 .font(HanlinTypography.footnote).foregroundStyle(.secondary)
         }
         .task(id: selectionID) {
+            guard !Task.isCancelled else { return }
             operation?.cancel(); revision = UUID(); working = false; plan = nil; receipt = nil; originalPolicy = nil; findings = []; output = ""; error = nil
-            let token = revision
-            receipt = try? SkillRuntimeService.shared.receipt(skillID: skillID, path: path)
-            guard SkillStore.shared.isSkillEnabled(id: skillID) else { return }
+            let token = revision, selectedID = selectionID
+            let selectedSkillID = skillID, selectedPath = path, selectedEngine = engine
+            let isCurrent: @MainActor @Sendable () -> Bool = { revision == token && selectionID == selectedID }
+            receipt = try? SkillRuntimeService.shared.receipt(skillID: selectedSkillID, path: selectedPath)
+            guard SkillStore.shared.isSkillEnabled(id: selectedSkillID) else { return }
             do {
-                let value = try await SkillRuntimeService.shared.plan(skillID: skillID,
-                    path: path.isEmpty ? nil : path,
-                    engine: path.isEmpty ? nil : SkillRuntimeRequirements.engine(engine))
-                guard !Task.isCancelled, revision == token else { return }
-                plan = value
-                originalPolicy = await SkillRuntimeService.shared.policyReport(skillID: skillID)
-                findings = SkillRuntimeService.shared.findings(skillID: skillID, path: path.isEmpty ? nil : path)
-                receipt = try SkillRuntimeService.shared.receipt(skillID: skillID, path: path)
-                if let receipt, receipt.test?.sourceFingerprint == value.action.sourceFingerprint,
-                   receipt.test?.actionFingerprint == value.action.actionFingerprint {
-                    output = receipt.result.stdout + receipt.result.stderr
+                try await SkillExecutionPlanSelection.refresh {
+                    try await SkillRuntimeService.shared.plan(skillID: selectedSkillID,
+                        path: selectedPath.isEmpty ? nil : selectedPath,
+                        engine: selectedPath.isEmpty ? nil : SkillRuntimeRequirements.engine(selectedEngine))
+                } loadPolicy: {
+                    await SkillRuntimeService.shared.policyReport(skillID: selectedSkillID)
+                } isCurrent: {
+                    isCurrent()
+                } publish: { value, policy in
+                    let currentReceipt = try SkillRuntimeService.shared.receipt(skillID: selectedSkillID, path: selectedPath)
+                    let currentFindings = SkillRuntimeService.shared.findings(skillID: selectedSkillID, path: selectedPath.isEmpty ? nil : selectedPath)
+                    plan = value
+                    originalPolicy = policy
+                    findings = currentFindings
+                    receipt = currentReceipt
+                    if let receipt = currentReceipt, receipt.test?.sourceFingerprint == value.action.sourceFingerprint,
+                       receipt.test?.actionFingerprint == value.action.actionFingerprint {
+                        output = receipt.result.stdout + receipt.result.stderr
+                    }
                 }
-            } catch { if !Task.isCancelled, revision == token { self.error = error.localizedDescription } }
+            } catch { if !Task.isCancelled, isCurrent() { self.error = error.localizedDescription } }
         }
         .onChange(of: path) { _, value in
             if let suggestion = SkillRuntimeRequirements.suggestedEngine(path: value),
@@ -180,21 +234,24 @@ struct SkillExecutionPlanSection: View {
         guard SkillStore.shared.isSkillEnabled(id: skillID) else { return }
         operation?.cancel()
         let token = UUID(); revision = token
+        let selectedID = selectionID, selectedSkillID = skillID
         let selectedPath = path, selectedEngine = engine
+        let isCurrent: @MainActor @Sendable () -> Bool = { revision == token && selectionID == selectedID }
         working = true; error = nil
         operation = Task { @MainActor in
             defer { if revision == token { working = false; operation = nil } }
             do {
                 if run {
-                    let session = AssistantCapabilitySession(chatID: "skill-center-" + skillID.rawValue)
-                    guard let descriptor = HanlinSkillCatalog.shared.resolve(id: skillID) else { throw RuntimeCoreError.invalidPath }
+                    let session = AssistantCapabilitySession(chatID: "skill-center-" + selectedSkillID.rawValue)
+                    guard let descriptor = HanlinSkillCatalog.shared.resolve(id: selectedSkillID) else { throw RuntimeCoreError.invalidPath }
                     let instructions = await HanlinSkillCatalog.shared.loadInstructions(for: descriptor)
                     try Task.checkCancellation()
-                    session.recordSkillLoaded(id: skillID, instructionText: instructions)
-                    let args = try JSONSerialization.data(withJSONObject: ["skill_id": skillID.rawValue,
+                    guard isCurrent() else { return }
+                    session.recordSkillLoaded(id: selectedSkillID, instructionText: instructions)
+                    let args = try JSONSerialization.data(withJSONObject: ["skill_id": selectedSkillID.rawValue,
                         "relative_path": selectedPath, "engine": selectedEngine.rawValue])
                     let result = await RuntimeJobProgress.$reporter.withValue({ job in
-                        guard revision == token, job.stdoutBytes > 0 else { return }
+                        guard isCurrent(), job.stdoutBytes > 0 else { return }
                         let file = AppRuntimeCore.shared.jobs.directory(id: job.executionID, kind: selectedEngine).appending(path: "stdout.log")
                         if let bytes = try? Data(contentsOf: file, options: .mappedIfSafe), bytes.count <= 1_048_576 {
                             output = String(decoding: bytes, as: UTF8.self)
@@ -207,33 +264,45 @@ struct SkillExecutionPlanSection: View {
                             }
                         }
                     }
-                    guard revision == token else { return }
+                    guard isCurrent() else { return }
                     output = result.userText ?? result.modelText
                 } else {
-                    _ = try await SkillRuntimeService.shared.recheck(skillID: skillID, path: selectedPath.isEmpty ? nil : selectedPath,
+                    _ = try await SkillRuntimeService.shared.recheck(skillID: selectedSkillID, path: selectedPath.isEmpty ? nil : selectedPath,
                         engine: selectedPath.isEmpty ? nil : SkillRuntimeRequirements.engine(selectedEngine))
                 }
-                guard revision == token else { return }
-                receipt = try SkillRuntimeService.shared.receipt(skillID: skillID, path: selectedPath)
+                guard isCurrent() else { return }
+                receipt = try SkillRuntimeService.shared.receipt(skillID: selectedSkillID, path: selectedPath)
                 if Task.isCancelled {
                     if let receipt { output = receipt.result.stdout + receipt.result.stderr }
                     // The cancellation receipt describes the engine that actually ran. Refresh
                     // passive facts outside the cancelled observer, rather than compare it with
                     // the pre-start Unknown plan and falsely label it historical.
-                    let refreshed = try await Task { @MainActor in
-                        try await SkillRuntimeService.shared.plan(skillID: skillID, path: selectedPath.isEmpty ? nil : selectedPath,
+                    try await SkillExecutionPlanSelection.refreshCancelledPlan {
+                        try await SkillRuntimeService.shared.plan(skillID: selectedSkillID, path: selectedPath.isEmpty ? nil : selectedPath,
                             engine: selectedPath.isEmpty ? nil : SkillRuntimeRequirements.engine(selectedEngine))
-                    }.value
-                    guard revision == token else { return }
-                    plan = refreshed
+                    } isCurrent: {
+                        isCurrent()
+                    } publish: {
+                        plan = $0
+                    }
                     return
                 }
-                plan = try await SkillRuntimeService.shared.plan(skillID: skillID, path: selectedPath.isEmpty ? nil : selectedPath,
-                    engine: selectedPath.isEmpty ? nil : SkillRuntimeRequirements.engine(selectedEngine))
-                receipt = try SkillRuntimeService.shared.receipt(skillID: skillID, path: selectedPath)
-                originalPolicy = await SkillRuntimeService.shared.policyReport(skillID: skillID)
-                findings = SkillRuntimeService.shared.findings(skillID: skillID, path: selectedPath.isEmpty ? nil : selectedPath)
-            } catch { if revision == token { self.error = error.localizedDescription } }
+                try await SkillExecutionPlanSelection.refresh {
+                    try await SkillRuntimeService.shared.plan(skillID: selectedSkillID, path: selectedPath.isEmpty ? nil : selectedPath,
+                        engine: selectedPath.isEmpty ? nil : SkillRuntimeRequirements.engine(selectedEngine))
+                } loadPolicy: {
+                    await SkillRuntimeService.shared.policyReport(skillID: selectedSkillID)
+                } isCurrent: {
+                    isCurrent()
+                } publish: { value, policy in
+                    let currentReceipt = try SkillRuntimeService.shared.receipt(skillID: selectedSkillID, path: selectedPath)
+                    let currentFindings = SkillRuntimeService.shared.findings(skillID: selectedSkillID, path: selectedPath.isEmpty ? nil : selectedPath)
+                    plan = value
+                    receipt = currentReceipt
+                    originalPolicy = policy
+                    findings = currentFindings
+                }
+            } catch { if isCurrent() { self.error = error.localizedDescription } }
         }
     }
 }
