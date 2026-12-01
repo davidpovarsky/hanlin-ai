@@ -19,6 +19,7 @@ import gate
 import release_gate
 import scaleway_release as native
 import test_gate
+from _owned_process_test_fixture import OwnedGroupModel
 
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -170,6 +171,52 @@ class MetadataBoundaryTests(unittest.TestCase):
                     try:
                         if marker.encode() in cmdline.read_bytes(): os.kill(child, signal.SIGKILL)
                     except (FileNotFoundError, ProcessLookupError): pass
+
+
+    def test_process_terminal_outcomes_require_owned_group_closure(self):
+        # All four modeled outcomes preserve the original execution/receipt rules.
+        with self.subTest(outcome="success"):
+            model = OwnedGroupModel()
+            with tempfile.TemporaryDirectory() as temp, model.installed():
+                folder = Path(temp)
+                record = native.capture_process(
+                    ["synthetic-control", "--apiKey", "synthetic-non-secret"], folder, "release", timeout=7)
+                self.assertEqual(record["stdout_sha256"], native.file_hash(folder / record["stdout"]))
+                self.assertEqual(record["stderr_sha256"], native.file_hash(folder / record["stderr"]))
+            self.assertEqual(record["exit_code"], 0)
+            self.assertEqual(record["argv"][-1], "<existing-private-setting>")
+            self.assertTrue(record["termination"]["owned_process_group_empty"])
+            self.assertEqual(model.signals, [signal.SIGTERM, signal.SIGKILL])
+
+        with self.subTest(outcome="timeout"), tempfile.TemporaryDirectory() as temp:
+            model = OwnedGroupModel(timeout=True)
+            folder = Path(temp)
+            with model.installed():
+                with self.assertRaises(gate.GateError):
+                    native.capture_process(["synthetic-control"], folder, "release", timeout=7)
+                record = json.loads((folder / "release.process.json").read_text())
+            self.assertEqual(model.signals[0], signal.SIGKILL)
+            self.assertTrue(record["timed_out"])
+            self.assertTrue(record["termination"]["owned_process_group_empty"])
+
+        with self.subTest(outcome="interruption"), tempfile.TemporaryDirectory() as temp:
+            model = OwnedGroupModel(interrupted=True)
+            with model.installed(), self.assertRaises(KeyboardInterrupt):
+                native.capture_process(["synthetic-control"], Path(temp), "release", timeout=7)
+            self.assertEqual(model.signals[0], signal.SIGKILL)
+            self.assertFalse(model.present)
+
+        with self.subTest(outcome="unresolved"), tempfile.TemporaryDirectory() as temp:
+            model = OwnedGroupModel(denied=True, table="incomplete process observation\n")
+            folder = Path(temp)
+            with model.installed(), self.assertRaises(RuntimeError) as caught:
+                native.capture_process(["synthetic-control"], folder, "release", timeout=7)
+            failure = caught.exception.termination
+            self.assertFalse(failure["owned_process_group_empty"])
+            self.assertEqual(failure["owned_group_status"], "UNRESOLVED")
+            record = json.loads((folder / "release.process.json").read_text())
+            self.assertEqual(record["termination"], failure)
+            self.assertIn("finished_at", record)
 
 
 class CompleteProofFixture:
