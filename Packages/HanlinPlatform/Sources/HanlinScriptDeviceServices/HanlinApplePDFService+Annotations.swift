@@ -555,7 +555,7 @@ extension HanlinApplePDFService {
             value.interiorColor = color(annotation.interiorColor)
         }
         if [PDFAnnotationSubtype.freeText.rawValue, PDFAnnotationSubtype.popup.rawValue, PDFAnnotationSubtype.widget.rawValue].contains(type) {
-            value.fontName = annotation.font?.fontName; value.fontSize = annotation.font?.pointSize
+            value.fontName = annotation.font?.fontName; value.fontSize = annotation.font.map { Double($0.pointSize) }
             value.fontColor = color(annotation.fontColor)
             switch annotation.alignment { case .left: value.alignment = .left; case .center: value.alignment = .center; case .right: value.alignment = .right; default: break }
         }
