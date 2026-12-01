@@ -1,4 +1,4 @@
-#if canImport(SwiftUI) && canImport(UIKit)
+#if canImport(SwiftUI) && (canImport(UIKit) || canImport(AppKit))
 import SwiftUI
 import HanlinPresentationKit
 

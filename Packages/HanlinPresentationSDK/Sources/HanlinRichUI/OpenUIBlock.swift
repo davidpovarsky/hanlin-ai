@@ -1,4 +1,4 @@
-#if canImport(SwiftUI) && canImport(UIKit) && canImport(WebKit)
+#if canImport(SwiftUI) && canImport(WebKit) && (canImport(UIKit) || canImport(AppKit))
 import SwiftUI
 import WebKit
 import Observation
@@ -63,7 +63,8 @@ final class OpenUIBridgeModel {
     }
 }
 
-private struct OpenUIWebRuntime: UIViewRepresentable {
+@MainActor
+private struct OpenUIWebRuntime {
     let part: MessageRichPart
     let program: String
     let target: OpenUIRenderTarget
@@ -72,27 +73,33 @@ private struct OpenUIWebRuntime: UIViewRepresentable {
     let runtime: OpenUIBridgeModel
     let configuration: OpenUIRendererConfiguration
     let perform: @MainActor (PresentationAction) async throws -> PresentationValue
+    @Environment(\.layoutDirection) private var layoutDirection
+    @Environment(\.locale) private var locale
 
     func makeCoordinator() -> Coordinator { Coordinator(parent: self) }
-    func makeUIView(context: Context) -> WKWebView {
+    func makeWebView(coordinator: Coordinator) -> WKWebView {
         let configuration = WKWebViewConfiguration()
         configuration.websiteDataStore = .nonPersistent()
-        configuration.userContentController.addScriptMessageHandler(context.coordinator, contentWorld: .page, name: "hanlinOpenUI")
+        configuration.userContentController.addScriptMessageHandler(coordinator, contentWorld: .page, name: "hanlinOpenUI")
         let view = WKWebView(frame: .zero, configuration: configuration)
+        #if canImport(UIKit)
         view.isOpaque = false; view.backgroundColor = .clear
         view.scrollView.backgroundColor = .clear; view.scrollView.isScrollEnabled = false
-        view.navigationDelegate = context.coordinator
+        #else
+        view.underPageBackgroundColor = .clear
+        #endif
+        view.navigationDelegate = coordinator
         runtime.webView = view
         if let directory = self.configuration.resourceDirectory {
             view.loadFileURL(directory.appending(path: "index.html"), allowingReadAccessTo: directory)
         } else { runtime.error = "OpenUI assets are unavailable." }
         return view
     }
-    func updateUIView(_ view: WKWebView, context: Context) {
-        context.coordinator.parent = self
-        context.coordinator.update(view)
+    func updateWebView(_ view: WKWebView, coordinator: Coordinator) {
+        coordinator.parent = self
+        coordinator.update(view)
     }
-    static func dismantleUIView(_ view: WKWebView, coordinator: Coordinator) {
+    static func dismantleWebView(_ view: WKWebView, coordinator: Coordinator) {
         coordinator.invalidate()
         view.configuration.userContentController.removeScriptMessageHandler(forName: "hanlinOpenUI", contentWorld: .page)
         view.stopLoading(); view.navigationDelegate = nil
@@ -112,13 +119,15 @@ private struct OpenUIWebRuntime: UIViewRepresentable {
                 "program": .string(parent.program), "complete": .bool(parent.part.isComplete),
                 "target": .string(parent.target.rawValue), "state": .object(parent.state.values),
                 "catalogID": .string(parent.part.catalogVersions.last?.key ?? "openui.original@1"),
+                "direction": .string(parent.layoutDirection == .rightToLeft ? "rtl" : "ltr"),
+                "locale": .string(parent.locale.identifier),
             ]
             let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
             guard let data = try? encoder.encode(input), data != lastInput else { return }
             lastInput = data
             Task { @MainActor [weak self] in
                 guard let self, ready else { return }
-                do { _ = try await view.callAsyncJavaScript("window.hanlinOpenUI.update(input)",
+                do { _ = try await view.callAsyncJavaScript("document.documentElement.dir = input.direction; document.documentElement.lang = input.locale; window.hanlinOpenUI.update(input)",
                     arguments: ["input": PresentationValue.object(input).bridgeObject], in: nil, contentWorld: .page) }
                 catch { if ready { parent.runtime.error = error.localizedDescription } }
             }
@@ -174,6 +183,24 @@ private struct OpenUIWebRuntime: UIViewRepresentable {
         }
     }
 }
+
+#if canImport(UIKit)
+extension OpenUIWebRuntime: UIViewRepresentable {
+    func makeUIView(context: Context) -> WKWebView { makeWebView(coordinator: context.coordinator) }
+    func updateUIView(_ view: WKWebView, context: Context) { updateWebView(view, coordinator: context.coordinator) }
+    static func dismantleUIView(_ view: WKWebView, coordinator: Coordinator) {
+        dismantleWebView(view, coordinator: coordinator)
+    }
+}
+#elseif canImport(AppKit)
+extension OpenUIWebRuntime: NSViewRepresentable {
+    func makeNSView(context: Context) -> WKWebView { makeWebView(coordinator: context.coordinator) }
+    func updateNSView(_ view: WKWebView, context: Context) { updateWebView(view, coordinator: context.coordinator) }
+    static func dismantleNSView(_ view: WKWebView, coordinator: Coordinator) {
+        dismantleWebView(view, coordinator: coordinator)
+    }
+}
+#endif
 
 extension PresentationValue {
     var bridgeObject: Any {

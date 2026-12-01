@@ -1,5 +1,5 @@
 import HanlinLocalization
-#if canImport(SwiftUI) && canImport(UIKit) && canImport(Charts)
+#if canImport(SwiftUI) && canImport(Charts) && (canImport(UIKit) || canImport(AppKit))
 import SwiftUI
 import Charts
 import HanlinPresentationKit
@@ -108,8 +108,13 @@ struct NativeOpenUINode: View {
         switch type {
         case "Input":
             if text("type") == "password" { SecureField(text("placeholder"), text: stringBinding).textFieldStyle(.roundedBorder).disabled(!enabled) }
-            else { TextField(text("placeholder"), text: stringBinding).textFieldStyle(.roundedBorder)
-                .keyboardType(text("type") == "number" ? .decimalPad : text("type") == "email" ? .emailAddress : .default).disabled(!enabled) }
+            else {
+                TextField(text("placeholder"), text: stringBinding).textFieldStyle(.roundedBorder)
+                    #if canImport(UIKit)
+                    .keyboardType(text("type") == "number" ? .decimalPad : text("type") == "email" ? .emailAddress : .default)
+                    #endif
+                    .disabled(!enabled)
+            }
         case "TextArea": TextField(text("placeholder"), text: stringBinding, axis: .vertical).lineLimit(3...8).textFieldStyle(.roundedBorder).disabled(!enabled)
         case "Select", "RadioGroup":
             Picker(text("name"), selection: stringBinding) {
@@ -197,7 +202,10 @@ struct NativeOpenUINode: View {
                     Button(text("reference")) { runtime.action(id) }.font(HanlinTypography.caption).disabled(!enabled)
                 } else { Text(text("reference")).font(HanlinTypography.caption) }
             }.padding(.leading, 10).overlay(alignment: .leading) { Rectangle().fill(.secondary.opacity(0.4)).frame(width: 2) }
-        default: EmptyView()
+        default:
+            Text("This component is unavailable in the native renderer.", bundle: HanlinLocalization.bundle)
+                .font(HanlinTypography.callout).foregroundStyle(.secondary)
+                .accessibilityIdentifier("hanlin-openui-unsupported-component")
         }
     }
 
