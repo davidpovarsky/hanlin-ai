@@ -4551,6 +4551,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             if requestAdmissionEpoch == callbackEpoch {
                 agentSessionOwner.onDelegationEvent = nil
                 agentSessionOwner.onDelegationActivityEvents = nil
+                agentSessionOwner.workflowCommandHandler = nil
             }
         }
 
@@ -4612,6 +4613,10 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             let parent = try self.agentSessionOwner.delegationParent(uiRunID: runID)
             return try await self.handleWorkflow(command, exportedProfile: exportedProfile, parent: parent,
                 capabilitySession: session, parentToolCallID: toolCallID)
+        }
+        agentSessionOwner.workflowCommandHandler = { [weak session] command in
+            guard acceptsLiveCallback(), let operation = session?.workflowOperation else { throw HanlinHostError.staleContext }
+            return try await operation(command, nil, nil)
         }
         let sessionConfiguration = agentSessionOwner.configurationForPresentation(chatConfig)
         let turnTransport: HanlinAISDKTurnTransport?

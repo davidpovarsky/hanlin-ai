@@ -53,6 +53,8 @@ final class HanlinAppAgentSessionOwner {
     @ObservationIgnored private var childSessions: [UUID: HanlinAgentSession] = [:]
     @ObservationIgnored private var childCoordinators: [UUID: HanlinAgentDelegationCoordinator] = [:]
     @ObservationIgnored private var workflowCoordinators: [UUID: HanlinAgentWorkflowCoordinator] = [:]
+    @ObservationIgnored var workflowCommandHandler: ((HanlinAgentWorkflowCommand) async throws -> HanlinJSONValue)?
+    private(set) var workflowRunSnapshots: [UUID: HanlinAgentWorkflowRun] = [:]
 
     var pendingApprovalRowID: UUID? {
         consent.pending == nil ? nil : inlineToolRowID ?? activeReference?.messageID
@@ -621,6 +623,23 @@ final class HanlinAppAgentSessionOwner {
         return value
     }
 
+    var workflowControlRunID: UUID? { activeUIRunID }
+
+    func controlWorkflow(_ command: HanlinAgentWorkflowCommand, uiRunID: UUID) async throws -> HanlinJSONValue {
+        guard activeUIRunID == uiRunID, let handler = workflowCommandHandler else { throw HanlinHostError.staleContext }
+        _ = try delegationParent(uiRunID: uiRunID)
+        return try await handler(command)
+    }
+
+    static func workflowRuns(conversation: ChatRecords, modelContext: ModelContext,
+                             temporary: Bool) throws -> [HanlinAgentWorkflowRun] {
+        guard let id = conversation.id else { throw HanlinHostError.invalidContext }
+        let namespace = try namespace(conversationID: id, temporary: temporary, modelContext: modelContext)
+        let store = HanlinAppConversationStore(context: modelContext, conversation: conversation,
+            namespace: namespace, conversationID: id, temporary: temporary)
+        return try store.childRecordSnapshots().compactMap(\.workflowRun).sorted { $0.updatedAt > $1.updatedAt }
+    }
+
     func workflowStore(id: UUID, parent: HanlinAgentSession, request: Request,
                        modelContext: ModelContext, access: DataAccess) throws -> HanlinAppConversationStore {
         try requireDelegationParent(parent, request: request, modelContext: modelContext, access: access)
@@ -641,6 +660,11 @@ final class HanlinAppAgentSessionOwner {
                 guard let self, let parent else { throw HanlinHostError.staleContext }
                 try self.requireDelegationParent(parent, request: request, modelContext: modelContext, access: access)
             }, performer: performer)
+        let generation = contextGeneration
+        value.onChange = { [weak self] snapshot in
+            guard let self, self.contextGeneration == generation, self.activeUIRunID == request.uiRunID else { return }
+            self.workflowRunSnapshots[snapshot.id] = snapshot
+        }
         workflowCoordinators[id] = value
         return value
     }
@@ -813,6 +837,7 @@ final class HanlinAppAgentSessionOwner {
             }
         }
         bindings = []
+        workflowRunSnapshots = [:]
         inlineToolRowID = nil
         inlineToolIsRunning = false
         return replacement
