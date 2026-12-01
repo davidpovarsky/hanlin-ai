@@ -166,6 +166,111 @@ struct TorahLibraryKitTests {
         #expect(parsed?.requestID == "req_001")
     }
 
+
+    @Test("TorahStudyDeepLink preserves version and edition identifiers through URL transport")
+    func testDeepLinkVersionAndEditionRoundTrip() throws {
+        let locator = SourceLocator(
+            providerID: "otzaria",
+            corpusID: "otzaria_bavli",
+            corpusGeneration: "gen_202610",
+            workKey: "Berakhot",
+            positionKind: .canonicalRef,
+            positionValue: "Berakhot 2a",
+            versionID: "גרסה א/ב?lang=he&revision=2+%#:",
+            editionID: "מהדורה 📖 /?&=+#%:漢字"
+        )
+        let deepLink = TorahStudyDeepLink(
+            action: .learn,
+            locator: locator,
+            generation: "gen_202610",
+            workTitle: "ברכות ב.",
+            highlightText: "מאימתי קורין את שמע",
+            requestID: "req_versioned"
+        )
+
+        for scheme in ["maktabah", "itorah", "hanlin", "chavrusachat"] {
+            let url = try #require(deepLink.url(scheme: scheme))
+            let transportedURL = try #require(URL(string: url.absoluteString))
+            let parsed = try #require(TorahStudyDeepLink.parse(url: transportedURL))
+            #expect(parsed == deepLink)
+            let queryItems = try #require(URLComponents(url: transportedURL, resolvingAgainstBaseURL: false)?.queryItems)
+            #expect(queryItems.first(where: { $0.name == "version" })?.value == locator.versionID)
+            #expect(queryItems.first(where: { $0.name == "edition" })?.value == locator.editionID)
+        }
+    }
+
+    @Test("TorahStudyDeepLink keeps optional identifiers independent and distinguishes empty from absent")
+    func testDeepLinkOptionalIdentifiers() throws {
+        let identifiers: [(String?, String?)] = [
+            (nil, nil), ("version-only", nil), (nil, "edition-only"),
+            ("", nil), (nil, ""), ("", "")
+        ]
+        for (versionID, editionID) in identifiers {
+            let locator = SourceLocator(
+                providerID: "otzaria",
+                corpusID: "otzaria_bavli",
+                workKey: "Berakhot",
+                positionKind: .canonicalRef,
+                positionValue: "Berakhot 2a",
+                versionID: versionID,
+                editionID: editionID
+            )
+            let deepLink = TorahStudyDeepLink(locator: locator)
+            let url = try #require(deepLink.url())
+            let parsed = try #require(TorahStudyDeepLink.parse(url: url))
+            #expect(parsed == deepLink)
+            let queryItems = try #require(URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems)
+            #expect(queryItems.filter { $0.name == "version" }.count == (versionID == nil ? 0 : 1))
+            #expect(queryItems.filter { $0.name == "edition" }.count == (editionID == nil ? 0 : 1))
+        }
+    }
+
+    @Test("TorahStudyDeepLink accepts legacy URLs without version or edition identifiers")
+    func testDeepLinkLegacyURLCompatibility() throws {
+        let legacyURLString = "maktabah://study?action=open&provider=otzaria&corpus=otzaria_bavli&generation=gen_202610&work=Berakhot&pos_kind=canonicalRef&pos_val=Berakhot%202a"
+        let legacyURL = try #require(URL(string: legacyURLString))
+        let expected = TorahStudyDeepLink(
+            locator: SourceLocator(
+                providerID: "otzaria",
+                corpusID: "otzaria_bavli",
+                corpusGeneration: "gen_202610",
+                workKey: "Berakhot",
+                positionKind: .canonicalRef,
+                positionValue: "Berakhot 2a"
+            ),
+            generation: "gen_202610"
+        )
+        #expect(TorahStudyDeepLink.parse(url: legacyURL) == expected)
+        #expect(expected.url()?.absoluteString == legacyURLString)
+
+        let withoutGeneration = try #require(URL(string: legacyURLString.replacingOccurrences(of: "&generation=gen_202610", with: "")))
+        let parsedDefault = try #require(TorahStudyDeepLink.parse(url: withoutGeneration))
+        #expect(parsedDefault.generation == "default")
+        #expect(parsedDefault.locator.corpusGeneration == "default")
+        #expect(parsedDefault.locator.versionID == nil)
+        #expect(parsedDefault.locator.editionID == nil)
+    }
+
+    @Test("TorahStudyDeepLink preserves explicit and default link generation precedence")
+    func testDeepLinkGenerationPrecedence() throws {
+        let locator = SourceLocator(
+            providerID: "otzaria",
+            corpusID: "otzaria_bavli",
+            corpusGeneration: "locator_generation",
+            workKey: "Berakhot",
+            positionKind: .canonicalRef,
+            positionValue: "Berakhot 2a"
+        )
+        let defaultLink = TorahStudyDeepLink(locator: locator)
+        #expect(defaultLink.generation == "default")
+        for deepLink in [defaultLink, TorahStudyDeepLink(locator: locator, generation: "link_generation")] {
+            let url = try #require(deepLink.url())
+            let parsed = try #require(TorahStudyDeepLink.parse(url: url))
+            #expect(parsed.generation == deepLink.generation)
+            #expect(parsed.locator.corpusGeneration == deepLink.generation)
+        }
+    }
+
     @Test("Resolver selects correct candidate from mock corpus")
     func testResolverSelectsCorrectCandidateFromMockCorpus() async {
         let library = MockTorahLibraryProvider(providerID: "seforim_corpus", displayName: "Torah Library")

@@ -46,6 +46,14 @@ public struct TorahStudyDeepLink: Codable, Hashable, Sendable {
             URLQueryItem(name: "pos_val", value: locator.positionValue)
         ]
 
+        // Optional identity fields keep legacy URLs unchanged when absent.
+        if let versionID = locator.versionID {
+            items.append(URLQueryItem(name: "version", value: versionID))
+        }
+        if let editionID = locator.editionID {
+            items.append(URLQueryItem(name: "edition", value: editionID))
+        }
+
         if let title = workTitle {
             items.append(URLQueryItem(name: "title", value: title))
         }
@@ -92,7 +100,9 @@ public struct TorahStudyDeepLink: Codable, Hashable, Sendable {
             corpusGeneration: generation,
             workKey: work,
             positionKind: posKind,
-            positionValue: posVal
+            positionValue: posVal,
+            versionID: value(for: "version"),
+            editionID: value(for: "edition")
         )
 
         return TorahStudyDeepLink(
