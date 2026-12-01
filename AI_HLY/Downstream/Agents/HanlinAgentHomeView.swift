@@ -40,6 +40,7 @@ struct HanlinAgentHomeView: View {
 
     private struct PreparationID: Hashable {
         let profile: HanlinAgentProfile
+        let conversationID: UUID?
         let mode: Mode
     }
 
@@ -131,7 +132,7 @@ struct HanlinAgentHomeView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("hanlin-agent-home")
-        .task(id: PreparationID(profile: profile, mode: mode)) { prepareOpenUI() }
+        .task(id: PreparationID(profile: profile, conversationID: conversationID, mode: mode)) { prepareOpenUI() }
         .onDisappear { closeMiniApp() }
     }
 
