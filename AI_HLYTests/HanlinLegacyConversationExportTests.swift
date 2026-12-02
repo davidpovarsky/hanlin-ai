@@ -349,6 +349,49 @@ struct HanlinLegacyConversationExportTests {
         #expect(data(try metadata(value), "originalChildRecords") == childBytes)
         #expect(value.migration.messages.first?.text == f.rows[0].text)
 
+
+        // A supported outer record can also contain a future profile schema. Its original
+        // identity is still checked, while unsupported execution metadata remains inert.
+        var futureProfile = HanlinAgentProfile(name: "Future profile",
+            model: .init(provider: "fixture", modelID: "model"))
+        futureProfile.schemaVersion = 999
+        let profiledRoot = HanlinConversationRecord(namespace: f.namespace, conversationID: id, revision: 2,
+            agentProfileSnapshots: [futureProfile.id: futureProfile])
+        let profiledChild = HanlinConversationRecord(namespace: childNamespace, conversationID: childID, revision: 1,
+            agentProfileSnapshots: [futureProfile.id: futureProfile])
+        let profiledRootBytes = try JSONEncoder().encode(profiledRoot)
+        let profiledChildBytes = try JSONEncoder().encode([childID: profiledChild])
+        f.original.agentSDKRecordData = profiledRootBytes
+        f.original.agentChildSDKRecordsData = profiledChildBytes
+        try f.container.mainContext.save()
+        let profiled = try await HanlinLegacyConversationExporter.export(f.original, namespace: f.namespace)
+        #expect(profiled.migration.executionRecords.isEmpty && profiled.migration.historicalChildRecords.isEmpty)
+        #expect(data(try metadata(profiled), "originalRecord") == profiledRootBytes)
+        #expect(data(try metadata(profiled), "originalChildRecords") == profiledChildBytes)
+        #expect(profiled.migration.messages.first?.text == f.rows[0].text)
+        let foreignProfiled = HanlinConversationRecord(namespace: f.namespace, conversationID: UUID(), revision: 2,
+            agentProfileSnapshots: [futureProfile.id: futureProfile])
+        f.original.agentSDKRecordData = try JSONEncoder().encode(foreignProfiled)
+        try f.container.mainContext.save()
+        await expectFailure(.invalidRecord) {
+            _ = try await HanlinLegacyConversationExporter.export(f.original, namespace: f.namespace)
+        }
+        var invalidProfile = futureProfile
+        invalidProfile.schemaVersion = HanlinAgentProfile.currentSchemaVersion
+        invalidProfile.name = ""
+        let invalidProfiled = HanlinConversationRecord(namespace: f.namespace, conversationID: id, revision: 2,
+            agentProfileSnapshots: [invalidProfile.id: invalidProfile])
+        f.original.agentSDKRecordData = try JSONEncoder().encode(invalidProfiled)
+        try f.container.mainContext.save()
+        do {
+            _ = try await HanlinLegacyConversationExporter.export(f.original, namespace: f.namespace)
+            Issue.record("Ordinary current-schema profile validation was swallowed as unsupported")
+        } catch HanlinAgentProfileError.invalid(_) {
+            // A known invalid profile is not an unsupported future schema.
+        } catch {
+            Issue.record("Unexpected current-schema validation error: \(error)")
+        }
+
         let foreign = HanlinConversationRecord(formatVersion: 999, namespace: f.namespace,
             conversationID: UUID(), revision: 0)
         let foreignBytes = try JSONEncoder().encode(foreign)
