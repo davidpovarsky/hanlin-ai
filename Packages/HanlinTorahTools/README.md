@@ -28,6 +28,33 @@ validator. Original input bytes, not a reconstructed portable DTO, are decoded
 into the Torah arguments. Domain output is bounded JSON text preserving exact
 source bytes and integer addresses. Read output excludes rawProviderPayload.
 
+## Production package graph
+
+Applications that already consume the root HanlinSDK add the HanlinTorahTools
+product to their existing Hanlin package dependency. For the hanlin-ai repository
+identity, that dependency is:
+
+    .product(name: "HanlinTorahTools", package: "hanlin-ai")
+
+The canonical Scripts/SDK/generate_manifest.py discovers this package and exports
+its original source directory in the root graph. HanlinAgentCore,
+HanlinHostContracts and HanlinPlatformContracts remain the original root targets;
+TorahInspectorCore uses the one exact TorahInspectorKit source-control dependency.
+Keep the nested manifest for isolated contributor validation. A production host
+must not add it as a second package graph alongside its root HanlinSDK dependency.
+
+After a module manifest changes, regenerate through the original script on the
+native build host:
+
+    python3 Scripts/SDK/generate_manifest.py
+    python3 Scripts/SDK/generate_manifest.py --check
+
+The generated Package.swift and docs/agent-sdk/unified-package-manifest.json travel
+together. Canonical generation ignores TORAH_INSPECTOR_KIT_PATH, so a developer's
+focused test override cannot leak into the published application graph. PRO-03
+regenerates the complete graph after combining independently owned module changes;
+this contributor does not replace another owner's generated graph wholesale.
+
 ## Public assembly
 
 Construct one HanlinTorahToolContributor with:
