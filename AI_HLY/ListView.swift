@@ -2,6 +2,7 @@ import HanlinLocalization
 import HanlinChatUI
 import SwiftUI
 import SwiftData
+import HanlinHostContracts
 
 struct ListView: View {
     @Binding var requestedSelection: HanlinConversationSelection?
@@ -23,6 +24,9 @@ struct ListView: View {
         self.onOpenLibrary = onOpenLibrary
     }
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.hanlinSharedHistoryCoordinator) private var sharedHistory
+    @State private var sharedHistoryRoute: HanlinSharedHistoryRoute?
+    @SceneStorage("hanlin.sharedHistory.route.v1") private var savedSharedHistoryRoute = ""
     @Environment(\.hanlinAIReceivingWindowID) private var receivingWindowID
     private let splitCoordinator = HanlinAppSplitOriginCoordinator.shared
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
@@ -99,12 +103,22 @@ struct ListView: View {
     }
 
     // 修改计算属性，让置顶的记录始终显示在上方
+    private var migratedConversationIDs: Set<UUID> {
+        sharedHistory?.migratedConversationIDs ?? []
+    }
+
+    private var visibleLegacyChatRecords: [ChatRecords] {
+        chatRecords.filter { record in
+            record.id.map { !migratedConversationIDs.contains($0) } ?? true
+        }
+    }
+
     private var filteredChatRecords: [ChatRecords] {
-        Self.filterAndSortChatRecords(chatRecords, searchText: searchText)
+        Self.filterAndSortChatRecords(visibleLegacyChatRecords, searchText: searchText)
     }
 
     private var defaultInitialChatRecord: ChatRecords? {
-        chatRecords
+        visibleLegacyChatRecords
             .filter { ($0.type ?? "chat") == "chat" }
             .max(by: { $0.lastEdited < $1.lastEdited })
             ?? filteredChatRecords.first
@@ -175,7 +189,10 @@ struct ListView: View {
                             commonToolbar
                         }
                 } detail: {
-                    if let selected = selectedChatRecord {
+                    if let sharedHistoryRoute {
+                        NavigationStack { sharedHistoryPanel(sharedHistoryRoute) }
+                    } else if let selected = selectedChatRecord,
+                              selected.id.map({ !migratedConversationIDs.contains($0) }) ?? true {
                         let snippetPair = matchedSnippets[selected.id ?? UUID()]
                         let messageID = snippetPair?.1
                         NavigationStack {
@@ -199,7 +216,7 @@ struct ListView: View {
                 }
             } else {
                 HanlinCompactChatWorkspace(
-                    chatRecords: chatRecords,
+                    chatRecords: visibleLegacyChatRecords,
                     allModels: allModels,
                     path: $compactWorkspacePath,
                     searchText: $searchText,
@@ -326,7 +343,41 @@ struct ListView: View {
                 measuredContainerWidth = newWidth
             }
         }
+        .onChange(of: migratedConversationIDs) { _, migratedIDs in
+            if let id = selectedChatRecord?.id, migratedIDs.contains(id) {
+                selectedChatRecord = nil
+                sessionBridge.expectedActiveSessionID = nil
+            }
+            compactWorkspacePath.removeAll { route in
+                if case .chat(let id) = route { return migratedIDs.contains(id) }
+                return false
+            }
+            if let id = editingRecord?.id, migratedIDs.contains(id) {
+                editingRecord = nil
+                showIconSheet = false
+            }
+            matchedSnippets = matchedSnippets.filter { !migratedIDs.contains($0.key) }
+            infoDescriptionCache = infoDescriptionCache.filter { !migratedIDs.contains($0.key) }
+        }
+        .onChange(of: sharedHistoryContext) { previous, current in
+            if current == nil, previous != nil {
+                clearSharedHistoryNavigation()
+            } else if current != nil {
+                restoreSharedHistoryNavigation()
+            }
+        }
+        .onChange(of: sharedHistoryRoute) { _, route in
+            persistSharedHistoryNavigation(route)
+        }
+        .onChange(of: compactWorkspacePath) { _, path in
+            guard useCompactWorkspace else { return }
+            let route = path.last?.sharedHistoryRoute
+            if route != nil { selectedChatRecord = nil }
+            sharedHistoryRoute = route
+            persistSharedHistoryNavigation(route)
+        }
         .onChange(of: selectedChatRecord) { _, newSelected in
+            if newSelected != nil { sharedHistoryRoute = nil }
             if !useCompactWorkspace {
                 sessionBridge.expectedActiveSessionID = newSelected?.id
             }
@@ -334,7 +385,9 @@ struct ListView: View {
         .onChange(of: useCompactWorkspace) { _, isCompact in
             sessionBridge.beginLayoutModeTransition()
             if isCompact {
-                if compactWorkspacePath.isEmpty, let selectedID = selectedChatRecord?.id {
+                if let sharedHistoryRoute {
+                    compactWorkspacePath = HanlinCompactWorkspaceRoute.path(for: sharedHistoryRoute)
+                } else if compactWorkspacePath.isEmpty, let selectedID = selectedChatRecord?.id {
                     compactWorkspacePath = [.chat(selectedID)]
                 }
                 if case .chat(let activeID) = compactWorkspacePath.last {
@@ -343,13 +396,22 @@ struct ListView: View {
                     sessionBridge.expectedActiveSessionID = nil
                 }
             } else {
-                if case .chat(let activeID) = compactWorkspacePath.last,
-                   let match = chatRecords.first(where: { $0.id == activeID }) {
-                    selectedChatRecord = match
-                } else if selectedChatRecord == nil {
-                    selectedChatRecord = defaultInitialChatRecord
+                switch compactWorkspacePath.last {
+                case .appHistory(let appID)?:
+                    selectedChatRecord = nil
+                    sharedHistoryRoute = .appHistory(appID)
+                case .sharedConversation(let id, let appID)?:
+                    selectedChatRecord = nil
+                    sharedHistoryRoute = .conversation(id, originApp: appID)
+                case .chat(let activeID)?:
+                    sharedHistoryRoute = nil
+                    selectedChatRecord = visibleLegacyChatRecords.first(where: { $0.id == activeID })
+                default:
+                    if sharedHistoryRoute == nil, selectedChatRecord == nil {
+                        selectedChatRecord = defaultInitialChatRecord
+                    }
                 }
-                sessionBridge.expectedActiveSessionID = selectedChatRecord?.id
+                sessionBridge.expectedActiveSessionID = sharedHistoryRoute == nil ? selectedChatRecord?.id : nil
             }
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
                 sessionBridge.endLayoutModeTransition()
@@ -369,7 +431,8 @@ struct ListView: View {
         .onAppear {
             handleOnAppear()
             searchText = ""
-            if !useCompactWorkspace && selectedChatRecord == nil {
+            restoreSharedHistoryNavigation()
+            if !useCompactWorkspace && selectedChatRecord == nil && sharedHistoryRoute == nil {
                 selectedChatRecord = defaultInitialChatRecord
                 sessionBridge.expectedActiveSessionID = selectedChatRecord?.id
             }
@@ -445,12 +508,91 @@ struct ListView: View {
         }
     }
     
+    private var sharedHistoryContext: HanlinHostContext? {
+        guard let sharedHistory, sharedHistory.isValid else { return nil }
+        return sharedHistory.context
+    }
+
+    private func persistSharedHistoryNavigation(_ route: HanlinSharedHistoryRoute?) {
+        guard let context = sharedHistoryContext else { return }
+        savedSharedHistoryRoute = route.flatMap {
+            HanlinSharedHistoryBookmark.encode($0, namespace: context.namespace)
+        } ?? ""
+    }
+
+    private func restoreSharedHistoryNavigation() {
+        guard let sharedHistory, let context = sharedHistoryContext else { return }
+        guard let route = HanlinSharedHistoryBookmark.decode(savedSharedHistoryRoute,
+            namespace: context.namespace, registeredAppIDs: sharedHistory.applications.map(\.id)) else {
+            clearSharedHistoryNavigation()
+            return
+        }
+        selectedChatRecord = nil
+        sharedHistoryRoute = route
+        sessionBridge.expectedActiveSessionID = nil
+        if useCompactWorkspace { compactWorkspacePath = HanlinCompactWorkspaceRoute.path(for: route) }
+    }
+
+    private func clearSharedHistoryNavigation() {
+        sharedHistoryRoute = nil
+        savedSharedHistoryRoute = ""
+        if compactWorkspacePath.contains(where: { $0.sharedHistoryRoute != nil }) {
+            compactWorkspacePath = []
+        }
+    }
+
+    @ViewBuilder
+    private func sharedHistoryPanel(_ route: HanlinSharedHistoryRoute) -> some View {
+        if let sharedHistory {
+            switch route {
+            case .appHistory(let appID):
+                HanlinAppHistoryView(coordinator: sharedHistory, appID: appID) { summary in
+                    openSharedConversation(summary)
+                }
+            case .conversation(let id, let appID):
+                HanlinSharedHistoryConversationView(coordinator: sharedHistory,
+                    conversationID: id, originApp: appID)
+                    .id(id)
+                    .toolbar {
+                        ToolbarItem(placement: .topBarLeading) {
+                            Button {
+                                sharedHistoryRoute = .appHistory(appID)
+                            } label: {
+                                Label(HanlinSharedHistoryText.value("back_to_history", "Back to app history"),
+                                      systemImage: "chevron.backward")
+                            }
+                            .accessibilityIdentifier("hanlin-shared-back-to-history")
+                        }
+                    }
+            }
+        } else {
+            HanlinSharedHistoryUnavailable()
+        }
+    }
+
+    private func openSharedConversation(_ summary: HanlinSharedConversationSummary) {
+        selectedChatRecord = nil
+        sharedHistoryRoute = .conversation(summary.conversationID, originApp: summary.origin.app)
+    }
+
     // MARK: - Main Content
     @State private var searchTask: Task<Void, Never>? = nil
     
     @ViewBuilder
     private var sidebarContent: some View {
         List(selection: $selectedChatRecord) {
+            if let sharedHistory {
+                HanlinSharedApplicationShortcuts(coordinator: sharedHistory,
+                    selectedAppID: sharedHistoryRoute?.appID) { appID in
+                        selectedChatRecord = nil
+                        sharedHistoryRoute = .appHistory(appID)
+                    }
+                HanlinSharedHistoryRecentSection(coordinator: sharedHistory,
+                    excludingIDs: Set(visibleLegacyChatRecords.compactMap(\.id)), search: searchText) { summary in
+                        openSharedConversation(summary)
+                    }
+                    .id(ObjectIdentifier(sharedHistory))
+            }
             chatRecordsSection
         }
         .listStyle(.sidebar)
@@ -522,6 +664,7 @@ struct ListView: View {
         let snippet = snippetPair?.0
 
         Button {
+            sharedHistoryRoute = nil
             selectedChatRecord = record
         } label: {
             ChatRowView(
@@ -615,7 +758,7 @@ struct ListView: View {
     private func handleOnAppear() {
         loadHistoryMessages = true
         Task {
-            let records: [ChatRecords] = chatRecords
+            let records: [ChatRecords] = visibleLegacyChatRecords
             let sortedRecords = await sortChatRecords(records)
             await MainActor.run {
                 loadHistoryMessages = false
@@ -650,7 +793,7 @@ struct ListView: View {
             matchedSnippets.removeAll()
         } else {
             var newMatchedSnippets: [UUID: (AttributedString, UUID)] = [:]
-            for record in chatRecords {
+            for record in visibleLegacyChatRecords {
                 if let messages = record.messages {
                     if let snippetResult = findMatchSnippet(
                         messages: messages,
