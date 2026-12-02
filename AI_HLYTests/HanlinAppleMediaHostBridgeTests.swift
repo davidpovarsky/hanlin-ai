@@ -38,7 +38,9 @@ struct HanlinAppleMediaHostBridgeTests {
         let broker = HanlinHostServicesBroker.shared.systemServices
         let catalog = try await broker.invokeApple(operation: "apple.catalog",
             payloadJSON: #"{"family":"media","consumer":"agent"}"#, context: context)
-        let entries = try JSONDecoder().decode([HanlinAppleCapabilityDescriptor].self, from: Data(catalog.utf8))
+        let catalogDecoder = JSONDecoder()
+        catalogDecoder.dateDecodingStrategy = .iso8601
+        let entries = try catalogDecoder.decode([HanlinAppleCapabilityDescriptor].self, from: Data(catalog.utf8))
         #expect(Set(entries.map(\.operationID)) == Set(HanlinMediaOperation.allCases.map { "media." + $0.rawValue }))
         #expect(entries.allSatisfy { $0.toolIDs == ["apple_media"] && $0.exposure["builtinTool"] == "exposed" })
         let inspected = try await broker.executeApple(operationID: "media.inspect_asset", context: context, inputs: [.fileURL(url)])
@@ -152,7 +154,9 @@ struct HanlinAppleMediaHostBridgeTests {
             let query = try JSONEncoder().encode(HanlinAppleCapabilityQuery(family: family))
             let catalog = try await broker.invokeApple(operation: "apple.catalog",
                 payloadJSON: String(decoding: query, as: UTF8.self), context: context)
-            let descriptors = try JSONDecoder().decode([HanlinAppleCapabilityDescriptor].self, from: Data(catalog.utf8))
+            let catalogDecoder = JSONDecoder()
+            catalogDecoder.dateDecodingStrategy = .iso8601
+            let descriptors = try catalogDecoder.decode([HanlinAppleCapabilityDescriptor].self, from: Data(catalog.utf8))
             #expect(!descriptors.isEmpty)
             #expect(descriptors.allSatisfy { $0.toolIDs.contains(toolID) && $0.exposure["agent"] == "exposed" })
         }
