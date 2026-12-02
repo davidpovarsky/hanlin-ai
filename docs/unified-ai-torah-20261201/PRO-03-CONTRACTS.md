@@ -10,7 +10,7 @@ This additive branch is not a release candidate or a transfer of existing releas
 - Root: new Packages/HanlinExternalBridge core, package manifest, integration contract.
 - gateway: Services/HanlinExternalGateway, real HTTP/security tests.
 - native_readiness: new HanlinExternalBridgeUI sources and UI tests after core interface handoff.
-- requirements: read-only official protocol/platform verification.
+- requirements: protocol/platform verification, OAuth/Keychain, independent core security review and integration guide.
 - PRO-01 retains conversation identity/history and presentation contract.
 - PRO-02 retains Torah domain catalogs and Notebook/Pinkha/Maktabah host adapters.
 - Existing release owners retain final applications, signing, pins and release admission.
@@ -18,7 +18,7 @@ This additive branch is not a release candidate or a transfer of existing releas
 ## Invocation contract
 
 The bridge wraps the existing HanlinHostIntegration, HanlinHostCatalog and
-HanlinHostDispatcher. The host's original dispatcher instance may be injected.
+HanlinHostDispatcher. The host's original dispatcher instance is injected.
 The bridge does not implement domain tools or a grant store, does not change
 HanlinConversationNamespace and does not import ChatGPT transcripts.
 
@@ -30,7 +30,7 @@ mutation and receipt authority.
 
 Remote clients never create a native execution context. The host issues it.
 Backgrounding revokes the live route before any asynchronous transport cleanup.
-Resume requires a newly issued host session/generation. Uncertain writes are
+Resume requires a newly issued host session and freshly validated current context/generation. Uncertain writes are
 retained as metadata and are never automatically replayed.
 
 ## Native status interface
